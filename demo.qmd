@@ -1,0 +1,47 @@
+---
+title: "Data blog demo"
+search: false
+---
+
+This site combines static Quarto pages and Jupyter notebooks. All rendered pages share the same navigation and theme.
+
+## Explore the site
+
+- [Home](index.qmd): introduction to the site.
+- [Data disciplines](data-disciplines.qmd): an overview of related data roles.
+- [About the author](about.qmd): background and perspective.
+- [Blog](blog.qmd): the starting point for future posts.
+
+## Follow the salary data workflow
+
+1. [Prepare the STATEC data](Data%20preparations/salaire_annuel_secteur_notebook.ipynb): download the source response into bronze, then create silver JSON and Parquet files and update the dataset catalog.
+2. [Analyze salary evolution](Analysis/salary_evolution_notebook.ipynb): read the silver Parquet file, explore full-time-equivalent earnings, and try a small machine-learning example.
+
+The preparation notebook overwrites local data files when run. The analysis uses overlapping groups and only four survey years; its machine-learning example is illustrative, not a reliable forecast.
+
+## Another notebook
+
+[European average wages](Data%20preparations/european_wages_notebook.ipynb) demonstrates a separate workflow that downloads and reshapes a public table.
+
+<details>
+<summary>Information for site contributors</summary>
+
+## How to work with the site
+
+Edit the static pages as `.qmd` files and open the `.ipynb` files in VS Code to run cells and see results inline. Quarto renders the notebooks using their saved outputs without running their code during a normal site build. The salary analysis includes saved results; the preparation and European wages notebooks have not been rerun since conversion and initially show code without results.
+
+Article `.qmd` pages are added to the blog automatically and sorted newest first by their `date: YYYY-MM-DD` front-matter field. Home, about, blog and demo pages, as well as notebooks, are excluded. Keep the date the same in each translated article.
+
+Run notebooks explicitly to refresh their outputs. The preparation and European wages notebooks download data and write files when run.
+
+## Maintaining translations
+
+The language flags switch between English, French and German versions. Translated static pages live in the `fr` and `de` folders. Notebook translations live in `_translations/fr` and `_translations/de`; the original notebooks remain the only maintained copies of the code. A pre-render step builds translated notebook pages from the originals and reuses their saved outputs without running them.
+
+New pages and notebooks can be published before translations are ready: the language selector links to the English page when a localized page is missing. Notebooks are discovered automatically. To translate one, add a JSON file named after the notebook in the language's translation folder; generated localized notebooks should not be edited. Missing, empty or outdated notebook cell translations fall back to English, and the build reports them. Update the matching `sources` and `cells` entries when a translation is ready. Translated static pages are maintained separately. The diagram's translated labels are maintained in `_translations/fr/diagram.json` and `_translations/de/diagram.json`; missing labels remain in English. Source data, its labels and saved notebook outputs remain in their original language.
+
+When a source notebook is moved or removed, its obsolete generated translations are preserved in `_translations/.orphaned/` rather than rendered.
+
+Git ignores all notebooks under `fr` and `de`, including new generated notebooks. If you maintain a translated notebook manually, add it with `git add -f`; already tracked notebooks remain tracked.
+
+</details>

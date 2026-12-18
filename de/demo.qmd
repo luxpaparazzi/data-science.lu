@@ -1,0 +1,47 @@
+---
+title: "Demo des Datenblogs"
+search: false
+---
+
+Diese Website kombiniert statische Quarto-Seiten mit Jupyter-Notebooks. Alle veröffentlichten Seiten verwenden dieselbe Navigation und dasselbe Design.
+
+## Die Website erkunden
+
+- [Startseite](index.qmd): Einführung in die Website.
+- [Datendisziplinen](data-disciplines.qmd): Überblick über datenbezogene Tätigkeiten.
+- [Über den Autor](about.qmd): Hintergrund und Sichtweise.
+- [Blog](blog.qmd): Ausgangspunkt für zukünftige Beiträge.
+
+## Dem Weg der Gehaltsdaten folgen
+
+1. [STATEC-Daten vorbereiten](Data%20preparations/salaire_annuel_secteur_notebook.ipynb): die Quellantwort in Bronze herunterladen, anschließend Silver-Dateien als JSON und Parquet erstellen und den Datenkatalog aktualisieren.
+2. [Gehaltsentwicklung analysieren](Analysis/salary_evolution_notebook.ipynb): die Silver-Parquet-Datei lesen, Vollzeitäquivalent-Verdienste untersuchen und ein kleines Beispiel für maschinelles Lernen ausprobieren.
+
+Das Vorbereitungsnotebook überschreibt beim Ausführen lokale Datendateien. Die Analyse verwendet überlappende Gruppen und nur vier Erhebungsjahre; das Beispiel für maschinelles Lernen dient der Veranschaulichung und ist keine zuverlässige Prognose.
+
+## Ein weiteres Notebook
+
+[Europäische Durchschnittsgehälter](Data%20preparations/european_wages_notebook.ipynb) zeigt einen weiteren Ablauf, der eine öffentliche Tabelle herunterlädt und umformt.
+
+<details>
+<summary>Informationen für Mitwirkende</summary>
+
+## Mit der Website arbeiten
+
+Bearbeiten Sie statische `.qmd`-Seiten und öffnen Sie die ursprünglichen `.ipynb`-Notebooks in VS Code, um Zellen auszuführen und Ergebnisse direkt zu sehen. Bei einem normalen Website-Build verwendet Quarto die gespeicherten Ergebnisse, ohne die Notebooks erneut auszuführen. Die Daten, ihre ursprünglichen Bezeichnungen und gespeicherte Ergebnisse werden nicht übersetzt.
+
+Artikel im `.qmd`-Format erscheinen automatisch im Blog und werden anhand des Frontmatter-Feldes `date: YYYY-MM-DD` absteigend sortiert. Startseite, Über-mich-Seite, Blog, Demo und Notebooks sind ausgenommen. Verwenden Sie in jeder Übersetzung eines Artikels dasselbe Datum.
+
+Führen Sie die Notebooks ausdrücklich aus, um ihre Ergebnisse zu aktualisieren. Das Vorbereitungsnotebook und das Notebook zu europäischen Gehältern laden beim Ausführen Daten herunter und schreiben Dateien.
+
+## Übersetzungen pflegen
+
+Die Sprachflaggen wechseln zwischen Englisch, Französisch und Deutsch. Übersetzte statische Seiten liegen in `fr` und `de`, Notebook-Texte in `_translations/fr` und `_translations/de`. Die ursprünglichen Notebooks sind die einzigen zu pflegenden Codekopien. Ein Schritt vor dem Build erzeugt die übersetzten Notebook-Seiten daraus und verwendet gespeicherte Ergebnisse, ohne die Notebooks auszuführen.
+
+Neue Seiten und Notebooks können vor ihrer Übersetzung veröffentlicht werden: Fehlt eine übersetzte Seite, führt die Sprachauswahl zur englischen Seite. Notebooks werden automatisch erkannt. Für eine Übersetzung legen Sie eine JSON-Datei mit dem Namen des Notebooks im Übersetzungsordner der Sprache an; die erzeugten übersetzten Notebooks sollten nicht bearbeitet werden. Fehlende, leere oder veraltete Zellübersetzungen bleiben auf Englisch und werden beim Build gemeldet. Aktualisieren Sie die passenden Einträge unter `sources` und `cells`, sobald die Übersetzung vorliegt. Übersetzte statische Seiten werden separat gepflegt. Die Diagrammbeschriftungen stehen in `_translations/fr/diagram.json` und `_translations/de/diagram.json`; fehlende Beschriftungen bleiben auf Englisch.
+
+Wird ein Quellnotebook verschoben oder entfernt, bleiben seine veralteten erzeugten Übersetzungen in `_translations/.orphaned/` erhalten und werden nicht veröffentlicht.
+
+Git ignoriert alle Notebooks unter `fr` und `de`, einschließlich neu erzeugter Notebooks. Ein manuell gepflegtes übersetztes Notebook kann mit `git add -f` hinzugefügt werden; bereits versionierte Notebooks bleiben versioniert.
+
+</details>

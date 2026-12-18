@@ -1,0 +1,15 @@
+<script>
+(() => {
+  const header = document.querySelector("header.fixed-top");
+  if (!header) return;
+  const update = () => {
+    document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+  };
+  update();
+  if (window.ResizeObserver) {
+    new ResizeObserver(update).observe(header);
+  } else {
+    window.addEventListener("resize", update);
+  }
+})();
+</script>

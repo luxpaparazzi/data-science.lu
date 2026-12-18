@@ -1,0 +1,219 @@
+// Publish legacy URLs as client-side redirects while preserving the original QMD sources.
+const atlas = "/data-atlas.html";
+const reader = "/assets/data_atlas/index.html";
+const site = "https://www.data-science.lu";
+type LegacyPage = { target: string; anchors: Record<string, string> };
+const pages: Record<string, LegacyPage> = {
+  "data-disciplines.html": {
+    target: "data_disciplines",
+    anchors: {
+      "infographic-data-disciplines": "data_disciplines",
+      "relationships-between-the-data-disciplines": "data_disciplines",
+      "discipline-descriptions": "data_disciplines",
+      "related-specializations": "data_disciplines",
+    },
+  },
+  "data-analytics.html": {
+    target: "data_analytics_introduction",
+    anchors: {
+      "data-disciplines-and-their-relationships": "data_disciplines",
+      "types-of-analytics": "data_analytics_introduction",
+      "infographic-data-analytics": "data_analytics_introduction",
+    },
+  },
+  "data-analysis-foundations.html": {
+    target: "data_analysis_introduction",
+    anchors: {
+      "infographic-data-analysis": "data_analysis_introduction",
+      "from-business-question-to-analytical-insight": "business_question_to_decision",
+      "comparative-analysis-and-benchmarking": "comparative_analysis_benchmarking",
+      "time-series-and-trend-analysis": "trend_time_series_analysis",
+      "segmentation-and-cohort-analysis": "segmentation_cohort_analysis",
+      "diagnostic-analysis-and-business-drivers": "diagnostic_analysis_business_drivers",
+      "analytical-interpretation-and-decision-support": "decision_analysis_business_cases",
+      "types-of-analytics": "data_analytics_introduction",
+      "dimensions-measures-and-aggregation": "dimensions_measures_calculation_context",
+      "data-visualization-and-analytical-communication": "data_visualization_principles",
+    },
+  },
+  "business-intelligence-foundations.html": {
+    target: "business_intelligence_introduction",
+    anchors: {
+      "infographic-business-intelligence": "business_intelligence_introduction",
+      "business-intelligence-architecture": "business_intelligence_introduction",
+      "dimensional-and-semantic-data-modelling": "dimensional_semantic_data_modelling",
+      "infographic-dimensional-semantic-modelling": "dimensional_semantic_data_modelling",
+      "relationships-cardinality-and-filter-propagation": "relationships_cardinality",
+      "infographic-relationships-cardinality": "relationships_cardinality",
+      "business-measures-and-calculation-context": "dimensions_measures_calculation_context",
+      "infographic-dimensions-measures-context": "dimensions_measures_calculation_context",
+      "additivity-and-measure-aggregation": "measure_additivity",
+      "infographic-measure-additivity": "measure_additivity",
+      "kpis-targets-and-performance-measurement": "kpis_performance_measurement",
+      "data-visualization-principles": "data_visualization_principles",
+      "reports-dashboards-and-analytical-exploration": "reports_dashboards_analytical_exploration",
+      "analytical-delivery-and-performance": "analytical_architecture_performance",
+      "bi-governance-and-security": "bi_governance_security",
+    },
+  },
+  "data-engineering-foundations.html": {
+    target: "data_engineering_introduction",
+    anchors: {
+      "infographic-data-engineering": "data_engineering_introduction",
+      "data-engineering-architecture-and-data-flow": "data_engineering_architecture",
+      "data-structures-formats-and-serialization": "data_structures_storage_formats",
+      "operational-and-analytical-data-systems": "oltp_vs_olap",
+      "data-integration-and-transformation": "data_quality_integration_harmonization",
+      "etl-elt-and-data-pipelines": "etl_elt_data_pipelines",
+      "data-warehouses-data-lakes-and-lakehouses": "warehouses_lakes_lakehouses",
+      "batch-streaming-and-incremental-processing": "batch_streaming_incremental_processing",
+      "data-quality-and-validation": "data_quality_integration_harmonization",
+      "historical-data-and-change-management": "historical_data_change_management",
+      "pipeline-orchestration-and-reliability": "pipeline_orchestration_reliability",
+      "data-governance-metadata-and-lineage": "data_governance_metadata_lineage",
+    },
+  },
+  "data-science-foundations.html": {
+    target: "data_science_introduction",
+    anchors: {
+      "infographic-data-science": "data_science_introduction",
+      "the-data-science-lifecycle": "scientific_investigation",
+      "problem-formulation-and-analytical-objectives": "scientific_problem_formulation",
+      "exploratory-data-analysis-and-data-understanding": "exploratory_data_analysis",
+      "feature-engineering-and-domain-knowledge": "feature_engineering",
+      "experimental-design-and-scientific-validation": "experimental_design",
+      "predictive-and-decision-oriented-solutions": "ds_machine_learning",
+      "infographic-data-science-machine-learning": "ds_machine_learning",
+      "model-interpretation-and-scientific-communication": "scientific_evaluation_interpretation",
+      "reproducibility-and-data-science-operationalization": "machine_learning_pipelines_data_leakage",
+    },
+  },
+  "data-visualization.html": {
+    target: "data_visualization_principles",
+    anchors: {
+      "choosing-and-designing-a-visualization": "data_visualization_principles",
+      "interpreting-and-communicating-results": "visual_communication_storytelling",
+    },
+  },
+  "stats-foundations.html": {
+    target: "descriptive_statistics",
+    anchors: {
+      "descriptive-statistics-and-probability": "descriptive_statistics",
+      "standardization": "descriptive_statistics",
+      "sampling-and-statistical-inference": "sampling_distributions_standard_error",
+      "infographic-sampling-distributions": "sampling_distributions_standard_error",
+      "infographic-standard-error": "sampling_distributions_standard_error",
+      "population-sampling-distributions-and-standard-error": "sampling_distributions_standard_error",
+      "infographic-bootstrapping": "bootstrapping_confidence_intervals",
+      "bootstrapping-and-confidence-intervals": "bootstrapping_confidence_intervals",
+      "statistical-relationships-and-modelling": "covariance_correlation",
+    },
+  },
+  "machine-learning-foundations.html": {
+    target: "ai_ml_hierarchy",
+    anchors: {
+      "machine-learning-paradigms-and-tasks": "ai_ml_hierarchy",
+      "features-targets-and-model-training": "ml_features_training",
+      "infographic-features-training": "ml_features_training",
+      "feature-preparation-and-transformation": "feature_preparation",
+      "training-validation-and-testing": "training_validation_testing",
+      "regression-and-classification-algorithms": "logistic_regression",
+      "distance-measures-and-knn": "distance_measures_knn",
+      "decision-trees-and-ensemble-learning": "decision_trees_ensemble",
+      "clustering-and-dimensionality-reduction": "clustering",
+      "dimensionality-reduction-and-pca": "dimensionality_reduction",
+      "model-evaluation-and-performance-metrics": "model_evaluation",
+      "classification-thresholds-and-roc-curves": "classification_thresholds_roc",
+      "generalization-overfitting-and-model-optimization": "generalization_optimization",
+      "machine-learning-engineering": "machine_learning_pipelines_data_leakage",
+    },
+  },
+  "python.html": {
+    target: "python_basics",
+    anchors: {
+      "advanced-python": "python_advanced",
+      "pandas-and-sampling": "pandas_sampling",
+      "matplotlib-and-seaborn": "matplotlib_seaborn",
+      "infographic-matplotlib-seaborn": "matplotlib_seaborn",
+    },
+  },
+  "sql.html": { target: "sql_basics", anchors: { "advanced-sql": "sql_advanced" } },
+};
+
+const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const topics = [
+  ...catalog.root_pages,
+  ...catalog.chapters.flatMap((chapter: {
+    landing_page?: { id: string };
+    further?: { id: string };
+    infographics?: { id: string }[];
+    groups?: { landing_page?: { id: string }; infographics: { id: string }[] }[];
+  }) => {
+    if (!chapter.infographics && !chapter.groups) throw new Error("Atlas chapter has no infographic collection");
+    const contents = chapter.groups
+      ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
+      : chapter.infographics ?? [];
+    return [chapter.landing_page, ...contents, chapter.further].filter(Boolean);
+  }),
+];
+const ids = topics.map((topic: { id: string }) => topic.id);
+for (const [path, page] of Object.entries(pages)) {
+  for (const target of [page.target, ...Object.values(page.anchors)]) {
+    if (!ids.includes(target)) throw new Error(`Unknown atlas target ${target} for ${path}`);
+  }
+}
+
+for (const [path, page] of Object.entries(pages)) {
+  const paths = path === "data-disciplines.html" ? [path, `fr/${path}`, `de/${path}`] : [path];
+  for (const output of paths) {
+    const file = `_site/${output}`;
+    try {
+      await Deno.stat(file);
+    } catch (error) {
+      if (error instanceof Deno.errors.NotFound) continue;
+      throw error;
+    }
+    const fallback = `${atlas}#${page.target}`;
+    const script = `const aliases=${JSON.stringify(page.anchors)},ids=${JSON.stringify(ids)};` +
+      `const old=location.hash.slice(1),normalized=old.replace(/^infographic-/,"").replaceAll("-","_");` +
+      `const id=aliases[old]||(ids.includes(old)?old:ids.includes(normalized)?normalized:${JSON.stringify(page.target)});` +
+      `location.replace(${JSON.stringify(atlas)}+location.search+"#"+id);`;
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+      `<meta name="viewport" content="width=device-width,initial-scale=1">` +
+      `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${atlas}">` +
+      `<meta http-equiv="refresh" content="1;url=${fallback}">` +
+      `<title>Moved to The Data Atlas</title><script>${script}</script></head>` +
+      `<body><p>This page has moved to <a href="${fallback}">The Data Atlas</a>.</p></body></html>`;
+    await Deno.writeTextFile(file, html);
+  }
+}
+
+// The supplied standalone reader and all of its assets are copied without modification.
+await Deno.stat(`_site${reader}`);
+
+// Keep the integrated atlas in the sitemap rather than listing its embedded reader.
+const sitemapFile = "_site/sitemap.xml";
+let sitemap = await Deno.readTextFile(sitemapFile);
+const retired = new Set([
+  ...Object.keys(pages).map((path) => `/${path}`),
+  "/fr/data-disciplines.html", "/de/data-disciplines.html",
+]);
+sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, url) =>
+  retired.has(new URL(url).pathname) || new URL(url).pathname === reader || new URL(url).pathname.startsWith("/retired-code-snippets")
+    ? ""
+    : entry.replace(url, new URL(url).href.replaceAll("&", "&amp;")));
+if (!sitemap.includes(`${site}${atlas}`)) {
+  sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
+}
+await Deno.writeTextFile(sitemapFile, sitemap);
+
+for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const url = new URL(match[1].replaceAll("&amp;", "&"));
+  if (!url.pathname.endsWith(".html")) continue;
+  const file = `_site${decodeURIComponent(url.pathname)}`;
+  let html = await Deno.readTextFile(file);
+  if (!/<link\b[^>]*rel=["']canonical["']/i.test(html)) {
+    html = html.replace("</head>", `<link rel="canonical" href="${url.href.replaceAll("&", "&amp;")}">\n</head>`);
+    await Deno.writeTextFile(file, html);
+  }
+}

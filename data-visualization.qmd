@@ -1,0 +1,235 @@
+---
+title: "Data Visualization"
+date: 2026-12-16
+description: "Choosing and designing visualizations for analytical questions."
+categories: ["Data Visualization", "Data Analytics"]
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+---
+
+Data visualization helps people explore evidence, communicate findings and make comparisons. A useful visual makes the question and its context clear while remaining faithful to the underlying data.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how visualization supports work across the data disciplines.
+
+## Choosing and Designing a Visualization {#choosing-and-designing-a-visualization}
+
+![](assets/data-visualization-graphs/data_visualization_principles.svg){#infographic-data-visualization-principles .stats-graphic alt="Visualization choices for comparisons, distributions, relationships, time, composition, multivariate data, geography and uncertainty."}
+
+Start with what the reader needs to compare or understand, then choose an encoding that makes that comparison possible. For example, bars use length and should normally start at zero; a line chart emphasizes changes over an ordered sequence. Colour, units, aggregation and the choice of baseline can all change the message.
+
+Related infographics: [Exploratory Data Analysis](data-science-foundations.qmd#infographic-exploratory-data-analysis), [Covariance and Correlation](stats-foundations.qmd#infographic-covariance-correlation) and [Matplotlib and Seaborn](python.qmd#infographic-matplotlib-seaborn).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+These independent examples use synthetic data, [Matplotlib](https://matplotlib.org/) and [NumPy](https://numpy.org/): `python -m pip install matplotlib numpy`. Each block produces its own charts.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Comparison
+
+```python
+import matplotlib.pyplot as plt
+
+groups, counts = ["A", "B", "C"], [12, 18, 9]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# Comparison: bars use length, so start the scale at zero.
+axes[0].bar(groups, counts)
+axes[0].set(ylim=(0, 20), ylabel="Count", title="Bar chart")
+# A dot plot also supports comparing magnitudes across categories.
+axes[1].scatter(counts, groups)
+axes[1].set(xlim=(0, 20), xlabel="Count", title="Dot plot")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### Distribution
+
+```python
+import matplotlib.pyplot as plt
+
+values = [2, 3, 3, 4, 4, 5, 6, 6, 7, 9, 10, 15]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# Distribution: bin width affects the apparent shape of a histogram.
+axes[0].hist(values, bins=[0, 3, 6, 9, 12, 15, 18], edgecolor="white")
+axes[0].set(xlabel="Value", ylabel="Frequency", title="Histogram")
+# A box plot summarizes quartiles and flags potential outliers.
+axes[1].boxplot(values)
+axes[1].set(ylabel="Value", title="Box plot")
+fig.tight_layout()
+plt.show()
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Relationships
+
+```python
+import matplotlib.pyplot as plt
+
+x, y = [1, 2, 3, 4], [3, 5, 4, 8]
+size = [30, 80, 150, 240]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# A scatter plot shows individual observations; it does not establish causation.
+axes[0].scatter(x, y)
+axes[0].set(xlabel="X", ylabel="Y", title="Scatter plot")
+# Bubble area represents a third illustrative measurement.
+axes[1].scatter(x, y, s=size, alpha=0.6)
+axes[1].set(xlabel="X", ylabel="Y", title="Bubble area: volume")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### Time and trends
+
+```python
+import matplotlib.pyplot as plt
+
+months, counts = [1, 2, 3, 4], [8, 12, 10, 15]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# Time: connect observations in order to show a trend.
+axes[0].plot(months, counts, marker="o")
+axes[0].set(xlabel="Month", ylabel="Count", title="Line chart")
+# An area chart emphasizes magnitude relative to a zero baseline.
+axes[1].fill_between(months, counts, 0, alpha=0.4)
+axes[1].set(xlabel="Month", ylabel="Count", title="Area chart")
+fig.tight_layout()
+plt.show()
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Composition
+
+```python
+import matplotlib.pyplot as plt
+
+groups, part_a, part_b = ["2025", "2026"], [6, 8], [4, 4]
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# Composition: stack parts that add up to a meaningful total.
+axes[0].bar(groups, part_a, label="A")
+axes[0].bar(groups, part_b, bottom=part_a, label="B")
+axes[0].set(ylabel="Count", title="Stacked bars")
+axes[0].legend()
+# A pie chart shows one whole, here the 2026 total.
+axes[1].pie([part_a[1], part_b[1]], labels=["A", "B"], autopct="%1.0f%%")
+axes[1].set_title("2026 composition")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### Multivariate analysis
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = np.array([[1, 4, 2], [2, 3, 4], [3, 6, 5], [4, 5, 8]])
+labels = ["X", "Y", "Z"]
+# A heatmap shows pairwise correlations on a fixed -1 to 1 scale.
+fig, ax = plt.subplots()
+image = ax.imshow(np.corrcoef(data, rowvar=False), vmin=-1, vmax=1, cmap="coolwarm")
+ax.set_xticks(range(3), labels)
+ax.set_yticks(range(3), labels)
+fig.colorbar(image, ax=ax, label="Correlation")
+fig.tight_layout()
+plt.show()
+# A scatterplot matrix retains observations that a coefficient can hide.
+fig, axes = plt.subplots(3, 3, figsize=(7, 7))
+for row in range(3):
+    for column in range(3):
+        if row == column:
+            axes[row, column].hist(data[:, column], bins=3)
+        else:
+            axes[row, column].scatter(data[:, column], data[:, row])
+        if row == 2:
+            axes[row, column].set_xlabel(labels[column])
+        if column == 0:
+            axes[row, column].set_ylabel(labels[row])
+fig.tight_layout()
+plt.show()
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Geographical patterns
+
+```python
+import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize
+from matplotlib.patches import Polygon
+from matplotlib.cm import ScalarMappable
+
+# These simple shapes and coordinates are invented, not real boundaries.
+regions = [[(0, 0), (1, 0), (1, 1), (0, 1)],
+           [(1, 0), (2, 0), (2, 1), (1, 1)]]
+rates = [25, 70]  # Illustrative rates per 100 residents.
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+scale = Normalize(vmin=0, vmax=100)
+cmap = plt.get_cmap("Blues")
+# A choropleth encodes a rate for each region rather than a raw population count.
+for vertices, rate in zip(regions, rates):
+    axes[0].add_patch(Polygon(vertices, facecolor=cmap(scale(rate)), edgecolor="black"))
+fig.colorbar(ScalarMappable(norm=scale, cmap=cmap), ax=axes[0], label="Rate per 100")
+# A point map displays example locations, not regional rates.
+axes[1].scatter([0.3, 0.8, 1.4, 1.7], [0.4, 0.7, 0.5, 0.8])
+for ax, title in zip(axes, ["Illustrative choropleth", "Illustrative point map"]):
+    ax.set(xlim=(0, 2), ylim=(0, 1), xlabel="X", ylabel="Y", title=title)
+    ax.set_aspect("equal")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### Uncertainty
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+estimate = np.array([4.0, 5.0, 6.0])
+margin = np.array([0.8, 1.0, 0.7])  # Illustrative interval half-widths.
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+# Interval plot: show estimates together with their uncertainty.
+axes[0].errorbar([1, 2, 3], estimate, yerr=margin, fmt="o", capsize=4)
+axes[0].set(xlabel="Group", ylabel="Estimate", title="Intervals")
+# A band displays intervals across ordered observations.
+axes[1].plot([1, 2, 3], estimate)
+axes[1].fill_between([1, 2, 3], estimate - margin, estimate + margin, alpha=0.3)
+axes[1].set(xlabel="Time", ylabel="Estimate", title="Uncertainty band")
+fig.tight_layout()
+plt.show()
+```
+:::
+::::
+:::::
+</details>
+
+## Interpreting and Communicating Results {#interpreting-and-communicating-results}
+
+Labels, units, time periods and uncertainty help readers understand what a visual can and cannot show. Check how missing data, aggregation or unequal group sizes affect the picture, and make the distinction between an observed association and a causal explanation.

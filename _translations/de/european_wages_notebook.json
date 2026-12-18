@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "---\ntitle: European Average Wages in Python\njupyter: python3\n---\n\n\nThis Python workflow downloads the historical Wikipedia table for average monthly gross wages, cleans the values, and reshapes the data into a long-format dataset with `Country`, `Year`, and `Value`, following the same approach as a Power Query workflow.\n\nOpen this notebook in VS Code to run cells and see results inline. Quarto includes saved outputs in the site without executing the notebook during a normal build.\n\n## 1. Import Python Libraries\n\nImport the packages needed to download the page, parse HTML tables, clean the data, and reshape it into the same structure as the Power Query result.",
+    "## 2. Download the Wikipedia Page and Read Tables\n\nFetch the page with an explicit user agent, then use `pandas.read_html()` to load the HTML tables into Python. The summary table helps identify which parsed table contains the 1998–2018 wage history.",
+    "## 3. Select the Average Wage Table\n\nPick the table that contains the `Country` field and the year labels from 1998 through 2018. This avoids relying on a fixed table position.",
+    "## 4. Trim Header Rows and Set Column Names\n\n`read_html()` already interpreted the multi-row header as a pandas `MultiIndex`. Flatten those column labels, keep the country field plus the year columns, and retain the final extra column if it exists.",
+    "## 5. Clean Country Names and Missing Values\n\nReplace dash placeholders with nulls, remove citation footnotes from country labels, normalize spacing, and keep a clean country name field.",
+    "## 6. Convert Year Columns to Numeric Types\n\nConvert each year column to pandas nullable integers so missing values stay null instead of breaking the workflow.",
+    "## 7. Reshape the Table from Wide to Long Format\n\nUse `pandas.melt()` to unpivot the year columns into `Year` and `Value`, keeping `Country` as the identifier.",
+    "## 8. Validate and Preview the Final Dataset\n\nCheck the structure of the cleaned long-format dataframe and review row counts, dtypes, missing values, and a representative sample.",
+    "## 9. Export the Cleaned Data\n\nWrite the cleaned long-format dataset to a CSV file so it can be reused by other notebooks, scripts, or reports."
+  ],
+  "cells": [
+    "---\ntitle: Europäische Durchschnittsgehälter mit Python\njupyter: python3\n---\n\nDieser Python-Ablauf lädt die historische Wikipedia-Tabelle zu durchschnittlichen monatlichen Bruttogehältern herunter, bereinigt die Werte und formt die Daten mit `Country`, `Year` und `Value` in ein langes Format um. Er folgt dabei einem vergleichbaren Power-Query-Ansatz.\n\nÖffnen Sie das ursprüngliche Notebook in VS Code, um Zellen auszuführen. Bei einem normalen Build verwendet Quarto gespeicherte Ergebnisse ohne Ausführung. Daten und Ergebnisse bleiben in ihrer Originalsprache.\n\n## 1. Python-Bibliotheken importieren\n\nImportieren Sie die Pakete zum Herunterladen der Seite, Lesen der HTML-Tabellen, Bereinigen der Daten und Umformen in die Struktur des Power-Query-Ergebnisses.",
+    "## 2. Wikipedia-Seite herunterladen und Tabellen lesen\n\nRufen Sie die Seite mit einem expliziten User-Agent ab und laden Sie die HTML-Tabellen mit `pandas.read_html()` in Python. Die Übersicht hilft, die Tabelle mit der Gehaltshistorie von 1998 bis 2018 zu finden.",
+    "## 3. Tabelle der Durchschnittsgehälter auswählen\n\nWählen Sie die Tabelle mit dem Feld `Country` und den Jahresangaben 1998 bis 2018, ohne sich auf eine feste Position zu verlassen.",
+    "## 4. Überschriften vereinfachen und Spalten benennen\n\n`read_html()` hat die mehrzeilige Überschrift bereits als pandas-`MultiIndex` interpretiert. Flachen Sie die Bezeichnungen ab und behalten Sie das Länderfeld, die Jahresspalten sowie gegebenenfalls die letzte zusätzliche Spalte.",
+    "## 5. Ländernamen und fehlende Werte bereinigen\n\nErsetzen Sie Platzhalterstriche durch Nullwerte, entfernen Sie Quellenverweise aus Ländernamen, vereinheitlichen Sie Leerzeichen und behalten Sie einen bereinigten Namen.",
+    "## 6. Jahresspalten in Zahlen umwandeln\n\nWandeln Sie jede Jahresspalte in nullable pandas-Ganzzahlen um, damit fehlende Werte null bleiben.",
+    "## 7. Daten vom breiten ins lange Format umformen\n\nVerwenden Sie `pandas.melt()`, um die Jahresspalten in `Year` und `Value` umzuwandeln; `Country` bleibt der Identifikator.",
+    "## 8. Endgültigen Datensatz prüfen und anzeigen\n\nPrüfen Sie die Struktur der bereinigten Daten, Zeilenzahlen, Datentypen, fehlende Werte und eine repräsentative Stichprobe.",
+    "## 9. Bereinigte Daten exportieren\n\nSpeichern Sie die Daten im langen Format als CSV-Datei zur Wiederverwendung in anderen Notebooks, Skripten oder Berichten."
+  ]
+}

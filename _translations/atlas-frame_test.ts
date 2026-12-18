@@ -1,0 +1,484 @@
+Deno.test("integrated atlas keeps topic navigation and browser history in sync", async () => {
+  const source = await Deno.readTextFile("data-atlas.qmd");
+  const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  if (!script) throw new Error("Missing atlas integration script");
+
+  const location = new URL("https://example.com/data-atlas.html?source=test#data_analytics_introduction");
+  const childLocation = new URL("https://example.com/assets/data_atlas/index.html#data_analytics_introduction");
+  const events: Record<string, () => void> = {};
+  const visits: string[] = [];
+  let childRoutes = 0;
+  const bodyClasses = new Set<string>();
+  const childBodyClasses = new Set<string>();
+  const toggles = (values: Set<string>) => ({
+    contains(name: string) { return values.has(name); },
+    toggle(name: string, force?: boolean) {
+      const active = force ?? !values.has(name);
+      if (active) values.add(name);
+      else values.delete(name);
+      return active;
+    },
+  });
+  let toggleBars = () => {};
+  const bars = {
+    hidden: true,
+    focused: false,
+    textContent: "",
+    attributes: new Map<string, string>(),
+    addEventListener(_name: string, callback: () => void) { toggleBars = callback; },
+    setAttribute(name: string, value: string) { this.attributes.set(name, value); },
+    focus() { this.focused = true; },
+  };
+  const classes = new Set<string>();
+  const attributes: Record<string, string> = {};
+  const childEvents: Record<string, (event: { target?: object; key?: string; preventDefault(): void; stopPropagation(): void }) => void> = {};
+  let reloaded = false;
+  Object.assign(location, { reload: () => { reloaded = true; } });
+  type MockEvent = { target: { closest(selector: string): object | null } };
+  type MockElement = {
+    textContent: string; type: string; className: string; href: string; hreflang: string; target: string; src: string;
+    id: string; innerHTML: string; rel: string; placeholder: string; value: string; hidden: boolean; focused: boolean;
+    children: MockElement[];
+    attributes: Map<string, string>;
+    callbacks: Map<string, (event: MockEvent) => void>;
+    setAttribute: (name: string, value: string) => void;
+    getAttribute: (name: string) => string | null;
+    hasAttribute: (name: string) => boolean;
+    removeAttribute: (name: string) => void;
+    addEventListener: (name: string, callback: (event: MockEvent) => void) => void;
+    append: (element: MockElement) => void;
+    contains: (element: object) => boolean;
+    focus: () => void;
+    dispatchEvent: (event: Event) => void;
+  };
+  let searchInputEvents = 0;
+  const createElement = (): MockElement => ({
+    textContent: "", type: "", className: "", href: "", hreflang: "", target: "", src: "",
+    id: "", innerHTML: "", rel: "", placeholder: "", value: "", hidden: false, focused: false,
+    children: [], attributes: new Map(),
+    callbacks: new Map<string, (event: MockEvent) => void>(),
+    setAttribute(name: string, value: string) { this.attributes.set(name, value); },
+    getAttribute(name: string) { return this.attributes.get(name) ?? (name === "href" ? this.href : null); },
+    hasAttribute(name: string) { return this.attributes.has(name); },
+    removeAttribute(name: string) { this.attributes.delete(name); },
+    addEventListener(name: string, callback: (event: MockEvent) => void) { this.callbacks.set(name, callback); },
+    append(element: MockElement) { this.children.push(element); },
+    contains(element: object) { return this === element || this.children.some((child) => child === element); },
+    focus() { this.focused = true; },
+    dispatchEvent(event: Event) { if (event.type === "input") searchInputEvents++; },
+  });
+  let menuFocused = false;
+  const created: MockElement[] = [];
+  const review = { hidden: false };
+  const imageLinks = { save: createElement(), png: createElement() };
+  imageLinks.save.id = "save";
+  imageLinks.png.id = "png";
+  imageLinks.save.setAttribute("download", "");
+  imageLinks.png.setAttribute("download", "");
+  const search = createElement();
+  const topicLink = {
+    textContent: "Data Analytics",
+    closest: () => null,
+    getAttribute: () => "#data_analytics_introduction",
+  };
+  const tree = Object.assign(createElement(), { querySelectorAll: () => [topicLink] });
+  const noteLink = {
+    href: "https://example.com/data-atlas.html#data_analytics_introduction",
+    getAttribute() { return this.href; },
+    setAttribute(_name: string, value: string) { this.href = value; },
+  };
+  const note = { dataset: { topic: "data_analytics_introduction" }, querySelectorAll: () => [noteLink] };
+  let insertedNote: typeof note | undefined;
+  const figure = { after(value: typeof note) { insertedNote = value; } };
+  const treeToggle = createElement();
+  const sidebarTitle = createElement();
+  let sidebarHeader: MockElement | undefined;
+  const bar = createElement();
+  const crumb = {
+    first: Object.assign(createElement(), { href: "#data_analytics_introduction", textContent: "Data Analytics" }),
+    parentElement: { insertBefore() {}, append() {} },
+    querySelector() { return this.first; },
+    prepend(element: MockElement) { this.first = element; },
+  };
+  let updateBreadcrumb = () => {};
+  let contentScrolled = () => {};
+  type TouchElement = {
+    closest(selector: string): object | null; parentElement: TouchElement | null;
+    scrollWidth: number; clientWidth: number; scrollLeft: number; overflow: string;
+  };
+  type TouchEvent = {
+    target: TouchElement; touches: { clientX: number; clientY: number }[];
+    changedTouches: { clientX: number; clientY: number }[];
+  };
+  const touchEvents = new Map<string, (event: TouchEvent) => void>();
+  const content = {
+    children: [{
+      offsetTop: 0, offsetHeight: 1000,
+      getAttribute: () => "Data Analytics",
+      querySelector: () => figure,
+    }],
+    clientHeight: 400,
+    scrollTop: 0,
+    addEventListener(name: string, callback: (event: TouchEvent) => void) {
+      if (name === "scroll") contentScrolled = () => callback({} as TouchEvent);
+      else touchEvents.set(name, callback);
+    },
+  };
+  const moves: string[] = [];
+  const previous = Object.assign(createElement(), { id: "prev", click() { moves.push("prev"); } });
+  const next = Object.assign(createElement(), { id: "next", click() { moves.push("next"); } });
+  const position = Object.assign(createElement(), { id: "position" });
+  let layoutChanged = () => {};
+  const layout = { hidden: false, addEventListener(_name: string, callback: () => void) { layoutChanged = callback; } };
+  let updateMenu = () => {};
+  const imageObservers = new Map<object, () => void>();
+  const panel = {
+    classList: {
+      contains: (name: string) => classes.has(name),
+      remove: (name: string) => { classes.delete(name); },
+      toggle(name: string) {
+        if (classes.has(name)) { classes.delete(name); return false; }
+        classes.add(name);
+        return true;
+      },
+    },
+    contains: () => false,
+    prepend: (element: MockElement) => { sidebarHeader = element; },
+    querySelector: () => sidebarTitle,
+    append: (element: MockElement) => { if (element === tree) treeInPanel = true; },
+  };
+  let treeInPanel = true;
+  const menu = {
+    textContent: "",
+    setAttribute: (name: string, value: string) => { attributes[name] = value; },
+    contains: () => false,
+    focus: () => { menuFocused = true; },
+  };
+  const childDocument = {
+    getElementById: (id: string) => {
+      if (id === "panel") return panel;
+      if (id === "menu") return menu;
+      if (id === "review") return review;
+      if (id === "content") return content;
+      if (id === "layout") return layout;
+      if (id === "search") return search;
+      if (id === "tree") return tree;
+      if (id === "toggle") return treeToggle;
+      if (id === "save" || id === "png") return imageLinks[id];
+      if (id === "prev") return previous;
+      if (id === "next") return next;
+      if (id === "position") return position;
+      if (id === "crumb") return crumb;
+      return {};
+    },
+    body: { classList: toggles(childBodyClasses) },
+    createElement() { const element = createElement(); created.push(element); return element; },
+    createTextNode: (text: string) => text,
+    importNode: (element: typeof note) => element,
+    querySelector: () => bar,
+    head: { append: () => {} },
+    addEventListener: (name: string, callback: typeof childEvents[string]) => { childEvents[name] = callback; },
+  };
+  class Observer {
+    constructor(private callback: () => void) {}
+    observe(target: object) {
+      if (target === panel) updateMenu = this.callback;
+      else if (target === crumb) updateBreadcrumb = this.callback;
+      else imageObservers.set(target, this.callback);
+    }
+  }
+  const replaceChild = (_state: unknown, _unused: string, url: string) => {
+    childLocation.hash = url;
+  };
+  const child = {
+    location: childLocation,
+    document: childDocument,
+    matchMedia: () => ({ matches: true }),
+    getComputedStyle: (element: TouchElement) => ({ overflowX: element.overflow }),
+    history: { replaceState: replaceChild, pushState: replaceChild },
+    dispatchEvent: () => { childRoutes++; content.scrollTop = 0; },
+  };
+  let loaded = () => {};
+  const frame = {
+    src: "",
+    contentWindow: child,
+    addEventListener: (_name: string, callback: () => void) => { loaded = callback; },
+  };
+  let languageClick: (event: { preventDefault(): void }) => void = () => {};
+  const languageLink = {
+    href: "https://example.com/data-atlas.html?source=test",
+    addEventListener(_name: string, callback: typeof languageClick) { languageClick = callback; },
+  };
+  const languages = { querySelectorAll: () => [languageLink] };
+  const navbar = {
+    lang: "fr",
+    querySelector(selector: string) {
+      if (selector === ".language-selector") return languages;
+      if (selector === "a.navbar-brand") return {
+        href: "https://example.com/fr/index.html", getAttribute: () => "Accueil",
+        querySelector: () => ({ src: "https://example.com/logo.png", cloneNode: () => createElement() }),
+      };
+      return {};
+    },
+  };
+  const document = {
+    getElementById: (id: string) => {
+      if (id === "atlas-reader") return frame;
+      if (id === "atlas-bars-toggle") return bars;
+      return null;
+    },
+    body: { classList: toggles(bodyClasses) },
+    readyState: "complete",
+    querySelector: () => navbar,
+    querySelectorAll: () => [note],
+    addEventListener: () => {},
+  };
+  const history = {
+    pushState: (_state: unknown, _unused: string, url: string) => {
+      visits.push(url);
+      location.hash = new URL(url, location).hash;
+    },
+    replaceState: (_state: unknown, _unused: string, url: string) => {
+      location.hash = new URL(url, location).hash;
+    },
+  };
+  const window = {
+    addEventListener: (name: string, callback: () => void) => { events[name] = callback; },
+  };
+  new Function("document", "window", "location", "history", "MutationObserver", "requestAnimationFrame", script)(
+    document, window, location, history, Observer, (callback: () => void) => callback(),
+  );
+  if (!frame.src.endsWith("#data_analytics_introduction")) throw new Error("Initial topic was lost");
+  loaded();
+  if (insertedNote !== note || noteLink.href !== "#data_analytics_introduction") {
+    throw new Error("The topic explanation or its atlas link was not integrated correctly");
+  }
+  if (!review.hidden || !layout.hidden) throw new Error("Testing and manual layout controls must be hidden");
+  if (crumb.first.href !== "#data_disciplines" || crumb.first.textContent !== "Disciplines") {
+    throw new Error("Non-Tools breadcrumbs must start with Disciplines");
+  }
+  crumb.first = Object.assign(createElement(), { href: "#data_disciplines", textContent: "Data Disciplines" });
+  updateBreadcrumb();
+  if (crumb.first.textContent !== "Disciplines") throw new Error("The root breadcrumb must be shortened");
+  crumb.first = Object.assign(createElement(), { href: "#tools-overview", textContent: "Tools" });
+  updateBreadcrumb();
+  if (crumb.first.href !== "#tools-overview") throw new Error("Tools breadcrumbs must not gain a Disciplines root");
+  if (!treeToggle.innerHTML.includes("<svg") ||
+      treeToggle.attributes.get("aria-label") !== "Développer ou réduire tous les sujets") {
+    throw new Error("The tree toggle must have an accessible localized icon");
+  }
+  if (sidebarHeader?.className !== "atlas-sidebar-header" ||
+      sidebarHeader.children[0] !== sidebarTitle || sidebarHeader.children[1] !== treeToggle ||
+      sidebarHeader.children[2]?.className !== "atlas-close") {
+    throw new Error("The sidebar controls must share the sticky header");
+  }
+  for (const [id, link] of Object.entries(imageLinks)) {
+    if (link.hasAttribute("download") || link.target !== "_blank" || link.rel !== "noopener noreferrer" ||
+        link.textContent !== (id === "save" ? "SVG" : "PNG")) {
+      throw new Error("Atlas image links must open instead of downloading");
+    }
+    link.setAttribute("download", "restored-by-reader");
+    imageObservers.get(link)?.();
+    if (link.hasAttribute("download")) throw new Error("Reader updates must not restore image downloads");
+  }
+  const searchPopup = created.find((element) => element.id === "atlas-search-panel");
+  const searchButton = created.find((element) => element.id === "atlas-search-toggle");
+  if (bar.children.map((element) => element.id).join(",") !== "save,png,atlas-search-toggle,prev,next,position") {
+    throw new Error("Toolbar keyboard order must match its visual order");
+  }
+  if (!searchPopup?.hidden || !searchButton || searchButton.attributes.get("aria-label") !== "Rechercher dans l'atlas") {
+    throw new Error("Missing localized toolbar search");
+  }
+  const clickEvent = { target: { closest: () => null } };
+  searchButton.callbacks.get("click")?.(clickEvent);
+  if (searchPopup.hidden || !search.focused || !searchPopup.children.includes(tree) ||
+      searchButton.attributes.get("aria-expanded") !== "true") {
+    throw new Error("Search did not open with the topic tree and input focus");
+  }
+  treeInPanel = false;
+  search.value = "numpy";
+  childEvents.keydown({ key: "Escape", preventDefault() {}, stopPropagation() {} });
+  if (!searchPopup.hidden || !treeInPanel || search.value || searchInputEvents !== 1 || !searchButton.focused) {
+    throw new Error("Closing search must clear the filter, restore topics and return focus");
+  }
+  content.scrollTop = 250;
+  contentScrolled();
+  content.children[0].offsetHeight = 2000;
+  events.resize();
+  if (content.scrollTop !== 500 || childLocation.hash !== location.hash) {
+    throw new Error("Resizing must retain the current atlas topic and relative position");
+  }
+  layoutChanged();
+  if (content.scrollTop !== 500 || childLocation.hash !== location.hash) {
+    throw new Error("Changing the atlas layout must retain the topic and relative position");
+  }
+  const restoreNavigation = created.find((element) => element.className === "atlas-restore");
+  if (!languageLink.href.endsWith("#data_analytics_introduction") ||
+      attributes["aria-label"] !== "Sujets de l'atlas" ||
+      restoreNavigation?.type !== "button" || restoreNavigation.href ||
+      restoreNavigation.attributes.get("aria-label") !== "Afficher la navigation" ||
+      restoreNavigation.children[0]?.src !== "https://example.com/logo.png") {
+    throw new Error("Top-bar languages or localized atlas menu were not initialized");
+  }
+  let prevented = false;
+  languageClick({ preventDefault() { prevented = true; } });
+  if (!prevented || !reloaded) throw new Error("Selecting a language on the current atlas page must reload it");
+  if (attributes["aria-controls"] !== "panel" || attributes["aria-expanded"] !== "false") {
+    throw new Error("Missing accessible atlas menu state");
+  }
+  classes.add("show");
+  updateMenu();
+  if (String(attributes["aria-expanded"]) !== "true") throw new Error("Atlas menu did not report its open state");
+  childEvents.keydown({ key: "Escape", preventDefault() {}, stopPropagation() {} });
+  if (classes.has("show") || !menuFocused) throw new Error("Escape did not close the menu and restore focus");
+  toggleBars();
+  if (!bodyClasses.has("atlas-navigation-hidden") || !childBodyClasses.has("atlas-navigation-hidden") ||
+      !bars.hidden || !restoreNavigation.focused ||
+      bars.attributes.get("aria-expanded") !== "false" || bars.textContent !== "Show navigation" ||
+      bars.attributes.get("aria-label") !== "Show navigation" || bars.attributes.get("title") !== "Show navigation") {
+    throw new Error("Focus view did not hide the site navigation");
+  }
+  const target: TouchElement = { closest: () => null, parentElement: null, scrollWidth: 100, clientWidth: 100, scrollLeft: 0, overflow: "visible" };
+  const swipe = (dx: number, dy: number, element = target) => {
+    touchEvents.get("touchstart")?.({ target: element, touches: [{ clientX: 120, clientY: 100 }], changedTouches: [] });
+    touchEvents.get("touchend")?.({ target: element, touches: [], changedTouches: [{ clientX: 120 + dx, clientY: 100 + dy }] });
+  };
+  swipe(-100, 5);
+  swipe(100, 5);
+  swipe(-40, 5);
+  swipe(-100, 100);
+  swipe(-100, 5, { ...target, overflow: "auto", scrollWidth: 200 });
+  swipe(100, 5, { ...target, overflow: "auto", scrollWidth: 200 });
+  swipe(-100, 5, { ...target, closest: () => ({}) });
+  if (moves.join(",") !== "next,prev,prev") {
+    throw new Error(`Unexpected swipe navigation: ${moves.join(",")}`);
+  }
+  restoreNavigation.callbacks.get("click")?.(clickEvent);
+  if (bodyClasses.has("atlas-navigation-hidden") || childBodyClasses.has("atlas-navigation-hidden") ||
+      bars.hidden || !bars.focused ||
+      bars.attributes.get("aria-expanded") !== "true" || String(bars.textContent) !== "Hide navigation" ||
+      bars.attributes.get("aria-label") !== "Hide navigation" || bars.attributes.get("title") !== "Hide navigation") {
+    throw new Error("Site navigation was not restored");
+  }
+
+  child.history.pushState(null, "", "#python_basics");
+  if (location.hash !== "#python_basics" || visits[0] !== "/data-atlas.html?source=test#python_basics") {
+    throw new Error("Reader navigation did not create an integrated-page history entry");
+  }
+  if (!languageLink.href.endsWith("#python_basics")) throw new Error("Language links did not follow the current topic");
+  child.history.replaceState(null, "", "#numpy");
+  if (String(location.hash) !== "#numpy" || visits.length !== 1) {
+    throw new Error("Scrolling should update the current history entry");
+  }
+  location.hash = "#data_analytics_introduction";
+  const routesBeforePopstate = childRoutes;
+  events.popstate();
+  if (childLocation.hash !== "#data_analytics_introduction" || childRoutes !== routesBeforePopstate + 1) {
+    throw new Error("Browser history did not restore the reader topic");
+  }
+});
+
+Deno.test("restored explanations point to current atlas graphics and topics", async () => {
+  type Topic = { id: string; path?: string };
+  type Group = { landing_page: Topic; infographics: Topic[] };
+  type Chapter = { landing_page: Topic; further: Topic; infographics?: Topic[]; groups?: Group[] };
+  const catalog: { root_pages: Topic[]; chapters: Chapter[] } =
+    JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const topics = [
+    ...catalog.root_pages,
+    ...catalog.chapters.flatMap((chapter) => [
+      chapter.landing_page,
+      ...(chapter.groups
+        ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
+        : chapter.infographics ?? []),
+      chapter.further,
+    ]),
+  ];
+  const allIds = new Set(topics.map((topic) => topic.id));
+  const graphicIds = new Set(topics.filter((topic) => topic.path).map((topic) => topic.id));
+  const notes = await Deno.readTextFile("_translations/atlas-notes.qmd");
+  const noteIds = [...notes.matchAll(/data-topic="([^"]+)"/g)].map((match) => match[1]);
+  const links = [...notes.matchAll(/\]\(#([^)]+)\)/g)].map((match) => match[1]);
+  if (!noteIds.length || new Set(noteIds).size !== noteIds.length ||
+      noteIds.some((id) => !graphicIds.has(id)) || links.some((id) => !allIds.has(id))) {
+    throw new Error("Restored explanations contain duplicate or unknown atlas targets");
+  }
+});
+
+Deno.test("Tools menu links only to the current atlas group introductions", async () => {
+  const config = await Deno.readTextFile("_quarto.yml");
+  const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - href:)/m)?.[1];
+  if (!tools) throw new Error("Missing Tools menu");
+  const links = [...tools.matchAll(/href: \/data-atlas\.html#([^\s]+)\s+text: ([^\r\n]+)/g)]
+    .map((match) => ({ id: match[1], name: match[2] }));
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const groups = catalog.chapters.find((chapter: { name: string }) => chapter.name === "Tools").groups;
+  const expected = ["Python", "SQL", "Git"].map((name) => ({
+    id: groups.find((group: { name: string }) => group.name === name).landing,
+    name,
+  }));
+  if (JSON.stringify(links) !== JSON.stringify(expected)) {
+    throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
+  }
+});
+
+Deno.test("atlas portrait paths and landscape downloads follow the catalog", async () => {
+  type ImagePaths = { path: string; share_path: string; png_path: string };
+  type Topic = ImagePaths & { id: string; portrait: ImagePaths };
+  type Group = { landing_page: Topic; infographics: Topic[] };
+  type Chapter = { landing_page: Topic; infographics?: Topic[]; groups?: Group[] };
+  const root = "assets/data_atlas";
+  const catalogText = await Deno.readTextFile(`${root}/infographics.json`);
+  const catalog: { root_pages: Topic[]; chapters: Chapter[] } = JSON.parse(catalogText);
+  const reader = await Deno.readTextFile(`${root}/index.html`);
+  const embedded = reader.match(/const catalog=(.*);\r?\nconst \$=/)?.[1];
+  if (!embedded || JSON.stringify(JSON.parse(embedded)) !== JSON.stringify(catalog)) {
+    throw new Error("Reader catalog differs from infographics.json");
+  }
+  const graphics = [
+    ...catalog.root_pages,
+    ...catalog.chapters.flatMap((chapter) => [
+      chapter.landing_page,
+      ...(chapter.groups
+        ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
+        : chapter.infographics ?? []),
+    ]),
+  ].filter((topic) => topic.path);
+  for (const graphic of graphics) {
+    if (!graphic.portrait.path.startsWith("portrait/") ||
+        !graphic.share_path.startsWith("sharable-infographs/")) {
+      throw new Error(`Unexpected atlas asset paths for ${graphic.id}`);
+    }
+    for (const path of [
+      graphic.path, graphic.share_path, graphic.png_path,
+      graphic.portrait.path, graphic.portrait.share_path, graphic.portrait.png_path,
+    ]) {
+      if (!(await Deno.stat(`${root}/${path}`)).isFile) throw new Error(`Missing atlas asset ${path}`);
+    }
+  }
+  const compare = await Deno.readTextFile(`${root}/compare.html`);
+  const compareData = compare.match(/const data=(.*),by=id=>/)?.[1];
+  if (!compareData) throw new Error("Missing comparison catalog");
+  const comparisons: { id: string; path: string; portrait: string; share_path: string }[] = JSON.parse(compareData);
+  if (comparisons.length !== graphics.length || comparisons.some((item) => {
+    const graphic = graphics.find((candidate) => candidate.id === item.id);
+    return !graphic || item.path !== graphic.path || item.portrait !== graphic.portrait.path ||
+      item.share_path !== graphic.share_path;
+  })) throw new Error("Comparison paths differ from the atlas catalog");
+
+  const downloadBody = reader.match(/function downloads\(v\)\{([\s\S]*?)\r?\n\}/)?.[1];
+  if (!downloadBody) throw new Error("Missing atlas download routing");
+  const links: Record<string, { href: string; hidden: boolean; download: string }> = {
+    review: { href: "", hidden: false, download: "" },
+    png: { href: "", hidden: false, download: "" },
+    save: { href: "", hidden: false, download: "" },
+  };
+  const graphic = graphics[0];
+  new Function("$", "all", "edition", "v", downloadBody)(
+    (id: string) => links[id], graphics, (value: Topic) => value.portrait, graphic,
+  );
+  if (links.save.href !== graphic.share_path || links.png.href !== graphic.png_path ||
+      links.save.download.startsWith("portrait_") || links.png.download.startsWith("portrait_")) {
+    throw new Error("Portrait display must retain landscape download links");
+  }
+});

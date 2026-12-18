@@ -1,0 +1,253 @@
+---
+title: "SQL"
+date: 2026-12-16
+description: "SQL Server queries, from filtering and joins to window functions."
+categories: ["Tools", "SQL"]
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+---
+
+SQL retrieves and combines data from relational tables. These examples use **SQL Server's T-SQL dialect**; syntax such as `TOP`, `DATEDIFF` and `APPLY` differs in other databases.
+
+Run the setup once in a new SQL Server session, then copy individual examples into that same session. It creates session-scoped temporary tables with synthetic records; it does not change application tables. Start a fresh session to run the setup again.
+
+<details class="stats-examples">
+<summary>Example data setup ...</summary>
+
+```sql
+CREATE TABLE #ExampleWards (ward_id int PRIMARY KEY, ward_name varchar(30));
+CREATE TABLE #ExamplePatients (
+    patient_id int PRIMARY KEY, name varchar(30), ward_id int, age int, days int,
+    admission_date date, discharge_date date
+);
+CREATE TABLE #ExampleMonthlyAdmissions (month date, admissions int);
+CREATE TABLE #ExamplePatients2025 (patient_id int);
+CREATE TABLE #ExamplePatients2026 (patient_id int);
+
+INSERT INTO #ExampleWards VALUES (1, 'North'), (2, 'South'), (3, 'West');
+INSERT INTO #ExamplePatients VALUES
+    (1, 'Alex', 1, 70, 8, '2026-01-03', '2026-01-11'),
+    (2, 'Bea', 1, 45, 3, '2026-01-05', '2026-01-08'),
+    (3, 'Chen', 1, 67, 6, '2026-02-01', '2026-02-07'),
+    (4, 'Dee', 2, 35, 10, '2026-02-10', '2026-02-20'),
+    (5, 'Eli', 2, 80, 6, '2026-03-01', '2026-03-07'),
+    (6, 'Fran', 2, 17, 0, '2026-03-08', '2026-03-08'),
+    (7, 'Ari', NULL, 60, NULL, '2026-03-10', NULL);
+INSERT INTO #ExampleMonthlyAdmissions VALUES
+    ('2026-01-01', 10), ('2026-02-01', 15), ('2026-03-01', 12),
+    ('2026-04-01', 18), ('2026-05-01', 20);
+INSERT INTO #ExamplePatients2025 VALUES (1), (2), (3);
+INSERT INTO #ExamplePatients2026 VALUES (2), (3), (4);
+```
+</details>
+
+## SQL Basics {#sql-basics}
+
+![](assets/sql-graphs/sql_basics.svg){#infographic-sql-basics .stats-graphic alt="SQL Server basics: SELECT, filtering, joins, aggregation, CASE, dates and set operations."}
+
+A query's result depends on the level of detail as well as its filters. A join can multiply rows when keys are not unique, and `NULL` represents an unknown or missing value rather than an ordinary value to compare with `=`.
+
+Related infographics: [Advanced SQL](#infographic-sql-advanced) and [Data Engineering](data-engineering-foundations.qmd#infographic-data-engineering).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Select and filter
+
+```sql
+-- 01: Select columns, calculate an alias and list distinct wards.
+SELECT patient_id, age, days AS stay_days FROM #ExamplePatients;
+SELECT DISTINCT ward_id FROM #ExamplePatients;
+-- ORDER BY makes TOP deterministic; patient_id breaks ties.
+SELECT TOP (3) patient_id, days FROM #ExamplePatients
+ORDER BY days DESC, patient_id;
+
+-- 02: Each WHERE is a separate alternative.
+SELECT * FROM #ExamplePatients WHERE age >= 65 AND days > 3;
+SELECT * FROM #ExamplePatients WHERE ward_id IN (1, 2);
+SELECT * FROM #ExamplePatients WHERE age BETWEEN 18 AND 64;
+SELECT * FROM #ExamplePatients WHERE name LIKE 'A%';
+SELECT * FROM #ExamplePatients WHERE discharge_date IS NULL;
+SELECT * FROM #ExamplePatients WHERE NOT (age < 18 OR days = 0);
+```
+:::
+
+::: stats-example-cell
+
+#### Joins and aggregation
+
+```sql
+-- 03: INNER JOIN keeps matches; LEFT JOIN also retains unmatched patients.
+SELECT p.patient_id, w.ward_name
+FROM #ExamplePatients AS p
+INNER JOIN #ExampleWards AS w ON p.ward_id = w.ward_id;
+SELECT p.patient_id, w.ward_name
+FROM #ExamplePatients AS p
+LEFT JOIN #ExampleWards AS w ON p.ward_id = w.ward_id;
+
+-- 04: WHERE filters rows; HAVING filters the resulting groups.
+SELECT ward_id, COUNT(*) AS records, COUNT(days) AS known_stays,
+       COUNT(DISTINCT patient_id) AS patients,
+       AVG(CAST(days AS decimal(10, 2))) AS avg_days,
+       SUM(days) AS total_days, MIN(days) AS min_days, MAX(days) AS max_days
+FROM #ExamplePatients
+WHERE age >= 18
+GROUP BY ward_id
+HAVING COUNT(*) >= 2
+ORDER BY avg_days DESC;
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### CASE, NULL and dates
+
+```sql
+-- 05: Treat missing days explicitly instead of labelling them short.
+SELECT patient_id,
+       CASE WHEN days IS NULL THEN 'Unknown'
+            WHEN days > 7 THEN 'Long' ELSE 'Short' END AS stay_group,
+       COALESCE(ward_id, 0) AS ward_id,
+       DATEDIFF(day, admission_date, discharge_date) AS day_diff,
+       CAST(admission_date AS date) AS admitted,
+       1.0 * days / NULLIF(age, 0) AS days_per_year
+FROM #ExamplePatients;
+```
+:::
+
+::: stats-example-cell
+
+#### Set operations
+
+```sql
+-- 06: UNION ALL retains duplicates; UNION removes them.
+SELECT patient_id FROM #ExamplePatients2025
+UNION ALL SELECT patient_id FROM #ExamplePatients2026;
+SELECT patient_id FROM #ExamplePatients2025
+UNION SELECT patient_id FROM #ExamplePatients2026;
+-- EXCEPT finds IDs only in the first set; INTERSECT finds common IDs.
+SELECT patient_id FROM #ExamplePatients2025
+EXCEPT SELECT patient_id FROM #ExamplePatients2026;
+SELECT patient_id FROM #ExamplePatients2025
+INTERSECT SELECT patient_id FROM #ExamplePatients2026;
+-- Logical order: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, TOP.
+```
+:::
+::::
+:::::
+</details>
+
+## Advanced SQL {#sql-advanced}
+
+![](assets/sql-graphs/sql_advanced.svg){#infographic-sql-advanced .stats-graphic alt="SQL Server subqueries, common table expressions, window functions, ranking and APPLY."}
+
+Window functions retain individual rows while calculating over related records, unlike `GROUP BY`, which collapses rows into groups. Specify ordering and a window frame when the sequence matters; a rolling window of three rows is not necessarily three calendar months.
+
+Related infographics: [SQL Basics](#infographic-sql-basics) and [Exploratory Data Analysis](data-science-foundations.qmd#infographic-exploratory-data-analysis).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Subqueries and EXISTS
+
+```sql
+-- 01: Compare each stay to the overall mean; 1.0 avoids integer averaging.
+SELECT patient_id, days FROM #ExamplePatients
+WHERE days > (SELECT AVG(1.0 * days) FROM #ExamplePatients);
+-- EXISTS tests for a related row; NOT EXISTS finds empty wards.
+SELECT w.ward_id FROM #ExampleWards AS w
+WHERE EXISTS (SELECT 1 FROM #ExamplePatients AS p WHERE p.ward_id = w.ward_id);
+SELECT w.ward_id FROM #ExampleWards AS w
+WHERE NOT EXISTS (SELECT 1 FROM #ExamplePatients AS p WHERE p.ward_id = w.ward_id);
+```
+:::
+
+::: stats-example-cell
+
+#### CTEs and derived tables
+
+```sql
+-- 02: A CTE exists only for the next statement.
+WITH ward_stats AS (
+    SELECT ward_id, AVG(1.0 * days) AS avg_days
+    FROM #ExamplePatients GROUP BY ward_id
+)
+SELECT * FROM ward_stats WHERE avg_days > 5;
+
+-- A derived table provides another named intermediate result.
+SELECT * FROM (
+    SELECT ward_id, COUNT(*) AS n FROM #ExamplePatients GROUP BY ward_id
+) AS s WHERE n >= 2;
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Window functions and ranking
+
+```sql
+-- 03: A partitioned average retains rows; ROWS defines the running frame.
+SELECT patient_id, ward_id, days,
+       AVG(1.0 * days) OVER (PARTITION BY ward_id) AS ward_avg,
+       SUM(days) OVER (PARTITION BY ward_id ORDER BY admission_date, patient_id
+                       ROWS UNBOUNDED PRECEDING) AS running_days
+FROM #ExamplePatients;
+
+-- 04: Filter row numbers in an outer query; use an ID to break ties.
+WITH ranked AS (
+    SELECT patient_id, ward_id, days,
+           ROW_NUMBER() OVER (PARTITION BY ward_id ORDER BY days DESC, patient_id) AS rn
+    FROM #ExamplePatients
+)
+SELECT * FROM ranked WHERE rn <= 3;
+-- RANK leaves gaps after ties; DENSE_RANK does not.
+SELECT patient_id, days, RANK() OVER (ORDER BY days DESC) AS rank_with_gaps,
+       DENSE_RANK() OVER (ORDER BY days DESC) AS dense_rank
+FROM #ExamplePatients;
+```
+:::
+
+::: stats-example-cell
+
+#### Adjacent rows, rolling averages and APPLY
+
+```sql
+-- 05: ROWS counts observed records, not calendar intervals.
+SELECT month, admissions,
+       LAG(admissions) OVER (ORDER BY month) AS previous_admissions,
+       LEAD(admissions) OVER (ORDER BY month) AS next_admissions,
+       AVG(1.0 * admissions) OVER (
+           ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ) AS moving_average_3
+FROM #ExampleMonthlyAdmissions;
+
+-- 06: Conditional aggregation counts stays longer than seven days.
+SELECT ward_id, SUM(CASE WHEN days > 7 THEN 1 ELSE 0 END) AS long_stays
+FROM #ExamplePatients GROUP BY ward_id;
+-- OUTER APPLY retains wards without patients; TOP chooses one related row.
+SELECT w.ward_id, p.patient_id
+FROM #ExampleWards AS w
+OUTER APPLY (
+    SELECT TOP (1) patient_id FROM #ExamplePatients AS p
+    WHERE p.ward_id = w.ward_id ORDER BY days DESC, patient_id
+) AS p;
+```
+:::
+::::
+:::::
+</details>

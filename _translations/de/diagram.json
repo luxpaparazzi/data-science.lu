@@ -1,0 +1,21 @@
+{
+  "Management: Takes decisions based on data": "Management: trifft datenbasierte Entscheidungen",
+  "Data disciplines": "Datendisziplinen",
+  "Data Analytics": "Datenanalytik",
+  "Data Analysis / Business Analytics": "Datenanalyse / Business Analytics",
+  "Business performance analysis / domain-specific interpretation / decision support": "Geschäftsanalyse / fachliche Interpretation / Entscheidungsunterstützung",
+  "Output: actionable insights / recommendations / business cases": "Ergebnis: umsetzbare Erkenntnisse / Empfehlungen / Business Cases",
+  "Business Intelligence": "Business Intelligence",
+  "Reporting / Data Visualization /  KPI definitions / semantic model": "Reporting / Datenvisualisierung / KPIs / semantisches Modell",
+  "Output: automated dashboards and reports": "Ergebnis: automatisierte Dashboards und Berichte",
+  "Data Science": "Data Science",
+  "Statistical analysis / experimentation s/ machine learning": "Statistische Analyse / Experimente / maschinelles Lernen",
+  "Output: predictive models / scoring / logic / recommendations": "Ergebnis: Vorhersagemodelle / Scoring / Empfehlungen",
+  "Data Engineering ": "Data Engineering",
+  "Pipelines, data-lakes, warehouses, orchestration, data cleansing, ...": "Pipelines, Data Lakes, Warehouses, Orchestrierung, Datenbereinigung, ...",
+  "Output: curated data / fact tables / dimension tables / features for ML": "Ergebnis: aufbereitete Daten / Fakten / Dimensionen / Merkmale für ML",
+  "Systems, end users and data stewards": "Systeme, Endnutzer und Data Stewards",
+  "Creates, modifies and cleans data sources in production systems": "Erstellen, ändern und bereinigen Daten in operativen Systemen",
+  "System and database engineering": "System- und Datenbankengineering",
+  "Infrastructure / Database systems / File systems / Cloud ...": "Infrastruktur / Datenbanken / Dateisysteme / Cloud ..."
+}

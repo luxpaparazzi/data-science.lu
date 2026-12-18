@@ -1,0 +1,554 @@
+---
+title: "Machine Learning"
+date: 2026-12-15
+description: "How learning algorithms are trained, evaluated and generalized to unseen data."
+categories: ["Data Science", "Machine Learning"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+Machine learning develops models that learn patterns from data and make predictions or reveal structure in new observations. Reliable results depend on more than the algorithm: the choice of data, evaluation method and intended use matter as well. [Statistics](stats-foundations.qmd) provides much of the underlying mathematics, while [Data Science](data-science-foundations.qmd) places modelling within a broader investigation.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how these fields connect.
+
+## Machine Learning Paradigms and Tasks {#machine-learning-paradigms-and-tasks}
+
+![](assets/machine-learning-graphs/ai_ml_hierarchy.svg){#infographic-ai-ml-hierarchy .stats-graphic alt="Artificial intelligence and machine learning: learning paradigms, tasks and deep learning."}
+
+The available feedback helps determine which approach is appropriate. A model trained on historical labels can only learn what those labels represent, while groups discovered without labels still need interpretation and validation against a real question.
+
+Related infographics: [Machine Learning in Data Science](data-science-foundations.qmd#infographic-data-science-machine-learning) and [Linear Regression](stats-foundations.qmd#infographic-linear-regression).
+
+## Features, Targets and Model Training {#features-targets-and-model-training}
+
+![](assets/machine-learning-graphs/ml_features_training.svg){#infographic-features-training .stats-graphic alt="Features, targets, training data and model predictions in supervised machine learning."}
+
+A useful prediction starts with a target that reflects the decision being made. Features must be available when the prediction is needed, and the training examples should resemble the cases the model will encounter. See [problem formulation](data-science-foundations.qmd#problem-formulation-and-analytical-objectives).
+
+Related infographics: [Feature Preparation](#infographic-feature-preparation) and [Linear Regression](stats-foundations.qmd#infographic-linear-regression).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Reproduce the graphic's training example. These examples use NumPy and scikit-learn: `python -m pip install numpy scikit-learn`. The measurements are illustrative, not clinical advice.
+
+```python
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.linear_model import LinearRegression
+
+# Features X: age; target y: blood pressure.
+features = np.array([[40], [50], [60]])
+targets = np.array([120, 132, 138])
+# Initial model: prediction = intercept + slope*age; MSE = mean((y-prediction)^2).
+initial_prediction = 75 + 1.0 * features[:, 0]
+print("Initial MSE:", np.mean((targets - initial_prediction) ** 2))
+# Fit learns intercept and slope by minimizing training MSE.
+model = LinearRegression().fit(features, targets)
+print("Learned intercept and slope:", model.intercept_, model.coef_[0])
+print("Fitted MSE:", np.mean((targets - model.predict(features)) ** 2))
+# Inference: predict age 55 without refitting.
+print("Prediction for age 55:", model.predict([[55]])[0])
+# Unsupervised alternative: cluster features without target labels.
+clusters = KMeans(n_clusters=2, random_state=42, n_init=10).fit(features)
+print("Cluster labels and within-cluster squared error:", clusters.labels_, clusters.inertia_)
+```
+</details>
+
+## Feature Preparation and Transformation {#feature-preparation-and-transformation}
+
+![](assets/machine-learning-graphs/feature_preparation.svg){#infographic-feature-preparation .stats-graphic alt="Preparing features through imputation, encoding and scaling for model training."}
+
+Preparation choices affect what a model can learn. For example, an unscaled feature with large numerical values can dominate a distance calculation. Learn transformations on training data only to prevent leakage; see [standardization](stats-foundations.qmd#standardization), [feature engineering](data-science-foundations.qmd#feature-engineering-and-domain-knowledge) and [data quality](data-engineering-foundations.qmd#data-quality-and-validation).
+
+Related infographics: [Features and Training](#infographic-features-training) and [Feature Engineering](data-science-foundations.qmd#infographic-feature-engineering).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Fit each transformation on training data, then apply it unchanged to new data.
+
+```python
+import numpy as np
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import MinMaxScaler, OneHotEncoder, OrdinalEncoder, RobustScaler, StandardScaler
+
+# Imputation: learn the training median and fill a missing weight.
+imputer = SimpleImputer(strategy="median").fit([[70], [80], [np.nan], [90]])
+print("Imputed:", imputer.transform([[70], [80], [np.nan], [90]]).ravel())
+# One-hot encoding for nominal blood groups; ordinal encoding for ordered categories.
+one_hot = OneHotEncoder(handle_unknown="ignore").fit([["A"], ["B"], ["AB"], ["O"]])
+print("Categories:", one_hot.categories_, "encoded:", one_hot.transform([["A"], ["O"], ["AB"]]).toarray())
+ordinal = OrdinalEncoder(categories=[["low", "medium", "high"]]).fit([["low"], ["high"]])
+print("Ordered:", ordinal.transform([["medium"]]).ravel())
+# Standard: (x-mean)/SD; min-max: (x-min)/(max-min); robust: (x-median)/IQR.
+training_weights = [[50], [60], [70], [80], [140]]
+for name, scaler in [("standard", StandardScaler()), ("min-max", MinMaxScaler()),
+                     ("robust", RobustScaler())]:
+    scaler.fit(training_weights)  # Learn parameters only from training data.
+    print(name, "80 kg:", scaler.transform([[80]])[0, 0])
+```
+</details>
+
+## Training, Validation and Testing {#training-validation-and-testing}
+
+![](assets/machine-learning-graphs/training_validation_testing.svg){#infographic-training-validation-testing .stats-graphic alt="Separate training, validation and test data for model development and evaluation."}
+
+A test set is most informative when it represents the situations in which a model will be used. Random splits may be misleading when records belong to the same person or when predictions concern the future; group-aware or chronological splits can better reflect those settings.
+
+Related infographics: [Features and Training](#infographic-features-training) and [Model Evaluation](#infographic-model-evaluation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Split independent observations, compare candidate settings within development data, and evaluate once on the held-out test set. For repeated patients or time-dependent data, use group-aware or chronological splits instead.
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import (GridSearchCV, GroupShuffleSplit, StratifiedKFold,
+                                     TimeSeriesSplit, train_test_split)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_breast_cancer(return_X_y=True)
+# Graphic's illustrative 1,000 observations: 600 training, 200 validation, 200 test.
+train, remaining = train_test_split(range(1000), test_size=0.4, random_state=42)
+validation, test = train_test_split(remaining, test_size=0.5, random_state=42)
+print("Holdout sizes:", len(train), len(validation), len(test))
+# Keep the final 20% untouched; stratify when class proportions matter.
+X_dev, X_test, y_dev, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+# Five folds: preprocessing is refitted only on each fold's training portion.
+pipeline = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+search = GridSearchCV(pipeline, {"logisticregression__C": [0.1, 1, 10]}, cv=cv)
+search.fit(X_dev, y_dev)  # Select settings and refit on all development data.
+print("Mean validation scores:", search.cv_results_["mean_test_score"])
+print("Final held-out test accuracy:", search.score(X_test, y_test))
+# For repeated patients, keep each patient in one partition.
+groups = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5]
+group_train, group_test = next(GroupShuffleSplit(test_size=0.2, random_state=42).split(groups, groups=groups))
+print("Disjoint patient groups:", set(groups[i] for i in group_train).isdisjoint(groups[i] for i in group_test))
+# Time-dependent records: train on earlier observations and validate on later ones.
+for earlier, later in TimeSeriesSplit(n_splits=3).split(range(12)):
+    print("Time split:", earlier.tolist(), "->", later.tolist())
+```
+</details>
+
+## Regression and Classification Algorithms {#regression-and-classification-algorithms}
+
+The appropriate algorithm depends on the outcome and the data. A continuous quantity and a binary outcome call for different predictions; [ordinary least squares](stats-foundations.qmd#linear-regression), for example, estimates a numerical response.
+
+### Logistic Regression {#logistic-regression}
+
+![](assets/machine-learning-graphs/logistic_regression.svg){#infographic-logistic-regression .stats-graphic alt="Logistic regression: linear score, sigmoid, probability, odds and classification threshold."}
+
+A logistic model expresses how its inputs change the log-odds of an outcome. Its probabilities can support decisions, but a threshold should reflect the relative consequences of false positives and false negatives. The example is illustrative, not a clinical recommendation.
+
+Related infographics: [Classification Thresholds and ROC Curves](#infographic-classification-thresholds-roc) and [Linear Regression](stats-foundations.qmd#infographic-linear-regression).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+The worked values and loss use NumPy and SciPy: `python -m pip install numpy scipy`.
+
+```python
+import numpy as np
+from scipy.special import expit
+from scipy.optimize import minimize
+
+# Linear score z = -3 + 0.5x; sigmoid maps each score to a probability.
+x = np.array([2, 6, 8])
+z = -3 + 0.5 * x
+probability = expit(z)
+# Odds = p/(1-p), log-odds = log(odds) = z.
+odds = probability / (1 - probability)
+print("Scores:", z, "Probabilities:", probability)
+print("Odds:", odds, "Log-odds:", np.log(odds))
+# Threshold 0.5 predicts class 1; each unit of x multiplies odds by exp(0.5).
+print("Classes:", (probability >= 0.5).astype(int))
+print("Odds ratio:", np.exp(0.5))
+# The graphic's separate probability-to-odds example: p=0.8 gives odds 4:1.
+p = 0.8
+print("Odds and log-odds at p=0.8:", p / (1 - p), np.log(p / (1 - p)))
+# Binary cross-entropy = -mean(y*log(p) + (1-y)*log(1-p)).
+y = np.array([0, 1, 1])
+loss = -np.mean(y * np.log(probability) + (1 - y) * np.log1p(-probability))
+print("Binary cross-entropy:", loss)
+# Fit an intercept and slope by minimizing cross-entropy on illustrative data.
+training_x = np.array([0, 1, 2, 3, 4, 5])
+training_y = np.array([0, 0, 1, 0, 1, 1])
+def cross_entropy(parameters):
+    score = parameters[0] + parameters[1] * training_x
+    return np.mean(np.logaddexp(0, score) - training_y * score)
+
+fit = minimize(cross_entropy, [0.0, 0.0])
+if not fit.success:
+    raise RuntimeError(f"Optimization failed: {fit.message}")
+print("Fitted intercept and slope:", fit.x, "Training loss:", fit.fun)
+```
+</details>
+
+### Distance Measures and K-Nearest Neighbors {#distance-measures-and-knn}
+
+![](assets/machine-learning-graphs/distance_measures_knn.svg){#infographic-distance-measures-knn .stats-graphic alt="Euclidean and Manhattan distance and k-nearest neighbors for classification and regression."}
+
+Neighborhoods depend on the distance metric and the scale of each feature. A small choice of k can follow local noise, whereas a larger neighborhood smooths predictions; validation helps compare these choices for the problem at hand.
+
+Related infographics: [Feature Preparation](#infographic-feature-preparation) and [Clustering](#infographic-clustering).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+These examples use NumPy and scikit-learn: `python -m pip install numpy scikit-learn`.
+
+```python
+import numpy as np
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+# A=(1,1), B=(4,5): Euclidean sqrt(3²+4²)=5; Manhattan |3|+|4|=7.
+a, b = np.array([1, 1]), np.array([4, 5])
+print("Euclidean:", np.linalg.norm(a - b), "Manhattan:", np.abs(a - b).sum())
+# Reproduce the graphic's neighbor distances and labels around the origin.
+X = [[1, 0], [0, 1.2], [-1.35, 0], [0, -2.5],
+     [2.69, 0], [0, 2.83], [-3.08, 0]]
+labels = [1, 0, 1, 0, 1, 0, 1]
+query = [[0, 0]]
+classifier = KNeighborsClassifier(n_neighbors=3).fit(X, labels)
+distances, indices = classifier.kneighbors(query)
+print("Distances and neighbor indices:", distances, indices)
+print("Majority class:", classifier.predict(query))
+# Regression averages the same neighbors' target values.
+regressor = KNeighborsRegressor(n_neighbors=3).fit(X, [10, 12, 14, 20, 30, 40, 50])
+print("Neighbor average:", regressor.predict(query))
+# Compare k and distance metrics; fit scaling only on the training data.
+for k in (1, 3, 5):
+    for metric in ("euclidean", "manhattan"):
+        model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k, metric=metric))
+        model.fit(X, labels)
+        print(k, metric, model.predict(query))
+```
+</details>
+
+## Decision Trees and Ensemble Learning {#decision-trees-and-ensemble-learning}
+
+![](assets/machine-learning-graphs/decision_trees_ensemble.svg){#infographic-decision-trees-ensemble .stats-graphic alt="Decision tree splits and Gini impurity, bagging, random forests and gradient boosting."}
+
+A single tree can make its decision rules easy to inspect, but deep trees can fit noise. Ensembles combine trees in different ways to improve predictive performance, often at the cost of a less transparent model. Tune complexity on validation data and evaluate the selected approach on observations kept aside from development.
+
+Related infographics: [Training, Validation and Testing](#infographic-training-validation-testing) and [Generalization and Model Optimization](#infographic-generalization-optimization).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+These illustrative examples use NumPy and scikit-learn: `python -m pip install numpy scikit-learn`. They do not support clinical decisions.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Tree splits and leaf predictions
+
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
+
+def gini(counts):
+    proportions = np.array(counts) / sum(counts)
+    return 1 - np.sum(proportions ** 2)
+
+# Graphic: 6 yes / 6 no split into 1 yes / 5 no and 5 yes / 1 no.
+before = gini([6, 6])
+after = (6 / 12) * gini([1, 5]) + (6 / 12) * gini([5, 1])
+print("Gini before, weighted after, reduction:", before, after, before - after)
+# Leaf probability is its class proportion; ties predict class 0 under this rule.
+leaf = np.array([1, 1])  # Counts for No and Yes.
+print("Leaf probabilities and tie prediction:", leaf / leaf.sum(), np.argmax(leaf))
+# A tree learns split rules; max_depth limits complexity.
+X = [[40, 0], [45, 1], [50, 0], [60, 2], [65, 1], [70, 2], [75, 3], [80, 2]]
+y = [0, 0, 0, 1, 0, 1, 1, 1]
+tree = DecisionTreeClassifier(max_depth=2, random_state=42).fit(X, y)
+print("Example class and probabilities:", tree.predict([[68, 2]]),
+      tree.predict_proba([[68, 2]]))
+# A regression tree predicts the mean target value in each leaf.
+regression = DecisionTreeRegressor(max_depth=1, random_state=42).fit(
+    [[0], [1], [2], [3]], [1, 3, 5, 7]
+)
+print("Regression prediction:", regression.predict([[0]]))
+```
+:::
+
+::: stats-example-cell
+
+#### Bagging, forests and boosting
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification, make_regression
+from sklearn.ensemble import BaggingClassifier, GradientBoostingRegressor, RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+
+# Graphic: three classifiers vote Yes, No, Yes; boosting adds weighted contributions.
+print("Majority vote:", np.bincount([1, 0, 1]).argmax())
+print("Boosting example:", 5 + 0.5 * 2 + 0.5 * 1)
+# Separate a test set before training; parameters below are illustrative, not tuned.
+X, y = make_classification(n_samples=300, n_features=4, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=42
+)
+# Bagging trains trees on bootstrap samples; a forest also samples split features.
+bagging = BaggingClassifier(estimator=DecisionTreeClassifier(), n_estimators=20,
+                            bootstrap=True, random_state=42)
+forest = RandomForestClassifier(n_estimators=20, max_features=2, random_state=42)
+for model in (bagging, forest):
+    model.fit(X_train, y_train)
+    print(type(model).__name__, "held-out accuracy:", model.score(X_test, y_test))
+# Gradient boosting adds trees sequentially to reduce regression loss.
+X, y = make_regression(n_samples=200, n_features=4, noise=10, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+boosting = GradientBoostingRegressor(n_estimators=50, learning_rate=0.1, max_depth=2,
+                                     random_state=42).fit(X_train, y_train)
+print("Boosting held-out R²:", boosting.score(X_test, y_test))
+```
+:::
+::::
+:::::
+</details>
+
+## Clustering and Dimensionality Reduction {#clustering-and-dimensionality-reduction}
+
+![](assets/machine-learning-graphs/clustering.svg){#infographic-clustering .stats-graphic alt="K-means assignments, centroids, inertia and the elbow method compared with hierarchical clustering."}
+
+Clusters are descriptions of similarity, not automatically meaningful categories. Their shape depends on the features, scaling and method chosen; domain knowledge and stability checks help assess whether a grouping is useful. Dimensionality reduction such as PCA serves a different purpose: representing variation with fewer dimensions. See [segmentation and cohorts](data-analysis-foundations.qmd#segmentation-and-cohort-analysis) for business-oriented grouping.
+
+Related infographics: [Distance Measures and K-Nearest Neighbors](#infographic-distance-measures-knn), [Dimensionality Reduction and PCA](#infographic-dimensionality-reduction) and [Feature Preparation](#infographic-feature-preparation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This example uses NumPy, SciPy and scikit-learn: `python -m pip install numpy scipy scikit-learn`.
+
+```python
+import numpy as np
+from scipy.cluster.hierarchy import fcluster, linkage
+from sklearn.cluster import KMeans
+
+# Eight observations in two groups; assignments minimize distance to centroids.
+X = np.array([[1, 1], [1, 2], [2, 1], [2, 2],
+              [4, 4], [4, 5], [5, 4], [5, 5]])
+# Starting at the graphic's initial centroids, alternate assignment and update.
+centers = np.array([[1.0, 1.0], [2.0, 2.0]])
+while True:
+    assignments = np.argmin(((X[:, None] - centers) ** 2).sum(axis=2), axis=1)
+    updated = np.array([X[assignments == i].mean(axis=0) for i in range(2)])
+    print("Updated centroids:", updated)
+    if np.allclose(updated, centers):
+        break
+    centers = updated
+model = KMeans(n_clusters=2, init=np.array([[1, 1], [2, 2]]), n_init=1).fit(X)
+centers = model.cluster_centers_
+print("Assignments:", model.labels_, "Centroids:", centers)
+# Inertia = sum of squared distances to each assigned centroid.
+inertia = np.sum((X - centers[model.labels_]) ** 2)
+print("Inertia:", inertia)
+# Elbow: compare within-cluster inertia across candidate values of k.
+for k in range(1, 7):
+    fitted = KMeans(n_clusters=k, random_state=42, n_init=10).fit(X)
+    print("k, inertia:", k, fitted.inertia_)
+# Hierarchical single linkage merges the closest pair of clusters at each step.
+tree = linkage(X, method="single", metric="euclidean")
+print("Single-linkage merges:\n", tree)
+print("Groups after cutting to two clusters:", fcluster(tree, t=2, criterion="maxclust"))
+```
+</details>
+
+### Dimensionality Reduction and PCA {#dimensionality-reduction-and-pca}
+
+![](assets/machine-learning-graphs/dimensionality_reduction.svg){#infographic-dimensionality-reduction .stats-graphic alt="Principal component analysis: component scores, explained variance and reducing five standardized measurements to two coordinates."}
+
+PCA can make high-dimensional data easier to visualize or use as model inputs, but its components are combinations of the original features and can be harder to interpret. Variance retained is not the same as predictive usefulness: an important signal can lie in a low-variance direction. In a predictive workflow, fit scaling and PCA on training data only.
+
+Related infographics: [Clustering](#infographic-clustering) and [Feature Preparation](#infographic-feature-preparation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+The measurements are synthetic. This example uses NumPy and scikit-learn: `python -m pip install numpy scikit-learn`.
+
+```python
+import numpy as np
+from sklearn.decomposition import PCA
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+# Graphic's centered observation and two orthogonal component directions.
+observation = np.array([-3.0, -2.0])
+directions = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+print("PC1 and PC2 scores:", directions @ observation)
+
+# Five measurements for each of the eight synthetic observations.
+X = np.array([[110, 70, 65, 58, 18], [118, 75, 72, 65, 20],
+              [125, 79, 80, 70, 22], [136, 85, 89, 82, 27],
+              [142, 91, 67, 61, 19], [150, 95, 74, 68, 21],
+              [160, 101, 83, 75, 24], [170, 108, 93, 85, 29]])
+# Descriptive reproduction of the graphic: standardize all eight observations.
+standardized = StandardScaler().fit_transform(X)
+pca = PCA().fit(standardized)
+scores = pca.transform(standardized)[:, :2]
+print("Two component scores:\n", np.round(scores, 2))
+# Explained variance ratio = component variance / total component variance.
+ratios = pca.explained_variance_ / pca.explained_variance_.sum()
+print("Ratios calculated from variances:", np.round(100 * ratios, 2))
+print("Explained variance ratios:", np.round(100 * pca.explained_variance_ratio_, 2))
+print("Variance retained with two components:", pca.explained_variance_ratio_[:2].sum())
+print("Dimensions removed:", 1 - scores.shape[1] / X.shape[1])
+# PCA component signs may be flipped without changing the representation.
+# For prediction, learn both scaling and PCA on training data, then transform new data.
+X_train, X_test = train_test_split(X, test_size=0.25, random_state=42)
+transform = make_pipeline(StandardScaler(), PCA(n_components=2)).fit(X_train)
+print("Held-out coordinates:\n", transform.transform(X_test))
+# Selecting original features instead retains their original interpretation.
+print("Two selected original features:\n", X[:, :2])
+```
+</details>
+
+## Model Evaluation and Performance Metrics {#model-evaluation-and-performance-metrics}
+
+![](assets/machine-learning-graphs/model_evaluation.svg){#infographic-model-evaluation .stats-graphic alt="Regression and classification metrics, including error measures and confusion-matrix outcomes."}
+
+No single score captures every kind of error. For example, accuracy can look high when one class is rare even if the model misses most positive cases. Choose measures that reflect the decision and inspect the underlying errors; see [model interpretation](data-science-foundations.qmd#model-interpretation-and-scientific-communication) for the domain context.
+
+Related infographics: [Training, Validation and Testing](#infographic-training-validation-testing) and [Classification Thresholds and ROC Curves](#infographic-classification-thresholds-roc).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Reproduce the graphic's illustrative classification counts and regression errors.
+
+```python
+import numpy as np
+from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score,
+                             mean_absolute_error, mean_squared_error,
+                             precision_score, r2_score, recall_score)
+
+# Confusion matrix: TN=48, FP=12, FN=4, TP=36.
+actual = [0] * 60 + [1] * 40
+predicted = [0] * 48 + [1] * 12 + [0] * 4 + [1] * 36
+tn, fp, fn, tp = confusion_matrix(actual, predicted).ravel()
+# Accuracy=(TP+TN)/N, precision=TP/(TP+FP), recall=TP/(TP+FN).
+print("TN, FP, FN, TP:", tn, fp, fn, tp)
+print("Accuracy, precision, recall:", accuracy_score(actual, predicted),
+      precision_score(actual, predicted), recall_score(actual, predicted))
+# Specificity=TN/(TN+FP); F1=2*TP/(2*TP+FP+FN).
+print("Specificity, F1:", tn / (tn + fp), f1_score(actual, predicted))
+# Regression: residual=y-prediction; MAE=mean(abs(residual)), MSE=mean(residual^2).
+y = np.array([4, 6, 8, 10])
+y_pred = np.array([5, 5, 8, 8])
+mse = mean_squared_error(y, y_pred)
+print("Residuals:", y - y_pred)
+# RMSE=sqrt(MSE); R²=1-SSE/SST, with SST=sum((y-mean(y))^2).
+print("MAE, MSE, RMSE, R²:", mean_absolute_error(y, y_pred), mse,
+      np.sqrt(mse), r2_score(y, y_pred))
+```
+</details>
+
+## Classification Thresholds and ROC Curves {#classification-thresholds-and-roc-curves}
+
+![](assets/machine-learning-graphs/classification_thresholds_roc.svg){#infographic-classification-thresholds-roc .stats-graphic alt="Classification thresholds, sensitivity, specificity and the ROC curve."}
+
+The same model can lead to different decisions at different thresholds. Select a threshold using validation data and the costs of errors, then assess it on held-out data. AUC measures ranking across thresholds; it does not by itself establish that predicted probabilities are well calibrated.
+
+Related infographics: [Model Evaluation](#infographic-model-evaluation) and [Hypothesis Testing](stats-foundations.qmd#infographic-hypothesis-testing).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Reproduce the graphic's illustrative scores; choose thresholds on validation data rather than the test set.
+
+```python
+import numpy as np
+from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve
+
+actual = np.array([1, 0, 1, 1, 0, 1, 0, 1, 0, 0])
+scores = np.array([0.95, 0.85, 0.80, 0.65, 0.60, 0.40, 0.35, 0.20, 0.15, 0.05])
+for threshold in (0.80, 0.50, 0.20):
+    # Predict positive when score >= threshold.
+    tn, fp, fn, tp = confusion_matrix(actual, scores >= threshold).ravel()
+    # TPR=TP/(TP+FN), FPR=FP/(FP+TN), specificity=TN/(TN+FP).
+    print(threshold, "TP, FP, FN, TN:", tp, fp, fn, tn,
+          "TPR, FPR, specificity:", tp / (tp + fn), fp / (fp + tn), tn / (tn + fp))
+# ROC plots TPR against FPR; AUC summarizes ranking over thresholds.
+false_positive_rate, true_positive_rate, thresholds = roc_curve(actual, scores)
+print(false_positive_rate, true_positive_rate, thresholds)
+print("AUC:", roc_auc_score(actual, scores))
+```
+</details>
+
+## Generalization, Overfitting and Model Optimization {#generalization-overfitting-and-model-optimization}
+
+![](assets/machine-learning-graphs/generalization_optimization.svg){#infographic-generalization-optimization .stats-graphic alt="Underfitting and overfitting, validation error, L1 and L2 regularization, and model selection."}
+
+Low training error alone does not establish that a model will work on new data. Validation helps balance flexibility against sensitivity to noise, while regularization constrains coefficients. The final test set should remain untouched until the approach has been selected.
+
+Related infographics: [Training, Validation and Testing](#infographic-training-validation-testing) and [Model Evaluation](#infographic-model-evaluation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This illustration uses NumPy and scikit-learn: `python -m pip install numpy scikit-learn`.
+
+```python
+import numpy as np
+from sklearn.linear_model import Lasso, Ridge
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+
+# L1 and L2 objectives: prediction loss plus a coefficient penalty.
+y = np.array([1.0, 2.0, 4.0])
+y_pred = np.array([1.2, 2.1, 3.7])
+coefficients = np.array([1.5, -0.5])
+loss = np.mean((y - y_pred) ** 2)
+strength = 0.1
+print("Loss, L1 objective, L2 objective:", loss,
+      loss + strength * np.abs(coefficients).sum(),
+      loss + strength * np.square(coefficients).sum())
+# Reserve the test set before comparing model complexity and regularization.
+rng = np.random.default_rng(42)
+X = np.linspace(-2, 2, 100).reshape(-1, 1)
+y = X[:, 0] ** 2 + rng.normal(0, 0.8, len(X))
+X_dev, X_test, y_dev, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+pipeline = Pipeline([("features", PolynomialFeatures(include_bias=False)),
+                     ("scale", StandardScaler()), ("model", Ridge())])
+search = GridSearchCV(
+    pipeline,
+    {"features__degree": [1, 2, 8], "model": [Ridge(), Lasso(max_iter=10000)],
+     "model__alpha": [0.01, 1.0, 100.0]},
+    scoring="neg_mean_squared_error", cv=5, return_train_score=True,
+)
+search.fit(X_dev, y_dev)  # Select by validation error and refit on development data.
+for params, train, validation in zip(search.cv_results_["params"],
+                                     search.cv_results_["mean_train_score"],
+                                     search.cv_results_["mean_test_score"]):
+    print(params, "training MSE:", -train, "validation MSE:", -validation)
+print("Selected settings:", search.best_params_)
+print("Held-out test MSE:", mean_squared_error(y_test, search.predict(X_test)))
+```
+</details>
+
+## Machine Learning Engineering {#machine-learning-engineering}
+
+Machine learning engineering is a related production role: it operationalizes models through automated training pipelines, deployment, serving, monitoring and retraining. MLOps supports their reliable operation and lifecycle management.
+
+- **Inputs:** Trained models, scoring logic, features and training pipelines.
+- **Outputs:** Production predictions, model services and monitored machine-learning systems.
+- **Tools:** Python, MLflow, Airflow, Docker and cloud machine-learning tools.

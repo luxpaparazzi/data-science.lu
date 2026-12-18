@@ -1,0 +1,51 @@
+<script>
+(() => {
+  let initialHash = location.hash;
+  for (const event of ["pointerdown", "wheel", "touchstart", "keydown"]) {
+    window.addEventListener(event, () => { initialHash = ""; }, { once: true, passive: true });
+  }
+
+  function showFragment(hash) {
+    if (!hash || location.hash !== hash) return;
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch (error) {
+      if (error instanceof URIError) return;
+      throw error;
+    }
+    const target = document.getElementById(id);
+    const header = document.querySelector("header.fixed-top");
+    if (!target || !header) return;
+    const heading = target.matches("section")
+      ? target.querySelector(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6")
+      : target;
+    const section = target.closest("section.level3, section.level2");
+    const sticky = section?.querySelector(":scope > h2, :scope > h3");
+    const stickyHeight = sticky && sticky !== heading && getComputedStyle(sticky).position === "sticky"
+      ? sticky.offsetHeight : 0;
+    const boundary = stickyHeight ? header.offsetHeight + stickyHeight : header.getBoundingClientRect().bottom;
+    if (heading && heading.getBoundingClientRect().top < boundary) {
+      target.scrollIntoView();
+      const overlap = boundary - heading.getBoundingClientRect().top;
+      if (overlap >= 0) window.scrollBy(0, -(overlap + 16));
+    }
+  }
+
+  window.addEventListener("hashchange", () => {
+    initialHash = "";
+    const hash = location.hash;
+    requestAnimationFrame(() => showFragment(hash));
+  });
+  const observer = new MutationObserver((changes) => {
+    if (changes.some((change) =>
+      change.target.id === "quarto-target-style" ||
+      change.target.parentElement?.id === "quarto-target-style" ||
+      [...change.addedNodes].some((node) => node.id === "quarto-target-style")
+    )) requestAnimationFrame(() => showFragment(initialHash));
+    if (!initialHash) observer.disconnect();
+  });
+  observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+  window.addEventListener("load", () => requestAnimationFrame(() => showFragment(initialHash)), { once: true });
+})();
+</script>

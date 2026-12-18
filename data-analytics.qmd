@@ -1,0 +1,87 @@
+---
+title: "Data Analytics"
+date: 2026-12-15
+description: "The analytical disciplines, their relationships and the questions they answer."
+categories: ["Data Analytics", "Data Disciplines"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+Data analytics brings together several ways of turning data into useful information. [Data Analysis / Business Analytics](data-analysis-foundations.qmd), [Business Intelligence](business-intelligence-foundations.qmd) and [Data Science](data-science-foundations.qmd) approach different questions, often using the same data. [Data Engineering](data-engineering-foundations.qmd) makes that work possible by delivering reliable data.
+
+## Data Disciplines and Their Relationships {#data-disciplines-and-their-relationships}
+
+Data engineering prepares and delivers data for analytical work. Business intelligence provides consistent measures, reports and dashboards; data science investigates problems and develops model-based solutions; and data analysis / business analytics interprets information in its business context. Their results can inform one another and support management decisions.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} illustrates these relationships, including the roles, inputs, outputs and tools involved. [Statistics](stats-foundations.qmd) and [Machine Learning](machine-learning-foundations.qmd) provide methodological foundations used in data science and beyond.
+
+## Types of Analytics {#types-of-analytics}
+
+![](assets/data-analytics-graphs/data_analytics_introduction.svg){#infographic-data-analytics .stats-graphic alt="Descriptive, diagnostic, predictive and prescriptive analytics and the disciplines that contribute to them."}
+
+These objectives often inform the same decision but are not interchangeable. An observed change may prompt an investigation; a prediction estimates an outcome, while choosing an action also requires constraints and assumptions about its consequences. Responsibilities overlap, so the contributions shown are typical rather than fixed boundaries.
+
+Related infographics: [Scientific Investigation](data-science-foundations.qmd#infographic-scientific-investigation) and [Data Analysis / Business Analytics](data-analysis-foundations.qmd#infographic-data-analysis).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+The examples use synthetic data and illustrate analytical objectives, not clinical advice. Install dependencies with `python -m pip install pandas scipy scikit-learn`.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Descriptive and diagnostic analysis
+
+```python
+import pandas as pd
+
+# Illustrative group counts: the overall rate rises from 10% to 12%.
+groups = pd.DataFrame({"group": ["A", "B"], "population": [50, 50],
+                       "prior_events": [5, 5], "current_events": [8, 4]})
+prior = groups.prior_events.sum() / groups.population.sum()
+current = groups.current_events.sum() / groups.population.sum()
+print("Prior and current rates:", prior, current)
+print("Change in percentage points:", 100 * (current - prior))
+print("Relative change:", (current - prior) / prior)
+# Compare segments to investigate where the change occurred, not to prove why.
+groups["prior_rate"] = groups.prior_events / groups.population
+groups["current_rate"] = groups.current_events / groups.population
+print(groups[["group", "prior_rate", "current_rate"]])
+```
+:::
+
+::: stats-example-cell
+
+#### Prediction and a constrained decision
+
+```python
+from scipy.optimize import linprog
+from sklearn.datasets import make_classification
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+# Predictive example: estimate a binary outcome on held-out synthetic records.
+X, y = make_classification(n_samples=200, n_features=4, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, stratify=y, random_state=42
+)
+model = LogisticRegression(max_iter=1000).fit(X_train, y_train)
+print("Predicted probabilities:", model.predict_proba(X_test[:3])[:, 1])
+print("Held-out accuracy:", model.score(X_test, y_test))
+# Prescriptive example: allocate up to two units using assumed benefits.
+# These benefits are illustrative inputs, not consequences inferred from predictions.
+benefits = [0.8, 0.5, 0.3]
+result = linprog(c=[-value for value in benefits], A_ub=[[1, 1, 1]], b_ub=[2],
+                 bounds=[(0, 1)] * 3, method="highs")
+if not result.success:
+    raise RuntimeError(f"Optimization failed: {result.message}")
+print("Allocation:", result.x, "Assumed benefit:", -result.fun)
+```
+:::
+::::
+:::::
+</details>

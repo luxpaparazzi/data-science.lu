@@ -1,0 +1,182 @@
+---
+title: "Business Intelligence"
+date: 2026-12-15
+description: "Consistent business measurement, semantic models and recurring reporting."
+categories: ["Business Intelligence", "Reporting"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+![](assets/business-intelligence-graphs/business_intelligence_introduction.svg){#infographic-business-intelligence .stats-graphic alt="Business intelligence: inputs, methods, added value and outputs."}
+
+Business intelligence helps people find and use consistent information in recurring decisions. Shared definitions matter as much as the dashboard: two teams should be able to understand why a measure has the value it does. [Data Engineering](data-engineering-foundations.qmd) prepares the underlying data, while [Data Analysis / Business Analytics](data-analysis-foundations.qmd) investigates questions that arise from it.
+
+- **Inputs:** Curated datasets, integrated predictions and scores, KPI definitions and business rules.
+- **Outputs:** Automated dashboards, reports, KPI views and semantic models.
+- **Tools:** Power BI, Tableau, Looker and SQL.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how this work connects to other roles.
+
+Related infographics: [Data Analysis / Business Analytics](data-analysis-foundations.qmd#infographic-data-analysis) and [Data Science](data-science-foundations.qmd#infographic-data-science).
+
+## Business Intelligence Architecture {#business-intelligence-architecture}
+
+Operational sources feed data platforms that prepare information for semantic models, reports and business users. Each layer has a distinct role in delivering accessible and consistent business information; see [data engineering architecture](data-engineering-foundations.qmd#data-engineering-architecture-and-data-flow) for the upstream flow.
+
+## Dimensional and Semantic Data Modelling {#dimensional-and-semantic-data-modelling}
+
+![](assets/business-intelligence-graphs/dimensional_semantic_data_modelling.svg){#infographic-dimensional-semantic-modelling .stats-graphic alt="Dimensional and semantic modelling: fact and dimension tables, star and snowflake schemas, and reusable measures."}
+
+Define what one fact row represents before calculating totals or joining dimensions. A shared semantic model can then give reports consistent definitions, while a star schema makes the dimensions available for filtering and grouping. See [relational modelling](data-engineering-foundations.qmd#infographic-relational-data-modelling) for operational structures.
+
+Related infographics: [Relationships and Cardinality](#infographic-relationships-cardinality) and [Dimensions and Measures](#infographic-dimensions-measures-context).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This simplified star-schema example uses [pandas](https://pandas.pydata.org/): `python -m pip install pandas`. A production semantic model also defines shared measures, relationships and security.
+
+```python
+import pandas as pd
+
+# Fact grain: one row per order line; dimension keys describe each event.
+sales = pd.DataFrame({"order": [101, 101, 102], "line": [1, 2, 1],
+                      "product_key": [1, 2, 1], "net": [200, 50, 100],
+                      "cost": [140, 30, 70]})
+products = pd.DataFrame({"product_key": [1, 2], "product": ["Monitor", "Keyboard"],
+                         "category": ["Displays", "Accessories"]})
+# A many-to-one join checks that each product key maps to at most one dimension row.
+enriched = sales.merge(products, on="product_key", how="left", validate="many_to_one")
+if enriched["product"].isna().any():
+    raise ValueError("A sales row has no matching product")
+enriched["profit"] = enriched["net"] - enriched["cost"]
+print("Revenue by category:\n", enriched.groupby("category")["net"].sum())
+# Reusable definitions: total revenue and profit are calculated from facts.
+print("Revenue:", enriched["net"].sum(), "Profit:", enriched["profit"].sum())
+```
+</details>
+
+## Relationships, Cardinality and Filter Propagation {#relationships-cardinality-and-filter-propagation}
+
+![](assets/business-intelligence-graphs/relationships_cardinality.svg){#infographic-relationships-cardinality .stats-graphic alt="One-to-one, one-to-many and many-to-many relationships, filter propagation and bridge tables."}
+
+Cardinality describes possible matches; filter direction determines which rows a selection constrains. A bridge can represent overlapping memberships, but a join may repeat fact rows, so totals across overlapping groups are not necessarily additive.
+
+Related infographics: [Relational Data Modelling](data-engineering-foundations.qmd#infographic-relational-data-modelling) and [Measure Additivity](#infographic-measure-additivity).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This illustrative example uses [pandas](https://pandas.pydata.org/): `python -m pip install pandas`.
+
+```python
+import pandas as pd
+
+products = pd.DataFrame({"product": ["P1", "P2"], "name": ["Monitor", "Keyboard"]})
+sales = pd.DataFrame({"product": ["P1", "P1", "P2"], "net": [200, 100, 50]})
+bridge = pd.DataFrame({"product": ["P1", "P1", "P2"], "promotion": ["A", "B", "B"]})
+# Filter the dimension, then follow its one-to-many relationship to sales.
+matched = products.merge(sales, on="product", validate="one_to_many")
+print("Monitor revenue:", matched.loc[matched.name == "Monitor", "net"].sum())
+# A product can have multiple promotions: joining the bridge repeats its sales.
+promoted = sales.merge(bridge, on="product", validate="many_to_many")
+print("Revenue by promotion:\n", promoted.groupby("promotion")["net"].sum())
+print("Original revenue:", sales.net.sum(), "Sum across promotions:", promoted.net.sum())
+# The bridge describes membership, not how revenue should be allocated.
+```
+</details>
+
+## Dimensions, Measures and Calculation Context {#business-measures-and-calculation-context}
+
+![](assets/business-intelligence-graphs/dimensions_measures_calculation_context.svg){#infographic-dimensions-measures-context .stats-graphic alt="Dimensions, row-level calculated columns, measures and filter context using sales and margin examples."}
+
+The same measure can produce different values as a reader changes the filter or grouping. Ratios must be recalculated from the relevant numerator and denominator for each context: averaging visible percentages is not generally the same as calculating the overall margin.
+
+Related infographics: [Dimensional and Semantic Modelling](#infographic-dimensional-semantic-modelling) and [Measure Additivity](#infographic-measure-additivity).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This example uses [pandas](https://pandas.pydata.org/): `python -m pip install pandas`. Grouping illustrates filter context; pandas is not a semantic-model engine.
+
+```python
+import pandas as pd
+
+sales = pd.DataFrame({"product": ["Monitor", "Keyboard", "Monitor"],
+                      "region": ["North", "North", "South"],
+                      "quantity": [2, 1, 1], "net": [200, 50, 100],
+                      "cost": [140, 30, 70]})
+# Row-level calculated column: profit for each order line.
+sales["profit"] = sales.net - sales.cost
+print("Row profits:", sales.profit.tolist())
+for dimension in ("product", "region"):
+    # Measures are recalculated for each selected group.
+    measures = sales.groupby(dimension)[["net", "profit"]].sum()
+    measures["margin"] = measures.profit / measures.net
+    print(dimension, "context:\n", measures)
+# Total margin is a ratio of sums, not the unweighted mean of product margins.
+print("Revenue:", sales.net.sum(), "Profit:", sales.profit.sum())
+print("Total margin:", sales.profit.sum() / sales.net.sum())
+```
+</details>
+
+## Additivity and Measure Aggregation {#additivity-and-measure-aggregation}
+
+![](assets/business-intelligence-graphs/measure_additivity.svg){#infographic-measure-additivity .stats-graphic alt="Additive revenue, semi-additive inventory balances, non-additive ratios and distinct counts."}
+
+The correct total depends on what the measure represents. Revenue can usually be summed over non-overlapping events, while a closing inventory balance is a snapshot: summing it across months does not produce an ending balance. Ratios and distinct counts must be recalculated for the combined selection.
+
+Related infographics: [Dimensions and Measures](#infographic-dimensions-measures-context) and [Relationships and Cardinality](#infographic-relationships-cardinality).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Reproduce the graphic's totals using [pandas](https://pandas.pydata.org/): `python -m pip install pandas`.
+
+```python
+import pandas as pd
+
+data = pd.DataFrame({"month": ["2026-01", "2026-01", "2026-02", "2026-02"],
+                     "product": ["Monitor", "Keyboard", "Monitor", "Keyboard"],
+                     "revenue": [200, 50, 100, 50], "cost": [140, 30, 70, 30],
+                     "closing_stock": [12, 20, 10, 18]})
+# Additive: sum revenue across products and months.
+revenue, cost = data.revenue.sum(), data.cost.sum()
+print("Total revenue:", revenue)
+# Semi-additive: sum products in the latest month, not snapshots across months.
+latest = data.month.max()
+print("Ending stock:", data.loc[data.month == latest, "closing_stock"].sum())
+# Non-additive: recompute margin from total profit and revenue.
+print("Margin:", (revenue - cost) / revenue)
+# Distinct customers across overlapping periods: count the union, not the sum.
+customers = pd.DataFrame({"month": ["Jan", "Jan", "Feb", "Feb"],
+                          "customer": ["A", "B", "B", "C"]})
+print("Distinct customers:", customers.customer.nunique())
+```
+</details>
+
+## KPIs, Targets and Performance Measurement {#kpis-targets-and-performance-measurement}
+
+Business objectives connect to indicators, targets, thresholds and actual results. KPI hierarchies, performance gaps and achievement rates depend on consistent definitions and accountable ownership.
+
+## Time Intelligence {#time-intelligence}
+
+Month-to-date, quarter-to-date, year-to-date, previous-period and rolling calculations depend on calendar dimensions, date relationships and reporting context. Interpret the resulting trends and comparisons using [Data Analysis / Business Analytics](data-analysis-foundations.qmd#time-series-and-trend-analysis).
+
+## Data Visualization Principles {#data-visualization-principles}
+
+Choose charts suited to the decision and the data. Scales, aggregation and visual encoding influence interpretation, so communicate definitions, uncertainty and relevant limitations alongside a visual. The [Data Visualization](data-visualization.qmd#infographic-data-visualization-principles) page explores chart choices and examples in more detail.
+
+## Reports, Dashboards and Analytical Exploration {#reports-dashboards-and-analytical-exploration}
+
+Operational reports, management dashboards, scorecards and interactive reports serve different audiences and decisions. Filters, drill-down and drill-through connect summary indicators to details.
+
+## Analytical Delivery and Performance {#analytical-delivery-and-performance}
+
+Imported data, live queries and hybrid architectures balance freshness, capacity and responsiveness differently. Storage modes, caching, refresh schedules and query execution influence availability and reporting performance. See [storage architectures](data-engineering-foundations.qmd#data-warehouses-data-lakes-and-lakehouses) and [pipeline orchestration](data-engineering-foundations.qmd#pipeline-orchestration-and-reliability) for upstream concerns.
+
+## BI Governance and Security {#bi-governance-and-security}
+
+Shared semantic models and standardized definitions support consistent reporting. Permissions, roles and row-level security control which data report consumers can access.

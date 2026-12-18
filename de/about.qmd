@@ -1,0 +1,53 @@
+---
+title: "Über den Autor"
+---
+
+::: {.about-page}
+::: {.about-hero}
+![](../logo.png){.about-logo fig-alt="Persönliches Logo"}
+
+::: {.about-hero-text}
+## André Pletschette
+
+Data Engineer, BI-Praktiker und lebenslang Lernender mit dem Ziel, Daten in fundierte Entscheidungen umzusetzen.
+
+[Auf LinkedIn vernetzen](https://www.linkedin.com/in/apletschette/){target="_blank" rel="noopener noreferrer"}
+:::
+:::
+
+::: {.about-section}
+### Mein Werdegang
+
+2006 schloss ich mein Informatikstudium an der Hochschule Kaiserslautern ab. Seitdem habe ich in verschiedenen IT-Bereichen gearbeitet, mit einem besonderen Schwerpunkt auf Daten und Informationssystemen.
+
+Zwischen 2024 und 2025 absolvierte ich einen Master in Informatik an der UTBM mit den Schwerpunkten Data Science, Cloud Computing und Sicherheit.
+
+Zusammen mit regelmäßigen Weiterbildungen auf LinkedIn Learning stärkte dies meine praktischen und akademischen Grundlagen. Ich lerne gerne kontinuierlich dazu, teile praktische Erfahrungen und nutze Open-Source-Werkzeuge, um robuste und effiziente Datenlösungen zu entwickeln.
+:::
+
+::: {.about-section}
+### Meine Tätigkeit
+
+Seit 2024 arbeite ich für die Losch Group, einen Automobilimporteur in Luxemburg. Dort konzipiere und betreue ich Datenpipelines und Business-Intelligence-Lösungen für mehrere Abteilungen.
+
+Diese Website ist ein persönliches Projekt und steht nicht in Verbindung mit meiner Arbeit bei Losch. Hier dokumentiere ich Experimente, Erfahrungen und Ideen aus meinen Datenprojekten.
+:::
+
+::: {.about-section}
+### Meine Meinung zu künstlicher Intelligenz (KI)
+
+Künstliche Intelligenz kann viele Bereiche unseres Lebens verändern, von Geschäftsprozessen bis hin zu persönlichen Erfahrungen. KI-Systeme sind jedoch fehleranfällige Werkzeuge, die sorgfältig entwickelt, getestet und überwacht werden müssen. Ich befürworte Transparenz, Verantwortlichkeit und menschliche Kontrolle bei ihrer Entwicklung und ihrem Einsatz.
+
+Gehen Sie nie davon aus, dass eine Aussage allein deshalb korrekt ist, weil ein KI-System sie gemacht hat. Prüfen Sie die Ergebnisse und beurteilen Sie ihre Relevanz und Richtigkeit selbst!
+
+Für diese Website nutze ich KI-Werkzeuge zur Unterstützung beim Erstellen und Bearbeiten von Inhalten, die ich immer überprüfe. Unter anderem habe ich GitHub Copilot zur schnelleren Entwicklung und ChatGPT für Ideen und Entwürfe eingesetzt. Das Logo wurde mit der Bildgenerierung von ChatGPT erstellt.
+:::
+
+::: {.about-section .about-highlight}
+### Abseits der Technik
+
+Ich spiele außerdem Trompete bei der Groussbus-Waler Musek. Seit 2025 bin ich Präsident des Vorstands und unterstütze die mit Drupal erstellte Website des Vereins.
+
+[Groussbus-Waler Musek besuchen](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
+:::
+:::

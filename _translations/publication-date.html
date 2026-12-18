@@ -1,0 +1,13 @@
+<script>
+(() => {
+  const main = document.querySelector("#quarto-document-content");
+  const date = main?.querySelector("#title-block-header .quarto-title-meta .date");
+  const entry = date?.closest(".quarto-title-meta-contents")?.parentElement;
+  if (!entry) return;
+
+  const footer = document.createElement("footer");
+  footer.className = "publication-date";
+  footer.append(entry);
+  main.append(footer);
+})();
+</script>

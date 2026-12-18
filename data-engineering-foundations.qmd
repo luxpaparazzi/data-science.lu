@@ -1,0 +1,182 @@
+---
+title: "Data Engineering"
+date: 2026-12-15
+description: "Reliable data integration, transformation, storage and delivery."
+categories: ["Data Engineering", "Data Pipelines"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+![](assets/data-engineering-graphs/data_engineering_introduction.svg){#infographic-data-engineering .stats-graphic alt="Data engineering: source data, pipelines, platforms and outputs for downstream data work."}
+
+Reliable analysis depends on data arriving in a usable form, at the right time and with its meaning preserved. Data engineers build and operate the pipelines and platforms that make this possible, including the delivery of analytical results for reuse. Their work supports [Business Intelligence](business-intelligence-foundations.qmd), [Data Analysis / Business Analytics](data-analysis-foundations.qmd) and [Data Science](data-science-foundations.qmd).
+
+- **Inputs:** Source-system data, APIs, files, logs and data-science outputs.
+- **Outputs:** Curated and enriched datasets, fact tables, dimension tables and machine-learning features.
+- **Tools:** SQL, Spark, Databricks, Airflow, Azure Data Factory and dbt.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how this work connects to other roles.
+
+Related infographics: [Data Engineering Architecture](#infographic-data-engineering-architecture), [Business Intelligence](business-intelligence-foundations.qmd#infographic-business-intelligence) and [Data Science](data-science-foundations.qmd#infographic-data-science).
+
+## Data Engineering Architecture and Data Flow {#data-engineering-architecture-and-data-flow}
+
+![](assets/data-engineering-graphs/data_engineering_architecture.svg){#infographic-data-engineering-architecture .stats-graphic alt="Data engineering architecture: sources, ingestion, processing, storage, consumption and cross-cutting responsibilities."}
+
+A pipeline is reliable only if consumers can understand its data and trust its delivery. Source changes, late arrivals or inconsistent identifiers can affect every downstream layer, so validation and lineage matter throughout the flow, not only at the end. ETL and ELT differ in where transformations run; neither guarantees data quality on its own.
+
+Related infographics: [Data Engineering](#infographic-data-engineering) and [Business Intelligence](business-intelligence-foundations.qmd#infographic-business-intelligence).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This simplified in-memory ETL example uses synthetic records and [pandas](https://pandas.pydata.org/): `python -m pip install pandas`. It illustrates processing, not a production pipeline or an ELT implementation.
+
+```python
+import pandas as pd
+
+# Source and ingestion: preserve the raw extract before transformations.
+raw = pd.DataFrame({"encounter_id": [1, 2, 2, 3], "ward": ["A", "B", "B", "A"],
+                    "days": [3, 5, 5, 8]})
+# Processing: validate required fields and reject invalid values explicitly.
+if raw[["encounter_id", "ward", "days"]].isna().any().any():
+    raise ValueError("Required data is missing")
+if (raw["days"] < 0).any():
+    raise ValueError("Length of stay cannot be negative")
+# Remove exact duplicate records, but reject conflicting encounter IDs.
+curated = raw.drop_duplicates().copy()
+print("Exact duplicates removed:", len(raw) - len(curated))
+if curated["encounter_id"].duplicated().any():
+    raise ValueError("Encounter ID has conflicting records")
+# Consumption: aggregate the curated records without altering the raw extract.
+summary = curated.groupby("ward").agg(encounters=("encounter_id", "size"),
+                                      mean_days=("days", "mean"))
+print("Curated records:\n", curated)
+print("Ward summary:\n", summary)
+```
+</details>
+
+## Data Structures, Formats and Serialization {#data-structures-formats-and-serialization}
+
+Structured, semi-structured and unstructured data differ in how information is organized. Row-oriented and column-oriented storage favor different access patterns; CSV, JSON, XML, Parquet and Avro represent and serialize data in different ways.
+
+## Operational and Analytical Data Systems {#operational-and-analytical-data-systems}
+
+![](assets/data-engineering-graphs/oltp_vs_olap.svg){#infographic-oltp-vs-olap .stats-graphic alt="OLTP and OLAP workload patterns, data models, storage and performance goals."}
+
+A system that records orders reliably has different access patterns from a report that scans months of sales. These are workload categories, not mutually exclusive products: the same platform can support both, although concurrency, freshness and query cost still require careful design.
+
+Related infographics: [Data Engineering Architecture](#infographic-data-engineering-architecture) and [Dimensional and Semantic Modelling](business-intelligence-foundations.qmd#infographic-dimensional-semantic-modelling).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This self-contained SQLite example illustrates a transaction and an analytical query; it does not represent a production warehouse.
+
+```python
+import sqlite3
+
+with sqlite3.connect(":memory:") as db:
+    db.execute("CREATE TABLE orders (id INTEGER PRIMARY KEY, ordered_on TEXT NOT NULL, "
+               "product TEXT NOT NULL, amount REAL NOT NULL)")
+    # OLTP: record individual orders as an atomic transaction.
+    with db:
+        db.executemany("INSERT INTO orders VALUES (?, ?, ?, ?)", [
+            (1, "2026-01-03", "Monitor", 200),
+            (2, "2026-01-05", "Keyboard", 50),
+            (3, "2026-02-01", "Monitor", 100),
+        ])
+    print("Order 1:", db.execute("SELECT * FROM orders WHERE id = ?", (1,)).fetchone())
+    # OLAP: scan and summarize the same records by month and product.
+    query = ("SELECT substr(ordered_on, 1, 7), product, SUM(amount) "
+             "FROM orders GROUP BY substr(ordered_on, 1, 7), product "
+             "ORDER BY 1, 2")
+    print("Monthly sales:", db.execute(query).fetchall())
+```
+</details>
+
+## Relational Data Modelling {#relational-data-modelling}
+
+![](assets/data-engineering-graphs/relational_data_modelling.svg){#infographic-relational-data-modelling .stats-graphic alt="Relational modelling: entities, primary and foreign keys, normalization and integrity constraints."}
+
+Separating customer and product details from order lines can prevent inconsistent updates when those details change. Constraints make important business rules explicit, but the appropriate degree of normalization depends on the workload. Analytical [dimensional modelling](business-intelligence-foundations.qmd#infographic-dimensional-semantic-modelling) serves a different purpose.
+
+Related infographics: [Relationships and Cardinality](business-intelligence-foundations.qmd#infographic-relationships-cardinality) and [Dimensional and Semantic Modelling](business-intelligence-foundations.qmd#infographic-dimensional-semantic-modelling).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+This in-memory SQLite example creates related entities, applies integrity constraints and joins order lines to their descriptions.
+
+```python
+import sqlite3
+
+with sqlite3.connect(":memory:") as db:
+    db.execute("PRAGMA foreign_keys = ON")  # SQLite requires this for each connection.
+    db.executescript("""
+        CREATE TABLE customers (customer_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL);
+        CREATE TABLE products (product_id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL);
+        CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id TEXT NOT NULL,
+                             FOREIGN KEY (customer_id) REFERENCES customers(customer_id));
+        CREATE TABLE order_lines (
+            order_id INTEGER NOT NULL, line_no INTEGER NOT NULL, product_id TEXT NOT NULL,
+            quantity INTEGER NOT NULL CHECK (quantity > 0),
+            PRIMARY KEY (order_id, line_no),
+            FOREIGN KEY (order_id) REFERENCES orders(order_id),
+            FOREIGN KEY (product_id) REFERENCES products(product_id)
+        );
+        INSERT INTO customers VALUES ('C1', 'Alice');
+        INSERT INTO products VALUES ('P1', 'Monitor'), ('P2', 'Keyboard');
+        INSERT INTO orders VALUES (101, 'C1');
+        INSERT INTO order_lines VALUES (101, 1, 'P1', 2), (101, 2, 'P2', 1);
+    """)
+    # One row per order line; customer and product details are stored once.
+    rows = db.execute("""
+        SELECT o.order_id, c.name, p.name, l.quantity
+        FROM orders AS o
+        JOIN customers AS c ON c.customer_id = o.customer_id
+        JOIN order_lines AS l ON l.order_id = o.order_id
+        JOIN products AS p ON p.product_id = l.product_id
+        ORDER BY o.order_id, l.line_no
+    """).fetchall()
+    print(rows)
+```
+</details>
+
+## Data Integration and Transformation {#data-integration-and-transformation}
+
+Integration combines and standardizes data from multiple sources. Joins, unions, filters, deduplication, aggregation and mappings transform records; validation and enrichment help preserve their meaning.
+
+## ETL, ELT and Data Pipelines {#etl-elt-and-data-pipelines}
+
+ETL transforms data before loading it into its destination; ELT loads first and transforms within the destination environment. Pipeline stages and processing layers express dependencies and control the progression from source to consumable data.
+
+## Data Warehouses, Data Lakes and Lakehouses {#data-warehouses-data-lakes-and-lakehouses}
+
+Analytical databases, warehouses, lakes and lakehouses differ in storage, processing, metadata and consumption patterns. The right architecture depends on the workloads, governance and data types involved.
+
+## Batch, Streaming and Incremental Processing {#batch-streaming-and-incremental-processing}
+
+Batch processing runs periodically, streaming processes events continuously, and incremental loading processes changes since an earlier point. Full loads, change data capture, watermarks and event-driven workflows address different delivery needs.
+
+## Data Quality and Validation {#data-quality-and-validation}
+
+Accuracy, completeness, validity, consistency, uniqueness and timeliness describe different quality dimensions. Validation rules, reconciliation and monitoring help identify unreliable data before it propagates downstream.
+
+## Historical Data and Change Management {#historical-data-and-change-management}
+
+Snapshots, versioning, slowly changing dimensions and temporal validity preserve different aspects of history as entities and attributes change. Their design depends on which past states and changes consumers need to reconstruct.
+
+## Distributed Data Processing {#distributed-data-processing}
+
+Partitioning distributes data and work across computing resources. Parallel execution and data shuffling affect performance; storage and compute can be designed and scaled separately.
+
+## Pipeline Orchestration and Reliability {#pipeline-orchestration-and-reliability}
+
+Orchestration schedules and coordinates tasks and their dependencies, often as a directed acyclic graph. Retries, idempotency, logging and observability support recovery and reliable operation.
+
+## Data Governance, Metadata and Lineage {#data-governance-metadata-and-lineage}
+
+Metadata and data catalogues document and classify assets, while lineage traces their origins and downstream dependencies. Ownership and access controls support responsible management throughout the data lifecycle.

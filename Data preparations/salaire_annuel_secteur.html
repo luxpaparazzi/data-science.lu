@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Preparing data “Salaire annuel moyen par secteur d’activité”</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="salaire_annuel_secteur_files/libs/clipboard/clipboard.min.js"></script>
+<script src="salaire_annuel_secteur_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="salaire_annuel_secteur_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="salaire_annuel_secteur_files/libs/quarto-html/popper.min.js"></script>
+<script src="salaire_annuel_secteur_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="salaire_annuel_secteur_files/libs/quarto-html/anchor.min.js"></script>
+<link href="salaire_annuel_secteur_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="salaire_annuel_secteur_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="salaire_annuel_secteur_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="salaire_annuel_secteur_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="salaire_annuel_secteur_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Preparing data “Salaire annuel moyen par secteur d’activité”</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Download the <a href="https://lustat.statec.lu/vis?tm=salaire&amp;pg=0&amp;snb=54&amp;df%5Bds%5D=ds-release&amp;df%5Bid%5D=DSD_ESS_EARN_A%40DF_C1223&amp;df%5Bag%5D=LU1&amp;df%5Bvs%5D=1.1&amp;dq=..A4._T%2BB-E%2BF%2BG%2BH%2BI%2BJ%2BK%2BM%2BL_N%2BO%2BP%2BQ%2BR_S.....&amp;pd=2010%2C&amp;to%5BTIME_PERIOD%5D=false">STATEC table</a>. Bronze keeps the complete SDMX-JSON response; silver contains one decoded row per observation in JSON and Parquet. These files are overwritten when the notebook is rerun.</p>
+<p>The query is pinned to dataflow version 1.1 and selects the linked sectors from 2010 onward. All measures and occupations are included. The dependency cell checks pandas and pyarrow in the active kernel environment.</p>
+<p>Quarto execution requires <code>ipykernel</code>, <code>nbformat</code> and <code>nbclient</code> in the selected Python environment. From the project root, select the project environment with <code>$env:QUARTO_PYTHON = (Resolve-Path '.\.venv\Scripts\python.exe').Path</code>, then run <code>quarto render "Data preparations\salaire_annuel_secteur.qmd"</code>. This document is excluded from site-wide renders.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>Change <code>PREVIEW_ROWS</code> to control both previews.</p>
+<div id="ef449f48" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>PREVIEW_ROWS <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>BRONZE_FILE <span class="op">=</span> Path(<span class="vs">r"C:</span><span class="dv">\s</span><span class="vs">rc</span><span class="ch">\_</span><span class="vs">opendata</span><span class="dv">\b</span><span class="vs">ronze</span><span class="dv">\S</span><span class="vs">alaire annuel moyen en fonction du secteur d activite</span><span class="dv">.</span><span class="vs">json"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>SILVER_FILE <span class="op">=</span> Path(<span class="vs">r"C:</span><span class="dv">\s</span><span class="vs">rc</span><span class="ch">\_</span><span class="vs">opendata</span><span class="dv">\s</span><span class="vs">ilver</span><span class="dv">\S</span><span class="vs">alaire annuel moyen en fonction du secteur d activite</span><span class="dv">.</span><span class="vs">json"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>SILVER_PARQUET <span class="op">=</span> SILVER_FILE.with_suffix(<span class="st">".parquet"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>DATA_DIR <span class="op">=</span> Path(<span class="vs">r"C:</span><span class="dv">\s</span><span class="vs">rc</span><span class="ch">\_</span><span class="vs">opendata"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>CATALOG_FILE <span class="op">=</span> DATA_DIR <span class="op">/</span> <span class="st">"datasets.csv"</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>SILVER_COLUMNS <span class="op">=</span> [</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"MEASURE_LABEL"</span>, <span class="st">"MEASURE"</span>, <span class="st">"FREQ"</span>, <span class="st">"FREQ_LABEL"</span>, <span class="st">"TIME_PERIOD"</span>, <span class="st">"OBS_VALUE"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"NACE_R2"</span>, <span class="st">"NACE_R2_LABEL"</span>, <span class="st">"ISCO08"</span>, <span class="st">"ISCO08_LABEL"</span>, <span class="st">"OBS_STATUS"</span>, <span class="st">"OBS_STATUS_LABEL"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"UNIT_MEASURE"</span>, <span class="st">"UNIT_MEASURE_LABEL"</span>, <span class="st">"UNIT_MULT"</span>, <span class="st">"UNIT_MULT_LABEL"</span>, <span class="st">"DECIMALS"</span>, <span class="st">"DECIMALS_LABEL"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"SEX"</span>, <span class="st">"SEX_LABEL"</span>, <span class="st">"SIZECLAS"</span>, <span class="st">"SIZECLAS_LABEL"</span>, <span class="st">"EDUC_LEVEL"</span>, <span class="st">"EDUC_LEVEL_LABEL"</span>, <span class="st">"RESID_STATUS"</span>, <span class="st">"RESID_STATUS_LABEL"</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>DATAFLOW <span class="op">=</span> <span class="st">"LU1,DSD_ESS_EARN_A@DF_C1223,1.1"</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>KEY <span class="op">=</span> <span class="st">"..A4._T+B-E+F+G+H+I+J+K+M+L_N+O+P+Q+R_S....."</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>URL <span class="op">=</span> <span class="ss">f"https://lustat.statec.lu/rest/data/</span><span class="sc">{</span>DATAFLOW<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>KEY<span class="sc">}</span><span class="ss">?startPeriod=2010"</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>SOURCE_PAGE <span class="op">=</span> <span class="st">"https://lustat.statec.lu/vis?tm=salaire&amp;pg=0&amp;snb=54&amp;df%5Bds%5D=ds-release&amp;df%5Bid%5D=DSD_ESS_EARN_A%40DF_C1223&amp;df%5Bag%5D=LU1&amp;df%5Bvs%5D=1.1&amp;dq=..A4._T%2BB-E%2BF%2BG%2BH%2BI%2BJ%2BK%2BM%2BL_N%2BO%2BP%2BQ%2BR_S.....&amp;pd=2010%2C&amp;to%5BTIME_PERIOD%5D=false"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="dependencies" class="level2">
+<h2 class="anchored" data-anchor-id="dependencies">Dependencies</h2>
+<p>Run this cell to install missing packages in the active notebook kernel.</p>
+<div id="ccf28fd5" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q pandas pyarrow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Note: you may need to restart the kernel to use updated packages.</code></pre>
+</div>
+</div>
+<div id="65024321" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime, timezone</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> islice</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.request <span class="im">import</span> Request, urlopen</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="download-the-sdmx-response" class="level2">
+<h2 class="anchored" data-anchor-id="download-the-sdmx-response">1. Download the SDMX response</h2>
+<p>Request the complete SDMX-JSON response and check that it contains observations.</p>
+<div id="cbc7e967" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>request <span class="op">=</span> Request(URL, headers<span class="op">=</span>{<span class="st">"Accept"</span>: <span class="st">"application/vnd.sdmx.data+json;version=2.0"</span>})</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> urlopen(request, timeout<span class="op">=</span><span class="dv">60</span>) <span class="im">as</span> response:</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> response.status <span class="op">!=</span> <span class="dv">200</span> <span class="kw">or</span> response.headers.get(<span class="st">"Content-Range"</span>):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"STATEC returned a partial or unexpected response"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> response.headers.get_content_type() <span class="op">!=</span> <span class="st">"application/vnd.sdmx.data+json"</span>:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"Unexpected content type: </span><span class="sc">{</span>response<span class="sc">.</span>headers<span class="sc">.</span>get_content_type()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> json.load(response)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    downloaded_at <span class="op">=</span> datetime.now(timezone.utc).isoformat()</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> data.get(<span class="st">"errors"</span>):</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"STATEC reported errors: </span><span class="sc">{</span>data[<span class="st">'errors'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>datasets <span class="op">=</span> data[<span class="st">"data"</span>][<span class="st">"dataSets"</span>]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>structures <span class="op">=</span> data[<span class="st">"data"</span>][<span class="st">"structures"</span>]</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>observation_count <span class="op">=</span> <span class="bu">sum</span>(<span class="bu">len</span>(series[<span class="st">"observations"</span>]) <span class="cf">for</span> dataset <span class="kw">in</span> datasets <span class="cf">for</span> series <span class="kw">in</span> dataset.get(<span class="st">"series"</span>, {}).values())</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> structures <span class="kw">or</span> <span class="kw">not</span> observation_count:</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"STATEC returned no structures or series observations"</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Downloaded </span><span class="sc">{</span>observation_count<span class="sc">:,}</span><span class="ss"> observations"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Downloaded 1,120 observations</code></pre>
+</div>
+</div>
+</section>
+<section id="save-bronze" class="level2">
+<h2 class="anchored" data-anchor-id="save-bronze">2. Save bronze</h2>
+<p>Save the full response as indented JSON, without decoding or removing fields.</p>
+<div id="3f56c9fa" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>BRONZE_FILE.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> BRONZE_FILE.<span class="bu">open</span>(<span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>, newline<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    json.dump(data, <span class="bu">file</span>, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Saved bronze: </span><span class="sc">{</span>BRONZE_FILE<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved bronze: C:\src\_opendata\bronze\Salaire annuel moyen en fonction du secteur d activite.json</code></pre>
+</div>
+</div>
+</section>
+<section id="preview-bronze-observations" class="level2">
+<h2 class="anchored" data-anchor-id="preview-bronze-observations">3. Preview bronze observations</h2>
+<p>The series and observation keys and the observation arrays below are shown exactly as stored in bronze. The keys are indexes into SDMX dimension metadata; each array contains the value followed by attribute indexes. The first column identifies the source dataset.</p>
+<div id="b0d67d67" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>raw_observations <span class="op">=</span> (</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"dataset"</span>: dataset_index, <span class="st">"series_key"</span>: series_key, <span class="st">"observation_key"</span>: observation_key, <span class="st">"observation"</span>: observation}</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> dataset_index, dataset <span class="kw">in</span> <span class="bu">enumerate</span>(datasets)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> series_key, series <span class="kw">in</span> dataset.get(<span class="st">"series"</span>, {}).items()</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> observation_key, observation <span class="kw">in</span> series[<span class="st">"observations"</span>].items()</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(islice(raw_observations, PREVIEW_ROWS))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">dataset</th>
+<th data-quarto-table-cell-role="th">series_key</th>
+<th data-quarto-table-cell-role="th">observation_key</th>
+<th data-quarto-table-cell-role="th">observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0</td>
+<td>0:0:0:0:0:0:0:0:0</td>
+<td>0</td>
+<td>[33688, None, 0, None]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>0</td>
+<td>0:0:0:0:0:0:0:0:0</td>
+<td>1</td>
+<td>[35530, None, 0, None]</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>0</td>
+<td>0:0:0:0:0:0:0:0:0</td>
+<td>2</td>
+<td>[37546, None, 0, None]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>0</td>
+<td>0:0:0:0:0:0:0:0:0</td>
+<td>3</td>
+<td>[42927, None, 0, None]</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>0</td>
+<td>0:1:0:1:0:0:0:1:0</td>
+<td>0</td>
+<td>[35170.4, None, 0, None]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">95</th>
+<td>0</td>
+<td>0:0:0:3:0:0:0:2:0</td>
+<td>3</td>
+<td>[None, 0, 0, None]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">96</th>
+<td>0</td>
+<td>0:1:0:5:0:0:0:2:0</td>
+<td>0</td>
+<td>[None, 0, 0, None]</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">97</th>
+<td>0</td>
+<td>0:1:0:5:0:0:0:2:0</td>
+<td>1</td>
+<td>[None, 0, 0, None]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">98</th>
+<td>0</td>
+<td>0:1:0:5:0:0:0:2:0</td>
+<td>2</td>
+<td>[None, 0, 0, None]</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">99</th>
+<td>0</td>
+<td>0:1:0:5:0:0:0:2:0</td>
+<td>3</td>
+<td>[None, 0, 0, None]</td>
+</tr>
+</tbody>
+</table>
+
+<p>100 rows × 4 columns</p>
+</div>
+</div>
+</div>
+</section>
+<section id="flatten-to-silver" class="level2">
+<h2 class="anchored" data-anchor-id="flatten-to-silver">4. Flatten to silver</h2>
+<p>Resolve dimension codes and labels, including sector and occupation. Preserve the unit, multiplier, source-reported decimal precision and observation status without rounding salary values. Exclude observations with a null salary from silver; the original observations, comments and annotations remain in bronze.</p>
+<div id="837fa97a" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decode_dimensions(definitions, key):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    fields <span class="op">=</span> {}</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> definition, index <span class="kw">in</span> <span class="bu">zip</span>(definitions, key.split(<span class="st">":"</span>), strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> definition[<span class="st">"values"</span>][<span class="bu">int</span>(index)]</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        fields[definition[<span class="st">"id"</span>]] <span class="op">=</span> value[<span class="st">"id"</span>]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        fields[definition[<span class="st">"id"</span>] <span class="op">+</span> <span class="st">"_LABEL"</span>] <span class="op">=</span> value.get(<span class="st">"name"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fields</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> decode_attributes(definitions, indexes, selected):</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    fields <span class="op">=</span> {}</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> definition, index <span class="kw">in</span> <span class="bu">zip</span>(definitions, indexes, strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> definition[<span class="st">"id"</span>] <span class="kw">in</span> selected:</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>            value <span class="op">=</span> definition[<span class="st">"values"</span>][index] <span class="cf">if</span> index <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>            fields[definition[<span class="st">"id"</span>]] <span class="op">=</span> value[<span class="st">"id"</span>] <span class="cf">if</span> value <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>            fields[definition[<span class="st">"id"</span>] <span class="op">+</span> <span class="st">"_LABEL"</span>] <span class="op">=</span> value.get(<span class="st">"name"</span>) <span class="cf">if</span> value <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fields</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="0315d29f" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dataset <span class="kw">in</span> datasets:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    structure <span class="op">=</span> structures[dataset[<span class="st">"structure"</span>]]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    dimensions <span class="op">=</span> structure[<span class="st">"dimensions"</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    attributes <span class="op">=</span> structure[<span class="st">"attributes"</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    dataset_fields <span class="op">=</span> decode_attributes(attributes[<span class="st">"dataSet"</span>], dataset[<span class="st">"attributes"</span>], {<span class="st">"UNIT_MULT"</span>})</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> series_key, series <span class="kw">in</span> dataset.get(<span class="st">"series"</span>, {}).items():</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        series_fields <span class="op">=</span> decode_dimensions(dimensions[<span class="st">"series"</span>], series_key)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> observation_key, observation <span class="kw">in</span> series[<span class="st">"observations"</span>].items():</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> observation[<span class="dv">0</span>] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>            row <span class="op">=</span> {<span class="op">**</span>dataset_fields, <span class="op">**</span>series_fields}</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>            row.update(decode_dimensions(dimensions[<span class="st">"observation"</span>], observation_key))</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>            row[<span class="st">"OBS_VALUE"</span>] <span class="op">=</span> observation[<span class="dv">0</span>]</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>            row.update(decode_attributes(attributes[<span class="st">"observation"</span>], observation[<span class="dv">1</span>:], {<span class="st">"OBS_STATUS"</span>, <span class="st">"DECIMALS"</span>}))</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>            rows.append({column: row[column] <span class="cf">for</span> column <span class="kw">in</span> SILVER_COLUMNS})</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> rows:</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"STATEC returned no observations with a salary value"</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>silver <span class="op">=</span> pd.DataFrame(rows)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Flattened </span><span class="sc">{</span><span class="bu">len</span>(silver)<span class="sc">:,}</span><span class="ss"> observations; excluded </span><span class="sc">{</span>observation_count <span class="op">-</span> <span class="bu">len</span>(silver)<span class="sc">:,}</span><span class="ss"> with null salaries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Flattened 998 observations; excluded 122 with null salaries</code></pre>
+</div>
+</div>
+</section>
+<section id="save-and-preview-silver" class="level2">
+<h2 class="anchored" data-anchor-id="save-and-preview-silver">5. Save and preview silver</h2>
+<p>Save the flattened records as readable JSON and Parquet. The preview below is silver, not the original bronze representation.</p>
+<div id="51275ba4" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>SILVER_FILE.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> SILVER_FILE.<span class="bu">open</span>(<span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>, newline<span class="op">=</span><span class="st">"</span><span class="ch">\n</span><span class="st">"</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    json.dump(rows, <span class="bu">file</span>, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">file</span>.write(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>silver.to_parquet(SILVER_PARQUET, engine<span class="op">=</span><span class="st">"pyarrow"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Saved silver: </span><span class="sc">{</span>SILVER_FILE<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>SILVER_PARQUET<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved silver: C:\src\_opendata\silver\Salaire annuel moyen en fonction du secteur d activite.json and C:\src\_opendata\silver\Salaire annuel moyen en fonction du secteur d activite.parquet</code></pre>
+</div>
+</div>
+<div id="6307f502" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>silver.head(PREVIEW_ROWS)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">MEASURE_LABEL</th>
+<th data-quarto-table-cell-role="th">MEASURE</th>
+<th data-quarto-table-cell-role="th">FREQ</th>
+<th data-quarto-table-cell-role="th">FREQ_LABEL</th>
+<th data-quarto-table-cell-role="th">TIME_PERIOD</th>
+<th data-quarto-table-cell-role="th">OBS_VALUE</th>
+<th data-quarto-table-cell-role="th">NACE_R2</th>
+<th data-quarto-table-cell-role="th">NACE_R2_LABEL</th>
+<th data-quarto-table-cell-role="th">ISCO08</th>
+<th data-quarto-table-cell-role="th">ISCO08_LABEL</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">DECIMALS</th>
+<th data-quarto-table-cell-role="th">DECIMALS_LABEL</th>
+<th data-quarto-table-cell-role="th">SEX</th>
+<th data-quarto-table-cell-role="th">SEX_LABEL</th>
+<th data-quarto-table-cell-role="th">SIZECLAS</th>
+<th data-quarto-table-cell-role="th">SIZECLAS_LABEL</th>
+<th data-quarto-table-cell-role="th">EDUC_LEVEL</th>
+<th data-quarto-table-cell-role="th">EDUC_LEVEL_LABEL</th>
+<th data-quarto-table-cell-role="th">RESID_STATUS</th>
+<th data-quarto-table-cell-role="th">RESID_STATUS_LABEL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Average annual earnings, all employees</td>
+<td>AVG_EAR_A_ALL</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2010</td>
+<td>33688.00</td>
+<td>L_N</td>
+<td>Real estate activities; administrative and sup...</td>
+<td>OC4</td>
+<td>Clerical support workers</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Average annual earnings, all employees</td>
+<td>AVG_EAR_A_ALL</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2014</td>
+<td>35530.00</td>
+<td>L_N</td>
+<td>Real estate activities; administrative and sup...</td>
+<td>OC4</td>
+<td>Clerical support workers</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Average annual earnings, all employees</td>
+<td>AVG_EAR_A_ALL</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2018</td>
+<td>37546.00</td>
+<td>L_N</td>
+<td>Real estate activities; administrative and sup...</td>
+<td>OC4</td>
+<td>Clerical support workers</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Average annual earnings, all employees</td>
+<td>AVG_EAR_A_ALL</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2022</td>
+<td>42927.00</td>
+<td>L_N</td>
+<td>Real estate activities; administrative and sup...</td>
+<td>OC4</td>
+<td>Clerical support workers</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2010</td>
+<td>35170.40</td>
+<td>_T</td>
+<td>Total - all NACE activities</td>
+<td>OC5</td>
+<td>Service and sales workers</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">95</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2022</td>
+<td>97772.08</td>
+<td>_T</td>
+<td>Total - all NACE activities</td>
+<td>OC2</td>
+<td>Professionals</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">96</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2010</td>
+<td>41281.07</td>
+<td>M</td>
+<td>Professional, scientific and technical activities</td>
+<td>OC6_7</td>
+<td>Skilled agricultural, forestry and fishery wor...</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">97</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2014</td>
+<td>49898.42</td>
+<td>M</td>
+<td>Professional, scientific and technical activities</td>
+<td>OC6_7</td>
+<td>Skilled agricultural, forestry and fishery wor...</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">98</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2018</td>
+<td>49343.55</td>
+<td>M</td>
+<td>Professional, scientific and technical activities</td>
+<td>OC6_7</td>
+<td>Skilled agricultural, forestry and fishery wor...</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">99</th>
+<td>Average annual earnings, full-time equivalent</td>
+<td>AVG_EAR_A_FTE</td>
+<td>A4</td>
+<td>Quadrennial</td>
+<td>2022</td>
+<td>49972.47</td>
+<td>M</td>
+<td>Professional, scientific and technical activities</td>
+<td>OC6_7</td>
+<td>Skilled agricultural, forestry and fishery wor...</td>
+<td>...</td>
+<td>0</td>
+<td>Zero</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+<td>_Z</td>
+<td>Not applicable</td>
+</tr>
+</tbody>
+</table>
+
+<p>100 rows × 26 columns</p>
+</div>
+</div>
+</div>
+</section>
+<section id="update-the-dataset-catalog" class="level2">
+<h2 class="anchored" data-anchor-id="update-the-dataset-catalog">6. Update the dataset catalog</h2>
+<p>Paths are relative to the data directory. Publication date, observation periods, response preparation time and download time are separate fields; response time is not a dataset update time. The semicolon-delimited catalog updates this dataflow’s record and retains other records and extra columns. An existing comma-delimited catalog is migrated on the first run.</p>
+<div id="5b9c4ddd" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>structure <span class="op">=</span> structures[datasets[<span class="dv">0</span>][<span class="st">"structure"</span>]]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>description <span class="op">=</span> structure.get(<span class="st">"descriptions"</span>, {}).get(<span class="st">"en"</span>, <span class="st">""</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>publication <span class="op">=</span> re.search(<span class="vs">r"Publication date:</span><span class="dv">\s</span><span class="op">*</span><span class="kw">(</span><span class="dv">\d</span><span class="op">{2}</span><span class="vs">/</span><span class="dv">\d</span><span class="op">{2}</span><span class="vs">/</span><span class="dv">\d</span><span class="op">{4}</span><span class="kw">)</span><span class="vs">"</span>, description)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>publication_date <span class="op">=</span> datetime.strptime(publication.group(<span class="dv">1</span>), <span class="st">"</span><span class="sc">%d</span><span class="st">/%m/%Y"</span>).date().isoformat() <span class="cf">if</span> publication <span class="cf">else</span> <span class="st">""</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> publication:</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"STATEC did not provide a recognizable publication date; catalog field left empty."</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> [row[<span class="st">"TIME_PERIOD"</span>] <span class="cf">for</span> row <span class="kw">in</span> rows]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>record <span class="op">=</span> {</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dataset_id"</span>: DATAFLOW,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dataflow_name"</span>: DATAFLOW.split(<span class="st">","</span>)[<span class="dv">1</span>],</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dataflow_label"</span>: structure[<span class="st">"name"</span>],</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"source_page_url"</span>: SOURCE_PAGE,</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"source_api_url"</span>: URL,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"bronze_json_path"</span>: BRONZE_FILE.relative_to(DATA_DIR).as_posix(),</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"silver_json_path"</span>: SILVER_FILE.relative_to(DATA_DIR).as_posix(),</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"silver_parquet_path"</span>: SILVER_PARQUET.relative_to(DATA_DIR).as_posix(),</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"publication_date"</span>: publication_date,</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"observation_period_start"</span>: <span class="bu">min</span>(periods),</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"observation_period_end"</span>: <span class="bu">max</span>(periods),</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"response_prepared_at"</span>: data[<span class="st">"meta"</span>][<span class="st">"prepared"</span>],</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"downloaded_at_utc"</span>: downloaded_at,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a464530e" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>catalog_rows <span class="op">=</span> []</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> <span class="bu">list</span>(record)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> CATALOG_FILE.exists():</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> CATALOG_FILE.<span class="bu">open</span>(encoding<span class="op">=</span><span class="st">"utf-8-sig"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        header <span class="op">=</span> <span class="bu">file</span>.readline()</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        delimiters <span class="op">=</span> [delimiter <span class="cf">for</span> delimiter <span class="kw">in</span> (<span class="st">";"</span>, <span class="st">","</span>) <span class="cf">if</span> <span class="st">"dataset_id"</span> <span class="kw">in</span> <span class="bu">next</span>(csv.reader([header], delimiter<span class="op">=</span>delimiter))]</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(delimiters) <span class="op">!=</span> <span class="dv">1</span>:</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"Catalog must have a recognizable dataset_id column: </span><span class="sc">{</span>CATALOG_FILE<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>.seek(<span class="dv">0</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        reader <span class="op">=</span> csv.DictReader(<span class="bu">file</span>, delimiter<span class="op">=</span>delimiters[<span class="dv">0</span>])</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        columns <span class="op">=</span> reader.fieldnames <span class="op">+</span> [column <span class="cf">for</span> column <span class="kw">in</span> record <span class="cf">if</span> column <span class="kw">not</span> <span class="kw">in</span> reader.fieldnames]</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>        catalog_rows <span class="op">=</span> <span class="bu">list</span>(reader)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">any</span>(<span class="va">None</span> <span class="kw">in</span> row <span class="cf">for</span> row <span class="kw">in</span> catalog_rows):</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"Catalog contains a row with extra fields: </span><span class="sc">{</span>CATALOG_FILE<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>matches <span class="op">=</span> [row <span class="cf">for</span> row <span class="kw">in</span> catalog_rows <span class="cf">if</span> row[<span class="st">"dataset_id"</span>] <span class="op">==</span> DATAFLOW]</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">len</span>(matches) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"Catalog contains duplicate records for </span><span class="sc">{</span>DATAFLOW<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> matches:</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>    matches[<span class="dv">0</span>].update(record)</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>    catalog_rows.append(record)</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>CATALOG_FILE.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> CATALOG_FILE.<span class="bu">open</span>(<span class="st">"w"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.DictWriter(<span class="bu">file</span>, fieldnames<span class="op">=</span>columns, delimiter<span class="op">=</span><span class="st">";"</span>)</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    writer.writeheader()</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>    writer.writerows(catalog_rows)</span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Updated </span><span class="sc">{</span>CATALOG_FILE<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Updated C:\src\_opendata\datasets.csv</code></pre>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

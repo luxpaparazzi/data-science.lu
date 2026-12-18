@@ -1,0 +1,150 @@
+---
+title: "Retired Code Snippets: Python Sampling and EDA"
+description: "Earlier standalone Python random sampling and exploratory analysis examples."
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+    include-in-header:
+      - _translations/adsense.html
+      - _translations/analytics.html
+      - text: '<meta name="robots" content="noindex,follow">'
+---
+
+Selected examples retained from the former Python page for review. Each block runs independently. Install dependencies with `python -m pip install numpy pandas matplotlib seaborn`.
+
+## Load and inspect a CSV
+
+```python
+from io import StringIO
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+csv_data = StringIO("""genre,year,rating,price,desc
+fiction,2019,4.2,12.0,first_book
+fiction,2020,4.6,18.0,second_book
+history,2020,3.8,20.0,history_book
+history,2021,4.0,16.0,another_book
+""")
+books = pd.read_csv(csv_data)  # For a file: pd.read_csv("books.csv")
+print("First rows:\n", books.head())
+books.info()
+print("Types:\n", books.dtypes)
+print("Genre counts:\n", books.value_counts("genre"))
+print("Genre proportions:\n", books.value_counts("genre", normalize=True))
+print("Numeric summaries:\n", books.describe())
+sns.histplot(data=books, x="rating")
+plt.show()
+```
+
+## Transform and aggregate
+
+```python
+import pandas as pd
+
+books = pd.DataFrame({"genre": ["fiction", "fiction", "history", "history"],
+                      "year": ["2019", "2020", "2020", "2021"],
+                      "price": [12.0, 18.0, 20.0, 16.0],
+                      "desc": ["first_book", "second_book", "history_book", "another_book"]})
+books["year"] = books["year"].astype(int)
+print("Books from 2019 or 2020:\n", books[books["year"].isin([2019, 2020])])
+print("Year range and unique years:", books["year"].min(), books["year"].max(),
+      books["year"].nunique())
+books["desc"] = books["desc"].str.replace("_", " ", regex=False)
+print("Readable descriptions:\n", books["desc"])
+airline_prices = pd.DataFrame({"route": ["A-B", "B-C"], "price": [120, 150]})
+prices_dict = airline_prices.to_dict()
+print("Price dictionary:", prices_dict)
+# Select numeric columns explicitly; variance and standard deviation use ddof=1.
+years = books.groupby("genre")[["year"]]
+print("Mean:\n", years.mean(), "\nSum:\n", years.sum(), "\nCount:\n", years.count())
+print("Variance:\n", years.var(), "\nStandard deviation:\n", years.std())
+print("Price SD by genre:\n", books.groupby("genre")["price"].std())
+print("Overall summaries:\n", books[["year", "price"]].agg(["mean", "std"]))
+unemployment = pd.DataFrame({"continent": ["Europe", "Europe", "Asia", "Asia"],
+                             "2019": [4.0, 6.0, 3.0, 5.0],
+                             "2020": [5.0, 7.0, 4.0, 6.0]})
+print("By continent:\n", unemployment.groupby("continent")[["2019", "2020"]]
+      .agg(["mean", "std"]))
+```
+
+## Python's random module
+
+Pseudorandom generators are not appropriate for security-sensitive use.
+
+```python
+import random
+
+random.seed(a=None, version=2)  # Default: seed from system entropy or time.
+random.seed(42)  # Reproducible sequence of calls.
+print("Float in [0, 1):", random.random())
+print("Integer in [0, 10):", random.randrange(10))
+print("Integer in [2, 10):", random.randrange(2, 10))
+print("Even integer in [2, 10):", random.randrange(2, 10, 2))
+print("Integer in [1, 10]:", random.randint(1, 10))  # Both ends inclusive.
+print("Sample without replacement:", random.sample(["A", "B", "C", "D"], k=2))
+print("Sample with counts:", random.sample(["red", "blue"], k=4, counts=[4, 2]))
+items = ["A", "B", "C"]
+print("One choice:", random.choice(items))
+random.shuffle(items)  # In place; returns None.
+print("Shuffled:", items)
+print("Uniform:", random.uniform(0, 10), "Normal:", random.gauss(0, 1))
+```
+
+## NumPy's legacy random API
+
+```python
+import numpy as np
+
+np.random.seed(42)  # Seeds NumPy's legacy global state, not Python's.
+print("Scalar in [0, 1):", np.random.random())
+print("Five floats:", np.random.random(5))
+print("3 x 2 floats:\n", np.random.random((3, 2)))
+print("Integer in [1, 10]:", np.random.randint(1, 11))  # Upper bound excluded.
+print("Integer in [1, 10):", np.random.randint(1, 10))
+items = np.array(["A", "B", "C"])
+print("One choice:", np.random.choice(items))
+np.random.shuffle(items)  # In place; returns None.
+print("Shuffled:", items)
+print("Uniform:", np.random.uniform(0, 10), "Normal:", np.random.normal(0, 1))
+```
+
+## Simulate distributions
+
+```python
+import numpy as np
+
+np.random.seed(42)
+normal = np.random.normal(0, 1, size=1000)        # Mean, standard deviation.
+binomial = np.random.binomial(10, 0.5, size=1000)  # Trials, success probability.
+poisson = np.random.poisson(5, size=1000)          # Expected event count.
+exponential = np.random.exponential(2, size=1000)  # Scale = 1 / rate.
+beta = np.random.beta(2, 5, size=1000)             # Shape parameters.
+lognormal = np.random.lognormal(0, 1, size=1000)   # Mean and SD of the log.
+mean = [0, 0]
+cov = [[1, 0.6], [0.6, 1]]
+multivariate = np.random.multivariate_normal(mean, cov, size=1000)
+for name, draws in [("normal", normal), ("binomial", binomial), ("poisson", poisson),
+                    ("exponential", exponential), ("beta", beta), ("lognormal", lognormal),
+                    ("multivariate", multivariate)]:
+    print(name, "shape:", draws.shape, "mean:", draws.mean(axis=0))
+```
+
+## NumPy's recommended generator
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)  # Independent of NumPy's legacy global state.
+print("Float:", rng.random(), "3 x 2 floats:\n", rng.random((3, 2)))
+print("Integer in [1, 10]:", rng.integers(1, 11))
+items = np.array(["A", "B", "C"])
+print("Choice:", rng.choice(items))
+rng.shuffle(items)
+print("Shuffled:", items)
+print("Uniform:", rng.uniform(0, 10), "Normal:", rng.normal(0, 1))
+```
+
+[All retired snippets](retired-code-snippets.qmd) · [Pandas and Sampling in the atlas](data-atlas.html#pandas_sampling)

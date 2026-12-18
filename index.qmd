@@ -1,0 +1,93 @@
+---
+title: "A blog about data"
+page-layout: full
+body-classes: home-landing
+format:
+  html:
+    toc: false
+---
+
+::::: {.home-page}
+
+:::: {.home-hero}
+
+::: {.home-hero-copy}
+
+[EXPLORE THE DATA LANDSCAPE]{.home-eyebrow}
+
+# The world of data.
+
+[From roles to tools—and real-world analysis.]{.home-hero-subtitle}
+
+Discover how data disciplines fit together, learn the tools and explore an analysis of real data.
+
+::: {.home-actions}
+[Explore the data atlas](data-atlas.html#data_disciplines){.home-button .home-button-primary}
+[See the analysis](experiments.qmd){.home-button .home-button-secondary}
+:::
+
+:::
+
+::: {.home-art aria-hidden="true"}
+<div class="home-art-header"><span>ROLES</span><span>TOOLS</span><span>ANALYSIS</span></div>
+<div class="home-art-plot"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="home-art-bottom"><span>EXPLORE</span><span>CONNECT</span><span>UNDERSTAND</span></div>
+:::
+
+::::
+
+::: {.home-section-heading}
+
+[START EXPLORING]{.home-eyebrow}
+
+## Explore the world of data
+
+Start with the people and disciplines, explore the tools, or see how an investigation comes together.
+
+:::
+
+:::: {.home-grid}
+
+::: {.home-card}
+[01 / ROLES AND DISCIPLINES]{.home-card-label}
+
+### Understand the landscape
+
+Explore what data professionals do and how disciplines such as data engineering, analytics, statistics and data science connect.
+
+[Explore the overview](data-atlas.qmd){.home-card-link}
+:::
+
+::: {.home-card}
+[02 / TOOLS]{.home-card-label}
+
+### Put tools to work
+
+Explore Python and SQL through infographics and copyable code examples.
+
+[Explore Python](data-atlas.html#python-overview){.home-card-link} · [Explore SQL](data-atlas.html#sql-overview){.home-card-link}
+:::
+
+::: {.home-card}
+[03 / REAL-WORLD ANALYSIS]{.home-card-label}
+
+### Follow an investigation
+
+Follow an exploratory analysis of Luxembourg salary data, from data preparation to results and their limitations.
+
+[Explore the analysis](experiments.qmd){.home-card-link}
+:::
+
+::::
+
+::: {.home-about}
+
+### A curious mind behind the data
+
+This is a personal project by André Pletschette: a place to share what I learn, explore and build.
+
+[More about the author](about.qmd){.home-card-link}
+
+:::
+
+:::::

@@ -1,0 +1,96 @@
+project:
+  type: website
+  pre-render: _translations/build-notebooks.ts
+  post-render: _translations/publish-atlas.ts
+  resources:
+    - assets/data_atlas
+    - robots.txt
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+    - "*.md"
+    - "**/*.md"
+    - "*.Rmd"
+    - "**/*.Rmd"
+    - "*.ipynb"
+    - "**/*.ipynb"
+    - "!assets/data_atlas/"
+
+website:
+  title: "A blog about data"
+  site-url: https://www.data-science.lu
+  open-graph: true
+  cookie-consent:
+    type: express
+  navbar:
+    title: false
+    logo: logo.png
+    left:
+      - text: "The data atlas"
+        menu:
+          - href: /data-atlas.html#data_disciplines
+            text: Data Disciplines
+          - href: /data-atlas.html#data_analytics_introduction
+            text: Data Analytics
+          - href: /data-atlas.html#data_quality_integration_harmonization
+            text: Data Preparation and Exploration
+          - href: /data-atlas.html#data_analysis_introduction
+            text: Data Analysis / Business Analytics
+          - href: /data-atlas.html#business_intelligence_introduction
+            text: Business Intelligence
+          - href: /data-atlas.html#data_science_introduction
+            text: Data Science
+          - href: /data-atlas.html#descriptive_statistics
+            text: Statistics
+          - href: /data-atlas.html#ai_ml_hierarchy
+            text: Machine Learning
+          - href: /data-atlas.html#data_visualization_principles
+            text: Data Visualization
+          - href: /data-atlas.html#relational_data_modelling
+            text: Data Modelling
+          - href: /data-atlas.html#data_engineering_introduction
+            text: Data Engineering
+      - text: Tools
+        menu:
+          - href: /data-atlas.html#python-overview
+            text: Python
+          - href: /data-atlas.html#sql-overview
+            text: SQL
+          - href: /data-atlas.html#git-overview
+            text: Git
+      - href: experiments.qmd
+        text: Experiments
+      - href: about.qmd
+        text: About the author
+      - href: blog.qmd
+        text: Blog
+    right:
+      - text: "English"
+        href: index.qmd
+      - text: "Français"
+        href: fr/index.qmd
+      - text: "Deutsch"
+        href: de/index.qmd
+
+lang: en
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+    include-in-header:
+      - _translations/adsense.html
+      - _translations/analytics.html
+    include-after-body:
+      - _translations/available-pages.html
+      - _translations/navigation.html
+      - _translations/publication-date.html
+      - _translations/fragment-position.html
+      - _translations/section-headings.html
+
+
+
+
+

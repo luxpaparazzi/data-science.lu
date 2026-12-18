@@ -1,0 +1,59 @@
+---
+title: "Disciplines des données"
+date: 2026-11-25
+page-layout: full
+format:
+  html:
+    toc: false
+image: "disciplines-diagram.svg"
+categories: ["Data Science", "Ingénierie des données", "Analyse de données", "Business Intelligence"]
+description: "Présentation des disciplines des données, de leurs responsabilités, de leurs résultats et de leur contribution aux décisions."
+---
+
+::: {.disciplines-wrap}
+![](disciplines-diagram.svg){#infographic-data-disciplines .disciplines-diagram alt="Schéma des disciplines et des flux de données"}
+:::
+
+Une même question métier peut mobiliser plusieurs disciplines : les ingénieurs préparent les données, les équipes BI rendent les indicateurs accessibles, et les analystes et data scientists interprètent les résultats. Les frontières restent souples et les intitulés de poste ne décrivent pas toujours tout le travail effectué.
+
+Dans cette vue d'ensemble, la [data analytics](../data-analytics.qmd) englobe la business intelligence, l'analyse de données / business analytics et la science des données.[^bmc-daa][^oracle-da][^tableau-conflict] Le data engineering soutient ces disciplines en fournissant des données fiables. Les statistiques et le machine learning apportent des méthodes utiles à plusieurs domaines. D'autres organisations peuvent définir ces frontières autrement, et une équipe peut intervenir dans plusieurs domaines.
+
+Les [statistiques](../stats-foundations.qmd) éclairent de nombreux domaines, le [machine learning](../machine-learning-foundations.qmd) s'appuie sur certains concepts statistiques, et la science des données combine ces approches avec la connaissance du domaine. Ces pages sont en anglais en attendant leur traduction.
+
+Infographies associées : [analyse de données / business analytics](../data-analysis-foundations.qmd#infographic-data-analysis), [business intelligence](../business-intelligence-foundations.qmd#infographic-business-intelligence) et [science des données](../data-science-foundations.qmd#infographic-data-science).
+
+## Relations entre les disciplines des données
+
+Les flèches montrent comment le travail peut circuler entre les équipes. Ce parcours n'est pas forcément linéaire : une analyse peut faire naître de nouveaux besoins en données, tandis qu'un modèle peut alimenter des rapports réguliers.
+
+- **Ingénierie des systèmes et bases de données** : fournit l'infrastructure nécessaire aux systèmes opérationnels et aux plateformes de données.
+- **Systèmes, utilisateurs et responsables des données** : produisent, maintiennent ou supervisent la qualité des données opérationnelles, qui sont ensuite collectées et traitées par le data engineering.
+- [**Data engineering**](../data-engineering-foundations.qmd) : fournit des jeux de données préparés à la business intelligence et à la science des données. Les prédictions, prévisions, scores et autres données produits par la science des données peuvent également être intégrés à la plateforme et mis à disposition par la business intelligence.
+- [**Business intelligence**](../business-intelligence-foundations.qmd) : fournit des tableaux de bord, rapports et KPI utilisables directement par la direction ou pour des analyses métier complémentaires.
+- [**Science des données**](../data-science-foundations.qmd) : applique des méthodes statistiques, l'expérimentation et l'apprentissage automatique pour produire des modèles, prédictions et résultats analytiques. Ses résultats peuvent directement soutenir la business analytics ou être intégrés à la plateforme de données pour une utilisation récurrente.
+- [**Analyse de données / business analytics**](../data-analysis-foundations.qmd) : combine données, rapports et résultats analytiques avec les connaissances métier, par exemple en vente, marketing, finance ou ressources humaines, pour produire des enseignements exploitables, recommandations et études de cas.
+- **Direction** : utilise les informations métier et les résultats analytiques pour prendre des décisions fondées sur les données.
+
+La gouvernance, la qualité et la sécurité des données sont des préoccupations transversales tout au long de la chaîne de valeur. Elles favorisent l'exactitude, la cohérence, la fiabilité, un accès approprié et la conformité réglementaire.
+
+## Description des disciplines
+
+| Discipline | Description / tâches | Entrées / sorties | Outils |
+|---|---|---|---|
+| [**Business intelligence (BI)**](../business-intelligence-foundations.qmd) | Rend l'information accessible au moyen de rapports récurrents, tableaux de bord, visualisations et vues de KPI. Définit les indicateurs, règles métier et modèles sémantiques pour assurer la cohérence du reporting et l'analyse en libre-service. Ses résultats soutiennent la direction et les analyses métier complémentaires.[^ibm-bi][^ms-semantic] | **Entrées :** jeux de données préparés, prédictions et scores intégrés, définitions de KPI, règles métier<br>**Sorties :** tableaux de bord automatisés, rapports, vues de KPI, modèles sémantiques | Power BI, Tableau, Looker, SQL |
+| [**Analyse de données / business analytics**](../data-analysis-foundations.qmd) | Examine des questions métier précises, évalue la performance, identifie des tendances et leurs causes, et interprète les résultats à l'aide d'une expertise métier. Combine les informations de la BI et de la science des données avec les connaissances du domaine, par exemple pour évaluer les ventes ou l'efficacité d'une campagne marketing. Peut utiliser des statistiques descriptives, corrélations, analyses de tendances, tests d'hypothèses et autres méthodes quantitatives pour soutenir les décisions et élaborer des recommandations.[^bmc-daa][^coursera-analysis][^tableau-conflict] | **Entrées :** données préparées, tableaux de bord, rapports, prédictions, résultats analytiques, questions et connaissances métier<br>**Sorties :** enseignements exploitables, explications, recommandations, études de cas | Excel, SQL, Power BI, Python, R |
+| [**Science des données**](../data-science-foundations.qmd) | Utilise l'analyse statistique et exploratoire, l'expérimentation et l'apprentissage automatique pour découvrir des tendances, développer et valider des modèles et produire des résultats analytiques. Ses tâches comprennent les prévisions, la classification, la segmentation, le scoring, les tests d'hypothèses et l'évaluation de modèles. Les prédictions et données dérivées réutilisables peuvent être intégrées à la plateforme pour la BI et d'autres applications.[^aws-ds][^ibm-pa] | **Entrées :** jeux de données préparés, variables pour le ML, observations et résultats historiques, objectifs analytiques<br>**Sorties :** modèles prédictifs, prévisions, prédictions, scores, segments, enseignements, résultats d'expériences, recommandations | Python, R, Knime, outils statistiques et bibliothèques de machine learning |
+| [**Data engineering**](../data-engineering-foundations.qmd) | Construit et exploite des pipelines et plateformes de données. Collecte, intègre, nettoie, transforme, modélise, stocke et orchestre les données pour fournir des jeux fiables à la BI et à la science des données. Intègre aussi les résultats analytiques, comme les prédictions, prévisions et scores, aux entrepôts ou lacs de données afin de les rendre réutilisables.[^coursera-de-intro][^coursera-de-vs-ds] | **Entrées :** données des systèmes sources, API, fichiers, journaux, résultats de la science des données<br>**Sorties :** jeux de données préparés et enrichis, tables de faits, tables de dimensions, variables pour le ML | SQL, Spark, Databricks, Airflow, Azure Data Factory, dbt |
+| **Systèmes, utilisateurs et responsables des données** | Les systèmes opérationnels et utilisateurs produisent, collectent, modifient et maintiennent les données sources dans le cadre des processus métier. Les responsables des données supervisent leurs définitions, leur cohérence et leur qualité, y compris au-delà des systèmes sources. | **Entrées :** processus métier, transactions, saisies, applications sources<br>**Sorties :** données opérationnelles, définitions associées et règles de qualité | ERP, CRM, SIRH, tableurs, applications opérationnelles |
+| **Ingénierie des systèmes et bases de données** | Fournit et maintient l'infrastructure des systèmes opérationnels et des plateformes de données, notamment les bases de données, serveurs, stockages, systèmes de fichiers et infrastructures cloud. | **Entrées :** besoins d'infrastructure et de plateforme<br>**Sorties :** bases de données, serveurs, stockage, plateformes cloud | SQL Server, Oracle, Azure, AWS, Linux, Windows Server |
+| **Direction** | Évalue la performance, les enseignements, prévisions, recommandations et études de cas afin de prendre des décisions stratégiques et opérationnelles, définir des objectifs et hiérarchiser les actions. | **Entrées :** tableaux de bord, rapports, KPI, enseignements, recommandations, études de cas<br>**Sorties :** décisions, objectifs, priorités, actions | Plateformes BI, systèmes de planification et d'aide à la décision |
+
+## Spécialisations connexes
+
+| Discipline | Description / tâches | Entrées / sorties | Outils |
+|---|---|---|---|
+| [**Machine learning engineering**](../machine-learning-foundations.qmd#machine-learning-engineering) | Met les modèles d'apprentissage automatique en production au moyen de pipelines d'entraînement automatisés, du déploiement, de la mise à disposition, de la surveillance et du réentraînement. Le MLOps contribue à l'exploitation fiable et à la gestion du cycle de vie des systèmes de ML en production.[^aws-mlops][^aws-sagemaker-mlops] | **Entrées :** modèles entraînés, logique de scoring, variables, pipelines d'entraînement<br>**Sorties :** prédictions en production, services de modèles, systèmes ML surveillés | Python, MLflow, Airflow, Docker, outils cloud de ML |
+
+L'analyse de données / business analytics et la science des données peuvent toutes deux utiliser des méthodes statistiques, notamment la régression, les tests d'hypothèses, la segmentation et l'évaluation d'expériences. Elles se distinguent principalement par le but et les résultats habituels de leur travail, plutôt que par l'utilisation exclusive de méthodes ou d'outils particuliers.[^bmc-daa][^aws-ds]
+
+{{< include ../_translations/references.qmd >}}

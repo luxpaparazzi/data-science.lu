@@ -1,0 +1,21 @@
+---
+title: "Retired Code Snippets for Review"
+description: "Selected earlier examples retained for review during the Data Atlas migration."
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+    include-in-header:
+      - _translations/adsense.html
+      - _translations/analytics.html
+      - text: '<meta name="robots" content="noindex,follow">'
+---
+
+These selected examples cover material or self-contained setups that are not fully represented in the current Data Atlas. They are retained for review rather than presented as the current primary reference.
+
+- [Python sampling and exploratory analysis](retired-code-snippets-python.qmd)
+- [Analysis, visualization and engineering](retired-code-snippets-analysis.qmd)
+- [SQL Server example data](retired-code-snippets-sql.qmd)
+
+[Open the Data Atlas](data-atlas.html#data_disciplines)

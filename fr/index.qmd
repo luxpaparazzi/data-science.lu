@@ -1,0 +1,93 @@
+---
+title: "Un blog sur les données"
+page-layout: full
+body-classes: home-landing
+format:
+  html:
+    toc: false
+---
+
+::::: {.home-page}
+
+:::: {.home-hero}
+
+::: {.home-hero-copy}
+
+[DÉCOUVRIR L'UNIVERS DES DONNÉES]{.home-eyebrow}
+
+# L'univers des données.
+
+[Des métiers aux outils, jusqu'à l'analyse de données réelles.]{.home-hero-subtitle}
+
+Découvrez comment les disciplines des données s'articulent, explorez les outils et suivez une analyse de données réelles.
+
+::: {.home-actions}
+[Explorer l'atlas des données](../data-atlas.html#data_disciplines){.home-button .home-button-primary}
+[Voir l'analyse](experiments.qmd){.home-button .home-button-secondary}
+:::
+
+:::
+
+::: {.home-art aria-hidden="true"}
+<div class="home-art-header"><span>MÉTIERS</span><span>OUTILS</span><span>ANALYSE</span></div>
+<div class="home-art-plot"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="home-art-bottom"><span>EXPLORER</span><span>RELIER</span><span>COMPRENDRE</span></div>
+:::
+
+::::
+
+::: {.home-section-heading}
+
+[COMMENCER L'EXPLORATION]{.home-eyebrow}
+
+## Explorer l'univers des données
+
+Découvrez les métiers et les disciplines, explorez les outils ou suivez une étude pratique.
+
+:::
+
+:::: {.home-grid}
+
+::: {.home-card}
+[01 / MÉTIERS ET DISCIPLINES]{.home-card-label}
+
+### Comprendre le paysage
+
+Découvrez les activités des professionnels des données et les liens entre ingénierie, analyse, statistiques et data science.
+
+[Explorer la vue d'ensemble (en anglais)](../data-atlas.qmd){.home-card-link}
+:::
+
+::: {.home-card}
+[02 / OUTILS]{.home-card-label}
+
+### Utiliser les outils
+
+Découvrez Python et SQL à travers des infographies et des exemples de code à copier. Ces pages sont en anglais.
+
+[Explorer Python](../data-atlas.html#python-overview){.home-card-link} · [Explorer SQL](../data-atlas.html#sql-overview){.home-card-link}
+:::
+
+::: {.home-card}
+[03 / ANALYSE DE DONNÉES RÉELLES]{.home-card-label}
+
+### Suivre une étude
+
+Suivez une analyse exploratoire des salaires au Luxembourg, de la préparation des données aux résultats et à leurs limites.
+
+[Explorer l'analyse](experiments.qmd){.home-card-link}
+:::
+
+::::
+
+::: {.home-about}
+
+### Un esprit curieux derrière les données
+
+Ce projet personnel d'André Pletschette est un espace pour partager mes découvertes, mes apprentissages et mes réalisations.
+
+[En savoir plus sur l'auteur](about.qmd){.home-card-link}
+
+:::
+
+:::::

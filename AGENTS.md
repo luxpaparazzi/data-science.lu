@@ -1,0 +1,85 @@
+# Project instructions
+
+## Purpose and structure
+
+- This is a multilingual Quarto educational site about the world of data, from roles and methods to tools and real-world analysis. Write concise, visitor-facing explanations.
+- The Data Atlas is integrated at `data-atlas.qmd` within the site's navigation. It embeds the supplied reader at `assets/data_atlas/index.html` without modifying it; preserve topic links and browser history in the surrounding page. The reader's catalogue is `assets/data_atlas/infographics.json`. Follow the detailed atlas conventions in `assets/data_atlas/INSTRUCTIONS.md`.
+- The integrated atlas uses the available screen width, with wide-screen graphics aligned near the sidebar. Keep site navigation and language icons in the top bar, and atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the atlas toolbar; its logo restores normal navigation.
+- The integrated atlas selects graphics automatically; keep orientation changes, horizontal graphic panels and the current reading position working in the iframe. Image links open the landscape SVG or PNG regardless of display orientation, and topic search is accessible from the atlas toolbar. Preserve the supplied files unchanged unless explicitly authorized; layout comparison is for testing only.
+- Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
+- Curated explanations from the former discipline pages live in `_translations/atlas-notes.qmd` and appear below their matching atlas graphics; keep the supplied reader unchanged.
+- Keep the atlas chapters in catalogue order. Data Analytics is an editorial umbrella for Data Analysis / Business Analytics, Business Intelligence and Data Science; Data Engineering supports them. These are useful relationships, not universal job boundaries.
+- Keep shared topics in one primary chapter, with related links where appropriate. Statistics and machine learning are transversal; experimental design belongs to Statistics.
+- On other site pages, the Data Atlas and Tools headings both open dropdown menus. The Data Atlas menu links to chapter introductions; Tools contains only the top-level Python, SQL and Git introductions. Preserve accessible mouse, keyboard and touch navigation and links back to the main site.
+- On mobile, keep the site header compact, with navigation wrapping onto additional lines instead of scrolling and search on the right. Atlas swipes navigate topics without intercepting horizontally scrollable graphics or code.
+- On every atlas-related update, inspect the latest supplied atlas catalogue and files for new, changed or removed topics, refresh the published resources and affected site links, and verify paths, targets and rendering. Treat the supplied atlas files as read-only unless explicitly authorized to edit them.
+- Preserve existing URLs and meaningful fragment links when migrating. Original QMD sources are retained for reference; `_translations/publish-atlas.ts` publishes redirects to the current atlas.
+- Selected old examples that add value beyond the atlas belong in the retired-code-snippets review pages. Keep runnable examples self-contained, explain their assumptions and distinguish illustrative data from real evidence.
+
+## Graphics and examples
+
+- Keep SVGs editable, readable and consistent with the existing atlas visual language. Do not remove originals without approval.
+- Provide descriptive text, stable IDs, appropriate related links, and commented copyable examples where code helps. Verify formulae, examples, units and calculations; conceptual graphics need not have artificial code.
+- Avoid duplicated explanations and graphics unless the extra context serves a clear purpose.
+
+## Localization and search
+
+- Maintain English, French and German site navigation and preserve language preference; use explicit English fallback where a translation does not exist. Hide language flags on pages with no translations.
+- The production canonical URL is `https://www.data-science.lu`. Maintain the sitemap, robots file, meaningful titles and descriptions, and crawlable links. Do not promise search rankings.
+- Atlas fragments are navigation within one page, not separately indexable topic URLs. Do not list fragments as separate sitemap entries.
+- Google Analytics 4 uses `_translations/analytics.html` with Quarto's express cookie consent, which blocks the Google script itself until tracking is accepted. Quarto's built-in Analytics integration loads that script before consent. AdSense is gated by targeting consent and has separate consent requirements; the embedded atlas reader is not instrumented.
+
+## Validation
+
+- Reuse the verified commands below. Choose the smallest relevant test set and combine related tests in one invocation. Do not retry equivalent command variations without a concrete reason, and do not repeatedly request approval for substantially the same command.
+- Run the full render for site changes; it runs the configured pre- and post-render scripts. Check the atlas, legacy redirects, graphics, navigation, links and mobile layouts as relevant.
+- Keep the shared browser preview in landscape orientation; restore it after any portrait testing.
+- Run example code with suitable dependencies and verify meaningful results. Respect SQL dialects and disclose when a database-specific example has not been run on its target database.
+- Do not overwrite or delete unrelated user changes. Preserve generated and original files unless a task explicitly calls for changing them.
+
+### Verified Windows PowerShell commands
+
+Run these from the repository root:
+
+```powershell
+quarto render --no-execute
+```
+
+```powershell
+& 'C:\Program Files\Quarto\bin\tools\x86_64\deno.exe' test --allow-read --allow-write --allow-run _translations\atlas-frame_test.ts _translations\build-notebooks_test.ts _translations\publish-atlas_test.ts
+```
+
+For a narrower change, use the same Deno command with only the relevant test file or files. Check the worktree and whitespace with:
+
+```powershell
+git --no-pager status --short
+git --no-pager -c core.safecrlf=false diff --check
+```
+
+The local preview uses `http://127.0.0.1:18765/`. Reuse a responsive existing preview instead of starting another server. Check it with:
+
+```powershell
+curl.exe --noproxy '*' -I http://127.0.0.1:18765/data-atlas.html
+```
+
+If needed, start this non-caching preview as a long-running process; it serves the rendered `_site` directory and avoids stale browser previews:
+
+```powershell
+@'
+import functools
+import http.server
+
+class PreviewHandler(http.server.SimpleHTTPRequestHandler):
+    def send_head(self):
+        if 'If-Modified-Since' in self.headers:
+            del self.headers['If-Modified-Since']
+        return super().send_head()
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+handler = functools.partial(PreviewHandler, directory=r'C:\src\data-science.lu\_site')
+http.server.ThreadingHTTPServer(('127.0.0.1', 18765), handler).serve_forever()
+'@ | python -u -
+```

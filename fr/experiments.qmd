@@ -1,0 +1,20 @@
+---
+title: "Expériences"
+description: "Explorations pratiques, notebooks associés et idées pour la suite."
+---
+
+Cet espace présente des explorations pratiques : les approches essayées, la préparation des données et les limites des résultats.
+
+## Évolution des salaires : une première analyse
+
+Le [notebook sur l'évolution des salaires](Analysis/salary_evolution_notebook.ipynb) explore des observations du STATEC au Luxembourg et compare une régression linéaire simple à une référence sur la dernière enquête. Il s'agit d'un exemple pédagogique, pas d'une prévision fiable : une seule période est réservée au test et les résumés mélangent des groupes qui se chevauchent.
+
+L'analyse utilise les données du [notebook de préparation des salaires STATEC](<Data preparations/salaire_annuel_secteur_notebook.ipynb>), qui conserve la réponse d'origine et prépare un jeu de données décodé. Un [notebook sur les salaires européens](<Data preparations/european_wages_notebook.ipynb>) distinct explore le nettoyage et la restructuration de données historiques.
+
+## Pistes pour la suite
+
+Ces pistes ne sont pas encore des expériences réalisées :
+
+- Comparer des secteurs ou professions individuels plutôt que des groupes qui se chevauchent.
+- Examiner les salaires corrigés de l'inflation et les pondérations adaptées à la population.
+- Évaluer les modèles sur davantage de périodes d'enquête avant d'envisager des prévisions.

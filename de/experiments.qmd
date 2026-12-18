@@ -1,0 +1,20 @@
+---
+title: "Experimente"
+description: "Praktische Datenexplorationen, zugehörige Notebooks und Ideen für weitere Arbeiten."
+---
+
+Hier geht es um praktische Untersuchungen: Was wurde ausprobiert, wie wurden die Daten aufbereitet und welche Grenzen haben die Ergebnisse?
+
+## Gehaltsentwicklung: eine erste Analyse
+
+Das [Notebook zur Gehaltsentwicklung](Analysis/salary_evolution_notebook.ipynb) untersucht luxemburgische STATEC-Gehaltsdaten und vergleicht eine einfache lineare Regression mit einer Referenz für die letzte Erhebung. Es ist ein Lehrbeispiel, keine verlässliche Prognose: Nur eine Erhebungsperiode dient als Test und die Zusammenfassungen enthalten überlappende Gruppen.
+
+Die Analyse nutzt Daten aus dem [Notebook zur STATEC-Gehaltsaufbereitung](<Data preparations/salaire_annuel_secteur_notebook.ipynb>), das die ursprüngliche Antwort bewahrt und einen dekodierten Datensatz erstellt. Ein separates [Notebook zu europäischen Löhnen](<Data preparations/european_wages_notebook.ipynb>) untersucht die Bereinigung und Umformung historischer Lohndaten.
+
+## Ideen für weitere Untersuchungen
+
+Diese Möglichkeiten sind noch keine abgeschlossenen Experimente:
+
+- Einzelne Branchen oder Berufe statt überlappender Gruppen vergleichen.
+- Inflationsbereinigte Löhne und geeignete Bevölkerungsgewichte untersuchen.
+- Modelle über weitere historische Erhebungen hinweg auswerten, bevor Prognosen erwogen werden.

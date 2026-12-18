@@ -1,0 +1,47 @@
+---
+title: "Démonstration du blog de données"
+search: false
+---
+
+Ce site combine des pages Quarto statiques et des notebooks Jupyter. Toutes les pages publiées partagent la même navigation et le même thème.
+
+## Explorer le site
+
+- [Accueil](index.qmd) : présentation du site.
+- [Disciplines des données](data-disciplines.qmd) : aperçu des métiers liés aux données.
+- [À propos de l'auteur](about.qmd) : parcours et point de vue.
+- [Blog](blog.qmd) : point de départ des futurs articles.
+
+## Suivre le parcours des données salariales
+
+1. [Préparer les données du STATEC](Data%20preparations/salaire_annuel_secteur_notebook.ipynb) : télécharger la réponse source dans bronze, puis créer les fichiers silver JSON et Parquet et mettre à jour le catalogue.
+2. [Analyser l'évolution des salaires](Analysis/salary_evolution_notebook.ipynb) : lire le fichier Parquet silver, explorer les revenus en équivalent temps plein et essayer un petit exemple d'apprentissage automatique.
+
+Le notebook de préparation écrase les fichiers de données locaux lorsqu'il est exécuté. L'analyse utilise des groupes qui se chevauchent et seulement quatre années d'enquête ; son exemple d'apprentissage automatique est illustratif et ne constitue pas une prévision fiable.
+
+## Un autre notebook
+
+[Salaires moyens européens](Data%20preparations/european_wages_notebook.ipynb) présente un autre traitement qui télécharge et restructure un tableau public.
+
+<details>
+<summary>Informations pour les contributeurs du site</summary>
+
+## Travailler avec le site
+
+Modifiez les pages statiques `.qmd` et ouvrez les notebooks `.ipynb` originaux dans VS Code pour exécuter les cellules et voir les résultats en ligne. Quarto utilise les résultats enregistrés sans réexécuter les notebooks lors d'une publication normale. Les données, leurs libellés d'origine et les résultats enregistrés ne sont pas traduits.
+
+Les articles `.qmd` sont ajoutés automatiquement au blog et triés du plus récent au plus ancien selon le champ `date: YYYY-MM-DD` de leur en-tête. Les pages d'accueil, de présentation, de blog et de démonstration ainsi que les notebooks sont exclus. Conservez la même date dans chaque traduction d'un article.
+
+Exécutez les notebooks explicitement pour actualiser leurs résultats. Les notebooks de préparation et des salaires européens téléchargent des données et écrivent des fichiers lorsqu'ils sont exécutés.
+
+## Maintenir les traductions
+
+Les drapeaux permettent de passer entre l'anglais, le français et l'allemand. Les pages statiques traduites se trouvent dans `fr` et `de`, et les textes des notebooks dans `_translations/fr` et `_translations/de`. Les notebooks originaux sont les seules copies du code à maintenir. Une étape avant publication construit les pages traduites à partir de ces originaux et réutilise leurs résultats enregistrés, sans les exécuter.
+
+Les nouvelles pages et les nouveaux notebooks peuvent être publiés avant leur traduction : le sélecteur de langue dirige vers la page anglaise lorsqu'une page traduite manque. Les notebooks sont détectés automatiquement. Pour en traduire un, ajoutez un fichier JSON portant son nom dans le dossier de traduction de la langue ; ne modifiez pas les notebooks traduits générés. Les cellules sans traduction, vides ou périmées restent en anglais et sont signalées lors de la publication. Mettez à jour les entrées `sources` et `cells` correspondantes lorsque la traduction est prête. Les pages statiques traduites sont maintenues séparément. Les libellés du schéma sont maintenus dans `_translations/fr/diagram.json` et `_translations/de/diagram.json` ; les libellés manquants restent en anglais.
+
+Lorsqu'un notebook source est déplacé ou supprimé, ses traductions générées obsolètes sont conservées dans `_translations/.orphaned/` sans être publiées.
+
+Git ignore tous les notebooks sous `fr` et `de`, y compris les nouveaux notebooks générés. Pour maintenir un notebook traduit manuellement, ajoutez-le avec `git add -f` ; les notebooks déjà suivis restent suivis.
+
+</details>

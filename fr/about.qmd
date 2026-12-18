@@ -1,0 +1,53 @@
+---
+title: "À propos de l'auteur"
+---
+
+::: {.about-page}
+::: {.about-hero}
+![](../logo.png){.about-logo fig-alt="Logo personnel"}
+
+::: {.about-hero-text}
+## André Pletschette
+
+Ingénieur de données, praticien de la BI et apprenant tout au long de la vie, attaché à transformer les données en décisions éclairées.
+
+[Me retrouver sur LinkedIn](https://www.linkedin.com/in/apletschette/){target="_blank" rel="noopener noreferrer"}
+:::
+:::
+
+::: {.about-section}
+### Mon parcours
+
+J'ai obtenu en 2006 un diplôme en informatique à la Hochschule Kaiserslautern, en Allemagne. Depuis, j'ai travaillé dans différents domaines informatiques, en mettant particulièrement l'accent sur les données et les systèmes d'information.
+
+Entre 2024 et 2025, j'ai obtenu un master en informatique à l'UTBM, avec une spécialisation en science des données, cloud computing et sécurité.
+
+Associée à des formations régulières sur LinkedIn Learning, cette expérience m'a permis de renforcer mes bases pratiques et académiques. J'aime apprendre en continu, partager des connaissances pratiques et utiliser des outils open source pour construire des solutions de données robustes et efficaces.
+:::
+
+::: {.about-section}
+### Mon activité
+
+Depuis 2024, je travaille pour Losch Group, un importateur automobile au Luxembourg, où je conçois et maintiens des pipelines de données et des solutions de business intelligence pour plusieurs départements.
+
+Ce site est un projet personnel sans lien avec mon travail chez Losch. J'y documente des expériences, des enseignements et des idées issus de mes projets de données.
+:::
+
+::: {.about-section}
+### Mon avis sur l'intelligence artificielle (IA)
+
+L'intelligence artificielle peut transformer de nombreux aspects de nos vies, des processus métier aux expériences personnelles. Il est toutefois essentiel de considérer les systèmes d'IA comme des outils susceptibles de se tromper, qui nécessitent une conception, des tests et une surveillance soigneux. Je défends la transparence, la responsabilité et le contrôle humain dans leur développement et leur déploiement.
+
+Ne supposez jamais qu'une affirmation est correcte simplement parce qu'un système d'IA l'a produite. Vérifiez les résultats et évaluez leur pertinence et leur exactitude !
+
+Pour ce site, j'utilise des outils d'IA pour m'aider à créer et modifier du contenu, que je vérifie toujours. J'ai notamment utilisé GitHub Copilot pour accélérer le développement et ChatGPT pour réfléchir et rédiger. Le logo a été généré avec l'outil de génération d'images de ChatGPT.
+:::
+
+::: {.about-section .about-highlight}
+### Au-delà de la technologie
+
+Je joue également de la trompette à la Groussbus-Waler Musek. Depuis 2025, je préside son conseil d'administration et contribue à son site web construit avec Drupal.
+
+[Visiter le site de la Groussbus-Waler Musek](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
+:::
+:::

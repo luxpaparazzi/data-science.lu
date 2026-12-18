@@ -1,0 +1,9 @@
+---
+title: "Blog"
+metadata-files:
+  - ../_translations/blog-de.yml
+listing:
+  id: data-blog
+  categories: numbered
+  sort: "date desc"
+---

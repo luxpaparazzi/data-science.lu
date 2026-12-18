@@ -1,0 +1,938 @@
+---
+title: "Statistics"
+date: 2026-12-15
+description: "Statistics, from descriptive measures and probability to inference and regression."
+categories: ["Data Science", "Statistics", "Probability", "Hypothesis Testing", "Python"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+Statistics provides mathematical methods for describing data, reasoning about uncertainty and assessing evidence. [Data Science](data-science-foundations.qmd) applies these methods to investigations, while [Machine Learning](machine-learning-foundations.qmd) uses them to develop and evaluate models. These methods also support work in many other disciplines.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how these fields connect.
+
+## Descriptive Statistics and Probability
+
+### Descriptive Statistics, Position and Dispersion {#descriptive-statistics}
+
+![](assets/stat-graphs/descriptive_statistics.svg){#infographic-descriptive-statistics .stats-graphic alt="Descriptive statistics: mean, median, mode, quantiles, box plot fences and whiskers, range, variance and standard deviation."}
+
+The best summary depends on the data. A few extreme values can pull the mean away from the median, so comparing both with a box plot can reveal a skewed distribution. A point beyond an outlier fence deserves investigation, not automatic removal; it may be an error or a meaningful observation.
+
+Related infographics: [Sampling Distributions](#infographic-sampling-distributions) and [Covariance and Correlation](#infographic-covariance-correlation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use the observations in the graphic. Install [NumPy](https://numpy.org/) for the quantile and box plot examples: `python -m pip install numpy`. The quartiles use linear interpolation.
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Mean, median and mode
+
+```python
+from statistics import mean, median, mode
+
+values = [-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34]
+# Central tendency: mean = sum / n; median = middle value; mode = most frequent.
+print(f"Mean: {mean(values):.2f}")  # 7.41
+print(f"Median: {median(values)}")  # 7
+print(f"Mode: {mode(values)}")      # 4
+```
+:::
+
+::: stats-example-cell
+
+#### Quartiles and percentiles
+
+```python
+import numpy as np
+
+values = [-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34]
+# Quantiles: quartiles divide the ordered data into four intervals.
+q1, q2, q3 = np.percentile(values, [25, 50, 75], method="linear")
+print(f"Q1: {q1:g}, median: {q2:g}, Q3: {q3:g}")  # 4, 7, 10
+print("Quintiles:", np.percentile(values, [20, 40, 60, 80]))
+print("Deciles:", np.percentile(values, np.arange(10, 100, 10)))
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Range and interquartile range
+
+```python
+import numpy as np
+
+values = [-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34]
+q1, q3 = np.percentile(values, [25, 75], method="linear")
+# Dispersion: range = maximum - minimum; IQR = Q3 - Q1.
+print(f"Range: {max(values) - min(values)}")  # 46
+print(f"IQR: {q3 - q1:g}")                    # 6
+```
+:::
+
+::: stats-example-cell
+
+#### Box plot fences and whiskers
+
+Fences are thresholds; whiskers end at observed values within them. Points outside are potential outliers, not necessarily errors.
+
+```python
+import numpy as np
+
+values = np.array([-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34])
+q1, q3 = np.percentile(values, [25, 75], method="linear")
+# Box plot: fences are Q1 - 1.5*IQR and Q3 + 1.5*IQR.
+iqr = q3 - q1
+lower, upper = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+# Whiskers end at observed values within the fences; outside points are potential outliers.
+inside = values[(values >= lower) & (values <= upper)]
+outliers = values[(values < lower) | (values > upper)]
+print(f"Fences: {lower:g}, {upper:g}")              # -5, 19
+print(f"Whiskers: {inside.min()}, {inside.max()}")  # 0, 14
+print(f"Potential outliers: {outliers.tolist()}")   # [-12, -8, 22, 34]
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Population variance and standard deviation
+
+Describe the complete population by dividing squared deviations by its size.
+
+```python
+from statistics import pstdev, pvariance
+
+values = [-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34]
+# Population: variance = sum((x - mean)**2) / N; SD = sqrt(variance).
+print(f"Population variance: {pvariance(values):.2f}")  # 102.12
+print(f"Population SD: {pstdev(values):.2f}")           # 10.11
+```
+:::
+
+::: stats-example-cell
+
+#### Sample variance and standard deviation
+
+Use the sample variance (division by n - 1) to estimate population variance from a random sample.
+
+```python
+from statistics import stdev, variance
+
+values = [-12, -8, 0, 2, 4, 4, 4, 6, 7, 8, 9, 10, 10, 12, 14, 22, 34]
+# Sample: variance = sum((x - mean)**2) / (n - 1); SD = sqrt(variance).
+print(f"Sample variance: {variance(values):.2f}")  # 108.51
+print(f"Sample SD: {stdev(values):.2f}")          # 10.42
+```
+:::
+::::
+:::::
+</details>
+
+#### Standardization {#standardization}
+
+A z-score expresses an observation's distance from a mean in standard deviations: $z = (x - \mu) / \sigma$ when the population mean $\mu$ and nonzero population standard deviation $\sigma$ are known. Estimates can be used when these parameters are unknown. See [feature preparation](machine-learning-foundations.qmd#feature-preparation-and-transformation) for its use in machine learning.
+
+### Probability Distributions {#probability-distributions}
+
+![](assets/stat-graphs/probability_distributions.svg){#infographic-probability-distributions .stats-graphic alt="Probability distributions: Bernoulli, binomial and Poisson for discrete outcomes; uniform, normal and Student's t for continuous outcomes."}
+
+Choosing a distribution is a modelling assumption, not merely a choice of curve. For example, a binomial model assumes a fixed number of independent trials with the same success probability. Check whether such assumptions are plausible before using the model to calculate probabilities or draw conclusions.
+
+Related infographics: [Probability Distribution Functions](#infographic-probability-distribution-functions) and [Sampling Distributions](#infographic-sampling-distributions).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [SciPy](https://scipy.org/): `python -m pip install scipy`. Discrete examples calculate probability mass; continuous examples calculate interval probabilities from cumulative distributions.
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Bernoulli
+
+The probability of success in one trial.
+
+```python
+from scipy.stats import bernoulli
+
+# Bernoulli: P(X=1)=p, P(X=0)=1-p; mean=p, variance=p*(1-p).
+d = bernoulli(p=0.3)
+print(f"P(success): {d.pmf(1):.2%}; P(failure): {d.pmf(0):.2%}")
+print(f"Mean: {d.mean():.2f}; variance: {d.var():.2f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Uniform
+
+The probability that a value uniformly distributed between 0 and 10 falls between 2 and 4.
+
+```python
+from scipy.stats import uniform
+
+distribution = uniform(loc=0, scale=10)
+# Uniform [a,b]: PDF=1/(b-a), mean=(a+b)/2, variance=(b-a)**2/12.
+print("Density, mean, variance:", distribution.pdf(2), distribution.mean(), distribution.var())
+# P(2 <= X <= 4) = CDF(4) - CDF(2).
+print(f"{distribution.cdf(4) - distribution.cdf(2):.2%}")  # 20.00%
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Binomial
+
+The probability of exactly 5 successes in 10 independent trials.
+
+```python
+from scipy.stats import binom
+
+# Binomial: P(X=k)=choose(n,k)*p**k*(1-p)**(n-k).
+d = binom(n=10, p=0.5)
+print(f"P(X=5): {d.pmf(5):.2%}")  # 24.61%
+# Mean=n*p; variance=n*p*(1-p).
+print("Mean, variance:", d.mean(), d.var())
+```
+:::
+
+::: stats-example-cell
+
+#### Normal
+
+The probability that a standard normal value lies between -1 and 1.
+
+```python
+from scipy.stats import norm
+
+# Normal: density uses mu=0 and sigma=1; mean=mu, variance=sigma**2.
+print("Density at 0, mean, variance:", norm.pdf(0), norm.mean(), norm.var())
+# The interval probability is the area between -1 and 1.
+print(f"{norm.cdf(1) - norm.cdf(-1):.2%}")  # 68.27%
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Poisson
+
+The probability of 3 events when the expected count is 3.
+
+```python
+from scipy.stats import poisson
+
+# Poisson: P(X=k)=exp(-lambda)*lambda**k/k!; mean=variance=lambda.
+d = poisson(mu=3)
+print(f"P(X=3): {d.pmf(3):.2%}")  # 22.40%
+print("Mean, variance:", d.mean(), d.var())
+```
+:::
+
+::: stats-example-cell
+
+#### Student's t
+
+The probability of a value between -1 and 1 with 5 degrees of freedom.
+
+```python
+from scipy.stats import t
+
+# Student's t: mean=0 for df>1; variance=df/(df-2) for df>2.
+print("Density at 0, mean, variance:", t.pdf(0, df=5), t.mean(df=5), t.var(df=5))
+# The interval probability is the area between -1 and 1.
+print(f"{t.cdf(1, df=5) - t.cdf(-1, df=5):.2%}")  # 63.68%
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Relationships between distributions
+
+```python
+from scipy.stats import bernoulli, binom, norm, poisson, t
+
+# Bernoulli(p) is binomial(n=1, p).
+print("Bernoulli and binomial:", bernoulli.pmf(1, 0.3), binom.pmf(1, 1, 0.3))
+# Large n, small p, fixed n*p: binomial approaches Poisson.
+print("Binomial and Poisson:", binom.pmf(3, 1000, 0.003), poisson.pmf(3, 3))
+# Student's t approaches the standard normal as degrees of freedom increase.
+print("t and normal CDF at 1:", t.cdf(1, df=1000), norm.cdf(1))
+```
+:::
+::::
+:::::
+</details>
+
+### Probability Distribution Functions {#probability-distribution-functions}
+
+![](assets/stat-graphs/probability_functions_final.svg){#infographic-probability-distribution-functions .stats-graphic alt="Probability distribution functions: discrete binomial PMF, CDF, survival function and quantile, compared with the continuous normal PDF, CDF, survival function and quantile."}
+
+A density at a single continuous value is not a probability: probability corresponds to an interval under the curve. Tail calculations also require attention to the boundary: for a discrete variable, the probability of at least a given value includes that value, whereas the survival function gives the probability of exceeding it.
+
+Related infographics: [Probability Distributions](#infographic-probability-distributions) and [Hypothesis Testing](#infographic-hypothesis-testing).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+The examples use [SciPy](https://scipy.org/): `python -m pip install scipy`. Each example can be run independently. The discrete examples use a binomial distribution with 10 trials and a success probability of 0.5; the continuous examples use the standard normal distribution.
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Discrete: PMF
+
+The probability of exactly 5 successes.
+
+```python
+from scipy.stats import binom
+
+# PMF: P(X=5), the height of the bar at 5.
+probability = binom.pmf(5, n=10, p=0.5)
+print(f"{probability:.2%}")  # 24.61%
+```
+:::
+
+::: stats-example-cell
+
+#### Continuous: PDF
+
+The density at 1 is not a probability. The probability of an interval is the area under the density curve.
+
+```python
+from scipy.stats import norm
+
+# PDF: curve height is density; the integral over an interval is probability.
+density = norm.pdf(1)
+probability = norm.cdf(1) - norm.cdf(-1)
+print(f"Density at 1: {density:.4f}")  # 0.2420
+print(f"P(-1 <= X <= 1): {probability:.2%}")  # 68.27%
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Discrete: CDF
+
+The probability of at most 5 successes.
+
+```python
+from scipy.stats import binom
+
+# CDF: F(5) = sum of the PMF from 0 through 5.
+probability = binom.cdf(5, n=10, p=0.5)
+print(f"{probability:.2%}")  # 62.30%
+```
+:::
+
+::: stats-example-cell
+
+#### Continuous: CDF
+
+The probability that the value is at most 1.
+
+```python
+from scipy.stats import norm
+
+# CDF: F(1) = area under the PDF to the left of 1.
+probability = norm.cdf(1)
+print(f"{probability:.2%}")  # 84.13%
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Discrete: survival function
+
+The probability of more than 5 successes.
+
+```python
+from scipy.stats import binom
+
+# SF: P(X>5) = 1 - F(5), summing bars 6 through 10.
+probability = binom.sf(5, n=10, p=0.5)
+print(f"{probability:.2%}")  # 37.70%
+```
+:::
+
+::: stats-example-cell
+
+#### Continuous: survival function
+
+The probability that the value is greater than 1.
+
+```python
+from scipy.stats import norm
+
+# SF: P(X>1) = 1 - F(1), the area to the right of 1.
+probability = norm.sf(1)
+print(f"{probability:.2%}")  # 15.87%
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Discrete: PPF
+
+The first number of successes whose cumulative probability reaches the given probability. Use the unrounded probability to avoid crossing a discrete step.
+
+```python
+from scipy.stats import binom
+
+# PPF: the first k with F(k) >= q; retain the unrounded CDF.
+q = binom.cdf(5, n=10, p=0.5)
+quantile = binom.ppf(q, n=10, p=0.5)
+print(f"{quantile:.0f}")  # 5
+```
+:::
+
+::: stats-example-cell
+
+#### Continuous: PPF
+
+The value whose cumulative probability equals the given probability.
+
+```python
+from scipy.stats import norm
+
+# PPF: the inverse CDF maps probability q back to x.
+q = norm.cdf(1)
+quantile = norm.ppf(q)
+print(f"{quantile:.0f}")  # 1
+```
+:::
+::::
+:::::
+</details>
+
+## Sampling and Statistical Inference
+
+### Population, Sampling Distributions and Standard Error
+
+::: {#infographic-sampling-distributions}
+![](assets/stat-graphs/sampling_distributions_standard_error.svg){#infographic-standard-error .stats-graphic alt="Population and sampling distributions, sample size, the central limit theorem, and standard errors of means and proportions."}
+:::
+
+A larger independent sample can make an estimate more precise, but it does not repair systematic sampling bias. Standard deviation describes variability in the observations; standard error concerns variability in an estimate across repeated samples. The usual square-root relationship and normal approximation rely on assumptions about how the data were collected.
+
+Related infographics: [Bootstrapping and Confidence Intervals](#infographic-bootstrapping) and [Hypothesis Testing](#infographic-hypothesis-testing).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [NumPy](https://numpy.org/): `python -m pip install numpy`.
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Sampling distribution of a mean
+
+Draw independent samples from an exponential population with mean 10.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)
+# The graphic's four samples each contribute one mean.
+examples = np.array([[2, 4, 8, 10], [3, 7, 12, 22],
+                     [1, 3, 5, 7], [4, 6, 14, 32]])
+print("Example sample means:", examples.mean(axis=1))  # 6, 11, 4, 14
+# CLT and SE: repeat sampling from a skewed population for n=1, 4, 25.
+for n in (1, 4, 25):
+    samples = rng.exponential(scale=10, size=(10000, n))
+    means = samples.mean(axis=1)
+    print(f"n={n}: mean={means.mean():.2f}, simulated SE={means.std(ddof=1):.2f}, "
+          f"theoretical SE={10 / np.sqrt(n):.2f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Standard errors
+
+For independent observations, compare a mean with known population standard deviation and a proportion with known population probability.
+
+```python
+from math import sqrt
+from statistics import stdev
+
+# Known population SD: SE(mean) = sigma / sqrt(n).
+print(f"Known-SD mean SE: {10 / sqrt(4):.3f}")  # 5
+# Unknown population SD: estimate SE using the sample SD.
+sample = [2, 4, 8, 10]
+print(f"Estimated mean SE: {stdev(sample) / sqrt(len(sample)):.3f}")
+# Proportion: p-hat=k/n; SE=sqrt(p*(1-p)/n), or substitute p-hat.
+k, n = 40, 100
+p_hat = k / n
+print(f"p-hat={p_hat:.2f}, estimated proportion SE={sqrt(p_hat * (1 - p_hat) / n):.3f}")
+```
+:::
+::::
+:::::
+</details>
+
+### Bootstrapping and Confidence Intervals
+
+![](assets/stat-graphs/bootstrapping_confidence_intervals.svg){#infographic-bootstrapping .stats-graphic alt="Bootstrap resampling, sampling distributions, standard error and confidence intervals."}
+
+Bootstrap intervals are useful when a statistic's uncertainty is difficult to derive analytically, but resampling cannot recover information missing from a biased or unrepresentative sample. For dependent observations, such as repeated measurements from the same person, the resampling scheme must preserve the relevant dependence. A 95% confidence level describes the long-run coverage of the procedure, not a 95% probability that a fixed parameter lies in a particular computed interval.
+
+Related infographics: [Sampling Distributions](#infographic-sampling-distributions) and [Hypothesis Testing](#infographic-hypothesis-testing).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [NumPy](https://numpy.org/) and [SciPy](https://scipy.org/): `python -m pip install numpy scipy`. The analytical interval assumes independent observations from a normal population.
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Bootstrap percentile interval
+
+```python
+import numpy as np
+
+sample = np.array([4, 6, 8, 10, 12, 14, 16, 18])
+rng = np.random.default_rng(42)
+# Bootstrap: draw n observations with replacement B times.
+resamples = rng.choice(sample, size=(10000, len(sample)), replace=True)
+means = resamples.mean(axis=1)
+# Bootstrap SE = SD of resampled means; percentile CI = alpha/2 and 1-alpha/2 quantiles.
+print(f"Bootstrap SE: {means.std(ddof=1):.3f}")
+print(f"95% percentile interval: {np.quantile(means, [0.025, 0.975])}")
+```
+:::
+
+::: stats-example-cell
+
+#### Analytical t interval
+
+```python
+import numpy as np
+from scipy.stats import t
+
+sample = np.array([4, 6, 8, 10, 12, 14, 16, 18])
+# Analytical t interval: estimated SE = sample SD / sqrt(n).
+se = sample.std(ddof=1) / np.sqrt(len(sample))
+confidence = 0.95
+alpha = 1 - confidence
+# Critical value = t PPF((1+confidence)/2, n-1); margin = critical * SE.
+critical = t.ppf(1 - alpha / 2, df=len(sample) - 1)
+margin = critical * se
+# Confidence interval = sample mean +/- margin.
+print(f"Mean={sample.mean():.2f}, SE={se:.2f}, critical={critical:.3f}, margin={margin:.2f}")
+print(f"95% t interval: ({sample.mean() - margin:.3f}, {sample.mean() + margin:.3f})")
+# Confidence level: simulate repeated intervals from a normal population with fixed mean 11.
+rng = np.random.default_rng(42)
+samples = rng.normal(loc=11, scale=5, size=(10000, len(sample)))
+centers = samples.mean(axis=1)
+margins = critical * samples.std(axis=1, ddof=1) / np.sqrt(len(sample))
+print("Simulated coverage:", np.mean((centers - margins <= 11) & (11 <= centers + margins)))
+```
+:::
+::::
+:::::
+</details>
+
+### Hypothesis Testing {#hypothesis-testing}
+
+![](assets/stat-graphs/hypothesis_testing.svg){#infographic-hypothesis-testing .stats-graphic alt="Hypothesis testing overview: standard deviation, standard error, z-score, z-test, t-test, p-value and statistical decision."}
+
+A small p-value measures incompatibility between the data and the null model under its assumptions; it is not the probability that the null hypothesis is true. Statistical significance does not establish practical importance or causation. See [experimental design](data-science-foundations.qmd#experimental-design-and-scientific-validation) for the broader investigation.
+
+Related infographics: [Standard Error](#infographic-standard-error) and [Bootstrapping and Confidence Intervals](#infographic-bootstrapping).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [SciPy](https://scipy.org/) (`python -m pip install scipy`) and Python's standard library. The tests use the graphic's sample and hypothesized mean of 7. They assume independent observations from a normal population; the z-test additionally assumes a known population standard deviation.
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Standard deviation
+
+Population standard deviation describes the spread of a whole population; sample standard deviation estimates that spread from a sample.
+
+```python
+from statistics import pstdev, stdev
+
+values = [4, 6, 8, 10, 12, 14, 16, 18]
+# Population SD uses N; sample SD estimates it using n-1.
+print(f"Population SD: {pstdev(values):.3f}")
+print(f"Sample SD: {stdev(values):.3f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Standard error
+
+Estimate the standard error of the sample mean using the sample standard deviation. If the population standard deviation is known, use it instead.
+
+```python
+from math import sqrt
+from statistics import stdev
+
+sample = [4, 6, 8, 10, 12, 14, 16, 18]
+# T-test standard error: sample SD / sqrt(n).
+se = stdev(sample) / sqrt(len(sample))
+print(f"Estimated SE: {se:.3f}")
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### Z-score
+
+Standardize a single observation using a known population mean and standard deviation. This is not a hypothesis test.
+
+```python
+observation = 13
+population_mean = 10
+population_sd = 2
+# Z-score: (individual observation - population mean) / population SD.
+z_score = (observation - population_mean) / population_sd
+print(f"Z-score: {z_score:.3f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Z-test
+
+With a known population standard deviation, calculate a two-sided p-value from the standard normal distribution.
+
+```python
+from math import sqrt
+from statistics import mean
+from scipy.stats import norm
+
+sample = [4, 6, 8, 10, 12, 14, 16, 18]
+null_mean = 7
+population_sd = 5  # Illustrative known SD, not estimated from this sample.
+# Z-test statistic: (sample mean - null mean) / (known population SD / sqrt(n)).
+z = (mean(sample) - null_mean) / (population_sd / sqrt(len(sample)))
+p_value = 2 * norm.sf(abs(z))
+print(f"z = {z:.3f}, p = {p_value:.4f}")
+```
+:::
+::::
+
+:::: stats-example-row
+
+::: stats-example-cell
+
+#### One-sample t-test
+
+When the population standard deviation is unknown, estimate it from the sample.
+
+```python
+from scipy.stats import ttest_1samp
+
+sample = [4, 6, 8, 10, 12, 14, 16, 18]
+# T-test uses sample SD / sqrt(n), with df=n-1.
+result = ttest_1samp(sample, popmean=7, alternative="two-sided")
+print(f"t = {result.statistic:.3f}, p = {result.pvalue:.4f}")
+```
+:::
+
+::: stats-example-cell
+
+#### P-value and decision
+
+For the same t-test, calculate the two-sided p-value from the t distribution and compare it with a preselected significance level.
+
+```python
+from scipy.stats import t, ttest_1samp
+
+sample = [4, 6, 8, 10, 12, 14, 16, 18]
+result = ttest_1samp(sample, popmean=7)
+df = len(sample) - 1
+# Graphic's three alternatives: left CDF(t), right SF(t), two-sided 2*SF(|t|).
+left = t.cdf(result.statistic, df)
+right = t.sf(result.statistic, df)
+p_value = 2 * t.sf(abs(result.statistic), df)
+alpha = 0.05
+print(f"Left={left:.4f}, right={right:.4f}, two-sided={p_value:.4f}")
+# Equivalent two-sided decisions: p <= alpha or |t| >= critical value.
+critical = t.ppf(1 - alpha / 2, df)
+print("Reject H0" if p_value <= alpha else "Fail to reject H0")
+print("Critical-value decision:", abs(result.statistic) >= critical)
+# The matching confidence interval contains the null mean exactly when it is not rejected.
+print("95% confidence interval:", result.confidence_interval(confidence_level=0.95))
+```
+:::
+::::
+:::::
+</details>
+
+## Statistical Relationships and Modelling
+
+### Covariance and Correlation
+
+![](assets/stat-graphs/covariance_correlation.svg){#infographic-covariance-correlation .stats-graphic alt="Covariance and correlation, illustrated through scatterplots and the strength and direction of linear relationships."}
+
+Inspect the scatterplot as well as the coefficient: a weak linear correlation can coexist with a strong curved relationship, and a few unusual observations can substantially change the result. Neither covariance nor correlation alone establishes causation.
+
+Related infographics: [Descriptive Statistics](#infographic-descriptive-statistics) and [Linear Regression](#infographic-linear-regression).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [NumPy](https://numpy.org/) and [SciPy](https://scipy.org/): `python -m pip install numpy scipy`.
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Sample covariance
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([4, 2, 8, 5, 10, 7])
+# Sample covariance = sum((x-x_mean)*(y-y_mean)) / (n-1).
+products = (x - x.mean()) * (y - y.mean())
+print("Paired deviation products:", products, "sum:", products.sum())  # 18
+print(f"Sample covariance: {np.cov(x, y, ddof=1)[0, 1]:.3f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Pearson correlation
+
+```python
+import numpy as np
+
+from scipy.stats import kendalltau, spearmanr
+
+x = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([4, 2, 8, 5, 10, 7])
+z = np.array([9, 7, 6, 7, 4, 3])
+# Pearson r = covariance / (sample SD of x * sample SD of y).
+print(f"Pearson correlation: {np.corrcoef(x, y)[0, 1]:.3f}")
+# Matrices: covariance diagonals are variances; correlation diagonals are 1.
+print("Covariance matrix:\n", np.cov([x, y, z], ddof=1))
+print("Correlation matrix:\n", np.corrcoef([x, y, z]))
+# Spearman uses ranks; Kendall compares concordant and discordant pairs.
+print("Spearman:", spearmanr(x, y).statistic, "Kendall:", kendalltau(x, y).statistic)
+# Zero linear correlation can hide a nonlinear relationship.
+u = np.array([-2, -1, 0, 1, 2])
+print("Correlation of u and u^2:", np.corrcoef(u, u**2)[0, 1])
+```
+:::
+::::
+:::::
+</details>
+
+### Linear Regression
+
+![](assets/stat-graphs/linear_regression.svg){#infographic-linear-regression .stats-graphic alt="Linear regression: intercept, slope, predictions, residuals and ordinary least squares."}
+
+A fitted line is a summary of the observed relationship, not proof that changing an explanatory variable will cause the response to change. Residual patterns can reveal a poor fit, and predictions far outside the observed range require particular caution. See [supervised learning algorithms](machine-learning-foundations.qmd#regression-and-classification-algorithms) for predictive applications.
+
+Related infographics: [Covariance and Correlation](#infographic-covariance-correlation) and [Artificial Intelligence and Machine Learning](machine-learning-foundations.qmd#infographic-ai-ml-hierarchy).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+
+These independent examples use [NumPy](https://numpy.org/): `python -m pip install numpy`.
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Fit a line and predict
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([4, 2, 8, 5, 10, 7])
+# OLS slope = covariance / variance = r * SD(y) / SD(x).
+covariance = np.cov(x, y, ddof=1)[0, 1]
+slope_from_cov = covariance / x.var(ddof=1)
+slope_from_r = np.corrcoef(x, y)[0, 1] * y.std(ddof=1) / x.std(ddof=1)
+# Intercept = mean(y) - slope * mean(x).
+print("Slope from covariance and correlation:", slope_from_cov, slope_from_r)
+print("Intercept from means:", y.mean() - slope_from_cov * x.mean())
+design = np.column_stack((np.ones(len(x)), x))
+intercept, slope = np.linalg.lstsq(design, y, rcond=None)[0]
+print(f"Intercept: {intercept:.2f}, slope: {slope:.2f}")
+# Prediction = intercept + slope*x; x=2 interpolates, x=8 extrapolates.
+print(f"Interpolation at x=2: {intercept + slope * 2:.2f}")
+print(f"Extrapolation at x=8: {intercept + slope * 8:.2f}")
+```
+:::
+
+::: stats-example-cell
+
+#### Residuals and squared error
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([4, 2, 8, 5, 10, 7])
+design = np.column_stack((np.ones(len(x)), x))
+coefficients = np.linalg.lstsq(design, y, rcond=None)[0]
+# Residual = observed - predicted; OLS minimizes SSE = sum(residual**2).
+residuals = y - design @ coefficients
+sse = np.sum(residuals ** 2)
+# R^2 = 1 - SSE/SST; SST = sum((y-mean(y))**2).
+sst = np.sum((y - y.mean()) ** 2)
+print(f"Residuals: {residuals}")
+print(f"SSE: {sse:.2f}, SST: {sst:.2f}, R²: {1 - sse / sst:.3f}")
+# For simple OLS with an intercept, R^2 equals Pearson r squared.
+print(f"r²: {np.corrcoef(x, y)[0, 1] ** 2:.3f}")
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Other regression approaches
+
+These illustrative examples use [scikit-learn](https://scikit-learn.org/): `python -m pip install scikit-learn`.
+
+```python
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures
+
+# Multiple linear regression uses more than one explanatory variable.
+multiple = LinearRegression().fit([[1, 0], [2, 1], [3, 0], [4, 1]], [2, 4, 6, 8])
+print("Multiple regression prediction:", multiple.predict([[5, 0]])[0])
+# Polynomial regression adds powers of the input to model a curved relationship.
+polynomial = make_pipeline(PolynomialFeatures(degree=2), LinearRegression())
+polynomial.fit([[0], [1], [2], [3]], [0, 1, 4, 9])
+print("Polynomial prediction:", polynomial.predict([[1.5]])[0])
+# Logistic regression estimates a class probability, not a continuous response.
+logistic = LogisticRegression().fit([[0], [1], [2], [3]], [0, 0, 1, 1])
+print("Logistic probability of class 1:", logistic.predict_proba([[1.5]])[0, 1])
+```
+:::
+::::
+:::::
+</details>
+
+## Experimental Design {#experimental-design}
+
+![](assets/stat-graphs/experimental_design.svg){#infographic-experimental-design .stats-graphic alt="Experimental design: observational studies, randomized controlled experiments, confounding and design choices."}
+
+A difference between groups can have several explanations. In an observational study, the reasons people receive different treatments may also affect their outcomes. Random assignment helps address such confounding at the outset, but missing outcomes, protocol deviations and measurement problems can still bias a study. A clear question, appropriate comparison and prespecified analysis help make the evidence interpretable.
+
+Related infographics: [Hypothesis Testing](#infographic-hypothesis-testing) and [Sampling Distributions](#infographic-sampling-distributions).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+These independent simulations use [NumPy](https://numpy.org/) and [SciPy](https://scipy.org/): `python -m pip install numpy scipy`. The outcomes are synthetic and are not clinical evidence.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Observational comparison and confounding
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)
+n = 2000
+# Severity influences both treatment selection and recovery time.
+severity = rng.binomial(1, 0.5, n)
+treatment = rng.binomial(1, 0.2 + 0.6 * severity)
+# By construction, treatment has no effect; differences reflect severity and noise.
+recovery = 5 + 10 * severity + rng.normal(0, 1, n)
+print("Overall difference (treatment - comparison):",
+      recovery[treatment == 1].mean() - recovery[treatment == 0].mean())
+# Compare within severity groups to expose the confounding in this simulation.
+for level in (0, 1):
+    group = severity == level
+    print("Severity", level, "difference:",
+          recovery[group & (treatment == 1)].mean() -
+          recovery[group & (treatment == 0)].mean())
+```
+:::
+
+::: stats-example-cell
+
+#### Randomized comparison and uncertainty
+
+```python
+import numpy as np
+from scipy.stats import ttest_ind
+
+rng = np.random.default_rng(43)
+n = 400
+severity = rng.binomial(1, 0.5, n)
+# Randomly allocate equal numbers to treatment and control before observing outcomes.
+treatment = np.zeros(n, dtype=bool)
+treatment[rng.permutation(n)[:n // 2]] = True
+# Illustrative effect: treatment reduces recovery time by one unit on average.
+recovery = 5 + 10 * severity - treatment.astype(int) + rng.normal(0, 1, n)
+treated, control = recovery[treatment], recovery[~treatment]
+result = ttest_ind(treated, control, equal_var=False)
+print("Group sizes:", len(treated), len(control))
+print("Severity proportions:", severity[treatment].mean(), severity[~treatment].mean())
+print("Estimated difference (treatment - control):", treated.mean() - control.mean())
+# Welch's interval quantifies uncertainty in the difference between group means.
+print("95% confidence interval:", result.confidence_interval(confidence_level=0.95))
+```
+:::
+::::
+:::::
+</details>

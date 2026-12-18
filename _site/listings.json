@@ -1,0 +1,20 @@
+[
+  {
+    "listing": "/fr/blog.html",
+    "items": [
+      "/data-atlas.html"
+    ]
+  },
+  {
+    "listing": "/de/blog.html",
+    "items": [
+      "/data-atlas.html"
+    ]
+  },
+  {
+    "listing": "/blog.html",
+    "items": [
+      "/data-atlas.html"
+    ]
+  }
+]

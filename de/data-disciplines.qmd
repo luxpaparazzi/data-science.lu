@@ -1,0 +1,59 @@
+---
+title: "Datendisziplinen"
+date: 2026-11-25
+page-layout: full
+format:
+  html:
+    toc: false
+image: "disciplines-diagram.svg"
+categories: ["Data Science", "Data Engineering", "Datenanalyse", "Business Intelligence"]
+description: "Überblick über Datendisziplinen, ihre Aufgaben, Ergebnisse und ihren Beitrag zu Entscheidungen."
+---
+
+::: {.disciplines-wrap}
+![](disciplines-diagram.svg){#infographic-data-disciplines .disciplines-diagram alt="Diagramm der Datendisziplinen und Datenflüsse"}
+:::
+
+Eine Geschäftsfrage kann mehrere Disziplinen durchlaufen: Engineers bereiten Daten auf, BI-Teams stellen Kennzahlen bereit und Analysten und Data Scientists interpretieren die Ergebnisse. Die Grenzen sind fließend; eine Berufsbezeichnung beschreibt selten den gesamten Arbeitsablauf.
+
+In diesem Überblick umfasst [Data Analytics](../data-analytics.qmd) Business Intelligence, Datenanalyse / Business Analytics und Data Science.[^bmc-daa][^oracle-da][^tableau-conflict] Data Engineering unterstützt sie durch zuverlässige Datenbereitstellung. Statistik und Machine Learning liefern Methoden für mehrere Bereiche. Andere Organisationen können die Grenzen anders ziehen; ein Team kann in mehreren Bereichen arbeiten.
+
+[Statistik](../stats-foundations.qmd) unterstützt viele Fachgebiete, [Machine Learning](../machine-learning-foundations.qmd) baut auf relevanten statistischen Konzepten auf, und Data Science verbindet diese und weitere Ansätze mit Fachwissen. Die Seiten sind bis zu ihrer Übersetzung auf Englisch verfügbar.
+
+Verwandte Infografiken: [Datenanalyse / Business Analytics](../data-analysis-foundations.qmd#infographic-data-analysis), [Business Intelligence](../business-intelligence-foundations.qmd#infographic-business-intelligence) und [Data Science](../data-science-foundations.qmd#infographic-data-science).
+
+## Beziehungen zwischen den Datendisziplinen
+
+Die Pfeile zeigen, wie Arbeit zwischen Teams weitergegeben werden kann. Der Ablauf ist nicht immer linear: Erkenntnisse können neue Datenanforderungen erzeugen, während Modelle regelmäßige Berichte ergänzen.
+
+- **System- und Datenbankengineering** stellt die Infrastruktur für operative Systeme und Datenplattformen bereit.
+- **Systeme, Endnutzer und Data Stewards** erzeugen und pflegen operative Daten oder überwachen deren Qualität. Data Engineering sammelt und verarbeitet diese Daten anschließend.
+- [**Data Engineering**](../data-engineering-foundations.qmd) stellt aufbereitete Datensätze für Business Intelligence und Data Science bereit. Vorhersagen, Prognosen, Scores und andere von Data Science erzeugte Daten können ebenfalls in die Datenplattform integriert und über Business Intelligence bereitgestellt werden.
+- [**Business Intelligence**](../business-intelligence-foundations.qmd) stellt Dashboards, Berichte und KPIs zur Verfügung, die das Management direkt nutzen oder für weitere geschäftsorientierte Analysen verwenden kann.
+- [**Data Science**](../data-science-foundations.qmd) nutzt statistische Methoden, Experimente und maschinelles Lernen, um Modelle, Vorhersagen und Analyseergebnisse zu erzeugen. Ihre Ergebnisse können Business Analytics direkt unterstützen oder für die wiederkehrende Nutzung in die Datenplattform integriert werden.
+- [**Datenanalyse / Business Analytics**](../data-analysis-foundations.qmd) verbindet Daten, Berichte und Analyseergebnisse mit Fachwissen, beispielsweise aus Vertrieb, Marketing, Finanzen oder Personalwesen, um umsetzbare Erkenntnisse, Empfehlungen und Business Cases zu entwickeln.
+- **Management** nutzt Geschäftsinformationen und Analyseergebnisse, um datenbasierte Entscheidungen zu treffen.
+
+Data Governance, Datenqualität und Sicherheit sind übergreifende Aufgaben entlang der gesamten Datenwertschöpfungskette. Sie unterstützen Genauigkeit, Konsistenz, Zuverlässigkeit, angemessenen Zugriff und die Einhaltung regulatorischer Vorgaben.
+
+## Beschreibung der Disziplinen
+
+| Disziplin | Beschreibung / Aufgaben | Eingaben / Ergebnisse | Werkzeuge |
+|---|---|---|---|
+| [**Business Intelligence (BI)**](../business-intelligence-foundations.qmd) | Macht Geschäftsinformationen über regelmäßige Berichte, Dashboards, Datenvisualisierungen und KPI-Ansichten zugänglich. Definiert Kennzahlen, Geschäftsregeln und semantische Modelle für einheitliches Reporting und Self-Service-Analysen. Ihre Ergebnisse unterstützen das Management und weitere geschäftsorientierte Analysen.[^ibm-bi][^ms-semantic] | **Eingaben:** aufbereitete Datensätze, integrierte Vorhersagen und Scores, KPI-Definitionen, Geschäftsregeln<br>**Ergebnisse:** automatisierte Dashboards, Berichte, KPI-Ansichten, semantische Modelle | Power BI, Tableau, Looker, SQL |
+| [**Datenanalyse / Business Analytics**](../data-analysis-foundations.qmd) | Untersucht konkrete Geschäftsfragen, bewertet Leistungen, erkennt Muster und deren Ursachen und interpretiert Ergebnisse mithilfe von Fachwissen. Verbindet Informationen aus BI und Data Science mit Geschäftskenntnissen, beispielsweise zur Bewertung von Vertriebsergebnissen oder der Wirksamkeit von Marketingkampagnen. Kann deskriptive Statistik, Korrelationen, Trendanalysen, Hypothesentests und andere quantitative Methoden für Entscheidungen und Empfehlungen einsetzen.[^bmc-daa][^coursera-analysis][^tableau-conflict] | **Eingaben:** aufbereitete Daten, Dashboards, Berichte, Vorhersagen, Analyseergebnisse, Geschäftsfragen, Fachwissen<br>**Ergebnisse:** umsetzbare Erkenntnisse, Erklärungen, Empfehlungen, Business Cases | Excel, SQL, Power BI, Python, R |
+| [**Data Science**](../data-science-foundations.qmd) | Verwendet statistische und explorative Analysen, Experimente und maschinelles Lernen, um Muster zu entdecken, Modelle zu entwickeln und zu validieren sowie Analyseergebnisse zu erzeugen. Typische Aufgaben sind Prognosen, Klassifizierung, Segmentierung, Scoring, Hypothesentests und Modellbewertung. Wiederverwendbare Vorhersagen und abgeleitete Datensätze können für BI und andere Anwendungen in die Datenplattform integriert werden.[^aws-ds][^ibm-pa] | **Eingaben:** aufbereitete Datensätze, ML-Merkmale, historische Beobachtungen und Ergebnisse, Analyseziele<br>**Ergebnisse:** Vorhersagemodelle, Prognosen, Vorhersagen, Scores, Segmente, Erkenntnisse, Versuchsergebnisse, Empfehlungen | Python, R, Knime, Statistikwerkzeuge, Machine-Learning-Bibliotheken |
+| [**Data Engineering**](../data-engineering-foundations.qmd) | Entwickelt und betreibt Datenpipelines und -plattformen. Sammelt, integriert, bereinigt, transformiert, modelliert, speichert und orchestriert Daten, um verlässliche Datensätze für BI und Data Science bereitzustellen. Integriert auch Analyseergebnisse wie Vorhersagen, Prognosen und Scores in Data Warehouses oder Data Lakes zur Wiederverwendung.[^coursera-de-intro][^coursera-de-vs-ds] | **Eingaben:** Daten aus Quellsystemen, APIs, Dateien, Logs, Data-Science-Ergebnisse<br>**Ergebnisse:** aufbereitete und angereicherte Datensätze, Fakten- und Dimensionstabellen, ML-Merkmale | SQL, Spark, Databricks, Airflow, Azure Data Factory, dbt |
+| **Systeme, Endnutzer und Data Stewards** | Operative Systeme und Endnutzer erzeugen, sammeln, ändern und pflegen Quelldaten in Geschäftsprozessen. Data Stewards überwachen Definitionen, Konsistenz und Qualität der Daten, auch über die Quellsysteme hinaus. | **Eingaben:** Geschäftsprozesse, Transaktionen, Nutzereingaben, Quellanwendungen<br>**Ergebnisse:** operative Daten sowie zugehörige Definitionen und Qualitätsregeln | ERP, CRM, HRIS, Tabellenkalkulation, operative Anwendungen |
+| **System- und Datenbankengineering** | Stellt die Infrastruktur für operative Systeme und Datenplattformen bereit und pflegt sie, einschließlich Datenbanksystemen, Servern, Speicher, Dateisystemen und Cloud-Infrastruktur. | **Eingaben:** Infrastruktur- und Plattformanforderungen<br>**Ergebnisse:** Datenbanken, Server, Speicher, Cloud-Plattformen | SQL Server, Oracle, Azure, AWS, Linux, Windows Server |
+| **Management** | Bewertet Geschäftsergebnisse, Erkenntnisse, Prognosen, Empfehlungen und Business Cases, um strategische und operative Entscheidungen zu treffen, Ziele zu definieren und Maßnahmen zu priorisieren. | **Eingaben:** Dashboards, Berichte, KPIs, Erkenntnisse, Empfehlungen, Business Cases<br>**Ergebnisse:** Entscheidungen, Ziele, Prioritäten, Maßnahmen | BI-Plattformen, Planungs- und Entscheidungsunterstützungssysteme |
+
+## Verwandte Spezialisierungen
+
+| Disziplin | Beschreibung / Aufgaben | Eingaben / Ergebnisse | Werkzeuge |
+|---|---|---|---|
+| [**Machine Learning Engineering**](../machine-learning-foundations.qmd#machine-learning-engineering) | Bringt Machine-Learning-Modelle mithilfe automatisierter Trainingspipelines, Deployment, Bereitstellung, Überwachung und erneutem Training in den Betrieb. MLOps unterstützt den zuverlässigen Betrieb und das Lebenszyklusmanagement produktiver ML-Systeme.[^aws-mlops][^aws-sagemaker-mlops] | **Eingaben:** trainierte Modelle, Scoring-Logik, Merkmale, Trainingspipelines<br>**Ergebnisse:** produktive Vorhersagen, Modelldienste, überwachte ML-Systeme | Python, MLflow, Airflow, Docker, Cloud-ML-Werkzeuge |
+
+Sowohl Datenanalyse / Business Analytics als auch Data Science können statistische Methoden wie Regression, Hypothesentests, Segmentierung und die Auswertung von Experimenten einsetzen. Ihr Unterschied liegt vor allem im Zweck und in den typischen Ergebnissen ihrer Arbeit, nicht in der ausschließlichen Nutzung bestimmter Methoden oder Werkzeuge.[^bmc-daa][^aws-ds]
+
+{{< include ../_translations/references.qmd >}}

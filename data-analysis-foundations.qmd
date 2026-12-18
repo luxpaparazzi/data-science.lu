@@ -1,0 +1,52 @@
+---
+title: "Data Analysis / Business Analytics"
+date: 2026-12-15
+description: "Applied analytical investigations, interpretation and decision support."
+categories: ["Data Analytics", "Business Analytics"]
+page-layout: full
+format:
+  html:
+    toc: false
+---
+
+![](assets/data-analysis-graphs/data_analysis_introduction.svg){#infographic-data-analysis .stats-graphic alt="Data analysis and business analytics: inputs, methods, added value and outputs."}
+
+When a result changes, a report alone may not explain why. Data analysts investigate business questions in context, combining [statistical methods](stats-foundations.qmd), information from [business intelligence](business-intelligence-foundations.qmd) and, where useful, findings from [data science](data-science-foundations.qmd). Their explanations and recommendations form part of the wider [Data Analytics](data-analytics.qmd) umbrella.
+
+- **Inputs:** Curated data, dashboards, reports, predictions, analytical findings, business questions and domain knowledge.
+- **Outputs:** Actionable insights, explanations, recommendations and business cases.
+- **Tools:** Excel, SQL, Power BI, Python and R.
+
+The [data disciplines overview](data-disciplines.qmd){.data-disciplines-overview-link} shows how this work connects to other roles.
+
+Related infographics: [Business Intelligence](business-intelligence-foundations.qmd#infographic-business-intelligence) and [Data Science](data-science-foundations.qmd#infographic-data-science).
+
+<span id="types-of-analytics"></span>
+<span id="dimensions-measures-and-aggregation"></span>
+<span id="data-visualization-and-analytical-communication"></span>
+
+The broader [types of analytics](data-analytics.qmd#types-of-analytics), [dimensions and measures](business-intelligence-foundations.qmd#business-measures-and-calculation-context), and [visualization principles](data-visualization.qmd#infographic-data-visualization-principles) are explained in their respective contexts.
+
+## From Business Question to Analytical Insight {#from-business-question-to-analytical-insight}
+
+Translate a business question into an investigation using appropriate data, measures and comparisons. Separate evidence from interpretation, then connect findings to recommendations and decisions. For scientific or predictive objectives, see [problem formulation](data-science-foundations.qmd#problem-formulation-and-analytical-objectives).
+
+## Comparative Analysis and Benchmarking {#comparative-analysis-and-benchmarking}
+
+Compare results with previous periods, reference groups, competitors or objectives. Absolute differences, relative differences, percentage changes, percentage-point changes and indices answer different questions; context matters when choosing a benchmark. See [KPIs and targets](business-intelligence-foundations.qmd#kpis-targets-and-performance-measurement) for consistent measurement.
+
+## Time Series and Trend Analysis {#time-series-and-trend-analysis}
+
+Examine trends, seasonality, fluctuations and structural changes over time. Moving averages, cumulative values and period-over-period comparisons reveal different patterns. Recurring calendar-based calculations belong to [BI time intelligence](business-intelligence-foundations.qmd#time-intelligence).
+
+## Segmentation and Cohort Analysis {#segmentation-and-cohort-analysis}
+
+Dividing a population into meaningful groups can reveal differences hidden in an overall average. Cohorts add a time dimension, such as comparing customers who joined in different months. Algorithmic [clustering](machine-learning-foundations.qmd#infographic-clustering) offers another way to explore groups.
+
+## Diagnostic Analysis and Business Drivers {#diagnostic-analysis-and-business-drivers}
+
+Use drill-down, contribution analysis and decomposition to investigate factors associated with changes in performance. An observed association is not by itself a demonstrated cause; see [experimental design](data-science-foundations.qmd#experimental-design-and-scientific-validation) and [hypothesis testing](stats-foundations.qmd#hypothesis-testing).
+
+## Analytical Interpretation and Decision Support {#analytical-interpretation-and-decision-support}
+
+Evaluate findings in their business context, considering the evidence, assumptions, uncertainty, limitations and alternative explanations. Connect the interpretation to recommendations and business cases without claiming more than the evidence supports. See [visualization principles](data-visualization.qmd#infographic-data-visualization-principles) for communicating information visually.

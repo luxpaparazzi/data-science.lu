@@ -1,0 +1,59 @@
+---
+title: "About the author"
+---
+
+::: {.about-page}
+
+::: {.about-hero}
+![](logo.png){.about-logo fig-alt="Personal logo"}
+
+::: {.about-hero-text}
+## André Pletschette
+
+Data engineer, BI practitioner, and lifelong learner focused on turning data into clear decisions.
+
+[Connect on LinkedIn](https://www.linkedin.com/in/apletschette/){target="_blank" rel="noopener noreferrer"}
+:::
+:::
+
+::: {.about-section}
+### My journey
+
+I graduated in 2006 with a diploma degree in Computer Science from the University of Applied Sciences Kaiserslautern, Germany. Since then, I have worked across different IT domains with a strong focus on data and information systems.
+
+Between 2024 and 2025, I completed a Master's degree in Computer Science at UTBM, with focus areas in data science, cloud computing and security.
+
+Combined with regular training on LinkedIn Learning, this helped me strengthen both practical and academic foundations in modern data work.
+I enjoy learning continuously, sharing practical knowledge, and using open source tools to build robust and efficient data solutions.
+:::
+
+::: {.about-section}
+### What I do
+
+Since 2024, I have been working for Losch Group, a leading automotive importer and distributor in Luxembourg, where I design and maintain data pipelines and business intelligence solutions for multiple departments.
+
+This website is a personal project and is not related to my work at Losch. It is a space where I document experiments, lessons learned, and ideas from my data projects.
+:::
+
+
+::: {.about-section}
+### My opinion on modern artificial intelligence trends and large language models (LLMs)
+
+I believe that artificial intelligence has the potential to transform many aspects of our lives, from business processes to personal experiences. However, it is crucial to approach AI systems as error-prone tools that require careful design, testing, and monitoring to ensure they are used responsibly and ethically. I advocate for transparency, accountability, and human oversight in AI development and deployment.
+
+As a rule of thumb, you shall never assume anything is correct because an AI system said so. Always verify the output and use your judgment to assess its relevance and accuracy!
+
+For this site, I use AI tools to assist with content generation and editing, but I always review and verify the output to ensure accuracy and relevance.
+
+I used tools such as GitHub Copilot for accelerated coding, and ChatGPT for brainstorming and drafting content. The Logo of this site has been generated with ChatGPT's image generation capabilities.
+:::
+
+::: {.about-section .about-highlight}
+### Beyond technology
+
+I am also active in music as a trumpet player with Groussbus-Waler Musek. Since 2025, I have served as president of the board and support the association's website built with Drupal.
+
+[Groussbus-Waler Musek (GWM)](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
+:::
+
+:::

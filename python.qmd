@@ -1,0 +1,637 @@
+---
+title: "Python"
+date: 2026-12-16
+description: "Practical Python, pandas, sampling and visualization examples."
+categories: ["Tools", "Python"]
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+---
+
+Python is useful for exploring data, automating tasks and building analytical workflows. The examples below use synthetic data; copy a code block to run it independently. Install the libraries used in the later sections with `python -m pip install numpy pandas matplotlib seaborn`.
+
+## Python Basics {#python-basics}
+
+![](assets/python-graphs/python_basics.svg){#infographic-python-basics .stats-graphic alt="Python basics: types, collections, conditions, loops, NumPy and pandas."}
+
+Start with Python's built-in types and control flow, then use arrays and dataframes when working with collections of measurements. Conversions can fail when input is invalid, and a list and a NumPy array respond differently to multiplication.
+
+Related infographics: [Advanced Python](#infographic-python-advanced) and [Pandas and Sampling](#infographic-pandas-sampling).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Types and collections
+
+```python
+# 01: Python infers types; int converts a numeric string.
+age = int("42")
+weight, name, active, missing = 72.5, "Alex", True, None
+print(type(age), age, weight, name, active, missing)
+# 02: Lists are mutable; indexing starts at zero and slices exclude the end.
+ages = [24, 42, 65]
+ages.append(51)
+print(ages[0], ages[-1], ages[1:3])
+pair = (24, 42)  # A tuple cannot be modified in place.
+patient = {"id": 1, "age": 42}
+print(pair, patient.get("age"), set(ages))
+```
+:::
+
+::: stats-example-cell
+
+#### Conditions and loops
+
+```python
+ages = [24, 42, 65, 51]
+age, active = 42, True
+# 03: / divides; // floors; % returns the remainder; ** raises to a power.
+print(7 + 3, 7 - 3, 7 * 3, 7 / 3, 7 // 3, 7 % 3, 2 ** 3)
+print(age >= 18 and active, age < 18 or not active, 42 in ages)
+print(age == 42, age != 65)
+if age >= 65:
+    group = "senior"
+elif age >= 18:
+    group = "adult"
+else:
+    group = "child"
+print(group)
+# 04: enumerate provides an index; comprehensions build a new list.
+for i, value in enumerate(ages):
+    print(i, value)
+for i in range(3):
+    print(i)
+# continue skips one iteration; break stops the loop.
+for value in ages:
+    if value == 42:
+        continue
+    if value >= 65:
+        break
+    print(value)
+n = 3
+while n > 0:
+    n -= 1
+print([value for value in ages if value >= 18])
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Mathematics and arrays
+
+```python
+import math
+import numpy as np
+
+ages = [24, 42, 65]
+# 05: Built-ins summarize lists; math provides scalar functions.
+print(abs(-3), round(3.14159, 2), min(ages), max(ages), sum(ages), len(ages))
+print(math.sqrt(16), math.log(10), math.exp(2))
+a = np.array([2, 4, 6])
+print("List repetition:", [2, 4, 6] * 2, "Array multiplication:", a * 2)
+# ddof=1 computes sample standard deviation rather than population SD.
+print(a.mean(), a.std(ddof=1), np.arange(0, 10, 2), np.linspace(0, 1, 5))
+```
+:::
+
+::: stats-example-cell
+
+#### Dataframes and CSV
+
+```python
+from io import StringIO
+import pandas as pd
+
+# 06: A Series is one column; double brackets retain a DataFrame.
+df = pd.DataFrame({"age": [24, 42], "days": [3, 5]})
+print(df.head(), df.shape, df.dtypes, sep="\n")
+print(df["age"], df[["age"]], sep="\n")
+print(df.loc[df["age"] > 30, "days"], df.iloc[0, 1])
+# A memory buffer demonstrates CSV without creating a local file.
+csv_text = df.to_csv(index=False)
+print(pd.read_csv(StringIO(csv_text)))
+# For files: df.to_csv("output.csv", index=False); pd.read_csv("output.csv")
+```
+:::
+::::
+:::::
+</details>
+
+## Advanced Python {#python-advanced}
+
+![](assets/python-graphs/python_advanced.svg){#infographic-python-advanced .stats-graphic alt="Advanced Python: functions, arguments, functional patterns, classes, exceptions and iterators."}
+
+Functions and objects help keep repeated work understandable and testable. Prefer straightforward code to clever expressions, and handle an exception only when the program can respond meaningfully to that specific failure.
+
+Related infographics: [Python Basics](#infographic-python-basics) and [Pandas and Sampling](#infographic-pandas-sampling).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Functions and functional patterns
+
+```python
+from functools import reduce
+
+# 01: return supplies a result; a default can be overridden by keyword.
+def bmi(weight, height=1.75):
+    return weight / height ** 2
+
+def summary(values):
+    return min(values), max(values)
+
+print(bmi(80), bmi(weight=80, height=1.8), summary([2, 5, 9]))
+# 02: Lambda, map, filter, sorted and reduce each transform or combine values.
+values = [2, 5, 9]
+print((lambda x: x ** 2)(4), list(map(lambda x: x * 2, values)))
+print(list(filter(lambda x: x > 3, values)), [x for x in values if x > 3])
+print(sorted([("A", 5), ("B", 2)], key=lambda row: row[1]))
+print(reduce(lambda total, x: total + x, values, 0), sum(values))
+```
+:::
+
+::: stats-example-cell
+
+#### Arguments and scope
+
+```python
+# 03: *values collects positional arguments; **fields collects keywords.
+def total(*values):
+    return sum(values)
+
+def report(**fields):
+    return fields
+
+def add_item(item, items=None):
+    # Create a new list for each call instead of using a mutable default.
+    if items is None:
+        items = []
+    return items + [item]
+
+print(total(2, 4, 6), report(age=42, days=5))
+print(add_item("A"), add_item("B"), add_item("C", ["A"]))
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Classes, inheritance and composition
+
+```python
+# 04: An instance stores attributes and exposes behavior through methods.
+class Patient:
+    def __init__(self, age, days):
+        self.age = age
+        self.days = days
+
+    def long_stay(self):
+        return self.days > 7
+
+# 05: Inpatient is a Patient; a Ward contains patients.
+class Inpatient(Patient):
+    def __init__(self, age, days, ward):
+        super().__init__(age, days)
+        self.ward = ward
+
+class Ward:
+    def __init__(self, patients):
+        self.patients = patients
+
+patient = Inpatient(42, 9, "A")
+ward = Ward([patient])
+print(patient.age, patient.long_stay(), ward.patients[0].ward)
+```
+:::
+
+::: stats-example-cell
+
+#### Exceptions and iterators
+
+```python
+from io import StringIO
+from pathlib import Path
+
+# 06: Catch the specific error and report why conversion failed.
+try:
+    age = int("unknown")
+except ValueError as error:
+    print("Invalid age:", error)
+
+# A context manager closes the stream; Path.open works similarly for real files.
+with StringIO("first\nsecond\n") as stream:
+    for line in stream:
+        print(line.strip())
+print("Example path:", Path("data.txt"))
+
+def squares(n):
+    for i in range(n):
+        yield i ** 2  # Produce values lazily.
+
+print(list(squares(4)))
+```
+:::
+::::
+:::::
+</details>
+
+## Pandas and Sampling {#pandas-and-sampling}
+
+![](assets/python-graphs/pandas_sampling.svg){#infographic-pandas-sampling .stats-graphic alt="Pandas inspection, transformation, aggregation, joins and sampling designs."}
+
+Sampling methods answer different questions: a stratified sample selects within groups, while a cluster sample selects whole groups. Missing values and repeated observations affect summaries, so inspect the data and define the sampling unit before drawing conclusions.
+
+Related infographics: [Sampling Distributions](stats-foundations.qmd#infographic-sampling-distributions) and [Bootstrapping](stats-foundations.qmd#infographic-bootstrapping).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+The EDA examples use a small in-memory CSV; replace it with a file path for your own data. Random examples use fixed seeds for reproducibility, not for security. NumPy's `default_rng` is recommended for new code; the legacy `np.random` calls are also shown for comparison.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### EDA: load and inspect
+
+```python
+from io import StringIO
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+csv_data = StringIO("""genre,year,rating,price,desc
+fiction,2019,4.2,12.0,first_book
+fiction,2020,4.6,18.0,second_book
+history,2020,3.8,20.0,history_book
+history,2021,4.0,16.0,another_book
+""")
+books = pd.read_csv(csv_data)  # For a file: pd.read_csv("books.csv")
+print("First rows:\n", books.head())
+books.info()
+print("Types:\n", books.dtypes)
+print("Genre counts:\n", books.value_counts("genre"))
+print("Genre proportions:\n", books.value_counts("genre", normalize=True))
+print("Numeric summaries:\n", books.describe())
+# A histogram shows the distribution of ratings, not individual book titles.
+sns.histplot(data=books, x="rating")
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### EDA: transform and aggregate
+
+```python
+import pandas as pd
+
+books = pd.DataFrame({"genre": ["fiction", "fiction", "history", "history"],
+                      "year": ["2019", "2020", "2020", "2021"],
+                      "price": [12.0, 18.0, 20.0, 16.0],
+                      "desc": ["first_book", "second_book", "history_book", "another_book"]})
+books["year"] = books["year"].astype(int)  # Invalid integer strings raise an error.
+print("Books from 2019 or 2020:\n", books[books["year"].isin([2019, 2020])])
+print("Year range and unique years:", books["year"].min(), books["year"].max(),
+      books["year"].nunique())
+books["desc"] = books["desc"].str.replace("_", " ", regex=False)
+print("Readable descriptions:\n", books["desc"])
+airline_prices = pd.DataFrame({"route": ["A-B", "B-C"], "price": [120, 150]})
+prices_dict = airline_prices.to_dict()  # Default: column -> index -> value.
+print("Price dictionary:", prices_dict)
+# Select numeric columns explicitly; variance and standard deviation use ddof=1.
+years = books.groupby("genre")[["year"]]
+print("Mean:\n", years.mean(), "\nSum:\n", years.sum(), "\nCount:\n", years.count())
+print("Variance:\n", years.var(), "\nStandard deviation:\n", years.std())
+print("Price SD by genre:\n", books.groupby("genre")["price"].std())
+print("Overall summaries:\n", books[["year", "price"]].agg(["mean", "std"]))
+unemployment = pd.DataFrame({"continent": ["Europe", "Europe", "Asia", "Asia"],
+                             "2019": [4.0, 6.0, 3.0, 5.0],
+                             "2020": [5.0, 7.0, 4.0, 6.0]})
+print("By continent:\n", unemployment.groupby("continent")[["2019", "2020"]]
+      .agg(["mean", "std"]))
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Python's random module
+
+```python
+import random
+
+random.seed(a=None, version=2)  # Default: seed from system entropy or time.
+random.seed(42)  # Fix the seed for a reproducible sequence of calls.
+print("Float in [0, 1):", random.random())
+print("Integer in [0, 10):", random.randrange(10))
+print("Integer in [2, 10):", random.randrange(2, 10))
+print("Even integer in [2, 10):", random.randrange(2, 10, 2))
+print("Integer in [1, 10]:", random.randint(1, 10))  # Both ends inclusive.
+print("Sample without replacement:", random.sample(["A", "B", "C", "D"], k=2))
+# counts represents four red and two blue items in the population.
+print("Sample with counts:", random.sample(["red", "blue"], k=4, counts=[4, 2]))
+items = ["A", "B", "C"]
+print("One choice:", random.choice(items))
+random.shuffle(items)  # Shuffles the list in place; returns None.
+print("Shuffled:", items)
+print("Uniform:", random.uniform(0, 10), "Normal:", random.gauss(0, 1))
+```
+:::
+
+::: stats-example-cell
+
+#### NumPy's legacy random API
+
+```python
+import numpy as np
+
+np.random.seed(42)  # Seeds NumPy's legacy global random state, not Python's.
+print("Scalar in [0, 1):", np.random.random())
+print("Five floats:", np.random.random(5))
+print("3 x 2 floats:\n", np.random.random((3, 2)))
+print("Integer in [1, 10]:", np.random.randint(1, 11))  # Upper bound excluded.
+print("Integer in [1, 10):", np.random.randint(1, 10))  # 10 cannot occur.
+items = np.array(["A", "B", "C"])
+print("One choice:", np.random.choice(items))
+np.random.shuffle(items)  # Shuffles the array in place; returns None.
+print("Shuffled:", items)
+print("Uniform:", np.random.uniform(0, 10), "Normal:", np.random.normal(0, 1))
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Simulate probability distributions
+
+```python
+import numpy as np
+
+np.random.seed(42)
+# Each call produces 1,000 draws; these are synthetic observations.
+normal = np.random.normal(0, 1, size=1000)        # Mean, standard deviation.
+binomial = np.random.binomial(10, 0.5, size=1000)  # Trials, success probability.
+poisson = np.random.poisson(5, size=1000)          # Expected event count.
+exponential = np.random.exponential(2, size=1000)  # Scale = 1 / rate.
+beta = np.random.beta(2, 5, size=1000)             # Shape parameters.
+lognormal = np.random.lognormal(0, 1, size=1000)   # Mean and SD of the log.
+mean = [0, 0]
+cov = [[1, 0.6], [0.6, 1]]  # Covariance matrix must be positive semidefinite.
+multivariate = np.random.multivariate_normal(mean, cov, size=1000)
+for name, draws in [("normal", normal), ("binomial", binomial), ("poisson", poisson),
+                    ("exponential", exponential), ("beta", beta), ("lognormal", lognormal),
+                    ("multivariate", multivariate)]:
+    print(name, "shape:", draws.shape, "mean:", draws.mean(axis=0))
+```
+:::
+
+::: stats-example-cell
+
+#### NumPy's recommended generator
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(42)  # Independent generator; does not seed np.random.
+print("Float:", rng.random(), "3 x 2 floats:\n", rng.random((3, 2)))
+print("Integer in [1, 10]:", rng.integers(1, 11))
+items = np.array(["A", "B", "C"])
+print("Choice:", rng.choice(items))
+rng.shuffle(items)
+print("Shuffled:", items)
+print("Uniform:", rng.uniform(0, 10), "Normal:", rng.normal(0, 1))
+# Generator methods also include binomial, poisson, exponential, beta,
+# lognormal and multivariate_normal, with the same distribution parameters.
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Inspect, select and clean
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"patient_id": [1, 2, 3, 3], "ward": ["A", "A", "B", "B"],
+                   "age": [70, None, 45, 45], "days": [8, 3, 5, 5],
+                   "admitted": ["2026-01-03", "2026-01-05", "2026-02-01", "2026-02-01"]})
+# 01: Inspect and select by labels, positions or a query.
+print(df.head(), df.describe(), df["age"].isna().sum(), sep="\n")
+df.info()
+print(df.loc[df.age >= 65, ["age", "days"]], df.iloc[:2, :2])
+print(df.sort_values("days", ascending=False), df.query("age >= 65 and days > 3"))
+# 02: Drop duplicates, fill missing ages, and derive columns.
+df = df.drop_duplicates().copy()
+df["age"] = df.age.fillna(df.age.median())
+df["long_stay"] = df.days > 7
+df["admitted"] = pd.to_datetime(df.admitted)
+df["month"] = df.admitted.dt.to_period("M")
+df = df.drop(columns=["month"]).rename(columns={"days": "stay"})
+print(df)
+# In predictive workflows, fit imputation on training data only.
+```
+:::
+
+::: stats-example-cell
+
+#### Aggregate, join and reshape
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"patient_id": [1, 2, 3, 4], "ward": ["A", "A", "B", "B"],
+                   "age": [70, 50, 45, 60], "days": [8, 3, None, 5]})
+wards = pd.DataFrame({"ward": ["A", "B"], "name": ["North", "South"]})
+# 03: size counts rows; count excludes missing values; nunique counts distinct IDs.
+print(df.groupby("ward").agg(mean_stay=("days", "mean"),
+      patients=("patient_id", "nunique"), records=("days", "size")))
+print(df.ward.value_counts(normalize=True), df.groupby("ward").size())
+print(df.groupby("ward").days.count(), df.pivot_table(index="ward", values="days", aggfunc="mean"))
+# 04: Validate the join's cardinality, stack rows and reshape columns.
+print(df.merge(wards, on="ward", how="left", validate="many_to_one"))
+print(pd.concat([df.iloc[:2], df.iloc[2:]], ignore_index=True))
+print(df.melt(id_vars="patient_id", value_vars=["age", "days"],
+              var_name="metric", value_name="value"))
+print(df.groupby("ward").days.mean().reset_index())
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Random and stratified samples
+
+```python
+import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({"ward": np.repeat(["A", "B", "C"], 10),
+                   "days": np.arange(1, 31)})
+# 05: A fixed seed makes each example reproducible; weights must be nonnegative.
+print(df.sample(n=5, random_state=42))
+print(df.sample(frac=0.2, random_state=42))
+print(df.sample(n=5, weights="days", random_state=42))
+# Proportional sampling uses a fraction; fixed n selects equal counts per group.
+print(df.groupby("ward", group_keys=False).sample(frac=0.2, random_state=42))
+print(df.groupby("ward", group_keys=False).sample(n=3, random_state=42))
+```
+:::
+
+::: stats-example-cell
+
+#### Systematic, cluster and bootstrap samples
+
+```python
+import numpy as np
+import pandas as pd
+
+df = pd.DataFrame({"ward": np.repeat(["A", "B", "C"], 10),
+                   "days": np.arange(1, 31)})
+rng = np.random.default_rng(42)
+# 06: Systematic sampling can be biased by periodicity in the row order.
+start = rng.integers(0, 5)
+print("Systematic:", df.iloc[start::5])
+# Cluster sampling selects complete wards, not individual rows within each ward.
+chosen = rng.choice(df.ward.unique(), 2, replace=False)
+print("Clusters:", df[df.ward.isin(chosen)])
+# Bootstrap samples rows with replacement and estimates a percentile interval.
+bootstrap = df.sample(frac=1, replace=True, random_state=42)
+means = [df.sample(frac=1, replace=True, random_state=rng).days.mean()
+         for _ in range(1000)]
+print("Bootstrap sample:", bootstrap.head())
+print("95% percentile interval for the mean:", np.quantile(means, [0.025, 0.975]))
+```
+:::
+::::
+:::::
+</details>
+
+## Matplotlib and Seaborn {#matplotlib-and-seaborn}
+
+![](assets/python-graphs/matplotlib_seaborn.svg){#infographic-matplotlib-seaborn .stats-graphic alt="Matplotlib and Seaborn charts for distributions, relationships, categories, trends and correlation."}
+
+Choose a chart for the question: a histogram shows distribution shape, while a scatterplot exposes individual relationships. A fitted line is not evidence of causation, and a bar chart's default estimate is not the same as a count.
+
+Related infographics: [Exploratory Data Analysis](data-science-foundations.qmd#infographic-exploratory-data-analysis) and [Covariance and Correlation](stats-foundations.qmd#infographic-covariance-correlation).
+
+<details class="stats-examples">
+<summary>Example code ...</summary>
+
+Each block creates its own synthetic data and figures. Uncomment the `savefig` line when a file is wanted.
+
+::::: stats-examples-content
+:::: stats-example-row
+::: stats-example-cell
+
+#### Figures and distributions
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+df = pd.DataFrame({"ward": ["A", "A", "A", "B", "B", "B"],
+                   "days": [2, 4, 6, 3, 5, 8]})
+# 01: A figure is the canvas; axes hold the plot and labels.
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot([1, 2, 3], [4, 7, 6], marker="o")
+ax.set(title="Admissions", xlabel="Month", ylabel="Count")
+ax.grid(alpha=0.2)
+fig.tight_layout()
+# fig.savefig("chart.svg", bbox_inches="tight")
+plt.show()
+# 02: Bins influence a histogram; KDE is a smooth density estimate.
+fig, ax = plt.subplots()
+sns.histplot(data=df, x="days", bins=5, kde=True, ax=ax)
+plt.show()
+fig, ax = plt.subplots()
+sns.boxplot(data=df, x="ward", y="days", ax=ax)
+plt.show()
+```
+:::
+
+::: stats-example-cell
+
+#### Relationships, categories and trends
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+df = pd.DataFrame({"ward": ["A", "A", "A", "B", "B", "B"],
+                   "age": [25, 40, 55, 35, 60, 75], "days": [2, 4, 6, 3, 5, 8]})
+monthly = pd.DataFrame({"month": [1, 2, 3], "admissions": [4, 7, 6]})
+# 03: A fitted line summarizes association, not causation.
+fig, ax = plt.subplots()
+sns.scatterplot(data=df, x="age", y="days", hue="ward", ax=ax)
+plt.show()
+fig, ax = plt.subplots()
+sns.regplot(data=df, x="age", y="days", ax=ax)
+plt.show()
+# 04: countplot counts records; barplot estimates the mean by default.
+fig, ax = plt.subplots()
+sns.countplot(data=df, x="ward", ax=ax)
+plt.show()
+fig, ax = plt.subplots()
+sns.barplot(data=df, x="ward", y="days", ax=ax)
+plt.show()
+fig, ax = plt.subplots()
+sns.lineplot(data=monthly, x="month", y="admissions", ax=ax)
+plt.show()
+```
+:::
+::::
+
+:::: stats-example-row
+::: stats-example-cell
+
+#### Heatmaps and multiple plots
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+df = pd.DataFrame({"age": [25, 40, 55, 70], "days": [2, 5, 4, 8]})
+# 05: Fix the color scale at -1 to 1 for correlations.
+fig, ax = plt.subplots()
+corr = df.select_dtypes("number").corr()
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm",
+            vmin=-1, vmax=1, center=0, square=True, ax=ax)
+plt.show()
+# 06: Independent axes share a figure; tight_layout reduces overlapping labels.
+sns.set_theme(style="whitegrid")
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+sns.histplot(data=df, x="age", ax=axes[0])
+sns.boxplot(data=df, y="days", ax=axes[1])
+axes[0].set_title("Age distribution")
+axes[1].set_title("Length of stay")
+fig.tight_layout()
+# fig.savefig("overview.png", dpi=200)
+plt.show()
+plt.close("all")
+```
+:::
+::::
+:::::
+</details>

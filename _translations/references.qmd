@@ -1,0 +1,12 @@
+[^bmc-daa]: BMC, [*Data Analytics vs Data Analysis: What’s the Difference?*](https://www.bmc.com/blogs/data-analytics-vs-data-analysis/){target="_blank" rel="noopener noreferrer"}
+[^ibm-bi]: IBM, [*What Is Business Intelligence (BI)?*](https://www.ibm.com/think/topics/business-intelligence){target="_blank" rel="noopener noreferrer"}
+[^ms-semantic]: Microsoft Learn, [*Semantic models in the Power BI service*](https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand){target="_blank" rel="noopener noreferrer"}
+[^coursera-analysis]: Coursera, [*What is data analysis?*](https://www.coursera.org/browse/data-science/data-analysis){target="_blank" rel="noopener noreferrer"}
+[^aws-ds]: AWS, [*What is Data Science?*](https://aws.amazon.com/what-is/data-science/){target="_blank" rel="noopener noreferrer"}
+[^ibm-pa]: IBM, [*What is Predictive Analytics?*](https://www.ibm.com/think/topics/predictive-analytics){target="_blank" rel="noopener noreferrer"}
+[^aws-mlops]: AWS, [*What is MLOps?*](https://aws.amazon.com/what-is/mlops/){target="_blank" rel="noopener noreferrer"}
+[^aws-sagemaker-mlops]: AWS SageMaker Docs, [*Implement MLOps*](https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html){target="_blank" rel="noopener noreferrer"}
+[^coursera-de-intro]: Coursera, [*Introduction to Data Engineering*](https://www.coursera.org/learn/intro-to-data-engineering){target="_blank" rel="noopener noreferrer"}
+[^coursera-de-vs-ds]: Coursera, [*Data Engineer vs. Data Scientist*](https://www.coursera.org/articles/data-engineer-vs-data-scientist){target="_blank" rel="noopener noreferrer"}
+[^oracle-da]: Oracle, [*What Is Data Analytics?*](https://www.oracle.com/analytics/what-is-data-analytics/){target="_blank" rel="noopener noreferrer"}
+[^tableau-conflict]: Tableau, [*Business Analytics vs. Data Analytics*](https://www.tableau.com/analytics/business-analytics-vs-data-analytics){target="_blank" rel="noopener noreferrer"}

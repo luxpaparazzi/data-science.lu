@@ -1,0 +1,51 @@
+---
+title: "Retired Code Snippets: SQL Server Setup"
+description: "An earlier session-scoped SQL Server example dataset retained for review."
+page-layout: full
+format:
+  html:
+    toc: false
+    code-copy: true
+    include-in-header:
+      - _translations/adsense.html
+      - _translations/analytics.html
+      - text: '<meta name="robots" content="noindex,follow">'
+---
+
+This synthetic setup is retained because the atlas SQL examples use illustrative `dbo` tables. Run it in a fresh SQL Server session; the temporary tables are scoped to that session and do not alter application tables.
+
+```sql
+CREATE TABLE #ExampleWards (ward_id int PRIMARY KEY, ward_name varchar(30));
+CREATE TABLE #ExamplePatients (
+    patient_id int PRIMARY KEY, name varchar(30), ward_id int, age int, days int,
+    admission_date date, discharge_date date
+);
+CREATE TABLE #ExampleMonthlyAdmissions (month date, admissions int);
+CREATE TABLE #ExamplePatients2025 (patient_id int);
+CREATE TABLE #ExamplePatients2026 (patient_id int);
+
+INSERT INTO #ExampleWards VALUES (1, 'North'), (2, 'South'), (3, 'West');
+INSERT INTO #ExamplePatients VALUES
+    (1, 'Alex', 1, 70, 8, '2026-01-03', '2026-01-11'),
+    (2, 'Bea', 1, 45, 3, '2026-01-05', '2026-01-08'),
+    (3, 'Chen', 1, 67, 6, '2026-02-01', '2026-02-07'),
+    (4, 'Dee', 2, 35, 10, '2026-02-10', '2026-02-20'),
+    (5, 'Eli', 2, 80, 6, '2026-03-01', '2026-03-07'),
+    (6, 'Fran', 2, 17, 0, '2026-03-08', '2026-03-08'),
+    (7, 'Ari', NULL, 60, NULL, '2026-03-10', NULL);
+INSERT INTO #ExampleMonthlyAdmissions VALUES
+    ('2026-01-01', 10), ('2026-02-01', 15), ('2026-03-01', 12),
+    ('2026-04-01', 18), ('2026-05-01', 20);
+INSERT INTO #ExamplePatients2025 VALUES (1), (2), (3);
+INSERT INTO #ExamplePatients2026 VALUES (2), (3), (4);
+```
+
+```sql
+-- Run in the same session as the setup; ORDER BY makes TOP deterministic.
+SELECT TOP (3) patient_id, days FROM #ExamplePatients
+ORDER BY days DESC, patient_id;
+```
+
+To try atlas queries with these tables, adapt the table and column names; the atlas examples are not all standalone scripts.
+
+[All retired snippets](retired-code-snippets.qmd) · [SQL in the atlas](data-atlas.html#sql_basics)

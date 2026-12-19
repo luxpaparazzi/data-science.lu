@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { reviewedExampleMatches } from "./atlas-example-review.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 import { sampleSetup } from "../assets/atlas-example-data.js";
@@ -57,8 +57,7 @@ for (const page of pages) {
     const setup = example.setup || sampleSetup(page.name, example.title);
     const extra = outputStatements(page.name, example.title);
     const displayed = displayCode(page.name, example.title, example.code);
-    const fingerprint = createHash("sha256").update(JSON.stringify([setup, example.code, displayed, extra])).digest("hex");
-    if (reviewed[key] !== fingerprint) continue;
+    if (!reviewedExampleMatches(reviewed[key], { source: example.code, setup, displayed, extra })) continue;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
     const result = await run(setup ? `${setup}\n\n${code}` : code);
     executed++;

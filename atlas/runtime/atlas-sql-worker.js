@@ -5,10 +5,18 @@ const ready = Promise.all([
   import("./atlas-sql-runtime.js"),
 ]);
 
-self.onmessage = async ({ data: { setup, code } }) => {
+const databases = new Map();
+
+self.onmessage = async ({ data: { setup, code, database } }) => {
   try {
     const [SQL, { executeSql }] = await ready;
-    self.postMessage(executeSql(SQL, setup, code));
+    if (!/^sample_data\/[a-z0-9_]+\.sqlite$/.test(database)) throw new Error("Invalid sample database path");
+    if (!databases.has(database)) {
+      const response = await fetch(new URL(`/${database}`, self.location.origin));
+      if (!response.ok) throw new Error(`Could not load ${database}: HTTP ${response.status}`);
+      databases.set(database, new Uint8Array(await response.arrayBuffer()));
+    }
+    self.postMessage(executeSql(SQL, setup, code, databases.get(database)));
   } catch (error) {
     self.postMessage({ tables: [], error: `SQLite could not start: ${error.message || error}` });
   }

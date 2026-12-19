@@ -287,7 +287,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       sidebarHeader.children[2]?.className !== "atlas-close") {
     throw new Error("The sidebar controls must share the sticky header");
   }
-  if (preferenceSummary.textContent !== "Always show samples from ...") {
+  if (preferenceSummary.textContent !== "Display code from") {
     throw new Error("Atlas example preferences must use the requested label");
   }
   for (const [id, link] of Object.entries(imageLinks)) {
@@ -522,13 +522,18 @@ Deno.test("example interpretations and Go further resources are rendered directl
     { title: "Test", language: "Python", code: "print(1)", interpretation: "Use <results>", docs: [
       { name: "print", url: "https://example.com/print" },
     ] },
-    { title: "Query", language: "SQL", code: "SELECT 1", interpretation: "One row", docs: [
+    { title: "Query", language: "SQL", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
+      { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
     ] },
   ] }, 0);
   if (!examples.includes("Use &lt;results&gt;") ||
       examples.indexOf("Use &lt;results&gt;") > examples.indexOf("External documentation:") ||
-      (examples.match(/External documentation:/g) || []).length !== 2) {
+      (examples.match(/External documentation:/g) || []).length !== 2 ||
+      !examples.includes("<b>Interpretation:</b>") ||
+      !examples.includes("<b>External documentation:</b>") ||
+      !examples.includes("Query · SQLite") || !examples.includes("SQLite SELECT") ||
+      !examples.includes("Dialect note")) {
     throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
   }
   const topic = { readings: [{ name: "Guide", url: "https://example.com/guide", free: true }] };

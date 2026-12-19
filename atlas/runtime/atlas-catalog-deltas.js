@@ -1,8 +1,4 @@
-import { sampleSetup } from "./atlas-example-data.js";
-import { outputStatements } from "./atlas-example-output.js";
 import { displayCode } from "./atlas-example-code.js";
-import { sharedPythonSetup } from "./atlas-shared-python-data.js";
-import { sqliteCode } from "./atlas-sql-code.js";
 
 export function atlasPages(catalog) {
   return [
@@ -25,12 +21,24 @@ export function mergeAtlasDeltas(catalog, gitOutputs) {
     for (const example of page.examples || []) {
       const site = {};
       if (example.language === "Python") {
-        site.sharedSetup = sharedPythonSetup(page.name, example.title);
-        site.sampleSetup = sampleSetup(page.name, example.title);
         site.displayed = displayCode(page.name, example.title, example.code);
-        site.extra = outputStatements(page.name, example.title);
+        if (page.name === "Python Package Development" &&
+            example.title === "Unit tests — check the mean and reject empty samples") {
+          site.sampleSetup = `# Standalone in-memory substitute for the example package.
+import sys
+import types
+import numpy as np
+
+patient_tools = types.ModuleType("patient_tools")
+def mean_days(values):
+    if len(values) == 0:
+        raise ValueError("Empty sample")
+    return float(np.mean(values))
+patient_tools.mean_days = mean_days
+sys.modules["patient_tools"] = patient_tools`;
+        }
       } else if (example.language === "SQL") {
-        site.sqliteCode = sqliteCode(example.title, example.code);
+        site.sqliteCode = example.dialect === "SQLite" ? example.code : undefined;
       }
       const git = gitOutputs[page.id]?.[example.title];
       if (git && git.source === example.code) {

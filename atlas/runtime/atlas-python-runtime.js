@@ -1,8 +1,12 @@
-export async function executePython(ready, code) {
+import { installSampleFiles, needsSampleFiles } from "./atlas-python-samples.js";
+
+export async function executePython(ready, code, sampleFiles) {
   const stdout = [];
   const stderr = [];
   let globals;
   let pyodide;
+  let restoreSampleNetwork = false;
+  let restorePlotly = false;
   try {
     pyodide = await ready;
     pyodide.setStdout({ batched: (line) => stdout.push(line) });
@@ -10,8 +14,30 @@ export async function executePython(ready, code) {
       if (line !== "Matplotlib is building the font cache; this may take a moment.") stderr.push(line);
     } });
     await pyodide.loadPackagesFromImports(code);
+    if (/\b(?:read_parquet|to_parquet)\s*\(/.test(code)) {
+      await pyodide.loadPackage("pyarrow");
+    }
+    if (/\b(?:import plotly|from plotly)\b/.test(code)) {
+      await pyodide.loadPackage(["micropip", "pandas"]);
+      await pyodide.runPythonAsync('import micropip\nawait micropip.install("plotly==5.24.1")');
+    }
     pyodide.runPython('import os, warnings\nos.environ["MPLBACKEND"] = "Agg"\nwarnings.filterwarnings("ignore", message="FigureCanvasAgg is non-interactive, and thus cannot be shown", category=UserWarning)');
     globals = pyodide.runPython("{}");
+    globals.set("__name__", "__main__");
+    if (needsSampleFiles(code)) {
+      restoreSampleNetwork = installSampleFiles(pyodide, globals, sampleFiles, code);
+    }
+    if (/\b(?:import plotly|from plotly)\b/.test(code)) {
+      pyodide.runPython(`
+import plotly.basedatatypes as __atlas_plotly_module__
+__atlas_plotly_figures__ = []
+__atlas_plotly_show__ = __atlas_plotly_module__.BaseFigure.show
+def __atlas_capture_plotly__(figure, *args, **kwargs):
+    __atlas_plotly_figures__.append(figure.to_json())
+__atlas_plotly_module__.BaseFigure.show = __atlas_capture_plotly__
+`, { globals });
+      restorePlotly = true;
+    }
     globals.set("__atlas_source__", code);
     const needsSeaborn = pyodide.runPython(
       '"seaborn" in __import__("pyodide.code", fromlist=["find_imports"]).find_imports(__atlas_source__)',
@@ -48,7 +74,10 @@ if "matplotlib.pyplot" in sys.modules:
     pyplot.close("all")
 json.dumps(images)
 `));
-    return { stdout, stderr, value, figures };
+    const interactiveFigures = restorePlotly
+      ? JSON.parse(pyodide.runPython('__import__("json").dumps(__atlas_plotly_figures__)', { globals }))
+      : [];
+    return { stdout, stderr, value, figures, interactiveFigures };
   } catch (error) {
     if (pyodide) {
       try {
@@ -59,6 +88,12 @@ json.dumps(images)
     }
     return { stdout, stderr, value: "", figures: [], error: String(error) };
   } finally {
+    if (restoreSampleNetwork) {
+      pyodide.runPython("__atlas_restore_sample_network()", { globals });
+    }
+    if (restorePlotly) {
+      pyodide.runPython("__atlas_plotly_module__.BaseFigure.show = __atlas_plotly_show__", { globals });
+    }
     if (globals) globals.destroy();
   }
 }

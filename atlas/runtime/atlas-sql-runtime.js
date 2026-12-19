@@ -1,6 +1,7 @@
-export function executeSql(SQL, setup, code) {
-  const db = new SQL.Database();
+export function executeSql(SQL, setup, code, database) {
+  const db = database ? new SQL.Database(Uint8Array.from(database)) : new SQL.Database();
   try {
+    db.create_function("sqrt", (value) => value === null || value < 0 ? null : Math.sqrt(value));
     db.run(setup);
     const tables = [];
     for (const statement of db.iterateStatements(code)) {

@@ -170,7 +170,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .paid>span{background:#fff1e2;color:#865831}
 #content .free>span{background:#edf7f2;color:#446e61}
 .rate ul{min-width:0}
-#content .inlineDocs{margin:.12rem .76rem .85rem;font-size:.8rem;line-height:1.45;color:#506376;overflow-wrap:anywhere}
+#content .inlineDocs{margin:.12rem .76rem .85rem;font-size:.92em;line-height:1.48;color:#385364;overflow-wrap:anywhere}
 #content .fold>.interpretation{margin:.35rem .76rem .2rem;font-size:.92em;line-height:1.48;color:#385364;overflow-wrap:anywhere}
 
 #content .further{min-height:0;padding:.15rem 0 .5rem}
@@ -298,21 +298,21 @@ function resources(v,small=false){
 }
 function documentation(e){
  if(e.language==='SQL'){
-  const rows=['SQL Server','MariaDB','PostgreSQL','W3Schools'].map(group=>{
+  const rows=['SQLite','SQL Server','MariaDB','PostgreSQL','W3Schools'].map(group=>{
    const links=new Map(e.docs.filter(r=>r.group===group).map(r=>[r.url,r.label]));
    if(!links.size)return '';
    const label=group==='W3Schools'?'Tutorials':group;
    const items=[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
    return '<div class="sqlRow"><dt>'+label+'</dt><dd>'+items+'</dd></div>'
   }).join('');
-  return '<div class="inlineDocs sqlDocs"><span class="minorLabel">External documentation:</span><dl>'+rows+'</dl></div>'
+  return '<div class="inlineDocs sqlDocs"><b>External documentation:</b><dl>'+rows+'</dl></div>'
  }
  const links=new Map();
  for(const r of e.docs||[]){
   if(!links.has(r.url))links.set(r.url,r.name)
  }
  if(!links.size)return '';
- return '<div class="inlineDocs"><span class="minorLabel">External documentation:</span> '+[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
+ return '<div class="inlineDocs"><b>External documentation:</b> '+[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
 }
 const techOf=(v,e)=>['Shell','Text','TOML'].includes(e.language)?(v.g?.name==='Git'?'Git':'Python'):e.language;
 const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
@@ -334,7 +334,7 @@ function formatted(code, markup){
 }
 function examples(v,i){
  const groups=[['Python','Python plots',true],...technologies.map(t=>[t,t+' Examples',false])];
- return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.language==='SQL'?'SQL Server':e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
+ return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.language==='SQL'?'SQLite':e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation:</b> '+esc(e.interpretation)+'</p>':''}${e.dialect_note?'<p class="dialect-note">'+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
 }
 function references(v,direct=false){
  const body=resources(v,true).replace('<h3>External ressources</h3>','');

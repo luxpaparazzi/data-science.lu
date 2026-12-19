@@ -224,7 +224,7 @@ format:
     sidebarHeader.append(toggleTree);
     sidebarHeader.append(close);
     panel.prepend(sidebarHeader);
-    doc.getElementById("prefs").querySelector("summary").textContent = "Always show samples from ...";
+    doc.getElementById("prefs").querySelector("summary").textContent = "Display code from";
     const languageLinks = [];
     const updateLanguageLinks = () => {
       languageLinks.forEach((link) => {

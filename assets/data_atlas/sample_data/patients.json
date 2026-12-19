@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "year": 2025,
+      "stay": {
+        "days": 3
+      }
+    },
+    {
+      "id": 2,
+      "year": 2024,
+      "stay": {
+        "days": 5
+      }
+    },
+    {
+      "id": 3,
+      "year": 2025,
+      "stay": {
+        "days": 2
+      }
+    },
+    {
+      "id": 4,
+      "year": 2025,
+      "stay": {
+        "days": 7
+      }
+    },
+    {
+      "id": 5,
+      "year": 2024,
+      "stay": {
+        "days": 4
+      }
+    },
+    {
+      "id": 6,
+      "year": 2025,
+      "stay": {
+        "days": 1
+      }
+    }
+  ],
+  "next_cursor": null
+}

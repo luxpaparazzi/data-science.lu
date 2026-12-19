@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 
@@ -8,6 +8,8 @@ const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", 
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
 const reviewed = JSON.parse(await readFile("atlas/atlas-reviewed-examples.json", "utf8"));
+const sampleFiles = await readdir("assets/data_atlas/sample_data");
+await writeFile("atlas/runtime/atlas-sample-files.json", JSON.stringify(sampleFiles));
 const pages = atlasPages(catalogue);
 const results = {};
 const seen = new Set();

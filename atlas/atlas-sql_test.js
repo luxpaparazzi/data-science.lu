@@ -1,11 +1,38 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import initSqlJs from "sql.js";
+import { readFile } from "node:fs/promises";
 import { sqlSetup } from "./runtime/atlas-sql-data.js";
 import { sqliteCode } from "./runtime/atlas-sql-code.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
+import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 
 const SQL = await initSqlJs();
+
+test("catalogue queries run repeatedly against fresh supplied databases", async () => {
+  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const databases = new Map();
+  for (const page of atlasPages(catalogue)) {
+    for (const example of page.examples || []) {
+      if (example.language !== "SQL") continue;
+      assert.match(example.database, /^sample_data\/[a-z0-9_]+\.sqlite$/);
+      if (!databases.has(example.database)) {
+        databases.set(example.database, await readFile(`assets/data_atlas/${example.database}`));
+      }
+      const database = databases.get(example.database);
+      const first = executeSql(SQL, "", example.code, database);
+      assert.equal(first.error, undefined, `${page.name}: ${example.title}: ${first.error}`);
+      const second = executeSql(SQL, "", example.code, database);
+      assert.equal(second.error, undefined, `${page.name}: ${example.title}: ${second.error}`);
+      if (!/\brandom\s*\(/i.test(example.code)) {
+        assert.deepEqual(second, first, `${page.name}: ${example.title}`);
+      } else {
+        assert.deepEqual(second.tables.map((table) => table.columns), first.tables.map((table) => table.columns));
+      }
+      assert.ok(first.tables.length, `${page.name}: ${example.title} has no result table`);
+    }
+  }
+});
 
 test("shared fictional data supports joins, aggregates and history", () => {
   const result = executeSql(SQL, sqlSetup, `

@@ -299,11 +299,11 @@ function resources(v,small=false){
 }
 function documentation(e){
  if(e.language==='SQL'){
-  const rows=['SQL Server','MariaDB','PostgreSQL','W3Schools'].map(group=>{
+  const rows=['SQLite','SQL Server','MariaDB','PostgreSQL','W3Schools'].map(group=>{
    const links=new Map(e.docs.filter(r=>r.group===group).map(r=>[r.url,r.label]));
    if(!links.size)return '';
    const label=group==='W3Schools'?'Tutorials':group;
-   const items=[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
+   const items=[...links].map(([url,name])=>'<a '+(url.startsWith('sample_data/')?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
    return '<div class="sqlRow"><dt>'+label+'</dt><dd>'+items+'</dd></div>'
   }).join('');
   return '<div class="inlineDocs sqlDocs"><span class="minorLabel">Documentation:</span><dl>'+rows+'</dl></div>'
@@ -313,7 +313,7 @@ function documentation(e){
   if(!links.has(r.url))links.set(r.url,r.name)
  }
  if(!links.size)return '';
- return '<div class="inlineDocs"><span class="minorLabel">Documentation:</span> '+[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
+ return '<div class="inlineDocs"><span class="minorLabel">Documentation:</span> '+[...links].map(([url,name])=>'<a '+(url.startsWith('sample_data/')?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
 }
 const techOf=(v,e)=>['Shell','Text','TOML'].includes(e.language)?(v.g?.name==='Git'?'Git':'Python'):e.language;
 const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
@@ -335,7 +335,7 @@ function formatted(code, markup){
 }
 function examples(v,i){
  const groups=[['Python','Python plots',true],...technologies.map(t=>[t,t+' Examples',false])];
- return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.language==='SQL'?'SQL Server':e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
+ return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="interpretation"><b>Dialect note</b> · '+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
 }
 function references(v){
  return fold('External resources',resources(v,true).replace('<h3>External ressources</h3>',''),'External resources')

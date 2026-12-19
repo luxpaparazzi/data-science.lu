@@ -20,6 +20,7 @@
 /node_modules/
 /atlas/runtime/atlas-example-results.json
 /atlas/runtime/atlas-sql-results.json
+/atlas/runtime/atlas-sample-files.json
 /atlas/runtime/sql-wasm.js
 /atlas/runtime/sql-wasm.wasm
 __pycache__/

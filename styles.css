@@ -695,7 +695,7 @@ a.footnote-ref + a.footnote-ref {
 }
 
 .navbar-brand-logo .navbar-logo {
-	height: 6.5rem;
+	height: 3rem;
 	max-height: none;
 	width: auto;
 }
@@ -874,7 +874,7 @@ a.footnote-ref + a.footnote-ref {
 	}
 
 	#quarto-header .navbar-brand-logo .navbar-logo {
-		height: 5rem;
+		height: 2.5rem;
 	}
 
 	#quarto-header .navbar-toggler {
@@ -982,7 +982,7 @@ a.footnote-ref + a.footnote-ref {
 
 @media (orientation: landscape) and (max-height: 800px) {
 	#quarto-header .navbar-brand-logo .navbar-logo {
-		height: 4rem;
+		height: 2.5rem;
 	}
 }
 

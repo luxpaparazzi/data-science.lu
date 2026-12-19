@@ -221,6 +221,12 @@ for await (const entry of Deno.readDir("atlas/runtime")) {
   await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
 }
 
+await Deno.mkdir("_site/sample_data", { recursive: true });
+for await (const entry of Deno.readDir("assets/data_atlas/sample_data")) {
+  if (!entry.isFile) throw new Error(`Unexpected sample data entry: ${entry.name}`);
+  await Deno.copyFile(`assets/data_atlas/sample_data/${entry.name}`, `_site/sample_data/${entry.name}`);
+}
+
 // The supplied standalone reader and all of its assets are copied without modification.
 await Deno.stat(`_site${reader}`);
 await Deno.stat(`_site${suppliedReader}`);

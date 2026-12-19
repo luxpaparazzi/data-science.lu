@@ -12,6 +12,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
   try {
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
     await Deno.copyFile(catalog, `${root}/assets/data_atlas/infographics.json`);
+    await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
@@ -38,6 +39,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     if (await Deno.readTextFile(`${root}/_site/assets/atlas-catalog.js`) !== "site runtime") {
       throw new Error("The Atlas runtime was not published at its existing URL");
+    }
+    if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
+      throw new Error("The supplied sample data was not published at the domain root");
     }
     const retiredRedirect = await Deno.readTextFile(`${root}/_site/retired-code-snippets-analysis.html`);
     const retiredScript = retiredRedirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];

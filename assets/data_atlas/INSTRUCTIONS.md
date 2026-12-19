@@ -40,7 +40,7 @@ Each chapter except Tools ends with its own Go further page without artwork or d
 Tools and its three group headings open their own introductions. Keep the chapter and group landing pages in the reading order. In Tools, end each of Python, SQL and Git with its own collapsible Go further page. Finish Tools with Other tools, a sibling of the three groups. Include only alternatives without dedicated Atlas coverage, with a specific use case and starter resource. Never add a generic Tools follow-up. Show SVG and PNG controls only on graphics. Keep docs entries with name and URL attached to each example in the catalogue. Render each snippet’s deduplicated documentation links immediately below its code inside the matching technology section. Keep dialect and library names visible. Never regroup by domain or add nested documentation controls. Identify SQL dialect differences.
 
 ## Version 13
-Keep SQL examples multiline, with indented projections, subqueries and window functions. Include relevant Microsoft Learn documentation for each SQL block. Keep Copy in the code header. Include a specific course or chapter on each Go further topic only when it directly teaches the technique.
+Keep SQL examples multiline, with indented projections, subqueries and window functions. Link the matching SQLite database, SQL file and specific SQLite documentation first. Keep Copy in the code header. Include a specific course or chapter on each Go further topic only when it directly teaches the technique.
 
 ## Version 15
 Use “External resources” for lessons, books with section and edition-specific page references, and up to two relevant YouTube videos. Under Go further, keep only practical one-sentence reminders. Place resources under each topic without a shared reading footer or second heading.
@@ -74,11 +74,11 @@ Place related links as centred, subtly outlined buttons directly below the graph
 
 Use the section name alone on each disclosure in both states. Keep documentation immediately below its snippet with a minimal gap. Format each documentation link as function or topic (package or platform). Use middle dots only between links in this row.
 
-Use the same small, muted, regular-weight style for “Documentation:” and “related:”. Identify SQL Server in the code header. Give collapsed headers a slightly stronger tint and weight to mark section endings. Do not insert a horizontal divider before them.
+Use the same small, muted, regular-weight style for “Documentation:” and “related:”. Identify SQLite in the SQL code header. Give collapsed headers a slightly stronger tint and weight to mark section endings. Do not insert a horizontal divider before them.
 
 For Go further, start with a small practical task readers can try after the chapter. Lead with an accessible example, tutorial or interactive exercise. Keep deeper theory optional.
 
-For SQL only, use compact aligned documentation rows under each snippet in this order: SQL Server, MariaDB, PostgreSQL, Tutorials. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
+For SQL only, use compact aligned documentation rows under each snippet in this order: SQLite, SQL Server, MariaDB, PostgreSQL, Tutorials. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
 
 Place plot snippets in a separate Python plots disclosure immediately before other examples, controlled by the same Python preference. Include imports, runnable example inputs and an explicit display call. Verify that each plot creates a figure when executed independently.
 
@@ -112,3 +112,16 @@ Use explicit SELECT columns throughout, including CTEs, derived tables, embedded
 
 ## Interpretation of examples
 Every examples[] entry requires a short plain-text interpretation field. Describe the actual output, relevant comparison, direction, units or important limitation. Avoid conclusions dependent on fixed input values. For silent steps identify what to inspect. Show the note outside copied code, directly below the example. Keep the offline catalogue synchronized.
+
+## Visible output
+Every example must produce a labeled result, a meaningful command result or a displayed plot. Use explicit print calls in Python, concise SQL column aliases and a verification result after writes. Keep output previews compact. Match the interpretation to the actual case-sensitive output_labels or visible plot features. Store labels as plain text in output_labels when applicable. Distinguish errors and successful results. Check each example with setup in a fresh environment and capture output. Never run publishing or destructive commands as validation. Keep package templates clearly marked and printable.
+
+## Compact output
+Round only for display. Prefer two or three decimals, percentages where appropriate and significant figures for small probabilities. Keep counts and identifiers exact. Preview a few meaningful columns and typically three to five rows or array elements. Keep paired arrays aligned. Compute statistics, totals, rankings, predictions and plots on all intended data before limiting previews. Label abbreviated results and distinguish previews from operational loads. Prefer selected metrics to full model reports. Capture output and check readability, labels and interpretations in both viewer modes.
+
+## Sample files
+Publish sample_data/ at the domain root. Web examples use http://www.Data-Science.lu/sample_data/ and local examples run from the package root with sample_data/ relative paths. Include synthetic inputs for every file read, test the actual formats and keep the diagrams aligned. Keep outputs separate. Simulate API pagination with numbered JSON files and never send authentication headers to sample files. No placeholder URLs.
+
+Keep SQLite databases and companion .sql queries in sample_data/. Test each query against its database and link both files under SQLite in the matching examples.
+
+All runnable SQL in examples, setup, diagrams and sample scripts must be SQLite. Explain other dialects in plain prose in dialect_note outside the copied code. Retain the SQL technology group and use dialect SQLite. Store database as the relative sample_data path. Note math-function requirements explicitly. Generate companion SQL files and offline data from infographics.json. Test each example independently and repeatedly against a writable copy, including column labels and output size. Never require external extensions or a server.

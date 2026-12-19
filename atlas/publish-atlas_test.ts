@@ -113,6 +113,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           throw new Error(`Missing topic keyword for ${topic.id}`);
         }
       }
+      if (!share.includes(`\n    <meta property="og:url" content="${url}">\n`) ||
+          !share.includes(`\n    <meta property="og:image" content="${image}">\n`)) {
+        throw new Error(`Social tags are not on separate readable lines for ${topic.id}`);
+      }
+      const embedded = share.match(/<script type="application\/json" id="atlas-topic-data">([\s\S]*?)<\/script>/)?.[1];
+      if (!embedded || JSON.parse(embedded).id !== topic.id) {
+        throw new Error(`Invalid embedded topic data for ${topic.id}`);
+      }
     }
     for (const id of ["python-further", "sql-further", "git-further", "other-tools"]) {
       if (!topics.some((topic: { id: string }) => topic.id === id)) throw new Error(`Missing grouped topic ${id}`);

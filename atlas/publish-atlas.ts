@@ -277,39 +277,62 @@ for (const [index, topic] of topics.entries()) {
   const explanation = topic.explanation
     ? [topic.explanation.summary, ...topic.explanation.paragraphs]
     : [topic.intro ?? seo.description];
-  const text = explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
+  const text = explanation.map((paragraph) => `      <p>${escapeHtml(paragraph)}</p>`).join("\n");
   const exercise = topic.exercise
-    ? `<h2>${escapeHtml(topic.exercise_title ?? topic.project_title ?? "Explore")}</h2><p>${escapeHtml(topic.exercise)}</p>`
+    ? `\n      <h2>${escapeHtml(topic.exercise_title ?? topic.project_title ?? "Explore")}</h2>\n      <p>${escapeHtml(topic.exercise)}</p>`
     : "";
   const further = (topic.gap?.topics ?? []).map((item) =>
-    `<section><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.body)}</p></section>`).join("");
+    `\n      <section>\n        <h2>${escapeHtml(item.title)}</h2>\n        <p>${escapeHtml(item.body)}</p>\n      </section>`).join("");
   const adjacent = [topics[index - 1], topics[index + 1]].filter(Boolean).map((other) =>
     `<a href="${escapeHtml(other.share.url_path)}">${escapeHtml(other.open_graph.title)}</a>`).join(" ");
   const embedded = JSON.stringify({
     id: topic.id, share: topic.share, open_graph: topic.open_graph,
     png_path: topic.png_path, share_path: topic.share_path,
-  }).replaceAll("<", "\\u003c");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
-    `<meta name="viewport" content="width=device-width,initial-scale=1">` +
-    `<title>${escapeHtml(seo.title)}</title>${tag("description", seo.description, "name")}` +
-    `<link rel="canonical" href="${escapeHtml(shareUrl)}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">` +
-    tag("og:url", shareUrl) + tag("og:type", og.type) + tag("og:site_name", og.site_name) +
-    tag("og:locale", og.locale) + tag("og:title", og.title) + tag("og:description", og.description) +
-    tag("og:image", imageUrl) + tag("og:image:type", og.image_type) +
-    tag("og:image:width", width) + tag("og:image:height", height) + tag("og:image:alt", og.image_alt) +
-    tag("article:section", og.section) + seo.keywords.map((keyword) => tag("article:tag", keyword)).join("") +
-    tag("twitter:card", "summary_large_image", "name") + tag("twitter:title", og.title, "name") +
-    tag("twitter:description", og.description, "name") + tag("twitter:image", imageUrl, "name") +
-    tag("twitter:image:alt", og.image_alt, "name") +
-    `<link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">` +
-    `<link rel="stylesheet" href="/assets/atlas-share.css"><link rel="stylesheet" href="/assets/atlas-topic.css">` +
-    `</head><body><header class="atlas-topic-header"><a href="/">The data world, visually explained.</a>` +
-    `<a href="/data-atlas.html">Data Atlas</a><div id="atlas-topic-share"></div></header>` +
-    `<main><h1>${escapeHtml(og.title)}</h1>${graphic}${text}${exercise}${further}` +
-    `<p><a href="${destination}">Explore this topic in the Data Atlas</a></p>` +
-    `<nav aria-label="Adjacent Atlas topics">${adjacent}</nav></main>` +
-    `<script type="application/json" id="atlas-topic-data">${embedded}</script>` +
-    `<script src="/assets/atlas-share.js"></script><script src="/assets/atlas-topic.js"></script></body></html>`;
+  }, null, 2).replaceAll("<", "\\u003c");
+  const metadata = [
+    tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", og.site_name),
+    tag("og:locale", og.locale), tag("og:title", og.title), tag("og:description", og.description),
+    tag("og:image", imageUrl), tag("og:image:type", og.image_type),
+    tag("og:image:width", width), tag("og:image:height", height), tag("og:image:alt", og.image_alt),
+    tag("article:section", og.section), ...seo.keywords.map((keyword) => tag("article:tag", keyword)),
+    tag("twitter:card", "summary_large_image", "name"), tag("twitter:title", og.title, "name"),
+    tag("twitter:description", og.description, "name"), tag("twitter:image", imageUrl, "name"),
+    tag("twitter:image:alt", og.image_alt, "name"),
+  ].map((line) => `    ${line}`).join("\n");
+  const html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>${escapeHtml(seo.title)}</title>
+    ${tag("description", seo.description, "name")}
+    <link rel="canonical" href="${escapeHtml(shareUrl)}">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${metadata}
+    <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
+    <link rel="stylesheet" href="/assets/atlas-share.css">
+    <link rel="stylesheet" href="/assets/atlas-topic.css">
+  </head>
+  <body>
+    <header class="atlas-topic-header">
+      <a href="/">The data world, visually explained.</a>
+      <a href="/data-atlas.html">Data Atlas</a>
+      <div id="atlas-topic-share"></div>
+    </header>
+    <main>
+      <h1>${escapeHtml(og.title)}</h1>${graphic ? `\n      ${graphic}` : ""}
+${text}${exercise}${further}
+      <p><a href="${destination}">Explore this topic in the Data Atlas</a></p>
+      <nav aria-label="Adjacent Atlas topics">${adjacent}</nav>
+    </main>
+    <script type="application/json" id="atlas-topic-data">
+${embedded}
+    </script>
+    <script src="/assets/atlas-share.js"></script>
+    <script src="/assets/atlas-topic.js"></script>
+  </body>
+</html>
+`;
   await Deno.mkdir(`_site${share.url_path}`, { recursive: true });
   await Deno.writeTextFile(`_site${share.url_path}index.html`, html);
   const old = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +

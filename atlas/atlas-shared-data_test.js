@@ -7,6 +7,38 @@ import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import { sharedPythonSetup } from "./runtime/atlas-shared-python-data.js";
 import { sqlSetup } from "./runtime/atlas-sql-data.js";
 import { readFile } from "node:fs/promises";
+import { sampleFileNames } from "./runtime/atlas-python-samples.js";
+import { Worker } from "node:worker_threads";
+
+test("declared and edited sample files are selected and validated", () => {
+  const available = ["data.csv", "patient_tools.py", "data.txt"];
+  const declared = [{ path: "sample_data/patient_tools.py", access: "local" }];
+  assert.deepEqual(sampleFileNames('open("sample_data/data.csv")', declared, available), ["patient_tools.py", "data.csv"]);
+  assert.deepEqual(sampleFileNames('base = "sample_data/"', [], available), available);
+  assert.deepEqual(sampleFileNames("print('edited')", declared, available, true), ["patient_tools.py", "data.csv", "data.txt"]);
+  assert.throws(() => sampleFileNames("", [{ path: "sample_data/../data.csv" }], available), /Invalid sample file path/);
+  assert.throws(() => sampleFileNames("", [{ path: "sample_data/missing.csv" }], available), /not available/);
+  assert.deepEqual(sampleFileNames('open("sample_data/new.csv", "w")', declared, available), ["patient_tools.py"]);
+});
+
+test("bundled helper is staged and its declared dependencies are loaded", async () => {
+  const worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
+  try {
+    const result = await new Promise((resolve, reject) => {
+      worker.once("message", resolve);
+      worker.once("error", reject);
+      worker.postMessage({
+        code: 'import sys\nsys.path.append("sample_" + "data")\nfrom patient_tools import mean_days\nprint(mean_days([2, 4, 6]))',
+        requiredFiles: [{ path: "sample_data/patient_tools.py", access: "local" }],
+        requiredPackages: ["numpy"],
+      });
+    });
+    assert.equal(result.error, undefined);
+    assert.deepEqual(result.stdout, ["4.0"]);
+  } finally {
+    await worker.terminate();
+  }
+});
 
 test("sample files support local, web and Parquet examples on fresh runs", async () => {
   const ready = loadPyodide();

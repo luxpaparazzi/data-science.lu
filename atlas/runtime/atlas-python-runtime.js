@@ -1,6 +1,6 @@
 import { installSampleFiles, needsSampleFiles } from "./atlas-python-samples.js";
 
-export async function executePython(ready, code, sampleFiles) {
+export async function executePython(ready, code, sampleFiles, requiredFiles = [], requiredPackages = []) {
   const stdout = [];
   const stderr = [];
   let globals;
@@ -13,18 +13,20 @@ export async function executePython(ready, code, sampleFiles) {
     pyodide.setStderr({ batched: (line) => {
       if (line !== "Matplotlib is building the font cache; this may take a moment.") stderr.push(line);
     } });
+    const bundledPackages = requiredPackages.filter((name) => name !== "plotly" && name !== "seaborn");
+    if (bundledPackages.length) await pyodide.loadPackage(bundledPackages);
     await pyodide.loadPackagesFromImports(code);
     if (/\b(?:read_parquet|to_parquet)\s*\(/.test(code)) {
       await pyodide.loadPackage("pyarrow");
     }
-    if (/\b(?:import plotly|from plotly)\b/.test(code)) {
+    if (requiredPackages.includes("plotly") || /\b(?:import plotly|from plotly)\b/.test(code)) {
       await pyodide.loadPackage(["micropip", "pandas"]);
       await pyodide.runPythonAsync('import micropip\nawait micropip.install("plotly==5.24.1")');
     }
     pyodide.runPython('import os, warnings\nos.environ["MPLBACKEND"] = "Agg"\nwarnings.filterwarnings("ignore", message="FigureCanvasAgg is non-interactive, and thus cannot be shown", category=UserWarning)');
     globals = pyodide.runPython("{}");
     globals.set("__name__", "__main__");
-    if (needsSampleFiles(code)) {
+    if (needsSampleFiles(code, requiredFiles)) {
       restoreSampleNetwork = installSampleFiles(pyodide, globals, sampleFiles, code);
     }
     if (/\b(?:import plotly|from plotly)\b/.test(code)) {
@@ -39,7 +41,7 @@ __atlas_plotly_module__.BaseFigure.show = __atlas_capture_plotly__
       restorePlotly = true;
     }
     globals.set("__atlas_source__", code);
-    const needsSeaborn = pyodide.runPython(
+    const needsSeaborn = requiredPackages.includes("seaborn") || pyodide.runPython(
       '"seaborn" in __import__("pyodide.code", fromlist=["find_imports"]).find_imports(__atlas_source__)',
       { globals },
     );

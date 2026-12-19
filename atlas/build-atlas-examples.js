@@ -17,7 +17,7 @@ let worker;
 let executed = 0;
 let failed = 0;
 
-function run(code) {
+function run(code, requiredFiles, requiredPackages) {
   if (!worker) worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
   return new Promise((resolve) => {
     const current = worker;
@@ -40,7 +40,7 @@ function run(code) {
     }, 120000);
     current.once("message", onMessage);
     current.once("error", onError);
-    current.postMessage({ code });
+    current.postMessage({ code, requiredFiles, requiredPackages });
   });
 }
 
@@ -50,13 +50,15 @@ for (const page of pages) {
     const key = `${page.name}\0${example.title}`;
     if (seen.has(key)) throw new Error(`Duplicate atlas example: ${page.name}: ${example.title}`);
     seen.add(key);
-    const setup = example.site.sharedSetup || example.setup || example.site.sampleSetup;
+    const setup = example.setup;
     const extra = example.site.extra;
     const displayed = example.site.displayed;
-    const fingerprint = createHash("sha256").update(JSON.stringify([setup, example.code, displayed, extra])).digest("hex");
+    const fingerprint = createHash("sha256").update(JSON.stringify([
+      setup, example.code, displayed, extra, example.required_files, example.required_packages,
+    ])).digest("hex");
     if (reviewed[key] !== fingerprint) continue;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
-    const result = await run(setup ? `${setup}\n\n${code}` : code);
+    const result = await run(setup ? `${setup}\n\n${code}` : code, example.required_files, example.required_packages);
     executed++;
     if (result.error) {
       failed++;

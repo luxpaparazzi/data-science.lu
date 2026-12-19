@@ -1,5 +1,3 @@
-import { displayCode } from "./atlas-example-code.js";
-
 export function atlasPages(catalog) {
   return [
     ...catalog.root_pages,
@@ -21,22 +19,7 @@ export function mergeAtlasDeltas(catalog, gitOutputs) {
     for (const example of page.examples || []) {
       const site = {};
       if (example.language === "Python") {
-        site.displayed = displayCode(page.name, example.title, example.code);
-        if (page.name === "Python Package Development" &&
-            example.title === "Unit tests — check the mean and reject empty samples") {
-          site.sampleSetup = `# Standalone in-memory substitute for the example package.
-import sys
-import types
-import numpy as np
-
-patient_tools = types.ModuleType("patient_tools")
-def mean_days(values):
-    if len(values) == 0:
-        raise ValueError("Empty sample")
-    return float(np.mean(values))
-patient_tools.mean_days = mean_days
-sys.modules["patient_tools"] = patient_tools`;
-        }
+        site.displayed = example.code;
       } else if (example.language === "SQL") {
         site.sqliteCode = example.dialect === "SQLite" ? example.code : undefined;
       }

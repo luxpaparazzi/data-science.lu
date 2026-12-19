@@ -519,10 +519,11 @@ Deno.test("example interpretations and Go further resources are rendered directl
     references: (topic: object, direct?: boolean) => string;
   };
   const examples = render.examples({ examples: [
-    { title: "Test", language: "Python", code: "print(1)", interpretation: "Use <results>", docs: [
+    { title: "Test", language: "Python", setup: "value = 1", code: "print(value)", browser_runnable: false,
+      browser_reason: 'Needs "external" runtime', interpretation: "Use <results>", docs: [
       { name: "print", url: "https://example.com/print" },
     ] },
-    { title: "Query", language: "SQL", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
+    { title: "Query", language: "SQL", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
     ] },
@@ -532,6 +533,9 @@ Deno.test("example interpretations and Go further resources are rendered directl
       (examples.match(/External documentation:/g) || []).length !== 2 ||
       !examples.includes("<b>Interpretation:</b>") ||
       !examples.includes("<b>External documentation:</b>") ||
+      !examples.includes('data-browser-runnable="false" data-browser-reason="Needs &quot;external&quot; runtime"') ||
+      !examples.includes("value = 1") || !examples.includes("print(value)") ||
+      (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
       !examples.includes("Query · SQLite") || !examples.includes("SQLite SELECT") ||
       !examples.includes("Dialect note")) {
     throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");

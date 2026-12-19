@@ -3,6 +3,16 @@
 ## Dependencies and workflow
 Discuss any proposed new runtime, build or hosting dependency or change to the opening workflow with the user and obtain explicit agreement before implementation. Explain the impact on offline use first. Never require a server for local viewing.
 
+## External reference sites and learning goals
+
+Make Data-Science.lu the starting point for exploring the data world. Help readers understand the question, read the visual, interpret the result and decide what to explore next. Keep the essential explanation on the Atlas page. Link to a focused external lesson, worked example or experiment for depth.
+
+Whenever creating or substantively revising an Atlas topic, review the full list in `infographics.json` under `external_reference_sites`. Consult every relevant site before finalizing the explanation, diagram, examples, External resources and Go further. Check the actual destination and any interactive controls. If a relevant site is unavailable, record that limitation in the review and use a verified alternative.
+
+Choose a link only when it adds a specific insight or exercise. Use the exact lesson or section URL, a descriptive title and a short cue about what to explore. Avoid generic homepages, repeated coverage and quotas. Keep the reference list editorial. It must not automatically populate reader-facing links or image maps. Preserve the existing resource categories and free or paid labels.
+
+Add future sites the owner recommends for deeper learning to the JSON list, deduplicating by site and retaining each site's strengths. Regenerate the offline copy and the reference guide. Continue consulting relevant official documentation and established book and course sources alongside this list.
+
 ## Purpose and editorial structure
 Build a coherent English-language educational reference library, not a collection of unrelated slides. Prioritize conceptual accuracy, concise practical explanations and quick revision. The current focus is DataCamp Associate Data Scientist in Python; Git, package development and web/API import are useful supplementary topics, not asserted exam requirements. Distinguish course content from official exam objectives.
 
@@ -27,7 +37,7 @@ Maintain `infographics.json` as the source of truth: ordered chapters/infographi
 ## Reader and release checks for v6
 Keep Data Disciplines first. Keep Python libraries together as adjacent Tools topics. Link Git only to relevant version control material.
 Keep the toolbar fixed and all topics in continuous scroll order. Preserve horizontal keyboard navigation, chapter resources, breadcrumbs and standalone downloads.
-Place clickable regions on relevant SVG labels. Recheck percentage coordinates after layout edits. Keep the Tools examples copyable and format SQL for readability. Include commented Python and SQL where useful. Skip code for purely conceptual topics.
+Place clickable regions only on deliberately selected SVG labels that directly teach or name a related chapter topic. Recheck percentage coordinates after layout edits. Keep the Tools examples copyable and format SQL for readability. Include commented Python and SQL where useful. Skip code for purely conceptual topics.
 Validate every target and both SVG paths against infographics.json. Verify both HTML files by double-clicking after extraction and also test hosted access.
 
 ## Navigation
@@ -40,7 +50,7 @@ Each chapter except Tools ends with its own Go further page without artwork or d
 Tools and its three group headings open their own introductions. Keep the chapter and group landing pages in the reading order. In Tools, end each of Python, SQL and Git with its own collapsible Go further page. Finish Tools with Other tools, a sibling of the three groups. Include only alternatives without dedicated Atlas coverage, with a specific use case and starter resource. Never add a generic Tools follow-up. Show SVG and PNG controls only on graphics. Keep docs entries with name and URL attached to each example in the catalogue. Render each snippet’s deduplicated documentation links immediately below its code inside the matching technology section. Keep dialect and library names visible. Never regroup by domain or add nested documentation controls. Identify SQL dialect differences.
 
 ## Version 13
-Keep SQL examples multiline, with indented projections, subqueries and window functions. Link the matching SQLite database, SQL file and specific SQLite documentation first. Keep Copy in the code header. Include a specific course or chapter on each Go further topic only when it directly teaches the technique.
+Keep SQL examples multiline, with indented projections, subqueries and window functions. Lead with direct links to the relevant functions and clauses in the official SQLite documentation. Use exact section anchors where available. Group the database and companion SQL downloads separately under Files, after all dialects and tutorials. Leave code actions to the host platform. Include a specific course or chapter on each Go further topic only when it directly teaches the technique.
 
 ## Version 15
 Use “External resources” for lessons, books with section and edition-specific page references, and up to two relevant YouTube videos. Under Go further, keep only practical one-sentence reminders. Place resources under each topic without a shared reading footer or second heading.
@@ -70,7 +80,7 @@ Match each calculation and diagram to short snippets using the illustrated input
 Use one responsive row of Videos, Readings and Courses; stack columns on narrow displays. Within each category list free resources first, then narrow, pale green “free” and pale orange “paid” bars with small, quiet vertical labels beside their respective lists without a separator line followed by subscription/paid entries. Omit empty categories and empty price sections. Classify DataCamp and LinkedIn Learning lessons as Courses with course and lesson titles and provider in parentheses. Merge books with readings, preserve sections and page numbers, link legitimate free editions and identify providers in parentheses. Label links with the actual destination. Choose relevant Wikipedia articles, DataCamp and LinkedIn lessons, and Packt chapters only where useful. Style Go further as distinct cards, with resources per topic.
 
 ## Reader controls
-Place related links as centred, subtly outlined buttons directly below the graphic, prefixed with “related: ”. Group examples by technology in collapsed sections with only the section name and native disclosure arrow. Keep the navigation checkboxes for default expansion and save preferences locally. Each example must copy its own code after grouping. Keep external resources separate from code documentation. Each collapsible section has one toggle at the top and no footer button. Make Go further collapsible per chapter. Place Open by default directly beneath the Atlas title, before search. Only SQL, Python and Git are selectable. Put packaging examples under Python. Go further and External resources always start collapsed. Ignore obsolete preferences. Keep compare.html for standalone testing only and omit its navigation button. Include concise plotting examples alongside calculations for quantitative charts. Use the illustrated data wherever available and label simulated data.
+Place related links as centred, subtly outlined buttons directly below the graphic, prefixed with “related: ”. Group examples by technology in collapsed sections with only the section name and native disclosure arrow. Keep the navigation checkboxes for default expansion and save preferences locally. Keep each example associated with its own setup after grouping. Keep external resources separate from code documentation. Each collapsible section has one toggle at the top and no footer button. Make Go further collapsible per chapter. Place Open by default directly beneath the Atlas title, before search. Only SQL, Python and Git are selectable. Put packaging examples under Python. Go further and External resources always start collapsed. Ignore obsolete preferences. Keep compare.html for standalone testing only and omit its navigation button. Include concise plotting examples alongside calculations for quantitative charts. Use the illustrated data wherever available and label simulated data.
 
 Use the section name alone on each disclosure in both states. Keep documentation immediately below its snippet with a minimal gap. Format each documentation link as function or topic (package or platform). Use middle dots only between links in this row.
 
@@ -78,7 +88,7 @@ Use the same small, muted, regular-weight style for “Documentation:” and “
 
 For Go further, start with a small practical task readers can try after the chapter. Lead with an accessible example, tutorial or interactive exercise. Keep deeper theory optional.
 
-For SQL only, use compact aligned documentation rows under each snippet in this order: SQLite, SQL Server, MariaDB, PostgreSQL, Tutorials. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
+For SQL only, use compact aligned documentation rows under each snippet in this order: SQLite, SQL Server, MariaDB, PostgreSQL, Tutorials, Files. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
 
 Place plot snippets in a separate Python plots disclosure immediately before other examples, controlled by the same Python preference. Include imports, runnable example inputs and an explicit display call. Verify that each plot creates a figure when executed independently.
 
@@ -94,7 +104,7 @@ Before release verify destinations, anchors, duplicates, coverage and rendered p
 Inventory every formula, worked example and chart panel in the actual infographic before writing code. Match each to a short runnable snippet using the displayed data, notation and assumptions. Distinguish theoretical distributions from simulations and known parameters from estimates. Reproduce every comparison panel on the same scales as the graphic. Verify numerical results and execute each plot independently. Count rendered panels, not just code blocks.
 
 ## Independent examples and verification
-Keep the calculation or chart short. Supply any missing inputs, imports or trained model in an optional setup disclosure immediately above the snippet. Include this setup in Copy and verify each combined example in a fresh namespace. Clearly identify templates, files and external dependencies. Use disposable fixtures for files, local substitutes for network calls and dummy credentials for tests.
+Keep the calculation or chart short. Supply any missing inputs, imports or trained model in an optional setup disclosure immediately above the snippet. Verify each combined example in a fresh namespace. Clearly identify templates, files and external dependencies. Use disposable fixtures for files, local substitutes for network calls and dummy credentials for tests.
 Run both plot and calculation examples. Test numerical agreement separately from execution and rendering. A passing page count or snippet count does not establish coverage. Match the data, scale, number of panels and decisions illustrated, and identify any illustrative assumptions.
 
 ## Logo assets
@@ -124,4 +134,40 @@ Publish sample_data/ at the domain root. Web examples use http://www.Data-Scienc
 
 Keep SQLite databases and companion .sql queries in sample_data/. Test each query against its database and link both files under SQLite in the matching examples.
 
-All runnable SQL in examples, setup, diagrams and sample scripts must be SQLite. Explain other dialects in plain prose in dialect_note outside the copied code. Retain the SQL technology group and use dialect SQLite. Store database as the relative sample_data path. Note math-function requirements explicitly. Generate companion SQL files and offline data from infographics.json. Test each example independently and repeatedly against a writable copy, including column labels and output size. Never require external extensions or a server.
+All runnable SQL in examples, setup, diagrams and sample scripts must be SQLite. Explain other dialects in plain prose in dialect_note outside the copied code. Retain the SQL technology group and use dialect SQLite. Store database as the relative sample_data path. Use only core SQLite functions supported by the site run module. Do not rely on optional math functions, extensions, registered helpers or setup statements for statistics. Compute square roots in the same statement with a recursive CTE. Test with optional math functions blocked, including zero and NULL cases. Generate companion SQL files and offline data from infographics.json. Test each example independently and repeatedly against a writable copy, including column labels and output size. Never require external extensions or a server.
+
+## Python dependencies for the Run module
+
+Every Python example in infographics.json must include required_files and required_packages, including plot examples. Use empty arrays for no dependencies. The arrays describe the complete example, setup followed by code. Keep them in the JSON and regenerate atlas-offline.js from that JSON.
+
+- required_files is an ordered array of unique objects such as {"path":"sample_data/patients.csv","access":"local"}. Use case-sensitive package-root paths with forward slashes, no host, leading slash, version, or parent traversal. Record inputs only. Exclude files created by the example.
+- For local access, stage the file at the exact relative path in the Python working directory before setup. Preserve binary content. For http access, resolve the path against the site root and serve it to the example's HTTP requests. List every page or other dynamically constructed input individually. A local file alone does not satisfy an HTTP request.
+- required_packages is an alphabetically sorted array of unique installable Python distribution names, for example ["beautifulsoup4","requests"]. Include imports from setup, code and bundled helper modules. Use scikit-learn for sklearn and beautifulsoup4 for bs4. Include necessary implicit engines such as pyarrow for pandas Parquet output. Leave ordinary transitive dependencies to the package resolver. Exclude standard library modules, packages mentioned only in comments or strings and local module names. Stage local modules via required_files.
+- Treat these arrays as metadata. The viewer must never install packages or download inputs on page load. The Run module should expose any unsupported runtime features before execution, especially PySpark's JVM requirement. Keep SQL database selection in the existing database field.
+- Before packaging, parse setup and code together, review implicit dependencies, validate each file against the archive and check that all Python entries in both data copies have identical arrays. Test file examples using only declared inputs and keep the original paths stable.
+
+## Browser Run eligibility for Python
+
+Assess every Python example, including its setup and plots, against the worker specified in python_browser_runtime. Keep the engine version and reviewed source revision current. Reassess whenever the runtime, example, setup, inputs or package support changes.
+
+- browser_runnable is a JSON boolean. The host platform may offer Run for Python only when example.browser_runnable === true. For a rendered snippet use snippet.dataset.browserRunnable === "true". Keep setup, documentation and any previously rendered output available regardless of eligibility. Apply this check only to Python. It does not grant permission to execute code or replace code review.
+- browser_blockers is an array of machine-readable reasons, empty when runnable. browser_reason is a concise explanation for the reader, null when runnable. Mirror the flag and nonempty reason as data-browser-runnable and data-browser-reason on the HTML snippet. Read the flag before initializing a worker or installing packages.
+- Evaluate eligibility assuming the Run module loads required_packages and stages every required_files entry with access=local before setup. A declared local file, bundled helper, or browser-supported package such as pyarrow is never by itself a reason to hide Run. Handle a failed download or package load as a runtime error. Do not mark the example incompatible because a loader is pending implementation.
+- Assess independent constraints, including HTTP policies (http_access), standard URL readers (url_reader), Spark and JVM requirements (spark_runtime), interactive figure display (plotly_renderer) and script guards (main_namespace). Staging a local copy does not redirect an HTTP request. Keep only applicable blockers in both the array and the explanation.
+- Validate the metadata in both data copies, the rendered attributes and separate setup and code fields. Test in the pinned browser runtime when available. Clearly distinguish local checks and source assessment from actual browser execution.
+
+## Editorial review of image maps
+
+Read the entire diagram and the destination before linking. Choose a small number of labels for concepts the reader would naturally want to explore from that diagram. Prefer a heading or named method. A diagram can have no links. Keep one link per destination in each layout and use at most five destinations per diagram. Never generate links by keyword matching. Exclude incidental examples, generic words, notation, code, repeated mentions and shared footer text. Cluster sampling is distinct from machine-learning clustering. A file in PDF format is unrelated to probability density.
+
+Keep map_links identical to the unique hotspot destinations in both layouts. Measure each clickable phrase in the rendered SVG separately for landscape and portrait. Check for overlap, clipping, stale targets and self-links. Verify navigation from both layouts. Keep the separate Related list independent and downloads free of overlays.
+
+## Interactive Python plots
+
+Use Plotly Express in the Python plots section when varying one parameter clarifies a formula or diagram. Match the diagram data, keep axes stable across frames, label the slider and tell the reader what to change and observe. Review all existing plots before adding an interactive one. Keep only the interactive example when it covers the same learning objective. Transfer unique annotations, calculations and comparisons first. Keep a separate static plot only if it teaches a distinct skill or relationship. Check both the slider and the output explanation against the infographic. Supply imports and sample data in setup and end the runnable snippet with fig.show(). Declare every package and use the standard browser eligibility fields. Assume the target site's demonstrated Plotly renderer supports interactive Cartesian charts. Check geographic data availability separately for maps. Do not install a runtime in the Atlas viewer.
+
+## Focus the example on the chapter
+
+Put routine imports, input records, random seeds, fixtures and unrelated preparation in setup. Keep the chapter's calculation, transformation, chart construction and output in code. If preparation is what the chapter teaches, leave that operation visible. Avoid empty setup controls. Preserve setuphtml and highlighted, and test the combined example in order. The platform handles Copy and Run. Store setup and code separately. Never add a combined code field, duplicate controls or clipboard handlers to the Atlas. SQLite databases already provide the sample records. Keep any CTEs that teach the query visible.
+
+Use an interactive replacement only if manipulating a parameter or filter reveals a relationship. Keep simultaneous comparisons and library tutorials when appropriate. For choropleths frame the data region, allow for outlying territories and inspect the smallest countries at runner size. Recheck bounds if locations change. Both European maps assume Plotly geographic rendering with europe_50m boundaries available in the target renderer.

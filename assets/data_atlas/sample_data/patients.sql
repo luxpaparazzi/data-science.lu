@@ -1,5 +1,4 @@
 -- Open patients.sqlite using a writable copy. Run one example at a time.
--- The four examples using sqrt() require SQLite math functions.
 
 -- Data cleaning — type conversion, duplicates and invalid ages
 WITH cleaned AS (
@@ -39,21 +38,26 @@ ORDER BY patient_id
 LIMIT 5;
 
 -- Apply training statistics to held-out rows
-WITH training AS (
+WITH RECURSIVE training AS (
     SELECT age, AVG(age) OVER () AS m
     FROM age_split WHERE split = 'train' AND age IS NOT NULL
-), fit AS (
-    SELECT AVG(age) AS m,
-           sqrt(SUM((age-m)*(age-m)) / NULLIF(COUNT(*)-1, 0)) AS s
+), stats AS (
+    SELECT AVG(age) AS m, SUM((age-m)*(age-m)) / NULLIF(COUNT(*)-1, 0) AS v
     FROM training
+), roots(v, g) AS (
+    -- Newton's method: refine the upper estimate until it stops decreasing.
+    SELECT v, CASE WHEN v > 0 THEN max(1.0, v) ELSE v END FROM stats
+    UNION ALL
+    SELECT v, (g + v/g) / 2.0 FROM roots
+    WHERE g > 0 AND (g + v/g) / 2.0 < g
 )
-SELECT id, ROUND((COALESCE(age, m) - m) / NULLIF(s, 0), 3) AS z_age
-FROM age_split CROSS JOIN fit
+SELECT id, ROUND((COALESCE(age, m) - m) / NULLIF(sd, 0), 3) AS z_age
+FROM age_split CROSS JOIN stats CROSS JOIN (SELECT MIN(g) AS sd FROM roots)
 WHERE split = 'test'
 ORDER BY id LIMIT 5;
 
 -- Mean, median, variance and standard deviation
-WITH ranked AS (
+WITH RECURSIVE ranked AS (
     SELECT x, ROW_NUMBER() OVER (ORDER BY x) AS pos,
            COUNT(*) OVER () AS n, AVG(x) OVER () AS m
     FROM observations WHERE x IS NOT NULL
@@ -62,19 +66,34 @@ WITH ranked AS (
            SUM((x-m)*(x-m)) / NULLIF(COUNT(*)-1, 0) AS v,
            AVG(CASE WHEN pos IN ((n+1)/2, (n+2)/2) THEN x END) AS median
     FROM ranked
+), roots(v, g) AS (
+    -- Newton's method: refine the upper estimate until it stops decreasing.
+    SELECT v, CASE WHEN v > 0 THEN max(1.0, v) ELSE v END FROM stats
+    UNION ALL
+    SELECT v, (g + v/g) / 2.0 FROM roots
+    WHERE g > 0 AND (g + v/g) / 2.0 < g
 )
-SELECT ROUND(mean_x, 3) AS mean_x, ROUND(sqrt(v), 3) AS sd,
+SELECT ROUND(mean_x, 3) AS mean_x, ROUND((SELECT MIN(g) FROM roots), 3) AS sd,
        ROUND(v, 3) AS variance, ROUND(median, 3) AS median
 FROM stats;
 
 -- Sample covariance and Pearson correlation
-WITH centered AS (
+WITH RECURSIVE centered AS (
     SELECT x - AVG(x) OVER () AS dx, y - AVG(y) OVER () AS dy
     FROM observations WHERE x IS NOT NULL AND y IS NOT NULL
+), stats AS (
+    SELECT SUM(dx*dy) AS xy, COUNT(*) AS n, SUM(dx*dx)*SUM(dy*dy) AS v
+    FROM centered
+), roots(v, g) AS (
+    -- Newton's method: refine the upper estimate until it stops decreasing.
+    SELECT v, CASE WHEN v > 0 THEN max(1.0, v) ELSE v END FROM stats
+    UNION ALL
+    SELECT v, (g + v/g) / 2.0 FROM roots
+    WHERE g > 0 AND (g + v/g) / 2.0 < g
 )
-SELECT ROUND(SUM(dx*dy) / NULLIF(COUNT(*)-1, 0), 3) AS cov_xy,
-       ROUND(SUM(dx*dy) / NULLIF(sqrt(SUM(dx*dx)*SUM(dy*dy)), 0), 3) AS r
-FROM centered;
+SELECT ROUND(xy / NULLIF(n-1, 0), 3) AS cov_xy,
+       ROUND(xy / NULLIF((SELECT MIN(g) FROM roots), 0), 3) AS r
+FROM stats;
 
 -- Stratified sampling — random selection within each stratum
 -- Random selection within each stratum
@@ -95,13 +114,23 @@ ORDER BY rn, clinic
 LIMIT 5;
 
 -- Estimate standard errors for a mean and a binary proportion
-WITH centered AS (
+WITH RECURSIVE centered AS (
     SELECT x - AVG(x) OVER () AS dx, flag FROM sample
+), stats(metric, v) AS (
+    SELECT 'mean', SUM(dx*dx) / NULLIF(COUNT(dx)-1, 0) / COUNT(dx)
+    FROM centered
+    UNION ALL
+    SELECT 'proportion', AVG(flag)*(1-AVG(flag)) / COUNT(flag) FROM centered
+), roots(metric, v, g) AS (
+    -- Newton's method: refine the upper estimate until it stops decreasing.
+    SELECT metric, v, CASE WHEN v > 0 THEN max(1.0, v) ELSE v END FROM stats
+    UNION ALL
+    SELECT metric, v, (g + v/g) / 2.0 FROM roots
+    WHERE g > 0 AND (g + v/g) / 2.0 < g
 )
-SELECT ROUND(sqrt(SUM(dx*dx) / NULLIF(COUNT(dx)-1, 0)
-                  / COUNT(dx)), 4) AS se_mean,
-       ROUND(sqrt(AVG(flag)*(1-AVG(flag)) / COUNT(flag)), 4) AS se_p
-FROM centered;
+SELECT ROUND(MIN(CASE WHEN metric = 'mean' THEN g END), 4) AS se_mean,
+       ROUND(MIN(CASE WHEN metric = 'proportion' THEN g END), 4) AS se_p
+FROM roots;
 
 -- Block randomization by clinic
 -- Randomize within clinic blocks

@@ -34,6 +34,28 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
   }
 });
 
+test("updated catalogue statistics produce the expected sample results", async () => {
+  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const expected = new Map([
+    ["Apply training statistics to held-out rows", [[5, 0], [6, -0.991], [7, 1.103]]],
+    ["Mean, median, variance and standard deviation", [[4, 2.828, 8, 3.5]]],
+    ["Sample covariance and Pearson correlation", [[9.8, 0.957]]],
+    ["Estimate standard errors for a mean and a binary proportion", [[1.1547, 0.2041]]],
+  ]);
+  let checked = 0;
+  for (const page of atlasPages(catalogue)) {
+    for (const example of page.examples || []) {
+      if (example.language !== "SQL" || !expected.has(example.title)) continue;
+      const database = await readFile(`assets/data_atlas/${example.database}`);
+      const result = executeSql(SQL, "", example.code, database);
+      assert.equal(result.error, undefined);
+      assert.deepEqual(result.tables[0].values, expected.get(example.title));
+      checked++;
+    }
+  }
+  assert.equal(checked, expected.size);
+});
+
 test("shared fictional data supports joins, aggregates and history", () => {
   const result = executeSql(SQL, sqlSetup, `
     SELECT c.CustomerID, COUNT(o.OrderID) AS orders

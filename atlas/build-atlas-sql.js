@@ -23,7 +23,10 @@ for (const topic of atlasPages(catalogue)) {
     if (example.language !== "SQL") continue;
     const key = `${topic.name}\0${example.title}`;
     if (Object.hasOwn(results, key)) throw new Error(`Duplicate SQL example: ${key}`);
-    const fingerprint = createHash("sha256").update(JSON.stringify([example.database, example.code])).digest("hex");
+    const setup = example.setup?.trim() ? example.setup : undefined;
+    const fingerprint = createHash("sha256").update(JSON.stringify(
+      setup ? [example.database, example.code, setup] : [example.database, example.code],
+    )).digest("hex");
     if (reviewed[key] !== fingerprint) {
       skipped++;
       continue;
@@ -35,12 +38,12 @@ for (const topic of atlasPages(catalogue)) {
     if (!databases.has(example.database)) {
       databases.set(example.database, await readFile(`assets/data_atlas/${example.database}`));
     }
-    const result = executeSql(SQL, "", code, databases.get(example.database));
+    const result = executeSql(SQL, setup || "", code, databases.get(example.database));
     if (result.error) {
       failed++;
       console.error(`SQLite example failed: ${topic.name}: ${example.title}\n${result.error}`);
     }
-    results[key] = { source: example.code, code, database: example.database, ...result };
+    results[key] = { source: example.code, code, setup, database: example.database, ...result };
   }
 }
 await writeFile("atlas/runtime/atlas-sql-results.json", JSON.stringify({ examples: results }));

@@ -161,6 +161,11 @@
         border-radius: 9px 9px 0 0; }
       .snippet .codehead b { flex: 1 1 14rem; min-width: 0; margin-right: auto;
         overflow-wrap: anywhere; font-size: 12px; font-weight: 500; }
+      .snippet .codehead .atlas-download { display: inline-flex; align-items: center; justify-content: center;
+        background: transparent; color: #d9eef4; border: 1px solid #577084; border-radius: 5px;
+        font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: nowrap; text-decoration: none; }
+      .snippet .codehead .atlas-download:hover, .snippet .codehead .atlas-download:focus-visible {
+        background: #365266; color: white; border-color: white; }
       .snippet .atlas-sample-note { font-size: 11px; color: #d9eef4; }
       .snippet.atlas-external-runtime > pre,
       .snippet.atlas-external-runtime > p { grid-column: 1 / -1; }
@@ -174,7 +179,7 @@
       .atlas-sample-setup summary:hover, .atlas-sample-setup summary:focus-visible {
         background: #365266; color: white; }
       .atlas-setup-popup { position: fixed; z-index: 100; width: min(34rem, calc(100vw - 20px));
-        border: 2px solid #e6c344; box-shadow: 0 5px 16px #0005; background: #272822; }
+        border: 2px solid #e6c344; border-radius: 5px; box-shadow: 0 5px 16px #0005; background: #272822; }
       .atlas-editor-wrapper { position: relative; min-width: 0; align-self: start; background: #272822; }
       #content .snippet pre.atlas-editor-highlight, .atlas-code-editor {
         margin: 0; padding: 9px; border: 0; border-radius: 0;
@@ -232,12 +237,20 @@
       if (!activePopup || !popupFrame || popupFrame.hidden) return;
       const bounds = activePopup.summary.getBoundingClientRect();
       const win = doc.defaultView;
+      if (bounds.bottom <= 0 || bounds.top >= win.innerHeight) {
+        activePopup.details.open = false;
+        return;
+      }
       const width = Math.min(544, win.innerWidth - 20);
+      popupFrame.style.width = `${width}px`;
+      popupFrame.style.height = "72px";
       const editor = popupEntry.editor;
-      const height = Math.min(Math.max(editor.scrollHeight + 4, 56), 384, win.innerHeight * 0.65);
+      const toolbar = popupFrame.contentDocument.querySelector(".toolbar");
+      const height = Math.min(Math.max(editor.scrollHeight + toolbar.offsetHeight + 4, 72), 384, win.innerHeight - 20);
       const left = Math.max(10, Math.min(bounds.right - width, win.innerWidth - width - 10));
       const top = bounds.bottom + height + 4 <= win.innerHeight - 10
-        ? bounds.bottom + 4 : Math.max(10, bounds.top - height - 4);
+        ? Math.max(10, bounds.bottom + 4) : bounds.top - height - 4 >= 10
+          ? bounds.top - height - 4 : Math.max(10, win.innerHeight - height - 10);
       Object.assign(popupFrame.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
     };
     const loadPopup = (parent) => {
@@ -254,7 +267,8 @@
             const editor = popupDoc?.querySelector("textarea");
             const code = popupDoc?.querySelector("code");
             const wrapper = popupDoc?.querySelector(".editor");
-            if (!editor || !code || !wrapper) {
+            const close = popupDoc?.querySelector(".toolbar button");
+            if (!editor || !code || !wrapper || !close) {
               reject(new Error("The setup editor could not be loaded."));
               return;
             }
@@ -275,11 +289,17 @@
               code.parentElement.scrollTop = editor.scrollTop;
               code.parentElement.scrollLeft = editor.scrollLeft;
             });
-            editor.addEventListener("keydown", (event) => {
+            const closePopup = () => {
+              if (!activePopup) return;
+              const current = activePopup;
+              current.details.open = false;
+              current.summary.focus();
+            };
+            close.addEventListener("click", closePopup);
+            popupDoc.addEventListener("keydown", (event) => {
               if (event.key === "Escape" && activePopup) {
-                const current = activePopup;
-                current.details.open = false;
-                current.summary.focus();
+                event.preventDefault();
+                closePopup();
               }
             });
             resolve();
@@ -312,9 +332,9 @@
         try {
           await loadPopup(doc.fullscreenElement || doc.body);
           if (activePopup !== control || !details.open) return;
-          popupFrame.title = `${readOnly ? "Original code" : "Editable sample data"}: ${label}`;
+          popupFrame.title = `${readOnly ? "Original code" : "Editable setup"}: ${label}`;
           popupFrame.hidden = false;
-          popupFrame.style.height = "56px";
+          popupFrame.style.height = "72px";
           popupEntry.editor.value = control.value;
           popupEntry.editor.readOnly = readOnly;
           popupEntry.editor.setAttribute("aria-label", popupFrame.title);
@@ -333,6 +353,11 @@
     };
     doc.addEventListener("scroll", positionPopup, true);
     doc.defaultView.addEventListener("resize", positionPopup);
+    doc.addEventListener("pointerdown", (event) => {
+      if (activePopup && !activePopup.details.contains(event.target) && event.target !== popupFrame) {
+        activePopup.details.open = false;
+      }
+    });
     doc.addEventListener("fullscreenchange", () => {
       if (activePopup) activePopup.details.open = false;
     });
@@ -351,7 +376,7 @@
         console.error("Atlas example is missing from the catalogue", snippet);
         return;
       }
-      if (/sample_data\//i.test(`${example.setup || ""}\n${example.code}`)) {
+      if (example.required_files?.length || /sample_data\//i.test(`${example.setup || ""}\n${example.code}`)) {
         const files = doc.createElement("a");
         files.href = "/sample_data/";
         files.target = "_blank";
@@ -366,13 +391,7 @@
         note.textContent = "Web requests use downloaded sample files.";
         header.insertBefore(note, copy);
       }
-      if (language === "Python" && /\bpyspark\b/.test(example.code)) {
-        snippet.classList.add("atlas-external-runtime");
-        const note = doc.createElement("p");
-        note.textContent = "This example requires a local PySpark environment.";
-        snippet.append(note);
-        return;
-      }
+      const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       const panel = doc.createElement("div");
       panel.className = "atlas-example-output";
       const output = doc.createElement("div");
@@ -406,26 +425,19 @@
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
         const result = built.results?.[`${topic}\0${title}`];
         const supplied = snippet.querySelector(":scope > details.inputs");
-        const setupText = supplied?.querySelector("pre code")?.textContent;
-        const shared = example.site.sharedSetup;
-        const sharedMatches = shared && result?.setup === shared &&
-          (code.textContent === result.source || code.textContent === `${result.source}\n`);
-        const setup = sharedMatches ? shared : setupText
-          ? (result && (setupText === result.setup || setupText === `${result.setup}\n`)
-            ? result.setup : setupText.replace(/\n$/, ""))
-          : example.site.sampleSetup;
+        const setup = example.setup;
         if (supplied) supplied.remove();
         let setupControl;
-        if (setup) {
-          setupControl = setupDisclosure(supplied || sharedMatches ? "Setup" : "Used sample data", setup, "python", false,
-            () => { output.textContent = "Sample data changed; output is out of date."; },
+        if (setup?.trim()) {
+          setupControl = setupDisclosure("Setup", setup, "python", false,
+            () => { if (!externalRuntime) output.textContent = "Setup changed; output is out of date."; },
             (error) => { output.textContent = error; });
           header.insertBefore(setupControl.details, copy);
         }
         const editor = doc.createElement("textarea");
         editor.className = "atlas-code-editor";
-        const source = result && code.textContent === `${result.source}\n` ? result.source : code.textContent;
-        const displayed = source === example.code ? example.site.displayed : source;
+        const source = example.code;
+        const displayed = example.site.displayed;
         const extra = result && result.source === source && result.setup === setup
           ? example.site.extra : "";
         editor.value = extra ? `${displayed}\n\n${extra}` : displayed;
@@ -444,12 +456,13 @@
         if (extra || displayed !== source) highlight(entry);
         editor.addEventListener("input", () => {
           highlight(entry);
-          output.textContent = "Code changed; output is out of date.";
+          if (!externalRuntime) output.textContent = "Code changed; output is out of date.";
         });
         editor.addEventListener("scroll", () => {
           pre.scrollTop = editor.scrollTop;
           pre.scrollLeft = editor.scrollLeft;
         });
+        const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
         const run = doc.createElement("button");
         run.type = "button";
         run.textContent = "Run";
@@ -457,15 +470,19 @@
         cancel.type = "button";
         cancel.textContent = "Stop";
         cancel.hidden = true;
-        header.append(run, cancel);
-        if (built.error) {
+        if (snippet.dataset.browserRunnable === "true" && !externalRuntime) header.append(run, cancel);
+        if (externalRuntime) {
+          snippet.classList.add("atlas-external-runtime");
+          output.textContent = "This example requires a local PySpark environment.";
+          snippet.append(output);
+        } else if (built.error) {
           output.textContent = `Pre-rendered output could not be loaded: ${built.error}`;
         } else if (result && result.source === source && result.displayed === displayed && result.setup === setup && result.extra === extra) {
           showResult(output, result);
         } else {
           output.textContent = "This example needs a newly reviewed result.";
         }
-        panel.append(output);
+        if (!externalRuntime) panel.append(output);
         run.addEventListener("click", () => {
           if (active) {
             output.textContent = "Another example is running. Stop it or wait for it to finish.";
@@ -489,29 +506,42 @@
             output, run, cancel,
             timer: setTimeout(() => stop("Execution stopped after 120 seconds."), 120000),
           };
-          worker.postMessage({ code: setupControl ? `${setupControl.value}\n\n${editor.value}` : editor.value });
+          const unchanged = (!setupControl || setupControl.value === setup) && editor.value === displayed;
+          worker.postMessage({
+            code: currentCode(),
+            requiredFiles: example.required_files,
+            requiredPackages: example.required_packages,
+            includeAllFiles: !unchanged,
+          });
         });
         cancel.addEventListener("click", () => stop("Execution stopped."));
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
-            await navigator.clipboard.writeText(setupControl ? `${setupControl.value}\n\n${editor.value}` : editor.value);
+            await navigator.clipboard.writeText(currentCode());
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited Python code", error);
-            editor.focus();
-            editor.select();
-            copy.textContent = "Selected";
+            output.textContent = `Could not copy setup and code: ${error}`;
+            copy.textContent = "Copy failed";
           }
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
+        if (externalRuntime) return;
+        if (snippet.dataset.browserRunnable !== "true") {
+          const note = doc.createElement("p");
+          note.className = "atlas-sample-note";
+          note.textContent = "Browser Run is not enabled for this example in the supplied catalogue.";
+          panel.append(note);
+        }
       } else if (language === "SQL" || language === "SQL Server" || language === "SQLite") {
         const title = header.querySelector("b").textContent.replace(/ · (?:SQLite|SQL(?: Server)?)$/, "");
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
         const result = sql.results?.examples?.[`${topic}\0${title}`];
+        const setup = example.setup?.trim() ? example.setup : undefined;
         const rawSource = code.textContent;
         const source = result && rawSource === `${result.source}\n` ? result.source : rawSource;
-        if (sql.error || !result || result.source !== source) {
+        if (sql.error || !result || result.source !== source || result.setup !== setup) {
           output.textContent = sql.error
             ? `SQLite examples could not be loaded: ${sql.error}`
             : "This SQLite example has not yet been reviewed.";
@@ -551,11 +581,16 @@
           snippet.append(panel);
           return;
         }
-        const sample = setupDisclosure("Used sample data", `-- Loaded from /${database}\n`, "sql", false,
-          () => { output.textContent = "Sample data changed; output is out of date."; },
-          (error) => { output.textContent = error; });
-        header.insertBefore(sample.details, copy);
+        snippet.querySelector(":scope > details.inputs")?.remove();
+        let setupControl;
+        if (setup) {
+          setupControl = setupDisclosure("Setup", setup, "sql", false,
+            () => { output.textContent = "Setup changed; output is out of date."; },
+            (error) => { output.textContent = error; });
+          header.insertBefore(setupControl.details, copy);
+        }
         const download = doc.createElement("a");
+        download.className = "atlas-download";
         download.href = `/${database}`;
         download.textContent = "Download data";
         download.setAttribute("download", "");
@@ -660,19 +695,24 @@
           output.textContent = "Running the SQLite example...";
           activeSql = { run, cancel, show: showSqlResult,
             timer: setTimeout(() => stopSql("Execution stopped after 30 seconds."), 30000) };
-          sqlWorker.postMessage({ setup: sample.value, code: main.editor.value, database });
+          sqlWorker.postMessage({ setup: setupControl?.value || "", code: main.editor.value, database });
         });
         cancel.addEventListener("click", () => stopSql("Execution stopped."));
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
-            await navigator.clipboard.writeText(`${sample.value}\n\n${main.editor.value}`);
+            await navigator.clipboard.writeText([setupControl?.value, main.editor.value].filter(Boolean).join("\n\n"));
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited SQLite code", error);
-            main.editor.focus();
-            main.editor.select();
-            copy.textContent = "Selected";
+            if (setupControl?.value) {
+              output.textContent = `Could not copy setup and query: ${error}`;
+              copy.textContent = "Copy failed";
+            } else {
+              main.editor.focus();
+              main.editor.select();
+              copy.textContent = "Selected";
+            }
           }
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });

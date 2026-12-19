@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 import { sampleSetup } from "../assets/atlas-example-data.js";
@@ -6,7 +5,6 @@ import { outputStatements } from "../assets/atlas-example-output.js";
 import { displayCode } from "../assets/atlas-example-code.js";
 
 const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
-const reviewed = JSON.parse(await readFile("_translations/atlas-reviewed-examples.json", "utf8"));
 const chapters = catalogue.chapters.flatMap((chapter) => [
   chapter.landing_page,
   ...(chapter.groups
@@ -20,6 +18,17 @@ const seen = new Set();
 let worker;
 let executed = 0;
 let failed = 0;
+let skipped = 0;
+
+// Standalone Python examples run by default. Templates and examples requiring
+// external files, multi-file packages or an unsupported renderer do not.
+function canPreRender(page, example, code) {
+  if (example.execute === false) return false;
+  if (/^\s*(?:import\s+plotly\b|from\s+plotly\b)/m.test(code)) return false;
+  if (example.execute === true) return true;
+  return !/^(?:File example|Template)\b/i.test(example.title) &&
+    page.name !== "Python Package Development";
+}
 
 function run(code) {
   if (!worker) worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
@@ -57,9 +66,11 @@ for (const page of pages) {
     const setup = example.setup || sampleSetup(page.name, example.title);
     const extra = outputStatements(page.name, example.title);
     const displayed = displayCode(page.name, example.title, example.code);
-    const fingerprint = createHash("sha256").update(JSON.stringify([setup, example.code, displayed, extra])).digest("hex");
-    if (reviewed[key] !== fingerprint) continue;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
+    if (!canPreRender(page, example, `${setup}\n${code}`)) {
+      skipped++;
+      continue;
+    }
     const result = await run(setup ? `${setup}\n\n${code}` : code);
     executed++;
     if (result.error) {
@@ -71,5 +82,5 @@ for (const page of pages) {
 }
 if (worker) await worker.terminate();
 await writeFile("assets/atlas-example-results.json", JSON.stringify(results));
-console.log(`Atlas example results: ${executed} executed, ${failed} failed, ${seen.size - executed} not reviewed.`);
+console.log(`Atlas example results: ${executed} executed, ${failed} failed, ${skipped} skipped (not suitable for pre-rendering).`);
 if (failed) process.exitCode = 1;

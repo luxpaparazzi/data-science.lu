@@ -1,20 +1,14 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
-import { sampleSetup } from "../assets/atlas-example-data.js";
-import { outputStatements } from "../assets/atlas-example-output.js";
-import { displayCode } from "../assets/atlas-example-code.js";
+import { atlasPages, mergeAtlasDeltas } from "../assets/atlas-catalog-deltas.js";
 
-const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const deltas = JSON.parse(await readFile("assets/atlas-git-output.json", "utf8"));
+const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
+if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
 const reviewed = JSON.parse(await readFile("_translations/atlas-reviewed-examples.json", "utf8"));
-const chapters = catalogue.chapters.flatMap((chapter) => [
-  chapter.landing_page,
-  ...(chapter.groups
-    ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
-    : chapter.infographics || []),
-  ...(chapter.further ? [chapter.further] : []),
-]);
-const pages = [...catalogue.root_pages, ...chapters];
+const pages = atlasPages(catalogue);
 const results = {};
 const seen = new Set();
 let worker;
@@ -54,9 +48,9 @@ for (const page of pages) {
     const key = `${page.name}\0${example.title}`;
     if (seen.has(key)) throw new Error(`Duplicate atlas example: ${page.name}: ${example.title}`);
     seen.add(key);
-    const setup = example.setup || sampleSetup(page.name, example.title);
-    const extra = outputStatements(page.name, example.title);
-    const displayed = displayCode(page.name, example.title, example.code);
+    const setup = example.site.sharedSetup || example.setup || example.site.sampleSetup;
+    const extra = example.site.extra;
+    const displayed = example.site.displayed;
     const fingerprint = createHash("sha256").update(JSON.stringify([setup, example.code, displayed, extra])).digest("hex");
     if (reviewed[key] !== fingerprint) continue;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;

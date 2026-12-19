@@ -9,7 +9,7 @@ const adaptations = {
       THEN CAST(TRIM(age) AS INTEGER) END AS age
   FROM raw_visits
 )
-SELECT *, CASE WHEN age BETWEEN 0 AND 120 THEN 0 ELSE 1 END AS review
+SELECT id, age, CASE WHEN age BETWEEN 0 AND 120 THEN 0 ELSE 1 END AS review
 FROM cleaned;`,
   "Derive recency and frequency using only earlier visits": `-- The example cutoff is 1 April 2026.
 SELECT patient_id, COUNT(*) AS prior_visits,

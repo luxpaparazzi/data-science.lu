@@ -4,7 +4,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (!script) throw new Error("Missing atlas integration script");
 
   const location = new URL("https://example.com/data-atlas.html?source=test#data_analytics_introduction");
-  const childLocation = new URL("https://example.com/assets/data_atlas/index.html#data_analytics_introduction");
+  const childLocation = new URL("https://example.com/assets/atlas-reader.html#data_analytics_introduction");
   const events: Record<string, () => void> = {};
   const visits: string[] = [];
   let childRoutes = 0;
@@ -198,7 +198,10 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   const replaceChild = (_state: unknown, _unused: string, url: string) => {
     childLocation.hash = url;
   };
+  let markReady = () => {};
+  const ready = new Promise<void>((resolve) => { markReady = resolve; });
   const child = {
+    atlasReady: ready,
     location: childLocation,
     document: childDocument,
     matchMedia: () => ({ matches: true }),
@@ -206,11 +209,11 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     history: { replaceState: replaceChild, pushState: replaceChild },
     dispatchEvent: () => { childRoutes++; content.scrollTop = 0; },
   };
-  let loaded = () => {};
+  let loaded: () => Promise<void> = async () => {};
   const frame = {
     src: "",
     contentWindow: child,
-    addEventListener: (_name: string, callback: () => void) => { loaded = callback; },
+    addEventListener: (_name: string, callback: () => Promise<void>) => { loaded = callback; },
   };
   let languageClick: (event: { preventDefault(): void }) => void = () => {};
   const languageLink = {
@@ -257,7 +260,10 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     document, window, location, history, Observer, (callback: () => void) => callback(),
   );
   if (!frame.src.endsWith("#data_analytics_introduction")) throw new Error("Initial topic was lost");
-  loaded();
+  const integration = loaded();
+  if (insertedNote) throw new Error("Atlas integration must wait for catalogue rendering");
+  markReady();
+  await integration;
   if (insertedNote !== note || noteLink.href !== "#data_analytics_introduction") {
     throw new Error("The topic explanation or its atlas link was not integrated correctly");
   }
@@ -441,10 +447,10 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
   const root = "assets/data_atlas";
   const catalogText = await Deno.readTextFile(`${root}/infographics.json`);
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } = JSON.parse(catalogText);
-  const reader = await Deno.readTextFile(`${root}/index.html`);
-  const embedded = reader.match(/const catalog=(.*);\r?\nconst \$=/)?.[1];
-  if (!embedded || JSON.stringify(JSON.parse(embedded)) !== JSON.stringify(catalog)) {
-    throw new Error("Reader catalog differs from infographics.json");
+  const reader = await Deno.readTextFile("assets/atlas-reader.html");
+  const loader = await Deno.readTextFile("assets/atlas-catalog.js");
+  if (!reader.includes('src="atlas-catalog.js"') || !loader.includes("data_atlas/infographics.json")) {
+    throw new Error("The site reader must load the supplied catalogue independently");
   }
   const graphics = [
     ...catalog.root_pages,
@@ -468,13 +474,9 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
     }
   }
   const compare = await Deno.readTextFile(`${root}/compare.html`);
-  const compareData = compare.match(/const data=(.*),by=id=>/)?.[1];
-  if (!compareData) throw new Error("Missing comparison catalog");
-  const comparisons: { id: string; path: string; portrait: string }[] = JSON.parse(compareData);
-  if (comparisons.length !== graphics.length || comparisons.some((item) => {
-    const graphic = graphics.find((candidate) => candidate.id === item.id);
-    return !graphic || item.path !== graphic.path || item.portrait !== graphic.portrait.path;
-  })) throw new Error("Comparison paths differ from the atlas catalog");
+  if (!compare.includes('src="atlas.js"') || !compare.includes("loadAtlas(")) {
+    throw new Error("The supplied comparison viewer must use the shared catalogue loader");
+  }
 
   const downloadBody = reader.match(/function downloads\(v\)\{([\s\S]*?)\r?\n\}/)?.[1];
   if (!downloadBody) throw new Error("Missing atlas download routing");
@@ -484,10 +486,12 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
     save: { href: "", hidden: false, download: "" },
   };
   const graphic = graphics[0];
-  new Function("$", "all", "edition", "v", downloadBody)(
-    (id: string) => links[id], graphics, (value: Topic) => value.portrait, graphic,
+  const catalogUrl = "https://example.com/assets/data_atlas/infographics.json";
+  new Function("$", "catalog", "v", downloadBody)(
+    (id: string) => links[id], { url: catalogUrl }, graphic,
   );
-  if (links.save.href !== graphic.share_path || links.png.href !== graphic.png_path ||
+  if (links.save.href !== new URL(graphic.share_path, catalogUrl).href ||
+      links.png.href !== new URL(graphic.png_path, catalogUrl).href ||
       links.save.download.startsWith("portrait_") || links.png.download.startsWith("portrait_")) {
     throw new Error("Portrait display must retain landscape download links");
   }

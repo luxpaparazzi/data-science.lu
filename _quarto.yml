@@ -10,12 +10,18 @@ project:
     - assets/home-icons.svg
     - assets/data_atlas
     - assets/atlas-examples.js
+    - assets/atlas-reader.html
+    - assets/atlas-catalog.js
+    - assets/atlas-catalog-deltas.js
+    - assets/atlas-git-output.json
     - assets/atlas-example-data.js
+    - assets/atlas-shared-python-data.js
     - assets/atlas-example-aliases.js
     - assets/atlas-example-code.js
     - assets/atlas-example-output.js
     - assets/atlas-example-results.json
     - assets/atlas-highlight-worker.js
+    - assets/atlas-setup-editor.html
     - assets/atlas-python-worker.js
     - assets/atlas-python-runtime.js
     - assets/atlas-sql-data.js

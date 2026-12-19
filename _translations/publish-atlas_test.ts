@@ -14,6 +14,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await Deno.copyFile(catalog, `${root}/assets/data_atlas/infographics.json`);
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
+    await write("_site/assets/atlas-reader.html", "<!doctype html><title>Site reader</title>");
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
     await write("_site/data-atlas.html", "<html><head></head><body></body></html>");

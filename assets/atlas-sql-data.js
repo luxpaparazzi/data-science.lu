@@ -62,7 +62,7 @@ INSERT INTO monthly_sales SELECT month, 100 + 10*n + (n%3)*5 FROM months;
 CREATE VIEW MonthlyAdmissions AS SELECT month, CAST(revenue / 10 AS INTEGER) AS admissions FROM monthly_sales;
 CREATE VIEW daily AS SELECT SaleDate AS day_date, Revenue AS revenue FROM FactSales;
 CREATE TABLE activity (cohort_month TEXT, months_since_signup INTEGER, customer_id INTEGER);
-INSERT INTO activity VALUES ('2026-01',0,42),('2026-01',1,42),('2026-01',1,43),('2026-02',0,44);
+INSERT INTO activity VALUES ('2026-01',0,42),('2026-01',0,43),('2026-01',1,42),('2026-02',0,44);
 CREATE TABLE scores (actual INTEGER, pred INTEGER, p REAL);
 INSERT INTO scores VALUES (1,1,.9),(1,0,.4),(0,1,.7),(0,0,.1),(1,1,.8),(0,0,.3);
 CREATE VIEW validation AS SELECT actual, p FROM scores;

@@ -3,7 +3,7 @@
 ## Purpose and structure
 
 - This is a multilingual Quarto educational site about the world of data, from roles and methods to tools and real-world analysis. Write concise, visitor-facing explanations.
-- The Data Atlas is integrated at `data-atlas.qmd` within the site's navigation. It embeds the supplied reader at `assets/data_atlas/index.html` without modifying it; preserve topic links and browser history in the surrounding page. The reader's catalogue is `assets/data_atlas/infographics.json`. Follow the detailed atlas conventions in `assets/data_atlas/INSTRUCTIONS.md`.
+- The Data Atlas is integrated at `data-atlas.qmd` within the site's navigation. Its site-owned reader is `assets/atlas-reader.html`; it reads `assets/data_atlas/infographics.json` directly and does not depend on the supplied reader HTML. Preserve topic links and browser history. Follow the relevant atlas conventions in `assets/data_atlas/INSTRUCTIONS.md`.
 - The integrated atlas uses the available screen width, with wide-screen graphics aligned near the sidebar. Keep site navigation and language icons in the top bar, and atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the atlas toolbar; its logo restores normal navigation.
 - The integrated atlas selects graphics automatically; keep orientation changes, horizontal graphic panels and the current reading position working in the iframe. Image links and downloads always use the landscape SVG or PNG regardless of display orientation; portrait PNGs are not required, even if the supplied catalogue or atlas instructions mention them. Topic search is accessible from the atlas toolbar. Preserve the supplied files unchanged unless explicitly authorized; layout comparison is for testing only.
 - Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
@@ -21,7 +21,9 @@
 - Keep SVGs editable, readable and consistent with the existing atlas visual language. Do not remove originals without approval.
 - Provide descriptive text, stable IDs, appropriate related links, and commented copyable examples where code helps. Verify formulae, examples, units and calculations; conceptual graphics need not have artificial code.
 - The integrated atlas enhances Python snippets with editable, on-demand Pyodide execution in a worker and highlights edits using highlight.js from jsDelivr. Seaborn is installed on demand through Pyodide's micropip from PyPI. Keep the supplied reader unchanged; label illustrative sample inputs, include them when copying or running, and report missing inputs, unsupported packages and execution errors honestly.
-- SQL Server examples have explicitly labelled SQLite adaptations, run locally in a worker against shared, editable fictional data. Keep the original SQL Server code accessible, use a fresh database for every run, and regenerate only reviewed SQL examples.
+- Merge site-specific example deltas with the supplied catalogue using `assets/atlas-catalog-deltas.js`; Git's illustrative outputs live in `assets/atlas-git-output.json` and are matched against the exact upstream source. Do not edit the supplied catalogue to add site-specific content.
+- SQL Server examples have SQLite versions, run locally in a worker against shared, editable fictional data. Keep the original SQL Server code accessible, use a fresh database for every run, and regenerate only reviewed SQL examples. Compatible Python examples use the same SQLite fixture.
+- Example setup disclosures share one lazily loaded, reusable iframe editor; preserve per-example edits, highlighting, copy and fullscreen behavior without loading a separate editor for every code block.
 - Atlas results are generated during Quarto pre-render, including with `--no-execute`. Run `npm ci` first; the build needs Node.js and access to Pyodide packages. Only execute reviewed examples whose source, sample setup and added output statements match `_translations/atlas-reviewed-examples.json`; review changed examples before updating their fingerprints. Examples requiring external resources or awaiting review show an explanation instead.
 - Avoid duplicated explanations and graphics unless the extra context serves a clear purpose.
 
@@ -55,7 +57,7 @@ quarto render --no-execute
 For a narrower change, use the same Deno command with only the relevant test file or files. Run the SQL execution tests with:
 
 ```powershell
-node --test _translations\atlas-sql_test.js
+node --test _translations\atlas-sql_test.js _translations\atlas-shared-data_test.js
 ```
 
 Check the worktree and whitespace with:

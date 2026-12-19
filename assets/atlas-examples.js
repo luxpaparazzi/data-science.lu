@@ -4,6 +4,7 @@
   const workerUrl = new URL("atlas-python-worker.js", document.currentScript.src);
   const sqlWorkerUrl = new URL("atlas-sql-worker.js", document.currentScript.src);
   const highlightWorkerUrl = new URL("atlas-highlight-worker.js", document.currentScript.src);
+  const setupEditorUrl = new URL("atlas-setup-editor.html", document.currentScript.src);
   let worker;
   let active;
   let sqlWorker;
@@ -12,10 +13,6 @@
   let highlightingFailed = false;
   const editors = [];
 
-  const setupData = import(new URL("atlas-example-data.js", document.currentScript.src));
-  const outputData = import(new URL("atlas-example-output.js", document.currentScript.src));
-  const codeData = import(new URL("atlas-example-code.js", document.currentScript.src));
-  setupData.catch((error) => console.error("Could not load atlas sample data", error));
   const buildResults = fetch(new URL("atlas-example-results.json", document.currentScript.src))
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -102,15 +99,12 @@
 
   frame.addEventListener("load", async () => {
     const doc = frame.contentDocument;
-    let sampleSetup, outputStatements, displayCode;
     try {
-      ({ sampleSetup } = await setupData);
-      ({ outputStatements } = await outputData);
-      ({ displayCode } = await codeData);
+      await frame.contentWindow.atlasReady;
     } catch (error) {
       const notice = doc.createElement("p");
       notice.setAttribute("role", "alert");
-      notice.textContent = `Could not load atlas example data: ${error}`;
+      notice.textContent = `Could not load atlas examples: ${error}`;
       doc.body.prepend(notice);
       return;
     }
@@ -125,8 +119,10 @@
     style.textContent = `
       .snippet { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible;
         border: 1px solid #d5e2e8; }
-      .snippet .codehead { grid-column: 1 / -1; flex-wrap: wrap; border-radius: 9px 9px 0 0; }
-      .snippet .codehead b { margin-right: auto; font-size: 12px; font-weight: 500; }
+      .snippet .codehead { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start;
+        border-radius: 9px 9px 0 0; }
+      .snippet .codehead b { flex: 1 1 14rem; min-width: 0; margin-right: auto;
+        overflow-wrap: anywhere; font-size: 12px; font-weight: 500; }
       .snippet:fullscreen { width: 100%; height: 100%; padding: 1rem; overflow: auto;
         align-content: start; background: #f2f6fa; }
       .snippet:fullscreen .atlas-example-output { max-height: none; }
@@ -135,14 +131,8 @@
         border-radius: 5px; color: #d9eef4; font-weight: 400; }
       .atlas-sample-setup summary:hover, .atlas-sample-setup summary:focus-visible {
         background: #365266; color: white; }
-      .atlas-sample-panel { position: absolute; z-index: 8; right: 0;
-        top: calc(100% + 4px); width: min(34rem, 80vw);
-        max-height: min(24rem, 65vh); overflow: auto;
-        border: 2px solid #e6c344; box-shadow: 0 5px 16px #0005; }
-      .atlas-original-panel { position: absolute; z-index: 8; right: 0;
-        top: calc(100% + 4px); width: min(34rem, 80vw); max-height: min(24rem, 65vh);
-        overflow: auto; background: #272822; border: 1px solid #577084; }
-      #content .snippet .atlas-original-panel pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .atlas-setup-popup { position: fixed; z-index: 100; width: min(34rem, calc(100vw - 20px));
+        border: 2px solid #e6c344; box-shadow: 0 5px 16px #0005; background: #272822; }
       .atlas-editor-wrapper { position: relative; min-width: 0; align-self: start; background: #272822; }
       #content .snippet pre.atlas-editor-highlight, .atlas-code-editor {
         margin: 0; padding: 9px; border: 0; border-radius: 0;
@@ -151,11 +141,6 @@
       #content .snippet pre.atlas-editor-highlight {
         min-height: 0; overflow: hidden;
         pointer-events: none; }
-      #content .snippet .atlas-sample-panel pre.atlas-editor-highlight,
-      .atlas-sample-panel .atlas-code-editor { font-size: 12px; }
-      #content .snippet .atlas-sample-panel pre.atlas-editor-highlight {
-        max-height: calc(min(24rem, 65vh) - 4px); scrollbar-gutter: stable; }
-      .atlas-sample-panel .atlas-code-editor { overflow: auto; scrollbar-gutter: stable; }
       .atlas-code-editor { position: absolute; inset: 0; width: 100%; height: 100%;
         resize: none; overflow: hidden; background: transparent; color: transparent;
         caret-color: #f8f8f2; -webkit-text-fill-color: transparent; }
@@ -173,16 +158,16 @@
         .atlas-code-editor { color: CanvasText; -webkit-text-fill-color: CanvasText; background: Canvas; }
         .atlas-editor-highlight { visibility: hidden; }
       }
-      .atlas-example-output { min-width: 0; max-height: 12rem; overflow: auto;
+      .atlas-example-output { min-width: 0; max-height: 14rem; overflow: auto;
         align-self: start; padding: 9px; background: #f4f8fa; color: #17364b;
         border-top: 1px solid #d5e2e8; }
       .atlas-example-output pre { margin: 0; padding: 0; background: transparent; color: inherit;
         font: 12px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .atlas-example-output img { max-width: 100%; width: auto; height: auto; }
-      .atlas-sql-note { font-size: 11px; color: #d9eef4; }
-      .atlas-example-output table { border-collapse: collapse; width: max-content; min-width: 100%;
-        margin: 0 0 0.75rem; font: 12px/1.4 monospace; }
-      .atlas-example-output th, .atlas-example-output td { padding: 4px 7px; border: 1px solid #d5e2e8;
+      .atlas-example-output img { display: block; max-width: min(100%, 26rem); max-height: 12.75rem;
+        width: auto; height: auto; }
+      .atlas-example-output table { border-collapse: collapse; width: max-content; max-width: none;
+        margin: 0 0 0.75rem; font: 11px/1.35 monospace; }
+      .atlas-example-output th, .atlas-example-output td { padding: 2px 4px; border: 1px solid #d5e2e8;
         text-align: left; vertical-align: top; white-space: nowrap; }
       .atlas-example-output th { background: #e5eff2; font-weight: 700; }
       .atlas-example-output td.atlas-sql-number { text-align: right; }
@@ -190,11 +175,124 @@
       .atlas-example-output [hidden] { display: none; }
       @media (orientation: landscape) {
         .snippet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-        .atlas-example-output { height: 100%; max-height: max(12rem, var(--atlas-code-height, 0px));
+        .atlas-example-output { height: 100%; max-height: max(14rem, var(--atlas-code-height, 0px));
           align-self: stretch; border-top: 0; border-left: 1px solid #d5e2e8; }
       }
     `;
     doc.head.append(style);
+
+    let popupFrame;
+    let popupReady;
+    let popupEntry;
+    let activePopup;
+    const positionPopup = () => {
+      if (!activePopup || !popupFrame || popupFrame.hidden) return;
+      const bounds = activePopup.summary.getBoundingClientRect();
+      const win = doc.defaultView;
+      const width = Math.min(544, win.innerWidth - 20);
+      const editor = popupEntry.editor;
+      const height = Math.min(Math.max(editor.scrollHeight + 4, 56), 384, win.innerHeight * 0.65);
+      const left = Math.max(10, Math.min(bounds.right - width, win.innerWidth - width - 10));
+      const top = bounds.bottom + height + 4 <= win.innerHeight - 10
+        ? bounds.bottom + 4 : Math.max(10, bounds.top - height - 4);
+      Object.assign(popupFrame.style, { width: `${width}px`, height: `${height}px`, left: `${left}px`, top: `${top}px` });
+    };
+    const loadPopup = (parent) => {
+      if (!popupFrame) {
+        popupFrame = doc.createElement("iframe");
+        popupFrame.className = "atlas-setup-popup";
+        popupFrame.id = "atlas-setup-popup";
+        popupFrame.hidden = true;
+      }
+      if (!popupReady || popupFrame.parentElement !== parent) {
+        popupReady = new Promise((resolve, reject) => {
+          popupFrame.addEventListener("load", () => {
+            const popupDoc = popupFrame.contentDocument;
+            const editor = popupDoc?.querySelector("textarea");
+            const code = popupDoc?.querySelector("code");
+            const wrapper = popupDoc?.querySelector(".editor");
+            if (!editor || !code || !wrapper) {
+              reject(new Error("The setup editor could not be loaded."));
+              return;
+            }
+            if (!popupEntry) {
+              popupEntry = { id: editors.length, revision: 0 };
+              editors.push(popupEntry);
+            }
+            Object.assign(popupEntry, { editor, code, wrapper });
+            if (highlightingFailed) wrapper.classList.add("atlas-highlight-unavailable");
+            editor.addEventListener("input", () => {
+              if (!activePopup || activePopup.readOnly) return;
+              activePopup.value = editor.value;
+              activePopup.onChange();
+              highlight(popupEntry);
+              positionPopup();
+            });
+            editor.addEventListener("scroll", () => {
+              code.parentElement.scrollTop = editor.scrollTop;
+              code.parentElement.scrollLeft = editor.scrollLeft;
+            });
+            editor.addEventListener("keydown", (event) => {
+              if (event.key === "Escape" && activePopup) {
+                const current = activePopup;
+                current.details.open = false;
+                current.summary.focus();
+              }
+            });
+            resolve();
+          }, { once: true });
+          popupFrame.addEventListener("error", () => reject(new Error("The setup editor could not be loaded.")), { once: true });
+          if (!popupFrame.src) popupFrame.src = setupEditorUrl.href;
+          parent.append(popupFrame);
+        });
+      }
+      return popupReady;
+    };
+    const setupDisclosure = (label, value, language, readOnly, onChange, onError) => {
+      const details = doc.createElement("details");
+      details.className = "atlas-sample-setup";
+      const summary = doc.createElement("summary");
+      summary.textContent = label;
+      summary.setAttribute("aria-controls", "atlas-setup-popup");
+      details.append(summary);
+      const control = { details, summary, value, language, readOnly, onChange };
+      details.addEventListener("toggle", async () => {
+        if (!details.open) {
+          if (activePopup === control) {
+            activePopup = undefined;
+            if (popupFrame) popupFrame.hidden = true;
+          }
+          return;
+        }
+        if (activePopup && activePopup !== control) activePopup.details.open = false;
+        activePopup = control;
+        try {
+          await loadPopup(doc.fullscreenElement || doc.body);
+          if (activePopup !== control || !details.open) return;
+          popupFrame.title = `${readOnly ? "Original code" : "Editable sample data"}: ${label}`;
+          popupFrame.hidden = false;
+          popupFrame.style.height = "56px";
+          popupEntry.editor.value = control.value;
+          popupEntry.editor.readOnly = readOnly;
+          popupEntry.editor.setAttribute("aria-label", popupFrame.title);
+          popupEntry.editor.scrollTop = 0;
+          popupEntry.language = language;
+          highlight(popupEntry);
+          positionPopup();
+          popupEntry.editor.focus();
+        } catch (error) {
+          console.error("Could not open the setup editor", error);
+          onError(`Could not open setup: ${error}`);
+          details.open = false;
+        }
+      });
+      return control;
+    };
+    doc.addEventListener("scroll", positionPopup, true);
+    doc.defaultView.addEventListener("resize", positionPopup);
+    doc.addEventListener("fullscreenchange", () => {
+      if (activePopup) activePopup.details.open = false;
+    });
 
     doc.querySelectorAll(".snippet").forEach((snippet) => {
       const header = snippet.querySelector(".codehead");
@@ -205,6 +303,11 @@
         return;
       }
       const language = header.querySelector("b")?.textContent.split(" · ").at(-1);
+      const example = frame.contentWindow.atlasPages?.[copy.dataset.page]?.examples?.[copy.dataset.code];
+      if (!example) {
+        console.error("Atlas example is missing from the catalogue", snippet);
+        return;
+      }
       const panel = doc.createElement("div");
       panel.className = "atlas-example-output";
       const output = doc.createElement("div");
@@ -239,51 +342,27 @@
         const result = built.results?.[`${topic}\0${title}`];
         const supplied = snippet.querySelector(":scope > details.inputs");
         const setupText = supplied?.querySelector("pre code")?.textContent;
-        const setup = setupText
+        const shared = example.site.sharedSetup;
+        const sharedMatches = shared && result?.setup === shared &&
+          (code.textContent === result.source || code.textContent === `${result.source}\n`);
+        const setup = sharedMatches ? shared : setupText
           ? (result && (setupText === result.setup || setupText === `${result.setup}\n`)
             ? result.setup : setupText.replace(/\n$/, ""))
-          : sampleSetup(topic, title);
+          : example.site.sampleSetup;
         if (supplied) supplied.remove();
-        let setupEditor;
+        let setupControl;
         if (setup) {
-          const details = doc.createElement("details");
-          details.className = "atlas-sample-setup";
-          const summary = doc.createElement("summary");
-          summary.textContent = supplied ? "Setup" : "Used sample data";
-          const setupPre = doc.createElement("pre");
-          const setupCode = doc.createElement("code");
-          setupCode.textContent = setup;
-          setupPre.className = "atlas-editor-highlight";
-          setupPre.setAttribute("aria-hidden", "true");
-          setupPre.append(setupCode);
-          const setupWrapper = doc.createElement("div");
-          setupWrapper.className = "atlas-sample-panel atlas-editor-wrapper";
-          setupEditor = doc.createElement("textarea");
-          setupEditor.className = "atlas-code-editor";
-          setupEditor.value = setup;
-          setupEditor.setAttribute("aria-label", `Editable sample data: ${title}`);
-          setupEditor.setAttribute("spellcheck", "false");
-          setupWrapper.append(setupPre, setupEditor);
-          details.append(summary, setupWrapper);
-          const setupEntry = { id: editors.length, revision: 0, editor: setupEditor, code: setupCode, wrapper: setupWrapper };
-          editors.push(setupEntry);
-          highlight(setupEntry);
-          setupEditor.addEventListener("input", () => {
-            highlight(setupEntry);
-            output.textContent = "Sample data changed; output is out of date.";
-          });
-          setupEditor.addEventListener("scroll", () => {
-            setupPre.scrollTop = setupEditor.scrollTop;
-            setupPre.scrollLeft = setupEditor.scrollLeft;
-          });
-          header.insertBefore(details, copy);
+          setupControl = setupDisclosure(supplied || sharedMatches ? "Setup" : "Used sample data", setup, "python", false,
+            () => { output.textContent = "Sample data changed; output is out of date."; },
+            (error) => { output.textContent = error; });
+          header.insertBefore(setupControl.details, copy);
         }
         const editor = doc.createElement("textarea");
         editor.className = "atlas-code-editor";
         const source = result && code.textContent === `${result.source}\n` ? result.source : code.textContent;
-        const displayed = displayCode(topic, title, source);
+        const displayed = source === example.code ? example.site.displayed : source;
         const extra = result && result.source === source && result.setup === setup
-          ? outputStatements(topic, title) : "";
+          ? example.site.extra : "";
         editor.value = extra ? `${displayed}\n\n${extra}` : displayed;
         editor.setAttribute("aria-label", `Editable Python code: ${header.querySelector("b").textContent}`);
         editor.setAttribute("spellcheck", "false");
@@ -347,13 +426,13 @@
             output, run, cancel,
             timer: setTimeout(() => stop("Execution stopped after 120 seconds."), 120000),
           };
-          worker.postMessage({ code: setupEditor ? `${setupEditor.value}\n\n${editor.value}` : editor.value });
+          worker.postMessage({ code: setupControl ? `${setupControl.value}\n\n${editor.value}` : editor.value });
         });
         cancel.addEventListener("click", () => stop("Execution stopped."));
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
-            await navigator.clipboard.writeText(setupEditor ? `${setupEditor.value}\n\n${editor.value}` : editor.value);
+            await navigator.clipboard.writeText(setupControl ? `${setupControl.value}\n\n${editor.value}` : editor.value);
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited Python code", error);
@@ -402,33 +481,16 @@
           });
           return { editor, wrapper };
         };
-        const details = doc.createElement("details");
-        details.className = "atlas-sample-setup";
-        const summary = doc.createElement("summary");
-        summary.textContent = "Used sample data";
-        const samplePre = doc.createElement("pre");
-        samplePre.append(doc.createElement("code"));
-        details.append(summary, samplePre);
-        header.insertBefore(details, copy);
-        const sample = makeSqlEditor(samplePre, sql.setup, `Editable fictional SQL sample data: ${title}`,
-          () => { output.textContent = "Sample data changed; output is out of date."; });
-        sample.wrapper.classList.add("atlas-sample-panel");
-
-        const original = doc.createElement("details");
-        original.className = "atlas-sample-setup";
-        const originalLabel = doc.createElement("summary");
-        originalLabel.textContent = "SQL Server original";
-        const originalPanel = doc.createElement("div");
-        originalPanel.className = "atlas-original-panel";
-        const originalPre = doc.createElement("pre");
-        originalPre.textContent = source;
-        originalPanel.append(originalPre);
-        original.append(originalLabel, originalPanel);
-        header.insertBefore(original, copy);
-        const note = doc.createElement("span");
-        note.className = "atlas-sql-note";
-        note.textContent = "SQLite adaptation";
-        header.insertBefore(note, details);
+        const sample = setupDisclosure("Used sample data", sql.setup, "sql", false,
+          () => { output.textContent = "Sample data changed; output is out of date."; },
+          (error) => { output.textContent = error; });
+        header.insertBefore(sample.details, copy);
+        if (result.code !== source) {
+          const original = setupDisclosure("SQL Server original", source, "sql", true, () => {},
+            (error) => { output.textContent = error; });
+          header.insertBefore(original.details, copy);
+        }
+        header.querySelector("b").textContent = `${title} · SQLite`;
 
         const main = makeSqlEditor(code.parentElement, result.code, `Editable SQLite query: ${title}`,
           () => { output.textContent = "Query changed; output is out of date."; });
@@ -529,13 +591,13 @@
           output.textContent = "Running the SQLite example...";
           activeSql = { run, cancel, show: showSqlResult,
             timer: setTimeout(() => stopSql("Execution stopped after 30 seconds."), 30000) };
-          sqlWorker.postMessage({ setup: sample.editor.value, code: main.editor.value });
+          sqlWorker.postMessage({ setup: sample.value, code: main.editor.value });
         });
         cancel.addEventListener("click", () => stopSql("Execution stopped."));
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
-            await navigator.clipboard.writeText(`${sample.editor.value}\n\n${main.editor.value}`);
+            await navigator.clipboard.writeText(`${sample.value}\n\n${main.editor.value}`);
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited SQLite code", error);
@@ -546,7 +608,13 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
       } else {
-        output.textContent = "This example describes a file or command; its output depends on the environment.";
+        if (example.site.output) {
+          const text = doc.createElement("pre");
+          text.textContent = example.site.output;
+          output.append(text);
+        } else {
+          output.textContent = "This example describes a file or command; its output depends on the environment.";
+        }
         panel.append(output);
       }
       snippet.append(panel);

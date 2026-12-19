@@ -22,10 +22,16 @@ format:
 <script>
 (() => {
   const frame = document.getElementById("atlas-reader");
-  const reader = new URL("assets/data_atlas/index.html", location.href);
+  const reader = new URL("assets/atlas-reader.html", location.href);
   reader.hash = location.hash || "#data_disciplines";
-  frame.addEventListener("load", () => {
+  frame.addEventListener("load", async () => {
     const child = frame.contentWindow;
+    try {
+      await child.atlasReady;
+    } catch (error) {
+      console.error("Atlas integration could not start", error);
+      return;
+    }
     const initialHash = location.hash || "#data_disciplines";
     const doc = child.document;
     const panel = doc.getElementById("panel");

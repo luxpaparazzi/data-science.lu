@@ -17,10 +17,17 @@ export async function executePython(ready, code) {
       '"seaborn" in __import__("pyodide.code", fromlist=["find_imports"]).find_imports(__atlas_source__)',
       { globals },
     );
+    const needsMatplotlib = needsSeaborn || pyodide.runPython(
+      '"matplotlib" in __import__("pyodide.code", fromlist=["find_imports"]).find_imports(__atlas_source__)',
+      { globals },
+    );
     globals.delete("__atlas_source__");
     if (needsSeaborn) {
       await pyodide.loadPackage("micropip");
       await pyodide.runPythonAsync('import micropip\nawait micropip.install("seaborn==0.13.2")');
+    }
+    if (needsMatplotlib) {
+      pyodide.runPython('import matplotlib\nmatplotlib.rcdefaults()\nmatplotlib.rcParams["figure.figsize"] = (4, 2.4)\nmatplotlib.rcParams["figure.autolayout"] = True');
     }
     stdout.length = 0;
     const result = await pyodide.runPythonAsync(code, { globals });

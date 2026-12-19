@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFile, readFile, writeFile } from "node:fs/promises";
 import initSqlJs from "sql.js";
 import { sqlSetup } from "../assets/atlas-sql-data.js";
-import { sqliteCode } from "../assets/atlas-sql-code.js";
+import { atlasPages, mergeAtlasDeltas } from "../assets/atlas-catalog-deltas.js";
 import { executeSql } from "../assets/atlas-sql-runtime.js";
 
 await Promise.all(["sql-wasm.js", "sql-wasm.wasm"].map((file) =>
@@ -10,19 +10,15 @@ await Promise.all(["sql-wasm.js", "sql-wasm.wasm"].map((file) =>
 ));
 
 const SQL = await initSqlJs();
-const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const deltas = JSON.parse(await readFile("assets/atlas-git-output.json", "utf8"));
+const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
+if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
 const reviewed = JSON.parse(await readFile("_translations/atlas-reviewed-sql.json", "utf8"));
-const chapters = catalogue.chapters.flatMap((chapter) => [
-  chapter.landing_page,
-  ...(chapter.groups
-    ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
-    : chapter.infographics || []),
-  ...(chapter.further ? [chapter.further] : []),
-]);
 const results = {};
 let skipped = 0;
 let failed = 0;
-for (const topic of [...catalogue.root_pages, ...chapters]) {
+for (const topic of atlasPages(catalogue)) {
   for (const example of topic.examples || []) {
     if (example.language !== "SQL") continue;
     const key = `${topic.name}\0${example.title}`;
@@ -32,7 +28,7 @@ for (const topic of [...catalogue.root_pages, ...chapters]) {
       skipped++;
       continue;
     }
-    const code = sqliteCode(example.title, example.code);
+    const code = example.site.sqliteCode;
     const result = executeSql(SQL, sqlSetup, code);
     if (result.error) {
       failed++;

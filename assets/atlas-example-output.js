@@ -7,7 +7,10 @@ const byTitle = {
 };
 
 const byTopic = {
-  "Data Quality, Integration and Harmonization": { "Data Quality, Integration and Harmonization": "print(clean)" },
+  "Data Quality, Integration and Harmonization": {
+    "Data Quality, Integration and Harmonization": "print(clean)",
+    "One-to-many joins — validate customer and order keys": "print(clean)",
+  },
   "Data Cleaning": { "Data Cleaning": "print(df)" },
   "Feature Engineering": {
     "Feature Engineering": 'print(df[["last_visit", "days_since_visit"]])',
@@ -38,7 +41,7 @@ const byTopic = {
     "Retry transient failures and report permanent errors": "print(store)",
   },
   "Python Basics": {
-    "Operators and conditions": 'print("Arithmetic:", 7 + 3, 7 - 3, 7 * 3, 7 / 3, 7 // 3, 7 % 3, 2 ** 3)\nprint("Conditions:", age >= 18 and active, age < 18 or not active)\nprint("Group:", group)',
+    "Operators and conditions": 'print("Conditions:", age >= 18 and active, age < 18 or not active)\nprint("Group:", group)',
     "Lists, tuples, dictionaries and sets": 'print("Ages:", ages, "Slice:", ages[1:3])\nprint("Pair:", pair, "Patient age:", patient.get("age"))\nprint("Unique ages:", sorted(unique_ages))',
   },
   "Python Advanced": {

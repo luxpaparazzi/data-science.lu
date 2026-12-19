@@ -1,0 +1,54 @@
+{
+  "git_fundamentals": {
+    "Initialize a repository": {
+      "source": "cd my_project\ngit init -b main\ngit config user.name \"Your Name\"\ngit config user.email \"you@example.com\"\ngit status",
+      "output": "Illustrative output:\nInitialized empty Git repository in my_project/.git/\nOn branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use \"git add\" to track)"
+    },
+    "Stage and commit": {
+      "source": "git status\ngit add analysis.py\ngit add README.md\ngit diff --staged\ngit commit -m \"Add initial analysis\"\ngit status",
+      "output": "Illustrative output (two new files):\nChanges to be committed:\n  new file: analysis.py\n  new file: README.md\n\n[main a1b2c3d] Add initial analysis\n 2 files changed\nOn branch main\nnothing to commit, working tree clean"
+    },
+    "Inspect history and differences": {
+      "source": "git log --oneline\ngit log --oneline -- analysis.py\ngit diff\ngit diff --staged\ngit show HEAD\ngit diff HEAD~1 HEAD",
+      "output": "Illustrative output:\na1b2c3d Add initial analysis\n98abcde Create project\n\ndiff --git a/analysis.py b/analysis.py\n+print(\"Analysis ready\")"
+    },
+    "Restore or undo changes": {
+      "source": "# Unstage but keep the file edits\ngit restore --staged analysis.py\n# Discard unstaged tracked edits\ngit restore analysis.py\n# Undo a commit with a new commit\ngit revert HEAD\n# Move branch back, keep edits staged\ngit reset --soft HEAD~1",
+      "output": "Illustrative output from a successful revert:\n[main b2c3d4e] Revert \"Add initial analysis\"\n\nThe restore and reset commands normally produce no output. These are alternative recovery operations."
+    },
+    "Ignore generated or sensitive files": {
+      "source": "# .gitignore\n.venv/\n__pycache__/\n.ipynb_checkpoints/\n.env\ndata/private/\n*.pyc",
+      "output": "Illustrative effect: untracked .env files, .venv/ and the other matching paths are ignored. Already tracked files remain tracked."
+    },
+    "A repeatable daily workflow": {
+      "source": "git status\n# Edit project files\ngit diff\ngit add analysis.py\ngit diff --staged\ngit commit -m \"Improve analysis\"\ngit log --oneline -5",
+      "output": "Illustrative output:\nOn branch main\nnothing to commit, working tree clean\n\ndiff --git a/analysis.py b/analysis.py\n+print(\"Improved analysis\")\n[main c3d4e5f] Improve analysis\nc3d4e5f Improve analysis\na1b2c3d Add initial analysis"
+    }
+  },
+  "git_intermediate": {
+    "Create and switch branches": {
+      "source": "git switch main\ngit switch -c feature/analysis\n# Edit and save files\ngit add analysis.py\ngit commit -m \"Add analysis\"\ngit branch\ngit switch main",
+      "output": "Illustrative output:\nAlready on 'main'\nSwitched to a new branch 'feature/analysis'\n[feature/analysis d4e5f6a] Add analysis\n* feature/analysis\n  main\nSwitched to branch 'main'"
+    },
+    "Compare and merge branches": {
+      "source": "git log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis",
+      "output": "Illustrative output (a fast-forward merge):\n* d4e5f6a Add analysis\n* a1b2c3d Add initial analysis\n\ndiff --git a/analysis.py b/analysis.py\n+print(\"Analysis ready\")\nAlready on 'main'\nUpdating a1b2c3d..d4e5f6a\nFast-forward\nDeleted branch feature/analysis (was d4e5f6a)."
+    },
+    "Resolve a merge conflict": {
+      "source": "git status\n# Edit conflicted files; remove markers:\n# <<<<<<< HEAD\n# =======\n# >>>>>>> feature/analysis\ngit add analysis.py\ngit commit\n# Or cancel the unfinished merge:\n# git merge --abort",
+      "output": "Illustrative output:\nOn branch main\nYou have unmerged paths.\n  both modified: analysis.py\n\nAfter resolving and staging the file, git commit completes the merge. Alternatively, abort the unfinished merge instead."
+    },
+    "Work with remote repositories": {
+      "source": "git clone https://example.com/p.git\ncd p\ngit remote -v\n# For an existing local repo instead:\ngit remote add origin https://example.com/p.git\ngit push -u origin main",
+      "output": "Illustrative output for the clone and remote check:\nCloning into 'p'...\norigin  https://example.com/p.git (fetch)\norigin  https://example.com/p.git (push)\n\nThe remote-add command is an alternative for an existing local repository."
+    },
+    "Fetch, pull and push": {
+      "source": "git fetch origin\ngit log HEAD..origin/main --oneline\ngit switch main\ngit pull --ff-only origin main\ngit push origin main",
+      "output": "Illustrative output (no remote changes):\nAlready on 'main'\nAlready up to date.\nEverything up-to-date"
+    },
+    "Collaborate using feature branches": {
+      "source": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\n# Edit, stage and commit\ngit push -u origin feature/plots\n# Open a pull request on the hosting site",
+      "output": "Illustrative output:\nAlready on 'main'\nAlready up to date.\nSwitched to a new branch 'feature/plots'\n * [new branch] feature/plots -> feature/plots\nbranch 'feature/plots' set up to track 'origin/feature/plots'."
+    }
+  }
+}

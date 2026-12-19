@@ -1,6 +1,7 @@
 // Publish legacy URLs as client-side redirects while preserving the original QMD sources.
 const atlas = "/data-atlas.html";
-const reader = "/assets/data_atlas/index.html";
+const reader = "/assets/atlas-reader.html";
+const suppliedReader = "/assets/data_atlas/index.html";
 const site = "https://www.data-science.lu";
 type LegacyPage = { target: string; anchors: Record<string, string> };
 const pages: Record<string, LegacyPage> = {
@@ -190,6 +191,7 @@ for (const [path, page] of Object.entries(pages)) {
 
 // The supplied standalone reader and all of its assets are copied without modification.
 await Deno.stat(`_site${reader}`);
+await Deno.stat(`_site${suppliedReader}`);
 
 // Keep the integrated atlas in the sitemap rather than listing its embedded reader.
 const sitemapFile = "_site/sitemap.xml";
@@ -199,7 +201,7 @@ const retired = new Set([
   "/fr/data-disciplines.html", "/de/data-disciplines.html",
 ]);
 sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, url) =>
-  retired.has(new URL(url).pathname) || new URL(url).pathname === reader || new URL(url).pathname.startsWith("/retired-code-snippets")
+  retired.has(new URL(url).pathname) || [reader, suppliedReader].includes(new URL(url).pathname) || new URL(url).pathname.startsWith("/retired-code-snippets")
     ? ""
     : entry.replace(url, new URL(url).href.replaceAll("&", "&amp;")));
 if (!sitemap.includes(`${site}${atlas}`)) {

@@ -1,5 +1,8 @@
 # Data-Science.lu — ongoing project instructions
 
+## Dependencies and workflow
+Discuss any proposed new runtime, build or hosting dependency or change to the opening workflow with the user and obtain explicit agreement before implementation. Explain the impact on offline use first. Never require a server for local viewing.
+
 ## Purpose and editorial structure
 Build a coherent English-language educational reference library, not a collection of unrelated slides. Prioritize conceptual accuracy, concise practical explanations and quick revision. The current focus is DataCamp Associate Data Scientist in Python; Git, package development and web/API import are useful supplementary topics, not asserted exam requirements. Distinguish course content from official exam objectives.
 
@@ -25,7 +28,7 @@ Maintain `infographics.json` as the source of truth: ordered chapters/infographi
 Keep Data Disciplines first. Keep Python libraries together as adjacent Tools topics. Link Git only to relevant version control material.
 Keep the toolbar fixed and all topics in continuous scroll order. Preserve horizontal keyboard navigation, chapter resources, breadcrumbs and standalone downloads.
 Place clickable regions on relevant SVG labels. Recheck percentage coordinates after layout edits. Keep the Tools examples copyable and format SQL for readability. Include commented Python and SQL where useful. Skip code for purely conceptual topics.
-Keep infographics.json synchronized with the embedded catalog in index.html. Validate every target and both SVG paths. Extract the full archive before opening index.html.
+Validate every target and both SVG paths against infographics.json. Verify both HTML files by double-clicking after extraction and also test hosted access.
 
 ## Navigation
 Only Tools uses three levels. Its groups are Python, SQL and Git. All other chapters list topics directly and open their overview on click. Match breadcrumb depth to the menu. Preserve SVG and 2000 px PNG downloads.
@@ -44,7 +47,7 @@ Use “External resources” for lessons, books with section and edition-specifi
 
 ## Approved responsive behaviour from version 17
 
-Extract the complete folder before opening index.html or compare.html. Both work with local relative paths. Keep one portrait SVG per original for display only. Do not generate or package portrait PNGs. Set the portrait paths, dimensions, name and percentage hotspots in infographics.json and its embedded reader copy. Check text bounds and preserve every relationship when rearranging dense diagrams. Keep links to related topics outside the downloadable artwork.
+Both HTML viewers must work directly from disk. Keep one portrait SVG per original for display only. Do not generate or package portrait PNGs. Set the portrait paths, dimensions, name and percentage hotspots in infographics.json. Check text bounds and preserve every relationship when rearranging dense diagrams. Keep links to related topics outside the downloadable artwork.
 
 Auto selects portrait when the viewport is portrait, the reading pane is taller than wide or its width is at most 45rem. Preserve the manual layout override for viewing only. Use relative CSS sizing for containers.
 
@@ -85,7 +88,7 @@ Start with the exact concept, formula, chart or procedure named in the graphic. 
 ## Documentation for every example
 Check each snippet independently, including plot blocks. Link the operations that teach the calculation, chart or workflow to their official function, method or command pages. Verify imports, aliases and receiver types. Use function (package) separated by middle dots. Omit incidental setup, print calls, broad indexes and unrelated tutorials. Use a focused language section for syntax. Keep links immediately beneath their own example.
 Separate SQL by dialect. Use local names and distinguish alternatives from exact equivalents. Omit irrelevant dialects. Keep only tutorials that teach the specific operation.
-Before release verify destinations, anchors, duplicates, coverage and rendered placement. Keep the embedded catalog synchronized with infographics.json.
+Before release verify destinations, anchors, duplicates, coverage and rendered placement. Both hosted readers fetch infographics.json. Local readers use its generated offline copy.
 
 ## Formula and chart coverage
 Inventory every formula, worked example and chart panel in the actual infographic before writing code. Match each to a short runnable snippet using the displayed data, notation and assumptions. Distinguish theoretical distributions from simulations and known parameters from estimates. Reproduce every comparison panel on the same scales as the graphic. Verify numerical results and execute each plot independently. Count rendered panels, not just code blocks.
@@ -93,3 +96,19 @@ Inventory every formula, worked example and chart panel in the actual infographi
 ## Independent examples and verification
 Keep the calculation or chart short. Supply any missing inputs, imports or trained model in an optional setup disclosure immediately above the snippet. Include this setup in Copy and verify each combined example in a fresh namespace. Clearly identify templates, files and external dependencies. Use disposable fixtures for files, local substitutes for network calls and dummy credentials for tests.
 Run both plot and calculation examples. Test numerical agreement separately from execution and rendering. A passing page count or snippet count does not establish coverage. Match the data, scale, number of panels and decisions illustrated, and identify any illustrative assumptions.
+
+## Logo assets
+Keep the approved stencil, stacked, horizontal and text-left SVG files at package root. Both viewer layouts reference data-science-lu-stacked.svg relative to the infographic. Use an SVG-capable object in both viewers so linked assets load. Embed the vector paths with scoped IDs only in standalone landscape SVG downloads. Render the same logo into the landscape PNG exports. Never embed PNG logos or add portrait downloads.
+
+## Shared infographic CSS
+Use the package root infograph.css for both viewer layouts. Reference it by relative xml-stylesheet processing instruction in each viewer SVG. Keep geometry and chart-specific attributes in the graphic. Keep the HTML interface styles separate. For every landscape SVG download, inline the applicable rules from infograph.css and the complete vector logo. Regenerate standalone assets after style changes. Check rendered equivalence and verify downloads without site files.
+
+## Data access and preview
+infographics.json is the only Atlas catalogue. Both HTML pages call the shared atlas.js loader. Never inline a catalogue or keep a separate comparison list. Keep all editorial content including exercises, links, examples, document references, display metadata and asset paths in the catalogue. SVG and PNG assets remain separate files. UI labels and user preferences belong to the viewer.
+Opening either HTML file after extraction must work offline without installation, a server, browser flags or a file picker. Hosted viewers fetch infographics.json directly. For local file URLs only, both viewers load one generated atlas-offline.js. Never edit that file manually. At release, write window.atlasOffline = followed by the full serialized JSON object and a semicolon. Verify structural equality with infographics.json. Refresh it after every catalogue edit. Keep HTML free of inline catalogues.
+External readers can GET infographics.json as UTF-8 JSON. Resolve paths relative to its URL. Read root_pages first, then chapters in order. Each chapter has landing_page, infographics and further, or groups with landing_page, infographics and further followed by other_tools. Join related records by stable id. Use path and portrait.path for display, share_path and png_path for downloads. Use examples[].code and optional setup as plain text. highlighted and setuphtml are optional derived formatting caches. Refresh or remove them after edits. Never publish credentials or private data. Browser clients on other origins require CORS permission.
+## Runnable examples
+Use explicit SELECT columns throughout, including CTEs, derived tables, embedded queries and diagrams. Keep only the keys and measures needed for the example. COUNT(*) counts rows and is fine. Keep formulas readable, one operation per line, and break long expressions at logical boundaries. Keep printed results adjacent to the operation. Update both SVG layouts and standalone downloads together.
+
+## Interpretation of examples
+Every examples[] entry requires a short plain-text interpretation field. Describe the actual output, relevant comparison, direction, units or important limitation. Avoid conclusions dependent on fixed input values. For silent steps identify what to inspect. Show the note outside copied code, directly below the example. Keep the offline catalogue synchronized.

@@ -1,5 +1,6 @@
 ---
 title: "A blog about data"
+description: "Explore the data atlas, practical tools and real-world data analysis."
 page-layout: full
 body-classes: home-landing
 format:
@@ -13,81 +14,44 @@ format:
 
 ::: {.home-hero-copy}
 
-[EXPLORE THE DATA LANDSCAPE]{.home-eyebrow}
+# Understanding data. [Exploring possibilities.]{.home-heading-accent}
 
-# The world of data.
+Discover how data is collected, transformed and analysed to answer real-world questions.
 
-[From roles to tools—and real-world analysis.]{.home-hero-subtitle}
-
-Discover how data disciplines fit together, learn the tools and explore an analysis of real data.
+Explore the ideas, examine the code and follow practical investigations.
 
 ::: {.home-actions}
-[Explore the data atlas](data-atlas.html#data_disciplines){.home-button .home-button-primary}
-[See the analysis](experiments.qmd){.home-button .home-button-secondary}
+[Explore the Data Atlas](data-atlas.html#data_disciplines){.home-button .home-button-primary}
+[Explore an analysis](experiments.qmd){.home-button .home-button-secondary}
 :::
 
 :::
 
-::: {.home-art aria-hidden="true"}
-<div class="home-art-header"><span>ROLES</span><span>TOOLS</span><span>ANALYSIS</span></div>
-<div class="home-art-plot"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="home-art-bottom"><span>EXPLORE</span><span>CONNECT</span><span>UNDERSTAND</span></div>
-:::
+<div class="home-art" aria-hidden="true"></div>
 
 ::::
 
-::: {.home-section-heading}
-
-[START EXPLORING]{.home-eyebrow}
-
-## Explore the world of data
-
-Start with the people and disciplines, explore the tools, or see how an investigation comes together.
-
-:::
-
-:::: {.home-grid}
-
-::: {.home-card}
-[01 / ROLES AND DISCIPLINES]{.home-card-label}
-
-### Understand the landscape
-
-Explore what data professionals do and how disciplines such as data engineering, analytics, statistics and data science connect.
-
-[Explore the overview](data-atlas.qmd){.home-card-link}
-:::
-
-::: {.home-card}
-[02 / TOOLS]{.home-card-label}
-
-### Put tools to work
-
-Explore Python and SQL through infographics and copyable code examples.
-
-[Explore Python](data-atlas.html#python-overview){.home-card-link} · [Explore SQL](data-atlas.html#sql-overview){.home-card-link}
-:::
-
-::: {.home-card}
-[03 / REAL-WORLD ANALYSIS]{.home-card-label}
-
-### Follow an investigation
-
-Follow an exploratory analysis of Luxembourg salary data, from data preparation to results and their limitations.
-
-[Explore the analysis](experiments.qmd){.home-card-link}
-:::
-
-::::
+<div class="home-grid" aria-label="Explore the site">
+  <a class="home-card" href="data-atlas.html#data_disciplines">
+    <svg aria-hidden="true"><use href="assets/home-icons.svg#atlas"></use></svg>
+    <span><strong>Data Atlas</strong><span>Discover concepts and how the disciplines connect.</span></span>
+  </a>
+  <a class="home-card" href="data-atlas.html#tools-overview">
+    <svg aria-hidden="true"><use href="assets/home-icons.svg#tools"></use></svg>
+    <span><strong>Tools</strong><span>Explore Python, SQL and Git with practical examples.</span></span>
+  </a>
+  <a class="home-card" href="experiments.html">
+    <svg aria-hidden="true"><use href="assets/home-icons.svg#experiments"></use></svg>
+    <span><strong>Experiments</strong><span>Follow practical explorations and ideas for further work.</span></span>
+  </a>
+  <a class="home-card" href="Analysis/salary_evolution_notebook.html">
+    <svg aria-hidden="true"><use href="assets/home-icons.svg#analysis"></use></svg>
+    <span><strong>Analysis</strong><span>Explore a real-world investigation of Luxembourg salary data.</span></span>
+  </a>
+</div>
 
 ::: {.home-about}
-
-### A curious mind behind the data
-
-This is a personal project by André Pletschette: a place to share what I learn, explore and build.
-
-[More about the author](about.qmd){.home-card-link}
-
+This personal project by André Pletschette is a place to share discoveries, learning and work. [About the author](about.qmd){.home-card-link}
 :::
 
 :::::

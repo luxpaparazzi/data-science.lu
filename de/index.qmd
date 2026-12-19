@@ -1,5 +1,6 @@
 ---
 title: "Ein Blog über Daten"
+description: "Entdecken Sie den Datenatlas, praktische Werkzeuge und Analysen realer Daten."
 page-layout: full
 body-classes: home-landing
 format:
@@ -13,81 +14,44 @@ format:
 
 ::: {.home-hero-copy}
 
-[DIE DATENWELT ENTDECKEN]{.home-eyebrow}
+# Daten verstehen. [Möglichkeiten entdecken.]{.home-heading-accent}
 
-# Die Welt der Daten.
+Entdecken Sie, wie Daten gesammelt, aufbereitet und analysiert werden, um konkrete Fragen zu beantworten.
 
-[Von Rollen und Werkzeugen bis zur Analyse realer Daten.]{.home-hero-subtitle}
-
-Entdecken Sie, wie die Datendisziplinen zusammenwirken, lernen Sie Werkzeuge kennen und verfolgen Sie eine Analyse realer Daten.
+Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktische Untersuchungen.
 
 ::: {.home-actions}
-[Datenatlas erkunden](../data-atlas.html#data_disciplines){.home-button .home-button-primary}
-[Analyse ansehen](experiments.qmd){.home-button .home-button-secondary}
+[Datenatlas erkunden (auf Englisch)](../data-atlas.html#data_disciplines){.home-button .home-button-primary}
+[Analyse erkunden](experiments.qmd){.home-button .home-button-secondary}
 :::
 
 :::
 
-::: {.home-art aria-hidden="true"}
-<div class="home-art-header"><span>ROLLEN</span><span>WERKZEUGE</span><span>ANALYSE</span></div>
-<div class="home-art-plot"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="home-art-bottom"><span>ERKUNDEN</span><span>VERBINDEN</span><span>VERSTEHEN</span></div>
-:::
+<div class="home-art" aria-hidden="true"></div>
 
 ::::
 
-::: {.home-section-heading}
-
-[JETZT ENTDECKEN]{.home-eyebrow}
-
-## Die Datenwelt erkunden
-
-Lernen Sie die Rollen und Disziplinen kennen, erkunden Sie Werkzeuge oder folgen Sie einer praktischen Untersuchung.
-
-:::
-
-:::: {.home-grid}
-
-::: {.home-card}
-[01 / ROLLEN UND DISZIPLINEN]{.home-card-label}
-
-### Die Landschaft verstehen
-
-Erfahren Sie, was Datenfachleute tun und wie Data Engineering, Datenanalyse, Statistik und Data Science zusammenhängen.
-
-[Den Überblick erkunden (auf Englisch)](../data-atlas.qmd){.home-card-link}
-:::
-
-::: {.home-card}
-[02 / WERKZEUGE]{.home-card-label}
-
-### Werkzeuge einsetzen
-
-Entdecken Sie Python und SQL mit Infografiken und kopierbaren Codebeispielen. Diese Seiten sind auf Englisch verfügbar.
-
-[Python erkunden](../data-atlas.html#python-overview){.home-card-link} · [SQL erkunden](../data-atlas.html#sql-overview){.home-card-link}
-:::
-
-::: {.home-card}
-[03 / ANALYSE REALER DATEN]{.home-card-label}
-
-### Einer Untersuchung folgen
-
-Folgen Sie einer explorativen Analyse luxemburgischer Gehaltsdaten, von der Datenaufbereitung bis zu den Ergebnissen und ihren Grenzen.
-
-[Analyse erkunden](experiments.qmd){.home-card-link}
-:::
-
-::::
+<div class="home-grid" aria-label="Die Website erkunden">
+  <a class="home-card" href="../data-atlas.html#data_disciplines">
+    <svg aria-hidden="true"><use href="../assets/home-icons.svg#atlas"></use></svg>
+    <span><strong>Datenatlas</strong><span>Entdecken Sie Konzepte und Zusammenhänge zwischen Disziplinen (auf Englisch).</span></span>
+  </a>
+  <a class="home-card" href="../data-atlas.html#tools-overview">
+    <svg aria-hidden="true"><use href="../assets/home-icons.svg#tools"></use></svg>
+    <span><strong>Werkzeuge</strong><span>Entdecken Sie Python, SQL und Git mit praktischen Beispielen (auf Englisch).</span></span>
+  </a>
+  <a class="home-card" href="experiments.html">
+    <svg aria-hidden="true"><use href="../assets/home-icons.svg#experiments"></use></svg>
+    <span><strong>Experimente</strong><span>Verfolgen Sie praktische Untersuchungen und Ideen für weitere Arbeit.</span></span>
+  </a>
+  <a class="home-card" href="Analysis/salary_evolution_notebook.html">
+    <svg aria-hidden="true"><use href="../assets/home-icons.svg#analysis"></use></svg>
+    <span><strong>Analyse</strong><span>Entdecken Sie eine Untersuchung realer Luxemburger Gehaltsdaten.</span></span>
+  </a>
+</div>
 
 ::: {.home-about}
-
-### Ein neugieriger Kopf hinter den Daten
-
-Dieses persönliche Projekt von André Pletschette ist ein Ort, um meine Erkenntnisse, Entdeckungen und Projekte zu teilen.
-
-[Mehr über den Autor](about.qmd){.home-card-link}
-
+Dieses persönliche Projekt von André Pletschette teilt Erkenntnisse, Entdeckungen und Projekte. [Über den Autor](about.qmd){.home-card-link}
 :::
 
 :::::

@@ -5,6 +5,8 @@ project:
     - node _translations/build-atlas-examples.js
   post-render: _translations/publish-atlas.ts
   resources:
+    - assets/home-data-wave.svg
+    - assets/home-icons.svg
     - assets/data_atlas
     - assets/atlas-examples.js
     - assets/atlas-example-data.js

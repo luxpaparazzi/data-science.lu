@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="atlas" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M5 19 32 6l27 13-27 13L5 19Zm0 11 27 13 27-13M5 41l27 13 27-13"/>
+    </g>
+  </symbol>
+  <symbol id="tools" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="7" y="9" width="50" height="37" rx="4"/><path d="M3 47h58l-3 6H6l-3-6Zm24-25-6 5 6 5m10-10 6 5-6 5m-3-13-4 16"/>
+    </g>
+  </symbol>
+  <symbol id="experiments" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M24 7h16m-13 0v18L12 50a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L37 25V7M18 45h28"/>
+      <circle cx="46" cy="13" r="2"/><circle cx="51" cy="5" r="1.5"/><circle cx="29" cy="49" r="1.5"/><circle cx="37" cy="51" r="1.5"/>
+    </g>
+  </symbol>
+  <symbol id="analysis" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 54h37M9 54V38h8v16m5 0V27h8v27m5-23V15h8v12m5-2V7h8v21"/>
+      <circle cx="45" cy="42" r="11"/><path d="m53 50 8 8"/>
+    </g>
+  </symbol>
+</svg>

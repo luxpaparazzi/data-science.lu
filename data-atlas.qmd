@@ -2,6 +2,7 @@
 title: "The Data Atlas"
 date: 2026-12-17
 description: "Explore data science, statistics, data engineering, analytics, visualization, Python and SQL through infographics and examples."
+image: assets/data_atlas/sharable-infographs/data_disciplines.svg
 categories: ["Data Atlas", "Data Science"]
 page-layout: full
 body-classes: data-atlas-page

@@ -1,5 +1,5 @@
 ---
-title: "A blog about data"
+title: "The data world, visually explained."
 description: "Explore the data atlas, practical tools and real-world data analysis."
 page-layout: full
 body-classes: home-landing

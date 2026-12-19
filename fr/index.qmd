@@ -1,5 +1,5 @@
 ---
-title: "Un blog sur les données"
+title: "Le monde des données, expliqué en images."
 description: "Découvrez l'atlas des données, des outils pratiques et l'analyse de données réelles."
 page-layout: full
 body-classes: home-landing

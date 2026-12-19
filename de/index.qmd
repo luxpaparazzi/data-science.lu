@@ -1,5 +1,5 @@
 ---
-title: "Ein Blog über Daten"
+title: "Die Datenwelt, anschaulich erklärt."
 description: "Entdecken Sie den Datenatlas, praktische Werkzeuge und Analysen realer Daten."
 page-layout: full
 body-classes: home-landing

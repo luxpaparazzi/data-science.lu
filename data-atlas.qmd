@@ -3,6 +3,9 @@ title: "The Data Atlas"
 date: 2026-12-17
 description: "Explore data science, statistics, data engineering, analytics, visualization, Python and SQL through infographics and examples."
 image: assets/data_atlas/sharable-infographs/data_disciplines.svg
+open-graph:
+  image: assets/data_atlas/png/data_disciplines.png
+  image-alt: "The data disciplines and how they relate"
 categories: ["Data Atlas", "Data Science"]
 page-layout: full
 body-classes: data-atlas-page
@@ -44,6 +47,10 @@ format:
     style.rel = "stylesheet";
     style.href = new URL("atlas-integration.css", reader).href;
     doc.head.append(style);
+    const icons = doc.createElement("link");
+    icons.rel = "stylesheet";
+    icons.href = new URL("../site_libs/bootstrap/bootstrap-icons.css", reader).href;
+    doc.head.append(icons);
     const cookiePreferences = document.getElementById("open_preferences_center");
     if (cookiePreferences) {
       cookiePreferences.addEventListener("click", (event) => event.preventDefault());
@@ -75,17 +82,7 @@ format:
     const review = doc.getElementById("review");
     if (review) review.hidden = true;
     doc.getElementById("layout").hidden = true;
-    const imageLinks = ["save", "png"].map((id) => doc.getElementById(id));
-    const removeDownloads = () => imageLinks.forEach((link) => {
-      if (link.hasAttribute("download")) link.removeAttribute("download");
-    });
-    imageLinks.forEach((link, index) => {
-      link.textContent = index === 0 ? "SVG" : "PNG";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      new MutationObserver(removeDownloads).observe(link, { attributes: true, attributeFilter: ["download"] });
-    });
-    removeDownloads();
+    const imageLinks = { svg: doc.getElementById("save"), png: doc.getElementById("png") };
     const search = doc.getElementById("search");
     const tree = doc.getElementById("tree");
     const searchPopup = doc.createElement("div");
@@ -102,7 +99,36 @@ format:
     searchButton.setAttribute("aria-controls", "atlas-search-panel");
     searchButton.setAttribute("aria-expanded", "false");
     const toolbar = doc.querySelector(".bar");
-    [...imageLinks, searchButton, doc.getElementById("prev"), doc.getElementById("next"), doc.getElementById("position")]
+    const navbar = document.querySelector("#quarto-header nav");
+    const siteShareItem = document.createElement("div");
+    siteShareItem.className = "site-share-item";
+    const siteImageLinks = { svg: document.createElement("a"), png: document.createElement("a") };
+    const siteShare = window.initAtlasSharing({
+      doc: document, container: siteShareItem, child, reader, imageLinks: siteImageLinks, language: navbar.lang,
+      onOpen: () => {
+        closeSearch(false);
+        share.close();
+        for (const format of ["png", "svg"]) {
+          const source = imageLinks[format];
+          const target = siteImageLinks[format];
+          target.hidden = source.hidden;
+          if (!source.hidden) {
+            target.href = source.href;
+            target.download = source.download;
+          }
+        }
+      },
+    });
+    siteShareItem.prepend(siteShare.button);
+    navbar.querySelector("#navbarCollapse").append(siteShareItem);
+    const share = window.initAtlasSharing({
+      doc, child, reader, imageLinks, language: navbar.lang,
+      onOpen: () => {
+        closeSearch(false);
+        siteShare.close();
+      },
+    });
+    [share.button, searchButton, doc.getElementById("prev"), doc.getElementById("next"), doc.getElementById("position")]
       .forEach((element) => toolbar.append(element));
     const closeSearch = (restoreFocus) => {
       if (searchPopup.hidden) return;
@@ -119,6 +145,8 @@ format:
       if (!searchPopup.hidden) {
         closeSearch(true);
       } else {
+        share.close();
+        siteShare.close();
         panel.classList.remove("show");
         searchPopup.append(tree);
         searchPopup.hidden = false;
@@ -208,6 +236,7 @@ format:
     new MutationObserver(updateMenu).observe(panel, { attributes: true, attributeFilter: ["class"] });
     updateMenu();
     doc.addEventListener("pointerdown", (event) => {
+      siteShare.close();
       if (!searchPopup.hidden && !searchPopup.contains(event.target) && !searchButton.contains(event.target)) {
         closeSearch(false);
       }
@@ -233,6 +262,8 @@ format:
     let syncing = false;
     const syncParent = (method) => {
       if (!syncing && child.location.hash && child.location.hash !== location.hash) {
+        share.close();
+        siteShare.close();
         history[method](null, "", location.pathname + location.search + child.location.hash);
         updateLanguageLinks();
       }
@@ -249,6 +280,8 @@ format:
       const hash = location.hash || "#data_disciplines";
       updateLanguageLinks();
       if (hash === child.location.hash) return;
+      share.close();
+      siteShare.close();
       syncing = true;
       replace(null, "", hash);
       child.dispatchEvent(new Event("hashchange"));
@@ -334,6 +367,8 @@ format:
       const hidden = document.body.classList.toggle("atlas-navigation-hidden");
       doc.body.classList.toggle("atlas-navigation-hidden", hidden);
       closeSearch(false);
+      share.close();
+      siteShare.close();
       panel.classList.remove("show");
       const label = hidden ? "Show navigation" : "Hide navigation";
       bars.setAttribute("aria-label", label);

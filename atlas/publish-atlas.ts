@@ -165,22 +165,30 @@ const pages: Record<string, LegacyPage> = {
 };
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-const topics = [
+type Topic = { id: string; name: string; png_path?: string };
+const topics: Topic[] = [
   ...catalog.root_pages,
   ...catalog.chapters.flatMap((chapter: {
-    landing_page?: { id: string };
-    further?: { id: string };
-    infographics?: { id: string }[];
-    groups?: { landing_page?: { id: string }; infographics: { id: string }[] }[];
+    name: string;
+    landing_page?: Topic;
+    further?: Topic;
+    other_tools?: Topic;
+    infographics?: Topic[];
+    groups?: { name: string; landing_page?: Topic; infographics: Topic[]; further?: Topic }[];
   }) => {
     if (!chapter.infographics && !chapter.groups) throw new Error("Atlas chapter has no infographic collection");
     const contents = chapter.groups
-      ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
+      ? chapter.groups.flatMap((group) => [
+        group.landing_page, ...group.infographics,
+        group.further && { ...group.further, name: `${group.name}: ${group.further.name}` },
+      ])
       : chapter.infographics ?? [];
-    return [chapter.landing_page, ...contents, chapter.further].filter(Boolean);
+    const further = chapter.further && { ...chapter.further, name: `${chapter.name}: ${chapter.further.name}` };
+    return [chapter.landing_page, ...contents, chapter.other_tools ?? further].filter(Boolean);
   }),
 ];
-const ids = topics.map((topic: { id: string }) => topic.id);
+const ids = topics.map((topic) => topic.id);
+if (new Set(ids).size !== ids.length) throw new Error("Duplicate Atlas topic ID");
 for (const [path, page] of Object.entries(pages)) {
   for (const target of [page.target, ...Object.values(page.anchors)]) {
     if (!ids.includes(target)) throw new Error(`Unknown atlas target ${target} for ${path}`);
@@ -212,6 +220,44 @@ for (const [path, page] of Object.entries(pages)) {
       `<body><p>This page has moved to <a href="${fallback}">The Data Atlas</a>.</p></body></html>`;
     await Deno.writeTextFile(file, html);
   }
+}
+
+const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+await Deno.mkdir("_site/share", { recursive: true });
+for (const topic of topics) {
+  if (!/^[a-z0-9_-]+$/.test(topic.id) || !topic.name) {
+    throw new Error(`Invalid Atlas topic: ${topic.id}`);
+  }
+  const imagePath = topic.png_path ?? "png/data_disciplines.png";
+  if (!/^png\/[a-z0-9_-]+\.png$/.test(imagePath)) {
+    throw new Error(`Invalid Atlas image path for ${topic.id}: ${imagePath}`);
+  }
+  const image = await Deno.readFile(`_site/assets/data_atlas/${imagePath}`);
+  const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (image.length < 24 || !pngSignature.every((byte, index) => image[index] === byte)) {
+    throw new Error(`Invalid PNG for ${topic.id}: ${imagePath}`);
+  }
+  const dimensions = new DataView(image.buffer, image.byteOffset, image.byteLength);
+  const width = dimensions.getUint32(16);
+  const height = dimensions.getUint32(20);
+  if (!width || !height) throw new Error(`Invalid PNG dimensions for ${topic.id}`);
+  const destination = `${atlas}#${topic.id}`;
+  const shareUrl = `${site}/share/${topic.id}.html`;
+  const title = escapeHtml(topic.name);
+  const description = escapeHtml(`Explore ${topic.name} with the Data Atlas.`);
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+    `<meta name="viewport" content="width=device-width,initial-scale=1">` +
+    `<meta name="robots" content="noindex,follow"><title>${title} – Data Atlas</title>` +
+    `<meta property="og:type" content="website"><meta property="og:site_name" content="The data world, visually explained.">` +
+    `<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">` +
+    `<meta property="og:url" content="${shareUrl}">` +
+    `<meta property="og:image" content="${site}/assets/data_atlas/${imagePath}">` +
+    `<meta property="og:image:alt" content="${topic.png_path ? title : "The data disciplines and how they relate"}">` +
+    `<meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}">` +
+    `<script>window.location.replace(${JSON.stringify(destination)});</script></head>` +
+    `<body><a href="${destination}">Explore ${title} in the Data Atlas</a></body></html>`;
+  await Deno.writeTextFile(`_site/share/${topic.id}.html`, html);
 }
 
 // Publish the site-owned runtime at its existing URLs, separately from its build sources.

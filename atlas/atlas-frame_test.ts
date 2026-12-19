@@ -38,7 +38,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   type MockEvent = { target: { closest(selector: string): object | null } };
   type MockElement = {
     textContent: string; type: string; className: string; href: string; hreflang: string; target: string; src: string;
-    id: string; innerHTML: string; rel: string; placeholder: string; value: string; hidden: boolean; focused: boolean;
+    id: string; innerHTML: string; rel: string; placeholder: string; value: string; download: string; hidden: boolean; focused: boolean;
     children: MockElement[];
     attributes: Map<string, string>;
     callbacks: Map<string, (event: MockEvent) => void>;
@@ -48,6 +48,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     removeAttribute: (name: string) => void;
     addEventListener: (name: string, callback: (event: MockEvent) => void) => void;
     append: (element: MockElement) => void;
+    prepend: (element: MockElement) => void;
     contains: (element: object) => boolean;
     focus: () => void;
     dispatchEvent: (event: Event) => void;
@@ -55,7 +56,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   let searchInputEvents = 0;
   const createElement = (): MockElement => ({
     textContent: "", type: "", className: "", href: "", hreflang: "", target: "", src: "",
-    id: "", innerHTML: "", rel: "", placeholder: "", value: "", hidden: false, focused: false,
+    id: "", innerHTML: "", rel: "", placeholder: "", value: "", download: "", hidden: false, focused: false,
     children: [], attributes: new Map(),
     callbacks: new Map<string, (event: MockEvent) => void>(),
     setAttribute(name: string, value: string) { this.attributes.set(name, value); },
@@ -64,6 +65,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     removeAttribute(name: string) { this.attributes.delete(name); },
     addEventListener(name: string, callback: (event: MockEvent) => void) { this.callbacks.set(name, callback); },
     append(element: MockElement) { this.children.push(element); },
+    prepend(element: MockElement) { this.children.unshift(element); },
     contains(element: object) { return this === element || this.children.some((child) => child === element); },
     focus() { this.focused = true; },
     dispatchEvent(event: Event) { if (event.type === "input") searchInputEvents++; },
@@ -131,7 +133,6 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   let layoutChanged = () => {};
   const layout = { hidden: false, addEventListener(_name: string, callback: () => void) { layoutChanged = callback; } };
   let updateMenu = () => {};
-  const imageObservers = new Map<object, () => void>();
   const panel = {
     classList: {
       contains: (name: string) => classes.has(name),
@@ -184,7 +185,6 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     observe(target: object) {
       if (target === panel) updateMenu = this.callback;
       else if (target === crumb) updateBreadcrumb = this.callback;
-      else imageObservers.set(target, this.callback);
     }
   }
   const replaceChild = (_state: unknown, _unused: string, url: string) => {
@@ -213,10 +213,12 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     addEventListener(_name: string, callback: typeof languageClick) { languageClick = callback; },
   };
   const languages = { querySelectorAll: () => [languageLink] };
+  const navbarControls = createElement();
   const navbar = {
     lang: "fr",
     querySelector(selector: string) {
       if (selector === ".language-selector") return languages;
+      if (selector === "#navbarCollapse") return navbarControls;
       if (selector === "a.navbar-brand") return {
         href: "https://example.com/fr/index.html", getAttribute: () => "Accueil",
         querySelector: (selector: string) => selector === "picture"
@@ -234,6 +236,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     body: { classList: toggles(bodyClasses) },
     readyState: "complete",
     querySelector: () => navbar,
+    createElement,
     addEventListener: () => {},
   };
   const history = {
@@ -245,8 +248,20 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       location.hash = new URL(url, location).hash;
     },
   };
+  let sharedImageLinks: { png: MockElement; svg: MockElement } | undefined;
+  let siteImageLinks: { png: MockElement; svg: MockElement } | undefined;
+  let openSiteShare = () => {};
   const window = {
     addEventListener: (name: string, callback: () => void) => { events[name] = callback; },
+    initAtlasSharing: ({ doc, imageLinks, onOpen }: {
+      doc: object; imageLinks: { png: MockElement; svg: MockElement }; onOpen: () => void;
+    }) => {
+      if (doc === document) {
+        siteImageLinks = imageLinks;
+        openSiteShare = onOpen;
+      } else sharedImageLinks = imageLinks;
+      return { button: Object.assign(createElement(), { id: "atlas-share-toggle" }), close() {} };
+    },
   };
   new Function("document", "window", "location", "history", "MutationObserver", "requestAnimationFrame", script)(
     document, window, location, history, Observer, (callback: () => void) => callback(),
@@ -278,18 +293,24 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (preferenceSummary.textContent !== "Display code from") {
     throw new Error("Atlas example preferences must use the requested label");
   }
-  for (const [id, link] of Object.entries(imageLinks)) {
-    if (link.hasAttribute("download") || link.target !== "_blank" || link.rel !== "noopener noreferrer" ||
-        link.textContent !== (id === "save" ? "SVG" : "PNG")) {
-      throw new Error("Atlas image links must open instead of downloading");
-    }
-    link.setAttribute("download", "restored-by-reader");
-    imageObservers.get(link)?.();
-    if (link.hasAttribute("download")) throw new Error("Reader updates must not restore image downloads");
+  if (sharedImageLinks?.png !== imageLinks.png || sharedImageLinks?.svg !== imageLinks.save) {
+    throw new Error("The reader's image downloads must be passed to the sharing panel");
+  }
+  if (navbarControls.children[0]?.className !== "site-share-item" ||
+      navbarControls.children[0]?.children[0]?.id !== "atlas-share-toggle" || !siteImageLinks) {
+    throw new Error("Atlas sharing must appear in the site navigation");
+  }
+  imageLinks.png.href = "https://example.com/image.png";
+  imageLinks.png.download = "image.png";
+  imageLinks.save.hidden = true;
+  openSiteShare();
+  if (siteImageLinks.png.href !== imageLinks.png.href || siteImageLinks.png.download !== "image.png" ||
+      siteImageLinks.png.hidden || !siteImageLinks.svg.hidden) {
+    throw new Error("Header sharing must use the current topic's available downloads");
   }
   const searchPopup = created.find((element) => element.id === "atlas-search-panel");
   const searchButton = created.find((element) => element.id === "atlas-search-toggle");
-  if (bar.children.map((element) => element.id).join(",") !== "save,png,atlas-search-toggle,prev,next,position") {
+  if (bar.children.map((element) => element.id).join(",") !== "atlas-share-toggle,atlas-search-toggle,prev,next,position") {
     throw new Error("Toolbar keyboard order must match its visual order");
   }
   if (!searchPopup?.hidden || !searchButton || searchButton.attributes.get("aria-label") !== "Rechercher dans l'atlas") {
@@ -322,6 +343,10 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (!stylesheets.some((element) => element.rel === "stylesheet" &&
       element.href === "https://example.com/assets/atlas-integration.css")) {
     throw new Error("Missing Atlas integration stylesheet");
+  }
+  if (!stylesheets.some((element) => element.rel === "stylesheet" &&
+      element.href === "https://example.com/site_libs/bootstrap/bootstrap-icons.css")) {
+    throw new Error("Missing built-in sharing icons");
   }
   if (!languageLink.href.endsWith("#data_analytics_introduction") ||
       attributes["aria-label"] !== "Sujets de l'atlas" ||

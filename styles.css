@@ -790,6 +790,40 @@ a.footnote-ref + a.footnote-ref {
 	padding: 0 0.18rem;
 }
 
+#quarto-header .site-share-item .atlas-share-popup {
+	--site-share-top: min(calc(var(--site-header-height, 4rem) + 0.25rem), max(0.25rem, calc(100dvh - 16rem)));
+	position: fixed;
+	top: var(--site-share-top);
+	right: 0.5rem;
+	z-index: 1100;
+	width: min(24rem, calc(100% - 1rem));
+	max-height: calc(100dvh - var(--site-share-top) - 0.25rem);
+}
+
+#quarto-header .site-share-item #atlas-share-toggle {
+	display: inline-flex;
+	align-items: center;
+	min-width: 44px;
+	min-height: 44px;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: #20374f;
+	cursor: pointer;
+}
+
+#quarto-header .site-share-item #atlas-share-toggle:hover,
+#quarto-header .site-share-item #atlas-share-toggle[aria-expanded="true"] {
+	background: #e7f4f1;
+}
+
+#quarto-header .site-share-item #atlas-share-toggle:focus-visible {
+	outline: 2px solid #20374f;
+	outline-offset: 2px;
+}
+
 #quarto-header .navbar .navbar-nav .data-world-nav {
 	align-items: center;
 	display: flex;
@@ -942,6 +976,11 @@ a.footnote-ref + a.footnote-ref {
 		order: 2;
 	}
 
+	#quarto-header .site-share-item {
+		flex: none;
+		order: 2;
+	}
+
 	#quarto-header .navbar .navbar-nav .nav-item,
 	#quarto-header .navbar .navbar-nav .nav-item + .nav-item {
 		border-left: 0;
@@ -1022,6 +1061,12 @@ a.footnote-ref + a.footnote-ref {
 
 	#quarto-header .navbar .navbar-nav .nav-link {
 		font-size: 0.75rem;
+	}
+}
+
+@media (max-width: 360px) {
+	#quarto-header .site-share-item {
+		margin-left: auto;
 	}
 }
 

@@ -27,8 +27,9 @@ project:
     - "!archive/"
 
 website:
-  title: "A blog about data"
+  title: "The data world, visually explained."
   site-url: https://www.data-science.lu
+  favicon: assets/favicon.svg
   open-graph: true
   cookie-consent:
     type: express
@@ -93,12 +94,14 @@ format:
     include-in-header:
       - _translations/adsense.html
       - _translations/analytics.html
+      - _translations/share-head.html
     include-after-body:
       - _translations/available-pages.html
       - _translations/navigation.html
       - _translations/publication-date.html
       - _translations/fragment-position.html
       - _translations/section-headings.html
+      - _translations/share.html
 
 
 

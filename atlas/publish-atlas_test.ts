@@ -12,6 +12,30 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
   try {
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
     await Deno.copyFile(catalog, `${root}/assets/data_atlas/infographics.json`);
+    const source = JSON.parse(await Deno.readTextFile(catalog));
+    const topics = [
+      ...source.root_pages,
+      ...source.chapters.flatMap((chapter: {
+        landing_page?: { id: string; png_path?: string };
+        infographics?: { id: string; png_path?: string }[];
+        groups?: { landing_page?: { id: string; png_path?: string }; infographics: { id: string; png_path?: string }[]; further?: { id: string; png_path?: string } }[];
+        further?: { id: string; png_path?: string };
+        other_tools?: { id: string; png_path?: string };
+      }) => [
+        chapter.landing_page,
+        ...(chapter.groups
+          ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics, group.further])
+          : chapter.infographics ?? []),
+        chapter.other_tools ?? chapter.further,
+      ].filter(Boolean)),
+    ];
+    await Deno.mkdir(`${root}/_site/assets/data_atlas/png`, { recursive: true });
+    const fixturePng = new URL("../assets/data_atlas/png/data_disciplines.png", import.meta.url);
+    const imagePaths = topics.map((topic: { png_path?: string }) => topic.png_path)
+      .filter((path: string | undefined): path is string => path !== undefined);
+    for (const path of new Set(["png/data_disciplines.png", ...imagePaths])) {
+      await Deno.copyFile(fixturePng, `${root}/_site/assets/data_atlas/${path}`);
+    }
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
@@ -46,6 +70,32 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");
+    }
+    for (const topic of topics) {
+      const share = await Deno.readTextFile(`${root}/_site/share/${topic.id}.html`);
+      const url = `https://www.data-science.lu/share/${topic.id}.html`;
+      const image = `https://www.data-science.lu/assets/data_atlas/${topic.png_path ?? "png/data_disciplines.png"}`;
+      const destination = `/data-atlas.html#${topic.id}`;
+      if (!share.includes(`<meta property="og:url" content="${url}">`) ||
+          !share.includes(`<meta property="og:image" content="${image}">`) ||
+          !share.includes('<meta property="og:image:width" content="2000">') ||
+          !share.includes('<meta name="robots" content="noindex,follow">') ||
+          !share.includes(`<a href="${destination}">`)) {
+        throw new Error(`Incorrect sharing page for ${topic.id}`);
+      }
+      const script = share.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+      if (!script) throw new Error(`Missing sharing redirect for ${topic.id}`);
+      const window = { location: { destination: "", replace(value: string) { this.destination = value; } } };
+      new Function("window", script)(window);
+      if (window.location.destination !== destination) throw new Error(`Incorrect sharing redirect for ${topic.id}`);
+    }
+    for (const id of ["python-further", "sql-further", "git-further", "other-tools"]) {
+      if (!topics.some((topic: { id: string }) => topic.id === id)) throw new Error(`Missing grouped topic ${id}`);
+    }
+    const furtherShare = await Deno.readTextFile(`${root}/_site/share/python-further.html`);
+    if (!furtherShare.includes('<meta property="og:title" content="Python: Go further">') ||
+        !furtherShare.includes('<meta property="og:image:alt" content="The data disciplines and how they relate">')) {
+      throw new Error("Missing context for a topic without a graphic");
     }
     const retiredRedirect = await Deno.readTextFile(`${root}/_site/retired-code-snippets-analysis.html`);
     const retiredScript = retiredRedirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -86,6 +136,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const sitemap = await Deno.readTextFile(`${root}/_site/sitemap.xml`);
     if (sitemap.includes("business-intelligence-foundations.html") ||
         sitemap.includes("retired-code-snippets.html") ||
+        sitemap.includes("/share/") ||
         !sitemap.includes("Data%20preparations/example.html") ||
         sitemap.includes("/assets/data_atlas/index.html") ||
         !sitemap.includes("/data-atlas.html")) {

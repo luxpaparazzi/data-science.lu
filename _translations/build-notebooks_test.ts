@@ -207,6 +207,39 @@ Deno.test("publication dates move to the end without moving other title metadata
   if (appended.length !== 2) throw new Error("A footer was created without a publication date");
 });
 
+Deno.test("navigation uses responsive logos for both color schemes", async () => {
+  const source = await Deno.readTextFile("_translations/navigation.html");
+  const block = source.match(/  brand\.querySelectorAll\("img\.navbar-logo"\)\.forEach\([\s\S]*?\n  \}\);/)?.[0];
+  if (!block) throw new Error("Missing responsive logo setup");
+  type Element = {
+    tagName: string;
+    media?: string;
+    srcset?: string;
+    children: Element[];
+    before: (element: Element) => void;
+    append: (...elements: Element[]) => void;
+  };
+  const element = (tagName: string): Element => ({
+    tagName, children: [],
+    before() {},
+    append(...elements) { this.children.push(...elements); },
+  });
+  const images = [element("IMG"), element("IMG")];
+  const pictures: Element[] = [];
+  images.forEach((image) => { image.before = (picture) => { pictures.push(picture); }; });
+  new Function("brand", "document", "root", block)(
+    { querySelectorAll: () => images },
+    { createElement: (tag: string) => element(tag.toUpperCase()) },
+    new URL("https://example.com/"),
+  );
+  if (pictures.length !== 2 || pictures.some((picture, index) =>
+    picture.children[0].media !== "(orientation: portrait)" ||
+    picture.children[0].srcset !== "https://example.com/assets/data_atlas/data-science-lu-horizontal.svg" ||
+    picture.children[1] !== images[index])) {
+    throw new Error("Both navbar logos must switch to the horizontal logo in portrait");
+  }
+});
+
 Deno.test("navigation remembers the selected language across English fallbacks", async () => {
   const html = await Deno.readTextFile(new URL("./navigation.html", import.meta.url));
   const script = html.replace(/^<script>\s*/, "").replace(/\s*<\/script>\s*$/, "");
@@ -270,6 +303,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const atlasPython = makeLink("https://example.com/data-atlas.html#python-overview", "Python");
     const toolsLabel = { textContent: "" };
     const brand = makeLink("https://example.com/index.html", "");
+    Object.assign(brand, { querySelectorAll: () => [] });
     const english = makeLink("", "English");
     const french = makeLink("", "Français");
     const german = makeLink("", "Deutsch");

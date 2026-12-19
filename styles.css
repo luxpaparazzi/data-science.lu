@@ -985,3 +985,11 @@ a.footnote-ref + a.footnote-ref {
 		height: 4rem;
 	}
 }
+
+@media (orientation: portrait) {
+	#quarto-header .navbar-brand-logo .navbar-logo {
+		height: auto;
+		max-height: 2.5rem;
+		width: clamp(6.5rem, 30vw, 10rem);
+	}
+}

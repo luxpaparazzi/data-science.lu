@@ -103,6 +103,10 @@ format:
         .atlas-restore { width: 60px; height: 60px; }
         .atlas-restore img { max-width: 60px; max-height: 56px; }
       }
+      @media (orientation: portrait) {
+        .atlas-restore { width: auto; max-width: 40vw; }
+        .atlas-restore img { max-width: min(40vw, 140px); max-height: 32px; }
+      }
       @media (min-width: 1200px) and (orientation: landscape) {
         #content > section { max-width: 100rem; margin-inline: 0; }
         figure { max-width: 100rem; }
@@ -249,8 +253,10 @@ format:
       restoreNavigation.setAttribute("aria-label", text.restore);
       restoreNavigation.setAttribute("title", text.restore);
       const brandLogo = brand.querySelector("img");
-      const homeLogo = brandLogo.cloneNode();
-      homeLogo.src = brandLogo.src;
+      const picture = brand.querySelector("picture");
+      const homeLogo = picture ? picture.cloneNode(true) : brandLogo.cloneNode();
+      const homeImage = picture ? homeLogo.querySelector("img") : homeLogo;
+      homeImage.src = brandLogo.src;
       restoreNavigation.append(homeLogo);
       const languages = navbar.querySelector(".language-selector");
       languages.querySelectorAll("a[hreflang]").forEach((link) => {

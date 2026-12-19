@@ -171,6 +171,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .free>span{background:#edf7f2;color:#446e61}
 .rate ul{min-width:0}
 #content .inlineDocs{margin:.12rem .76rem .85rem;font-size:.8rem;line-height:1.45;color:#506376;overflow-wrap:anywhere}
+#content .fold>.interpretation{margin:.35rem .76rem .2rem;font-size:.92em;line-height:1.48;color:#385364;overflow-wrap:anywhere}
 
 #content .further{min-height:0;padding:.15rem 0 .5rem}
 #content .further:last-child{min-height:100%}
@@ -304,14 +305,14 @@ function documentation(e){
    const items=[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
    return '<div class="sqlRow"><dt>'+label+'</dt><dd>'+items+'</dd></div>'
   }).join('');
-  return '<div class="inlineDocs sqlDocs"><span class="minorLabel">Documentation:</span><dl>'+rows+'</dl></div>'
+  return '<div class="inlineDocs sqlDocs"><span class="minorLabel">External documentation:</span><dl>'+rows+'</dl></div>'
  }
  const links=new Map();
  for(const r of e.docs||[]){
   if(!links.has(r.url))links.set(r.url,r.name)
  }
  if(!links.size)return '';
- return '<div class="inlineDocs"><span class="minorLabel">Documentation:</span> '+[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
+ return '<div class="inlineDocs"><span class="minorLabel">External documentation:</span> '+[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
 }
 const techOf=(v,e)=>['Shell','Text','TOML'].includes(e.language)?(v.g?.name==='Git'?'Git':'Python'):e.language;
 const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
@@ -333,10 +334,11 @@ function formatted(code, markup){
 }
 function examples(v,i){
  const groups=[['Python','Python plots',true],...technologies.map(t=>[t,t+' Examples',false])];
- return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.language==='SQL'?'SQL Server':e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${documentation(e)}`).join(''),t)).join('')
+ return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"><div class="codehead"><b>${esc(e.title)} · ${esc(e.language==='SQL'?'SQL Server':e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
 }
-function references(v){
- return fold('External resources',resources(v,true).replace('<h3>External ressources</h3>',''),'External resources')
+function references(v,direct=false){
+ const body=resources(v,true).replace('<h3>External ressources</h3>','');
+ return direct?body:fold('External resources',body,'External resources')
 }
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
@@ -360,7 +362,7 @@ for(const [i,v] of all.entries()){
  if(v.gap){
  const g=v.gap;
  page.className='further';
- const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p>${references(t)}</article>`).join('');
+ const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p>${references(t,v.id!=='other-tools')}</article>`).join('');
  page.innerHTML=v.id==='other-tools'?'<div class="nextstudy"><h1>'+esc(v.name)+'</h1>'+cards+'</div>':fold('Go further · '+(v.g||v.c).name,'<div class="nextstudy">'+cards+'</div>','Go further');
  pane.append(page);continue
  }
@@ -387,6 +389,7 @@ function active(i){
 }
 function go(i,push=true){
  const v=all[i];
+ if(v.gap&&v.id!=='other-tools'&&(push||v!==current))pages[i].querySelector(':scope > details[data-tech="Go further"]')?.setAttribute('open','');
  if(push&&location.hash!=='#'+v.id)history.pushState(null,'','#'+v.id);
  $('panel').classList.remove('show');active(i);pane.scrollTop=pages[i].offsetTop
 }

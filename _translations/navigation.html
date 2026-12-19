@@ -5,6 +5,14 @@
   if (!navbar || !brand) return;
 
   const root = new URL(".", brand.href);
+  brand.querySelectorAll("img.navbar-logo").forEach((logo) => {
+    const picture = document.createElement("picture");
+    const portrait = document.createElement("source");
+    portrait.media = "(orientation: portrait)";
+    portrait.srcset = new URL("assets/data_atlas/data-science-lu-horizontal.svg", root).href;
+    logo.before(picture);
+    picture.append(portrait, logo);
+  });
   const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {

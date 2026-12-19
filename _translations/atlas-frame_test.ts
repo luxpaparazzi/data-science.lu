@@ -227,7 +227,8 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       if (selector === ".language-selector") return languages;
       if (selector === "a.navbar-brand") return {
         href: "https://example.com/fr/index.html", getAttribute: () => "Accueil",
-        querySelector: () => ({ src: "https://example.com/logo.png", cloneNode: () => createElement() }),
+        querySelector: (selector: string) => selector === "picture"
+          ? null : ({ src: "https://example.com/logo.png", cloneNode: () => createElement() }),
       };
       return {};
     },
@@ -494,5 +495,45 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
       links.png.href !== new URL(graphic.png_path, catalogUrl).href ||
       links.save.download.startsWith("portrait_") || links.png.download.startsWith("portrait_")) {
     throw new Error("Portrait display must retain landscape download links");
+  }
+});
+
+Deno.test("example interpretations and Go further resources are rendered directly", async () => {
+  const reader = await Deno.readTextFile("assets/atlas-reader.html");
+  const functions = ["resources", "documentation", "fold", "formatted", "examples", "references"]
+    .map((name) => {
+      const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
+      if (!source) throw new Error(`Missing reader function ${name}`);
+      return source;
+    }).join("\n");
+  const render = new Function(`
+    const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const technologies = ["Python", "SQL"];
+    const wanted = new Set();
+    const techOf = (_topic, example) => example.language;
+    ${functions}
+    return { examples, references };
+  `)() as {
+    examples: (topic: object, index: number) => string;
+    references: (topic: object, direct?: boolean) => string;
+  };
+  const examples = render.examples({ examples: [
+    { title: "Test", language: "Python", code: "print(1)", interpretation: "Use <results>", docs: [
+      { name: "print", url: "https://example.com/print" },
+    ] },
+    { title: "Query", language: "SQL", code: "SELECT 1", interpretation: "One row", docs: [
+      { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
+    ] },
+  ] }, 0);
+  if (!examples.includes("Use &lt;results&gt;") ||
+      examples.indexOf("Use &lt;results&gt;") > examples.indexOf("External documentation:") ||
+      (examples.match(/External documentation:/g) || []).length !== 2) {
+    throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
+  }
+  const topic = { readings: [{ name: "Guide", url: "https://example.com/guide", free: true }] };
+  if (!render.references(topic, true).includes("Guide") || render.references(topic, true).includes("<details") ||
+      !render.references(topic).includes("<details")) {
+    throw new Error("Go further should reveal resources directly without changing ordinary resource disclosures");
   }
 });

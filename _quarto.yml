@@ -51,7 +51,7 @@ website:
     type: express
   navbar:
     title: false
-    logo: logo.png
+    logo: assets/data_atlas/data-science-lu-stacked.svg
     left:
       - text: "The data atlas"
         menu:

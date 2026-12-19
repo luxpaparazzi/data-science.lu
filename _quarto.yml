@@ -3,6 +3,7 @@ project:
   pre-render:
     - _translations/build-notebooks.ts
     - node _translations/build-atlas-examples.js
+    - node _translations/build-atlas-sql.js
   post-render: _translations/publish-atlas.ts
   resources:
     - assets/home-data-wave.svg
@@ -17,6 +18,13 @@ project:
     - assets/atlas-highlight-worker.js
     - assets/atlas-python-worker.js
     - assets/atlas-python-runtime.js
+    - assets/atlas-sql-data.js
+    - assets/atlas-sql-code.js
+    - assets/atlas-sql-runtime.js
+    - assets/atlas-sql-worker.js
+    - assets/atlas-sql-results.json
+    - assets/sql-wasm.js
+    - assets/sql-wasm.wasm
     - robots.txt
   render:
     - "*.qmd"

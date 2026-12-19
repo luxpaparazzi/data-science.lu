@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "pyodide": "0.27.7"
+    "pyodide": "0.27.7",
+    "sql.js": "1.13.0"
   }
 }

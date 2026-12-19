@@ -21,6 +21,7 @@
 - Keep SVGs editable, readable and consistent with the existing atlas visual language. Do not remove originals without approval.
 - Provide descriptive text, stable IDs, appropriate related links, and commented copyable examples where code helps. Verify formulae, examples, units and calculations; conceptual graphics need not have artificial code.
 - The integrated atlas enhances Python snippets with editable, on-demand Pyodide execution in a worker and highlights edits using highlight.js from jsDelivr. Seaborn is installed on demand through Pyodide's micropip from PyPI. Keep the supplied reader unchanged; label illustrative sample inputs, include them when copying or running, and report missing inputs, unsupported packages and execution errors honestly.
+- SQL Server examples have explicitly labelled SQLite adaptations, run locally in a worker against shared, editable fictional data. Keep the original SQL Server code accessible, use a fresh database for every run, and regenerate only reviewed SQL examples.
 - Atlas results are generated during Quarto pre-render, including with `--no-execute`. Run `npm ci` first; the build needs Node.js and access to Pyodide packages. Only execute reviewed examples whose source, sample setup and added output statements match `_translations/atlas-reviewed-examples.json`; review changed examples before updating their fingerprints. Examples requiring external resources or awaiting review show an explanation instead.
 - Avoid duplicated explanations and graphics unless the extra context serves a clear purpose.
 
@@ -51,7 +52,13 @@ quarto render --no-execute
 & 'C:\Program Files\Quarto\bin\tools\x86_64\deno.exe' test --allow-read --allow-write --allow-run _translations\atlas-frame_test.ts _translations\build-notebooks_test.ts _translations\publish-atlas_test.ts
 ```
 
-For a narrower change, use the same Deno command with only the relevant test file or files. Check the worktree and whitespace with:
+For a narrower change, use the same Deno command with only the relevant test file or files. Run the SQL execution tests with:
+
+```powershell
+node --test _translations\atlas-sql_test.js
+```
+
+Check the worktree and whitespace with:
 
 ```powershell
 git --no-pager status --short

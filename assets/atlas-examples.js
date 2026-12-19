@@ -2,9 +2,12 @@
   const frame = document.getElementById("atlas-reader");
   if (!frame) return;
   const workerUrl = new URL("atlas-python-worker.js", document.currentScript.src);
+  const sqlWorkerUrl = new URL("atlas-sql-worker.js", document.currentScript.src);
   const highlightWorkerUrl = new URL("atlas-highlight-worker.js", document.currentScript.src);
   let worker;
   let active;
+  let sqlWorker;
+  let activeSql;
   let highlighter;
   let highlightingFailed = false;
   const editors = [];
@@ -23,9 +26,19 @@
       console.error("Could not load atlas example results", error);
       return { error };
     });
+  const sqlSupport = Promise.all([
+    import(new URL("atlas-sql-data.js", document.currentScript.src)),
+    fetch(new URL("atlas-sql-results.json", document.currentScript.src)).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }),
+  ]).then(([data, results]) => ({ setup: data.sqlSetup, results })).catch((error) => {
+    console.error("Could not load SQLite examples", error);
+    return { error };
+  });
 
   const disableHighlighting = (error) => {
-    console.error("Python syntax highlighting is unavailable", error);
+    console.error("Example syntax highlighting is unavailable", error);
     highlightingFailed = true;
     if (highlighter) highlighter.terminate();
     highlighter = undefined;
@@ -54,7 +67,7 @@
       };
       highlighter.onerror = (error) => disableHighlighting(error);
     }
-    highlighter.postMessage({ id: entry.id, revision: entry.revision, code: entry.editor.value });
+    highlighter.postMessage({ id: entry.id, revision: entry.revision, code: entry.editor.value, language: entry.language || "python" });
   };
 
   const showResult = (output, message) => {
@@ -102,6 +115,7 @@
       return;
     }
     const built = await buildResults;
+    const sql = await sqlSupport;
     const codeSizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         entry.target.closest(".snippet").style.setProperty("--atlas-code-height", `${entry.contentRect.height}px`);
@@ -123,7 +137,12 @@
         background: #365266; color: white; }
       .atlas-sample-panel { position: absolute; z-index: 8; right: 0;
         top: calc(100% + 4px); width: min(34rem, 80vw);
+        max-height: min(24rem, 65vh); overflow: auto;
         border: 2px solid #e6c344; box-shadow: 0 5px 16px #0005; }
+      .atlas-original-panel { position: absolute; z-index: 8; right: 0;
+        top: calc(100% + 4px); width: min(34rem, 80vw); max-height: min(24rem, 65vh);
+        overflow: auto; background: #272822; border: 1px solid #577084; }
+      #content .snippet .atlas-original-panel pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
       .atlas-editor-wrapper { position: relative; min-width: 0; align-self: start; background: #272822; }
       #content .snippet pre.atlas-editor-highlight, .atlas-code-editor {
         margin: 0; padding: 9px; border: 0; border-radius: 0;
@@ -134,6 +153,9 @@
         pointer-events: none; }
       #content .snippet .atlas-sample-panel pre.atlas-editor-highlight,
       .atlas-sample-panel .atlas-code-editor { font-size: 12px; }
+      #content .snippet .atlas-sample-panel pre.atlas-editor-highlight {
+        max-height: calc(min(24rem, 65vh) - 4px); scrollbar-gutter: stable; }
+      .atlas-sample-panel .atlas-code-editor { overflow: auto; scrollbar-gutter: stable; }
       .atlas-code-editor { position: absolute; inset: 0; width: 100%; height: 100%;
         resize: none; overflow: hidden; background: transparent; color: transparent;
         caret-color: #f8f8f2; -webkit-text-fill-color: transparent; }
@@ -157,6 +179,14 @@
       .atlas-example-output pre { margin: 0; padding: 0; background: transparent; color: inherit;
         font: 12px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
       .atlas-example-output img { max-width: 100%; width: auto; height: auto; }
+      .atlas-sql-note { font-size: 11px; color: #d9eef4; }
+      .atlas-example-output table { border-collapse: collapse; width: max-content; min-width: 100%;
+        margin: 0 0 0.75rem; font: 12px/1.4 monospace; }
+      .atlas-example-output th, .atlas-example-output td { padding: 4px 7px; border: 1px solid #d5e2e8;
+        text-align: left; vertical-align: top; white-space: nowrap; }
+      .atlas-example-output th { background: #e5eff2; font-weight: 700; }
+      .atlas-example-output td.atlas-sql-number { text-align: right; }
+      .atlas-example-output .atlas-sql-empty { margin: 0 0 0.75rem; }
       .atlas-example-output [hidden] { display: none; }
       @media (orientation: landscape) {
         .snippet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -241,6 +271,10 @@
           setupEditor.addEventListener("input", () => {
             highlight(setupEntry);
             output.textContent = "Sample data changed; output is out of date.";
+          });
+          setupEditor.addEventListener("scroll", () => {
+            setupPre.scrollTop = setupEditor.scrollTop;
+            setupPre.scrollLeft = setupEditor.scrollLeft;
           });
           header.insertBefore(details, copy);
         }
@@ -329,10 +363,190 @@
           }
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
+      } else if (language === "SQL" || language === "SQL Server") {
+        const title = header.querySelector("b").textContent.replace(/ · SQL(?: Server)?$/, "");
+        const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
+        const result = sql.results?.examples?.[`${topic}\0${title}`];
+        const rawSource = code.textContent;
+        const source = result && rawSource === `${result.source}\n` ? result.source : rawSource;
+        if (sql.error || !result || result.source !== source) {
+          output.textContent = sql.error
+            ? `SQLite examples could not be loaded: ${sql.error}`
+            : "This SQL Server example has not yet been reviewed for SQLite.";
+          panel.append(output);
+          snippet.append(panel);
+          return;
+        }
+
+        const makeSqlEditor = (pre, value, label, onChange) => {
+          const codeElement = pre.querySelector("code");
+          codeElement.textContent = value;
+          pre.className = "atlas-editor-highlight";
+          pre.setAttribute("aria-hidden", "true");
+          const wrapper = doc.createElement("div");
+          wrapper.className = "atlas-editor-wrapper";
+          const editor = doc.createElement("textarea");
+          editor.className = "atlas-code-editor";
+          editor.value = value;
+          editor.setAttribute("aria-label", label);
+          editor.setAttribute("spellcheck", "false");
+          pre.replaceWith(wrapper);
+          wrapper.append(pre, editor);
+          const entry = { id: editors.length, revision: 0, editor, code: codeElement, wrapper, language: "sql" };
+          editors.push(entry);
+          highlight(entry);
+          editor.addEventListener("input", () => { highlight(entry); onChange(); });
+          editor.addEventListener("scroll", () => {
+            pre.scrollTop = editor.scrollTop;
+            pre.scrollLeft = editor.scrollLeft;
+          });
+          return { editor, wrapper };
+        };
+        const details = doc.createElement("details");
+        details.className = "atlas-sample-setup";
+        const summary = doc.createElement("summary");
+        summary.textContent = "Used sample data";
+        const samplePre = doc.createElement("pre");
+        samplePre.append(doc.createElement("code"));
+        details.append(summary, samplePre);
+        header.insertBefore(details, copy);
+        const sample = makeSqlEditor(samplePre, sql.setup, `Editable fictional SQL sample data: ${title}`,
+          () => { output.textContent = "Sample data changed; output is out of date."; });
+        sample.wrapper.classList.add("atlas-sample-panel");
+
+        const original = doc.createElement("details");
+        original.className = "atlas-sample-setup";
+        const originalLabel = doc.createElement("summary");
+        originalLabel.textContent = "SQL Server original";
+        const originalPanel = doc.createElement("div");
+        originalPanel.className = "atlas-original-panel";
+        const originalPre = doc.createElement("pre");
+        originalPre.textContent = source;
+        originalPanel.append(originalPre);
+        original.append(originalLabel, originalPanel);
+        header.insertBefore(original, copy);
+        const note = doc.createElement("span");
+        note.className = "atlas-sql-note";
+        note.textContent = "SQLite adaptation";
+        header.insertBefore(note, details);
+
+        const main = makeSqlEditor(code.parentElement, result.code, `Editable SQLite query: ${title}`,
+          () => { output.textContent = "Query changed; output is out of date."; });
+        codeSizeObserver.observe(main.wrapper);
+        const showSqlResult = (message) => {
+          output.replaceChildren();
+          if (message.error || message.message) {
+            const text = doc.createElement("p");
+            text.textContent = message.error || message.message;
+            output.append(text);
+          }
+          for (const [index, resultTable] of message.tables.entries()) {
+            if (message.tables.length > 1) {
+              const label = doc.createElement("p");
+              label.textContent = `Result ${index + 1}`;
+              output.append(label);
+            }
+            const table = doc.createElement("table");
+            const head = doc.createElement("thead");
+            const headerRow = doc.createElement("tr");
+            for (const name of resultTable.columns) {
+              const cell = doc.createElement("th");
+              cell.scope = "col";
+              cell.textContent = name;
+              headerRow.append(cell);
+            }
+            head.append(headerRow);
+            const body = doc.createElement("tbody");
+            for (const row of resultTable.values) {
+              const tableRow = doc.createElement("tr");
+              for (const value of row) {
+                const cell = doc.createElement("td");
+                cell.textContent = value === null ? "NULL"
+                  : typeof value === "number" ? String(Number(value.toPrecision(8))) : String(value);
+                if (typeof value === "number") cell.className = "atlas-sql-number";
+                tableRow.append(cell);
+              }
+              body.append(tableRow);
+            }
+            table.append(head, body);
+            output.append(table);
+            if (!resultTable.values.length) {
+              const empty = doc.createElement("p");
+              empty.className = "atlas-sql-empty";
+              empty.textContent = "No rows returned.";
+              output.append(empty);
+            }
+            if (resultTable.truncated) {
+              const notice = doc.createElement("p");
+              notice.textContent = "Showing the first 1,000 rows.";
+              output.append(notice);
+            }
+          }
+        };
+        const run = doc.createElement("button");
+        run.type = "button";
+        run.textContent = "Run";
+        const cancel = doc.createElement("button");
+        cancel.type = "button";
+        cancel.textContent = "Stop";
+        cancel.hidden = true;
+        header.append(run, cancel);
+        const finishSql = (message) => {
+          if (!activeSql) return;
+          const current = activeSql;
+          activeSql = undefined;
+          clearTimeout(current.timer);
+          current.show(message);
+          current.run.disabled = false;
+          current.cancel.hidden = true;
+        };
+        const stopSql = (message) => {
+          if (sqlWorker) sqlWorker.terminate();
+          sqlWorker = undefined;
+          finishSql({ tables: [], error: message });
+        };
+        if (sql.results.setup === sql.setup) showSqlResult(result);
+        else output.textContent = "Sample data changed; run the query to update the result.";
+        panel.append(output);
+        run.addEventListener("click", () => {
+          if (activeSql) {
+            output.textContent = "Another SQL example is running. Stop it or wait for it to finish.";
+            return;
+          }
+          if (!sqlWorker) {
+            try {
+              sqlWorker = new Worker(sqlWorkerUrl);
+            } catch (error) {
+              console.error("Could not start SQLite", error);
+              output.textContent = `SQLite could not start: ${error}`;
+              return;
+            }
+            sqlWorker.onmessage = ({ data }) => finishSql(data);
+            sqlWorker.onerror = (event) => stopSql(`SQLite failed: ${event.message || "worker could not start"}`);
+          }
+          run.disabled = true;
+          cancel.hidden = false;
+          output.textContent = "Running the SQLite example...";
+          activeSql = { run, cancel, show: showSqlResult,
+            timer: setTimeout(() => stopSql("Execution stopped after 30 seconds."), 30000) };
+          sqlWorker.postMessage({ setup: sample.editor.value, code: main.editor.value });
+        });
+        cancel.addEventListener("click", () => stopSql("Execution stopped."));
+        copy.addEventListener("click", async (event) => {
+          event.stopPropagation();
+          try {
+            await navigator.clipboard.writeText(`${sample.editor.value}\n\n${main.editor.value}`);
+            copy.textContent = "Copied";
+          } catch (error) {
+            console.error("Could not copy edited SQLite code", error);
+            main.editor.focus();
+            main.editor.select();
+            copy.textContent = "Selected";
+          }
+          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+        });
       } else {
-        output.textContent = language === "SQL" || language === "SQL Server"
-          ? "This query needs a database and sample data to produce results."
-          : "This example describes a file or command; its output depends on the environment.";
+        output.textContent = "This example describes a file or command; its output depends on the environment.";
         panel.append(output);
       }
       snippet.append(panel);

@@ -19,6 +19,9 @@
 /.venv/
 /node_modules/
 /assets/atlas-example-results.json
+/assets/atlas-sql-results.json
+/assets/sql-wasm.js
+/assets/sql-wasm.wasm
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

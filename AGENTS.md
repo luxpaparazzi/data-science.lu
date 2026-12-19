@@ -8,7 +8,8 @@
 - The integrated atlas uses the available screen width, with wide-screen graphics aligned near the sidebar. Keep site navigation and language icons in the top bar, and atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the atlas toolbar; its logo restores normal navigation.
 - Use the supplied horizontal logo in both orientations, including the fullscreen navigation control.
 - The integrated atlas selects graphics automatically; keep orientation changes, horizontal graphic panels and the current reading position working in the iframe. Image downloads in the sharing panel always use the landscape SVG or PNG regardless of display orientation; portrait PNGs are not required, even if the supplied catalogue or atlas instructions mention them. Topic search is accessible from the atlas toolbar. Preserve the supplied files unchanged unless explicitly authorized; layout comparison is for testing only.
-- Atlas sharing uses the site header button, with a toolbar button when fullscreen hides the header. Generated, non-indexed `/share/<topic>.html` previews redirect visitors to the topic's Atlas fragment. Preview images use existing landscape PNGs, or the Atlas overview for topics without graphics; retain native sharing and manual copy and download fallbacks.
+- Atlas sharing uses the site header button, with a toolbar button when fullscreen hides the header. Generate indexable `/data-atlas/<topic>/` pages from the catalogue's SEO and social metadata; retain `/share/<topic>.html` redirects and links back to the long-form Atlas. Keep captions and hashtags editable, and retain native sharing and manual copy and download fallbacks.
+- Test Atlas Bluesky and WhatsApp prefilled composers on target devices before deployment.
 - Other site pages use the same sharing menu with their canonical URL, current fragment and available page preview; infographic downloads remain specific to Atlas topics.
 - Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
 - Show catalogue explanations below their matching atlas graphics. Additional non-duplicated context from former discipline pages is retained in `archive/atlas-additional-context.qmd` for later review; keep the supplied reader unchanged.
@@ -37,7 +38,7 @@
 
 - Maintain English, French and German site navigation and preserve language preference; use explicit English fallback where a translation does not exist. Hide language flags on pages with no translations.
 - The production canonical URL is `https://www.data-science.lu`. Maintain the sitemap, robots file, meaningful titles and descriptions, and crawlable links. Do not promise search rankings.
-- Atlas fragments are navigation within one page, not separately indexable topic URLs. Do not list fragments as separate sitemap entries.
+- Atlas fragments are navigation within one page; do not list fragments as separate sitemap entries. List the standalone topic pages instead.
 - Google Analytics 4 uses `_translations/analytics.html` with Quarto's express cookie consent, which blocks the Google script itself until tracking is accepted. Quarto's built-in Analytics integration loads that script before consent. AdSense is gated by targeting consent and has separate consent requirements; the embedded atlas reader is not instrumented.
 
 ## Validation
@@ -50,7 +51,9 @@
 
 ### Verified Windows PowerShell commands
 
-Run these from the repository root:
+Try to use as less commands as possible. Visual studio has direct access to the atlas json file, no need to use weird commands for this. Also no need for git, except asked exceptionaly.
+
+When required, try to reduce to the commands below, which shall be run from the repository root:
 
 ```powershell
 quarto render --no-execute

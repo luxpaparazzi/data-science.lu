@@ -25,13 +25,16 @@
   font: inherit;
 }
 .atlas-share-download { display: inline-flex; align-items: center; text-decoration: none; }
-.atlas-share-popup input { width: 100%; padding: 8px; }
+.atlas-share-popup input, .atlas-share-popup textarea { width: 100%; padding: 8px; font: inherit; }
+.atlas-share-editor { display: grid; gap: 6px; margin-top: 8px; }
+.atlas-share-editor label { display: grid; gap: 2px; }
 .atlas-share-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .atlas-share-social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 8px 0; }
 .atlas-share-popup .bi { margin-right: .4em; }
 .atlas-share-social a { display: inline-flex; align-items: center; min-height: 44px;
   padding: 4px 6px; border: 1px solid #ccdbe6; border-radius: 5px; font-size: .8rem;
   background: white; color: #17364b; text-decoration: none; }
+.atlas-share-social button { font-size: .8rem; }
 .atlas-share-social a:focus-visible, .atlas-share-download:focus-visible {
   outline: 3px solid #222; outline-offset: 2px; }
 .atlas-share-popup p { margin: 8px 0 0; font-size: .85rem; }
@@ -42,6 +45,7 @@
   .atlas-share-social { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 4px 0; }
   .atlas-share-social a { flex-direction: column; justify-content: center; padding: 2px 0;
     font-size: .62rem; line-height: 1.05; white-space: nowrap; }
+  .atlas-share-social button { padding: 2px; font-size: .62rem; line-height: 1.05; }
   .atlas-share-social .bi { margin: 0; font-size: 1rem; }
   .atlas-share-actions { gap: 4px; margin: 4px 0; }
   .atlas-share-actions > * { padding: 4px 5px; font-size: .75rem; }

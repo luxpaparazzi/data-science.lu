@@ -15,6 +15,7 @@ format:
 ---
 
 <iframe id="atlas-reader" title="The Data Atlas: topics, infographics and examples" allowfullscreen></iframe>
+<p class="atlas-topic-index"><a href="/data-atlas/data_disciplines/">Browse individual Atlas topic pages</a></p>
 <button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation" hidden>⛶</button>
 <noscript><p>JavaScript is required to use the Data Atlas.</p></noscript>
 

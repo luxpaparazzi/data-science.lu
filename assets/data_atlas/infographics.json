@@ -272,7 +272,34 @@
         },
         "seo": {
           "title": "Data Analytics: Descriptive, Diagnostic, Predictive & Prescriptive | Data Atlas",
-          "description": "Data analytics uses data to describe what happened, investigate why, predict possible outcomes and support decisions."
+          "description": "Data analytics uses data to describe what happened, investigate why, predict possible outcomes and support decisions.",
+          "keywords": [
+            "descriptive analytics",
+            "diagnostic analytics",
+            "predictive analytics",
+            "prescriptive analytics"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Analytics",
+          "description": "Data analytics uses data to describe what happened, investigate why, predict possible outcomes and support decisions.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Analytics",
+          "image_path": "png/data_analytics_introduction.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1313,
+          "image_alt": "Data Atlas infographic — Data Analytics"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_analytics_introduction/",
+          "text": "What happened, why did it happen, what might happen next and what should we do? Four questions point to four types of analytics.",
+          "hashtags": [
+            "DataAnalytics",
+            "DecisionMaking"
+          ]
         }
       },
       "infographics": [
@@ -407,7 +434,34 @@
           },
           "seo": {
             "title": "From Business Question to Decision | Data Atlas",
-            "description": "A business analysis starts with a decision to be made, then defines measurable questions, investigates evidence and recommends an action."
+            "description": "A business analysis starts with a decision to be made, then defines measurable questions, investigates evidence and recommends an action.",
+            "keywords": [
+              "business questions",
+              "decision criteria",
+              "metrics",
+              "evidence"
+            ]
+          },
+          "open_graph": {
+            "title": "From Business Question to Decision",
+            "description": "A business analysis starts with a decision to be made, then defines measurable questions, investigates evidence and recommends an action.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analytics",
+            "image_path": "png/business_question_to_decision.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1263,
+            "image_alt": "Data Atlas infographic — From Business Question to Decision"
+          },
+          "share": {
+            "url_path": "/data-atlas/business_question_to_decision/",
+            "text": "Before choosing a metric, ask which decision could change. Follow a business question from the first measurement to a course of action.",
+            "hashtags": [
+              "BusinessAnalytics",
+              "DecisionMaking"
+            ]
           }
         },
         {
@@ -601,7 +655,34 @@
           },
           "seo": {
             "title": "Decision Analysis and Business Cases | Data Atlas",
-            "description": "Decision analysis compares possible actions using their expected benefits, costs, risks and constraints rather than a single performance indicator."
+            "description": "Decision analysis compares possible actions using their expected benefits, costs, risks and constraints rather than a single performance indicator.",
+            "keywords": [
+              "business case",
+              "net benefit",
+              "return on investment",
+              "decision criteria"
+            ]
+          },
+          "open_graph": {
+            "title": "Decision Analysis and Business Cases",
+            "description": "Decision analysis compares possible actions using their expected benefits, costs, risks and constraints rather than a single performance indicator.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analytics",
+            "image_path": "png/decision_analysis_business_cases.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Decision Analysis and Business Cases"
+          },
+          "share": {
+            "url_path": "/data-atlas/decision_analysis_business_cases/",
+            "text": "The option with the highest return on investment can deliver the smallest net gain. Compare both before choosing a business case.",
+            "hashtags": [
+              "DecisionAnalysis",
+              "ROI"
+            ]
           }
         }
       ],
@@ -621,6 +702,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Measuring campaign lift | Data Atlas",
+          "description": "How many renewals did a campaign actually add? Use a randomized holdout to estimate the extra renewals and compare their value with the cost.",
+          "keywords": [
+            "incremental lift",
+            "holdout group",
+            "campaign ROI"
+          ]
+        },
+        "open_graph": {
+          "title": "Measuring campaign lift",
+          "description": "How many renewals did a campaign actually add? Use a randomized holdout to estimate the extra renewals and compare their value with the cost.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Analytics",
+          "image_path": "png/decision_analysis_business_cases.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1325,
+          "image_alt": "Data Atlas infographic — Decision Analysis and Business Cases"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-analytics-further/",
+          "text": "How many renewals did a campaign actually add? Use a randomized holdout to estimate the extra renewals and compare their value with the cost.",
+          "hashtags": [
+            "MarketingAnalytics",
+            "Experiments"
           ]
         }
       }
@@ -951,7 +1062,34 @@
         },
         "seo": {
           "title": "Data Quality, Integration and Harmonization | Data Atlas",
-          "description": "Data integration combines records from multiple systems; harmonization makes their definitions, formats and units comparable."
+          "description": "Data integration combines records from multiple systems; harmonization makes their definitions, formats and units comparable.",
+          "keywords": [
+            "record matching",
+            "data integration",
+            "data harmonization",
+            "quality checks"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Quality, Integration and Harmonization",
+          "description": "Data integration combines records from multiple systems; harmonization makes their definitions, formats and units comparable.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Preparation & Exploration",
+          "image_path": "png/data_quality_integration_harmonization.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1535,
+          "image_alt": "Data Atlas infographic — Data Quality, Integration and Harmonization"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_quality_integration_harmonization/",
+          "text": "Two sources can agree on a customer ID and still disagree on what a sale means. Check keys, units and definitions before combining data.",
+          "hashtags": [
+            "DataQuality",
+            "DataIntegration"
+          ]
         }
       },
       "infographics": [
@@ -1427,7 +1565,34 @@
           },
           "seo": {
             "title": "Data Cleaning | Data Atlas",
-            "description": "Data cleaning identifies and resolves invalid, inconsistent, missing or duplicate values before they distort an analysis."
+            "description": "Data cleaning identifies and resolves invalid, inconsistent, missing or duplicate values before they distort an analysis.",
+            "keywords": [
+              "missing values",
+              "imputation",
+              "duplicate records",
+              "outliers"
+            ]
+          },
+          "open_graph": {
+            "title": "Data Cleaning",
+            "description": "Data cleaning identifies and resolves invalid, inconsistent, missing or duplicate values before they distort an analysis.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Preparation & Exploration",
+            "image_path": "png/data_cleaning.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1235,
+            "image_alt": "Data Atlas infographic — Data Cleaning"
+          },
+          "share": {
+            "url_path": "/data-atlas/data_cleaning/",
+            "text": "Which rows should you fix, flag or leave alone? Compare how missing values, duplicates and unusual observations affect an analysis.",
+            "hashtags": [
+              "DataCleaning",
+              "DataQuality"
+            ]
           }
         },
         {
@@ -2007,7 +2172,34 @@
           },
           "seo": {
             "title": "Exploratory Data Analysis (EDA) | Data Atlas",
-            "description": "Exploratory data analysis (EDA) uses summaries and visualizations to investigate data quality, distributions, relationships and unexpected patterns."
+            "description": "Exploratory data analysis (EDA) uses summaries and visualizations to investigate data quality, distributions, relationships and unexpected patterns.",
+            "keywords": [
+              "EDA",
+              "distributions",
+              "outliers",
+              "group comparisons"
+            ]
+          },
+          "open_graph": {
+            "title": "Exploratory Data Analysis (EDA)",
+            "description": "Exploratory data analysis (EDA) uses summaries and visualizations to investigate data quality, distributions, relationships and unexpected patterns.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Preparation & Exploration",
+            "image_path": "png/exploratory_data_analysis.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1323,
+            "image_alt": "Data Atlas infographic — Exploratory Data Analysis (EDA)"
+          },
+          "share": {
+            "url_path": "/data-atlas/exploratory_data_analysis/",
+            "text": "A single average can hide two very different groups. Look at distributions, relationships and outliers before fitting a model.",
+            "hashtags": [
+              "EDA",
+              "DataAnalysis"
+            ]
           }
         },
         {
@@ -2420,7 +2612,34 @@
           },
           "seo": {
             "title": "Feature Engineering | Data Atlas",
-            "description": "Feature engineering constructs meaningful explanatory variables from raw observations using domain knowledge and the prediction or analysis objective."
+            "description": "Feature engineering constructs meaningful explanatory variables from raw observations using domain knowledge and the prediction or analysis objective.",
+            "keywords": [
+              "derived features",
+              "elapsed time",
+              "domain knowledge",
+              "predictors"
+            ]
+          },
+          "open_graph": {
+            "title": "Feature Engineering",
+            "description": "Feature engineering constructs meaningful explanatory variables from raw observations using domain knowledge and the prediction or analysis objective.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Preparation & Exploration",
+            "image_path": "png/feature_engineering.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1654,
+            "image_alt": "Data Atlas infographic — Feature Engineering"
+          },
+          "share": {
+            "url_path": "/data-atlas/feature_engineering/",
+            "text": "A date on its own says little about behaviour. Turn it into time since the last visit and consider what was knowable at prediction time.",
+            "hashtags": [
+              "FeatureEngineering",
+              "MachineLearning"
+            ]
           }
         },
         {
@@ -3094,7 +3313,34 @@
           },
           "seo": {
             "title": "Feature Preparation and Transformation | Data Atlas",
-            "description": "Feature preparation transforms existing variables into representations suitable for a statistical method or machine learning algorithm."
+            "description": "Feature preparation transforms existing variables into representations suitable for a statistical method or machine learning algorithm.",
+            "keywords": [
+              "feature scaling",
+              "encoding",
+              "standardization",
+              "transformations"
+            ]
+          },
+          "open_graph": {
+            "title": "Feature Preparation and Transformation",
+            "description": "Feature preparation transforms existing variables into representations suitable for a statistical method or machine learning algorithm.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Preparation & Exploration",
+            "image_path": "png/feature_preparation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1569,
+            "image_alt": "Data Atlas infographic — Feature Preparation and Transformation"
+          },
+          "share": {
+            "url_path": "/data-atlas/feature_preparation/",
+            "text": "What happens to a distance calculation when one variable is measured in thousands and another in fractions? Compare scaling and encoding choices.",
+            "hashtags": [
+              "DataPreparation",
+              "MachineLearning"
+            ]
           }
         }
       ],
@@ -3166,6 +3412,37 @@
                 "url": "https://en.wikipedia.org/wiki/Record_linkage#Methods"
               }
             }
+          ]
+        },
+        "seo": {
+          "title": "Missing data and record linkage | Data Atlas",
+          "description": "Why is a test result missing, and how can you match records without a common ID? Explore missingness mechanisms and record linkage.",
+          "keywords": [
+            "MCAR",
+            "MAR",
+            "MNAR",
+            "record linkage"
+          ]
+        },
+        "open_graph": {
+          "title": "Missing data and record linkage",
+          "description": "Why is a test result missing, and how can you match records without a common ID? Explore missingness mechanisms and record linkage.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Preparation & Exploration",
+          "image_path": "png/data_cleaning.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1235,
+          "image_alt": "Data Atlas infographic — Data Cleaning"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-preparation-further/",
+          "text": "Why is a test result missing, and how can you match records without a common ID? Explore missingness mechanisms and record linkage.",
+          "hashtags": [
+            "DataQuality",
+            "DataCleaning"
           ]
         }
       }
@@ -3551,7 +3828,34 @@
         },
         "seo": {
           "title": "Descriptive Statistics, Position and Dispersion | Data Atlas",
-          "description": "Descriptive statistics summarize the centre, position, variability and shape of a dataset using measures such as the mean, median, quartiles and standard deviation."
+          "description": "Descriptive statistics summarize the centre, position, variability and shape of a dataset using measures such as the mean, median, quartiles and standard deviation.",
+          "keywords": [
+            "mean and median",
+            "quartiles",
+            "interquartile range",
+            "standard deviation"
+          ]
+        },
+        "open_graph": {
+          "title": "Descriptive Statistics, Position and Dispersion",
+          "description": "Descriptive statistics summarize the centre, position, variability and shape of a dataset using measures such as the mean, median, quartiles and standard deviation.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Statistics",
+          "image_path": "png/descriptive_statistics.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1975,
+          "image_alt": "Data Atlas infographic — Descriptive Statistics, Position and Dispersion"
+        },
+        "share": {
+          "url_path": "/data-atlas/descriptive_statistics/",
+          "text": "Which summary changes most when an extreme value enters the data? Compare the mean, median, standard deviation and interquartile range.",
+          "hashtags": [
+            "DescriptiveStatistics",
+            "DataAnalysis"
+          ]
         }
       },
       "infographics": [
@@ -3957,7 +4261,34 @@
           },
           "seo": {
             "title": "Covariance and Correlation | Data Atlas",
-            "description": "Covariance measures how paired variables vary together, while Pearson correlation expresses their linear association on a scale from −1 to +1."
+            "description": "Covariance measures how paired variables vary together, while Pearson correlation expresses their linear association on a scale from −1 to +1.",
+            "keywords": [
+              "covariance",
+              "Pearson correlation",
+              "linear association",
+              "measurement units"
+            ]
+          },
+          "open_graph": {
+            "title": "Covariance and Correlation",
+            "description": "Covariance measures how paired variables vary together, while Pearson correlation expresses their linear association on a scale from −1 to +1.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/covariance_correlation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2563,
+            "image_alt": "Data Atlas infographic — Covariance and Correlation"
+          },
+          "share": {
+            "url_path": "/data-atlas/covariance_correlation/",
+            "text": "Change metres to centimetres and covariance changes. Why does Pearson correlation stay the same?",
+            "hashtags": [
+              "Statistics",
+              "Correlation"
+            ]
           }
         },
         {
@@ -4388,7 +4719,35 @@
           },
           "seo": {
             "title": "Probability Distribution Functions: PMF, PDF, CDF, SF & PPF | Data Atlas",
-            "description": "Probability distribution functions answer different questions about the chances of outcomes, thresholds, intervals and quantiles."
+            "description": "Probability distribution functions answer different questions about the chances of outcomes, thresholds, intervals and quantiles.",
+            "keywords": [
+              "probability mass",
+              "density",
+              "cumulative probability",
+              "survival function",
+              "quantiles"
+            ]
+          },
+          "open_graph": {
+            "title": "Probability Distribution Functions",
+            "description": "Probability distribution functions answer different questions about the chances of outcomes, thresholds, intervals and quantiles.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/probability_distribution_functions.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1700,
+            "image_alt": "Data Atlas infographic — Probability Distribution Functions"
+          },
+          "share": {
+            "url_path": "/data-atlas/probability_distribution_functions/",
+            "text": "Exactly five, at most five or more than five? Match each probability question to the right function and see how a quantile reverses the lookup.",
+            "hashtags": [
+              "Probability",
+              "Statistics"
+            ]
           }
         },
         {
@@ -4697,7 +5056,34 @@
           },
           "seo": {
             "title": "Probability Distributions | Data Atlas",
-            "description": "Probability distributions describe the possible outcomes of a random variable and how probability is allocated among them."
+            "description": "Probability distributions describe the possible outcomes of a random variable and how probability is allocated among them.",
+            "keywords": [
+              "discrete distributions",
+              "continuous distributions",
+              "binomial distribution",
+              "normal distribution"
+            ]
+          },
+          "open_graph": {
+            "title": "Probability Distributions",
+            "description": "Probability distributions describe the possible outcomes of a random variable and how probability is allocated among them.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/probability_distributions.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1458,
+            "image_alt": "Data Atlas infographic — Probability Distributions"
+          },
+          "share": {
+            "url_path": "/data-atlas/probability_distributions/",
+            "text": "Counting successes and measuring waiting times call for different probability models. Start with the possible outcomes.",
+            "hashtags": [
+              "Probability",
+              "Distributions"
+            ]
           }
         },
         {
@@ -5109,7 +5495,34 @@
           },
           "seo": {
             "title": "Sampling Methods | Data Atlas",
-            "description": "Sampling methods select part of a population to estimate its characteristics without observing every individual."
+            "description": "Sampling methods select part of a population to estimate its characteristics without observing every individual.",
+            "keywords": [
+              "random sampling",
+              "stratified sampling",
+              "cluster sampling",
+              "sampling bias"
+            ]
+          },
+          "open_graph": {
+            "title": "Sampling Methods",
+            "description": "Sampling methods select part of a population to estimate its characteristics without observing every individual.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/sampling_methods.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1375,
+            "image_alt": "Data Atlas infographic — Sampling Methods"
+          },
+          "share": {
+            "url_path": "/data-atlas/sampling_methods/",
+            "text": "Sampling a few people from every group differs from sampling everyone in a few groups. Compare stratified and cluster sampling.",
+            "hashtags": [
+              "Sampling",
+              "Statistics"
+            ]
           }
         },
         {
@@ -5600,7 +6013,34 @@
           },
           "seo": {
             "title": "Sampling Distributions, Standard Error & Central Limit Theorem | Data Atlas",
-            "description": "A sampling distribution describes how a statistic varies across repeated samples, and its standard error measures that sampling variability."
+            "description": "A sampling distribution describes how a statistic varies across repeated samples, and its standard error measures that sampling variability.",
+            "keywords": [
+              "sampling distribution",
+              "standard error",
+              "sample mean",
+              "central limit theorem"
+            ]
+          },
+          "open_graph": {
+            "title": "Population, Sampling Distributions and Standard Error",
+            "description": "A sampling distribution describes how a statistic varies across repeated samples, and its standard error measures that sampling variability.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/sampling_distributions_standard_error.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2788,
+            "image_alt": "Data Atlas infographic — Population, Sampling Distributions and Standard Error"
+          },
+          "share": {
+            "url_path": "/data-atlas/sampling_distributions_standard_error/",
+            "text": "Why do sample means vary less than individual observations? Compare the population, repeated samples and the distribution of their means.",
+            "hashtags": [
+              "Sampling",
+              "Statistics"
+            ]
           }
         },
         {
@@ -5948,7 +6388,34 @@
           },
           "seo": {
             "title": "Bootstrapping and Confidence Intervals Explained | Data Atlas",
-            "description": "Bootstrapping estimates the variability of a statistic by repeatedly resampling observations with replacement from the available sample."
+            "description": "Bootstrapping estimates the variability of a statistic by repeatedly resampling observations with replacement from the available sample.",
+            "keywords": [
+              "bootstrap resampling",
+              "confidence intervals",
+              "standard error",
+              "percentile method"
+            ]
+          },
+          "open_graph": {
+            "title": "Bootstrapping and Confidence Intervals",
+            "description": "Bootstrapping estimates the variability of a statistic by repeatedly resampling observations with replacement from the available sample.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/bootstrapping_confidence_intervals.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2929,
+            "image_alt": "Data Atlas infographic — Bootstrapping and Confidence Intervals"
+          },
+          "share": {
+            "url_path": "/data-atlas/bootstrapping_confidence_intervals/",
+            "text": "How much could an estimate vary? Resample the observations with replacement and use the spread of the estimates to build a confidence interval.",
+            "hashtags": [
+              "Bootstrapping",
+              "Statistics"
+            ]
           }
         },
         {
@@ -6289,7 +6756,34 @@
           },
           "seo": {
             "title": "Experimental Design | Data Atlas",
-            "description": "Experimental design determines how observations should be collected to answer a question with reliable, interpretable evidence."
+            "description": "Experimental design determines how observations should be collected to answer a question with reliable, interpretable evidence.",
+            "keywords": [
+              "random assignment",
+              "control group",
+              "treatment effects",
+              "study design"
+            ]
+          },
+          "open_graph": {
+            "title": "Experimental Design",
+            "description": "Experimental design determines how observations should be collected to answer a question with reliable, interpretable evidence.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/experimental_design.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2173,
+            "image_alt": "Data Atlas infographic — Experimental Design"
+          },
+          "share": {
+            "url_path": "/data-atlas/experimental_design/",
+            "text": "Before collecting data, decide who receives each treatment and what makes the comparison fair. See where randomization and controls help.",
+            "hashtags": [
+              "ExperimentalDesign",
+              "Statistics"
+            ]
           }
         },
         {
@@ -6522,7 +7016,34 @@
           },
           "seo": {
             "title": "Statistical Power and Effect Size | Data Atlas",
-            "description": "Statistical power is the probability that a test rejects the null hypothesis when a specified alternative is true; effect size quantifies the difference or association of interest."
+            "description": "Statistical power is the probability that a test rejects the null hypothesis when a specified alternative is true; effect size quantifies the difference or association of interest.",
+            "keywords": [
+              "sample size",
+              "effect size",
+              "statistical power",
+              "significance level"
+            ]
+          },
+          "open_graph": {
+            "title": "Statistical Power and Effect Size",
+            "description": "Statistical power is the probability that a test rejects the null hypothesis when a specified alternative is true; effect size quantifies the difference or association of interest.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/statistical_power_effect_size.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1488,
+            "image_alt": "Data Atlas infographic — Statistical Power and Effect Size"
+          },
+          "share": {
+            "url_path": "/data-atlas/statistical_power_effect_size/",
+            "text": "How large a sample do you need to detect a difference that matters? Connect effect size, significance level and statistical power.",
+            "hashtags": [
+              "StatisticalPower",
+              "StudyDesign"
+            ]
           }
         },
         {
@@ -6873,7 +7394,34 @@
           },
           "seo": {
             "title": "Hypothesis Testing: One-Sample t-Test and p-Value | Data Atlas",
-            "description": "Hypothesis testing evaluates how compatible observed data are with a specified null hypothesis using a test statistic and a p-value."
+            "description": "Hypothesis testing evaluates how compatible observed data are with a specified null hypothesis using a test statistic and a p-value.",
+            "keywords": [
+              "one-sample t-test",
+              "null hypothesis",
+              "p-value",
+              "test statistic"
+            ]
+          },
+          "open_graph": {
+            "title": "Hypothesis Testing — One-Sample Mean",
+            "description": "Hypothesis testing evaluates how compatible observed data are with a specified null hypothesis using a test statistic and a p-value.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/hypothesis_testing.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2475,
+            "image_alt": "Data Atlas infographic — Hypothesis Testing — One-Sample Mean"
+          },
+          "share": {
+            "url_path": "/data-atlas/hypothesis_testing/",
+            "text": "How surprising is a sample mean under the null hypothesis? Follow a one-sample t-test from the observed difference to the p-value.",
+            "hashtags": [
+              "HypothesisTesting",
+              "Statistics"
+            ]
           }
         },
         {
@@ -7166,7 +7714,34 @@
           },
           "seo": {
             "title": "Statistical Test Selection | Data Atlas",
-            "description": "Statistical test selection depends on the type of outcome, the research question, the study design and the method's assumptions."
+            "description": "Statistical test selection depends on the type of outcome, the research question, the study design and the method's assumptions.",
+            "keywords": [
+              "paired samples",
+              "independent groups",
+              "test assumptions",
+              "statistical tests"
+            ]
+          },
+          "open_graph": {
+            "title": "Statistical Test Selection",
+            "description": "Statistical test selection depends on the type of outcome, the research question, the study design and the method's assumptions.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/statistical_test_selection.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1533,
+            "image_alt": "Data Atlas infographic — Statistical Test Selection"
+          },
+          "share": {
+            "url_path": "/data-atlas/statistical_test_selection/",
+            "text": "The same measurements can call for different tests. Start with the outcome type and whether the observations are paired or independent.",
+            "hashtags": [
+              "Statistics",
+              "HypothesisTesting"
+            ]
           }
         },
         {
@@ -7622,7 +8197,34 @@
           },
           "seo": {
             "title": "Linear Regression: OLS, Slope, Residuals and R² | Data Atlas",
-            "description": "Simple linear regression models the expected numerical response as an intercept plus a slope multiplied by an explanatory variable."
+            "description": "Simple linear regression models the expected numerical response as an intercept plus a slope multiplied by an explanatory variable.",
+            "keywords": [
+              "ordinary least squares",
+              "regression slope",
+              "residuals",
+              "R squared"
+            ]
+          },
+          "open_graph": {
+            "title": "Linear Regression — Mathematical Foundations",
+            "description": "Simple linear regression models the expected numerical response as an intercept plus a slope multiplied by an explanatory variable.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Statistics",
+            "image_path": "png/linear_regression.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 3300,
+            "image_alt": "Data Atlas infographic — Linear Regression — Mathematical Foundations"
+          },
+          "share": {
+            "url_path": "/data-atlas/linear_regression/",
+            "text": "What makes a regression line the best fit? Follow the slope, residuals and squared errors through ordinary least squares.",
+            "hashtags": [
+              "LinearRegression",
+              "Statistics"
+            ]
           }
         }
       ],
@@ -7677,6 +8279,36 @@
                 "url": "https://en.wikipedia.org/wiki/Bayes'_theorem#Medical_diagnosis"
               }
             }
+          ]
+        },
+        "seo": {
+          "title": "Bayes’ rule and rare events | Data Atlas",
+          "description": "A classifier flags a rare event. How likely is it to be real? Combine the base rate with true and false positive rates using Bayes’ rule.",
+          "keywords": [
+            "Bayes’ theorem",
+            "base rate",
+            "posterior probability"
+          ]
+        },
+        "open_graph": {
+          "title": "Bayes’ rule and rare events",
+          "description": "A classifier flags a rare event. How likely is it to be real? Combine the base rate with true and false positive rates using Bayes’ rule.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Statistics",
+          "image_path": "png/probability_distribution_functions.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1700,
+          "image_alt": "Data Atlas infographic — Probability Distribution Functions"
+        },
+        "share": {
+          "url_path": "/data-atlas/stat-further/",
+          "text": "A classifier flags a rare event. How likely is it to be real? Combine the base rate with true and false positive rates using Bayes’ rule.",
+          "hashtags": [
+            "BayesianStatistics",
+            "Probability"
           ]
         }
       }
@@ -7911,7 +8543,34 @@
         },
         "seo": {
           "title": "Data Visualization Principles | Data Atlas",
-          "description": "Data visualization selects a graphical representation according to the analytical question, measurement scale and intended audience."
+          "description": "Data visualization selects a graphical representation according to the analytical question, measurement scale and intended audience.",
+          "keywords": [
+            "chart selection",
+            "visual comparison",
+            "distributions",
+            "relationships"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Visualization Principles",
+          "description": "Data visualization selects a graphical representation according to the analytical question, measurement scale and intended audience.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Visualization",
+          "image_path": "png/data_visualization_principles.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1538,
+          "image_alt": "Data Atlas infographic — Data Visualization Principles"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_visualization_principles/",
+          "text": "Are you comparing categories, tracking change or looking for a relationship? Let the question guide your choice of chart.",
+          "hashtags": [
+            "DataVisualization",
+            "ChartDesign"
+          ]
         }
       },
       "infographics": [
@@ -8079,7 +8738,34 @@
           },
           "seo": {
             "title": "Visual Encoding | Data Atlas",
-            "description": "Visual encoding translates data into graphical properties such as position, length, area, colour intensity and shape."
+            "description": "Visual encoding translates data into graphical properties such as position, length, area, colour intensity and shape.",
+            "keywords": [
+              "position",
+              "length",
+              "area",
+              "colour encoding"
+            ]
+          },
+          "open_graph": {
+            "title": "Visual Encoding",
+            "description": "Visual encoding translates data into graphical properties such as position, length, area, colour intensity and shape.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/visual_encoding.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1275,
+            "image_alt": "Data Atlas infographic — Visual Encoding"
+          },
+          "share": {
+            "url_path": "/data-atlas/visual_encoding/",
+            "text": "Why is it easier to compare positions on a common scale than the areas of circles? See how visual encoding changes a comparison.",
+            "hashtags": [
+              "VisualEncoding",
+              "DataVisualization"
+            ]
           }
         },
         {
@@ -8233,7 +8919,34 @@
           },
           "seo": {
             "title": "Scales and Axes | Data Atlas",
-            "description": "Chart scales and axes determine how values map to visual positions and how differences should be interpreted."
+            "description": "Chart scales and axes determine how values map to visual positions and how differences should be interpreted.",
+            "keywords": [
+              "linear scale",
+              "logarithmic scale",
+              "axis limits",
+              "baseline"
+            ]
+          },
+          "open_graph": {
+            "title": "Scales and Axes",
+            "description": "Chart scales and axes determine how values map to visual positions and how differences should be interpreted.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/scales_axes.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1300,
+            "image_alt": "Data Atlas infographic — Scales and Axes"
+          },
+          "share": {
+            "url_path": "/data-atlas/scales_axes/",
+            "text": "Equal spacing can mean equal differences or equal ratios. Check what a linear or logarithmic axis says about growth.",
+            "hashtags": [
+              "ChartDesign",
+              "DataVisualization"
+            ]
           }
         },
         {
@@ -8390,7 +9103,34 @@
           },
           "seo": {
             "title": "Colour and Accessibility | Data Atlas",
-            "description": "Colour in data visualization should encode meaning and remain interpretable for readers with different colour vision and display conditions."
+            "description": "Colour in data visualization should encode meaning and remain interpretable for readers with different colour vision and display conditions.",
+            "keywords": [
+              "colour vision deficiency",
+              "contrast",
+              "colour palettes",
+              "direct labels"
+            ]
+          },
+          "open_graph": {
+            "title": "Colour and Accessibility",
+            "description": "Colour in data visualization should encode meaning and remain interpretable for readers with different colour vision and display conditions.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/colour_accessibility.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1250,
+            "image_alt": "Data Atlas infographic — Colour and Accessibility"
+          },
+          "share": {
+            "url_path": "/data-atlas/colour_accessibility/",
+            "text": "Can readers still distinguish the groups when colour cues disappear? Pair an accessible palette with labels and other visual cues.",
+            "hashtags": [
+              "Accessibility",
+              "DataVisualization"
+            ]
           }
         },
         {
@@ -8558,7 +9298,34 @@
           },
           "seo": {
             "title": "Misleading Visualizations | Data Atlas",
-            "description": "Misleading charts distort perception through inappropriate scales, area encodings, selected time windows or missing context."
+            "description": "Misleading charts distort perception through inappropriate scales, area encodings, selected time windows or missing context.",
+            "keywords": [
+              "truncated axes",
+              "visual distortion",
+              "chart scales",
+              "misleading charts"
+            ]
+          },
+          "open_graph": {
+            "title": "Misleading Visualizations",
+            "description": "Misleading charts distort perception through inappropriate scales, area encodings, selected time windows or missing context.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/misleading_visualizations.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1350,
+            "image_alt": "Data Atlas infographic — Misleading Visualizations"
+          },
+          "share": {
+            "url_path": "/data-atlas/misleading_visualizations/",
+            "text": "A small change can look dramatic when the axis starts just below the data. Check the baseline and scale before trusting the impression.",
+            "hashtags": [
+              "DataLiteracy",
+              "DataVisualization"
+            ]
           }
         },
         {
@@ -8755,7 +9522,33 @@
           },
           "seo": {
             "title": "Multivariate Visualization | Data Atlas",
-            "description": "Multivariate visualization explores relationships among more than two variables without collapsing them into a single average."
+            "description": "Multivariate visualization explores relationships among more than two variables without collapsing them into a single average.",
+            "keywords": [
+              "correlation heatmap",
+              "scatterplot matrix",
+              "multivariate relationships"
+            ]
+          },
+          "open_graph": {
+            "title": "Multivariate Visualization",
+            "description": "Multivariate visualization explores relationships among more than two variables without collapsing them into a single average.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/multivariate_visualization.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1313,
+            "image_alt": "Data Atlas infographic — Multivariate Visualization"
+          },
+          "share": {
+            "url_path": "/data-atlas/multivariate_visualization/",
+            "text": "A heatmap highlights a strong correlation. What does the scatterplot for that pair reveal about the observations behind it?",
+            "hashtags": [
+              "DataVisualization",
+              "MultivariateAnalysis"
+            ]
           }
         },
         {
@@ -8998,7 +9791,34 @@
           },
           "seo": {
             "title": "Visualizing Uncertainty | Data Atlas",
-            "description": "Visualizing uncertainty helps readers distinguish observed variation, precision of estimates and uncertainty about future outcomes."
+            "description": "Visualizing uncertainty helps readers distinguish observed variation, precision of estimates and uncertainty about future outcomes.",
+            "keywords": [
+              "error bars",
+              "confidence intervals",
+              "uncertainty bands",
+              "point estimates"
+            ]
+          },
+          "open_graph": {
+            "title": "Visualizing Uncertainty",
+            "description": "Visualizing uncertainty helps readers distinguish observed variation, precision of estimates and uncertainty about future outcomes.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/visualizing_uncertainty.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1294,
+            "image_alt": "Data Atlas infographic — Visualizing Uncertainty"
+          },
+          "share": {
+            "url_path": "/data-atlas/visualizing_uncertainty/",
+            "text": "Two estimates can look far apart until their uncertainty is visible. Check what the intervals represent before comparing them.",
+            "hashtags": [
+              "Uncertainty",
+              "DataVisualization"
+            ]
           }
         },
         {
@@ -9205,7 +10025,34 @@
           },
           "seo": {
             "title": "Geographical Visualization | Data Atlas",
-            "description": "Geographical visualization represents locations, counts or spatial rates using maps appropriate to the question and data structure."
+            "description": "Geographical visualization represents locations, counts or spatial rates using maps appropriate to the question and data structure.",
+            "keywords": [
+              "choropleth maps",
+              "geographic rates",
+              "population denominators",
+              "spatial data"
+            ]
+          },
+          "open_graph": {
+            "title": "Geographical Visualization",
+            "description": "Geographical visualization represents locations, counts or spatial rates using maps appropriate to the question and data structure.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/geographical_visualization.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1250,
+            "image_alt": "Data Atlas infographic — Geographical Visualization"
+          },
+          "share": {
+            "url_path": "/data-atlas/geographical_visualization/",
+            "text": "A map of case counts can look like a map of population. Compare counts and rates before choosing how to shade each region.",
+            "hashtags": [
+              "DataVisualization",
+              "GIS"
+            ]
           }
         },
         {
@@ -9417,7 +10264,34 @@
           },
           "seo": {
             "title": "Interactive Visualization | Data Atlas",
-            "description": "Interactive visualization lets readers change selections or parameters to investigate relationships while preserving relevant context."
+            "description": "Interactive visualization lets readers change selections or parameters to investigate relationships while preserving relevant context.",
+            "keywords": [
+              "interactive charts",
+              "hover details",
+              "filtering",
+              "animation"
+            ]
+          },
+          "open_graph": {
+            "title": "Interactive Visualization",
+            "description": "Interactive visualization lets readers change selections or parameters to investigate relationships while preserving relevant context.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/interactive_visualization.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1313,
+            "image_alt": "Data Atlas infographic — Interactive Visualization"
+          },
+          "share": {
+            "url_path": "/data-atlas/interactive_visualization/",
+            "text": "What does a filter change, and what should stay visible? Explore how hovering, selecting and animating points help readers compare observations.",
+            "hashtags": [
+              "InteractiveVisualization",
+              "Plotly"
+            ]
           }
         },
         {
@@ -9552,7 +10426,34 @@
           },
           "seo": {
             "title": "Visual Communication and Storytelling | Data Atlas",
-            "description": "Visual communication turns analytical evidence into an understandable message by directing attention to the relevant comparison and its context."
+            "description": "Visual communication turns analytical evidence into an understandable message by directing attention to the relevant comparison and its context.",
+            "keywords": [
+              "chart annotations",
+              "visual hierarchy",
+              "context",
+              "data storytelling"
+            ]
+          },
+          "open_graph": {
+            "title": "Visual Communication and Storytelling",
+            "description": "Visual communication turns analytical evidence into an understandable message by directing attention to the relevant comparison and its context.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Visualization",
+            "image_path": "png/visual_communication_storytelling.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1358,
+            "image_alt": "Data Atlas infographic — Visual Communication and Storytelling"
+          },
+          "share": {
+            "url_path": "/data-atlas/visual_communication_storytelling/",
+            "text": "What should a reader notice first? Use a takeaway title, a reference point and a short annotation to explain why a change matters.",
+            "hashtags": [
+              "DataStorytelling",
+              "DataVisualization"
+            ]
           }
         }
       ],
@@ -9572,6 +10473,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Charts for screen reader users | Data Atlas",
+          "description": "Could someone find the key change without seeing the chart? Pair a short takeaway with an accessible table of values.",
+          "keywords": [
+            "chart descriptions",
+            "screen readers",
+            "accessible data tables"
+          ]
+        },
+        "open_graph": {
+          "title": "Charts for screen reader users",
+          "description": "Could someone find the key change without seeing the chart? Pair a short takeaway with an accessible table of values.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Visualization",
+          "image_path": "png/colour_accessibility.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1250,
+          "image_alt": "Data Atlas infographic — Colour and Accessibility"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-visualization-further/",
+          "text": "Could someone find the key change without seeing the chart? Pair a short takeaway with an accessible table of values.",
+          "hashtags": [
+            "Accessibility",
+            "DataVisualization"
           ]
         }
       }
@@ -9845,7 +10776,34 @@
         },
         "seo": {
           "title": "Data Analysis / Business Analytics | Data Atlas",
-          "description": "Data analysis and business analytics investigate concrete questions using data, domain knowledge and evidence to support informed decisions."
+          "description": "Data analysis and business analytics investigate concrete questions using data, domain knowledge and evidence to support informed decisions.",
+          "keywords": [
+            "business analysis",
+            "performance drivers",
+            "interpretation",
+            "recommendations"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Analysis / Business Analytics",
+          "description": "Data analysis and business analytics investigate concrete questions using data, domain knowledge and evidence to support informed decisions.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Analysis & Business Analytics",
+          "image_path": "png/data_analysis_introduction.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1415,
+          "image_alt": "Data Atlas infographic — Data Analysis / Business Analytics"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_analysis_introduction/",
+          "text": "A metric has changed. Which comparison would help explain it, and what could the business do differently as a result?",
+          "hashtags": [
+            "BusinessAnalytics",
+            "DataAnalysis"
+          ]
         }
       },
       "infographics": [
@@ -10019,7 +10977,34 @@
           },
           "seo": {
             "title": "Comparative Analysis and Benchmarking | Data Atlas",
-            "description": "Comparative analysis and benchmarking measure performance against a consistent reference such as a prior period, target or comparable group."
+            "description": "Comparative analysis and benchmarking measure performance against a consistent reference such as a prior period, target or comparable group.",
+            "keywords": [
+              "benchmarking",
+              "peer groups",
+              "performance targets",
+              "relative change"
+            ]
+          },
+          "open_graph": {
+            "title": "Comparative Analysis and Benchmarking",
+            "description": "Comparative analysis and benchmarking measure performance against a consistent reference such as a prior period, target or comparable group.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analysis & Business Analytics",
+            "image_path": "png/comparative_analysis_benchmarking.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1350,
+            "image_alt": "Data Atlas infographic — Comparative Analysis and Benchmarking"
+          },
+          "share": {
+            "url_path": "/data-atlas/comparative_analysis_benchmarking/",
+            "text": "Are two teams really comparable? Check their denominators, time periods and reference groups before ranking performance.",
+            "hashtags": [
+              "Benchmarking",
+              "BusinessAnalytics"
+            ]
           }
         },
         {
@@ -10410,7 +11395,34 @@
           },
           "seo": {
             "title": "Time Series: Trends and Seasonality | Data Atlas",
-            "description": "Time series analysis examines observations ordered in time to distinguish underlying trends, recurring seasonal patterns and irregular movements."
+            "description": "Time series analysis examines observations ordered in time to distinguish underlying trends, recurring seasonal patterns and irregular movements.",
+            "keywords": [
+              "time series",
+              "trend",
+              "seasonality",
+              "moving averages"
+            ]
+          },
+          "open_graph": {
+            "title": "Time Series: Trends and Seasonality",
+            "description": "Time series analysis examines observations ordered in time to distinguish underlying trends, recurring seasonal patterns and irregular movements.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analysis & Business Analytics",
+            "image_path": "png/trend_time_series_analysis.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1400,
+            "image_alt": "Data Atlas infographic — Time Series: Trends and Seasonality"
+          },
+          "share": {
+            "url_path": "/data-atlas/trend_time_series_analysis/",
+            "text": "Is the latest increase a trend or a seasonal pattern? Compare like periods and look at the longer series before drawing a conclusion.",
+            "hashtags": [
+              "TimeSeries",
+              "DataAnalysis"
+            ]
           }
         },
         {
@@ -10644,7 +11656,34 @@
           },
           "seo": {
             "title": "Segmentation and Cohort Analysis | Data Atlas",
-            "description": "Segmentation compares groups with shared characteristics, whereas cohort analysis follows groups defined by a common starting event over elapsed time."
+            "description": "Segmentation compares groups with shared characteristics, whereas cohort analysis follows groups defined by a common starting event over elapsed time.",
+            "keywords": [
+              "cohort analysis",
+              "customer segmentation",
+              "retention",
+              "elapsed time"
+            ]
+          },
+          "open_graph": {
+            "title": "Segmentation and Cohort Analysis",
+            "description": "Segmentation compares groups with shared characteristics, whereas cohort analysis follows groups defined by a common starting event over elapsed time.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analysis & Business Analytics",
+            "image_path": "png/segmentation_cohort_analysis.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Segmentation and Cohort Analysis"
+          },
+          "share": {
+            "url_path": "/data-atlas/segmentation_cohort_analysis/",
+            "text": "Are newer customers staying longer? Compare cohorts at the same time since joining instead of the same calendar date.",
+            "hashtags": [
+              "CohortAnalysis",
+              "CustomerAnalytics"
+            ]
           }
         },
         {
@@ -10867,7 +11906,34 @@
           },
           "seo": {
             "title": "Diagnostic Analysis and Business Drivers | Data Atlas",
-            "description": "Diagnostic analysis decomposes observed changes into measurable contributions and investigates plausible underlying business drivers."
+            "description": "Diagnostic analysis decomposes observed changes into measurable contributions and investigates plausible underlying business drivers.",
+            "keywords": [
+              "driver analysis",
+              "change decomposition",
+              "diagnostic analytics",
+              "group contributions"
+            ]
+          },
+          "open_graph": {
+            "title": "Diagnostic Analysis and Business Drivers",
+            "description": "Diagnostic analysis decomposes observed changes into measurable contributions and investigates plausible underlying business drivers.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Analysis & Business Analytics",
+            "image_path": "png/diagnostic_analysis_business_drivers.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Diagnostic Analysis and Business Drivers"
+          },
+          "share": {
+            "url_path": "/data-atlas/diagnostic_analysis_business_drivers/",
+            "text": "Which groups contributed most to the overall change? Break down the difference and separate numerical contributions from possible causes.",
+            "hashtags": [
+              "BusinessAnalytics",
+              "DataAnalysis"
+            ]
           }
         }
       ],
@@ -10922,6 +11988,36 @@
                 "url": "https://en.wikipedia.org/wiki/Difference_in_differences#Assumptions"
               }
             }
+          ]
+        },
+        "seo": {
+          "title": "Forecast backtesting and group comparisons | Data Atlas",
+          "description": "Would the forecast have worked last month? Test it using only earlier observations, then explore how changes compare across groups.",
+          "keywords": [
+            "rolling forecasts",
+            "backtesting",
+            "difference in differences"
+          ]
+        },
+        "open_graph": {
+          "title": "Forecast backtesting and group comparisons",
+          "description": "Would the forecast have worked last month? Test it using only earlier observations, then explore how changes compare across groups.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Analysis & Business Analytics",
+          "image_path": "png/trend_time_series_analysis.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1400,
+          "image_alt": "Data Atlas infographic — Time Series: Trends and Seasonality"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-analysis-further/",
+          "text": "Would the forecast have worked last month? Test it using only earlier observations, then explore how changes compare across groups.",
+          "hashtags": [
+            "Forecasting",
+            "BusinessAnalytics"
           ]
         }
       }
@@ -11266,7 +12362,34 @@
         },
         "seo": {
           "title": "Data Science | Data Atlas",
-          "description": "Data science uses data, scientific reasoning, statistical methods and computation to investigate questions and develop reliable analytical solutions."
+          "description": "Data science uses data, scientific reasoning, statistical methods and computation to investigate questions and develop reliable analytical solutions.",
+          "keywords": [
+            "scientific investigation",
+            "exploratory analysis",
+            "modelling",
+            "evaluation"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Science",
+          "description": "Data science uses data, scientific reasoning, statistical methods and computation to investigate questions and develop reliable analytical solutions.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Science",
+          "image_path": "png/data_science_introduction.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1828,
+          "image_alt": "Data Atlas infographic — Data Science"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_science_introduction/",
+          "text": "When does a data science question need a predictive model? Follow the steps from problem formulation to evaluating the evidence.",
+          "hashtags": [
+            "DataScience",
+            "ResearchMethods"
+          ]
         }
       },
       "infographics": [
@@ -11445,7 +12568,34 @@
           },
           "seo": {
             "title": "Scientific Investigation | Data Atlas",
-            "description": "A scientific data investigation selects methods according to the question: understanding, predicting, simulating or improving an outcome."
+            "description": "A scientific data investigation selects methods according to the question: understanding, predicting, simulating or improving an outcome.",
+            "keywords": [
+              "research question",
+              "hypothesis",
+              "scientific method",
+              "evidence"
+            ]
+          },
+          "open_graph": {
+            "title": "Scientific Investigation",
+            "description": "A scientific data investigation selects methods according to the question: understanding, predicting, simulating or improving an outcome.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Science",
+            "image_path": "png/scientific_investigation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1353,
+            "image_alt": "Data Atlas infographic — Scientific Investigation"
+          },
+          "share": {
+            "url_path": "/data-atlas/scientific_investigation/",
+            "text": "What evidence would change your mind? Connect a research question to a method, a test and an interpretation.",
+            "hashtags": [
+              "ScientificMethod",
+              "DataScience"
+            ]
           }
         },
         {
@@ -11518,7 +12668,34 @@
           },
           "seo": {
             "title": "Scientific Problem Formulation | Data Atlas",
-            "description": "Scientific problem formulation turns a broad real-world problem into a precise, measurable research question and evaluation plan."
+            "description": "Scientific problem formulation turns a broad real-world problem into a precise, measurable research question and evaluation plan.",
+            "keywords": [
+              "problem formulation",
+              "population",
+              "outcome variable",
+              "research design"
+            ]
+          },
+          "open_graph": {
+            "title": "Scientific Problem Formulation",
+            "description": "Scientific problem formulation turns a broad real-world problem into a precise, measurable research question and evaluation plan.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Science",
+            "image_path": "png/scientific_problem_formulation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1308,
+            "image_alt": "Data Atlas infographic — Scientific Problem Formulation"
+          },
+          "share": {
+            "url_path": "/data-atlas/scientific_problem_formulation/",
+            "text": "How do you turn a broad question into one you can test? Specify the population, outcome and comparison before choosing a method.",
+            "hashtags": [
+              "ResearchMethods",
+              "DataScience"
+            ]
           }
         },
         {
@@ -11666,7 +12843,34 @@
           },
           "seo": {
             "title": "Scientific Evaluation and Interpretation | Data Atlas",
-            "description": "Scientific evaluation assesses whether analytical results are reliable, meaningful, reproducible and relevant to the original question."
+            "description": "Scientific evaluation assesses whether analytical results are reliable, meaningful, reproducible and relevant to the original question.",
+            "keywords": [
+              "practical significance",
+              "uncertainty",
+              "reproducibility",
+              "limitations"
+            ]
+          },
+          "open_graph": {
+            "title": "Scientific Evaluation and Interpretation",
+            "description": "Scientific evaluation assesses whether analytical results are reliable, meaningful, reproducible and relevant to the original question.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Science",
+            "image_path": "png/scientific_evaluation_interpretation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1361,
+            "image_alt": "Data Atlas infographic — Scientific Evaluation and Interpretation"
+          },
+          "share": {
+            "url_path": "/data-atlas/scientific_evaluation_interpretation/",
+            "text": "A result can be statistically convincing and still matter little in practice. Check uncertainty, limitations and relevance to the original question.",
+            "hashtags": [
+              "DataScience",
+              "ResearchMethods"
+            ]
           }
         },
         {
@@ -12046,7 +13250,34 @@
           },
           "seo": {
             "title": "Machine Learning in Data Science | Data Atlas",
-            "description": "Machine learning in data science develops models that learn patterns from data to predict outcomes or discover useful structure."
+            "description": "Machine learning in data science develops models that learn patterns from data to predict outcomes or discover useful structure.",
+            "keywords": [
+              "supervised learning",
+              "unsupervised learning",
+              "prediction",
+              "model validation"
+            ]
+          },
+          "open_graph": {
+            "title": "Machine Learning in Data Science",
+            "description": "Machine learning in data science develops models that learn patterns from data to predict outcomes or discover useful structure.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Science",
+            "image_path": "png/ds_machine_learning.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2029,
+            "image_alt": "Data Atlas infographic — Machine Learning in Data Science"
+          },
+          "share": {
+            "url_path": "/data-atlas/ds_machine_learning/",
+            "text": "Do you have labelled outcomes or are you looking for structure? See how the question shapes the role of machine learning in an investigation.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience"
+            ]
           }
         }
       ],
@@ -12082,6 +13313,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Confounding and reproducible analysis | Data Atlas",
+          "description": "Did follow-up care affect readmission, or were the patients already at higher risk? Examine confounding and how to reproduce an analysis.",
+          "keywords": [
+            "confounding",
+            "readmission risk",
+            "reproducible research"
+          ]
+        },
+        "open_graph": {
+          "title": "Confounding and reproducible analysis",
+          "description": "Did follow-up care affect readmission, or were the patients already at higher risk? Examine confounding and how to reproduce an analysis.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Science",
+          "image_path": "png/scientific_investigation.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1353,
+          "image_alt": "Data Atlas infographic — Scientific Investigation"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-science-further/",
+          "text": "Did follow-up care affect readmission, or were the patients already at higher risk? Examine confounding and how to reproduce an analysis.",
+          "hashtags": [
+            "CausalInference",
+            "DataScience"
           ]
         }
       }
@@ -12237,7 +13498,34 @@
         },
         "seo": {
           "title": "Artificial Intelligence and Machine Learning | Data Atlas",
-          "description": "Artificial intelligence, machine learning and deep learning describe overlapping levels of technology, while learning paradigms describe how systems learn."
+          "description": "Artificial intelligence, machine learning and deep learning describe overlapping levels of technology, while learning paradigms describe how systems learn.",
+          "keywords": [
+            "artificial intelligence",
+            "deep learning",
+            "language models",
+            "reinforcement learning"
+          ]
+        },
+        "open_graph": {
+          "title": "Artificial Intelligence and Machine Learning",
+          "description": "Artificial intelligence, machine learning and deep learning describe overlapping levels of technology, while learning paradigms describe how systems learn.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Machine Learning",
+          "image_path": "png/ai_ml_hierarchy.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1560,
+          "image_alt": "Data Atlas infographic — Artificial Intelligence and Machine Learning"
+        },
+        "share": {
+          "url_path": "/data-atlas/ai_ml_hierarchy/",
+          "text": "Where do deep learning and language models fit within AI? Trace the relationships and compare ways a model can learn.",
+          "hashtags": [
+            "AI",
+            "MachineLearning"
+          ]
         }
       },
       "infographics": [
@@ -12469,7 +13757,34 @@
           },
           "seo": {
             "title": "Features, Targets and Model Training | Data Atlas",
-            "description": "Model training learns parameters from input features and target values by optimizing an objective such as prediction error."
+            "description": "Model training learns parameters from input features and target values by optimizing an objective such as prediction error.",
+            "keywords": [
+              "features",
+              "target variable",
+              "training data",
+              "model fitting"
+            ]
+          },
+          "open_graph": {
+            "title": "Features, Targets and Model Training",
+            "description": "Model training learns parameters from input features and target values by optimizing an objective such as prediction error.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/ml_features_training.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1455,
+            "image_alt": "Data Atlas infographic — Features, Targets and Model Training"
+          },
+          "share": {
+            "url_path": "/data-atlas/ml_features_training/",
+            "text": "Which columns are inputs, and which one is the answer the model should learn? Follow one training example from features to prediction.",
+            "hashtags": [
+              "MachineLearning",
+              "ModelTraining"
+            ]
           }
         },
         {
@@ -12813,7 +14128,34 @@
           },
           "seo": {
             "title": "Train, Validation, Test Sets and Cross-Validation | Data Atlas",
-            "description": "Training, validation and testing separate model fitting, model selection and final evaluation to estimate performance on unseen data."
+            "description": "Training, validation and testing separate model fitting, model selection and final evaluation to estimate performance on unseen data.",
+            "keywords": [
+              "training set",
+              "validation set",
+              "test set",
+              "cross-validation"
+            ]
+          },
+          "open_graph": {
+            "title": "Training, Validation and Testing",
+            "description": "Training, validation and testing separate model fitting, model selection and final evaluation to estimate performance on unseen data.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/training_validation_testing.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1400,
+            "image_alt": "Data Atlas infographic — Training, Validation and Testing"
+          },
+          "share": {
+            "url_path": "/data-atlas/training_validation_testing/",
+            "text": "Why keep a test set untouched while choosing a model? See how training, cross-validation and final evaluation answer different questions.",
+            "hashtags": [
+              "CrossValidation",
+              "MachineLearning"
+            ]
           }
         },
         {
@@ -13044,7 +14386,13 @@
           },
           "seo": {
             "title": "ML Pipelines and Data Leakage | Data Atlas",
-            "description": "A machine learning pipeline combines preprocessing and model estimation to apply transformations consistently and prevent common forms of data leakage."
+            "description": "A machine learning pipeline combines preprocessing and model estimation to apply transformations consistently and prevent common forms of data leakage.",
+            "keywords": [
+              "data leakage",
+              "preprocessing pipeline",
+              "cross-validation",
+              "training folds"
+            ]
           },
           "readings": [
             {
@@ -13067,7 +14415,28 @@
               "url": "https://www.kaggle.com/code/alexisbcook/pipelines",
               "free": true
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "ML Pipelines and Data Leakage",
+            "description": "A machine learning pipeline combines preprocessing and model estimation to apply transformations consistently and prevent common forms of data leakage.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/machine_learning_pipelines_data_leakage.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1188,
+            "image_alt": "Data Atlas infographic — ML Pipelines and Data Leakage"
+          },
+          "share": {
+            "url_path": "/data-atlas/machine_learning_pipelines_data_leakage/",
+            "text": "Scaling before you split the data can leak information. See which steps belong inside each training fold.",
+            "hashtags": [
+              "DataLeakage",
+              "MachineLearning"
+            ]
+          }
         },
         {
           "order": 4,
@@ -13382,7 +14751,34 @@
           },
           "seo": {
             "title": "Logistic Regression | Data Atlas",
-            "description": "Logistic regression models the probability of a binary outcome using a linear predictor and the sigmoid function."
+            "description": "Logistic regression models the probability of a binary outcome using a linear predictor and the sigmoid function.",
+            "keywords": [
+              "log odds",
+              "sigmoid function",
+              "class probability",
+              "decision threshold"
+            ]
+          },
+          "open_graph": {
+            "title": "Logistic Regression",
+            "description": "Logistic regression models the probability of a binary outcome using a linear predictor and the sigmoid function.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/logistic_regression.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1388,
+            "image_alt": "Data Atlas infographic — Logistic Regression"
+          },
+          "share": {
+            "url_path": "/data-atlas/logistic_regression/",
+            "text": "How does a linear score turn into a probability? Follow logistic regression from log odds through the sigmoid curve to a class decision.",
+            "hashtags": [
+              "LogisticRegression",
+              "Classification"
+            ]
           }
         },
         {
@@ -13715,7 +15111,34 @@
           },
           "seo": {
             "title": "Distance Measures and K-Nearest Neighbors | Data Atlas",
-            "description": "K-nearest neighbors (KNN) predicts a value or class using observations that are close under a chosen distance measure."
+            "description": "K-nearest neighbors (KNN) predicts a value or class using observations that are close under a chosen distance measure.",
+            "keywords": [
+              "KNN",
+              "Euclidean distance",
+              "Manhattan distance",
+              "feature scaling"
+            ]
+          },
+          "open_graph": {
+            "title": "Distance Measures and K-Nearest Neighbors",
+            "description": "K-nearest neighbors (KNN) predicts a value or class using observations that are close under a chosen distance measure.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/distance_measures_knn.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1413,
+            "image_alt": "Data Atlas infographic — Distance Measures and K-Nearest Neighbors"
+          },
+          "share": {
+            "url_path": "/data-atlas/distance_measures_knn/",
+            "text": "Who counts as the nearest neighbour? Change the distance measure or feature scale and see how the neighbours can change.",
+            "hashtags": [
+              "KNN",
+              "MachineLearning"
+            ]
           }
         },
         {
@@ -13954,7 +15377,34 @@
           },
           "seo": {
             "title": "Decision Trees and Ensemble Learning | Data Atlas",
-            "description": "Decision trees learn sequences of feature-based splits; ensemble methods combine multiple models to improve predictive performance."
+            "description": "Decision trees learn sequences of feature-based splits; ensemble methods combine multiple models to improve predictive performance.",
+            "keywords": [
+              "decision trees",
+              "random forests",
+              "boosting",
+              "ensemble learning"
+            ]
+          },
+          "open_graph": {
+            "title": "Decision Trees and Ensemble Learning",
+            "description": "Decision trees learn sequences of feature-based splits; ensemble methods combine multiple models to improve predictive performance.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/decision_trees_ensemble.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1563,
+            "image_alt": "Data Atlas infographic — Decision Trees and Ensemble Learning"
+          },
+          "share": {
+            "url_path": "/data-atlas/decision_trees_ensemble/",
+            "text": "One decision tree splits the data step by step. How do random forests and boosting combine trees to make a prediction?",
+            "hashtags": [
+              "DecisionTrees",
+              "MachineLearning"
+            ]
           }
         },
         {
@@ -14266,7 +15716,35 @@
           },
           "seo": {
             "title": "Model Evaluation and Performance Metrics | Data Atlas",
-            "description": "Model evaluation assesses how well predictions solve the intended task using suitable regression or classification metrics."
+            "description": "Model evaluation assesses how well predictions solve the intended task using suitable regression or classification metrics.",
+            "keywords": [
+              "confusion matrix",
+              "accuracy",
+              "precision",
+              "recall",
+              "F1 score"
+            ]
+          },
+          "open_graph": {
+            "title": "Model Evaluation and Performance Metrics",
+            "description": "Model evaluation assesses how well predictions solve the intended task using suitable regression or classification metrics.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/model_evaluation.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1400,
+            "image_alt": "Data Atlas infographic — Model Evaluation and Performance Metrics"
+          },
+          "share": {
+            "url_path": "/data-atlas/model_evaluation/",
+            "text": "A model can be accurate and still miss most positive cases. Read the confusion matrix alongside precision, recall and F1.",
+            "hashtags": [
+              "ModelEvaluation",
+              "Classification"
+            ]
           }
         },
         {
@@ -14647,7 +16125,34 @@
           },
           "seo": {
             "title": "Classification Thresholds, ROC Curves and AUC | Data Atlas",
-            "description": "Classification thresholds convert predicted scores into decisions, while ROC curves describe the trade-off between true-positive and false-positive rates."
+            "description": "Classification thresholds convert predicted scores into decisions, while ROC curves describe the trade-off between true-positive and false-positive rates.",
+            "keywords": [
+              "classification threshold",
+              "true positive rate",
+              "false positive rate",
+              "ROC AUC"
+            ]
+          },
+          "open_graph": {
+            "title": "Classification Thresholds and ROC Curves",
+            "description": "Classification thresholds convert predicted scores into decisions, while ROC curves describe the trade-off between true-positive and false-positive rates.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/classification_thresholds_roc.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1513,
+            "image_alt": "Data Atlas infographic — Classification Thresholds and ROC Curves"
+          },
+          "share": {
+            "url_path": "/data-atlas/classification_thresholds_roc/",
+            "text": "Lowering a detection threshold catches more positives but can raise false alarms. Trace that trade-off along the ROC curve.",
+            "hashtags": [
+              "ROC",
+              "ModelEvaluation"
+            ]
           }
         },
         {
@@ -15007,7 +16512,34 @@
           },
           "seo": {
             "title": "Model Generalization, Regularization and Optimization | Data Atlas",
-            "description": "Generalization describes performance on new data; model optimization balances predictive fit and model complexity using validation evidence."
+            "description": "Generalization describes performance on new data; model optimization balances predictive fit and model complexity using validation evidence.",
+            "keywords": [
+              "overfitting",
+              "regularization",
+              "hyperparameter tuning",
+              "generalization"
+            ]
+          },
+          "open_graph": {
+            "title": "Generalization and Model Optimization",
+            "description": "Generalization describes performance on new data; model optimization balances predictive fit and model complexity using validation evidence.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/generalization_optimization.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1978,
+            "image_alt": "Data Atlas infographic — Generalization and Model Optimization"
+          },
+          "share": {
+            "url_path": "/data-atlas/generalization_optimization/",
+            "text": "Training error keeps falling while validation error rises. What does that tell you about model complexity and regularization?",
+            "hashtags": [
+              "MachineLearning",
+              "Regularization"
+            ]
           }
         },
         {
@@ -15391,7 +16923,34 @@
           },
           "seo": {
             "title": "Clustering | Data Atlas",
-            "description": "Clustering is unsupervised learning that groups observations according to a chosen representation and notion of similarity."
+            "description": "Clustering is unsupervised learning that groups observations according to a chosen representation and notion of similarity.",
+            "keywords": [
+              "unsupervised learning",
+              "k-means",
+              "hierarchical clustering",
+              "cluster distance"
+            ]
+          },
+          "open_graph": {
+            "title": "Clustering",
+            "description": "Clustering is unsupervised learning that groups observations according to a chosen representation and notion of similarity.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/clustering.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2000,
+            "image_alt": "Data Atlas infographic — Clustering"
+          },
+          "share": {
+            "url_path": "/data-atlas/clustering/",
+            "text": "How many groups are in the data? Compare what different notions of distance and clustering methods reveal about the same observations.",
+            "hashtags": [
+              "Clustering",
+              "MachineLearning"
+            ]
           }
         },
         {
@@ -15824,7 +17383,13 @@
           },
           "seo": {
             "title": "Dimensionality Reduction: PCA and NMF | Data Atlas",
-            "description": "Dimensionality reduction represents data with fewer variables; principal component analysis (PCA) constructs orthogonal directions of maximal variance."
+            "description": "Dimensionality reduction represents data with fewer variables; principal component analysis (PCA) constructs orthogonal directions of maximal variance.",
+            "keywords": [
+              "principal component analysis",
+              "nonnegative matrix factorization",
+              "explained variance",
+              "components"
+            ]
           },
           "courses": [
             {
@@ -15833,7 +17398,28 @@
               "url": "https://www.kaggle.com/code/ryanholbrook/principal-component-analysis",
               "free": true
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "Dimensionality Reduction: PCA and NMF",
+            "description": "Dimensionality reduction represents data with fewer variables; principal component analysis (PCA) constructs orthogonal directions of maximal variance.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Machine Learning",
+            "image_path": "png/dimensionality_reduction.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 2508,
+            "image_alt": "Data Atlas infographic — Dimensionality Reduction: PCA and NMF"
+          },
+          "share": {
+            "url_path": "/data-atlas/dimensionality_reduction/",
+            "text": "What survives when many variables become a few components? Compare the variance captured by PCA with the additive parts learned by NMF.",
+            "hashtags": [
+              "PCA",
+              "DimensionalityReduction"
+            ]
+          }
         }
       ],
       "further": {
@@ -15887,6 +17473,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Permutation importance and neural networks | Data Atlas",
+          "description": "Which feature does a model rely on? Shuffle one column in held-out data, measure the change in accuracy and try a small neural network.",
+          "keywords": [
+            "permutation importance",
+            "feature importance",
+            "neural networks"
+          ]
+        },
+        "open_graph": {
+          "title": "Permutation importance and neural networks",
+          "description": "Which feature does a model rely on? Shuffle one column in held-out data, measure the change in accuracy and try a small neural network.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Machine Learning",
+          "image_path": "png/model_evaluation.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1400,
+          "image_alt": "Data Atlas infographic — Model Evaluation and Performance Metrics"
+        },
+        "share": {
+          "url_path": "/data-atlas/machine-learning-further/",
+          "text": "Which feature does a model rely on? Shuffle one column in held-out data, measure the change in accuracy and try a small neural network.",
+          "hashtags": [
+            "MachineLearning",
+            "ModelInterpretability"
           ]
         }
       }
@@ -16095,7 +17711,13 @@
         },
         "seo": {
           "title": "Relational Data Modelling | Data Atlas",
-          "description": "Relational data modelling organizes information into tables with keys, attributes, relationships and constraints to maintain consistent records."
+          "description": "Relational data modelling organizes information into tables with keys, attributes, relationships and constraints to maintain consistent records.",
+          "keywords": [
+            "relational schema",
+            "primary key",
+            "foreign key",
+            "normalization"
+          ]
         },
         "readings": [
           {
@@ -16104,7 +17726,28 @@
             "url": "https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/#2-second-normal-form-2nf-eliminating-partial-dependency",
             "free": true
           }
-        ]
+        ],
+        "open_graph": {
+          "title": "Relational Data Modelling",
+          "description": "Relational data modelling organizes information into tables with keys, attributes, relationships and constraints to maintain consistent records.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Modelling",
+          "image_path": "png/relational_data_modelling.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1313,
+          "image_alt": "Data Atlas infographic — Relational Data Modelling"
+        },
+        "share": {
+          "url_path": "/data-atlas/relational_data_modelling/",
+          "text": "Which facts belong in separate tables? Follow primary and foreign keys to see how related records fit together.",
+          "hashtags": [
+            "DataModelling",
+            "SQL"
+          ]
+        }
       },
       "infographics": [
         {
@@ -16379,7 +18022,34 @@
           },
           "seo": {
             "title": "Relationships and Cardinality | Data Atlas",
-            "description": "Relationship cardinality describes how many records in one table can match records in another and determines how joins affect the result."
+            "description": "Relationship cardinality describes how many records in one table can match records in another and determines how joins affect the result.",
+            "keywords": [
+              "cardinality",
+              "one-to-many",
+              "many-to-many",
+              "join keys"
+            ]
+          },
+          "open_graph": {
+            "title": "Relationships and Cardinality",
+            "description": "Relationship cardinality describes how many records in one table can match records in another and determines how joins affect the result.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Modelling",
+            "image_path": "png/relationships_cardinality.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1363,
+            "image_alt": "Data Atlas infographic — Relationships and Cardinality"
+          },
+          "share": {
+            "url_path": "/data-atlas/relationships_cardinality/",
+            "text": "Why did a join multiply your rows? Check uniqueness on both sides and distinguish one-to-many from many-to-many relationships.",
+            "hashtags": [
+              "DataModelling",
+              "SQL"
+            ]
           }
         },
         {
@@ -16599,7 +18269,14 @@
           },
           "seo": {
             "title": "Dimensional and Semantic Data Modelling | Data Atlas",
-            "description": "Dimensional modelling organizes facts and dimensions for analytical queries; a semantic model adds reusable measures, relationships and business meaning."
+            "description": "Dimensional modelling organizes facts and dimensions for analytical queries; a semantic model adds reusable measures, relationships and business meaning.",
+            "keywords": [
+              "star schema",
+              "fact table",
+              "dimensions",
+              "semantic model",
+              "grain"
+            ]
           },
           "readings": [
             {
@@ -16608,7 +18285,28 @@
               "url": "https://www.geeksforgeeks.org/dbms/star-schema-in-data-warehouse-modeling/#example-of-star-schema",
               "free": true
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "Dimensional and Semantic Data Modelling",
+            "description": "Dimensional modelling organizes facts and dimensions for analytical queries; a semantic model adds reusable measures, relationships and business meaning.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Modelling",
+            "image_path": "png/dimensional_semantic_data_modelling.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1313,
+            "image_alt": "Data Atlas infographic — Dimensional and Semantic Data Modelling"
+          },
+          "share": {
+            "url_path": "/data-atlas/dimensional_semantic_data_modelling/",
+            "text": "What does one row of the fact table represent? Set the grain before attaching dimensions and defining business measures.",
+            "hashtags": [
+              "DimensionalModelling",
+              "BusinessIntelligence"
+            ]
+          }
         },
         {
           "order": 3,
@@ -16904,7 +18602,13 @@
           },
           "seo": {
             "title": "Dimensions, Measures and Calculation Context | Data Atlas",
-            "description": "Dimensions group and filter data, while measures calculate results from the records included in the current calculation context."
+            "description": "Dimensions group and filter data, while measures calculate results from the records included in the current calculation context.",
+            "keywords": [
+              "dimensions",
+              "measures",
+              "filter context",
+              "aggregation"
+            ]
           },
           "readings": [
             {
@@ -16913,7 +18617,28 @@
               "provider": "Microsoft Learn",
               "free": true
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "Dimensions, Measures and Calculation Context",
+            "description": "Dimensions group and filter data, while measures calculate results from the records included in the current calculation context.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Modelling",
+            "image_path": "png/dimensions_measures_calculation_context.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Dimensions, Measures and Calculation Context"
+          },
+          "share": {
+            "url_path": "/data-atlas/dimensions_measures_calculation_context/",
+            "text": "Why does the same measure return a different number in every row of a report? Trace which filters reach the calculation.",
+            "hashtags": [
+              "SemanticModels",
+              "BusinessIntelligence"
+            ]
+          }
         },
         {
           "order": 4,
@@ -17221,7 +18946,13 @@
           },
           "seo": {
             "title": "Additive, Semi-Additive and Non-Additive Measures | Data Atlas",
-            "description": "Measure additivity determines across which dimensions a numerical value can be aggregated without changing its meaning."
+            "description": "Measure additivity determines across which dimensions a numerical value can be aggregated without changing its meaning.",
+            "keywords": [
+              "additive measures",
+              "semi-additive measures",
+              "ratios",
+              "snapshot balances"
+            ]
           },
           "readings": [
             {
@@ -17230,7 +18961,28 @@
               "free": true,
               "provider": "SQLBI"
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "Measure Additivity",
+            "description": "Measure additivity determines across which dimensions a numerical value can be aggregated without changing its meaning.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Modelling",
+            "image_path": "png/measure_additivity.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1288,
+            "image_alt": "Data Atlas infographic — Measure Additivity"
+          },
+          "share": {
+            "url_path": "/data-atlas/measure_additivity/",
+            "text": "You can add daily sales across a month. Should you do the same with daily balances or percentages?",
+            "hashtags": [
+              "DataModelling",
+              "BusinessIntelligence"
+            ]
+          }
         },
         {
           "order": 5,
@@ -17488,7 +19240,34 @@
           },
           "seo": {
             "title": "Slowly Changing Dimensions (SCD) and Historical Data | Data Atlas",
-            "description": "Historical data management preserves past states or versions when analytical results must reflect the business context that existed at an earlier date."
+            "description": "Historical data management preserves past states or versions when analytical results must reflect the business context that existed at an earlier date.",
+            "keywords": [
+              "slowly changing dimensions",
+              "SCD type 1",
+              "SCD type 2",
+              "historical reporting"
+            ]
+          },
+          "open_graph": {
+            "title": "Historical Data and Change Management",
+            "description": "Historical data management preserves past states or versions when analytical results must reflect the business context that existed at an earlier date.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Modelling",
+            "image_path": "png/historical_data_change_management.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1313,
+            "image_alt": "Data Atlas infographic — Historical Data and Change Management"
+          },
+          "share": {
+            "url_path": "/data-atlas/historical_data_change_management/",
+            "text": "A customer moved last month. Should earlier sales move too? Compare overwriting a dimension with keeping a history of its versions.",
+            "hashtags": [
+              "DataWarehousing",
+              "DataModelling"
+            ]
           }
         }
       ],
@@ -17523,6 +19302,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Corrections and late-arriving records | Data Atlas",
+          "description": "A January change arrives in March. How do you reproduce the original report and still keep the corrected history?",
+          "keywords": [
+            "effective date",
+            "recorded date",
+            "late-arriving dimensions"
+          ]
+        },
+        "open_graph": {
+          "title": "Corrections and late-arriving records",
+          "description": "A January change arrives in March. How do you reproduce the original report and still keep the corrected history?",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Modelling",
+          "image_path": "png/historical_data_change_management.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1313,
+          "image_alt": "Data Atlas infographic — Historical Data and Change Management"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-modelling-further/",
+          "text": "A January change arrives in March. How do you reproduce the original report and still keep the corrected history?",
+          "hashtags": [
+            "DataModelling",
+            "DataWarehousing"
           ]
         }
       }
@@ -17827,7 +19636,34 @@
         },
         "seo": {
           "title": "Data Engineering | Data Atlas",
-          "description": "Data engineering builds reliable systems that collect, integrate, transform, store and deliver data for analytical and operational use."
+          "description": "Data engineering builds reliable systems that collect, integrate, transform, store and deliver data for analytical and operational use.",
+          "keywords": [
+            "data ingestion",
+            "data transformation",
+            "data quality",
+            "data delivery"
+          ]
+        },
+        "open_graph": {
+          "title": "Data Engineering",
+          "description": "Data engineering builds reliable systems that collect, integrate, transform, store and deliver data for analytical and operational use.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Engineering",
+          "image_path": "png/data_engineering_introduction.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1415,
+          "image_alt": "Data Atlas infographic — Data Engineering"
+        },
+        "share": {
+          "url_path": "/data-atlas/data_engineering_introduction/",
+          "text": "How does a source record become reliable analytical data? Follow the work of collecting, transforming and delivering it.",
+          "hashtags": [
+            "DataEngineering",
+            "DataPipelines"
+          ]
         }
       },
       "infographics": [
@@ -18095,7 +19931,35 @@
           },
           "seo": {
             "title": "Data Engineering Architecture | Data Atlas",
-            "description": "Data engineering architecture organizes sources, ingestion, processing, storage and serving into reusable analytical data products."
+            "description": "Data engineering architecture organizes sources, ingestion, processing, storage and serving into reusable analytical data products.",
+            "keywords": [
+              "source systems",
+              "ingestion",
+              "processing",
+              "storage",
+              "serving layer"
+            ]
+          },
+          "open_graph": {
+            "title": "Data Engineering Architecture",
+            "description": "Data engineering architecture organizes sources, ingestion, processing, storage and serving into reusable analytical data products.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/data_engineering_architecture.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1350,
+            "image_alt": "Data Atlas infographic — Data Engineering Architecture"
+          },
+          "share": {
+            "url_path": "/data-atlas/data_engineering_architecture/",
+            "text": "Where should data be validated, stored and served? Follow a record through the layers of an analytics architecture.",
+            "hashtags": [
+              "DataArchitecture",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -18222,7 +20086,34 @@
           },
           "seo": {
             "title": "OLTP vs. OLAP | Data Atlas",
-            "description": "OLTP and OLAP describe different database workload patterns: operational transaction processing and analytical querying."
+            "description": "OLTP and OLAP describe different database workload patterns: operational transaction processing and analytical querying.",
+            "keywords": [
+              "transaction processing",
+              "analytical queries",
+              "OLTP",
+              "OLAP"
+            ]
+          },
+          "open_graph": {
+            "title": "OLTP vs. OLAP",
+            "description": "OLTP and OLAP describe different database workload patterns: operational transaction processing and analytical querying.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/oltp_vs_olap.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1438,
+            "image_alt": "Data Atlas infographic — OLTP vs. OLAP"
+          },
+          "share": {
+            "url_path": "/data-atlas/oltp_vs_olap/",
+            "text": "Recording a single order and summarising a year of orders place different demands on a database. Compare OLTP and OLAP workloads.",
+            "hashtags": [
+              "Databases",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -18345,7 +20236,34 @@
           },
           "seo": {
             "title": "Data Structures and Storage Formats | Data Atlas",
-            "description": "Data structures and storage formats determine how information is represented, exchanged and accessed by data processing systems."
+            "description": "Data structures and storage formats determine how information is represented, exchanged and accessed by data processing systems.",
+            "keywords": [
+              "CSV",
+              "JSON",
+              "Parquet",
+              "columnar storage"
+            ]
+          },
+          "open_graph": {
+            "title": "Data Structures and Storage Formats",
+            "description": "Data structures and storage formats determine how information is represented, exchanged and accessed by data processing systems.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/data_structures_storage_formats.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1375,
+            "image_alt": "Data Atlas infographic — Data Structures and Storage Formats"
+          },
+          "share": {
+            "url_path": "/data-atlas/data_structures_storage_formats/",
+            "text": "Would you choose CSV, JSON or Parquet for the same dataset? Compare nested records, tabular data and column-oriented storage.",
+            "hashtags": [
+              "DataFormats",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -18449,7 +20367,34 @@
           },
           "seo": {
             "title": "Data Warehouse vs Data Lake vs Lakehouse | Data Atlas",
-            "description": "Data warehouses, data lakes and lakehouses differ in how they organize analytical data, storage and table management."
+            "description": "Data warehouses, data lakes and lakehouses differ in how they organize analytical data, storage and table management.",
+            "keywords": [
+              "data warehouse",
+              "data lake",
+              "lakehouse",
+              "analytical storage"
+            ]
+          },
+          "open_graph": {
+            "title": "Data Warehouses, Data Lakes and Lakehouses",
+            "description": "Data warehouses, data lakes and lakehouses differ in how they organize analytical data, storage and table management.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/warehouses_lakes_lakehouses.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1388,
+            "image_alt": "Data Atlas infographic — Data Warehouses, Data Lakes and Lakehouses"
+          },
+          "share": {
+            "url_path": "/data-atlas/warehouses_lakes_lakehouses/",
+            "text": "Where should raw files and curated tables live? Compare what a warehouse, a lake and a lakehouse offer analytical workloads.",
+            "hashtags": [
+              "DataArchitecture",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -18744,7 +20689,34 @@
           },
           "seo": {
             "title": "ETL, ELT and Data Pipelines | Data Atlas",
-            "description": "ETL and ELT are data pipeline patterns distinguished by whether transformation happens before or after loading into the analytical target."
+            "description": "ETL and ELT are data pipeline patterns distinguished by whether transformation happens before or after loading into the analytical target.",
+            "keywords": [
+              "extract transform load",
+              "extract load transform",
+              "data pipelines",
+              "staging"
+            ]
+          },
+          "open_graph": {
+            "title": "ETL, ELT and Data Pipelines",
+            "description": "ETL and ELT are data pipeline patterns distinguished by whether transformation happens before or after loading into the analytical target.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/etl_elt_data_pipelines.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1288,
+            "image_alt": "Data Atlas infographic — ETL, ELT and Data Pipelines"
+          },
+          "share": {
+            "url_path": "/data-atlas/etl_elt_data_pipelines/",
+            "text": "Should transformations run before or after loading? Trace where ETL and ELT pipelines process the same source records.",
+            "hashtags": [
+              "ETL",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -18923,7 +20895,13 @@
           },
           "seo": {
             "title": "Batch, Streaming and Incremental Processing | Data Atlas",
-            "description": "Batch, micro-batch and streaming describe processing timing, while full and incremental loads describe how much source data is processed."
+            "description": "Batch, micro-batch and streaming describe processing timing, while full and incremental loads describe how much source data is processed.",
+            "keywords": [
+              "batch processing",
+              "event streaming",
+              "incremental load",
+              "watermark"
+            ]
           },
           "readings": [
             {
@@ -18932,7 +20910,28 @@
               "provider": "Apache Spark",
               "free": true
             }
-          ]
+          ],
+          "open_graph": {
+            "title": "Batch, Streaming and Incremental Processing",
+            "description": "Batch, micro-batch and streaming describe processing timing, while full and incremental loads describe how much source data is processed.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/batch_streaming_incremental_processing.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1350,
+            "image_alt": "Data Atlas infographic — Batch, Streaming and Incremental Processing"
+          },
+          "share": {
+            "url_path": "/data-atlas/batch_streaming_incremental_processing/",
+            "text": "Do you need every event immediately or only changes since the last run? Separate processing frequency from the amount of data you reload.",
+            "hashtags": [
+              "DataEngineering",
+              "StreamProcessing"
+            ]
+          }
         },
         {
           "order": 7,
@@ -19131,7 +21130,34 @@
           },
           "seo": {
             "title": "Distributed Data Processing | Data Atlas",
-            "description": "Distributed data processing partitions work across workers and combines intermediate results to handle workloads beyond one machine's capacity or time budget."
+            "description": "Distributed data processing partitions work across workers and combines intermediate results to handle workloads beyond one machine's capacity or time budget.",
+            "keywords": [
+              "partitioning",
+              "parallel processing",
+              "shuffle",
+              "aggregation"
+            ]
+          },
+          "open_graph": {
+            "title": "Distributed Data Processing",
+            "description": "Distributed data processing partitions work across workers and combines intermediate results to handle workloads beyond one machine's capacity or time budget.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/distributed_data_processing.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Distributed Data Processing"
+          },
+          "share": {
+            "url_path": "/data-atlas/distributed_data_processing/",
+            "text": "Splitting the work is only half the problem. See why moving records between workers can dominate a distributed calculation.",
+            "hashtags": [
+              "DistributedComputing",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -19273,7 +21299,34 @@
           },
           "seo": {
             "title": "Pipeline Orchestration and Reliability | Data Atlas",
-            "description": "Pipeline orchestration schedules dependent data tasks, monitors execution and coordinates recovery so that incomplete or invalid data is not published."
+            "description": "Pipeline orchestration schedules dependent data tasks, monitors execution and coordinates recovery so that incomplete or invalid data is not published.",
+            "keywords": [
+              "orchestration",
+              "task dependencies",
+              "retries",
+              "idempotency"
+            ]
+          },
+          "open_graph": {
+            "title": "Pipeline Orchestration and Reliability",
+            "description": "Pipeline orchestration schedules dependent data tasks, monitors execution and coordinates recovery so that incomplete or invalid data is not published.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/pipeline_orchestration_reliability.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1363,
+            "image_alt": "Data Atlas infographic — Pipeline Orchestration and Reliability"
+          },
+          "share": {
+            "url_path": "/data-atlas/pipeline_orchestration_reliability/",
+            "text": "If a pipeline fails halfway through, can you rerun it without duplicating records? Check task dependencies, retries and idempotency.",
+            "hashtags": [
+              "DataPipelines",
+              "DataEngineering"
+            ]
           }
         },
         {
@@ -19374,7 +21427,34 @@
           },
           "seo": {
             "title": "Data Governance, Metadata and Lineage | Data Atlas",
-            "description": "Data governance defines ownership and rules for reliable, secure data; metadata describes assets and lineage records where data comes from and how it changes."
+            "description": "Data governance defines ownership and rules for reliable, secure data; metadata describes assets and lineage records where data comes from and how it changes.",
+            "keywords": [
+              "data lineage",
+              "metadata",
+              "data ownership",
+              "data governance"
+            ]
+          },
+          "open_graph": {
+            "title": "Data Governance, Metadata and Lineage",
+            "description": "Data governance defines ownership and rules for reliable, secure data; metadata describes assets and lineage records where data comes from and how it changes.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/data_governance_metadata_lineage.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Data Governance, Metadata and Lineage"
+          },
+          "share": {
+            "url_path": "/data-atlas/data_governance_metadata_lineage/",
+            "text": "A dashboard number looks wrong. Trace it back through its transformations and find who owns the definition.",
+            "hashtags": [
+              "DataGovernance",
+              "DataLineage"
+            ]
           }
         },
         {
@@ -19565,7 +21645,34 @@
           },
           "seo": {
             "title": "Import, Direct Query and Hybrid Analytical Architecture | Data Atlas",
-            "description": "Analytical architecture determines where data is stored and how queries execute, affecting freshness, response times and source-system load."
+            "description": "Analytical architecture determines where data is stored and how queries execute, affecting freshness, response times and source-system load.",
+            "keywords": [
+              "import mode",
+              "direct query",
+              "hybrid architecture",
+              "query performance"
+            ]
+          },
+          "open_graph": {
+            "title": "Analytical Architecture and Performance",
+            "description": "Analytical architecture determines where data is stored and how queries execute, affecting freshness, response times and source-system load.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Engineering",
+            "image_path": "png/analytical_architecture_performance.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1375,
+            "image_alt": "Data Atlas infographic — Analytical Architecture and Performance"
+          },
+          "share": {
+            "url_path": "/data-atlas/analytical_architecture_performance/",
+            "text": "Should a report import its data or query the source for every interaction? Compare freshness, latency and source workload.",
+            "hashtags": [
+              "BusinessIntelligence",
+              "DataArchitecture"
+            ]
           }
         }
       ],
@@ -19612,6 +21719,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Schema changes and late events | Data Atlas",
+          "description": "Can today’s pipeline read yesterday’s records? Test what happens when fields change or events arrive after the processing window.",
+          "keywords": [
+            "schema evolution",
+            "backward compatibility",
+            "late events"
+          ]
+        },
+        "open_graph": {
+          "title": "Schema changes and late events",
+          "description": "Can today’s pipeline read yesterday’s records? Test what happens when fields change or events arrive after the processing window.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Engineering",
+          "image_path": "png/batch_streaming_incremental_processing.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1350,
+          "image_alt": "Data Atlas infographic — Batch, Streaming and Incremental Processing"
+        },
+        "share": {
+          "url_path": "/data-atlas/data-engineering-further/",
+          "text": "Can today’s pipeline read yesterday’s records? Test what happens when fields change or events arrive after the processing window.",
+          "hashtags": [
+            "DataEngineering",
+            "Streaming"
           ]
         }
       }
@@ -19891,7 +22028,34 @@
         },
         "seo": {
           "title": "Business Intelligence | Data Atlas",
-          "description": "Business intelligence (BI) delivers trusted, consistently defined information through semantic models, business calculations, reports and dashboards."
+          "description": "Business intelligence (BI) delivers trusted, consistently defined information through semantic models, business calculations, reports and dashboards.",
+          "keywords": [
+            "business metrics",
+            "semantic models",
+            "dashboards",
+            "reporting"
+          ]
+        },
+        "open_graph": {
+          "title": "Business Intelligence",
+          "description": "Business intelligence (BI) delivers trusted, consistently defined information through semantic models, business calculations, reports and dashboards.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Business Intelligence",
+          "image_path": "png/business_intelligence_introduction.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1415,
+          "image_alt": "Data Atlas infographic — Business Intelligence"
+        },
+        "share": {
+          "url_path": "/data-atlas/business_intelligence_introduction/",
+          "text": "How does a shared business definition reach a dashboard? Follow data from source systems through a model to a report.",
+          "hashtags": [
+            "BusinessIntelligence",
+            "DataAnalytics"
+          ]
         }
       },
       "infographics": [
@@ -20196,7 +22360,34 @@
           },
           "seo": {
             "title": "KPIs and Performance Measurement | Data Atlas",
-            "description": "A key performance indicator (KPI) measures progress toward a defined objective using an agreed calculation, target and reporting period."
+            "description": "A key performance indicator (KPI) measures progress toward a defined objective using an agreed calculation, target and reporting period.",
+            "keywords": [
+              "key performance indicators",
+              "targets",
+              "performance measurement",
+              "variance"
+            ]
+          },
+          "open_graph": {
+            "title": "KPIs and Performance Measurement",
+            "description": "A key performance indicator (KPI) measures progress toward a defined objective using an agreed calculation, target and reporting period.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Business Intelligence",
+            "image_path": "png/kpis_performance_measurement.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1313,
+            "image_alt": "Data Atlas infographic — KPIs and Performance Measurement"
+          },
+          "share": {
+            "url_path": "/data-atlas/kpis_performance_measurement/",
+            "text": "What makes a metric a useful KPI? Connect the calculation to a goal, a target and a decision someone can take.",
+            "hashtags": [
+              "KPIs",
+              "BusinessIntelligence"
+            ]
           }
         },
         {
@@ -20575,7 +22766,34 @@
           },
           "seo": {
             "title": "Time Intelligence: MTD, QTD and YTD | Data Atlas",
-            "description": "Time intelligence calculates comparable measures over calendar periods, including month-to-date (MTD), quarter-to-date (QTD) and year-to-date (YTD)."
+            "description": "Time intelligence calculates comparable measures over calendar periods, including month-to-date (MTD), quarter-to-date (QTD) and year-to-date (YTD).",
+            "keywords": [
+              "month to date",
+              "quarter to date",
+              "year to date",
+              "period comparisons"
+            ]
+          },
+          "open_graph": {
+            "title": "Time Intelligence: MTD, QTD and YTD",
+            "description": "Time intelligence calculates comparable measures over calendar periods, including month-to-date (MTD), quarter-to-date (QTD) and year-to-date (YTD).",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Business Intelligence",
+            "image_path": "png/time_intelligence.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1325,
+            "image_alt": "Data Atlas infographic — Time Intelligence: MTD, QTD and YTD"
+          },
+          "share": {
+            "url_path": "/data-atlas/time_intelligence/",
+            "text": "Comparing this month so far with all of last month can mislead. Align the cut-off dates for MTD, QTD and YTD comparisons.",
+            "hashtags": [
+              "TimeIntelligence",
+              "BusinessIntelligence"
+            ]
           }
         },
         {
@@ -20703,7 +22921,34 @@
           },
           "seo": {
             "title": "Reports, Dashboards and Analytical Exploration | Data Atlas",
-            "description": "Reports, dashboards and analytical exploration serve complementary needs: presenting structured information, monitoring indicators and investigating details."
+            "description": "Reports, dashboards and analytical exploration serve complementary needs: presenting structured information, monitoring indicators and investigating details.",
+            "keywords": [
+              "dashboard design",
+              "reporting",
+              "drill-down",
+              "analytical exploration"
+            ]
+          },
+          "open_graph": {
+            "title": "Reports, Dashboards and Analytical Exploration",
+            "description": "Reports, dashboards and analytical exploration serve complementary needs: presenting structured information, monitoring indicators and investigating details.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Business Intelligence",
+            "image_path": "png/reports_dashboards_analytical_exploration.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1350,
+            "image_alt": "Data Atlas infographic — Reports, Dashboards and Analytical Exploration"
+          },
+          "share": {
+            "url_path": "/data-atlas/reports_dashboards_analytical_exploration/",
+            "text": "Do readers need to monitor a target, investigate a change or review the details? Match the task to a dashboard, an exploration or a report.",
+            "hashtags": [
+              "Dashboards",
+              "BusinessIntelligence"
+            ]
           }
         },
         {
@@ -20797,7 +23042,34 @@
           },
           "seo": {
             "title": "BI Governance and Security | Data Atlas",
-            "description": "BI governance establishes trusted models and access rules so consumers see consistent business information appropriate to their roles."
+            "description": "BI governance establishes trusted models and access rules so consumers see consistent business information appropriate to their roles.",
+            "keywords": [
+              "row-level security",
+              "access control",
+              "governance",
+              "semantic models"
+            ]
+          },
+          "open_graph": {
+            "title": "BI Governance and Security",
+            "description": "BI governance establishes trusted models and access rules so consumers see consistent business information appropriate to their roles.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Business Intelligence",
+            "image_path": "png/bi_governance_security.png",
+            "image_type": "image/png",
+            "image_width": 2000,
+            "image_height": 1300,
+            "image_alt": "Data Atlas infographic — BI Governance and Security"
+          },
+          "share": {
+            "url_path": "/data-atlas/bi_governance_security/",
+            "text": "Two readers open the same report. Which records should each be allowed to see, and who controls the shared definitions?",
+            "hashtags": [
+              "DataGovernance",
+              "BusinessIntelligence"
+            ]
           }
         }
       ],
@@ -20844,6 +23116,36 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Power BI performance and report usage | Data Atlas",
+          "description": "Which visual slows down a report? Time a slicer change in Performance Analyzer and check whether readers still use the report.",
+          "keywords": [
+            "Power BI",
+            "Performance Analyzer",
+            "report usage"
+          ]
+        },
+        "open_graph": {
+          "title": "Power BI performance and report usage",
+          "description": "Which visual slows down a report? Time a slicer change in Performance Analyzer and check whether readers still use the report.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Business Intelligence",
+          "image_path": "png/reports_dashboards_analytical_exploration.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1350,
+          "image_alt": "Data Atlas infographic — Reports, Dashboards and Analytical Exploration"
+        },
+        "share": {
+          "url_path": "/data-atlas/business-intelligence-further/",
+          "text": "Which visual slows down a report? Time a slicer change in Performance Analyzer and check whether readers still use the report.",
+          "hashtags": [
+            "PowerBI",
+            "BusinessIntelligence"
           ]
         }
       }
@@ -21233,7 +23535,34 @@
               },
               "seo": {
                 "title": "Python Basics | Data Atlas",
-                "description": "Python basics for data work include variables, types, collections, conditions, loops and operations on structured observations."
+                "description": "Python basics for data work include variables, types, collections, conditions, loops and operations on structured observations.",
+                "keywords": [
+                  "Python syntax",
+                  "operators",
+                  "collections",
+                  "control flow"
+                ]
+              },
+              "open_graph": {
+                "title": "Python Basics",
+                "description": "Python basics for data work include variables, types, collections, conditions, loops and operations on structured observations.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/python_basics.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1928,
+                "image_alt": "Data Atlas infographic — Python Basics"
+              },
+              "share": {
+                "url_path": "/data-atlas/python_basics/",
+                "text": "How do you turn a list of observations into a small calculation? Start with Python variables, collections, conditions and loops.",
+                "hashtags": [
+                  "Python",
+                  "LearnPython"
+                ]
               }
             },
             {
@@ -21532,7 +23861,34 @@
               },
               "seo": {
                 "title": "Python Advanced | Data Atlas",
-                "description": "Advanced Python techniques help turn repeated analysis code into reusable functions, objects and predictable transformations."
+                "description": "Advanced Python techniques help turn repeated analysis code into reusable functions, objects and predictable transformations.",
+                "keywords": [
+                  "Python functions",
+                  "generators",
+                  "classes",
+                  "exceptions"
+                ]
+              },
+              "open_graph": {
+                "title": "Python Advanced",
+                "description": "Advanced Python techniques help turn repeated analysis code into reusable functions, objects and predictable transformations.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/python_advanced.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2653,
+                "image_alt": "Data Atlas infographic — Python Advanced"
+              },
+              "share": {
+                "url_path": "/data-atlas/python_advanced/",
+                "text": "When should repeated Python code become a function, a generator or a class? Compare how each handles data and state.",
+                "hashtags": [
+                  "Python",
+                  "Programming"
+                ]
               }
             },
             {
@@ -21879,7 +24235,13 @@
               },
               "seo": {
                 "title": "NumPy | Data Atlas",
-                "description": "NumPy provides typed multidimensional arrays and fast array operations for numerical computing, simulation and data analysis in Python."
+                "description": "NumPy provides typed multidimensional arrays and fast array operations for numerical computing, simulation and data analysis in Python.",
+                "keywords": [
+                  "NumPy arrays",
+                  "array shape",
+                  "broadcasting",
+                  "axis"
+                ]
               },
               "readings": [
                 {
@@ -21888,7 +24250,28 @@
                   "url": "https://www.geeksforgeeks.org/numpy/numpy-array-broadcasting/#example-8-centering-data-in-machine-learning",
                   "free": true
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "NumPy",
+                "description": "NumPy provides typed multidimensional arrays and fast array operations for numerical computing, simulation and data analysis in Python.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/numpy.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1839,
+                "image_alt": "Data Atlas infographic — NumPy"
+              },
+              "share": {
+                "url_path": "/data-atlas/numpy/",
+                "text": "What changes when you switch the axis of a calculation? Follow the shape of a NumPy array through slicing, broadcasting and aggregation.",
+                "hashtags": [
+                  "NumPy",
+                  "Python"
+                ]
+              }
             },
             {
               "order": 4,
@@ -22384,7 +24767,13 @@
               },
               "seo": {
                 "title": "Pandas DataFrames, Data Cleaning and Sampling | Data Atlas",
-                "description": "Pandas supports selecting, cleaning, summarizing and sampling rows in labelled tabular DataFrames."
+                "description": "Pandas supports selecting, cleaning, summarizing and sampling rows in labelled tabular DataFrames.",
+                "keywords": [
+                  "pandas DataFrame",
+                  "missing values",
+                  "random sampling",
+                  "selection"
+                ]
               },
               "courses": [
                 {
@@ -22393,7 +24782,28 @@
                   "url": "https://www.kaggle.com/code/residentmario/grouping-and-sorting",
                   "free": true
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "Pandas & Sampling",
+                "description": "Pandas supports selecting, cleaning, summarizing and sampling rows in labelled tabular DataFrames.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/pandas_sampling.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1858,
+                "image_alt": "Data Atlas infographic — Pandas & Sampling"
+              },
+              "share": {
+                "url_path": "/data-atlas/pandas_sampling/",
+                "text": "How do you inspect a DataFrame and draw a sample you can reproduce? Check missing values and sampling choices along the way.",
+                "hashtags": [
+                  "Pandas",
+                  "Python"
+                ]
+              }
             },
             {
               "order": 5,
@@ -22735,7 +25145,13 @@
               },
               "seo": {
                 "title": "Pandas Merge, Concatenate, Reshape and Transform | Data Atlas",
-                "description": "Advanced pandas operations join, concatenate, reshape and transform DataFrames while preserving meaningful labels and relationships."
+                "description": "Advanced pandas operations join, concatenate, reshape and transform DataFrames while preserving meaningful labels and relationships.",
+                "keywords": [
+                  "pandas merge",
+                  "concat",
+                  "reshaping",
+                  "groupby"
+                ]
               },
               "readings": [
                 {
@@ -22750,7 +25166,28 @@
                   "provider": "pandas",
                   "free": true
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "Pandas Advanced",
+                "description": "Advanced pandas operations join, concatenate, reshape and transform DataFrames while preserving meaningful labels and relationships.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/pandas_advanced.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1871,
+                "image_alt": "Data Atlas infographic — Pandas Advanced"
+              },
+              "share": {
+                "url_path": "/data-atlas/pandas_advanced/",
+                "text": "Should you merge, concatenate or reshape? Start with what each row should represent in the resulting DataFrame.",
+                "hashtags": [
+                  "Pandas",
+                  "DataWrangling"
+                ]
+              }
             },
             {
               "order": 6,
@@ -23134,7 +25571,34 @@
               },
               "seo": {
                 "title": "Web & API Data Import | Data Atlas",
-                "description": "Web and API data import retrieves external records, checks HTTP responses and parses them into analysis-ready Python objects or tables."
+                "description": "Web and API data import retrieves external records, checks HTTP responses and parses them into analysis-ready Python objects or tables.",
+                "keywords": [
+                  "HTTP requests",
+                  "JSON parsing",
+                  "web scraping",
+                  "API responses"
+                ]
+              },
+              "open_graph": {
+                "title": "Web & API Data Import",
+                "description": "Web and API data import retrieves external records, checks HTTP responses and parses them into analysis-ready Python objects or tables.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/web_api_data_import.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2391,
+                "image_alt": "Data Atlas infographic — Web & API Data Import"
+              },
+              "share": {
+                "url_path": "/data-atlas/web_api_data_import/",
+                "text": "Before turning an API response into a table, check the status code and inspect the structure of the returned data.",
+                "hashtags": [
+                  "Python",
+                  "WebScraping"
+                ]
               }
             },
             {
@@ -23481,7 +25945,13 @@
               },
               "seo": {
                 "title": "Matplotlib & Seaborn | Data Atlas",
-                "description": "Matplotlib and Seaborn create charts in Python for exploring distributions, comparisons, relationships and trends."
+                "description": "Matplotlib and Seaborn create charts in Python for exploring distributions, comparisons, relationships and trends.",
+                "keywords": [
+                  "Matplotlib axes",
+                  "Seaborn",
+                  "statistical graphics",
+                  "Python plots"
+                ]
               },
               "courses": [
                 {
@@ -23498,7 +25968,28 @@
                   "kind": "lesson",
                   "free": false
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "Matplotlib & Seaborn",
+                "description": "Matplotlib and Seaborn create charts in Python for exploring distributions, comparisons, relationships and trends.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/matplotlib_seaborn.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1893,
+                "image_alt": "Data Atlas infographic — Matplotlib & Seaborn"
+              },
+              "share": {
+                "url_path": "/data-atlas/matplotlib_seaborn/",
+                "text": "When should you work directly with Matplotlib axes, and when can Seaborn handle the grouping? Compare the plotting code.",
+                "hashtags": [
+                  "Matplotlib",
+                  "Seaborn"
+                ]
+              }
             },
             {
               "order": 8,
@@ -23909,7 +26400,13 @@
               },
               "seo": {
                 "title": "SciPy for Statistics: Distributions, Tests and Quantiles | Data Atlas",
-                "description": "SciPy's statistics module provides probability distributions, quantiles, confidence-related calculations and statistical tests in Python."
+                "description": "SciPy's statistics module provides probability distributions, quantiles, confidence-related calculations and statistical tests in Python.",
+                "keywords": [
+                  "scipy.stats",
+                  "probability distributions",
+                  "quantiles",
+                  "hypothesis tests"
+                ]
               },
               "courses": [
                 {
@@ -23928,7 +26425,28 @@
                   "kind": "lesson",
                   "free": false
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "SciPy",
+                "description": "SciPy's statistics module provides probability distributions, quantiles, confidence-related calculations and statistical tests in Python.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/scipy.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1904,
+                "image_alt": "Data Atlas infographic — SciPy"
+              },
+              "share": {
+                "url_path": "/data-atlas/scipy/",
+                "text": "Which SciPy function gives a tail probability, a quantile or a test result? Connect the statistical question to the Python call.",
+                "hashtags": [
+                  "SciPy",
+                  "Python"
+                ]
+              }
             },
             {
               "order": 9,
@@ -24315,7 +26833,13 @@
               },
               "seo": {
                 "title": "Statsmodels: Regression and Statistical Inference | Data Atlas",
-                "description": "Statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for interpreting relationships in Python."
+                "description": "Statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for interpreting relationships in Python.",
+                "keywords": [
+                  "statsmodels",
+                  "regression coefficients",
+                  "standard errors",
+                  "statistical inference"
+                ]
               },
               "courses": [
                 {
@@ -24326,7 +26850,28 @@
                   "kind": "lesson",
                   "free": false
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "Statsmodels",
+                "description": "Statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for interpreting relationships in Python.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/statsmodels.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1904,
+                "image_alt": "Data Atlas infographic — Statsmodels"
+              },
+              "share": {
+                "url_path": "/data-atlas/statsmodels/",
+                "text": "What does a regression summary tell you beyond the fitted line? Read coefficient estimates, standard errors and confidence intervals in statsmodels.",
+                "hashtags": [
+                  "Statsmodels",
+                  "Python"
+                ]
+              }
             },
             {
               "order": 10,
@@ -24908,7 +27453,34 @@
               },
               "seo": {
                 "title": "Scikit-learn | Data Atlas",
-                "description": "Scikit-learn offers a consistent Python interface for preprocessing, machine learning model fitting, prediction and validation."
+                "description": "Scikit-learn offers a consistent Python interface for preprocessing, machine learning model fitting, prediction and validation.",
+                "keywords": [
+                  "scikit-learn",
+                  "fit and predict",
+                  "pipelines",
+                  "model evaluation"
+                ]
+              },
+              "open_graph": {
+                "title": "Scikit-learn",
+                "description": "Scikit-learn offers a consistent Python interface for preprocessing, machine learning model fitting, prediction and validation.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/scikit_learn.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2555,
+                "image_alt": "Data Atlas infographic — Scikit-learn"
+              },
+              "share": {
+                "url_path": "/data-atlas/scikit_learn/",
+                "text": "What belongs in fit, transform and predict? Follow a scikit-learn workflow from preprocessing to evaluation on held-out data.",
+                "hashtags": [
+                  "ScikitLearn",
+                  "Python"
+                ]
               }
             },
             {
@@ -25131,7 +27703,34 @@
               },
               "seo": {
                 "title": "Python Package Development | Data Atlas",
-                "description": "Python package development organizes reusable modules, project metadata, dependencies and tests into installable and maintainable software."
+                "description": "Python package development organizes reusable modules, project metadata, dependencies and tests into installable and maintainable software.",
+                "keywords": [
+                  "Python packaging",
+                  "pyproject.toml",
+                  "pytest",
+                  "package build"
+                ]
+              },
+              "open_graph": {
+                "title": "Python Package Development",
+                "description": "Python package development organizes reusable modules, project metadata, dependencies and tests into installable and maintainable software.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Python",
+                "image_path": "png/python_package_development.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2461,
+                "image_alt": "Data Atlas infographic — Python Package Development"
+              },
+              "share": {
+                "url_path": "/data-atlas/python_package_development/",
+                "text": "How do you turn reusable Python functions into an installable package? Connect the source layout, project metadata, tests and build.",
+                "hashtags": [
+                  "Python",
+                  "Packaging"
+                ]
               }
             }
           ],
@@ -25168,7 +27767,38 @@
                 "url": "https://roadmap.sh/python-data-analysis",
                 "free": true
               }
-            ]
+            ],
+            "seo": {
+              "title": "Python for data analysis | Data Atlas",
+              "description": "Start with Python collections and functions, then follow a path through tables, plots and statistical models.",
+              "keywords": [
+                "Python programming",
+                "pandas",
+                "plotting",
+                "statistical modelling"
+              ]
+            },
+            "open_graph": {
+              "title": "Python for data analysis",
+              "description": "Start with Python collections and functions, then follow a path through tables, plots and statistical models.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "Python",
+              "image_path": "png/python_basics.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 1928,
+              "image_alt": "Data Atlas infographic — Python Basics"
+            },
+            "share": {
+              "url_path": "/data-atlas/python-overview/",
+              "text": "Start with Python collections and functions, then follow a path through tables, plots and statistical models.",
+              "hashtags": [
+                "Python",
+                "DataAnalysis"
+              ]
+            }
           },
           "further": {
             "id": "python-further",
@@ -25203,6 +27833,36 @@
                     }
                   ]
                 }
+              ]
+            },
+            "seo": {
+              "title": "Testing and logging in Python | Data Atlas",
+              "description": "Will the import handle unexpected inputs? Test several cases with pytest and use logs to diagnose a scheduled run.",
+              "keywords": [
+                "pytest",
+                "parameterized tests",
+                "Python logging"
+              ]
+            },
+            "open_graph": {
+              "title": "Testing and logging in Python",
+              "description": "Will the import handle unexpected inputs? Test several cases with pytest and use logs to diagnose a scheduled run.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "Python",
+              "image_path": "png/python_package_development.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 2461,
+              "image_alt": "Data Atlas infographic — Python Package Development"
+            },
+            "share": {
+              "url_path": "/data-atlas/python-further/",
+              "text": "Will the import handle unexpected inputs? Test several cases with pytest and use logs to diagnose a scheduled run.",
+              "hashtags": [
+                "Python",
+                "Testing"
               ]
             }
           }
@@ -25958,7 +28618,34 @@
               },
               "seo": {
                 "title": "SQL Basics | Data Atlas",
-                "description": "SQL retrieves and combines relational data using selection, filtering, joins and aggregation; this Atlas's runnable SQL examples use SQLite."
+                "description": "SQL retrieves and combines relational data using selection, filtering, joins and aggregation; this Atlas's runnable SQL examples use SQLite.",
+                "keywords": [
+                  "SELECT",
+                  "WHERE",
+                  "GROUP BY",
+                  "aggregate functions"
+                ]
+              },
+              "open_graph": {
+                "title": "SQL Basics",
+                "description": "SQL retrieves and combines relational data using selection, filtering, joins and aggregation; this Atlas's runnable SQL examples use SQLite.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "SQL",
+                "image_path": "png/sql_basics.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 1858,
+                "image_alt": "Data Atlas infographic — SQL Basics"
+              },
+              "share": {
+                "url_path": "/data-atlas/sql_basics/",
+                "text": "Which rows enter a calculation, and which groups appear in the result? Follow a SQL query through filtering and aggregation.",
+                "hashtags": [
+                  "SQL",
+                  "SQLite"
+                ]
               }
             },
             {
@@ -26916,7 +29603,13 @@
               },
               "seo": {
                 "title": "SQL Advanced | Data Atlas",
-                "description": "Advanced SQL uses subqueries, common table expressions (CTEs) and window functions to express complex analytical calculations clearly."
+                "description": "Advanced SQL uses subqueries, common table expressions (CTEs) and window functions to express complex analytical calculations clearly.",
+                "keywords": [
+                  "window functions",
+                  "common table expressions",
+                  "subqueries",
+                  "ranking"
+                ]
               },
               "readings": [
                 {
@@ -26925,7 +29618,28 @@
                   "url": "https://www.geeksforgeeks.org/sql/window-functions-in-sql/#ranking-window-functions",
                   "free": true
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "SQL Advanced",
+                "description": "Advanced SQL uses subqueries, common table expressions (CTEs) and window functions to express complex analytical calculations clearly.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "SQL",
+                "image_path": "png/sql_advanced.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2033,
+                "image_alt": "Data Atlas infographic — SQL Advanced"
+              },
+              "share": {
+                "url_path": "/data-atlas/sql_advanced/",
+                "text": "How can you rank records within each group without losing the original rows? Compare window functions, subqueries and CTEs.",
+                "hashtags": [
+                  "SQL",
+                  "SQLite"
+                ]
+              }
             }
           ],
           "landing": "sql-overview",
@@ -26964,7 +29678,37 @@
                 "url": "https://roadmap.sh/sql",
                 "free": true
               }
-            ]
+            ],
+            "seo": {
+              "title": "Querying relational data with SQL | Data Atlas",
+              "description": "How do you turn records in several tables into one useful summary? Choose columns, join on shared keys and aggregate the results.",
+              "keywords": [
+                "relational databases",
+                "SQL joins",
+                "aggregation"
+              ]
+            },
+            "open_graph": {
+              "title": "Querying relational data with SQL",
+              "description": "How do you turn records in several tables into one useful summary? Choose columns, join on shared keys and aggregate the results.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "SQL",
+              "image_path": "png/sql_basics.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 1858,
+              "image_alt": "Data Atlas infographic — SQL Basics"
+            },
+            "share": {
+              "url_path": "/data-atlas/sql-overview/",
+              "text": "How do you turn records in several tables into one useful summary? Choose columns, join on shared keys and aggregate the results.",
+              "hashtags": [
+                "SQL",
+                "DataAnalysis"
+              ]
+            }
           },
           "further": {
             "id": "sql-further",
@@ -26993,6 +29737,36 @@
                     }
                   ]
                 }
+              ]
+            },
+            "seo": {
+              "title": "SQL join checks and query plans | Data Atlas",
+              "description": "Which join multiplied the rows, and which query takes more work? Check key counts and compare execution plans.",
+              "keywords": [
+                "join cardinality",
+                "query plans",
+                "SQL performance"
+              ]
+            },
+            "open_graph": {
+              "title": "SQL join checks and query plans",
+              "description": "Which join multiplied the rows, and which query takes more work? Check key counts and compare execution plans.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "SQL",
+              "image_path": "png/sql_advanced.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 2033,
+              "image_alt": "Data Atlas infographic — SQL Advanced"
+            },
+            "share": {
+              "url_path": "/data-atlas/sql-further/",
+              "text": "Which join multiplied the rows, and which query takes more work? Check key counts and compare execution plans.",
+              "hashtags": [
+                "SQL",
+                "QueryOptimization"
               ]
             }
           }
@@ -27213,7 +29987,34 @@
               },
               "seo": {
                 "title": "Git Fundamentals | Data Atlas",
-                "description": "Git version control records selected changes as commits, helping data projects remain reproducible and recoverable."
+                "description": "Git version control records selected changes as commits, helping data projects remain reproducible and recoverable.",
+                "keywords": [
+                  "Git staging",
+                  "git diff",
+                  "git commit",
+                  "version history"
+                ]
+              },
+              "open_graph": {
+                "title": "Git Fundamentals",
+                "description": "Git version control records selected changes as commits, helping data projects remain reproducible and recoverable.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Git",
+                "image_path": "png/git_fundamentals.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2009,
+                "image_alt": "Data Atlas infographic — Git Fundamentals"
+              },
+              "share": {
+                "url_path": "/data-atlas/git_fundamentals/",
+                "text": "What will your next commit actually contain? Compare the working tree, staging area and commit history before saving a change.",
+                "hashtags": [
+                  "Git",
+                  "VersionControl"
+                ]
               }
             },
             {
@@ -27448,7 +30249,13 @@
               },
               "seo": {
                 "title": "Git Branches, Merging and Collaboration | Data Atlas",
-                "description": "Intermediate Git workflows use branches, merges and remotes to develop changes independently and collaborate while preserving project history."
+                "description": "Intermediate Git workflows use branches, merges and remotes to develop changes independently and collaborate while preserving project history.",
+                "keywords": [
+                  "Git branches",
+                  "merge conflicts",
+                  "remote repositories",
+                  "git push"
+                ]
               },
               "readings": [
                 {
@@ -27457,7 +30264,28 @@
                   "url": "https://www.geeksforgeeks.org/git/merge-conflicts-and-how-to-handle-them/#steps-to-resolve-merge-conflicts-in-git",
                   "free": true
                 }
-              ]
+              ],
+              "open_graph": {
+                "title": "Intermediate Git",
+                "description": "Intermediate Git workflows use branches, merges and remotes to develop changes independently and collaborate while preserving project history.",
+                "type": "article",
+                "site_name": "Data-Science.lu",
+                "locale": "en_GB",
+                "section": "Git",
+                "image_path": "png/git_intermediate.png",
+                "image_type": "image/png",
+                "image_width": 2000,
+                "image_height": 2076,
+                "image_alt": "Data Atlas infographic — Intermediate Git"
+              },
+              "share": {
+                "url_path": "/data-atlas/git_intermediate/",
+                "text": "How do you bring work from a branch back into a shared project? Follow the differences between fetching, merging and pushing.",
+                "hashtags": [
+                  "Git",
+                  "Collaboration"
+                ]
+              }
             }
           ],
           "landing": "git-overview",
@@ -27494,7 +30322,38 @@
                 "url": "https://roadmap.sh/git-github",
                 "free": true
               }
-            ]
+            ],
+            "seo": {
+              "title": "Git for data projects | Data Atlas",
+              "description": "How can you try a different analysis without losing the previous one? Use commits, branches and merges to keep a history of the work.",
+              "keywords": [
+                "Git history",
+                "commits",
+                "branching",
+                "merging"
+              ]
+            },
+            "open_graph": {
+              "title": "Git for data projects",
+              "description": "How can you try a different analysis without losing the previous one? Use commits, branches and merges to keep a history of the work.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "Git",
+              "image_path": "png/git_fundamentals.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 2009,
+              "image_alt": "Data Atlas infographic — Git Fundamentals"
+            },
+            "share": {
+              "url_path": "/data-atlas/git-overview/",
+              "text": "How can you try a different analysis without losing the previous one? Use commits, branches and merges to keep a history of the work.",
+              "hashtags": [
+                "Git",
+                "VersionControl"
+              ]
+            }
           },
           "further": {
             "id": "git-further",
@@ -27539,6 +30398,37 @@
                   }
                 }
               ]
+            },
+            "seo": {
+              "title": "Git bisect and automated tests | Data Atlas",
+              "description": "Which commit changed the result? Use git bisect to narrow the search and run tests on pull requests to catch future regressions.",
+              "keywords": [
+                "git bisect",
+                "regression testing",
+                "pull requests",
+                "continuous integration"
+              ]
+            },
+            "open_graph": {
+              "title": "Git bisect and automated tests",
+              "description": "Which commit changed the result? Use git bisect to narrow the search and run tests on pull requests to catch future regressions.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "Git",
+              "image_path": "png/git_intermediate.png",
+              "image_type": "image/png",
+              "image_width": 2000,
+              "image_height": 2076,
+              "image_alt": "Data Atlas infographic — Intermediate Git"
+            },
+            "share": {
+              "url_path": "/data-atlas/git-further/",
+              "text": "Which commit changed the result? Use git bisect to narrow the search and run tests on pull requests to catch future regressions.",
+              "hashtags": [
+                "Git",
+                "Testing"
+              ]
             }
           }
         }
@@ -27564,7 +30454,38 @@
             "url": "https://www.youtube.com/watch?v=jgXp1EE4Wms&t=53s"
           }
         ],
-        "project_title": "One project, three tools"
+        "project_title": "One project, three tools",
+        "seo": {
+          "title": "SQL, Python and Git for data projects | Data Atlas",
+          "description": "Which tool handles each step of an analysis? Retrieve records with SQL, explore them with Python and track changes with Git.",
+          "keywords": [
+            "SQL",
+            "Python",
+            "Git",
+            "analysis workflow"
+          ]
+        },
+        "open_graph": {
+          "title": "SQL, Python and Git for data projects",
+          "description": "Which tool handles each step of an analysis? Retrieve records with SQL, explore them with Python and track changes with Git.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Tools",
+          "image_path": "png/data_disciplines.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1531,
+          "image_alt": "Data Atlas infographic — Data Disciplines"
+        },
+        "share": {
+          "url_path": "/data-atlas/tools-overview/",
+          "text": "Which tool handles each step of an analysis? Retrieve records with SQL, explore them with Python and track changes with Git.",
+          "hashtags": [
+            "DataTools",
+            "DataAnalysis"
+          ]
+        }
       },
       "other_tools": {
         "id": "other-tools",
@@ -27626,6 +30547,38 @@
                 }
               ]
             }
+          ]
+        },
+        "seo": {
+          "title": "Alternatives for data preparation and version control | Data Atlas",
+          "description": "When might you reach for Polars, R, KNIME, Power Query or Mercurial? Compare the tasks each tool handles.",
+          "keywords": [
+            "dplyr",
+            "Polars",
+            "KNIME",
+            "Power Query",
+            "Mercurial"
+          ]
+        },
+        "open_graph": {
+          "title": "Alternatives for data preparation and version control",
+          "description": "When might you reach for Polars, R, KNIME, Power Query or Mercurial? Compare the tasks each tool handles.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Tools",
+          "image_path": "png/pandas_sampling.png",
+          "image_type": "image/png",
+          "image_width": 2000,
+          "image_height": 1858,
+          "image_alt": "Data Atlas infographic — Pandas & Sampling"
+        },
+        "share": {
+          "url_path": "/data-atlas/other-tools/",
+          "text": "When might you reach for Polars, R, KNIME, Power Query or Mercurial? Compare the tasks each tool handles.",
+          "hashtags": [
+            "DataTools",
+            "DataPreparation"
           ]
         }
       }
@@ -27922,7 +30875,34 @@
       },
       "seo": {
         "title": "Data Disciplines: BI, Data Science, Analytics & Engineering | Data Atlas",
-        "description": "The data disciplines connect data engineering, business intelligence, data analysis and data science to support evidence-based decisions."
+        "description": "The data disciplines connect data engineering, business intelligence, data analysis and data science to support evidence-based decisions.",
+        "keywords": [
+          "data engineering",
+          "business intelligence",
+          "data analysis",
+          "data science"
+        ]
+      },
+      "open_graph": {
+        "title": "Data Disciplines",
+        "description": "The data disciplines connect data engineering, business intelligence, data analysis and data science to support evidence-based decisions.",
+        "type": "article",
+        "site_name": "Data-Science.lu",
+        "locale": "en_GB",
+        "section": "Data Atlas",
+        "image_path": "png/data_disciplines.png",
+        "image_type": "image/png",
+        "image_width": 2000,
+        "image_height": 1531,
+        "image_alt": "Data Atlas infographic — Data Disciplines"
+      },
+      "share": {
+        "url_path": "/data-atlas/data_disciplines/",
+        "text": "Who turns raw records into a dashboard, and who tests whether a pattern will hold? Compare four roles in a data project.",
+        "hashtags": [
+          "DataCareers",
+          "DataAnalytics"
+        ]
       }
     }
   ],

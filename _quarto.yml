@@ -8,6 +8,9 @@ project:
   resources:
     - assets/home-data-wave.svg
     - assets/home-icons.svg
+    - assets/home-disciplines.svg
+    - assets/home-navigation-icons.svg
+    - assets/profile_pic.png
     - assets/data_atlas
     - robots.txt
   render:

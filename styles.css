@@ -160,9 +160,9 @@
 .home-hero {
 	align-items: center;
 	display: grid;
+	gap: 1.5rem;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	overflow: hidden;
-	padding: 2rem 0;
+	padding: 3rem 0;
 }
 
 .home-hero h1 {
@@ -230,19 +230,55 @@
 }
 
 .home-art {
-	aspect-ratio: 760 / 420;
-	background: url("assets/home-data-wave.svg") center / contain no-repeat;
+	aspect-ratio: 650 / 410;
+	container-type: inline-size;
+	position: relative;
 	width: 100%;
 }
 
-.home-grid {
-	margin-top: 1rem;
+.home-art img {
+	display: block;
+	height: auto;
+	width: 100%;
 }
 
-.home-grid > p {
+.home-map-link,
+.home-map-link:visited {
+	align-items: end;
+	color: var(--home-ink);
+	display: flex;
+	font-size: clamp(0.67rem, 2.5cqw, 1.05rem);
+	font-weight: 700;
+	justify-content: center;
+	line-height: 1.12;
+	position: absolute;
+	text-align: center;
+	text-decoration: none;
+}
+
+.home-map-link:hover {
+	color: var(--home-accent);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.home-map-link:focus-visible {
+	border-radius: 0.5rem;
+	outline: 3px solid #168f88;
+	outline-offset: 2px;
+}
+
+.home-map-engineering { left: 0; top: 34.8%; width: 25%; height: 34%; }
+.home-map-bi { left: 33.2%; top: 3.9%; width: 29%; height: 30%; }
+.home-map-statistics { left: 33.2%; top: 35.6%; width: 29%; height: 28%; }
+.home-map-science { left: 33.2%; top: 67.5%; width: 29%; height: 28%; }
+.home-map-analysis { left: 71%; top: 11.9%; width: 29%; height: 28%; }
+.home-map-ml { left: 71%; top: 67%; width: 29%; height: 29%; }
+
+.home-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin: 0;
+	margin-top: 1rem;
 }
 
 .home-card,
@@ -264,8 +300,13 @@
 
 .home-card svg {
 	color: var(--home-accent);
+	fill: none;
 	flex: 0 0 3.4rem;
 	height: 3.4rem;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2.8;
 	width: 3.4rem;
 }
 
@@ -327,7 +368,7 @@
 		max-width: 600px;
 	}
 
-	.home-grid > p {
+	.home-grid {
 		gap: 1.5rem 0;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -343,7 +384,7 @@
 		padding-top: 1.5rem;
 	}
 
-	.home-grid > p {
+	.home-grid {
 		grid-template-columns: 1fr;
 	}
 
@@ -609,16 +650,20 @@ a.footnote-ref + a.footnote-ref {
 	padding: 1rem;
 }
 
-.about-logo {
-	background: #ffffff;
+.about-portrait {
+	aspect-ratio: 1;
 	border: 1px solid #e2e8e0;
 	border-radius: 12px;
 	box-shadow: 0 8px 20px rgba(19, 44, 25, 0.08);
 	display: block;
 	height: auto;
 	max-width: 100%;
-	padding: 0.7rem;
+	object-fit: cover;
 	width: 100%;
+}
+
+.about-hero > p:first-child {
+	margin: 0;
 }
 
 .about-hero-text h2 {
@@ -680,7 +725,7 @@ a.footnote-ref + a.footnote-ref {
 		text-align: center;
 	}
 
-	.about-logo {
+	.about-portrait {
 		margin: 0 auto;
 		max-width: 170px;
 	}

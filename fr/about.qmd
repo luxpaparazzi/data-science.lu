@@ -4,7 +4,7 @@ title: "À propos de l'auteur"
 
 ::: {.about-page}
 ::: {.about-hero}
-![](../assets/data_atlas/data-science-lu-stacked.svg){.about-logo fig-alt="Logo Data Science Luxembourg"}
+![](../assets/profile_pic.png){.about-portrait fig-alt="Portrait illustré d'André Pletschette"}
 
 ::: {.about-hero-text}
 ## André Pletschette

@@ -14,7 +14,7 @@ format:
 
 ::: {.home-hero-copy}
 
-# Daten verstehen. [Möglichkeiten entdecken.]{.home-heading-accent}
+# Die Datenwelt, [anschaulich erklärt.]{.home-heading-accent}
 
 Entdecken Sie, wie Daten gesammelt, aufbereitet und analysiert werden, um konkrete Fragen zu beantworten.
 
@@ -27,28 +27,40 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 
 :::
 
-<div class="home-art" aria-hidden="true"></div>
+```{=html}
+<nav class="home-art" aria-label="Zusammenhängende Datendisziplinen im Atlas erkunden (auf Englisch)">
+  <img src="../assets/home-disciplines.svg" alt="">
+  <a class="home-map-link home-map-engineering" href="../data-atlas.html#data_engineering_introduction" hreflang="en"><span>Data<br>Engineering</span></a>
+  <a class="home-map-link home-map-bi" href="../data-atlas.html#business_intelligence_introduction" hreflang="en"><span>Business<br>Intelligence</span></a>
+  <a class="home-map-link home-map-statistics" href="../data-atlas.html#descriptive_statistics" hreflang="en"><span>Statistik</span></a>
+  <a class="home-map-link home-map-science" href="../data-atlas.html#data_science_introduction" hreflang="en"><span>Data Science</span></a>
+  <a class="home-map-link home-map-analysis" href="../data-atlas.html#data_analysis_introduction" hreflang="en"><span>Datenanalyse</span></a>
+  <a class="home-map-link home-map-ml" href="../data-atlas.html#ai_ml_hierarchy" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
+</nav>
+```
 
 ::::
 
-<div class="home-grid" aria-label="Die Website erkunden">
+```{=html}
+<nav class="home-grid" aria-label="Die Website erkunden">
   <a class="home-card" href="../data-atlas.html#data_disciplines">
-    <svg aria-hidden="true"><use href="../assets/home-icons.svg#atlas"></use></svg>
+    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#atlas"></use></svg>
     <span><strong>Datenatlas</strong><span>Entdecken Sie Konzepte und Zusammenhänge zwischen Disziplinen (auf Englisch).</span></span>
   </a>
   <a class="home-card" href="../data-atlas.html#tools-overview">
-    <svg aria-hidden="true"><use href="../assets/home-icons.svg#tools"></use></svg>
+    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#tools"></use></svg>
     <span><strong>Werkzeuge</strong><span>Entdecken Sie Python, SQL und Git mit praktischen Beispielen (auf Englisch).</span></span>
   </a>
   <a class="home-card" href="experiments.html">
-    <svg aria-hidden="true"><use href="../assets/home-icons.svg#experiments"></use></svg>
+    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#experiments"></use></svg>
     <span><strong>Experimente</strong><span>Verfolgen Sie praktische Untersuchungen und Ideen für weitere Arbeit.</span></span>
   </a>
   <a class="home-card" href="Analysis/salary_evolution_notebook.html">
-    <svg aria-hidden="true"><use href="../assets/home-icons.svg#analysis"></use></svg>
+    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#analysis"></use></svg>
     <span><strong>Analyse</strong><span>Entdecken Sie eine Untersuchung realer Luxemburger Gehaltsdaten.</span></span>
   </a>
-</div>
+</nav>
+```
 
 ::: {.home-about}
 Dieses persönliche Projekt von André Pletschette teilt Erkenntnisse, Entdeckungen und Projekte. [Über den Autor](about.qmd){.home-card-link}

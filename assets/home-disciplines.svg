@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 410">
+  <defs>
+    <pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 15V0h15" stroke="#c3e3e0" stroke-width=".65" stroke-dasharray="2 2" fill="none"/>
+    </pattern>
+    <radialGradient id="gridFade">
+      <stop offset="63%" stop-color="white"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><rect width="650" height="410" fill="url(#gridFade)"/></mask>
+    <symbol id="engineering" viewBox="0 0 50 50">
+      <ellipse cx="16" cy="10" rx="12" ry="5"/>
+      <path d="M4 10v27c0 3 5.4 5 12 5s12-2 12-5V10M4 23c0 3 5.4 5 12 5s12-2 12-5M4 32c0 3 5.4 5 12 5s12-2 12-5M28 15h7v-4h3m-10 14h10m-10 10h7v4h3"/>
+      <rect x="38" y="6" width="9" height="9" rx="1"/><rect x="38" y="21" width="9" height="9" rx="1"/><rect x="38" y="35" width="9" height="9" rx="1"/>
+    </symbol>
+    <symbol id="bi" viewBox="0 0 50 50">
+      <rect x="3" y="6" width="44" height="38" rx="3"/>
+      <path d="M3 15h44M9 10h1m5 0h1m5 0h1M12 37V28h6v9zm12 0V22h6v15zm12 0V19h6v18z"/>
+    </symbol>
+    <symbol id="statistics" viewBox="0 0 50 50">
+      <path d="M2 41h46M3 39C12 39 15 9 25 9S38 39 47 39M25 10v31"/>
+      <path d="M25 14v23" stroke="white" stroke-width="3"/><path d="M25 14v23" stroke-dasharray="4 4"/>
+    </symbol>
+    <symbol id="analysis" viewBox="0 0 50 50">
+      <path d="M5 41V28h7v13zM16 41V20h7v21M27 29V11h7V29M38 18V4h7v22"/>
+      <circle cx="34" cy="34" r="11"/><path d="m42 42 7 7"/>
+    </symbol>
+    <symbol id="science" viewBox="0 0 50 50">
+      <path d="M6 4v39h40"/>
+      <g fill="#087b78" stroke="none"><circle cx="14" cy="33" r="2.7"/><circle cx="19" cy="23" r="2.7"/><circle cx="27" cy="28" r="2.7"/><circle cx="31" cy="14" r="2.7"/><circle cx="40" cy="9" r="2.7"/><circle cx="37" cy="21" r="2.7"/></g>
+    </symbol>
+    <symbol id="ml" viewBox="0 0 50 50">
+      <path d="M10 15 25 7 40 15 25 25 10 15m0 0v21l15 7 15-7V15M10 36l15-11 15 11M25 7v18m0 0v18"/>
+      <g fill="white"><circle cx="10" cy="15" r="4.3"/><circle cx="25" cy="7" r="4.3"/><circle cx="40" cy="15" r="4.3"/><circle cx="25" cy="25" r="4.3"/><circle cx="10" cy="36" r="4.3"/><circle cx="25" cy="43" r="4.3"/><circle cx="40" cy="36" r="4.3"/></g>
+    </symbol>
+  </defs>
+  <rect width="650" height="410" fill="url(#grid)" mask="url(#fade)"/>
+  <!-- Conceptual connections, not mandatory pipeline steps. -->
+  <g stroke="#087b78" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".87">
+    <path d="M130 182 C192 182 166 62 246 62H268"/><path d="M130 192 C177 192 208 192 264 192"/><path d="M130 205 C195 205 183 323 248 323 H264"/>
+    <path d="M352 62H402 C465 62 456 90 508 90"/><path d="M356 192H408 C463 192 458 105 508 105"/><path d="M356 323H509"/>
+    <path d="M344 224 C375 244 375 272 344 290" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="white" stroke="#f6ad23" stroke-width="2.5">
+    <circle cx="230" cy="62" r="4"/><circle cx="153" cy="192" r="4"/><circle cx="235" cy="323" r="4"/>
+    <circle cx="483" cy="90" r="4"/><circle cx="381" cy="192" r="4"/><circle cx="382" cy="323" r="4"/><circle cx="488" cy="323" r="4"/>
+  </g>
+  <g fill="white" stroke="#6bb3ae" stroke-width="1.5">
+    <circle cx="81" cy="192" r="49"/><circle cx="310" cy="58" r="42"/><circle cx="310" cy="192" r="46"/>
+    <circle cx="310" cy="323" r="46"/><circle cx="557" cy="97" r="48"/><circle cx="557" cy="323" r="48"/>
+  </g>
+  <g fill="none" stroke="#087b78" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#engineering" x="48" y="159" width="66" height="66"/>
+    <use href="#bi" x="283" y="31" width="54" height="54"/>
+    <use href="#statistics" x="279" y="161" width="62" height="62"/>
+    <use href="#science" x="280" y="293" width="60" height="60"/>
+    <use href="#analysis" x="526" y="66" width="62" height="62"/>
+    <use href="#ml" x="525" y="291" width="64" height="64"/>
+  </g>
+</svg>

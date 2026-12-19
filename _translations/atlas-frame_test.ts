@@ -23,7 +23,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   const bars = {
     hidden: true,
     focused: false,
-    textContent: "",
+    textContent: "⛶",
     attributes: new Map<string, string>(),
     addEventListener(_name: string, callback: () => void) { toggleBars = callback; },
     setAttribute(name: string, value: string) { this.attributes.set(name, value); },
@@ -69,7 +69,6 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   });
   let menuFocused = false;
   const created: MockElement[] = [];
-  const review = { hidden: false };
   const imageLinks = { save: createElement(), png: createElement() };
   imageLinks.save.id = "save";
   imageLinks.png.id = "png";
@@ -92,6 +91,8 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   const figure = { after(value: typeof note) { insertedNote = value; } };
   const treeToggle = createElement();
   const sidebarTitle = createElement();
+  const preferenceSummary = createElement();
+  const preferences = { querySelector: () => preferenceSummary };
   let sidebarHeader: MockElement | undefined;
   const bar = createElement();
   const crumb = {
@@ -113,9 +114,15 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   const touchEvents = new Map<string, (event: TouchEvent) => void>();
   const content = {
     children: [{
+      tagName: "SECTION",
       offsetTop: 0, offsetHeight: 1000,
       getAttribute: () => "Data Analytics",
       querySelector: () => figure,
+    }, {
+      tagName: "FOOTER",
+      offsetTop: 1000, offsetHeight: 50,
+      getAttribute: () => null,
+      querySelector: () => null,
     }],
     clientHeight: 400,
     scrollTop: 0,
@@ -157,8 +164,9 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   const childDocument = {
     getElementById: (id: string) => {
       if (id === "panel") return panel;
+      if (id === "prefs") return preferences;
       if (id === "menu") return menu;
-      if (id === "review") return review;
+      if (id === "review") return null;
       if (id === "content") return content;
       if (id === "layout") return layout;
       if (id === "search") return search;
@@ -253,7 +261,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (insertedNote !== note || noteLink.href !== "#data_analytics_introduction") {
     throw new Error("The topic explanation or its atlas link was not integrated correctly");
   }
-  if (!review.hidden || !layout.hidden) throw new Error("Testing and manual layout controls must be hidden");
+  if (!layout.hidden) throw new Error("Manual layout control must be hidden");
   if (crumb.first.href !== "#data_disciplines" || crumb.first.textContent !== "Disciplines") {
     throw new Error("Non-Tools breadcrumbs must start with Disciplines");
   }
@@ -271,6 +279,9 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       sidebarHeader.children[0] !== sidebarTitle || sidebarHeader.children[1] !== treeToggle ||
       sidebarHeader.children[2]?.className !== "atlas-close") {
     throw new Error("The sidebar controls must share the sticky header");
+  }
+  if (preferenceSummary.textContent !== "Always show samples from ...") {
+    throw new Error("Atlas example preferences must use the requested label");
   }
   for (const [id, link] of Object.entries(imageLinks)) {
     if (link.hasAttribute("download") || link.target !== "_blank" || link.rel !== "noopener noreferrer" ||
@@ -334,7 +345,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   toggleBars();
   if (!bodyClasses.has("atlas-navigation-hidden") || !childBodyClasses.has("atlas-navigation-hidden") ||
       !bars.hidden || !restoreNavigation.focused ||
-      bars.attributes.get("aria-expanded") !== "false" || bars.textContent !== "Show navigation" ||
+      bars.attributes.get("aria-expanded") !== "false" || bars.textContent !== "⛶" ||
       bars.attributes.get("aria-label") !== "Show navigation" || bars.attributes.get("title") !== "Show navigation") {
     throw new Error("Focus view did not hide the site navigation");
   }
@@ -356,7 +367,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   restoreNavigation.callbacks.get("click")?.(clickEvent);
   if (bodyClasses.has("atlas-navigation-hidden") || childBodyClasses.has("atlas-navigation-hidden") ||
       bars.hidden || !bars.focused ||
-      bars.attributes.get("aria-expanded") !== "true" || String(bars.textContent) !== "Hide navigation" ||
+      bars.attributes.get("aria-expanded") !== "true" || String(bars.textContent) !== "⛶" ||
       bars.attributes.get("aria-label") !== "Hide navigation" || bars.attributes.get("title") !== "Hide navigation") {
     throw new Error("Site navigation was not restored");
   }
@@ -381,7 +392,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
 Deno.test("restored explanations point to current atlas graphics and topics", async () => {
   type Topic = { id: string; path?: string };
   type Group = { landing_page: Topic; infographics: Topic[] };
-  type Chapter = { landing_page: Topic; further: Topic; infographics?: Topic[]; groups?: Group[] };
+  type Chapter = { landing_page: Topic; further?: Topic; infographics?: Topic[]; groups?: Group[] };
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } =
     JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const topics = [
@@ -391,7 +402,7 @@ Deno.test("restored explanations point to current atlas graphics and topics", as
       ...(chapter.groups
         ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics])
         : chapter.infographics ?? []),
-      chapter.further,
+      ...(chapter.further ? [chapter.further] : []),
     ]),
   ];
   const allIds = new Set(topics.map((topic) => topic.id));
@@ -424,7 +435,7 @@ Deno.test("Tools menu links only to the current atlas group introductions", asyn
 
 Deno.test("atlas portrait paths and landscape downloads follow the catalog", async () => {
   type ImagePaths = { path: string; share_path: string; png_path: string };
-  type Topic = ImagePaths & { id: string; portrait: ImagePaths };
+  type Topic = ImagePaths & { id: string; portrait: { path: string } };
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; infographics?: Topic[]; groups?: Group[] };
   const root = "assets/data_atlas";
@@ -451,7 +462,7 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
     }
     for (const path of [
       graphic.path, graphic.share_path, graphic.png_path,
-      graphic.portrait.path, graphic.portrait.share_path, graphic.portrait.png_path,
+      graphic.portrait.path,
     ]) {
       if (!(await Deno.stat(`${root}/${path}`)).isFile) throw new Error(`Missing atlas asset ${path}`);
     }
@@ -459,11 +470,10 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
   const compare = await Deno.readTextFile(`${root}/compare.html`);
   const compareData = compare.match(/const data=(.*),by=id=>/)?.[1];
   if (!compareData) throw new Error("Missing comparison catalog");
-  const comparisons: { id: string; path: string; portrait: string; share_path: string }[] = JSON.parse(compareData);
+  const comparisons: { id: string; path: string; portrait: string }[] = JSON.parse(compareData);
   if (comparisons.length !== graphics.length || comparisons.some((item) => {
     const graphic = graphics.find((candidate) => candidate.id === item.id);
-    return !graphic || item.path !== graphic.path || item.portrait !== graphic.portrait.path ||
-      item.share_path !== graphic.share_path;
+    return !graphic || item.path !== graphic.path || item.portrait !== graphic.portrait.path;
   })) throw new Error("Comparison paths differ from the atlas catalog");
 
   const downloadBody = reader.match(/function downloads\(v\)\{([\s\S]*?)\r?\n\}/)?.[1];

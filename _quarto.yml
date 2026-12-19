@@ -1,9 +1,20 @@
 project:
   type: website
-  pre-render: _translations/build-notebooks.ts
+  pre-render:
+    - _translations/build-notebooks.ts
+    - node _translations/build-atlas-examples.js
   post-render: _translations/publish-atlas.ts
   resources:
     - assets/data_atlas
+    - assets/atlas-examples.js
+    - assets/atlas-example-data.js
+    - assets/atlas-example-aliases.js
+    - assets/atlas-example-code.js
+    - assets/atlas-example-output.js
+    - assets/atlas-example-results.json
+    - assets/atlas-highlight-worker.js
+    - assets/atlas-python-worker.js
+    - assets/atlas-python-runtime.js
     - robots.txt
   render:
     - "*.qmd"

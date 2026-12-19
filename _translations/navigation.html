@@ -82,7 +82,16 @@
 
   const enableHoverDropdown = (toggle) => {
     const menu = toggle.parentElement;
+    const dropdownMenu = menu.querySelector(".dropdown-menu");
     let openedByHover = false;
+    const positionDropdown = () => {
+      const bounds = toggle.getBoundingClientRect();
+      dropdownMenu.style.setProperty("--navbar-dropdown-top", `${bounds.bottom}px`);
+      dropdownMenu.style.setProperty("--navbar-dropdown-left", `${bounds.left}px`);
+    };
+    toggle.addEventListener("show.bs.dropdown", positionDropdown);
+    window.addEventListener("resize", positionDropdown);
+    window.addEventListener("scroll", positionDropdown, { passive: true });
     toggle.setAttribute("role", "button");
     toggle.addEventListener("keydown", (event) => {
       if (event.key === " ") {

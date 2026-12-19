@@ -282,6 +282,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const listeners = new Map<string, (event: { pointerType?: string; relatedTarget?: object | null }) => void>();
     const worldNav = {
       classList: { add() {} },
+      querySelector() { return { style: { setProperty() {} } }; },
       focused: false,
       hovered: false,
       contains() { return this.focused; },
@@ -293,6 +294,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const toolsListeners = new Map<string, (event: { pointerType?: string; relatedTarget?: object | null }) => void>();
     const toolsNav = {
       classList: { add() {} },
+      querySelector() { return { style: { setProperty() {} } }; },
       focused: false,
       hovered: false,
       contains() { return this.focused; },

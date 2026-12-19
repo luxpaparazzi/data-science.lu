@@ -19,7 +19,7 @@ Keep the 11 chapters: Data Analytics; Data Preparation & Exploration; Statistics
 Use stable snake_case filenames and chapter directories. Preserve existing IDs, redirects and filenames unless deliberately migrating. Keep standalone shareable SVGs under `sharable-infographs/` with logo and CSS embedded; viewer assets may use shared root logo/CSS only with a compatible embedding strategy (HTML img blocks external SVG resources; object or inline SVG can work). Do not break offline use. Avoid repeated embedded large raster logos, redundant path outlines and brute-force markup; use reusable CSS classes, defs and sensible precision. Keep source generators when available. Never delete originals without approval.
 
 ## Catalogue and learning resources
-Maintain `infographics.json` as the source of truth: ordered chapters/infographics, unique IDs, names, relative paths, share_path, also_in, redirects, examples, map_links and percentage hotspots. Add a relevant DataCamp lesson name and direct URL per infographic where verified, plus course name/link. Mark supporting rather than direct matches honestly. Up to three relevant LinkedIn lessons from completed courses; assume all lessons watched when course completed, with evidence `course_completed` and watch_status `assumed_watched`. Use actual export, not guessed history. At each chapter end add `go_further`: curated DataCamp and LinkedIn courses, YouTube educational videos/channels, and books when useful. Verify URLs and distinguish course, lesson, channel and search links; do not fabricate links. No forced resource when no suitable match exists.
+Maintain `infographics.json` as the source of truth: ordered chapters/infographics, unique IDs, names, relative paths, share_path, also_in, redirects, examples, map_links and percentage hotspots. Add a relevant DataCamp lesson name and direct URL per infographic where verified, plus course name/link. Mark supporting rather than direct matches honestly. Up to three relevant LinkedIn lessons from completed courses; assume all lessons watched when course completed, with evidence `course_completed` and watch_status `assumed_watched`. Use actual export, not guessed history. Add relevant resources to each follow-up topic. Verify URLs and distinguish course, lesson, channel and search links; do not fabricate links. No forced resource when no suitable match exists.
 
 ## Reader and release checks for v6
 Keep Data Disciplines first. Keep Python libraries together as adjacent Tools topics. Link Git only to relevant version control material.
@@ -31,26 +31,65 @@ Keep infographics.json synchronized with the embedded catalog in index.html. Val
 Only Tools uses three levels. Its groups are Python, SQL and Git. All other chapters list topics directly and open their overview on click. Match breadcrumb depth to the menu. Preserve SVG and 2000 px PNG downloads.
 
 ## Version 11
-Each chapter ends with its own Go further page without artwork or downloads. Explain two important gaps, include two short reading suggestions. Preserve Tools as the only third-level menu. Use the same centred maximum width for all topics, 68rem on wide screens. Map links to enclosing cards where unambiguous. Otherwise enlarge the transparent target and highlight it on hover and keyboard focus. Check for overlaps.
+Each chapter except Tools ends with its own Go further page without artwork or downloads. Choose only useful follow-up topics. Preserve Tools as the only third-level menu. Use the same centred maximum width for all topics, 68rem on wide screens. Map links to enclosing cards where unambiguous. Otherwise enlarge the transparent target and highlight it on hover and keyboard focus. Check for overlaps.
 
 ## Version 12
-Tools and its three group headings open their own introductions. Keep the chapter and group landing pages in the reading order. Place further after the last group or topic in each chapter. Show SVG and PNG controls only on graphics. Include a compact external documentation list for every example using docs entries with name and url. Identify SQL dialect differences.
+Tools and its three group headings open their own introductions. Keep the chapter and group landing pages in the reading order. In Tools, end each of Python, SQL and Git with its own collapsible Go further page. Finish Tools with Other tools, a sibling of the three groups. Include only alternatives without dedicated Atlas coverage, with a specific use case and starter resource. Never add a generic Tools follow-up. Show SVG and PNG controls only on graphics. Keep docs entries with name and URL attached to each example in the catalogue. Render each snippet’s deduplicated documentation links immediately below its code inside the matching technology section. Keep dialect and library names visible. Never regroup by domain or add nested documentation controls. Identify SQL dialect differences.
 
 ## Version 13
-Keep SQL examples multiline, with indented projections, subqueries and window functions. Include relevant Microsoft Learn documentation for each SQL block. Keep Copy in the code header. Avoid course lists on Go further pages.
+Keep SQL examples multiline, with indented projections, subqueries and window functions. Include relevant Microsoft Learn documentation for each SQL block. Keep Copy in the code header. Include a specific course or chapter on each Go further topic only when it directly teaches the technique.
 
 ## Version 15
-Use “External ressources” for lessons, books with section and edition-specific page references, and up to two relevant YouTube videos. Under Go further, keep only practical one-sentence reminders. Place resources under each topic without a shared reading footer or second heading.
+Use “External resources” for lessons, books with section and edition-specific page references, and up to two relevant YouTube videos. Under Go further, keep only practical one-sentence reminders. Place resources under each topic without a shared reading footer or second heading.
 
 ## Approved responsive behaviour from version 17
 
-Extract the complete folder before opening index.html or compare.html. Both work with local relative paths. Keep one portrait SVG and matching double-resolution PNG per original. Set the portrait paths, dimensions, name and percentage hotspots in infographics.json and its embedded reader copy. Check text bounds and preserve every relationship when rearranging dense diagrams. Keep links to related topics outside the downloadable artwork.
+Extract the complete folder before opening index.html or compare.html. Both work with local relative paths. Keep one portrait SVG per original for display only. Do not generate or package portrait PNGs. Set the portrait paths, dimensions, name and percentage hotspots in infographics.json and its embedded reader copy. Check text bounds and preserve every relationship when rearranging dense diagrams. Keep links to related topics outside the downloadable artwork.
 
-Auto selects portrait when the viewport is portrait, the reading pane is taller than wide or its width is at most 45rem. Preserve the manual layout override. SVG and PNG links always open the landscape graphics, regardless of the displayed orientation. Use relative CSS sizing for containers.
+Auto selects portrait when the viewport is portrait, the reading pane is taller than wide or its width is at most 45rem. Preserve the manual layout override for viewing only. Use relative CSS sizing for containers.
 
 Compare the two SVGs directly. Fit both complete drawings initially. Reading size allows a portrait width in centimetres. Calibrate using the measured line after a change in display or browser zoom. Arrow keys change pairs. Review flags use local browser storage when available.
 
-Choose Go further topics that build directly on chapter evidence. Explain the missing step using a worked example from the chapter. Never add filler to meet a topic count.
+Choose Go further topics that build on chapter evidence and teach a concrete additional technique useful in professional practice. Check existing infographics and examples for duplication. Name the technique precisely and define its practical application in one or two short sentences. Use a direct chapter, section, specific lesson, exercise or video that actually teaches it. No generic link lists, tangential book sections or filler to meet a topic count.
 
 ## Portrait layout in version 29
 Use the landscape SVG as the source for both orientations. Preserve wording, colours, formulas, data, diagrams and reading order. Keep graphs and examples inside their topic. Keep comparison columns together. Stack independent panels and keep shared comparisons aligned within the reader width. Check both orientations with compare.html and test the reader after rotation.
+
+## Stable paths and landscape downloads
+
+Never include release numbers, dates or build IDs in directory names. Preserve the same directory tree across releases, including the archive root. Only the ZIP filename may carry a release suffix. Use portrait/ only for display SVGs. Never create portrait/png/ or any portrait PNG, and do not store portrait download fields. Keep the chapter directories, png/ and sharable-infographs/ stable. Update the JSON catalogue, embedded catalogue and comparison viewer together.
+
+Always download the landscape original for the current topic. Resolve SVG from the top-level share_path and PNG from the top-level png_path. Never use the display edition or a portrait filename for downloads. Hide both controls on pages without artwork. Before release, check the archive for versioned directories and stale paths. Test both links in automatic, portrait and landscape modes after navigation and rotation.
+
+## Reader content
+
+Match each calculation and diagram to short snippets using the illustrated inputs, units and conventions. Separate calculations from plotting. Avoid unrelated examples and full scripts. Check numerical results against the artwork.
+Use one responsive row of Videos, Readings and Courses; stack columns on narrow displays. Within each category list free resources first, then narrow, pale green “free” and pale orange “paid” bars with small, quiet vertical labels beside their respective lists without a separator line followed by subscription/paid entries. Omit empty categories and empty price sections. Classify DataCamp and LinkedIn Learning lessons as Courses with course and lesson titles and provider in parentheses. Merge books with readings, preserve sections and page numbers, link legitimate free editions and identify providers in parentheses. Label links with the actual destination. Choose relevant Wikipedia articles, DataCamp and LinkedIn lessons, and Packt chapters only where useful. Style Go further as distinct cards, with resources per topic.
+
+## Reader controls
+Place related links as centred, subtly outlined buttons directly below the graphic, prefixed with “related: ”. Group examples by technology in collapsed sections with only the section name and native disclosure arrow. Keep the navigation checkboxes for default expansion and save preferences locally. Each example must copy its own code after grouping. Keep external resources separate from code documentation. Each collapsible section has one toggle at the top and no footer button. Make Go further collapsible per chapter. Place Open by default directly beneath the Atlas title, before search. Only SQL, Python and Git are selectable. Put packaging examples under Python. Go further and External resources always start collapsed. Ignore obsolete preferences. Keep compare.html for standalone testing only and omit its navigation button. Include concise plotting examples alongside calculations for quantitative charts. Use the illustrated data wherever available and label simulated data.
+
+Use the section name alone on each disclosure in both states. Keep documentation immediately below its snippet with a minimal gap. Format each documentation link as function or topic (package or platform). Use middle dots only between links in this row.
+
+Use the same small, muted, regular-weight style for “Documentation:” and “related:”. Identify SQL Server in the code header. Give collapsed headers a slightly stronger tint and weight to mark section endings. Do not insert a horizontal divider before them.
+
+For Go further, start with a small practical task readers can try after the chapter. Lead with an accessible example, tutorial or interactive exercise. Keep deeper theory optional.
+
+For SQL only, use compact aligned documentation rows under each snippet in this order: SQL Server, MariaDB, PostgreSQL, Tutorials. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
+
+Place plot snippets in a separate Python plots disclosure immediately before other examples, controlled by the same Python preference. Include imports, runnable example inputs and an explicit display call. Verify that each plot creates a figure when executed independently.
+
+## Code example titles
+Start with the exact concept, formula, chart or procedure named in the graphic. Add the specific calculation or plotted feature when needed. Distinguish calculations from plots. Avoid standalone example numbers, chapter titles repeated without detail and vague verbs. Check the heading against both the graphic and the code. The renderer adds the technology.
+
+## Documentation for every example
+Check each snippet independently, including plot blocks. Link the operations that teach the calculation, chart or workflow to their official function, method or command pages. Verify imports, aliases and receiver types. Use function (package) separated by middle dots. Omit incidental setup, print calls, broad indexes and unrelated tutorials. Use a focused language section for syntax. Keep links immediately beneath their own example.
+Separate SQL by dialect. Use local names and distinguish alternatives from exact equivalents. Omit irrelevant dialects. Keep only tutorials that teach the specific operation.
+Before release verify destinations, anchors, duplicates, coverage and rendered placement. Keep the embedded catalog synchronized with infographics.json.
+
+## Formula and chart coverage
+Inventory every formula, worked example and chart panel in the actual infographic before writing code. Match each to a short runnable snippet using the displayed data, notation and assumptions. Distinguish theoretical distributions from simulations and known parameters from estimates. Reproduce every comparison panel on the same scales as the graphic. Verify numerical results and execute each plot independently. Count rendered panels, not just code blocks.
+
+## Independent examples and verification
+Keep the calculation or chart short. Supply any missing inputs, imports or trained model in an optional setup disclosure immediately above the snippet. Include this setup in Copy and verify each combined example in a fresh namespace. Clearly identify templates, files and external dependencies. Use disposable fixtures for files, local substitutes for network calls and dummy credentials for tests.
+Run both plot and calculation examples. Test numerical agreement separately from execution and rendering. A passing page count or snippet count does not establish coverage. Match the data, scale, number of panels and decisions illustrated, and identify any illustrative assumptions.

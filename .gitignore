@@ -17,6 +17,8 @@
 
 # Python environments and caches
 /.venv/
+/node_modules/
+/assets/atlas-example-results.json
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

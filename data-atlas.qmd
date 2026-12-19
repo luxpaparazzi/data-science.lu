@@ -10,14 +10,15 @@ format:
     toc: false
 ---
 
-<iframe id="atlas-reader" title="The Data Atlas: topics, infographics and examples"></iframe>
-<button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation" hidden>Hide navigation</button>
+<iframe id="atlas-reader" title="The Data Atlas: topics, infographics and examples" allowfullscreen></iframe>
+<button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation" hidden>⛶</button>
 <noscript><p>JavaScript is required to use the Data Atlas.</p></noscript>
 
 ::: {#atlas-notes hidden="hidden"}
 {{< include _translations/atlas-notes.qmd >}}
 :::
 
+<script src="assets/atlas-examples.js"></script>
 <script>
 (() => {
   const frame = document.getElementById("atlas-reader");
@@ -40,11 +41,16 @@ format:
     style.textContent = `
       main { grid-template-columns: minmax(0, 1fr); }
       aside { display: none; position: fixed; inset: 0 auto 0 0;
-        width: min(320px, 85vw); z-index: 10; box-shadow: 0 0 24px #0005; }
-      aside.show { display: block; }
-      .atlas-sidebar-header { position: sticky; top: 0; z-index: 1; display: flex;
-        align-items: center; min-height: 54px; margin: -10px -10px 0; padding: 0 10px; background: white; }
-      .atlas-sidebar-header b { flex: 1; min-width: 0; }
+        width: min(320px, 85vw); z-index: 10; box-shadow: 0 0 24px #0005;
+        flex-direction: column; overflow: hidden; padding: 0; }
+      aside.show { display: flex; }
+      .atlas-sidebar-header { display: flex; flex: none;
+        align-items: center; min-height: 44px; padding: 0 10px; background: white; }
+      .atlas-sidebar-header b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
+      #prefs { margin: 0 10px 4px; }
+      #prefs > summary { font-size: 12px; font-weight: 500; color: #526b79; }
+      #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
+        overscroll-behavior: contain; padding: 8px 10px 10px; }
       #toggle { display: inline-flex; align-items: center; justify-content: center;
         width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #526b79; }
       #toggle:hover, #toggle:focus-visible { background: #edf7f7; color: #006e76; }
@@ -79,11 +85,14 @@ format:
       .atlas-note p:last-child, .atlas-note ul:last-child { margin-bottom: 0; }
       .atlas-note li { margin: 4px 0; }
       .atlas-note a { text-decoration: underline; text-underline-offset: 2px; }
+      .atlas-cookie-footer { padding: 24px; text-align: center; }
+      .atlas-cookie-footer button { border: 0; background: transparent; color: #526b79;
+        text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .atlas-close { display: block; min-width: 44px; min-height: 44px;
         font-size: 24px; line-height: 1; }
       @media (min-width: 1200px) {
         main { grid-template-columns: 275px minmax(0, 1fr); }
-        aside, aside.show { display: block; position: static; width: auto; box-shadow: none; }
+        aside, aside.show { display: flex; position: static; width: auto; box-shadow: none; }
         #menu, .atlas-close { display: none; }
         .atlas-restore { width: 60px; height: 60px; }
         .atlas-restore img { max-width: 60px; max-height: 56px; }
@@ -99,6 +108,18 @@ format:
       }
     `;
     doc.head.append(style);
+    const cookiePreferences = document.getElementById("open_preferences_center");
+    if (cookiePreferences) {
+      cookiePreferences.addEventListener("click", (event) => event.preventDefault());
+      const footer = doc.createElement("footer");
+      footer.className = "atlas-cookie-footer";
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.textContent = cookiePreferences.textContent;
+      button.addEventListener("click", () => cookiePreferences.click());
+      footer.append(button);
+      doc.getElementById("content").append(footer);
+    }
     const updateBreadcrumb = () => {
       const first = crumb.querySelector("a");
       if (!first) return;
@@ -115,7 +136,8 @@ format:
     };
     new MutationObserver(updateBreadcrumb).observe(crumb, { childList: true });
     updateBreadcrumb();
-    doc.getElementById("review").hidden = true;
+    const review = doc.getElementById("review");
+    if (review) review.hidden = true;
     doc.getElementById("layout").hidden = true;
     const imageLinks = ["save", "png"].map((id) => doc.getElementById(id));
     const removeDownloads = () => imageLinks.forEach((link) => {
@@ -192,6 +214,7 @@ format:
     sidebarHeader.append(toggleTree);
     sidebarHeader.append(close);
     panel.prepend(sidebarHeader);
+    doc.getElementById("prefs").querySelector("summary").textContent = "Always show samples from ...";
     const languageLinks = [];
     const updateLanguageLinks = () => {
       languageLinks.forEach((link) => {
@@ -297,7 +320,7 @@ format:
     window.addEventListener("popstate", syncReader);
     const content = doc.getElementById("content");
     const topicLinks = Array.from(tree.querySelectorAll("a[href^='#']"));
-    const sections = Array.from(content.children);
+    const sections = Array.from(content.children).filter((element) => element.tagName === "SECTION");
     const matchingOrder = topicLinks.length === sections.length && topicLinks.every((link, index) =>
       link.closest("summary") || link.textContent.trim() === sections[index].getAttribute("aria-label"));
     if (matchingOrder) {
@@ -355,7 +378,7 @@ format:
     let position = { hash: initialHash, fraction: 0 };
     const rememberPosition = () => {
       if (syncing) return;
-      const sections = Array.from(content.children);
+      const sections = Array.from(content.children).filter((element) => element.tagName === "SECTION");
       let index = sections.length - 1;
       const reference = content.scrollTop + Math.min(160, content.clientHeight * 0.25);
       while (index > 0 && sections[index].offsetTop > reference) index--;
@@ -376,7 +399,7 @@ format:
         requestAnimationFrame(() => {
           replace(null, "", hash);
           child.dispatchEvent(new Event("hashchange"));
-          const sections = Array.from(content.children);
+          const sections = Array.from(content.children).filter((element) => element.tagName === "SECTION");
           const section = sections.find((item) => item.offsetTop >= content.scrollTop - 1);
           if (section) content.scrollTop += fraction * section.offsetHeight;
           requestAnimationFrame(() => {
@@ -402,9 +425,9 @@ format:
       doc.body.classList.toggle("atlas-navigation-hidden", hidden);
       closeSearch(false);
       panel.classList.remove("show");
-      bars.textContent = hidden ? "Show navigation" : "Hide navigation";
-      bars.setAttribute("aria-label", bars.textContent);
-      bars.setAttribute("title", bars.textContent);
+      const label = hidden ? "Show navigation" : "Hide navigation";
+      bars.setAttribute("aria-label", label);
+      bars.setAttribute("title", label);
       bars.setAttribute("aria-expanded", String(!hidden));
       bars.hidden = hidden;
       (hidden ? restoreNavigation : bars).focus();

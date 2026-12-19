@@ -11,8 +11,6 @@
   "Population, Sampling Distributions and Standard Error\u0000Estimate standard errors for a mean and a binary proportion": "63d8284d0f596aab4d59886d7ea70224d34f8a7c77560024482e85b5bca31de6",
   "Experimental Design\u0000Block randomization by clinic": "3a208a8cbd2b741ecfdacaa11833f0241baca55b7ce09455cbc849eed46e8032",
   "Comparative Analysis and Benchmarking\u0000Benchmarking — regional average revenue versus the overall mean": "112a27545e4d74396000fb809cc7b7f6118dc84daf6606bdb34a87edc3dcde04",
-  "Time Series\u0000Month-to-month revenue change with LAG": "edfc035b3eb5cea7cc522ca719104b7169a69b92b77dae11144b81880f52b0bb",
-  "Time Series\u0000Moving average and year-over-year comparison": "3bb8f9292b846d439e365011fc90e9f079b54603b71cf22043ca0e13f65a73ec",
   "Segmentation and Cohort Analysis\u0000Cohort analysis — active customers by month since signup": "02eb8f98923c1d3f1793797927d1e317eb1a87d9e2726a925f7d3d5c4dfdfc55",
   "Diagnostic Analysis and Business Drivers\u0000Revenue drivers — units sold and weighted average price": "b8d4fe58240db864f959fbf06415fb012e62bed6937a34117333da5449eb853e",
   "Model Evaluation and Performance Metrics\u0000Confusion matrix — count true and false positives and negatives": "cb8f7be11983dcac17946d194b3c11626616b776b53684894b374e791f8c136b",
@@ -33,8 +31,6 @@
   "Analytical Architecture and Performance\u0000Covering index — filter by date and read revenue": "8be4a3593314ef37c7cd9c17cd80f26fe39234534d93d7fbed7d9ec485672938",
   "KPIs and Performance Measurement\u0000KPI attainment — divide total actuals by total targets": "fee71e59c6ff517c700ad24bc847d78b100653a99553131fc4e4a0e885563cb4",
   "KPIs and Performance Measurement\u0000Distinguish percentage points from relative change": "7741305f667bd1036873bb8aa13969d9f25a9f43dcf5860c57f0824d48926240",
-  "Time Intelligence\u0000Year-to-date revenue — sum sales through the reporting date": "3c9693e229aa24d6c943e7b8872bc8e67c08588d36d28dfb8cfbd06412dd50df",
-  "Time Intelligence\u0000Month, quarter and previous-year comparison": "bf4ac7587cbc91659b0ccb152ea90f8ef5c0c61b8971412275f5e2ed513f2769",
   "SQL Basics\u0000SELECT, DISTINCT and aliases": "9ffcf0b1321429d4e86746c7306840d8b71a5ea3b55aa16275bac91b0e187380",
   "SQL Basics\u0000WHERE and logical operators": "0493b037a620906cbc3ca4220c78081c24f8a9f4e6f37ac60453591350454872",
   "SQL Basics\u0000JOIN and relationships": "3c002d97f833e441ca57fc36e3abc6d75377758b37e3dba3dea52a50c68749a5",
@@ -48,5 +44,9 @@
   "SQL Advanced\u0000Ranking and top N per group": "14ad00c4795d6c3cd023e90219b96701165c1550e935b8726a7be74ed4f6a318",
   "SQL Advanced\u0000LAG, LEAD and rolling windows": "6628a3070076c89e17f5d7e46d336a407f69ee90bc506e851fe027534acc6eed",
   "SQL Advanced\u0000Conditional aggregation and correlated subqueries": "f505a7cb5754f4177d1681e145139d7ed1740d460f627ec5408b16f55180e876",
-  "SQL Advanced\u0000GROUP BY, aggregate and HAVING": "af3d785d77b7d5e0dcb646bd43b719d33789677a9857e500ac64ad22775329d6"
+  "SQL Advanced\u0000GROUP BY, aggregate and HAVING": "af3d785d77b7d5e0dcb646bd43b719d33789677a9857e500ac64ad22775329d6",
+  "Time Series: Trends and Seasonality\u0000Month-to-month revenue change with LAG": "edfc035b3eb5cea7cc522ca719104b7169a69b92b77dae11144b81880f52b0bb",
+  "Time Series: Trends and Seasonality\u0000Moving average and year-over-year comparison": "3bb8f9292b846d439e365011fc90e9f079b54603b71cf22043ca0e13f65a73ec",
+  "Time Intelligence: MTD, QTD and YTD\u0000Year-to-date revenue — sum sales through the reporting date": "3c9693e229aa24d6c943e7b8872bc8e67c08588d36d28dfb8cfbd06412dd50df",
+  "Time Intelligence: MTD, QTD and YTD\u0000Month, quarter and previous-year comparison": "bf4ac7587cbc91659b0ccb152ea90f8ef5c0c61b8971412275f5e2ed513f2769"
 }

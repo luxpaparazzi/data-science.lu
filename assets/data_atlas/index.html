@@ -279,8 +279,8 @@ function resources(v,small=false){
   const groups=new Map();
   for(const b of v.books||[]){
    if(Boolean(b.free)!==free)continue;
-   if(!groups.has(b.title))groups.set(b.title,{b,sections:[]});
-   groups.get(b.title).sections.push('§ '+esc(b.section)+' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages))
+   if(!groups.has(b.title + (b.url || "")))groups.set(b.title + (b.url || ""),{b,sections:[]});
+   groups.get(b.title + (b.url || "")).sections.push(esc(b.section)+(b.pages ? ' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages) : ''))
   }
   return [...groups.values()].map(({b,sections})=>{
    const title=esc(b.title);

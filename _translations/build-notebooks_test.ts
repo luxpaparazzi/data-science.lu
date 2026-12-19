@@ -33,6 +33,8 @@ Deno.test("new and changed content falls back to English without losing translat
     await write("demo.qmd", "Demo");
     await write("experiments.qmd", "Experiments");
     await write("posts/article.qmd", "Article");
+    await write("atlas/internal.qmd", "Atlas build source");
+    await write("archive/retired.qmd", "Archived source");
     await write("fr/posts/article.qmd", "Article français");
     await write("fr/existing.qmd", "French page");
     await write("de/existing.qmd", "German page");

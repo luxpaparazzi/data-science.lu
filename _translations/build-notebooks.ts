@@ -15,7 +15,8 @@ async function pages(directory = ""): Promise<string[]> {
   const result: string[] = [];
   for await (const entry of Deno.readDir(directory || ".")) {
     if (entry.name.startsWith(".") || entry.name.startsWith("_") ||
-        entry.name === "node_modules" || (!directory && ["fr", "de"].includes(entry.name))) {
+        entry.name === "node_modules" ||
+        (!directory && ["fr", "de", "atlas", "archive"].includes(entry.name))) {
       continue;
     }
     const path = directory ? `${directory}/${entry.name}` : entry.name;

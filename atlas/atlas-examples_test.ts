@@ -1,4 +1,4 @@
-import { sampleSetup } from "../assets/atlas-example-data.js";
+import { sampleSetup } from "./runtime/atlas-example-data.js";
 
 Deno.test("illustrative setups target current Python examples", async () => {
   type Topic = { name: string; examples?: { title: string; language: string }[] };

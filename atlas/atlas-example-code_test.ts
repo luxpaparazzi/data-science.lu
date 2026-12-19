@@ -1,4 +1,4 @@
-import { displayCode } from "../assets/atlas-example-code.js";
+import { displayCode } from "./runtime/atlas-example-code.js";
 
 Deno.test("time-series plot follows the number of edited sales values", async () => {
   const catalogue = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));

@@ -14,7 +14,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await Deno.copyFile(catalog, `${root}/assets/data_atlas/infographics.json`);
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
-    await write("_site/assets/atlas-reader.html", "<!doctype html><title>Site reader</title>");
+    await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
+    await write("atlas/runtime/atlas-catalog.js", "site runtime");
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
     await write("_site/data-atlas.html", "<html><head></head><body></body></html>");
@@ -34,6 +35,22 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
 
     if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/index.html`) !== reader) {
       throw new Error("The supplied atlas resource was modified");
+    }
+    if (await Deno.readTextFile(`${root}/_site/assets/atlas-catalog.js`) !== "site runtime") {
+      throw new Error("The Atlas runtime was not published at its existing URL");
+    }
+    const retiredRedirect = await Deno.readTextFile(`${root}/_site/retired-code-snippets-analysis.html`);
+    const retiredScript = retiredRedirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    if (!retiredScript) throw new Error("Missing archived page redirect");
+    const archivedLocation = {
+      hash: "#operational-and-analytical-queries",
+      search: "?source=old",
+      destination: "",
+      replace(value: string) { this.destination = value; },
+    };
+    new Function("location", retiredScript)(archivedLocation);
+    if (archivedLocation.destination !== "/data-atlas.html?source=old#oltp_vs_olap") {
+      throw new Error(`Incorrect archived page redirect: ${archivedLocation.destination}`);
     }
     const redirect = await Deno.readTextFile(`${root}/_site/business-intelligence-foundations.html`);
     const script = redirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];

@@ -414,7 +414,7 @@ Deno.test("restored explanations point to current atlas graphics and topics", as
   ];
   const allIds = new Set(topics.map((topic) => topic.id));
   const graphicIds = new Set(topics.filter((topic) => topic.path).map((topic) => topic.id));
-  const notes = await Deno.readTextFile("_translations/atlas-notes.qmd");
+  const notes = await Deno.readTextFile("atlas/atlas-notes.qmd");
   const noteIds = [...notes.matchAll(/data-topic="([^"]+)"/g)].map((match) => match[1]);
   const links = [...notes.matchAll(/\]\(#([^)]+)\)/g)].map((match) => match[1]);
   if (!noteIds.length || new Set(noteIds).size !== noteIds.length ||
@@ -448,8 +448,8 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
   const root = "assets/data_atlas";
   const catalogText = await Deno.readTextFile(`${root}/infographics.json`);
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } = JSON.parse(catalogText);
-  const reader = await Deno.readTextFile("assets/atlas-reader.html");
-  const loader = await Deno.readTextFile("assets/atlas-catalog.js");
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const loader = await Deno.readTextFile("atlas/runtime/atlas-catalog.js");
   if (!reader.includes('src="atlas-catalog.js"') || !loader.includes("data_atlas/infographics.json")) {
     throw new Error("The site reader must load the supplied catalogue independently");
   }
@@ -499,7 +499,7 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
 });
 
 Deno.test("example interpretations and Go further resources are rendered directly", async () => {
-  const reader = await Deno.readTextFile("assets/atlas-reader.html");
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const functions = ["resources", "documentation", "fold", "formatted", "examples", "references"]
     .map((name) => {
       const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];

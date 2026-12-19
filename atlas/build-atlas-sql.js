@@ -1,20 +1,20 @@
 import { createHash } from "node:crypto";
 import { copyFile, readFile, writeFile } from "node:fs/promises";
 import initSqlJs from "sql.js";
-import { sqlSetup } from "../assets/atlas-sql-data.js";
-import { atlasPages, mergeAtlasDeltas } from "../assets/atlas-catalog-deltas.js";
-import { executeSql } from "../assets/atlas-sql-runtime.js";
+import { sqlSetup } from "./runtime/atlas-sql-data.js";
+import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { executeSql } from "./runtime/atlas-sql-runtime.js";
 
 await Promise.all(["sql-wasm.js", "sql-wasm.wasm"].map((file) =>
-  copyFile(`node_modules/sql.js/dist/${file}`, `assets/${file}`)
+  copyFile(`node_modules/sql.js/dist/${file}`, `atlas/runtime/${file}`)
 ));
 
 const SQL = await initSqlJs();
 const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
-const deltas = JSON.parse(await readFile("assets/atlas-git-output.json", "utf8"));
+const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
-const reviewed = JSON.parse(await readFile("_translations/atlas-reviewed-sql.json", "utf8"));
+const reviewed = JSON.parse(await readFile("atlas/atlas-reviewed-sql.json", "utf8"));
 const results = {};
 let skipped = 0;
 let failed = 0;
@@ -37,6 +37,6 @@ for (const topic of atlasPages(catalogue)) {
     results[key] = { source: example.code, code, ...result };
   }
 }
-await writeFile("assets/atlas-sql-results.json", JSON.stringify({ setup: sqlSetup, examples: results }));
+await writeFile("atlas/runtime/atlas-sql-results.json", JSON.stringify({ setup: sqlSetup, examples: results }));
 console.log(`Atlas SQL results: ${Object.keys(results).length} reviewed, ${failed} failed, ${skipped} not reviewed.`);
 if (failed) process.exitCode = 1;

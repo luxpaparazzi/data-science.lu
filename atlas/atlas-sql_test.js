@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import initSqlJs from "sql.js";
-import { sqlSetup } from "../assets/atlas-sql-data.js";
-import { sqliteCode } from "../assets/atlas-sql-code.js";
-import { executeSql } from "../assets/atlas-sql-runtime.js";
+import { sqlSetup } from "./runtime/atlas-sql-data.js";
+import { sqliteCode } from "./runtime/atlas-sql-code.js";
+import { executeSql } from "./runtime/atlas-sql-runtime.js";
 
 const SQL = await initSqlJs();
 

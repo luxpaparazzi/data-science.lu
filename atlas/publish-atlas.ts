@@ -139,6 +139,29 @@ const pages: Record<string, LegacyPage> = {
     },
   },
   "sql.html": { target: "sql_basics", anchors: { "advanced-sql": "sql_advanced" } },
+  "retired-code-snippets.html": { target: "data_disciplines", anchors: {} },
+  "retired-code-snippets-analysis.html": {
+    target: "data_analytics_introduction",
+    anchors: {
+      "descriptive-and-diagnostic-analysis": "data_analytics_introduction",
+      "prediction-and-a-constrained-decision": "logistic_regression",
+      "comparing-visual-encodings": "data_visualization_principles",
+      "a-validated-in-memory-etl-example": "etl_elt_data_pipelines",
+      "operational-and-analytical-queries": "oltp_vs_olap",
+    },
+  },
+  "retired-code-snippets-python.html": {
+    target: "pandas_sampling",
+    anchors: {
+      "load-and-inspect-a-csv": "pandas_sampling",
+      "transform-and-aggregate": "pandas_advanced",
+      "pythons-random-module": "sampling_methods",
+      "numpys-legacy-random-api": "sampling_methods",
+      "simulate-distributions": "sampling_distributions_standard_error",
+      "numpys-recommended-generator": "sampling_methods",
+    },
+  },
+  "retired-code-snippets-sql.html": { target: "sql_basics", anchors: {} },
 };
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
@@ -168,11 +191,13 @@ for (const [path, page] of Object.entries(pages)) {
   const paths = path === "data-disciplines.html" ? [path, `fr/${path}`, `de/${path}`] : [path];
   for (const output of paths) {
     const file = `_site/${output}`;
-    try {
-      await Deno.stat(file);
-    } catch (error) {
-      if (error instanceof Deno.errors.NotFound) continue;
-      throw error;
+    if (!path.startsWith("retired-code-snippets")) {
+      try {
+        await Deno.stat(file);
+      } catch (error) {
+        if (error instanceof Deno.errors.NotFound) continue;
+        throw error;
+      }
     }
     const fallback = `${atlas}#${page.target}`;
     const script = `const aliases=${JSON.stringify(page.anchors)},ids=${JSON.stringify(ids)};` +
@@ -187,6 +212,13 @@ for (const [path, page] of Object.entries(pages)) {
       `<body><p>This page has moved to <a href="${fallback}">The Data Atlas</a>.</p></body></html>`;
     await Deno.writeTextFile(file, html);
   }
+}
+
+// Publish the site-owned runtime at its existing URLs, separately from its build sources.
+await Deno.mkdir("_site/assets", { recursive: true });
+for await (const entry of Deno.readDir("atlas/runtime")) {
+  if (!entry.isFile) throw new Error(`Unexpected Atlas runtime entry: ${entry.name}`);
+  await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
 }
 
 // The supplied standalone reader and all of its assets are copied without modification.

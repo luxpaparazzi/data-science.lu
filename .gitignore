@@ -18,10 +18,10 @@
 # Python environments and caches
 /.venv/
 /node_modules/
-/assets/atlas-example-results.json
-/assets/atlas-sql-results.json
-/assets/sql-wasm.js
-/assets/sql-wasm.wasm
+/atlas/runtime/atlas-example-results.json
+/atlas/runtime/atlas-sql-results.json
+/atlas/runtime/sql-wasm.js
+/atlas/runtime/sql-wasm.wasm
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

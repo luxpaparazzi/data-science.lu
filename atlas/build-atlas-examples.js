@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
-import { atlasPages, mergeAtlasDeltas } from "../assets/atlas-catalog-deltas.js";
+import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 
 const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
-const deltas = JSON.parse(await readFile("assets/atlas-git-output.json", "utf8"));
+const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
-const reviewed = JSON.parse(await readFile("_translations/atlas-reviewed-examples.json", "utf8"));
+const reviewed = JSON.parse(await readFile("atlas/atlas-reviewed-examples.json", "utf8"));
 const pages = atlasPages(catalogue);
 const results = {};
 const seen = new Set();
@@ -64,6 +64,6 @@ for (const page of pages) {
   }
 }
 if (worker) await worker.terminate();
-await writeFile("assets/atlas-example-results.json", JSON.stringify(results));
+await writeFile("atlas/runtime/atlas-example-results.json", JSON.stringify(results));
 console.log(`Atlas example results: ${executed} executed, ${failed} failed, ${seen.size - executed} not reviewed.`);
 if (failed) process.exitCode = 1;

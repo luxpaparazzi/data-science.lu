@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { atlasPages, mergeAtlasDeltas } from "../assets/atlas-catalog-deltas.js";
+import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 
 test("Git outputs merge only into matching catalogue examples", async () => {
   const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
-  const deltas = JSON.parse(await readFile("assets/atlas-git-output.json", "utf8"));
+  const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
   const original = JSON.stringify(source);
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   assert.deepEqual(unmatched, []);

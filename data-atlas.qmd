@@ -15,7 +15,7 @@ format:
 <noscript><p>JavaScript is required to use the Data Atlas.</p></noscript>
 
 ::: {#atlas-notes hidden="hidden"}
-{{< include _translations/atlas-notes.qmd >}}
+{{< include atlas/atlas-notes.qmd >}}
 :::
 
 <script src="assets/atlas-examples.js"></script>

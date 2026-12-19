@@ -1,4 +1,4 @@
-import { executePython } from "../assets/atlas-python-runtime.js";
+import { executePython } from "./runtime/atlas-python-runtime.js";
 
 Deno.test("Python worker returns a usable error and can run another example", async () => {
   let closedFigures = false;

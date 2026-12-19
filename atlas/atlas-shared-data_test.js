@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loadPyodide } from "pyodide";
 import initSqlJs from "sql.js";
-import { executePython } from "../assets/atlas-python-runtime.js";
-import { executeSql } from "../assets/atlas-sql-runtime.js";
-import { sharedPythonSetup } from "../assets/atlas-shared-python-data.js";
-import { sqlSetup } from "../assets/atlas-sql-data.js";
+import { executePython } from "./runtime/atlas-python-runtime.js";
+import { executeSql } from "./runtime/atlas-sql-runtime.js";
+import { sharedPythonSetup } from "./runtime/atlas-shared-python-data.js";
+import { sqlSetup } from "./runtime/atlas-sql-data.js";
 
 test("Python and SQLite query the same fictional cohort records", async () => {
   const pyodide = loadPyodide();

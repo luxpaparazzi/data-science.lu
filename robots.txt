@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /retired-code-snippets
+Disallow: /archive/
+Disallow: /assets/data_atlas/index.html
+Disallow: /assets/data_atlas/compare.html
 
 Sitemap: https://www.data-science.lu/sitemap.xml

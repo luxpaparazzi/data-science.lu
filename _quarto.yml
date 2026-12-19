@@ -2,35 +2,13 @@ project:
   type: website
   pre-render:
     - _translations/build-notebooks.ts
-    - node _translations/build-atlas-examples.js
-    - node _translations/build-atlas-sql.js
-  post-render: _translations/publish-atlas.ts
+    - node atlas/build-atlas-examples.js
+    - node atlas/build-atlas-sql.js
+  post-render: atlas/publish-atlas.ts
   resources:
     - assets/home-data-wave.svg
     - assets/home-icons.svg
     - assets/data_atlas
-    - assets/atlas-examples.js
-    - assets/atlas-reader.html
-    - assets/atlas-catalog.js
-    - assets/atlas-catalog-deltas.js
-    - assets/atlas-git-output.json
-    - assets/atlas-example-data.js
-    - assets/atlas-shared-python-data.js
-    - assets/atlas-example-aliases.js
-    - assets/atlas-example-code.js
-    - assets/atlas-example-output.js
-    - assets/atlas-example-results.json
-    - assets/atlas-highlight-worker.js
-    - assets/atlas-setup-editor.html
-    - assets/atlas-python-worker.js
-    - assets/atlas-python-runtime.js
-    - assets/atlas-sql-data.js
-    - assets/atlas-sql-code.js
-    - assets/atlas-sql-runtime.js
-    - assets/atlas-sql-worker.js
-    - assets/atlas-sql-results.json
-    - assets/sql-wasm.js
-    - assets/sql-wasm.wasm
     - robots.txt
   render:
     - "*.qmd"
@@ -42,6 +20,8 @@ project:
     - "*.ipynb"
     - "**/*.ipynb"
     - "!assets/data_atlas/"
+    - "!atlas/"
+    - "!archive/"
 
 website:
   title: "A blog about data"

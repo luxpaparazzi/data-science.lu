@@ -17,6 +17,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/assets/data_atlas/index.html", reader);
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
     await write("atlas/runtime/atlas-catalog.js", "site runtime");
+    await write("atlas/runtime/atlas-reader.css", "body { color: red; }");
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
     await write("_site/data-atlas.html", "<html><head></head><body></body></html>");
@@ -39,6 +40,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     if (await Deno.readTextFile(`${root}/_site/assets/atlas-catalog.js`) !== "site runtime") {
       throw new Error("The Atlas runtime was not published at its existing URL");
+    }
+    if (await Deno.readTextFile(`${root}/_site/assets/atlas-reader.css`) !== "body { color: red; }") {
+      throw new Error("The Atlas stylesheet was not published");
     }
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");

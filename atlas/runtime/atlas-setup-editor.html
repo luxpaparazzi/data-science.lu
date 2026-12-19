@@ -2,41 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<style>
-  * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; overflow: hidden; background: #272822; }
-  body { display: flex; flex-direction: column; }
-  .toolbar { display: flex; align-items: center; justify-content: space-between;
-    flex: none; padding: 3px 6px 3px 9px; background: #243b4d; color: #e4f0f4;
-    font: 12px/1.3 system-ui, sans-serif; }
-  .toolbar button { border: 0; border-radius: 3px; padding: 0 5px; background: transparent;
-    color: inherit; font: 18px/1 system-ui, sans-serif; cursor: pointer; }
-  .toolbar button:hover, .toolbar button:focus-visible { background: #496476; }
-  .editor { position: relative; flex: 1; min-height: 0; }
-  pre, textarea {
-    box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 9px;
-    border: 0; font: 12px/1.35 monospace; letter-spacing: normal; tab-size: 4;
-    white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-gutter: stable;
-  }
-  pre { color: #f8f8f2; overflow: hidden; pointer-events: none; }
-  textarea {
-    position: absolute; inset: 0; resize: none; overflow: auto; outline-offset: -2px;
-    background: transparent; color: transparent; caret-color: #f8f8f2;
-    -webkit-text-fill-color: transparent;
-  }
-  textarea::selection { background: #607789aa; }
-  .atlas-highlight-unavailable textarea { color: #f8f8f2; -webkit-text-fill-color: #f8f8f2; }
-  .atlas-highlight-unavailable pre { visibility: hidden; }
-  .hljs-keyword, .hljs-literal { color: #66d9ef; }
-  .hljs-string, .hljs-regexp { color: #e6db74; }
-  .hljs-number { color: #ae81ff; }
-  .hljs-comment { color: #a6a69c; }
-  .hljs-title, .hljs-built_in { color: #a6e22e; }
-  @media (forced-colors: active) {
-    textarea { color: CanvasText; -webkit-text-fill-color: CanvasText; background: Canvas; }
-    pre { visibility: hidden; }
-  }
-</style>
+<link rel="stylesheet" href="atlas-setup-editor.css">
 </head>
 <body>
 <div class="toolbar"><span>Setup</span><button type="button" aria-label="Close setup">&times;</button></div>

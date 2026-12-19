@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import initSqlJs from "sql.js";
 import { readFile } from "node:fs/promises";
-import { sqlSetup } from "./runtime/atlas-sql-data.js";
-import { sqliteCode } from "./runtime/atlas-sql-code.js";
+import { sqlSetup } from "../archive/atlas-sql-data.js";
+import { sqliteCode } from "../archive/atlas-sql-code.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 
@@ -56,7 +56,7 @@ test("updated catalogue statistics produce the expected sample results", async (
   assert.equal(checked, expected.size);
 });
 
-test("shared fictional data supports joins, aggregates and history", () => {
+test("archived fictional data supports joins, aggregates and history", () => {
   const result = executeSql(SQL, sqlSetup, `
     SELECT c.CustomerID, COUNT(o.OrderID) AS orders
     FROM Customer c LEFT JOIN Orders o ON c.CustomerID = o.CustomerID
@@ -68,7 +68,7 @@ test("shared fictional data supports joins, aggregates and history", () => {
   assert.deepEqual(result.tables.map((table) => table.values), [[[42, 2], [43, 1], [44, 0]], [[101]]]);
 });
 
-test("each run starts fresh, honors edited sample data and reports SQL errors", () => {
+test("each run starts fresh, honors edited archived data and reports SQL errors", () => {
   const setup = `${sqlSetup}\nINSERT INTO customers VALUES (45,'West');`;
   assert.deepEqual(executeSql(SQL, setup, "SELECT COUNT(*) FROM customers;").tables[0].values, [[4]]);
   assert.deepEqual(executeSql(SQL, sqlSetup, "SELECT COUNT(*) FROM customers;").tables[0].values, [[3]]);
@@ -92,7 +92,7 @@ test("large result sets are capped and clearly marked", () => {
   assert.equal(result.tables[0].truncated, true);
 });
 
-test("SQLite adaptations keep sample statistics and date comparisons meaningful", () => {
+test("archived SQLite adaptations keep sample statistics and date comparisons meaningful", () => {
   const statistics = executeSql(SQL, sqlSetup, sqliteCode("Mean, median, variance and standard deviation", ""));
   assert.equal(statistics.tables[0].values[0][0], 5.4);
   assert.equal(statistics.tables[0].values[0][3], 5);
@@ -101,7 +101,7 @@ test("SQLite adaptations keep sample statistics and date comparisons meaningful"
   assert.deepEqual(time.tables.map((table) => table.values), [[[64, 64]], [[140]]]);
 });
 
-test("cleaning distinguishes invalid numbers from numeric but implausible ages", () => {
+test("archived cleaning example distinguishes invalid numbers from implausible ages", () => {
   const result = executeSql(SQL, sqlSetup, sqliteCode("Data cleaning — type conversion, duplicates and invalid ages", ""));
   assert.deepEqual(result.tables[0].values.filter((row) => row[0] >= 99), [
     [99, -4, 1], [100, null, 1], [101, 130, 1],

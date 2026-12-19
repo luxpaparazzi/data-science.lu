@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across statistics, data science, data engineering, business intelligence and more."><style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#17364b;background:#f2f6fa}a{color:#006e76;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button,.btn{border:1px solid #ccdbe6;background:white;color:#17364b;border-radius:5px;padding:4px 9px;cursor:pointer}main{display:grid;grid-template-columns:275px minmax(0,1fr);height:100dvh}aside{overflow:auto;background:white;border-right:1px solid #dce5ed;padding:10px}aside input{width:100%;padding:6px;margin:6px 0}summary{cursor:pointer;font-weight:650;padding:5px}details details{margin-left:10px}nav a{display:block;padding:4px 8px;margin-left:10px}nav a[aria-current]{background:#dcf4f0;font-weight:bold}article{min-width:0;display:flex;flex-direction:column;overflow:hidden}header{flex:none;background:white;border-bottom:1px solid #dce5ed;padding:5px 12px;z-index:5}#crumb{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}.bar{display:flex;align-items:center;gap:8px;margin-top:4px}.bar #save{margin-left:auto}#content{overflow:auto;flex:1;padding:6px 12px 24px;overscroll-behavior:contain}figure{margin:0;background:white;position:relative}object.atlas{width:100%;display:block;pointer-events:none}.spots{position:absolute;inset:0;pointer-events:none}.spots a{position:absolute;pointer-events:auto}.spots a:hover,.spots a:focus-visible{outline:2px solid orange;background:#ffffff25}h2{font-size:18px;margin:18px 0 6px}pre{background:#272822;color:#f8f8f2;padding:12px;overflow:auto;border-radius:6px;font:14px/1.5 monospace}.codehead{display:flex;justify-content:space-between}ul{margin:5px 0;padding-left:22px}#menu{display:none}@media(max-width:750px){main{grid-template-columns:1fr}aside{display:none;position:fixed;inset:0 20% 0 0;z-index:10}aside.show{display:block}#menu{display:inline}#content{padding:4px}}pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -205,11 +205,16 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .snippet .inputs pre{background:#24282a;border-bottom:1px solid #495258}
 .interpretation{font-size:.92em;line-height:1.48;color:#385364;margin:6px 3px 4px;overflow-wrap:anywhere}
 .interpretation b{color:#246463;font-weight:600}
+/* Searchable, reader-facing concept explanations below the artwork. */
+#content .topic-explanation{margin:1rem 0 1.15rem;padding:.15rem .15rem 0;color:#17364b}
+#content .topic-explanation h2{font-size:clamp(1.05rem,2.4vw,1.3rem);margin:0 0 .45rem;font-weight:650;line-height:1.35}
+#content .topic-explanation p{font-size:.98rem;line-height:1.62;margin:.55rem 0;max-width:60rem;overflow-wrap:break-word}
+#content .topic-explanation .concept-summary{font-weight:550}
 </style><main><aside id="panel"><b>The Data Atlas</b><details id="prefs" open><summary>Open by default</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas.js"></script>
 <script>
 loadAtlas((catalog, all) => {
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;function tree(){let q=$('search').value.toLowerCase();let match=v=>JSON.stringify([v.name,v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro]).toLowerCase().includes(q);const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;function tree(){let q=$('search').value.toLowerCase();let match=v=>JSON.stringify([v.name,v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
 $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&match(v));
@@ -337,6 +342,11 @@ function examples(v,i){
  const groups=[['Python','Python plots',true],...technologies.map(t=>[t,t+' Examples',false])];
  return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"${e.language==='Python'?' data-browser-runnable="'+String(e.browser_runnable===true)+'"'+(e.browser_reason?' data-browser-reason="'+esc(e.browser_reason)+'"':''):''}><div class="codehead" data-page="${i}" data-code="${k}"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b></div>${e.setup?'<details class="inputs"><summary>Setup</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="interpretation"><b>Dialect note</b> · '+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
 }
+function explanation(v){
+ const x=v.explanation;
+ if(!x)return '';
+ return '<div class="topic-explanation" aria-labelledby="topic-text-'+esc(v.id)+'"><h2 id="topic-text-'+esc(v.id)+'">'+esc(v.name)+'</h2><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+}
 function references(v){
  return fold('External resources',resources(v,true).replace('<h3>External ressources</h3>',''),'External resources')
 }
@@ -367,13 +377,14 @@ for(const [i,v] of all.entries()){
  pane.append(page);continue
  }
  page.innerHTML=`<figure>${art(edition(v))}</figure>
- ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+examples(v,i)+references(v);
+ ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+examples(v,i)+references(v);
  pane.append(page)
 }
 watchArt();
 function active(i){
  let v=all[i];if(v===current)return;current=v;
- document.title=v.name+' · The Data Atlas';
+ document.title=v.seo?.title||v.name+' · The Data Atlas';
+ document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
  $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||v.id===v.g?.landing?[]:[link(v)])].join(' / '):link(v);
  downloads(v);
  $('position').textContent=(i+1)+' / '+all.length;

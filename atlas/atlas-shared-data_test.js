@@ -4,8 +4,8 @@ import { loadPyodide } from "pyodide";
 import initSqlJs from "sql.js";
 import { executePython } from "./runtime/atlas-python-runtime.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
-import { sharedPythonSetup } from "./runtime/atlas-shared-python-data.js";
-import { sqlSetup } from "./runtime/atlas-sql-data.js";
+import { sharedPythonSetup } from "../archive/atlas-shared-python-data.js";
+import { sqlSetup } from "../archive/atlas-sql-data.js";
 import { readFile } from "node:fs/promises";
 import { sampleFileNames } from "./runtime/atlas-python-samples.js";
 import { Worker } from "node:worker_threads";
@@ -70,7 +70,7 @@ test("Plotly figures are captured as real interactive output", async () => {
   assert.deepEqual(JSON.parse(result.interactiveFigures[0]).data[0].x, [1, 2]);
 });
 
-test("Python and SQLite query the same fictional cohort records", async () => {
+test("archived Python and SQLite examples query the same fictional cohort records", async () => {
   const pyodide = loadPyodide();
   const setup = sharedPythonSetup("Segmentation and Cohort Analysis", "Compute cohort retention against month zero");
   const python = await executePython(pyodide, `${setup}

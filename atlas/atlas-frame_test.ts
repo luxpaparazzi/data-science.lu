@@ -31,6 +31,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   };
   const classes = new Set<string>();
   const attributes: Record<string, string> = {};
+  const stylesheets: MockElement[] = [];
   const childEvents: Record<string, (event: { target?: object; key?: string; preventDefault(): void; stopPropagation(): void }) => void> = {};
   let reloaded = false;
   Object.assign(location, { reload: () => { reloaded = true; } });
@@ -81,14 +82,6 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     getAttribute: () => "#data_analytics_introduction",
   };
   const tree = Object.assign(createElement(), { querySelectorAll: () => [topicLink] });
-  const noteLink = {
-    href: "https://example.com/data-atlas.html#data_analytics_introduction",
-    getAttribute() { return this.href; },
-    setAttribute(_name: string, value: string) { this.href = value; },
-  };
-  const note = { dataset: { topic: "data_analytics_introduction" }, querySelectorAll: () => [noteLink] };
-  let insertedNote: typeof note | undefined;
-  const figure = { after(value: typeof note) { insertedNote = value; } };
   const treeToggle = createElement();
   const sidebarTitle = createElement();
   const preferenceSummary = createElement();
@@ -117,7 +110,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       tagName: "SECTION",
       offsetTop: 0, offsetHeight: 1000,
       getAttribute: () => "Data Analytics",
-      querySelector: () => figure,
+      querySelector: () => null,
     }, {
       tagName: "FOOTER",
       offsetTop: 1000, offsetHeight: 50,
@@ -182,9 +175,8 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     body: { classList: toggles(childBodyClasses) },
     createElement() { const element = createElement(); created.push(element); return element; },
     createTextNode: (text: string) => text,
-    importNode: (element: typeof note) => element,
     querySelector: () => bar,
-    head: { append: () => {} },
+    head: { append: (element: MockElement) => { stylesheets.push(element); } },
     addEventListener: (name: string, callback: typeof childEvents[string]) => { childEvents[name] = callback; },
   };
   class Observer {
@@ -242,7 +234,6 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     body: { classList: toggles(bodyClasses) },
     readyState: "complete",
     querySelector: () => navbar,
-    querySelectorAll: () => [note],
     addEventListener: () => {},
   };
   const history = {
@@ -262,12 +253,9 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   );
   if (!frame.src.endsWith("#data_analytics_introduction")) throw new Error("Initial topic was lost");
   const integration = loaded();
-  if (insertedNote) throw new Error("Atlas integration must wait for catalogue rendering");
+  if (layout.hidden) throw new Error("Atlas integration must wait for catalogue rendering");
   markReady();
   await integration;
-  if (insertedNote !== note || noteLink.href !== "#data_analytics_introduction") {
-    throw new Error("The topic explanation or its atlas link was not integrated correctly");
-  }
   if (!layout.hidden) throw new Error("Manual layout control must be hidden");
   if (crumb.first.href !== "#data_disciplines" || crumb.first.textContent !== "Disciplines") {
     throw new Error("Non-Tools breadcrumbs must start with Disciplines");
@@ -331,6 +319,10 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     throw new Error("Changing the atlas layout must retain the topic and relative position");
   }
   const restoreNavigation = created.find((element) => element.className === "atlas-restore");
+  if (!stylesheets.some((element) => element.rel === "stylesheet" &&
+      element.href === "https://example.com/assets/atlas-integration.css")) {
+    throw new Error("Missing Atlas integration stylesheet");
+  }
   if (!languageLink.href.endsWith("#data_analytics_introduction") ||
       attributes["aria-label"] !== "Sujets de l'atlas" ||
       restoreNavigation?.type !== "button" || restoreNavigation.href ||
@@ -396,8 +388,8 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   }
 });
 
-Deno.test("restored explanations point to current atlas graphics and topics", async () => {
-  type Topic = { id: string; path?: string };
+Deno.test("catalogue explanations are rendered and searchable", async () => {
+  type Topic = { id: string; name: string; path?: string; explanation?: { summary: string; paragraphs: string[] }; seo?: { title: string; description: string } };
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; further?: Topic; infographics?: Topic[]; groups?: Group[] };
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } =
@@ -412,14 +404,36 @@ Deno.test("restored explanations point to current atlas graphics and topics", as
       ...(chapter.further ? [chapter.further] : []),
     ]),
   ];
-  const allIds = new Set(topics.map((topic) => topic.id));
-  const graphicIds = new Set(topics.filter((topic) => topic.path).map((topic) => topic.id));
-  const notes = await Deno.readTextFile("atlas/atlas-notes.qmd");
-  const noteIds = [...notes.matchAll(/data-topic="([^"]+)"/g)].map((match) => match[1]);
-  const links = [...notes.matchAll(/\]\(#([^)]+)\)/g)].map((match) => match[1]);
-  if (!noteIds.length || new Set(noteIds).size !== noteIds.length ||
-      noteIds.some((id) => !graphicIds.has(id)) || links.some((id) => !allIds.has(id))) {
-    throw new Error("Restored explanations contain duplicate or unknown atlas targets");
+  const graphics = topics.filter((topic) => topic.path);
+  if (!graphics.length || graphics.some((topic) =>
+    !topic.explanation?.summary || !topic.explanation.paragraphs.length ||
+    !topic.seo?.title || !topic.seo.description)) {
+    throw new Error("A catalogue graphic is missing its explanation or search metadata");
+  }
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const functions = ["matchesTopic", "explanation"].map((name) => {
+    const body = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
+    if (!body) throw new Error(`Missing reader function ${name}`);
+    return body;
+  }).join("\n");
+  const render = new Function(`
+    const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    ${functions}
+    return { matchesTopic, explanation };
+  `)() as { matchesTopic: (topic: object, query: string) => boolean; explanation: (topic: object) => string };
+  const topic = {
+    id: "example", name: "Example <topic>", explanation: { summary: "Find <summary>", paragraphs: ["First & second", "Last paragraph"] },
+    seo: { description: "Searchable metadata" },
+  };
+  const html = render.explanation(topic);
+  if (!html.includes("Example &lt;topic&gt;") || !html.includes("Find &lt;summary&gt;") ||
+      !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
+      render.explanation({}) !== "" ||
+      !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
+      render.matchesTopic(topic, "not present") ||
+      !reader.includes("+explanation(v)+examples(v,i)+references(v)")) {
+    throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
 
@@ -511,6 +525,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const technologies = ["Python", "SQL"];
     const wanted = new Set();
+    const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
     const techOf = (_topic, example) => example.language;
     ${functions}
     return { examples, references };
@@ -526,6 +541,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     { title: "Query", language: "SQL", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
+      { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
     ] },
   ] }, 0);
   if (!examples.includes("Use &lt;results&gt;") ||
@@ -537,6 +553,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
       !examples.includes("value = 1") || !examples.includes("print(value)") ||
       (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
       !examples.includes("Query · SQLite") || !examples.includes("SQLite SELECT") ||
+      !examples.includes('href="https://example.com/sample_data/sales.sql"') ||
       !examples.includes("Dialect note")) {
     throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
   }
@@ -544,5 +561,31 @@ Deno.test("example interpretations and Go further resources are rendered directl
   if (!render.references(topic, true).includes("Guide") || render.references(topic, true).includes("<details") ||
       !render.references(topic).includes("<details")) {
     throw new Error("Go further should reveal resources directly without changing ordinary resource disclosures");
+  }
+});
+
+Deno.test("wide graphic panels retain clipping and hotspot coordinates", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const art = reader.match(/function art\(v\)\{[\s\S]*?\n\}/)?.[0];
+  const flatArt = reader.match(/function flatArt\(v\)\{[^\n]*\}/)?.[0];
+  if (!art || !flatArt) throw new Error("Missing graphic renderer");
+  const render = new Function(`
+    const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
+    const byId = new Map([["target", { name: "Target" }]]);
+    const esc = value => String(value);
+    ${flatArt}
+    ${art}
+    return art;
+  `)() as (topic: object) => string;
+  const html = render({
+    name: "Graphic", path: "graphic.svg", width: 400, height: 400,
+    wide: [[100, 100, 800]],
+    hotspots: [{ target: "target", left: 10, top: 30, width: 20, height: 10 }],
+  });
+  if ((html.match(/class="atlas-panel-scroll"/g) || []).length !== 3 ||
+      !html.includes('class="atlas-panel" style="aspect-ratio:400 / 100;min-width:50rem"') ||
+      !html.includes('class="atlas atlas-panel-image" style="top:-100%;aspect-ratio:400 / 400"') ||
+      !html.includes('style="left:10%;top:20%;width:20%;height:40%"')) {
+    throw new Error("Wide panel clipping or hotspot coordinates changed");
   }
 });

@@ -1,6 +1,7 @@
 # Quarto project cache and rendered site
 /.quarto/
 /_site/
+/archive/
 /fr/**/*.ipynb
 /de/**/*.ipynb
 /fr/disciplines-diagram.svg

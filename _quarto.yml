@@ -12,6 +12,7 @@ project:
     - assets/home-navigation-icons.svg
     - assets/profile_pic.png
     - assets/data_atlas
+    - assets/social
     - robots.txt
   render:
     - "*.qmd"
@@ -29,6 +30,8 @@ project:
 website:
   title: "The data world, visually explained."
   site-url: https://www.data-science.lu
+  image: assets/social/home-disciplines.png
+  image-alt: "The relationships between the different data disciplines"
   favicon: assets/favicon.svg
   open-graph: true
   cookie-consent:

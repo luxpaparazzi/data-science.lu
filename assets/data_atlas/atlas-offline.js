@@ -66,49 +66,49 @@ window.atlasOffline = {
             "left": 10.104375,
             "top": 47.714286,
             "width": 2.509375,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "segmentation_cohort_analysis",
             "left": 27.125,
             "top": 47.714286,
             "width": 7.328125,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "covariance_correlation",
             "left": 35.528125,
             "top": 47.714286,
             "width": 5.545,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "linear_regression",
             "left": 51.625,
             "top": 47.714286,
             "width": 6.006875,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "descriptive_statistics",
             "left": 2.625,
             "top": 49.809524,
             "width": 10.756875,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "ai_ml_hierarchy",
             "left": 51.625,
             "top": 49.809524,
             "width": 9.044375,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "decision_analysis_business_cases",
             "left": 76.125,
             "top": 49.809524,
             "width": 9.175,
-            "height": 2.0
+            "height": 2
           },
           {
             "target": "reports_dashboards_analytical_exploration",
@@ -119,21 +119,21 @@ window.atlasOffline = {
           },
           {
             "target": "business_intelligence_introduction",
-            "left": 3.0,
+            "left": 3,
             "top": 76.952381,
             "width": 13.421875,
             "height": 2.190476
           },
           {
             "target": "data_analysis_introduction",
-            "left": 3.0,
+            "left": 3,
             "top": 80.380952,
             "width": 8.56,
             "height": 2.190476
           },
           {
             "target": "data_science_introduction",
-            "left": 3.0,
+            "left": 3,
             "top": 83.809524,
             "width": 8.171875,
             "height": 2.190476
@@ -146,7 +146,7 @@ window.atlasOffline = {
             "height": 2.190476
           }
         ],
-        "width": 1600.0,
+        "width": 1600,
         "height": 1050,
         "related": [
           "business_question_to_decision",
@@ -217,21 +217,21 @@ window.atlasOffline = {
             },
             {
               "target": "business_intelligence_introduction",
-              "left": 3.0,
+              "left": 3,
               "top": 79.180747,
               "width": 50.945,
               "height": 0.673174
             },
             {
               "target": "data_analysis_introduction",
-              "left": 3.0,
+              "left": 3,
               "top": 83.25345,
               "width": 32.7025,
               "height": 0.673174
             },
             {
               "target": "data_science_introduction",
-              "left": 3.0,
+              "left": 3,
               "top": 87.326153,
               "width": 31.125,
               "height": 0.673174
@@ -288,11 +288,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Analytics",
-          "image_path": "png/data_analytics_introduction.png",
+          "image_path": "png/data_analytics_introduction_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1313,
-          "image_alt": "Data Atlas infographic — Data Analytics"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Analytics — Data analytics uses data to describe what happened, investigate why, predict possible outcomes and support decisions."
         },
         "share": {
           "url_path": "/data-atlas/data_analytics_introduction/",
@@ -366,8 +366,8 @@ window.atlasOffline = {
               "height": 2.277228
             }
           ],
-          "width": 1600.0,
-          "height": 1010.0,
+          "width": 1600,
+          "height": 1010,
           "related": [
             "kpis_performance_measurement",
             "comparative_analysis_benchmarking",
@@ -450,11 +450,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analytics",
-            "image_path": "png/business_question_to_decision.png",
+            "image_path": "png/business_question_to_decision_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1263,
-            "image_alt": "Data Atlas infographic — From Business Question to Decision"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "From Business Question to Decision — A business analysis starts with a decision to be made, then defines measurable questions, investigates evidence and recommends an action."
           },
           "share": {
             "url_path": "/data-atlas/business_question_to_decision/",
@@ -615,8 +615,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-analytics-graphs/decision_analysis_business_cases.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "comparative_analysis_benchmarking",
             "diagnostic_analysis_business_drivers"
@@ -671,11 +671,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analytics",
-            "image_path": "png/decision_analysis_business_cases.png",
+            "image_path": "png/decision_analysis_business_cases_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Decision Analysis and Business Cases"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Decision Analysis and Business Cases — Decision analysis compares possible actions using their expected benefits, costs, risks and constraints rather than a single performance indicator."
           },
           "share": {
             "url_path": "/data-atlas/decision_analysis_business_cases/",
@@ -721,11 +721,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Analytics",
-          "image_path": "png/decision_analysis_business_cases.png",
+          "image_path": "png/data-analytics-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1325,
-          "image_alt": "Data Atlas infographic — Decision Analysis and Business Cases"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Measuring campaign lift — How many renewals did a campaign actually add? Use a randomized holdout to estimate the extra renewals and compare their value with the cost."
         },
         "share": {
           "url_path": "/data-atlas/data-analytics-further/",
@@ -1011,7 +1011,7 @@ window.atlasOffline = {
         "share_path": "sharable-infographs/data-preparation-graphs/data_quality_integration_harmonization.svg",
         "map_links": [],
         "hotspots": [],
-        "width": 1600.0,
+        "width": 1600,
         "height": 1228,
         "related": [
           "data_cleaning",
@@ -1078,11 +1078,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Preparation & Exploration",
-          "image_path": "png/data_quality_integration_harmonization.png",
+          "image_path": "png/data_quality_integration_harmonization_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1535,
-          "image_alt": "Data Atlas infographic — Data Quality, Integration and Harmonization"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Quality, Integration and Harmonization — Data integration combines records from multiple systems; harmonization makes their definitions, formats and units comparable."
         },
         "share": {
           "url_path": "/data-atlas/data_quality_integration_harmonization/",
@@ -1501,7 +1501,7 @@ window.atlasOffline = {
               "height": 2.631579
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 988,
           "related": [
             "exploratory_data_analysis",
@@ -1581,11 +1581,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Preparation & Exploration",
-            "image_path": "png/data_cleaning.png",
+            "image_path": "png/data_cleaning_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1235,
-            "image_alt": "Data Atlas infographic — Data Cleaning"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Data Cleaning — Data cleaning identifies and resolves invalid, inconsistent, missing or duplicate values before they distort an analysis."
           },
           "share": {
             "url_path": "/data-atlas/data_cleaning/",
@@ -2066,7 +2066,7 @@ window.atlasOffline = {
               "height": 1.984877
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1058,
           "related": [
             "covariance_correlation",
@@ -2188,11 +2188,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Preparation & Exploration",
-            "image_path": "png/exploratory_data_analysis.png",
+            "image_path": "png/exploratory_data_analysis_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1323,
-            "image_alt": "Data Atlas infographic — Exploratory Data Analysis (EDA)"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Exploratory Data Analysis (EDA) — Exploratory data analysis (EDA) uses summaries and visualizations to investigate data quality, distributions, relationships and unexpected patterns."
           },
           "share": {
             "url_path": "/data-atlas/exploratory_data_analysis/",
@@ -2520,7 +2520,7 @@ window.atlasOffline = {
           "hotspots": [
             {
               "target": "machine_learning_pipelines_data_leakage",
-              "left": 52.0,
+              "left": 52,
               "top": 56.840514,
               "width": 18.698125,
               "height": 2.040816
@@ -2533,7 +2533,7 @@ window.atlasOffline = {
               "height": 2.191988
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1323,
           "related": [
             "feature_preparation",
@@ -2628,11 +2628,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Preparation & Exploration",
-            "image_path": "png/feature_engineering.png",
+            "image_path": "png/feature_engineering_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1654,
-            "image_alt": "Data Atlas infographic — Feature Engineering"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Feature Engineering — Feature engineering constructs meaningful explanatory variables from raw observations using domain knowledge and the prediction or analysis objective."
           },
           "share": {
             "url_path": "/data-atlas/feature_engineering/",
@@ -3199,8 +3199,8 @@ window.atlasOffline = {
               "height": 1.832669
             }
           ],
-          "width": 1600.0,
-          "height": 1255.0,
+          "width": 1600,
+          "height": 1255,
           "related": [
             "machine_learning_pipelines_data_leakage",
             "scikit_learn"
@@ -3329,11 +3329,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Preparation & Exploration",
-            "image_path": "png/feature_preparation.png",
+            "image_path": "png/feature_preparation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1569,
-            "image_alt": "Data Atlas infographic — Feature Preparation and Transformation"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Feature Preparation and Transformation — Feature preparation transforms existing variables into representations suitable for a statistical method or machine learning algorithm."
           },
           "share": {
             "url_path": "/data-atlas/feature_preparation/",
@@ -3432,11 +3432,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Preparation & Exploration",
-          "image_path": "png/data_cleaning.png",
+          "image_path": "png/data-preparation-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1235,
-          "image_alt": "Data Atlas infographic — Data Cleaning"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Missing data and record linkage — Why is a test result missing, and how can you match records without a common ID? Explore missingness mechanisms and record linkage."
         },
         "share": {
           "url_path": "/data-atlas/data-preparation-further/",
@@ -3769,8 +3769,8 @@ window.atlasOffline = {
         "share_path": "sharable-infographs/stat-graphs/descriptive_statistics.svg",
         "map_links": [],
         "hotspots": [],
-        "width": 1600.0,
-        "height": 1580.0,
+        "width": 1600,
+        "height": 1580,
         "related": [
           "covariance_correlation",
           "probability_distributions"
@@ -3844,11 +3844,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Statistics",
-          "image_path": "png/descriptive_statistics.png",
+          "image_path": "png/descriptive_statistics_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1975,
-          "image_alt": "Data Atlas infographic — Descriptive Statistics, Position and Dispersion"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Descriptive Statistics, Position and Dispersion — Descriptive statistics summarize the centre, position, variability and shape of a dataset using measures such as the mean, median, quartiles and standard deviation."
         },
         "share": {
           "url_path": "/data-atlas/descriptive_statistics/",
@@ -4204,8 +4204,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/stat-graphs/covariance_correlation.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 2050.0,
+          "width": 1600,
+          "height": 2050,
           "related": [
             "linear_regression",
             "multivariate_visualization"
@@ -4277,11 +4277,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/covariance_correlation.png",
+            "image_path": "png/covariance_correlation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2563,
-            "image_alt": "Data Atlas infographic — Covariance and Correlation"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Covariance and Correlation — Covariance measures how paired variables vary together, while Pearson correlation expresses their linear association on a scale from −1 to +1."
           },
           "share": {
             "url_path": "/data-atlas/covariance_correlation/",
@@ -4660,8 +4660,8 @@ window.atlasOffline = {
               "height": 1.102941
             }
           ],
-          "width": 1600.0,
-          "height": 1360.0,
+          "width": 1600,
+          "height": 1360,
           "related": [
             "probability_distributions",
             "scipy"
@@ -4736,11 +4736,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/probability_distribution_functions.png",
+            "image_path": "png/probability_distribution_functions_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1700,
-            "image_alt": "Data Atlas infographic — Probability Distribution Functions"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Probability Distribution Functions — Probability distribution functions answer different questions about the chances of outcomes, thresholds, intervals and quantiles."
           },
           "share": {
             "url_path": "/data-atlas/probability_distribution_functions/",
@@ -4993,8 +4993,8 @@ window.atlasOffline = {
               "height": 1.629503
             }
           ],
-          "width": 1600.0,
-          "height": 1166.0,
+          "width": 1600,
+          "height": 1166,
           "related": [
             "sampling_distributions_standard_error",
             "scipy"
@@ -5072,11 +5072,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/probability_distributions.png",
+            "image_path": "png/probability_distributions_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1458,
-            "image_alt": "Data Atlas infographic — Probability Distributions"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Probability Distributions — Probability distributions describe the possible outcomes of a random variable and how probability is allocated among them."
           },
           "share": {
             "url_path": "/data-atlas/probability_distributions/",
@@ -5455,8 +5455,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/stat-graphs/sampling_methods.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1100.0,
+          "width": 1600,
+          "height": 1100,
           "related": [
             "sampling_distributions_standard_error",
             "pandas_sampling"
@@ -5511,11 +5511,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/sampling_methods.png",
+            "image_path": "png/sampling_methods_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1375,
-            "image_alt": "Data Atlas infographic — Sampling Methods"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Sampling Methods — Sampling methods select part of a population to estimate its characteristics without observing every individual."
           },
           "share": {
             "url_path": "/data-atlas/sampling_methods/",
@@ -5957,8 +5957,8 @@ window.atlasOffline = {
               "height": 1.255605
             }
           ],
-          "width": 1600.0,
-          "height": 2230.0,
+          "width": 1600,
+          "height": 2230,
           "related": [
             "bootstrapping_confidence_intervals",
             "hypothesis_testing"
@@ -6029,11 +6029,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/sampling_distributions_standard_error.png",
+            "image_path": "png/sampling_distributions_standard_error_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2788,
-            "image_alt": "Data Atlas infographic — Population, Sampling Distributions and Standard Error"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Population, Sampling Distributions and Standard Error — A sampling distribution describes how a statistic varies across repeated samples, and its standard error measures that sampling variability."
           },
           "share": {
             "url_path": "/data-atlas/sampling_distributions_standard_error/",
@@ -6322,7 +6322,7 @@ window.atlasOffline = {
               "height": 1.109688
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 2343,
           "related": [
             "hypothesis_testing",
@@ -6404,11 +6404,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/bootstrapping_confidence_intervals.png",
+            "image_path": "png/bootstrapping_confidence_intervals_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2929,
-            "image_alt": "Data Atlas infographic — Bootstrapping and Confidence Intervals"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Bootstrapping and Confidence Intervals — Bootstrapping estimates the variability of a statistic by repeatedly resampling observations with replacement from the available sample."
           },
           "share": {
             "url_path": "/data-atlas/bootstrapping_confidence_intervals/",
@@ -6695,14 +6695,14 @@ window.atlasOffline = {
             },
             {
               "target": "statistical_power_effect_size",
-              "left": 52.0,
+              "left": 52,
               "top": 59.436133,
               "width": 16.8875,
               "height": 1.438435
             }
           ],
-          "width": 1600.0,
-          "height": 1738.0,
+          "width": 1600,
+          "height": 1738,
           "related": [
             "statistical_power_effect_size",
             "hypothesis_testing"
@@ -6772,11 +6772,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/experimental_design.png",
+            "image_path": "png/experimental_design_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2173,
-            "image_alt": "Data Atlas infographic — Experimental Design"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Experimental Design — Experimental design determines how observations should be collected to answer a question with reliable, interpretable evidence."
           },
           "share": {
             "url_path": "/data-atlas/experimental_design/",
@@ -6941,7 +6941,7 @@ window.atlasOffline = {
           "hotspots": [
             {
               "target": "hypothesis_testing",
-              "left": 3.0,
+              "left": 3,
               "top": 18.571429,
               "width": 10.853125,
               "height": 2.352941
@@ -6954,7 +6954,7 @@ window.atlasOffline = {
               "height": 2.184874
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1190,
           "related": [
             "statistical_test_selection",
@@ -7032,11 +7032,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/statistical_power_effect_size.png",
+            "image_path": "png/statistical_power_effect_size_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1488,
-            "image_alt": "Data Atlas infographic — Statistical Power and Effect Size"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Statistical Power and Effect Size — Statistical power is the probability that a test rejects the null hypothesis when a specified alternative is true; effect size quantifies the difference or association of interest."
           },
           "share": {
             "url_path": "/data-atlas/statistical_power_effect_size/",
@@ -7331,8 +7331,8 @@ window.atlasOffline = {
               "height": 1.060606
             }
           ],
-          "width": 1600.0,
-          "height": 1980.0,
+          "width": 1600,
+          "height": 1980,
           "related": [
             "statistical_test_selection",
             "bootstrapping_confidence_intervals",
@@ -7410,11 +7410,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/hypothesis_testing.png",
+            "image_path": "png/hypothesis_testing_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2475,
-            "image_alt": "Data Atlas infographic — Hypothesis Testing — One-Sample Mean"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Hypothesis Testing — One-Sample Mean — Hypothesis testing evaluates how compatible observed data are with a specified null hypothesis using a test statistic and a p-value."
           },
           "share": {
             "url_path": "/data-atlas/hypothesis_testing/",
@@ -7649,7 +7649,7 @@ window.atlasOffline = {
               "height": 2.039152
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1226,
           "related": [
             "hypothesis_testing",
@@ -7730,11 +7730,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/statistical_test_selection.png",
+            "image_path": "png/statistical_test_selection_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1533,
-            "image_alt": "Data Atlas infographic — Statistical Test Selection"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Statistical Test Selection — Statistical test selection depends on the type of outcome, the research question, the study design and the method's assumptions."
           },
           "share": {
             "url_path": "/data-atlas/statistical_test_selection/",
@@ -8117,8 +8117,8 @@ window.atlasOffline = {
               "height": 0.719697
             }
           ],
-          "width": 1600.0,
-          "height": 2640.0,
+          "width": 1600,
+          "height": 2640,
           "related": [
             "statsmodels",
             "visualizing_uncertainty",
@@ -8213,11 +8213,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Statistics",
-            "image_path": "png/linear_regression.png",
+            "image_path": "png/linear_regression_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 3300,
-            "image_alt": "Data Atlas infographic — Linear Regression — Mathematical Foundations"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Linear Regression — Mathematical Foundations — Simple linear regression models the expected numerical response as an intercept plus a slope multiplied by an explanatory variable."
           },
           "share": {
             "url_path": "/data-atlas/linear_regression/",
@@ -8298,11 +8298,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Statistics",
-          "image_path": "png/probability_distribution_functions.png",
+          "image_path": "png/stat-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1700,
-          "image_alt": "Data Atlas infographic — Probability Distribution Functions"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Bayes’ rule and rare events — A classifier flags a rare event. How likely is it to be real? Combine the base rate with true and false positive rates using Bayes’ rule."
         },
         "share": {
           "url_path": "/data-atlas/stat-further/",
@@ -8429,8 +8429,8 @@ window.atlasOffline = {
             "height": 1.788618
           }
         ],
-        "width": 1600.0,
-        "height": 1230.0,
+        "width": 1600,
+        "height": 1230,
         "related": [
           "visual_encoding",
           "scales_axes",
@@ -8559,11 +8559,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Visualization",
-          "image_path": "png/data_visualization_principles.png",
+          "image_path": "png/data_visualization_principles_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1538,
-          "image_alt": "Data Atlas infographic — Data Visualization Principles"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Visualization Principles — Data visualization selects a graphical representation according to the analytical question, measurement scale and intended audience."
         },
         "share": {
           "url_path": "/data-atlas/data_visualization_principles/",
@@ -8680,8 +8680,8 @@ window.atlasOffline = {
               "height": 2.941176
             }
           ],
-          "width": 1600.0,
-          "height": 1020.0,
+          "width": 1600,
+          "height": 1020,
           "related": [
             "scales_axes",
             "colour_accessibility"
@@ -8754,11 +8754,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/visual_encoding.png",
+            "image_path": "png/visual_encoding_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1275,
-            "image_alt": "Data Atlas infographic — Visual Encoding"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Visual Encoding — Visual encoding translates data into graphical properties such as position, length, area, colour intensity and shape."
           },
           "share": {
             "url_path": "/data-atlas/visual_encoding/",
@@ -8877,8 +8877,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-visualization-graphs/scales_axes.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1040.0,
+          "width": 1600,
+          "height": 1040,
           "related": [
             "misleading_visualizations",
             "matplotlib_seaborn"
@@ -8935,11 +8935,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/scales_axes.png",
+            "image_path": "png/scales_axes_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1300,
-            "image_alt": "Data Atlas infographic — Scales and Axes"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Scales and Axes — Chart scales and axes determine how values map to visual positions and how differences should be interpreted."
           },
           "share": {
             "url_path": "/data-atlas/scales_axes/",
@@ -9061,8 +9061,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-visualization-graphs/colour_accessibility.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1000.0,
+          "width": 1600,
+          "height": 1000,
           "related": [
             "multivariate_visualization",
             "geographical_visualization"
@@ -9119,11 +9119,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/colour_accessibility.png",
+            "image_path": "png/colour_accessibility_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1250,
-            "image_alt": "Data Atlas infographic — Colour and Accessibility"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Colour and Accessibility — Colour in data visualization should encode meaning and remain interpretable for readers with different colour vision and display conditions."
           },
           "share": {
             "url_path": "/data-atlas/colour_accessibility/",
@@ -9235,8 +9235,8 @@ window.atlasOffline = {
               "height": 2.962963
             }
           ],
-          "width": 1600.0,
-          "height": 1080.0,
+          "width": 1600,
+          "height": 1080,
           "related": [
             "scales_axes",
             "visual_communication_storytelling"
@@ -9258,7 +9258,7 @@ window.atlasOffline = {
                 "target": "visual_encoding",
                 "left": 2.5,
                 "top": 52.047755,
-                "width": 34.0,
+                "width": 34,
                 "height": 1.814709
               }
             ],
@@ -9314,11 +9314,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/misleading_visualizations.png",
+            "image_path": "png/misleading_visualizations_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1350,
-            "image_alt": "Data Atlas infographic — Misleading Visualizations"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Misleading Visualizations — Misleading charts distort perception through inappropriate scales, area encodings, selected time windows or missing context."
           },
           "share": {
             "url_path": "/data-atlas/misleading_visualizations/",
@@ -9458,8 +9458,8 @@ window.atlasOffline = {
               "height": 2.857143
             }
           ],
-          "width": 1600.0,
-          "height": 1050.0,
+          "width": 1600,
+          "height": 1050,
           "related": [
             "dimensionality_reduction",
             "matplotlib_seaborn"
@@ -9537,11 +9537,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/multivariate_visualization.png",
+            "image_path": "png/multivariate_visualization_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1313,
-            "image_alt": "Data Atlas infographic — Multivariate Visualization"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Multivariate Visualization — Multivariate visualization explores relationships among more than two variables without collapsing them into a single average."
           },
           "share": {
             "url_path": "/data-atlas/multivariate_visualization/",
@@ -9717,8 +9717,8 @@ window.atlasOffline = {
               "height": 2.705314
             }
           ],
-          "width": 1600.0,
-          "height": 1035.0,
+          "width": 1600,
+          "height": 1035,
           "related": [
             "visual_communication_storytelling",
             "bootstrapping_confidence_intervals"
@@ -9807,11 +9807,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/visualizing_uncertainty.png",
+            "image_path": "png/visualizing_uncertainty_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1294,
-            "image_alt": "Data Atlas infographic — Visualizing Uncertainty"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Visualizing Uncertainty — Visualizing uncertainty helps readers distinguish observed variation, precision of estimates and uncertainty about future outcomes."
           },
           "share": {
             "url_path": "/data-atlas/visualizing_uncertainty/",
@@ -9969,8 +9969,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-visualization-graphs/geographical_visualization.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1000.0,
+          "width": 1600,
+          "height": 1000,
           "related": [
             "colour_accessibility",
             "interactive_visualization"
@@ -10041,11 +10041,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/geographical_visualization.png",
+            "image_path": "png/geographical_visualization_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1250,
-            "image_alt": "Data Atlas infographic — Geographical Visualization"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Geographical Visualization — Geographical visualization represents locations, counts or spatial rates using maps appropriate to the question and data structure."
           },
           "share": {
             "url_path": "/data-atlas/geographical_visualization/",
@@ -10224,8 +10224,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-visualization-graphs/interactive_visualization.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1050.0,
+          "width": 1600,
+          "height": 1050,
           "related": [
             "reports_dashboards_analytical_exploration",
             "visual_communication_storytelling"
@@ -10280,11 +10280,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/interactive_visualization.png",
+            "image_path": "png/interactive_visualization_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1313,
-            "image_alt": "Data Atlas infographic — Interactive Visualization"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Interactive Visualization — Interactive visualization lets readers change selections or parameters to investigate relationships while preserving relevant context."
           },
           "share": {
             "url_path": "/data-atlas/interactive_visualization/",
@@ -10369,7 +10369,7 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-visualization-graphs/visual_communication_storytelling.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1086,
           "related": [
             "reports_dashboards_analytical_exploration",
@@ -10442,11 +10442,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Visualization",
-            "image_path": "png/visual_communication_storytelling.png",
+            "image_path": "png/visual_communication_storytelling_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1358,
-            "image_alt": "Data Atlas infographic — Visual Communication and Storytelling"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Visual Communication and Storytelling — Visual communication turns analytical evidence into an understandable message by directing attention to the relevant comparison and its context."
           },
           "share": {
             "url_path": "/data-atlas/visual_communication_storytelling/",
@@ -10492,11 +10492,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Visualization",
-          "image_path": "png/colour_accessibility.png",
+          "image_path": "png/data-visualization-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1250,
-          "image_alt": "Data Atlas infographic — Colour and Accessibility"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Charts for screen reader users — Could someone find the key change without seeing the chart? Pair a short takeaway with an accessible table of values."
         },
         "share": {
           "url_path": "/data-atlas/data-visualization-further/",
@@ -10642,7 +10642,7 @@ window.atlasOffline = {
             "height": 1.855124
           }
         ],
-        "width": 1600.0,
+        "width": 1600,
         "height": 1132,
         "related": [
           "business_question_to_decision",
@@ -10706,35 +10706,35 @@ window.atlasOffline = {
             },
             {
               "target": "data_engineering_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 71.445619,
               "width": 39.1675,
               "height": 0.717523
             },
             {
               "target": "business_intelligence_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 74.768882,
               "width": 47.945,
               "height": 0.717523
             },
             {
               "target": "descriptive_statistics",
-              "left": 13.0,
+              "left": 13,
               "top": 78.847432,
               "width": 21.19,
               "height": 0.717523
             },
             {
               "target": "ai_ml_hierarchy",
-              "left": 13.0,
+              "left": 13,
               "top": 82.925982,
               "width": 40.085,
               "height": 0.717523
             },
             {
               "target": "data_science_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 87.004532,
               "width": 29.2925,
               "height": 0.717523
@@ -10792,11 +10792,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Analysis & Business Analytics",
-          "image_path": "png/data_analysis_introduction.png",
+          "image_path": "png/data_analysis_introduction_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1415,
-          "image_alt": "Data Atlas infographic — Data Analysis / Business Analytics"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Analysis / Business Analytics — Data analysis and business analytics investigate concrete questions using data, domain knowledge and evidence to support informed decisions."
         },
         "share": {
           "url_path": "/data-atlas/data_analysis_introduction/",
@@ -10937,8 +10937,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-analysis-graphs/comparative_analysis_benchmarking.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1080.0,
+          "width": 1600,
+          "height": 1080,
           "related": [
             "diagnostic_analysis_business_drivers",
             "segmentation_cohort_analysis"
@@ -10993,11 +10993,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analysis & Business Analytics",
-            "image_path": "png/comparative_analysis_benchmarking.png",
+            "image_path": "png/comparative_analysis_benchmarking_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1350,
-            "image_alt": "Data Atlas infographic — Comparative Analysis and Benchmarking"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Comparative Analysis and Benchmarking — Comparative analysis and benchmarking measure performance against a consistent reference such as a prior period, target or comparable group."
           },
           "share": {
             "url_path": "/data-atlas/comparative_analysis_benchmarking/",
@@ -11345,8 +11345,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-analysis-graphs/trend_time_series_analysis.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1120.0,
+          "width": 1600,
+          "height": 1120,
           "related": [
             "time_intelligence",
             "sql_advanced"
@@ -11411,11 +11411,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analysis & Business Analytics",
-            "image_path": "png/trend_time_series_analysis.png",
+            "image_path": "png/trend_time_series_analysis_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1400,
-            "image_alt": "Data Atlas infographic — Time Series: Trends and Seasonality"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Time Series: Trends and Seasonality — Time series analysis examines observations ordered in time to distinguish underlying trends, recurring seasonal patterns and irregular movements."
           },
           "share": {
             "url_path": "/data-atlas/trend_time_series_analysis/",
@@ -11616,8 +11616,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-analysis-graphs/segmentation_cohort_analysis.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "trend_time_series_analysis",
             "clustering"
@@ -11672,11 +11672,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analysis & Business Analytics",
-            "image_path": "png/segmentation_cohort_analysis.png",
+            "image_path": "png/segmentation_cohort_analysis_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Segmentation and Cohort Analysis"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Segmentation and Cohort Analysis — Segmentation compares groups with shared characteristics, whereas cohort analysis follows groups defined by a common starting event over elapsed time."
           },
           "share": {
             "url_path": "/data-atlas/segmentation_cohort_analysis/",
@@ -11863,7 +11863,7 @@ window.atlasOffline = {
               "height": 2.358491
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1060,
           "related": [
             "segmentation_cohort_analysis",
@@ -11922,11 +11922,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Analysis & Business Analytics",
-            "image_path": "png/diagnostic_analysis_business_drivers.png",
+            "image_path": "png/diagnostic_analysis_business_drivers_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Diagnostic Analysis and Business Drivers"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Diagnostic Analysis and Business Drivers — Diagnostic analysis decomposes observed changes into measurable contributions and investigates plausible underlying business drivers."
           },
           "share": {
             "url_path": "/data-atlas/diagnostic_analysis_business_drivers/",
@@ -12007,11 +12007,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Analysis & Business Analytics",
-          "image_path": "png/trend_time_series_analysis.png",
+          "image_path": "png/data-analysis-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1400,
-          "image_alt": "Data Atlas infographic — Time Series: Trends and Seasonality"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Forecast backtesting and group comparisons — Would the forecast have worked last month? Test it using only earlier observations, then explore how changes compare across groups."
         },
         "share": {
           "url_path": "/data-atlas/data-analysis-further/",
@@ -12193,8 +12193,8 @@ window.atlasOffline = {
             "height": 4.445964
           }
         ],
-        "width": 1600.0,
-        "height": 1462.0,
+        "width": 1600,
+        "height": 1462,
         "related": [
           "scientific_problem_formulation",
           "scientific_investigation",
@@ -12292,35 +12292,35 @@ window.atlasOffline = {
             },
             {
               "target": "data_engineering_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 72.344298,
               "width": 39.1675,
               "height": 0.694444
             },
             {
               "target": "business_intelligence_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 75.560673,
               "width": 47.945,
               "height": 0.694444
             },
             {
               "target": "descriptive_statistics",
-              "left": 13.0,
+              "left": 13,
               "top": 79.508041,
               "width": 21.19,
               "height": 0.694444
             },
             {
               "target": "ai_ml_hierarchy",
-              "left": 13.0,
+              "left": 13,
               "top": 83.455409,
               "width": 40.085,
               "height": 0.694444
             },
             {
               "target": "data_analysis_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 91.350146,
               "width": 77.0425,
               "height": 0.694444
@@ -12378,11 +12378,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Science",
-          "image_path": "png/data_science_introduction.png",
+          "image_path": "png/data_science_introduction_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1828,
-          "image_alt": "Data Atlas infographic — Data Science"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Science — Data science uses data, scientific reasoning, statistical methods and computation to investigate questions and develop reliable analytical solutions."
         },
         "share": {
           "url_path": "/data-atlas/data_science_introduction/",
@@ -12478,7 +12478,7 @@ window.atlasOffline = {
               "height": 2.033272
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1082,
           "related": [
             "experimental_design",
@@ -12584,11 +12584,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Science",
-            "image_path": "png/scientific_investigation.png",
+            "image_path": "png/scientific_investigation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1353,
-            "image_alt": "Data Atlas infographic — Scientific Investigation"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Scientific Investigation — A scientific data investigation selects methods according to the question: understanding, predicting, simulating or improving an outcome."
           },
           "share": {
             "url_path": "/data-atlas/scientific_investigation/",
@@ -12624,7 +12624,7 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-science-graphs/scientific_problem_formulation.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1046,
           "related": [
             "scientific_investigation",
@@ -12684,11 +12684,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Science",
-            "image_path": "png/scientific_problem_formulation.png",
+            "image_path": "png/scientific_problem_formulation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1308,
-            "image_alt": "Data Atlas infographic — Scientific Problem Formulation"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Scientific Problem Formulation — Scientific problem formulation turns a broad real-world problem into a precise, measurable research question and evaluation plan."
           },
           "share": {
             "url_path": "/data-atlas/scientific_problem_formulation/",
@@ -12768,7 +12768,7 @@ window.atlasOffline = {
               "height": 1.928375
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1089,
           "related": [
             "visualizing_uncertainty",
@@ -12859,11 +12859,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Science",
-            "image_path": "png/scientific_evaluation_interpretation.png",
+            "image_path": "png/scientific_evaluation_interpretation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1361,
-            "image_alt": "Data Atlas infographic — Scientific Evaluation and Interpretation"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Scientific Evaluation and Interpretation — Scientific evaluation assesses whether analytical results are reliable, meaningful, reproducible and relevant to the original question."
           },
           "share": {
             "url_path": "/data-atlas/scientific_evaluation_interpretation/",
@@ -13129,7 +13129,7 @@ window.atlasOffline = {
             },
             {
               "target": "model_evaluation",
-              "left": 5.0,
+              "left": 5,
               "top": 61.799137,
               "width": 5.65625,
               "height": 1.540357
@@ -13142,7 +13142,7 @@ window.atlasOffline = {
               "height": 1.601972
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1623,
           "related": [
             "ml_features_training",
@@ -13266,11 +13266,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Science",
-            "image_path": "png/ds_machine_learning.png",
+            "image_path": "png/ds_machine_learning_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2029,
-            "image_alt": "Data Atlas infographic — Machine Learning in Data Science"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Machine Learning in Data Science — Machine learning in data science develops models that learn patterns from data to predict outcomes or discover useful structure."
           },
           "share": {
             "url_path": "/data-atlas/ds_machine_learning/",
@@ -13332,11 +13332,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Science",
-          "image_path": "png/scientific_investigation.png",
+          "image_path": "png/data-science-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1353,
-          "image_alt": "Data Atlas infographic — Scientific Investigation"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Confounding and reproducible analysis — Did follow-up care affect readmission, or were the patients already at higher risk? Examine confounding and how to reproduce an analysis."
         },
         "share": {
           "url_path": "/data-atlas/data-science-further/",
@@ -13419,8 +13419,8 @@ window.atlasOffline = {
             "height": 1.602564
           }
         ],
-        "width": 1600.0,
-        "height": 1248.0,
+        "width": 1600,
+        "height": 1248,
         "related": [
           "ml_features_training",
           "clustering",
@@ -13514,11 +13514,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Machine Learning",
-          "image_path": "png/ai_ml_hierarchy.png",
+          "image_path": "png/ai_ml_hierarchy_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1560,
-          "image_alt": "Data Atlas infographic — Artificial Intelligence and Machine Learning"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Artificial Intelligence and Machine Learning — Artificial intelligence, machine learning and deep learning describe overlapping levels of technology, while learning paradigms describe how systems learn."
         },
         "share": {
           "url_path": "/data-atlas/ai_ml_hierarchy/",
@@ -13678,8 +13678,8 @@ window.atlasOffline = {
               "height": 2.147766
             }
           ],
-          "width": 1600.0,
-          "height": 1164.0,
+          "width": 1600,
+          "height": 1164,
           "related": [
             "training_validation_testing",
             "feature_engineering"
@@ -13773,11 +13773,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/ml_features_training.png",
+            "image_path": "png/ml_features_training_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1455,
-            "image_alt": "Data Atlas infographic — Features, Targets and Model Training"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Features, Targets and Model Training — Model training learns parameters from input features and target values by optimizing an objective such as prediction error."
           },
           "share": {
             "url_path": "/data-atlas/ml_features_training/",
@@ -14029,8 +14029,8 @@ window.atlasOffline = {
               "height": 2.053571
             }
           ],
-          "width": 1600.0,
-          "height": 1120.0,
+          "width": 1600,
+          "height": 1120,
           "related": [
             "machine_learning_pipelines_data_leakage",
             "model_evaluation",
@@ -14144,11 +14144,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/training_validation_testing.png",
+            "image_path": "png/training_validation_testing_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1400,
-            "image_alt": "Data Atlas infographic — Training, Validation and Testing"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Training, Validation and Testing — Training, validation and testing separate model fitting, model selection and final evaluation to estimate performance on unseen data."
           },
           "share": {
             "url_path": "/data-atlas/training_validation_testing/",
@@ -14330,7 +14330,7 @@ window.atlasOffline = {
               "height": 2.631579
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 950,
           "related": [
             "scikit_learn",
@@ -14424,11 +14424,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/machine_learning_pipelines_data_leakage.png",
+            "image_path": "png/machine_learning_pipelines_data_leakage_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1188,
-            "image_alt": "Data Atlas infographic — ML Pipelines and Data Leakage"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "ML Pipelines and Data Leakage — A machine learning pipeline combines preprocessing and model estimation to apply transformations consistently and prevent common forms of data leakage."
           },
           "share": {
             "url_path": "/data-atlas/machine_learning_pipelines_data_leakage/",
@@ -14685,8 +14685,8 @@ window.atlasOffline = {
               "height": 2.432432
             }
           ],
-          "width": 1600.0,
-          "height": 1110.0,
+          "width": 1600,
+          "height": 1110,
           "related": [
             "classification_thresholds_roc",
             "model_evaluation",
@@ -14767,11 +14767,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/logistic_regression.png",
+            "image_path": "png/logistic_regression_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1388,
-            "image_alt": "Data Atlas infographic — Logistic Regression"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Logistic Regression — Logistic regression models the probability of a binary outcome using a linear predictor and the sigmoid function."
           },
           "share": {
             "url_path": "/data-atlas/logistic_regression/",
@@ -15039,8 +15039,8 @@ window.atlasOffline = {
               "height": 1.858407
             }
           ],
-          "width": 1600.0,
-          "height": 1130.0,
+          "width": 1600,
+          "height": 1130,
           "related": [
             "training_validation_testing",
             "clustering"
@@ -15127,11 +15127,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/distance_measures_knn.png",
+            "image_path": "png/distance_measures_knn_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1413,
-            "image_alt": "Data Atlas infographic — Distance Measures and K-Nearest Neighbors"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Distance Measures and K-Nearest Neighbors — K-nearest neighbors (KNN) predicts a value or class using observations that are close under a chosen distance measure."
           },
           "share": {
             "url_path": "/data-atlas/distance_measures_knn/",
@@ -15303,11 +15303,11 @@ window.atlasOffline = {
               "left": 20.25875,
               "top": 54.4,
               "width": 11.235625,
-              "height": 2.0
+              "height": 2
             }
           ],
-          "width": 1600.0,
-          "height": 1250.0,
+          "width": 1600,
+          "height": 1250,
           "related": [
             "generalization_optimization",
             "model_evaluation"
@@ -15393,11 +15393,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/decision_trees_ensemble.png",
+            "image_path": "png/decision_trees_ensemble_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1563,
-            "image_alt": "Data Atlas infographic — Decision Trees and Ensemble Learning"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Decision Trees and Ensemble Learning — Decision trees learn sequences of feature-based splits; ensemble methods combine multiple models to improve predictive performance."
           },
           "share": {
             "url_path": "/data-atlas/decision_trees_ensemble/",
@@ -15633,8 +15633,8 @@ window.atlasOffline = {
               "height": 2.053571
             }
           ],
-          "width": 1600.0,
-          "height": 1120.0,
+          "width": 1600,
+          "height": 1120,
           "related": [
             "classification_thresholds_roc",
             "generalization_optimization"
@@ -15733,11 +15733,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/model_evaluation.png",
+            "image_path": "png/model_evaluation_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1400,
-            "image_alt": "Data Atlas infographic — Model Evaluation and Performance Metrics"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Model Evaluation and Performance Metrics — Model evaluation assesses how well predictions solve the intended task using suitable regression or classification metrics."
           },
           "share": {
             "url_path": "/data-atlas/model_evaluation/",
@@ -16048,7 +16048,7 @@ window.atlasOffline = {
               "height": 2.14876
             }
           ],
-          "width": 1600.0,
+          "width": 1600,
           "height": 1210,
           "related": [
             "training_validation_testing",
@@ -16141,11 +16141,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/classification_thresholds_roc.png",
+            "image_path": "png/classification_thresholds_roc_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1513,
-            "image_alt": "Data Atlas infographic — Classification Thresholds and ROC Curves"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Classification Thresholds and ROC Curves — Classification thresholds convert predicted scores into decisions, while ROC curves describe the trade-off between true-positive and false-positive rates."
           },
           "share": {
             "url_path": "/data-atlas/classification_thresholds_roc/",
@@ -16434,8 +16434,8 @@ window.atlasOffline = {
               "height": 1.517067
             }
           ],
-          "width": 1600.0,
-          "height": 1582.0,
+          "width": 1600,
+          "height": 1582,
           "related": [
             "machine_learning_pipelines_data_leakage",
             "scikit_learn"
@@ -16528,11 +16528,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/generalization_optimization.png",
+            "image_path": "png/generalization_optimization_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1978,
-            "image_alt": "Data Atlas infographic — Generalization and Model Optimization"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Generalization and Model Optimization — Generalization describes performance on new data; model optimization balances predictive fit and model complexity using validation evidence."
           },
           "share": {
             "url_path": "/data-atlas/generalization_optimization/",
@@ -16848,8 +16848,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/machine-learning-graphs/clustering.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1600.0,
+          "width": 1600,
+          "height": 1600,
           "related": [
             "dimensionality_reduction",
             "segmentation_cohort_analysis"
@@ -16939,11 +16939,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/clustering.png",
+            "image_path": "png/clustering_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2000,
-            "image_alt": "Data Atlas infographic — Clustering"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Clustering — Clustering is unsupervised learning that groups observations according to a chosen representation and notion of similarity."
           },
           "share": {
             "url_path": "/data-atlas/clustering/",
@@ -17326,8 +17326,8 @@ window.atlasOffline = {
               "height": 1.246261
             }
           ],
-          "width": 1600.0,
-          "height": 2006.0,
+          "width": 1600,
+          "height": 2006,
           "related": [
             "clustering",
             "scikit_learn"
@@ -17407,11 +17407,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Machine Learning",
-            "image_path": "png/dimensionality_reduction.png",
+            "image_path": "png/dimensionality_reduction_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 2508,
-            "image_alt": "Data Atlas infographic — Dimensionality Reduction: PCA and NMF"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Dimensionality Reduction: PCA and NMF — Dimensionality reduction represents data with fewer variables; principal component analysis (PCA) constructs orthogonal directions of maximal variance."
           },
           "share": {
             "url_path": "/data-atlas/dimensionality_reduction/",
@@ -17492,11 +17492,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Machine Learning",
-          "image_path": "png/model_evaluation.png",
+          "image_path": "png/machine-learning-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1400,
-          "image_alt": "Data Atlas infographic — Model Evaluation and Performance Metrics"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Permutation importance and neural networks — Which feature does a model rely on? Shuffle one column in held-out data, measure the change in accuracy and try a small neural network."
         },
         "share": {
           "url_path": "/data-atlas/machine-learning-further/",
@@ -17661,8 +17661,8 @@ window.atlasOffline = {
             "height": 2.380952
           }
         ],
-        "width": 1600.0,
-        "height": 1050.0,
+        "width": 1600,
+        "height": 1050,
         "related": [
           "relationships_cardinality",
           "sql_basics"
@@ -17735,11 +17735,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Modelling",
-          "image_path": "png/relational_data_modelling.png",
+          "image_path": "png/relational_data_modelling_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1313,
-          "image_alt": "Data Atlas infographic — Relational Data Modelling"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Relational Data Modelling — Relational data modelling organizes information into tables with keys, attributes, relationships and constraints to maintain consistent records."
         },
         "share": {
           "url_path": "/data-atlas/relational_data_modelling/",
@@ -17966,8 +17966,8 @@ window.atlasOffline = {
               "height": 2.93578
             }
           ],
-          "width": 1600.0,
-          "height": 1090.0,
+          "width": 1600,
+          "height": 1090,
           "related": [
             "dimensional_semantic_data_modelling",
             "sql_basics",
@@ -18038,11 +18038,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Modelling",
-            "image_path": "png/relationships_cardinality.png",
+            "image_path": "png/relationships_cardinality_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1363,
-            "image_alt": "Data Atlas infographic — Relationships and Cardinality"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Relationships and Cardinality — Relationship cardinality describes how many records in one table can match records in another and determines how joins affect the result."
           },
           "share": {
             "url_path": "/data-atlas/relationships_cardinality/",
@@ -18214,8 +18214,8 @@ window.atlasOffline = {
               "height": 2.380952
             }
           ],
-          "width": 1600.0,
-          "height": 1050.0,
+          "width": 1600,
+          "height": 1050,
           "related": [
             "dimensions_measures_calculation_context",
             "historical_data_change_management"
@@ -18294,11 +18294,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Modelling",
-            "image_path": "png/dimensional_semantic_data_modelling.png",
+            "image_path": "png/dimensional_semantic_data_modelling_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1313,
-            "image_alt": "Data Atlas infographic — Dimensional and Semantic Data Modelling"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Dimensional and Semantic Data Modelling — Dimensional modelling organizes facts and dimensions for analytical queries; a semantic model adds reusable measures, relationships and business meaning."
           },
           "share": {
             "url_path": "/data-atlas/dimensional_semantic_data_modelling/",
@@ -18545,14 +18545,14 @@ window.atlasOffline = {
             },
             {
               "target": "measure_additivity",
-              "left": 68.0,
+              "left": 68,
               "top": 42.45283,
               "width": 6.340625,
               "height": 2.641509
             }
           ],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "measure_additivity",
             "time_intelligence"
@@ -18626,11 +18626,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Modelling",
-            "image_path": "png/dimensions_measures_calculation_context.png",
+            "image_path": "png/dimensions_measures_calculation_context_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Dimensions, Measures and Calculation Context"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Dimensions, Measures and Calculation Context — Dimensions group and filter data, while measures calculate results from the records included in the current calculation context."
           },
           "share": {
             "url_path": "/data-atlas/dimensions_measures_calculation_context/",
@@ -18902,8 +18902,8 @@ window.atlasOffline = {
               "height": 3.106796
             }
           ],
-          "width": 1600.0,
-          "height": 1030.0,
+          "width": 1600,
+          "height": 1030,
           "related": [
             "time_intelligence",
             "kpis_performance_measurement"
@@ -18970,11 +18970,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Modelling",
-            "image_path": "png/measure_additivity.png",
+            "image_path": "png/measure_additivity_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1288,
-            "image_alt": "Data Atlas infographic — Measure Additivity"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Measure Additivity — Measure additivity determines across which dimensions a numerical value can be aggregated without changing its meaning."
           },
           "share": {
             "url_path": "/data-atlas/measure_additivity/",
@@ -19200,8 +19200,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-modelling-graphs/historical_data_change_management.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1050.0,
+          "width": 1600,
+          "height": 1050,
           "related": [
             "batch_streaming_incremental_processing",
             "sql_advanced"
@@ -19256,11 +19256,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Modelling",
-            "image_path": "png/historical_data_change_management.png",
+            "image_path": "png/historical_data_change_management_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1313,
-            "image_alt": "Data Atlas infographic — Historical Data and Change Management"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Historical Data and Change Management — Historical data management preserves past states or versions when analytical results must reflect the business context that existed at an earlier date."
           },
           "share": {
             "url_path": "/data-atlas/historical_data_change_management/",
@@ -19321,11 +19321,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Modelling",
-          "image_path": "png/historical_data_change_management.png",
+          "image_path": "png/data-modelling-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1313,
-          "image_alt": "Data Atlas infographic — Historical Data and Change Management"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Corrections and late-arriving records — A January change arrives in March. How do you reproduce the original report and still keep the corrected history?"
         },
         "share": {
           "url_path": "/data-atlas/data-modelling-further/",
@@ -19488,8 +19488,8 @@ window.atlasOffline = {
             "height": 5.742049
           }
         ],
-        "width": 1600.0,
-        "height": 1132.0,
+        "width": 1600,
+        "height": 1132,
         "related": [
           "data_engineering_architecture",
           "etl_elt_data_pipelines",
@@ -19566,35 +19566,35 @@ window.atlasOffline = {
             },
             {
               "target": "business_intelligence_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 74.768882,
               "width": 47.945,
               "height": 0.717523
             },
             {
               "target": "descriptive_statistics",
-              "left": 13.0,
+              "left": 13,
               "top": 78.847432,
               "width": 21.19,
               "height": 0.717523
             },
             {
               "target": "ai_ml_hierarchy",
-              "left": 13.0,
+              "left": 13,
               "top": 82.925982,
               "width": 40.085,
               "height": 0.717523
             },
             {
               "target": "data_science_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 87.004532,
               "width": 29.2925,
               "height": 0.717523
             },
             {
               "target": "data_analysis_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 91.083082,
               "width": 77.0425,
               "height": 0.717523
@@ -19652,11 +19652,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Engineering",
-          "image_path": "png/data_engineering_introduction.png",
+          "image_path": "png/data_engineering_introduction_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1415,
-          "image_alt": "Data Atlas infographic — Data Engineering"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Data Engineering — Data engineering builds reliable systems that collect, integrate, transform, store and deliver data for analytical and operational use."
         },
         "share": {
           "url_path": "/data-atlas/data_engineering_introduction/",
@@ -19798,8 +19798,8 @@ window.atlasOffline = {
               "height": 2.407407
             }
           ],
-          "width": 1600.0,
-          "height": 1080.0,
+          "width": 1600,
+          "height": 1080,
           "related": [
             "warehouses_lakes_lakehouses",
             "etl_elt_data_pipelines",
@@ -19948,11 +19948,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/data_engineering_architecture.png",
+            "image_path": "png/data_engineering_architecture_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1350,
-            "image_alt": "Data Atlas infographic — Data Engineering Architecture"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Data Engineering Architecture — Data engineering architecture organizes sources, ingestion, processing, storage and serving into reusable analytical data products."
           },
           "share": {
             "url_path": "/data-atlas/data_engineering_architecture/",
@@ -20007,14 +20007,14 @@ window.atlasOffline = {
               "left": 26.91125,
               "top": 50.867826,
               "width": 6.420625,
-              "height": 2.0
+              "height": 2
             },
             {
               "target": "dimensional_semantic_data_modelling",
               "left": 64.8675,
               "top": 50.867826,
               "width": 18.749375,
-              "height": 2.0
+              "height": 2
             },
             {
               "target": "warehouses_lakes_lakehouses",
@@ -20024,8 +20024,8 @@ window.atlasOffline = {
               "height": 2.434783
             }
           ],
-          "width": 1600.0,
-          "height": 1150.0,
+          "width": 1600,
+          "height": 1150,
           "related": [
             "warehouses_lakes_lakehouses",
             "dimensional_semantic_data_modelling"
@@ -20102,11 +20102,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/oltp_vs_olap.png",
+            "image_path": "png/oltp_vs_olap_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1438,
-            "image_alt": "Data Atlas infographic — OLTP vs. OLAP"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "OLTP vs. OLAP — OLTP and OLAP describe different database workload patterns: operational transaction processing and analytical querying."
           },
           "share": {
             "url_path": "/data-atlas/oltp_vs_olap/",
@@ -20196,8 +20196,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-engineering-graphs/data_structures_storage_formats.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1100.0,
+          "width": 1600,
+          "height": 1100,
           "related": [
             "warehouses_lakes_lakehouses",
             "web_api_data_import"
@@ -20252,11 +20252,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/data_structures_storage_formats.png",
+            "image_path": "png/data_structures_storage_formats_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1375,
-            "image_alt": "Data Atlas infographic — Data Structures and Storage Formats"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Data Structures and Storage Formats — Data structures and storage formats determine how information is represented, exchanged and accessed by data processing systems."
           },
           "share": {
             "url_path": "/data-atlas/data_structures_storage_formats/",
@@ -20312,8 +20312,8 @@ window.atlasOffline = {
               "height": 1.711712
             }
           ],
-          "width": 1600.0,
-          "height": 1110.0,
+          "width": 1600,
+          "height": 1110,
           "related": [
             "etl_elt_data_pipelines",
             "analytical_architecture_performance"
@@ -20383,11 +20383,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/warehouses_lakes_lakehouses.png",
+            "image_path": "png/warehouses_lakes_lakehouses_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1388,
-            "image_alt": "Data Atlas infographic — Data Warehouses, Data Lakes and Lakehouses"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Data Warehouses, Data Lakes and Lakehouses — Data warehouses, data lakes and lakehouses differ in how they organize analytical data, storage and table management."
           },
           "share": {
             "url_path": "/data-atlas/warehouses_lakes_lakehouses/",
@@ -20626,8 +20626,8 @@ window.atlasOffline = {
               "height": 2.427184
             }
           ],
-          "width": 1600.0,
-          "height": 1030.0,
+          "width": 1600,
+          "height": 1030,
           "related": [
             "batch_streaming_incremental_processing",
             "pipeline_orchestration_reliability",
@@ -20705,11 +20705,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/etl_elt_data_pipelines.png",
+            "image_path": "png/etl_elt_data_pipelines_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1288,
-            "image_alt": "Data Atlas infographic — ETL, ELT and Data Pipelines"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "ETL, ELT and Data Pipelines — ETL and ELT are data pipeline patterns distinguished by whether transformation happens before or after loading into the analytical target."
           },
           "share": {
             "url_path": "/data-atlas/etl_elt_data_pipelines/",
@@ -20859,8 +20859,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-engineering-graphs/batch_streaming_incremental_processing.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1080.0,
+          "width": 1600,
+          "height": 1080,
           "related": [
             "pipeline_orchestration_reliability",
             "distributed_data_processing"
@@ -20919,11 +20919,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/batch_streaming_incremental_processing.png",
+            "image_path": "png/batch_streaming_incremental_processing_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1350,
-            "image_alt": "Data Atlas infographic — Batch, Streaming and Incremental Processing"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Batch, Streaming and Incremental Processing — Batch, micro-batch and streaming describe processing timing, while full and incremental loads describe how much source data is processed."
           },
           "share": {
             "url_path": "/data-atlas/batch_streaming_incremental_processing/",
@@ -21090,8 +21090,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/data-engineering-graphs/distributed_data_processing.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "analytical_architecture_performance",
             "warehouses_lakes_lakehouses"
@@ -21146,11 +21146,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/distributed_data_processing.png",
+            "image_path": "png/distributed_data_processing_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Distributed Data Processing"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Distributed Data Processing — Distributed data processing partitions work across workers and combines intermediate results to handle workloads beyond one machine's capacity or time budget."
           },
           "share": {
             "url_path": "/data-atlas/distributed_data_processing/",
@@ -21255,8 +21255,8 @@ window.atlasOffline = {
               "height": 2.93578
             }
           ],
-          "width": 1600.0,
-          "height": 1090.0,
+          "width": 1600,
+          "height": 1090,
           "related": [
             "batch_streaming_incremental_processing",
             "data_governance_metadata_lineage"
@@ -21315,11 +21315,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/pipeline_orchestration_reliability.png",
+            "image_path": "png/pipeline_orchestration_reliability_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1363,
-            "image_alt": "Data Atlas infographic — Pipeline Orchestration and Reliability"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Pipeline Orchestration and Reliability — Pipeline orchestration schedules dependent data tasks, monitors execution and coordinates recovery so that incomplete or invalid data is not published."
           },
           "share": {
             "url_path": "/data-atlas/pipeline_orchestration_reliability/",
@@ -21375,8 +21375,8 @@ window.atlasOffline = {
               "height": 2.169811
             }
           ],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "data_quality_integration_harmonization",
             "bi_governance_security"
@@ -21443,11 +21443,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/data_governance_metadata_lineage.png",
+            "image_path": "png/data_governance_metadata_lineage_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Data Governance, Metadata and Lineage"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Data Governance, Metadata and Lineage — Data governance defines ownership and rules for reliable, secure data; metadata describes assets and lineage records where data comes from and how it changes."
           },
           "share": {
             "url_path": "/data-atlas/data_governance_metadata_lineage/",
@@ -21597,8 +21597,8 @@ window.atlasOffline = {
               "height": 2.909091
             }
           ],
-          "width": 1600.0,
-          "height": 1100.0,
+          "width": 1600,
+          "height": 1100,
           "related": [
             "distributed_data_processing",
             "reports_dashboards_analytical_exploration"
@@ -21661,11 +21661,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Data Engineering",
-            "image_path": "png/analytical_architecture_performance.png",
+            "image_path": "png/analytical_architecture_performance_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1375,
-            "image_alt": "Data Atlas infographic — Analytical Architecture and Performance"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Analytical Architecture and Performance — Analytical architecture determines where data is stored and how queries execute, affecting freshness, response times and source-system load."
           },
           "share": {
             "url_path": "/data-atlas/analytical_architecture_performance/",
@@ -21738,11 +21738,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Data Engineering",
-          "image_path": "png/batch_streaming_incremental_processing.png",
+          "image_path": "png/data-engineering-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1350,
-          "image_alt": "Data Atlas infographic — Batch, Streaming and Incremental Processing"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Schema changes and late events — Can today’s pipeline read yesterday’s records? Test what happens when fields change or events arrive after the processing window."
         },
         "share": {
           "url_path": "/data-atlas/data-engineering-further/",
@@ -21895,8 +21895,8 @@ window.atlasOffline = {
             "height": 5.742049
           }
         ],
-        "width": 1600.0,
-        "height": 1132.0,
+        "width": 1600,
+        "height": 1132,
         "related": [
           "dimensional_semantic_data_modelling",
           "kpis_performance_measurement",
@@ -21966,35 +21966,35 @@ window.atlasOffline = {
             },
             {
               "target": "data_engineering_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 71.445619,
               "width": 39.1675,
               "height": 0.717523
             },
             {
               "target": "descriptive_statistics",
-              "left": 13.0,
+              "left": 13,
               "top": 78.847432,
               "width": 21.19,
               "height": 0.717523
             },
             {
               "target": "ai_ml_hierarchy",
-              "left": 13.0,
+              "left": 13,
               "top": 82.925982,
               "width": 40.085,
               "height": 0.717523
             },
             {
               "target": "data_science_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 87.004532,
               "width": 29.2925,
               "height": 0.717523
             },
             {
               "target": "data_analysis_introduction",
-              "left": 13.0,
+              "left": 13,
               "top": 91.083082,
               "width": 77.0425,
               "height": 0.717523
@@ -22044,11 +22044,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Business Intelligence",
-          "image_path": "png/business_intelligence_introduction.png",
+          "image_path": "png/business_intelligence_introduction_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1415,
-          "image_alt": "Data Atlas infographic — Business Intelligence"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Business Intelligence — Business intelligence (BI) delivers trusted, consistently defined information through semantic models, business calculations, reports and dashboards."
         },
         "share": {
           "url_path": "/data-atlas/business_intelligence_introduction/",
@@ -22315,8 +22315,8 @@ window.atlasOffline = {
           "share_path": "sharable-infographs/business-intelligence-graphs/kpis_performance_measurement.svg",
           "map_links": [],
           "hotspots": [],
-          "width": 1600.0,
-          "height": 1050.0,
+          "width": 1600,
+          "height": 1050,
           "related": [
             "comparative_analysis_benchmarking",
             "time_intelligence",
@@ -22376,11 +22376,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Business Intelligence",
-            "image_path": "png/kpis_performance_measurement.png",
+            "image_path": "png/kpis_performance_measurement_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1313,
-            "image_alt": "Data Atlas infographic — KPIs and Performance Measurement"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "KPIs and Performance Measurement — A key performance indicator (KPI) measures progress toward a defined objective using an agreed calculation, target and reporting period."
           },
           "share": {
             "url_path": "/data-atlas/kpis_performance_measurement/",
@@ -22722,8 +22722,8 @@ window.atlasOffline = {
               "height": 2.641509
             }
           ],
-          "width": 1600.0,
-          "height": 1060.0,
+          "width": 1600,
+          "height": 1060,
           "related": [
             "trend_time_series_analysis",
             "sql_advanced"
@@ -22782,11 +22782,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Business Intelligence",
-            "image_path": "png/time_intelligence.png",
+            "image_path": "png/time_intelligence_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1325,
-            "image_alt": "Data Atlas infographic — Time Intelligence: MTD, QTD and YTD"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Time Intelligence: MTD, QTD and YTD — Time intelligence calculates comparable measures over calendar periods, including month-to-date (MTD), quarter-to-date (QTD) and year-to-date (YTD)."
           },
           "share": {
             "url_path": "/data-atlas/time_intelligence/",
@@ -22856,8 +22856,8 @@ window.atlasOffline = {
               "height": 2.592593
             }
           ],
-          "width": 1600.0,
-          "height": 1080.0,
+          "width": 1600,
+          "height": 1080,
           "related": [
             "interactive_visualization",
             "visual_communication_storytelling",
@@ -22937,11 +22937,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Business Intelligence",
-            "image_path": "png/reports_dashboards_analytical_exploration.png",
+            "image_path": "png/reports_dashboards_analytical_exploration_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1350,
-            "image_alt": "Data Atlas infographic — Reports, Dashboards and Analytical Exploration"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "Reports, Dashboards and Analytical Exploration — Reports, dashboards and analytical exploration serve complementary needs: presenting structured information, monitoring indicators and investigating details."
           },
           "share": {
             "url_path": "/data-atlas/reports_dashboards_analytical_exploration/",
@@ -22994,8 +22994,8 @@ window.atlasOffline = {
               "height": 2.692308
             }
           ],
-          "width": 1600.0,
-          "height": 1040.0,
+          "width": 1600,
+          "height": 1040,
           "related": [
             "data_governance_metadata_lineage",
             "relationships_cardinality"
@@ -23058,11 +23058,11 @@ window.atlasOffline = {
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
             "section": "Business Intelligence",
-            "image_path": "png/bi_governance_security.png",
+            "image_path": "png/bi_governance_security_social.png",
             "image_type": "image/png",
-            "image_width": 2000,
-            "image_height": 1300,
-            "image_alt": "Data Atlas infographic — BI Governance and Security"
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "BI Governance and Security — BI governance establishes trusted models and access rules so consumers see consistent business information appropriate to their roles."
           },
           "share": {
             "url_path": "/data-atlas/bi_governance_security/",
@@ -23135,11 +23135,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Business Intelligence",
-          "image_path": "png/reports_dashboards_analytical_exploration.png",
+          "image_path": "png/business-intelligence-further_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1350,
-          "image_alt": "Data Atlas infographic — Reports, Dashboards and Analytical Exploration"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Power BI performance and report usage — Which visual slows down a report? Time a slicer change in Performance Analyzer and check whether readers still use the report."
         },
         "share": {
           "url_path": "/data-atlas/business-intelligence-further/",
@@ -23483,8 +23483,8 @@ window.atlasOffline = {
                   "height": 1.815824
                 }
               ],
-              "width": 1600.0,
-              "height": 1542.0,
+              "width": 1600,
+              "height": 1542,
               "related": [
                 "python_advanced",
                 "numpy",
@@ -23551,11 +23551,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/python_basics.png",
+                "image_path": "png/python_basics_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1928,
-                "image_alt": "Data Atlas infographic — Python Basics"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Python Basics — Python basics for data work include variables, types, collections, conditions, loops and operations on structured observations."
               },
               "share": {
                 "url_path": "/data-atlas/python_basics/",
@@ -23825,8 +23825,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/python_advanced.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 2122.0,
+              "width": 1600,
+              "height": 2122,
               "related": [
                 "python_package_development",
                 "git_fundamentals"
@@ -23877,11 +23877,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/python_advanced.png",
+                "image_path": "png/python_advanced_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2653,
-                "image_alt": "Data Atlas infographic — Python Advanced"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Python Advanced — Advanced Python techniques help turn repeated analysis code into reusable functions, objects and predictable transformations."
               },
               "share": {
                 "url_path": "/data-atlas/python_advanced/",
@@ -24192,8 +24192,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/numpy.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1471.0,
+              "width": 1600,
+              "height": 1471,
               "related": [
                 "pandas_sampling",
                 "scipy"
@@ -24259,11 +24259,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/numpy.png",
+                "image_path": "png/numpy_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1839,
-                "image_alt": "Data Atlas infographic — NumPy"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "NumPy — NumPy provides typed multidimensional arrays and fast array operations for numerical computing, simulation and data analysis in Python."
               },
               "share": {
                 "url_path": "/data-atlas/numpy/",
@@ -24693,8 +24693,8 @@ window.atlasOffline = {
                   "height": 1.884253
                 }
               ],
-              "width": 1600.0,
-              "height": 1486.0,
+              "width": 1600,
+              "height": 1486,
               "related": [
                 "pandas_advanced",
                 "exploratory_data_analysis",
@@ -24791,11 +24791,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/pandas_sampling.png",
+                "image_path": "png/pandas_sampling_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1858,
-                "image_alt": "Data Atlas infographic — Pandas & Sampling"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Pandas & Sampling — Pandas supports selecting, cleaning, summarizing and sampling rows in labelled tabular DataFrames."
               },
               "share": {
                 "url_path": "/data-atlas/pandas_sampling/",
@@ -25099,8 +25099,8 @@ window.atlasOffline = {
                   "height": 2.004008
                 }
               ],
-              "width": 1600.0,
-              "height": 1497.0,
+              "width": 1600,
+              "height": 1497,
               "related": [
                 "trend_time_series_analysis",
                 "segmentation_cohort_analysis"
@@ -25175,11 +25175,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/pandas_advanced.png",
+                "image_path": "png/pandas_advanced_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1871,
-                "image_alt": "Data Atlas infographic — Pandas Advanced"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Pandas Advanced — Advanced pandas operations join, concatenate, reshape and transform DataFrames while preserving meaningful labels and relationships."
               },
               "share": {
                 "url_path": "/data-atlas/pandas_advanced/",
@@ -25531,8 +25531,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/web_api_data_import.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1913.0,
+              "width": 1600,
+              "height": 1913,
               "related": [
                 "data_cleaning",
                 "pandas_advanced"
@@ -25587,11 +25587,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/web_api_data_import.png",
+                "image_path": "png/web_api_data_import_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2391,
-                "image_alt": "Data Atlas infographic — Web & API Data Import"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Web & API Data Import — Web and API data import retrieves external records, checks HTTP responses and parses them into analysis-ready Python objects or tables."
               },
               "share": {
                 "url_path": "/data-atlas/web_api_data_import/",
@@ -25877,8 +25877,8 @@ window.atlasOffline = {
                   "height": 1.849406
                 }
               ],
-              "width": 1600.0,
-              "height": 1514.0,
+              "width": 1600,
+              "height": 1514,
               "related": [
                 "misleading_visualizations",
                 "visual_communication_storytelling"
@@ -25977,11 +25977,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/matplotlib_seaborn.png",
+                "image_path": "png/matplotlib_seaborn_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1893,
-                "image_alt": "Data Atlas infographic — Matplotlib & Seaborn"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Matplotlib & Seaborn — Matplotlib and Seaborn create charts in Python for exploring distributions, comparisons, relationships and trends."
               },
               "share": {
                 "url_path": "/data-atlas/matplotlib_seaborn/",
@@ -26331,8 +26331,8 @@ window.atlasOffline = {
                   "height": 1.969796
                 }
               ],
-              "width": 1600.0,
-              "height": 1523.0,
+              "width": 1600,
+              "height": 1523,
               "related": [
                 "statistical_test_selection",
                 "statsmodels"
@@ -26434,11 +26434,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/scipy.png",
+                "image_path": "png/scipy_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1904,
-                "image_alt": "Data Atlas infographic — SciPy"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "SciPy — SciPy's statistics module provides probability distributions, quantiles, confidence-related calculations and statistical tests in Python."
               },
               "share": {
                 "url_path": "/data-atlas/scipy/",
@@ -26770,8 +26770,8 @@ window.atlasOffline = {
                   "height": 1.969796
                 }
               ],
-              "width": 1600.0,
-              "height": 1523.0,
+              "width": 1600,
+              "height": 1523,
               "related": [
                 "visualizing_uncertainty",
                 "scientific_evaluation_interpretation"
@@ -26859,11 +26859,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/statsmodels.png",
+                "image_path": "png/statsmodels_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1904,
-                "image_alt": "Data Atlas infographic — Statsmodels"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Statsmodels — Statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for interpreting relationships in Python."
               },
               "share": {
                 "url_path": "/data-atlas/statsmodels/",
@@ -27347,8 +27347,8 @@ window.atlasOffline = {
                   "height": 1.46771
                 }
               ],
-              "width": 1600.0,
-              "height": 2044.0,
+              "width": 1600,
+              "height": 2044,
               "related": [
                 "machine_learning_pipelines_data_leakage",
                 "model_evaluation",
@@ -27469,11 +27469,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/scikit_learn.png",
+                "image_path": "png/scikit_learn_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2555,
-                "image_alt": "Data Atlas infographic — Scikit-learn"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Scikit-learn — Scikit-learn offers a consistent Python interface for preprocessing, machine learning model fitting, prediction and validation."
               },
               "share": {
                 "url_path": "/data-atlas/scikit_learn/",
@@ -27666,8 +27666,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/python_package_development.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1969.0,
+              "width": 1600,
+              "height": 1969,
               "related": [
                 "git_fundamentals"
               ],
@@ -27719,11 +27719,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Python",
-                "image_path": "png/python_package_development.png",
+                "image_path": "png/python_package_development_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2461,
-                "image_alt": "Data Atlas infographic — Python Package Development"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Python Package Development — Python package development organizes reusable modules, project metadata, dependencies and tests into installable and maintainable software."
               },
               "share": {
                 "url_path": "/data-atlas/python_package_development/",
@@ -27786,11 +27786,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "Python",
-              "image_path": "png/python_basics.png",
+              "image_path": "png/python-overview_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 1928,
-              "image_alt": "Data Atlas infographic — Python Basics"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "Python for data analysis — Start with Python collections and functions, then follow a path through tables, plots and statistical models."
             },
             "share": {
               "url_path": "/data-atlas/python-overview/",
@@ -27852,11 +27852,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "Python",
-              "image_path": "png/python_package_development.png",
+              "image_path": "png/python-further_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 2461,
-              "image_alt": "Data Atlas infographic — Python Package Development"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "Testing and logging in Python — Will the import handle unexpected inputs? Test several cases with pytest and use logs to diagnose a scheduled run."
             },
             "share": {
               "url_path": "/data-atlas/python-further/",
@@ -28570,8 +28570,8 @@ window.atlasOffline = {
                   "height": 1.884253
                 }
               ],
-              "width": 1600.0,
-              "height": 1486.0,
+              "width": 1600,
+              "height": 1486,
               "related": [
                 "sql_advanced",
                 "relationships_cardinality"
@@ -28634,11 +28634,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "SQL",
-                "image_path": "png/sql_basics.png",
+                "image_path": "png/sql_basics_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 1858,
-                "image_alt": "Data Atlas infographic — SQL Basics"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "SQL Basics — SQL retrieves and combines relational data using selection, filtering, joins and aggregation; this Atlas's runnable SQL examples use SQLite."
               },
               "share": {
                 "url_path": "/data-atlas/sql_basics/",
@@ -29563,8 +29563,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/sql_advanced.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1626.0,
+              "width": 1600,
+              "height": 1626,
               "related": [
                 "analytical_architecture_performance",
                 "historical_data_change_management"
@@ -29627,11 +29627,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "SQL",
-                "image_path": "png/sql_advanced.png",
+                "image_path": "png/sql_advanced_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2033,
-                "image_alt": "Data Atlas infographic — SQL Advanced"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "SQL Advanced — Advanced SQL uses subqueries, common table expressions (CTEs) and window functions to express complex analytical calculations clearly."
               },
               "share": {
                 "url_path": "/data-atlas/sql_advanced/",
@@ -29696,11 +29696,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "SQL",
-              "image_path": "png/sql_basics.png",
+              "image_path": "png/sql-overview_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 1858,
-              "image_alt": "Data Atlas infographic — SQL Basics"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "Querying relational data with SQL — How do you turn records in several tables into one useful summary? Choose columns, join on shared keys and aggregate the results."
             },
             "share": {
               "url_path": "/data-atlas/sql-overview/",
@@ -29756,11 +29756,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "SQL",
-              "image_path": "png/sql_advanced.png",
+              "image_path": "png/sql-further_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 2033,
-              "image_alt": "Data Atlas infographic — SQL Advanced"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "SQL join checks and query plans — Which join multiplied the rows, and which query takes more work? Check key counts and compare execution plans."
             },
             "share": {
               "url_path": "/data-atlas/sql-further/",
@@ -29950,8 +29950,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/git_fundamentals.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1607.0,
+              "width": 1600,
+              "height": 1607,
               "related": [
                 "git_intermediate"
               ],
@@ -30003,11 +30003,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Git",
-                "image_path": "png/git_fundamentals.png",
+                "image_path": "png/git_fundamentals_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2009,
-                "image_alt": "Data Atlas infographic — Git Fundamentals"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Git Fundamentals — Git version control records selected changes as commits, helping data projects remain reproducible and recoverable."
               },
               "share": {
                 "url_path": "/data-atlas/git_fundamentals/",
@@ -30212,8 +30212,8 @@ window.atlasOffline = {
               "share_path": "sharable-infographs/tools-graphs/git_intermediate.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1600.0,
-              "height": 1661.0,
+              "width": 1600,
+              "height": 1661,
               "related": [
                 "python_package_development"
               ],
@@ -30273,11 +30273,11 @@ window.atlasOffline = {
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
                 "section": "Git",
-                "image_path": "png/git_intermediate.png",
+                "image_path": "png/git_intermediate_social.png",
                 "image_type": "image/png",
-                "image_width": 2000,
-                "image_height": 2076,
-                "image_alt": "Data Atlas infographic — Intermediate Git"
+                "image_width": 1200,
+                "image_height": 630,
+                "image_alt": "Intermediate Git — Intermediate Git workflows use branches, merges and remotes to develop changes independently and collaborate while preserving project history."
               },
               "share": {
                 "url_path": "/data-atlas/git_intermediate/",
@@ -30341,11 +30341,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "Git",
-              "image_path": "png/git_fundamentals.png",
+              "image_path": "png/git-overview_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 2009,
-              "image_alt": "Data Atlas infographic — Git Fundamentals"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "Git for data projects — How can you try a different analysis without losing the previous one? Use commits, branches and merges to keep a history of the work."
             },
             "share": {
               "url_path": "/data-atlas/git-overview/",
@@ -30417,11 +30417,11 @@ window.atlasOffline = {
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
               "section": "Git",
-              "image_path": "png/git_intermediate.png",
+              "image_path": "png/git-further_social.png",
               "image_type": "image/png",
-              "image_width": 2000,
-              "image_height": 2076,
-              "image_alt": "Data Atlas infographic — Intermediate Git"
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "Git bisect and automated tests — Which commit changed the result? Use git bisect to narrow the search and run tests on pull requests to catch future regressions."
             },
             "share": {
               "url_path": "/data-atlas/git-further/",
@@ -30473,11 +30473,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Tools",
-          "image_path": "png/data_disciplines.png",
+          "image_path": "png/tools-overview_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1531,
-          "image_alt": "Data Atlas infographic — Data Disciplines"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "SQL, Python and Git for data projects — Which tool handles each step of an analysis? Retrieve records with SQL, explore them with Python and track changes with Git."
         },
         "share": {
           "url_path": "/data-atlas/tools-overview/",
@@ -30568,11 +30568,11 @@ window.atlasOffline = {
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
           "section": "Tools",
-          "image_path": "png/pandas_sampling.png",
+          "image_path": "png/other-tools_social.png",
           "image_type": "image/png",
-          "image_width": 2000,
-          "image_height": 1858,
-          "image_alt": "Data Atlas infographic — Pandas & Sampling"
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "Alternatives for data preparation and version control — When might you reach for Polars, R, KNIME, Power Query or Mercurial? Compare the tasks each tool handles."
         },
         "share": {
           "url_path": "/data-atlas/other-tools/",
@@ -30735,7 +30735,7 @@ window.atlasOffline = {
           "height": 1.958944
         }
       ],
-      "width": 1600.0,
+      "width": 1600,
       "height": 1225.1497063945335,
       "related": [
         "data_analytics_introduction",
@@ -30891,11 +30891,11 @@ window.atlasOffline = {
         "site_name": "Data-Science.lu",
         "locale": "en_GB",
         "section": "Data Atlas",
-        "image_path": "png/data_disciplines.png",
+        "image_path": "png/data_disciplines_social.png",
         "image_type": "image/png",
-        "image_width": 2000,
-        "image_height": 1531,
-        "image_alt": "Data Atlas infographic — Data Disciplines"
+        "image_width": 1200,
+        "image_height": 630,
+        "image_alt": "Data Disciplines — The data disciplines connect data engineering, business intelligence, data analysis and data science to support evidence-based decisions."
       },
       "share": {
         "url_path": "/data-atlas/data_disciplines/",

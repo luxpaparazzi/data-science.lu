@@ -59,7 +59,7 @@ const topic = {
   id: "data_cleaning", name: "Data Cleaning", png_path: "png/data_cleaning.png",
   share_path: "sharable-infographs/data_cleaning.svg",
   share: { url_path: "/data-atlas/data_cleaning/", text: "Clean data", hashtags: ["Data", "Quality"] },
-  open_graph: { title: "Data Cleaning", image_path: "png/data_cleaning.png" },
+  open_graph: { title: "Data Cleaning", image_path: "png/data_cleaning_social.png" },
 };
 const nextTick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -131,7 +131,7 @@ test("additional services receive the topic URL, title and Pinterest image", () 
   const message = `${caption}\n\n${url}`;
   for (const [name, parameter, expected] of [
     ["Reddit", "url", url], ["X", "url", url], ["Bluesky", "text", message],
-    ["Pinterest", "url", url], ["Threads", "text", message], ["WhatsApp", "text", message],
+    ["Pinterest", "url", url], ["Threads", "url", url], ["WhatsApp", "text", message],
     ["Telegram", "url", url],
   ]) {
     const anchor = ui.services[name];
@@ -140,8 +140,11 @@ test("additional services receive the topic URL, title and Pinterest image", () 
     assert.equal(anchor.rel, "noopener noreferrer");
   }
   const pinterest = new URL(ui.services.Pinterest.href);
-  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/assets/data_atlas/png/data_cleaning.png");
+  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/assets/data_atlas/png/data_cleaning_social.png");
   assert.equal(pinterest.searchParams.get("description"), caption);
+  assert.equal(new URL(ui.services.Threads.href).searchParams.get("text"), caption);
+  assert.equal(new URL(ui.services.WhatsApp.href).origin, "https://api.whatsapp.com");
+  assert.equal(new URL(ui.services.WhatsApp.href).pathname, "/send");
   assert.equal(decodeURIComponent(ui.services.Mastodon.href.split("#text=")[1]), message);
   const email = new URL(ui.services.Email.href);
   assert.equal(email.searchParams.get("subject"), named.open_graph.title);

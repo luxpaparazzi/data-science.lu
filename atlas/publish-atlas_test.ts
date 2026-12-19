@@ -40,21 +40,35 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
     await write("atlas/runtime/atlas-catalog.js", "site runtime");
     await write("atlas/runtime/atlas-reader.css", "body { color: red; }");
+    const social = {
+      title: "Test & title", description: "Test description", image: "home-disciplines.png",
+      image_alt: "An illustrative image",
+    };
+    await write("atlas/site-social.json", JSON.stringify({
+      "/data-atlas.html": social,
+      "/Data preparations/example.html": social,
+    }));
+    await Deno.mkdir(`${root}/_site/assets/social`, { recursive: true });
+    await Deno.copyFile(
+      new URL("../assets/social/home-disciplines.png", import.meta.url),
+      `${root}/_site/assets/social/home-disciplines.png`,
+    );
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
-    await write("_site/data-atlas.html", "<html><head></head><body></body></html>");
+    await write("_site/data-atlas.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/Data preparations/example.html", "<html><head></head><body></body></html>");
     await write("_site/sitemap.xml", `<?xml version="1.0"?><urlset>
       <url><loc>https://www.data-science.lu/business-intelligence-foundations.html</loc></url>
       <url><loc>https://www.data-science.lu/retired-code-snippets.html</loc></url>
       <url><loc>https://www.data-science.lu/Data preparations/example.html</loc></url>
       </urlset>`);
-    const result = await new Deno.Command(Deno.execPath(), {
+    const publish = () => new Deno.Command(Deno.execPath(), {
       args: ["run", "--allow-read", "--allow-write", publisher.pathname.replace(/^\/([A-Za-z]:)/, "$1")],
       cwd: root,
       stdout: "piped",
       stderr: "piped",
     }).output();
+    const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
 
     if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/index.html`) !== reader) {
@@ -160,6 +174,46 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const page = await Deno.readTextFile(`${root}/_site/Data preparations/example.html`);
     if (!page.includes('rel="canonical" href="https://www.data-science.lu/Data%20preparations/example.html"')) {
       throw new Error("Missing canonical URL");
+    }
+    for (const [file, canonical] of [
+      ["data-atlas.html", "https://www.data-science.lu/data-atlas.html"],
+      ["Data preparations/example.html", "https://www.data-science.lu/Data%20preparations/example.html"],
+    ]) {
+      const html = await Deno.readTextFile(`${root}/_site/${file}`);
+      for (const tag of [
+        '<meta property="og:type" content="website">',
+        `<meta property="og:url" content="${canonical}">`,
+        '<meta property="og:site_name" content="data-science.lu">',
+        '<meta property="og:title" content="Test &amp; title">',
+        '<meta property="og:description" content="Test description">',
+        '<meta property="og:image" content="https://www.data-science.lu/assets/social/home-disciplines.png">',
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="An illustrative image">',
+        '<meta name="twitter:image" content="https://www.data-science.lu/assets/social/home-disciplines.png">',
+      ]) {
+        if (!html.includes(tag)) throw new Error(`Missing ${tag} in ${file}`);
+      }
+      if (html.includes("old.svg") || (html.match(/property="og:image"/g) ?? []).length !== 1) {
+        throw new Error(`Incorrect image metadata in ${file}`);
+      }
+    }
+    await write("atlas/site-social.json", JSON.stringify({ "/data-atlas.html": social }));
+    const missingSocial = await publish();
+    if (missingSocial.success || !decoder.decode(missingSocial.stderr).includes("Missing or invalid site social metadata")) {
+      throw new Error("Missing social metadata did not fail the build");
+    }
+    await write("atlas/site-social.json", JSON.stringify({
+      "/data-atlas.html": social,
+      "/Data preparations/example.html": social,
+    }));
+    const image = await Deno.readFile(`${root}/_site/assets/social/home-disciplines.png`);
+    new DataView(image.buffer, image.byteOffset, image.byteLength).setUint32(16, 100);
+    await Deno.writeFile(`${root}/_site/assets/social/home-disciplines.png`, image);
+    const wrongDimensions = await publish();
+    if (wrongDimensions.success || !decoder.decode(wrongDimensions.stderr).includes("Incorrect site social PNG dimensions")) {
+      throw new Error("Incorrect social-image dimensions did not fail the build");
     }
   } finally {
     await Deno.remove(root, { recursive: true });

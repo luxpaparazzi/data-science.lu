@@ -151,8 +151,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
       Bluesky: ["https://bsky.app/intent/compose", { text: message }],
       Pinterest: ["https://www.pinterest.com/pin/create/button/", { url: url.href, ...(page.previewImage ? { media: page.previewImage } : {}), description: captionText }],
-      Threads: ["https://www.threads.com/intent/post", { text: message }],
-      WhatsApp: ["https://wa.me/", { text: message }],
+      Threads: ["https://www.threads.com/intent/post", { text: captionText, url: url.href }],
+      WhatsApp: ["https://api.whatsapp.com/send", { text: message }],
       Telegram: ["https://t.me/share/url", { url: url.href, text: captionText }],
     };
     for (const [name, [base, params]] of Object.entries(destinations)) {

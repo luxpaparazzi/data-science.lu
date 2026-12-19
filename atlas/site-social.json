@@ -1,0 +1,202 @@
+{
+  "/index.html": {
+    "title": "The data world, visually explained.",
+    "description": "Explore the data atlas, practical tools and real-world data analysis.",
+    "image": "home-disciplines.png",
+    "image_alt": "The relationships between the different data disciplines",
+    "label": "Explore data",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/fr/index.html": {
+    "title": "Le monde des données, expliqué en images.",
+    "description": "Découvrez l'atlas des données, des outils pratiques et l'analyse de données réelles.",
+    "image": "home-fr.png",
+    "image_alt": "Les relations entre les différentes disciplines des données",
+    "label": "Explorer les données",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/de/index.html": {
+    "title": "Die Datenwelt, anschaulich erklärt.",
+    "description": "Entdecken Sie den Datenatlas, praktische Werkzeuge und Analysen realer Daten.",
+    "image": "home-de.png",
+    "image_alt": "Die Beziehungen zwischen den verschiedenen Datendisziplinen",
+    "label": "Daten erkunden",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/data-atlas.html": {
+    "title": "The Data Atlas",
+    "description": "Explore data science, statistics, data engineering, analytics, visualization, Python and SQL through infographics and examples.",
+    "image": "data-atlas.png",
+    "image_alt": "The Data Atlas and the relationships between data disciplines",
+    "label": "Data Atlas",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/about.html": {
+    "title": "About the author",
+    "description": "Meet André Pletschette and explore his perspective on data, technology and learning.",
+    "image": "about.png",
+    "image_alt": "About the author, with an illustrated portrait",
+    "label": "About",
+    "illustration": "assets/profile_pic.png"
+  },
+  "/fr/about.html": {
+    "title": "À propos de l'auteur",
+    "description": "Découvrez André Pletschette et son regard sur les données, la technologie et l'apprentissage.",
+    "image": "about-fr.png",
+    "image_alt": "À propos de l'auteur, avec un portrait illustré",
+    "label": "À propos",
+    "illustration": "assets/profile_pic.png"
+  },
+  "/de/about.html": {
+    "title": "Über den Autor",
+    "description": "Lernen Sie André Pletschette und seine Sicht auf Daten, Technologie und Lernen kennen.",
+    "image": "about-de.png",
+    "image_alt": "Über den Autor, mit einem illustrierten Porträt",
+    "label": "Über",
+    "illustration": "assets/profile_pic.png"
+  },
+  "/blog.html": {
+    "title": "Blog",
+    "description": "Explore posts and visual introductions to the world of data.",
+    "image": "blog.png",
+    "image_alt": "Data blog and an overview of data disciplines",
+    "label": "Blog",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/fr/blog.html": {
+    "title": "Blog",
+    "description": "Découvrez les articles et les introductions visuelles au monde des données.",
+    "image": "blog-fr.png",
+    "image_alt": "Blog sur les données et aperçu des disciplines des données",
+    "label": "Blog",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/de/blog.html": {
+    "title": "Blog",
+    "description": "Entdecken Sie Beiträge und visuelle Einführungen in die Datenwelt.",
+    "image": "blog-de.png",
+    "image_alt": "Datenblog und Überblick über die Datendisziplinen",
+    "label": "Blog",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/demo.html": {
+    "title": "Data blog demo",
+    "description": "Explore the site's pages and notebooks, including the salary data workflow.",
+    "image": "demo.png",
+    "image_alt": "Data blog demo and an overview of data disciplines",
+    "label": "Site guide",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/fr/demo.html": {
+    "title": "Démonstration du blog de données",
+    "description": "Découvrez les pages et notebooks du site, dont le parcours consacré aux salaires.",
+    "image": "demo-fr.png",
+    "image_alt": "Démonstration du blog et aperçu des disciplines des données",
+    "label": "Guide du site",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/de/demo.html": {
+    "title": "Demo des Datenblogs",
+    "description": "Entdecken Sie die Seiten und Notebooks der Website, einschließlich der Gehaltsdaten.",
+    "image": "demo-de.png",
+    "image_alt": "Datenblog-Demo und Überblick über die Datendisziplinen",
+    "label": "Website-Leitfaden",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
+  "/experiments.html": {
+    "title": "Experiments",
+    "description": "Practical data explorations, their supporting notebooks, and ideas for future work.",
+    "image": "experiments.png",
+    "image_alt": "Experiments in data exploration, with an analysis infographic",
+    "label": "Experiments",
+    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+  },
+  "/fr/experiments.html": {
+    "title": "Expériences",
+    "description": "Explorations pratiques, notebooks associés et idées pour la suite.",
+    "image": "experiments-fr.png",
+    "image_alt": "Expériences d'exploration des données et infographie d'analyse",
+    "label": "Expériences",
+    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+  },
+  "/de/experiments.html": {
+    "title": "Experimente",
+    "description": "Praktische Datenexplorationen, zugehörige Notebooks und Ideen für weitere Arbeiten.",
+    "image": "experiments-de.png",
+    "image_alt": "Experimente zur Datenerkundung mit einer Analyseinfografik",
+    "label": "Experimente",
+    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+  },
+  "/Analysis/salary_evolution_notebook.html": {
+    "title": "Salary evolution: an analysis starting point",
+    "description": "Explore Luxembourg salary observations and an illustrative time-based model evaluation.",
+    "image": "salary-analysis.png",
+    "image_alt": "Salary evolution analysis, illustrated with a time-series infographic",
+    "label": "Data analysis",
+    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+  },
+  "/fr/Analysis/salary_evolution_notebook.html": {
+    "title": "Évolution des salaires : point de départ pour une analyse",
+    "description": "Explorez des observations salariales luxembourgeoises et une évaluation illustrative d'un modèle temporel.",
+    "image": "salary-analysis-fr.png",
+    "image_alt": "Analyse de l'évolution des salaires, illustrée par une infographie sur les séries temporelles",
+    "label": "Analyse de données",
+    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+  },
+  "/de/Analysis/salary_evolution_notebook.html": {
+    "title": "Gehaltsentwicklung: Ausgangspunkt für eine Analyse",
+    "description": "Erkunden Sie Luxemburger Gehaltsdaten und eine beispielhafte zeitbasierte Modellbewertung.",
+    "image": "salary-analysis-de.png",
+    "image_alt": "Analyse der Gehaltsentwicklung, illustriert mit einer Zeitreiheninfografik",
+    "label": "Datenanalyse",
+    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+  },
+  "/Data preparations/european_wages_notebook.html": {
+    "title": "European average wages in Python",
+    "description": "Download, clean and reshape a historical table of European average wages with Python.",
+    "image": "european-wages.png",
+    "image_alt": "European wage data preparation, illustrated with a data-cleaning infographic",
+    "label": "Data preparation",
+    "illustration": "assets/data_atlas/png/data_cleaning.png"
+  },
+  "/fr/Data preparations/european_wages_notebook.html": {
+    "title": "Salaires moyens européens en Python",
+    "description": "Téléchargez, nettoyez et restructurez un tableau historique de salaires moyens européens avec Python.",
+    "image": "european-wages-fr.png",
+    "image_alt": "Préparation des salaires européens, illustrée par une infographie sur le nettoyage des données",
+    "label": "Préparation des données",
+    "illustration": "assets/data_atlas/png/data_cleaning.png"
+  },
+  "/de/Data preparations/european_wages_notebook.html": {
+    "title": "Europäische Durchschnittsgehälter mit Python",
+    "description": "Laden, bereinigen und transformieren Sie eine historische Tabelle europäischer Durchschnittsgehälter mit Python.",
+    "image": "european-wages-de.png",
+    "image_alt": "Aufbereitung europäischer Gehaltsdaten mit einer Infografik zur Datenbereinigung",
+    "label": "Datenaufbereitung",
+    "illustration": "assets/data_atlas/png/data_cleaning.png"
+  },
+  "/Data preparations/salaire_annuel_secteur_notebook.html": {
+    "title": "Preparing annual salary data by sector",
+    "description": "Download STATEC salary data and prepare decoded observations as JSON and Parquet.",
+    "image": "salary-preparation.png",
+    "image_alt": "Salary data preparation, illustrated with a data-integration infographic",
+    "label": "Data preparation",
+    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+  },
+  "/fr/Data preparations/salaire_annuel_secteur_notebook.html": {
+    "title": "Préparation des salaires annuels par secteur",
+    "description": "Téléchargez les données salariales du STATEC et préparez les observations décodées en JSON et Parquet.",
+    "image": "salary-preparation-fr.png",
+    "image_alt": "Préparation des données salariales, illustrée par une infographie sur l'intégration des données",
+    "label": "Préparation des données",
+    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+  },
+  "/de/Data preparations/salaire_annuel_secteur_notebook.html": {
+    "title": "Jahresgehälter nach Sektor aufbereiten",
+    "description": "Laden Sie STATEC-Gehaltsdaten und bereiten Sie die dekodierten Beobachtungen als JSON und Parquet auf.",
+    "image": "salary-preparation-de.png",
+    "image_alt": "Aufbereitung von Gehaltsdaten mit einer Infografik zur Datenintegration",
+    "label": "Datenaufbereitung",
+    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+  }
+}

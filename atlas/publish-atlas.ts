@@ -359,13 +359,55 @@ for (const topic of topics) {
 }
 await Deno.writeTextFile(sitemapFile, sitemap);
 
+type SiteSocial = { title: string; description: string; image: string; image_alt: string };
+const siteSocial: Record<string, SiteSocial> = JSON.parse(await Deno.readTextFile("atlas/site-social.json"));
 for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const url = new URL(match[1].replaceAll("&amp;", "&"));
   if (!url.pathname.endsWith(".html")) continue;
-  const file = `_site${decodeURIComponent(url.pathname)}`;
-  let html = await Deno.readTextFile(file);
-  if (!/<link\b[^>]*rel=["']canonical["']/i.test(html)) {
-    html = html.replace("</head>", `<link rel="canonical" href="${url.href.replaceAll("&", "&amp;")}">\n</head>`);
-    await Deno.writeTextFile(file, html);
+  const pathname = decodeURIComponent(url.pathname);
+  const social = siteSocial[pathname];
+  if (!social || [social.title, social.description, social.image_alt].some(
+    (value) => typeof value !== "string" || !value.trim(),
+  ) || typeof social.image !== "string" || !/^[a-z0-9-]+\.png$/.test(social.image)) {
+    throw new Error(`Missing or invalid site social metadata for ${pathname}`);
   }
+  const image = await Deno.readFile(`_site/assets/social/${social.image}`);
+  const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (image.length < 24 || !signature.every((byte, index) => image[index] === byte)) {
+    throw new Error(`Invalid site social PNG for ${pathname}: ${social.image}`);
+  }
+  const dimensions = new DataView(image.buffer, image.byteOffset, image.byteLength);
+  const width = dimensions.getUint32(16);
+  const height = dimensions.getUint32(20);
+  if (width !== 1200 || height !== 630) {
+    throw new Error(`Incorrect site social PNG dimensions for ${pathname}: ${width} x ${height}`);
+  }
+  const file = `_site${pathname}`;
+  let html = await Deno.readTextFile(file);
+  if (!html.includes("</head>")) throw new Error(`Missing HTML head in ${pathname}`);
+  const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
+  const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+  if (canonicalTag && !canonicalHref) throw new Error(`Invalid canonical URL in ${pathname}`);
+  const canonical = canonicalHref ?? url.href.replaceAll("&", "&amp;");
+  if (!canonicalTag) {
+    html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n</head>`);
+  }
+  const imageUrl = `${site}/assets/social/${social.image}`;
+  const tag = (key: string, value: string | number, attr = "property") =>
+    `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
+  html = html.replace(
+    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:og:(?:type|url|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?))["'])[^>]*>\s*/gi,
+    "",
+  );
+  const socialTags = [
+    tag("og:type", "website"), `<meta property="og:url" content="${canonical}">`,
+    tag("og:site_name", "data-science.lu"), tag("og:title", social.title),
+    tag("og:description", social.description), tag("og:image", imageUrl),
+    tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
+    tag("og:image:alt", social.image_alt), tag("twitter:card", "summary_large_image", "name"),
+    tag("twitter:title", social.title, "name"), tag("twitter:description", social.description, "name"),
+    tag("twitter:image", imageUrl, "name"), tag("twitter:image:alt", social.image_alt, "name"),
+  ].join("\n");
+  html = html.replace("</head>", `${socialTags}\n</head>`);
+  await Deno.writeTextFile(file, html);
 }

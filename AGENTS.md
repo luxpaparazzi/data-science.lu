@@ -11,6 +11,7 @@
 - Atlas sharing uses the site header button, with a toolbar button when fullscreen hides the header. Generate indexable `/data-atlas/<topic>/` pages from the catalogue's SEO and social metadata; retain `/share/<topic>.html` redirects and links back to the long-form Atlas. Keep captions and hashtags editable, and retain native sharing and manual copy and download fallbacks.
 - Test Atlas Bluesky and WhatsApp prefilled composers on target devices before deployment.
 - Other site pages use the same sharing menu with their canonical URL, current fragment and available page preview; infographic downloads remain specific to Atlas topics.
+- Site-page social metadata is maintained in `atlas/site-social.json`; regenerate its 1200 × 630 PNG cards with `python atlas\generate-site-social.py` (Pillow required). Atlas topic metadata and social cards come from the supplied catalogue. The publisher validates both sets and adds site-page metadata for every indexed HTML page.
 - Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
 - Show catalogue explanations below their matching atlas graphics. Additional non-duplicated context from former discipline pages is retained in `archive/atlas-additional-context.qmd` for later review; keep the supplied reader unchanged.
 - Keep the atlas chapters in catalogue order. Data Analytics is an editorial umbrella for Data Analysis / Business Analytics, Business Intelligence and Data Science; Data Engineering supports them. These are useful relationships, not universal job boundaries.

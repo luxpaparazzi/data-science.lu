@@ -148,11 +148,52 @@
     }
     const built = await buildResults;
     const sql = await sqlSupport;
+    const editorResizers = new WeakMap();
     const codeSizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         entry.target.closest(".snippet").style.setProperty("--atlas-code-height", `${entry.contentRect.height}px`);
+        editorResizers.get(entry.target)?.();
       }
     });
+    const installLineNumbers = (snippet, wrapper, editor, pre) => {
+      const gutter = doc.createElement("div");
+      gutter.className = "atlas-editor-lines";
+      gutter.setAttribute("aria-hidden", "true");
+      const content = doc.createElement("div");
+      content.className = "atlas-editor-line-content";
+      gutter.append(content);
+      wrapper.append(gutter);
+      const sync = () => {
+        if (doc.fullscreenElement === snippet) {
+          pre.style.width = gutter.style.width = `${editor.clientWidth}px`;
+          gutter.scrollTop = editor.scrollTop;
+        } else {
+          pre.style.removeProperty("width");
+          gutter.style.removeProperty("width");
+        }
+        pre.scrollTop = editor.scrollTop;
+        pre.scrollLeft = editor.scrollLeft;
+      };
+      const update = () => {
+        if (doc.fullscreenElement !== snippet) return;
+        const lines = editor.value.split("\n");
+        wrapper.style.setProperty("--atlas-line-width", `${Math.max(3, String(lines.length).length + 1)}ch`);
+        const fragment = doc.createDocumentFragment();
+        lines.forEach((line, index) => {
+          const row = doc.createElement("div");
+          row.className = "atlas-editor-line";
+          row.dataset.line = String(index + 1);
+          row.textContent = line || "\u200b";
+          fragment.append(row);
+        });
+        content.replaceChildren(fragment);
+        sync();
+      };
+      editor.addEventListener("input", update);
+      editor.addEventListener("scroll", sync);
+      doc.addEventListener("fullscreenchange", () => { update(); sync(); });
+      editorResizers.set(wrapper, sync);
+    };
     const style = doc.createElement("link");
     style.rel = "stylesheet";
     style.href = new URL("atlas-example-styles.css", setupEditorUrl).href;
@@ -379,6 +420,7 @@
         pre.setAttribute("aria-hidden", "true");
         pre.replaceWith(wrapper);
         wrapper.append(pre, editor);
+        installLineNumbers(snippet, wrapper, editor, pre);
         codeSizeObserver.observe(wrapper);
         const entry = { id: editors.length, revision: 0, editor, code, wrapper };
         editors.push(entry);
@@ -386,10 +428,6 @@
         editor.addEventListener("input", () => {
           highlight(entry);
           if (!externalRuntime) output.textContent = "Code changed; output is out of date.";
-        });
-        editor.addEventListener("scroll", () => {
-          pre.scrollTop = editor.scrollTop;
-          pre.scrollLeft = editor.scrollLeft;
         });
         const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
         const run = doc.createElement("button");
@@ -493,14 +531,11 @@
           editor.setAttribute("spellcheck", "false");
           pre.replaceWith(wrapper);
           wrapper.append(pre, editor);
+          installLineNumbers(snippet, wrapper, editor, pre);
           const entry = { id: editors.length, revision: 0, editor, code: codeElement, wrapper, language: "sql" };
           editors.push(entry);
           highlight(entry);
           editor.addEventListener("input", () => { highlight(entry); onChange(); });
-          editor.addEventListener("scroll", () => {
-            pre.scrollTop = editor.scrollTop;
-            pre.scrollLeft = editor.scrollLeft;
-          });
           return { editor, wrapper };
         };
         const database = result.database;

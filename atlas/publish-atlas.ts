@@ -175,7 +175,10 @@ type Topic = {
   exercise?: string;
   project_title?: string;
   explanation?: { summary: string; paragraphs: string[] };
+  experiment?: { kind: string; title: string };
   gap?: { topics: { title: string; body: string }[] };
+  tools?: { intro: string; items: { tool_id: string; application: string }[] };
+  c?: { id: string; name: string };
   seo: { title: string; description: string; keywords: string[] };
   open_graph: {
     title: string; description: string; type: string; site_name: string; locale: string;
@@ -186,6 +189,7 @@ type Topic = {
 const topics: Topic[] = [
   ...catalog.root_pages,
   ...catalog.chapters.flatMap((chapter: {
+    id: string;
     name: string;
     landing_page?: Topic;
     further?: Topic;
@@ -199,7 +203,8 @@ const topics: Topic[] = [
         group.landing_page, ...group.infographics, group.further,
       ])
       : chapter.infographics ?? [];
-    return [chapter.landing_page, ...contents, chapter.other_tools ?? chapter.further].filter(Boolean);
+    return [chapter.landing_page, ...contents, chapter.other_tools ?? chapter.further]
+      .filter((topic): topic is Topic => Boolean(topic)).map((topic) => ({ ...topic, c: chapter }));
   }),
 ];
 const ids = topics.map((topic) => topic.id);
@@ -240,7 +245,7 @@ for (const [path, page] of Object.entries(pages)) {
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 await Deno.mkdir("_site/share", { recursive: true });
-for (const [index, topic] of topics.entries()) {
+for (const topic of topics) {
   if (!/^[a-z0-9_-]+$/.test(topic.id) || !topic.name) {
     throw new Error(`Invalid Atlas topic: ${topic.id}`);
   }
@@ -271,24 +276,7 @@ for (const [index, topic] of topics.entries()) {
   const imageUrl = new URL(imagePath, `${site}/assets/data_atlas/infographics.json`).href;
   const tag = (key: string, value: string | number, attr = "property") =>
     `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
-  const graphic = topic.png_path
-    ? `<figure><img src="/assets/data_atlas/${escapeHtml(topic.png_path)}" alt="${escapeHtml(og.image_alt)}"></figure>`
-    : "";
-  const explanation = topic.explanation
-    ? [topic.explanation.summary, ...topic.explanation.paragraphs]
-    : [topic.intro ?? seo.description];
-  const text = explanation.map((paragraph) => `      <p>${escapeHtml(paragraph)}</p>`).join("\n");
-  const exercise = topic.exercise
-    ? `\n      <h2>${escapeHtml(topic.exercise_title ?? topic.project_title ?? "Explore")}</h2>\n      <p>${escapeHtml(topic.exercise)}</p>`
-    : "";
-  const further = (topic.gap?.topics ?? []).map((item) =>
-    `\n      <section>\n        <h2>${escapeHtml(item.title)}</h2>\n        <p>${escapeHtml(item.body)}</p>\n      </section>`).join("");
-  const adjacent = [topics[index - 1], topics[index + 1]].filter(Boolean).map((other) =>
-    `<a href="${escapeHtml(other.share.url_path)}">${escapeHtml(other.open_graph.title)}</a>`).join(" ");
-  const embedded = JSON.stringify({
-    id: topic.id, share: topic.share, open_graph: topic.open_graph,
-    png_path: topic.png_path, share_path: topic.share_path,
-  }, null, 2).replaceAll("<", "\\u003c");
+  const redirect = `location.replace(${JSON.stringify(atlas)}+location.search+${JSON.stringify(`#${topic.id}`)});`;
   const metadata = [
     tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", og.site_name),
     tag("og:locale", og.locale), tag("og:title", og.title), tag("og:description", og.description),
@@ -309,27 +297,12 @@ for (const [index, topic] of topics.entries()) {
     <link rel="canonical" href="${escapeHtml(shareUrl)}">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 ${metadata}
-    <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
-    <link rel="stylesheet" href="/assets/atlas-share.css">
-    <link rel="stylesheet" href="/assets/atlas-topic.css">
+    <script>${redirect}</script>
   </head>
   <body>
-    <header class="atlas-topic-header">
-      <a href="/">The data world, visually explained.</a>
-      <a href="/data-atlas.html">Data Atlas</a>
-      <div id="atlas-topic-share"></div>
-    </header>
     <main>
-      <h1>${escapeHtml(og.title)}</h1>${graphic ? `\n      ${graphic}` : ""}
-${text}${exercise}${further}
-      <p><a href="${destination}">Explore this topic in the Data Atlas</a></p>
-      <nav aria-label="Adjacent Atlas topics">${adjacent}</nav>
+      <p>Continue to <a href="${destination}">${escapeHtml(og.title)} in the Data Atlas</a>.</p>
     </main>
-    <script type="application/json" id="atlas-topic-data">
-${embedded}
-    </script>
-    <script src="/assets/atlas-share.js"></script>
-    <script src="/assets/atlas-topic.js"></script>
   </body>
 </html>
 `;
@@ -365,20 +338,18 @@ const sitemapFile = "_site/sitemap.xml";
 let sitemap = await Deno.readTextFile(sitemapFile);
 const retired = new Set([
   ...Object.keys(pages).map((path) => `/${path}`),
+  ...topics.map((topic) => topic.share.url_path),
   "/fr/data-disciplines.html", "/de/data-disciplines.html",
 ]);
-sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, url) =>
-  retired.has(new URL(url).pathname) || [reader, suppliedReader].includes(new URL(url).pathname) || new URL(url).pathname.startsWith("/retired-code-snippets")
-    ? ""
-    : entry.replace(url, new URL(url).href.replaceAll("&", "&amp;")));
+sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, value) => {
+  const url = new URL(value);
+  if (retired.has(url.pathname) || [reader, suppliedReader].includes(url.pathname) ||
+      url.pathname.startsWith("/retired-code-snippets")) return "";
+  if (url.href === `${site}/index.html`) url.pathname = "/";
+  return entry.replace(value, url.href.replaceAll("&", "&amp;"));
+});
 if (!sitemap.includes(`${site}${atlas}`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
-}
-for (const topic of topics) {
-  const url = `${site}${topic.share.url_path}`;
-  if (!sitemap.includes(`<loc>${url}</loc>`)) {
-    sitemap = sitemap.replace("</urlset>", `  <url><loc>${url}</loc></url>\n</urlset>`);
-  }
 }
 await Deno.writeTextFile(sitemapFile, sitemap);
 
@@ -386,8 +357,8 @@ type SiteSocial = { title: string; description: string; image: string; image_alt
 const siteSocial: Record<string, SiteSocial> = JSON.parse(await Deno.readTextFile("atlas/site-social.json"));
 for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const url = new URL(match[1].replaceAll("&amp;", "&"));
-  if (!url.pathname.endsWith(".html")) continue;
-  const pathname = decodeURIComponent(url.pathname);
+  if (url.pathname !== "/" && !url.pathname.endsWith(".html")) continue;
+  const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
   const social = siteSocial[pathname];
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
@@ -411,8 +382,10 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
   const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonicalTag && !canonicalHref) throw new Error(`Invalid canonical URL in ${pathname}`);
-  const canonical = canonicalHref ?? url.href.replaceAll("&", "&amp;");
-  if (!canonicalTag) {
+  const canonical = pathname === "/index.html" ? `${site}/` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
+  if (canonicalTag && pathname === "/index.html") {
+    html = html.replace(canonicalTag, `<link rel="canonical" href="${canonical}">`);
+  } else if (!canonicalTag) {
     html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n</head>`);
   }
   const imageUrl = `${site}/assets/social/${social.image}`;

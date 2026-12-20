@@ -7,7 +7,6 @@
     link.hidden = !path;
     if (path) {
       link.href = new URL(`/assets/data_atlas/${path}`, location.origin).href;
-      link.download = path.split("/").pop();
     }
   }
   const share = window.initAtlasSharing({

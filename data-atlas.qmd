@@ -114,7 +114,6 @@ format:
           target.hidden = source.hidden;
           if (!source.hidden) {
             target.href = source.href;
-            target.download = source.download;
           }
         }
       },
@@ -189,9 +188,9 @@ format:
     const setupNavigation = () => {
       const navbar = document.querySelector("#quarto-header nav");
       const labels = {
-        en: { open: "Atlas topics", close: "Close navigation", restore: "Show navigation", toggle: "Expand or collapse all topics", search: "Search the atlas", placeholder: "Search subjects or courses", snippets: "Display code snippets:" },
-        fr: { open: "Sujets de l'atlas", close: "Fermer la navigation", restore: "Afficher la navigation", toggle: "Développer ou réduire tous les sujets", search: "Rechercher dans l'atlas", placeholder: "Rechercher des sujets ou des cours", snippets: "Afficher les extraits de code :" },
-        de: { open: "Atlas-Themen", close: "Navigation schließen", restore: "Navigation anzeigen", toggle: "Alle Themen aus- oder einklappen", search: "Atlas durchsuchen", placeholder: "Themen oder Kurse suchen", snippets: "Codebeispiele anzeigen:" },
+        en: { open: "Atlas topics", close: "Close navigation", restore: "Show navigation", toggle: "Expand or collapse all topics", search: "Search the atlas", placeholder: "Search subjects, tools or courses", snippets: "Display code snippets:" },
+        fr: { open: "Sujets de l'atlas", close: "Fermer la navigation", restore: "Afficher la navigation", toggle: "Développer ou réduire tous les sujets", search: "Rechercher dans l'atlas", placeholder: "Rechercher des sujets, outils ou cours", snippets: "Afficher les extraits de code :" },
+        de: { open: "Atlas-Themen", close: "Navigation schließen", restore: "Navigation anzeigen", toggle: "Alle Themen aus- oder einklappen", search: "Atlas durchsuchen", placeholder: "Themen, Werkzeuge oder Kurse suchen", snippets: "Codebeispiele anzeigen:" },
       };
       const text = labels[navbar.lang] || labels.en;
       doc.getElementById("prefs").querySelector("summary").textContent = text.snippets;

@@ -18,7 +18,7 @@ async function loadAtlas(render) {
         : (c.infographics || []).map(v => ({...v, c}))),
       {...(c.other_tools || c.further), c}
     ])];
-    render(catalog, pages);
+    await render(catalog, pages);
     window.atlasPages = pages;
   } catch (error) {
     console.error("Could not load the Atlas", error);

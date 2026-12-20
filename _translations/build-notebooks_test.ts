@@ -2,6 +2,52 @@ const script = decodeURIComponent(new URL("./build-notebooks.ts", import.meta.ur
   .replace(/^\/([A-Za-z]:)/, "$1");
 const decoder = new TextDecoder();
 
+Deno.test("site navigation follows atlas chapter introductions and catalogue order", async () => {
+  const config = await Deno.readTextFile(new URL("../_quarto.yml", import.meta.url));
+  const catalog: {
+    chapters: {
+      id: string;
+      landing_page: { id: string };
+      groups?: { landing_page: { id: string } }[];
+      other_tools?: { id: string };
+    }[];
+  } = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
+  const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
+  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- href: experiments\.qmd/)?.[1];
+  if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
+  const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\.html#([^\s]+)/g)]
+    .map((match) => match[1]);
+  const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
+  const expectedAtlas = ["data_disciplines", ...chapters.map((chapter) => chapter.landing_page.id)];
+  const tools = catalog.chapters.find((chapter) => chapter.id === "tools");
+  const expectedTools = tools?.groups && tools.other_tools
+    ? [...tools.groups.map((group) => group.landing_page.id), tools.other_tools.id]
+    : undefined;
+  if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
+      !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
+    throw new Error("Navigation menus must target the catalogue introductions in order");
+  }
+
+  const diagramChapters: Record<string, string> = {
+    engineering: "data-engineering",
+    bi: "business-intelligence",
+    statistics: "stat",
+    science: "data-science",
+    analysis: "data-analysis",
+    ml: "machine-learning",
+  };
+  for (const path of ["../index.qmd", "../fr/index.qmd", "../de/index.qmd"]) {
+    const home = await Deno.readTextFile(new URL(path, import.meta.url));
+    for (const [label, chapterId] of Object.entries(diagramChapters)) {
+      const chapter = chapters.find((item) => item.id === chapterId);
+      const target = home.match(new RegExp(`class="home-map-link home-map-${label}" href="[^"]*#([^"]+)"`))?.[1];
+      if (!chapter || target !== chapter.landing_page.id) {
+        throw new Error(`${path}: diagram ${label} does not target its chapter introduction`);
+      }
+    }
+  }
+});
+
 Deno.test("new and changed content falls back to English without losing translations", async () => {
   const root = await Deno.makeTempDir();
   const write = async (path: string, value: string) => {
@@ -13,6 +59,7 @@ Deno.test("new and changed content falls back to English without losing translat
     cells: sources.map((source) => ({ cell_type: "markdown", source })),
     metadata: {},
   });
+
   const run = async () => {
     const result = await new Deno.Command(Deno.execPath(), {
       args: ["run", "--allow-read", "--allow-write", script],
@@ -48,7 +95,7 @@ Deno.test("new and changed content falls back to English without losing translat
     await write("posts/example.ipynb", notebook(["New", "Second", "Changed", "Empty"]));
     await write("_translations/fr/example.json", JSON.stringify({
       sources: ["Second", "Old", "Empty"],
-      cells: ["Deuxième", "Ancien", ""],
+      cells: ["Deuxième\n\nDétails", "Ancien", ""],
     }));
 
     const warnings = await run();
@@ -61,8 +108,10 @@ Deno.test("new and changed content falls back to English without losing translat
       throw new Error("Orphan backup or manually maintained notebook was not preserved");
     }
     const localized = JSON.parse(await Deno.readTextFile(`${root}/fr/posts/example.ipynb`));
-    const sources = localized.cells.map((cell: { source: string }) => cell.source);
-    if (JSON.stringify(sources) !== JSON.stringify(["New", "Deuxième", "Changed", "Empty"])) {
+    const sources = localized.cells.map((cell: { source: string | string[] }) =>
+      Array.isArray(cell.source) ? cell.source.join("") : cell.source);
+    if (JSON.stringify(sources) !== JSON.stringify(["New", "Deuxième\n\nDétails", "Changed", "Empty"]) ||
+        !Array.isArray(localized.cells[1].source)) {
       throw new Error(`Unexpected translated cells: ${JSON.stringify(sources)}`);
     }
     const manifest = await Deno.readTextFile(`${root}/_translations/available-pages.html`);
@@ -303,6 +352,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const sql = makeLink("https://example.com/sql.html", "SQL");
     const atlasStats = makeLink("https://example.com/data-atlas.html#statistics_overview", "Statistics");
     const atlasPython = makeLink("https://example.com/data-atlas.html#python-overview", "Python");
+    const atlasDirectory = makeLink("https://example.com/data-atlas.html#other-tools", "Tool Directory");
     const toolsLabel = { textContent: "" };
     const brand = makeLink("https://example.com/index.html", "");
     Object.assign(brand, { querySelectorAll: () => [] });
@@ -352,7 +402,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
         if (query === "#navbarCollapse") return collapse;
         return selector;
       },
-      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython]; },
+      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory]; },
       setAttribute() {},
     };
     const document = {
@@ -362,7 +412,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       createElement() { return makeLink("", ""); },
     };
     new Function("document", "window", "location", script)(document, window, { pathname });
-    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
+    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
   };
 
   const frenchPage = render("/fr/index.html", "fr");
@@ -385,6 +435,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.brand.attributes.get("aria-label") !== "Accueil" ||
       frenchPage.dropdown.label.textContent !== "L'atlas des données" ||
       frenchPage.atlasStats.label.textContent !== "Statistiques" ||
+      frenchPage.atlasDirectory.label.textContent !== "Répertoire des outils" ||
+      frenchPage.atlasDirectory.href !== "https://example.com/data-atlas.html#other-tools" ||
       frenchPage.atlasPython.href !== "https://example.com/data-atlas.html#python-overview") {
     throw new Error("Missing English fallback");
   }

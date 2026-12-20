@@ -1,0 +1,8 @@
+.atlas-experiment { background: #edf6f7; border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+.atlas-experiment h2 { margin: 0 0 .6rem; font-size: 1.15rem; }
+.atlas-experiment-controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.atlas-experiment-controls label { display: flex; gap: .4rem; align-items: center; }
+.atlas-experiment-controls select, .atlas-experiment-controls input { font: inherit; max-width: 100%; }
+.atlas-experiment-result svg { display: block; width: 100%; max-width: 760px; height: auto; margin: auto; }
+.atlas-experiment-result p { margin: .4rem 0 0; }
+@media print { .atlas-experiment { display: none; } }

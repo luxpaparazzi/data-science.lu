@@ -298,19 +298,18 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     throw new Error("Atlas example preferences must use the localized snippet label");
   }
   if (sharedImageLinks?.png !== imageLinks.png || sharedImageLinks?.svg !== imageLinks.save) {
-    throw new Error("The reader's image downloads must be passed to the sharing panel");
+    throw new Error("The reader's image links must be passed to the sharing panel");
   }
   if (navbarControls.children[0]?.className !== "site-share-item" ||
       navbarControls.children[0]?.children[0]?.id !== "atlas-share-toggle" || !siteImageLinks) {
     throw new Error("Atlas sharing must appear in the site navigation");
   }
   imageLinks.png.href = "https://example.com/image.png";
-  imageLinks.png.download = "image.png";
   imageLinks.save.hidden = true;
   openSiteShare();
-  if (siteImageLinks.png.href !== imageLinks.png.href || siteImageLinks.png.download !== "image.png" ||
+  if (siteImageLinks.png.href !== imageLinks.png.href || siteImageLinks.png.download ||
       siteImageLinks.png.hidden || !siteImageLinks.svg.hidden) {
-    throw new Error("Header sharing must use the current topic's available downloads");
+    throw new Error("Header sharing must use the current topic's available image links without forcing downloads");
   }
   const searchPopup = created.find((element) => element.id === "atlas-search-panel");
   const searchButton = created.find((element) => element.id === "atlas-search-toggle");
@@ -461,6 +460,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
   const render = new Function(`
     const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const catalog = { tool_directory: { subject: "other-tools" }, tool_catalogue: {} };
+    const toolItems = () => [];
     ${functions}
     return { matchesTopic, explanation };
   `)() as { matchesTopic: (topic: object, query: string) => boolean; explanation: (topic: object) => string };
@@ -474,7 +475,7 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       render.explanation({}) !== "" ||
       !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
       render.matchesTopic(topic, "not present") ||
-      !reader.includes("+explanation(v)+examples(v,i)+references(v)")) {
+      !reader.includes("+explanation(v)+experimentMarkup(v)+toolSection(v)+examples(v,i)+references(v)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
@@ -483,7 +484,7 @@ Deno.test("Atlas navigation remembers disclosure choices across redraws and sear
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const tree = reader.slice(reader.indexOf("function tree(){"), reader.indexOf("function external("));
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  const chapters = catalog.chapters.filter((item: { id: string }) => ["stat", "tools"].includes(item.id));
+  const chapters = catalog.chapters.filter((item: { id: string }) => ["stat", "machine-learning", "tools"].includes(item.id));
   const all = [
     catalog.root_pages[0],
     ...chapters.flatMap((chapter: { landing_page: object; groups: { landing_page: object; infographics: object[]; further?: object }[]; further?: object; other_tools?: object }) => [
@@ -518,6 +519,13 @@ Deno.test("Atlas navigation remembers disclosure choices across redraws and sear
     new RegExp(`<details data-tree-${kind}="${id}"[^>]*>`),
   )?.[0] ?? "";
   const open = (kind: string, id: string) => /\bopen\b/.test(tag(kind, id));
+  const group = render.nodes.tree.innerHTML.match(/<details data-tree-group="logistic_regression"[\s\S]*?<\/details>/)?.[0] ?? "";
+  if ((group.match(/href="#logistic_regression"/g) ?? []).length !== 2 ||
+      !group.includes('href="#distance_measures_knn"') ||
+      tag("group", "reinforcement_learning") ||
+      !render.nodes.tree.innerHTML.includes('href="#reinforcement_learning"')) {
+    throw new Error("Grouped lessons or the single Reinforcement Learning link are missing");
+  }
   if (!tag("group", "descriptive_statistics_intro") || open("group", "descriptive_statistics_intro")) {
     throw new Error("Statistics group should start collapsed");
   }
@@ -554,9 +562,21 @@ Deno.test("Atlas navigation remembers disclosure choices across redraws and sear
   render.click("treeGroup", "sql-overview", true, true);
   render.tree();
   if (open("group", "sql-overview")) throw new Error("Tools group reopened after redraw");
+  render.nodes.search.value = "reinforcement learning";
+  render.tree();
+  if (tag("group", "reinforcement_learning") || !render.nodes.tree.innerHTML.includes('href="#reinforcement_learning"')) {
+    throw new Error("Search did not show Reinforcement Learning as a direct link");
+  }
+  render.nodes.search.value = "distance";
+  render.tree();
+  const filteredGroup = render.nodes.tree.innerHTML.match(/<details data-tree-group="logistic_regression"[\s\S]*?<\/details>/)?.[0] ?? "";
+  if (!filteredGroup.includes('href="#distance_measures_knn"') ||
+      (filteredGroup.match(/href="#logistic_regression"/g) ?? []).length !== 1) {
+    throw new Error("Searching a grouped lesson did not retain the group heading");
+  }
 });
 
-Deno.test("Tools menu links only to the current atlas group introductions", async () => {
+Deno.test("Tools menu links to the atlas group introductions and tool directory", async () => {
   const config = await Deno.readTextFile("_quarto.yml");
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - href:)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
@@ -564,16 +584,19 @@ Deno.test("Tools menu links only to the current atlas group introductions", asyn
     .map((match) => ({ id: match[1], name: match[2] }));
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const groups = catalog.chapters.find((chapter: { name: string }) => chapter.name === "Tools").groups;
-  const expected = ["Python", "SQL", "Git"].map((name) => ({
-    id: groups.find((group: { name: string }) => group.name === name).landing,
-    name,
-  }));
+  const expected = [
+    ...["Python", "SQL", "Git"].map((name) => ({
+      id: groups.find((group: { name: string }) => group.name === name).landing,
+      name,
+    })),
+    { id: catalog.tool_directory.subject, name: "Tool Directory" },
+  ];
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
   }
 });
 
-Deno.test("atlas portrait paths and landscape downloads follow the catalog", async () => {
+Deno.test("atlas portrait paths and landscape image links follow the catalog", async () => {
   type ImagePaths = { path: string; share_path: string; png_path: string };
   type Topic = ImagePaths & { id: string; portrait: { path: string } };
   type Group = { landing_page: Topic; infographics: Topic[] };
@@ -614,10 +637,12 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
 
   const downloadBody = reader.match(/function downloads\(v\)\{([\s\S]*?)\r?\n\}/)?.[1];
   if (!downloadBody) throw new Error("Missing atlas download routing");
-  const links: Record<string, { href: string; hidden: boolean; download: string }> = {
-    review: { href: "", hidden: false, download: "" },
-    png: { href: "", hidden: false, download: "" },
-    save: { href: "", hidden: false, download: "" },
+  const imageLink = () => ({
+    href: "", hidden: false, target: "", rel: "", title: "", hasDownload: true,
+    removeAttribute(name: string) { if (name === "download") this.hasDownload = false; },
+  });
+  const links: Record<string, ReturnType<typeof imageLink>> = {
+    review: imageLink(), png: imageLink(), save: imageLink(),
   };
   const graphic = graphics[0];
   const catalogUrl = "https://example.com/assets/data_atlas/infographics.json";
@@ -626,8 +651,9 @@ Deno.test("atlas portrait paths and landscape downloads follow the catalog", asy
   );
   if (links.save.href !== new URL(graphic.share_path, catalogUrl).href ||
       links.png.href !== new URL(graphic.png_path, catalogUrl).href ||
-      links.save.download.startsWith("portrait_") || links.png.download.startsWith("portrait_")) {
-    throw new Error("Portrait display must retain landscape download links");
+      [links.save, links.png].some((link) => link.hasDownload || link.target !== "_blank" ||
+        link.rel !== "noopener noreferrer")) {
+    throw new Error("Portrait display must retain landscape image links without forcing downloads");
   }
 });
 
@@ -656,10 +682,11 @@ Deno.test("example interpretations and Go further resources are rendered directl
     };
     const techOf = (_topic, example) => example.language;
     ${functions}
-    return { examples, references };
+    return { examples, references, documentation };
   `)() as {
     examples: (topic: object, index: number) => string;
     references: (topic: object, direct?: boolean) => string;
+    documentation: (example: object) => string;
   };
   const examples = render.examples({ examples: [
     { title: "Plot", language: "Python", section: "plot", code: "plot()", docs: [] },
@@ -682,12 +709,21 @@ Deno.test("example interpretations and Go further resources are rendered directl
       !examples.includes("value = 1") || !examples.includes("print(value)") ||
       (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
       !examples.includes("Query · SQL") || !examples.includes("SQLite SELECT") ||
+      !examples.includes("<b>Example files:</b>") ||
       !examples.includes('href="https://example.com/sample_data/sales.sql"') ||
       !examples.includes("Dialect note") ||
       !(examples.indexOf("Python coding") < examples.indexOf("Plotting with Python") &&
         examples.indexOf("Plotting with Python") < examples.indexOf("SQL queries")) ||
       examples.includes("Git commands")) {
     throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
+  }
+  const filesOnly = render.documentation({ language: "SQL", docs: [
+    { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
+  ] });
+  if (!filesOnly.includes("<b>Example files:</b>") || filesOnly.includes("External documentation:") ||
+      render.documentation({ language: "SQL", docs: [] }) !== "" ||
+      examples.includes("<dt>Files</dt>")) {
+    throw new Error("Example files should be separate from external documentation");
   }
   const topic = { readings: [{ name: "Guide", url: "https://example.com/guide", free: true }] };
   if (!render.references(topic, true).includes("Guide") || render.references(topic, true).includes("<details") ||
@@ -746,8 +782,12 @@ Deno.test("Go Further sections start expanded and remain collapsible", async () 
   if (start < 0 || end < 0) throw new Error("Missing Atlas page renderer");
   const render = new Function("v", `
     const all = [v], pages = [];
+    const catalog = { tool_directory: { subject: "other-tools" } };
     const document = { createElement: () => ({ setAttribute() {}, innerHTML: "" }) };
     const pane = { append() {} };
+    const enableToolFilters = () => {};
+    const initializeExperiments = () => {};
+    const furtherCards = () => "";
     const esc = value => String(value), references = () => "";
     const headline = (_topic, tag, title) => '<' + tag + '>' + title + '</' + tag + '>';
     ${reader.slice(start, end)}
@@ -760,6 +800,67 @@ Deno.test("Go Further sections start expanded and remain collapsible", async () 
   if (!html.includes('<details class="more" data-tech="Go further" open>') ||
       !html.includes("<summary>Go Further · Data Analytics</summary>")) {
     throw new Error("Go Further should initially be an open disclosure");
+  }
+});
+
+Deno.test("Go Further topics include ordered prerequisites and readings without answer checks", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const source = reader.match(/function furtherCards\(v\)\{[\s\S]*?\n\}/)?.[0];
+  if (!source) throw new Error("Missing Go Further card renderer");
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const pages = [
+    ...catalog.root_pages,
+    ...catalog.chapters.flatMap((chapter: {
+      landing_page: object; infographics?: object[];
+      groups?: { landing_page: object; infographics: object[]; further?: object }[];
+      further?: object; other_tools?: object;
+    }) => [
+      chapter.landing_page,
+      ...(chapter.groups
+        ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics, group.further])
+        : chapter.infographics ?? []),
+      chapter.other_tools ?? chapter.further,
+    ].filter(Boolean)),
+  ];
+  const byId = new Map(pages.map((page: { id: string }) => [page.id, page]));
+  const render = new Function("byId", `
+    const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const link = page => '<a href="#' + page.id + '">' + esc(page.name) + '</a>';
+    const references = (topic, direct) => direct && topic.readings?.length ? '<div class="resources"></div>' : '';
+    ${source}
+    return furtherCards;
+  `)(byId) as (page: { gap: { topics: { title: string; body: string; builds_on: string }[] } }) => string;
+  for (const page of pages.filter((item: { gap?: { topics: unknown[] }; id: string }) =>
+    item.gap?.topics.length && item.id !== catalog.tool_directory.subject)) {
+    const html = render(page);
+    let position = -1;
+    for (const task of page.gap.topics) {
+      const title = task.title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+      const next = html.indexOf(`<h2>${title}</h2>`, position + 1);
+      if (next < 0 || !html.includes(`href="#${task.builds_on}"`) ||
+          html.includes("Check your answer") ||
+          !html.includes('<div class="resources">')) {
+        throw new Error(`Missing or misplaced Go Further content in ${page.id}`);
+      }
+      position = next;
+    }
+  }
+});
+
+Deno.test("Tools disclosures start closed even when the catalogue requests open", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const source = reader.match(/function fold\(label,body,tech=''\)\{[\s\S]*?\n\}/)?.[0];
+  if (!source) throw new Error("Missing disclosure renderer");
+  const fold = new Function(`
+    const esc = value => value;
+    const wanted = new Set(["Tools", "Python"]);
+    const catalog = { sections: [{ id: "tools", open_by_default: true }] };
+    ${source}
+    return fold;
+  `)() as (label: string, body: string, tech: string) => string;
+  if (fold("Tools", "content", "Tools").includes(" open>") ||
+      !fold("Python", "content", "Python").includes("open>")) {
+    throw new Error("Tools should be closed without changing example preferences");
   }
 });
 

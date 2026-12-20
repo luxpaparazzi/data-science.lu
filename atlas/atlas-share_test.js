@@ -15,6 +15,7 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
       classList: { add() {} },
       append(...children) { this.children.push(...children); },
       setAttribute(name, value) { this.attributes[name] = value; },
+      removeAttribute(name) { delete this.attributes[name]; },
       addEventListener(name, callback) { callbacks.set(name, callback); },
       contains(target) { return this === target || this.children.includes(target); },
       focus() { this.focused = true; },
@@ -30,12 +31,13 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
   const child = { atlasPages: [topic], location: { hash: `#${topic.id}` } };
   const window = { navigator, fetch, File };
   const imageLinks = { png: makeElement(), svg: makeElement() };
+  imageLinks.png.setAttribute("download", "");
+  imageLinks.svg.setAttribute("download", "");
   const updateImages = (page) => {
     for (const [anchor, path] of [[imageLinks.png, page.png_path], [imageLinks.svg, page.share_path]]) {
       anchor.hidden = !path;
       if (path) {
         anchor.href = new URL(`data_atlas/${path}`, "https://preview.example/assets/atlas-reader.html").href;
-        anchor.download = path.split("/").pop();
       }
     }
   };
@@ -63,7 +65,7 @@ const topic = {
 };
 const nextTick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test("shares the current topic URL and its landscape downloads", async () => {
+test("shares the current topic URL and opens its landscape images", async () => {
   const sent = [];
   const copied = [];
   const navigator = {
@@ -76,7 +78,13 @@ test("shares the current topic URL and its landscape downloads", async () => {
   assert.equal(ui.link.value, "https://www.data-science.lu/data-atlas/data_cleaning/");
   assert.equal(ui.download.href, "https://preview.example/assets/data_atlas/png/data_cleaning.png");
   assert.equal(ui.svg.href, "https://preview.example/assets/data_atlas/sharable-infographs/data_cleaning.svg");
-  assert.equal(ui.svg.download, "data_cleaning.svg");
+  for (const anchor of [ui.download, ui.svg]) {
+    assert.equal(anchor.attributes.download, undefined);
+    assert.equal(anchor.target, "_blank");
+    assert.equal(anchor.rel, "noopener noreferrer");
+  }
+  assert.equal(ui.download.attributes["aria-label"], "Open PNG");
+  assert.equal(ui.svg.attributes["aria-label"], "Open SVG");
   assert.equal(ui.native.hidden, false);
   await ui.native.callbacks.get("click")();
   assert.equal(sent[0].url, ui.link.value);
@@ -297,6 +305,17 @@ test("site pages share their canonical URL, current fragment and own preview ima
   share.button.click();
   assert.equal(new URL(social.children[5].href).searchParams.has("media"), false);
   assert.equal(link.value, "https://www.data-science.lu/fr/about.html#other");
+
+  share.close();
+  metadata['link[rel="canonical"]'].href = "https://www.data-science.lu/";
+  window.location.pathname = "/index.html";
+  window.location.hash = "";
+  share.button.click();
+  assert.equal(link.value, "https://www.data-science.lu/");
+  share.close();
+  window.location.hash = "#share-what-you-discover";
+  share.button.click();
+  assert.equal(link.value, "https://www.data-science.lu/#share-what-you-discover");
 });
 
 test("site share control is independent of the language selector", () => {
@@ -304,7 +323,7 @@ test("site share control is independent of the language selector", () => {
   const navbar = { lang: "en", querySelector: (selector) => selector === "#navbarCollapse" ? controls : null };
   const doc = {
     body: { classList: { contains: () => false } },
-    querySelector: () => navbar,
+    querySelector: (selector) => selector === "#quarto-header nav" ? navbar : null,
     createElement: () => ({ children: [], prepend(item) { this.children.unshift(item); } }),
   };
   const button = {};
@@ -313,4 +332,62 @@ test("site share control is independent of the language selector", () => {
   assert.equal(controls.children.length, 1);
   assert.equal(controls.children[0].className, "site-share-item");
   assert.equal(controls.children[0].children[0], button);
+});
+
+test("home share guide highlights and focuses the toolbar button for two seconds", () => {
+  for (const [language, label] of [
+    ["en", "Show the Share button in the top bar"],
+    ["fr", "Afficher le bouton de partage dans la barre supérieure"],
+    ["de", "Teilen-Schaltfläche in der oberen Leiste zeigen"],
+  ]) {
+    const timers = new Map();
+    let timerId = 0;
+    const window = {
+      initSiteSharing: () => ({ button: shareButton }),
+      setTimeout(callback, delay) {
+        assert.equal(delay, 2000);
+        timers.set(++timerId, callback);
+        return timerId;
+      },
+      clearTimeout(id) { timers.delete(id); },
+    };
+    const classes = new Set();
+    const shareButton = {
+      innerHTML: "<svg></svg>",
+      classList: { add: (value) => classes.add(value), remove: (value) => classes.delete(value) },
+      scrollIntoView(options) { this.scrollOptions = options; },
+      focus(options) { this.focusOptions = options; },
+    };
+    const controls = { append() {} };
+    const navbar = { lang: language, querySelector: () => controls };
+    const banner = {
+      classList: { add(value) { assert.equal(value, "has-share-guide"); } },
+      querySelector(selector) {
+        assert.equal(selector, "h3");
+        return { after: (element) => { this.guide = element; } };
+      },
+    };
+    const doc = {
+      body: { classList: { contains: () => false } },
+      documentElement: { lang: language },
+      querySelector: (selector) => selector === "#quarto-header nav" ? navbar : banner,
+      createElement: () => ({
+        attributes: {},
+        prepend() {},
+        setAttribute(name, value) { this.attributes[name] = value; },
+        addEventListener(name, callback) { this[name] = callback; },
+      }),
+    };
+    new Function("document", "window", siteSource)(doc, window);
+    assert.equal(banner.guide.attributes["aria-label"], label);
+    assert.equal(banner.guide.type, "button");
+    banner.guide.click();
+    assert.equal(classes.has("site-share-highlight"), true);
+    assert.deepEqual(shareButton.focusOptions, { preventScroll: true });
+    assert.equal(shareButton.scrollOptions.block, "nearest");
+    banner.guide.click();
+    assert.equal(timers.size, 1);
+    [...timers.values()][0]();
+    assert.equal(classes.has("site-share-highlight"), false);
+  }
 });

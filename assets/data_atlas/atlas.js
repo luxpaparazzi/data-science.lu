@@ -30,7 +30,7 @@ async function loadAtlas(render) {
         : c.infographics.map(v=>({...v,c}))),
       {...(c.other_tools||c.further),c}
     ])];
-    render(catalog, pages);
+    render(catalog, pages.filter(v=>v.id && (!v.gap || v.id===catalog.tool_directory.subject || v.gap.topics.length)));
   } catch (error) {
     console.error(error);
     const warning = document.createElement('p');

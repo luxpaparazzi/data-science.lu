@@ -44,3 +44,57 @@ Deno.test("setup popup stays within the viewer and closes when its anchor scroll
   position(active, frame, editor, document);
   if (active.details.open) throw new Error("Popup should close when its anchor is scrolled out of view");
 });
+
+Deno.test("fullscreen editor line numbers follow edits and scrolling", async () => {
+  const source = await Deno.readTextFile("atlas/runtime/atlas-examples.js");
+  const fn = source.match(/const installLineNumbers = ([\s\S]*?\n    \});/)?.[1];
+  if (!fn) throw new Error("Missing fullscreen line numbers");
+  const callbacks = new Map<string, () => void>();
+  const makeNode = () => ({
+    className: "", dataset: {} as Record<string, string>, textContent: "", children: [] as unknown[],
+    scrollTop: 0,
+    style: { width: "", removeProperty() { this.width = ""; } },
+    setAttribute() {},
+    append(child: unknown) { this.children.push(child); },
+    replaceChildren(fragment: { children: unknown[] }) { this.children = fragment.children; },
+  });
+  const document = {
+    fullscreenElement: null as unknown,
+    createElement: makeNode,
+    createDocumentFragment: makeNode,
+    addEventListener(type: string, handler: () => void) { callbacks.set(`document:${type}`, handler); },
+  };
+  const snippet = {};
+  const wrapper = {
+    children: [] as ReturnType<typeof makeNode>[],
+    style: { value: "", setProperty(_name: string, value: string) { this.value = value; } },
+    append(child: ReturnType<typeof makeNode>) { this.children.push(child); },
+  };
+  const editor = {
+    value: "first\n\nlast\n", scrollTop: 20, scrollLeft: 5, clientWidth: 400,
+    addEventListener(type: string, handler: () => void) { callbacks.set(`editor:${type}`, handler); },
+  };
+  const pre = { style: { width: "", removeProperty() { this.width = ""; } }, scrollTop: 0, scrollLeft: 0 };
+  const install = new Function("doc", "editorResizers", `return (${fn});`)(document, new WeakMap());
+  install(snippet, wrapper, editor, pre);
+  const gutter = wrapper.children[0];
+  const content = gutter.children[0] as ReturnType<typeof makeNode>;
+  if (content.children.length) throw new Error("Line numbers should only be populated in fullscreen");
+  document.fullscreenElement = snippet;
+  callbacks.get("document:fullscreenchange")?.();
+  const lines = content.children as ReturnType<typeof makeNode>[];
+  if (lines.map((line) => line.dataset.line).join() !== "1,2,3,4" ||
+      lines[1].textContent !== "\u200b" || pre.style.width !== "400px" || gutter.scrollTop !== 20) {
+    throw new Error("Fullscreen line numbers did not match the edited code or scroll position");
+  }
+  editor.value = "new\ncode";
+  editor.scrollTop = 42;
+  callbacks.get("editor:input")?.();
+  callbacks.get("editor:scroll")?.();
+  if (content.children.length !== 2 || pre.scrollTop !== 42 || Number(gutter.scrollTop) !== 42) {
+    throw new Error("Line numbers and highlighting should follow edits and scrolling");
+  }
+  document.fullscreenElement = null;
+  callbacks.get("document:fullscreenchange")?.();
+  if (pre.style.width || gutter.style.width) throw new Error("Leaving fullscreen should restore editor widths");
+});

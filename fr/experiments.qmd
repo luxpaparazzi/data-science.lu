@@ -3,6 +3,12 @@ title: "Expériences"
 description: "Explorations pratiques, notebooks associés et idées pour la suite."
 ---
 
+::: {.callout-note}
+## En cours de développement
+
+Cette page est encore en cours de développement et son contenu est actuellement limité.
+:::
+
 Cet espace présente des explorations pratiques : les approches essayées, la préparation des données et les limites des résultats.
 
 ## Évolution des salaires : une première analyse

@@ -14,8 +14,25 @@
       .snippet.atlas-external-runtime > p { grid-column: 1 / -1; }
       .snippet.atlas-external-runtime > p { margin: .4rem .6rem; font-size: 12px; }
       .snippet:fullscreen { width: 100%; height: 100%; padding: 1rem; overflow: auto;
-        align-content: start; background: #f2f6fa; }
-      .snippet:fullscreen .atlas-example-output { max-height: none; }
+        align-content: stretch; grid-template-rows: auto minmax(0, 1fr); background: #f2f6fa; }
+      .snippet:fullscreen .atlas-example-output { height: 100%; max-height: none; align-self: stretch; }
+      .snippet:fullscreen .atlas-editor-wrapper { height: 100%; min-height: 0; align-self: stretch; overflow: hidden; }
+      #content .snippet:fullscreen pre.atlas-editor-highlight { position: absolute; inset: 0; height: 100%; }
+      .snippet:fullscreen .atlas-code-editor { overflow: auto; }
+      #content .snippet:fullscreen pre.atlas-editor-highlight,
+      .snippet:fullscreen .atlas-code-editor { padding-left: calc(9px + var(--atlas-line-width, 3ch)); }
+      .atlas-editor-lines { display: none; }
+      .snippet:fullscreen .atlas-editor-lines { display: block; position: absolute; inset: 0;
+        overflow: hidden; pointer-events: none; user-select: none;
+        font: 13px/1.35 monospace; letter-spacing: normal; tab-size: 4; }
+      .atlas-editor-line-content { padding: 9px 9px 9px calc(9px + var(--atlas-line-width, 3ch));
+        white-space: pre-wrap; overflow-wrap: anywhere; }
+      .atlas-editor-line { position: relative; visibility: hidden; }
+      .atlas-editor-line::before { content: attr(data-line); position: absolute; right: calc(100% + .7ch);
+        visibility: visible; color: #aab9ba; text-align: right; }
+      @media (orientation: portrait) {
+        .snippet:fullscreen { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
+      }
       .snippet .atlas-sample-setup { position: relative; margin: 0; font-size: 12px; }
       .atlas-sample-setup summary { padding: 4px 8px; border: 1px solid #577084;
         border-radius: 5px; color: #d9eef4; font-weight: 400; }
@@ -47,6 +64,7 @@
       @media (forced-colors: active) {
         .atlas-code-editor { color: CanvasText; -webkit-text-fill-color: CanvasText; background: Canvas; }
         .atlas-editor-highlight { visibility: hidden; }
+        .atlas-editor-line::before { color: CanvasText; }
       }
       .atlas-example-output { min-width: 0; max-height: 14rem; overflow: auto;
         align-self: start; padding: 9px; background: #f4f8fa; color: #17364b;

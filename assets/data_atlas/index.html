@@ -226,11 +226,46 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .recap a{color:#006d71}
 .recap td:first-of-type{font-family:"DejaVu Sans",sans-serif}
 @media(max-width:620px){.recap table,.recap tbody,.recap tr,.recap td,.recap th{display:block;width:auto!important}.recap thead{display:none}.recap tr{padding:.55rem;border-bottom:1px solid #cedfe7}.recap td,.recap th{padding:.12rem;border:none}}
-</style><main><aside id="panel"><b>The Data Atlas</b><details id="prefs" open><summary>Open by default</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas.js"></script>
+
+#content .toolGuide{padding:.1rem .85rem .35rem;line-height:1.48;color:#183748}
+#content .toolGuide>p{font-weight:550;margin:.65rem 0}
+#content .toolGuide dl{margin:0}
+#content .toolGuide dl>div{display:grid;grid-template-columns:minmax(9rem,23%) 1fr;gap:1rem;border-top:1px solid #d5e4e9;padding:.75rem 0}
+#content .toolGuide dt a{color:#00676e;font-weight:650;text-decoration:underline;text-underline-offset:.18em}
+#content .toolGuide dd,#content .toolGuide dd p{margin:0;max-width:76ch}
+#content .toolGuide dd p+p{margin-top:.22rem}
+#content .toolGuide dd p:first-child{color:#496173;font-size:.94rem}
+#content[data-layout=portrait] .toolGuide dl>div{display:block}
+#content[data-layout=portrait] .toolGuide dt{margin-bottom:.35rem}
+@media(max-width:800px){#content .toolGuide dl>div{display:block}#content .toolGuide dt{margin-bottom:.35rem}}
+@media print{#content details[data-tech="Tools"]{display:none!important}}
+.toolGuide h3{margin:1rem 0 0;color:#155473}.toolGuide small{display:block;color:#465f74;margin:.24rem 0 .45rem;font-size:.86rem;overflow-wrap:anywhere}
+#content .directory{margin:1rem 0 2rem;line-height:1.45}
+#content .directory h3{margin:1.3rem 0 .25rem;color:#17567d}
+#content .directory p{margin:.25rem 0 .65rem}
+.directory table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95rem}
+.directory th,.directory td{text-align:left;padding:.7rem;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid #d5e4ec}
+.directory th:first-child{width:26%}
+.directory thead{background:#163854;color:white}
+.directory tbody tr:nth-child(even){background:#f0f7f9}
+.directory a{color:#006669;text-decoration:underline;text-underline-offset:.18em}
+.directory small{display:block;color:#475f72;font-weight:400;margin-top:.25rem}
+#content details[data-tech="Tools"]>summary{background:#e2f4f2;color:#075f61;font-weight:700}
+@media(max-width:760px){.directory table,.directory tbody,.directory tr,.directory td,.directory th{display:block;width:auto!important}.directory thead{display:none}.directory td,.directory th{border:0;padding:.28rem}.directory tr{padding:.6rem;border-bottom:1px solid #bfd8e1}}
+.toolFilters{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}
+.toolFilters label{display:grid;gap:.2rem;font-size:.85rem;font-weight:600;max-width:100%;min-width:0}
+.toolFilters select,.toolFilters button{font:inherit;border:1px solid #9bbac6;border-radius:.35rem;color:#153a51;background:white;min-width:0;max-width:100%;height:2.2rem;padding:0 .6rem}
+.toolFilters button{cursor:pointer;font-size:.9rem}.toolFilters output{margin:auto 0 .45rem auto;color:#376276}
+.directory [hidden]{display:none!important}.directory th:first-child{width:18%}.directory th:last-child{width:19%}.directory td small{display:block;color:#385364;margin-top:.32rem}
+.licenceTag{display:inline-block;background:#dcefee;color:#145850;border-radius:.25rem;font-size:.82rem;padding:.15rem .4rem}
+.toolExample{margin-top:.4rem;color:#365365}
+.fold .directory{padding:0 .65rem}
+@media print{.toolFilters{display:none}.directory tbody tr[hidden]{display:table-row!important}}
+</style><main><aside id="panel"><b>The Data Atlas</b><details id="prefs" open><summary>Open by default</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects, tools or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas.js"></script>
 <script>
 loadAtlas((catalog, all) => {
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;function tree(){let q=$('search').value.toLowerCase();let match=v=>JSON.stringify([v.name,v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;function tree(){let q=$('search').value.toLowerCase();let match=v=>JSON.stringify([v.name,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,v.tools,toolItems(v),v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
 $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&match(v));
@@ -238,6 +273,8 @@ $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
+ if(!g.infographics.length&&!g.further)return rows.map(v=>item(v)).join("");
+ if(g.include_landing_in_list)return rows.length?`<details class="mlGroup" ${expanded||q||current?.g===g?'open':''}><summary>${esc(g.name)}</summary>${rows.map(v=>item(v)).join('')}</details>`:'';
  return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
  return `<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
@@ -346,7 +383,7 @@ $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value=
 function fold(label,body,tech=''){
  if(!body)return '';
  const title=esc(label);
- return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+(wanted.has(tech)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
+ return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+((wanted.has(tech)||(tech==='Tools'&&catalog.sections.find(s=>s.id==='tools').open_by_default))?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
 function formatted(code, markup){
  if(!markup)return esc(code);
@@ -375,6 +412,94 @@ function explanation(v){
  if(!x)return '';
  return '<div class="topic-explanation" ><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
 }
+function stackTable(v){
+ const m=v.stack_comparison;if(!m)return '';
+ const picker=(l,i)=>'<label>'+l+' <select>'+m.columns.slice(1).map((a,j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select></label>';
+ return '<div class="stackTable"><h2>'+esc(m.title)+'</h2><p>'+esc(m.intro)+'</p><p class="stackControls">'+picker('Compare',0)+' '+picker('with',1)+' <button type="button">Show all four</button></p><div tabindex="0" class="stackWrap"><table><thead><tr>'+m.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+m.groups.map(g=>'<tr class="group"><th colspan="5">'+link(byId.get(g.target),g.title)+'</th></tr>'+g.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')).join('')+'</tbody></table></div><ul>'+m.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
+}
+function pairStacks(el,all,changed){
+ const [a,b]=el.querySelectorAll('select');
+ if(a.value===b.value){const other=changed===a?b:a;other.selectedIndex=(changed.selectedIndex+1)%4}
+ el.classList.toggle('comparing',!all);
+ el.querySelector('button').textContent=all?'Compare selected':'Show all four';
+ el.querySelectorAll('tr:not(.group)').forEach(r=>[...r.cells].forEach((c,i)=>c.hidden=!all&&i>0&&i!==+a.value&&i!==+b.value));
+ el.querySelectorAll('.group th').forEach(t=>t.colSpan=all?5:3);
+}
+pane.addEventListener('change',e=>{if(e.target.matches('.stackControls select'))pairStacks(e.target.closest('.stackTable'),false,e.target)});
+pane.addEventListener('click',e=>{if(e.target.matches('.stackControls button')){const t=e.target.closest('.stackTable');pairStacks(t,t.classList.contains('comparing'))}});
+
+function experiment(v){
+ const e=v.experiment;if(!e)return '';
+ const select=(title,values,i)=>'<label>'+title+' <select>'+values.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+esc(String(s))+'</option>').join('')+'</select></label> ';
+ return '<div class="experiment" data-lab="'+v.id+'" style="background:#edf6f7;padding:16px;margin-block:16px"><h3>'+esc(e.title)+'</h3>'+(e.kind==='density'?select('Radius ε',e.radii,1)+select('Minimum samples',e.minimum,1):e.kind==='tree'?'<label>Cut height <input type="range" min="0" max="6" step=".1" value="3"></label>':select('Projection',Object.keys(e.views),0))+'<div aria-live="polite"></div></div>';
+}
+function drawLab(el){
+ const e=byId.get(el.dataset.lab).experiment,[a,b]=el.querySelectorAll('select,input'),colors=['#03766a','#a44216','#5541ae'],dot=(x,y,c,r=5,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+f+'"/>',label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="18" text-anchor="middle" fill="#153953">'+t+'</text>';
+ let art='',note='',h=260;
+ if(e.kind==='density'){
+ h=96;const [ids,cores]=e.runs[a.selectedIndex*e.minimum.length+b.selectedIndex];
+ e.points.forEach((p,i)=>{const x=28+36*p,c=colors[ids[i]]||'#78828d';art+=dot(x,32,c,10,ids[i]<0||cores.includes(i)?c:'white')+label(x,75,p)});
+ note=new Set(ids.filter(i=>i>=0)).size+' clusters · '+ids.filter(i=>i<0).length+' noise points. Filled colours mark core points, rings mark border points and grey marks noise. Each point counts itself.';
+ }else if(e.kind==='tree'){
+ const cut=+a.value,y=t=>220-32*t;
+ art='<path d="M75 220V188H215V220 M385 220V156H525V220 M145 188V60H455V156" fill="none" stroke="#146061" stroke-width="4"/><path d="M44 '+y(cut)+'H565" stroke="#ab461a" stroke-dasharray="7 4" stroke-width="3"/>';
+ [75,215,385,525].forEach((x,i)=>art+=label(x,245,'ABCD'[i]+' ('+e.positions[i]+')'));
+ e.heights.forEach(t=>art+=label(23,y(t)+5,t));
+ note='Cut at '+cut.toFixed(1)+' · '+(4-e.heights.filter(t=>t<=cut).length)+' groups. Include merges at or below the line. '+(cut<1?'A, B, C, D':cut<2?'AB, C, D':cut<5?'AB, CD':'ABCD');
+ }else{
+ const data=e.views[a.value],scale=[0,1].map(i=>{const values=data.map(p=>p[i]),min=Math.min(...values);return x=>(x-min)/(Math.max(...values)-min)});
+ const unit=Math.min(...[0,1].map(i=>{const v=data.map(p=>p[i]);return (i?195:560)/(Math.max(...v)-Math.min(...v))}));
+ const center=[0,1].map(i=>{const v=data.map(p=>p[i]);return (Math.max(...v)+Math.min(...v))/2});
+ data.forEach(([x,y],i)=>art+=dot(300+(x-center[0])*unit,108-(y-center[1])*unit,colors[Math.floor(i/50)],3));
+ e.species.forEach((s,i)=>art+=dot(56+i*190,240,colors[i])+label(123+i*190,246,s));
+ note='Precomputed Iris projections. Colour shows species after fitting. Compare local neighbours across settings. Gaps between islands in t-SNE and UMAP can be misleading.';
+ }
+ el.querySelector('div').innerHTML='<svg style="width:100%;max-width:760px;display:block;margin:auto" viewBox="0 0 600 '+h+'" role="img" aria-label="'+esc(note)+'">'+art+'</svg>'+esc(note);
+}
+
+function toolItems(v){
+ return (v.tools?.items||[]).map(item=>({...catalog.tool_catalogue[item.tool_id],application:item.application}))
+}
+function toolTable(v,full){
+ const f=catalog.tool_directory, entries=full?Object.keys(catalog.tool_catalogue).map(tool_id=>({tool_id})):v.tools.items;
+ const rawRows=entries.map(item=>{
+  const id=item.tool_id,t=catalog.tool_catalogue[id],uses=all.filter(a=>a.tools?.items.some(o=>o.tool_id===id));
+  return {t,id,pair:item.paired_with,uses,task:item.application,chapters:[...new Set(uses.map(a=>a.c.id))]}
+ });
+ const rows=full?rawRows:rawRows.filter(r=>!rawRows.some(a=>a.pair===r.id)).map(r=>({...r,second:rawRows.find(a=>a.id===r.pair)}));
+ const roles=t=>[t.provider,...(t.roles||[])].filter(Boolean).map(x=>'<small style="color:#056461;font-weight:700">'+esc(x)+'</small>').join('');
+ const nameCell=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.name)+'</a>'+roles(t);
+ const licenceCell=t=>'<b class="licenceTag">'+esc(t.group)+'</b><small>'+esc(t.licence)+'</small>';
+ const paired=(t,q,render)=>[t,q.t].map(x=>'<div class="pairPart" data-plan="'+esc(x.group)+'" style="margin-bottom:.55em">'+render(x)+'</div>').join('');
+ if(full)rows.sort((a,b)=>a.t.name.localeCompare(b.t.name,'en'));
+ const select=(key,label,options)=>'<label>'+esc(label)+'<select data-field="'+key+'"><option value="">All</option>'+options.map(([id,n])=>'<option value="'+esc(id)+'">'+esc(n)+'</option>').join('')+'</select></label>';
+ const providers=[...new Set(rawRows.map(r=>r.t.provider).filter(Boolean))].sort();
+ const controls=select('licence',f.filters[0],catalog.tool_groups.filter(g=>rawRows.some(r=>r.t.group===g)).map(g=>[g,g]))+(providers.length?select('provider',f.filters[2],providers.map(x=>[x,x])):'')+select('section',f.filters[1],catalog.chapters.filter(c=>rows.some(r=>r.chapters.includes(c.id))).map(c=>[c.id,c.name]));
+ return '<div class="directory"><p>'+esc(full?f.intro:v.tools.intro)+'</p><div class="toolFilters">'+controls+'<button type="button">Reset</button><output aria-live="polite">'+rows.length+' of '+rows.length+'</output></div><table><thead><tr>'+(full?f.columns:f.local_columns).map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(({t,uses,task,chapters,second})=>{
+  if(second)return '<tr data-licence="'+t.group+'|'+second.t.group+'" data-section="'+chapters.join(' ')+'"><th scope="row">'+paired(t,second,nameCell)+'</th><td>'+paired(t,second,x=>esc(x.introduction)+'<div class="toolExample">'+esc(x===t?task:second.task)+'</div>')+'</td><td>'+paired(t,second,x=>'<strong>'+esc(x.name)+'</strong><br>'+licenceCell(x))+'</td></tr>';
+  const rel=t.open_source_link,peer=rel&&catalog.tool_catalogue[rel.tool_id];
+  const note=peer?'<small>'+esc(rel.relationship)+' · <a href="'+esc(peer.url)+'" target="_blank" rel="noopener noreferrer">'+esc(peer.name)+'</a></small>':'';
+  const more=full&&t.example?'<div class="toolExample">'+esc(t.example)+' '+t.readings.map(r=>'<a class="reading98" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.name)+'</a>').join(' ')+'</div>':'';
+  return '<tr data-provider="'+esc(t.provider||'')+'" data-licence="'+esc(t.group)+'" data-section="'+esc(chapters.join(' '))+'"><th scope="row">'+nameCell(t)+'</th><td>'+esc(t.introduction)+(full?more:'<div class="toolExample">'+esc(task)+'</div>')+note+'</td>'+(full?'<td>'+uses.map(a=>link(a)).join(' · ')+'</td>':'')+'<td><b class="licenceTag">'+esc(t.group)+'</b><small>'+esc(t.licence)+'</small></td></tr>'
+ }).join('')+'</tbody></table><p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p></div>'
+}
+function directory(v){return toolTable(v,true)}
+function toolSection(v){return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(v,false),'Tools'):''}
+function filterTools(e){
+ const bar=e.target.closest('.toolFilters');
+ if(!bar|| (e.type==='click'&&!e.target.matches('button')))return;
+ const [lic,sec]=bar.querySelectorAll('[data-field=licence],[data-field=section]'),provider=bar.querySelector('[data-field=provider]');
+ if(e.type==='click')bar.querySelectorAll('select').forEach(x=>x.value='');
+ const rows=bar.parentElement.querySelectorAll('tbody tr');let count=0;
+ for(const row of rows){
+  row.hidden=!!((provider?.value&&provider.value!==row.dataset.provider)||(lic.value&&!row.dataset.licence.split('|').includes(lic.value))||(sec.value&&!row.dataset.section.split(' ').includes(sec.value)));
+  row.querySelectorAll('.pairPart').forEach(x=>x.hidden=!!lic.value&&x.dataset.plan!==lic.value);
+  if(!row.hidden)count++
+ }
+ bar.querySelector('output').textContent=count+' of '+rows.length;
+ bar.parentElement.querySelector('.noTools').hidden=count>0;
+}
+pane.addEventListener('change',filterTools);pane.addEventListener('click',filterTools);
 function references(v){
  return fold(catalog.sections.find(s=>s.id==='resources').label,resources(v,true).replace('<h3>External resources</h3>',''),'External resources')
 }
@@ -395,28 +520,29 @@ for(const [i,v] of all.entries()){
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
   page.innerHTML=headline(v)+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
-  page.innerHTML+=references(v);pane.append(page);continue
+  page.innerHTML+=toolSection(v)+references(v);pane.append(page);continue
  }
  if(v.gap){
  const g=v.gap;
  page.className='further';
- const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p>${references(t)}</article>`).join('');
+ const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p><div class="studyLinks">${t.readings.map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)} ↗</a> <span>(${esc(r.provider)})</span>`).join(' · ')}</div><small>Builds on ${link(byId.get(t.builds_on))}</small></article>`).join('');
  const title=esc(v.heading.title)+' · '+esc((v.g||v.c).name);
- page.innerHTML=v.id==='other-tools'?headline(v)+'<div class="nextstudy">'+cards+'</div>':'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+cards+'</div></details>';
+ page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+cards+'</div></details>';
  if(v.c?.formula_summary.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page);continue
  }
  page.innerHTML=headline(v)+`<figure>${art(edition(v))}</figure>
- ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+examples(v,i)+references(v);
+ ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+experiment(v)+stackTable(v)+toolSection(v)+examples(v,i)+references(v);
  if(v.c?.formula_summary.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page)
 }
-watchArt();
+pane.querySelectorAll('[data-lab]').forEach(el=>{drawLab(el);el.addEventListener('input',()=>drawLab(el))});
+pane.querySelectorAll('.stackTable').forEach(t=>pairStacks(t,innerWidth>850));watchArt();
 function active(i){
  let v=all[i];if(v===current)return;current=v;
  document.title=v.seo?.title||v.name+' · The Data Atlas';
  document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
- $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||v.id===v.g?.landing?[]:[link(v)])].join(' / '):link(v);
+ $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
  downloads(v);
  $('position').textContent=(i+1)+' / '+all.length;
 

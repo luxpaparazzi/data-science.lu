@@ -81,7 +81,7 @@ for (const language of ["fr", "de"]) {
       const matches = translation.sources.flatMap((original, index) => original === source ? [index] : []);
       const translated = matches.length === 1 ? translation.cells[matches[0]] : undefined;
       if (typeof translated === "string" && translated.trim()) {
-        cell.source = translated;
+        cell.source = translated.match(/[^\n]*\n|[^\n]+$/g) ?? [];
       } else {
         console.warn(`Missing or outdated translation: ${path}, Markdown cell ${i + 1} (${translationPath}); using English.`);
       }

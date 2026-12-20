@@ -20,11 +20,6 @@ Entdecken Sie, wie Daten gesammelt, aufbereitet und analysiert werden, um konkre
 
 Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktische Untersuchungen.
 
-::: {.home-actions}
-[Datenatlas erkunden (auf Englisch)](../data-atlas.html#data_disciplines){.home-button .home-button-primary}
-[Analyse erkunden](experiments.qmd){.home-button .home-button-secondary}
-:::
-
 :::
 
 ```{=html}
@@ -32,7 +27,7 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
   <img src="../assets/home-disciplines.svg" alt="">
   <a class="home-map-link home-map-engineering" href="../data-atlas.html#data_engineering_introduction" hreflang="en"><span>Data<br>Engineering</span></a>
   <a class="home-map-link home-map-bi" href="../data-atlas.html#business_intelligence_introduction" hreflang="en"><span>Business<br>Intelligence</span></a>
-  <a class="home-map-link home-map-statistics" href="../data-atlas.html#descriptive_statistics" hreflang="en"><span>Statistik</span></a>
+  <a class="home-map-link home-map-statistics" href="../data-atlas.html#statistics_overview" hreflang="en"><span>Statistik</span></a>
   <a class="home-map-link home-map-science" href="../data-atlas.html#data_science_introduction" hreflang="en"><span>Data Science</span></a>
   <a class="home-map-link home-map-analysis" href="../data-atlas.html#data_analysis_introduction" hreflang="en"><span>Datenanalyse</span></a>
   <a class="home-map-link home-map-ml" href="../data-atlas.html#ai_ml_hierarchy" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
@@ -61,6 +56,12 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
   </a>
 </nav>
 ```
+
+::: {.home-share}
+### Entdeckungen teilen
+
+Nutzen Sie die Teilen-Schaltfläche in der oberen Leiste, wann immer Sie möchten. Im [Datenatlas](../data-atlas.html#data_disciplines) (auf Englisch) können Sie damit auch Infografiken zum Teilen als PNG oder SVG öffnen.
+:::
 
 ::: {.home-about}
 Dieses persönliche Projekt von André Pletschette teilt Erkenntnisse, Entdeckungen und Projekte. [Über den Autor](about.qmd){.home-card-link}

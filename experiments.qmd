@@ -3,6 +3,12 @@ title: "Experiments"
 description: "Practical data explorations, their supporting notebooks, and ideas for future work."
 ---
 
+::: {.callout-note}
+## Work in progress
+
+This page is still being developed, so there is currently only limited content.
+:::
+
 This is a place for practical explorations: what was tried, how the data was prepared, and what the results can and cannot tell us.
 
 ## Salary evolution: a first analysis

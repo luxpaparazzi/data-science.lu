@@ -1,0 +1,35 @@
+.directory { margin: 1rem 0 2rem; line-height: 1.45; color: #17364b; }
+.directory p { margin: .25rem 0 .65rem; }
+.toolFilters { display: flex; align-items: end; gap: .7rem; flex-wrap: wrap; margin: .8rem 0; }
+.toolFilters label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; max-width: 100%; }
+.toolFilters input, .toolFilters select, .toolFilters button { font: inherit; border: 1px solid #9bbac6; border-radius: .35rem;
+  color: #153a51; background: white; max-width: 100%; min-height: 2.2rem; padding: 0 .6rem; }
+.toolFilters button { cursor: pointer; font-size: .9rem; }
+.toolFilters output { margin: auto 0 .45rem auto; color: #376276; }
+.toolTableScroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.directory table { width: 100%; min-width: 40rem; border-collapse: collapse; table-layout: fixed; font-size: .95rem; }
+.directory th, .directory td { text-align: left; padding: .7rem; vertical-align: top; overflow-wrap: anywhere;
+  border-bottom: 1px solid #d5e4ec; }
+.directory th:first-child { width: 18%; }
+.directory th:last-child { width: 19%; }
+.directory thead { background: #163854; color: white; }
+.directory tbody tr:nth-child(even) { background: #f0f7f9; }
+.directory [hidden] { display: none !important; }
+.directory a { color: #006669; text-decoration: underline; text-underline-offset: .18em; }
+.directory small { display: block; color: #385364; font-weight: 400; margin-top: .32rem; }
+.licenceTag { display: inline-block; background: #dcefee; color: #145850; border-radius: .25rem;
+  font-size: .82rem; padding: .15rem .4rem; }
+.toolExample { margin-top: .4rem; color: #365365; }
+.fold .directory, .tool-section .directory { padding: 0 .65rem; }
+#content details[data-tech="Tools"] > summary, .tool-section > summary {
+  background: #e2f4f2; color: #075f61; font-weight: 700;
+}
+.tool-section { margin: 1rem 0; border: 1px solid #d5e1e8; border-radius: .55rem; overflow: hidden; }
+.tool-section > summary { cursor: pointer; padding: .65rem .8rem; }
+@media print {
+  .toolFilters { display: none; }
+  .toolExample a { display: none; }
+  .directory tbody tr[hidden] { display: table-row !important; }
+  .toolTableScroll { overflow: visible; }
+  .directory table { min-width: 0; }
+}

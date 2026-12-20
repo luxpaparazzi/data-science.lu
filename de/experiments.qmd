@@ -3,6 +3,12 @@ title: "Experimente"
 description: "Praktische Datenexplorationen, zugehörige Notebooks und Ideen für weitere Arbeiten."
 ---
 
+::: {.callout-note}
+## In Arbeit
+
+Diese Seite befindet sich noch im Aufbau und enthält derzeit nur wenige Inhalte.
+:::
+
 Hier geht es um praktische Untersuchungen: Was wurde ausprobiert, wie wurden die Daten aufbereitet und welche Grenzen haben die Ergebnisse?
 
 ## Gehaltsentwicklung: eine erste Analyse

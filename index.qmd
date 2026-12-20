@@ -20,11 +20,6 @@ Discover how data is collected, transformed and analysed to answer real-world qu
 
 Explore the ideas, examine the code and follow practical investigations.
 
-::: {.home-actions}
-[Explore the Data Atlas](data-atlas.html#data_disciplines){.home-button .home-button-primary}
-[Explore an analysis](experiments.qmd){.home-button .home-button-secondary}
-:::
-
 :::
 
 ```{=html}
@@ -32,7 +27,7 @@ Explore the ideas, examine the code and follow practical investigations.
   <img src="assets/home-disciplines.svg" alt="">
   <a class="home-map-link home-map-engineering" href="data-atlas.html#data_engineering_introduction"><span>Data<br>Engineering</span></a>
   <a class="home-map-link home-map-bi" href="data-atlas.html#business_intelligence_introduction"><span>Business<br>Intelligence</span></a>
-  <a class="home-map-link home-map-statistics" href="data-atlas.html#descriptive_statistics"><span>Statistics</span></a>
+  <a class="home-map-link home-map-statistics" href="data-atlas.html#statistics_overview"><span>Statistics</span></a>
   <a class="home-map-link home-map-science" href="data-atlas.html#data_science_introduction"><span>Data Science</span></a>
   <a class="home-map-link home-map-analysis" href="data-atlas.html#data_analysis_introduction"><span>Data Analysis</span></a>
   <a class="home-map-link home-map-ml" href="data-atlas.html#ai_ml_hierarchy"><span>Machine Learning</span></a>
@@ -61,6 +56,12 @@ Explore the ideas, examine the code and follow practical investigations.
   </a>
 </nav>
 ```
+
+::: {.home-share}
+### Share what you discover
+
+Feel free to use the Share button in the top bar whenever you like. In the [Data Atlas](data-atlas.html#data_disciplines), it also opens shareable infographics as PNG or SVG.
+:::
 
 ::: {.home-about}
 This personal project by André Pletschette is a place to share discoveries, learning and work. [About the author](about.qmd){.home-card-link}

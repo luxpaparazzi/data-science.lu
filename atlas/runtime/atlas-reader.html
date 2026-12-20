@@ -1,12 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across the data disciplines."><link rel="stylesheet" href="atlas-reader.css"><main><aside id="panel"><h1>The Data Atlas</h1><details id="prefs" open><summary>Display code snippets:</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas-catalog.js"></script>
 <script>
-window.atlasReady = loadAtlas((catalog, all) => {
+window.atlasReady = loadAtlas(async (catalog, all) => {
+const {toolItems,toolTable,enableToolFilters}=await import('./atlas-tools.js');
+const {experimentMarkup,initializeExperiments}=await import('./atlas-experiments.js');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let current,expanded=false,last=0,searching=false;
 const navigationState={chapters:new Map(),groups:new Map()},searchState={chapters:new Map(),groups:new Map()};
 const treeState=()=>$('search').value?searchState:navigationState,link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;
 function matchesTopic(v,q){
- return JSON.stringify([v.name,v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
+ return JSON.stringify([v.name,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(catalog,v),v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
 }
 function tree(){let q=$('search').value.toLowerCase();
 if(!!q!==searching){searchState.chapters.clear();searchState.groups.clear();searching=!!q}
@@ -19,7 +21,10 @@ $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
- return rows.length?`<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
+ if(!rows.length)return '';
+ const landing=all.find(v=>v.id===g.landing);
+ if(all.filter(v=>v.g===g).length===1)return item(landing);
+ return `<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(landing,g.name)}</summary>${rows.filter(v=>g.include_landing_in_list||v.id!==g.landing).map(v=>item(v)).join('')}</details>`
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
  return `<details data-tree-chapter="${esc(c.id)}" ${isOpen(state.chapters,c.id,current?.c===c)?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
 }).join('')}
@@ -75,7 +80,8 @@ function downloads(v){
   return
  }
  for(const [id,path] of [['png',v.png_path],['save',v.share_path]]){
-  $(id).title="Download landscape "+(id==="png"?"PNG":"SVG");$(id).href=new URL(path,catalog.url).href;$(id).download=path.split('/').pop()
+  $(id).title="Open landscape "+(id==="png"?"PNG":"SVG");$(id).href=new URL(path,catalog.url).href;
+  $(id).removeAttribute('download');$(id).target='_blank';$(id).rel='noopener noreferrer'
  }
 }
 function resources(v,small=false){
@@ -109,16 +115,18 @@ function resources(v,small=false){
 }
 function documentation(e){
  if(e.language==='SQL'){
-  const rows=['SQLite','SQL Server','MariaDB','PostgreSQL','W3Schools','Files'].map(group=>{
-   const links=new Map(e.docs.filter(r=>r.group===group).map(r=>[
-    group==='Files'?new URL(r.url,new URL('../../',catalog.url)).href:r.url,r.label
-   ]));
+  const docs=e.docs||[];
+  const rows=['SQLite','SQL Server','MariaDB','PostgreSQL','W3Schools'].map(group=>{
+   const links=new Map(docs.filter(r=>r.group===group).map(r=>[r.url,r.label]));
    if(!links.size)return '';
    const label=group==='W3Schools'?'Tutorials':group;
    const items=[...links].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
    return '<div class="sqlRow"><dt>'+label+'</dt><dd>'+items+'</dd></div>'
   }).join('');
-  return '<div class="inlineDocs sqlDocs"><b>External documentation:</b><dl>'+rows+'</dl></div>'
+  const files=new Map(docs.filter(r=>r.group==='Files').map(r=>[new URL(r.url,new URL('../../',catalog.url)).href,r.label]));
+  const fileLinks=[...files].map(([url,name])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ');
+  return (rows?'<div class="inlineDocs sqlDocs"><b>External documentation:</b><dl>'+rows+'</dl></div>':'')+
+   (fileLinks?'<div class="inlineDocs"><b>Example files:</b> '+fileLinks+'</div>':'')
  }
  const links=new Map();
  for(const r of e.docs||[]){
@@ -137,7 +145,7 @@ $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value=
 function fold(label,body,tech=''){
  if(!body)return '';
  const title=esc(label);
- return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+(wanted.has(tech)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
+ return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+(tech!=='Tools'&&wanted.has(tech)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
 function formatted(code, markup){
  if(!markup)return esc(code);
@@ -169,6 +177,16 @@ function references(v,direct=false){
  const body=resources(v,true).replace('<h3>External resources</h3>','');
  return direct?body:fold(catalog.sections.find(s=>s.id==='resources').label,body,'External resources')
 }
+function toolSection(v){
+ return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
+}
+function furtherCards(v){
+ return v.gap.topics.map(t=>{
+  const prior=byId.get(t.builds_on);
+  if(!prior)throw new Error(`Unknown Go Further prerequisite ${t.builds_on} in ${v.id}`);
+  return `<article><h2>${esc(t.title)}</h2><small>Builds on ${link(prior)}</small><p>${esc(t.body)}</p>${references(t,true)}</article>`
+ }).join('')
+}
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
  if(!tech)return;
@@ -186,22 +204,32 @@ for(const [i,v] of all.entries()){
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
   page.innerHTML=headline(v)+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
-  page.innerHTML+=references(v);pane.append(page);continue
+  page.innerHTML+=toolSection(v)+references(v);pane.append(page);continue
  }
  if(v.gap){
- const g=v.gap;
  page.className='further';
- const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p>${references(t,v.id!=='other-tools')}</article>`).join('');
- page.innerHTML=v.id==='other-tools'?headline(v)+'<div class="nextstudy">'+cards+'</div>':'<details class="more" data-tech="Go further" open>'+headline(v,'summary',v.heading.title+' · '+(v.g||v.c).name)+'<div class="nextstudy">'+cards+'</div></details>';
+ const cards=v.id===catalog.tool_directory.subject?'':furtherCards(v);
+ page.innerHTML=v.id===catalog.tool_directory.subject?headline(v)+toolTable(catalog,all,v,true,link):'<details class="more" data-tech="Go further" open>'+headline(v,'summary',v.heading.title+' · '+(v.g||v.c).name)+'<div class="nextstudy">'+cards+'</div></details>';
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page);continue
  }
  page.innerHTML=headline(v)+`<figure>${art(edition(v))}</figure>
- ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+examples(v,i)+references(v);
+ ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+experimentMarkup(v)+toolSection(v)+examples(v,i)+references(v);
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page)
 }
+enableToolFilters(pane);
+initializeExperiments(pane,all);
 watchArt();
+let printDisclosures=[];
+window.addEventListener('beforeprint',()=>{
+ printDisclosures=[...pane.querySelectorAll('details.more, details.answer')].map(node=>[node,node.open]);
+ printDisclosures.forEach(([node])=>{node.open=true});
+});
+window.addEventListener('afterprint',()=>{
+ printDisclosures.forEach(([node,open])=>{node.open=open});
+ printDisclosures=[];
+});
 pane.addEventListener('click',async e=>{
  const b=e.target.closest('[data-code]');if(!b)return;
  try{const example=all[b.dataset.page].examples[b.dataset.code];await navigator.clipboard.writeText([example.setup,example.code].filter(Boolean).join('\n\n'));b.textContent='Copied'}

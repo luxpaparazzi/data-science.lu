@@ -49,10 +49,10 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
   const [social, actions, link, editor, fallback, status] = popup.children;
   const [native, copy, copyPost, download, svg] = actions.children;
   const [caption, hashtags] = editor.children.map((label) => label.children[0]);
-  const [linkedin, facebook, copyCaption] = social.children;
+  const [linkedin, facebook, copyCaption, reddit, copyTitle] = social.children;
   const services = Object.fromEntries(["Reddit", "X", "Bluesky", "Pinterest", "Mastodon", "Threads", "WhatsApp", "Telegram", "Email"]
-    .map((name, index) => [name, social.children[index + 3]]));
-  return { share, popup, native, download, svg, copy, copyCaption, copyPost, caption, hashtags, fallback, link, social, linkedin, facebook, services, status, child, listeners, updateImages };
+    .map((name, index) => [name, index === 0 ? reddit : social.children[index + 4]]));
+  return { share, popup, native, download, svg, copy, copyCaption, copyTitle, copyPost, caption, hashtags, fallback, link, social, linkedin, facebook, services, status, child, listeners, updateImages };
 }
 
 const topic = {
@@ -84,7 +84,7 @@ test("shares the current topic URL and its landscape downloads", async () => {
   assert.equal(sent[0].files, undefined);
   await ui.copy.callbacks.get("click")();
   assert.deepEqual(copied, [ui.link.value]);
-  assert.equal(ui.social.children.length, 12);
+  assert.equal(ui.social.children.length, 13);
 });
 
 test("social buttons share the current topic URL and update when the topic changes", () => {
@@ -182,16 +182,22 @@ test("additional services receive the topic URL, title and Pinterest image", () 
   assert.equal(email.searchParams.get("body"), message);
 });
 
-test("Reddit receives the edited caption separately from the topic URL", () => {
-  const ui = setup({ topic });
+test("Reddit receives the title and edited caption with hashtags", async () => {
+  const copied = [];
+  const ui = setup({ topic, navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
   ui.share.button.callbacks.get("click")();
   ui.caption.value = "  Edited caption & context  ";
   ui.caption.callbacks.get("input")();
+  ui.hashtags.value = "#First #First #Second";
+  ui.hashtags.callbacks.get("input")();
   const reddit = new URL(ui.services.Reddit.href);
   assert.equal(reddit.origin + reddit.pathname, "https://www.reddit.com/submit");
   assert.equal(reddit.searchParams.get("url"), ui.link.value);
   assert.equal(reddit.searchParams.get("title"), "Data Cleaning");
-  assert.equal(reddit.searchParams.get("text"), "Edited caption & context");
+  assert.equal(reddit.searchParams.get("text"), "Edited caption & context\n\n#First #Second");
+  await ui.copyTitle.callbacks.get("click")();
+  assert.deepEqual(copied, ["Data Cleaning"]);
+  assert.match(ui.status.textContent, /Title copied/);
 });
 
 test("falls back to manual image download and link copying", async () => {

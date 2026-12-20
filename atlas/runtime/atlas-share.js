@@ -8,9 +8,10 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyError: "Could not copy the link. Select and copy it below.",
       shareError: "Sharing failed. Copy the link instead.",
       missing: "Could not find this Atlas topic.",
-      caption: "Caption", hashtags: "Hashtags", copyCaption: "Copy caption",
+      caption: "Caption", hashtags: "Hashtags", copyCaption: "Copy caption", copyTitle: "Copy title",
       copyPost: "Copy full post", captionCopied: "Caption copied. Paste it into your post.",
-      postCopied: "Post copied.", textCopyError: "Could not copy. Select and copy the text below.",
+      titleCopied: "Title copied. Paste it into your post.", postCopied: "Post copied.",
+      textCopyError: "Could not copy. Select and copy the text below.",
       fallback: "Text to copy",
     },
     fr: {
@@ -21,9 +22,10 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyError: "Impossible de copier le lien. Sélectionnez-le ci-dessous.",
       shareError: "Échec du partage. Copiez le lien.",
       missing: "Sujet de l’atlas introuvable.",
-      caption: "Texte", hashtags: "Hashtags", copyCaption: "Copier le texte",
+      caption: "Texte", hashtags: "Hashtags", copyCaption: "Copier le texte", copyTitle: "Copier le titre",
       copyPost: "Copier la publication", captionCopied: "Texte copié. Collez-le dans votre publication.",
-      postCopied: "Publication copiée.", textCopyError: "Copie impossible. Sélectionnez le texte ci-dessous.",
+      titleCopied: "Titre copié. Collez-le dans votre publication.", postCopied: "Publication copiée.",
+      textCopyError: "Copie impossible. Sélectionnez le texte ci-dessous.",
       fallback: "Texte à copier",
     },
     de: {
@@ -34,9 +36,10 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyError: "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn unten.",
       shareError: "Teilen fehlgeschlagen. Kopieren Sie den Link.",
       missing: "Das Atlas-Thema wurde nicht gefunden.",
-      caption: "Beitragstext", hashtags: "Hashtags", copyCaption: "Text kopieren",
+      caption: "Beitragstext", hashtags: "Hashtags", copyCaption: "Text kopieren", copyTitle: "Titel kopieren",
       copyPost: "Beitrag kopieren", captionCopied: "Text kopiert. Fügen Sie ihn in Ihren Beitrag ein.",
-      postCopied: "Beitrag kopiert.", textCopyError: "Kopieren fehlgeschlagen. Markieren Sie den Text unten.",
+      titleCopied: "Titel kopiert. Fügen Sie ihn in Ihren Beitrag ein.", postCopied: "Beitrag kopiert.",
+      textCopyError: "Kopieren fehlgeschlagen. Markieren Sie den Text unten.",
       fallback: "Zu kopierender Text",
     },
   };
@@ -84,6 +87,9 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
   const copyCaption = doc.createElement("button");
   copyCaption.type = "button";
   copyCaption.textContent = text.copyCaption;
+  const copyTitle = doc.createElement("button");
+  copyTitle.type = "button";
+  copyTitle.textContent = text.copyTitle;
   const copyPost = doc.createElement("button");
   copyPost.type = "button";
   copyPost.textContent = text.copyPost;
@@ -110,6 +116,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     links[name] = anchor;
     social.append(anchor);
     if (name === "Facebook" && imageLinks) social.append(copyCaption);
+    if (name === "Reddit" && imageLinks) social.append(copyTitle);
   }
   const actions = doc.createElement("div");
   actions.className = "atlas-share-actions";
@@ -150,7 +157,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
         : ["https://www.linkedin.com/sharing/share-offsite/", { url: url.href }],
       Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url.href }],
       Reddit: ["https://www.reddit.com/submit", {
-        url: url.href, title: page.title, ...(imageLinks ? { text: caption.value.trim() } : {}),
+        url: url.href, title: page.title, ...(imageLinks ? { text: captionText } : {}),
       }],
       X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
       Bluesky: ["https://bsky.app/intent/compose", { text: message }],
@@ -185,6 +192,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     link.value = "";
     copy.disabled = !page;
     copyCaption.disabled = !page;
+    copyTitle.disabled = !page;
     copyPost.disabled = !page;
     if (!page) {
       status.textContent = text.missing;
@@ -241,6 +249,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     }
   };
   copyCaption.addEventListener("click", () => copyText(update().captionText, text.captionCopied));
+  copyTitle.addEventListener("click", () => copyText(page.title, text.titleCopied));
   copyPost.addEventListener("click", () => copyText(update().message, text.postCopied));
   doc.addEventListener("pointerdown", (event) => {
     if (!popup.hidden && !popup.contains(event.target) && !button.contains(event.target)) close();

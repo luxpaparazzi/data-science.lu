@@ -1,12 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across the data disciplines."><link rel="stylesheet" href="atlas-reader.css"><main><aside id="panel"><b>The Data Atlas</b><details id="prefs" open><summary>Open by default</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas-catalog.js"></script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across the data disciplines."><link rel="stylesheet" href="atlas-reader.css"><main><aside id="panel"><h1>The Data Atlas</h1><details id="prefs" open><summary>Display code snippets:</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas-catalog.js"></script>
 <script>
 window.atlasReady = loadAtlas((catalog, all) => {
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;
+let current,expanded=false,last=0,searching=false;
+const navigationState={chapters:new Map(),groups:new Map()},searchState={chapters:new Map(),groups:new Map()};
+const treeState=()=>$('search').value?searchState:navigationState,link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;
 function matchesTopic(v,q){
  return JSON.stringify([v.name,v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
 }
-function tree(){let q=$('search').value.toLowerCase();const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+function tree(){let q=$('search').value.toLowerCase();
+if(!!q!==searching){searchState.chapters.clear();searchState.groups.clear();searching=!!q}
+const state=treeState(),isOpen=(map,id,active)=>map.has(id)?map.get(id):expanded||!!q||active;
+const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
 $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&matchesTopic(v,q));
@@ -14,10 +19,18 @@ $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
- return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
+ return rows.length?`<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
- return `<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
+ return `<details data-tree-chapter="${esc(c.id)}" ${isOpen(state.chapters,c.id,current?.c===c)?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
 }).join('')}
+$('tree').addEventListener('click',e=>{
+ const summary=e.target.closest('summary'),details=summary?.parentElement;
+ const chapter=details?.dataset.treeChapter,group=details?.dataset.treeGroup;
+ if((!chapter&&!group)||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const open=!details.open;
+ (chapter?treeState().chapters:treeState().groups).set(chapter||group,open);
+ if(e.target.closest('a'))details.open=open;
+});
 function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
 const loadArt = new IntersectionObserver(items=>{
  for(const item of items) if(item.isIntersecting){
@@ -139,7 +152,7 @@ function examples(v,i){
 function explanation(v){
  const x=v.explanation;
  if(!x)return '';
- return '<div class="topic-explanation" aria-labelledby="topic-text-'+esc(v.id)+'"><h2 id="topic-text-'+esc(v.id)+'">'+esc(v.name)+'</h2><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+ return '<div class="topic-explanation"><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
 }
 function references(v,direct=false){
  const body=resources(v,true).replace('<h3>External ressources</h3>','');
@@ -213,7 +226,11 @@ pane.onscroll=()=>{
 function move(d){go((all.indexOf(current)+d+all.length)%all.length)}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('menu').onclick=()=>$('panel').classList.toggle('show');$('search').oninput=tree;
-$('toggle').onclick=()=>{expanded=!expanded;document.querySelectorAll('#tree details').forEach(x=>x.open=expanded)};
+$('toggle').onclick=()=>{expanded=!expanded;document.querySelectorAll('#tree details').forEach(x=>{
+ x.open=expanded;
+ const chapter=x.dataset.treeChapter,group=x.dataset.treeGroup;
+ if(chapter||group)(chapter?treeState().chapters:treeState().groups).set(chapter||group,expanded);
+})};
 function vertical(d,step){
  pane.scrollBy(0,d*step)
 }

@@ -83,7 +83,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");
     }
-    if (topics.length !== 108 || new Set(topics.map((topic: { id: string }) => topic.id)).size !== topics.length) {
+    if (new Set(topics.map((topic: { id: string }) => topic.id)).size !== topics.length) {
       throw new Error("Atlas topic IDs must be unique");
     }
     const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -121,8 +121,15 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       if (!embedded || JSON.parse(embedded).id !== topic.id) {
         throw new Error(`Invalid embedded topic data for ${topic.id}`);
       }
+      if (topic.png_path && topic.explanation) {
+        const graphicEnd = share.indexOf("</figure>");
+        const summary = share.indexOf(`<p>${escape(topic.explanation.summary)}</p>`, graphicEnd);
+        if (graphicEnd < 0 || summary < 0 || /<h[1-6]\b/i.test(share.slice(graphicEnd, summary))) {
+          throw new Error(`Duplicate heading after graphic for ${topic.id}`);
+        }
+      }
     }
-    for (const id of ["python-further", "sql-further", "git-further", "other-tools"]) {
+    for (const id of ["statistics_overview", "descriptive_statistics_intro", "ab_testing", "stat-further", "python-further", "sql-further", "git-further", "other-tools"]) {
       if (!topics.some((topic: { id: string }) => topic.id === id)) throw new Error(`Missing grouped topic ${id}`);
     }
     const furtherShare = await Deno.readTextFile(`${root}/_site/data-atlas/python-further/index.html`);
@@ -141,6 +148,24 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     new Function("location", retiredScript)(archivedLocation);
     if (archivedLocation.destination !== "/data-atlas.html?source=old#oltp_vs_olap") {
       throw new Error(`Incorrect archived page redirect: ${archivedLocation.destination}`);
+    }
+    const statsRedirect = await Deno.readTextFile(`${root}/_site/stats-foundations.html`);
+    const statsScript = statsRedirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    if (!statsScript) throw new Error("Missing Statistics redirect script");
+    const statsLocation = {
+      hash: "",
+      search: "",
+      destination: "",
+      replace(value: string) { this.destination = value; },
+    };
+    new Function("location", statsScript)(statsLocation);
+    if (statsLocation.destination !== "/data-atlas.html#statistics_overview") {
+      throw new Error(`Incorrect Statistics chapter redirect: ${statsLocation.destination}`);
+    }
+    statsLocation.hash = "#descriptive-statistics-and-probability";
+    new Function("location", statsScript)(statsLocation);
+    if (String(statsLocation.destination) !== "/data-atlas.html#descriptive_statistics") {
+      throw new Error(`Incorrect legacy Statistics fragment redirect: ${statsLocation.destination}`);
     }
     const redirect = await Deno.readTextFile(`${root}/_site/business-intelligence-foundations.html`);
     const script = redirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];

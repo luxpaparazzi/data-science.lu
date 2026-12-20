@@ -204,7 +204,6 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .snippet .inputs summary{font-size:.82rem;padding:6px 16px;cursor:pointer;color:#c4dae5;background:#253d50;font-weight:400}
 .snippet .inputs pre{background:#24282a;border-bottom:1px solid #495258}
 #content .topic-explanation{margin:1rem 0 1.15rem;padding:.15rem .15rem 0;color:#17364b}
-#content .topic-explanation h2{font-size:clamp(1.05rem,2.4vw,1.3rem);margin:0 0 .45rem;font-weight:650;line-height:1.35}
 #content .topic-explanation p{font-size:.98rem;line-height:1.62;margin:.55rem 0;max-width:60rem;overflow-wrap:break-word}
 #content .topic-explanation .concept-summary{font-weight:550}
 .atlas-panel-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}

@@ -97,7 +97,7 @@ const pages: Record<string, LegacyPage> = {
     },
   },
   "stats-foundations.html": {
-    target: "descriptive_statistics",
+    target: "statistics_overview",
     anchors: {
       "descriptive-statistics-and-probability": "descriptive_statistics",
       "standardization": "descriptive_statistics",

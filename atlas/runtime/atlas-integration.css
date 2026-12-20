@@ -5,15 +5,24 @@
         flex-direction: column; overflow: hidden; padding: 0; }
       aside.show { display: flex; }
       .atlas-sidebar-header { display: flex; flex: none;
-        align-items: center; min-height: 44px; padding: 0 10px; background: white; }
-      .atlas-sidebar-header b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
-      #prefs { margin: 0 10px 4px; }
-      #prefs > summary { font-size: 12px; font-weight: 500; color: #526b79; }
+        align-items: center; min-height: 48px; padding: 0 8px 0 12px;
+        background: linear-gradient(120deg, #12344a, #176165); border-bottom: 2px solid #53c6b7; }
+      .atlas-sidebar-header h1 { flex: 1; min-width: 0; margin: 0; color: white;
+        font-size: 1.17rem; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
+      #prefs { margin: 4px 8px 2px; padding: 2px 6px 3px;
+        background: #f2f8f8; border: 1px solid #d6e8e7; border-radius: 9px; }
+      #prefs > summary { padding: 1px 3px; font-size: 12px; font-weight: 650; color: #31596b; }
+      #choices { gap: 4px; }
+      #choices label { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 1px 5px;
+        background: white; border: 1px solid #d4e4e4; border-radius: 6px; }
+      #choices label:hover { border-color: #77aaa6; }
+      #choices input { margin: 0; }
       #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
         overscroll-behavior: contain; padding: 8px 10px 10px; }
       #toggle { display: inline-flex; align-items: center; justify-content: center;
-        width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #526b79; }
-      #toggle:hover, #toggle:focus-visible { background: #edf7f7; color: #006e76; }
+        width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #e4f8f4; }
+      #toggle:hover, #toggle:focus-visible { background: #ffffff24; color: white; }
+      #toggle:focus-visible, .atlas-close:focus-visible { outline: 2px solid white; outline-offset: -3px; }
       #menu { display: inline-flex; align-items: center; justify-content: center;
         min-width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 20px; }
       .atlas-restore { display: none; flex: none; align-items: center; justify-content: center;
@@ -43,7 +52,8 @@
       .atlas-cookie-footer button { border: 0; background: transparent; color: #526b79;
         text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .atlas-close { display: block; min-width: 44px; min-height: 44px;
-        font-size: 24px; line-height: 1; }
+        border: 0; background: transparent; color: #e4f8f4; font-size: 24px; line-height: 1; }
+      .atlas-close:hover, .atlas-close:focus-visible { background: #ffffff24; color: white; }
       @media (min-width: 1200px) {
         main { grid-template-columns: 275px minmax(0, 1fr); }
         aside, aside.show { display: flex; position: static; width: auto; box-shadow: none; }

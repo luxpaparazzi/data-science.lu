@@ -31,7 +31,7 @@ function show(id){
  list=data.filter(t=>!by('only').checked||flags.has(t.id));
  if(!list.length){by('only').checked=false;list=data}
  v=list.find(t=>t.id===id)||list[0];
- by('subject').replaceChildren(...list.map(t=>new Option((flags.has(t.id)?'★ ':'')+t.name,t.id)));
+ by('subject').replaceChildren(...list.map(t=>new Option((flags.has(t.id)?'★ ':'')+([t.c?.name,t.g?.name,t.name].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' › ')),t.id)));
  by('subject').value=v.id;by('counter').textContent=(list.indexOf(v)+1)+' / '+list.length;
  by('back').href='index.html#'+v.id;
  by('left').href=by('wide').data=v.path;by('right').href=by('tall').data=v.portrait;

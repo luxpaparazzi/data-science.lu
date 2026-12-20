@@ -54,7 +54,7 @@ website:
             text: Business Intelligence
           - href: /data-atlas.html#data_science_introduction
             text: Data Science
-          - href: /data-atlas.html#descriptive_statistics
+          - href: /data-atlas.html#statistics_overview
             text: Statistics
           - href: /data-atlas.html#ai_ml_hierarchy
             text: Machine Learning

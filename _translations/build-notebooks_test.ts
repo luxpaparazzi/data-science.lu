@@ -301,7 +301,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
-    const atlasStats = makeLink("https://example.com/data-atlas.html#descriptive_statistics", "Statistics");
+    const atlasStats = makeLink("https://example.com/data-atlas.html#statistics_overview", "Statistics");
     const atlasPython = makeLink("https://example.com/data-atlas.html#python-overview", "Python");
     const toolsLabel = { textContent: "" };
     const brand = makeLink("https://example.com/index.html", "");

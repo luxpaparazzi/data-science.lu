@@ -37,14 +37,6 @@
 	height: 100dvh;
 }
 
-.atlas-topic-index {
-	margin: 1rem;
-}
-
-.data-atlas-page.atlas-navigation-hidden .atlas-topic-index {
-	display: none;
-}
-
 .atlas-bars-toggle {
 	background: #17364b;
 	border: 1px solid #fff;

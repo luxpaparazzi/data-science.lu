@@ -15,7 +15,6 @@ format:
 ---
 
 <iframe id="atlas-reader" title="The Data Atlas: topics, infographics and examples" allowfullscreen></iframe>
-<p class="atlas-topic-index"><a href="/data-atlas/data_disciplines/">Browse individual Atlas topic pages</a></p>
 <button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation" hidden>⛶</button>
 <noscript><p>JavaScript is required to use the Data Atlas.</p></noscript>
 
@@ -175,11 +174,10 @@ format:
     toggleTree.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path></svg>';
     const sidebarHeader = doc.createElement("div");
     sidebarHeader.className = "atlas-sidebar-header";
-    sidebarHeader.append(panel.querySelector("b"));
+    sidebarHeader.append(panel.querySelector("h1"));
     sidebarHeader.append(toggleTree);
     sidebarHeader.append(close);
     panel.prepend(sidebarHeader);
-    doc.getElementById("prefs").querySelector("summary").textContent = "Display code from";
     const languageLinks = [];
     const updateLanguageLinks = () => {
       languageLinks.forEach((link) => {
@@ -191,11 +189,12 @@ format:
     const setupNavigation = () => {
       const navbar = document.querySelector("#quarto-header nav");
       const labels = {
-        en: { open: "Atlas topics", close: "Close navigation", restore: "Show navigation", toggle: "Expand or collapse all topics", search: "Search the atlas", placeholder: "Search subjects or courses" },
-        fr: { open: "Sujets de l'atlas", close: "Fermer la navigation", restore: "Afficher la navigation", toggle: "Développer ou réduire tous les sujets", search: "Rechercher dans l'atlas", placeholder: "Rechercher des sujets ou des cours" },
-        de: { open: "Atlas-Themen", close: "Navigation schließen", restore: "Navigation anzeigen", toggle: "Alle Themen aus- oder einklappen", search: "Atlas durchsuchen", placeholder: "Themen oder Kurse suchen" },
+        en: { open: "Atlas topics", close: "Close navigation", restore: "Show navigation", toggle: "Expand or collapse all topics", search: "Search the atlas", placeholder: "Search subjects or courses", snippets: "Display code snippets:" },
+        fr: { open: "Sujets de l'atlas", close: "Fermer la navigation", restore: "Afficher la navigation", toggle: "Développer ou réduire tous les sujets", search: "Rechercher dans l'atlas", placeholder: "Rechercher des sujets ou des cours", snippets: "Afficher les extraits de code :" },
+        de: { open: "Atlas-Themen", close: "Navigation schließen", restore: "Navigation anzeigen", toggle: "Alle Themen aus- oder einklappen", search: "Atlas durchsuchen", placeholder: "Themen oder Kurse suchen", snippets: "Codebeispiele anzeigen:" },
       };
       const text = labels[navbar.lang] || labels.en;
+      doc.getElementById("prefs").querySelector("summary").textContent = text.snippets;
       searchButton.setAttribute("aria-label", text.search);
       searchButton.setAttribute("title", text.search);
       search.setAttribute("aria-label", text.search);

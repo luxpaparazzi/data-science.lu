@@ -26,7 +26,7 @@ async function loadAtlas(render) {
     const pages = [...catalog.root_pages, ...catalog.chapters.flatMap(c => [
       {...c.landing_page, c},
       ...(c.groups ? c.groups.flatMap(g =>
-        [g.landing_page,...g.infographics,g.further].map(v=>({...v,c,g})))
+        [g.landing_page,...g.infographics,g.further].filter(Boolean).map(v=>({...v,c,g})))
         : c.infographics.map(v=>({...v,c}))),
       {...(c.other_tools||c.further),c}
     ])];

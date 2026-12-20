@@ -290,8 +290,8 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       sidebarHeader.children[2]?.className !== "atlas-close") {
     throw new Error("The sidebar controls must share the sticky header");
   }
-  if (preferenceSummary.textContent !== "Display code from") {
-    throw new Error("Atlas example preferences must use the requested label");
+  if (preferenceSummary.textContent !== "Afficher les extraits de code :") {
+    throw new Error("Atlas example preferences must use the localized snippet label");
   }
   if (sharedImageLinks?.png !== imageLinks.png || sharedImageLinks?.svg !== imageLinks.save) {
     throw new Error("The reader's image downloads must be passed to the sharing panel");
@@ -452,7 +452,7 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
     seo: { description: "Searchable metadata" },
   };
   const html = render.explanation(topic);
-  if (!html.includes("Example &lt;topic&gt;") || !html.includes("Find &lt;summary&gt;") ||
+  if (html.includes("<h2") || !html.includes("Find &lt;summary&gt;") ||
       !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
       render.explanation({}) !== "" ||
       !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
@@ -460,6 +460,83 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       !reader.includes("+explanation(v)+examples(v,i)+references(v)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
+});
+
+Deno.test("Atlas navigation remembers disclosure choices across redraws and search", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const tree = reader.slice(reader.indexOf("function tree(){"), reader.indexOf("function external("));
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const chapters = catalog.chapters.filter((item: { id: string }) => ["stat", "tools"].includes(item.id));
+  const all = [
+    catalog.root_pages[0],
+    ...chapters.flatMap((chapter: { landing_page: object; groups: { landing_page: object; infographics: object[]; further?: object }[]; further?: object; other_tools?: object }) => [
+      { ...chapter.landing_page, c: chapter },
+      ...chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics, group.further]
+        .filter(Boolean).map((topic) => ({ ...topic, c: chapter, g: group }))),
+      { ...(chapter.other_tools ?? chapter.further), c: chapter },
+    ]),
+  ];
+  const render = new Function("catalog", "all", `
+    let onClick;
+    const nodes = { search: { value: "" }, tree: { innerHTML: "", addEventListener: (_, listener) => { onClick = listener; } } };
+    const $ = id => nodes[id], esc = value => String(value);
+    const navigationState = { chapters: new Map(), groups: new Map() }, searchState = { chapters: new Map(), groups: new Map() };
+    const treeState = () => nodes.search.value ? searchState : navigationState;
+    let current = all.find(topic => topic.id === "descriptive_statistics"), expanded = false, searching = false;
+    const matchesTopic = (topic, query) => topic.name.toLowerCase().includes(query);
+    ${tree}
+    return {
+      tree, nodes,
+      setCurrent: id => { current = all.find(topic => topic.id === id); },
+      click: (kind, id, open, link) => {
+        const details = { dataset: { [kind]: id }, open }, summary = { parentElement: details };
+        const target = { closest: selector => selector === "summary" ? summary : link ? {} : null };
+        onClick({ target, button: 0 });
+        return details.open;
+      },
+    };
+  `)({ chapters }, all);
+  render.tree();
+  const tag = (kind: string, id: string) => render.nodes.tree.innerHTML.match(
+    new RegExp(`<details data-tree-${kind}="${id}"[^>]*>`),
+  )?.[0] ?? "";
+  const open = (kind: string, id: string) => /\bopen\b/.test(tag(kind, id));
+  if (!tag("group", "descriptive_statistics_intro") || open("group", "descriptive_statistics_intro")) {
+    throw new Error("Statistics group should start collapsed");
+  }
+  if (!render.click("treeGroup", "descriptive_statistics_intro", false, true)) throw new Error("Group link did not open");
+  render.tree();
+  if (!open("group", "descriptive_statistics_intro")) throw new Error("Opened Statistics group did not remain open");
+  if (render.click("treeGroup", "descriptive_statistics_intro", true, true)) throw new Error("Group link did not close");
+  render.tree();
+  if (open("group", "descriptive_statistics_intro")) throw new Error("Statistics group reopened after redraw");
+  render.click("treeGroup", "descriptive_statistics_intro", false, false);
+  render.tree();
+  if (!open("group", "descriptive_statistics_intro")) throw new Error("Disclosure arrow did not stay open");
+  render.click("treeGroup", "descriptive_statistics_intro", true, false);
+  render.tree();
+  if (open("group", "descriptive_statistics_intro")) throw new Error("Disclosure arrow did not stay closed");
+  render.click("treeChapter", "stat", true, true);
+  render.tree();
+  if (open("chapter", "stat")) throw new Error("Current chapter reopened after redraw");
+  render.nodes.search.value = "descriptive";
+  render.tree();
+  if (!open("chapter", "stat") || !open("group", "descriptive_statistics_intro")) {
+    throw new Error("Search did not reveal the matching Statistics group");
+  }
+  render.click("treeGroup", "descriptive_statistics_intro", true, true);
+  render.tree();
+  if (open("group", "descriptive_statistics_intro")) throw new Error("Search group did not stay collapsed");
+  render.nodes.search.value = "";
+  render.setCurrent("sql-overview");
+  render.tree();
+  if (open("chapter", "stat") || open("group", "descriptive_statistics_intro")) {
+    throw new Error("Search changed the normal navigation state");
+  }
+  if (!open("group", "sql-overview")) throw new Error("Active Tools group should start open");
+  render.click("treeGroup", "sql-overview", true, true);
+  render.tree();
+  if (open("group", "sql-overview")) throw new Error("Tools group reopened after redraw");
 });
 
 Deno.test("Tools menu links only to the current atlas group introductions", async () => {

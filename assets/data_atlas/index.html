@@ -159,14 +159,14 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .docs.platform li{margin:.28rem 0;font-size:.85rem;line-height:1.35;overflow-wrap:anywhere}
 .doccount{font-weight:400;color:#5a6c7d}
  
-#content .minorLabel{font:400 .73rem/1.4 system-ui;color:#627383;margin-right:.12rem}
+#content .minorLabel{font:400 .73rem/1.4 system-ui,sans-serif;color:#627383;margin-right:.12rem}
 #content .connections{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.28rem;margin:.35rem 0 .76rem;text-align:center}
-#content .connections a{font:400 .79rem/1.35 system-ui;color:#395e70;padding:.13rem .44rem;border:1px solid #d9e5e9;background:#f8fbfc;border-radius:.38rem;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+#content .connections a{font:400 .79rem/1.35 system-ui,sans-serif;color:#395e70;padding:.13rem .44rem;border:1px solid #d9e5e9;background:#f8fbfc;border-radius:.38rem;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
 #content .connections a:hover,#content .connections a:focus-visible{background:#e5f2f2;border-color:#94babb;color:#114d56}
 #content .resbody{padding:.45rem .55rem .45rem .32rem}
 .rate{display:flex;align-items:stretch;gap:.32rem}
 .rate+.rate{margin-top:.55rem}
-#content .rate>span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);flex:0 0 .71rem;min-height:1.55rem;padding:.08rem 0;border-radius:.12rem;font:400 .58rem/1 system-ui;letter-spacing:.02em}
+#content .rate>span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);flex:0 0 .71rem;min-height:1.55rem;padding:.08rem 0;border-radius:.12rem;font:400 .58rem/1 system-ui,sans-serif;letter-spacing:.02em}
 #content .paid>span{background:#fff1e2;color:#865831}
 #content .free>span{background:#edf7f2;color:#446e61}
 .rate ul{min-width:0}
@@ -176,7 +176,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .further:last-child{min-height:100%}
 #content .nextstudy>article{margin:.7rem}
 #content .fold{margin:.44rem 0;padding:0;border:1px solid #d5e1e8;border-radius:.55rem;background:white;overflow:hidden}
-#content .fold>summary{font:550 .9rem/1.35 system-ui;color:#245570;background:#f4f8fa;cursor:pointer;padding:.65rem .8rem}
+#content .fold>summary{font:550 .9rem/1.35 system-ui,sans-serif;color:#245570;background:#f4f8fa;cursor:pointer;padding:.65rem .8rem}
 #content .fold:not([open]){border-color:#bfd2de}
 #content .fold:not([open])>summary{background:#e5eff5;color:#204a63;font-weight:600}
 #content .fold>summary:hover,#content .fold:not([open])>summary:hover{background:#d9e9f1}
@@ -210,6 +210,22 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .topic-explanation h2{font-size:clamp(1.05rem,2.4vw,1.3rem);margin:0 0 .45rem;font-weight:650;line-height:1.35}
 #content .topic-explanation p{font-size:.98rem;line-height:1.62;margin:.55rem 0;max-width:60rem;overflow-wrap:break-word}
 #content .topic-explanation .concept-summary{font-weight:550}
+
+#content .subject,.subject{background:#153952;color:white;padding:1rem 1.3rem;border-radius:.65rem;margin:0 auto .6rem;border-left:6px solid #23b6ad;line-height:1.35}
+#content .subject h1,.subject h1{font:650 clamp(1.18rem,2.4vw,1.65rem)/1.25 system-ui,sans-serif;margin:0;color:white;display:inline}
+#content .subject p,.subject p{margin:.35rem 0 0;color:#e1eff5;font-size:.98rem;line-height:1.45}
+.subject a{color:inherit;text-decoration:underline}
+.more>summary{cursor:pointer}
+.recap{margin:2rem auto 1rem}
+.recap h2{color:#153952;font-size:1.28rem}
+.recap table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font: .94rem/1.45 system-ui,sans-serif;color:#183748}
+.recap td,.recap th{padding:.65rem;border-bottom:1px solid #cedfe7;vertical-align:top;overflow-wrap:anywhere}
+.recap th:first-child{width:24%}
+.recap thead{background:#153952;color:white}
+.recap tbody tr:nth-child(even){background:#eff6f8}
+.recap a{color:#006d71}
+.recap td:first-of-type{font-family:"DejaVu Sans",sans-serif}
+@media(max-width:620px){.recap table,.recap tbody,.recap tr,.recap td,.recap th{display:block;width:auto!important}.recap thead{display:none}.recap tr{padding:.55rem;border-bottom:1px solid #cedfe7}.recap td,.recap th{padding:.12rem;border:none}}
 </style><main><aside id="panel"><b>The Data Atlas</b><details id="prefs" open><summary>Open by default</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas.js"></script>
 <script>
 loadAtlas((catalog, all) => {
@@ -300,7 +316,7 @@ function resources(v,small=false){
  ].filter(([,free,paid])=>free.length||paid.length);
  if(!cells.length)return '';
  const tag=small?'h3':'h2';
- return '<div class="resources"><'+tag+'>External ressources</'+tag+'><div class="resgrid">'+cells.map(([label,free,paid])=>'<div class="rescell"><b>'+label+'</b><div class="resbody">'+(free.length?'<div class="rate free"><span>free</span><ul>'+free.join('')+'</ul></div>':'')+(paid.length?'<div class="rate paid"><span>paid</span><ul>'+paid.join('')+'</ul></div>':'')+'</div></div>').join('')+'</div></div>'
+ return '<div class="resources"><'+tag+'>External resources</'+tag+'><div class="resgrid">'+cells.map(([label,free,paid])=>'<div class="rescell"><b>'+label+'</b><div class="resbody">'+(free.length?'<div class="rate free"><span>free</span><ul>'+free.join('')+'</ul></div>':'')+(paid.length?'<div class="rate paid"><span>paid</span><ul>'+paid.join('')+'</ul></div>':'')+'</div></div>').join('')+'</div></div>'
 }
 function documentation(e){
  if(e.language==='SQL'){
@@ -339,16 +355,28 @@ function formatted(code, markup){
  return template.content.textContent.trimEnd()===code.trimEnd()?markup:esc(code);
 }
 function examples(v,i){
- const groups=[['Python','Python plots',true],...technologies.map(t=>[t,t+' Examples',false])];
- return groups.map(([t,label,isPlot])=>fold(label,v.examples.map((e,k)=>techOf(v,e)!==t||(e.kind==='plot')!==isPlot?'':`<div class="snippet"${e.language==='Python'?' data-browser-runnable="'+String(e.browser_runnable===true)+'"'+(e.browser_reason?' data-browser-reason="'+esc(e.browser_reason)+'"':''):''}><div class="codehead" data-page="${i}" data-code="${k}"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b></div>${e.setup?'<details class="inputs"><summary>Setup</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="interpretation"><b>Dialect note</b> · '+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
+ const groups=catalog.sections.filter(s=>s.technology).map(s=>[s.technology,s.label,s.id]);
+ return groups.map(([t,label,section])=>fold(label,v.examples.map((e,k)=>e.section!==section?'':`<div class="snippet"${e.language==='Python'?' data-browser-runnable="'+String(e.browser_runnable===true)+'"'+(e.browser_reason?' data-browser-reason="'+esc(e.browser_reason)+'"':''):''}><div class="codehead" data-page="${i}" data-code="${k}"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b></div>${e.setup?'<details class="inputs"><summary>Setup</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation</b> · '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="interpretation"><b>Dialect note</b> · '+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),t)).join('')
+}
+function headline(v){
+ const h=v.heading;
+ return '<div class="subject"><h1>'+esc(h.title)+'</h1>'+h.subtitles.map((line,i)=>{
+  let text=esc(line);
+  for(const a of h.links||[])if(a.line===i)text=text.replace(esc(a.label),link(byId.get(a.target),a.label));
+  return '<p>'+text+'</p>'
+ }).join('')+'</div>'
+}
+function recap(c){
+ const f=c.formula_summary;
+ return '<div class="recap"><h2>'+esc(f.title)+' · '+esc(c.name)+'</h2><table><thead><tr>'+f.columns.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+f.rows.map(r=>'<tr><th scope="row">'+link(byId.get(r.subject),r.label)+'</th><td>'+esc(r.formula)+'</td><td>'+esc(r.meaning)+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function explanation(v){
  const x=v.explanation;
  if(!x)return '';
- return '<div class="topic-explanation" aria-labelledby="topic-text-'+esc(v.id)+'"><h2 id="topic-text-'+esc(v.id)+'">'+esc(v.name)+'</h2><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+ return '<div class="topic-explanation" ><p class="concept-summary">'+esc(x.summary)+'</p>'+x.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
 }
 function references(v){
- return fold('External resources',resources(v,true).replace('<h3>External ressources</h3>',''),'External resources')
+ return fold(catalog.sections.find(s=>s.id==='resources').label,resources(v,true).replace('<h3>External resources</h3>',''),'External resources')
 }
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
@@ -361,11 +389,11 @@ $('choices').onchange=e=>{
 };
 
 for(const [i,v] of all.entries()){
- const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);
+ const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
  if(v.intro){
   page.className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
-  page.innerHTML=`<h1>${esc(v.name)}</h1><p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  page.innerHTML=headline(v)+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   page.innerHTML+=references(v);pane.append(page);continue
  }
@@ -373,11 +401,14 @@ for(const [i,v] of all.entries()){
  const g=v.gap;
  page.className='further';
  const cards=g.topics.map(t=>`<article><h2>${esc(t.title)}</h2><p>${esc(t.body)}</p>${references(t)}</article>`).join('');
- page.innerHTML=v.id==='other-tools'?'<div class="nextstudy"><h1>'+esc(v.name)+'</h1>'+cards+'</div>':fold('Go further · '+(v.g||v.c).name,'<div class="nextstudy">'+cards+'</div>','Go further');
+ const title=esc(v.heading.title)+' · '+esc((v.g||v.c).name);
+ page.innerHTML=v.id==='other-tools'?headline(v)+'<div class="nextstudy">'+cards+'</div>':'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+cards+'</div></details>';
+ if(v.c?.formula_summary.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page);continue
  }
- page.innerHTML=`<figure>${art(edition(v))}</figure>
+ page.innerHTML=headline(v)+`<figure>${art(edition(v))}</figure>
  ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+examples(v,i)+references(v);
+ if(v.c?.formula_summary.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page)
 }
 watchArt();

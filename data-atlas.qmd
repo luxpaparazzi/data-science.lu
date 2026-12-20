@@ -326,15 +326,22 @@ format:
       const reference = content.scrollTop + Math.min(160, content.clientHeight * 0.25);
       while (index > 0 && sections[index].offsetTop > reference) index--;
       const section = sections[index];
+      const recap = section.querySelector(".recap");
+      const bounds = recap?.getBoundingClientRect();
+      const top = bounds ? content.getBoundingClientRect().top : 0;
+      const row = bounds && bounds.top <= top && bounds.bottom > top
+        ? Array.from(recap.querySelectorAll("tr")).find((item) => item.getBoundingClientRect().bottom > top)
+        : null;
       position = {
         hash: child.location.hash,
         fraction: Math.max(0, content.scrollTop - section.offsetTop) / section.offsetHeight,
+        anchor: row ? { row, offset: row.getBoundingClientRect().top - top } : null,
       };
     };
     content.addEventListener("scroll", rememberPosition);
     let resizing = false;
     // Reflow can move earlier sections before the reader handles orientation changes.
-    const restoreAfterReflow = (hash, fraction) => {
+    const restoreAfterReflow = (hash, fraction, anchor = null) => {
       if (resizing) return;
       resizing = true;
       syncing = true;
@@ -344,7 +351,9 @@ format:
           child.dispatchEvent(new Event("hashchange"));
           const sections = Array.from(content.children).filter((element) => element.tagName === "SECTION");
           const section = sections.find((item) => item.offsetTop >= content.scrollTop - 1);
-          if (section) content.scrollTop += fraction * section.offsetHeight;
+          if (section && anchor && section.contains(anchor.row)) {
+            content.scrollTop += anchor.row.getBoundingClientRect().top - content.getBoundingClientRect().top - anchor.offset;
+          } else if (section) content.scrollTop += fraction * section.offsetHeight;
           requestAnimationFrame(() => {
             syncing = false;
             resizing = false;
@@ -355,11 +364,11 @@ format:
     };
     window.addEventListener("resize", () => {
       const hash = location.hash || "#data_disciplines";
-      restoreAfterReflow(hash, position.hash === hash ? position.fraction : 0);
+      restoreAfterReflow(hash, position.hash === hash ? position.fraction : 0, position.hash === hash ? position.anchor : null);
     });
     doc.getElementById("layout").addEventListener("change", () => {
       const hash = location.hash || "#data_disciplines";
-      restoreAfterReflow(hash, position.hash === hash ? position.fraction : 0);
+      restoreAfterReflow(hash, position.hash === hash ? position.fraction : 0, position.hash === hash ? position.anchor : null);
     });
     const toggleNavigation = () => {
       const hash = location.hash || "#data_disciplines";
@@ -376,7 +385,7 @@ format:
       bars.setAttribute("aria-expanded", String(!hidden));
       bars.hidden = hidden;
       (hidden ? restoreNavigation : bars).focus();
-      restoreAfterReflow(hash, fraction);
+      restoreAfterReflow(hash, fraction, position.hash === hash ? position.anchor : null);
     };
     bars.addEventListener("click", toggleNavigation);
     restoreNavigation.addEventListener("click", toggleNavigation);

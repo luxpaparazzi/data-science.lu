@@ -107,12 +107,15 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     changedTouches: { clientX: number; clientY: number }[];
   };
   const touchEvents = new Map<string, (event: TouchEvent) => void>();
+  let recap: { getBoundingClientRect(): { top: number; bottom: number }; querySelectorAll(): object[] } | null = null;
+  let recapRow: object | null = null;
   const content = {
     children: [{
       tagName: "SECTION",
       offsetTop: 0, offsetHeight: 1000,
       getAttribute: () => "Data Analytics",
-      querySelector: () => null,
+      querySelector: () => recap,
+      contains: (element: object) => element === recapRow,
     }, {
       tagName: "FOOTER",
       offsetTop: 1000, offsetHeight: 50,
@@ -121,6 +124,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
     }],
     clientHeight: 400,
     scrollTop: 0,
+    getBoundingClientRect: () => ({ top: 0 }),
     addEventListener(name: string, callback: (event: TouchEvent) => void) {
       if (name === "scroll") contentScrolled = () => callback({} as TouchEvent);
       else touchEvents.set(name, callback);
@@ -339,6 +343,19 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (content.scrollTop !== 500 || childLocation.hash !== location.hash) {
     throw new Error("Changing the atlas layout must retain the topic and relative position");
   }
+  let rowTop = 260;
+  recapRow = { getBoundingClientRect: () => ({ top: rowTop - content.scrollTop, bottom: rowTop - content.scrollTop + 40 }) };
+  recap = {
+    getBoundingClientRect: () => ({ top: -100, bottom: 1000 }),
+    querySelectorAll: () => [recapRow!],
+  };
+  content.scrollTop = 250;
+  contentScrolled();
+  rowTop = 600;
+  events.resize();
+  if (content.scrollTop !== 590) throw new Error("Resizing must retain the visible formula recap row");
+  recap = null;
+  recapRow = null;
   const restoreNavigation = created.find((element) => element.className === "atlas-restore");
   if (!stylesheets.some((element) => element.rel === "stylesheet" &&
       element.href === "https://example.com/assets/atlas-integration.css")) {
@@ -627,7 +644,16 @@ Deno.test("example interpretations and Go further resources are rendered directl
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const technologies = ["Python", "SQL"];
     const wanted = new Set();
-    const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
+    const catalog = {
+      url: "https://example.com/assets/data_atlas/infographics.json",
+      sections: [
+        { id: "python", label: "Python coding", technology: "Python" },
+        { id: "plot", label: "Plotting with Python", technology: "Python" },
+        { id: "sql", label: "SQL queries", technology: "SQL" },
+        { id: "git", label: "Git commands", technology: "Git" },
+        { id: "resources", label: "External resources", technology: null },
+      ],
+    };
     const techOf = (_topic, example) => example.language;
     ${functions}
     return { examples, references };
@@ -636,14 +662,15 @@ Deno.test("example interpretations and Go further resources are rendered directl
     references: (topic: object, direct?: boolean) => string;
   };
   const examples = render.examples({ examples: [
-    { title: "Test", language: "Python", setup: "value = 1", code: "print(value)", browser_runnable: false,
-      browser_reason: 'Needs "external" runtime', interpretation: "Use <results>", docs: [
-      { name: "print", url: "https://example.com/print" },
-    ] },
-    { title: "Query", language: "SQL", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
+    { title: "Plot", language: "Python", section: "plot", code: "plot()", docs: [] },
+    { title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
       { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
+    ] },
+    { title: "Test", language: "Python", section: "python", setup: "value = 1", code: "print(value)", browser_runnable: false,
+      browser_reason: 'Needs "external" runtime', interpretation: "Use <results>", docs: [
+      { name: "print", url: "https://example.com/print" },
     ] },
   ] }, 0);
   if (!examples.includes("Use &lt;results&gt;") ||
@@ -654,15 +681,85 @@ Deno.test("example interpretations and Go further resources are rendered directl
       !examples.includes('data-browser-runnable="false" data-browser-reason="Needs &quot;external&quot; runtime"') ||
       !examples.includes("value = 1") || !examples.includes("print(value)") ||
       (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
-      !examples.includes("Query · SQLite") || !examples.includes("SQLite SELECT") ||
+      !examples.includes("Query · SQL") || !examples.includes("SQLite SELECT") ||
       !examples.includes('href="https://example.com/sample_data/sales.sql"') ||
-      !examples.includes("Dialect note")) {
+      !examples.includes("Dialect note") ||
+      !(examples.indexOf("Python coding") < examples.indexOf("Plotting with Python") &&
+        examples.indexOf("Plotting with Python") < examples.indexOf("SQL queries")) ||
+      examples.includes("Git commands")) {
     throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
   }
   const topic = { readings: [{ name: "Guide", url: "https://example.com/guide", free: true }] };
   if (!render.references(topic, true).includes("Guide") || render.references(topic, true).includes("<details") ||
       !render.references(topic).includes("<details")) {
     throw new Error("Go further should reveal resources directly without changing ordinary resource disclosures");
+  }
+});
+
+Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const functions = ["headline", "recap"].map((name) => {
+    const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
+    if (!source) throw new Error(`Missing reader function ${name}`);
+    return source;
+  }).join("\n");
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const pages = [
+    ...catalog.root_pages,
+    ...catalog.chapters.flatMap((c: { landing_page: object; groups?: { landing_page: object; infographics: object[]; further?: object }[]; infographics?: object[]; other_tools?: object; further?: object }) => [
+      c.landing_page,
+      ...(c.groups ? c.groups.flatMap((g) => [g.landing_page, ...g.infographics, g.further].filter(Boolean)) : c.infographics ?? []),
+      c.other_tools ?? c.further,
+    ]),
+  ];
+  const render = new Function("pages", `
+    const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    const byId = new Map(pages.map(v => [v.id, v]));
+    const link = (v, label) => '<a href="#' + v.id + '">' + esc(label ?? v.name) + '</a>';
+    ${functions}
+    return { headline, recap };
+  `)(pages);
+  const headingTopic = pages.find((page: { id: string }) => page.id === "statistical_test_selection");
+  const heading = render.headline(headingTopic);
+  if (!heading.includes("<h1>") || !heading.includes('href="#experimental_design">study design</a>')) {
+    throw new Error("Heading title or linked subtitle is missing");
+  }
+  for (const chapter of catalog.chapters) {
+    const summary = chapter.formula_summary;
+    if (!pages.some((page: { id: string }) => page.id === summary.after_subject)) {
+      throw new Error(`Missing recap insertion target for ${chapter.id}`);
+    }
+    const html = render.recap(chapter);
+    if ((html.match(/scope="row"/g) ?? []).length !== summary.rows.length ||
+        !summary.columns.every((column: string) => html.includes(`>${column}</th>`)) ||
+        !summary.rows.every((row: { subject: string }) => html.includes(`href="#${row.subject}"`))) {
+      throw new Error(`Incorrect recap rows or links for ${chapter.id}`);
+    }
+  }
+});
+
+Deno.test("Go Further sections start expanded and remain collapsible", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const start = reader.indexOf("for(const [i,v] of all.entries()){");
+  const end = reader.indexOf("watchArt();", start);
+  if (start < 0 || end < 0) throw new Error("Missing Atlas page renderer");
+  const render = new Function("v", `
+    const all = [v], pages = [];
+    const document = { createElement: () => ({ setAttribute() {}, innerHTML: "" }) };
+    const pane = { append() {} };
+    const esc = value => String(value), references = () => "";
+    const headline = (_topic, tag, title) => '<' + tag + '>' + title + '</' + tag + '>';
+    ${reader.slice(start, end)}
+    return pages[0].innerHTML;
+  `);
+  const html = render({
+    id: "data-analytics-further", name: "Go Further", heading: { title: "Go Further" },
+    c: { name: "Data Analytics" }, gap: { topics: [] },
+  }) as string;
+  if (!html.includes('<details class="more" data-tech="Go further" open>') ||
+      !html.includes("<summary>Go Further · Data Analytics</summary>")) {
+    throw new Error("Go Further should initially be an open disclosure");
   }
 });
 

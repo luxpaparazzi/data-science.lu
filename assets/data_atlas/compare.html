@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Layout review · The Data Atlas</title>
 <style>
-*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef3f6;color:#153349;font: .94rem system-ui;--w:7cm}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef3f6;color:#153349;font: .94rem system-ui,sans-serif;--w:7cm}
 header,#options{display:flex;align-items:center;gap:.55rem;padding:.5rem .85rem;flex-wrap:wrap;background:white}
 header{background:#14334b;color:white}header a{color:white}a{color:#006e76}
 button,select,input{font:inherit;color:#153349;border:thin solid #b8cbd5;padding:.35rem;border-radius:.32rem;background:white}button{cursor:pointer}button[aria-pressed=true]{background:#007477;color:white}
@@ -14,13 +14,29 @@ object{display:block;width:100%;height:100%;object-fit:contain;object-position:c
 details{position:relative}summary{cursor:pointer}details div{position:absolute;z-index:3;background:white;box-shadow:0 .4rem 1rem #1233;padding:1rem;width:min(22rem,93vw);right:0}
 hr{width:5cm;border:solid #007477;border-width:0 .1rem .15rem;height:.5rem;margin:.75rem 0}
 @media(max-width:50rem){header b,#count{display:none}header,#options,main{padding:.35rem;gap:.3rem;font-size:.81rem}#subject{order:6;flex-basis:100%}main{grid-template-columns:1fr 1fr}details div{position:fixed;left:2vw}h2{font-size:.85rem}}
-</style><header><b>THE DATA ATLAS</b><a id="back">Open topic</a><button id="prev" aria-label="Previous">←</button><select id="subject" aria-label="Topic"></select><button id="next" aria-label="Next">→</button><span id="counter"></span></header>
+
+#content .subject,.subject{background:#153952;color:white;padding:1rem 1.3rem;border-radius:.65rem;margin:0 auto .6rem;border-left:6px solid #23b6ad;line-height:1.35}
+#content .subject h1,.subject h1{font:650 clamp(1.18rem,2.4vw,1.65rem)/1.25 system-ui,sans-serif;margin:0;color:white;display:inline}
+#content .subject p,.subject p{margin:.35rem 0 0;color:#e1eff5;font-size:.98rem;line-height:1.45}
+.subject a{color:inherit;text-decoration:underline}
+.more>summary{cursor:pointer}
+.recap{margin:2rem auto 1rem}
+.recap h2{color:#153952;font-size:1.28rem}
+.recap table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font: .94rem/1.45 system-ui,sans-serif;color:#183748}
+.recap td,.recap th{padding:.65rem;border-bottom:1px solid #cedfe7;vertical-align:top;overflow-wrap:anywhere}
+.recap th:first-child{width:24%}
+.recap thead{background:#153952;color:white}
+.recap tbody tr:nth-child(even){background:#eff6f8}
+.recap a{color:#006d71}
+.recap td:first-of-type{font-family:"DejaVu Sans",sans-serif}
+@media(max-width:620px){.recap table,.recap tbody,.recap tr,.recap td,.recap th{display:block;width:auto!important}.recap thead{display:none}.recap tr{padding:.55rem;border-bottom:1px solid #cedfe7}.recap td,.recap th{padding:.12rem;border:none}}
+.view .subject{margin:.4rem;font-family:system-ui}.view object{height:calc(100% - 6rem)}</style><header><b>THE DATA ATLAS</b><a id="back">Open topic</a><button id="prev" aria-label="Previous">←</button><select id="subject" aria-label="Topic"></select><button id="next" aria-label="Next">→</button><span id="counter"></span></header>
 <div id="options">
 <button id="fit" aria-pressed="true">Fit both</button><button id="read" aria-pressed="false">Reading size</button>
 <label>Portrait width <input id="size" type="number" step=".1" min="4" max="14" value="7"> cm</label>
 <details><summary>Calibrate</summary><div>Measure this line with a ruler at your current browser zoom.<hr><label>Measured length <input id="line" type="number" min="1" max="30" step=".1" value="5"> cm</label><p>Reading size uses this correction for the portrait. Recheck after switching monitors or changing zoom.</p></div></details>
 <button id="flag">Flag for review</button><label><input id="only" type="checkbox"> Flagged only</label><span id="count"></span></div>
-<main><section><h2>Original <a id="left">SVG ↗</a></h2><div class="view"><object id="wide" type="image/svg+xml" aria-label="Original layout" style="pointer-events:none"></object></div></section><section><h2>Portrait <a id="right">SVG ↗</a></h2><div class="view"><object id="tall" type="image/svg+xml" aria-label="Phone layout" style="pointer-events:none"></object></div></section></main>
+<main><section><h2>Original <a id="left">SVG ↗</a></h2><div class="view"><div class="subject"></div><object id="wide" type="image/svg+xml" aria-label="Original layout" style="pointer-events:none"></object></div></section><section><h2>Portrait <a id="right">SVG ↗</a></h2><div class="view"><div class="subject"></div><object id="tall" type="image/svg+xml" aria-label="Phone layout" style="pointer-events:none"></object></div></section></main>
 <script src="atlas.js"></script>
 <script>
 loadAtlas((catalog, all) => {
@@ -32,6 +48,9 @@ function show(id){
  if(!list.length){by('only').checked=false;list=data}
  v=list.find(t=>t.id===id)||list[0];
  by('subject').replaceChildren(...list.map(t=>new Option((flags.has(t.id)?'★ ':'')+([t.c?.name,t.g?.name,t.name].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' › ')),t.id)));
+ document.querySelectorAll('.subject').forEach(el=>{
+  el.replaceChildren(...[v.heading.title,...v.heading.subtitles].map((s,i)=>{const a=document.createElement(i?'p':'h1');a.textContent=s;return a}))
+ });
  by('subject').value=v.id;by('counter').textContent=(list.indexOf(v)+1)+' / '+list.length;
  by('back').href='index.html#'+v.id;
  by('left').href=by('wide').data=v.path;by('right').href=by('tall').data=v.portrait;

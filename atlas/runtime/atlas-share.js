@@ -145,9 +145,13 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     const captionText = imageLinks ? [caption.value.trim(), tagText].filter(Boolean).join("\n\n") : page.title;
     const message = [captionText, url.href].filter(Boolean).join(imageLinks ? "\n\n" : "\n");
     const destinations = {
-      LinkedIn: ["https://www.linkedin.com/sharing/share-offsite/", { url: url.href }],
+      LinkedIn: imageLinks
+        ? ["https://www.linkedin.com/feed/", { shareActive: "true", text: message }]
+        : ["https://www.linkedin.com/sharing/share-offsite/", { url: url.href }],
       Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url.href }],
-      Reddit: ["https://www.reddit.com/submit", { url: url.href, title: page.title }],
+      Reddit: ["https://www.reddit.com/submit", {
+        url: url.href, title: page.title, ...(imageLinks ? { text: caption.value.trim() } : {}),
+      }],
       X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
       Bluesky: ["https://bsky.app/intent/compose", { text: message }],
       Pinterest: ["https://www.pinterest.com/pin/create/button/", { url: url.href, ...(page.previewImage ? { media: page.previewImage } : {}), description: captionText }],

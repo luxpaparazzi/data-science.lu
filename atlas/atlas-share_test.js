@@ -90,15 +90,12 @@ test("shares the current topic URL and its landscape downloads", async () => {
 test("social buttons share the current topic URL and update when the topic changes", () => {
   const ui = setup({ topic, navigator: {} });
   ui.share.button.callbacks.get("click")();
-  for (const [anchor, host, parameter] of [
-    [ui.linkedin, "www.linkedin.com", "url"], [ui.facebook, "www.facebook.com", "u"],
-  ]) {
-    const url = new URL(anchor.href);
-    assert.equal(url.host, host);
-    assert.equal(url.searchParams.get(parameter), ui.link.value);
+  for (const anchor of [ui.linkedin, ui.facebook]) {
     assert.equal(anchor.target, "_blank");
     assert.equal(anchor.rel, "noopener noreferrer");
   }
+  assert.equal(new URL(ui.linkedin.href).searchParams.get("text"), `Clean data\n\n#Data #Quality\n\n${ui.link.value}`);
+  assert.equal(new URL(ui.facebook.href).searchParams.get("u"), ui.link.value);
   ui.share.close();
   ui.child.atlasPages.push({
     id: "tools-overview", name: "Tools",
@@ -108,11 +105,45 @@ test("social buttons share the current topic URL and update when the topic chang
   ui.child.location.hash = "#tools-overview";
   ui.updateImages(ui.child.atlasPages[1]);
   ui.share.button.callbacks.get("click")();
-  assert.equal(new URL(ui.linkedin.href).searchParams.get("url"), ui.link.value);
+  assert.equal(new URL(ui.linkedin.href).searchParams.get("text"), `Explore tools\n\n#Tools\n\n${ui.link.value}`);
   assert.equal(new URL(ui.facebook.href).searchParams.get("u"), ui.link.value);
   assert.equal(ui.link.value, "https://www.data-science.lu/data-atlas/tools-overview/");
   assert.equal(ui.download.hidden, true);
   assert.equal(ui.svg.hidden, true);
+});
+
+test("LinkedIn uses the editable full post with form-encoded spaces", async () => {
+  const copied = [];
+  const ui = setup({
+    topic: {
+      ...topic,
+      id: "data_visualization_principles",
+      share: {
+        url_path: "/data-atlas/data_visualization_principles/",
+        text: "Are you comparing categories, tracking change or looking for a relationship? Let the question guide your choice of chart.",
+        hashtags: ["DataVisualization", "ChartDesign"],
+      },
+    },
+    navigator: { clipboard: { writeText: async (value) => copied.push(value) } },
+  });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.linkedin.href, "https://www.linkedin.com/feed/?shareActive=true&text=Are+you+comparing+categories%2C+tracking+change+or+looking+for+a+relationship%3F+Let+the+question+guide+your+choice+of+chart.%0A%0A%23DataVisualization+%23ChartDesign%0A%0Ahttps%3A%2F%2Fwww.data-science.lu%2Fdata-atlas%2Fdata_visualization_principles%2F");
+  ui.caption.value = "Edited caption & more";
+  ui.caption.callbacks.get("input")();
+  ui.hashtags.value = "#First #First #Second";
+  ui.hashtags.callbacks.get("input")();
+  const linkedin = new URL(ui.linkedin.href);
+  const caption = "Edited caption & more\n\n#First #Second";
+  const message = `${caption}\n\n${ui.link.value}`;
+  assert.equal(linkedin.origin + linkedin.pathname, "https://www.linkedin.com/feed/");
+  assert.equal(linkedin.searchParams.get("shareActive"), "true");
+  assert.equal(linkedin.searchParams.get("text"), message);
+  assert.deepEqual([...linkedin.searchParams.keys()], ["shareActive", "text"]);
+  assert.match(linkedin.search, /Edited\+caption\+%26\+more/);
+  assert.doesNotMatch(linkedin.search, /%20/);
+  await ui.copyCaption.callbacks.get("click")();
+  await ui.copyPost.callbacks.get("click")();
+  assert.deepEqual(copied, [caption, message]);
 });
 
 test("missing topic metadata does not offer a fallback share", () => {
@@ -149,6 +180,18 @@ test("additional services receive the topic URL, title and Pinterest image", () 
   const email = new URL(ui.services.Email.href);
   assert.equal(email.searchParams.get("subject"), named.open_graph.title);
   assert.equal(email.searchParams.get("body"), message);
+});
+
+test("Reddit receives the edited caption separately from the topic URL", () => {
+  const ui = setup({ topic });
+  ui.share.button.callbacks.get("click")();
+  ui.caption.value = "  Edited caption & context  ";
+  ui.caption.callbacks.get("input")();
+  const reddit = new URL(ui.services.Reddit.href);
+  assert.equal(reddit.origin + reddit.pathname, "https://www.reddit.com/submit");
+  assert.equal(reddit.searchParams.get("url"), ui.link.value);
+  assert.equal(reddit.searchParams.get("title"), "Data Cleaning");
+  assert.equal(reddit.searchParams.get("text"), "Edited caption & context");
 });
 
 test("falls back to manual image download and link copying", async () => {
@@ -236,6 +279,7 @@ test("site pages share their canonical URL, current fragment and own preview ima
   const [social, actions, link] = container.children[0].children;
   assert.equal(link.value, "https://www.data-science.lu/fr/about.html#biography");
   assert.equal(new URL(social.children[0].href).searchParams.get("url"), link.value);
+  assert.equal(new URL(social.children[2].href).searchParams.has("text"), false);
   const pinterest = new URL(social.children[5].href);
   assert.equal(pinterest.searchParams.get("media"), metadata['meta[property="og:image"]'].content);
   assert.equal(pinterest.searchParams.get("description"), "À propos");

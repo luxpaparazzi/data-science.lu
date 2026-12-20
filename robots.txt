@@ -1,3 +1,13 @@
+User-agent: facebookexternalhit
+User-agent: Facebot
+Allow: /
+Disallow: /retired-code-snippets
+Disallow: /archive/
+Disallow: /assets/data_atlas/index.html
+Disallow: /assets/data_atlas/compare.html
+Disallow: /assets/data_atlas/sample_data/
+Disallow: /sample_data/
+
 User-agent: *
 Allow: /
 Disallow: /retired-code-snippets

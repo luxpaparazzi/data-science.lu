@@ -5,8 +5,10 @@ Disallow: /retired-code-snippets
 Disallow: /archive/
 Disallow: /assets/data_atlas/index.html
 Disallow: /assets/data_atlas/compare.html
+Disallow: /assets/data_atlas/metadata/
 Disallow: /assets/data_atlas/sample_data/
 Disallow: /sample_data/
+Disallow: /sharable-pages.html
 
 User-agent: *
 Allow: /
@@ -14,7 +16,9 @@ Disallow: /retired-code-snippets
 Disallow: /archive/
 Disallow: /assets/data_atlas/index.html
 Disallow: /assets/data_atlas/compare.html
+Disallow: /assets/data_atlas/metadata/
 Disallow: /assets/data_atlas/sample_data/
 Disallow: /sample_data/
+Disallow: /sharable-pages.html
 
 Sitemap: https://www.data-science.lu/sitemap.xml

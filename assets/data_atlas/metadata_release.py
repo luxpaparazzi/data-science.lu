@@ -1,0 +1,99 @@
+"""Validate the complete Atlas catalogue and regenerate static metadata deliverables. Python 3."""
+import html,json,re,struct,csv
+from pathlib import Path
+from urllib.parse import urljoin
+from xml.etree import ElementTree as ET
+root=Path(__file__).resolve().parent
+raw=(root/'infographics.json').read_text(encoding='utf-8')
+D=json.loads(raw)
+assert json.loads((root/'atlas-offline.js').read_text(encoding='utf-8').split('window.atlasOffline = ',1)[1].strip()[:-1])==D,'Rebuild the offline catalogue'
+def walk(n,required=()):
+ if isinstance(n,list):
+  for x in n:yield from walk(x,required)
+ elif isinstance(n,dict):
+  if 'share' in n:
+   yield n,required
+  else:
+   if 'landing_page'in n:
+    assert n.get('hashtags'),n['id']
+    required=required+tuple(n['hashtags'])
+   for x in n.values():yield from walk(x,required)
+pages=list(walk(D['root_pages']))+list(walk(D['chapters']))
+byid={v['id']:v for v,_ in pages}
+assert len(byid)==len(pages)
+out=root/'metadata';heads=out/'heads';heads.mkdir(exist_ok=True,parents=True)
+esc=html.escape
+seen={}
+def unique(field,value):
+ assert value and value not in seen.setdefault(field,set()),(field,value)
+ seen[field].add(value)
+site=D['sharing']['base_url']
+base=D['sharing']['asset_base_url']
+assert base.startswith('https://') and base.endswith('/')
+xml=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+gallery=['''<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Data Atlas · Preview audit</title><style>body{background:#edf4f8;color:#123550;font:16px/1.5 system-ui;margin:3vw}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:26px}article{background:white;border-radius:12px;overflow:hidden}img{width:100%;display:block}p{margin:16px;overflow-wrap:anywhere}input{font:inherit;padding:12px;width:min(520px,90%);border:1px solid #458591;border-radius:6px;margin-bottom:20px}a{color:#086569}</style><h1>The Data Atlas · Social previews</h1><input type="search" placeholder="Find a subject, chapter or hashtag" aria-label="Filter previews" oninput="document.querySelectorAll('article').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(this.value.toLowerCase()))"><main>''']
+audit=[]
+for v,parents in pages:
+ k=v['id'];s=v['seo'];o=v['open_graph'];t=v['share'];tw=v['twitter'];url=t['url'];tags=t['hashtags']
+ assert re.fullmatch('[a-z0-9_-]+',k)
+ assert tags[:2]==['DataScienceLU','TheDataAtlas'] and set(parents)<=set(tags),k
+ assert len(set(t.casefold() for t in tags))==len(tags) and all(re.fullmatch(r'\w+',h) for h in tags),k
+ assert s['keywords'] and t['text'] and o['section'] and o['image_alt'] and o['source_subject'] in byid,k
+ assert url==s['canonical_url']==o['url']==urljoin(site,t['url_path']) and '#' not in url and url.startswith('https://'),k
+ for field,val in [('url',url),('title',s['title']),('description',s['description']),('og:title',o['title']),('image',o['image_path'])]:unique(field,val)
+ assert o['image_path']==f'png/{k}_social.png' and o['image_url']==urljoin(base,o['image_path'])==tw['image'],k
+ assert tw['image_alt']==o['image_alt'] and tw['title']==o['title'] and tw['description']==o['description']==s['description'],k
+ assert o['image_type']=='image/png' and tw['card']=='summary_large_image' and o['site_name']==D['site']
+ with (root/o['image_path']).open('rb') as f:header=f.read(24)
+ assert header[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',header[16:])==(1200,630)==(o['image_width'],o['image_height']),k
+ ld=s['json_ld'];page,trail,obj=ld['@graph']
+ assert page['url']==obj['mainEntityOfPage']['@id']==trail['itemListElement'][-1]['item']==url and page['primaryImageOfPage']['url']==obj['image']==o['image_url'],k
+ assert obj['headline']==o['title'] and obj['description']==page['description']==s['description'] and o['article_tags']==s['keywords']==obj['keywords'],k
+ def tag(name,val,key='property'):
+  return f'<meta {key}="{name}" content="{esc(str(val))}">'
+ lines=['<title>'+esc(s['title'])+'</title>',tag('description',s['description'],'name'),tag('robots',s['robots'],'name'),f'<link rel="canonical" href="{esc(url)}">']
+ for key in ['title','description','type','url','site_name','locale']:lines.append(tag('og:'+key,o[key]))
+ lines.extend([tag('og:image',o['image_url']),tag('og:image:secure_url',o['image_url'])])
+ for key in ['type','width','height','alt']:lines.append(tag('og:image:'+key,o['image_'+key]))
+ lines.append(tag('article:section',o['section']))
+ lines.extend(tag('article:tag',q)for q in o['article_tags'])
+ lines.extend(tag('twitter:'+key.replace('image_alt','image:alt'),val,'name') for key,val in tw.items())
+ lines.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>')
+ (heads/(k+'.html')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
+ ET.SubElement(ET.SubElement(xml,'url'),'loc').text=url
+ img='../'+o['image_path'];label=' '.join('#'+x for x in tags)
+ gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
+ audit.append([k,s['title'],s['description'],url,o['image_url'],o['image_alt'],o['source_subject'],label])
+ET.ElementTree(xml).write(out/'sitemap-atlas.xml',encoding='utf-8',xml_declaration=True)
+(out/'gallery.html').write_text('\n'.join(gallery)+'</main></html>',encoding='utf-8')
+with (out/'audit.csv').open('w',encoding='utf-8-sig',newline='') as f:
+ w=csv.writer(f);w.writerow(['Subject','Title','Description','Canonical','Social image','Image description','Source subject','Hashtags']);w.writerows(audit)
+print(len(pages),'pages verified')
+
+from datetime import date
+assert not (out/'blog.json').exists(), 'Remove legacy blog export before packaging'
+for page,_ in pages:
+ k=page['id']
+ e=page['editorial']
+ created=e['created_on']
+ updated=e['last_major_update_on']
+ assert date.fromisoformat(created).isoformat()==created,k
+ assert e['creation_basis'] in ('first_recorded','release_history','confirmed'),k
+ if updated is not None:
+  assert date.fromisoformat(updated).isoformat()==updated and updated>=created,k
+ assert e['change_type']==('new' if updated is None else 'updated'),k
+ lines=e['change_summary']
+ assert isinstance(lines,list) and 2<=len(lines)<=4,k
+ assert all(isinstance(line,str) and line.strip() and not re.search(r'[\r\n<>]|https?://',line) for line in lines),k
+print(len(pages),'editorial records verified')
+
+intro_dir=out/'introductions'
+intro_dir.mkdir(exist_ok=True)
+for record,_ in pages:
+ k=record['id']
+ seo=record['seo']
+ terms=seo['keywords']
+ assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
+ assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['h1'] in seo['title'],k
+ intro='<h1>'+esc(seo['h1'])+'</h1>\n<p>'+esc(seo['description'])+'</p>\n'
+ (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')

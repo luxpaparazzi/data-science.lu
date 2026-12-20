@@ -30,9 +30,20 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       ].filter(Boolean)),
     ];
     await Deno.mkdir(`${root}/_site/assets/data_atlas/png`, { recursive: true });
-    const imagePaths = topics.map((topic: { open_graph: { image_path: string } }) => topic.open_graph.image_path);
+    await Deno.mkdir(`${root}/_site/assets/social/atlas`, { recursive: true });
+    const imagePaths = topics.flatMap((topic: { png_path?: string; path?: string; portrait?: { path: string };
+      open_graph: { image_path: string } }) =>
+      [topic.open_graph.image_path, topic.png_path, topic.path, topic.portrait?.path]
+        .filter((path): path is string => Boolean(path)));
     for (const path of new Set<string>(imagePaths)) {
+      if (path.includes("/")) {
+        await Deno.mkdir(`${root}/_site/assets/data_atlas/${path.slice(0, path.lastIndexOf("/"))}`, { recursive: true });
+      }
       await Deno.copyFile(new URL(`../assets/data_atlas/${path}`, import.meta.url), `${root}/_site/assets/data_atlas/${path}`);
+    }
+    for (const topic of topics) {
+      await Deno.copyFile(new URL(`../assets/social/atlas/${topic.id}.png`, import.meta.url),
+        `${root}/_site/assets/social/atlas/${topic.id}.png`);
     }
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
     const reader = "<!doctype html><title>Unchanged reader</title>";
@@ -47,9 +58,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const social = {
       title: "Test & title", description: "Test description", image: "home-disciplines.png",
       image_alt: "An illustrative image",
+      hashtags: ["DataScienceLU", "DataDisciplines", "Python"],
     };
     await write("atlas/site-social.json", JSON.stringify({
       "/index.html": social,
+      "/blog.html": { ...social, share_source: "/index.html" },
       "/data-atlas.html": social,
       "/Data preparations/example.html": social,
     }));
@@ -60,15 +73,20 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     );
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
-    await write("_site/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/index.html"></head><body></body></html>');
+    await write("_site/index.html", '<html><head><title>Home</title><link rel="canonical" href="https://www.data-science.lu/index.html"></head><body><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></body></html>');
+    await write("_site/blog.html", '<html><head><title>Blog</title><link rel="canonical" href="https://www.data-science.lu/blog.html"></head><body></body></html>');
     await write("_site/data-atlas.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/Data preparations/example.html", "<html><head></head><body></body></html>");
+    await write("_site/search.json", JSON.stringify([{ objectID: "existing", href: "existing.html", title: "Existing", section: "", text: "" }]));
     await write("_site/sitemap.xml", `<?xml version="1.0"?><urlset>
       <url><loc>https://www.data-science.lu/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/blog.html</loc></url>
       <url><loc>https://www.data-science.lu/business-intelligence-foundations.html</loc></url>
       <url><loc>https://www.data-science.lu/retired-code-snippets.html</loc></url>
       <url><loc>https://www.data-science.lu/Data preparations/example.html</loc></url>
       <url><loc>https://www.data-science.lu/data-atlas/data_disciplines/</loc></url>
+      <url><loc>https://www.data-science.lu/data-atlas.html#statistics_overview</loc></url>
+      <url><loc>https://www.data-science.lu/share/statistics_overview.html</loc></url>
       </urlset>`);
     const publish = () => new Deno.Command(Deno.execPath(), {
       args: ["run", "--allow-read", "--allow-write", publisher.pathname.replace(/^\/([A-Za-z]:)/, "$1")],
@@ -100,11 +118,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       const share = await Deno.readTextFile(`${root}/_site${topic.share.url_path}index.html`);
       const old = await Deno.readTextFile(`${root}/_site/share/${topic.id}.html`);
       const url = `https://www.data-science.lu${topic.share.url_path}`;
-      const image = `https://www.data-science.lu/assets/data_atlas/${topic.open_graph.image_path}`;
+      const image = topic.open_graph.image_url;
       const destination = `/data-atlas.html#${topic.id}`;
       if (!share.includes(`<link rel="canonical" href="${url}">`) ||
           !share.includes(`<title>${escape(topic.seo.title)}</title>`) ||
           !share.includes(`<meta name="description" content="${escape(topic.seo.description)}">`) ||
+          !share.includes(`<meta name="robots" content="${escape(topic.seo.robots)}">`) ||
           !share.includes(`<meta property="og:title" content="${escape(topic.open_graph.title)}">`) ||
           !share.includes(`<meta property="og:url" content="${url}">`) ||
           !share.includes(`<meta property="og:image" content="${image}">`) ||
@@ -125,18 +144,29 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !share.includes(`\n    <meta property="og:image" content="${image}">\n`)) {
         throw new Error(`Social tags are not on separate readable lines for ${topic.id}`);
       }
-      const redirectScript = share.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-      if (!redirectScript || share.includes('http-equiv="refresh"') ||
-          share.includes('id="atlas-topic-share"') || share.includes("<figure>")) {
-        throw new Error(`Invalid sharing redirect for ${topic.id}`);
+      if (share.includes("location.replace") || share.includes('http-equiv="refresh"') ||
+          !share.includes(`<h1>${escape(topic.seo.h1)}</h1>`) ||
+          !share.includes('id="atlas-topic-share"') ||
+          !share.includes('src="/assets/atlas-topic.js"') ||
+          (topic.png_path && !share.includes(`src="/assets/data_atlas/${topic.png_path}"`))) {
+        throw new Error(`Invalid static topic page for ${topic.id}`);
       }
-      const location = {
-        search: "?utm_source=test", destination: "",
-        replace(value: string) { this.destination = value; },
-      };
-      new Function("location", redirectScript)(location);
-      if (location.destination !== `/data-atlas.html?utm_source=test#${topic.id}`) {
-        throw new Error(`Incorrect sharing destination for ${topic.id}: ${location.destination}`);
+      if (topic.explanation?.summary && !share.includes(escape(topic.explanation.summary))) {
+        throw new Error(`Missing topic explanation for ${topic.id}`);
+      }
+      const structured = JSON.parse(share.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
+      const webPage = structured?.["@graph"]?.find((node: { "@type": string }) => node["@type"] === "WebPage");
+      if (webPage?.url !== url || webPage.primaryImageOfPage.url !== image ||
+          !share.includes('<nav aria-label="Breadcrumb">') || !share.includes('<html lang="en-GB">')) {
+        throw new Error(`Incorrect structured data or breadcrumbs for ${topic.id}`);
+      }
+      if (topic.path && !JSON.stringify(structured).includes(`https://www.data-science.lu/data-atlas/${topic.path}`)) {
+        throw new Error(`Incorrect structured graphic URL for ${topic.id}`);
+      }
+      for (const item of topic.gap?.topics ?? []) {
+        if (!share.includes(escape(item.title)) || !share.includes(escape(item.body))) {
+          throw new Error(`Missing further-reading content for ${topic.id}`);
+        }
       }
     }
     for (const id of ["statistics_overview", "descriptive_statistics_intro", "ab_testing", "stat-further", "python-further", "sql-further", "git-further", "other-tools"]) {
@@ -208,13 +238,50 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error(`Incorrect sitemap: ${sitemap}`);
     }
     for (const topic of topics) {
-      if (sitemap.includes(`<loc>https://www.data-science.lu${topic.share.url_path}</loc>`)) {
-        throw new Error(`Redirect listed in sitemap: ${topic.id}`);
+      if (sitemap.split(`<loc>https://www.data-science.lu${topic.share.url_path}</loc>`).length !== 2) {
+        throw new Error(`Topic missing or duplicated in sitemap: ${topic.id}`);
+      }
+    }
+    if (/<loc>[^<]*#[^<]*<\/loc>/.test(sitemap)) throw new Error("Fragment URL listed in sitemap");
+    const again = await publish();
+    if (!again.success) throw new Error(decoder.decode(again.stderr));
+    const republishedSitemap = await Deno.readTextFile(`${root}/_site/sitemap.xml`);
+    const search = JSON.parse(await Deno.readTextFile(`${root}/_site/search.json`));
+    if (search.length !== topics.length + 1 ||
+        search.filter((entry: { href: string }) => entry.href === "data-atlas/data_disciplines/").length !== 1) {
+      throw new Error("Atlas search entries are missing or duplicated");
+    }
+    for (const topic of topics) {
+      if (republishedSitemap.split(`<loc>https://www.data-science.lu${topic.share.url_path}</loc>`).length !== 2) {
+        throw new Error(`Republishing duplicated or removed topic ${topic.id}`);
       }
     }
     const page = await Deno.readTextFile(`${root}/_site/Data preparations/example.html`);
     if (!page.includes('rel="canonical" href="https://www.data-science.lu/Data%20preparations/example.html"')) {
       throw new Error("Missing canonical URL");
+    }
+    const home = await Deno.readTextFile(`${root}/_site/index.html`);
+    const blog = await Deno.readTextFile(`${root}/_site/blog.html`);
+    if (!home.includes('name="share:hashtags" content="DataScienceLU DataDisciplines Python"') ||
+        !blog.includes('rel="canonical" href="https://www.data-science.lu/blog.html"') ||
+        !blog.includes('property="og:url" content="https://www.data-science.lu/blog.html"') ||
+        !blog.includes('name="share:url" content="https://www.data-science.lu/"') ||
+        !blog.includes('name="share:hashtags" content="DataScienceLU DataDisciplines Python"') ||
+        !blog.includes('property="og:image" content="https://www.data-science.lu/assets/social/home-disciplines.png"') ||
+        !blog.includes('property="og:description" content="Test description"')) {
+      throw new Error("Blog does not share homepage metadata while preserving its canonical URL");
+    }
+    if (!home.includes('Cookie Preferences</a> · <a href="/sharable-pages.html">Sharable pages</a>')) {
+      throw new Error("Missing sharing directory link next to cookie preferences");
+    }
+    const directory = await Deno.readTextFile(`${root}/_site/sharable-pages.html`);
+    if (!directory.includes('name="robots" content="noindex,nofollow"') ||
+        !directory.includes("<dt>og:image</dt>") || !directory.includes("<dt>canonical</dt>") ||
+        !directory.includes("<dt>JSON-LD</dt>") || !directory.includes("<dt>robots</dt>") ||
+        !directory.includes("<dt>Hashtags</dt>") ||
+        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 4 ||
+        sitemap.includes("/sharable-pages.html")) {
+      throw new Error("Invalid sharing directory");
     }
     for (const [file, canonical] of [
       ["index.html", "https://www.data-science.lu/"],

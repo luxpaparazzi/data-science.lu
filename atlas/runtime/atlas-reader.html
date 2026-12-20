@@ -240,7 +240,7 @@ function active(i){
  let v=all[i];if(v===current)return;current=v;
  document.title=v.seo?.title||v.name+' · The Data Atlas';
  document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
- $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||v.id===v.g?.landing?[]:[link(v)])].join(' / '):link(v);
+ $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
  downloads(v);
  $('position').textContent=(i+1)+' / '+all.length;
 

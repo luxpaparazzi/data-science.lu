@@ -338,18 +338,6 @@
 	outline-offset: 4px;
 }
 
-.home-card-link,
-.home-card-link:visited {
-	color: #126f6b;
-	font-weight: 700;
-	text-decoration-thickness: 1.5px;
-	text-underline-offset: 0.2em;
-}
-
-.home-card-link:hover {
-	color: #0b4846;
-}
-
 .home-share {
 	background: #edf7f5;
 	border-left: 4px solid var(--home-accent);
@@ -409,13 +397,6 @@
 .home-share-guide:focus-visible {
 	outline: 2px solid #20374f;
 	outline-offset: 2px;
-}
-
-.home-about {
-	border-top: 1px solid #dce8e4;
-	color: var(--home-muted);
-	margin-top: 4rem;
-	padding-top: 1.2rem;
 }
 
 @media (min-width: 851px) {
@@ -527,15 +508,47 @@
 		line-height: 1.4;
 	}
 
-	.home-about {
-		font-size: 0.95rem;
-		line-height: 1.4;
-		margin-top: 1rem;
-		padding-top: 0.7rem;
+}
+
+@media (min-width: 1440px) {
+	.home-landing #quarto-document-content {
+		grid-column: screen-start / screen-end;
+		margin-inline: auto;
+		width: min(86%, 106rem);
 	}
 
-	.home-about > p {
-		margin-bottom: 0;
+	.home-page {
+		gap: clamp(1rem, 3.5dvh, 4rem);
+		justify-content: flex-start;
+		max-width: none;
+	}
+
+	.home-hero h1 {
+		font-size: clamp(3.5rem, min(3.8vw, 8dvh), 4.8rem);
+	}
+
+	.home-hero-copy > p {
+		font-size: clamp(1.05rem, 1.1vw, 1.3rem);
+		max-width: 38rem;
+	}
+
+	.home-art {
+		width: min(100%, calc(50dvh + 14rem), 50rem);
+	}
+
+	.home-map-link,
+	.home-map-link:visited {
+		font-size: clamp(0.67rem, 2.5cqw, 1.15rem);
+	}
+
+	.home-card strong,
+	.home-share h3 {
+		font-size: clamp(1rem, 0.95vw, 1.15rem);
+	}
+
+	.home-card span span,
+	.home-share p {
+		font-size: clamp(0.95rem, 0.85vw, 1.05rem);
 	}
 }
 

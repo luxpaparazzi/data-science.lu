@@ -63,8 +63,4 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 Nutzen Sie die Teilen-Schaltfläche in der oberen Leiste, wann immer Sie möchten. Im [Datenatlas](../data-atlas.html#data_disciplines) (auf Englisch) können Sie damit auch Infografiken zum Teilen als PNG oder SVG öffnen.
 :::
 
-::: {.home-about}
-Dieses persönliche Projekt von André Pletschette teilt Erkenntnisse, Entdeckungen und Projekte. [Über den Autor](about.qmd){.home-card-link}
-:::
-
 :::::

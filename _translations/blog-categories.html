@@ -1,0 +1,193 @@
+<style>
+.blog-category-search { display: block; width: 100%; margin: .5rem 0; padding: .5rem .7rem; border: 1px solid var(--bs-border-color, #b9c9d2); border-radius: .55rem; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #17364b); }
+.quarto-listing-category { max-height: 55vh; overflow-y: auto; overscroll-behavior: contain; }
+.quarto-listing-category .category[hidden] { display: none !important; }
+.quarto-listing-category .category:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.blog-mobile-categories { margin: 1rem 0; }
+.blog-mobile-categories summary { cursor: pointer; font-weight: 600; }
+#listing-data-blog .blog-post { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.35rem; margin: 0 0 1.2rem; padding: 1.35rem; border: 1px solid var(--bs-border-color, #d9e3e9); border-radius: 1rem; background: var(--bs-body-bg, #fff); box-shadow: 0 8px 26px rgba(23, 54, 75, .08); }
+#listing-data-blog .blog-image { display: block; align-self: start; grid-column: 2; grid-row: 1; overflow: hidden; border: 1px solid var(--bs-border-color, #d9e3e9); border-radius: .65rem; }
+#listing-data-blog .blog-image img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: contain; }
+#listing-data-blog .blog-content { min-width: 0; grid-column: 1; grid-row: 1; }
+#listing-data-blog .blog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .8rem; }
+#listing-data-blog .blog-meta a, #listing-data-blog .blog-badge { border-radius: 2rem; background: #e8f3f2; color: #075e61; padding: .2rem .6rem; font-weight: 600; text-decoration: none; }
+#listing-data-blog .blog-badge { background: #e8eff5; color: #17364b; }
+#listing-data-blog .listing-title { margin: .65rem 0; font-size: 1.3rem; line-height: 1.2; }
+#listing-data-blog .listing-title a { color: var(--bs-emphasis-color, #17364b); text-decoration: none; }
+#listing-data-blog .listing-title a:hover { color: var(--bs-link-color, #075e61); text-decoration: underline; }
+#listing-data-blog .listing-description p { margin: 0 0 .5rem; line-height: 1.5; }
+#listing-data-blog .blog-topics, #listing-data-blog .blog-hashtags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; font-size: .8rem; }
+#listing-data-blog .blog-topics a { border: 1px solid var(--bs-border-color, #b9c9d2); border-radius: 2rem; padding: .2rem .6rem; text-decoration: none; }
+#listing-data-blog .blog-hashtags a { text-decoration: none; }
+#listing-data-blog .blog-topics a:hover, #listing-data-blog .blog-hashtags a:hover, #listing-data-blog .blog-meta a:hover { text-decoration: underline; }
+#listing-data-blog a:focus-visible, .blog-active-filters button:focus-visible { outline: 3px solid #e7a72b; outline-offset: 3px; }
+.blog-active-filters:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .75rem 0 1.1rem; padding: .65rem .8rem; border-radius: .65rem; background: #e8f3f2; color: #17364b; font-size: .9rem; }
+.blog-active-filters button { border: 1px solid #a1c8c4; border-radius: 2rem; padding: .2rem .65rem; background: #fff; color: #075e61; font-weight: 600; }
+@media (max-width: 575.98px) {
+  #listing-data-blog .blog-post { grid-template-columns: minmax(0, 1fr); }
+  #listing-data-blog .blog-image, #listing-data-blog .blog-content { grid-column: 1; grid-row: auto; }
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const list = document.querySelector(".quarto-listing-category");
+  if (!list) return;
+  const labels = {
+    en: ["Search categories", "Categories"],
+    fr: ["Rechercher des catégories", "Catégories"],
+    de: ["Kategorien suchen", "Kategorien"],
+  };
+  const [searchLabel, regionLabel] = labels[document.documentElement.lang.slice(0, 2)] || labels.en;
+  const input = document.createElement("input");
+  input.type = "search";
+  input.className = "blog-category-search";
+  input.placeholder = searchLabel;
+  input.setAttribute("aria-label", searchLabel);
+  list.before(input);
+  list.setAttribute("role", "region");
+  list.setAttribute("aria-label", regionLabel);
+  const sidebar = list.parentElement;
+  const mobile = document.createElement("details");
+  mobile.className = "blog-mobile-categories";
+  const summary = document.createElement("summary");
+  summary.textContent = regionLabel;
+  mobile.append(summary);
+  const media = window.matchMedia("(max-width: 767.98px)");
+  const moveCategories = () => {
+    if (media.matches) {
+      document.querySelector("#quarto-document-content").prepend(mobile);
+      mobile.append(input, list);
+    } else {
+      sidebar.append(input, list);
+      mobile.remove();
+    }
+  };
+  media.addEventListener("change", moveCategories);
+  moveCategories();
+  const categories = [...list.querySelectorAll(".category")];
+  categories.forEach((category, index) => {
+    category.setAttribute("role", "button");
+    category.tabIndex = index === 0 ? 0 : -1;
+    category.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        category.click();
+      } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const visible = categories.filter((item) => !item.hidden);
+        const current = visible.indexOf(category);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? visible.length - 1 :
+          Math.max(0, Math.min(visible.length - 1, current + (event.key === "ArrowDown" ? 1 : -1)));
+        category.tabIndex = -1;
+        visible[next].tabIndex = 0;
+        visible[next].focus();
+      }
+    });
+  });
+  input.addEventListener("input", () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    categories.forEach((category, index) => {
+      category.hidden = index !== 0 && !category.textContent.toLocaleLowerCase().includes(query);
+      category.tabIndex = index === 0 ? 0 : -1;
+    });
+  });
+
+    const listing = window["quarto-listings"]?.["listing-data-blog"];
+    if (!listing) throw new Error("Blog listing is unavailable");
+    const active = document.createElement("div");
+    active.className = "blog-active-filters";
+    active.setAttribute("aria-live", "polite");
+    document.querySelector("#listing-data-blog").before(active);
+    const filterLabels = {
+      en: ["Clear filters", "Topic", "Hashtag"],
+      fr: ["Effacer les filtres", "Sujet", "Hashtag"],
+      de: ["Filter löschen", "Thema", "Hashtag"],
+    };
+    const [clearLabel, topicLabel, hashtagLabel] = filterLabels[document.documentElement.lang.slice(0, 2)] || filterLabels.en;
+    const params = () => {
+      const state = new URLSearchParams(location.hash.slice(1));
+      const filters = [...state.keys()].filter((key) => ["category", "topic", "hashtag"].includes(key));
+      if (filters.length > 1) {
+        const key = filters[filters.length - 1];
+        const value = state.getAll(key).at(-1);
+        for (const name of ["category", "topic", "hashtag"]) state.delete(name);
+        state.set(key, value);
+        history.replaceState(null, "", `#${state.toString().replaceAll("+", "%20")}`);
+      }
+      return state;
+    };
+    const decode = (value) => JSON.parse(decodeURIComponent(atob(value)));
+    const apply = () => {
+      const state = params();
+      const category = state.get("category") || "";
+      const topic = state.get("topic") || "";
+      const hashtag = state.get("hashtag") || "";
+      listing.filter((item) => {
+        const data = item.elm.dataset;
+        return (!category || decode(data.blogCategories).includes(category)) &&
+          (!topic || decode(data.blogKeywords).includes(topic)) &&
+          (!hashtag || decode(data.blogHashtags).includes(hashtag));
+      });
+      const page = Number(state.get("listing-data-blog-page"));
+      if (Number.isInteger(page) && page > 1) listing.show((page - 1) * listing.page + 1, listing.page);
+      categories.forEach((element) => {
+        const selected = decodeURIComponent(atob(element.dataset.category)) === category;
+        element.classList.toggle("active", selected);
+        element.setAttribute("aria-pressed", String(selected));
+      });
+      active.replaceChildren();
+      if (category || topic || hashtag) {
+        const text = document.createElement("span");
+        text.textContent = [category, topic && `${topicLabel}: ${topic}`, hashtag && `${hashtagLabel}: #${hashtag}`].filter(Boolean).join(" · ") + " ";
+        const clear = document.createElement("button");
+        clear.type = "button";
+        clear.textContent = clearLabel;
+        clear.addEventListener("click", () => { history.pushState(null, "", location.pathname + location.search); apply(); });
+        active.append(text, clear);
+      }
+    };
+    const setFilter = (key, value) => {
+      const state = params();
+      for (const name of ["category", "topic", "hashtag"]) state.delete(name);
+      if (value) state.set(key, value);
+      state.delete("listing-data-blog-page");
+      const hash = state.toString().replaceAll("+", "%20");
+      history.pushState(null, "", location.pathname + location.search + (hash ? `#${hash}` : ""));
+      apply();
+      listing.show(1, listing.page);
+    };
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("#listing-data-blog .pagination a")) {
+        const previous = params();
+        queueMicrotask(() => {
+          const current = params();
+          for (const key of ["category", "topic", "hashtag"]) {
+            if (previous.has(key)) current.set(key, previous.get(key));
+          }
+          history.replaceState(null, "", `#${current.toString().replaceAll("+", "%20")}`);
+        });
+        return;
+      }
+      const filter = event.target.closest("[data-blog-filter]");
+      if (filter) {
+        event.preventDefault();
+        setFilter(filter.dataset.blogFilter, filter.dataset.value);
+        return;
+      }
+      const category = event.target.closest(".quarto-listing-category .category");
+      if (category) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setFilter("category", decodeURIComponent(atob(category.dataset.category)));
+      }
+      if (event.target.closest(".quarto-listing-category-title")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setFilter("category", "");
+      }
+    }, true);
+    window.addEventListener("popstate", apply);
+    window.addEventListener("hashchange", apply);
+    apply();
+});
+</script>

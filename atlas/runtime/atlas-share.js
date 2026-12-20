@@ -1,4 +1,4 @@
-const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen }) => {
+const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, idSuffix = "" }) => {
   const labels = {
     en: {
       share: "Share", shareImage: "Share image and link", shareLink: "Share link",
@@ -12,7 +12,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyPost: "Copy full post", captionCopied: "Caption copied. Paste it into your post.",
       titleCopied: "Title copied. Paste it into your post.", postCopied: "Post copied.",
       textCopyError: "Could not copy. Select and copy the text below.",
-      fallback: "Text to copy",
+      fallback: "Text to copy", preview: "Share image preview",
+      previewError: "Could not load the share image preview.",
     },
     fr: {
       share: "Partager", shareImage: "Partager l’image et le lien", shareLink: "Partager le lien",
@@ -26,7 +27,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyPost: "Copier la publication", captionCopied: "Texte copié. Collez-le dans votre publication.",
       titleCopied: "Titre copié. Collez-le dans votre publication.", postCopied: "Publication copiée.",
       textCopyError: "Copie impossible. Sélectionnez le texte ci-dessous.",
-      fallback: "Texte à copier",
+      fallback: "Texte à copier", preview: "Aperçu de l’image à partager",
+      previewError: "Impossible de charger l’aperçu de l’image à partager.",
     },
     de: {
       share: "Teilen", shareImage: "Bild und Link teilen", shareLink: "Link teilen",
@@ -40,21 +42,22 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       copyPost: "Beitrag kopieren", captionCopied: "Text kopiert. Fügen Sie ihn in Ihren Beitrag ein.",
       titleCopied: "Titel kopiert. Fügen Sie ihn in Ihren Beitrag ein.", postCopied: "Beitrag kopiert.",
       textCopyError: "Kopieren fehlgeschlagen. Markieren Sie den Text unten.",
-      fallback: "Zu kopierender Text",
+      fallback: "Zu kopierender Text", preview: "Vorschau des Bildes zum Teilen",
+      previewError: "Die Bildvorschau konnte nicht geladen werden.",
     },
   };
   const text = labels[language] || labels.en;
   const button = doc.createElement("button");
-  button.id = "atlas-share-toggle";
+  button.id = `atlas-share-toggle${idSuffix}`;
   button.type = "button";
   button.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path></svg>';
   button.setAttribute("aria-label", text.share);
   button.setAttribute("title", text.share);
-  button.setAttribute("aria-controls", "atlas-share-panel");
+  button.setAttribute("aria-controls", `atlas-share-panel${idSuffix}`);
   button.setAttribute("aria-expanded", "false");
 
   const popup = doc.createElement("div");
-  popup.id = "atlas-share-panel";
+  popup.id = `atlas-share-panel${idSuffix}`;
   popup.className = "atlas-share-popup";
   popup.hidden = true;
   const native = doc.createElement("button");
@@ -83,7 +86,6 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
   hashtagsLabel.textContent = text.hashtags;
   hashtagsLabel.append(hashtags);
   editor.append(captionLabel, hashtagsLabel);
-  editor.hidden = !imageLinks;
   const copyCaption = doc.createElement("button");
   copyCaption.type = "button";
   copyCaption.textContent = text.copyCaption;
@@ -115,14 +117,13 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     }
     links[name] = anchor;
     social.append(anchor);
-    if (name === "Facebook" && imageLinks) social.append(copyCaption);
-    if (name === "Reddit" && imageLinks) social.append(copyTitle);
+    if (name === "Facebook") social.append(copyCaption);
+    if (name === "Reddit") social.append(copyTitle);
   }
   const actions = doc.createElement("div");
   actions.className = "atlas-share-actions";
-  actions.append(native, copy);
+  actions.append(native, copy, copyPost);
   if (imageLinks) {
-    actions.append(copyPost);
     for (const [format, anchor] of [["png", imageLinks.png], ["svg", imageLinks.svg]]) {
       anchor.removeAttribute("download");
       anchor.target = "_blank";
@@ -136,7 +137,19 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
   }
   const status = doc.createElement("p");
   status.setAttribute("role", "status");
-  popup.append(social, actions, link, editor, fallback, status);
+  const preview = doc.createElement("figure");
+  preview.className = "atlas-share-preview";
+  preview.hidden = true;
+  const previewLink = doc.createElement("a");
+  previewLink.target = "_blank";
+  previewLink.rel = "noopener noreferrer";
+  const previewImage = doc.createElement("img");
+  previewImage.addEventListener("error", () => { status.textContent = text.previewError; });
+  previewLink.append(previewImage);
+  const previewCaption = doc.createElement("figcaption");
+  previewCaption.textContent = text.preview;
+  preview.append(previewLink, previewCaption);
+  popup.append(social, actions, link, editor, fallback, status, preview);
   container.append(popup);
 
   let shareData;
@@ -152,15 +165,13 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     link.value = url.href;
     const tagText = [...new Set(hashtags.value.split(/\s+/).map((tag) => tag.replace(/^#+/, "")).filter(Boolean))]
       .map((tag) => `#${tag}`).join(" ");
-    const captionText = imageLinks ? [caption.value.trim(), tagText].filter(Boolean).join("\n\n") : page.title;
-    const message = [captionText, url.href].filter(Boolean).join(imageLinks ? "\n\n" : "\n");
+    const captionText = [caption.value.trim(), tagText].filter(Boolean).join("\n\n");
+    const message = [captionText, url.href].filter(Boolean).join("\n\n");
     const destinations = {
-      LinkedIn: imageLinks
-        ? ["https://www.linkedin.com/feed/", { shareActive: "true", text: message }]
-        : ["https://www.linkedin.com/sharing/share-offsite/", { url: url.href }],
+      LinkedIn: ["https://www.linkedin.com/feed/", { shareActive: "true", text: message }],
       Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url.href }],
       Reddit: ["https://www.reddit.com/submit", {
-        url: url.href, title: page.title, ...(imageLinks ? { text: captionText } : {}),
+        url: url.href, title: page.title, text: captionText,
       }],
       X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
       Bluesky: ["https://bsky.app/intent/compose", { text: message }],
@@ -190,8 +201,11 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
     social.hidden = true;
     actions.hidden = !page;
     link.hidden = !page;
-    editor.hidden = !imageLinks || !page;
+    editor.hidden = !page;
     fallback.hidden = true;
+    preview.hidden = !page?.previewImage;
+    previewImage.removeAttribute("src");
+    previewLink.removeAttribute("href");
     link.value = "";
     copy.disabled = !page;
     copyCaption.disabled = !page;
@@ -201,8 +215,14 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
       status.textContent = text.missing;
       return;
     }
-    caption.value = page.caption || "";
-    hashtags.value = (page.hashtags || []).map((tag) => `#${tag}`).join(" ");
+    caption.value = page.caption || page.title;
+    hashtags.value = (page.hashtags?.length ? page.hashtags : ["DataScienceLU", "TheDataAtlas", "DataAnalytics"])
+      .map((tag) => `#${tag.replace(/^#+/, "")}`).join(" ");
+    if (page.previewImage) {
+      previewLink.href = page.previewSource || page.previewImage;
+      previewImage.alt = page.previewAlt || text.preview;
+      previewImage.src = previewLink.href;
+    }
     update();
     social.hidden = false;
     if (typeof window.navigator.share === "function") {
@@ -267,16 +287,23 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen })
   return { button, close };
 };
 
+window.initDirectorySharing = ({ doc, container, getShare, idSuffix }) =>
+  initSharing({ doc, container, getShare, idSuffix, language: "en", onOpen() {} });
+
 window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language, onOpen }) => initSharing({
   doc, container: container || doc.getElementById("crumb").parentElement, imageLinks, language, onOpen,
   getShare: () => {
     const topic = child.atlasPages.find((page) => page.id === child.location.hash.slice(1));
-    if (topic?.share?.url_path !== `/data-atlas/${topic?.id}/` || !topic.open_graph?.title ||
+    if (!/^[a-z0-9_-]+$/.test(topic?.id || "") ||
+        topic?.share?.url_path !== `/data-atlas/${topic?.id}/` || !topic.open_graph?.title ||
         !topic.open_graph.image_path || !topic.share.text || !Array.isArray(topic.share.hashtags)) return undefined;
+    const imagePath = `data-atlas/${topic.open_graph.image_path}`;
     return {
       title: topic.open_graph.title,
       url: new URL(topic.share.url_path, "https://www.data-science.lu/").href,
-      previewImage: new URL(topic.open_graph.image_path, "https://www.data-science.lu/assets/data_atlas/infographics.json").href,
+      previewImage: new URL(imagePath, "https://www.data-science.lu/").href,
+      previewSource: new URL(`../${imagePath}`, reader).href,
+      previewAlt: topic.open_graph.image_alt,
       caption: topic.share.text,
       hashtags: topic.share.hashtags,
     };
@@ -286,16 +313,24 @@ window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language
 window.initSiteSharing = ({ doc, container, language }) => initSharing({
   doc, container, language, onOpen() {},
   getShare: () => {
+    const shareUrl = doc.querySelector('meta[name="share:url"]')?.content;
     const canonical = doc.querySelector('link[rel="canonical"]')?.href;
-    const url = new URL(canonical || window.location.pathname, "https://www.data-science.lu/");
-    url.hash = window.location.hash;
+    const url = new URL(shareUrl || canonical || window.location.pathname, "https://www.data-science.lu/");
+    if (!shareUrl) url.hash = window.location.hash;
     const image = doc.querySelector('meta[property="og:image"]')?.content;
     const previewImage = image && /\.(png|jpe?g|gif|webp)$/i.test(new URL(image, url).pathname)
       ? new URL(image, url).href : undefined;
+    const imageUrl = previewImage && new URL(previewImage);
+    const previewSource = imageUrl?.origin === "https://www.data-science.lu"
+      ? new URL(imageUrl.pathname + imageUrl.search, window.location.origin).href : previewImage;
     return {
       title: doc.querySelector('meta[property="og:title"]')?.content || doc.title,
       url: url.href,
       previewImage,
+      previewSource,
+      previewAlt: doc.querySelector('meta[property="og:image:alt"]')?.content,
+      caption: doc.querySelector('meta[property="og:description"]')?.content,
+      hashtags: doc.querySelector('meta[name="share:hashtags"]')?.content.split(/\s+/).filter(Boolean),
     };
   },
 });

@@ -48,20 +48,20 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
     language: "en", onOpen() {},
   });
   const popup = parent.children[0];
-  const [social, actions, link, editor, fallback, status] = popup.children;
+  const [social, actions, link, editor, fallback, status, preview] = popup.children;
   const [native, copy, copyPost, download, svg] = actions.children;
   const [caption, hashtags] = editor.children.map((label) => label.children[0]);
   const [linkedin, facebook, copyCaption, reddit, copyTitle] = social.children;
   const services = Object.fromEntries(["Reddit", "X", "Bluesky", "Pinterest", "Mastodon", "Threads", "WhatsApp", "Telegram", "Email"]
     .map((name, index) => [name, index === 0 ? reddit : social.children[index + 4]]));
-  return { share, popup, native, download, svg, copy, copyCaption, copyTitle, copyPost, caption, hashtags, fallback, link, social, linkedin, facebook, services, status, child, listeners, updateImages };
+  return { share, popup, native, download, svg, copy, copyCaption, copyTitle, copyPost, caption, hashtags, fallback, link, social, linkedin, facebook, services, status, preview, child, listeners, updateImages };
 }
 
 const topic = {
   id: "data_cleaning", name: "Data Cleaning", png_path: "png/data_cleaning.png",
   share_path: "sharable-infographs/data_cleaning.svg",
   share: { url_path: "/data-atlas/data_cleaning/", text: "Clean data", hashtags: ["Data", "Quality"] },
-  open_graph: { title: "Data Cleaning", image_path: "png/data_cleaning_social.png" },
+  open_graph: { title: "Data Cleaning", image_path: "png/data_cleaning_social.png", image_alt: "Data cleaning illustration" },
 };
 const nextTick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -85,6 +85,10 @@ test("shares the current topic URL and opens its landscape images", async () => 
   }
   assert.equal(ui.download.attributes["aria-label"], "Open PNG");
   assert.equal(ui.svg.attributes["aria-label"], "Open SVG");
+  assert.equal(ui.preview.hidden, false);
+  assert.equal(ui.preview.children[0].href, "https://preview.example/data-atlas/png/data_cleaning_social.png");
+  assert.equal(ui.preview.children[0].children[0].src, ui.preview.children[0].href);
+  assert.equal(ui.preview.children[0].children[0].alt, "Data cleaning illustration");
   assert.equal(ui.native.hidden, false);
   await ui.native.callbacks.get("click")();
   assert.equal(sent[0].url, ui.link.value);
@@ -93,6 +97,16 @@ test("shares the current topic URL and opens its landscape images", async () => 
   await ui.copy.callbacks.get("click")();
   assert.deepEqual(copied, [ui.link.value]);
   assert.equal(ui.social.children.length, 13);
+});
+
+test("uses fallback hashtags for topics without defined tags", () => {
+  const ui = setup({ topic: { ...topic, share: { ...topic.share, hashtags: [] } } });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.hashtags.value, "#DataScienceLU #TheDataAtlas #DataAnalytics");
+  assert.equal(new URL(ui.linkedin.href).searchParams.get("text"),
+    `Clean data\n\n#DataScienceLU #TheDataAtlas #DataAnalytics\n\n${ui.link.value}`);
+  ui.preview.children[0].children[0].callbacks.get("error")();
+  assert.match(ui.status.textContent, /Could not load the share image preview/);
 });
 
 test("social buttons share the current topic URL and update when the topic changes", () => {
@@ -118,6 +132,7 @@ test("social buttons share the current topic URL and update when the topic chang
   assert.equal(ui.link.value, "https://www.data-science.lu/data-atlas/tools-overview/");
   assert.equal(ui.download.hidden, true);
   assert.equal(ui.svg.hidden, true);
+  assert.equal(ui.preview.children[0].children[0].src, "https://preview.example/data-atlas/png/data_disciplines.png");
 });
 
 test("LinkedIn uses the editable full post with form-encoded spaces", async () => {
@@ -179,7 +194,7 @@ test("additional services receive the topic URL, title and Pinterest image", () 
     assert.equal(anchor.rel, "noopener noreferrer");
   }
   const pinterest = new URL(ui.services.Pinterest.href);
-  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/assets/data_atlas/png/data_cleaning_social.png");
+  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/data-atlas/png/data_cleaning_social.png");
   assert.equal(pinterest.searchParams.get("description"), caption);
   assert.equal(new URL(ui.services.Threads.href).searchParams.get("text"), caption);
   assert.equal(new URL(ui.services.WhatsApp.href).origin, "https://api.whatsapp.com");
@@ -271,6 +286,7 @@ test("site pages share their canonical URL, current fragment and own preview ima
     children: [], hidden: false, value: "", classList: { add() {} },
     append(...children) { this.children.push(...children); },
     setAttribute() {},
+    removeAttribute(name) { delete this[name]; },
     addEventListener(name, callback) { this[name] = callback; },
     contains() { return false; },
   });
@@ -279,6 +295,8 @@ test("site pages share their canonical URL, current fragment and own preview ima
     'link[rel="canonical"]': { href: "https://www.data-science.lu/fr/about.html" },
     'meta[property="og:title"]': { content: "À propos" },
     'meta[property="og:image"]': { content: "https://www.data-science.lu/assets/profile_pic.png" },
+    'meta[property="og:image:alt"]': { content: "Portrait" },
+    'meta[property="og:description"]': { content: "À propos du site" },
   };
   const doc = {
     createElement: element,
@@ -286,36 +304,68 @@ test("site pages share their canonical URL, current fragment and own preview ima
     querySelector(selector) { return metadata[selector]; },
     title: "Fallback title",
   };
-  const window = { location: { pathname: "/fr/about.html", hash: "#biography" }, navigator: {} };
+  const window = { location: { origin: "https://preview.example", pathname: "/fr/about.html", hash: "#biography" }, navigator: {} };
   new Function("window", source)(window);
   const share = window.initSiteSharing({ doc, container, language: "fr" });
   share.button.click();
-  const [social, actions, link] = container.children[0].children;
+  const [social, actions, link, editor, , , preview] = container.children[0].children;
+  const [caption, hashtags] = editor.children.map((label) => label.children[0]);
   assert.equal(link.value, "https://www.data-science.lu/fr/about.html#biography");
-  assert.equal(new URL(social.children[0].href).searchParams.get("url"), link.value);
-  assert.equal(new URL(social.children[2].href).searchParams.has("text"), false);
-  const pinterest = new URL(social.children[5].href);
+  assert.equal(caption.value, "À propos du site");
+  assert.equal(hashtags.value, "#DataScienceLU #TheDataAtlas #DataAnalytics");
+  assert.equal(new URL(social.children[0].href).searchParams.get("text"),
+    `À propos du site\n\n#DataScienceLU #TheDataAtlas #DataAnalytics\n\n${link.value}`);
+  assert.equal(new URL(social.children[3].href).searchParams.get("text"),
+    "À propos du site\n\n#DataScienceLU #TheDataAtlas #DataAnalytics");
+  const pinterest = new URL(social.children[7].href);
   assert.equal(pinterest.searchParams.get("media"), metadata['meta[property="og:image"]'].content);
-  assert.equal(pinterest.searchParams.get("description"), "À propos");
-  assert.equal(actions.children.length, 2);
+  assert.equal(pinterest.searchParams.get("description"), "À propos du site\n\n#DataScienceLU #TheDataAtlas #DataAnalytics");
+  assert.equal(actions.children.length, 3);
+  assert.equal(preview.hidden, false);
+  assert.equal(preview.children[0].children[0].alt, "Portrait");
+  assert.equal(preview.children[0].children[0].src, "https://preview.example/assets/profile_pic.png");
+  hashtags.value = "#Custom";
+  hashtags.input();
+  assert.match(new URL(social.children[0].href).searchParams.get("text"), /#Custom/);
 
   share.close();
   metadata['meta[property="og:image"]'].content = "https://www.data-science.lu/assets/home.svg";
   window.location.hash = "#other";
   share.button.click();
-  assert.equal(new URL(social.children[5].href).searchParams.has("media"), false);
+  assert.equal(new URL(social.children[7].href).searchParams.has("media"), false);
+  assert.equal(preview.hidden, true);
   assert.equal(link.value, "https://www.data-science.lu/fr/about.html#other");
 
   share.close();
   metadata['link[rel="canonical"]'].href = "https://www.data-science.lu/";
+  metadata['meta[property="og:image"]'].content = "https://www.data-science.lu/assets/social/home-share.png";
+  metadata['meta[name="share:hashtags"]'] = {
+    content: "DataScienceLU TheDataAtlas DataAnalytics DataDisciplines DataScience DataEngineering Python",
+  };
   window.location.pathname = "/index.html";
   window.location.hash = "";
   share.button.click();
   assert.equal(link.value, "https://www.data-science.lu/");
+  assert.equal(hashtags.value, "#DataScienceLU #TheDataAtlas #DataAnalytics #DataDisciplines #DataScience #DataEngineering #Python");
+  assert.equal(preview.children[0].children[0].src, "https://preview.example/assets/social/home-share.png");
+  assert.equal(new URL(social.children[7].href).searchParams.get("media"),
+    "https://www.data-science.lu/assets/social/home-share.png");
   share.close();
   window.location.hash = "#share-what-you-discover";
   share.button.click();
   assert.equal(link.value, "https://www.data-science.lu/#share-what-you-discover");
+
+  share.close();
+  metadata['link[rel="canonical"]'].href = "https://www.data-science.lu/fr/blog.html";
+  metadata['meta[name="share:url"]'] = { content: "https://www.data-science.lu/fr/" };
+  window.location.pathname = "/fr/blog.html";
+  window.location.hash = "#category";
+  share.button.click();
+  assert.equal(link.value, "https://www.data-science.lu/fr/");
+  assert.equal(hashtags.value, "#DataScienceLU #TheDataAtlas #DataAnalytics #DataDisciplines #DataScience #DataEngineering #Python");
+  assert.equal(preview.children[0].children[0].src, "https://preview.example/assets/social/home-share.png");
+  assert.equal(new URL(social.children[0].href).searchParams.get("text"),
+    `À propos du site\n\n${hashtags.value}\n\n${link.value}`);
 });
 
 test("site share control is independent of the language selector", () => {

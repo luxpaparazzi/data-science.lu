@@ -2,8 +2,18 @@
 title: "Blog"
 metadata-files:
   - ../_translations/blog-fr.yml
+include-after-body: ../_translations/blog-categories.html
 listing:
   id: data-blog
+  type: custom
+  template: ../_translations/blog-listing.ejs.md
+  template-params:
+    new: Nouveau
+    updated: Mis à jour
+    release_history: "Env."
+    first_recorded: "Première trace :"
   categories: numbered
   sort: "date desc"
 ---
+
+Les sujets de l'atlas sont en anglais. Les dates indiquent la dernière mise à jour majeure ou la première apparition enregistrée, pas nécessairement la publication.

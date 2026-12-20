@@ -2,8 +2,18 @@
 title: "Blog"
 metadata-files:
   - ../_translations/blog-de.yml
+include-after-body: ../_translations/blog-categories.html
 listing:
   id: data-blog
+  type: custom
+  template: ../_translations/blog-listing.ejs.md
+  template-params:
+    new: Neu
+    updated: Aktualisiert
+    release_history: "Ca."
+    first_recorded: "Erstmals erfasst:"
   categories: numbered
   sort: "date desc"
 ---
+
+Die Atlas-Themen sind auf Englisch. Die Daten zeigen die letzte größere Aktualisierung oder das erste erfasste Auftreten, nicht unbedingt die Veröffentlichung.

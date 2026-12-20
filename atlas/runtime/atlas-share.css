@@ -39,6 +39,10 @@
   outline: 3px solid #222; outline-offset: 2px; }
 .atlas-share-popup p { margin: 8px 0 0; font-size: .85rem; }
 .atlas-share-popup [role="status"]:empty { display: none; }
+.atlas-share-preview { margin: 12px 0 0; }
+.atlas-share-preview a { display: block; }
+.atlas-share-preview img { display: block; width: 100%; height: auto; border: 1px solid #ccdbe6; border-radius: 5px; }
+.atlas-share-preview figcaption { margin-top: 4px; color: #526b79; font-size: .85rem; }
 .atlas-share-popup [hidden] { display: none; }
 @media (max-width: 360px) {
   .atlas-share-popup { padding: 8px; }

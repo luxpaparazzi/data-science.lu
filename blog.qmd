@@ -2,9 +2,19 @@
 title: "Blog"
 metadata-files:
   - _translations/blog-en.yml
+include-after-body: _translations/blog-categories.html
 listing:
   id: data-blog
+  type: custom
+  template: _translations/blog-listing.ejs.md
+  template-params:
+    new: New
+    updated: Updated
+    release_history: "Approx."
+    first_recorded: "First recorded:"
   categories: numbered
   sort: "date desc"
   feed: true
 ---
+
+Atlas topics are in English. Dates show the latest major update or the first recorded appearance, not necessarily publication.

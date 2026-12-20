@@ -576,6 +576,34 @@ Deno.test("Atlas navigation remembers disclosure choices across redraws and sear
   }
 });
 
+Deno.test("breadcrumbs include a group's landing lesson when it appears in the list", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const line = reader.match(/\$\('crumb'\)\.innerHTML=.*;/)?.[0];
+  if (!line) throw new Error("Missing breadcrumb renderer");
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const chapter = catalog.chapters.find((item: { id: string }) => item.id === "data-visualization");
+  const group = chapter.groups.find((item: { landing: string }) => item.landing === "multivariate_visualization");
+  const current = { ...group.landing_page, c: chapter, g: group };
+  const all = [current];
+  const byId = new Map([[chapter.landing, chapter.landing_page], [current.id, current]]);
+  const render = new Function("v", "all", "byId", `
+    const crumb = {};
+    const $ = () => crumb;
+    const link = (item, label) => (label || item.name);
+    ${line}
+    return crumb.innerHTML;
+  `);
+  const breadcrumb = render(current, all, byId);
+  if (breadcrumb !== `${chapter.name} / ${group.name} / ${current.name}`) {
+    throw new Error(`Missing lesson in breadcrumb: ${breadcrumb}`);
+  }
+  const introGroup = { ...group, include_landing_in_list: false };
+  const intro = { ...current, g: introGroup };
+  if (render(intro, [intro], byId) !== `${chapter.name} / ${introGroup.name}`) {
+    throw new Error("Group introductions should not be duplicated in breadcrumbs");
+  }
+});
+
 Deno.test("Tools menu links to the atlas group introductions and tool directory", async () => {
   const config = await Deno.readTextFile("_quarto.yml");
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - href:)/m)?.[1];

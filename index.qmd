@@ -63,8 +63,4 @@ Explore the ideas, examine the code and follow practical investigations.
 Feel free to use the Share button in the top bar whenever you like. In the [Data Atlas](data-atlas.html#data_disciplines), it also opens shareable infographics as PNG or SVG.
 :::
 
-::: {.home-about}
-This personal project by André Pletschette is a place to share discoveries, learning and work. [About the author](about.qmd){.home-card-link}
-:::
-
 :::::

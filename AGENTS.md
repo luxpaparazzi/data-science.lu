@@ -38,7 +38,7 @@
 ## Localization and search
 
 - Maintain English, French and German site navigation and preserve language preference; use explicit English fallback where a translation does not exist. Hide language flags on pages with no translations.
-- The production canonical URL is `https://www.data-science.lu`. Maintain the sitemap, robots file, meaningful titles and descriptions, and crawlable links. Do not promise search rankings.
+- The production canonical URL is `https://www.data-science.lu`. Maintain the sitemap, robots file, meaningful titles and descriptions, and crawlable links. 
 - Atlas fragments are navigation within one page; do not list fragments as separate sitemap entries. List the standalone topic pages instead.
 - Google Analytics 4 uses `_translations/analytics.html` with Quarto's express cookie consent, which blocks the Google script itself until tracking is accepted. Quarto's built-in Analytics integration loads that script before consent. AdSense is gated by targeting consent and has separate consent requirements; the embedded atlas reader is not instrumented.
 

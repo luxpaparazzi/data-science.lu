@@ -2,26 +2,29 @@
   "/index.html": {
     "title": "The data world, visually explained.",
     "description": "Explore the data atlas, practical tools and real-world data analysis.",
-    "image": "home-disciplines.png",
-    "image_alt": "The relationships between the different data disciplines",
+    "image": "home-share.png",
+    "image_alt": "Data-Science.lu logo and the homepage map of data disciplines",
+    "hashtags": ["DataScienceLU", "TheDataAtlas", "DataAnalytics", "DataDisciplines", "DataScience", "DataEngineering", "Python"],
     "label": "Explore data",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "illustration": "assets/home-share-en.png"
   },
   "/fr/index.html": {
     "title": "Le monde des données, expliqué en images.",
     "description": "Découvrez l'atlas des données, des outils pratiques et l'analyse de données réelles.",
-    "image": "home-fr.png",
-    "image_alt": "Les relations entre les différentes disciplines des données",
+    "image": "home-share-fr.png",
+    "image_alt": "Logo Data-Science.lu et carte des disciplines de données de la page d'accueil",
+    "hashtags": ["DataScienceLU", "TheDataAtlas", "DataAnalytics", "DataDisciplines", "DataScience", "DataEngineering", "Python"],
     "label": "Explorer les données",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "illustration": "assets/home-share-fr.png"
   },
   "/de/index.html": {
     "title": "Die Datenwelt, anschaulich erklärt.",
     "description": "Entdecken Sie den Datenatlas, praktische Werkzeuge und Analysen realer Daten.",
-    "image": "home-de.png",
-    "image_alt": "Die Beziehungen zwischen den verschiedenen Datendisziplinen",
+    "image": "home-share-de.png",
+    "image_alt": "Data-Science.lu-Logo und Datendisziplinen auf der Startseite",
+    "hashtags": ["DataScienceLU", "TheDataAtlas", "DataAnalytics", "DataDisciplines", "DataScience", "DataEngineering", "Python"],
     "label": "Daten erkunden",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "illustration": "assets/home-share-de.png"
   },
   "/data-atlas.html": {
     "title": "The Data Atlas",
@@ -56,6 +59,7 @@
     "illustration": "assets/profile_pic.png"
   },
   "/blog.html": {
+    "share_source": "/index.html",
     "title": "Blog",
     "description": "Explore posts and visual introductions to the world of data.",
     "image": "blog.png",
@@ -64,6 +68,7 @@
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
   "/fr/blog.html": {
+    "share_source": "/fr/index.html",
     "title": "Blog",
     "description": "Découvrez les articles et les introductions visuelles au monde des données.",
     "image": "blog-fr.png",
@@ -72,6 +77,7 @@
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
   "/de/blog.html": {
+    "share_source": "/de/index.html",
     "title": "Blog",
     "description": "Entdecken Sie Beiträge und visuelle Einführungen in die Datenwelt.",
     "image": "blog-de.png",

@@ -63,8 +63,4 @@ Explorez les concepts, examinez le code et suivez des études pratiques.
 Utilisez librement le bouton de partage dans la barre supérieure. Dans [l'atlas des données](../data-atlas.html#data_disciplines) (en anglais), il permet aussi d'ouvrir des infographies à partager au format PNG ou SVG.
 :::
 
-::: {.home-about}
-Ce projet personnel d'André Pletschette est un espace pour partager découvertes, apprentissages et réalisations. [À propos de l'auteur](about.qmd){.home-card-link}
-:::
-
 :::::

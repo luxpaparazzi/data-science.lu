@@ -1,0 +1,80 @@
+import { catalogTopics } from "./catalog-topics.ts";
+
+const generator = new URL("./build-blog.ts", import.meta.url);
+
+Deno.test("catalogue traversal keeps grouped topics before chapter follow-ups", () => {
+  const page = (id: string) => ({ id, share: {}, editorial: {} });
+  const result = catalogTopics<{ id: string }>({
+    root_pages: [page("root")],
+    chapters: [{
+      id: "chapter", name: "Chapter",
+      ...{ landing_page: page("landing"), further: page("further"),
+        groups: [{ landing_page: page("group"), nested: { infographics: [page("lesson")] } }] },
+    }],
+  });
+  const ids = result.map(({ topic }) => topic.id);
+  if (JSON.stringify(ids) !== JSON.stringify(["root", "landing", "group", "lesson", "further"])) {
+    throw new Error(`Incorrect traversal order: ${ids.join(", ")}`);
+  }
+});
+
+Deno.test("Atlas blog entries preserve articles and use editorial dates and keywords", async () => {
+  const root = await Deno.makeTempDir();
+  const write = async (path: string, value: string) => {
+    const full = `${root}/${path}`;
+    await Deno.mkdir(full.slice(0, full.lastIndexOf("/")), { recursive: true });
+    await Deno.writeTextFile(full, value);
+  };
+  const topic = (id: string, updated: string | null) => ({
+    id,
+    blog_category: "Statistics",
+    open_graph: { image_url: `https://www.data-science.lu/data-atlas/png/${id}.png`, image_path: `png/${id}.png`, image_alt: `Image ${id}` },
+    seo: { h1: `Title ${id}`, primary_topic: "Data", keywords: ["Data", "Analysis", "Data"] },
+    share: { url: `https://www.data-science.lu/data-atlas/${id}/`, url_path: `/data-atlas/${id}/`, hashtags: ["DataScienceLU", "Data"] },
+    editorial: {
+      created_on: "2025-01-02", creation_basis: "first_recorded", last_major_update_on: updated,
+      change_type: updated ? "updated" : "new", change_summary: ["First change.", "More detail."],
+    },
+  });
+  try {
+    await write("assets/data_atlas/infographics.json", JSON.stringify({
+      root_pages: [topic("new", null)],
+      chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04")] }] }],
+    }));
+    for (const id of ["new", "updated"]) await write(`assets/data_atlas/png/${id}.png`, "image");
+    for (const language of ["en", "fr", "de"]) {
+      await write(`_translations/blog-${language}.yml`, JSON.stringify({
+        listing: { contents: ["/article.qmd", { path: "/curated/", title: "Curated" }] },
+      }));
+    }
+    const run = async () => {
+      const result = await new Deno.Command(Deno.execPath(), {
+        args: ["run", "--allow-read", "--allow-write", generator.pathname.replace(/^\/([A-Za-z]:)/, "$1")],
+        cwd: root, stdout: "piped", stderr: "piped",
+      }).output();
+      if (!result.success) throw new Error(new TextDecoder().decode(result.stderr));
+    };
+    await run();
+    await run();
+    for (const language of ["en", "fr", "de"]) {
+      const contents = JSON.parse(await Deno.readTextFile(`${root}/_translations/blog-${language}.yml`)).listing.contents;
+      if (contents.length !== 4 || contents[0] !== "/article.qmd" || contents[1].title !== "Curated") {
+        throw new Error(`Articles lost or entries duplicated for ${language}`);
+      }
+      for (const [index, id, date] of [[2, "new", "2025-01-02"], [3, "updated", "2026-03-04"]] as const) {
+        const entry = contents[index];
+        if (entry.title !== `Title ${id}` || entry.date !== date ||
+            entry.path !== `/data-atlas/${id}/` || entry.image !== `/data-atlas/png/${id}.png` ||
+            entry.description !== "First change. More detail." ||
+            JSON.stringify(entry.categories) !== JSON.stringify(["Statistics"]) ||
+            JSON.stringify(entry["atlas-keywords"]) !== JSON.stringify(["Data", "Analysis"]) ||
+            JSON.stringify(entry["atlas-hashtags"]) !== JSON.stringify(["DataScienceLU", "Data"]) ||
+            entry["atlas-change-type"] !== (id === "new" ? "new" : "updated")) {
+          throw new Error(`Incorrect ${language} blog entry for ${id}`);
+        }
+      }
+    }
+  } finally {
+    await Deno.remove(root, { recursive: true });
+  }
+});

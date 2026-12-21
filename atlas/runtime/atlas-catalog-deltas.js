@@ -20,7 +20,7 @@ export function contextualAtlasPages(catalog) {
         ? c.groups.flatMap((g) =>
           [g.landing_page, ...g.infographics, g.further].filter(Boolean).map((page) => ({ ...page, c, g })))
         : (c.infographics || []).map((page) => ({ ...page, c }))),
-      { ...(c.other_tools || c.further), c },
+      ...[c.other_tools || c.further].filter(Boolean).map((page) => ({ ...page, c })),
     ]),
   ];
 }

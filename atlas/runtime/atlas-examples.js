@@ -339,7 +339,7 @@
         return;
       }
       for (const file of example.required_files || []) {
-        if (!/^sample_data\/(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
+        if (!/^sample_data\/(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
           console.error("Invalid example file path", file.path);
           const error = doc.createElement("span");
           error.textContent = `Invalid sample file: ${file.path}`;
@@ -351,7 +351,7 @@
         const name = file.path.slice("sample_data/".length);
         files.className = "atlas-download";
         files.href = `/${file.path}`;
-        files.setAttribute("download", name);
+        files.setAttribute("download", name.split("/").at(-1));
         files.textContent = `Download ${name}`;
         header.insertBefore(files, copy);
       }
@@ -474,7 +474,7 @@
         } else if (result && result.source === source && result.displayed === displayed && result.setup === setup && result.extra === extra) {
           showResult(output, result);
         } else {
-          output.textContent = "This example needs a newly reviewed result.";
+          output.textContent = "Pre-rendered output is unavailable or out of date.";
         }
         if (!externalRuntime) panel.append(output);
         run.addEventListener("click", () => {
@@ -536,7 +536,7 @@
         if (sql.error || !result || result.source !== source || result.setup !== setup) {
           output.textContent = sql.error
             ? `SQLite examples could not be loaded: ${sql.error}`
-            : "This SQLite example has not yet been reviewed.";
+            : "Pre-rendered SQLite output is unavailable or out of date.";
           panel.append(output);
           snippet.append(panel);
           return;
@@ -565,7 +565,7 @@
         };
         const database = result.database;
         if (database !== example.database || !/^sample_data\/[a-z0-9_]+\.sqlite$/.test(database)) {
-          output.textContent = "The sample database does not match the reviewed example.";
+          output.textContent = "The sample database does not match the pre-rendered example.";
           panel.append(output);
           snippet.append(panel);
           return;

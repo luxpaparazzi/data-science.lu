@@ -20,8 +20,8 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
   const expectedAtlas = ["data_disciplines", ...chapters.map((chapter) => chapter.landing_page.id)];
   const tools = catalog.chapters.find((chapter) => chapter.id === "tools");
-  const expectedTools = tools?.groups && tools.other_tools
-    ? [...tools.groups.map((group) => group.landing_page.id), tools.other_tools.id]
+  const expectedTools = tools?.groups
+    ? tools.groups.map((group) => group.landing_page.id)
     : undefined;
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
       !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {

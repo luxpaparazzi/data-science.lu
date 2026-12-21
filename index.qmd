@@ -26,10 +26,10 @@ Explore the ideas, examine the code and follow practical investigations.
 <nav class="home-art" aria-label="Explore interconnected data disciplines">
   <img src="assets/home-disciplines.svg" alt="">
   <a class="home-map-link home-map-engineering" href="data-atlas/data_engineering_introduction/"><span>Data<br>Engineering</span></a>
-  <a class="home-map-link home-map-bi" href="data-atlas/business_intelligence_introduction/"><span>Business<br>Intelligence</span></a>
+  <a class="home-map-link home-map-bi" href="data-atlas/bi_overview/"><span>Business<br>Intelligence</span></a>
   <a class="home-map-link home-map-statistics" href="data-atlas/statistics_overview/"><span>Statistics</span></a>
   <a class="home-map-link home-map-science" href="data-atlas/data_science_introduction/"><span>Data Science</span></a>
-  <a class="home-map-link home-map-analysis" href="data-atlas/data_analysis_introduction/"><span>Data Analysis</span></a>
+  <a class="home-map-link home-map-analysis" href="data-atlas/analysis_overview/"><span>Data Analysis</span></a>
   <a class="home-map-link home-map-ml" href="data-atlas/ai_ml_hierarchy/"><span>Machine Learning</span></a>
 </nav>
 ```

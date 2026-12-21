@@ -26,10 +26,10 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 <nav class="home-art" aria-label="Zusammenhängende Datendisziplinen im Atlas erkunden (auf Englisch)">
   <img src="../assets/home-disciplines.svg" alt="">
   <a class="home-map-link home-map-engineering" href="../data-atlas/data_engineering_introduction/" hreflang="en"><span>Data<br>Engineering</span></a>
-  <a class="home-map-link home-map-bi" href="../data-atlas/business_intelligence_introduction/" hreflang="en"><span>Business<br>Intelligence</span></a>
+  <a class="home-map-link home-map-bi" href="../data-atlas/bi_overview/" hreflang="en"><span>Business<br>Intelligence</span></a>
   <a class="home-map-link home-map-statistics" href="../data-atlas/statistics_overview/" hreflang="en"><span>Statistik</span></a>
   <a class="home-map-link home-map-science" href="../data-atlas/data_science_introduction/" hreflang="en"><span>Data Science</span></a>
-  <a class="home-map-link home-map-analysis" href="../data-atlas/data_analysis_introduction/" hreflang="en"><span>Datenanalyse</span></a>
+  <a class="home-map-link home-map-analysis" href="../data-atlas/analysis_overview/" hreflang="en"><span>Datenanalyse</span></a>
   <a class="home-map-link home-map-ml" href="../data-atlas/ai_ml_hierarchy/" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
 </nav>
 ```

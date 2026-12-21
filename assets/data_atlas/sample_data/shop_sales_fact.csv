@@ -1,0 +1,5 @@
+order_id,line_no,product_id,units,unit_price,line_cost,date_key,version_key,revenue
+101,1,P1,2,100,140,2026-01-15,11,200
+101,2,P2,1,50,30,2026-01-15,11,50
+102,1,P1,1,100,70,2026-02-01,12,100
+103,1,P2,1,50,30,2026-02-20,21,50

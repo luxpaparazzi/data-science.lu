@@ -33,15 +33,18 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
     share: { url: `https://www.data-science.lu/data-atlas/${id}/`, url_path: `/data-atlas/${id}/`, hashtags: ["DataScienceLU", "Data"] },
     editorial: {
       created_on: "2025-01-02", creation_basis: "first_recorded", last_major_update_on: updated,
-      change_type: updated ? "updated" : "new", change_summary: ["First change.", "More detail."],
+      change_type: updated ? "updated" : "new", blog_status: updated ? "updated" : "new",
+      change_summary: ["First change.", "More detail."],
     },
   });
   try {
+    const differentStatus = topic("relabelled", null);
+    differentStatus.editorial.blog_status = "updated";
     await write("assets/data_atlas/infographics.json", JSON.stringify({
-      root_pages: [topic("new", null)],
-      chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04")] }] }],
+      root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],
+      chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04"), differentStatus] }] }],
     }));
-    for (const id of ["new", "updated"]) await write(`assets/data_atlas/png/${id}.png`, "image");
+    for (const id of ["new", "updated", "relabelled"]) await write(`assets/data_atlas/png/${id}.png`, "image");
     await write("assets/data_atlas/pinterest/new_pinterest.png", "pinterest image");
     await write("assets/data_atlas/Pinterest.csv",
       '\uFEFFFilename,Title,Alt text\r\nnew_pinterest.png,Title,"First line, with ""quotes""\r\nand a second line."\r\n');
@@ -61,20 +64,24 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
     await run();
     for (const language of ["en", "fr", "de"]) {
       const contents = JSON.parse(await Deno.readTextFile(`${root}/_translations/blog-${language}.yml`)).listing.contents;
-      if (contents.length !== 4 || contents[0] !== "/article.qmd" || contents[1].title !== "Curated") {
+      if (contents.length !== 5 || contents[0] !== "/article.qmd" || contents[1].title !== "Curated") {
         throw new Error(`Articles lost or entries duplicated for ${language}`);
       }
-      for (const [index, id, date] of [[2, "new", "2025-01-02"], [3, "updated", "2026-03-04"]] as const) {
+      for (const [index, id, date, label] of [
+        [2, "updated", "2026-03-04", "updated"],
+        [3, "new", "2025-01-02", "new"],
+        [4, "relabelled", "2025-01-02", "updated"],
+      ] as const) {
         const entry = contents[index];
-        const image = id === "new" ? "/data-atlas/pinterest/new_pinterest.png" : "/data-atlas/png/updated.png";
-        const imageAlt = id === "new" ? 'First line, with "quotes"\r\nand a second line.' : "Image updated";
+        const image = id === "new" ? "/data-atlas/pinterest/new_pinterest.png" : `/data-atlas/png/${id}.png`;
+        const imageAlt = id === "new" ? 'First line, with "quotes"\r\nand a second line.' : `Image ${id}`;
         if (entry.title !== `Title ${id}` || entry.date !== date ||
             entry.path !== `/data-atlas/${id}/` || entry.image !== image || entry["image-alt"] !== imageAlt ||
             entry.description !== "First change. More detail." ||
             JSON.stringify(entry.categories) !== JSON.stringify(["Statistics"]) ||
             JSON.stringify(entry["atlas-keywords"]) !== JSON.stringify(["Data", "Analysis"]) ||
             JSON.stringify(entry["atlas-hashtags"]) !== JSON.stringify(["DataScienceLU", "Data"]) ||
-            entry["atlas-change-type"] !== (id === "new" ? "new" : "updated")) {
+            entry["atlas-change-type"] !== label) {
           throw new Error(`Incorrect ${language} blog entry for ${id}`);
         }
       }

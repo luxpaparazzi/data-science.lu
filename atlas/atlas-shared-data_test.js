@@ -12,14 +12,34 @@ import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { Worker } from "node:worker_threads";
 
 test("declared and edited sample files are selected and validated", () => {
-  const available = ["data.csv", "patient_tools.py", "data.txt"];
+  const available = ["data.csv", "patient_tools.py", "data.txt", "project/config.toml"];
   const declared = [{ path: "sample_data/patient_tools.py", access: "local" }];
   assert.deepEqual(sampleFileNames('open("sample_data/data.csv")', declared, available), ["patient_tools.py", "data.csv"]);
   assert.deepEqual(sampleFileNames('base = "sample_data/"', [], available), available);
-  assert.deepEqual(sampleFileNames("print('edited')", declared, available, true), ["patient_tools.py", "data.csv", "data.txt"]);
+  assert.deepEqual(sampleFileNames("print('edited')", declared, available, true), ["patient_tools.py", "data.csv", "data.txt", "project/config.toml"]);
+  assert.deepEqual(sampleFileNames('open("sample_data/project/config.toml")', declared, available), ["patient_tools.py", "project/config.toml"]);
   assert.throws(() => sampleFileNames("", [{ path: "sample_data/../data.csv" }], available), /Invalid sample file path/);
+  assert.throws(() => sampleFileNames("", [{ path: "sample_data/project/../data.csv" }], available), /Invalid sample file path/);
   assert.throws(() => sampleFileNames("", [{ path: "sample_data/missing.csv" }], available), /not available/);
   assert.deepEqual(sampleFileNames('open("sample_data/new.csv", "w")', declared, available), ["patient_tools.py"]);
+});
+
+test("nested sample files are staged for Python examples", async () => {
+  const worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
+  try {
+    const result = await new Promise((resolve, reject) => {
+      worker.once("message", resolve);
+      worker.once("error", reject);
+      worker.postMessage({
+        code: 'import tomllib\nwith open("sample_data/patient_project/pyproject.toml", "rb") as file:\n    print(tomllib.load(file)["project"]["name"])',
+        requiredFiles: [{ path: "sample_data/patient_project/pyproject.toml", access: "local" }],
+      });
+    });
+    assert.equal(result.error, undefined);
+    assert.ok(result.stdout[0]);
+  } finally {
+    await worker.terminate();
+  }
 });
 
 test("bundled helper is staged and its declared dependencies are loaded", async () => {

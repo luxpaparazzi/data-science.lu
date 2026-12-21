@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="robots" content="noindex,follow"><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across the data disciplines."><link rel="stylesheet" href="atlas-reader.css"><main><aside id="panel"><h1>The Data Atlas</h1><details id="prefs" open><summary>Display code snippets:</summary><div id="choices"></div></details><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas-catalog.js"></script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Data Atlas</title><meta name="robots" content="noindex,follow"><meta name="description" content="Explore the Data Atlas: illustrated concepts, practical code and explanations across the data disciplines."><link rel="stylesheet" href="atlas-reader.css"><main><aside id="panel"><h1>The Data Atlas</h1><div id="prefs" role="group" aria-labelledby="atlas-display-label"><span id="atlas-display-label" class="atlas-display-label">Display:</span><div id="choices"></div></div><input id="search" type="search" placeholder="Search subjects or courses"><button id="toggle">Expand / collapse</button><nav id="tree"></nav></aside><article><header><div id="crumb"></div><div class="bar"><button id="menu">☰</button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button><span id="position"></span><select id="layout" aria-label="Infographic layout"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Original</option></select><a id="save" class="btn" download><span>Download </span>SVG ↓</a><a class="btn" id="png" download><span>Download </span>PNG ↓</a></div></header><div id="content" tabindex="0"></div></article></main><script src="atlas-catalog.js"></script>
 <script>
 window.atlasReady = loadAtlas(async (catalog, all) => {
 const {toolItems,toolTable,enableToolFilters}=await import('./atlas-tools.js');
@@ -85,18 +85,18 @@ function downloads(v){
 }
 const techOf=(v,e)=>['Shell','Text','TOML'].includes(e.language)?(v.g?.name==='Git'?'Git':'Python'):e.language;
 const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
-const settings=technologies;
+const settings=[...new Set([...technologies,'Tools','External resources'])];
 const prefKey='dataAtlas.openExamples';
 let wanted=new Set();
-try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>settings.includes(t)))}catch{}
-$('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
+try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>settings.includes(t)))}catch(error){console.warn('Could not read Atlas display preferences',error)}
+$('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(t==='External resources'?'aria-label="External sources" ':'')+(wanted.has(t)?'checked':'')+'> '+esc(t==='External resources'?'Ext.Sources':t)+'</label>').join('');
 const {renderTopic}=createAtlasRenderParts({catalog,all,wanted,link,formatted,toolTable,art,edition,experimentMarkup});
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
  if(!tech)return;
  const page=pages[all.indexOf(current)],offset=page?pane.scrollTop-page.offsetTop:0;
  if(e.target.checked)wanted.add(tech);else wanted.delete(tech);
- try{localStorage.setItem(prefKey,JSON.stringify([...wanted]))}catch{}
+ try{localStorage.setItem(prefKey,JSON.stringify([...wanted]))}catch(error){console.warn('Could not save Atlas display preferences',error)}
  pane.querySelectorAll('details[data-tech]').forEach(node=>{if(node.dataset.tech===tech)node.open=e.target.checked});
  if(page)pane.scrollTop=page.offsetTop+Math.min(offset,page.offsetHeight-1);
 };

@@ -2,21 +2,25 @@ export function needsSampleFiles(code, requiredFiles = []) {
   return requiredFiles.length > 0 || /sample_data\//i.test(code);
 }
 
+function validName(name) {
+  return name.split("/").every((part) => /^[a-zA-Z0-9_.-]+$/.test(part) && part !== "." && part !== "..");
+}
+
 export function sampleFileNames(code, requiredFiles, available, includeAllFiles = false) {
   const names = new Set();
   for (const file of requiredFiles || []) {
-    const match = /^sample_data\/([a-zA-Z0-9_.-]+)$/.exec(file.path);
-    if (!match) throw new Error(`Invalid sample file path: ${file.path}`);
-    names.add(match[1]);
+    const name = file.path.startsWith("sample_data/") ? file.path.slice("sample_data/".length) : "";
+    if (!validName(name)) throw new Error(`Invalid sample file path: ${file.path}`);
+    names.add(name);
   }
-  for (const match of code.matchAll(/sample_data\/([a-zA-Z0-9_.-]+)/gi)) {
+  for (const match of code.matchAll(/sample_data\/([a-zA-Z0-9_./-]+)/gi)) {
     if (available.includes(match[1])) names.add(match[1]);
   }
   if ((includeAllFiles || !requiredFiles?.length) && needsSampleFiles(code, requiredFiles)) {
     for (const name of available) names.add(name);
   }
   for (const name of names) {
-    if (!/^[a-zA-Z0-9_.-]+$/.test(name) || name === "." || name === ".." || !available.includes(name)) {
+    if (!validName(name) || !available.includes(name)) {
       throw new Error(`Sample file is not available: ${name}`);
     }
   }
@@ -28,7 +32,9 @@ export function installSampleFiles(pyodide, globals, files, code) {
   const directory = `${pyodide.FS.cwd()}/sample_data`;
   pyodide.FS.mkdirTree(directory);
   for (const [name, bytes] of Object.entries(files)) {
-    if (!/^[a-zA-Z0-9_.-]+$/.test(name)) throw new Error(`Invalid sample file name: ${name}`);
+    if (!validName(name)) throw new Error(`Invalid sample file name: ${name}`);
+    const parent = name.lastIndexOf("/");
+    if (parent !== -1) pyodide.FS.mkdirTree(`${directory}/${name.slice(0, parent)}`);
     pyodide.FS.writeFile(`${directory}/${name}`, bytes);
   }
   if (!/https?:\/\/www\.data-science\.lu\/sample_data\//i.test(code)) return false;

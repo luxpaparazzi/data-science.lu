@@ -46,6 +46,8 @@ for v,parents in pages:
  assert o['image_type']=='image/png' and tw['card']=='summary_large_image' and o['site_name']==D['site']
  with (root/o['image_path']).open('rb') as f:header=f.read(24)
  assert header[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',header[16:])==(1200,630)==(o['image_width'],o['image_height']),k
+ pin=v['pinterest'];assert pin['image_path']==f'png/{k}_pinterest.png' and pin['url']==url and pin['image_url']==urljoin(base,pin['image_path'])
+ with (root/pin['image_path']).open('rb') as f:assert struct.unpack('>II',f.read(24)[16:24])==(1000,1500)==(pin['image_width'],pin['image_height'])
  ld=s['json_ld'];page,trail,obj=ld['@graph']
  assert page['url']==obj['mainEntityOfPage']['@id']==trail['itemListElement'][-1]['item']==url and page['primaryImageOfPage']['url']==obj['image']==o['image_url'],k
  assert obj['headline']==o['title'] and obj['description']==page['description']==s['description'] and o['article_tags']==s['keywords']==obj['keywords'],k
@@ -62,7 +64,7 @@ for v,parents in pages:
  (heads/(k+'.html')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
  ET.SubElement(ET.SubElement(xml,'url'),'loc').text=url
  img='../'+o['image_path'];label=' '.join('#'+x for x in tags)
- gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
+ gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · <a href="../{pin["image_path"]}">Pinterest preview</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
  audit.append([k,s['title'],s['description'],url,o['image_url'],o['image_alt'],o['source_subject'],label])
 ET.ElementTree(xml).write(out/'sitemap-atlas.xml',encoding='utf-8',xml_declaration=True)
 (out/'gallery.html').write_text('\n'.join(gallery)+'</main></html>',encoding='utf-8')
@@ -80,7 +82,7 @@ for page,_ in pages:
  assert date.fromisoformat(created).isoformat()==created,k
  assert e['creation_basis'] in ('first_recorded','release_history','confirmed'),k
  if updated is not None:
-  assert date.fromisoformat(updated).isoformat()==updated and updated>=created,k
+  assert date.fromisoformat(updated).isoformat()==updated and updated>created,k
  assert e['change_type']==('new' if updated is None else 'updated'),k
  lines=e['change_summary']
  assert isinstance(lines,list) and 2<=len(lines)<=4,k

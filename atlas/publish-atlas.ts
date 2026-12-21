@@ -520,6 +520,21 @@ ${metadata}
     `<a href="${escapeHtml(share.url_path)}">Explore ${escapeHtml(og.title)}</a></body></html>`;
   await Deno.writeTextFile(`_site/share/${topic.id}.html`, old);
 }
+
+for (const [alias, target] of Object.entries(catalog.page_aliases ?? {})) {
+  if (!/^[a-z0-9_-]+$/.test(alias) || typeof target !== "string" ||
+      !ids.includes(target) || ids.includes(alias)) {
+    throw new Error(`Invalid Atlas page alias: ${alias}`);
+  }
+  const destination = `${atlas}${target}/`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+    `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${destination}">` +
+    `<meta http-equiv="refresh" content="0;url=${destination}"><title>Moved to the Data Atlas</title>` +
+    `</head><body><a href="${destination}">Explore the Data Atlas</a></body></html>`;
+  await Deno.mkdir(`_site${atlas}${alias}`, { recursive: true });
+  await Deno.writeTextFile(`_site${atlas}${alias}/index.html`, html);
+  await Deno.writeTextFile(`_site/share/${alias}.html`, html);
+}
 const topicGroups = new Map<string, Topic[]>();
 for (const topic of topics) {
   const group = topic.c?.name ?? "Data Atlas";
@@ -569,11 +584,17 @@ for await (const entry of Deno.readDir("atlas/runtime")) {
   }
 }
 
-await Deno.mkdir("_site/sample_data", { recursive: true });
-for await (const entry of Deno.readDir("assets/data_atlas/sample_data")) {
-  if (!entry.isFile) throw new Error(`Unexpected sample data entry: ${entry.name}`);
-  await Deno.copyFile(`assets/data_atlas/sample_data/${entry.name}`, `_site/sample_data/${entry.name}`);
+async function publishSampleFiles(source: string, target: string) {
+  await Deno.mkdir(target, { recursive: true });
+  for await (const entry of Deno.readDir(source)) {
+    const input = `${source}/${entry.name}`;
+    const output = `${target}/${entry.name}`;
+    if (entry.isDirectory) await publishSampleFiles(input, output);
+    else if (entry.isFile) await Deno.copyFile(input, output);
+    else throw new Error(`Unexpected sample data entry: ${input}`);
+  }
 }
+await publishSampleFiles("assets/data_atlas/sample_data", "_site/sample_data");
 
 // The supplied standalone reader and all of its assets are copied without modification.
 await Deno.stat(`_site${reader}`);

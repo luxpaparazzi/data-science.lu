@@ -1,21 +1,31 @@
-import { createHash } from "node:crypto";
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
+import { listSampleFiles } from "./atlas-sample-files.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { formatted } from "./runtime/atlas-code-format.js";
 
 const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
 const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
-const reviewed = JSON.parse(await readFile("atlas/atlas-reviewed-examples.json", "utf8"));
-const sampleFiles = await readdir("assets/data_atlas/sample_data");
+const sampleFiles = await listSampleFiles("assets/data_atlas/sample_data");
 await writeFile("atlas/runtime/atlas-sample-files.json", JSON.stringify(sampleFiles));
 const pages = atlasPages(catalogue);
+for (const page of pages) {
+  for (const example of page.examples || []) {
+    for (const [markup, code] of [["highlighted", "code"], ["setuphtml", "setup"]]) {
+      if (example[markup] && formatted(example[code], example[markup]) !== example[markup]) {
+        console.warn(`Atlas highlighting does not match the source; displaying plain code: ${page.id}: ${example.title} (${markup})`);
+      }
+    }
+  }
+}
 const results = {};
 const seen = new Set();
 let worker;
 let executed = 0;
 let failed = 0;
+let unavailable = 0;
 
 function run(code, requiredFiles, requiredPackages) {
   if (!worker) worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
@@ -53,21 +63,26 @@ for (const page of pages) {
     const setup = example.setup;
     const extra = example.site.extra;
     const displayed = example.site.displayed;
-    const fingerprint = createHash("sha256").update(JSON.stringify([
-      setup, example.code, displayed, extra, example.required_files, example.required_packages,
-    ])).digest("hex");
-    if (reviewed[key] !== fingerprint) continue;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
     const result = await run(setup ? `${setup}\n\n${code}` : code, example.required_files, example.required_packages);
     executed++;
     if (result.error) {
-      failed++;
-      console.error(`Atlas example failed: ${page.name}: ${example.title}\n${result.error}`);
+      const unsupportedRuntime = example.browser_blockers?.some((blocker) =>
+        ["spark_runtime", "native_dependency", "pytorch_runtime", "unsupported_package"].includes(blocker)) &&
+        result.error.startsWith("Error: No known package with name");
+      if (unsupportedRuntime) {
+        unavailable++;
+        console.warn(`Atlas example requires another runtime: ${page.name}: ${example.title}\n${result.error}`);
+        result.error = `${example.browser_reason || "This example requires another runtime."}\n${result.error}`;
+      } else {
+        failed++;
+        console.error(`Atlas example failed: ${page.name}: ${example.title}\n${result.error}`);
+      }
     }
     results[key] = { source: example.code, displayed, setup, extra, ...result };
   }
 }
 if (worker) await worker.terminate();
 await writeFile("atlas/runtime/atlas-example-results.json", JSON.stringify(results));
-console.log(`Atlas example results: ${executed} executed, ${failed} failed, ${seen.size - executed} not reviewed.`);
+console.log(`Atlas example results: ${executed} attempted, ${failed} failed, ${unavailable} require another runtime.`);
 if (failed) process.exitCode = 1;

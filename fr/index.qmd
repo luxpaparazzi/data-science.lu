@@ -26,10 +26,10 @@ Explorez les concepts, examinez le code et suivez des études pratiques.
 <nav class="home-art" aria-label="Explorer les disciplines liées de l'atlas (en anglais)">
   <img src="../assets/home-disciplines.svg" alt="">
   <a class="home-map-link home-map-engineering" href="../data-atlas/data_engineering_introduction/" hreflang="en"><span>Ingénierie<br>des données</span></a>
-  <a class="home-map-link home-map-bi" href="../data-atlas/business_intelligence_introduction/" hreflang="en"><span>Informatique<br>décisionnelle</span></a>
+  <a class="home-map-link home-map-bi" href="../data-atlas/bi_overview/" hreflang="en"><span>Informatique<br>décisionnelle</span></a>
   <a class="home-map-link home-map-statistics" href="../data-atlas/statistics_overview/" hreflang="en"><span>Statistiques</span></a>
   <a class="home-map-link home-map-science" href="../data-atlas/data_science_introduction/" hreflang="en"><span>Science<br>des données</span></a>
-  <a class="home-map-link home-map-analysis" href="../data-atlas/data_analysis_introduction/" hreflang="en"><span>Analyse<br>des données</span></a>
+  <a class="home-map-link home-map-analysis" href="../data-atlas/analysis_overview/" hreflang="en"><span>Analyse<br>des données</span></a>
   <a class="home-map-link home-map-ml" href="../data-atlas/ai_ml_hierarchy/" hreflang="en"><span>Apprentissage<br>automatique</span></a>
 </nav>
 ```

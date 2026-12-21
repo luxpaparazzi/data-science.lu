@@ -9,9 +9,10 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     if (typeof value === "string") await Deno.writeTextFile(file, value);
     else await Deno.writeFile(file, value);
   };
-  const page = (url: string, content = "", topic = false) => {
+  const page = (url: string, content = "", topic = false, svg = false) => {
     const graph = [
-      { "@type": "WebPage", "@id": url },
+      { "@type": "WebPage", "@id": url,
+        ...(svg ? { primaryImageOfPage: { "@type": "ImageObject", url: `${origin}/image.svg`, width: 400, height: 766 } } : {}) },
       { "@type": "WebSite", "@id": `${origin}/#website` },
       { "@type": "Organization", "@id": `${origin}/#publisher` },
       ...(topic ? [{ "@type": "BreadcrumbList" }, {
@@ -34,7 +35,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
   };
   const topicUrl = `${origin}/data-atlas/example/`;
   const home = page(`${origin}/`, '<img src="/image.png" alt="Example">');
-  const blog = page(`${origin}/blog.html`, '<a href="/data-atlas/example/">Example</a><a href="/atlas-topics.html">Topics</a>');
+  const blog = page(`${origin}/blog.html`, '<article class="quarto-post blog-post"><a href="/data-atlas/example/">Example</a></article><a href="/atlas-topics.html">Topics</a>');
   const run = async () => {
     const command = new Deno.Command(Deno.execPath(), {
       args: ["run", "--allow-read", validator.pathname.replace(/^\/([A-Za-z]:)/, "$1")],
@@ -46,7 +47,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
   try {
     await write("assets/data_atlas/infographics.json", JSON.stringify({
       root_pages: [{ id: "example", share: { url: topicUrl, url_path: "/data-atlas/example/" },
-        editorial: { created_on: "2025-01-01", creation_basis: "release_history", change_type: "new", last_major_update_on: null } }],
+        editorial: { created_on: "2025-01-01", creation_basis: "release_history", change_type: "new", blog_status: "new", last_major_update_on: null } }],
       chapters: [],
     }));
     await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/blog.html</loc></url><url><loc>${origin}/atlas-topics.html</loc></url><url><loc>${topicUrl}</loc></url></urlset>`);
@@ -65,6 +66,15 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/robots.txt", "User-agent: *\nAllow: /\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
+    await write("_site/image.svg", '<svg width="400" height="766" viewBox="0 0 800 1532"></svg>');
+    await write("_site/index.html", page(`${origin}/`, '<img src="/image.png" alt="Example">', false, true));
+    const scaledSvg = await run();
+    if (!scaledSvg.success) throw new Error(`Scaled SVG viewport rejected: ${scaledSvg.error}`);
+    await write("_site/image.svg", '<svg width="500" height="766" viewBox="0 0 800 1532"></svg>');
+    const wrongSvg = await run();
+    if (wrongSvg.success || !wrongSvg.error.includes("Incorrect SVG dimensions")) {
+      throw new Error(`Incorrect SVG viewport was not detected: ${wrongSvg.error}`);
+    }
     for (const [broken, reason] of [
       [home.replace("</head>", `<link rel="canonical" href="${origin}/"></head>`), "canonical"],
       [home.replace(' alt="Example"', ""), "missing alt"],
@@ -83,6 +93,18 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     if (missingTopic.success || !missingTopic.error.includes("Undiscoverable Atlas topic")) {
       throw new Error(`Failed to detect missing topic link: ${missingTopic.error}`);
     }
+    const excludedCatalog = JSON.parse(await Deno.readTextFile(`${root}/assets/data_atlas/infographics.json`));
+    excludedCatalog.root_pages[0].editorial.blog_status = "excluded";
+    await write("assets/data_atlas/infographics.json", JSON.stringify(excludedCatalog));
+    const excludedWithoutBlogEntry = await run();
+    if (!excludedWithoutBlogEntry.success) throw new Error(excludedWithoutBlogEntry.error);
+    await write("_site/blog.html", blog);
+    const excludedInBlog = await run();
+    if (excludedInBlog.success || !excludedInBlog.error.includes("Excluded Atlas topic in blog")) {
+      throw new Error(`Failed to detect excluded blog entry: ${excludedInBlog.error}`);
+    }
+    excludedCatalog.root_pages[0].editorial.blog_status = "new";
+    await write("assets/data_atlas/infographics.json", JSON.stringify(excludedCatalog));
     await write("_site/blog.html", blog);
     await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, "<!-- atlas-topics:start --> <!-- atlas-topics:end -->"));
     const missingDirectoryTopic = await run();

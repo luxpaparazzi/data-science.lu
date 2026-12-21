@@ -11,8 +11,8 @@ Open the linked SVGs from the extracted archive with the shared stylesheet in pl
 | Subject | Landscape | Portrait | Review notes |
 |---|---:|---:|---|
 | Data Analytics | [12 links](data-analytics-graphs/data_analytics_introduction.svg) | [12 links](portrait/data_analytics_introduction.svg) | The narrow layout repeats question labels for each analytical objective. |
-| From Business Question to Decision | [3 links](data-analytics-graphs/business_question_to_decision.svg) | [3 links](portrait/business_question_to_decision.svg) | Matched visible tokens. No change required. |
-| Decision Analysis and Business Cases | [0 links](data-analytics-graphs/decision_analysis_business_cases.svg) | [0 links](portrait/decision_analysis_business_cases.svg) | Matched visible tokens. No change required. |
+| From Business Question to Decision | [3 links](data-analysis-graphs/business_question_to_decision.svg) | [3 links](portrait/business_question_to_decision.svg) | Matched visible tokens. No change required. |
+| Decision Analysis and Business Cases | [0 links](data-analysis-graphs/decision_analysis_business_cases.svg) | [0 links](portrait/decision_analysis_business_cases.svg) | Matched visible tokens. No change required. |
 | Data Quality, Integration and Harmonization | [0 links](data-preparation-graphs/data_quality_integration_harmonization.svg) | [0 links](portrait/data_quality_integration_harmonization.svg) | Matched visible tokens. No change required. |
 | Data Cleaning | [1 links](data-preparation-graphs/data_cleaning.svg) | [1 links](portrait/data_cleaning.svg) | Matched visible tokens. No change required. |
 | Exploratory Data Analysis (EDA) | [7 links](data-preparation-graphs/exploratory_data_analysis.svg) | [7 links](portrait/exploratory_data_analysis.svg) | Matched visible tokens. No change required. |

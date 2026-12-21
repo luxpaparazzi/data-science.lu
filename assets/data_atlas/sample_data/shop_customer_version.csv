@@ -1,0 +1,4 @@
+version_key,customer_id,region,valid_from,valid_until
+11,C1,North,2026-01-01,2026-02-01
+12,C1,South,2026-02-01,
+21,C2,North,2026-01-01,

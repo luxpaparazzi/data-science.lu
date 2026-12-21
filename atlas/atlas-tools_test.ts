@@ -21,11 +21,13 @@ Deno.test("tool tables use catalogue order, applications and directory reference
   const topic = pages.find((page: { id: string }) => page.id === "data_analytics_introduction");
   const items = toolItems(catalog, topic);
   const local = toolTable(catalog, pages, topic, false, topicLink);
+  const localNames = [...local.matchAll(/<th scope="row"><a [^>]+>(.*?)<\/a>/g)].map((match) => match[1]);
+  const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   if (!items.length || !local.includes(topic.tools.intro) ||
       !items.every((item: { name: string; application: string; licence: string }) =>
-        local.includes(item.name) && local.includes(item.application) && local.includes(item.licence)) ||
-      items.some((item: { name: string }, index: number) =>
-        index > 0 && local.indexOf(items[index - 1].name) > local.indexOf(item.name))) {
+        local.includes(escape(item.application)) && local.includes(escape(item.licence))) ||
+      localNames.join("\0") !== items.map((item: { name: string }) => escape(item.name)).join("\0")) {
     throw new Error("Local tool table does not match the topic's ordered recommendations");
   }
   const directory = toolTable(catalog, pages, pages.find((page: { id: string }) => page.id === "other-tools"), true, topicLink);
@@ -115,7 +117,7 @@ Deno.test("Atlas search finds recommended tools and the directory", async () => 
   const matches = new Function("catalog", "toolItems", `${source}; return matchesTopic;`)(catalog, toolItems);
   const topic = pages.find((page: { id: string }) => page.id === "data_analytics_introduction");
   const directory = pages.find((page: { id: string }) => page.id === catalog.tool_directory.subject);
-  if (!matches(topic, "knime analytics platform") || !matches(directory, "knime analytics platform") ||
+  if (!matches(topic, "microsoft excel") || !matches(directory, "microsoft excel") ||
       matches(topic, "nonexistent tool name")) {
     throw new Error("Tool names are not searchable on their topic and directory");
   }

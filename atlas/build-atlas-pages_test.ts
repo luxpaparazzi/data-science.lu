@@ -3,6 +3,77 @@ import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages } from "./build-atlas-pages.ts";
 
+Deno.test("Atlas titles open branches without collapsing them; arrows toggle them", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const body = source.match(/tree\.addEventListener\("click", \(event\) => \{([\s\S]*?)\n\}\);/)?.[1];
+  if (!body) throw new Error("Missing Atlas disclosure handler");
+  const maps = () => ({ chapters: new Map<string, boolean>(), groups: new Map<string, boolean>() });
+  const navigationState = maps(), searchState = maps();
+  const searchInput = { value: "" };
+  const chapter = { dataset: { treeChapter: "engineering" }, open: true };
+  const group = { dataset: { treeGroup: "databases" }, open: true };
+  const tree = { querySelectorAll: () => [chapter, group].filter((details) => details.open) };
+  const click = new Function("tree", "searchInput", "searchState", "navigationState",
+    `return (event) => {${body}\n};`)(tree, searchInput, searchState, navigationState);
+  const event = (details: typeof chapter | typeof group, link: boolean) => ({
+    button: 0,
+    target: { closest: (selector: string) => selector === "summary"
+      ? { parentElement: details } : link ? {} : null },
+  });
+
+  click(event(group, true));
+  if (!group.open || navigationState.chapters.get("engineering") !== true ||
+      navigationState.groups.get("databases") !== true) {
+    throw new Error("Following an open title must preserve its open ancestors and group");
+  }
+  group.open = false;
+  click(event(group, true));
+  if (!group.open || navigationState.groups.get("databases") !== true) {
+    throw new Error("Following a closed title must expand it");
+  }
+  group.open = false;
+  click(event(group, false));
+  if (navigationState.groups.get("databases") !== true) throw new Error("The arrow must expand the group");
+  group.open = true;
+  click(event(group, false));
+  if (navigationState.groups.get("databases") !== false) throw new Error("The arrow must collapse the group");
+  searchInput.value = "database";
+  click(event(group, true));
+  if (searchState.groups.get("databases") !== true || navigationState.groups.get("databases") !== true) {
+    throw new Error("Title navigation from search must preserve expanded groups");
+  }
+});
+
+Deno.test("Atlas display preferences update matching disclosures and remain saved", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const body = source.match(/choices\.addEventListener\("change", \(event\) => \{([\s\S]*?)\n\}\);/)?.[1];
+  if (!body) throw new Error("Missing Atlas display preference handler");
+  const technologies = new Set(["SQL", "Python", "Git", "Tools", "External resources"]);
+  const wanted = new Set(["Python"]);
+  const storage = new Map<string, string>();
+  const localStorage = { setItem: (key: string, value: string) => storage.set(key, value) };
+  const disclosures = ["Tools", "External resources", "Tools", "Python"].map((tech) => ({
+    dataset: { tech }, open: tech === "Python",
+  }));
+  const content = { scrollTop: 140, querySelectorAll: () => disclosures };
+  const sections = new Map([[0, { offsetTop: 100, offsetHeight: 500 }]]);
+  const change = new Function("technologies", "sections", "current", "content", "wanted", "localStorage",
+    `return (event) => {${body}\n};`)(technologies, sections, 0, content, wanted, localStorage);
+
+  change({ target: { value: "Tools", checked: true } });
+  change({ target: { value: "External resources", checked: true } });
+  if (disclosures.some((item) => !item.open) || content.scrollTop !== 140 ||
+      JSON.parse(storage.get("dataAtlas.openExamples") ?? "[]").sort().join() !==
+        ["External resources", "Python", "Tools"].sort().join()) {
+    throw new Error("Selected display options must open matching sections and be saved");
+  }
+  change({ target: { value: "Tools", checked: false } });
+  if (disclosures[0].open || disclosures[2].open || !disclosures[1].open || !disclosures[3].open ||
+      JSON.parse(storage.get("dataAtlas.openExamples") ?? "[]").includes("Tools")) {
+    throw new Error("Clearing Tools must close only Tools sections and update the saved selection");
+  }
+});
+
 Deno.test("direct reader keeps the original viewport and font basis for automatic orientation", async () => {
   const source = await Deno.readTextFile("atlas/atlas-page.js");
   const start = source.indexOf("function wantsPortrait() {");
@@ -108,6 +179,12 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     if (!readerCss.includes(integrationCss) || !firstHtml.includes("data-atlas-page quarto-light") ||
         !firstHtml.includes('href="/assets/atlas-page.css"')) {
       throw new Error("The prototype must use the existing Atlas layout without Quarto's margin-grid placement");
+    }
+    if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display:</span>') ||
+        !firstHtml.includes('id="prefs" role="group" aria-labelledby="atlas-display-label"') ||
+        !firstHtml.includes('value="Tools"> Tools</label>') ||
+        !firstHtml.includes('value="External resources" aria-label="External sources"> Ext.Sources</label>')) {
+      throw new Error("The Atlas display controls must include Tools and External sources");
     }
     const sharedScript = await Deno.readTextFile(`${root}/atlas-page.js`);
     const sharedJson = sharedScript.match(/const sharedData = (.*);/)?.[1];

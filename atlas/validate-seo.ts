@@ -27,7 +27,7 @@ const one = (values: (string | undefined)[], description: string) => {
 };
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-const topics = catalogTopics<{ id: string; editorial: Editorial; share: { url: string; url_path: string } }>(catalog)
+const topics = catalogTopics<{ id: string; editorial: Editorial & { blog_status: "new" | "updated" | "excluded" }; share: { url: string; url_path: string } }>(catalog)
   .map(({ topic }) => topic);
 const topicsByUrl = new Map(topics.map((topic) => [topic.share.url, topic]));
 const sitemap = await Deno.readTextFile(`${root}/sitemap.xml`);
@@ -181,9 +181,16 @@ for (const image of images) {
       }
     } else if (path.endsWith(".svg")) {
       const svg = await Deno.readTextFile(path);
-      const viewBox = svg.match(/<svg\b[^>]*\bviewBox=["']([^"']+)["']/i)?.[1].trim().split(/[\s,]+/).map(Number);
+      const svgTag = svg.match(/<svg\b[^>]*>/i)?.[0];
+      const properties = attrs(svgTag ?? "");
+      const viewBox = properties.get("viewbox")?.trim().split(/[\s,]+/).map(Number);
+      const length = (value: string | undefined) =>
+        value && /^(?:\d+(?:\.\d*)?|\.\d+)(?:px)?$/i.test(value) ? parseFloat(value) : undefined;
+      const width = length(properties.get("width")) ?? viewBox?.[2];
+      const height = length(properties.get("height")) ?? viewBox?.[3];
       if (!viewBox || viewBox.length !== 4 || viewBox.some((value) => !Number.isFinite(value)) ||
-          Math.abs(viewBox[2] - image.width) > 1 || Math.abs(viewBox[3] - image.height) > 1) {
+          width === undefined || height === undefined ||
+          Math.abs(width - image.width) > 1 || Math.abs(height - image.height) > 1) {
         fail(`Incorrect SVG dimensions: ${image.url}`);
       }
     } else {
@@ -193,10 +200,18 @@ for (const image of images) {
 }
 
 const blog = await Deno.readTextFile(`${root}/blog.html`);
-const blogLinks = new Set(tags(blog, "a").map((tag) => tag.get("href"))
+const blogEntries = [...blog.matchAll(/<article\b[^>]*\bclass="[^"]*\bblog-post\b[^"]*"[^>]*>[\s\S]*?<\/article>/gi)]
+  .map((match) => match[0]).join("");
+const blogLinks = new Set(tags(blogEntries, "a").map((tag) => tag.get("href"))
   .filter((href): href is string => Boolean(href)).map((href) => new URL(href, `${origin}/blog.html`).href));
 for (const topic of topics) {
-  if (!sitemapUrls.has(topic.share.url) || !blogLinks.has(topic.share.url)) fail(`Undiscoverable Atlas topic: ${topic.id}`);
+  if (!sitemapUrls.has(topic.share.url) ||
+      (topic.editorial.blog_status !== "excluded" && !blogLinks.has(topic.share.url))) {
+    fail(`Undiscoverable Atlas topic: ${topic.id}`);
+  }
+  if (topic.editorial.blog_status === "excluded" && blogLinks.has(topic.share.url)) {
+    fail(`Excluded Atlas topic in blog: ${topic.id}`);
+  }
 }
 const directoryUrl = `${origin}/atlas-topics.html`;
 if (!sitemapUrls.has(directoryUrl)) fail("Missing Atlas topic directory in sitemap");

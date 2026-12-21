@@ -37,7 +37,7 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
 test("updated catalogue statistics produce the expected sample results", async () => {
   const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const expected = new Map([
-    ["Apply training statistics to held-out rows", [[5, 0], [6, -0.991], [7, 1.103]]],
+    ["Apply the five training weights to visit F", [["F", 70, 0.22, 0, 1]]],
     ["Mean, median, variance and standard deviation", [[4, 2.828, 8, 3.5]]],
     ["Sample covariance and Pearson correlation", [[9.8, 0.957]]],
     ["Estimate standard errors for a mean and a binary proportion", [[1.1547, 0.2041]]],

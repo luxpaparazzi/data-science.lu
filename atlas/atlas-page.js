@@ -213,15 +213,27 @@ searchInput.addEventListener("input", async () => {
   }
 });
 tree.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const state = searchInput.value.trim() ? searchState : navigationState;
   const summary = event.target.closest("summary");
   const details = summary?.parentElement;
   const chapter = details?.dataset.treeChapter;
   const group = details?.dataset.treeGroup;
-  if ((!chapter && !group) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-  const open = !details.open;
-  const state = searchInput.value.trim() ? searchState : navigationState;
-  (chapter ? state.chapters : state.groups).set(chapter || group, open);
-  if (event.target.closest("a")) details.open = open;
+  if (event.target.closest("a")) {
+    const states = state === searchState ? [searchState, navigationState] : [navigationState];
+    for (const expanded of tree.querySelectorAll("details[data-tree-chapter][open], details[data-tree-group][open]")) {
+      for (const saved of states) {
+        const id = expanded.dataset.treeChapter || expanded.dataset.treeGroup;
+        (expanded.dataset.treeChapter ? saved.chapters : saved.groups).set(id, true);
+      }
+    }
+    if (chapter || group) {
+      for (const saved of states) (chapter ? saved.chapters : saved.groups).set(chapter || group, true);
+      details.open = true;
+    }
+  } else if (chapter || group) {
+    (chapter ? state.chapters : state.groups).set(chapter || group, !details.open);
+  }
 });
 
 function updateArt(index, section) {

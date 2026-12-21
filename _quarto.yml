@@ -54,22 +54,22 @@ website:
             text: Data Disciplines
           - href: /data-atlas/data_analytics_introduction/
             text: Data Analytics
-          - href: /data-atlas/data_quality_integration_harmonization/
-            text: Data Preparation and Exploration
+          - href: /data-atlas/analysis_overview/
+            text: Data Analysis & Business Analytics
+          - href: /data-atlas/bi_overview/
+            text: Business Intelligence
+          - href: /data-atlas/data_science_introduction/
+            text: Data Science
+          - href: /data-atlas/data_engineering_introduction/
+            text: Data Engineering
+          - href: /data-atlas/exploratory_data_analysis/
+            text: Exploratory Data Analysis & Preparation
           - href: /data-atlas/statistics_overview/
             text: Statistics
           - href: /data-atlas/data_visualization_principles/
             text: Data Visualization
-          - href: /data-atlas/data_analysis_introduction/
-            text: Data Analysis / Business Analytics
-          - href: /data-atlas/relational_data_modelling/
+          - href: /data-atlas/data_modelling_overview/
             text: Data Modelling
-          - href: /data-atlas/data_engineering_introduction/
-            text: Data Engineering
-          - href: /data-atlas/business_intelligence_introduction/
-            text: Business Intelligence
-          - href: /data-atlas/data_science_introduction/
-            text: Data Science
           - href: /data-atlas/ai_ml_hierarchy/
             text: Machine Learning
           - href: /atlas-topics.html
@@ -82,8 +82,6 @@ website:
             text: SQL
           - href: /data-atlas/git-overview/
             text: Git
-          - href: /data-atlas/other-tools/
-            text: Tool Directory
       - href: experiments.qmd
         text: Experiments
       - href: about.qmd

@@ -89,6 +89,7 @@ const technologies = [...new Set<string>(renderer.pages.flatMap((page: {
   g?: { name: string }; examples?: { language: string }[];
 }) => (page.examples ?? []).map((example) =>
   ["Shell", "Text", "TOML"].includes(example.language) ? (page.g?.name === "Git" ? "Git" : "Python") : example.language)))];
+const displayOptions = [...new Set([...technologies, "Tools", "External resources"])];
 await Deno.mkdir(new URL("data/", root), { recursive: true });
 const pageSource = await Deno.readTextFile(new URL("./atlas-page.js", import.meta.url));
 const dataMarker = "/*ATLAS_SHARED_DATA*/ null";
@@ -145,9 +146,9 @@ ${production ? '<div id="quarto-search-results"></div>' : '<div class="prototype
 <div class="atlas-view">
 <main><aside id="panel"><div class="atlas-sidebar-header"><h1>The Data Atlas</h1>
 <button id="toggle" type="button" aria-label="Expand or collapse all topics" title="Expand or collapse all topics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path></svg></button>
-<button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><details id="prefs" open><summary>Display code snippets:</summary>
-<div id="choices">${technologies.map((technology) =>
-    `<label><input type="checkbox" value="${escape(technology)}"> ${escape(technology)}</label>`).join("")}</div></details>
+<button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><div id="prefs" role="group" aria-labelledby="atlas-display-label"><span id="atlas-display-label" class="atlas-display-label">Display:</span>
+<div id="choices">${displayOptions.map((option) =>
+    `<label><input type="checkbox" value="${escape(option)}"${option === "External resources" ? ' aria-label="External sources"' : ""}> ${escape(option === "External resources" ? "Ext.Sources" : option)}</label>`).join("")}</div></div>
 <nav id="tree" aria-label="Atlas topics">${
     renderAtlasNavigation(navigation, topic.id, prototypeIds)
   }</nav></aside>

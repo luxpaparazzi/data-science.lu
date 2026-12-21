@@ -34,7 +34,6 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await Deno.mkdir(`${root}/_site/assets/data_atlas/pinterest`, { recursive: true });
     await Deno.copyFile(new URL("../assets/data_atlas/pinterest/data_disciplines_pinterest.png", import.meta.url),
       `${root}/_site/assets/data_atlas/pinterest/data_disciplines_pinterest.png`);
-    await Deno.mkdir(`${root}/_site/assets/social/atlas`, { recursive: true });
     const imagePaths = topics.flatMap((topic: { png_path?: string; path?: string; portrait?: { path: string };
       open_graph: { image_path: string } }) =>
       [topic.open_graph.image_path, topic.png_path, topic.path, topic.portrait?.path]
@@ -45,11 +44,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       }
       await Deno.copyFile(new URL(`../assets/data_atlas/${path}`, import.meta.url), `${root}/_site/assets/data_atlas/${path}`);
     }
-    for (const topic of topics) {
-      await Deno.copyFile(new URL(`../assets/social/atlas/${topic.id}.png`, import.meta.url),
-        `${root}/_site/assets/social/atlas/${topic.id}.png`);
-    }
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
+    await write("assets/data_atlas/sample_data/project/pyproject.toml", "[project]\n");
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
@@ -143,8 +139,19 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");
     }
+    if (await Deno.readTextFile(`${root}/_site/sample_data/project/pyproject.toml`) !== "[project]\n") {
+      throw new Error("Nested sample data was not published");
+    }
     if (new Set(topics.map((topic: { id: string }) => topic.id)).size !== topics.length) {
       throw new Error("Atlas topic IDs must be unique");
+    }
+    for (const [alias, target] of Object.entries(source.page_aliases ?? {})) {
+      for (const path of [`data-atlas/${alias}/index.html`, `share/${alias}.html`]) {
+        const html = await Deno.readTextFile(`${root}/_site/${path}`);
+        if (!html.includes(`url=/data-atlas/${target}/`) || !html.includes('name="robots" content="noindex,follow"')) {
+          throw new Error(`Missing alias redirect: ${path}`);
+        }
+      }
     }
     const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");

@@ -9,16 +9,32 @@
         background: linear-gradient(120deg, #12344a, #176165); border-bottom: 2px solid #53c6b7; }
       .atlas-sidebar-header h1 { flex: 1; min-width: 0; margin: 0; color: white;
         font-size: 1.17rem; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
-      #prefs { margin: 4px 8px 2px; padding: 2px 6px 3px;
+      #prefs { margin: 4px 8px 2px; padding: 2px 6px 3px; gap: 4px;
         background: #f2f8f8; border: 1px solid #d6e8e7; border-radius: 9px; }
-      #prefs > summary { padding: 1px 3px; font-size: 12px; font-weight: 650; color: #31596b; }
-      #choices { gap: 4px; }
+      #prefs > .atlas-display-label { padding: 1px 3px; font-size: 12px; font-weight: 650; color: #31596b; }
       #choices label { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 1px 5px;
         background: white; border: 1px solid #d4e4e4; border-radius: 6px; }
       #choices label:hover { border-color: #77aaa6; }
       #choices input { margin: 0; }
       #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
-        overscroll-behavior: contain; padding: 8px 10px 10px; }
+        overscroll-behavior: contain; padding: 8px 10px 10px;
+        scrollbar-width: thin; scrollbar-color: #b6cccb transparent; }
+      #tree > details { margin: 3px 0; }
+      #tree summary { border-radius: 8px; }
+      #tree > details > summary::before, #tree details details > summary::before {
+        flex: 0 0 30px; width: 30px; color: #63878a; font-size: 20px; }
+      #tree > a, #tree > details > summary a {
+        color: #164e57; font-weight: 700; }
+      #tree a { border-radius: 7px; color: #315d68; text-decoration: none; }
+      #tree > a, #tree summary a { padding: 7px 9px; }
+      #tree details > a { margin-left: 22px; padding: 6px 9px; }
+      #tree details details { margin: 2px 0 4px 11px; padding-left: 5px;
+        border-left: 1px solid #d9eae8; }
+      #tree details details > summary a { color: #245c65; font-weight: 600; }
+      #tree summary:hover, #tree a:hover { background: #eff8f6; }
+      #tree a[aria-current="page"] { color: #07535a; background: #d9f1ec;
+        box-shadow: inset 3px 0 #16877e; font-weight: 700; }
+      #tree a:focus-visible { outline: 2px solid #16877e; outline-offset: -2px; }
       #toggle { display: inline-flex; align-items: center; justify-content: center;
         width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #e4f8f4; }
       #toggle:hover, #toggle:focus-visible { background: #ffffff24; color: white; }

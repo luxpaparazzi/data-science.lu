@@ -11,6 +11,7 @@ type Topic = {
     creation_basis: string;
     last_major_update_on: string | null;
     change_type: string;
+    blog_status: "new" | "updated" | "excluded";
     change_summary: string[];
   };
 };
@@ -71,6 +72,10 @@ const topics = catalogTopics<Topic>(catalog).map(({ topic }) => topic);
 const entries = [];
 for (const topic of topics) {
   const { id, seo, share, editorial, open_graph: og } = topic;
+  if (!["new", "updated", "excluded"].includes(editorial?.blog_status)) {
+    throw new Error(`Invalid Atlas blog status for ${id}`);
+  }
+  if (editorial.blog_status === "excluded") continue;
   const date = editorial?.last_major_update_on ?? editorial?.created_on;
   const validStrings = (items: unknown) => Array.isArray(items) && items.length > 0 &&
     items.every((value) => typeof value === "string" && value.trim());
@@ -82,7 +87,6 @@ for (const topic of topics) {
       og.image_url !== `https://www.data-science.lu/data-atlas/${og.image_path}` ||
       !date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       !["confirmed", "release_history", "first_recorded"].includes(editorial.creation_basis) ||
-      !["new", "updated"].includes(editorial.change_type) ||
       !validStrings(editorial.change_summary) || editorial.change_summary.length < 2 ||
       editorial.change_summary.length > 4) {
     throw new Error(`Invalid Atlas blog metadata for ${id}`);
@@ -108,11 +112,12 @@ for (const topic of topics) {
     "atlas-summary": editorial.change_summary,
     "atlas-keywords": [...new Set(seo.keywords)],
     "atlas-hashtags": [...new Set(share.hashtags.map((tag) => tag.replace(/^#+/, "")))],
-    "atlas-change-type": editorial.change_type,
+    "atlas-change-type": editorial.blog_status,
     "atlas-creation-basis": editorial.creation_basis,
     "atlas-generated": true,
   });
 }
+entries.sort((a, b) => b.date.localeCompare(a.date));
 for (const language of ["en", "fr", "de"]) {
   const path = `_translations/blog-${language}.yml`;
   const metadata = JSON.parse(await Deno.readTextFile(path));

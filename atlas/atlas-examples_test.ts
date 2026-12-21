@@ -1,5 +1,57 @@
 import { atlasPages, contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 
+const join = (...parts: string[]) => parts.map((part) =>
+  part.replaceAll("/", Deno.build.os === "windows" ? "\\" : "/")).join(Deno.build.os === "windows" ? "\\" : "/");
+
+Deno.test("new Python and SQLite examples are pre-executed without review lists", async () => {
+  const root = Deno.cwd();
+  const temp = await Deno.makeTempDir({ prefix: "atlas-example-build-" });
+  try {
+    for (const dir of ["assets/data_atlas/sample_data", "atlas/runtime", "node_modules/sql.js/dist"]) {
+      await Deno.mkdir(join(temp, dir), { recursive: true });
+    }
+    await Deno.copyFile(
+      join(root, "assets/data_atlas/sample_data/studio_passes.sqlite"),
+      join(temp, "assets/data_atlas/sample_data/studio_passes.sqlite"),
+    );
+    for (const file of ["sql-wasm.js", "sql-wasm.wasm"]) {
+      await Deno.copyFile(join(root, "node_modules/sql.js/dist", file), join(temp, "node_modules/sql.js/dist", file));
+    }
+    const catalog = {
+      root_pages: [{
+        id: "fixture",
+        name: "Example topic",
+        examples: [
+          { title: "Python example", language: "Python", code: 'print("Python result")', required_files: [], required_packages: [] },
+          { title: "SQL example", language: "SQL", dialect: "SQLite", code: "SELECT 42 AS answer;", database: "sample_data/studio_passes.sqlite" },
+          { title: "External runtime", language: "Python", code: "import torch", required_files: [],
+            required_packages: ["torch"], browser_blockers: ["pytorch_runtime"], browser_reason: "Run locally with torch" },
+        ],
+      }],
+      chapters: [],
+    };
+    await Deno.writeTextFile(join(temp, "assets/data_atlas/infographics.json"), JSON.stringify(catalog));
+    await Deno.writeTextFile(join(temp, "atlas/runtime/atlas-git-output.json"), "{}");
+    for (const script of ["build-atlas-examples.js", "build-atlas-sql.js"]) {
+      const result = await new Deno.Command("node", {
+        args: [join(root, "atlas", script)], cwd: temp, stdout: "piped", stderr: "piped",
+      }).output();
+      if (!result.success) throw new Error(`${script} failed: ${new TextDecoder().decode(result.stderr)}`);
+    }
+    const python = JSON.parse(await Deno.readTextFile(join(temp, "atlas/runtime/atlas-example-results.json")));
+    const sql = JSON.parse(await Deno.readTextFile(join(temp, "atlas/runtime/atlas-sql-results.json")));
+    if (python["Example topic\0Python example"]?.stdout?.join("\n") !== "Python result" ||
+        sql.examples["Example topic\0SQL example"]?.tables?.[0]?.values?.[0]?.[0] !== 42) {
+      throw new Error("Missing pre-executed results for new catalogue examples");
+    }
+    if (!python["Example topic\0External runtime"]?.error?.includes("Run locally with torch")) {
+      throw new Error("Unavailable runtimes must be reported in the example output");
+    }
+  } finally {
+    await Deno.remove(temp, { recursive: true });
+  }
+});
+
 Deno.test("contextual catalogue pages retain the same order and shared chapter identities", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const plain = atlasPages(catalog);
@@ -15,6 +67,15 @@ Deno.test("contextual catalogue pages retain the same order and shared chapter i
         throw new Error(`Missing shared chapter or group context for ${chapter.id}`);
       }
     }
+  }
+});
+
+Deno.test("chapters without a further page do not create an empty topic", () => {
+  const chapter = { landing_page: { id: "intro" }, infographics: [{ id: "topic" }] };
+  const catalog = { root_pages: [], chapters: [chapter] };
+  const contextual = contextualAtlasPages(catalog);
+  if (contextual.length !== 2 || contextual.some((topic: { id?: string }) => !topic.id)) {
+    throw new Error("A missing chapter footer must not create a topic");
   }
 });
 

@@ -109,6 +109,7 @@ format:
       - _translations/analytics.html
       - _translations/share-head.html
     include-after-body:
+      - _translations/adsense-placement.html
       - _translations/available-pages.html
       - _translations/navigation.html
       - _translations/publication-date.html

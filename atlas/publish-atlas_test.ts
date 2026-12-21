@@ -56,6 +56,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("atlas/runtime/atlas-catalog.js", "site runtime");
     await write("atlas/runtime/atlas-share.js", "const topics = /*ATLAS_PINTEREST_TOPICS*/ [];");
     await write("atlas/runtime/atlas-reader.css", "body { color: red; }");
+    await Deno.mkdir(`${root}/_translations`, { recursive: true });
+    for (const name of ["adsense.html", "adsense-placement.html"]) {
+      await Deno.copyFile(new URL(`../_translations/${name}`, import.meta.url), `${root}/_translations/${name}`);
+    }
     await Deno.copyFile(new URL("./runtime/atlas-tools.js", import.meta.url), `${root}/atlas/runtime/atlas-tools.js`);
     await Deno.copyFile(new URL("./runtime/atlas-tools.css", import.meta.url), `${root}/atlas/runtime/atlas-tools.css`);
     await Deno.copyFile(new URL("./runtime/atlas-experiments.js", import.meta.url), `${root}/atlas/runtime/atlas-experiments.js`);
@@ -84,7 +88,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     );
     await write("_site/business-intelligence-foundations.html", "old page");
     await write("_site/stats-foundations.html", "old page");
-    await write("_site/index.html", '<html><head><title>Home</title><link rel="canonical" href="https://www.data-science.lu/index.html"></head><body><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></body></html>');
+    await write("_site/index.html", `<html><head><title>Home</title><link rel="canonical" href="https://www.data-science.lu/index.html">
+      <script>document.addEventListener('DOMContentLoaded', function () { cookieconsent.run({"consent_type":"express","page_load_consent_levels":["strictly-necessary"]}); });</script>
+      </head><body><div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></body></html>`);
     await write("_site/fr/index.html", '<html lang="fr"><head><title>Accueil</title><link rel="canonical" href="https://www.data-science.lu/fr/index.html"></head><body></body></html>');
     await write("_site/de/index.html", '<html lang="de"><head><title>Start</title><link rel="canonical" href="https://www.data-science.lu/de/index.html"></head><body></body></html>');
     await write("_site/blog.html", '<html><head><title>Blog</title><link rel="canonical" href="https://www.data-science.lu/blog.html"></head><body></body></html>');
@@ -178,6 +184,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !share.includes('src="/assets/atlas-topic.js"') ||
           (topic.png_path && !share.includes(`src="/assets/data_atlas/${topic.png_path}"`))) {
         throw new Error(`Invalid static topic page for ${topic.id}`);
+      }
+      if ((share.match(/src="\/assets\/adsense-placement\.js"/g) ?? []).length !== 1 ||
+          !share.includes('type="text/plain" cookie-consent="targeting" src="/assets/adsense-placement.js"') ||
+          !share.includes('type="text/plain" cookie-consent="targeting" async src="https://pagead2.googlesyndication.com/') ||
+          !share.includes('"consent_type":"express"') || !share.includes('id="open_preferences_center"')) {
+        throw new Error(`Missing consent-gated advertisement or preferences for ${topic.id}`);
       }
       if (topic.explanation?.summary && !share.includes(escape(topic.explanation.summary))) {
         throw new Error(`Missing topic explanation for ${topic.id}`);

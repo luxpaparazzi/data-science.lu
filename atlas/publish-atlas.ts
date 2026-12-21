@@ -314,6 +314,19 @@ const directoryCard = (data: DirectoryShare, html: string) => {
     `</dl></details></article>`;
 };
 const topicCards: string[] = [];
+const homeHtml = await Deno.readTextFile("_site/index.html");
+const consentSetup = homeHtml.match(
+  /<script\b[^>]*>\s*document\.addEventListener\('DOMContentLoaded', function \(\) \{\s*cookieconsent\.run\([\s\S]*?<\/script>/,
+)?.[0];
+if (!consentSetup) throw new Error("Missing Quarto cookie consent configuration");
+const adsenseLoader = await Deno.readTextFile("_translations/adsense.html");
+const adsensePlacement = await Deno.readTextFile("_translations/adsense-placement.html");
+const consentHead = `<script src="/site_libs/cookie-consent/cookie-consent.js"></script>
+<link rel="stylesheet" href="/site_libs/cookie-consent/cookie-consent.css">
+${consentSetup}
+${adsenseLoader}`;
+const consentFooter = `<footer><a href="#" id="open_preferences_center">Cookie Preferences</a></footer>
+${adsensePlacement}`;
 const pinterestIds: string[] = [];
 await Deno.mkdir("_site/share", { recursive: true });
 for (const topic of topics) {
@@ -467,6 +480,7 @@ for (const topic of topics) {
     <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
     <link rel="stylesheet" href="/assets/atlas-share.css">
     <link rel="stylesheet" href="/assets/atlas-topic.css">
+    ${consentHead}
 ${metadata}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
   </head>
@@ -488,6 +502,7 @@ ${metadata}
     <script type="application/json" id="atlas-topic-data">${topicData}</script>
     <script src="/assets/atlas-share.js" defer></script>
     <script src="/assets/atlas-topic.js" defer></script>
+    ${consentFooter}
   </body>
 </html>
 `;
@@ -786,10 +801,12 @@ await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
 <link rel="stylesheet" href="/assets/atlas-share.css"><link rel="stylesheet" href="/assets/atlas-topic.css">
-<link rel="stylesheet" href="/assets/atlas-share-directory.css"></head>
+<link rel="stylesheet" href="/assets/atlas-share-directory.css">
+${consentHead}</head>
 <body><header class="atlas-topic-header"><a href="/">Data-Science.lu</a><a href="${atlas}">The Data Atlas</a></header>
 <main><h1>Sharable pages</h1><p>Browse the social images, metadata and sharing links for site pages and Atlas topics.</p>
 <h2>Site pages</h2><div class="share-directory-list">${siteCards.join("\n")}</div>
 <h2>Atlas topics</h2><div class="share-directory-list">${topicCards.join("\n")}</div></main>
 <script src="/assets/atlas-share.js" defer></script><script src="/assets/atlas-share-directory.js" defer></script>
+${consentFooter}
 </body></html>`);

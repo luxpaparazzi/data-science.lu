@@ -31,7 +31,7 @@ export function createStaticAtlasRenderer(catalog) {
     render(id) {
       const topic = byId.get(id);
       if (!topic) throw new Error(`Unknown Atlas topic: ${id}`);
-      const { className, html } = renderer.renderTopic(topic, pages.indexOf(topic));
+      const { className, html } = renderer.renderTopic(topic, pages.indexOf(topic), true);
       return `<section class="${escape(className)}" data-atlas-topic="${escape(id)}" aria-label="${escape(topic.name)}">${html}</section>`;
     },
   };

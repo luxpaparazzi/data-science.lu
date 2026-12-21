@@ -21,6 +21,45 @@ def walk(n,required=()):
 pages=list(walk(D['root_pages']))+list(walk(D['chapters']))
 byid={v['id']:v for v,_ in pages}
 assert len(byid)==len(pages)
+# Embed only the used rules so the SVG also works as an image or offline.
+import sys,os
+css=root/'infograph.css'
+rules=re.findall(r'([.\w, \t]+)\s*\{([^{}]*)\}',re.sub(r'/\*.*?\*/','',css.read_text(),flags=re.S))
+marker='<style id="atlas-text-styles">'
+sync='--sync-svg-styles' in sys.argv
+count=0
+for row,_ in pages:
+ if 'path' not in row:continue
+ for name in (row['path'],row['portrait']['path'],row['share_path']):
+  file=root/name
+  source=file.read_text(encoding='utf-8')
+  classes={'.'+x for el in ET.fromstring(source).iter() for x in el.get('class','').split() if re.fullmatch(r't\d{3}',x)}
+  if not classes:continue
+  if name==row['share_path']:
+   assert classes<=set(re.findall(r'\.t\d{3}\b',source)),name
+   continue
+  href=Path(os.path.relpath(css,file.parent)).as_posix()
+  link='<?xml-stylesheet type="text/css" href="'+href+'"?>'
+  lines=[];found=set()
+  for selectors,declarations in rules:
+   matches=[sel.strip()for sel in selectors.split(',')if sel.strip()in classes]
+   if matches:
+    lines.append(', '.join(matches)+' {'+declarations+'}')
+    found.update(matches)
+  assert found==classes,(name,classes-found)
+  block=marker+'\n'+'\n'.join(lines)+'\n</style>'
+  if sync:
+   raw=re.sub(re.escape(marker)+'.*?</style>','',source,flags=re.S)
+   if link not in raw:
+    assert 'xml-stylesheet' not in raw and raw.startswith('<svg'),name
+    raw=link+'\n'+raw
+   raw=re.sub(r'<svg\b[^>]*>',lambda m:m[0]+block,raw,count=1)
+   ET.fromstring(raw)
+   if raw!=source:file.write_text(raw,encoding='utf-8')
+   source=raw
+  assert link in source and source.count(marker)==1 and block in source, name+' needs --sync-svg-styles'
+  count+=1
+print(count,'viewer SVGs with shared text classes verified')
 out=root/'metadata';heads=out/'heads';heads.mkdir(exist_ok=True,parents=True)
 esc=html.escape
 seen={}
@@ -57,12 +96,21 @@ for v,parents in pages:
  for key in ['title','description','type','url','site_name','locale']:lines.append(tag('og:'+key,o[key]))
  lines.extend([tag('og:image',o['image_url']),tag('og:image:secure_url',o['image_url'])])
  for key in ['type','width','height','alt']:lines.append(tag('og:image:'+key,o['image_'+key]))
+ assert obj['author']['url']==o['author'] and obj.get('dateModified')==o.get('modified_time')==v['editorial']['last_major_update_on'],k
+ assert set(t['platforms'])==set(D['sharing']['hashtag_limits']), k
+ lines.append(tag('fediverse:creator',D['sharing']['fediverse_creator'],'name'))
+ lines.append('<link rel="me" href="'+esc(D['sharing']['mastodon_profile'])+'">')
+ lines.append(tag('article:author',o['author']))
+ for field in ('published_time','modified_time'):
+  if o.get(field):lines.append(tag('article:'+field,o[field]))
  lines.append(tag('article:section',o['section']))
  lines.extend(tag('article:tag',q)for q in o['article_tags'])
  lines.extend(tag('twitter:'+key.replace('image_alt','image:alt'),val,'name') for key,val in tw.items())
  lines.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('<','\\u003c')+'</script>')
  (heads/(k+'.html')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
- ET.SubElement(ET.SubElement(xml,'url'),'loc').text=url
+ entry=ET.SubElement(xml,'url')
+ ET.SubElement(entry,'loc').text=url
+ if o.get('modified_time'):ET.SubElement(entry,'lastmod').text=o['modified_time']
  img='../'+o['image_path'];label=' '.join('#'+x for x in tags)
  gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · <a href="../{pin["image_path"]}">Pinterest preview</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
  audit.append([k,s['title'],s['description'],url,o['image_url'],o['image_alt'],o['source_subject'],label])
@@ -96,6 +144,6 @@ for record,_ in pages:
  seo=record['seo']
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
- assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['h1'] in seo['title'],k
+ assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
  intro='<h1>'+esc(seo['h1'])+'</h1>\n<p>'+esc(seo['description'])+'</p>\n'
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')

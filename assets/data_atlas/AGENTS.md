@@ -29,7 +29,7 @@ Name the general concept in the title. Start the graphic with a plain definition
 
 When tools serve the same purpose, state that shared purpose once in tools.intro. Then compare them on identical criteria with a single task. Specify where the rule lives, who benefits and any edition restrictions. Omit a tool unless a distinct reason for choosing it can be stated. For complementary tools, identify their different jobs. Never fill a quota. Keep general vendor descriptions in the directory. A software licence does not tell readers which features are free.
 
-Only mark an update when a returning reader can learn or do something materially new. Document that difference in change_summary. Changing examples, tool lists, references, code style, typography or navigation alone does not qualify. Keep the original creation date. Revisions on the creation day remain new. When uncertain, retain the previous editorial date. Compare the previous lesson with the revision before dating it. A new interactive experiment or runnable workflow qualifies only when it lets readers investigate a new relationship or make a new decision. Bug fixes and resource maintenance always preserve the date.
+Before dating a revision, ask what a returning reader can now learn or do. Apply the editorial history and blog rules below. When uncertain, retain the previous editorial date.
 
 Review external resources by learning objective. Give each source a specific job, such as a visual explanation, primary reference or guided exercise. Keep the strongest match for each job and place each lesson at its most relevant topic. Test destinations and video availability. Distinguish access restrictions from broken links. Keep tool pricing and plan comparisons out of conceptual reading lists.
 
@@ -45,13 +45,33 @@ List a tool or resource only if it directly helps carry out the task taught on t
 
 ## Editorial history and blog display
 
-Maintain an editorial object on every page in infographics.json, including chapter introductions, study guides and the directory. Use ISO dates (YYYY-MM-DD) in Europe/Luxembourg.
+Keep `infographics.json` as the sole catalogue. Follow its `blog_policy`. Never generate a separate blog JSON. Maintain an `editorial` object on every page, including overviews, study guides and the directory. Use ISO dates (YYYY-MM-DD) in Europe/Luxembourg.
 
-- Set created_on once, on creation. Use creation_basis confirmed for documented dates. The historical import uses release_history for dates inferred between archived snapshots and first_recorded where the earliest snapshot already contains the page. Display these as approximate or first recorded respectively. Keep first_seen_release as provenance. Correct inferred dates only with stronger evidence.
-- For a new page set change_type to new and last_major_update_on to null. Describe the new material in change_summary, an array of two to four short plain-text lines. Say what the reader can learn and give a concrete example.
-- Only a substantive teaching change warrants updated. A revised example qualifies only if it teaches an additional skill or a new decision. Set last_major_update_on only for a material teaching change after the creation day. Same-day edits remain part of the new entry. Replace the summary with a specific description of what changed and why it matters. Review the content diff before release.
-- Preserve the entire editorial object through typo corrections, bug fixes, clipping and layout repairs, new URLs and resources, routine tool list maintenance, SEO, social metadata, hashtags, rebuilds and version changes. Never derive editorial dates from file timestamps or build dates.
-- Use infographics.json as the sole catalogue. Never generate or distribute a separate blog JSON. Traverse page records with share and editorial in root_pages then chapters. Render one entry per page, sorted newest first by editorial.last_major_update_on or editorial.created_on when null. Keep traversal order for ties. Link seo.h1 to share.url, use open_graph.image_url for the image and display editorial.change_type and editorial.change_summary. Preserve creation_basis qualifiers. Compare editorial records against the previous release, synchronise atlas-offline.js and run python metadata_release.py with assertions enabled.
+### Public blog eligibility
+
+Use `editorial.blog_status` for both inclusion and the public label. Assign exactly one of these values.
+
+| Value | When to use it |
+| --- | --- |
+| `excluded` | Every Atlas, chapter and subgroup overview, even after a substantial rewrite. Set `editorial.blog_exclusion_reason` to `overview`. Keep the page in Atlas navigation and search. Never announce overview additions individually or in a grouped blog post. |
+| `new` | A genuinely new, independently useful subject. Check earlier releases, page aliases, redirects and lesson content before assigning this status. |
+| `updated` | A substantial teaching revision or a dedicated lesson split from existing material. For a split, set `editorial.split_from` to the source page ID and explain what the reader gains. |
+
+Classify pages by purpose. A standalone lesson such as Reinforcement Learning remains eligible even when it occupies a navigation heading. Renaming, moving or reordering a lesson preserves its publication history. A new filename, ID or URL alone never establishes a new subject.
+
+### Page history and dates
+
+1) Set `created_on` once. Preserve `first_seen_release` and `creation_basis`. Use `confirmed` for documented dates, `release_history` for dates inferred between archived snapshots and `first_recorded` when the earliest available snapshot already contains the page. Display inferred dates as approximate and first-recorded dates as such. Correct inferred dates only with stronger evidence.
+2) A newly created page starts with `change_type` set to `new` and `last_major_update_on` set to null. These fields describe the page history. For example, Testing Intent Classification was split from Conversational AI. Its public status is `updated` and its source is `conversational_ai`, even on its creation day. Never invent an earlier creation date or a second date to force a public label.
+3) Compare the lesson with the previous release. Only a new concept, substantially clearer explanation, additional skill or new decision warrants a major update. An interactive experiment qualifies when readers can investigate a new relationship. For a qualifying change after the creation day, set `last_major_update_on` to the actual change date and `change_type` to `updated`. Update the public status of eligible lessons. Same-day revisions keep the original page dates.
+4) Preserve the editorial record for bug fixes, minor corrections, links, resource changes, routine tool maintenance, equivalent code rewrites, typography, clipping, layout, navigation, SEO, social metadata, rebuilds and version changes. Never derive publication dates from file timestamps or build dates.
+5) Write `change_summary` as two to four short plain-text lines describing the learning benefit and a concrete example. For a revision, explain what changed and why it matters.
+
+### Blog rendering and release checks
+
+1) Traverse records with `share` and `editorial` in `root_pages`, then `chapters`. Include only statuses in `blog_policy.include_statuses`. Exclude all other records before building blog filters, counting, sorting or paginating.
+2) Render one entry per eligible page. Sort newest first using `last_major_update_on` or, when null, `created_on`. Preserve traversal order for ties. Link `seo.h1` to `share.url`, use `open_graph.image_url` and display `editorial.blog_status` and `editorial.change_summary`.
+3) Validate every status, overview exclusion and split source against the catalogue. Review changes in dates and public status against the previous release. Confirm that renamed or moved lessons have no duplicate entries and overview pages never appear in the feed. Synchronise `atlas-offline.js` and run `python metadata_release.py` with assertions enabled.
 
 ## ML terminology and prerequisites
 
@@ -201,7 +221,20 @@ Keep the approved stencil, stacked, horizontal and text-left SVG files at packag
 
 ## Shared infographic CSS
 
-Use the package root infograph.css for both viewer layouts. Reference it by relative xml-stylesheet processing instruction in each viewer SVG. Keep geometry and chart-specific attributes in the graphic. Keep the HTML interface styles separate. For every landscape SVG download, inline the applicable rules from infograph.css and the complete vector logo. Regenerate standalone assets after style changes. Check rendered equivalence and verify downloads without site files.
+Use the package root infograph.css for both viewer layouts. Reference it by relative xml-stylesheet processing instruction in each viewer SVG. Keep geometry and chart-specific attributes in the graphic. Keep the HTML interface styles separate. For every landscape SVG download, inline the applicable rules from infograph.css and the complete vector logo. Regenerate standalone assets after style changes. Check rendered equivalence and verify downloads without site files. After any SVG export or shared CSS change, run `python metadata_release.py --sync-svg-styles` to restore stylesheet references and embed the rules used by each viewer SVG. Render landscape and portrait views with external CSS blocked, check label contrast on coloured panels and regenerate affected social and Pinterest previews. Run the validator again without the sync option before packaging. Preserve editorial dates for these repairs.
+
+### Published reader sizing
+
+Keep the site layout aligned with the package reader. In the sitebuilder source for /assets/atlas-pages/atlas-page-reader.css, remove the desktop 100rem width override and use the following limits. Apply these rules after the existing layout rules.
+
+```css
+.atlas-view #content > section,
+.atlas-view #content figure { max-width: 68rem; margin-inline: auto; }
+.atlas-view #content[data-layout="portrait"] > section { max-width: 37rem; }
+.atlas-view #content[data-layout="portrait"] section figure { max-width: 28rem; }
+```
+
+Check at 390, 1280, 1440, 1920 and 2560 CSS pixels. Compare rendered label sizes against the actual surrounding page title, including nested SVG transforms, use instances and portrait crops. In a 1600-unit diagram keep primary headings at most 24 units, secondary labels 22 and ordinary prose 21. At a 400-unit portrait width use 16 for headings and 15 for body text. Keep mathematical expressions intact and check them visually. Allow room above and below each example and separate its lines. Adjust the height, clipping and clickable areas together. Recheck all derived images and the print hierarchy.
 
 ## Data access and preview
 
@@ -394,7 +427,7 @@ For every release, render both orientations in a browser and compare visible dia
 
 Audit the full catalogue on every build, including root pages, chapter and subject introductions, group landings, lessons, Go Further and the tools directory. Apply these rules to new and existing records. Treat missing metadata, broken inheritance and stale preview images as release defects.
 
-1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Generate #DataScienceLU #TheDataAtlas when composing the post. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
+1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Keep the branding tags available in the catalogue. Use only the selected destination’s share.platforms fields when composing a post. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
 2. Maintain a distinct, descriptive search title, page-specific summary, natural keyword phrases, heading, language, canonical HTTPS URL, robots policy and internal links. Give each Go Further page a recognisable topic. Keep keyword phrases separate from hashtags. Never invent publication dates, ratings, authors, credentials or social handles. Use verified authorship and actual publication and modification dates when available. Derive counts from the catalogue.
 3. Render a complete head in the initial HTML. Keep the canonical, share URL, og:url, sitemap and JSON-LD URLs identical. Include Open Graph title, description, type, site, locale, article section and tags, absolute image URL, MIME type, dimensions and descriptive alt text. Supply matching large-image X/Twitter metadata. Use accurate WebPage, Article, LearningResource, ImageObject and BreadcrumbList structured data consistent with visible content. Expose a real heading, visible text, accessible image descriptions and crawlable links. Include canonical pages in the sitemap. Avoid duplicate theme metadata, fragment-only URLs and client-only replacements.
 4. Every 1200 × 630 PNG social preview must prominently display the original Data-Science.lu logo, legible topic title, concise explanatory text and a meaningful excerpt of the actual infographic. For text-only pages use a closely related Atlas graphic, record the source and verify the connection. Preserve complete labels and diagrams, with safe margins. Keep png/<id>_social.png separate from the full download. Rebuild previews after changing text, counts, graphics, navigation, branding or crops. Review every rendered card at full size and feed scale.
@@ -402,7 +435,7 @@ Audit the full catalogue on every build, including root pages, chapter and subje
 
 ## Blog categories and search topics
 
-Use blog_category for the blog category filter. Choose one established discipline per page. Group Python, SQL and Git under Tools. Keep Data Atlas for the overview. Use seo.keywords for topic filters. Never turn hashtags, tools mentioned in passing, examples or names from resource lists into categories.
+Use blog_category for the blog category filter. Choose one established discipline per page. Group Python, SQL and Git under Tools. Keep Data Atlas as the overview’s catalogue category. Excluded pages never contribute to blog filters. Use seo.keywords for topic filters. Never turn hashtags, tools mentioned in passing, examples or names from resource lists into categories.
 
 Choose the specific subject a reader comes to learn as seo.primary_topic and the first seo.keywords entry. Include additional phrases only for substantial co-topics. Most pages need one to three. Test each phrase by asking whether a reader searching for that topic would learn it here. Avoid quotas, redundant variants and keyword stuffing. Keep JSON-LD keywords and Open Graph article tags in sync. Preserve the separate social hashtag rules.
 
@@ -517,24 +550,25 @@ Use each record’s `open_graph.image_path` for both Open Graph and Twitter card
 
 ### 4. Prefill an editable post where supported
 
-`share.text` is the caption without a URL. The values in `share.hashtags` omit the hash symbol. Append each once. Pass raw values to URLSearchParams, which encodes them. The canonical URL, the link handed to each platform and og:url must match.
+`share.text` is the caption without a URL. The values in `share.hashtags` omit the hash symbol. Use share.platforms[network] for caption, text, hashtags, title, tag, body and media where present. Keep the full catalogue tag list out of generated posts. Pass raw values to URLSearchParams, which encodes them. The canonical URL, the link handed to each platform and og:url must match.
 
 ```js
 function shareOptions(page, origin) {
   const url = pageURL(page, origin);
-  const tags = page.share.hashtags.map(h => "#" + h).join(" ");
-  const text = [page.share.text, tags].filter(Boolean).join("\n\n");
+  const platforms = page.share.platforms;
+  const compose = p => [p.text || p.caption, (p.hashtags || []).map(h => "#" + h).join(" ")].filter(Boolean).join("\n\n");
+  const text = compose(platforms.linkedin);
   const post = text + "\n\n" + url;
   const link = (base, values) => base + "?" + new URLSearchParams(values);
   return {
     text, post, url,
     linkedin: link("https://www.linkedin.com/sharing/share-offsite/", {url}),
     facebook: link("https://www.facebook.com/sharer/sharer.php", {u: url}),
-    telegram: link("https://t.me/share/url", {url, text}),
-    x: link("https://twitter.com/intent/tweet", {url, text}),
-    bluesky: link("https://bsky.app/intent/compose", {text: post}),
-    whatsapp: link("https://wa.me/", {text: post}),
-    native: {title: page.open_graph.title, text, url}
+    telegram: link("https://t.me/share/url", {url, text: platforms.telegram.text}),
+    x: link("https://twitter.com/intent/tweet", {url, text: compose(platforms.x)}),
+    bluesky: link("https://bsky.app/intent/compose", {text: compose(platforms.bluesky) + "\n\n" + url}),
+    whatsapp: link("https://wa.me/", {text: platforms.whatsapp.text + "\n\n" + url}),
+    native: {...platforms.native, url}
   };
 }
 ```

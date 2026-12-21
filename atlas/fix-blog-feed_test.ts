@@ -6,13 +6,14 @@ Deno.test("Atlas RSS links are corrected without changing ordinary items", async
   const ordinary = `<item><link>${site}/article.html</link><guid>${site}/article.html</guid></item>`;
   const image = `${site}/data-atlas/png/data_cleaning_social.png`;
   const atlas = `<item><link>${site}/</link><guid>${site}/</guid><media:content url="${image}" /></item>`;
-  const pinterest = `${site}/data-atlas/pinterest/data_cleaning_pinterest.png`;
+  const pinterest = `${site}/data-atlas/png/data_cleaning_pinterest.png`;
   const atlasPinterest = `<item><link>${site}/</link><guid>${site}/</guid><media:content url="${pinterest}" /></item>`;
   try {
     await Deno.mkdir(`${root}/_site`);
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
     await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify({
-      root_pages: [{ id: "data_cleaning", editorial: {}, open_graph: { image_url: image }, share: { url: `${site}/data-atlas/data_cleaning/` } }],
+      root_pages: [{ id: "data_cleaning", editorial: {}, open_graph: { image_url: image },
+        pinterest: { image_url: pinterest }, share: { url: `${site}/data-atlas/data_cleaning/` } }],
       chapters: [],
     }));
     await Deno.writeTextFile(`${root}/_site/blog.xml`, `<rss>${ordinary}${atlas}${atlasPinterest}</rss>`);

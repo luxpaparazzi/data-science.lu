@@ -173,7 +173,9 @@ type Topic = {
   png_path?: string;
   share_path?: string;
   path?: string;
-  portrait?: { path: string };
+  width?: number;
+  height?: number;
+  portrait?: { path: string; width: number; height: number };
   heading?: { title: string; subtitles: string[] };
   related?: string[];
   intro?: string;
@@ -195,10 +197,13 @@ type Topic = {
   open_graph: {
     title: string; description: string; type: string; site_name: string; locale: string;
     section: string; image_path: string; image_type: string; image_width: number; image_height: number; image_alt: string;
-    url: string; image_url: string; article_tags: string[];
+    url: string; image_url: string; article_tags: string[]; author: string; modified_time?: string;
   };
-  share: { url_path: string; url: string; text: string; hashtags: string[] };
-  editorial: Editorial;
+  pinterest: { image_path: string; image_url: string; image_width: number; image_height: number; image_alt: string };
+  share: { url_path: string; url: string; text: string; hashtags: string[]; platforms: Record<string, unknown> & {
+    pinterest: { media: string }; linkedin: { caption: string; hashtags: string[] };
+  } };
+  editorial: Editorial & { blog_status: "new" | "updated" | "excluded" };
   twitter: { card: string; title: string; description: string; image: string; image_alt: string };
 };
 const topics: Topic[] = catalogTopics<Topic>(catalog).map(({ topic, chapter }) =>
@@ -251,8 +256,9 @@ await Deno.writeTextFile("_site/data-atlas.html", oldAtlas);
 
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-const profile = "https://mastodon.social/@datascience_lu";
-const creator = "@datascience_lu@mastodon.social";
+const profile: string = catalog.sharing.mastodon_profile;
+const creator: string = catalog.sharing.fediverse_creator;
+if (!profile || !creator) throw new Error("Missing Atlas Fediverse attribution");
 const publisherId = `${site}/#publisher`;
 const websiteId = `${site}/#website`;
 const personId = `${site}/about.html#person`;
@@ -298,19 +304,23 @@ const metadataRows = (html: string) => {
 };
 type DirectoryShare = { title: string; url: string; previewImage: string; previewSource: string;
   previewAlt: string; caption: string; hashtags?: string[]; label?: string; pageUrl?: string;
-  atlasTopic?: boolean; pinterestImage?: string };
+  atlasTopic?: boolean; pinterestImage?: string; pinterestSource?: string; pinterestAlt?: string; platforms?: Record<string, unknown>;
+  kind: "Data Atlas" | "Other"; language: string; category: string; filterHashtags?: string[]; debug?: unknown };
 const directoryCard = (data: DirectoryShare, html: string) => {
   const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+  const hashtags = data.filterHashtags ?? data.hashtags ?? [];
   const rows = metadataRows(html).map(([key, value]) =>
     `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd>`).join("");
-  return `<article class="share-directory-card"><h3>${escapeHtml(data.label ?? data.title)}</h3>` +
-    `<a href="${escapeHtml(data.previewSource)}"><img loading="lazy" src="${escapeHtml(data.previewSource)}" alt="${escapeHtml(data.previewAlt)}"></a>` +
+  return `<article class="share-directory-card" data-kind="${escapeHtml(data.kind)}" data-language="${escapeHtml(data.language)}" data-category="${escapeHtml(data.category)}"><h3>${escapeHtml(data.label ?? data.title)}</h3>` +
+    `<div class="share-directory-images"><figure><a href="${escapeHtml(data.previewSource)}"><img loading="lazy" src="${escapeHtml(data.previewSource)}" alt="${escapeHtml(data.previewAlt)}"></a><figcaption>Social preview</figcaption></figure>` +
+    (data.pinterestImage ? `<figure><a href="${escapeHtml(new URL(data.pinterestImage).pathname)}"><img loading="lazy" src="${escapeHtml(new URL(data.pinterestImage).pathname)}" alt="${escapeHtml(data.pinterestAlt ?? data.previewAlt)}"></a><figcaption>Pinterest</figcaption></figure>` : "") +
+    `</div>` +
     `<p><a href="${escapeHtml(new URL(data.pageUrl ?? data.url).pathname)}">Open page</a> ` +
     `<span class="share-directory-control"><button type="button" aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i></button>` +
     `<script type="application/json">${json}</script></span></p>` +
+    (hashtags.length ? `<div class="share-directory-hashtags">${hashtags.map((tag) => `<button type="button" data-share-hashtag="${escapeHtml(tag)}">#${escapeHtml(tag)}</button>`).join(" ")}</div>` : "") +
     `<details><summary>Metadata and sharing text</summary><dl>${rows}` +
     `<dt>Share caption</dt><dd>${escapeHtml(data.caption)}</dd>` +
-    `<dt>Hashtags</dt><dd>${escapeHtml((data.hashtags?.length ? data.hashtags : ["DataScienceLU", "TheDataAtlas", "DataAnalytics"]).map((tag) => `#${tag.replace(/^#+/, "")}`).join(" "))}</dd>` +
     `</dl></details></article>`;
 };
 const topicCards: string[] = [];
@@ -327,13 +337,26 @@ ${consentSetup}
 ${adsenseLoader}`;
 const consentFooter = `<footer><a href="#" id="open_preferences_center">Cookie Preferences</a></footer>
 ${adsensePlacement}`;
-const pinterestIds: string[] = [];
+const platformFields: Record<string, string[]> = {
+  linkedin: ["caption", "hashtags"], facebook: ["caption", "hashtags"], reddit: ["title"],
+  x: ["text", "hashtags"], bluesky: ["text", "hashtags"], threads: ["text", "tag"],
+  mastodon: ["text", "hashtags"], pinterest: ["title", "description", "media"],
+  whatsapp: ["text"], telegram: ["text"], email: ["subject", "body"], native: ["title", "text"],
+};
 await Deno.mkdir("_site/share", { recursive: true });
 for (const topic of topics) {
   if (!/^[a-z0-9_-]+$/.test(topic.id) || !topic.name) {
     throw new Error(`Invalid Atlas topic: ${topic.id}`);
   }
   const { seo, open_graph: og, share } = topic;
+  for (const [platform, fields] of Object.entries(platformFields)) {
+    const data = share?.platforms?.[platform] as Record<string, unknown> | undefined;
+    if (!data || fields.some((field) => field === "hashtags"
+      ? !Array.isArray(data[field]) || data[field].some((value: unknown) => typeof value !== "string" || !value.trim())
+      : typeof data[field] !== "string" || !(data[field] as string).trim())) {
+      throw new Error(`Invalid ${platform} sharing fields for ${topic.id}`);
+    }
+  }
   if (!seo?.title || !seo.h1 || !seo.primary_topic || !seo.description || !Array.isArray(seo.keywords) ||
       !og?.title || !og.description || !og.type || !og.site_name || !og.locale || !og.section ||
       !og.image_alt || og.image_type !== "image/png" || share?.url_path !== `/data-atlas/${topic.id}/` ||
@@ -364,24 +387,20 @@ for (const topic of topics) {
     throw new Error(`Inconsistent canonical or image URL for ${topic.id}`);
   }
   const imageUrl = og.image_url;
-  const pinterestPath = `pinterest/${topic.id}_pinterest.png`;
-  let pinterestImage: string | undefined;
-  let pinterestData: Uint8Array | undefined;
-  try {
-    pinterestData = await Deno.readFile(`_site/assets/data_atlas/${pinterestPath}`);
-  } catch (error) {
-    if (!(error instanceof Deno.errors.NotFound)) throw error;
+  const pin = topic.pinterest;
+  if (!pin || !/^png\/[a-z0-9_-]+\.png$/.test(pin.image_path) || !pin.image_alt ||
+      pin.image_url !== `${site}/data-atlas/${pin.image_path}` || share.platforms?.pinterest?.media !== pin.image_url) {
+    throw new Error(`Invalid Pinterest metadata for ${topic.id}`);
   }
-  if (pinterestData) {
-    if (pinterestData.length < 24 || !pngSignature.every((byte, index) => pinterestData[index] === byte)) {
-      throw new Error(`Invalid Pinterest PNG for ${topic.id}: ${pinterestPath}`);
-    }
-    await Deno.mkdir("_site/data-atlas/pinterest", { recursive: true });
-    await Deno.copyFile(`_site/assets/data_atlas/${pinterestPath}`, `_site/data-atlas/${pinterestPath}`);
-    pinterestIds.push(topic.id);
-    pinterestImage = `${site}/data-atlas/${pinterestPath}`;
+  const pinterestData = await Deno.readFile(`_site/assets/data_atlas/${pin.image_path}`);
+  const pinDimensions = new DataView(pinterestData.buffer, pinterestData.byteOffset, pinterestData.byteLength);
+  if (pinterestData.length < 24 || !pngSignature.every((byte, index) => pinterestData[index] === byte) ||
+      pinDimensions.getUint32(16) !== pin.image_width || pinDimensions.getUint32(20) !== pin.image_height) {
+    throw new Error(`Invalid Pinterest PNG for ${topic.id}: ${pin.image_path}`);
   }
-  for (const path of [imagePath, topic.path, topic.portrait?.path].filter((value): value is string => Boolean(value))) {
+  await Deno.mkdir("_site/data-atlas/pinterest", { recursive: true });
+  await Deno.copyFile(`_site/assets/data_atlas/${pin.image_path}`, `_site/data-atlas/pinterest/${topic.id}_pinterest.png`);
+  for (const path of [imagePath, pin.image_path, topic.path, topic.portrait?.path].filter((value): value is string => Boolean(value))) {
     if (path.startsWith("/") || path.split("/").includes("..")) throw new Error(`Invalid Atlas asset path for ${topic.id}`);
     await Deno.stat(`_site/assets/data_atlas/${path}`);
     const target = `_site/data-atlas/${path}`;
@@ -393,14 +412,25 @@ for (const topic of topics) {
   const webPage = graph.find((item) => item["@type"] === "WebPage");
   const lesson = graph.find((item) => Array.isArray(item["@type"]) && item["@type"].includes("LearningResource"));
   if (!webPage || !lesson) throw new Error(`Missing structured page or lesson for ${topic.id}`);
+  for (const image of Array.isArray(webPage.hasPart) ? webPage.hasPart : []) {
+    const dimensions = image.contentUrl === `${site}/data-atlas/${topic.path}` ? topic :
+      image.contentUrl === `${site}/data-atlas/${topic.portrait?.path}` ? topic.portrait : undefined;
+    if (dimensions && (image.width !== dimensions.width || image.height !== dimensions.height)) {
+      console.warn(`Correcting structured image dimensions from the Atlas graphic record: ${topic.id}`);
+      image.width = dimensions.width;
+      image.height = dimensions.height;
+    }
+  }
   webPage.isPartOf = { "@id": websiteId };
   webPage.publisher = { "@id": publisherId };
   lesson.publisher = { "@id": publisherId };
-  lesson.author = { "@id": personId };
   const dates = editorialDates(topic.editorial, topic.id);
-  delete lesson.datePublished;
-  delete lesson.dateModified;
-  if (dates.modified) lesson.dateModified = dates.modified;
+  const author = lesson.author as { "@id"?: string; name?: string; url?: string } | undefined;
+  if (lesson.datePublished !== undefined || lesson.dateModified !== dates.modified ||
+      og.modified_time !== dates.modified || author?.["@id"] !== personId || !author.name ||
+      author.url !== og.author || !lesson.educationalUse || !Array.isArray(lesson.teaches) || !lesson.teaches.length) {
+    throw new Error(`Inconsistent author or modification date for ${topic.id}`);
+  }
   graph.push(publisher, website);
   if (topic.twitter?.image !== imageUrl || !topic.twitter.card || !topic.twitter.title ||
       !topic.twitter.description || !topic.twitter.image_alt) {
@@ -453,14 +483,16 @@ for (const topic of topics) {
   });
   const topicData = JSON.stringify({
     id: topic.id, png_path: topic.png_path, share_path: topic.share_path,
-    open_graph: topic.open_graph, share: topic.share,
+    seo: topic.seo, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest, share: topic.share,
   }).replaceAll("<", "\\u003c");
   const metadata = [
-    tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", "Data-Science.lu"),
+    tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", og.site_name),
     tag("og:locale", og.locale), tag("og:title", og.title), tag("og:description", og.description),
     tag("og:image", imageUrl), tag("og:image:secure_url", imageUrl), tag("og:image:type", og.image_type),
     tag("og:image:width", width), tag("og:image:height", height), tag("og:image:alt", og.image_alt),
-    tag("article:section", og.section), ...og.article_tags.map((keyword) => tag("article:tag", keyword)),
+    tag("article:author", og.author), tag("article:section", og.section),
+    ...og.article_tags.map((keyword) => tag("article:tag", keyword)),
+    ...(og.modified_time ? [tag("article:modified_time", og.modified_time)] : []),
     tag("twitter:card", topic.twitter.card, "name"), tag("twitter:title", topic.twitter.title, "name"),
     tag("twitter:description", topic.twitter.description, "name"), tag("twitter:image", topic.twitter.image, "name"),
     tag("twitter:image:alt", topic.twitter.image_alt, "name"),
@@ -511,7 +543,12 @@ ${metadata}
   await Deno.writeTextFile(`_site${share.url_path}index.html`, html);
   topicCards.push(directoryCard({
     title: og.title, url: shareUrl, previewImage: imageUrl, previewSource: `/data-atlas/${imagePath}`,
-    previewAlt: og.image_alt, caption: share.text, hashtags: share.hashtags, atlasTopic: true, pinterestImage,
+    previewAlt: og.image_alt, caption: share.platforms.linkedin.caption,
+    hashtags: share.platforms.linkedin.hashtags, atlasTopic: true, pinterestImage: pin.image_url,
+    pinterestSource: `/data-atlas/${pin.image_path}`, pinterestAlt: pin.image_alt,
+    platforms: share.platforms, filterHashtags: share.hashtags,
+    debug: { seo: topic.seo, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest, share },
+    kind: "Data Atlas", language: "en", category: topic.blog_category,
   }, html));
   const old = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
     `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeHtml(shareUrl)}">` +
@@ -574,14 +611,7 @@ await Deno.writeTextFile(searchPath, JSON.stringify([...otherDocs, ...atlasDocs]
 await Deno.mkdir("_site/assets", { recursive: true });
 for await (const entry of Deno.readDir("atlas/runtime")) {
   if (!entry.isFile) throw new Error(`Unexpected Atlas runtime entry: ${entry.name}`);
-  if (entry.name === "atlas-share.js") {
-    const source = await Deno.readTextFile(`atlas/runtime/${entry.name}`);
-    const marker = "/*ATLAS_PINTEREST_TOPICS*/ []";
-    if (!source.includes(marker)) throw new Error("Missing Pinterest topic marker");
-    await Deno.writeTextFile(`_site/assets/${entry.name}`, source.replace(marker, JSON.stringify(pinterestIds)));
-  } else {
-    await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
-  }
+  await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
 }
 
 async function publishSampleFiles(source: string, target: string) {
@@ -746,7 +776,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   } else if (isBlog) {
     const listId = `${pageUrl}#topics`;
     page.mainEntity = { "@id": listId };
-    const ordered = [...topics].sort((a, b) =>
+    const ordered = topics.filter((topic) => topic.editorial.blog_status !== "excluded").sort((a, b) =>
       (b.editorial.last_major_update_on ?? b.editorial.created_on)
         .localeCompare(a.editorial.last_major_update_on ?? a.editorial.created_on));
     graph.push({
@@ -814,7 +844,8 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       title, label: social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
       pageUrl: canonical.replaceAll("&amp;", "&"), previewImage: imageUrl,
       previewSource: `/assets/social/${shared.image}`, previewAlt: shared.image_alt, caption: shared.description,
-      hashtags: shared.hashtags,
+      hashtags: shared.hashtags, kind: pathname === "/data-atlas/index.html" || pathname === "/atlas-topics.html" ? "Data Atlas" : "Other",
+      language: language.split("-")[0], category: "Site pages",
     }, html));
   }
 }
@@ -829,6 +860,12 @@ await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 ${consentHead}</head>
 <body><header class="atlas-topic-header"><a href="/">Data-Science.lu</a><a href="${atlas}">The Data Atlas</a></header>
 <main><h1>Sharable pages</h1><p>Browse the social images, metadata and sharing links for site pages and Atlas topics.</p>
+<div class="share-directory-filters" role="search" aria-label="Filter sharable pages">
+<label>Type <select id="share-filter-kind"><option value="">All types</option><option>Data Atlas</option><option>Other</option></select></label>
+<label>Language <select id="share-filter-language"><option value="">All languages</option><option value="en">English</option><option value="fr">French</option><option value="de">German</option></select></label>
+<label>Category <select id="share-filter-category"><option value="">All categories</option></select></label>
+<label>Hashtag <select id="share-filter-hashtag"><option value="">All hashtags</option></select></label>
+<button type="button" id="share-filter-clear">Clear filters</button></div><p id="share-filter-count" role="status" aria-live="polite"></p>
 <h2>Site pages</h2><div class="share-directory-list">${siteCards.join("\n")}</div>
 <h2>Atlas topics</h2><div class="share-directory-list">${topicCards.join("\n")}</div></main>
 <script src="/assets/atlas-share.js" defer></script><script src="/assets/atlas-share-directory.js" defer></script>

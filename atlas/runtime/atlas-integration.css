@@ -19,7 +19,7 @@
       #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
         overscroll-behavior: contain; padding: 8px 10px 10px;
         scrollbar-width: thin; scrollbar-color: #b6cccb transparent; }
-      #tree > details { margin: 3px 0; }
+      #tree > details { margin: 0; }
       #tree summary { border-radius: 8px; }
       #tree > details > summary::before, #tree details details > summary::before {
         flex: 0 0 30px; width: 30px; color: #63878a; font-size: 20px; }
@@ -27,6 +27,10 @@
         color: #164e57; font-weight: 700; }
       #tree a { border-radius: 7px; color: #315d68; text-decoration: none; }
       #tree > a, #tree summary a { padding: 7px 9px; }
+      #tree > a, #tree > details > summary a { padding-block: 3px; }
+      @media (pointer: coarse) {
+        #tree > a, #tree > details > summary a { padding-block: 7px; }
+      }
       #tree details > a { margin-left: 22px; padding: 6px 9px; }
       #tree details details { margin: 2px 0 4px 11px; padding-left: 5px;
         border-left: 1px solid #d9eae8; }
@@ -83,9 +87,11 @@
         aside, aside.show { display: flex; position: static; width: auto; box-shadow: none; }
         #menu, .atlas-close { display: none; }
       }
-      @media (min-width: 1200px) and (orientation: landscape) {
-        #content > section { max-width: 100rem; margin-inline: 0; }
-        figure { max-width: 100rem; }
+      #content figure { max-width: 68rem; margin-inline: auto; }
+      #content[data-layout="portrait"] > section { max-width: 37rem; }
+      #content[data-layout="portrait"] section figure { max-width: 28rem; }
+      @media (min-width: 1200px) {
+        #content[data-layout="original"] > section { margin-inline: 0 auto; }
       }
       @media (min-width: 900px) {
         article > header { flex-wrap: nowrap; padding: 2px 6px; }

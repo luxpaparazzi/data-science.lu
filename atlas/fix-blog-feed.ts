@@ -3,8 +3,8 @@ import { catalogTopics } from "./catalog-topics.ts";
 const site = "https://www.data-science.lu";
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const urls = new Map<string, string>();
-for (const { topic } of catalogTopics<{ id: string; open_graph: { image_url: string }; share: { url: string } }>(catalog)) {
-  for (const image of [topic.open_graph.image_url, `${site}/data-atlas/pinterest/${topic.id}_pinterest.png`]) {
+for (const { topic } of catalogTopics<{ id: string; open_graph: { image_url: string }; pinterest: { image_url: string }; share: { url: string } }>(catalog)) {
+  for (const image of [topic.open_graph.image_url, topic.pinterest.image_url, `${site}/data-atlas/pinterest/${topic.id}_pinterest.png`]) {
     if (urls.has(image)) throw new Error(`Duplicate Atlas blog image: ${image}`);
     urls.set(image, topic.share.url);
   }

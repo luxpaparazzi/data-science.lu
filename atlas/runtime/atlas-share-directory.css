@@ -2,6 +2,15 @@
 .share-directory-card { border: 1px solid #ccdbe6; border-radius: .5rem; padding: 1rem; min-width: 0; }
 .share-directory-card h3 { margin-top: 0; }
 .share-directory-card img { display: block; width: 100%; height: auto; }
+.share-directory-card[hidden], .share-directory-list[hidden] { display: none; }
+.share-directory-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; align-items: start; }
+.share-directory-images figure { margin: 0; }
+.share-directory-images figcaption { font-size: .85rem; color: #526b79; }
+.share-directory-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.share-directory-filters label { display: grid; gap: .2rem; }
+.share-directory-filters select, .share-directory-filters button { min-height: 2.5rem; }
+.share-directory-hashtags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.share-directory-hashtags button { border: 0; background: transparent; color: #006e76; text-decoration: underline; cursor: pointer; padding: .2rem; }
 .share-directory-card dl { overflow-wrap: anywhere; }
 .share-directory-card dt { font-weight: 600; }
 .share-directory-card dd { margin: 0 0 .5rem; }

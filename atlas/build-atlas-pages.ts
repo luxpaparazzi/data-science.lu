@@ -26,11 +26,12 @@ const sqlResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-s
 const topics = (production ? renderer.pages : renderer.pages.slice(0, 5)).map((topic: {
   id: string; name: string; path?: string; width?: number; height?: number;
   hotspots?: unknown[]; wide?: unknown[]; portrait?: unknown; png_path?: string; share_path?: string;
-  open_graph: unknown; share: unknown; seo: { title: string };
+  open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
 }) => ({
   id: topic.id, name: topic.name, path: topic.path, width: topic.width, height: topic.height,
   hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path,
-  share_path: topic.share_path, open_graph: topic.open_graph, share: topic.share, title: topic.seo.title,
+  share_path: topic.share_path, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest,
+  share: topic.share, seo: topic.seo, title: topic.seo.title,
 }));
 const names = Object.fromEntries(renderer.pages.map((topic: { id: string; name: string }) => [topic.id, topic.name]));
 const siteHtml = await Deno.readTextFile(new URL("data-atlas/index.html", siteRoot));

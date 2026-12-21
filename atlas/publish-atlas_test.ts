@@ -31,12 +31,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       ].filter(Boolean)),
     ];
     await Deno.mkdir(`${root}/_site/assets/data_atlas/png`, { recursive: true });
-    await Deno.mkdir(`${root}/_site/assets/data_atlas/pinterest`, { recursive: true });
-    await Deno.copyFile(new URL("../assets/data_atlas/pinterest/data_disciplines_pinterest.png", import.meta.url),
-      `${root}/_site/assets/data_atlas/pinterest/data_disciplines_pinterest.png`);
     const imagePaths = topics.flatMap((topic: { png_path?: string; path?: string; portrait?: { path: string };
-      open_graph: { image_path: string } }) =>
-      [topic.open_graph.image_path, topic.png_path, topic.path, topic.portrait?.path]
+      open_graph: { image_path: string }; pinterest: { image_path: string } }) =>
+      [topic.open_graph.image_path, topic.pinterest.image_path, topic.png_path, topic.path, topic.portrait?.path]
         .filter((path): path is string => Boolean(path)));
     for (const path of new Set<string>(imagePaths)) {
       if (path.includes("/")) {
@@ -50,7 +47,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/assets/data_atlas/index.html", reader);
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
     await write("atlas/runtime/atlas-catalog.js", "site runtime");
-    await write("atlas/runtime/atlas-share.js", "const topics = /*ATLAS_PINTEREST_TOPICS*/ [];");
+    await write("atlas/runtime/atlas-share.js", "site sharing runtime");
     await write("atlas/runtime/atlas-reader.css", "body { color: red; }");
     await Deno.mkdir(`${root}/_translations`, { recursive: true });
     for (const name of ["adsense.html", "adsense-placement.html"]) {
@@ -171,6 +168,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !share.includes(`<meta property="og:image:width" content="${topic.open_graph.image_width}">`) ||
           !share.includes(`<meta property="og:image:height" content="${topic.open_graph.image_height}">`) ||
           !share.includes(`<meta property="og:image:alt" content="${escape(topic.open_graph.image_alt)}">`) ||
+          !share.includes(`<meta property="article:author" content="${escape(topic.open_graph.author)}">`) ||
+          (topic.open_graph.modified_time && !share.includes(`<meta property="article:modified_time" content="${topic.open_graph.modified_time}">`)) ||
           !share.includes(`<a href="${destination}">`) || !share.includes("<main>") ||
           !old.includes(`url=${topic.share.url_path}`) ||
           share.includes('name="robots" content="noindex')) {
@@ -212,6 +211,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           webPage.isPartOf?.["@id"] !== "https://www.data-science.lu/#website" ||
           lesson?.publisher?.["@id"] !== "https://www.data-science.lu/#publisher" ||
           lesson?.author?.["@id"] !== "https://www.data-science.lu/about.html#person" ||
+          lesson?.author?.name !== topic.seo.json_ld["@graph"].find((node: { "@type": string[] }) =>
+            Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")).author.name ||
+          !lesson?.educationalUse || !lesson?.teaches?.length ||
           lesson?.datePublished !== undefined ||
           lesson?.dateModified !== (topic.editorial.last_major_update_on ?? undefined) ||
           !publisher?.sameAs?.includes("https://mastodon.social/@datascience_lu") ||
@@ -386,12 +388,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     const blogGraph = JSON.parse(blog.match(/<script id="site-structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
     const blogItems = blogGraph["@graph"].find((item: { "@type": string }) => item["@type"] === "ItemList");
-    if (blogItems?.itemListElement?.length !== topics.length ||
-        blogItems.itemListElement.some((item: { item: string }) => !topics.some((topic: { share: { url: string } }) => item.item === topic.share.url))) {
+    const eligible = topics.filter((topic: { editorial: { blog_status: string } }) => topic.editorial.blog_status !== "excluded");
+    if (blogItems?.itemListElement?.length !== eligible.length ||
+        blogItems.itemListElement.some((item: { item: string }) => !eligible.some((topic: { share: { url: string } }) => item.item === topic.share.url))) {
       throw new Error("Blog structured listing does not match the Atlas catalogue");
     }
-    const generatedShare = await Deno.readTextFile(`${root}/_site/assets/atlas-share.js`);
-    if (!generatedShare.includes('["data_disciplines"]') ||
+    if (!(await Deno.stat(`${root}/_site/data-atlas/png/data_disciplines_pinterest.png`)).isFile ||
         !(await Deno.stat(`${root}/_site/data-atlas/pinterest/data_disciplines_pinterest.png`)).isFile) {
       throw new Error("Available Pinterest image was not published");
     }
@@ -403,14 +405,16 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         !directory.includes("<dt>og:image</dt>") || !directory.includes("<dt>canonical</dt>") ||
         !directory.includes("<dt>JSON-LD</dt>") || !directory.includes("<dt>robots</dt>") ||
         !directory.includes('aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i>') ||
-        !directory.includes("<dt>Hashtags</dt>") ||
+        !directory.includes('data-share-hashtag=') || !directory.includes('id="share-filter-category"') ||
+        !directory.includes('id="share-filter-language"') || !directory.includes('id="share-filter-hashtag"') ||
+        !directory.includes('<figcaption>Pinterest</figcaption>') ||
         (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 7 ||
         ["/demo.html", "/fr/demo.html", "/de/demo.html"].some((path) =>
           directory.includes(`href="${path}"`) || directory.includes(`"pageUrl":"https://www.data-science.lu${path}"`)) ||
         sitemap.includes("/sharable-pages.html")) {
       throw new Error("Invalid sharing directory");
     }
-    const topicsCard = [...directory.matchAll(/<article class="share-directory-card">[\s\S]*?<\/article>/g)]
+    const topicsCard = [...directory.matchAll(/<article class="share-directory-card"[^>]*>[\s\S]*?<\/article>/g)]
       .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/atlas-topics.html"'))?.[0];
     if (!topicsCard?.includes('<a href="/atlas-topics.html">Open page</a>')) {
       throw new Error("The Atlas topics sharing card must open the topics directory");

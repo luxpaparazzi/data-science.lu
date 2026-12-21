@@ -1,5 +1,3 @@
-const pinterestTopics = new Set(/*ATLAS_PINTEREST_TOPICS*/ []);
-
 const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, idSuffix = "" }) => {
   const labels = {
     en: {
@@ -10,13 +8,18 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyError: "Could not copy the link. Select and copy it below.",
       shareError: "Sharing failed. Copy the link instead.",
       missing: "Could not find this Atlas topic.",
-      caption: "Caption", hashtags: "Hashtags", copyCaption: "Copy caption", copyTitle: "Copy title",
-      copyPost: "Copy full post", captionCopied: "Caption copied. Paste it into your post.",
-      titleCopied: "Title copied. Paste it into your post.", postCopied: "Post copied.",
+      caption: "Caption", hashtags: "Hashtags",
+      copyPost: "Copy full post", postCopied: "Post copied.",
       textCopyError: "Could not copy. Select and copy the text below.",
       fallback: "Text to copy", preview: "Share image preview",
       previewError: "Could not load the share image preview.",
       mastodonTooLong: "Mastodon post exceeds 500 characters. Shorten the caption or hashtags.",
+      xTooLong: "X post exceeds 280 characters. Shorten the caption or hashtags.",
+      blueskyTooLong: "Bluesky post exceeds 300 characters. Shorten the caption or hashtags.",
+      details: "Sharing details", pinterestPreview: "Pinterest image",
+      pinterestFallback: "Pinterest image (social image fallback)", pinterestMissing: "No Pinterest image is available.",
+      variants: "Platform-specific variants", title: "Title", description: "Description",
+      media: "Image URL", subject: "Subject", body: "Body", tag: "Tag", postText: "Text",
     },
     fr: {
       share: "Partager", shareImage: "Partager l’image et le lien", shareLink: "Partager le lien",
@@ -26,13 +29,18 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyError: "Impossible de copier le lien. Sélectionnez-le ci-dessous.",
       shareError: "Échec du partage. Copiez le lien.",
       missing: "Sujet de l’atlas introuvable.",
-      caption: "Texte", hashtags: "Hashtags", copyCaption: "Copier le texte", copyTitle: "Copier le titre",
-      copyPost: "Copier la publication", captionCopied: "Texte copié. Collez-le dans votre publication.",
-      titleCopied: "Titre copié. Collez-le dans votre publication.", postCopied: "Publication copiée.",
+      caption: "Texte", hashtags: "Hashtags",
+      copyPost: "Copier la publication", postCopied: "Publication copiée.",
       textCopyError: "Copie impossible. Sélectionnez le texte ci-dessous.",
       fallback: "Texte à copier", preview: "Aperçu de l’image à partager",
       previewError: "Impossible de charger l’aperçu de l’image à partager.",
       mastodonTooLong: "La publication Mastodon dépasse 500 caractères. Raccourcissez le texte ou les hashtags.",
+      xTooLong: "La publication X dépasse 280 caractères. Raccourcissez le texte ou les hashtags.",
+      blueskyTooLong: "La publication Bluesky dépasse 300 caractères. Raccourcissez le texte ou les hashtags.",
+      details: "Détails du partage", pinterestPreview: "Image Pinterest",
+      pinterestFallback: "Image Pinterest (image sociale par défaut)", pinterestMissing: "Aucune image Pinterest disponible.",
+      variants: "Variantes par plateforme", title: "Titre", description: "Description",
+      media: "URL de l’image", subject: "Objet", body: "Corps", tag: "Mot-clé", postText: "Texte",
     },
     de: {
       share: "Teilen", shareImage: "Bild und Link teilen", shareLink: "Link teilen",
@@ -42,13 +50,18 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyError: "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn unten.",
       shareError: "Teilen fehlgeschlagen. Kopieren Sie den Link.",
       missing: "Das Atlas-Thema wurde nicht gefunden.",
-      caption: "Beitragstext", hashtags: "Hashtags", copyCaption: "Text kopieren", copyTitle: "Titel kopieren",
-      copyPost: "Beitrag kopieren", captionCopied: "Text kopiert. Fügen Sie ihn in Ihren Beitrag ein.",
-      titleCopied: "Titel kopiert. Fügen Sie ihn in Ihren Beitrag ein.", postCopied: "Beitrag kopiert.",
+      caption: "Beitragstext", hashtags: "Hashtags",
+      copyPost: "Beitrag kopieren", postCopied: "Beitrag kopiert.",
       textCopyError: "Kopieren fehlgeschlagen. Markieren Sie den Text unten.",
       fallback: "Zu kopierender Text", preview: "Vorschau des Bildes zum Teilen",
       previewError: "Die Bildvorschau konnte nicht geladen werden.",
       mastodonTooLong: "Der Mastodon-Beitrag überschreitet 500 Zeichen. Kürzen Sie Text oder Hashtags.",
+      xTooLong: "Der X-Beitrag überschreitet 280 Zeichen. Kürzen Sie Text oder Hashtags.",
+      blueskyTooLong: "Der Bluesky-Beitrag überschreitet 300 Zeichen. Kürzen Sie Text oder Hashtags.",
+      details: "Teilen-Details", pinterestPreview: "Pinterest-Bild",
+      pinterestFallback: "Pinterest-Bild (Social-Media-Bild als Ersatz)", pinterestMissing: "Kein Pinterest-Bild verfügbar.",
+      variants: "Plattformspezifische Varianten", title: "Titel", description: "Beschreibung",
+      media: "Bild-URL", subject: "Betreff", body: "Nachricht", tag: "Tag", postText: "Text",
     },
   };
   const text = labels[language] || labels.en;
@@ -76,27 +89,9 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   link.type = "text";
   link.readOnly = true;
   link.setAttribute("aria-label", text.shareLink);
-  const editor = doc.createElement("div");
-  editor.className = "atlas-share-editor";
-  const caption = doc.createElement("textarea");
-  caption.rows = 3;
-  caption.setAttribute("aria-label", text.caption);
-  const hashtags = doc.createElement("input");
-  hashtags.type = "text";
-  hashtags.setAttribute("aria-label", text.hashtags);
-  const captionLabel = doc.createElement("label");
-  captionLabel.textContent = text.caption;
-  captionLabel.append(caption);
-  const hashtagsLabel = doc.createElement("label");
-  hashtagsLabel.textContent = text.hashtags;
-  hashtagsLabel.append(hashtags);
-  editor.append(captionLabel, hashtagsLabel);
-  const copyCaption = doc.createElement("button");
-  copyCaption.type = "button";
-  copyCaption.textContent = text.copyCaption;
-  const copyTitle = doc.createElement("button");
-  copyTitle.type = "button";
-  copyTitle.textContent = text.copyTitle;
+  const linkLabel = doc.createElement("label");
+  linkLabel.textContent = text.shareLink;
+  linkLabel.append(link);
   const copyPost = doc.createElement("button");
   copyPost.type = "button";
   copyPost.textContent = text.copyPost;
@@ -122,12 +117,11 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     }
     links[name] = anchor;
     social.append(anchor);
-    if (name === "Facebook") social.append(copyCaption);
-    if (name === "Reddit") social.append(copyTitle);
   }
+  social.append(copy);
   const actions = doc.createElement("div");
   actions.className = "atlas-share-actions";
-  actions.append(native, copy, copyPost);
+  actions.append(native, copyPost);
   if (imageLinks) {
     for (const [format, anchor] of [["png", imageLinks.png], ["svg", imageLinks.svg]]) {
       anchor.removeAttribute("download");
@@ -154,60 +148,169 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   const previewCaption = doc.createElement("figcaption");
   previewCaption.textContent = text.preview;
   preview.append(previewLink, previewCaption);
-  popup.append(social, actions, link, editor, fallback, status, preview);
+  const details = doc.createElement("details");
+  details.className = "atlas-share-details";
+  const detailsSummary = doc.createElement("summary");
+  detailsSummary.textContent = text.details;
+  const pinPreview = doc.createElement("figure");
+  pinPreview.className = "atlas-share-preview";
+  const pinLink = doc.createElement("a");
+  pinLink.target = "_blank";
+  pinLink.rel = "noopener noreferrer";
+  const pinImage = doc.createElement("img");
+  pinImage.addEventListener("error", () => { status.textContent = text.previewError; });
+  pinLink.append(pinImage);
+  const pinCaption = doc.createElement("figcaption");
+  pinPreview.append(pinLink, pinCaption);
+  const pinMissing = doc.createElement("p");
+  pinMissing.textContent = text.pinterestMissing;
+  const editor = doc.createElement("div");
+  editor.className = "atlas-share-editor";
+  const variantsHeading = doc.createElement("h3");
+  variantsHeading.textContent = text.variants;
+  details.append(detailsSummary, linkLabel, preview, pinPreview, pinMissing, variantsHeading, editor);
+  popup.append(social, actions, fallback, status, details);
   container.append(popup);
 
   let shareData;
   let page;
+  let drafts;
+  let activePlatform = "linkedin";
   let activeButton = button;
+  const platformNames = {
+    linkedin: "LinkedIn", facebook: "Facebook", reddit: "Reddit", x: "X", bluesky: "Bluesky",
+    pinterest: "Pinterest", mastodon: "Mastodon", threads: "Threads", whatsapp: "WhatsApp",
+    telegram: "Telegram", email: "Email", native: "Native",
+  };
+  const formatTags = (tags = []) => [...new Set(tags.map((tag) => tag.replace(/^#+/, "")).filter(Boolean))]
+    .map((tag) => `#${tag}`).join(" ");
+  const fieldFor = (name) => ({
+    linkedin: "caption", facebook: "caption", reddit: "title", pinterest: "description", email: "body",
+  })[name] || "text";
+  const compose = (draft, field) => [draft[field]?.trim(), formatTags(draft.hashtags)].filter(Boolean).join("\n\n");
+  const fieldLabels = {
+    caption: text.caption, hashtags: text.hashtags, title: text.title, description: text.description,
+    media: text.media, subject: text.subject, body: text.body, tag: text.tag, text: text.postText,
+  };
+  const renderEditor = () => {
+    editor.replaceChildren();
+    for (const [name, title] of Object.entries(platformNames)) {
+      const fieldset = doc.createElement("fieldset");
+      const legend = doc.createElement("legend");
+      legend.textContent = title;
+      fieldset.append(legend);
+      for (const [field, value] of Object.entries(drafts[name])) {
+        const label = doc.createElement("label");
+        label.textContent = fieldLabels[field] || field;
+        const multiline = ["caption", "description", "text", "body"].includes(field);
+        const input = doc.createElement(multiline ? "textarea" : "input");
+        if (multiline) input.rows = 3;
+        input.value = Array.isArray(value) ? formatTags(value) : value;
+        input.addEventListener("input", () => {
+          drafts[name][field] = Array.isArray(value)
+            ? input.value.split(/\s+/).map((tag) => tag.replace(/^#+/, "")).filter(Boolean)
+            : input.value;
+          activePlatform = name;
+          updatePlatforms();
+        });
+        label.append(input);
+        fieldset.append(label);
+      }
+      editor.append(fieldset);
+    }
+  };
+  const updatePlatforms = () => {
+    const url = page.url;
+    link.value = url;
+    const draft = drafts[activePlatform];
+    copyPost.textContent = `${text.copyPost} (${platformNames[activePlatform]})`;
+    const withUrl = (value) => [value, url].filter(Boolean).join("\n\n");
+    const destinations = {
+      LinkedIn: page.atlasTopic
+        ? ["https://www.linkedin.com/sharing/share-offsite/", { url }]
+        : ["https://www.linkedin.com/feed/", { shareActive: "true", text: withUrl(compose(drafts.linkedin, "caption")) }],
+      Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url }],
+      Reddit: ["https://www.reddit.com/submit", {
+        url, title: drafts.reddit.title, ...(!page.atlasTopic ? { text: compose(drafts.linkedin, "caption") } : {}),
+      }],
+      X: ["https://twitter.com/intent/tweet", { url, text: compose(drafts.x, "text") }],
+      Bluesky: ["https://bsky.app/intent/compose", { text: withUrl(compose(drafts.bluesky, "text")) }],
+      Pinterest: ["https://www.pinterest.com/pin/create/button/", {
+        url, media: drafts.pinterest.media, title: drafts.pinterest.title, description: drafts.pinterest.description,
+      }],
+      Threads: ["https://www.threads.com/intent/post", { text: drafts.threads.text, url, tag: drafts.threads.tag }],
+      WhatsApp: ["https://api.whatsapp.com/send", { text: withUrl(drafts.whatsapp.text) }],
+      Telegram: ["https://t.me/share/url", { url, text: drafts.telegram.text }],
+    };
+    for (const [name, [base, params]] of Object.entries(destinations)) {
+      const destination = new URL(base);
+      for (const [key, value] of Object.entries(params)) if (value) destination.searchParams.set(key, value);
+      links[name].href = destination.href;
+    }
+    const mastodon = withUrl(compose(drafts.mastodon, "text"));
+    links.Mastodon.href = `https://share.joinmastodon.org/#text=${encodeURIComponent(mastodon)}`;
+    links.Email.href = `mailto:?subject=${encodeURIComponent(drafts.email.subject)}&body=${encodeURIComponent(withUrl(drafts.email.body))}`;
+    shareData = { title: drafts.native.title, text: drafts.native.text, url };
+    const pinMedia = drafts.pinterest.media.trim();
+    pinPreview.hidden = !pinMedia;
+    pinMissing.hidden = !!pinMedia;
+    if (pinMedia) {
+      const source = pinMedia === page.pinterestImage
+        ? page.pinterestSource || pinMedia
+        : pinMedia === page.previewImage ? page.previewSource || pinMedia : pinMedia;
+      pinLink.href = source;
+      pinImage.src = source;
+      pinImage.alt = page.pinterestAlt || page.previewAlt || text.pinterestPreview;
+      pinCaption.textContent = !page.pinterestImage && pinMedia === page.previewImage
+        ? text.pinterestFallback : text.pinterestPreview;
+    } else {
+      pinImage.removeAttribute("src");
+      pinLink.removeAttribute("href");
+    }
+    const xText = compose(drafts.x, "text");
+    const xLength = [...xText].reduce((length, character) => length + (character.codePointAt(0) <= 0x7f ? 1 : 2), 0) + 25;
+    const bluesky = withUrl(compose(drafts.bluesky, "text"));
+    const blueskyLength = typeof Intl.Segmenter === "function"
+      ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(bluesky)].length
+      : [...bluesky].length;
+    const warnings = [];
+    for (const [name, tooLong, warning] of [
+      ["X", xLength > 280, text.xTooLong],
+      ["Bluesky", blueskyLength > 300, text.blueskyTooLong],
+      ["Mastodon", [...mastodon].length > 500, text.mastodonTooLong],
+    ]) {
+      if (tooLong) {
+        links[name].removeAttribute("href");
+        links[name].setAttribute("aria-disabled", "true");
+        links[name].title = warning;
+        warnings.push(warning);
+      } else {
+        links[name].removeAttribute("aria-disabled");
+        links[name].removeAttribute("title");
+      }
+    }
+    status.textContent = warnings.join(" ");
+    const captionText = compose(draft, fieldFor(activePlatform));
+    return { captionText, message: withUrl(captionText) };
+  };
   const close = (restoreFocus = false) => {
     if (popup.hidden) return;
     popup.hidden = true;
     activeButton.setAttribute("aria-expanded", "false");
     if (restoreFocus) activeButton.focus();
   };
-  const update = () => {
-    const url = new URL(page.url);
-    link.value = url.href;
-    const tagText = [...new Set(hashtags.value.split(/\s+/).map((tag) => tag.replace(/^#+/, "")).filter(Boolean))]
-      .map((tag) => `#${tag}`).join(" ");
-    const captionText = [caption.value.trim(), tagText].filter(Boolean).join("\n\n");
-    const message = [captionText, url.href].filter(Boolean).join("\n\n");
-    const destinations = {
-      LinkedIn: ["https://www.linkedin.com/feed/", { shareActive: "true", text: message }],
-      Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url.href }],
-      Reddit: ["https://www.reddit.com/submit", {
-        url: url.href, title: page.title, text: captionText,
-      }],
-      X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
-      Bluesky: ["https://bsky.app/intent/compose", { text: message }],
-      Pinterest: ["https://www.pinterest.com/pin/create/button/", {
-        url: url.href, ...((page.pinterestImage || page.previewImage) ? { media: page.pinterestImage || page.previewImage } : {}),
-        description: page.atlasTopic ? caption.value.trim() : captionText,
-      }],
-      Threads: ["https://www.threads.com/intent/post", { text: captionText, url: url.href }],
-      WhatsApp: ["https://api.whatsapp.com/send", { text: message }],
-      Telegram: ["https://t.me/share/url", { url: url.href, text: captionText }],
+  const siteDrafts = (data) => {
+    const caption = data.caption || data.title;
+    const tags = data.hashtags || [];
+    const post = [caption, formatTags(tags)].filter(Boolean).join("\n\n");
+    return {
+      linkedin: { caption, hashtags: tags }, facebook: { caption, hashtags: tags },
+      reddit: { title: data.title }, x: { text: caption, hashtags: tags },
+      bluesky: { text: caption, hashtags: tags }, mastodon: { text: caption, hashtags: tags },
+      pinterest: { title: data.title, description: post, media: data.pinterestImage || data.previewImage || "" },
+      threads: { text: post, tag: "" }, whatsapp: { text: post }, telegram: { text: post },
+      email: { subject: data.title, body: post }, native: { title: data.title, text: post },
     };
-    for (const [name, [base, params]] of Object.entries(destinations)) {
-      const destination = new URL(base);
-      for (const [key, value] of Object.entries(params)) destination.searchParams.set(key, value);
-      links[name].href = destination.href;
-    }
-    if ([...message].length > 500) {
-      links.Mastodon.removeAttribute("href");
-      links.Mastodon.setAttribute("aria-disabled", "true");
-      links.Mastodon.title = text.mastodonTooLong;
-      status.textContent = text.mastodonTooLong;
-    } else {
-      links.Mastodon.href = `https://share.joinmastodon.org/#text=${encodeURIComponent(message)}`;
-      links.Mastodon.removeAttribute("aria-disabled");
-      links.Mastodon.removeAttribute("title");
-      if (status.textContent === text.mastodonTooLong) status.textContent = "";
-    }
-    links.Email.href = `mailto:?subject=${encodeURIComponent(page.title)}&body=${encodeURIComponent(message)}`;
-    shareData = { title: page.title, text: captionText, url: url.href };
-    return { captionText, message };
   };
   const open = (source) => {
     activeButton = source;
@@ -225,26 +328,29 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     editor.hidden = !page;
     fallback.hidden = true;
     preview.hidden = !page?.previewImage;
+    details.open = false;
+    details.hidden = !page;
+    pinPreview.hidden = !page?.pinterestImage;
+    pinImage.removeAttribute("src");
+    pinLink.removeAttribute("href");
     previewImage.removeAttribute("src");
     previewLink.removeAttribute("href");
     link.value = "";
     copy.disabled = !page;
-    copyCaption.disabled = !page;
-    copyTitle.disabled = !page;
     copyPost.disabled = !page;
     if (!page) {
       status.textContent = text.missing;
       return;
     }
-    caption.value = page.caption || page.title;
-    hashtags.value = (page.hashtags?.length ? page.hashtags : ["DataScienceLU", "TheDataAtlas", "DataAnalytics"])
-      .map((tag) => `#${tag.replace(/^#+/, "")}`).join(" ");
+    drafts = structuredClone(page.platforms || siteDrafts(page));
+    activePlatform = "linkedin";
+    renderEditor();
     if (page.previewImage) {
       previewLink.href = page.previewSource || page.previewImage;
       previewImage.alt = page.previewAlt || text.preview;
       previewImage.src = previewLink.href;
     }
-    update();
+    updatePlatforms();
     social.hidden = false;
     if (typeof window.navigator.share === "function") {
       native.innerHTML = `${icon("share")}<span>${text.shareLink}</span>`;
@@ -252,8 +358,6 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       native.hidden = false;
     }
   };
-  caption.addEventListener("input", update);
-  hashtags.addEventListener("input", update);
   const addTrigger = (trigger) => {
     trigger.setAttribute("aria-controls", popup.id);
     trigger.setAttribute("aria-expanded", "false");
@@ -281,6 +385,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       status.textContent = text.copied;
     } catch (error) {
       console.error("Could not copy the Atlas topic link", error);
+      details.open = true;
       link.focus();
       link.select();
       status.textContent = text.copyError;
@@ -300,9 +405,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       status.textContent = text.textCopyError;
     }
   };
-  copyCaption.addEventListener("click", () => copyText(update().captionText, text.captionCopied));
-  copyTitle.addEventListener("click", () => copyText(page.title, text.titleCopied));
-  copyPost.addEventListener("click", () => copyText(update().message, text.postCopied));
+  copyPost.addEventListener("click", () => copyText(updatePlatforms().message, text.postCopied));
   doc.addEventListener("pointerdown", (event) => {
     if (!popup.hidden && !popup.contains(event.target) && !activeButton.contains(event.target)) close();
   });
@@ -325,20 +428,20 @@ window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language
     const topic = getTopic ? getTopic() : child.atlasPages.find((page) => page.id === child.location.hash.slice(1));
     if (!/^[a-z0-9_-]+$/.test(topic?.id || "") ||
         topic?.share?.url_path !== `/data-atlas/${topic?.id}/` || !topic.open_graph?.title ||
-        !topic.open_graph.image_path || !topic.share.text || !Array.isArray(topic.share.hashtags)) return undefined;
+        !topic.open_graph.image_path || !topic.share.url || !topic.share.platforms) return undefined;
     const imagePath = `data-atlas/${topic.open_graph.image_path}`;
     return {
       title: topic.open_graph.title,
-      url: new URL(topic.share.url_path, "https://www.data-science.lu/").href,
+      url: topic.share.url,
       previewImage: new URL(imagePath, "https://www.data-science.lu/").href,
       previewSource: new URL(`../${imagePath}`, reader).href,
       previewAlt: topic.open_graph.image_alt,
       atlasTopic: true,
-      pinterestImage: pinterestTopics.has(topic.id)
-        ? new URL(`data-atlas/pinterest/${topic.id}_pinterest.png`, "https://www.data-science.lu/").href
-        : undefined,
-      caption: topic.share.text,
-      hashtags: topic.share.hashtags,
+      pinterestImage: topic.share.platforms.pinterest.media,
+      pinterestSource: new URL(new URL(topic.share.platforms.pinterest.media).pathname, reader).href,
+      pinterestAlt: topic.pinterest?.image_alt,
+      debug: { seo: topic.seo, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest, share: topic.share },
+      platforms: topic.share.platforms,
     };
   },
 });

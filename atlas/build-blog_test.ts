@@ -29,6 +29,8 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
     id,
     blog_category: "Statistics",
     open_graph: { image_url: `https://www.data-science.lu/data-atlas/png/${id}.png`, image_path: `png/${id}.png`, image_alt: `Image ${id}` },
+    pinterest: { image_url: `https://www.data-science.lu/data-atlas/png/${id}_pinterest.png`,
+      image_path: `png/${id}_pinterest.png`, image_alt: `Pinterest ${id}` },
     seo: { h1: `Title ${id}`, primary_topic: "Data", keywords: ["Data", "Analysis", "Data"] },
     share: { url: `https://www.data-science.lu/data-atlas/${id}/`, url_path: `/data-atlas/${id}/`, hashtags: ["DataScienceLU", "Data"] },
     editorial: {
@@ -44,10 +46,10 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
       root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],
       chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04"), differentStatus] }] }],
     }));
-    for (const id of ["new", "updated", "relabelled"]) await write(`assets/data_atlas/png/${id}.png`, "image");
-    await write("assets/data_atlas/pinterest/new_pinterest.png", "pinterest image");
-    await write("assets/data_atlas/Pinterest.csv",
-      '\uFEFFFilename,Title,Alt text\r\nnew_pinterest.png,Title,"First line, with ""quotes""\r\nand a second line."\r\n');
+    for (const id of ["new", "updated", "relabelled"]) {
+      await write(`assets/data_atlas/png/${id}.png`, "image");
+      await write(`assets/data_atlas/png/${id}_pinterest.png`, "pinterest image");
+    }
     for (const language of ["en", "fr", "de"]) {
       await write(`_translations/blog-${language}.yml`, JSON.stringify({
         listing: { contents: ["/article.qmd", { path: "/curated/", title: "Curated" }] },
@@ -73,8 +75,8 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
         [4, "relabelled", "2025-01-02", "updated"],
       ] as const) {
         const entry = contents[index];
-        const image = id === "new" ? "/data-atlas/pinterest/new_pinterest.png" : `/data-atlas/png/${id}.png`;
-        const imageAlt = id === "new" ? 'First line, with "quotes"\r\nand a second line.' : `Image ${id}`;
+        const image = `/data-atlas/png/${id}_pinterest.png`;
+        const imageAlt = `Pinterest ${id}`;
         if (entry.title !== `Title ${id}` || entry.date !== date ||
             entry.path !== `/data-atlas/${id}/` || entry.image !== image || entry["image-alt"] !== imageAlt ||
             entry.description !== "First change. More detail." ||

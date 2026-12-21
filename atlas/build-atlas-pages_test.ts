@@ -285,7 +285,11 @@ Deno.test("production publishes every topic as an indexable direct Atlas page", 
       for (const topic of renderer.pages) {
         const html = await Deno.readTextFile(`${root}/data-atlas/${topic.id}/index.html`);
         const data = JSON.parse(await Deno.readTextFile(`${root}/assets/atlas-pages/data/${topic.id}.json`));
+        const heading = topic.seo.h1.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
         if (!html.includes(data.fragment) || !html.includes(`data-atlas-topic="${topic.id}"`) ||
+            !data.fragment.includes(`<h1>${heading}</h1>`) ||
+            data.topic.seo.h1 !== topic.seo.h1 || data.topic.share.url !== topic.share.url ||
             !html.includes(`rel="canonical" href="https://www.data-science.lu/data-atlas/${topic.id}/"`) ||
             !html.includes('cookie-consent="tracking"') || !html.includes('cookie-consent="targeting"') ||
             !html.includes('id="open_preferences_center"') || !html.includes('id="quarto-search-results"') ||

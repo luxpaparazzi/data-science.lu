@@ -11,7 +11,12 @@ title: "À propos de l'auteur"
 
 Ingénieur de données, praticien de la BI et apprenant tout au long de la vie, attaché à transformer les données en décisions éclairées.
 
-[Me retrouver sur LinkedIn](https://www.linkedin.com/in/apletschette/){target="_blank" rel="noopener noreferrer"}
+<p class="about-follow">
+  <span>Suivez-moi sur</span>
+  <span class="about-follow-links"><a href="https://www.linkedin.com/in/apletschette/" target="_blank" rel="noopener noreferrer" aria-label="Me retrouver sur LinkedIn">LinkedIn</a>
+  <a href="https://www.facebook.com/profile.php?id=61597470647455" target="_blank" rel="noopener noreferrer" aria-label="Suivre Data-Science.lu sur Facebook">Facebook</a>
+  <a href="https://mastodon.social/@datascience_lu" target="_blank" rel="me noopener" aria-label="Suivre Data-Science.lu sur Mastodon">Mastodon</a></span>
+</p>
 :::
 :::
 

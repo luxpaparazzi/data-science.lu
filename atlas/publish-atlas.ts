@@ -1,7 +1,7 @@
 import { catalogTopics } from "./catalog-topics.ts";
 
 // Publish legacy URLs as client-side redirects while preserving the original QMD sources.
-const atlas = "/data-atlas.html";
+const atlas = "/data-atlas/";
 const reader = "/assets/atlas-reader.html";
 const suppliedReader = "/assets/data_atlas/index.html";
 const site = "https://www.data-science.lu";
@@ -198,6 +198,7 @@ type Topic = {
     url: string; image_url: string; article_tags: string[];
   };
   share: { url_path: string; url: string; text: string; hashtags: string[] };
+  editorial: { created_on: string; last_major_update_on: string | null };
   twitter: { card: string; title: string; description: string; image: string; image_alt: string };
 };
 const topics: Topic[] = catalogTopics<Topic>(catalog).map(({ topic, chapter }) =>
@@ -239,8 +240,32 @@ for (const [path, page] of Object.entries(pages)) {
   }
 }
 
+const oldAtlas = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+  `<meta name="viewport" content="width=device-width,initial-scale=1">` +
+  `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${atlas}">` +
+  `<meta http-equiv="refresh" content="1;url=${atlas}">` +
+  `<title>Moved to The Data Atlas</title>` +
+  `<script>location.replace(${JSON.stringify(atlas)}+location.search+location.hash);</script></head>` +
+  `<body><p>The Data Atlas has moved to <a href="${atlas}">its new address</a>.</p></body></html>`;
+await Deno.writeTextFile("_site/data-atlas.html", oldAtlas);
+
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+const profile = "https://mastodon.social/@datascience_lu";
+const creator = "@datascience_lu@mastodon.social";
+const publisherId = `${site}/#publisher`;
+const websiteId = `${site}/#website`;
+const personId = `${site}/about.html#person`;
+const publisher = {
+  "@type": "Organization", "@id": publisherId, name: "Data-Science.lu", url: `${site}/`,
+  logo: { "@type": "ImageObject", url: `${site}/assets/data_atlas/data-science-lu-horizontal.svg`, width: 1272, height: 270 },
+  sameAs: [profile], slogan: "The data world, visually explained.",
+};
+const website = {
+  "@type": "WebSite", "@id": websiteId, name: "Data-Science.lu", url: `${site}/`,
+  publisher: { "@id": publisherId },
+};
+const person = { "@type": "Person", "@id": personId, name: "André Pletschette", url: `${site}/about.html` };
 const decodeHtml = (value: string) => value.replace(/&(?:amp|lt|gt|quot|apos|#39|#\d+|#x[\da-f]+);/gi, (entity) => {
   const named: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'" };
   if (entity.toLowerCase() in named) return named[entity.toLowerCase()];
@@ -272,7 +297,8 @@ const metadataRows = (html: string) => {
   return rows;
 };
 type DirectoryShare = { title: string; url: string; previewImage: string; previewSource: string;
-  previewAlt: string; caption: string; hashtags?: string[]; label?: string; pageUrl?: string };
+  previewAlt: string; caption: string; hashtags?: string[]; label?: string; pageUrl?: string;
+  atlasTopic?: boolean; pinterestImage?: string };
 const directoryCard = (data: DirectoryShare, html: string) => {
   const json = JSON.stringify(data).replaceAll("<", "\\u003c");
   const rows = metadataRows(html).map(([key, value]) =>
@@ -288,6 +314,7 @@ const directoryCard = (data: DirectoryShare, html: string) => {
     `</dl></details></article>`;
 };
 const topicCards: string[] = [];
+const pinterestIds: string[] = [];
 await Deno.mkdir("_site/share", { recursive: true });
 for (const topic of topics) {
   if (!/^[a-z0-9_-]+$/.test(topic.id) || !topic.name) {
@@ -324,6 +351,23 @@ for (const topic of topics) {
     throw new Error(`Inconsistent canonical or image URL for ${topic.id}`);
   }
   const imageUrl = og.image_url;
+  const pinterestPath = `pinterest/${topic.id}_pinterest.png`;
+  let pinterestImage: string | undefined;
+  let pinterestData: Uint8Array | undefined;
+  try {
+    pinterestData = await Deno.readFile(`_site/assets/data_atlas/${pinterestPath}`);
+  } catch (error) {
+    if (!(error instanceof Deno.errors.NotFound)) throw error;
+  }
+  if (pinterestData) {
+    if (pinterestData.length < 24 || !pngSignature.every((byte, index) => pinterestData[index] === byte)) {
+      throw new Error(`Invalid Pinterest PNG for ${topic.id}: ${pinterestPath}`);
+    }
+    await Deno.mkdir("_site/data-atlas/pinterest", { recursive: true });
+    await Deno.copyFile(`_site/assets/data_atlas/${pinterestPath}`, `_site/data-atlas/${pinterestPath}`);
+    pinterestIds.push(topic.id);
+    pinterestImage = `${site}/data-atlas/${pinterestPath}`;
+  }
   for (const path of [imagePath, topic.path, topic.portrait?.path].filter((value): value is string => Boolean(value))) {
     if (path.startsWith("/") || path.split("/").includes("..")) throw new Error(`Invalid Atlas asset path for ${topic.id}`);
     await Deno.stat(`_site/assets/data_atlas/${path}`);
@@ -331,15 +375,24 @@ for (const topic of topics) {
     await Deno.mkdir(target.substring(0, target.lastIndexOf("/")), { recursive: true });
     await Deno.copyFile(`_site/assets/data_atlas/${path}`, target);
   }
-  const jsonLd = seo.json_ld;
+  const jsonLd = structuredClone(seo.json_ld);
+  const graph: Record<string, unknown>[] = jsonLd["@graph"];
+  const webPage = graph.find((item) => item["@type"] === "WebPage");
+  const lesson = graph.find((item) => Array.isArray(item["@type"]) && item["@type"].includes("LearningResource"));
+  if (!webPage || !lesson) throw new Error(`Missing structured page or lesson for ${topic.id}`);
+  webPage.isPartOf = { "@id": websiteId };
+  webPage.publisher = { "@id": publisherId };
+  lesson.publisher = { "@id": publisherId };
+  graph.push(publisher, website);
   if (topic.twitter?.image !== imageUrl || !topic.twitter.card || !topic.twitter.title ||
       !topic.twitter.description || !topic.twitter.image_alt) {
     throw new Error(`Invalid Twitter metadata for ${topic.id}`);
   }
-  const crumbs = seo.json_ld["@graph"].find((item) => item["@type"] === "BreadcrumbList")?.itemListElement;
+  const crumbs = jsonLd["@graph"].find((item) => item["@type"] === "BreadcrumbList")?.itemListElement;
   if (!crumbs?.length || crumbs[crumbs.length - 1].item !== shareUrl) {
     throw new Error(`Invalid breadcrumbs for ${topic.id}`);
   }
+  for (const crumb of crumbs) if (crumb.item === `${site}/data-atlas.html`) crumb.item = `${site}${atlas}`;
   const breadcrumbs = crumbs.map((crumb, index) => {
     const url = new URL(crumb.item);
     if (url.origin !== site || !crumb.name || crumb.position !== index + 1) {
@@ -403,6 +456,8 @@ for (const topic of topics) {
     ${tag("description", seo.description, "name")}
     ${tag("robots", seo.robots, "name")}
     <link rel="canonical" href="${escapeHtml(shareUrl)}">
+    <link rel="me" href="${profile}">
+    ${tag("fediverse:creator", creator, "name")}
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
     <link rel="stylesheet" href="/assets/atlas-share.css">
@@ -413,7 +468,7 @@ ${metadata}
   <body>
     <header class="atlas-topic-header">
       <a href="/">Data-Science.lu</a>
-      <a href="/data-atlas.html">The Data Atlas</a>
+      <a href="${atlas}">The Data Atlas</a>
       <div id="atlas-topic-share"></div>
     </header>
     <main>
@@ -435,7 +490,7 @@ ${metadata}
   await Deno.writeTextFile(`_site${share.url_path}index.html`, html);
   topicCards.push(directoryCard({
     title: og.title, url: shareUrl, previewImage: imageUrl, previewSource: `/data-atlas/${imagePath}`,
-    previewAlt: og.image_alt, caption: share.text, hashtags: share.hashtags,
+    previewAlt: og.image_alt, caption: share.text, hashtags: share.hashtags, atlasTopic: true, pinterestImage,
   }, html));
   const old = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
     `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${escapeHtml(shareUrl)}">` +
@@ -448,7 +503,11 @@ const searchPath = "_site/search.json";
 const searchDocs: { objectID: string; href: string; title: string; section: string; text: string }[] =
   JSON.parse(await Deno.readTextFile(searchPath));
 const atlasUrls = new Set(topics.map((topic) => topic.share.url_path.slice(1)));
-const otherDocs = searchDocs.filter((doc) => !atlasUrls.has(doc.href));
+const otherDocs = searchDocs.filter((doc) => !atlasUrls.has(doc.href)).map((doc) => ({
+  ...doc,
+  href: doc.href.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/"),
+  objectID: doc.objectID.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/"),
+}));
 const atlasDocs = topics.map((topic) => ({
   objectID: topic.share.url_path.slice(1),
   href: topic.share.url_path.slice(1),
@@ -463,7 +522,14 @@ await Deno.writeTextFile(searchPath, JSON.stringify([...otherDocs, ...atlasDocs]
 await Deno.mkdir("_site/assets", { recursive: true });
 for await (const entry of Deno.readDir("atlas/runtime")) {
   if (!entry.isFile) throw new Error(`Unexpected Atlas runtime entry: ${entry.name}`);
-  await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
+  if (entry.name === "atlas-share.js") {
+    const source = await Deno.readTextFile(`atlas/runtime/${entry.name}`);
+    const marker = "/*ATLAS_PINTEREST_TOPICS*/ []";
+    if (!source.includes(marker)) throw new Error("Missing Pinterest topic marker");
+    await Deno.writeTextFile(`_site/assets/${entry.name}`, source.replace(marker, JSON.stringify(pinterestIds)));
+  } else {
+    await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
+  }
 }
 
 await Deno.mkdir("_site/sample_data", { recursive: true });
@@ -490,15 +556,15 @@ const retired = new Set([
 ]);
 sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, value) => {
   const url = new URL(value);
-  if (retired.has(url.pathname) || [reader, suppliedReader].includes(url.pathname) ||
-      url.pathname.startsWith("/data-atlas/") || url.pathname.startsWith("/share/") ||
+  if (retired.has(url.pathname) || [reader, suppliedReader, "/data-atlas.html"].includes(url.pathname) ||
+      (url.pathname !== atlas && url.pathname.startsWith("/data-atlas/")) || url.pathname.startsWith("/share/") ||
       (url.pathname === atlas && url.hash) ||
       url.pathname === "/sharable-pages.html" ||
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
   return entry.replace(value, url.href.replaceAll("&", "&amp;"));
 });
-if (!sitemap.includes(`${site}${atlas}`)) {
+if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
 }
 sitemap = sitemap.replace("</urlset>", `${topics.map((topic) =>
@@ -509,10 +575,12 @@ type SiteSocial = { title: string; description: string; image: string; image_alt
   hashtags?: string[]; share_source?: string };
 const siteSocial: Record<string, SiteSocial> = JSON.parse(await Deno.readTextFile("atlas/site-social.json"));
 const siteCards: string[] = [];
+const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((match) => decodeURIComponent(new URL(match[1].replaceAll("&amp;", "&")).pathname)));
 for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const url = new URL(match[1].replaceAll("&amp;", "&"));
-  if (url.pathname !== "/" && !url.pathname.endsWith(".html")) continue;
-  const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
+  if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html")) continue;
+  const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname === atlas ? `${atlas}index.html` : url.pathname);
   const social = siteSocial[pathname];
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
@@ -523,8 +591,6 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   }
   const shared = social.share_source ? siteSocial[social.share_source] : social;
   if (!shared || shared.share_source) throw new Error(`Invalid sharing source for ${pathname}`);
-  const shareUrl = social.share_source
-    ? new URL(social.share_source === "/index.html" ? "/" : social.share_source, site).href : undefined;
   const image = await Deno.readFile(`_site/assets/social/${shared.image}`);
   const signature = [137, 80, 78, 71, 13, 10, 26, 10];
   if (image.length < 24 || !signature.every((byte, index) => image[index] === byte)) {
@@ -542,29 +608,120 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
   const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonicalTag && !canonicalHref) throw new Error(`Invalid canonical URL in ${pathname}`);
-  const canonical = pathname === "/index.html" ? `${site}/` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
-  if (canonicalTag && pathname === "/index.html") {
+  const canonical = pathname === "/index.html" ? `${site}/` :
+    pathname === `${atlas}index.html` ? `${site}${atlas}` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
+  if (canonicalTag && (pathname === "/index.html" || pathname === `${atlas}index.html`)) {
     html = html.replace(canonicalTag, `<link rel="canonical" href="${canonical}">`);
   } else if (!canonicalTag) {
     html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n</head>`);
   }
+  const isBlog = /\/blog\.html$/.test(pathname);
+  const shareUrl = social.share_source
+    ? new URL(social.share_source === "/index.html" ? "/" : social.share_source, site).href
+    : isBlog ? decodeHtml(canonical) : undefined;
   const imageUrl = `${site}/assets/social/${shared.image}`;
   const tag = (key: string, value: string | number, attr = "property") =>
     `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
+  const pageUrl = decodeHtml(canonical);
+  const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? "en";
+  const title = shared.title.includes("Data-Science.lu") ? shared.title : `${shared.title} | Data-Science.lu`;
+  html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  if (/^\/(?:fr\/|de\/)?index\.html$/.test(pathname)) {
+    html = html.replace(/<header id="title-block-header"[\s\S]*?<\/header>\s*/i, "");
+  }
+  if (/\/Analysis\/salary_evolution_notebook\.html$/.test(pathname)) {
+    const descriptions: Record<string, string[]> = {
+      en: [
+        "Line chart of the unweighted median of available salary observations by survey year and measure.",
+        "Box plots of available salary observations by survey year and measure; outlier markers are hidden.",
+        "Observed salary medians by year, with linear and training-median predictions for the held-out survey.",
+      ],
+      fr: [
+        "Courbes des médianes non pondérées des observations salariales disponibles, par année d’enquête et mesure.",
+        "Boîtes à moustaches des observations salariales disponibles, par année d’enquête et mesure ; les marqueurs des valeurs extrêmes sont masqués.",
+        "Médianes salariales observées par année et prévisions linéaire et médiane d’entraînement pour l’enquête réservée au test.",
+      ],
+      de: [
+        "Liniendiagramm der ungewichteten Mediane verfügbarer Gehaltsbeobachtungen nach Erhebungsjahr und Messgröße.",
+        "Boxplots verfügbarer Gehaltsbeobachtungen nach Erhebungsjahr und Messgröße; Ausreißermarkierungen sind ausgeblendet.",
+        "Beobachtete Gehaltsmediane nach Jahr sowie lineare und Trainingsmedian-Vorhersagen für die zurückgehaltene Erhebung.",
+      ],
+    };
+    const alts = descriptions[language.split("-")[0]] ?? descriptions.en;
+    for (const [index, cell] of [9, 10, 14].entries()) {
+      const image = new RegExp(`<img\\b(?=[^>]*\\bsrc=["'][^"']*/cell-${cell}-output-1\\.png["'])[^>]*>`, "i");
+      if (!image.test(html)) throw new Error(`Missing salary chart ${cell} in ${pathname}`);
+      html = html.replace(image, (tag) => /\balt\s*=/i.test(tag) ? tag : tag.replace(/>$/, ` alt="${escapeHtml(alts[index])}">`));
+    }
+  }
+  const isAbout = /\/about\.html$/.test(pathname);
+  const isCollection = /\/(?:blog|experiments)\.html$/.test(pathname) || pathname === `${atlas}index.html`;
+  const isNotebook = /\/(?:Analysis|Data preparations)\/[^/]+_notebook\.html$/.test(pathname);
+  const page: Record<string, unknown> = {
+    "@type": isAbout ? "AboutPage" : isCollection ? "CollectionPage" : "WebPage",
+    "@id": pageUrl, url: pageUrl, name: title, description: social.description,
+    inLanguage: language, isPartOf: { "@id": websiteId }, publisher: { "@id": publisherId },
+  };
+  const graph: Record<string, unknown>[] = [page, publisher, website];
+  if (isAbout) {
+    page.mainEntity = { "@id": personId };
+    graph.push(person);
+  } else if (isBlog) {
+    const listId = `${pageUrl}#topics`;
+    page.mainEntity = { "@id": listId };
+    const ordered = [...topics].sort((a, b) =>
+      (b.editorial.last_major_update_on ?? b.editorial.created_on)
+        .localeCompare(a.editorial.last_major_update_on ?? a.editorial.created_on));
+    graph.push({
+      "@type": "ItemList", "@id": listId,
+      itemListElement: ordered.map((topic, index) => ({
+        "@type": "ListItem", position: index + 1, name: topic.seo.h1, item: topic.share.url,
+      })),
+    });
+  } else if (isNotebook) {
+    const articleId = `${pageUrl}#article`;
+    page.mainEntity = { "@id": articleId };
+    graph.push({
+      "@type": ["Article", "LearningResource"], "@id": articleId, headline: title,
+      description: social.description, inLanguage: language, image: imageUrl,
+      mainEntityOfPage: { "@id": pageUrl }, publisher: { "@id": publisherId },
+    });
+  }
+  html = html.replace(/<script\b(?=[^>]*\bid=["']site-structured-data["'])[^>]*>[\s\S]*?<\/script>\s*/gi, "");
   html = html.replace(
-    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:og:(?:type|url|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url))["'])[^>]*>\s*/gi,
+    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:description|og:(?:type|url|locale|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url))["'])[^>]*>\s*/gi,
     "",
   );
+  html = html.replace(/<link\b(?=[^>]*\bdata-site-hreflang(?:\s|=|>))[^>]*>\s*/gi, "");
+  const basePath = pathname.replace(/^\/(?:fr|de)\//, "/");
+  const alternates = [
+    { lang: "en", path: basePath === "/index.html" ? "/" : basePath },
+    { lang: "fr", path: `/fr${basePath}` },
+    { lang: "de", path: `/de${basePath}` },
+  ].filter((item) => sitemapPaths.has(item.path));
+  const alternateTags = alternates.length > 1 && alternates[0].lang === "en"
+    ? [...alternates, { lang: "x-default", path: alternates[0].path }].map((item) =>
+      `<link rel="alternate" hreflang="${item.lang}" href="${escapeHtml(new URL(item.path, site).href)}" data-site-hreflang>`)
+    : [];
+  const locale = ({ en: "en_GB", fr: "fr_FR", de: "de_DE" } as Record<string, string>)[language.split("-")[0]];
   const socialTags = [
-    tag("og:type", "website"), `<meta property="og:url" content="${canonical}">`,
-    tag("og:site_name", "data-science.lu"), tag("og:title", shared.title),
+    tag("description", social.description, "name"),
+    tag("og:type", isNotebook ? "article" : "website"), `<meta property="og:url" content="${canonical}">`,
+    tag("og:site_name", "data-science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", title),
     tag("og:description", shared.description), tag("og:image", imageUrl),
     tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
     tag("og:image:alt", shared.image_alt), tag("twitter:card", "summary_large_image", "name"),
-    tag("twitter:title", shared.title, "name"), tag("twitter:description", shared.description, "name"),
+    tag("twitter:title", title, "name"), tag("twitter:description", shared.description, "name"),
     tag("twitter:image", imageUrl, "name"), tag("twitter:image:alt", shared.image_alt, "name"),
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(shareUrl ? [tag("share:url", shareUrl, "name")] : []),
+    ...alternateTags,
+    ...(!/<link\b(?=[^>]*\brel=["']me["'])[^>]*>/i.test(html) ? [`<link rel="me" href="${profile}">`] : []),
+    ...(!/<meta\b(?=[^>]*\bname=["']fediverse:creator["'])[^>]*>/i.test(html)
+      ? [tag("fediverse:creator", creator, "name")] : []),
+    `<script id="site-structured-data" type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org", "@graph": graph,
+    }).replaceAll("<", "\\u003c")}</script>`,
   ].join("\n");
   html = html.replace("</head>", `${socialTags}\n</head>`);
   const directoryLabel = pathname.startsWith("/fr/") ? "Pages à partager" :
@@ -575,7 +732,7 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   }
   await Deno.writeTextFile(file, html);
   siteCards.push(directoryCard({
-    title: shared.title, label: social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
+    title, label: social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
     pageUrl: canonical.replaceAll("&amp;", "&"), previewImage: imageUrl,
     previewSource: `/assets/social/${shared.image}`, previewAlt: shared.image_alt, caption: shared.description,
     hashtags: shared.hashtags,
@@ -584,11 +741,12 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Sharable pages | Data-Science.lu</title>
+<link rel="me" href="${profile}"><meta name="fediverse:creator" content="${creator}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
 <link rel="stylesheet" href="/assets/atlas-share.css"><link rel="stylesheet" href="/assets/atlas-topic.css">
 <link rel="stylesheet" href="/assets/atlas-share-directory.css"></head>
-<body><header class="atlas-topic-header"><a href="/">Data-Science.lu</a><a href="/data-atlas.html">The Data Atlas</a></header>
+<body><header class="atlas-topic-header"><a href="/">Data-Science.lu</a><a href="${atlas}">The Data Atlas</a></header>
 <main><h1>Sharable pages</h1><p>Browse the social images, metadata and sharing links for site pages and Atlas topics.</p>
 <h2>Site pages</h2><div class="share-directory-list">${siteCards.join("\n")}</div>
 <h2>Atlas topics</h2><div class="share-directory-list">${topicCards.join("\n")}</div></main>

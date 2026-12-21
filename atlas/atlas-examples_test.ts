@@ -18,6 +18,26 @@ Deno.test("catalogue setup and pedagogical code remain authoritative", async () 
   }
 });
 
+Deno.test("only supported sample HTTP blockers are enabled by the adapter", async () => {
+  const source = await Deno.readTextFile("atlas/runtime/atlas-examples.js");
+  const fn = source.match(/const supportsSampleHttp = (\(example\) => \{[\s\S]*?\n  \});/)?.[1];
+  if (!fn) throw new Error("Missing sample HTTP capability check");
+  const supports = new Function(`return (${fn});`)();
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const examples = atlasPages(catalog).find((page: { id: string }) => page.id === "web_api_data_import").examples;
+  if (examples.length !== 6 || examples.some((example: unknown) => !supports(example))) {
+    throw new Error("Supported web import examples should be runnable");
+  }
+  const sample = examples[0];
+  for (const unsupported of [
+    { ...sample, browser_blockers: ["http_access", "requires_jvm"] },
+    { ...sample, required_files: [{ path: "sample_data/../secret", access: "http" }] },
+    { ...sample, setup: 'base = "https://example.com/data/"' },
+  ]) {
+    if (supports(unsupported)) throw new Error("Unsupported example was enabled");
+  }
+});
+
 Deno.test("setup popup stays within the viewer and closes when its anchor scrolls away", async () => {
   const source = await Deno.readTextFile("atlas/runtime/atlas-examples.js");
   const body = source.match(/const positionPopup = \(\) => \{([\s\S]*?)\n    \};/)?.[1];

@@ -1,3 +1,5 @@
+const pinterestTopics = new Set(/*ATLAS_PINTEREST_TOPICS*/ []);
+
 const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, idSuffix = "" }) => {
   const labels = {
     en: {
@@ -14,6 +16,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       textCopyError: "Could not copy. Select and copy the text below.",
       fallback: "Text to copy", preview: "Share image preview",
       previewError: "Could not load the share image preview.",
+      mastodonTooLong: "Mastodon post exceeds 500 characters. Shorten the caption or hashtags.",
     },
     fr: {
       share: "Partager", shareImage: "Partager l’image et le lien", shareLink: "Partager le lien",
@@ -29,6 +32,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       textCopyError: "Copie impossible. Sélectionnez le texte ci-dessous.",
       fallback: "Texte à copier", preview: "Aperçu de l’image à partager",
       previewError: "Impossible de charger l’aperçu de l’image à partager.",
+      mastodonTooLong: "La publication Mastodon dépasse 500 caractères. Raccourcissez le texte ou les hashtags.",
     },
     de: {
       share: "Teilen", shareImage: "Bild und Link teilen", shareLink: "Link teilen",
@@ -44,6 +48,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       textCopyError: "Kopieren fehlgeschlagen. Markieren Sie den Text unten.",
       fallback: "Zu kopierender Text", preview: "Vorschau des Bildes zum Teilen",
       previewError: "Die Bildvorschau konnte nicht geladen werden.",
+      mastodonTooLong: "Der Mastodon-Beitrag überschreitet 500 Zeichen. Kürzen Sie Text oder Hashtags.",
     },
   };
   const text = labels[language] || labels.en;
@@ -175,7 +180,10 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       }],
       X: ["https://twitter.com/intent/tweet", { url: url.href, text: captionText }],
       Bluesky: ["https://bsky.app/intent/compose", { text: message }],
-      Pinterest: ["https://www.pinterest.com/pin/create/button/", { url: url.href, ...(page.previewImage ? { media: page.previewImage } : {}), description: captionText }],
+      Pinterest: ["https://www.pinterest.com/pin/create/button/", {
+        url: url.href, ...((page.pinterestImage || page.previewImage) ? { media: page.pinterestImage || page.previewImage } : {}),
+        description: page.atlasTopic ? caption.value.trim() : captionText,
+      }],
       Threads: ["https://www.threads.com/intent/post", { text: captionText, url: url.href }],
       WhatsApp: ["https://api.whatsapp.com/send", { text: message }],
       Telegram: ["https://t.me/share/url", { url: url.href, text: captionText }],
@@ -185,7 +193,17 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       for (const [key, value] of Object.entries(params)) destination.searchParams.set(key, value);
       links[name].href = destination.href;
     }
-    links.Mastodon.href = `https://share.joinmastodon.org/#text=${encodeURIComponent(message)}`;
+    if ([...message].length > 500) {
+      links.Mastodon.removeAttribute("href");
+      links.Mastodon.setAttribute("aria-disabled", "true");
+      links.Mastodon.title = text.mastodonTooLong;
+      status.textContent = text.mastodonTooLong;
+    } else {
+      links.Mastodon.href = `https://share.joinmastodon.org/#text=${encodeURIComponent(message)}`;
+      links.Mastodon.removeAttribute("aria-disabled");
+      links.Mastodon.removeAttribute("title");
+      if (status.textContent === text.mastodonTooLong) status.textContent = "";
+    }
     links.Email.href = `mailto:?subject=${encodeURIComponent(page.title)}&body=${encodeURIComponent(message)}`;
     shareData = { title: page.title, text: captionText, url: url.href };
     return { captionText, message };
@@ -196,6 +214,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     button.setAttribute("aria-expanded", "true");
     status.textContent = "";
     page = getShare();
+    links.Pinterest.hidden = !!page?.atlasTopic && !page.pinterestImage;
     shareData = undefined;
     native.hidden = true;
     social.hidden = true;
@@ -304,6 +323,10 @@ window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language
       previewImage: new URL(imagePath, "https://www.data-science.lu/").href,
       previewSource: new URL(`../${imagePath}`, reader).href,
       previewAlt: topic.open_graph.image_alt,
+      atlasTopic: true,
+      pinterestImage: pinterestTopics.has(topic.id)
+        ? new URL(`data-atlas/pinterest/${topic.id}_pinterest.png`, "https://www.data-science.lu/").href
+        : undefined,
       caption: topic.share.text,
       hashtags: topic.share.hashtags,
     };

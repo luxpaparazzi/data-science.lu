@@ -11,7 +11,12 @@ title: "Über den Autor"
 
 Data Engineer, BI-Praktiker und lebenslang Lernender mit dem Ziel, Daten in fundierte Entscheidungen umzusetzen.
 
-[Auf LinkedIn vernetzen](https://www.linkedin.com/in/apletschette/){target="_blank" rel="noopener noreferrer"}
+<p class="about-follow">
+  <span>Folgen Sie mir auf</span>
+  <span class="about-follow-links"><a href="https://www.linkedin.com/in/apletschette/" target="_blank" rel="noopener noreferrer" aria-label="Auf LinkedIn vernetzen">LinkedIn</a>
+  <a href="https://www.facebook.com/profile.php?id=61597470647455" target="_blank" rel="noopener noreferrer" aria-label="Data-Science.lu auf Facebook folgen">Facebook</a>
+  <a href="https://mastodon.social/@datascience_lu" target="_blank" rel="me noopener" aria-label="Data-Science.lu auf Mastodon folgen">Mastodon</a></span>
+</p>
 :::
 :::
 

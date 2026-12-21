@@ -1,0 +1,186 @@
+import { catalogTopics } from "./catalog-topics.ts";
+
+const origin = "https://www.data-science.lu";
+const root = "_site";
+const fail = (message: string): never => { throw new Error(`SEO validation: ${message}`); };
+const attrs = (tag: string) => new Map(
+  [...tag.matchAll(/([\w:.-]+)\s*=\s*(["'])(.*?)\2/g)].map((match) => [match[1].toLowerCase(), match[3].replaceAll("&amp;", "&")]),
+);
+const tags = (html: string, name: string) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map((match) => attrs(match[0]));
+const localFile = (url: string) => {
+  const parsed = new URL(url);
+  if (parsed.origin !== origin) fail(`Non-canonical local URL: ${url}`);
+  const path = decodeURIComponent(parsed.pathname);
+  if (path.split("/").includes("..")) fail(`Invalid path: ${url}`);
+  return `${root}${path}${path.endsWith("/") ? "index.html" : ""}`;
+};
+const exists = async (path: string) => {
+  try { return (await Deno.stat(path)).isFile; }
+  catch (error) {
+    if (error instanceof Deno.errors.NotFound) return false;
+    throw error;
+  }
+};
+const one = (values: (string | undefined)[], description: string) => {
+  if (values.length !== 1 || !values[0]) fail(`Expected one ${description}`);
+  return values[0]!;
+};
+
+const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const topics = catalogTopics<{ id: string; share: { url: string; url_path: string } }>(catalog)
+  .map(({ topic }) => topic);
+const sitemap = await Deno.readTextFile(`${root}/sitemap.xml`);
+const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
+if (new Set(urls).size !== urls.length) fail("Duplicate sitemap URL");
+const sitemapUrls = new Set(urls);
+const alternateGroups = new Map<string, Map<string, string>>();
+const images = new Set<string>();
+const imageObjects: { url: string; width?: number; height?: number }[] = [];
+
+for (const url of urls) {
+  const parsed = new URL(url);
+  if (parsed.origin !== origin || parsed.hash ||
+      ["/sharable-pages.html", "/assets/atlas-reader.html", "/assets/data_atlas/index.html", "/data-atlas.html", "/data-atlas/index.html"].includes(parsed.pathname)) {
+    fail(`Unexpected sitemap entry: ${url}`);
+  }
+  const file = localFile(url);
+  const html = await Deno.readTextFile(file);
+  const head = html.split(/<\/head>/i)[0];
+  if ((head.match(/<title\b[^>]*>[^<]+\s*<\/title>/gi) ?? []).length !== 1) fail(`Invalid title: ${url}`);
+  const meta = tags(head, "meta");
+  const links = tags(head, "link");
+  const getMeta = (key: string) => meta.filter((tag) => tag.get("name") === key || tag.get("property") === key)
+    .map((tag) => tag.get("content"));
+  const canonical = one(links.filter((tag) => tag.get("rel") === "canonical").map((tag) => tag.get("href")), `canonical in ${url}`);
+  if (canonical !== url || one(getMeta("og:url"), `og:url in ${url}`) !== url) fail(`Inconsistent canonical: ${url}`);
+  for (const key of ["description", "og:title", "og:description", "og:image", "og:image:alt", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) {
+    one(getMeta(key), `${key} in ${url}`);
+  }
+  if (getMeta("share:url").length && one(getMeta("share:url"), `share:url in ${url}`) !== url) fail(`Incorrect sharing URL: ${url}`);
+  if (/\/blog\.html$/.test(parsed.pathname) && one(getMeta("share:url"), `share:url in ${url}`) !== url) fail(`Incorrect blog sharing URL: ${url}`);
+  if (/\/blog\.html$/.test(parsed.pathname)) one(getMeta("share:hashtags"), `share:hashtags in ${url}`);
+  if (getMeta("robots").some((value) => /noindex/i.test(value ?? ""))) fail(`Indexed sitemap page is noindex: ${url}`);
+  for (const key of ["og:image", "twitter:image"]) images.add(one(getMeta(key), `${key} in ${url}`));
+  imageObjects.push({
+    url: one(getMeta("og:image"), `og:image in ${url}`),
+    width: Number(one(getMeta("og:image:width"), `og:image:width in ${url}`)),
+    height: Number(one(getMeta("og:image:height"), `og:image:height in ${url}`)),
+  });
+  if (parsed.pathname === "/data-atlas/" || !parsed.pathname.startsWith("/data-atlas/")) one(getMeta("og:locale"), `og:locale in ${url}`);
+  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(head)) fail(`Missing language: ${url}`);
+  for (const image of tags(html, "img")) if (!image.has("alt")) fail(`Image missing alt: ${url}`);
+
+  const blocks = [...head.matchAll(/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)];
+  if (blocks.length !== 1) fail(`Expected one JSON-LD block: ${url}`);
+  let graph: Record<string, unknown>[];
+  try {
+    const data = JSON.parse(blocks[0][1]);
+    if (data["@context"] !== "https://schema.org" || !Array.isArray(data["@graph"])) fail(`Invalid graph: ${url}`);
+    graph = data["@graph"];
+  } catch (error) {
+    fail(`Invalid JSON-LD in ${url}: ${error}`);
+  }
+  const ids = graph!.map((node) => node["@id"]).filter((id): id is string => typeof id === "string");
+  if (new Set(ids).size !== ids.length || !ids.includes(url) ||
+      !ids.includes(`${origin}/#website`) || !ids.includes(`${origin}/#publisher`)) {
+    fail(`Missing or duplicate structured-data entities: ${url}`);
+  }
+  if (parsed.pathname !== "/data-atlas/" && parsed.pathname.startsWith("/data-atlas/") &&
+      (!graph!.some((node) => node["@type"] === "BreadcrumbList") ||
+       !graph!.some((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")))) {
+    fail(`Incomplete topic graph: ${url}`);
+  }
+  const collectImages = (value: unknown) => {
+    if (Array.isArray(value)) value.forEach(collectImages);
+    else if (value && typeof value === "object") {
+      const object = value as Record<string, unknown>;
+      if (object["@type"] === "ImageObject") {
+        const image = object.contentUrl ?? object.url;
+        if (typeof image === "string") {
+          imageObjects.push({
+            url: image, width: typeof object.width === "number" ? object.width : undefined,
+            height: typeof object.height === "number" ? object.height : undefined,
+          });
+        }
+      }
+      Object.values(object).forEach(collectImages);
+    }
+  };
+  graph!.forEach(collectImages);
+  const alternates = links.filter((tag) => tag.get("rel") === "alternate" && tag.has("hreflang"));
+  const group = new Map<string, string>();
+  for (const alternate of alternates) {
+    const language = alternate.get("hreflang")!;
+    const href = one([alternate.get("href")], `hreflang URL in ${url}`);
+    if (group.has(language) || !sitemapUrls.has(href)) fail(`Invalid hreflang in ${url}`);
+    group.set(language, href);
+  }
+  if (group.size) alternateGroups.set(url, group);
+  const currentPath = decodeURIComponent(parsed.pathname);
+  const basePath = currentPath === "/" ? "/index.html" : currentPath.replace(/^\/(?:fr|de)\//, "/");
+  const expected = [
+    new URL(basePath === "/index.html" ? "/" : basePath, origin).href,
+    new URL(`/fr${basePath}`, origin).href,
+    new URL(`/de${basePath}`, origin).href,
+  ].filter((candidate) => sitemapUrls.has(candidate));
+  if (expected.length > 1 && (group.size !== expected.length + 1 ||
+      expected.some((candidate) => ![...group.values()].includes(candidate)) || group.get("x-default") !== expected[0])) {
+    fail(`Missing hreflang alternatives: ${url}`);
+  }
+}
+
+for (const [url, group] of alternateGroups) {
+  for (const [language, target] of group) {
+    if (language === "x-default") continue;
+    const reciprocal = alternateGroups.get(target);
+    if (!reciprocal || [...group].some(([key, value]) => reciprocal.get(key) !== value)) {
+      fail(`Non-reciprocal hreflang: ${url} -> ${target}`);
+    }
+  }
+}
+for (const image of images) {
+  const path = localFile(image);
+  if (!await exists(path)) fail(`Missing social image: ${image}`);
+  if (!path.endsWith(".png")) fail(`Unexpected social image format: ${image}`);
+  const bytes = await Deno.readFile(path);
+  if (bytes.length < 24 || ![137, 80, 78, 71, 13, 10, 26, 10].every((value, i) => bytes[i] === value)) {
+    fail(`Invalid social PNG: ${image}`);
+  }
+  for (const image of imageObjects) {
+    const path = localFile(image.url);
+    if (!await exists(path)) fail(`Missing structured image: ${image.url}`);
+    if (image.width === undefined || image.height === undefined) continue;
+    if (path.endsWith(".png")) {
+      const bytes = await Deno.readFile(path);
+      if (bytes.length < 24 || ![137, 80, 78, 71, 13, 10, 26, 10].every((value, i) => bytes[i] === value)) {
+        fail(`Invalid structured PNG: ${image.url}`);
+      }
+      const dimensions = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      if (dimensions.getUint32(16) !== image.width || dimensions.getUint32(20) !== image.height) {
+        fail(`Incorrect PNG dimensions: ${image.url}`);
+      }
+    } else if (path.endsWith(".svg")) {
+      const svg = await Deno.readTextFile(path);
+      const viewBox = svg.match(/<svg\b[^>]*\bviewBox=["']([^"']+)["']/i)?.[1].trim().split(/[\s,]+/).map(Number);
+      if (!viewBox || viewBox.length !== 4 || viewBox.some((value) => !Number.isFinite(value)) ||
+          Math.abs(viewBox[2] - image.width) > 1 || Math.abs(viewBox[3] - image.height) > 1) {
+        fail(`Incorrect SVG dimensions: ${image.url}`);
+      }
+    } else {
+      fail(`Unsupported structured image format: ${image.url}`);
+    }
+  }
+}
+
+const blog = await Deno.readTextFile(`${root}/blog.html`);
+const blogLinks = new Set(tags(blog, "a").map((tag) => tag.get("href"))
+  .filter((href): href is string => Boolean(href)).map((href) => new URL(href, `${origin}/blog.html`).href));
+for (const topic of topics) {
+  if (!sitemapUrls.has(topic.share.url) || !blogLinks.has(topic.share.url)) fail(`Undiscoverable Atlas topic: ${topic.id}`);
+}
+for (const path of ["sharable-pages.html", "assets/atlas-reader.html"]) {
+  if (!/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(await Deno.readTextFile(`${root}/${path}`))) {
+    fail(`Missing noindex: ${path}`);
+  }
+}
+console.log(`SEO validation: ${urls.length} pages, ${topics.length} Atlas topics, ${images.size} social images.`);

@@ -881,6 +881,32 @@ a.footnote-ref + a.footnote-ref {
 	text-underline-offset: 2px;
 }
 
+.about-hero-text .about-follow {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.about-hero-text .about-follow a {
+	border: 1px solid var(--about-accent);
+	border-radius: 0.4rem;
+	padding: 0.2rem 0.55rem;
+	text-decoration: none;
+}
+
+.about-follow-links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	justify-content: center;
+}
+
+.about-hero-text .about-follow a:hover {
+	background: #e8f2eb;
+	text-decoration: underline;
+}
+
 .about-section {
 	background: rgba(255, 255, 255, 0.78);
 	border: 1px solid var(--about-border);
@@ -927,6 +953,20 @@ a.footnote-ref + a.footnote-ref {
 
 	.about-hero-text h2 {
 		font-size: 1.7rem;
+	}
+
+	.about-hero-text .about-follow {
+		font-size: 0.8rem;
+		gap: 0.25rem;
+		justify-content: center;
+	}
+
+	.about-follow-links {
+		gap: 0.25rem;
+	}
+
+	.about-hero-text .about-follow a {
+		padding: 0.2rem 0.25rem;
 	}
 }
 

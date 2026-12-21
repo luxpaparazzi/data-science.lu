@@ -1,9 +1,9 @@
 Deno.test("integrated atlas keeps topic navigation and browser history in sync", async () => {
-  const source = await Deno.readTextFile("data-atlas.qmd");
+  const source = await Deno.readTextFile("data-atlas/index.qmd");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   if (!script) throw new Error("Missing atlas integration script");
 
-  const location = new URL("https://example.com/data-atlas.html?source=test#data_analytics_introduction");
+  const location = new URL("https://example.com/data-atlas/?source=test#data_analytics_introduction");
   const childLocation = new URL("https://example.com/assets/atlas-reader.html#data_analytics_introduction");
   const events: Record<string, () => void> = {};
   const visits: string[] = [];
@@ -213,7 +213,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   };
   let languageClick: (event: { preventDefault(): void }) => void = () => {};
   const languageLink = {
-    href: "https://example.com/data-atlas.html?source=test",
+    href: "https://example.com/data-atlas/?source=test",
     addEventListener(_name: string, callback: typeof languageClick) { languageClick = callback; },
   };
   const languages = { querySelectorAll: () => [languageLink] };
@@ -413,7 +413,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   }
 
   child.history.pushState(null, "", "#python_basics");
-  if (location.hash !== "#python_basics" || visits[0] !== "/data-atlas.html?source=test#python_basics") {
+  if (location.hash !== "#python_basics" || visits[0] !== "/data-atlas/?source=test#python_basics") {
     throw new Error("Reader navigation did not create an integrated-page history entry");
   }
   if (!languageLink.href.endsWith("#python_basics")) throw new Error("Language links did not follow the current topic");
@@ -608,7 +608,7 @@ Deno.test("Tools menu links to the atlas group introductions and tool directory"
   const config = await Deno.readTextFile("_quarto.yml");
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - href:)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
-  const links = [...tools.matchAll(/href: \/data-atlas\.html#([^\s]+)\s+text: ([^\r\n]+)/g)]
+  const links = [...tools.matchAll(/href: \/data-atlas\/#([^\s]+)\s+text: ([^\r\n]+)/g)]
     .map((match) => ({ id: match[1], name: match[2] }));
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const groups = catalog.chapters.find((chapter: { name: string }) => chapter.name === "Tools").groups;

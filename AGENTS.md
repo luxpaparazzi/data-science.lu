@@ -3,7 +3,7 @@
 ## Purpose and structure
 
 - This is a multilingual Quarto educational site about the world of data, from roles and methods to tools and real-world analysis. Write concise, visitor-facing explanations.
-- The Data Atlas is integrated at `data-atlas.qmd` within the site's navigation. Site-owned Atlas sources, builds and tests live in `atlas/`; its reader is `atlas/runtime/atlas-reader.html` and is published at `/assets/atlas-reader.html`. It reads `assets/data_atlas/infographics.json` directly and does not depend on the supplied reader HTML. Preserve topic links and browser history. Follow the relevant atlas conventions in `assets/data_atlas/INSTRUCTIONS.md`.
+- The Data Atlas is integrated at `data-atlas/index.qmd` and published at `/data-atlas/`. Site-owned Atlas sources, builds and tests live in `atlas/`; its reader is `atlas/runtime/atlas-reader.html` and is published at `/assets/atlas-reader.html`. It reads `assets/data_atlas/infographics.json` directly and does not depend on the supplied reader HTML. Preserve topic links and browser history. Follow the relevant atlas conventions in `assets/data_atlas/INSTRUCTIONS.md`.
 - Keep site-authored static styles in CSS files; Atlas reader, integration, example and setup-editor styles live in `atlas/runtime/` and are published alongside the reader. Calculated layout values may remain dynamic.
 - The integrated atlas uses the available screen width, with wide-screen graphics aligned near the sidebar. Keep site navigation and language icons in the top bar, and atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the atlas toolbar; its logo restores normal navigation.
 - Use the supplied horizontal logo in both orientations, including the fullscreen navigation control.
@@ -12,6 +12,7 @@
 - Test Atlas Bluesky and WhatsApp prefilled composers on target devices before deployment.
 - Other site pages use the same sharing menu with their canonical URL, current fragment and available page preview; infographic downloads remain specific to Atlas topics.
 - Site-page social metadata is maintained in `atlas/site-social.json`; regenerate its 1200 × 630 PNG cards with `python atlas\generate-site-social.py` (Pillow required). Atlas topic metadata and social cards come from the supplied catalogue. The publisher validates both sets and adds site-page metadata for every indexed HTML page.
+- Blog topic cards use supplied Pinterest images and their CSV alt text when available, otherwise the catalogue's social image and alt text. Keep Open Graph cards unchanged.
 - Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
 - Show catalogue explanations below their matching atlas graphics. Additional non-duplicated context from former discipline pages is retained in `archive/atlas-additional-context.qmd` for later review; keep the supplied reader unchanged.
 - Keep the atlas chapters in catalogue order. Data Analytics is an editorial umbrella for Data Analysis / Business Analytics, Business Intelligence and Data Science; Data Engineering supports them. These are useful relationships, not universal job boundaries.
@@ -80,7 +81,7 @@ git --no-pager -c core.safecrlf=false diff --check
 The local preview uses `http://127.0.0.1:18765/`. Reuse a responsive existing preview instead of starting another server. Check it with:
 
 ```powershell
-curl.exe --noproxy '*' -I http://127.0.0.1:18765/data-atlas.html
+curl.exe --noproxy '*' -I http://127.0.0.1:18765/data-atlas/
 ```
 
 If needed, start this non-caching preview as a long-running process; it serves the rendered `_site` directory and avoids stale browser previews:

@@ -15,7 +15,7 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
       classList: { add() {} },
       append(...children) { this.children.push(...children); },
       setAttribute(name, value) { this.attributes[name] = value; },
-      removeAttribute(name) { delete this.attributes[name]; },
+      removeAttribute(name) { delete this.attributes[name]; if (name === "href") delete this.href; },
       addEventListener(name, callback) { callbacks.set(name, callback); },
       contains(target) { return this === target || this.children.includes(target); },
       focus() { this.focused = true; },
@@ -42,7 +42,8 @@ function setup({ topic, navigator = {}, fetch = async () => ({ ok: true, blob: a
     }
   };
   updateImages(topic);
-  new Function("window", source)(window);
+  const runtime = source.replace("/*ATLAS_PINTEREST_TOPICS*/ []", '["data_cleaning","data_visualization_principles"]');
+  new Function("window", runtime)(window);
   const share = window.initAtlasSharing({
     doc, child, imageLinks, reader: new URL("https://preview.example/assets/atlas-reader.html"),
     language: "en", onOpen() {},
@@ -133,6 +134,7 @@ test("social buttons share the current topic URL and update when the topic chang
   assert.equal(ui.download.hidden, true);
   assert.equal(ui.svg.hidden, true);
   assert.equal(ui.preview.children[0].children[0].src, "https://preview.example/data-atlas/png/data_disciplines.png");
+  assert.equal(ui.services.Pinterest.hidden, true);
 });
 
 test("LinkedIn uses the editable full post with form-encoded spaces", async () => {
@@ -194,8 +196,9 @@ test("additional services receive the topic URL, title and Pinterest image", () 
     assert.equal(anchor.rel, "noopener noreferrer");
   }
   const pinterest = new URL(ui.services.Pinterest.href);
-  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/data-atlas/png/data_cleaning_social.png");
-  assert.equal(pinterest.searchParams.get("description"), caption);
+  assert.equal(pinterest.searchParams.get("media"), "https://www.data-science.lu/data-atlas/pinterest/data_cleaning_pinterest.png");
+  assert.equal(pinterest.searchParams.get("description"), named.share.text);
+  assert.deepEqual([...pinterest.searchParams.keys()], ["url", "media", "description"]);
   assert.equal(new URL(ui.services.Threads.href).searchParams.get("text"), caption);
   assert.equal(new URL(ui.services.WhatsApp.href).origin, "https://api.whatsapp.com");
   assert.equal(new URL(ui.services.WhatsApp.href).pathname, "/send");
@@ -203,6 +206,9 @@ test("additional services receive the topic URL, title and Pinterest image", () 
   const email = new URL(ui.services.Email.href);
   assert.equal(email.searchParams.get("subject"), named.open_graph.title);
   assert.equal(email.searchParams.get("body"), message);
+  ui.caption.value = "Edited & translated";
+  ui.caption.callbacks.get("input")();
+  assert.equal(new URL(ui.services.Pinterest.href).searchParams.get("description"), "Edited & translated");
 });
 
 test("Reddit receives the title and edited caption with hashtags", async () => {
@@ -221,6 +227,21 @@ test("Reddit receives the title and edited caption with hashtags", async () => {
   await ui.copyTitle.callbacks.get("click")();
   assert.deepEqual(copied, ["Data Cleaning"]);
   assert.match(ui.status.textContent, /Title copied/);
+});
+
+test("Mastodon sharing asks for a shorter post above 500 characters", () => {
+  const ui = setup({ topic });
+  ui.share.button.callbacks.get("click")();
+  ui.caption.value = "x".repeat(500);
+  ui.caption.callbacks.get("input")();
+  assert.equal(ui.services.Mastodon.href, undefined);
+  assert.equal(ui.services.Mastodon.attributes["aria-disabled"], "true");
+  assert.match(ui.status.textContent, /500 characters/);
+  ui.caption.value = "Shorter";
+  ui.caption.callbacks.get("input")();
+  assert.equal(ui.services.Mastodon.attributes["aria-disabled"], undefined);
+  assert.match(ui.services.Mastodon.href, /^https:\/\/share\.joinmastodon\.org\//);
+  assert.equal(ui.status.textContent, "");
 });
 
 test("falls back to manual image download and link copying", async () => {

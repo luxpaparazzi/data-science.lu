@@ -8,6 +8,7 @@ import { sharedPythonSetup } from "../archive/atlas-shared-python-data.js";
 import { sqlSetup } from "../archive/atlas-sql-data.js";
 import { readFile } from "node:fs/promises";
 import { sampleFileNames } from "./runtime/atlas-python-samples.js";
+import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { Worker } from "node:worker_threads";
 
 test("declared and edited sample files are selected and validated", () => {
@@ -61,6 +62,22 @@ open("sample_data/data.csv", "w").write("changed")
     'import pandas as pd\nprint("CSV:", len(pd.read_csv("sample_data/data.csv")))', files);
   assert.equal(second.error, undefined);
   assert.deepEqual(second.stdout, ["CSV: 6"]);
+});
+
+test("web import examples run against the browser sample adapter", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const examples = atlasPages(catalog).find((page) => page.id === "web_api_data_import").examples;
+  const expected = ["CSV preview:", "HTTP status: 200", "Page title:", "API records:",
+    "Header prepared: True", "Collected rows: 6"];
+  const ready = loadPyodide();
+  for (const [index, example] of examples.entries()) {
+    const files = Object.fromEntries(await Promise.all(example.required_files.map(async ({ path }) =>
+      [path.slice("sample_data/".length), await readFile(`assets/data_atlas/${path}`)])));
+    const result = await executePython(ready, `${example.setup}\n\n${example.code}`, files,
+      example.required_files, example.required_packages);
+    assert.equal(result.error, undefined, example.title);
+    assert.ok(result.stdout.some((line) => line.startsWith(expected[index])), example.title);
+  }
 });
 
 test("Plotly figures are captured as real interactive output", async () => {

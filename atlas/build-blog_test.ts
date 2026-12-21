@@ -42,6 +42,9 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
       chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04")] }] }],
     }));
     for (const id of ["new", "updated"]) await write(`assets/data_atlas/png/${id}.png`, "image");
+    await write("assets/data_atlas/pinterest/new_pinterest.png", "pinterest image");
+    await write("assets/data_atlas/Pinterest.csv",
+      '\uFEFFFilename,Title,Alt text\r\nnew_pinterest.png,Title,"First line, with ""quotes""\r\nand a second line."\r\n');
     for (const language of ["en", "fr", "de"]) {
       await write(`_translations/blog-${language}.yml`, JSON.stringify({
         listing: { contents: ["/article.qmd", { path: "/curated/", title: "Curated" }] },
@@ -63,8 +66,10 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
       }
       for (const [index, id, date] of [[2, "new", "2025-01-02"], [3, "updated", "2026-03-04"]] as const) {
         const entry = contents[index];
+        const image = id === "new" ? "/data-atlas/pinterest/new_pinterest.png" : "/data-atlas/png/updated.png";
+        const imageAlt = id === "new" ? 'First line, with "quotes"\r\nand a second line.' : "Image updated";
         if (entry.title !== `Title ${id}` || entry.date !== date ||
-            entry.path !== `/data-atlas/${id}/` || entry.image !== `/data-atlas/png/${id}.png` ||
+            entry.path !== `/data-atlas/${id}/` || entry.image !== image || entry["image-alt"] !== imageAlt ||
             entry.description !== "First change. More detail." ||
             JSON.stringify(entry.categories) !== JSON.stringify(["Statistics"]) ||
             JSON.stringify(entry["atlas-keywords"]) !== JSON.stringify(["Data", "Analysis"]) ||

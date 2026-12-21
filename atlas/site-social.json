@@ -1,6 +1,6 @@
 {
   "/index.html": {
-    "title": "The data world, visually explained.",
+    "title": "Data-Science.lu | The Data Atlas & Practical Data Science",
     "description": "Explore the data atlas, practical tools and real-world data analysis.",
     "image": "home-share.png",
     "image_alt": "Data-Science.lu logo and the homepage map of data disciplines",
@@ -9,7 +9,7 @@
     "illustration": "assets/home-share-en.png"
   },
   "/fr/index.html": {
-    "title": "Le monde des données, expliqué en images.",
+    "title": "Data-Science.lu | Atlas des données et science des données",
     "description": "Découvrez l'atlas des données, des outils pratiques et l'analyse de données réelles.",
     "image": "home-share-fr.png",
     "image_alt": "Logo Data-Science.lu et carte des disciplines de données de la page d'accueil",
@@ -18,7 +18,7 @@
     "illustration": "assets/home-share-fr.png"
   },
   "/de/index.html": {
-    "title": "Die Datenwelt, anschaulich erklärt.",
+    "title": "Data-Science.lu | Datenatlas und Data Science",
     "description": "Entdecken Sie den Datenatlas, praktische Werkzeuge und Analysen realer Daten.",
     "image": "home-share-de.png",
     "image_alt": "Data-Science.lu-Logo und Datendisziplinen auf der Startseite",
@@ -26,8 +26,8 @@
     "label": "Daten erkunden",
     "illustration": "assets/home-share-de.png"
   },
-  "/data-atlas.html": {
-    "title": "The Data Atlas",
+  "/data-atlas/index.html": {
+    "title": "The Data Atlas: Statistics, ML & Analytics | Data-Science.lu",
     "description": "Explore data science, statistics, data engineering, analytics, visualization, Python and SQL through infographics and examples.",
     "image": "data-atlas.png",
     "image_alt": "The Data Atlas and the relationships between data disciplines",
@@ -59,29 +59,29 @@
     "illustration": "assets/profile_pic.png"
   },
   "/blog.html": {
-    "share_source": "/index.html",
-    "title": "Blog",
-    "description": "Explore posts and visual introductions to the world of data.",
+    "title": "Data Atlas Blog | Data-Science.lu",
+    "description": "Explore new and updated Data Atlas infographics, learning resources and practical examples. Atlas topics are in English.",
     "image": "blog.png",
     "image_alt": "Data blog and an overview of data disciplines",
+    "hashtags": ["DataScienceLU", "TheDataAtlas"],
     "label": "Blog",
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
   "/fr/blog.html": {
-    "share_source": "/fr/index.html",
-    "title": "Blog",
-    "description": "Découvrez les articles et les introductions visuelles au monde des données.",
+    "title": "Blog de l’Atlas des données | Data-Science.lu",
+    "description": "Découvrez les nouvelles infographies, ressources pédagogiques et mises à jour de l’Atlas des données. Les sujets de l’atlas sont en anglais.",
     "image": "blog-fr.png",
     "image_alt": "Blog sur les données et aperçu des disciplines des données",
+    "hashtags": ["DataScienceLU", "TheDataAtlas"],
     "label": "Blog",
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
   "/de/blog.html": {
-    "share_source": "/de/index.html",
-    "title": "Blog",
-    "description": "Entdecken Sie Beiträge und visuelle Einführungen in die Datenwelt.",
+    "title": "Datenatlas-Blog | Data-Science.lu",
+    "description": "Entdecken Sie neue Infografiken, Lernressourcen und Aktualisierungen des Datenatlas. Die Atlas-Themen sind auf Englisch.",
     "image": "blog-de.png",
     "image_alt": "Datenblog und Überblick über die Datendisziplinen",
+    "hashtags": ["DataScienceLU", "TheDataAtlas"],
     "label": "Blog",
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
@@ -110,7 +110,7 @@
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
   "/experiments.html": {
-    "title": "Experiments",
+    "title": "Data Science Experiments",
     "description": "Practical data explorations, their supporting notebooks, and ideas for future work.",
     "image": "experiments.png",
     "image_alt": "Experiments in data exploration, with an analysis infographic",

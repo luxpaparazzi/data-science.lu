@@ -4,8 +4,10 @@ const site = "https://www.data-science.lu";
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const urls = new Map<string, string>();
 for (const { topic } of catalogTopics<{ id: string; open_graph: { image_url: string }; share: { url: string } }>(catalog)) {
-  if (urls.has(topic.open_graph.image_url)) throw new Error(`Duplicate Atlas social image: ${topic.open_graph.image_url}`);
-  urls.set(topic.open_graph.image_url, topic.share.url);
+  for (const image of [topic.open_graph.image_url, `${site}/data-atlas/pinterest/${topic.id}_pinterest.png`]) {
+    if (urls.has(image)) throw new Error(`Duplicate Atlas blog image: ${image}`);
+    urls.set(image, topic.share.url);
+  }
 }
 const path = "_site/blog.xml";
 let feed = await Deno.readTextFile(path);

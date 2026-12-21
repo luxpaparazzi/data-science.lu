@@ -15,7 +15,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
   const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- href: experiments\.qmd/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
-  const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\.html#([^\s]+)/g)]
+  const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\/#([^\s]+)/g)]
     .map((match) => match[1]);
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
   const expectedAtlas = ["data_disciplines", ...chapters.map((chapter) => chapter.landing_page.id)];
@@ -350,9 +350,9 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
-    const atlasStats = makeLink("https://example.com/data-atlas.html#statistics_overview", "Statistics");
-    const atlasPython = makeLink("https://example.com/data-atlas.html#python-overview", "Python");
-    const atlasDirectory = makeLink("https://example.com/data-atlas.html#other-tools", "Tool Directory");
+    const atlasStats = makeLink("https://example.com/data-atlas/#statistics_overview", "Statistics");
+    const atlasPython = makeLink("https://example.com/data-atlas/#python-overview", "Python");
+    const atlasDirectory = makeLink("https://example.com/data-atlas/#other-tools", "Tool Directory");
     const toolsLabel = { textContent: "" };
     const brand = makeLink("https://example.com/index.html", "");
     Object.assign(brand, { querySelectorAll: () => [] });
@@ -436,8 +436,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.dropdown.label.textContent !== "L'atlas des données" ||
       frenchPage.atlasStats.label.textContent !== "Statistiques" ||
       frenchPage.atlasDirectory.label.textContent !== "Répertoire des outils" ||
-      frenchPage.atlasDirectory.href !== "https://example.com/data-atlas.html#other-tools" ||
-      frenchPage.atlasPython.href !== "https://example.com/data-atlas.html#python-overview") {
+      frenchPage.atlasDirectory.href !== "https://example.com/data-atlas/#other-tools" ||
+      frenchPage.atlasPython.href !== "https://example.com/data-atlas/#python-overview") {
     throw new Error("Missing English fallback");
   }
   frenchPage.collapse.open = true;
@@ -488,16 +488,16 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
   }
   const fallback = render("/stats-foundations.html", "en");
-  if (!fallback.selector.hidden || !render("/data-atlas.html", "en").selector.hidden) {
+  if (!fallback.selector.hidden || !render("/data-atlas/", "en").selector.hidden) {
     throw new Error("Pages without translations must hide the language selector");
   }
   if (fallback.home.href !== "https://example.com/fr/index.html" ||
       fallback.brand.href !== "https://example.com/fr/index.html" ||
-      fallback.overviewContentLink.href !== "https://example.com/data-atlas.html#data_disciplines") {
+      fallback.overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines") {
     throw new Error("French preference was lost on the fallback page");
   }
   const analyticsFallback = render("/data-analytics.html", "en");
-  if (analyticsFallback.overviewContentLink.href !== "https://example.com/data-atlas.html#data_disciplines" ||
+  if (analyticsFallback.overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines" ||
       !analyticsFallback.dropdown.classList.values.get("active") ||
       analyticsFallback.analytics.attributes.get("aria-current") !== "page") {
     throw new Error("Analytics fallback lost its language preference or active navigation state");
@@ -516,20 +516,20 @@ Deno.test("navigation remembers the selected language across English fallbacks",
   fallback.german.click();
   const germanFallback = render("/stats-foundations.html", "en");
   if (germanFallback.home.href !== "https://example.com/de/index.html" ||
-      germanFallback.overviewContentLink.href !== "https://example.com/data-atlas.html#data_disciplines" ||
+      germanFallback.overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines" ||
       germanFallback.stats.label.textContent !== "Statistik" ||
       germanFallback.visualization.label.textContent !== "Datenvisualisierung" ||
       germanFallback.toolsLabel.textContent !== "Werkzeuge") {
     throw new Error("German preference was not preserved on the fallback page");
   }
   window.localizedPages.de = ["index.html", "new%20page.html"];
-  if (render("/stats-foundations.html", "en").overviewContentLink.href !== "https://example.com/data-atlas.html#data_disciplines") {
+  if (render("/stats-foundations.html", "en").overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines") {
     throw new Error("Overview link did not target the atlas");
   }
   germanFallback.english.click();
   const englishFallback = render("/stats-foundations.html", "en");
   if (englishFallback.home.href !== "https://example.com/index.html" ||
-      englishFallback.overviewContentLink.href !== "https://example.com/data-atlas.html#data_disciplines" ||
+      englishFallback.overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines" ||
       englishFallback.stats.label.textContent !== "Statistics") {
     throw new Error("Explicit English selection was not preserved");
   }

@@ -9,7 +9,18 @@
         font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: nowrap; text-decoration: none; }
       .snippet .codehead .atlas-download:hover, .snippet .codehead .atlas-download:focus-visible {
         background: #365266; color: white; border-color: white; }
-      .snippet .atlas-sample-note { font-size: 11px; color: #d9eef4; }
+      .snippet .codehead .atlas-run-unavailable { color: #c4cbd0; background: #39434a;
+        border-color: #839098; cursor: not-allowed; }
+      .atlas-simulation-label { color: #d9eef4; font-size: 11px; }
+      .atlas-run-control { position: relative; display: inline-flex; }
+      .atlas-run-hint { display: none; position: absolute; z-index: 20; top: calc(100% + .35rem);
+        right: 0; width: min(20rem, 80vw); padding: .5rem .65rem; border: 1px solid #7990a0;
+        border-radius: .35rem; background: #203347; color: #fff; font-size: 12px; }
+      .atlas-run-control:hover .atlas-run-hint, .atlas-run-control:focus-within .atlas-run-hint { display: block; }
+      @media (max-width: 600px) {
+        .atlas-run-control { flex-basis: 100%; }
+        .atlas-run-hint { left: 0; right: auto; width: min(20rem, calc(100vw - 3rem)); }
+      }
       .snippet.atlas-external-runtime > pre,
       .snippet.atlas-external-runtime > p { grid-column: 1 / -1; }
       .snippet.atlas-external-runtime > p { margin: .4rem .6rem; font-size: 12px; }

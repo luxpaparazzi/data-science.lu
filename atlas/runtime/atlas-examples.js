@@ -13,6 +13,17 @@
   let highlightingFailed = false;
   let plotlyReady;
   const editors = [];
+  const supportsSampleHttp = (example) => {
+    const source = `${example.setup || ""}\n${example.code || ""}`;
+    const urls = source.match(/https?:\/\/[^\s"'<>]+/gi) || [];
+    return example.browser_runnable === false && Array.isArray(example.browser_blockers) &&
+      example.browser_blockers.length > 0 &&
+      example.browser_blockers.every((blocker) => ["http_access", "url_reader"].includes(blocker)) &&
+      Array.isArray(example.required_files) && example.required_files.length > 0 &&
+      example.required_files.every((file) => file.access === "http" &&
+        /^sample_data\/(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) &&
+      urls.length > 0 && urls.every((url) => /^https?:\/\/www\.data-science\.lu\/sample_data\//i.test(url));
+  };
 
   const buildResults = fetch(new URL("atlas-example-results.json", document.currentScript.src))
     .then((response) => {
@@ -346,20 +357,22 @@
         console.error("Atlas example is missing from the catalogue", snippet);
         return;
       }
-      if (example.required_files?.length || /sample_data\//i.test(`${example.setup || ""}\n${example.code}`)) {
+      for (const file of example.required_files || []) {
+        if (!/^sample_data\/(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
+          console.error("Invalid example file path", file.path);
+          const error = doc.createElement("span");
+          error.textContent = `Invalid sample file: ${file.path}`;
+          error.setAttribute("role", "alert");
+          header.insertBefore(error, copy);
+          continue;
+        }
         const files = doc.createElement("a");
-        files.href = "/sample_data/";
-        files.target = "_blank";
-        files.rel = "noopener noreferrer";
-        files.textContent = "Sample files";
-        files.title = "View the supplied sample files; web examples use their cached contents in this viewer";
+        const name = file.path.slice("sample_data/".length);
+        files.className = "atlas-download";
+        files.href = `/${file.path}`;
+        files.setAttribute("download", name);
+        files.textContent = `Download ${name}`;
         header.insertBefore(files, copy);
-      }
-      if (/https?:\/\/www\.data-science\.lu\/sample_data\//i.test(`${example.setup || ""}\n${example.code}`)) {
-        const note = doc.createElement("span");
-        note.className = "atlas-sample-note";
-        note.textContent = "Web requests use downloaded sample files.";
-        header.insertBefore(note, copy);
       }
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       const panel = doc.createElement("div");
@@ -437,7 +450,40 @@
         cancel.type = "button";
         cancel.textContent = "Stop";
         cancel.hidden = true;
-        if (snippet.dataset.browserRunnable === "true" && !externalRuntime) header.append(run, cancel);
+        const simulatedHttp = supportsSampleHttp(example);
+        const runnable = (snippet.dataset.browserRunnable === "true" || simulatedHttp) && !externalRuntime;
+        const unavailableReason = externalRuntime
+          ? "This example requires PySpark and a local JVM. Run it locally."
+          : example.required_files?.length
+          ? "This example cannot run in the browser. Download the sample files and run it locally."
+          : "This example cannot run in the browser. Run it locally.";
+        if (!runnable) {
+          run.className = "atlas-run-unavailable";
+          run.setAttribute("aria-disabled", "true");
+          run.setAttribute("aria-label", `Run unavailable: ${unavailableReason}`);
+          run.title = unavailableReason;
+          const control = doc.createElement("span");
+          control.className = "atlas-run-control";
+          const hint = doc.createElement("span");
+          hint.className = "atlas-run-hint";
+          hint.textContent = unavailableReason;
+          hint.id = `atlas-run-hint-${copy.dataset.page}-${copy.dataset.code}`;
+          hint.setAttribute("role", "tooltip");
+          run.setAttribute("aria-describedby", hint.id);
+          control.append(run, hint);
+          header.append(control, cancel);
+        } else {
+          header.append(run);
+          if (simulatedHttp) {
+            run.title = "Runs with sample files; HTTP responses are simulated.";
+            const label = doc.createElement("span");
+            label.className = "atlas-simulation-label";
+            label.textContent = "Simulated HTTP";
+            label.title = run.title;
+            header.append(label);
+          }
+          header.append(cancel);
+        }
         if (externalRuntime) {
           snippet.classList.add("atlas-external-runtime");
           output.textContent = example.browser_reason || "This example requires a local PySpark environment.";
@@ -451,6 +497,10 @@
         }
         if (!externalRuntime) panel.append(output);
         run.addEventListener("click", () => {
+          if (!runnable) {
+            output.textContent = unavailableReason;
+            return;
+          }
           if (active) {
             output.textContent = "Another example is running. Stop it or wait for it to finish.";
             return;
@@ -495,12 +545,6 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
         if (externalRuntime) return;
-        if (snippet.dataset.browserRunnable !== "true") {
-          const note = doc.createElement("p");
-          note.className = "atlas-sample-note";
-          note.textContent = example.browser_reason || "Browser Run is not enabled for this example in the supplied catalogue.";
-          panel.append(note);
-        }
       } else if (language === "SQL" || language === "SQL Server" || language === "SQLite") {
         const title = header.querySelector("b").textContent.replace(/ · (?:SQLite|SQL(?: Server)?)$/, "");
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");

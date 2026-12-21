@@ -13,7 +13,8 @@
     logo.before(picture);
     picture.append(portrait, logo);
   });
-  const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "") || "index.html";
+  const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
+    .replace(/^data-atlas\/index\.html$/, "data-atlas/") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
@@ -40,7 +41,7 @@
   navbar.setAttribute("lang", active);
   const localizedPath = (target, page) =>
     (target !== "en" && window.localizedPages[target]?.includes(page) ? `${target}/` : "") + page;
-  const atlasPath = "data-atlas.html";
+  const atlasPath = "data-atlas/";
   const atlasLabels = {
     data_disciplines: ["Data Disciplines", "Disciplines des données", "Datendisziplinen"],
     data_analytics_introduction: ["Data Analytics", "Data analytics", "Data Analytics"],

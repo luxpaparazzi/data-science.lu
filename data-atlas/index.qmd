@@ -2,9 +2,9 @@
 title: "The Data Atlas"
 date: 2026-12-17
 description: "Explore data science, statistics, data engineering, analytics, visualization, Python and SQL through infographics and examples."
-image: assets/data_atlas/sharable-infographs/data_disciplines.svg
+image: ../assets/data_atlas/sharable-infographs/data_disciplines.svg
 open-graph:
-  image: assets/data_atlas/png/data_disciplines.png
+  image: ../assets/data_atlas/png/data_disciplines.png
   image-alt: "The data disciplines and how they relate"
 categories: ["Data Atlas", "Data Science"]
 page-layout: full
@@ -18,11 +18,11 @@ format:
 <button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation" hidden>⛶</button>
 <noscript><p>JavaScript is required to use the Data Atlas.</p></noscript>
 
-<script src="assets/atlas-examples.js"></script>
+<script src="/assets/atlas-examples.js"></script>
 <script>
 (() => {
   const frame = document.getElementById("atlas-reader");
-  const reader = new URL("assets/atlas-reader.html", location.href);
+  const reader = new URL("/assets/atlas-reader.html", location.href);
   reader.hash = location.hash || "#data_disciplines";
   frame.addEventListener("load", async () => {
     const child = frame.contentWindow;

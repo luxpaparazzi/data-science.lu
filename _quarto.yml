@@ -17,6 +17,7 @@ project:
     - assets/profile_pic.png
     - assets/data_atlas
     - assets/social
+    - BingSiteAuth.xml
     - robots.txt
   render:
     - "*.qmd"

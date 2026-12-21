@@ -43,6 +43,35 @@
   });
 
   const frame = document.getElementById("atlas-reader");
+  const directContent = document.querySelector(".atlas-view #content");
+  if (!frame && directContent) {
+    const observed = new WeakSet();
+    const requested = new WeakSet();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || requested.has(entry.target)) continue;
+        requested.add(entry.target);
+        observer.unobserve(entry.target);
+        entry.target.append(createPlacement(document));
+        request(window);
+      }
+    }, { root: directContent, rootMargin: "200px" });
+    const observeSections = () => {
+      directContent.querySelectorAll('section[data-atlas-chapter-end="true"]').forEach((section) => {
+        if (observed.has(section)) return;
+        observed.add(section);
+        const boundary = document.createElement("div");
+        boundary.className = "atlas-chapter-ad";
+        section.append(boundary);
+        observer.observe(boundary);
+      });
+    };
+    new MutationObserver(observeSections).observe(directContent, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["data-atlas-chapter-end"],
+    });
+    observeSections();
+    return;
+  }
   if (!frame) {
     document.body.append(createPlacement(document));
     request(window);

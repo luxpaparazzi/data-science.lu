@@ -1,0 +1,191 @@
+import { createStaticAtlasRenderer } from "./atlas-static-render.js";
+import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
+import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { toolItems } from "./runtime/atlas-tools.js";
+
+export async function buildAtlasPages(output: string, production = false) {
+if (!output || !/^(?:[a-z]:[\\/]|\/)/i.test(output)) {
+  throw new Error("Provide an absolute output directory outside the repository");
+}
+const root = new URL(`file:///${output.replaceAll("\\", "/").replace(/\/?$/, "/")}`);
+const repository = new URL("../", import.meta.url);
+const siteRoot = production ? new URL("../../", root) : new URL("../_site/", import.meta.url);
+const comparable = (url: URL) => Deno.build.os === "windows" ? url.href.toLowerCase() : url.href;
+if (!production && comparable(root).startsWith(comparable(repository))) {
+  throw new Error("The prototype must be built outside the repository");
+}
+const source = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
+const deltas = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-git-output.json", import.meta.url)));
+const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
+if (unmatched.length) throw new Error("Atlas example deltas need review");
+catalog.url = production ? "https://www.data-science.lu/assets/data_atlas/infographics.json" :
+  "http://127.0.0.1:18766/assets/data_atlas/infographics.json";
+const renderer = createStaticAtlasRenderer(catalog);
+const pythonResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-example-results.json", import.meta.url)));
+const sqlResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-sql-results.json", import.meta.url))).examples;
+const topics = (production ? renderer.pages : renderer.pages.slice(0, 5)).map((topic: {
+  id: string; name: string; path?: string; width?: number; height?: number;
+  hotspots?: unknown[]; wide?: unknown[]; portrait?: unknown; png_path?: string; share_path?: string;
+  open_graph: unknown; share: unknown; seo: { title: string };
+}) => ({
+  id: topic.id, name: topic.name, path: topic.path, width: topic.width, height: topic.height,
+  hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path,
+  share_path: topic.share_path, open_graph: topic.open_graph, share: topic.share, title: topic.seo.title,
+}));
+const names = Object.fromEntries(renderer.pages.map((topic: { id: string; name: string }) => [topic.id, topic.name]));
+const siteHtml = await Deno.readTextFile(new URL("data-atlas/index.html", siteRoot));
+const siteHeader = siteHtml.match(/<header id="quarto-header"[\s\S]*?<\/header>/)?.[0];
+const siteHead = siteHtml.match(/<head>([\s\S]*?)<\/head>/)?.[1];
+const bootstrap = siteHtml.match(/<link\b[^>]*id="quarto-bootstrap"[^>]*>/)?.[0];
+const localized = siteHtml.match(/<script>window\.localizedPages = [\s\S]*?<\/script>/)?.[0];
+const siteNavigation = siteHtml.match(/<script src="(?:\.\.\/|\/)assets\/site-navigation\.js"><\/script>/)?.[0];
+if (!siteHead || !siteHeader || !bootstrap || !localized || !siteNavigation) {
+  throw new Error("Render the site before building the Atlas prototype");
+}
+const sitePaths = (html: string) => html.replaceAll('href="../', 'href="/').replaceAll('src="../', 'src="/')
+  .replace('<meta name="quarto:offset" content="../">', '<meta name="quarto:offset" content="/">');
+const baseHead = sitePaths(siteHead).replace(
+  /<link rel="stylesheet" href="\/assets\/(?:atlas-pages\/atlas-(?:prototype|page)-reader|atlas-page)\.css">\s*/g, "",
+);
+const sharedHead = baseHead
+  .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "")
+  .replace(/<meta\b(?=[^>]*(?:name="(?:description|robots|twitter:[^"]+|fediverse:creator)"|property="(?:og:|article:)[^"]+"))[^>]*>\s*/gi, "")
+  .replace(/<link\b(?=[^>]*rel="(?:canonical|me)")[^>]*>\s*/gi, "")
+  .replace(/<script\b(?=[^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>\s*/gi, "");
+const assetBase = production ? "/assets/atlas-pages/" : "/__atlas-prototype/";
+const topicBase = production ? "/data-atlas/" : "/__atlas-prototype/";
+const readerCss = (await Deno.readTextFile(new URL("./runtime/atlas-reader.css", import.meta.url)))
+  .replace(/^@import url\("atlas-(?:tools|experiments)\.css"\);\s*/gm, "");
+const toolsCss = await Deno.readTextFile(new URL("./runtime/atlas-tools.css", import.meta.url));
+const experimentsCss = await Deno.readTextFile(new URL("./runtime/atlas-experiments.css", import.meta.url));
+const integrationCss = (await Deno.readTextFile(new URL("./runtime/atlas-integration.css", import.meta.url)))
+  .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
+const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const navigation = {
+  chapters: catalog.chapters.map((chapter: { id: string; name: string; landing: string; show_groups?: boolean;
+    groups?: { landing: string; name: string; include_landing_in_list?: boolean }[] }) => ({
+    id: chapter.id, name: chapter.name, landing: chapter.landing, show_groups: chapter.show_groups,
+    groups: chapter.groups?.map((group) => ({
+      landing: group.landing, name: group.name, include_landing_in_list: group.include_landing_in_list,
+    })) ?? [],
+  })),
+  pages: renderer.pages.map((page: { id: string; name: string; c?: { id: string }; g?: { landing: string }; gap?: object }) => ({
+    id: page.id, name: page.name, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+  })),
+};
+type SearchTopic = {
+  id: string; name: string; c?: { name: string }; g?: { name: string }; reading?: unknown; readings?: unknown;
+  courses?: unknown; videos?: unknown; wiki?: unknown; books?: unknown; youtube?: unknown; datacamp?: unknown;
+  linkedin_learning?: unknown; gap?: unknown; intro?: unknown; explanation?: unknown; seo?: unknown;
+};
+const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, JSON.stringify([
+  page.name, page.id === catalog.tool_directory.subject ? catalog.tool_catalogue : null, toolItems(catalog, page),
+  page.reading, page.readings, page.courses, page.videos, page.wiki, page.books, page.youtube, page.datacamp,
+  page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
+]).toLowerCase()]));
+const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));
+const technologies = [...new Set<string>(renderer.pages.flatMap((page: {
+  g?: { name: string }; examples?: { language: string }[];
+}) => (page.examples ?? []).map((example) =>
+  ["Shell", "Text", "TOML"].includes(example.language) ? (page.g?.name === "Git" ? "Git" : "Python") : example.language)))];
+await Deno.mkdir(new URL("data/", root), { recursive: true });
+const pageSource = await Deno.readTextFile(new URL("./atlas-page.js", import.meta.url));
+const dataMarker = "/*ATLAS_SHARED_DATA*/ null";
+if (!pageSource.includes(dataMarker)) throw new Error("Missing Atlas shared data marker");
+const sharedData = {
+  config: { assetBase, topicBase, aliases: catalog.page_aliases ?? {} },
+  topics: topics.map(({ id, name }) => ({ id, name })),
+  navigation,
+  names,
+};
+await Deno.writeTextFile(new URL("atlas-page.js", root),
+  pageSource.replace(dataMarker, () => JSON.stringify(sharedData)));
+await Deno.copyFile(new URL("./atlas-navigation.js", import.meta.url), new URL("atlas-navigation.js", root));
+await Deno.copyFile(new URL("./runtime/atlas-pageviews.js", import.meta.url), new URL("atlas-pageviews.js", root));
+await Deno.writeTextFile(new URL("search.json", root), JSON.stringify(search));
+await Deno.writeTextFile(new URL("atlas-page-reader.css", root),
+  `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${readerCss}\n${integrationCss}\n}\n`);
+for (const [index, topic] of topics.entries()) {
+  const examples = renderer.pages[index].examples ?? [];
+  const results = (source: Record<string, unknown>) => Object.fromEntries(examples
+    .map((example: { title: string }) => `${topic.name}\0${example.title}`)
+    .filter((key: string) => Object.hasOwn(source, key)).map((key: string) => [key, source[key]]));
+  const fragment = renderer.render(topic.id)
+    .replaceAll("https://www.data-science.lu/assets/data_atlas/", "/assets/data_atlas/");
+  const published = await Deno.readTextFile(new URL(`data-atlas/${topic.id}/index.html`, siteRoot));
+  const publishedHead = published.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
+  if (!publishedHead) throw new Error(`Missing published metadata for ${topic.id}`);
+  const metadata = [
+    ...publishedHead.matchAll(/<meta (?:name="(?:description|robots|twitter:[^"]+|fediverse:creator)"|property="(?:og:|article:)[^"]+")[^>]*>/g),
+    ...publishedHead.matchAll(/<link rel="(?:canonical|me)"[^>]*>/g),
+    ...publishedHead.matchAll(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g),
+  ].map((match) => match[0]).filter((tag) => production || !tag.startsWith('<meta name="robots"')).join("\n");
+  if (!metadata.includes('rel="canonical"') || !metadata.includes('property="og:title"') ||
+      !metadata.includes('type="application/ld+json"')) {
+    throw new Error(`Incomplete published metadata for ${topic.id}`);
+  }
+  await Deno.writeTextFile(new URL(`data/${topic.id}.json`, root), JSON.stringify({
+    topic, metadata, fragment, examples, experiment: renderer.pages[index].experiment,
+    python: results(pythonResults), sql: results(sqlResults),
+  }));
+  if (!production) await Deno.mkdir(new URL(`${topic.id}/`, root), { recursive: true });
+  const head = production ? `${sharedHead}\n<title>${escape(topic.title)}</title>\n${metadata}` :
+    `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>${escape(topic.title)}</title>
+${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/assets/atlas-share.css">`;
+  const html = `<!doctype html>
+<html lang="${production ? "en-GB" : "en"}"><head>${head}
+<link rel="stylesheet" href="${assetBase}atlas-page-reader.css">
+<link rel="stylesheet" href="/assets/atlas-page.css">
+</head><body class="nav-fixed data-atlas-page quarto-light">
+${sitePaths(siteHeader)}
+${production ? '<div id="quarto-search-results"></div>' : '<div class="prototype-notice">Internal Atlas prototype — incomplete, not for publication</div>'}
+<div class="atlas-view">
+<main><aside id="panel"><div class="atlas-sidebar-header"><h1>The Data Atlas</h1>
+<button id="toggle" type="button" aria-label="Expand or collapse all topics" title="Expand or collapse all topics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path></svg></button>
+<button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><details id="prefs" open><summary>Display code snippets:</summary>
+<div id="choices">${technologies.map((technology) =>
+    `<label><input type="checkbox" value="${escape(technology)}"> ${escape(technology)}</label>`).join("")}</div></details>
+<nav id="tree" aria-label="Atlas topics">${
+    renderAtlasNavigation(navigation, topic.id, prototypeIds)
+  }</nav></aside>
+<article><header><button class="prototype-restore" type="button" aria-label="Show navigation" title="Show navigation">
+<img src="/assets/data_atlas/data-science-lu-horizontal.svg" alt=""></button>
+<button id="menu" type="button" aria-controls="panel" aria-expanded="false" aria-label="Atlas topics">☰</button><div id="crumb">${
+    atlasBreadcrumb(navigation, topic.id).map((item: { id: string; name: string }) =>
+      `<a href="${prototypeIds.has(item.id) ? `/__atlas-prototype/${escape(item.id)}/` : `/data-atlas/${escape(item.id)}/`}">${escape(item.name)}</a>`).join(" / ")
+  }</div><div class="bar">
+<button id="prev" type="button" aria-label="Previous topic">←</button>
+<button id="next" type="button" aria-label="Next topic">→</button><span id="position"></span>
+<div id="prototype-share"></div>
+<button id="prototype-search-toggle" type="button" aria-expanded="false" aria-controls="prototype-search-panel" aria-label="Search the Atlas">⌕</button>
+<div id="prototype-search-panel" role="search" hidden><label for="prototype-search">Search the Atlas</label>
+<input id="prototype-search" type="search"><p id="prototype-search-status" role="status"></p></div></div></header>
+<div id="content" tabindex="0"><button id="load-before" type="button">Load previous topic</button>${fragment}
+<button id="load-after" type="button">Load next topic</button></div></article></main></div>
+<button id="atlas-bars-toggle" class="atlas-bars-toggle" type="button" aria-expanded="true" aria-controls="quarto-header" aria-label="Hide navigation" title="Hide navigation">⛶</button>
+<script type="application/json" id="atlas-initial-topic">${JSON.stringify({ topic, metadata }).replaceAll("<", "\\u003c")}</script>
+${production ? "" : '<script src="/site_libs/bootstrap/bootstrap.min.js"></script>'}
+${localized}
+${sitePaths(siteNavigation)}
+${production ? "" : '<script>document.querySelector("#quarto-header .language-selector").hidden = false;</script>'}
+${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
+<script src="/assets/atlas-examples.js" defer></script>
+${production ? '<div class="cookie-consent-footer" hidden><a href="#" id="open_preferences_center">Cookie Preferences</a></div><script type="text/plain" cookie-consent="targeting" src="/assets/adsense-placement.js"></script>' : ""}
+<script type="module" src="${assetBase}atlas-page.js"></script></body></html>`;
+  const page = production ? new URL(`data-atlas/${topic.id}/index.html`, siteRoot) :
+    new URL(`${topic.id}/index.html`, root);
+  await Deno.mkdir(new URL(".", page), { recursive: true });
+  await Deno.writeTextFile(page, html);
+  if (production && index === 0) {
+    const rootHtml = html.replace(head, baseHead);
+    if (rootHtml === html) throw new Error("Could not restore the Atlas introduction metadata");
+    await Deno.writeTextFile(new URL("data-atlas/index.html", siteRoot), rootHtml);
+  }
+}
+console.log(`Built ${topics.length} ${production ? "Atlas pages" : "unpublished prototype topics"} in ${root.pathname}`);
+}
+
+if (import.meta.main) await buildAtlasPages(Deno.args[0]);

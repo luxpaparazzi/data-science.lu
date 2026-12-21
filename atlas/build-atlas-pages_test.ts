@@ -1,0 +1,229 @@
+import { createStaticAtlasRenderer } from "./atlas-static-render.js";
+import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
+import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { buildAtlasPages } from "./build-atlas-pages.ts";
+
+Deno.test("direct reader keeps the original viewport and font basis for automatic orientation", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const start = source.indexOf("function wantsPortrait() {");
+  const end = source.indexOf("\nlet portraitLayout", start);
+  if (start < 0 || end < 0) throw new Error("Missing automatic orientation logic");
+  const wantsPortrait = new Function("viewer", "content", "getComputedStyle", "readerFontSize",
+    `${source.slice(start, end)}\nreturn wantsPortrait();`);
+  const choose = (view: number[], pane: number[], fontSize = "16px") => wantsPortrait(
+    { clientWidth: view[0], clientHeight: view[1] },
+    { clientWidth: pane[0], clientHeight: pane[1] },
+    () => ({ fontSize }), {},
+  );
+  if (choose([760, 492], [745, 398]) || choose([760, 692], [745, 598]) ||
+      !choose([390, 750], [375, 650]) || !choose([700, 400], [685, 300]) ||
+      !choose([1200, 1000], [910, 972]) || choose([760, 492], [0, 0])) {
+    throw new Error("Automatic orientation no longer matches the original reader's viewport and 45rem rule");
+  }
+});
+
+Deno.test("direct reader reserves graphic space and preserves wide panels", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const start = source.indexOf("function updateArt(");
+  const end = source.indexOf("\nfunction decorateTopic(", start);
+  if (start < 0 || end < 0) throw new Error("Missing graphic update logic");
+  const topic = { id: "example", path: "example.svg", width: 1600, height: 800, wide: [] as number[][] };
+  const figure = { style: { aspectRatio: "" }, innerHTML: "" };
+  const updateArt = new Function("topics", "portraitLayout", "art",
+    `${source.slice(start, end)}\nreturn updateArt;`)([topic], false, () => "graphic");
+  const section = { querySelector: () => figure };
+  updateArt(0, section);
+  if (figure.style.aspectRatio !== "1600 / 800") throw new Error("Graphic space was not reserved before loading");
+  topic.wide = [[0, 100, 800]];
+  updateArt(0, section);
+  if (figure.style.aspectRatio) throw new Error("Wide graphic panels must determine their own height");
+});
+
+Deno.test("orientation changes preserve the last reading position across reflow", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const start = source.indexOf("function rotateLayout()");
+  const end = source.indexOf("\nasync function initializeTopic(", start);
+  if (start < 0 || end < 0) throw new Error("Missing orientation update logic");
+  let figureTop = 100;
+  const figure = { offsetHeight: 1000, getBoundingClientRect: () => ({ top: figureTop }) };
+  const section = { offsetTop: 2000, querySelector: () => figure, getBoundingClientRect: () => ({ top: 0 }) };
+  const content = { clientWidth: 1000, clientHeight: 500, scrollTop: 800, dataset: { layout: "" } };
+  const sections = new Map([[0, section]]);
+  const position = { index: 0, offset: 200, height: 1000, top: 100 };
+  const updateArt = () => { figureTop = 80; figure.offsetHeight = 2000; };
+  const rotate = new Function("content", "wantsPortrait", "sections", "readingPosition", "updateArt", "rememberPosition",
+    `let current = 0, portraitLayout = false;\n${source.slice(start, end)}\nreturn rotateLayout;`)(
+      content, () => true, sections, position, updateArt, () => {},
+    );
+  rotate();
+  if (content.scrollTop !== 2280 || content.dataset.layout !== "portrait") {
+    throw new Error("Reflow changed the reader's relative position in the graphic");
+  }
+});
+
+Deno.test("cookie preferences appear only at the end of the Atlas", async () => {
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const start = source.indexOf("function refreshBoundaries()");
+  const end = source.indexOf("\nasync function getSection(", start);
+  if (start < 0 || end < 0) throw new Error("Missing Atlas boundary logic");
+  const footer = { hidden: false };
+  const destinations: string[] = [];
+  const body = { append: () => { destinations.push("body"); } };
+  const endSection = { append: () => { destinations.push("last topic"); } };
+  const controls = new Function("boundary", "before", "after", "topics", "cookieFooter", "sections", "document",
+    `let first = 0, last = 0;\n${source.slice(start, end)}
+    return { refreshBoundaries, setLast: (value) => { last = value; } };`)(
+      () => {}, {}, {}, [{}, {}, {}], footer, new Map([[2, endSection]]), { body },
+    );
+  controls.refreshBoundaries();
+  if (!footer.hidden || destinations.at(-1) !== "body") throw new Error("Cookie preferences appeared before the end");
+  controls.setLast(2);
+  controls.refreshBoundaries();
+  if (footer.hidden || destinations.at(-1) !== "last topic") throw new Error("Cookie preferences are missing at the end");
+  controls.setLast(0);
+  controls.refreshBoundaries();
+  if (!footer.hidden || destinations.at(-1) !== "body") throw new Error("Cookie preferences remained visible after leaving the end");
+});
+
+Deno.test("prototype contains five direct, unpublished static topic pages", async () => {
+  const root = await Deno.makeTempDir({ prefix: "atlas-prototype-" });
+  try {
+    const command = new Deno.Command(Deno.execPath(), {
+      args: ["run", "--allow-read", "--allow-write", new URL("./build-atlas-pages.ts", import.meta.url).href, root],
+      stdout: "piped",
+      stderr: "piped",
+    });
+    const result = await command.output();
+    if (!result.success) throw new Error(new TextDecoder().decode(result.stderr));
+    const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+    const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
+    const { catalog } = mergeAtlasDeltas(source, deltas);
+    catalog.url = "http://127.0.0.1:18766/assets/data_atlas/infographics.json";
+    const renderer = createStaticAtlasRenderer(catalog);
+    const topics = renderer.pages.slice(0, 5);
+    const firstHtml = await Deno.readTextFile(`${root}/${topics[0].id}/index.html`);
+    const readerCss = await Deno.readTextFile(`${root}/atlas-page-reader.css`);
+    const integrationCss = (await Deno.readTextFile("atlas/runtime/atlas-integration.css"))
+      .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
+    if (!readerCss.includes(integrationCss) || !firstHtml.includes("data-atlas-page quarto-light") ||
+        !firstHtml.includes('href="/assets/atlas-page.css"')) {
+      throw new Error("The prototype must use the existing Atlas layout without Quarto's margin-grid placement");
+    }
+    const sharedScript = await Deno.readTextFile(`${root}/atlas-page.js`);
+    const sharedJson = sharedScript.match(/const sharedData = (.*);/)?.[1];
+    if (!sharedJson) throw new Error("Missing shared Atlas navigation data");
+    const shared = JSON.parse(sharedJson);
+    const nav = shared.navigation;
+    if (shared.topics.length !== topics.length || shared.config.topicBase !== "/__atlas-prototype/" ||
+        !firstHtml.includes('<script src="/assets/site-navigation.js"></script>') ||
+        /id="(?:prototype-topics|prototype-names|prototype-navigation|atlas-page-config)"/.test(firstHtml)) {
+      throw new Error("Shared Atlas data and navigation must be loaded from cacheable scripts");
+    }
+    const ids = new Set([...firstHtml.matchAll(/data-nav-id="([^"]+)"/g)].map((match) => match[1]));
+    if (renderer.pages.some((page: { id: string }) => !ids.has(page.id))) {
+      throw new Error("Catalogue topics are missing from the prototype navigation");
+    }
+    const activeGroup = (state = {}) => renderAtlasNavigation(nav, "distribution_shape", new Set(), "", {}, state)
+      .match(/<details data-tree-group="descriptive_statistics_intro"[^>]*>/)?.[0] ?? "";
+    if (!/\bopen\b/.test(activeGroup()) ||
+        /\bopen\b/.test(activeGroup({ groups: new Map([["descriptive_statistics_intro", false]]) }))) {
+      throw new Error("The active Statistics group must open by default while respecting an explicit collapse");
+    }
+    for (const page of nav.pages) {
+      const crumb = atlasBreadcrumb(nav, page.id);
+      if (page.chapter === "tools" ? crumb[0].id !== "tools-overview" : crumb[0].id !== "data_disciplines") {
+        throw new Error(`Incorrect breadcrumb root for ${page.id}`);
+      }
+    }
+    const search = JSON.parse(await Deno.readTextFile(`${root}/search.json`));
+    const matches = renderAtlasNavigation(nav, topics[0].id, new Set(topics.map((topic: { id: string }) => topic.id)),
+      "experimental design", search);
+    if (!matches.includes('data-nav-id="experimental_design"') ||
+        matches.includes('data-nav-id="business_question_to_decision"')) {
+      throw new Error("Catalogue search did not filter the navigation");
+    }
+    const python = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-example-results.json"));
+    const sql = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-sql-results.json")).examples;
+    for (const topic of topics) {
+      const html = await Deno.readTextFile(`${root}/${topic.id}/index.html`);
+      const data = JSON.parse(await Deno.readTextFile(`${root}/data/${topic.id}.json`));
+      const fragment = data.fragment;
+      if (fragment !== renderer.render(topic.id) || !html.includes(fragment) ||
+          !html.includes('name="robots" content="noindex,nofollow"') ||
+          !html.includes(`rel="canonical" href="https://www.data-science.lu/data-atlas/${topic.id}/"`) ||
+          !html.includes('property="og:title"') || !html.includes('type="application/ld+json"') ||
+          /<iframe\b|http-equiv="refresh"|infographics\.json/i.test(html) ||
+          data.examples.length !== (topic.examples ?? []).length) {
+        throw new Error(`Prototype page is not a direct static topic: ${topic.id}`);
+      }
+      const keys = new Set<string>((topic.examples ?? []).map((example: { title: string }) => `${topic.name}\0${example.title}`));
+      for (const [actual, source] of [[data.python, python], [data.sql, sql]]) {
+        const expected = Object.fromEntries([...keys].filter((key) => Object.hasOwn(source, key))
+          .map((key) => [key, source[key]]));
+        if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+          throw new Error(`Incorrect per-topic example results for ${topic.id}`);
+        }
+      }
+    }
+    const next = renderer.pages[5];
+    try {
+      await Deno.stat(`${root}/${next.id}/index.html`);
+      throw new Error("The prototype must contain only five topic pages");
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  } finally {
+    await Deno.remove(root, { recursive: true });
+  }
+});
+
+Deno.test("prototype generator refuses output inside the repository", async () => {
+  const command = new Deno.Command(Deno.execPath(), {
+    args: ["run", "--allow-read", "--allow-write", new URL("./build-atlas-pages.ts", import.meta.url).href,
+      Deno.cwd() + "\\_site\\__atlas-prototype"],
+    stdout: "piped",
+    stderr: "piped",
+  });
+  const result = await command.output();
+  if (result.success || !new TextDecoder().decode(result.stderr).includes("outside the repository")) {
+    throw new Error("Prototype generation must not write into the repository");
+  }
+});
+
+Deno.test("production publishes every topic as an indexable direct Atlas page", async () => {
+    const root = await Deno.makeTempDir({ prefix: "atlas-publication-" });
+    try {
+      const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+      const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
+      const merged = mergeAtlasDeltas(catalog, deltas).catalog;
+      merged.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+      const renderer = createStaticAtlasRenderer(merged);
+      await Deno.mkdir(`${root}/data-atlas`, { recursive: true });
+      await Deno.copyFile("_site/data-atlas/index.html", `${root}/data-atlas/index.html`);
+      for (const topic of renderer.pages) {
+        await Deno.mkdir(`${root}/data-atlas/${topic.id}`, { recursive: true });
+        await Deno.copyFile(`_site/data-atlas/${topic.id}/index.html`, `${root}/data-atlas/${topic.id}/index.html`);
+      }
+      await buildAtlasPages(`${root}/assets/atlas-pages`, true);
+      for (const topic of renderer.pages) {
+        const html = await Deno.readTextFile(`${root}/data-atlas/${topic.id}/index.html`);
+        const data = JSON.parse(await Deno.readTextFile(`${root}/assets/atlas-pages/data/${topic.id}.json`));
+        if (!html.includes(data.fragment) || !html.includes(`data-atlas-topic="${topic.id}"`) ||
+            !html.includes(`rel="canonical" href="https://www.data-science.lu/data-atlas/${topic.id}/"`) ||
+            !html.includes('cookie-consent="tracking"') || !html.includes('cookie-consent="targeting"') ||
+            !html.includes('id="open_preferences_center"') || !html.includes('id="quarto-search-results"') ||
+            /id="(?:save|png)"/.test(html) ||
+            /<iframe\b|http-equiv="refresh"|name="robots" content="noindex/i.test(html) ||
+            data.topic.id !== topic.id || !Array.isArray(data.examples)) {
+          throw new Error(`Invalid direct Atlas page: ${topic.id}`);
+        }
+      }
+      const home = await Deno.readTextFile(`${root}/data-atlas/index.html`);
+      if (!home.includes('rel="canonical" href="https://www.data-science.lu/data-atlas/"') ||
+          !home.includes('data-atlas-topic="data_disciplines"') || /<iframe\b|http-equiv="refresh"/i.test(home)) {
+        throw new Error("The Atlas introduction must use the direct reader and retain its canonical URL");
+      }
+    } finally {
+      await Deno.remove(root, { recursive: true });
+    }
+});

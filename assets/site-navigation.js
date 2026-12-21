@@ -1,0 +1,193 @@
+(() => {
+  const navbar = document.querySelector("#quarto-header nav");
+  const brand = navbar?.querySelector("a.navbar-brand");
+  if (!navbar || !brand) return;
+
+  const root = new URL(".", brand.href);
+  brand.querySelectorAll("img.navbar-logo").forEach((logo) => {
+    const picture = document.createElement("picture");
+    const portrait = document.createElement("source");
+    portrait.media = "(orientation: portrait)";
+    portrait.srcset = new URL("assets/data_atlas/data-science-lu-horizontal.svg", root).href;
+    logo.before(picture);
+    picture.append(portrait, logo);
+  });
+  const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
+    .replace(/^data-atlas\/index\.html$/, "data-atlas/") || "index.html";
+  const pageLanguage = document.documentElement.lang.slice(0, 2);
+  const labels = {
+    en: {
+      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", topics: "All Atlas topics",
+      pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Experiments", "About the author", "Blog", "Python", "SQL"],
+    },
+    fr: {
+      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", topics: "Tous les sujets de l'atlas",
+      pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Expériences", "À propos de l'auteur", "Blog", "Python", "SQL"],
+    },
+    de: {
+      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", topics: "Alle Atlas-Themen",
+      pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Experimente", "Über den Autor", "Blog", "Python", "SQL"],
+    },
+  };
+  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html"];
+  const preferenceKey = "site-language";
+  const preferredLanguage = window.localStorage.getItem(preferenceKey);
+  const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
+    labels[preferredLanguage] ? preferredLanguage : "en";
+  if (pageLanguage !== "en" && labels[pageLanguage]) {
+    window.localStorage.setItem(preferenceKey, pageLanguage);
+  }
+  navbar.setAttribute("lang", active);
+  const localizedPath = (target, page) => {
+    const localized = target !== "en" && window.localizedPages[target]?.includes(page);
+    return localized ? `${target}/${page}` : page === "index.html" ? "" : page;
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      const target = new URL(link.href);
+      if (target.origin === root.origin && (target.pathname === "/fr/" || target.pathname === "/de/")) {
+        target.pathname += "index.html";
+        link.href = target.href;
+      }
+    });
+  });
+  const atlasPath = "data-atlas/";
+  const atlasLabels = {
+    data_disciplines: ["Data Disciplines", "Disciplines des données", "Datendisziplinen"],
+    data_analytics_introduction: ["Data Analytics", "Data analytics", "Data Analytics"],
+    data_quality_integration_harmonization: ["Data Preparation and Exploration", "Préparation et exploration des données", "Datenaufbereitung und Exploration"],
+    data_analysis_introduction: ["Data Analysis / Business Analytics", "Analyse de données / business analytics", "Datenanalyse / Business Analytics"],
+    business_intelligence_introduction: ["Business Intelligence", "Business intelligence", "Business Intelligence"],
+    data_science_introduction: ["Data Science", "Science des données", "Data Science"],
+    statistics_overview: ["Statistics", "Statistiques", "Statistik"],
+    descriptive_statistics: ["Statistics", "Statistiques", "Statistik"],
+    ai_ml_hierarchy: ["Machine Learning", "Machine learning", "Machine Learning"],
+    data_visualization_principles: ["Data Visualization", "Visualisation des données", "Datenvisualisierung"],
+    relational_data_modelling: ["Data Modelling", "Modélisation des données", "Datenmodellierung"],
+    data_engineering_introduction: ["Data Engineering", "Data engineering", "Data Engineering"],
+    "python-overview": ["Python", "Python", "Python"],
+    "sql-overview": ["SQL", "SQL", "SQL"],
+    "git-overview": ["Git", "Git", "Git"],
+    "other-tools": ["Tool Directory", "Répertoire des outils", "Werkzeugverzeichnis"],
+  };
+  document.querySelectorAll("a.data-disciplines-overview-link").forEach((link) => {
+    link.href = new URL(`${atlasPath}data_disciplines/`, root).href;
+  });
+  const searchLabel = { en: "Search", fr: "Rechercher", de: "Suchen" }[active];
+  const search = document.querySelector("#quarto-search .aa-Autocomplete");
+  if (search) search.setAttribute("aria-label", searchLabel);
+  const searchButton = document.querySelector("#quarto-search .aa-DetachedSearchButton");
+  if (searchButton) searchButton.setAttribute("title", searchLabel);
+  const toolsLabel = navbar.querySelector("#nav-menu-tools .menu-text");
+  if (toolsLabel) toolsLabel.textContent = labels[active].tools;
+
+  navbar.querySelectorAll(".navbar-nav.me-auto a.nav-link:not(.dropdown-toggle)[href], .navbar-nav.me-auto a.dropdown-item[href]").forEach((link) => {
+    const target = new URL(link.href);
+    const atlasRoot = new URL(atlasPath, root).pathname;
+    if (target.pathname.startsWith(atlasRoot)) {
+      const id = target.pathname.slice(atlasRoot.length).replace(/\/$/, "") || target.hash.slice(1);
+      const translations = atlasLabels[id];
+      const text = link.querySelector(".menu-text, .dropdown-text");
+      if (translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
+      return;
+    }
+    if (target.pathname === new URL("atlas-topics.html", root).pathname) {
+      const text = link.querySelector(".menu-text, .dropdown-text");
+      if (text) text.textContent = labels[active].topics;
+      return;
+    }
+    const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname);
+    if (index < 0) return;
+    link.href = new URL(localizedPath(active, pages[index]), root).href;
+    const text = link.querySelector(".menu-text, .dropdown-text");
+    if (text) text.textContent = labels[active].pages[index];
+    link.classList.toggle("active", pages[index] === path);
+    if (pages[index] === path) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  brand.href = new URL(localizedPath(active, "index.html"), root).href;
+  brand.setAttribute("aria-label", labels[active].pages[0]);
+
+  const enableHoverDropdown = (toggle) => {
+    const menu = toggle.parentElement;
+    const dropdownMenu = menu.querySelector(".dropdown-menu");
+    let openedByHover = false;
+    const positionDropdown = () => {
+      const bounds = toggle.getBoundingClientRect();
+      dropdownMenu.style.setProperty("--navbar-dropdown-top", `${bounds.bottom}px`);
+      dropdownMenu.style.setProperty("--navbar-dropdown-left", `${bounds.left}px`);
+    };
+    toggle.addEventListener("show.bs.dropdown", positionDropdown);
+    window.addEventListener("resize", positionDropdown);
+    window.addEventListener("scroll", positionDropdown, { passive: true });
+    toggle.setAttribute("role", "button");
+    toggle.addEventListener("keydown", (event) => {
+      if (event.key === " ") {
+        event.preventDefault();
+        toggle.click();
+      }
+    });
+    menu.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse" || navbar.querySelector("#navbarCollapse")?.classList.contains("show")) return;
+      const previousFocus = document.activeElement;
+      openedByHover = toggle.getAttribute("aria-expanded") !== "true";
+      window.bootstrap.Dropdown.getOrCreateInstance(toggle).show();
+      if (document.activeElement === toggle && previousFocus !== toggle) {
+        toggle.blur();
+        if (previousFocus !== document.body) previousFocus?.focus({ preventScroll: true });
+      }
+    });
+    menu.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) {
+        window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+        openedByHover = false;
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (!menu.contains(event.relatedTarget) && !menu.matches(":hover")) {
+        window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+        openedByHover = false;
+      }
+    });
+    window.addEventListener("click", (event) => {
+      if (openedByHover && toggle.contains(event.target) && toggle.getAttribute("aria-expanded") === "true") {
+        event.preventDefault();
+        event.stopPropagation();
+        openedByHover = false;
+        toggle.focus({ preventScroll: true });
+      }
+    }, true);
+  };
+
+  const dropdown = navbar.querySelector("#nav-menu-the-data-atlas");
+  if (dropdown) {
+    dropdown.parentElement.classList.add("data-world-nav");
+    const text = dropdown.querySelector(".menu-text");
+    if (text) text.textContent = labels[active].world;
+    dropdown.setAttribute("aria-label", labels[active].openMenu);
+    dropdown.classList.toggle("active", path.startsWith(atlasPath) || pages.slice(1, pages.indexOf("experiments.html")).includes(path));
+    enableHoverDropdown(dropdown);
+  }
+  const toolsDropdown = navbar.querySelector("#nav-menu-tools");
+  if (toolsDropdown) {
+    toolsDropdown.parentElement.classList.add("tools-nav");
+    enableHoverDropdown(toolsDropdown);
+  }
+
+  const languageLinks = { English: "en", Français: "fr", Deutsch: "de" };
+  const selector = navbar.querySelector(".navbar-nav.ms-auto");
+  selector?.classList.add("language-selector");
+  if (selector) selector.hidden = !Object.values(window.localizedPages).some((pages) => pages.includes(path));
+  selector?.querySelectorAll("a.nav-link").forEach((link) => {
+    const target = languageLinks[link.textContent.trim()];
+    if (!target) return;
+    link.href = new URL(localizedPath(target, path), root).href;
+    link.addEventListener("click", () => window.localStorage.setItem(preferenceKey, target));
+    link.setAttribute("hreflang", target);
+    link.setAttribute("title", link.textContent.trim());
+    link.classList.add("language-link");
+    link.querySelector(".menu-text")?.classList.add("visually-hidden");
+    if (target === active) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  });
+})();

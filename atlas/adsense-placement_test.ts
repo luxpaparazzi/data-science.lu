@@ -22,6 +22,7 @@ Deno.test("a consent-activated page requests one responsive footer ad and reload
     cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
     createElement: (tag: string) => new Element(tag.toUpperCase()),
     getElementById: () => null,
+    querySelector: () => null,
     addEventListener: (name: string, listener: () => void) => { listeners[name] = listener; },
   };
   const win: { adsbygoogle?: object[] } = {};
@@ -86,6 +87,7 @@ Deno.test("the continuous Atlas requests one ad at each chapter boundary, only w
     documentElement: { lang: "en" },
     cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
     getElementById: () => frame,
+    querySelector: () => null,
     addEventListener: () => {},
   };
   new Function("document", "window", "location", "queueMicrotask", source)(
@@ -103,5 +105,45 @@ Deno.test("the continuous Atlas requests one ad at each chapter boundary, only w
   if (requests() !== 2 || head.children.filter((node) => node.tagName === "SCRIPT").length !== 1 ||
       first.children[0]?.children[0]?.attributes["data-ad-slot"] !== "9884477180") {
     throw new Error("Each boundary must request one ad using a single reader loader");
+  }
+});
+
+Deno.test("direct Atlas chapter boundaries request ads lazily and only once", () => {
+  const sections: Element[] = [new Element("SECTION")];
+  const content = { querySelectorAll: () => sections };
+  type Entry = { target: Element; isIntersecting: boolean };
+  let intersection: Observer;
+  let changed: () => void;
+  class Observer {
+    targets: Element[] = [];
+    constructor(public callback: (entries: Entry[]) => void) { intersection = this; }
+    observe(target: Element) { this.targets.push(target); }
+    unobserve(_target: Element) {}
+  }
+  class Mutation {
+    constructor(callback: () => void) { changed = callback; }
+    observe() {}
+  }
+  const doc = {
+    documentElement: { lang: "en" },
+    cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
+    getElementById: () => null,
+    querySelector: () => content,
+    createElement: (tag: string) => new Element(tag.toUpperCase()),
+    addEventListener: () => {},
+  };
+  const win: { adsbygoogle?: object[] } = {};
+  const adCount = () => win.adsbygoogle?.length ?? 0;
+  new Function("document", "window", "location", "queueMicrotask", "IntersectionObserver", "MutationObserver", source)(
+    doc, win, { reload: () => {} }, queueMicrotask, Observer, Mutation,
+  );
+  const first = intersection!.targets[0];
+  if (!first || adCount()) throw new Error("A boundary must wait until it approaches the viewport");
+  sections.push(new Element("SECTION"));
+  changed!();
+  if (intersection!.targets.length !== 2) throw new Error("New chapter boundaries must be observed");
+  intersection!.callback([{ target: first, isIntersecting: true }, { target: first, isIntersecting: true }]);
+  if (adCount() !== 1 || first.children.length !== 1) {
+    throw new Error("A chapter boundary must request only one advertisement");
   }
 });

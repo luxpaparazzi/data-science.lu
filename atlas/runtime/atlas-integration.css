@@ -43,6 +43,14 @@
       .bar #prev { order: 5; }
       .bar #next { order: 6; }
       .bar #position { order: 7; white-space: nowrap; }
+      #content > section, #content .more { position: relative; }
+      #content .subject { padding-right: 4.5rem; }
+      #content .atlas-heading-share { position: absolute; top: .4rem; right: .5rem; z-index: 1;
+        display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+        padding: 0; border: 1px solid #ffffff80; background: transparent; color: white; }
+      #content .atlas-heading-share:hover, #content .atlas-heading-share:focus-visible {
+        background: #ffffff24; outline: 2px solid white; outline-offset: -3px; }
+      @media print { #content .atlas-heading-share { display: none; } }
       .atlas-search-popup { position: absolute; right: 4px; top: 100%; z-index: 20;
         width: min(24rem, calc(100vw - 8px)); max-height: min(70dvh, 36rem); overflow-y: auto;
         padding: 8px; background: white; border: 1px solid #ccdbe6; border-radius: 6px;

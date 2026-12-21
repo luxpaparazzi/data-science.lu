@@ -57,7 +57,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/image.png", png);
     await write("_site/index.html", home);
     await write("_site/blog.html", blog);
-    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<a href="/data-atlas/example/">Example</a>'));
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<a href="/data-atlas/example/">Navigation</a><!-- atlas-topics:start --><a href="/data-atlas/example/">Example</a><!-- atlas-topics:end -->'));
     await write("_site/data-atlas/example/index.html", page(topicUrl, "", true));
     await write("_site/sharable-pages.html", '<meta name="robots" content="noindex,follow">');
     for (const prefix of ["", "fr/", "de/"]) await write(`_site/${prefix}demo.html`, '<meta name="robots" content="noindex,follow">');
@@ -84,12 +84,12 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
       throw new Error(`Failed to detect missing topic link: ${missingTopic.error}`);
     }
     await write("_site/blog.html", blog);
-    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, ""));
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, "<!-- atlas-topics:start --> <!-- atlas-topics:end -->"));
     const missingDirectoryTopic = await run();
     if (missingDirectoryTopic.success || !missingDirectoryTopic.error.includes("Invalid directory link")) {
       throw new Error(`Failed to detect missing directory topic: ${missingDirectoryTopic.error}`);
     }
-    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<a href="/data-atlas/example/">Example</a>'));
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<!-- atlas-topics:start --><a href="/data-atlas/example/">Example</a><!-- atlas-topics:end -->'));
     const topicPage = page(topicUrl, "", true);
     for (const broken of [
       topicPage.replace(`${origin}/about.html#person`, `${origin}/wrong`),

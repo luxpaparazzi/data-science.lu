@@ -1,4 +1,22 @@
-import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { atlasPages, contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+
+Deno.test("contextual catalogue pages retain the same order and shared chapter identities", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const plain = atlasPages(catalog);
+  const contextual = contextualAtlasPages(catalog);
+  if (plain.length !== contextual.length ||
+      plain.some((topic: { id: string }, index: number) => topic.id !== contextual[index].id)) {
+    throw new Error("Contextual Atlas pages do not match the catalogue order");
+  }
+  for (const chapter of catalog.chapters) {
+    for (const group of chapter.groups ?? []) {
+      const members = contextual.filter((topic: { g?: object }) => topic.g === group);
+      if (!members.length || members.some((topic: { c?: object }) => topic.c !== chapter)) {
+        throw new Error(`Missing shared chapter or group context for ${chapter.id}`);
+      }
+    }
+  }
+});
 
 Deno.test("catalogue setup and pedagogical code remain authoritative", async () => {
   const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));

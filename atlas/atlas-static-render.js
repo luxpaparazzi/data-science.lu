@@ -1,0 +1,38 @@
+import { contextualAtlasPages } from "./runtime/atlas-catalog-deltas.js";
+import { createAtlasArt } from "./runtime/atlas-art.js";
+import { formatted } from "./runtime/atlas-code-format.js";
+import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
+import { toolTable } from "./runtime/atlas-tools.js";
+import { experimentMarkup } from "./runtime/atlas-experiments.js";
+
+const escape = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+export function createStaticAtlasRenderer(catalog) {
+  const pages = contextualAtlasPages(catalog);
+  const byId = new Map(pages.map(page => [page.id, page]));
+  if (byId.size !== pages.length) throw new Error("Duplicate Atlas topic IDs");
+  const topicUrl = id => {
+    const topic = byId.get(id);
+    if (!topic || topic.share?.url_path !== `/data-atlas/${id}/`) {
+      throw new Error(`Missing or invalid Atlas topic URL: ${id}`);
+    }
+    return topic.share.url_path;
+  };
+  const link = (topic, label) =>
+    `<a href="${escape(topicUrl(topic.id))}">${escape(label ?? topic.name)}</a>`;
+  const { art } = createAtlasArt({ catalog, byId, topicUrl, eager: true });
+  const renderer = createAtlasRenderParts({
+    catalog, all: pages, wanted: new Set(), link, formatted, toolTable, art,
+    edition: topic => topic, experimentMarkup,
+  });
+  return {
+    pages,
+    render(id) {
+      const topic = byId.get(id);
+      if (!topic) throw new Error(`Unknown Atlas topic: ${id}`);
+      const { className, html } = renderer.renderTopic(topic, pages.indexOf(topic));
+      return `<section class="${escape(className)}" data-atlas-topic="${escape(id)}" aria-label="${escape(topic.name)}">${html}</section>`;
+    },
+  };
+}

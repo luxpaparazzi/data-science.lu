@@ -108,6 +108,7 @@ format:
       onOpen: () => {
         closeSearch(false);
         share.close();
+        headingShare.close();
         for (const format of ["png", "svg"]) {
           const source = imageLinks[format];
           const target = siteImageLinks[format];
@@ -125,6 +126,7 @@ format:
       onOpen: () => {
         closeSearch(false);
         siteShare.close();
+        headingShare.close();
       },
     });
     [share.button, searchButton, doc.getElementById("prev"), doc.getElementById("next"), doc.getElementById("position")]
@@ -146,6 +148,7 @@ format:
       } else {
         share.close();
         siteShare.close();
+        headingShare.close();
         panel.classList.remove("show");
         searchPopup.append(tree);
         searchPopup.hidden = false;
@@ -263,6 +266,7 @@ format:
       if (!syncing && child.location.hash && child.location.hash !== location.hash) {
         share.close();
         siteShare.close();
+        headingShare.close();
         history[method](null, "", location.pathname + location.search + child.location.hash);
         updateLanguageLinks();
       }
@@ -281,6 +285,7 @@ format:
       if (hash === child.location.hash) return;
       share.close();
       siteShare.close();
+      headingShare.close();
       syncing = true;
       replace(null, "", hash);
       child.dispatchEvent(new Event("hashchange"));
@@ -289,6 +294,39 @@ format:
     window.addEventListener("hashchange", syncReader);
     window.addEventListener("popstate", syncReader);
     const content = doc.getElementById("content");
+    const headingTopics = new Map();
+    let headingTopic;
+    const headingImages = { svg: doc.createElement("a"), png: doc.createElement("a") };
+    const headingShare = window.initAtlasSharing({
+      doc, child, reader, imageLinks: headingImages, language: navbar.lang, idSuffix: "-heading",
+      getTopic: () => headingTopic,
+      onOpen: (button) => {
+        headingTopic = headingTopics.get(button);
+        closeSearch(false);
+        share.close();
+        siteShare.close();
+        for (const [format, path] of [["png", headingTopic.png_path], ["svg", headingTopic.share_path]]) {
+          headingImages[format].hidden = !path;
+          if (path) headingImages[format].href = new URL(`data_atlas/${path}`, reader).href;
+        }
+      },
+    });
+    const sections = Array.from(content.children).filter((element) => element.tagName === "SECTION");
+    if (sections.length !== child.atlasPages.length) throw new Error("Atlas sections do not match the catalogue");
+    sections.forEach((section, index) => {
+      const heading = section.querySelector(".subject");
+      if (!heading) throw new Error(`Missing Atlas heading for ${child.atlasPages[index].id}`);
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.className = "atlas-heading-share";
+      button.innerHTML = headingShare.button.innerHTML;
+      const label = `${headingShare.button.getAttribute("aria-label")}: ${heading.querySelector("h1").textContent}`;
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      headingTopics.set(button, child.atlasPages[index]);
+      headingShare.addTrigger(button);
+      heading.insertAdjacentElement("afterend", button);
+    });
     let touchStart = null;
     content.addEventListener("touchstart", (event) => {
       touchStart = null;
@@ -377,6 +415,7 @@ format:
       closeSearch(false);
       share.close();
       siteShare.close();
+      headingShare.close();
       panel.classList.remove("show");
       const label = hidden ? "Show navigation" : "Hide navigation";
       bars.setAttribute("aria-label", label);

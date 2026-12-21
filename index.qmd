@@ -25,12 +25,12 @@ Explore the ideas, examine the code and follow practical investigations.
 ```{=html}
 <nav class="home-art" aria-label="Explore interconnected data disciplines">
   <img src="assets/home-disciplines.svg" alt="">
-  <a class="home-map-link home-map-engineering" href="data-atlas/#data_engineering_introduction"><span>Data<br>Engineering</span></a>
-  <a class="home-map-link home-map-bi" href="data-atlas/#business_intelligence_introduction"><span>Business<br>Intelligence</span></a>
-  <a class="home-map-link home-map-statistics" href="data-atlas/#statistics_overview"><span>Statistics</span></a>
-  <a class="home-map-link home-map-science" href="data-atlas/#data_science_introduction"><span>Data Science</span></a>
-  <a class="home-map-link home-map-analysis" href="data-atlas/#data_analysis_introduction"><span>Data Analysis</span></a>
-  <a class="home-map-link home-map-ml" href="data-atlas/#ai_ml_hierarchy"><span>Machine Learning</span></a>
+  <a class="home-map-link home-map-engineering" href="data-atlas/data_engineering_introduction/"><span>Data<br>Engineering</span></a>
+  <a class="home-map-link home-map-bi" href="data-atlas/business_intelligence_introduction/"><span>Business<br>Intelligence</span></a>
+  <a class="home-map-link home-map-statistics" href="data-atlas/statistics_overview/"><span>Statistics</span></a>
+  <a class="home-map-link home-map-science" href="data-atlas/data_science_introduction/"><span>Data Science</span></a>
+  <a class="home-map-link home-map-analysis" href="data-atlas/data_analysis_introduction/"><span>Data Analysis</span></a>
+  <a class="home-map-link home-map-ml" href="data-atlas/ai_ml_hierarchy/"><span>Machine Learning</span></a>
 </nav>
 ```
 
@@ -38,11 +38,11 @@ Explore the ideas, examine the code and follow practical investigations.
 
 ```{=html}
 <nav class="home-grid" aria-label="Explore the site">
-  <a class="home-card" href="data-atlas/#data_disciplines">
+  <a class="home-card" href="data-atlas/data_disciplines/">
     <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#atlas"></use></svg>
     <span><strong>Data Atlas</strong><span>Discover concepts and how the disciplines connect.</span></span>
   </a>
-  <a class="home-card" href="data-atlas/#tools-overview">
+  <a class="home-card" href="data-atlas/tools-overview/">
     <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#tools"></use></svg>
     <span><strong>Tools</strong><span>Explore Python, SQL and Git with practical examples.</span></span>
   </a>
@@ -60,7 +60,7 @@ Explore the ideas, examine the code and follow practical investigations.
 ::: {.home-share}
 ### Share what you discover
 
-Feel free to use the Share button in the top bar whenever you like. In the [Data Atlas](data-atlas/#data_disciplines), it also opens shareable infographics as PNG or SVG.
+Feel free to use the Share button in the top bar whenever you like. In the [Data Atlas](data-atlas/data_disciplines/), it also opens shareable infographics as PNG or SVG.
 :::
 
 :::::

@@ -11,6 +11,20 @@ export function atlasPages(catalog) {
   ];
 }
 
+export function contextualAtlasPages(catalog) {
+  return [
+    ...catalog.root_pages,
+    ...catalog.chapters.flatMap((c) => [
+      { ...c.landing_page, c },
+      ...(c.groups
+        ? c.groups.flatMap((g) =>
+          [g.landing_page, ...g.infographics, g.further].filter(Boolean).map((page) => ({ ...page, c, g })))
+        : (c.infographics || []).map((page) => ({ ...page, c }))),
+      { ...(c.other_tools || c.further), c },
+    ]),
+  ];
+}
+
 export function mergeAtlasDeltas(catalog, gitOutputs) {
   const merged = structuredClone(catalog);
   const pending = new Set(Object.entries(gitOutputs).flatMap(([id, examples]) =>

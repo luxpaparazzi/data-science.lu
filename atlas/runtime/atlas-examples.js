@@ -1,6 +1,5 @@
 (() => {
   const frame = document.getElementById("atlas-reader");
-  if (!frame) return;
   const workerUrl = new URL("atlas-python-worker.js", document.currentScript.src);
   const sqlWorkerUrl = new URL("atlas-sql-worker.js", document.currentScript.src);
   const highlightWorkerUrl = new URL("atlas-highlight-worker.js", document.currentScript.src);
@@ -25,24 +24,18 @@
       urls.length > 0 && urls.every((url) => /^https?:\/\/www\.data-science\.lu\/sample_data\//i.test(url));
   };
 
-  const buildResults = fetch(new URL("atlas-example-results.json", document.currentScript.src))
+  const loadResults = (file, message) => fetch(new URL(file, document.currentScript.src))
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
     .then((results) => ({ results }))
     .catch((error) => {
-      console.error("Could not load atlas example results", error);
+      console.error(message, error);
       return { error };
     });
-  const sqlSupport = fetch(new URL("atlas-sql-results.json", document.currentScript.src))
-    .then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    }).then((results) => ({ results })).catch((error) => {
-    console.error("Could not load SQLite examples", error);
-    return { error };
-  });
+  const buildResults = frame && loadResults("atlas-example-results.json", "Could not load atlas example results");
+  const sqlSupport = frame && loadResults("atlas-sql-results.json", "Could not load SQLite examples");
 
   const disableHighlighting = (error) => {
     console.error("Example syntax highlighting is unavailable", error);
@@ -146,19 +139,7 @@
     finish({ stdout: [], stderr: [], value: "", figures: [], error });
   };
 
-  frame.addEventListener("load", async () => {
-    const doc = frame.contentDocument;
-    try {
-      await frame.contentWindow.atlasReady;
-    } catch (error) {
-      const notice = doc.createElement("p");
-      notice.setAttribute("role", "alert");
-      notice.textContent = `Could not load atlas examples: ${error}`;
-      doc.body.prepend(notice);
-      return;
-    }
-    const built = await buildResults;
-    const sql = await sqlSupport;
+  const createController = (doc) => {
     const editorResizers = new WeakMap();
     const codeSizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -343,7 +324,7 @@
       if (activePopup) activePopup.details.open = false;
     });
 
-    doc.querySelectorAll(".snippet").forEach((snippet) => {
+    return (root, findExample, built, sql) => root.querySelectorAll(".snippet").forEach((snippet) => {
       const header = snippet.querySelector(".codehead");
       const code = snippet.querySelector(":scope > pre > code");
       const copy = header?.querySelector(".copycode");
@@ -352,7 +333,7 @@
         return;
       }
       const language = header.querySelector("b")?.textContent.split(" · ").at(-1);
-      const example = frame.contentWindow.atlasPages?.[copy.dataset.page]?.examples?.[copy.dataset.code];
+      const example = findExample(copy);
       if (!example) {
         console.error("Atlas example is missing from the catalogue", snippet);
         return;
@@ -736,5 +717,21 @@
       }
       snippet.append(panel);
     });
+  };
+  window.createAtlasExamplesController = createController;
+  if (frame) frame.addEventListener("load", async () => {
+    const doc = frame.contentDocument;
+    try {
+      await frame.contentWindow.atlasReady;
+    } catch (error) {
+      const notice = doc.createElement("p");
+      notice.setAttribute("role", "alert");
+      notice.textContent = `Could not load atlas examples: ${error}`;
+      doc.body.prepend(notice);
+      return;
+    }
+    const addExamples = createController(doc);
+    addExamples(doc, (copy) => frame.contentWindow.atlasPages?.[copy.dataset.page]?.examples?.[copy.dataset.code],
+      await buildResults, await sqlSupport);
   }, { once: true });
 })();

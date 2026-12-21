@@ -25,12 +25,12 @@ Explorez les concepts, examinez le code et suivez des études pratiques.
 ```{=html}
 <nav class="home-art" aria-label="Explorer les disciplines liées de l'atlas (en anglais)">
   <img src="../assets/home-disciplines.svg" alt="">
-  <a class="home-map-link home-map-engineering" href="../data-atlas/#data_engineering_introduction" hreflang="en"><span>Ingénierie<br>des données</span></a>
-  <a class="home-map-link home-map-bi" href="../data-atlas/#business_intelligence_introduction" hreflang="en"><span>Informatique<br>décisionnelle</span></a>
-  <a class="home-map-link home-map-statistics" href="../data-atlas/#statistics_overview" hreflang="en"><span>Statistiques</span></a>
-  <a class="home-map-link home-map-science" href="../data-atlas/#data_science_introduction" hreflang="en"><span>Science<br>des données</span></a>
-  <a class="home-map-link home-map-analysis" href="../data-atlas/#data_analysis_introduction" hreflang="en"><span>Analyse<br>des données</span></a>
-  <a class="home-map-link home-map-ml" href="../data-atlas/#ai_ml_hierarchy" hreflang="en"><span>Apprentissage<br>automatique</span></a>
+  <a class="home-map-link home-map-engineering" href="../data-atlas/data_engineering_introduction/" hreflang="en"><span>Ingénierie<br>des données</span></a>
+  <a class="home-map-link home-map-bi" href="../data-atlas/business_intelligence_introduction/" hreflang="en"><span>Informatique<br>décisionnelle</span></a>
+  <a class="home-map-link home-map-statistics" href="../data-atlas/statistics_overview/" hreflang="en"><span>Statistiques</span></a>
+  <a class="home-map-link home-map-science" href="../data-atlas/data_science_introduction/" hreflang="en"><span>Science<br>des données</span></a>
+  <a class="home-map-link home-map-analysis" href="../data-atlas/data_analysis_introduction/" hreflang="en"><span>Analyse<br>des données</span></a>
+  <a class="home-map-link home-map-ml" href="../data-atlas/ai_ml_hierarchy/" hreflang="en"><span>Apprentissage<br>automatique</span></a>
 </nav>
 ```
 
@@ -38,11 +38,11 @@ Explorez les concepts, examinez le code et suivez des études pratiques.
 
 ```{=html}
 <nav class="home-grid" aria-label="Explorer le site">
-  <a class="home-card" href="../data-atlas/#data_disciplines">
+  <a class="home-card" href="../data-atlas/data_disciplines/">
     <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#atlas"></use></svg>
     <span><strong>Atlas des données</strong><span>Découvrez les concepts et les liens entre disciplines (en anglais).</span></span>
   </a>
-  <a class="home-card" href="../data-atlas/#tools-overview">
+  <a class="home-card" href="../data-atlas/tools-overview/">
     <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#tools"></use></svg>
     <span><strong>Outils</strong><span>Découvrez Python, SQL et Git avec des exemples pratiques (en anglais).</span></span>
   </a>
@@ -60,7 +60,7 @@ Explorez les concepts, examinez le code et suivez des études pratiques.
 ::: {.home-share}
 ### Partagez vos découvertes
 
-Utilisez librement le bouton de partage dans la barre supérieure. Dans [l'atlas des données](../data-atlas/#data_disciplines) (en anglais), il permet aussi d'ouvrir des infographies à partager au format PNG ou SVG.
+Utilisez librement le bouton de partage dans la barre supérieure. Dans [l'atlas des données](../data-atlas/data_disciplines/) (en anglais), il permet aussi d'ouvrir des infographies à partager au format PNG ou SVG.
 :::
 
 :::::

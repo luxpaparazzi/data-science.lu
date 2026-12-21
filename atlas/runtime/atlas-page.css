@@ -1,0 +1,22 @@
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+body.data-atlas-page { padding-top: 0 !important; }
+#quarto-header { position: relative; flex: none; }
+.prototype-notice { flex: none; padding: .25rem .75rem; background: #fff2c7; color: #473800; font: 600 .8rem system-ui, sans-serif; }
+.atlas-view { flex: 1; min-height: 0; font: 14px/1.45 system-ui, sans-serif; color: #17364b; background: #f2f6fa; }
+.atlas-view > main { height: 100%; max-height: 100%; margin: 0; }
+/* Quarto assigns non-sidebar asides to its margin grid with !important. */
+.atlas-view > main > #panel { grid-column: auto !important; }
+#content > button { display: block; margin: 1rem auto; }
+#content > section:nth-last-child(2) { min-height: 100%; }
+#content .cookie-consent-footer { padding: 24px; text-align: center; }
+#content .cookie-consent-footer a { color: #526b79; text-decoration: underline; text-underline-offset: 3px; }
+.atlas-view .bar #atlas-share-toggle { display: inline-flex; }
+.atlas-view .bar #atlas-share-toggle-reader { display: none; }
+body.atlas-navigation-hidden .atlas-view .bar #atlas-share-toggle-reader { display: inline-flex; }
+.bar #prototype-share { position: relative; margin-left: auto; }
+.bar #prototype-search-panel { position: absolute; right: 4px; top: 100%; z-index: 20; width: min(24rem, calc(100vw - 8px)); max-height: 70dvh; overflow: auto; padding: 8px; background: white; border: 1px solid #ccdbe6; border-radius: 6px; box-shadow: 0 8px 20px #17364b26; }
+#prototype-search-panel input { width: 100%; padding: 8px; }
+.prototype-restore { display: none; }
+body.atlas-navigation-hidden .prototype-restore { display: inline-flex; align-items: center; }
+.prototype-restore img { width: auto; max-width: min(224px, 48vw); max-height: 42px; }

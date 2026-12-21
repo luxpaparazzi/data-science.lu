@@ -159,11 +159,12 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
 
   let shareData;
   let page;
+  let activeButton = button;
   const close = (restoreFocus = false) => {
     if (popup.hidden) return;
     popup.hidden = true;
-    button.setAttribute("aria-expanded", "false");
-    if (restoreFocus) button.focus();
+    activeButton.setAttribute("aria-expanded", "false");
+    if (restoreFocus) activeButton.focus();
   };
   const update = () => {
     const url = new URL(page.url);
@@ -208,10 +209,11 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     shareData = { title: page.title, text: captionText, url: url.href };
     return { captionText, message };
   };
-  const open = () => {
-    onOpen();
+  const open = (source) => {
+    activeButton = source;
+    onOpen(source);
     popup.hidden = false;
-    button.setAttribute("aria-expanded", "true");
+    activeButton.setAttribute("aria-expanded", "true");
     status.textContent = "";
     page = getShare();
     links.Pinterest.hidden = !!page?.atlasTopic && !page.pinterestImage;
@@ -252,10 +254,18 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   };
   caption.addEventListener("input", update);
   hashtags.addEventListener("input", update);
-  button.addEventListener("click", () => {
-    if (popup.hidden) open();
-    else close(true);
-  });
+  const addTrigger = (trigger) => {
+    trigger.setAttribute("aria-controls", popup.id);
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("click", () => {
+      if (!popup.hidden && activeButton === trigger) close(true);
+      else {
+        close();
+        open(trigger);
+      }
+    });
+  };
+  addTrigger(button);
   native.addEventListener("click", async () => {
     try {
       await window.navigator.share(shareData);
@@ -294,7 +304,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   copyTitle.addEventListener("click", () => copyText(page.title, text.titleCopied));
   copyPost.addEventListener("click", () => copyText(update().message, text.postCopied));
   doc.addEventListener("pointerdown", (event) => {
-    if (!popup.hidden && !popup.contains(event.target) && !button.contains(event.target)) close();
+    if (!popup.hidden && !popup.contains(event.target) && !activeButton.contains(event.target)) close();
   });
   doc.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !popup.hidden) {
@@ -303,16 +313,16 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       event.stopPropagation();
     }
   }, true);
-  return { button, close };
+  return { button, close, addTrigger };
 };
 
 window.initDirectorySharing = ({ doc, container, getShare, idSuffix }) =>
   initSharing({ doc, container, getShare, idSuffix, language: "en", onOpen() {} });
 
-window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language, onOpen }) => initSharing({
-  doc, container: container || doc.getElementById("crumb").parentElement, imageLinks, language, onOpen,
+window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language, onOpen, getTopic, idSuffix }) => initSharing({
+  doc, container: container || doc.getElementById("crumb").parentElement, imageLinks, language, onOpen, idSuffix,
   getShare: () => {
-    const topic = child.atlasPages.find((page) => page.id === child.location.hash.slice(1));
+    const topic = getTopic ? getTopic() : child.atlasPages.find((page) => page.id === child.location.hash.slice(1));
     if (!/^[a-z0-9_-]+$/.test(topic?.id || "") ||
         topic?.share?.url_path !== `/data-atlas/${topic?.id}/` || !topic.open_graph?.title ||
         !topic.open_graph.image_path || !topic.share.text || !Array.isArray(topic.share.hashtags)) return undefined;

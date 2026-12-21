@@ -100,6 +100,29 @@ test("shares the current topic URL and opens its landscape images", async () => 
   assert.equal(ui.social.children.length, 13);
 });
 
+test("additional share triggers use the same panel and restore focus to the active trigger", () => {
+  const ui = setup({ topic });
+  const trigger = {
+    attributes: {}, callbacks: new Map(),
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, callback) { this.callbacks.set(name, callback); },
+    contains(target) { return target === this; },
+    focus() { this.focused = true; },
+  };
+  ui.share.addTrigger(trigger);
+  trigger.callbacks.get("click")();
+  assert.equal(trigger.attributes["aria-controls"], "atlas-share-panel");
+  assert.equal(trigger.attributes["aria-expanded"], "true");
+  assert.equal(ui.link.value, "https://www.data-science.lu/data-atlas/data_cleaning/");
+  let prevented = false;
+  ui.listeners.get("keydown")({
+    key: "Escape", preventDefault() { prevented = true; }, stopPropagation() {},
+  });
+  assert.equal(trigger.attributes["aria-expanded"], "false");
+  assert.equal(trigger.focused, true);
+  assert.equal(prevented, true);
+});
+
 test("uses fallback hashtags for topics without defined tags", () => {
   const ui = setup({ topic: { ...topic, share: { ...topic.share, hashtags: [] } } });
   ui.share.button.callbacks.get("click")();

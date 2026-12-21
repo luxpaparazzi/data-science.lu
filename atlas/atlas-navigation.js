@@ -1,0 +1,50 @@
+const escape = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+export function atlasBreadcrumb(data, id) {
+  const page = data.pages.find((entry) => entry.id === id);
+  if (!page) throw new Error(`Unknown breadcrumb topic: ${id}`);
+  const chapter = data.chapters.find((entry) => entry.id === page.chapter);
+  if (!chapter) return [{ id: page.id, name: page.id === "data_disciplines" ? "Disciplines" : page.name }];
+  const items = [{ id: chapter.landing, name: chapter.name }];
+  const group = chapter.groups.find((entry) => entry.landing === page.group);
+  if (group) items.push({ id: group.landing, name: group.name });
+  if (page.id !== chapter.landing && !(page.id === group?.landing && !group.include_landing_in_list)) {
+    items.push({ id: page.id, name: page.name });
+  }
+  if (chapter.landing !== "tools-overview") items.unshift({ id: "data_disciplines", name: "Disciplines" });
+  return items;
+}
+
+export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", index = {}, state = {}) {
+  const all = data.pages;
+  const isOpen = (kind, id, active) => state[kind]?.has(id) ? state[kind].get(id) : Boolean(query) || active;
+  const item = (page, label = page.name) => {
+    const url = prototypeIds.has(page.id) ? `/__atlas-prototype/${page.id}/` : `/data-atlas/${page.id}/`;
+    return `<a href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
+  };
+  const active = all.find((page) => page.id === activeId);
+  return item(all[0]) + data.chapters.map((chapter) => {
+    const first = all.find((page) => page.id === chapter.landing);
+    if (!first) throw new Error(`Missing chapter landing: ${chapter.id}`);
+    const shown = all.filter((page) => page.chapter === chapter.id &&
+      (!query || index[page.id]?.includes(query)));
+    if (!shown.length) return "";
+    const children = shown.filter((page) => page !== first);
+    const body = chapter.show_groups
+      ? chapter.groups.map((group) => {
+        const rows = children.filter((page) => page.group === group.landing);
+        if (!rows.length) return "";
+        const landing = all.find((page) => page.id === group.landing);
+        if (!landing) throw new Error(`Missing group landing: ${group.landing}`);
+        if (all.filter((page) => page.group === group.landing).length === 1) return item(landing);
+        const open = isOpen("groups", group.landing, active?.group === group.landing);
+        return `<details data-tree-group="${escape(group.landing)}"${open ? " open" : ""}><summary>${item(landing, group.name)}</summary>${
+          rows.filter((page) => group.include_landing_in_list || page.id !== group.landing).map((page) => item(page)).join("")
+        }</details>`;
+      }).join("") + children.filter((page) => page.gap && !page.group).map((page) => item(page)).join("")
+      : children.map((page) => item(page)).join("");
+    const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
+    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary>${item(first, chapter.name)}</summary>${body}</details>`;
+  }).join("");
+}

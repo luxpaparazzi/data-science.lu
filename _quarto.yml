@@ -7,6 +7,7 @@ project:
     - node atlas/build-atlas-sql.js
   post-render:
     - atlas/publish-atlas.ts
+    - atlas/publish-direct-atlas.ts
     - atlas/fix-blog-feed.ts
     - atlas/validate-seo.ts
   resources:
@@ -14,6 +15,7 @@ project:
     - assets/home-icons.svg
     - assets/home-disciplines.svg
     - assets/home-navigation-icons.svg
+    - assets/site-navigation.js
     - assets/profile_pic.png
     - assets/data_atlas
     - assets/social
@@ -48,39 +50,39 @@ website:
     left:
       - text: "The data atlas"
         menu:
-          - href: /data-atlas/#data_disciplines
+          - href: /data-atlas/data_disciplines/
             text: Data Disciplines
-          - href: /data-atlas/#data_analytics_introduction
+          - href: /data-atlas/data_analytics_introduction/
             text: Data Analytics
-          - href: /data-atlas/#data_quality_integration_harmonization
+          - href: /data-atlas/data_quality_integration_harmonization/
             text: Data Preparation and Exploration
-          - href: /data-atlas/#statistics_overview
+          - href: /data-atlas/statistics_overview/
             text: Statistics
-          - href: /data-atlas/#data_visualization_principles
+          - href: /data-atlas/data_visualization_principles/
             text: Data Visualization
-          - href: /data-atlas/#data_analysis_introduction
+          - href: /data-atlas/data_analysis_introduction/
             text: Data Analysis / Business Analytics
-          - href: /data-atlas/#relational_data_modelling
+          - href: /data-atlas/relational_data_modelling/
             text: Data Modelling
-          - href: /data-atlas/#data_engineering_introduction
+          - href: /data-atlas/data_engineering_introduction/
             text: Data Engineering
-          - href: /data-atlas/#business_intelligence_introduction
+          - href: /data-atlas/business_intelligence_introduction/
             text: Business Intelligence
-          - href: /data-atlas/#data_science_introduction
+          - href: /data-atlas/data_science_introduction/
             text: Data Science
-          - href: /data-atlas/#ai_ml_hierarchy
+          - href: /data-atlas/ai_ml_hierarchy/
             text: Machine Learning
           - href: /atlas-topics.html
             text: All Atlas topics
       - text: Tools
         menu:
-          - href: /data-atlas/#python-overview
+          - href: /data-atlas/python-overview/
             text: Python
-          - href: /data-atlas/#sql-overview
+          - href: /data-atlas/sql-overview/
             text: SQL
-          - href: /data-atlas/#git-overview
+          - href: /data-atlas/git-overview/
             text: Git
-          - href: /data-atlas/#other-tools
+          - href: /data-atlas/other-tools/
             text: Tool Directory
       - href: experiments.qmd
         text: Experiments

@@ -25,12 +25,12 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 ```{=html}
 <nav class="home-art" aria-label="Zusammenhängende Datendisziplinen im Atlas erkunden (auf Englisch)">
   <img src="../assets/home-disciplines.svg" alt="">
-  <a class="home-map-link home-map-engineering" href="../data-atlas/#data_engineering_introduction" hreflang="en"><span>Data<br>Engineering</span></a>
-  <a class="home-map-link home-map-bi" href="../data-atlas/#business_intelligence_introduction" hreflang="en"><span>Business<br>Intelligence</span></a>
-  <a class="home-map-link home-map-statistics" href="../data-atlas/#statistics_overview" hreflang="en"><span>Statistik</span></a>
-  <a class="home-map-link home-map-science" href="../data-atlas/#data_science_introduction" hreflang="en"><span>Data Science</span></a>
-  <a class="home-map-link home-map-analysis" href="../data-atlas/#data_analysis_introduction" hreflang="en"><span>Datenanalyse</span></a>
-  <a class="home-map-link home-map-ml" href="../data-atlas/#ai_ml_hierarchy" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
+  <a class="home-map-link home-map-engineering" href="../data-atlas/data_engineering_introduction/" hreflang="en"><span>Data<br>Engineering</span></a>
+  <a class="home-map-link home-map-bi" href="../data-atlas/business_intelligence_introduction/" hreflang="en"><span>Business<br>Intelligence</span></a>
+  <a class="home-map-link home-map-statistics" href="../data-atlas/statistics_overview/" hreflang="en"><span>Statistik</span></a>
+  <a class="home-map-link home-map-science" href="../data-atlas/data_science_introduction/" hreflang="en"><span>Data Science</span></a>
+  <a class="home-map-link home-map-analysis" href="../data-atlas/data_analysis_introduction/" hreflang="en"><span>Datenanalyse</span></a>
+  <a class="home-map-link home-map-ml" href="../data-atlas/ai_ml_hierarchy/" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
 </nav>
 ```
 
@@ -38,11 +38,11 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 
 ```{=html}
 <nav class="home-grid" aria-label="Die Website erkunden">
-  <a class="home-card" href="../data-atlas/#data_disciplines">
+  <a class="home-card" href="../data-atlas/data_disciplines/">
     <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#atlas"></use></svg>
     <span><strong>Datenatlas</strong><span>Entdecken Sie Konzepte und Zusammenhänge zwischen Disziplinen (auf Englisch).</span></span>
   </a>
-  <a class="home-card" href="../data-atlas/#tools-overview">
+  <a class="home-card" href="../data-atlas/tools-overview/">
     <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#tools"></use></svg>
     <span><strong>Werkzeuge</strong><span>Entdecken Sie Python, SQL und Git mit praktischen Beispielen (auf Englisch).</span></span>
   </a>
@@ -60,7 +60,7 @@ Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktisc
 ::: {.home-share}
 ### Entdeckungen teilen
 
-Nutzen Sie die Teilen-Schaltfläche in der oberen Leiste, wann immer Sie möchten. Im [Datenatlas](../data-atlas/#data_disciplines) (auf Englisch) können Sie damit auch Infografiken zum Teilen als PNG oder SVG öffnen.
+Nutzen Sie die Teilen-Schaltfläche in der oberen Leiste, wann immer Sie möchten. Im [Datenatlas](../data-atlas/data_disciplines/) (auf Englisch) können Sie damit auch Infografiken zum Teilen als PNG oder SVG öffnen.
 :::
 
 :::::

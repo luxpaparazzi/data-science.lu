@@ -201,7 +201,9 @@ for (const topic of topics) {
 const directoryUrl = `${origin}/atlas-topics.html`;
 if (!sitemapUrls.has(directoryUrl)) fail("Missing Atlas topic directory in sitemap");
 const directory = await Deno.readTextFile(`${root}/atlas-topics.html`);
-const directoryLinks = tags(directory, "a").map((tag) => tag.get("href"))
+const directoryContent = directory.match(/<!-- atlas-topics:start -->([\s\S]*?)<!-- atlas-topics:end -->/)?.[1];
+if (!directoryContent) fail("Missing Atlas topic directory");
+const directoryLinks = tags(directoryContent!, "a").map((tag) => tag.get("href"))
   .filter((href): href is string => Boolean(href)).map((href) => new URL(href, directoryUrl).href);
 for (const topic of topics) {
   if (directoryLinks.filter((url) => url === topic.share.url).length !== 1) fail(`Invalid directory link: ${topic.id}`);

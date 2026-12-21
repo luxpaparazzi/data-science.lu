@@ -233,3 +233,6 @@ object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}
 #content .recap tbody tr:nth-child(even){background:#eff6f8}
 #content .recap a{color:#006d71}
 #content .recap td:first-of-type{font-family:"DejaVu Sans",sans-serif}
+body > main { max-height: 100dvh; min-height: 0; }
+body > main > article { min-height: 0; }
+#content { min-height: 0; overflow-y: auto; }

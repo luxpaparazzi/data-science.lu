@@ -52,6 +52,7 @@ const pane=$('content'), pages=[], byId=new Map(all.map(v=>[v.id,v]));
 const portrait=matchMedia('(orientation: portrait)');
 function wantPortrait(){
  const mode=$('layout').value;
+ if(mode==='auto'&&(!pane.clientWidth||!pane.clientHeight))return false;
  return mode==='p'||(mode!=='l'&&(portrait.matches||pane.clientWidth<=pane.clientHeight||pane.clientWidth<=45*parseFloat(getComputedStyle(document.documentElement).fontSize)))
 }
 let usePortrait=wantPortrait();
@@ -70,7 +71,16 @@ function art(v){
  for(const [y,h,w] of v.wide){html+=slice(last,y)+slice(y,y+h,w);last=y+h}
  return html+slice(last,v.height)
 }
-function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${esc(new URL(v.path, catalog.url).href)}" tabindex="-1" role="img" aria-label="${esc(v.name||v.path.split("/").pop())}"></object><div class="spots">${v.hotspots.map(h=>`<a href="#${h.target}" title="${esc(byId.get(h.target).name)}" aria-label="${esc(byId.get(h.target).name)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
+function spots(v){return `<div class="spots">${v.hotspots.map(h=>`<a href="#${h.target}" title="${esc(byId.get(h.target).name)}" aria-label="${esc(byId.get(h.target).name)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
+function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${esc(new URL(v.path, catalog.url).href)}" tabindex="-1" role="img" aria-label="${esc(v.name||v.path.split("/").pop())}"></object>${spots(v)}`}
+function updateArt(figure,v){
+ if(v.wide?.length||figure.querySelector('.atlas-panel')){figure.innerHTML=art(v);return}
+ const object=figure.querySelector('object.atlas');
+ object.removeAttribute('data');
+ object.dataset.file=new URL(v.path,catalog.url).href;
+ object.style.aspectRatio=`${v.width} / ${v.height}`;
+ figure.querySelector('.spots').outerHTML=spots(v);
+}
 function downloads(v){
  
 
@@ -287,13 +297,14 @@ function rotateLayout(){
  const offset=pane.scrollTop-page.offsetTop,old=fig?.offsetHeight||0;
  const top=fig?fig.getBoundingClientRect().top-page.getBoundingClientRect().top:0;
  pane.dataset.layout=usePortrait?'portrait':'original';
- pages.forEach((p,i)=>{if(all[i].portrait)p.querySelector('figure').innerHTML=art(edition(all[i]))});watchArt();
+ pages.forEach((p,i)=>{if(all[i].portrait)updateArt(p.querySelector('figure'),edition(all[i]))});watchArt();
  downloads(current);
  const h=fig?.offsetHeight||0,newTop=fig?fig.getBoundingClientRect().top-page.getBoundingClientRect().top:0;
  const relative=offset-top;
  pane.scrollTop=page.offsetTop+(!old||relative<=0?offset:newTop+(relative>=old?relative+h-old:relative*h/old));
 }
 function syncLayout(){
+ if(!pane.clientWidth||!pane.clientHeight)return;
  const next=wantPortrait();if(next===usePortrait)return;
  usePortrait=next;rotateLayout()
 }

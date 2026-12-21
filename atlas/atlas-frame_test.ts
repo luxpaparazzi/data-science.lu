@@ -896,11 +896,13 @@ Deno.test("wide graphic panels retain clipping and hotspot coordinates", async (
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const art = reader.match(/function art\(v\)\{[\s\S]*?\n\}/)?.[0];
   const flatArt = reader.match(/function flatArt\(v\)\{[^\n]*\}/)?.[0];
-  if (!art || !flatArt) throw new Error("Missing graphic renderer");
+  const spots = reader.match(/function spots\(v\)\{[^\n]*\}/)?.[0];
+  if (!art || !flatArt || !spots) throw new Error("Missing graphic renderer");
   const render = new Function(`
     const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
     const byId = new Map([["target", { name: "Target" }]]);
     const esc = value => String(value);
+    ${spots}
     ${flatArt}
     ${art}
     return art;
@@ -916,4 +918,67 @@ Deno.test("wide graphic panels retain clipping and hotspot coordinates", async (
       !html.includes('style="left:10%;top:20%;width:20%;height:40%"')) {
     throw new Error("Wide panel clipping or hotspot coordinates changed");
   }
+});
+
+Deno.test("hidden Atlas readers retain their layout and update graphics without recreating flat objects", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const functions = ["wantPortrait", "syncLayout", "updateArt"].map((name) => {
+    const body = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
+    if (!body) throw new Error(`Missing ${name}`);
+    return body;
+  }).join("\n");
+  const fixture = new Function(`
+    const pane = { clientWidth: 1000, clientHeight: 500 };
+    const portrait = { matches: false }, layout = { value: "auto" };
+    const $ = () => layout, document = { documentElement: {} };
+    const getComputedStyle = () => ({ fontSize: "16px" });
+    const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
+    const art = () => "wide artwork", spots = v => "hotspots:" + v.hotspots.length;
+    let usePortrait = false, rotations = 0;
+    const rotateLayout = () => rotations++;
+    ${functions}
+    return { pane, portrait, layout, wantPortrait, syncLayout, updateArt,
+      get state() { return { usePortrait, rotations }; } };
+  `)() as {
+    pane: { clientWidth: number; clientHeight: number }; portrait: { matches: boolean };
+    layout: { value: string }; wantPortrait(): boolean; syncLayout(): void;
+    updateArt(figure: object, variant: object): void;
+    state: { usePortrait: boolean; rotations: number };
+  };
+  fixture.pane.clientWidth = 0;
+  fixture.pane.clientHeight = 0;
+  fixture.portrait.matches = true;
+  fixture.syncLayout();
+  if (fixture.wantPortrait() || fixture.state.rotations !== 0) {
+    throw new Error("A hidden reader must not switch to portrait");
+  }
+  fixture.pane.clientWidth = 390;
+  fixture.pane.clientHeight = 700;
+  fixture.syncLayout();
+  fixture.pane.clientWidth = 0;
+  fixture.pane.clientHeight = 0;
+  fixture.syncLayout();
+  const portraitState = { ...fixture.state };
+  if (!portraitState.usePortrait || portraitState.rotations !== 1) {
+    throw new Error("A real portrait viewport must switch once and remain stable while hidden");
+  }
+  const image = {
+    dataset: { file: "old.svg" }, style: { aspectRatio: "" }, removed: false,
+    removeAttribute(name: string) { if (name === "data") this.removed = true; },
+  };
+  const overlay = { outerHTML: "" };
+  const figure = {
+    innerHTML: "unchanged",
+    querySelector(selector: string) {
+      return selector === ".atlas-panel" ? null : selector === "object.atlas" ? image : overlay;
+    },
+  };
+  fixture.updateArt(figure, { path: "portrait/new.svg", width: 400, height: 900, hotspots: [{}] });
+  if (figure.innerHTML !== "unchanged" || !image.removed ||
+      image.dataset.file !== "https://example.com/assets/data_atlas/portrait/new.svg" ||
+      image.style.aspectRatio !== "400 / 900" || overlay.outerHTML !== "hotspots:1") {
+    throw new Error("Flat artwork should reuse its existing object and update its geometry and hotspots");
+  }
+  fixture.updateArt(figure, { wide: [[0, 100, 800]] });
+  if (String(figure.innerHTML) !== "wide artwork") throw new Error("Wide artwork must retain panel rendering");
 });

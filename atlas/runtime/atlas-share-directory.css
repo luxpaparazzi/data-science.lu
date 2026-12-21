@@ -7,6 +7,6 @@
 .share-directory-card dd { margin: 0 0 .5rem; }
 .share-directory-control { display: inline-block; position: relative; }
 .share-directory-control button { cursor: pointer; }
-.share-directory-control > button { border: 1px solid #006e76; border-radius: .35rem; background: white; color: #006e76; padding: .35rem .7rem; }
+.share-directory-control > button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid #006e76; border-radius: .35rem; background: white; color: #006e76; padding: .35rem .7rem; }
 .share-directory-control > button:hover, .share-directory-control > button:focus-visible { background: #dceeee; }
 .share-directory-control .atlas-share-popup { position: fixed; top: 4rem; right: .5rem; width: min(24rem, calc(100% - 1rem)); max-height: calc(100dvh - 4.5rem); }

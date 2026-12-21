@@ -306,7 +306,7 @@ const directoryCard = (data: DirectoryShare, html: string) => {
   return `<article class="share-directory-card"><h3>${escapeHtml(data.label ?? data.title)}</h3>` +
     `<a href="${escapeHtml(data.previewSource)}"><img loading="lazy" src="${escapeHtml(data.previewSource)}" alt="${escapeHtml(data.previewAlt)}"></a>` +
     `<p><a href="${escapeHtml(new URL(data.pageUrl ?? data.url).pathname)}">Open page</a> ` +
-    `<span class="share-directory-control"><button type="button">Share</button>` +
+    `<span class="share-directory-control"><button type="button" aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i></button>` +
     `<script type="application/json">${json}</script></span></p>` +
     `<details><summary>Metadata and sharing text</summary><dl>${rows}` +
     `<dt>Share caption</dt><dd>${escapeHtml(data.caption)}</dd>` +
@@ -483,6 +483,7 @@ for (const topic of topics) {
     ${consentHead}
 ${metadata}
     <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
+    <meta http-equiv="refresh" content="0;url=${escapeHtml(destination)}">
   </head>
   <body>
     <header class="atlas-topic-header">
@@ -787,12 +788,14 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       `$1 · <a href="/sharable-pages.html">${directoryLabel}</a>$2`);
   }
   await Deno.writeTextFile(file, html);
-  siteCards.push(directoryCard({
-    title, label: social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
-    pageUrl: canonical.replaceAll("&amp;", "&"), previewImage: imageUrl,
-    previewSource: `/assets/social/${shared.image}`, previewAlt: shared.image_alt, caption: shared.description,
-    hashtags: shared.hashtags,
-  }, html));
+  if (!isDemo) {
+    siteCards.push(directoryCard({
+      title, label: social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
+      pageUrl: canonical.replaceAll("&amp;", "&"), previewImage: imageUrl,
+      previewSource: `/assets/social/${shared.image}`, previewAlt: shared.image_alt, caption: shared.description,
+      hashtags: shared.hashtags,
+    }, html));
+  }
 }
 await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

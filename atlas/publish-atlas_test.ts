@@ -178,12 +178,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !share.includes(`\n    <meta property="og:image" content="${image}">\n`)) {
         throw new Error(`Social tags are not on separate readable lines for ${topic.id}`);
       }
-      if (share.includes("location.replace") || share.includes('http-equiv="refresh"') ||
+      const redirect = `<meta http-equiv="refresh" content="0;url=${destination}">`;
+      if (share.includes("location.replace") || !share.includes(redirect) ||
+          share.indexOf(`<meta property="og:image" content="${image}">`) > share.indexOf(redirect) ||
           !share.includes(`<h1>${escape(topic.seo.h1)}</h1>`) ||
           !share.includes('id="atlas-topic-share"') ||
           !share.includes('src="/assets/atlas-topic.js"') ||
           (topic.png_path && !share.includes(`src="/assets/data_atlas/${topic.png_path}"`))) {
-        throw new Error(`Invalid static topic page for ${topic.id}`);
+        throw new Error(`Invalid topic redirect or fallback page for ${topic.id}`);
       }
       if ((share.match(/src="\/assets\/adsense-placement\.js"/g) ?? []).length !== 1 ||
           !share.includes('type="text/plain" cookie-consent="targeting" src="/assets/adsense-placement.js"') ||
@@ -393,10 +395,18 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (!directory.includes('name="robots" content="noindex,follow"') ||
         !directory.includes("<dt>og:image</dt>") || !directory.includes("<dt>canonical</dt>") ||
         !directory.includes("<dt>JSON-LD</dt>") || !directory.includes("<dt>robots</dt>") ||
+        !directory.includes('aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i>') ||
         !directory.includes("<dt>Hashtags</dt>") ||
-        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 10 ||
+        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 7 ||
+        ["/demo.html", "/fr/demo.html", "/de/demo.html"].some((path) =>
+          directory.includes(`href="${path}"`) || directory.includes(`"pageUrl":"https://www.data-science.lu${path}"`)) ||
         sitemap.includes("/sharable-pages.html")) {
       throw new Error("Invalid sharing directory");
+    }
+    const topicsCard = [...directory.matchAll(/<article class="share-directory-card">[\s\S]*?<\/article>/g)]
+      .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/atlas-topics.html"'))?.[0];
+    if (!topicsCard?.includes('<a href="/atlas-topics.html">Open page</a>')) {
+      throw new Error("The Atlas topics sharing card must open the topics directory");
     }
     for (const [file, canonical] of [
       ["index.html", "https://www.data-science.lu/"],

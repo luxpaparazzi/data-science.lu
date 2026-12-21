@@ -43,7 +43,7 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, face: ImageFont.FreeTypeFont, wid
     return lines
 
 
-def generate(record: dict[str, str], illustration: Image.Image) -> None:
+def generate(record: dict[str, str], illustration: Image.Image | None) -> None:
     canvas = Image.new("RGB", (1200, 630), "#f1f6fa")
     ImageDraw.Draw(canvas).rectangle((0, 0, 1199, 9), fill="#009d9b")
     with Image.open(LOGO) as source:
@@ -52,12 +52,13 @@ def generate(record: dict[str, str], illustration: Image.Image) -> None:
         canvas.paste(logo, (38, 32), logo)
     draw = ImageDraw.Draw(canvas)
 
-    for title_size in range(42, 23, -2):
+    text_width = 320 if illustration is not None else 1124
+    for title_size in range(42 if illustration is not None else 56, 23, -2):
         title_font = font(title_size, True)
-        body_font = font(23 if title_size >= 34 else 20)
+        body_font = font((23 if illustration is not None else 30) if title_size >= 34 else 20)
         try:
-            title_lines = wrap(draw, record["title"], title_font, 320)
-            body_lines = wrap(draw, record["description"], body_font, 320)
+            title_lines = wrap(draw, record["title"], title_font, text_width)
+            body_lines = wrap(draw, record["description"], body_font, text_width)
         except ValueError:
             continue
         title_step = title_size + 6
@@ -75,12 +76,13 @@ def generate(record: dict[str, str], illustration: Image.Image) -> None:
     for index, line in enumerate(body_lines):
         draw.text((38, body_y + index * body_step), line, fill="#3c5770", font=body_font)
 
-    illustration = illustration.convert("RGBA")
-    scale = min(780 / illustration.width, 570 / illustration.height)
-    illustration = illustration.resize(
-        (round(illustration.width * scale), round(illustration.height * scale)), Image.Resampling.LANCZOS
-    )
-    canvas.paste(illustration, (388 + (780 - illustration.width) // 2, 30 + (570 - illustration.height) // 2), illustration)
+    if illustration is not None:
+        illustration = illustration.convert("RGBA")
+        scale = min(780 / illustration.width, 570 / illustration.height)
+        illustration = illustration.resize(
+            (round(illustration.width * scale), round(illustration.height * scale)), Image.Resampling.LANCZOS
+        )
+        canvas.paste(illustration, (388 + (780 - illustration.width) // 2, 30 + (570 - illustration.height) // 2), illustration)
     canvas.save(OUTPUT / record["image"], format="PNG", optimize=True)
 
 
@@ -120,8 +122,11 @@ def main() -> None:
         raise ValueError("Social image filenames must be unique PNG names")
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for record in records.values():
-        with Image.open(ROOT / record["illustration"]) as illustration:
-            generate(record, illustration)
+        if "illustration" in record:
+            with Image.open(ROOT / record["illustration"]) as illustration:
+                generate(record, illustration)
+        else:
+            generate(record, None)
     catalog = json.loads((ATLAS / "infographics.json").read_text(encoding="utf-8"))
     topics = atlas_topics(catalog)
     by_id = {topic["id"]: topic for topic in topics}

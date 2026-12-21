@@ -37,10 +37,9 @@
   "/atlas-topics.html": {
     "title": "Data Atlas topics",
     "description": "Browse all Data Atlas topics by chapter, from analytics and statistics to engineering, machine learning and tools.",
-    "image": "data-atlas.png",
-    "image_alt": "The Data Atlas and the relationships between data disciplines",
-    "label": "Atlas topics",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "image": "atlas-topics.png",
+    "image_alt": "Data Atlas topics: browse topics by chapter",
+    "label": "Atlas topics"
   },
   "/about.html": {
     "title": "About the author",
@@ -70,147 +69,129 @@
     "title": "Data Atlas Blog | Data-Science.lu",
     "description": "Explore new and updated Data Atlas infographics, learning resources and practical examples. Atlas topics are in English.",
     "image": "blog.png",
-    "image_alt": "Data blog and an overview of data disciplines",
+    "image_alt": "Data Atlas Blog: infographics, learning resources and practical examples",
     "hashtags": ["DataScienceLU", "TheDataAtlas"],
-    "label": "Blog",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "label": "Blog"
   },
   "/fr/blog.html": {
     "title": "Blog de l’Atlas des données | Data-Science.lu",
     "description": "Découvrez les nouvelles infographies, ressources pédagogiques et mises à jour de l’Atlas des données. Les sujets de l’atlas sont en anglais.",
     "image": "blog-fr.png",
-    "image_alt": "Blog sur les données et aperçu des disciplines des données",
+    "image_alt": "Blog de l’Atlas des données : infographies et ressources pédagogiques",
     "hashtags": ["DataScienceLU", "TheDataAtlas"],
-    "label": "Blog",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "label": "Blog"
   },
   "/de/blog.html": {
     "title": "Datenatlas-Blog | Data-Science.lu",
     "description": "Entdecken Sie neue Infografiken, Lernressourcen und Aktualisierungen des Datenatlas. Die Atlas-Themen sind auf Englisch.",
     "image": "blog-de.png",
-    "image_alt": "Datenblog und Überblick über die Datendisziplinen",
+    "image_alt": "Datenatlas-Blog: Infografiken und Lernressourcen",
     "hashtags": ["DataScienceLU", "TheDataAtlas"],
-    "label": "Blog",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "label": "Blog"
   },
   "/demo.html": {
     "title": "Data blog demo",
     "description": "Explore the site's pages and notebooks, including the salary data workflow.",
     "image": "demo.png",
-    "image_alt": "Data blog demo and an overview of data disciplines",
-    "label": "Site guide",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "image_alt": "Data blog demo: pages and notebooks",
+    "label": "Site guide"
   },
   "/fr/demo.html": {
     "title": "Démonstration du blog de données",
     "description": "Découvrez les pages et notebooks du site, dont le parcours consacré aux salaires.",
     "image": "demo-fr.png",
-    "image_alt": "Démonstration du blog et aperçu des disciplines des données",
-    "label": "Guide du site",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "image_alt": "Démonstration du blog de données : pages et notebooks",
+    "label": "Guide du site"
   },
   "/de/demo.html": {
     "title": "Demo des Datenblogs",
     "description": "Entdecken Sie die Seiten und Notebooks der Website, einschließlich der Gehaltsdaten.",
     "image": "demo-de.png",
-    "image_alt": "Datenblog-Demo und Überblick über die Datendisziplinen",
-    "label": "Website-Leitfaden",
-    "illustration": "assets/data_atlas/png/data_disciplines.png"
+    "image_alt": "Datenblog-Demo: Seiten und Notebooks",
+    "label": "Website-Leitfaden"
   },
   "/experiments.html": {
     "title": "Data Science Experiments",
     "description": "Practical data explorations, their supporting notebooks, and ideas for future work.",
     "image": "experiments.png",
-    "image_alt": "Experiments in data exploration, with an analysis infographic",
-    "label": "Experiments",
-    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+    "image_alt": "Data Science Experiments: practical data explorations and notebooks",
+    "label": "Experiments"
   },
   "/fr/experiments.html": {
     "title": "Expériences",
     "description": "Explorations pratiques, notebooks associés et idées pour la suite.",
     "image": "experiments-fr.png",
-    "image_alt": "Expériences d'exploration des données et infographie d'analyse",
-    "label": "Expériences",
-    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+    "image_alt": "Expériences : explorations pratiques et notebooks",
+    "label": "Expériences"
   },
   "/de/experiments.html": {
     "title": "Experimente",
     "description": "Praktische Datenexplorationen, zugehörige Notebooks und Ideen für weitere Arbeiten.",
     "image": "experiments-de.png",
-    "image_alt": "Experimente zur Datenerkundung mit einer Analyseinfografik",
-    "label": "Experimente",
-    "illustration": "assets/data_atlas/png/exploratory_data_analysis.png"
+    "image_alt": "Experimente: Datenexplorationen und Notebooks",
+    "label": "Experimente"
   },
   "/Analysis/salary_evolution_notebook.html": {
     "title": "Salary evolution: an analysis starting point",
     "description": "Explore Luxembourg salary observations and an illustrative time-based model evaluation.",
     "image": "salary-analysis.png",
-    "image_alt": "Salary evolution analysis, illustrated with a time-series infographic",
-    "label": "Data analysis",
-    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+    "image_alt": "Salary evolution: an analysis starting point",
+    "label": "Data analysis"
   },
   "/fr/Analysis/salary_evolution_notebook.html": {
     "title": "Évolution des salaires : point de départ pour une analyse",
     "description": "Explorez des observations salariales luxembourgeoises et une évaluation illustrative d'un modèle temporel.",
     "image": "salary-analysis-fr.png",
-    "image_alt": "Analyse de l'évolution des salaires, illustrée par une infographie sur les séries temporelles",
-    "label": "Analyse de données",
-    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+    "image_alt": "Évolution des salaires : point de départ pour une analyse",
+    "label": "Analyse de données"
   },
   "/de/Analysis/salary_evolution_notebook.html": {
     "title": "Gehaltsentwicklung: Ausgangspunkt für eine Analyse",
     "description": "Erkunden Sie Luxemburger Gehaltsdaten und eine beispielhafte zeitbasierte Modellbewertung.",
     "image": "salary-analysis-de.png",
-    "image_alt": "Analyse der Gehaltsentwicklung, illustriert mit einer Zeitreiheninfografik",
-    "label": "Datenanalyse",
-    "illustration": "assets/data_atlas/png/trend_time_series_analysis.png"
+    "image_alt": "Gehaltsentwicklung: Ausgangspunkt für eine Analyse",
+    "label": "Datenanalyse"
   },
   "/Data preparations/european_wages_notebook.html": {
     "title": "European average wages in Python",
     "description": "Download, clean and reshape a historical table of European average wages with Python.",
     "image": "european-wages.png",
-    "image_alt": "European wage data preparation, illustrated with a data-cleaning infographic",
-    "label": "Data preparation",
-    "illustration": "assets/data_atlas/png/data_cleaning.png"
+    "image_alt": "European average wages in Python",
+    "label": "Data preparation"
   },
   "/fr/Data preparations/european_wages_notebook.html": {
     "title": "Salaires moyens européens en Python",
     "description": "Téléchargez, nettoyez et restructurez un tableau historique de salaires moyens européens avec Python.",
     "image": "european-wages-fr.png",
-    "image_alt": "Préparation des salaires européens, illustrée par une infographie sur le nettoyage des données",
-    "label": "Préparation des données",
-    "illustration": "assets/data_atlas/png/data_cleaning.png"
+    "image_alt": "Salaires moyens européens en Python",
+    "label": "Préparation des données"
   },
   "/de/Data preparations/european_wages_notebook.html": {
     "title": "Europäische Durchschnittsgehälter mit Python",
     "description": "Laden, bereinigen und transformieren Sie eine historische Tabelle europäischer Durchschnittsgehälter mit Python.",
     "image": "european-wages-de.png",
-    "image_alt": "Aufbereitung europäischer Gehaltsdaten mit einer Infografik zur Datenbereinigung",
-    "label": "Datenaufbereitung",
-    "illustration": "assets/data_atlas/png/data_cleaning.png"
+    "image_alt": "Europäische Durchschnittsgehälter mit Python",
+    "label": "Datenaufbereitung"
   },
   "/Data preparations/salaire_annuel_secteur_notebook.html": {
     "title": "Preparing annual salary data by sector",
     "description": "Download STATEC salary data and prepare decoded observations as JSON and Parquet.",
     "image": "salary-preparation.png",
-    "image_alt": "Salary data preparation, illustrated with a data-integration infographic",
-    "label": "Data preparation",
-    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+    "image_alt": "Preparing annual salary data by sector",
+    "label": "Data preparation"
   },
   "/fr/Data preparations/salaire_annuel_secteur_notebook.html": {
     "title": "Préparation des salaires annuels par secteur",
     "description": "Téléchargez les données salariales du STATEC et préparez les observations décodées en JSON et Parquet.",
     "image": "salary-preparation-fr.png",
-    "image_alt": "Préparation des données salariales, illustrée par une infographie sur l'intégration des données",
-    "label": "Préparation des données",
-    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+    "image_alt": "Préparation des salaires annuels par secteur",
+    "label": "Préparation des données"
   },
   "/de/Data preparations/salaire_annuel_secteur_notebook.html": {
     "title": "Jahresgehälter nach Sektor aufbereiten",
     "description": "Laden Sie STATEC-Gehaltsdaten und bereiten Sie die dekodierten Beobachtungen als JSON und Parquet auf.",
     "image": "salary-preparation-de.png",
-    "image_alt": "Aufbereitung von Gehaltsdaten mit einer Infografik zur Datenintegration",
-    "label": "Datenaufbereitung",
-    "illustration": "assets/data_atlas/png/data_quality_integration_harmonization.png"
+    "image_alt": "Jahresgehälter nach Sektor aufbereiten",
+    "label": "Datenaufbereitung"
   }
 }

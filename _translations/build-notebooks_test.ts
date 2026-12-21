@@ -405,13 +405,21 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory]; },
       setAttribute() {},
     };
+    const ready: (() => void)[] = [];
     const document = {
       documentElement: { lang },
       querySelector(query: string) { return query === "#quarto-header nav" ? navbar : null; },
-      querySelectorAll() { return [overviewContentLink]; },
+      querySelectorAll(query: string) {
+        return query === "a[href]" ? [home, brand, english, french, german, overviewContentLink] : [overviewContentLink];
+      },
+      addEventListener(type: string, callback: () => void) { if (type === "DOMContentLoaded") ready.push(callback); },
       createElement() { return makeLink("", ""); },
     };
     new Function("document", "window", "location", script)(document, window, { pathname });
+    for (const link of [home, brand, english, french, german]) {
+      link.href = link.href.replace(/\/index\.html(?=[?#]|$)/, "/");
+    }
+    ready.forEach((callback) => callback());
     return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
   };
 
@@ -528,7 +536,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
   }
   germanFallback.english.click();
   const englishFallback = render("/stats-foundations.html", "en");
-  if (englishFallback.home.href !== "https://example.com/index.html" ||
+  if (englishFallback.home.href !== "https://example.com/" ||
       englishFallback.overviewContentLink.href !== "https://example.com/data-atlas/#data_disciplines" ||
       englishFallback.stats.label.textContent !== "Statistics") {
     throw new Error("Explicit English selection was not preserved");

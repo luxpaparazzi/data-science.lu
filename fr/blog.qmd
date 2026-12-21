@@ -17,3 +17,5 @@ listing:
 ---
 
 Les sujets de l'atlas sont en anglais. Les dates indiquent la dernière mise à jour majeure ou la première apparition enregistrée, pas nécessairement la publication.
+
+[Parcourir tous les sujets de l'atlas par chapitre](/atlas-topics.html) (en anglais).

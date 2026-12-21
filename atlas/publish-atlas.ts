@@ -1,4 +1,4 @@
-import { catalogTopics } from "./catalog-topics.ts";
+import { catalogTopics, editorialDates, type Editorial } from "./catalog-topics.ts";
 
 // Publish legacy URLs as client-side redirects while preserving the original QMD sources.
 const atlas = "/data-atlas/";
@@ -198,7 +198,7 @@ type Topic = {
     url: string; image_url: string; article_tags: string[];
   };
   share: { url_path: string; url: string; text: string; hashtags: string[] };
-  editorial: { created_on: string; last_major_update_on: string | null };
+  editorial: Editorial;
   twitter: { card: string; title: string; description: string; image: string; image_alt: string };
 };
 const topics: Topic[] = catalogTopics<Topic>(catalog).map(({ topic, chapter }) =>
@@ -383,6 +383,11 @@ for (const topic of topics) {
   webPage.isPartOf = { "@id": websiteId };
   webPage.publisher = { "@id": publisherId };
   lesson.publisher = { "@id": publisherId };
+  lesson.author = { "@id": personId };
+  const dates = editorialDates(topic.editorial, topic.id);
+  delete lesson.datePublished;
+  delete lesson.dateModified;
+  if (dates.modified) lesson.dateModified = dates.modified;
   graph.push(publisher, website);
   if (topic.twitter?.image !== imageUrl || !topic.twitter.card || !topic.twitter.title ||
       !topic.twitter.description || !topic.twitter.image_alt) {
@@ -438,7 +443,7 @@ for (const topic of topics) {
     open_graph: topic.open_graph, share: topic.share,
   }).replaceAll("<", "\\u003c");
   const metadata = [
-    tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", og.site_name),
+    tag("og:url", shareUrl), tag("og:type", og.type), tag("og:site_name", "Data-Science.lu"),
     tag("og:locale", og.locale), tag("og:title", og.title), tag("og:description", og.description),
     tag("og:image", imageUrl), tag("og:image:secure_url", imageUrl), tag("og:image:type", og.image_type),
     tag("og:image:width", width), tag("og:image:height", height), tag("og:image:alt", og.image_alt),
@@ -499,6 +504,22 @@ ${metadata}
     `<a href="${escapeHtml(share.url_path)}">Explore ${escapeHtml(og.title)}</a></body></html>`;
   await Deno.writeTextFile(`_site/share/${topic.id}.html`, old);
 }
+const topicGroups = new Map<string, Topic[]>();
+for (const topic of topics) {
+  const group = topic.c?.name ?? "Data Atlas";
+  if (!topicGroups.has(group)) topicGroups.set(group, []);
+  topicGroups.get(group)!.push(topic);
+}
+const topicsFile = "_site/atlas-topics.html";
+let topicsHtml = await Deno.readTextFile(topicsFile);
+const topicsMarker = /<!-- atlas-topics:start -->[\s\S]*?<!-- atlas-topics:end -->/;
+if (!topicsMarker.test(topicsHtml)) throw new Error("Missing Atlas topic directory marker");
+const topicDirectory = [...topicGroups].map(([group, entries]) =>
+  `<section><h2>${escapeHtml(group)}</h2><ul>${entries.map((topic) =>
+    `<li><a href="${escapeHtml(topic.share.url_path)}">${escapeHtml(topic.seo.h1)}</a></li>`).join("")}</ul></section>`
+).join("\n");
+topicsHtml = topicsHtml.replace(topicsMarker, `<!-- atlas-topics:start -->\n${topicDirectory}\n<!-- atlas-topics:end -->`);
+await Deno.writeTextFile(topicsFile, topicsHtml);
 const searchPath = "_site/search.json";
 const searchDocs: { objectID: string; href: string; title: string; section: string; text: string }[] =
   JSON.parse(await Deno.readTextFile(searchPath));
@@ -554,21 +575,24 @@ const retired = new Set([
   ...Object.keys(pages).map((path) => `/${path}`),
   "/fr/data-disciplines.html", "/de/data-disciplines.html",
 ]);
+const demos = ["/demo.html", "/fr/demo.html", "/de/demo.html"];
 sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, value) => {
   const url = new URL(value);
   if (retired.has(url.pathname) || [reader, suppliedReader, "/data-atlas.html"].includes(url.pathname) ||
       (url.pathname !== atlas && url.pathname.startsWith("/data-atlas/")) || url.pathname.startsWith("/share/") ||
       (url.pathname === atlas && url.hash) ||
-      url.pathname === "/sharable-pages.html" ||
+      url.pathname === "/sharable-pages.html" || demos.includes(url.pathname) ||
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
-  return entry.replace(value, url.href.replaceAll("&", "&amp;"));
+  return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");
 });
 if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
 }
-sitemap = sitemap.replace("</urlset>", `${topics.map((topic) =>
-  `  <url><loc>${site}${topic.share.url_path}</loc></url>`).join("\n")}\n</urlset>`);
+sitemap = sitemap.replace("</urlset>", `${topics.map((topic) => {
+  const modified = editorialDates(topic.editorial, topic.id).modified;
+  return `  <url><loc>${site}${topic.share.url_path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`;
+}).join("\n")}\n</urlset>`);
 await Deno.writeTextFile(sitemapFile, sitemap);
 
 type SiteSocial = { title: string; description: string; image: string; image_alt: string;
@@ -577,8 +601,9 @@ const siteSocial: Record<string, SiteSocial> = JSON.parse(await Deno.readTextFil
 const siteCards: string[] = [];
 const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((match) => decodeURIComponent(new URL(match[1].replaceAll("&amp;", "&")).pathname)));
-for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  const url = new URL(match[1].replaceAll("&amp;", "&"));
+const siteUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
+for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)]) {
+  const url = new URL(urlString);
   if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html")) continue;
   const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname === atlas ? `${atlas}index.html` : url.pathname);
   const social = siteSocial[pathname];
@@ -623,6 +648,17 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const tag = (key: string, value: string | number, attr = "property") =>
     `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
   const pageUrl = decodeHtml(canonical);
+  html = html.replace(/<a\b[^>]*>/gi, (anchor) => anchor.replace(
+    /(\bhref\s*=\s*)(["'])(.*?)\2/i,
+    (attribute, prefix: string, quote: string, href: string) => {
+      const target = new URL(decodeHtml(href), pageUrl);
+      if (target.origin !== site) return attribute;
+      if (target.pathname === "/index.html") target.pathname = "/";
+      else if (target.pathname === "/fr/" || target.pathname === "/de/") target.pathname += "index.html";
+      else return attribute;
+      return `${prefix}${quote}${escapeHtml(target.pathname + target.search + target.hash)}${quote}`;
+    },
+  ));
   const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? "en";
   const title = shared.title.includes("Data-Science.lu") ? shared.title : `${shared.title} | Data-Science.lu`;
   html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -657,6 +693,10 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const isAbout = /\/about\.html$/.test(pathname);
   const isCollection = /\/(?:blog|experiments)\.html$/.test(pathname) || pathname === `${atlas}index.html`;
   const isNotebook = /\/(?:Analysis|Data preparations)\/[^/]+_notebook\.html$/.test(pathname);
+  const isDemo = demos.includes(pathname);
+  if (isDemo) {
+    html = html.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>\s*/gi, "");
+  }
   const page: Record<string, unknown> = {
     "@type": isAbout ? "AboutPage" : isCollection ? "CollectionPage" : "WebPage",
     "@id": pageUrl, url: pageUrl, name: title, description: social.description,
@@ -707,7 +747,7 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const socialTags = [
     tag("description", social.description, "name"),
     tag("og:type", isNotebook ? "article" : "website"), `<meta property="og:url" content="${canonical}">`,
-    tag("og:site_name", "data-science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", title),
+    tag("og:site_name", "Data-Science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", title),
     tag("og:description", shared.description), tag("og:image", imageUrl),
     tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
     tag("og:image:alt", shared.image_alt), tag("twitter:card", "summary_large_image", "name"),
@@ -715,6 +755,7 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     tag("twitter:image", imageUrl, "name"), tag("twitter:image:alt", shared.image_alt, "name"),
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(shareUrl ? [tag("share:url", shareUrl, "name")] : []),
+    ...(isDemo ? [tag("robots", "noindex,follow", "name")] : []),
     ...alternateTags,
     ...(!/<link\b(?=[^>]*\brel=["']me["'])[^>]*>/i.test(html) ? [`<link rel="me" href="${profile}">`] : []),
     ...(!/<meta\b(?=[^>]*\bname=["']fediverse:creator["'])[^>]*>/i.test(html)
@@ -740,7 +781,7 @@ for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Sharable pages | Data-Science.lu</title>
+<meta name="robots" content="noindex,follow"><meta property="og:site_name" content="Data-Science.lu"><title>Sharable pages | Data-Science.lu</title>
 <link rel="me" href="${profile}"><meta name="fediverse:creator" content="${creator}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">

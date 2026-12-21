@@ -18,15 +18,15 @@
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
-      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools",
+      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", topics: "All Atlas topics",
       pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Experiments", "About the author", "Blog", "Python", "SQL"],
     },
     fr: {
-      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils",
+      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", topics: "Tous les sujets de l'atlas",
       pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Expériences", "À propos de l'auteur", "Blog", "Python", "SQL"],
     },
     de: {
-      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge",
+      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", topics: "Alle Atlas-Themen",
       pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Experimente", "Über den Autor", "Blog", "Python", "SQL"],
     },
   };
@@ -39,8 +39,19 @@
     window.localStorage.setItem(preferenceKey, pageLanguage);
   }
   navbar.setAttribute("lang", active);
-  const localizedPath = (target, page) =>
-    (target !== "en" && window.localizedPages[target]?.includes(page) ? `${target}/` : "") + page;
+  const localizedPath = (target, page) => {
+    const localized = target !== "en" && window.localizedPages[target]?.includes(page);
+    return localized ? `${target}/${page}` : page === "index.html" ? "" : page;
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("a[href]").forEach((link) => {
+      const target = new URL(link.href);
+      if (target.origin === root.origin && (target.pathname === "/fr/" || target.pathname === "/de/")) {
+        target.pathname += "index.html";
+        link.href = target.href;
+      }
+    });
+  });
   const atlasPath = "data-atlas/";
   const atlasLabels = {
     data_disciplines: ["Data Disciplines", "Disciplines des données", "Datendisziplinen"],
@@ -77,6 +88,11 @@
       const translations = atlasLabels[target.hash.slice(1)];
       const text = link.querySelector(".menu-text, .dropdown-text");
       if (translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
+      return;
+    }
+    if (target.pathname === new URL("atlas-topics.html", root).pathname) {
+      const text = link.querySelector(".menu-text, .dropdown-text");
+      if (text) text.textContent = labels[active].topics;
       return;
     }
     const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname);

@@ -132,7 +132,7 @@ if (await readOptional(manifestPath) !== manifest) {
 }
 
 const nonArticles = new Set([
-  "index.qmd", "about.qmd", "blog.qmd", "demo.qmd", "experiments.qmd", "data-atlas/index.qmd",
+  "index.qmd", "about.qmd", "blog.qmd", "demo.qmd", "experiments.qmd", "atlas-topics.qmd", "data-atlas/index.qmd",
   "data-disciplines.qmd", "data-analytics.qmd", "data-analysis-foundations.qmd",
   "business-intelligence-foundations.qmd", "data-engineering-foundations.qmd",
   "data-science-foundations.qmd", "data-visualization.qmd", "stats-foundations.qmd",

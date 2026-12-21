@@ -11,8 +11,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
   };
   try {
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
-    await Deno.copyFile(catalog, `${root}/assets/data_atlas/infographics.json`);
     const source = JSON.parse(await Deno.readTextFile(catalog));
+    source.root_pages[0].editorial.creation_basis = "confirmed";
+    await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify(source));
     const topics = [
       ...source.root_pages,
       ...source.chapters.flatMap((chapter: {
@@ -70,6 +71,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       "/de/index.html": social,
       "/blog.html": { ...social, title: "Blog | Data-Science.lu", description: "Atlas history" },
       "/data-atlas/index.html": social,
+      "/atlas-topics.html": social,
+      "/demo.html": social,
+      "/fr/demo.html": social,
+      "/de/demo.html": social,
       "/Data preparations/example.html": social,
     }));
     await Deno.mkdir(`${root}/_site/assets/social`, { recursive: true });
@@ -84,16 +89,24 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/de/index.html", '<html lang="de"><head><title>Start</title><link rel="canonical" href="https://www.data-science.lu/de/index.html"></head><body></body></html>');
     await write("_site/blog.html", '<html><head><title>Blog</title><link rel="canonical" href="https://www.data-science.lu/blog.html"></head><body></body></html>');
     await write("_site/data-atlas/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas/index.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
+    await write("_site/atlas-topics.html", '<html><head><title>Topics</title></head><body><!-- atlas-topics:start --><!-- atlas-topics:end --></body></html>');
+    for (const prefix of ["", "fr/", "de/"]) {
+      await write(`_site/${prefix}demo.html`, '<html><head><title>Demo</title></head><body></body></html>');
+    }
     await write("_site/Data preparations/example.html", "<html><head></head><body></body></html>");
     await write("_site/search.json", JSON.stringify([
       { objectID: "existing", href: "existing.html", title: "Existing", section: "", text: "" },
       { objectID: "data-atlas/index.html", href: "data-atlas/index.html", title: "The Data Atlas", section: "", text: "" },
     ]));
     await write("_site/sitemap.xml", `<?xml version="1.0"?><urlset>
-      <url><loc>https://www.data-science.lu/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/index.html</loc><lastmod>2026-12-21T01:00:00Z</lastmod></url>
       <url><loc>https://www.data-science.lu/fr/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/index.html</loc></url>
       <url><loc>https://www.data-science.lu/blog.html</loc></url>
+      <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
+      <url><loc>https://www.data-science.lu/demo.html</loc></url>
+      <url><loc>https://www.data-science.lu/fr/demo.html</loc></url>
+      <url><loc>https://www.data-science.lu/de/demo.html</loc></url>
       <url><loc>https://www.data-science.lu/business-intelligence-foundations.html</loc></url>
       <url><loc>https://www.data-science.lu/retired-code-snippets.html</loc></url>
       <url><loc>https://www.data-science.lu/Data preparations/example.html</loc></url>
@@ -177,6 +190,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       if (webPage?.url !== url || webPage.primaryImageOfPage.url !== image ||
           webPage.isPartOf?.["@id"] !== "https://www.data-science.lu/#website" ||
           lesson?.publisher?.["@id"] !== "https://www.data-science.lu/#publisher" ||
+          lesson?.author?.["@id"] !== "https://www.data-science.lu/about.html#person" ||
+          lesson?.datePublished !== undefined ||
+          lesson?.dateModified !== (topic.editorial.last_major_update_on ?? undefined) ||
           !publisher?.sameAs?.includes("https://mastodon.social/@datascience_lu") ||
           breadcrumbs?.itemListElement?.[0]?.item !== "https://www.data-science.lu/data-atlas/" ||
           !share.includes('name="fediverse:creator" content="@datascience_lu@mastodon.social"') ||
@@ -270,12 +286,35 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         sitemap.includes("<loc>https://www.data-science.lu/index.html</loc>") ||
         sitemap.includes("/assets/data_atlas/index.html") ||
         sitemap.includes("/data-atlas.html") || sitemap.includes("/data-atlas/index.html") ||
+        sitemap.includes("/demo.html") || sitemap.includes("2026-12-21T01:00:00Z") ||
         sitemap.split("<loc>https://www.data-science.lu/data-atlas/</loc>").length !== 2) {
       throw new Error(`Incorrect sitemap: ${sitemap}`);
     }
     for (const topic of topics) {
       if (sitemap.split(`<loc>https://www.data-science.lu${topic.share.url_path}</loc>`).length !== 2) {
         throw new Error(`Topic missing or duplicated in sitemap: ${topic.id}`);
+      }
+      const entry = sitemap.match(new RegExp(`<url><loc>https://www\\.data-science\\.lu${topic.share.url_path}</loc>(.*?)</url>`))?.[1];
+      const modified = topic.editorial.last_major_update_on ?? undefined;
+      if (entry !== (modified ? `<lastmod>${modified}</lastmod>` : "")) {
+        throw new Error(`Incorrect sitemap modification date for ${topic.id}`);
+      }
+    }
+    const topicsDirectory = await Deno.readTextFile(`${root}/_site/atlas-topics.html`);
+    for (const topic of topics) {
+      if (topicsDirectory.split(`href="${topic.share.url_path}"`).length !== 2) {
+        throw new Error(`Topic missing or duplicated in directory: ${topic.id}`);
+      }
+    }
+    if (!topicsDirectory.includes("<h2>Data Atlas</h2>") ||
+        !topicsDirectory.includes(`<h2>${escape(source.chapters[0].name)}</h2>`)) {
+      throw new Error("Atlas directory is not categorized");
+    }
+    for (const prefix of ["", "fr/", "de/"]) {
+      const demo = await Deno.readTextFile(`${root}/_site/${prefix}demo.html`);
+      if (!demo.includes('name="robots" content="noindex,follow"') ||
+          !demo.includes('property="og:site_name" content="Data-Science.lu"')) {
+        throw new Error(`Invalid demo metadata: ${prefix}`);
       }
     }
     if (/<loc>[^<]*#[^<]*<\/loc>/.test(sitemap)) throw new Error("Fragment URL listed in sitemap");
@@ -339,11 +378,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("Missing sharing directory link next to cookie preferences");
     }
     const directory = await Deno.readTextFile(`${root}/_site/sharable-pages.html`);
-    if (!directory.includes('name="robots" content="noindex,nofollow"') ||
+    if (!directory.includes('name="robots" content="noindex,follow"') ||
         !directory.includes("<dt>og:image</dt>") || !directory.includes("<dt>canonical</dt>") ||
         !directory.includes("<dt>JSON-LD</dt>") || !directory.includes("<dt>robots</dt>") ||
         !directory.includes("<dt>Hashtags</dt>") ||
-        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 6 ||
+        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 10 ||
         sitemap.includes("/sharable-pages.html")) {
       throw new Error("Invalid sharing directory");
     }
@@ -359,7 +398,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       for (const tag of [
         '<meta property="og:type" content="website">',
         `<meta property="og:url" content="${canonical}">`,
-        '<meta property="og:site_name" content="data-science.lu">',
+        '<meta property="og:site_name" content="Data-Science.lu">',
         '<meta property="og:title" content="Test &amp; title | Data-Science.lu">',
         '<meta property="og:description" content="Test description">',
         '<meta property="og:image" content="https://www.data-science.lu/assets/social/home-disciplines.png">',

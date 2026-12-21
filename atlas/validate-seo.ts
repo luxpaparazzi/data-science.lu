@@ -1,4 +1,4 @@
-import { catalogTopics } from "./catalog-topics.ts";
+import { catalogTopics, editorialDates, type Editorial } from "./catalog-topics.ts";
 
 const origin = "https://www.data-science.lu";
 const root = "_site";
@@ -27,9 +27,12 @@ const one = (values: (string | undefined)[], description: string) => {
 };
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-const topics = catalogTopics<{ id: string; share: { url: string; url_path: string } }>(catalog)
+const topics = catalogTopics<{ id: string; editorial: Editorial; share: { url: string; url_path: string } }>(catalog)
   .map(({ topic }) => topic);
+const topicsByUrl = new Map(topics.map((topic) => [topic.share.url, topic]));
 const sitemap = await Deno.readTextFile(`${root}/sitemap.xml`);
+const sitemapEntries = new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)]
+  .map((match) => [match[1].replaceAll("&amp;", "&"), match[2]]));
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 if (new Set(urls).size !== urls.length) fail("Duplicate sitemap URL");
 const sitemapUrls = new Set(urls);
@@ -39,8 +42,15 @@ const imageObjects: { url: string; width?: number; height?: number }[] = [];
 
 for (const url of urls) {
   const parsed = new URL(url);
+  const expectedModified = topicsByUrl.has(url)
+    ? editorialDates(topicsByUrl.get(url)!.editorial, topicsByUrl.get(url)!.id).modified : undefined;
+  const lastmods = [...(sitemapEntries.get(url) ?? "").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+  if (lastmods.length !== (expectedModified ? 1 : 0) || lastmods[0] !== expectedModified) {
+    fail(`Unverified sitemap date: ${url}`);
+  }
   if (parsed.origin !== origin || parsed.hash ||
-      ["/sharable-pages.html", "/assets/atlas-reader.html", "/assets/data_atlas/index.html", "/data-atlas.html", "/data-atlas/index.html"].includes(parsed.pathname)) {
+      ["/sharable-pages.html", "/demo.html", "/fr/demo.html", "/de/demo.html",
+        "/assets/atlas-reader.html", "/assets/data_atlas/index.html", "/data-atlas.html", "/data-atlas/index.html"].includes(parsed.pathname)) {
     fail(`Unexpected sitemap entry: ${url}`);
   }
   const file = localFile(url);
@@ -53,6 +63,7 @@ for (const url of urls) {
     .map((tag) => tag.get("content"));
   const canonical = one(links.filter((tag) => tag.get("rel") === "canonical").map((tag) => tag.get("href")), `canonical in ${url}`);
   if (canonical !== url || one(getMeta("og:url"), `og:url in ${url}`) !== url) fail(`Inconsistent canonical: ${url}`);
+  if (one(getMeta("og:site_name"), `og:site_name in ${url}`) !== "Data-Science.lu") fail(`Incorrect site name: ${url}`);
   for (const key of ["description", "og:title", "og:description", "og:image", "og:image:alt", "twitter:title", "twitter:description", "twitter:image", "twitter:image:alt"]) {
     one(getMeta(key), `${key} in ${url}`);
   }
@@ -89,6 +100,15 @@ for (const url of urls) {
       (!graph!.some((node) => node["@type"] === "BreadcrumbList") ||
        !graph!.some((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")))) {
     fail(`Incomplete topic graph: ${url}`);
+  }
+  const topic = topicsByUrl.get(url);
+  if (topic) {
+    const lesson = graph!.find((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource"));
+    const dates = editorialDates(topic.editorial, topic.id);
+    if (!lesson || (lesson.author as { "@id"?: string } | undefined)?.["@id"] !== `${origin}/about.html#person` ||
+        lesson.datePublished !== undefined || lesson.dateModified !== dates.modified) {
+      fail(`Incorrect article authorship or dates: ${url}`);
+    }
   }
   const collectImages = (value: unknown) => {
     if (Array.isArray(value)) value.forEach(collectImages);
@@ -178,9 +198,31 @@ const blogLinks = new Set(tags(blog, "a").map((tag) => tag.get("href"))
 for (const topic of topics) {
   if (!sitemapUrls.has(topic.share.url) || !blogLinks.has(topic.share.url)) fail(`Undiscoverable Atlas topic: ${topic.id}`);
 }
-for (const path of ["sharable-pages.html", "assets/atlas-reader.html"]) {
-  if (!/<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*content=["'][^"']*noindex)[^>]*>/i.test(await Deno.readTextFile(`${root}/${path}`))) {
-    fail(`Missing noindex: ${path}`);
+const directoryUrl = `${origin}/atlas-topics.html`;
+if (!sitemapUrls.has(directoryUrl)) fail("Missing Atlas topic directory in sitemap");
+const directory = await Deno.readTextFile(`${root}/atlas-topics.html`);
+const directoryLinks = tags(directory, "a").map((tag) => tag.get("href"))
+  .filter((href): href is string => Boolean(href)).map((href) => new URL(href, directoryUrl).href);
+for (const topic of topics) {
+  if (directoryLinks.filter((url) => url === topic.share.url).length !== 1) fail(`Invalid directory link: ${topic.id}`);
+}
+for (const source of ["/data-atlas/", "/blog.html", "/fr/blog.html", "/de/blog.html"]) {
+  const url = `${origin}${source}`;
+  if (!sitemapUrls.has(url)) continue;
+  const html = await Deno.readTextFile(localFile(url));
+  if (!tags(html, "a").some((tag) => tag.has("href") && new URL(tag.get("href")!, url).href === directoryUrl)) {
+    fail(`Missing Atlas directory link: ${url}`);
   }
+}
+for (const path of ["sharable-pages.html", "demo.html", "fr/demo.html", "de/demo.html", "assets/atlas-reader.html"]) {
+  const html = await Deno.readTextFile(`${root}/${path}`);
+  const robots = tags(html.split(/<\/head>/i)[0], "meta")
+    .filter((tag) => tag.get("name") === "robots").map((tag) => tag.get("content")?.toLowerCase().split(/\s*,\s*/));
+  if (robots.length !== 1 || !robots[0]?.includes("noindex") || !robots[0]?.includes("follow") || robots[0]?.includes("nofollow")) {
+    fail(`Missing noindex,follow: ${path}`);
+  }
+}
+if (/^\s*Disallow:\s*\/sharable-pages\.html\s*$/im.test(await Deno.readTextFile(`${root}/robots.txt`))) {
+  fail("Sharing utility is blocked by robots.txt");
 }
 console.log(`SEO validation: ${urls.length} pages, ${topics.length} Atlas topics, ${images.size} social images.`);

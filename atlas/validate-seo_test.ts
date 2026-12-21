@@ -14,11 +14,14 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
       { "@type": "WebPage", "@id": url },
       { "@type": "WebSite", "@id": `${origin}/#website` },
       { "@type": "Organization", "@id": `${origin}/#publisher` },
-      ...(topic ? [{ "@type": "BreadcrumbList" }, { "@type": ["Article", "LearningResource"] }] : []),
+      ...(topic ? [{ "@type": "BreadcrumbList" }, {
+        "@type": ["Article", "LearningResource"], author: { "@id": `${origin}/about.html#person` },
+      }] : []),
     ];
     const image = `${origin}/image.png`;
     return `<html lang="en"><head><title>Title</title><link rel="canonical" href="${url}">` +
       `<meta name="description" content="Description"><meta property="og:url" content="${url}">` +
+      `<meta property="og:site_name" content="Data-Science.lu">` +
       `<meta property="og:title" content="Title"><meta property="og:description" content="Description">` +
       `<meta property="og:image" content="${image}"><meta property="og:image:alt" content="Image">` +
       `<meta property="og:image:width" content="1"><meta property="og:image:height" content="1">` +
@@ -31,7 +34,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
   };
   const topicUrl = `${origin}/data-atlas/example/`;
   const home = page(`${origin}/`, '<img src="/image.png" alt="Example">');
-  const blog = page(`${origin}/blog.html`, '<a href="/data-atlas/example/">Example</a>');
+  const blog = page(`${origin}/blog.html`, '<a href="/data-atlas/example/">Example</a><a href="/atlas-topics.html">Topics</a>');
   const run = async () => {
     const command = new Deno.Command(Deno.execPath(), {
       args: ["run", "--allow-read", validator.pathname.replace(/^\/([A-Za-z]:)/, "$1")],
@@ -42,10 +45,11 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
   };
   try {
     await write("assets/data_atlas/infographics.json", JSON.stringify({
-      root_pages: [{ id: "example", share: { url: topicUrl, url_path: "/data-atlas/example/" }, editorial: {} }],
+      root_pages: [{ id: "example", share: { url: topicUrl, url_path: "/data-atlas/example/" },
+        editorial: { created_on: "2025-01-01", creation_basis: "release_history", change_type: "new", last_major_update_on: null } }],
       chapters: [],
     }));
-    await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/blog.html</loc></url><url><loc>${topicUrl}</loc></url></urlset>`);
+    await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/blog.html</loc></url><url><loc>${origin}/atlas-topics.html</loc></url><url><loc>${topicUrl}</loc></url></urlset>`);
     const png = new Uint8Array(24);
     png.set([137, 80, 78, 71, 13, 10, 26, 10]);
     new DataView(png.buffer).setUint32(16, 1);
@@ -53,9 +57,12 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/image.png", png);
     await write("_site/index.html", home);
     await write("_site/blog.html", blog);
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<a href="/data-atlas/example/">Example</a>'));
     await write("_site/data-atlas/example/index.html", page(topicUrl, "", true));
-    await write("_site/sharable-pages.html", '<meta name="robots" content="noindex,nofollow">');
+    await write("_site/sharable-pages.html", '<meta name="robots" content="noindex,follow">');
+    for (const prefix of ["", "fr/", "de/"]) await write(`_site/${prefix}demo.html`, '<meta name="robots" content="noindex,follow">');
     await write("_site/assets/atlas-reader.html", '<meta name="robots" content="noindex,follow">');
+    await write("_site/robots.txt", "User-agent: *\nAllow: /\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
     for (const [broken, reason] of [
@@ -64,6 +71,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
       [home.replace("</head>", `<link rel="alternate" hreflang="fr" href="${origin}/missing.html"></head>`), "hreflang"],
       [home.replace('"@context":"https://schema.org"', '"@context":'), "JSON-LD"],
       [home.replace('og:image:width" content="1"', 'og:image:width" content="2"'), "dimensions"],
+      [home.replace('og:site_name" content="Data-Science.lu"', 'og:site_name" content="wrong"'), "site name"],
     ]) {
       await write("_site/index.html", broken);
       const result = await run();
@@ -74,6 +82,30 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     const missingTopic = await run();
     if (missingTopic.success || !missingTopic.error.includes("Undiscoverable Atlas topic")) {
       throw new Error(`Failed to detect missing topic link: ${missingTopic.error}`);
+    }
+    await write("_site/blog.html", blog);
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, ""));
+    const missingDirectoryTopic = await run();
+    if (missingDirectoryTopic.success || !missingDirectoryTopic.error.includes("Invalid directory link")) {
+      throw new Error(`Failed to detect missing directory topic: ${missingDirectoryTopic.error}`);
+    }
+    await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, '<a href="/data-atlas/example/">Example</a>'));
+    const topicPage = page(topicUrl, "", true);
+    for (const broken of [
+      topicPage.replace(`${origin}/about.html#person`, `${origin}/wrong`),
+      topicPage.replace('"author":', '"datePublished":"2025-01-01","author":'),
+    ]) {
+      await write("_site/data-atlas/example/index.html", broken);
+      const result = await run();
+      if (result.success || !result.error.includes("authorship or dates")) {
+        throw new Error(`Failed to detect invalid article metadata: ${result.error}`);
+      }
+    }
+    await write("_site/data-atlas/example/index.html", topicPage);
+    await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc><lastmod>2026-01-01</lastmod></url><url><loc>${origin}/blog.html</loc></url><url><loc>${origin}/atlas-topics.html</loc></url><url><loc>${topicUrl}</loc></url></urlset>`);
+    const unverifiedDate = await run();
+    if (unverifiedDate.success || !unverifiedDate.error.includes("Unverified sitemap date")) {
+      throw new Error(`Failed to detect unverified sitemap date: ${unverifiedDate.error}`);
     }
   } finally {
     await Deno.remove(root, { recursive: true });

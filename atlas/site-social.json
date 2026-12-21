@@ -34,6 +34,14 @@
     "label": "Data Atlas",
     "illustration": "assets/data_atlas/png/data_disciplines.png"
   },
+  "/atlas-topics.html": {
+    "title": "Data Atlas topics",
+    "description": "Browse all Data Atlas topics by chapter, from analytics and statistics to engineering, machine learning and tools.",
+    "image": "data-atlas.png",
+    "image_alt": "The Data Atlas and the relationships between data disciplines",
+    "label": "Atlas topics",
+    "illustration": "assets/data_atlas/png/data_disciplines.png"
+  },
   "/about.html": {
     "title": "About the author",
     "description": "Meet André Pletschette and explore his perspective on data, technology and learning.",

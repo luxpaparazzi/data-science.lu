@@ -1,6 +1,29 @@
 type Chapter = { id: string; name: string };
 type Catalog = { root_pages: unknown; chapters: Chapter[] };
 
+export type Editorial = {
+  created_on: string;
+  creation_basis: string;
+  change_type: string;
+  last_major_update_on: string | null;
+};
+
+export function editorialDates(editorial: Editorial, id: string): { modified?: string } {
+  const { created_on: created, creation_basis: basis, change_type: change, last_major_update_on: updated } = editorial;
+  const validDate = (date: string) => {
+    const time = Date.parse(`${date}T00:00:00Z`);
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(time) &&
+      new Date(time).toISOString().slice(0, 10) === date;
+  };
+  if (!validDate(created) || !["confirmed", "first_recorded", "release_history"].includes(basis) ||
+      !["new", "updated"].includes(change) || (updated !== null && !validDate(updated)) ||
+      (change === "updated") !== (updated !== null) ||
+      (basis === "confirmed" && updated !== null && updated < created)) {
+    throw new Error(`Invalid editorial dates for ${id}`);
+  }
+  return { modified: updated ?? undefined };
+}
+
 export function catalogTopics<T extends { id: string }>(catalog: Catalog): { topic: T; chapter?: Chapter }[] {
   const result: { topic: T; chapter?: Chapter }[] = [];
   const ids = new Set<string>();

@@ -18,6 +18,7 @@ project:
     - assets/data_atlas
     - assets/social
     - BingSiteAuth.xml
+    - ads.txt
     - robots.txt
   render:
     - "*.qmd"
@@ -69,6 +70,8 @@ website:
             text: Data Science
           - href: /data-atlas/#ai_ml_hierarchy
             text: Machine Learning
+          - href: /atlas-topics.html
+            text: All Atlas topics
       - text: Tools
         menu:
           - href: /data-atlas/#python-overview

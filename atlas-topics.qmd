@@ -1,0 +1,11 @@
+---
+title: "Data Atlas topics"
+description: "Browse all Data Atlas topics by chapter."
+---
+
+Explore the [interactive Data Atlas](/data-atlas/) or browse its topics below. Topics are in English.
+
+<div id="atlas-topics-directory">
+<!-- atlas-topics:start -->
+<!-- atlas-topics:end -->
+</div>

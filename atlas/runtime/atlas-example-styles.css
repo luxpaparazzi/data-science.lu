@@ -2,16 +2,17 @@
         border: 1px solid #d5e2e8; }
       .snippet .codehead { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start;
         border-radius: 9px 9px 0 0; }
+      .snippet > .exampleGuide, .snippet > .inputs { grid-column: 1 / -1; }
       .snippet .codehead b { flex: 1 1 14rem; min-width: 0; margin-right: auto;
         overflow-wrap: anywhere; font-size: 12px; font-weight: 500; }
       .snippet .codehead .atlas-download { display: inline-flex; align-items: center; justify-content: center;
-        background: transparent; color: #d9eef4; border: 1px solid #577084; border-radius: 5px;
+        background: transparent; color: #153952; border: 1px solid #7796a6; border-radius: 5px;
         font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: nowrap; text-decoration: none; }
       .snippet .codehead .atlas-download:hover, .snippet .codehead .atlas-download:focus-visible {
         background: #365266; color: white; border-color: white; }
       .snippet .codehead .atlas-run-unavailable { color: #c4cbd0; background: #39434a;
         border-color: #839098; cursor: not-allowed; }
-      .atlas-simulation-label { color: #d9eef4; font-size: 11px; }
+      .atlas-simulation-label { color: #153952; font-size: 11px; }
       .atlas-run-control { position: relative; display: inline-flex; }
       .atlas-run-hint { display: none; position: absolute; z-index: 20; top: calc(100% + .35rem);
         right: 0; width: min(20rem, 80vw); padding: .5rem .65rem; border: 1px solid #7990a0;
@@ -26,6 +27,10 @@
       .snippet.atlas-external-runtime > p { margin: .4rem .6rem; font-size: 12px; }
       .snippet:fullscreen { width: 100%; height: 100%; padding: 1rem; overflow: auto;
         align-content: stretch; grid-template-rows: auto minmax(0, 1fr); background: #f2f6fa; }
+      .snippet:fullscreen:has(> .exampleGuide),
+      .snippet:fullscreen:has(> .inputs) { grid-template-rows: auto auto minmax(0, 1fr); }
+      .snippet:fullscreen:has(> .exampleGuide):has(> .inputs) {
+        grid-template-rows: auto auto auto minmax(0, 1fr); }
       .snippet:fullscreen .atlas-example-output { height: 100%; max-height: none; align-self: stretch; }
       .snippet:fullscreen .atlas-editor-wrapper { height: 100%; min-height: 0; align-self: stretch; overflow: hidden; }
       #content .snippet:fullscreen pre.atlas-editor-highlight { position: absolute; inset: 0; height: 100%; }
@@ -43,10 +48,15 @@
         visibility: visible; color: #aab9ba; text-align: right; }
       @media (orientation: portrait) {
         .snippet:fullscreen { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
+        .snippet:fullscreen:has(> .exampleGuide),
+        .snippet:fullscreen:has(> .inputs) {
+          grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr); }
+        .snippet:fullscreen:has(> .exampleGuide):has(> .inputs) {
+          grid-template-rows: auto auto auto minmax(0, 1fr) minmax(0, 1fr); }
       }
       .snippet .atlas-sample-setup { position: relative; margin: 0; font-size: 12px; }
-      .atlas-sample-setup summary { padding: 4px 8px; border: 1px solid #577084;
-        border-radius: 5px; color: #d9eef4; font-weight: 400; }
+      .atlas-sample-setup summary { padding: 4px 8px; border: 1px solid #7796a6;
+        border-radius: 5px; color: #153952; font-weight: 400; }
       .atlas-sample-setup summary:hover, .atlas-sample-setup summary:focus-visible {
         background: #365266; color: white; }
       .atlas-setup-popup { position: fixed; z-index: 100; width: min(34rem, calc(100vw - 20px));

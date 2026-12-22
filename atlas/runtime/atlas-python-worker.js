@@ -17,7 +17,9 @@ self.onmessage = async ({ data: { code, requiredFiles = [], requiredPackages = [
       }
       const names = sampleFileNames(code, requiredFiles, manifest, includeAllFiles);
       await Promise.all(names.filter((name) => !Object.hasOwn(sampleFiles, name)).map(async (name) => {
-        const response = await fetch(new URL(`/sample_data/${name}`, self.location.origin));
+        const path = name.startsWith("Demo-Luxembourg-Population/data/")
+          ? `/assets/data_atlas/${name}` : `/sample_data/${name}`;
+        const response = await fetch(new URL(path, self.location.origin));
         if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
         sampleFiles[name] = new Uint8Array(await response.arrayBuffer());
       }));

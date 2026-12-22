@@ -12,10 +12,11 @@
   border-bottom: 1px solid #d5e4ec; }
 .directory th:first-child { width: 18%; }
 .directory th:last-child { width: 19%; }
-.directory thead { background: #163854; color: white; }
+.directory thead { background: #dcebf3; color: #153952; }
 .directory tbody tr:nth-child(even) { background: #f0f7f9; }
 .directory [hidden] { display: none !important; }
 .directory a { color: #006669; text-decoration: underline; text-underline-offset: .18em; }
+.directory a.tutorialLink { font-size: .85em; font-weight: 400; }
 .directory small { display: block; color: #385364; font-weight: 400; margin-top: .32rem; }
 .licenceTag { display: inline-block; background: #dcefee; color: #145850; border-radius: .25rem;
   font-size: .82rem; padding: .15rem .4rem; }

@@ -1,4 +1,5 @@
 import { enableToolFilters, toolItems, toolTable } from "./runtime/atlas-tools.js";
+import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const pages = [
@@ -16,6 +17,8 @@ const pages = [
   ].filter(Boolean).map((page) => ({ ...page, c: chapter }))),
 ];
 const topicLink = (page: { id: string; name: string }) => `<a href="#${page.id}">${page.name}</a>`;
+const routedTopicLink = (page: { share: { url_path: string } }, label: string, fragment?: string, className?: string) =>
+  `<a${className ? ` class="${className}"` : ""} href="${page.share.url_path}${fragment ? `#${fragment}` : ""}">${label}</a>`;
 
 Deno.test("tool tables use catalogue order, applications and directory references", () => {
   const topic = pages.find((page: { id: string }) => page.id === "data_analytics_introduction");
@@ -46,6 +49,47 @@ Deno.test("tool tables use catalogue order, applications and directory reference
   const escaped = toolTable(catalog, pages, unsafe, false, topicLink);
   if (!escaped.includes("&lt;intro&gt;") || !escaped.includes("&lt;task&gt;")) {
     throw new Error("Tool table must escape catalogue text");
+  }
+});
+
+Deno.test("tool tutorials resolve to their routed Further Reading subjects", () => {
+  const topic = pages.find((page: { id: string }) => page.id === "publishing-overview");
+  const local = toolTable(catalog, pages, topic, false, routedTopicLink);
+  const tutorialUrl = "/data-atlas/publishing-further/#publishing-further--quarto";
+  const tutorial = `<br><a class="tutorialLink" href="${tutorialUrl}">(check our Tutorial)</a>`;
+  if (!local.includes(`href="https://quarto.org/" target="_blank" rel="noopener noreferrer">Quarto</a>${tutorial}`) ||
+      local.includes('href="https://quarto.org/docs/websites/"')) {
+    throw new Error("Publishing tool tutorials must appear beside their external product links");
+  }
+  const directory = toolTable(catalog, pages, pages.find((page: { id: string }) => page.id === "other-tools"),
+    true, routedTopicLink);
+  if (directory.split(tutorial).length !== 2 ||
+      directory.includes('href="https://docs.knime.com/get-started/first-workflow#step-1-add-your-data"') ||
+      !directory.includes('href="/data-atlas/publishing-overview/"')) {
+    throw new Error("The tool directory must link each tool and tutorial once without embedding external readings");
+  }
+  const rendered = createStaticAtlasRenderer({
+    ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
+  }).render("publishing-overview");
+  if (!rendered.includes(tutorial)) {
+    throw new Error("Static Atlas pages must resolve tutorials to their canonical parent route and fragment");
+  }
+});
+
+Deno.test("tool tutorials respect overrides, direct pages and the current subject", () => {
+  const parent = pages.find((page: { id: string }) => page.id === "publishing-further");
+  const subject = parent.gap.topics.find((item: { id: string }) => item.id === "publishing-further--quarto");
+  const makeTopic = (id: string, tutorial_id?: string) => ({
+    ...subject, id, tools: { intro: "Tools", items: [{ tool_id: "quarto", application: "Publish", tutorial_id }] },
+  });
+  const render = (id: string, tutorialId?: string) =>
+    toolTable(catalog, pages, makeTopic(id, tutorialId), false, routedTopicLink);
+  if (render(subject.id).includes('class="tutorialLink"') ||
+      render("different-subject", "publishing-overview").indexOf(
+        '<br><a class="tutorialLink" href="/data-atlas/publishing-overview/">(check our Tutorial)</a>',
+      ) < 0 ||
+      render("publishing-overview", "publishing-overview").includes('class="tutorialLink"')) {
+    throw new Error("Tutorial overrides must resolve to another topic and suppress self-links");
   }
 });
 

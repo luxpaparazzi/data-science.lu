@@ -14,15 +14,15 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
   const databases = new Map();
   for (const page of atlasPages(catalogue)) {
     for (const example of page.examples || []) {
-      if (example.language !== "SQL") continue;
+      if (example.language !== "SQL" || example.dialect !== "SQLite") continue;
       assert.match(example.database, /^sample_data\/[a-z0-9_]+\.sqlite$/);
       if (!databases.has(example.database)) {
         databases.set(example.database, await readFile(`assets/data_atlas/${example.database}`));
       }
       const database = databases.get(example.database);
-      const first = executeSql(SQL, "", example.code, database);
+      const first = executeSql(SQL, example.setup || "", example.code, database);
       assert.equal(first.error, undefined, `${page.name}: ${example.title}: ${first.error}`);
-      const second = executeSql(SQL, "", example.code, database);
+      const second = executeSql(SQL, example.setup || "", example.code, database);
       assert.equal(second.error, undefined, `${page.name}: ${example.title}: ${second.error}`);
       if (!/\brandom\s*\(/i.test(example.code)) {
         assert.deepEqual(second, first, `${page.name}: ${example.title}`);
@@ -37,17 +37,15 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
 test("updated catalogue statistics produce the expected sample results", async () => {
   const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const expected = new Map([
-    ["Apply the five training weights to visit F", [["F", 70, 0.22, 0, 1]]],
-    ["Mean, median, variance and standard deviation", [[4, 2.828, 8, 3.5]]],
-    ["Sample covariance and Pearson correlation", [[9.8, 0.957]]],
-    ["Estimate standard errors for a mean and a binary proportion", [[1.1547, 0.2041]]],
+    ["Check the prepared series", [[2011, 2026, 100, 1600]]],
+    ["Benchmark Contern against the country", [["Contern", 6.15, 4.83]]],
   ]);
   let checked = 0;
   for (const page of atlasPages(catalogue)) {
     for (const example of page.examples || []) {
       if (example.language !== "SQL" || !expected.has(example.title)) continue;
       const database = await readFile(`assets/data_atlas/${example.database}`);
-      const result = executeSql(SQL, "", example.code, database);
+      const result = executeSql(SQL, example.setup || "", example.code, database);
       assert.equal(result.error, undefined);
       assert.deepEqual(result.tables[0].values, expected.get(example.title));
       checked++;

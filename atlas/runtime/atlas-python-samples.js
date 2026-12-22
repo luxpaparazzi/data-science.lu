@@ -1,20 +1,26 @@
 export function needsSampleFiles(code, requiredFiles = []) {
-  return requiredFiles.length > 0 || /sample_data\//i.test(code);
+  return requiredFiles.length > 0 || /(?:sample_data\/|Demo-Luxembourg-Population\/data\/)/i.test(code);
 }
 
 function validName(name) {
   return name.split("/").every((part) => /^[a-zA-Z0-9_.-]+$/.test(part) && part !== "." && part !== "..");
 }
 
+const demoPrefix = "Demo-Luxembourg-Population/data/";
+
 export function sampleFileNames(code, requiredFiles, available, includeAllFiles = false) {
   const names = new Set();
   for (const file of requiredFiles || []) {
-    const name = file.path.startsWith("sample_data/") ? file.path.slice("sample_data/".length) : "";
+    const name = file.path.startsWith("sample_data/") ? file.path.slice("sample_data/".length)
+      : file.path.startsWith(demoPrefix) ? file.path : "";
     if (!validName(name)) throw new Error(`Invalid sample file path: ${file.path}`);
     names.add(name);
   }
   for (const match of code.matchAll(/sample_data\/([a-zA-Z0-9_./-]+)/gi)) {
     if (available.includes(match[1])) names.add(match[1]);
+  }
+  for (const match of code.matchAll(/Demo-Luxembourg-Population\/data\/[a-zA-Z0-9_./-]+/g)) {
+    if (available.includes(match[0])) names.add(match[0]);
   }
   if ((includeAllFiles || !requiredFiles?.length) && needsSampleFiles(code, requiredFiles)) {
     for (const name of available) names.add(name);
@@ -33,9 +39,10 @@ export function installSampleFiles(pyodide, globals, files, code) {
   pyodide.FS.mkdirTree(directory);
   for (const [name, bytes] of Object.entries(files)) {
     if (!validName(name)) throw new Error(`Invalid sample file name: ${name}`);
+    const target = name.startsWith(demoPrefix) ? `${pyodide.FS.cwd()}/${name}` : `${directory}/${name}`;
     const parent = name.lastIndexOf("/");
-    if (parent !== -1) pyodide.FS.mkdirTree(`${directory}/${name.slice(0, parent)}`);
-    pyodide.FS.writeFile(`${directory}/${name}`, bytes);
+    if (parent !== -1) pyodide.FS.mkdirTree(target.slice(0, target.lastIndexOf("/")));
+    pyodide.FS.writeFile(target, bytes);
   }
   if (!/https?:\/\/www\.data-science\.lu\/sample_data\//i.test(code)) return false;
   globals.set("__atlas_sample_dir__", directory);

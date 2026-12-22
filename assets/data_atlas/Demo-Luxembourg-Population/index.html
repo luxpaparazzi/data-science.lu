@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Luxembourg Population - Analytics technology comparison</title>
+    <meta name="description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
+    <meta name="keywords" content="Luxembourg population, municipal population growth, open data dashboards" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Data-Science.lu" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Luxembourg Population - Analytics technology comparison" />
+    <meta property="og:description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
+    <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
+    <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luxembourg Population - Analytics technology comparison" />
+    <meta name="twitter:description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
+    <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
+    <meta name="twitter:image:alt" content="Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents." />
+    <meta name="demo-caption" content="Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views." />
+    <meta name="demo-hashtags" content="#Luxembourg #OpenData #DataVisualization" />
+    <meta name="pinterest-image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="line">
+          <h1>Luxembourg Population - Analytics technology comparison</h1>
+          <a
+            href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/"
+            target="_blank"
+            rel="noopener"
+          >
+            Follow the eight stages from open data to a planning decision ↗
+          </a>
+          <div id="match" class="tools" hidden></div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="line" id="dash">
+        <h2 id="heading"></h2>
+        <p id="tip"></p>
+        <div id="downloads" hidden><a id="download" download></a></div>
+        <button id="shareDemo" type="button" title="Share this view with its current settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M8 11l8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
+          </svg>
+          Share
+        </button>
+      </div>
+      <nav aria-label="Five ways to explore the same data">
+        <a href="#analyse">
+          <span>01</span>
+          Jupyter Notebook
+        </a>
+        <a href="#present">
+          <span>02</span>
+          Quarto report
+        </a>
+        <a href="#compare-js">
+          <span>03</span>
+          JavaScript
+        </a>
+        <a href="#compare-parquet">
+          <span>04</span>
+          Parquet
+        </a>
+        <a href="#explore">
+          <span>05</span>
+          DuckDB-Wasm
+        </a>
+      </nav>
+      <div id="work">
+        <aside id="codePanel" aria-label="Code examples">
+          <div id="steps" role="group" aria-label="Choose a code example"></div>
+          <p id="about"></p>
+          <div id="bar" class="line">
+            <strong id="filename"></strong>
+            <div class="tools">
+              <a id="raw" download>Save code</a>
+              <button id="resetEdit" hidden>Reset</button>
+              <button id="run" hidden>Run</button>
+            </div>
+          </div>
+          <div id="out" hidden role="status"></div>
+          <div id="editor">
+            <pre
+              id="paint"
+              tabindex="0"
+              aria-label="Highlighted source"
+            ><code id="code"></code></pre>
+            <textarea
+              id="edit"
+              aria-label="Edit JavaScript example"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              wrap="soft"
+              hidden
+            ></textarea>
+          </div>
+        </aside>
+        <section id="documentPanel" hidden>
+          <div class="paneTitle" id="leftTools">
+            <span id="sourceLabel"></span>
+            <div id="sourceFiles" role="group" aria-label="View source file">
+              <button type="button" data-file="present.qmd">present.qmd</button>
+              <button type="button" data-file="present.css">present.css</button>
+              <button type="button" data-file="present.js">present.js</button>
+              <button type="button" data-file="municipalities.json">municipalities.json</button>
+            </div>
+          </div>
+          <iframe id="documentSource" title="present.qmd"></iframe>
+          <iframe id="otherSource" title="Source file" hidden></iframe>
+        </section>
+        <div id="divider" role="group" aria-label="Pane layout">
+          <button id="leftArrow" type="button">←</button>
+          <button id="rightArrow" type="button">→</button>
+        </div>
+        <section id="renderPanel" aria-label="Current view">
+          <div class="paneTitle" id="rightTools">
+            <span id="renderLabel"></span>
+          </div>
+          <iframe
+            id="result"
+            title="Population analysis"
+            allowfullscreen
+          ></iframe>
+        </section>
+      </div>
+      <section tabindex="-1" id="scale" aria-labelledby="scaleTitle">
+        <h2 id="scaleTitle">What changes when the data grows?</h2>
+        <p>
+          All five views start from the same STATEC series for 100
+          municipalities. Luxembourg gained 8,986 residents from January 2025 to
+          January 2026. Where did the growth occur? The key difference is where
+          the work happens. A report can summarise millions of records before
+          publication. An interactive dashboard must also respond to each new
+          selection.
+        </p>
+        <ul>
+          <li class="head">
+            <span>View</span>
+            <span>What reaches the browser</span>
+            <span>How to handle more data</span>
+          </li>
+          <li data-mode="analyse">
+            <b>Jupyter Notebook</b>
+            <span>
+              Quarto displays saved code, tables and plots. Reading them runs no
+              Python. Large cell outputs still make the page heavy.
+            </span>
+            <span>
+              Run the analysis before publication. Query only the needed
+              columns, show a sample of detailed rows and save summary charts.
+            </span>
+          </li>
+          <li data-mode="present">
+            <b>Quarto report</b>
+            <span>
+              The report embeds 100 municipal summaries. Filters use those
+              summaries, so readers can explore only the detail you publish.
+            </span>
+            <span>
+              Precompute the measures readers need. Keep an overview small and
+              load detailed reports separately.
+            </span>
+          </li>
+          <li data-mode="compare-js">
+            <b>JavaScript + JSON</b>
+            <span>
+              The browser parses every record. Filtering and grouping repeatedly
+              scan in-memory arrays. More rows mean more memory and work per
+              selection.
+            </span>
+            <span>
+              Split the files by area or year. Index common lookups, cache
+              repeated totals and move expensive calculations to a worker.
+            </span>
+          </li>
+          <li data-mode="compare-parquet">
+            <b>Parquet + JavaScript</b>
+            <span>
+              <a href="https://github.com/hyparam/hyparquet">Hyparquet</a>
+              reads every row of the embedded file in JavaScript.
+              <a
+                href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--hyparquet"
+              >
+                Follow the Atlas tutorial
+              </a>
+              to trace one municipality. After loading, its filters run the same
+              JavaScript as the JSON view.
+            </span>
+            <span>
+              Host Parquet separately. Group related records together and use a
+              reader and host that support selective reads. A smaller file alone
+              cannot speed up the same filter loop.
+            </span>
+          </li>
+          <li data-mode="explore">
+            <b>DuckDB-Wasm</b>
+            <span>
+              This small demo keeps JSON and Parquet for comparison and verifies
+              all 1,600 observations. SQL adds flexible joins, ranking and
+              grouping, plus engine startup and memory costs.
+            </span>
+            <span>
+              Ship a small initial summary. Query partitioned Parquet directly
+              with SQL and return only grouped rows to the charts. Avoid loading
+              two full copies. Test HTTP range support, memory and query
+              latency.
+            </span>
+          </li>
+        </ul>
+        <h2>Example · Find annual growth across 12 cantons</h2>
+        <p>
+          For a 2026 ranking, read 2025 and 2026 counts, municipality codes and
+          cantons. Rank within each canton and pass just 12 winners to the
+          chart. The engine still needs the relevant input rows. A 12-row result
+          does not mean only 12 rows were downloaded.
+        </p>
+        <p>
+          <strong>When to add a backend</strong>
+          — If the data must stay private, the working set exceeds device memory
+          or many visitors repeat expensive queries, use a service that enforces
+          access rules and returns authorised summaries. For public, predictable
+          questions you can also publish precomputed summaries on static
+          hosting.
+        </p>
+        <small>
+          <a href="benchmark.html" target="_blank" rel="noopener">
+            Compare measured response times
+          </a>
+          for daily filters, grouping and distinct counts. Include startup cost
+          and try optimised JavaScript. The large samples are synthetic and
+          generated in memory. The benchmark excludes network transfer of a
+          large Parquet file.
+        </small>
+      </section>
+      <section id="learn">
+        <h2>Use the Data Atlas to check your reasoning</h2>
+        <ul id="links"></ul>
+      </section>
+    </main>
+    <dialog id="shareBox" aria-labelledby="shareTitle">
+      <form method="dialog">
+        <h2 id="shareTitle">Share this view</h2>
+        <p id="shareNote"></p>
+        <input id="shareURL" aria-label="Link to current view" readonly />
+        <div class="line"><button id="copyLink" type="button">Copy link</button><button>Close</button></div>
+        <p id="copyStatus" role="status"></p>
+      </form>
+    </dialog>
+    <script src="source/lessons.js"></script>
+    <script src="demo.js"></script>
+  </body>
+</html>

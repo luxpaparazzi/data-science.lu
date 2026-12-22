@@ -3,6 +3,16 @@ import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { toolItems } from "./runtime/atlas-tools.js";
 
+export function exampleTechnologies(
+  sections: { id: string; technology?: string | null }[],
+  pages: { examples?: { section: string }[] }[],
+) {
+  const sectionTechnologies = new Map(sections.map((section) => [section.id, section.technology]));
+  return [...new Set(pages.flatMap((page) => (page.examples ?? [])
+    .map((example) => sectionTechnologies.get(example.section))
+    .filter((technology): technology is string => Boolean(technology))))];
+}
+
 export async function buildAtlasPages(output: string, production = false) {
 if (!output || !/^(?:[a-z]:[\\/]|\/)/i.test(output)) {
   throw new Error("Provide an absolute output directory outside the repository");
@@ -26,10 +36,10 @@ const sqlResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-s
 const topics = (production ? renderer.pages : renderer.pages.slice(0, 5)).map((topic: {
   id: string; name: string; path?: string; width?: number; height?: number;
   hotspots?: unknown[]; wide?: unknown[]; portrait?: unknown; png_path?: string; share_path?: string;
-  open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
+  lesson_context?: unknown; open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
 }) => ({
   id: topic.id, name: topic.name, path: topic.path, width: topic.width, height: topic.height,
-  hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path,
+  hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path, lesson_context: topic.lesson_context,
   share_path: topic.share_path, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest,
   share: topic.share, seo: topic.seo, title: topic.seo.title,
 }));
@@ -56,17 +66,18 @@ const sharedHead = baseHead
 const assetBase = production ? "/assets/atlas-pages/" : "/__atlas-prototype/";
 const topicBase = production ? "/data-atlas/" : "/__atlas-prototype/";
 const readerCss = (await Deno.readTextFile(new URL("./runtime/atlas-reader.css", import.meta.url)))
-  .replace(/^@import url\("atlas-(?:tools|experiments)\.css"\);\s*/gm, "");
+  .replace(/^@import url\("atlas-(?:tools|experiments|benchmark)\.css"\);\s*/gm, "");
 const toolsCss = await Deno.readTextFile(new URL("./runtime/atlas-tools.css", import.meta.url));
 const experimentsCss = await Deno.readTextFile(new URL("./runtime/atlas-experiments.css", import.meta.url));
+const benchmarkCss = await Deno.readTextFile(new URL("./runtime/atlas-benchmark.css", import.meta.url));
 const integrationCss = (await Deno.readTextFile(new URL("./runtime/atlas-integration.css", import.meta.url)))
   .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const navigation = {
-  chapters: catalog.chapters.map((chapter: { id: string; name: string; landing: string; show_groups?: boolean;
+  chapters: catalog.chapters.map((chapter: { id: string; name: string; landing: string; navigation_group?: string; show_groups?: boolean;
     groups?: { landing: string; name: string; include_landing_in_list?: boolean }[] }) => ({
-    id: chapter.id, name: chapter.name, landing: chapter.landing, show_groups: chapter.show_groups,
+    id: chapter.id, name: chapter.name, landing: chapter.landing, navigation_group: chapter.navigation_group, show_groups: chapter.show_groups,
     groups: chapter.groups?.map((group) => ({
       landing: group.landing, name: group.name, include_landing_in_list: group.include_landing_in_list,
     })) ?? [],
@@ -86,10 +97,7 @@ const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [pag
   page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
 ]).toLowerCase()]));
 const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));
-const technologies = [...new Set<string>(renderer.pages.flatMap((page: {
-  g?: { name: string }; examples?: { language: string }[];
-}) => (page.examples ?? []).map((example) =>
-  ["Shell", "Text", "TOML"].includes(example.language) ? (page.g?.name === "Git" ? "Git" : "Python") : example.language)))];
+const technologies = exampleTechnologies(catalog.sections, renderer.pages);
 const displayOptions = [...new Set([...technologies, "Tools", "External resources"])];
 await Deno.mkdir(new URL("data/", root), { recursive: true });
 const pageSource = await Deno.readTextFile(new URL("./atlas-page.js", import.meta.url));
@@ -107,7 +115,7 @@ await Deno.copyFile(new URL("./atlas-navigation.js", import.meta.url), new URL("
 await Deno.copyFile(new URL("./runtime/atlas-pageviews.js", import.meta.url), new URL("atlas-pageviews.js", root));
 await Deno.writeTextFile(new URL("search.json", root), JSON.stringify(search));
 await Deno.writeTextFile(new URL("atlas-page-reader.css", root),
-  `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${readerCss}\n${integrationCss}\n}\n`);
+  `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${readerCss}\n${integrationCss}\n}\n`);
 for (const [index, topic] of topics.entries()) {
   const examples = renderer.pages[index].examples ?? [];
   const results = (source: Record<string, unknown>) => Object.fromEntries(examples

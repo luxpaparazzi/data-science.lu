@@ -1,12 +1,12 @@
 ---
-title: "Experiments"
+title: "Testing"
 description: "Practical data explorations, their supporting notebooks, and ideas for future work."
 ---
 
-::: {.callout-note}
-## Work in progress
+::: callout-note
+## More explorations {#work-in-progress}
 
-This page is still being developed, so there is currently only limited content.
+The following salary exploration is an illustrative first analysis.
 :::
 
 This is a place for practical explorations: what was tried, how the data was prepared, and what the results can and cannot tell us.
@@ -15,7 +15,7 @@ This is a place for practical explorations: what was tried, how the data was pre
 
 The [salary evolution notebook](Analysis/salary_evolution_notebook.ipynb) explores Luxembourg STATEC salary observations and compares a simple linear regression with a baseline on the latest survey. It is a teaching example, not a reliable forecast: only one survey period is held out, and the summaries combine overlapping groups.
 
-The analysis uses data from the [STATEC salary preparation notebook](<Data preparations/salaire_annuel_secteur_notebook.ipynb>), which preserves the original response and prepares a decoded dataset. A separate [European wages notebook](<Data preparations/european_wages_notebook.ipynb>) explores cleaning and reshaping historical wage data.
+The analysis uses data from the [STATEC salary preparation notebook](Data%20preparations/salaire_annuel_secteur_notebook.ipynb), which preserves the original response and prepares a decoded dataset. A separate [European wages notebook](Data%20preparations/european_wages_notebook.ipynb) explores cleaning and reshaping historical wage data.
 
 ## Ideas to explore next
 

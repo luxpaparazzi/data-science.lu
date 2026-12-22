@@ -77,8 +77,8 @@ const searchButton = document.querySelector("#prototype-search-toggle");
 const searchPanel = document.querySelector("#prototype-search-panel");
 const searchInput = document.querySelector("#prototype-search");
 const searchStatus = document.querySelector("#prototype-search-status");
-const navigationState = { chapters: new Map(), groups: new Map() };
-const searchState = { chapters: new Map(), groups: new Map() };
+const navigationState = { roots: new Map(), chapters: new Map(), groups: new Map() };
+const searchState = { roots: new Map(), chapters: new Map(), groups: new Map() };
 const choices = document.querySelector("#choices");
 const technologies = new Set([...choices.querySelectorAll("input")].map((input) => input.value));
 let wanted = new Set();
@@ -154,6 +154,7 @@ if (config.topicBase === "/data-atlas/") {
 function drawNavigation() {
   const query = searchInput.value.trim().toLowerCase();
   if (Boolean(query) !== searching) {
+    searchState.roots.clear();
     searchState.chapters.clear();
     searchState.groups.clear();
     searching = Boolean(query);
@@ -219,20 +220,22 @@ tree.addEventListener("click", (event) => {
   const details = summary?.parentElement;
   const chapter = details?.dataset.treeChapter;
   const group = details?.dataset.treeGroup;
+  const root = details?.dataset.treeRoot;
+  const mapFor = (saved, element) => element.dataset.treeRoot ? saved.roots : element.dataset.treeChapter ? saved.chapters : saved.groups;
+  const idFor = (element) => element.dataset.treeRoot || element.dataset.treeChapter || element.dataset.treeGroup;
   if (event.target.closest("a")) {
     const states = state === searchState ? [searchState, navigationState] : [navigationState];
-    for (const expanded of tree.querySelectorAll("details[data-tree-chapter][open], details[data-tree-group][open]")) {
+    for (const expanded of tree.querySelectorAll("details[data-tree-root][open], details[data-tree-chapter][open], details[data-tree-group][open]")) {
       for (const saved of states) {
-        const id = expanded.dataset.treeChapter || expanded.dataset.treeGroup;
-        (expanded.dataset.treeChapter ? saved.chapters : saved.groups).set(id, true);
+        mapFor(saved, expanded).set(idFor(expanded), true);
       }
     }
-    if (chapter || group) {
-      for (const saved of states) (chapter ? saved.chapters : saved.groups).set(chapter || group, true);
+    if (root || chapter || group) {
+      for (const saved of states) mapFor(saved, details).set(idFor(details), true);
       details.open = true;
     }
-  } else if (chapter || group) {
-    (chapter ? state.chapters : state.groups).set(chapter || group, !details.open);
+  } else if (root || chapter || group) {
+    mapFor(state, details).set(idFor(details), !details.open);
   }
 });
 
@@ -241,7 +244,7 @@ function updateArt(index, section) {
   if (!topic.path) return;
   const figure = section.querySelector(":scope > figure");
   if (!figure) throw new Error(`Missing prototype graphic for ${topic.id}`);
-  const edition = portraitLayout && topic.portrait ? { ...topic.portrait, name: topic.name } : topic;
+  const edition = portraitLayout && topic.portrait ? { ...topic.portrait, name: topic.name, lesson_context: topic.lesson_context } : topic;
   figure.style.aspectRatio = edition.wide?.length ? "" : `${edition.width} / ${edition.height}`;
   figure.innerHTML = art(edition);
 }
@@ -431,7 +434,26 @@ async function load(direction) {
   return request;
 }
 
-async function go(index, push, offset = 0) {
+function showExample(index, hash) {
+  if (!hash) return false;
+  const section = sections.get(index);
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); }
+  catch (error) {
+    console.warn("Invalid Atlas example fragment", error);
+    return false;
+  }
+  const target = document.getElementById(id);
+  if (!target || !section.contains(target)) return false;
+  for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
+    if (node.tagName === "DETAILS") node.open = true;
+  }
+  content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - 10;
+  target.focus({ preventScroll: true });
+  return true;
+}
+
+async function go(index, push, offset = 0, hash = "") {
   if (index < 0 || index >= topics.length) return;
   clearTimeout(positionTimer);
   positionTimer = undefined;
@@ -455,8 +477,9 @@ async function go(index, push, offset = 0) {
       while (index > last && request === navigationId) await load(1);
     }
     if (request !== navigationId) return;
-    if (push) history.pushState({ index, offset }, "", paths[index] + location.search);
+    if (push) history.pushState({ index, offset }, "", paths[index] + location.search + hash);
     content.scrollTop = sections.get(index).offsetTop + offset;
+    if (hash && showExample(index, hash)) offset = Math.max(0, content.scrollTop - sections.get(index).offsetTop);
     update(index, offset);
     retryNavigation = undefined;
   } catch (error) {
@@ -502,7 +525,7 @@ document.addEventListener("click", (event) => {
     return;
   }
   const url = new URL(link.href, location.href);
-  if (url.hash) return;
+  if (url.hash && !link.hasAttribute("data-atlas-example")) return;
   const index = topics.findIndex((topic, i) =>
     (url.origin === location.origin && url.pathname === paths[i]) ||
     ((url.origin === location.origin || url.origin === "https://www.data-science.lu") &&
@@ -512,7 +535,7 @@ document.addEventListener("click", (event) => {
   closeSearch(false);
   panel.classList.remove("show");
   menu.setAttribute("aria-expanded", "false");
-  go(index, true);
+  go(index, true, 0, url.hash);
 });
 content.addEventListener("scroll", () => {
   if (navigating) return;
@@ -556,7 +579,7 @@ content.addEventListener("click", async (event) => {
 });
 window.addEventListener("popstate", (event) => {
   const index = location.pathname === "/data-atlas/" ? initial : paths.indexOf(location.pathname);
-  if (index >= 0) go(index, false, event.state?.index === index ? event.state.offset : 0);
+  if (index >= 0) go(index, false, event.state?.index === index ? event.state.offset : 0, location.hash);
 });
 function move(direction) {
   go((current + direction + topics.length) % topics.length, true);
@@ -616,10 +639,11 @@ let expanded = false;
 document.querySelector("#toggle").addEventListener("click", () => {
   expanded = !expanded;
   const state = searchInput.value.trim() ? searchState : navigationState;
-  tree.querySelectorAll("details[data-tree-chapter], details[data-tree-group]").forEach((details) => {
+  tree.querySelectorAll("details[data-tree-root], details[data-tree-chapter], details[data-tree-group]").forEach((details) => {
     details.open = expanded;
     const chapter = details.dataset.treeChapter;
-    (chapter ? state.chapters : state.groups).set(chapter || details.dataset.treeGroup, expanded);
+    const root = details.dataset.treeRoot;
+    (root ? state.roots : chapter ? state.chapters : state.groups).set(root || chapter || details.dataset.treeGroup, expanded);
   });
 });
 document.querySelector(".atlas-close").addEventListener("click", () => {
@@ -676,3 +700,7 @@ content.scrollTop = sections.get(initial).offsetTop;
 update(initial);
 decorateTopic(initial, sections.get(initial));
 if (legacyIndex >= 0 && legacyIndex !== initial) go(legacyIndex, false);
+else if (showExample(initial, location.hash)) {
+  const offset = Math.max(0, content.scrollTop - sections.get(initial).offsetTop);
+  update(initial, offset);
+}

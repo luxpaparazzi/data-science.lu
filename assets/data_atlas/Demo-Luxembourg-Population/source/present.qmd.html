@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>present.qmd</title><link rel="stylesheet" href="source.css">
+<main class="src"><article><label>Quarto</label><pre>---
+pagetitle: "Luxembourg | Where to review service capacity"
+lang: en-GB
+jupyter: python3
+editor: visual
+execute:
+  echo: false
+  warning: false
+format:
+  html:
+    theme: none
+    embed-resources: true
+<span class="gu">    toc: false</span>
+<span class="gu">---</span>
+
+</pre></article><article><label>Python</label><pre>```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># Quarto runs this Python cell in the folder containing present.qmd.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="c1"># 1. Load the notebook export. JSON keeps leading zeros in the area codes.</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"municipalities.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># 2. Read the stylesheet and embed it in the offline report.</span>
+<span class="n">css</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"present.css"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;style&gt;</span><span class="si">{</span><span class="n">css</span><span class="si">}</span><span class="s2">&lt;/style&gt;"</span><span class="p">)</span>
+
+<span class="c1"># 3. Read the browser controls now. Insert them after the selectors below.</span>
+<span class="n">javascript</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"present.js"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="nb">len</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">})</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
+
+<span class="c1"># Recalculate the indicators from the two January population counts.</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+<span class="n">gain</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
+<span class="n">national_rate</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">gain</span> <span class="o">/</span> <span class="p">(</span><span class="n">total</span> <span class="o">-</span> <span class="n">gain</span><span class="p">)</span>
+<span class="n">declines</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">declines</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">gain</span><span class="p">,</span> <span class="n">loss</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">690959</span><span class="p">,</span> <span class="mi">8986</span><span class="p">,</span> <span class="mi">318</span><span class="p">)</span>
+```</pre></article><article><label>Quarto</label><pre>
+
+</pre></article><article><label>Python</label><pre>```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># Separate the largest increases in residents from the fastest growth rates.</span>
+<span class="n">leaders</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+<span class="n">added</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">)</span>
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">escape</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">]</span>
+<span class="n">fastest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">&lt;header&gt;</span>
+<span class="s2">  &lt;small&gt;LUXEMBOURG / SERVICE PLANNING / 2026&lt;/small&gt;</span>
+<span class="s2">  &lt;h1&gt;Three municipalities accounted for </span><span class="si">{</span><span class="n">added</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">gain</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of Luxembourg’s net growth&lt;/h1&gt;</span>
+<span class="s2">  &lt;p&gt;</span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> City, </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> added </span><span class="si">{</span><span class="n">added</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> residents.</span>
+<span class="s2">  Check local queues and available places before expanding services.&lt;/p&gt;</span>
+<span class="s2">&lt;/header&gt;</span>
+<span class="s2">&lt;div class="stats"&gt;</span>
+<span class="s2">  &lt;div&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">&lt;/b&gt;Residents on 1 January 2026&lt;/div&gt;</span>
+<span class="s2">  &lt;div&gt;&lt;b&gt;</span><span class="si">{</span><span class="n">gain</span><span class="si">:</span><span class="s2">+,</span><span class="si">}</span><span class="s2">&lt;/b&gt;Annual change (</span><span class="si">{</span><span class="n">national_rate</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">%)&lt;/div&gt;</span>
+<span class="s2">  &lt;div&gt;&lt;b&gt;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">declines</span><span class="p">)</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2">&lt;/b&gt;Municipalities lost residents&lt;/div&gt;</span>
+<span class="s2">&lt;/div&gt;</span>
+<span class="s2">"""</span><span class="p">)</span>
+```</pre></article><article><label>Quarto</label><pre>
+
+<span class="gu">## Which places need a closer look?</span>
+
+</pre></article><article id="rank"><label>Python</label><pre>```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># Prepare three rankings. The browser only switches between prepared results.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> City added the most residents. '</span>
+      <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">fastest</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]</span><span class="si">}</span><span class="s1"> grew fastest at </span><span class="si">{</span><span class="n">fastest</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">%, '</span>
+      <span class="sa">f</span><span class="s1">'adding </span><span class="si">{</span><span class="n">fastest</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> residents to a smaller base.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="n">rankings</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"gain"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"growth"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"loss"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">declines</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
+<span class="p">}</span>
+```</pre></article><article><label>Quarto</label><pre>
+
+```{=html}
+&lt;label&gt;Rank by
+  &lt;select id="rank"&gt;
+    &lt;option value="gain"&gt;Residents added&lt;/option&gt;
+    &lt;option value="growth"&gt;Percentage growth&lt;/option&gt;
+    &lt;option value="loss"&gt;Residents lost&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;div id="bars" aria-live="polite"&gt;&lt;/div&gt;
+&lt;small&gt;Top five · January 2025 to January 2026. Each scale starts at zero.&lt;/small&gt;
+```
+
+<span class="gu">## Check a municipality</span>
+
+</pre></article><article id="place"><label>Python</label><pre>```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># Compare each place with the national rate in percentage points.</span>
+<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">difference</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">]</span> <span class="o">-</span> <span class="n">national_rate</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="s2">"above"</span> <span class="k">if</span> <span class="n">difference</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"below"</span>
+    <span class="n">r</span><span class="p">[</span><span class="s2">"comparison"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> residents in 2025 → </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> in 2026. '</span>
+        <span class="sa">f</span><span class="s1">'Growth was </span><span class="si">{</span><span class="nb">abs</span><span class="p">(</span><span class="n">difference</span><span class="p">)</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> percentage points </span><span class="si">{</span><span class="n">direction</span><span class="si">}</span><span class="s1"> the national rate.'</span>
+    <span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'The growing municipalities gained </span><span class="si">{</span><span class="n">gain</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">loss</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> residents. '</span>
+      <span class="sa">f</span><span class="s1">'The </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">declines</span><span class="p">)</span><span class="si">}</span><span class="s1"> shrinking municipalities lost </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1">.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="c1"># Embed only the approved public figures needed by the two selectors.</span>
+<span class="n">snapshot</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"places"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]),</span>
+            <span class="s2">"rankings"</span><span class="p">:</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">group</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">rankings</span><span class="o">.</span><span class="n">items</span><span class="p">()}}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'&lt;div id="snapshot" hidden data-json="'</span> <span class="o">+</span> <span class="n">escape</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">))</span> <span class="o">+</span> <span class="s1">'"&gt;&lt;/div&gt;'</span><span class="p">)</span>
+```</pre></article><article><label>Quarto</label><pre>
+
+```{=html}
+&lt;label&gt;Municipality &lt;select id="place"&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div id="detail" aria-live="polite"&gt;&lt;/div&gt;
+```
+
+</pre></article><article><label>Python</label><pre>```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># The browser runs this script once the public data and both menus exist.</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;script&gt;</span><span class="si">{</span><span class="n">javascript</span><span class="si">}</span><span class="s2">&lt;/script&gt;"</span><span class="p">)</span>
+```</pre></article><article><label>Quarto</label><pre>
+
+<span class="gu">## What should change in the next planning cycle?</span>
+
+<span class="k">1.</span> <span class="gs">**Operations**</span> should compare the five largest gains with local service usage, waiting times and capacity.
+<span class="k">2.</span> <span class="gs">**Finance**</span> should check whether smaller, fast-growing places can accommodate the increase before approving permanent spending.
+<span class="k">3.</span> <span class="gs">**Planning**</span> should retain the three-year average as the forecasting benchmark. In the notebook’s 2024–2026 tests its mean absolute error was 1.21 percentage points, slightly below regression (1.24) and a decision tree (1.29).
+
+Population counts alone cannot explain why people moved or establish unmet demand.
+The calculations use municipal records only. Annual growth divides the change by the previous population.
+
+Source · [<span class="nt">STATEC annual population</span>](<span class="na">https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile</span>)
+
+[<span class="nt">Follow the analysis</span>](<span class="na">https://www.data-science.lu/data-atlas/data_analytics_lifecycle/</span>) ·
+[<span class="nt">How Quarto publishes the report</span>](<span class="na">https://www.data-science.lu/data-atlas/scientific_publishing/</span>) ·
+[<span class="nt">Chart design</span>](<span class="na">https://www.data-science.lu/data-atlas/data_visualization_principles/</span>) ·
+[<span class="nt">CMS publishing</span>](<span class="na">https://www.data-science.lu/data-atlas/cms_architectures/</span>)
+</pre></article></main></html>

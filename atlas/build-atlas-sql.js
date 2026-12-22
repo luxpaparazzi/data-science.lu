@@ -17,7 +17,7 @@ const results = {};
 let failed = 0;
 for (const topic of atlasPages(catalogue)) {
   for (const example of topic.examples || []) {
-    if (example.language !== "SQL") continue;
+    if (example.language !== "SQL" || example.dialect !== "SQLite") continue;
     const key = `${topic.name}\0${example.title}`;
     if (Object.hasOwn(results, key)) throw new Error(`Duplicate SQL example: ${key}`);
     const setup = example.setup?.trim() ? example.setup : undefined;

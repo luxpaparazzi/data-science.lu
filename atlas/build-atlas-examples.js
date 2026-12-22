@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
-import { listSampleFiles } from "./atlas-sample-files.js";
+import { listAtlasFiles } from "./atlas-sample-files.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 
@@ -8,7 +8,7 @@ const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", 
 const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);
-const sampleFiles = await listSampleFiles("assets/data_atlas/sample_data");
+const sampleFiles = await listAtlasFiles("assets/data_atlas");
 await writeFile("atlas/runtime/atlas-sample-files.json", JSON.stringify(sampleFiles));
 const pages = atlasPages(catalogue);
 for (const page of pages) {

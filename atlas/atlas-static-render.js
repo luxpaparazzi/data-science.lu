@@ -4,6 +4,7 @@ import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { toolTable } from "./runtime/atlas-tools.js";
 import { experimentMarkup } from "./runtime/atlas-experiments.js";
+import { benchmarkMarkup } from "./runtime/atlas-benchmark.js";
 
 const escape = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -19,12 +20,14 @@ export function createStaticAtlasRenderer(catalog) {
     }
     return topic.share.url_path;
   };
-  const link = (topic, label) =>
-    `<a href="${escape(topicUrl(topic.id))}">${escape(label ?? topic.name)}</a>`;
+  const link = (topic, label, fragment, className) =>
+    `<a${className ? ` class="${escape(className)}"` : ""} href="${escape(topicUrl(topic.id) + (fragment ? `#${fragment}` : ""))}">${escape(label ?? topic.name)}</a>`;
+  const exampleLink = (topic, id, label) =>
+    `<a data-atlas-example href="${escape(topicUrl(topic.id))}#${escape(encodeURIComponent(id))}">${escape(label)}</a>`;
   const { art } = createAtlasArt({ catalog, byId, topicUrl, eager: true });
   const renderer = createAtlasRenderParts({
-    catalog, all: pages, wanted: new Set(), link, formatted, toolTable, art,
-    edition: topic => topic, experimentMarkup,
+    catalog, all: pages, wanted: new Set(), link, exampleLink, formatted, toolTable, art,
+    edition: topic => topic, experimentMarkup, benchmarkMarkup,
   });
   return {
     pages,

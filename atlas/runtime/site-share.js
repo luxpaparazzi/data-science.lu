@@ -5,9 +5,19 @@
   if (!controls) return;
   const item = document.createElement("div");
   item.className = "site-share-item";
-  const share = window.initSiteSharing({ doc: document, container: item, language: navbar.lang });
+  let overrides;
+  const share = window.initSiteSharing({ doc: document, container: item, language: navbar.lang, getOverrides: () => overrides });
   item.prepend(share.button);
   controls.append(item);
+  if (document.body.classList.contains("population-demo-page")) {
+    share.button.hidden = true;
+    window.openSiteSharing = (data, trigger) => {
+      overrides = data;
+      share.close();
+      share.open(trigger);
+    };
+    window.closeSiteSharing = (restoreFocus = false) => share.close(restoreFocus);
+  }
 
   const banner = document.querySelector(".home-share");
   if (banner) {

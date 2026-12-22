@@ -4,6 +4,9 @@ const decoder = new TextDecoder();
 
 Deno.test("site navigation follows atlas chapter introductions and catalogue order", async () => {
   const config = await Deno.readTextFile(new URL("../_quarto.yml", import.meta.url));
+  if (!/navbar:\s+title: false\s+pinned: true/.test(config)) {
+    throw new Error("Site navigation must remain pinned while scrolling");
+  }
   const catalog: {
     chapters: {
       id: string;
@@ -13,7 +16,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
     }[];
   } = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
-  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- href: experiments\.qmd/)?.[1];
+  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: Demo/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
   const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\/([^/\s]+)\//g)]
     .map((match) => match[1]);
@@ -26,6 +29,19 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
       !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Navigation menus must target the catalogue introductions in order");
+  }
+  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\.qmd\s+text: "Luxembourg Population - Analytics technology comparison"\s+- href: experiments\.qmd\s+text: Testing/.test(config)) {
+    throw new Error("Demo navigation must list Luxembourg Population first and preserve Testing's URL");
+  }
+  for (const prefix of ["", "fr/", "de/"]) {
+    const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population.qmd`, import.meta.url));
+    const testing = await Deno.readTextFile(new URL(`../${prefix}experiments.qmd`, import.meta.url));
+    if ((page.match(/<iframe\b/g) ?? []).length !== 1 ||
+        !page.includes('src="/assets/data_atlas/Demo-Luxembourg-Population/index.html"') ||
+        !page.includes("body-classes: population-demo-page") ||
+        !page.includes("{.column-screen}") || testing.includes("<iframe")) {
+      throw new Error(`${prefix}demos/luxembourg-population.qmd must embed the demo once, separately from Testing`);
+    }
   }
 
   const diagramChapters: Record<string, string> = {
@@ -45,6 +61,154 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
         throw new Error(`${path}: diagram ${label} does not target its chapter introduction`);
       }
     }
+  }
+});
+
+Deno.test("embedded demo resizes its outer frame to the content", async () => {
+  const script = await Deno.readTextFile("assets/population-demo.js");
+  const properties = new Map<string, string>();
+  const listeners = new Map<string, () => void>();
+  let contentHeight = 950;
+  const element = () => ({
+    value: "", hidden: false, disabled: false, title: "", textContent: "", id: "",
+    setAttribute() {}, addEventListener() {}, after() {}, append() {}, before() {},
+    querySelector() { return null; },
+  });
+  const elements = new Map(["work", "steps", "code", "raw", "result"].map((id) => [id, element()]));
+  Object.assign(elements.get("code")!, { parentElement: element() });
+  const child = {
+    getElementById: (id: string) => elements.get(id),
+    querySelector: () => element(),
+    documentElement: { style: { setProperty: (key: string, value: string) => properties.set(key, value) } },
+    body: { getBoundingClientRect: () => ({ height: contentHeight }) },
+    createElement: () => ({ ...element(), rel: "", href: "" }),
+    head: { append() {} },
+    addEventListener() {},
+  };
+  const frame = {
+    contentDocument: child, style: { height: "" }, src: "https://example.test/demo/index.html",
+    contentWindow: { location: { href: "https://example.test/demo/index.html", hash: "" }, addEventListener() {} },
+    addEventListener: (name: string, callback: () => void) => listeners.set(name, callback),
+  };
+  const header = { getBoundingClientRect: () => ({ height: 60 }) };
+  const window = { innerHeight: 800, location: { search: "", hash: "" }, addEventListener: (name: string, callback: () => void) => listeners.set(name, callback) };
+  let resizeContent = () => {};
+  class ResizeObserver {
+    constructor(callback: () => void) { resizeContent = callback; }
+    observe() {}
+    disconnect() {}
+  }
+  class MutationObserver {
+    observe() {}
+  }
+  new Function("document", "window", "location", "ResizeObserver", "MutationObserver", script)(
+    { querySelector: (selector: string) => selector === "#quarto-header" ? header : frame },
+    window, { href: "https://example.test/" }, ResizeObserver, MutationObserver,
+  );
+  if (properties.get("--population-viewport-height") !== "740px" || frame.style.height !== "950px") {
+    throw new Error("The pane viewport must exclude the site header while the outer frame follows its content");
+  }
+  window.innerHeight = 400;
+  contentHeight = 620;
+  listeners.get("resize")!();
+  resizeContent();
+  if (properties.get("--population-viewport-height") !== "340px" || String(frame.style.height) !== "620px") {
+    throw new Error("The pane viewport and outer frame must follow browser and content size changes");
+  }
+});
+
+Deno.test("demo runs each editable JavaScript example with its dependencies", async () => {
+  const demo = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/demo.js");
+  const lessonsScript = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/source/lessons.js");
+  const lessons: Record<string, string> = new Function(`${lessonsScript}\nreturn lessons;`)();
+  const handler = demo.match(/\$\('run'\)\.onclick=async\(\)=>\{([\s\S]*?)\n\};\nasync function snapshot/)?.[1];
+  if (!handler) throw new Error("Missing demo Run handler");
+  const run = new Function(
+    "$", "selected", "snapshot", "runJS", "lessons",
+    `let serial=0, state={year:2026,code:'',region:'',k:'gain',low:false}, drafts={};
+     const common=['filter.js','measure.js','rank.js'], isSQL=key=>key.endsWith('SQL');
+     const renderRows=rows=>JSON.stringify(rows);
+     return (async()=>{${handler}\n})();`,
+  );
+  const rows = [{ code: "0302", canton: "C", municipality: "Contern", y2025: 4716, y2026: 5006 }];
+  for (const key of ["local.js", "filter.js", "measure.js", "rank.js"]) {
+    const edit = { value: lessons[key].replace(key === "local.js" ? "return [ranked, trend];" : "return { pop, prior, change, growth };",
+      key === "local.js" ? "return [[{municipality: 'Edited'}], trend];" : "return { pop: 42, prior, change, growth };") };
+    const output = { hidden: true, textContent: "" };
+    const controls: Record<string, unknown> = {
+      edit, out: output, run: { disabled: false }, result: { contentWindow: { location: { hash: "" } } },
+    };
+    await run((id: string) => controls[id], key, async () => rows,
+      (program: string, inputs: unknown) => {
+        let result: { rows?: unknown; error?: string } = {};
+        const receive = new Function("postMessage", `let onmessage; ${program}\nreturn onmessage;`)((message: typeof result) => result = message);
+        receive({ data: inputs });
+        if (result.error) throw new Error(result.error);
+        return result.rows;
+      }, lessons);
+    if (output.hidden || !output.textContent.includes(key === "local.js" ? "Edited" : key === "measure.js" ? '"pop":42' : "Contern")) {
+      throw new Error(`${key} did not run its selected source: ${output.textContent}`);
+    }
+  }
+});
+
+Deno.test("live notebook is opened on demand without replacing the saved view", async () => {
+  const script = await Deno.readTextFile("assets/population-live.js");
+  class Element {
+    hidden = false;
+    textContent = "";
+    className = "";
+    src = "";
+    title = "";
+    type = "";
+    id = "";
+    children: Element[] = [];
+    events = new Map<string, () => void>();
+    attributes = new Map<string, string>();
+    append(...nodes: Element[]) { this.children.push(...nodes); }
+    after(node: Element) { this.children.push(node); }
+    addEventListener(name: string, handler: () => void) { this.events.set(name, handler); }
+    setAttribute(name: string, value: string) { this.attributes.set(name, value); }
+    click() { this.events.get("click")!(); }
+  }
+  const result = new Element();
+  const tools = new Element();
+  const label = new Element();
+  const work = new Element() as Element & { dataset: Record<string, string> };
+  work.dataset = {};
+  const classes = new Set<string>();
+  const listeners = new Map<string, () => void>();
+  const location = { hash: "#analyse", search: "" };
+  const document = {
+    getElementById: (id: string) => ({ result, rightTools: tools, renderLabel: label, work }[id]),
+    createElement: () => new Element(),
+    body: { classList: {
+      toggle: (name: string, enabled: boolean) => enabled ? classes.add(name) : classes.delete(name),
+      remove: (name: string) => classes.delete(name),
+    } },
+  };
+  new Function("document", "window", "location", script)(
+    document, { addEventListener: (name: string, fn: () => void) => listeners.set(name, fn) }, location,
+  );
+  const [open, saved] = tools.children[0].children;
+  if (result.children.length || result.hidden || open.attributes.get("aria-pressed") !== "false") {
+    throw new Error("The saved notebook must open without loading JupyterLite");
+  }
+  open.click();
+  const live = result.children[0];
+  if (!result.hidden || live.hidden || live.src !== "/jupyterlite/notebooks/index.html?path=analyse.ipynb" ||
+      !classes.has("population-live-active")) {
+    throw new Error("Opening the live notebook must preserve and hide the saved result");
+  }
+  saved.click();
+  if (result.hidden || !live.hidden || classes.has("population-live-active")) {
+    throw new Error("Returning to the saved notebook must retain its original frame");
+  }
+  open.click();
+  location.hash = "#present";
+  listeners.get("hashchange")!();
+  if (result.hidden || !live.hidden || !tools.children[0].hidden || classes.has("population-live-active")) {
+    throw new Error("Other demo modes must not show the live notebook controls or frame");
   }
 });
 
@@ -79,9 +243,13 @@ Deno.test("new and changed content falls back to English without losing translat
     await write("blog.qmd", "Blog");
     await write("demo.qmd", "Demo");
     await write("experiments.qmd", "Experiments");
+    await write("demos/luxembourg-population.qmd", "Population demo");
+    await write("fr/demos/luxembourg-population.qmd", "Démo population");
     await write("posts/article.qmd", "Article");
     await write("atlas/internal.qmd", "Atlas build source");
     await write("archive/retired.qmd", "Archived source");
+    await write("assets/data_atlas/sample_data/clinic_report.ipynb", notebook(["Supplied sample"]));
+    await write("_translations/fr/clinic_report.json", JSON.stringify({ sources: ["Supplied sample"], cells: ["Traduction"] }));
     await write("fr/posts/article.qmd", "Article français");
     await write("fr/existing.qmd", "French page");
     await write("de/existing.qmd", "German page");
@@ -100,6 +268,12 @@ Deno.test("new and changed content falls back to English without losing translat
 
     const warnings = await run();
     if (!warnings.includes("using English")) throw new Error("Missing fallback warning");
+    try {
+      await Deno.stat(`${root}/fr/assets/data_atlas/sample_data/clinic_report.ipynb`);
+      throw new Error("Supplied Atlas sample notebooks must not be translated");
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
     const backups = [];
     for await (const entry of Deno.readDir(`${root}/_translations/.orphaned/fr/old`)) backups.push(entry.name);
     if (backups.length !== 1 ||
@@ -301,7 +475,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     addEventListener(type: string, listener: (event: ClickEvent) => void, capture: boolean) {
       if (type === "click" && capture) clickCaptures.push(listener);
     },
-    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
+    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html", "demos/luxembourg-population.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
     bootstrap: {
       Dropdown: {
         getOrCreateInstance(toggle: { setAttribute(name: string, value: string): void }) {
@@ -324,6 +498,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       textContent,
       attributes: new Map<string, string>(),
       focused: false,
+      inserted: null as null | { href: string; textContent: string },
+      before(element: { href: string; textContent: string }) { this.inserted = element; },
       contains(target: object) { return target === this; },
       focus() { this.focused = true; },
       click: () => {},
@@ -347,10 +523,12 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const visualization = makeLink("https://example.com/data-visualization.html", "Data Visualization");
     const analysis = makeLink("https://example.com/data-analysis-foundations.html", "Data Analysis / Business Analytics");
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
+    const population = makeLink("https://example.com/demos/luxembourg-population.html", "Luxembourg Population");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
     const atlasStats = makeLink("https://example.com/data-atlas/statistics_overview/", "Statistics");
     const atlasPython = makeLink("https://example.com/data-atlas/python-overview/", "Python");
+    const atlasPublishing = makeLink("https://example.com/data-atlas/publishing-overview/", "Data Publishing & CMS Integration");
     const atlasDirectory = makeLink("https://example.com/data-atlas/other-tools/", "Tool Directory");
     const toolsLabel = { textContent: "" };
     const brand = makeLink("https://example.com/index.html", "");
@@ -389,6 +567,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       },
     };
     const toolsDropdown = Object.assign(makeLink("", "Tools"), { parentElement: toolsNav });
+    const demoNav = { ...toolsNav, addEventListener() {} };
+    const demoDropdown = Object.assign(makeLink("", "Demo"), { parentElement: demoNav });
     const dropdown = Object.assign(makeLink("", "The data atlas"), {
       id: "nav-menu-the-data-atlas", parentElement: worldNav,
     });
@@ -397,11 +577,12 @@ Deno.test("navigation remembers the selected language across English fallbacks",
         if (query === "a.navbar-brand") return brand;
         if (query === "#nav-menu-the-data-atlas") return dropdown;
         if (query === "#nav-menu-tools") return toolsDropdown;
+        if (query === "#nav-menu-demo") return demoDropdown;
         if (query === "#nav-menu-tools .menu-text") return toolsLabel;
         if (query === "#navbarCollapse") return collapse;
         return selector;
       },
-      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory]; },
+      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, population, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory]; },
       setAttribute() {},
     };
     const ready: (() => void)[] = [];
@@ -419,7 +600,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       link.href = link.href.replace(/\/index\.html(?=[?#]|$)/, "/");
     }
     ready.forEach((callback) => callback());
-    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, python, sql, atlasStats, atlasPython, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
+    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, population, demoDropdown, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
   };
 
   const frenchPage = render("/fr/index.html", "fr");
@@ -436,6 +617,12 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.analysis.label.textContent !== "Analyse de données / business analytics" ||
       frenchPage.overview.href !== "https://example.com/fr/data-disciplines.html" ||
       frenchPage.experiments.href !== "https://example.com/fr/experiments.html" ||
+      frenchPage.experiments.label.textContent !== "Tests" ||
+      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population.html" ||
+      frenchPage.population.label.textContent !== "Population luxembourgeoise" ||
+      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population.html" ||
+      frenchPage.demoDropdown.inserted?.textContent !== "Démo" ||
+      frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démo" ||
       frenchPage.python.href !== "https://example.com/python.html" ||
       frenchPage.sql.href !== "https://example.com/sql.html" ||
       frenchPage.toolsLabel.textContent !== "Outils" ||
@@ -444,6 +631,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.atlasStats.label.textContent !== "Statistiques" ||
       frenchPage.atlasDirectory.label.textContent !== "Répertoire des outils" ||
       frenchPage.atlasDirectory.href !== "https://example.com/data-atlas/other-tools/" ||
+      frenchPage.atlasPublishing.label.textContent !== "Publication de données et intégration CMS" ||
+      frenchPage.atlasPublishing.href !== "https://example.com/data-atlas/publishing-overview/" ||
       frenchPage.atlasPython.href !== "https://example.com/data-atlas/python-overview/") {
     throw new Error("Missing English fallback");
   }

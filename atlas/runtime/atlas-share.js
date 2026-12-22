@@ -416,7 +416,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       event.stopPropagation();
     }
   }, true);
-  return { button, close, addTrigger };
+  return { button, close, addTrigger, open };
 };
 
 window.initDirectorySharing = ({ doc, container, getShare, idSuffix }) =>
@@ -446,7 +446,7 @@ window.initAtlasSharing = ({ doc, container, child, reader, imageLinks, language
   },
 });
 
-window.initSiteSharing = ({ doc, container, language }) => initSharing({
+window.initSiteSharing = ({ doc, container, language, getOverrides }) => initSharing({
   doc, container, language, onOpen() {},
   getShare: () => {
     const shareUrl = doc.querySelector('meta[name="share:url"]')?.content;
@@ -459,14 +459,21 @@ window.initSiteSharing = ({ doc, container, language }) => initSharing({
     const imageUrl = previewImage && new URL(previewImage);
     const previewSource = imageUrl?.origin === "https://www.data-science.lu"
       ? new URL(imageUrl.pathname + imageUrl.search, window.location.origin).href : previewImage;
+    const pinterestImage = doc.querySelector('meta[name="share:pinterest-image"]')?.content;
+    const pinterestUrl = pinterestImage && new URL(pinterestImage, url);
     return {
       title: doc.querySelector('meta[property="og:title"]')?.content || doc.title,
       url: url.href,
       previewImage,
       previewSource,
       previewAlt: doc.querySelector('meta[property="og:image:alt"]')?.content,
-      caption: doc.querySelector('meta[property="og:description"]')?.content,
+      caption: doc.querySelector('meta[name="share:caption"]')?.content || doc.querySelector('meta[property="og:description"]')?.content,
       hashtags: doc.querySelector('meta[name="share:hashtags"]')?.content.split(/\s+/).filter(Boolean),
+      pinterestImage,
+      pinterestSource: pinterestUrl?.origin === "https://www.data-science.lu"
+        ? new URL(pinterestUrl.pathname + pinterestUrl.search, window.location.origin).href : pinterestImage,
+      pinterestAlt: doc.querySelector('meta[name="share:pinterest-alt"]')?.content,
+      ...getOverrides?.(),
     };
   },
 });

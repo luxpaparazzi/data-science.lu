@@ -1,0 +1,13 @@
+jupyterlab
+ipykernel
+pandas>=2.2,<3
+numpy
+matplotlib
+ipywidgets
+scikit-learn
+pyarrow
+nbconvert
+pygments
+shapely>=2.1
+pyproj
+beautifulsoup4

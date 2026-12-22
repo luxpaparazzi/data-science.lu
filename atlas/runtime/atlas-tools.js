@@ -5,8 +5,19 @@ export function toolItems(catalog, topic) {
   return (topic.tools?.items || []).map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
     if (!tool) throw new Error(`Unknown tool ${item.tool_id} in ${topic.id}`);
-    return { ...tool, application: item.application };
+    return { ...tool, application: item.application, tutorial_id: item.tutorial_id ?? tool.tutorial_id };
   });
+}
+
+function tutorialLink(pages, id, currentId, topicLink) {
+  if (!id || id === currentId) return "";
+  const page = pages.find((candidate) => candidate.id === id);
+  if (page) return `<br>${topicLink(page, "(check our Tutorial)", undefined, "tutorialLink")}`;
+  const target = pages.flatMap((page) => (page.gap?.topics ?? [])
+    .filter((subject) => subject.id === id)
+    .map((subject) => ({ page, subject })))[0];
+  if (!target) throw new Error(`Unknown tutorial ${id}`);
+  return `<br>${topicLink(target.page, "(check our Tutorial)", target.subject.id, "tutorialLink")}`;
 }
 
 export function toolTable(catalog, pages, topic, full, topicLink) {
@@ -16,9 +27,21 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
   const rows = entries.map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
     if (!tool) throw new Error(`Unknown tool ${item.tool_id} in ${topic.id}`);
-    const uses = pages.filter((page) => page.tools?.items.some((entry) => entry.tool_id === item.tool_id));
-    const chapters = [...new Set(uses.map((page) => page.c.id))];
-    return { tool, uses, chapters, application: item.application };
+    const tutorialId = item.tutorial_id ?? tool.tutorial_id;
+    const uses = new Map();
+    for (const page of pages) {
+      if (page.tools?.items.some((entry) => entry.tool_id === item.tool_id)) {
+        uses.set(page.id, { page, link: topicLink(page) });
+      }
+      for (const subject of page.gap?.topics ?? []) {
+        if (subject.id !== tutorialId && subject.tools?.items.some((entry) => entry.tool_id === item.tool_id)) {
+          uses.set(subject.id, { page, link: topicLink(page, subject.title, subject.id) });
+        }
+      }
+    }
+    const chapters = [...new Set([...uses.values()].map(({ page }) => page.c?.id).filter(Boolean))];
+    return { tool, uses: [...uses.values()].map(({ link }) => link), chapters, application: item.application,
+      tutorial_id: tutorialId };
   });
   if (full) rows.sort((a, b) => a.tool.name.localeCompare(b.tool.name, "en"));
   const select = (field, label, options) => `<label>${esc(label)}<select data-field="${field}"><option value="">All</option>${
@@ -31,14 +54,12 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
     select("section", directory.filters[1], catalog.chapters
       .filter((chapter) => rows.some((row) => row.chapters.includes(chapter.id))).map((chapter) => [chapter.id, chapter.name])) +
     (providers.length ? select("provider", directory.filters[2], providers.map((provider) => [provider, provider])) : "")}<button type="button">Reset</button><output aria-live="polite">${rows.length} of ${rows.length}</output></div>` : "";
-  const body = rows.map(({ tool, uses, chapters, application }) => {
-    const readings = (tool.readings || []).map((reading) =>
-      `<a href="${esc(reading.url)}" target="_blank" rel="noopener noreferrer">${esc(reading.name)}</a>`).join(" ");
-    const example = full && (tool.example || readings)
-      ? `<div class="toolExample">${esc(tool.example || "")}${readings ? ` ${readings}` : ""}</div>` : "";
+  const body = rows.map(({ tool, uses, chapters, application, tutorial_id }) => {
+    const example = full && tool.example ? `<div class="toolExample">${esc(tool.example)}</div>` : "";
     const task = full ? example : `<div class="toolExample">${esc(application)}</div>`;
-    const topics = full ? `<td data-label="${esc(columns[2])}">${uses.map((page) => topicLink(page)).join(" · ")}</td>` : "";
-    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a></th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
+    const tutorial = tutorialLink(pages, tutorial_id, topic.id, topicLink);
+    const topics = full ? `<td data-label="${esc(columns[2])}">${uses.join(" · ")}</td>` : "";
+    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a>${tutorial}</th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
   }).join("");
   return `<div class="directory"><p>${esc(full ? directory.intro : topic.tools.intro)}</p>${controls}<div class="toolTableScroll" role="region" aria-label="${esc(full ? directory.title : catalog.sections.find((section) => section.id === "tools").label)}" tabindex="0"><table><thead><tr>${columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${controls ? '<p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p>' : ""}</div>`;
 }

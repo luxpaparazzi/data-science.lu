@@ -24,7 +24,7 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     return `<a href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
   };
   const active = all.find((page) => page.id === activeId);
-  return item(all[0]) + data.chapters.map((chapter) => {
+  const chapterMarkup = (chapter) => {
     const first = all.find((page) => page.id === chapter.landing);
     if (!first) throw new Error(`Missing chapter landing: ${chapter.id}`);
     const shown = all.filter((page) => page.chapter === chapter.id &&
@@ -46,5 +46,22 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
       : children.map((page) => item(page)).join("");
     const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
     return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary>${item(first, chapter.name)}</summary>${body}</details>`;
+  };
+  const disciplines = data.chapters.filter((chapter) => chapter.id !== "tools");
+  let previousGroup;
+  const branches = disciplines.map((chapter) => {
+    const body = chapterMarkup(chapter);
+    if (!body) return "";
+    const group = chapter.navigation_group;
+    const heading = group && group !== previousGroup
+      ? `<div class="atlas-tree-group">${escape(group)}</div>` : "";
+    previousGroup = group;
+    return heading + body;
   }).join("");
+  const root = all[0];
+  const rootOpen = isOpen("roots", root.id, !active?.chapter || active.chapter !== "tools");
+  const disciplineTree = branches
+    ? `<details data-tree-root="${escape(root.id)}"${rootOpen ? " open" : ""}><summary>${item(root)}</summary>${branches}</details>`
+    : item(root);
+  return disciplineTree + data.chapters.filter((chapter) => chapter.id === "tools").map(chapterMarkup).join("");
 }

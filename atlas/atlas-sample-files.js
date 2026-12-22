@@ -10,3 +10,11 @@ export async function listSampleFiles(directory, prefix = "") {
   }
   return files;
 }
+
+export async function listAtlasFiles(root) {
+  const [samples, demo] = await Promise.all([
+    listSampleFiles(`${root}/sample_data`),
+    listSampleFiles(`${root}/Demo-Luxembourg-Population/data`),
+  ]);
+  return [...samples, ...demo.map((name) => `Demo-Luxembourg-Population/data/${name}`)];
+}

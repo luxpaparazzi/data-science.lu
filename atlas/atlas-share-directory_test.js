@@ -16,6 +16,14 @@ test("directory filters combine, restore history and handle hashtag buttons", ()
     "share-filter-language": control(["en", "fr", "de"]),
     "share-filter-category": control(), "share-filter-hashtag": control(),
     "share-filter-count": {}, "share-filter-clear": control(),
+    "share-image-social": { ...control(), checked: true },
+    "share-image-download": { ...control(), checked: false },
+    "share-image-pinterest": { ...control(), checked: true },
+  };
+  const images = {
+    social: [{ hidden: false }, { hidden: false }],
+    download: [{ hidden: false }],
+    pinterest: [{ hidden: false }],
   };
   const makeCard = (kind, language, category, tags) => {
     const buttons = tags.map((tag) => ({
@@ -34,6 +42,9 @@ test("directory filters combine, restore history and handle hashtag buttons", ()
     querySelectorAll: (selector) => ({
       ".share-directory-control": [], ".share-directory-card": cards,
       ".share-directory-list": lists, "[data-share-hashtag]": cards.flatMap((card) => card.buttons),
+      '[data-share-image="social"]': images.social,
+      '[data-share-image="download"]': images.download,
+      '[data-share-image="pinterest"]': images.pinterest,
     })[selector],
   };
   const events = {};
@@ -41,6 +52,16 @@ test("directory filters combine, restore history and handle hashtag buttons", ()
   const location = { pathname: "/sharable-pages.html", search: "", hash: "" };
   const history = { pushState(_state, _title, url) { location.hash = url.includes("#") ? url.slice(url.indexOf("#")) : ""; } };
   new Function("document", "window", "location", "history", source)(doc, win, location, history);
+  assert.equal(images.social[0].hidden, false);
+  assert.equal(images.download[0].hidden, true);
+  assert.equal(images.pinterest[0].hidden, false);
+  filters["share-image-download"].checked = true;
+  filters["share-image-download"].callbacks.change();
+  filters["share-image-social"].checked = false;
+  filters["share-image-social"].callbacks.change();
+  assert.equal(images.download[0].hidden, false);
+  assert.equal(images.social.every((image) => image.hidden), true);
+  assert.equal(images.pinterest[0].hidden, false);
   assert.equal(filters["share-filter-count"].textContent, "2 of 2 pages");
   filters["share-filter-kind"].value = "Data Atlas";
   filters["share-filter-kind"].callbacks.change();
@@ -58,4 +79,6 @@ test("directory filters combine, restore history and handle hashtag buttons", ()
   filters["share-filter-clear"].callbacks.click();
   assert.equal(filters["share-filter-count"].textContent, "2 of 2 pages");
   assert.equal(location.hash, "");
+  assert.equal(images.download[0].hidden, false);
+  assert.equal(images.social[0].hidden, true);
 });

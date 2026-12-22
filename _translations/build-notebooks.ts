@@ -15,7 +15,7 @@ async function pages(directory = ""): Promise<string[]> {
   const result: string[] = [];
   for await (const entry of Deno.readDir(directory || ".")) {
     if (entry.name.startsWith(".") || entry.name.startsWith("_") ||
-        entry.name === "node_modules" ||
+        entry.name === "node_modules" || (directory === "assets" && entry.name === "data_atlas") ||
         (!directory && ["fr", "de", "atlas", "archive"].includes(entry.name))) {
       continue;
     }
@@ -132,7 +132,7 @@ if (await readOptional(manifestPath) !== manifest) {
 }
 
 const nonArticles = new Set([
-  "index.qmd", "about.qmd", "blog.qmd", "demo.qmd", "experiments.qmd", "atlas-topics.qmd", "data-atlas/index.qmd",
+  "index.qmd", "about.qmd", "blog.qmd", "demo.qmd", "experiments.qmd", "demos/luxembourg-population.qmd", "atlas-topics.qmd", "data-atlas/index.qmd",
   "data-disciplines.qmd", "data-analytics.qmd", "data-analysis-foundations.qmd",
   "business-intelligence-foundations.qmd", "data-engineering-foundations.qmd",
   "data-science-foundations.qmd", "data-visualization.qmd", "stats-foundations.qmd",

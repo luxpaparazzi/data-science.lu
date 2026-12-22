@@ -1,0 +1,17 @@
+// 1. Read the Parquet file embedded in this page.
+// Base64 lets binary data travel inside offline HTML.
+async function readSnapshot() {
+  const element =
+    document.getElementById('snapshot');
+  const binary = atob(element.textContent);
+
+  // 2. Restore the original bytes.
+  const bytes = Uint8Array.from(
+    binary, ch => ch.charCodeAt(0)
+  );
+
+  // 3. Hyparquet decodes all 100 rows once.
+  // Subsequent filters use the same JavaScript
+  // functions as the JSON example.
+  return window.readRows({ file: bytes.buffer });
+}

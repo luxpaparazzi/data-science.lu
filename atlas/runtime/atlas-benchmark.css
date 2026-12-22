@@ -1,0 +1,28 @@
+#content .atlas-benchmark { margin: 1rem 0 1.15rem; border: 1px solid #c1d9e0; border-radius: 11px; padding: clamp(.65rem, 2vw, 1.3rem); background: #f6fafb; color: #15374e; }
+#content .atlas-benchmark h2, #content .atlas-benchmark h3 { margin: .5rem 0; color: #15374e; font-weight: 700; }
+#content .atlas-benchmark h2 { font-size: 1.28rem; }
+#content .atlas-benchmark h3 { font-size: 1.04rem; }
+#content .atlas-benchmark p { font-size: .98rem; line-height: 1.5; margin: .65rem 0; }
+#content .atlas-benchmark .atlas-benchmark-note { font-size: .91rem; color: #35546a; }
+#content .atlas-benchmark-links { display: flex; flex-wrap: wrap; gap: .45rem; margin: .75rem 0; }
+#content .atlas-benchmark-links a { padding: .52rem .76rem; background: white; color: #005b5a; border: 1px solid #a4cbd0; border-radius: .4rem; font-weight: 650; font-size: .95rem; overflow-wrap: anywhere; }
+#content .atlas-benchmark-links a:first-child { background: #056964; color: white; border-color: #056964; }
+#content .atlas-benchmark a:focus-visible, #content .atlas-benchmark-related a:focus-visible, #content .atlas-benchmark summary:focus-visible { outline: 2px solid #005b5a; outline-offset: 3px; }
+#content .atlas-benchmark-table { width: 100%; border-collapse: collapse; font: .98rem/1.35 system-ui, sans-serif; font-variant-numeric: tabular-nums; background: white; margin: .6rem 0; }
+#content .atlas-benchmark-table th, #content .atlas-benchmark-table td { padding: .45rem .64rem; text-align: right; border-bottom: 1px solid #d5e5ea; }
+#content .atlas-benchmark-table th:first-child { text-align: left; }
+#content .atlas-benchmark-table td b { color: #056761; }
+#content .atlas-benchmark-table thead th { background: #153952; color: white; }
+#content .atlas-benchmark-table tbody tr:nth-child(odd) { background: #edf5f7; }
+#content .atlas-benchmark aside { display: block; position: static; background: #e1f4ef; border-left: 3px solid #07837c; padding: .65rem .9rem; width: auto; max-width: none; height: auto; font-weight: 600; line-height: 1.45; }
+#content .atlas-benchmark details { padding: .6rem 0; }
+#content .atlas-benchmark summary { cursor: pointer; color: #006964; font-weight: 700; }
+#content .atlas-benchmark-related { margin: 1rem 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #content .atlas-benchmark-table, #content .atlas-benchmark-table tbody { display: block; width: 100%; }
+  #content .atlas-benchmark-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #content .atlas-benchmark-table tbody tr { display: block; padding: .45rem .7rem; border-bottom: 1px solid #c9dfe6; }
+  #content .atlas-benchmark-table tbody th { display: block; border: 0; text-align: left; background: none; color: #153952; font-size: 1.02rem; padding: .1rem 0 .28rem; }
+  #content .atlas-benchmark-table tbody td { display: flex; justify-content: space-between; text-align: right; border: 0; padding: .12rem 0; gap: .3rem; flex-wrap: wrap; }
+  #content .atlas-benchmark-table tbody td::before { content: attr(data-label); font-weight: 550; text-align: left; }
+}

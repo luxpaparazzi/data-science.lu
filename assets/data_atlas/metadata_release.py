@@ -145,5 +145,5 @@ for record,_ in pages:
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
  assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
- intro='<h1>'+esc(seo['h1'])+'</h1>\n<p>'+esc(seo['description'])+'</p>\n'
+ intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n<p>'+esc(seo['description'])+'</p>\n'
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')

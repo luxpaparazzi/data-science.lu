@@ -5,7 +5,11 @@
 .share-directory-card[hidden], .share-directory-list[hidden] { display: none; }
 .share-directory-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; align-items: start; }
 .share-directory-images figure { margin: 0; }
+.share-directory-images figure[hidden] { display: none; }
 .share-directory-images figcaption { font-size: .85rem; color: #526b79; }
+.share-directory-image-options { display: flex; flex-wrap: wrap; gap: .5rem 1rem; border: 0; margin: 1rem 0; padding: 0; }
+.share-directory-image-options legend { float: none; width: auto; font-size: 1rem; font-weight: 600; margin-bottom: .35rem; }
+.share-directory-image-options label { display: inline-flex; align-items: center; gap: .35rem; }
 .share-directory-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
 .share-directory-filters label { display: grid; gap: .2rem; }
 .share-directory-filters select, .share-directory-filters button { min-height: 2.5rem; }

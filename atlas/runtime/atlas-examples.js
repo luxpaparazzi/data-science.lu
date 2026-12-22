@@ -12,18 +12,6 @@
   let highlightingFailed = false;
   let plotlyReady;
   const editors = [];
-  const supportsSampleHttp = (example) => {
-    const source = `${example.setup || ""}\n${example.code || ""}`;
-    const urls = source.match(/https?:\/\/[^\s"'<>]+/gi) || [];
-    return example.browser_runnable === false && Array.isArray(example.browser_blockers) &&
-      example.browser_blockers.length > 0 &&
-      example.browser_blockers.every((blocker) => ["http_access", "url_reader"].includes(blocker)) &&
-      Array.isArray(example.required_files) && example.required_files.length > 0 &&
-      example.required_files.every((file) => file.access === "http" &&
-        /^sample_data\/(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) &&
-      urls.length > 0 && urls.every((url) => /^https?:\/\/www\.data-science\.lu\/sample_data\//i.test(url));
-  };
-
   const loadResults = (file, message) => fetch(new URL(file, document.currentScript.src))
     .then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -339,7 +327,7 @@
         return;
       }
       for (const file of example.required_files || []) {
-        if (!/^sample_data\/(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
+        if (!/^(?:sample_data\/|Demo-Luxembourg-Population\/data\/)(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
           console.error("Invalid example file path", file.path);
           const error = doc.createElement("span");
           error.textContent = `Invalid sample file: ${file.path}`;
@@ -348,9 +336,10 @@
           continue;
         }
         const files = doc.createElement("a");
-        const name = file.path.slice("sample_data/".length);
+        const sample = file.path.startsWith("sample_data/");
+        const name = sample ? file.path.slice("sample_data/".length) : file.path.split("/").at(-1);
         files.className = "atlas-download";
-        files.href = `/${file.path}`;
+        files.href = sample ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
         files.setAttribute("download", name.split("/").at(-1));
         files.textContent = `Download ${name}`;
         header.insertBefore(files, copy);
@@ -385,6 +374,7 @@
       });
 
       if (language === "Python") {
+        const runnable = snippet.dataset.browserRunnable === "true" && !externalRuntime;
         const title = header.querySelector("b").textContent.slice(0, -" · Python".length);
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
         const result = built.results?.[`${topic}\0${title}`];
@@ -393,7 +383,7 @@
         if (supplied) supplied.remove();
         let setupControl;
         if (setup?.trim()) {
-          setupControl = setupDisclosure("Setup", setup, "python", false,
+          setupControl = setupDisclosure("Setup", setup, "python", !runnable,
             () => { if (!externalRuntime) output.textContent = "Setup changed; output is out of date."; },
             (error) => { output.textContent = error; });
           header.insertBefore(setupControl.details, copy);
@@ -405,7 +395,8 @@
         const extra = result && result.source === source && result.setup === setup
           ? example.site.extra : "";
         editor.value = extra ? `${displayed}\n\n${extra}` : displayed;
-        editor.setAttribute("aria-label", `Editable Python code: ${header.querySelector("b").textContent}`);
+        editor.readOnly = !runnable;
+        editor.setAttribute("aria-label", `${runnable ? "Editable" : "Read-only"} Python code: ${header.querySelector("b").textContent}`);
         editor.setAttribute("spellcheck", "false");
         const wrapper = doc.createElement("div");
         wrapper.className = "atlas-editor-wrapper";
@@ -431,10 +422,10 @@
         cancel.type = "button";
         cancel.textContent = "Stop";
         cancel.hidden = true;
-        const simulatedHttp = supportsSampleHttp(example);
-        const runnable = (snippet.dataset.browserRunnable === "true" || simulatedHttp) && !externalRuntime;
         const unavailableReason = externalRuntime
           ? "This example requires PySpark and a local JVM. Run it locally."
+          : example.browser_reason
+          ? example.browser_reason
           : example.required_files?.length
           ? "This example cannot run in the browser. Download the sample files and run it locally."
           : "This example cannot run in the browser. Run it locally.";
@@ -455,14 +446,6 @@
           header.append(control, cancel);
         } else {
           header.append(run);
-          if (simulatedHttp) {
-            run.title = "Runs with sample files; HTTP responses are simulated.";
-            const label = doc.createElement("span");
-            label.className = "atlas-simulation-label";
-            label.textContent = "Simulated HTTP";
-            label.title = run.title;
-            header.append(label);
-          }
           header.append(cancel);
         }
         if (externalRuntime) {
@@ -526,7 +509,7 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
         if (externalRuntime) return;
-      } else if (language === "SQL" || language === "SQL Server" || language === "SQLite") {
+      } else if (example.language === "SQL" && example.dialect === "SQLite") {
         const title = header.querySelector("b").textContent.replace(/ · (?:SQLite|SQL(?: Server)?)$/, "");
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
         const result = sql.results?.examples?.[`${topic}\0${title}`];

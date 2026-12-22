@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luxembourg Population · Share preview</title>
+<link rel="stylesheet" href="share-preview.css">
+</head>
+<body>
+<header><div><h1>Luxembourg Population</h1><p>Analytics technology comparison</p></div><img src="../data-science-lu-horizontal.svg" alt="Data-Science.lu"></header>
+<nav><span>Jupyter Notebook</span><span>Quarto report</span><span>JavaScript</span><span class="active">Parquet</span><span>DuckDB-Wasm</span></nav>
+<main>
+<section id="source">
+<div class="file"><b>measure.js</b><span>JavaScript</span></div>
+<pre id="snippet"></pre>
+<div class="note"><strong>How is growth calculated?</strong><p>Sum the population first. Averaging local growth rates would give every municipality the same weight.</p></div>
+</section>
+<article>
+<div class="title"><b>Population explorer</b><span>Parquet · Hyparquet</span></div>
+<div class="kpis"><div>Residents · 2026<b id="pop"></b></div><div>Net change<b id="gain"></b></div><div>Annual growth<b id="rate"></b></div></div>
+<div id="charts">
+<section><h2>Resident population</h2><p>1 January · 2011–2026</p><div id="trend"></div><div class="years"><span>2011</span><span>2016</span><span>2021</span><span>2026</span></div></section>
+<section><h2>Largest gains</h2><p>Residents added · 2025–2026</p><div id="ranking"></div></section>
+</div>
+</article>
+</main>
+<footer><strong id="finding"></strong><span>Source · STATEC / LUSTAT</span></footer>
+<script src="source/rows.js"></script>
+<script src="source/measure.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-GB');
+const rows = window.lessonRows;
+const national = measure(rows, 2026);
+$('pop').textContent = fmt(national.pop);
+$('gain').textContent = '+' + fmt(national.change);
+$('rate').textContent = '+' + national.growth.toFixed(2) + '%';
+$('snippet').innerHTML = measure.toString().replace(/\b(const|return|function)\b/g,'<em>$1</em>').replace(/\b(total|measure)\b/g,'<i>$1</i>').replace('100','<u>100</u>');
+for (let year = 2011; year <= 2026; year++) {
+  const bar = document.createElement('i');
+  bar.style.height = 100 * total(rows,year) / national.pop + '%';
+  $('trend').append(bar);
+}
+const ranked = rows.map(r => [r.municipality,measure([r],2026).change]).sort((a,b) => b[1]-a[1]);
+for (const [town,change] of ranked.slice(0,5)) {
+  const row = document.createElement('div');
+  row.innerHTML = '<span></span><i></i><b>+'+fmt(change)+'</b>';
+  row.firstChild.textContent = town;
+  row.children[1].style.width = change / ranked[0][1] * 100 + '%';
+  $('ranking').append(row);
+}
+const gains = ranked.filter(r=>r[1]>0).length;
+const losses = ranked.filter(r=>r[1]<0).length;
+$('finding').textContent = '2025–2026 · '+gains+' municipalities gained residents, '+losses+' lost residents.';
+</script>
+</body></html>

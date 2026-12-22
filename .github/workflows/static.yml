@@ -20,6 +20,12 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: atlas/jupyterlite-requirements.txt
+      - run: python -m pip install -r atlas/jupyterlite-requirements.txt
       - run: quarto render
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,0 +1,2 @@
+# Temporary build input only. Keep the signed Parquet extension.
+/vendor/duckdb-mvp.wasm

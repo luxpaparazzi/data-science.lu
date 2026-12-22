@@ -7,7 +7,7 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
   const root = Deno.cwd();
   const temp = await Deno.makeTempDir({ prefix: "atlas-example-build-" });
   try {
-    for (const dir of ["assets/data_atlas/sample_data", "atlas/runtime", "node_modules/sql.js/dist"]) {
+    for (const dir of ["assets/data_atlas/sample_data", "assets/data_atlas/Demo-Luxembourg-Population/data", "atlas/runtime", "node_modules/sql.js/dist"]) {
       await Deno.mkdir(join(temp, dir), { recursive: true });
     }
     await Deno.copyFile(
@@ -24,6 +24,7 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
         examples: [
           { title: "Python example", language: "Python", code: 'print("Python result")', required_files: [], required_packages: [] },
           { title: "SQL example", language: "SQL", dialect: "SQLite", code: "SELECT 42 AS answer;", database: "sample_data/studio_passes.sqlite" },
+          { title: "DuckDB example", language: "SQL", dialect: "DuckDB SQL", code: "SELECT * FROM read_parquet('sample_data/example.parquet');" },
           { title: "External runtime", language: "Python", code: "import torch", required_files: [],
             required_packages: ["torch"], browser_blockers: ["pytorch_runtime"], browser_reason: "Run locally with torch" },
         ],
@@ -46,6 +47,9 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
     }
     if (!python["Example topic\0External runtime"]?.error?.includes("Run locally with torch")) {
       throw new Error("Unavailable runtimes must be reported in the example output");
+    }
+    if (sql.examples["Example topic\0DuckDB example"]) {
+      throw new Error("DuckDB examples must not be sent to SQLite");
     }
   } finally {
     await Deno.remove(temp, { recursive: true });
@@ -97,23 +101,12 @@ Deno.test("catalogue setup and pedagogical code remain authoritative", async () 
   }
 });
 
-Deno.test("only supported sample HTTP blockers are enabled by the adapter", async () => {
+Deno.test("browser eligibility follows the catalogue flag", async () => {
   const source = await Deno.readTextFile("atlas/runtime/atlas-examples.js");
-  const fn = source.match(/const supportsSampleHttp = (\(example\) => \{[\s\S]*?\n  \});/)?.[1];
-  if (!fn) throw new Error("Missing sample HTTP capability check");
-  const supports = new Function(`return (${fn});`)();
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  const examples = atlasPages(catalog).find((page: { id: string }) => page.id === "web_api_data_import").examples;
-  if (examples.length !== 6 || examples.some((example: unknown) => !supports(example))) {
-    throw new Error("Supported web import examples should be runnable");
-  }
-  const sample = examples[0];
-  for (const unsupported of [
-    { ...sample, browser_blockers: ["http_access", "requires_jvm"] },
-    { ...sample, required_files: [{ path: "sample_data/../secret", access: "http" }] },
-    { ...sample, setup: 'base = "https://example.com/data/"' },
-  ]) {
-    if (supports(unsupported)) throw new Error("Unsupported example was enabled");
+  if (!source.includes('snippet.dataset.browserRunnable === "true" && !externalRuntime') ||
+      source.includes("supportsSampleHttp")) throw new Error("Unsupported examples must not be enabled");
+  if (!source.includes('example.language === "SQL" && example.dialect === "SQLite"')) {
+    throw new Error("Only SQLite examples may enter the SQLite runner");
   }
 });
 

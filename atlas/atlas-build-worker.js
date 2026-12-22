@@ -3,7 +3,7 @@ import { loadPyodide } from "pyodide";
 import { executePython } from "./runtime/atlas-python-runtime.js";
 import { needsSampleFiles, sampleFileNames } from "./runtime/atlas-python-samples.js";
 import { readFile } from "node:fs/promises";
-import { listSampleFiles } from "./atlas-sample-files.js";
+import { listAtlasFiles } from "./atlas-sample-files.js";
 
 const ready = loadPyodide();
 let manifest;
@@ -12,10 +12,11 @@ parentPort.on("message", async ({ code, requiredFiles = [], requiredPackages = [
   try {
     let files;
     if (needsSampleFiles(code, requiredFiles)) {
-      if (!manifest) manifest = await listSampleFiles("assets/data_atlas/sample_data");
+      if (!manifest) manifest = await listAtlasFiles("assets/data_atlas");
       const names = sampleFileNames(code, requiredFiles, manifest);
       await Promise.all(names.filter((name) => !Object.hasOwn(sampleFiles, name)).map(async (name) => {
-        sampleFiles[name] = await readFile(`assets/data_atlas/sample_data/${name}`);
+        const path = name.startsWith("Demo-Luxembourg-Population/data/") ? name : `sample_data/${name}`;
+        sampleFiles[name] = await readFile(`assets/data_atlas/${path}`);
       }));
       files = Object.fromEntries(names.map((name) => [name, sampleFiles[name]]));
     }

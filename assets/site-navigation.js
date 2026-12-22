@@ -17,19 +17,19 @@
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
-      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", topics: "All Atlas topics",
-      pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Experiments", "About the author", "Blog", "Python", "SQL"],
+      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demo", topics: "All Atlas topics",
+      pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Testing", "About the author", "Blog", "Python", "SQL", "Luxembourg Population"],
     },
     fr: {
-      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", topics: "Tous les sujets de l'atlas",
-      pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Expériences", "À propos de l'auteur", "Blog", "Python", "SQL"],
+      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", demo: "Démo", topics: "Tous les sujets de l'atlas",
+      pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Tests", "À propos de l'auteur", "Blog", "Python", "SQL", "Population luxembourgeoise"],
     },
     de: {
-      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", topics: "Alle Atlas-Themen",
-      pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Experimente", "Über den Autor", "Blog", "Python", "SQL"],
+      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", demo: "Demo", topics: "Alle Atlas-Themen",
+      pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung"],
     },
   };
-  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html"];
+  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population.html"];
   const preferenceKey = "site-language";
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
@@ -72,6 +72,7 @@
     "python-overview": ["Python", "Python", "Python"],
     "sql-overview": ["SQL", "SQL", "SQL"],
     "git-overview": ["Git", "Git", "Git"],
+    "publishing-overview": ["Data Publishing & CMS Integration", "Publication de données et intégration CMS", "Datenpublikation und CMS-Integration"],
     "other-tools": ["Tool Directory", "Répertoire des outils", "Werkzeugverzeichnis"],
   };
   document.querySelectorAll("a.data-disciplines-overview-link").forEach((link) => {
@@ -176,6 +177,22 @@
   if (toolsDropdown) {
     toolsDropdown.parentElement.classList.add("tools-nav");
     enableHoverDropdown(toolsDropdown);
+  }
+  const demoDropdown = navbar.querySelector("#nav-menu-demo");
+  if (demoDropdown) {
+    demoDropdown.parentElement.classList.add("demo-nav");
+    const text = demoDropdown.querySelector(".menu-text");
+    if (text) text.classList.add("visually-hidden");
+    const demoHome = document.createElement("a");
+    demoHome.className = "nav-link demo-home-link";
+    demoHome.href = new URL(localizedPath(active, "demos/luxembourg-population.html"), root).href;
+    demoHome.textContent = labels[active].demo;
+    demoHome.classList.toggle("active", path === "demos/luxembourg-population.html");
+    if (path === "demos/luxembourg-population.html") demoHome.setAttribute("aria-current", "page");
+    demoDropdown.before(demoHome);
+    demoDropdown.setAttribute("aria-label", { en: "Open Demo menu", fr: "Ouvrir le menu Démo", de: "Demo-Menü öffnen" }[active]);
+    demoDropdown.classList.toggle("active", path === "experiments.html");
+    enableHoverDropdown(demoDropdown);
   }
 
   const languageLinks = { English: "en", Français: "fr", Deutsch: "de" };

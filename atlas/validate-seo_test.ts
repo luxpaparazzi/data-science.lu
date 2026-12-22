@@ -66,6 +66,9 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/robots.txt", "User-agent: *\nAllow: /\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
+    await write("_site/index.html", page(`${origin}/`, '<img src="/image.png" alt="Value > threshold">'));
+    const comparisonAlt = await run();
+    if (!comparisonAlt.success) throw new Error(`Comparison in image alt rejected: ${comparisonAlt.error}`);
     await write("_site/image.svg", '<svg width="400" height="766" viewBox="0 0 800 1532"></svg>');
     await write("_site/index.html", page(`${origin}/`, '<img src="/image.png" alt="Example">', false, true));
     const scaledSvg = await run();

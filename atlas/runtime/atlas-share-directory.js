@@ -24,6 +24,13 @@ const hashtag = document.getElementById("share-filter-hashtag");
 const count = document.getElementById("share-filter-count");
 const filters = [kind, language, category, hashtag];
 const keys = ["type", "language", "category", "hashtag"];
+for (const type of ["social", "download", "pinterest"]) {
+  const control = document.getElementById(`share-image-${type}`);
+  const figures = document.querySelectorAll(`[data-share-image="${type}"]`);
+  const update = () => figures.forEach((figure) => { figure.hidden = !control.checked; });
+  control.addEventListener("change", update);
+  update();
+}
 for (
   const [select, values] of [
     [category, cards.map((card) => card.dataset.category)],

@@ -1,0 +1,47 @@
+.paired #quarto-margin-sidebar {
+  display: none !important;
+}
+.paired #quarto-document-content {
+  grid-column: body-content-start / page-end !important;
+}
+main#quarto-document-content {
+  margin-top: 8px;
+  font-size: 16px;
+}
+main h1 {
+  font-size: 1.55rem;
+}
+main h3 {
+  font-size: 1.18rem;
+}
+.cell {
+  position: relative;
+  padding-left: 4.6em;
+  margin: 12px 0;
+}
+.cell::before {
+  content: "In [" attr(data-execution_count) "]:";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  font: 13px monospace;
+  color: #34599c;
+}
+.cell .cell-code {
+  background: #f5f6f8;
+  border: 1px solid #dfe3e9;
+  border-radius: 4px;
+}
+.cell .cell-output {
+  border-left: 2px solid #beddd8;
+  padding-left: 9px;
+  margin: 5px 0 12px;
+}
+@media (max-width: 550px) {
+  .cell {
+    padding: 28px 0 0;
+  }
+  .cell::before {
+    top: 3px;
+  }
+}

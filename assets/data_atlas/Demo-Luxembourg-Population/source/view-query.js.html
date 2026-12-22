@@ -1,0 +1,100 @@
+<!doctype html><meta charset="utf-8"><title>query.js</title><style>pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f0f0f0; }
+.highlight .c { color: #60A0B0; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #007020; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #007020 } /* Comment.Preproc */
+.highlight .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #F00 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #00A000 } /* Generic.Inserted */
+.highlight .go { color: #888 } /* Generic.Output */
+.highlight .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #007020 } /* Keyword.Pseudo */
+.highlight .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #902000 } /* Keyword.Type */
+.highlight .m { color: #40A070 } /* Literal.Number */
+.highlight .s { color: #4070A0 } /* Literal.String */
+.highlight .na { color: #4070A0 } /* Name.Attribute */
+.highlight .nb { color: #007020 } /* Name.Builtin */
+.highlight .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.highlight .no { color: #60ADD5 } /* Name.Constant */
+.highlight .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #007020 } /* Name.Exception */
+.highlight .nf { color: #06287E } /* Name.Function */
+.highlight .nl { color: #002070; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #BB60D5 } /* Name.Variable */
+.highlight .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #40A070 } /* Literal.Number.Bin */
+.highlight .mf { color: #40A070 } /* Literal.Number.Float */
+.highlight .mh { color: #40A070 } /* Literal.Number.Hex */
+.highlight .mi { color: #40A070 } /* Literal.Number.Integer */
+.highlight .mo { color: #40A070 } /* Literal.Number.Oct */
+.highlight .sa { color: #4070A0 } /* Literal.String.Affix */
+.highlight .sb { color: #4070A0 } /* Literal.String.Backtick */
+.highlight .sc { color: #4070A0 } /* Literal.String.Char */
+.highlight .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.highlight .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #4070A0 } /* Literal.String.Double */
+.highlight .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.highlight .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.highlight .sx { color: #C65D09 } /* Literal.String.Other */
+.highlight .sr { color: #235388 } /* Literal.String.Regex */
+.highlight .s1 { color: #4070A0 } /* Literal.String.Single */
+.highlight .ss { color: #517918 } /* Literal.String.Symbol */
+.highlight .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #06287E } /* Name.Function.Magic */
+.highlight .vc { color: #BB60D5 } /* Name.Variable.Class */
+.highlight .vg { color: #BB60D5 } /* Name.Variable.Global */
+.highlight .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.highlight .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.highlight .il { color: #40A070 } /* Literal.Number.Integer.Long */body,.highlight{background:#f8fafc;color:#163548}body{margin:0}pre{font:13px/1.53 monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:0;padding:14px;counter-reset:line}</style><div class="highlight"><pre><span></span><span class="k">import</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">duckdb</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./vendor/duckdb.js'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="nx">engineURL</span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./load-engine.js'</span><span class="p">;</span>
+<span class="k">export</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">connect</span><span class="p">(</span><span class="nx">update</span><span class="p">){</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">engine</span><span class="o">=</span><span class="k">await</span><span class="w"> </span><span class="nx">engineURL</span><span class="p">(</span><span class="nx">update</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">update</span><span class="p">({</span><span class="nx">phase</span><span class="o">:</span><span class="s1">'Starting DuckDB in the browser'</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">worker</span><span class="o">=</span><span class="ow">new</span><span class="w"> </span><span class="nx">Worker</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="s1">'./vendor/duckdb-browser-mvp.worker.js'</span><span class="p">,</span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">url</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">db</span><span class="o">=</span><span class="ow">new</span><span class="w"> </span><span class="nx">duckdb</span><span class="p">.</span><span class="nx">AsyncDuckDB</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">duckdb</span><span class="p">.</span><span class="nx">VoidLogger</span><span class="p">(),</span><span class="nx">worker</span><span class="p">);</span>
+<span class="w">  </span><span class="k">try</span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="p">{</span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">engine</span><span class="p">.</span><span class="nx">url</span><span class="p">)}</span><span class="k">finally</span><span class="p">{</span><span class="nx">URL</span><span class="p">.</span><span class="nx">revokeObjectURL</span><span class="p">(</span><span class="nx">engine</span><span class="p">.</span><span class="nx">url</span><span class="p">)}</span>
+<span class="w">  </span><span class="nx">update</span><span class="p">({</span><span class="nx">phase</span><span class="o">:</span><span class="s1">'Loading the Parquet extension'</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">con</span><span class="o">=</span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">connect</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">repo</span><span class="o">=</span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="s1">'./vendor/extensions'</span><span class="p">,</span><span class="k">import</span><span class="p">.</span><span class="nx">meta</span><span class="p">.</span><span class="nx">url</span><span class="p">).</span><span class="nx">href</span><span class="p">.</span><span class="nx">replaceAll</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span><span class="s2">"''"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">con</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"SET custom_extension_repository='"</span><span class="o">+</span><span class="nx">repo</span><span class="o">+</span><span class="s2">"'"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">con</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"LOAD parquet"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">update</span><span class="p">({</span><span class="nx">phase</span><span class="o">:</span><span class="s2">"Preparing 1,600 observations"</span><span class="p">});</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="o">=</span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'./data/population.parquet'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="p">(</span><span class="o">!</span><span class="nx">file</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="k">throw</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Missing population extract'</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">registerFileBuffer</span><span class="p">(</span><span class="s1">'population.parquet'</span><span class="p">,</span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">file</span><span class="p">.</span><span class="nx">arrayBuffer</span><span class="p">()));</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">con</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"CREATE TABLE wide AS SELECT * FROM read_parquet('population.parquet')"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">selects</span><span class="o">=</span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="nx">length</span><span class="o">:</span><span class="mf">16</span><span class="p">},(</span><span class="nx">_</span><span class="p">,</span><span class="nx">i</span><span class="p">)=&gt;</span><span class="sb">`SELECT code, municipality, canton,</span>
+<span class="sb">      </span><span class="si">${</span><span class="mf">2011</span><span class="o">+</span><span class="nx">i</span><span class="si">}</span><span class="sb"> AS yr, y</span><span class="si">${</span><span class="mf">2011</span><span class="o">+</span><span class="nx">i</span><span class="si">}</span><span class="sb"> AS residents FROM wide`</span><span class="p">);</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">con</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="s2">"CREATE TABLE observations AS "</span><span class="o">+</span><span class="nx">selects</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s2">" UNION ALL "</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="nx">query</span><span class="o">:</span><span class="k">async</span><span class="w"> </span><span class="nx">sql</span><span class="p">=&gt;(</span><span class="k">await</span><span class="w"> </span><span class="nx">con</span><span class="p">.</span><span class="nx">query</span><span class="p">(</span><span class="nx">sql</span><span class="p">)).</span><span class="nx">toArray</span><span class="p">().</span><span class="nx">map</span><span class="p">(</span><span class="nx">row</span><span class="p">=&gt;</span><span class="nx">row</span><span class="p">.</span><span class="nx">toJSON</span><span class="p">()),</span><span class="nx">saved</span><span class="o">:</span><span class="nx">engine</span><span class="p">.</span><span class="nx">saved</span><span class="p">};</span>
+<span class="w">  </span><span class="p">}</span><span class="k">catch</span><span class="p">(</span><span class="nx">error</span><span class="p">){</span><span class="nx">worker</span><span class="p">.</span><span class="nx">terminate</span><span class="p">();</span><span class="k">throw</span><span class="w"> </span><span class="nx">error</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>

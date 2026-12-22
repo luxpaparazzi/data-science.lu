@@ -18,7 +18,7 @@ Deno.test("catalogue traversal keeps grouped topics before chapter follow-ups", 
   }
 });
 
-Deno.test("Atlas blog entries preserve articles and use editorial dates and keywords", async () => {
+Deno.test("Atlas blog entries use selected statuses and editorial excerpts", async () => {
   const root = await Deno.makeTempDir();
   const write = async (path: string, value: string) => {
     const full = `${root}/${path}`;
@@ -36,13 +36,17 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
     editorial: {
       created_on: "2025-01-02", creation_basis: "first_recorded", last_major_update_on: updated,
       change_type: updated ? "updated" : "new", blog_status: updated ? "updated" : "new",
-      change_summary: ["First change.", "More detail."],
+      change_summary: ["First change.", "More detail."], blog_excerpt: `Excerpt ${id}.`,
     },
   });
   try {
     const differentStatus = topic("relabelled", null);
     differentStatus.editorial.blog_status = "updated";
     await write("assets/data_atlas/infographics.json", JSON.stringify({
+      blog_policy: { include_statuses: ["new", "updated"], card: {
+        fields: ["blog_category", "date", "seo.h1", "editorial.blog_excerpt"],
+        max_keywords: 0, max_hashtags: 0, show_image: false, show_status: false,
+      } },
       root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],
       chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04"), differentStatus] }] }],
     }));
@@ -69,21 +73,18 @@ Deno.test("Atlas blog entries preserve articles and use editorial dates and keyw
       if (contents.length !== 5 || contents[0] !== "/article.qmd" || contents[1].title !== "Curated") {
         throw new Error(`Articles lost or entries duplicated for ${language}`);
       }
-      for (const [index, id, date, label] of [
-        [2, "updated", "2026-03-04", "updated"],
-        [3, "new", "2025-01-02", "new"],
-        [4, "relabelled", "2025-01-02", "updated"],
+      for (const [index, id, date] of [
+        [2, "updated", "2026-03-04"],
+        [3, "new", "2025-01-02"],
+        [4, "relabelled", "2025-01-02"],
       ] as const) {
         const entry = contents[index];
-        const image = `/data-atlas/png/${id}_pinterest.png`;
-        const imageAlt = `Pinterest ${id}`;
         if (entry.title !== `Title ${id}` || entry.date !== date ||
-            entry.path !== `/data-atlas/${id}/` || entry.image !== image || entry["image-alt"] !== imageAlt ||
-            entry.description !== "First change. More detail." ||
+            entry.path !== `/data-atlas/${id}/` || "image" in entry || "atlas-change-type" in entry ||
+            entry.description !== `Excerpt ${id}.` ||
             JSON.stringify(entry.categories) !== JSON.stringify(["Statistics"]) ||
             JSON.stringify(entry["atlas-keywords"]) !== JSON.stringify(["Data", "Analysis"]) ||
-            JSON.stringify(entry["atlas-hashtags"]) !== JSON.stringify(["DataScienceLU", "Data"]) ||
-            entry["atlas-change-type"] !== label) {
+            JSON.stringify(entry["atlas-hashtags"]) !== JSON.stringify(["DataScienceLU", "Data"])) {
           throw new Error(`Incorrect ${language} blog entry for ${id}`);
         }
       }

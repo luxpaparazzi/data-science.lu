@@ -1,0 +1,91 @@
+source,action,run,no_cache_ms,cached_ms
+Parquet unsorted,Open,1,49.800,33.300
+Parquet unsorted,Filter,1,33.200,33.500
+Parquet unsorted,Drill,1,33.300,33.400
+CSV,Open,1,316.400,33.500
+CSV,Filter,1,283.300,33.300
+CSV,Drill,1,319.900,30.100
+Parquet,Open,1,66.700,33.600
+Parquet,Filter,1,33.500,35.500
+Parquet,Drill,1,33.500,33.000
+SQLite SQL,Open,1,216.200,33.400
+SQLite SQL,Filter,1,99.800,33.700
+SQLite SQL,Drill,1,32.900,33.200
+DuckDB SQL,Open,1,66.700,33.100
+DuckDB SQL,Filter,1,33.200,33.400
+DuckDB SQL,Drill,1,33.100,33.300
+JSON Lines,Open,1,483.400,33.400
+JSON Lines,Filter,1,483.200,33.400
+JSON Lines,Drill,1,499.700,35.400
+SQLite SQL,Open,2,216.900,32.900
+SQLite SQL,Filter,2,117.000,33.100
+SQLite SQL,Drill,2,33.200,33.300
+Parquet,Open,2,35.700,31.100
+Parquet,Filter,2,33.400,33.200
+Parquet,Drill,2,33.400,33.300
+JSON Lines,Open,2,516.600,33.300
+JSON Lines,Filter,2,599.900,33.300
+JSON Lines,Drill,2,483.300,33.300
+CSV,Open,2,449.900,33.200
+CSV,Filter,2,299.900,33.500
+CSV,Drill,2,336.400,30.800
+DuckDB SQL,Open,2,66.200,33.300
+DuckDB SQL,Filter,2,33.400,33.300
+DuckDB SQL,Drill,2,33.300,33.000
+Parquet unsorted,Open,2,102.400,33.700
+Parquet unsorted,Filter,2,33.600,33.200
+Parquet unsorted,Drill,2,31.200,33.200
+JSON Lines,Open,3,499.900,33.400
+JSON Lines,Filter,3,450.000,33.400
+JSON Lines,Drill,3,483.000,33.400
+SQLite SQL,Open,3,283.700,33.100
+SQLite SQL,Filter,3,116.400,33.500
+SQLite SQL,Drill,3,33.200,33.200
+DuckDB SQL,Open,3,66.600,33.400
+DuckDB SQL,Filter,3,33.600,33.200
+DuckDB SQL,Drill,3,33.400,33.100
+CSV,Open,3,349.800,33.400
+CSV,Filter,3,316.600,33.400
+CSV,Drill,3,316.800,32.600
+Parquet,Open,3,66.800,33.200
+Parquet,Filter,3,33.300,33.300
+Parquet,Drill,3,40.100,26.200
+Parquet unsorted,Open,3,66.600,33.100
+Parquet unsorted,Filter,3,33.500,33.300
+Parquet unsorted,Drill,3,33.200,33.200
+CSV,Open,4,350.000,33.300
+CSV,Filter,4,300.200,33.100
+CSV,Drill,4,333.300,33.300
+Parquet unsorted,Open,4,66.700,33.200
+Parquet unsorted,Filter,4,33.800,32.800
+Parquet unsorted,Drill,4,33.500,33.300
+JSON Lines,Open,4,466.600,33.400
+JSON Lines,Filter,4,466.400,33.300
+JSON Lines,Drill,4,483.300,33.400
+DuckDB SQL,Open,4,66.700,33.300
+DuckDB SQL,Filter,4,33.300,33.400
+DuckDB SQL,Drill,4,33.200,33.300
+Parquet,Open,4,66.700,33.400
+Parquet,Filter,4,33.500,33.400
+Parquet,Drill,4,33.300,33.200
+SQLite SQL,Open,4,250.400,32.900
+SQLite SQL,Filter,4,100.300,32.900
+SQLite SQL,Drill,4,33.200,33.400
+JSON Lines,Open,5,450.000,33.800
+JSON Lines,Filter,5,466.500,33.400
+JSON Lines,Drill,5,499.900,33.400
+Parquet unsorted,Open,5,66.800,33.200
+Parquet unsorted,Filter,5,66.800,33.300
+Parquet unsorted,Drill,5,33.500,33.300
+Parquet,Open,5,66.600,33.200
+Parquet,Filter,5,33.300,33.400
+Parquet,Drill,5,33.100,33.200
+SQLite SQL,Open,5,216.400,33.500
+SQLite SQL,Filter,5,100.000,33.400
+SQLite SQL,Drill,5,33.400,33.100
+CSV,Open,5,383.200,33.200
+CSV,Filter,5,316.600,33.300
+CSV,Drill,5,316.500,33.700
+DuckDB SQL,Open,5,66.600,33.400
+DuckDB SQL,Filter,5,33.000,33.200
+DuckDB SQL,Drill,5,33.400,33.200

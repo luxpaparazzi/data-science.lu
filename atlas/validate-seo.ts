@@ -6,7 +6,7 @@ const fail = (message: string): never => { throw new Error(`SEO validation: ${me
 const attrs = (tag: string) => new Map(
   [...tag.matchAll(/([\w:.-]+)\s*=\s*(["'])(.*?)\2/g)].map((match) => [match[1].toLowerCase(), match[3].replaceAll("&amp;", "&")]),
 );
-const tags = (html: string, name: string) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "gi"))].map((match) => attrs(match[0]));
+const tags = (html: string, name: string) => [...html.matchAll(new RegExp(`<${name}\\b(?:[^>"']|"[^"]*"|'[^']*')*>`, "gi"))].map((match) => attrs(match[0]));
 const localFile = (url: string) => {
   const parsed = new URL(url);
   if (parsed.origin !== origin) fail(`Non-canonical local URL: ${url}`);

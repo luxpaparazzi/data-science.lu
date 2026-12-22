@@ -1,28 +1,37 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
-import { buildAtlasPages } from "./build-atlas-pages.ts";
+import { buildAtlasPages, exampleTechnologies } from "./build-atlas-pages.ts";
+
+Deno.test("Atlas display choices use example section technologies", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const technologies = exampleTechnologies(catalog.sections, createStaticAtlasRenderer(catalog).pages);
+  if (!technologies.includes("Publishing") || technologies.includes("Shell")) {
+    throw new Error(`Unexpected Atlas display technologies: ${technologies.join(", ")}`);
+  }
+});
 
 Deno.test("Atlas titles open branches without collapsing them; arrows toggle them", async () => {
   const source = await Deno.readTextFile("atlas/atlas-page.js");
   const body = source.match(/tree\.addEventListener\("click", \(event\) => \{([\s\S]*?)\n\}\);/)?.[1];
   if (!body) throw new Error("Missing Atlas disclosure handler");
-  const maps = () => ({ chapters: new Map<string, boolean>(), groups: new Map<string, boolean>() });
+  const maps = () => ({ roots: new Map<string, boolean>(), chapters: new Map<string, boolean>(), groups: new Map<string, boolean>() });
   const navigationState = maps(), searchState = maps();
   const searchInput = { value: "" };
   const chapter = { dataset: { treeChapter: "engineering" }, open: true };
   const group = { dataset: { treeGroup: "databases" }, open: true };
-  const tree = { querySelectorAll: () => [chapter, group].filter((details) => details.open) };
+  const root = { dataset: { treeRoot: "data_disciplines" }, open: true };
+  const tree = { querySelectorAll: () => [root, chapter, group].filter((details) => details.open) };
   const click = new Function("tree", "searchInput", "searchState", "navigationState",
     `return (event) => {${body}\n};`)(tree, searchInput, searchState, navigationState);
-  const event = (details: typeof chapter | typeof group, link: boolean) => ({
+  const event = (details: typeof chapter | typeof group | typeof root, link: boolean) => ({
     button: 0,
     target: { closest: (selector: string) => selector === "summary"
       ? { parentElement: details } : link ? {} : null },
   });
 
   click(event(group, true));
-  if (!group.open || navigationState.chapters.get("engineering") !== true ||
+  if (!group.open || navigationState.roots.get("data_disciplines") !== true || navigationState.chapters.get("engineering") !== true ||
       navigationState.groups.get("databases") !== true) {
     throw new Error("Following an open title must preserve its open ancestors and group");
   }
@@ -41,6 +50,27 @@ Deno.test("Atlas titles open branches without collapsing them; arrows toggle the
   click(event(group, true));
   if (searchState.groups.get("databases") !== true || navigationState.groups.get("databases") !== true) {
     throw new Error("Title navigation from search must preserve expanded groups");
+  }
+});
+
+Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const renderer = createStaticAtlasRenderer(catalog);
+  const navigation = {
+    chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
+    pages: renderer.pages.map((page: { id: string; name: string; c?: { id: string }; g?: { landing: string }; gap?: object }) => ({
+      id: page.id, name: page.name, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+    })),
+  };
+  const html = renderAtlasNavigation(navigation, "tools-overview", new Set());
+  const root = html.indexOf('<details data-tree-root="data_disciplines"');
+  const tools = html.indexOf('<details data-tree-chapter="tools"');
+  const finalDiscipline = html.lastIndexOf('<details data-tree-chapter="machine-learning"');
+  if (root < 0 || finalDiscipline < root || tools < finalDiscipline ||
+      !html.slice(finalDiscipline, tools).endsWith("</details></details>") ||
+      !html.includes('class="atlas-tree-group">Data disciplines</div>') ||
+      !html.includes('class="atlas-tree-group">Shared methods</div>')) {
+    throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
   }
 });
 
@@ -183,8 +213,10 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display:</span>') ||
         !firstHtml.includes('id="prefs" role="group" aria-labelledby="atlas-display-label"') ||
         !firstHtml.includes('value="Tools"> Tools</label>') ||
-        !firstHtml.includes('value="External resources" aria-label="External sources"> Ext.Sources</label>')) {
-      throw new Error("The Atlas display controls must include Tools and External sources");
+        !firstHtml.includes('value="External resources" aria-label="External sources"> Ext.Sources</label>') ||
+        !firstHtml.includes('value="Publishing"> Publishing</label>') ||
+        firstHtml.includes('value="Shell"> Shell</label>')) {
+      throw new Error("The Atlas display controls must use section technologies without exposing Shell as a category");
     }
     const sharedScript = await Deno.readTextFile(`${root}/atlas-page.js`);
     const sharedJson = sharedScript.match(/const sharedData = (.*);/)?.[1];

@@ -111,25 +111,46 @@
     "label": "Website-Leitfaden"
   },
   "/experiments.html": {
-    "title": "Data Science Experiments",
+    "title": "Testing",
     "description": "Practical data explorations, their supporting notebooks, and ideas for future work.",
     "image": "experiments.png",
-    "image_alt": "Data Science Experiments: practical data explorations and notebooks",
-    "label": "Experiments"
+    "image_alt": "Testing: practical data explorations and notebooks",
+    "label": "Testing"
   },
   "/fr/experiments.html": {
-    "title": "Expériences",
+    "title": "Tests",
     "description": "Explorations pratiques, notebooks associés et idées pour la suite.",
     "image": "experiments-fr.png",
-    "image_alt": "Expériences : explorations pratiques et notebooks",
-    "label": "Expériences"
+    "image_alt": "Tests : explorations pratiques et notebooks",
+    "label": "Tests"
   },
   "/de/experiments.html": {
-    "title": "Experimente",
+    "title": "Testing",
     "description": "Praktische Datenexplorationen, zugehörige Notebooks und Ideen für weitere Arbeiten.",
     "image": "experiments-de.png",
-    "image_alt": "Experimente: Datenexplorationen und Notebooks",
-    "label": "Experimente"
+    "image_alt": "Testing: Datenexplorationen und Notebooks",
+    "label": "Testing"
+  },
+  "/demos/luxembourg-population.html": {
+    "title": "Luxembourg Population",
+    "description": "Follow Luxembourg population data from public records to an interactive report.",
+    "image": "luxembourg-population.png",
+    "image_alt": "Luxembourg Population: public data and an interactive report",
+    "label": "Luxembourg Population"
+  },
+  "/fr/demos/luxembourg-population.html": {
+    "title": "Population luxembourgeoise",
+    "description": "Suivez les données sur la population luxembourgeoise jusqu'au rapport interactif.",
+    "image": "luxembourg-population-fr.png",
+    "image_alt": "Population luxembourgeoise : données publiques et rapport interactif",
+    "label": "Population luxembourgeoise"
+  },
+  "/de/demos/luxembourg-population.html": {
+    "title": "Luxemburger Bevölkerung",
+    "description": "Verfolgen Sie Luxemburger Bevölkerungsdaten bis zum interaktiven Bericht.",
+    "image": "luxembourg-population-de.png",
+    "image_alt": "Luxemburger Bevölkerung: öffentliche Daten und interaktiver Bericht",
+    "label": "Luxemburger Bevölkerung"
   },
   "/Analysis/salary_evolution_notebook.html": {
     "title": "Salary evolution: an analysis starting point",

@@ -14,6 +14,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const source = JSON.parse(await Deno.readTextFile(catalog));
     source.root_pages[0].editorial.creation_basis = "confirmed";
     await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify(source));
+    await Deno.mkdir(`${root}/assets/data_atlas/png`, { recursive: true });
+    for (const image of [source.applied_project.demo_page.open_graph, source.applied_project.demo_page.pinterest]) {
+      await Deno.copyFile(new URL(`../assets/data_atlas/${image.image_path}`, import.meta.url), `${root}/assets/data_atlas/${image.image_path}`);
+    }
     const topics = [
       ...source.root_pages,
       ...source.chapters.flatMap((chapter: {
@@ -41,8 +45,20 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       }
       await Deno.copyFile(new URL(`../assets/data_atlas/${path}`, import.meta.url), `${root}/_site/assets/data_atlas/${path}`);
     }
+    await write("_site/data-atlas/preserved-generated/index.html", "keep this generated page");
+    await write("_site/assets/data_atlas/metadata/heads/publishing-overview.html", "generated head");
+    await write("_site/assets/data_atlas/templates/full-demo/index.html", "template");
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
     await write("assets/data_atlas/sample_data/project/pyproject.toml", "[project]\n");
+    await Deno.writeFile(`${root}/assets/data_atlas/sample_data/project/example.bin`, new Uint8Array([0, 1, 255]));
+    await write("assets/data_atlas/Demo-Luxembourg-Population/index.html", "demo");
+    await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
+    await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
+    await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/nested.js", "worker");
+    await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/engine.json", '{"path":"engine-test.bin"}');
+    await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/vendor/engine-test.bin`, new Uint8Array([31, 139, 0, 255]));
+    await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/duckdb-mvp.wasm", "obsolete");
+    await write("assets/data_atlas/Demo-Luxembourg-Population/source/reshape.sql", "obsolete");
     const reader = "<!doctype html><title>Unchanged reader</title>";
     await write("_site/assets/data_atlas/index.html", reader);
     await write("atlas/runtime/atlas-reader.html", "<!doctype html><title>Site reader</title>");
@@ -67,6 +83,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       "/fr/index.html": social,
       "/de/index.html": social,
       "/blog.html": { ...social, title: "Blog | Data-Science.lu", description: "Atlas history" },
+      "/demos/luxembourg-population.html": social,
       "/data-atlas/index.html": social,
       "/atlas-topics.html": social,
       "/demo.html": social,
@@ -87,6 +104,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/fr/index.html", '<html lang="fr"><head><title>Accueil</title><link rel="canonical" href="https://www.data-science.lu/fr/index.html"></head><body></body></html>');
     await write("_site/de/index.html", '<html lang="de"><head><title>Start</title><link rel="canonical" href="https://www.data-science.lu/de/index.html"></head><body></body></html>');
     await write("_site/blog.html", '<html><head><title>Blog</title><link rel="canonical" href="https://www.data-science.lu/blog.html"></head><body></body></html>');
+    await write("_site/demos/luxembourg-population.html", '<html><head><title>Demo</title><link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population.html"></head><body></body></html>');
     await write("_site/data-atlas/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas/index.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/atlas-topics.html", '<html><head><title>Topics</title></head><body><!-- atlas-topics:start --><!-- atlas-topics:end --></body></html>');
     for (const prefix of ["", "fr/", "de/"]) {
@@ -102,6 +120,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       <url><loc>https://www.data-science.lu/fr/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/index.html</loc></url>
       <url><loc>https://www.data-science.lu/blog.html</loc></url>
+      <url><loc>https://www.data-science.lu/demos/luxembourg-population.html</loc></url>
       <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
       <url><loc>https://www.data-science.lu/demo.html</loc></url>
       <url><loc>https://www.data-science.lu/fr/demo.html</loc></url>
@@ -127,6 +146,13 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/index.html`) !== reader) {
       throw new Error("The supplied atlas resource was modified");
     }
+    for (const prefix of ["", "fr/", "de/"]) {
+      const redirect = await Deno.readTextFile(`${root}/_site/${prefix}demo/luxembourg-population.html`);
+      if (!redirect.includes(`href="https://www.data-science.lu/${prefix}demos/luxembourg-population.html"`) ||
+          !redirect.includes(`location.replace("/${prefix}demos/luxembourg-population.html"+location.search+location.hash)`)) {
+        throw new Error(`The old ${prefix}population URL must redirect with its search and fragment`);
+      }
+    }
     if (await Deno.readTextFile(`${root}/_site/assets/atlas-catalog.js`) !== "site runtime") {
       throw new Error("The Atlas runtime was not published at its existing URL");
     }
@@ -139,8 +165,76 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (await Deno.readTextFile(`${root}/_site/sample_data/project/pyproject.toml`) !== "[project]\n") {
       throw new Error("Nested sample data was not published");
     }
+    if ([...(await Deno.readFile(`${root}/_site/sample_data/project/example.bin`))].join() !== "0,1,255") {
+      throw new Error("Binary sample data must be published byte-for-byte");
+    }
+    if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/index.html`) !== "demo" ||
+        await Deno.readTextFile(`${root}/_site/assets/population-share-demo.js`) !== "export const share = true;" ||
+        await Deno.readTextFile(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/vendor/nested.js`) !== "worker" ||
+        await Deno.readTextFile(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/vendor/engine.json`) !== '{"path":"engine-test.bin"}' ||
+        [...await Deno.readFile(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`)].join() !== "0,1,255" ||
+        [...await Deno.readFile(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/vendor/engine-test.bin`)].join() !== "31,139,0,255") {
+      throw new Error("Demo files and nested binary assets must be published unchanged");
+    }
+    for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
+      if (await Deno.readTextFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/${path}`) !== "obsolete") {
+        throw new Error("Supplied files must remain unchanged");
+      }
+      try {
+        await Deno.stat(`${root}/_site/assets/data_atlas/templates`);
+        throw new Error("Demo templates must not be published");
+      } catch (error) {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      }
+      const demoHtml = await Deno.readTextFile(`${root}/_site/demos/luxembourg-population.html`);
+      if (!demoHtml.includes(`content="${source.applied_project.demo_page.open_graph.image_url}"`) ||
+          !demoHtml.includes('property="og:url" content="https://www.data-science.lu/demos/luxembourg-population.html"') ||
+          !demoHtml.includes(`content="${source.applied_project.demo_page.pinterest.image_url}"`) ||
+          !demoHtml.includes('name="share:caption"')) {
+        throw new Error("Demo page must publish catalogue sharing metadata at its canonical URL");
+      }
+      try {
+        await Deno.stat(`${root}/_site/assets/data_atlas/Demo-Luxembourg-Population/${path}`);
+        throw new Error(`Obsolete demo file was published: ${path}`);
+      } catch (error) {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      }
+    }
     if (new Set(topics.map((topic: { id: string }) => topic.id)).size !== topics.length) {
       throw new Error("Atlas topic IDs must be unique");
+    }
+    const tools = source.chapters.find((chapter: { id: string }) => chapter.id === "tools");
+    const expectedTools = [
+      tools.landing_page,
+      ...tools.groups.flatMap((group: { landing_page: { id: string }; infographics: { id: string }[]; further?: { id: string } }) =>
+        [group.landing_page, ...group.infographics, group.further].filter(Boolean)),
+      tools.other_tools,
+    ].map((topic: { id: string }) => topic.id);
+    const expectedToolIds = new Set(expectedTools);
+    const actualTools = topics.filter((topic: { id: string }) => expectedToolIds.has(topic.id))
+      .map((topic: { id: string }) => topic.id);
+    if (actualTools.join("\0") !== expectedTools.join("\0")) {
+      throw new Error(`Tools topics must follow group order, with the directory last: ${actualTools.join(", ")}`);
+    }
+    if (await Deno.readTextFile(`${root}/_site/data-atlas/preserved-generated/index.html`) !== "keep this generated page") {
+      throw new Error("Publishing must not clean previously generated pages");
+    }
+    if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/metadata/heads/publishing-overview.html`) !== "generated head") {
+      throw new Error("Publishing must preserve supplied metadata fragments");
+    }
+    const publishing = tools.groups.find((group: { landing_page: { id: string } }) =>
+      group.landing_page.id === "publishing-overview");
+    for (const [asset, output] of [
+      [publishing.landing_page.path, "data-atlas"],
+      [publishing.landing_page.png_path, "assets/data_atlas"],
+      [publishing.landing_page.open_graph.image_path, "data-atlas"],
+      [publishing.landing_page.pinterest.image_path, "data-atlas"],
+    ]) {
+      const sourceBytes = await Deno.readFile(new URL(`../assets/data_atlas/${asset}`, import.meta.url));
+      const outputBytes = await Deno.readFile(`${root}/_site/${output}/${asset}`);
+      if (sourceBytes.length !== outputBytes.length || sourceBytes.some((byte, index) => byte !== outputBytes[index])) {
+        throw new Error(`New Tools artwork was not published unchanged: ${asset}`);
+      }
     }
     for (const [alias, target] of Object.entries(source.page_aliases ?? {})) {
       for (const path of [`data-atlas/${alias}/index.html`, `share/${alias}.html`]) {
@@ -323,6 +417,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         throw new Error(`Incorrect sitemap modification date for ${topic.id}`);
       }
     }
+    let previousToolPosition = -1;
+    for (const id of expectedTools) {
+      const position = sitemap.indexOf(`<loc>https://www.data-science.lu/data-atlas/${id}/</loc>`);
+      if (position <= previousToolPosition) throw new Error(`Tools sitemap order is incorrect at ${id}`);
+      previousToolPosition = position;
+    }
     const topicsDirectory = await Deno.readTextFile(`${root}/_site/atlas-topics.html`);
     for (const topic of topics) {
       if (topicsDirectory.split(`href="${topic.share.url_path}"`).length !== 2) {
@@ -408,7 +508,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         !directory.includes('data-share-hashtag=') || !directory.includes('id="share-filter-category"') ||
         !directory.includes('id="share-filter-language"') || !directory.includes('id="share-filter-hashtag"') ||
         !directory.includes('<figcaption>Pinterest</figcaption>') ||
-        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 7 ||
+        !directory.includes('id="share-image-social" checked') ||
+        !directory.includes('id="share-image-download"') || !directory.includes('id="share-image-pinterest" checked') ||
+        !directory.includes('data-share-image="download" hidden><a href="/assets/data_atlas/png/data_disciplines.png"') ||
+        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 8 ||
         ["/demo.html", "/fr/demo.html", "/de/demo.html"].some((path) =>
           directory.includes(`href="${path}"`) || directory.includes(`"pageUrl":"https://www.data-science.lu${path}"`)) ||
         sitemap.includes("/sharable-pages.html")) {
@@ -418,6 +521,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/atlas-topics.html"'))?.[0];
     if (!topicsCard?.includes('<a href="/atlas-topics.html">Open page</a>')) {
       throw new Error("The Atlas topics sharing card must open the topics directory");
+    }
+    const demoCard = [...directory.matchAll(/<article class="share-directory-card"[^>]*>[\s\S]*?<\/article>/g)]
+      .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/demos/luxembourg-population.html"'))?.[0];
+    if (!demoCard?.includes(`src="/data-atlas/${source.applied_project.demo_page.open_graph.image_path}"`) ||
+        !demoCard.includes(`src="/data-atlas/${source.applied_project.demo_page.pinterest.image_path}"`)) {
+      throw new Error("The demo sharing card must use its published social and Pinterest images");
     }
     for (const [file, canonical] of [
       ["index.html", "https://www.data-science.lu/"],

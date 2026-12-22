@@ -4,7 +4,7 @@ body.data-atlas-page { padding-top: 0 !important; }
 #quarto-header { position: relative; flex: none; }
 .prototype-notice { flex: none; padding: .25rem .75rem; background: #fff2c7; color: #473800; font: 600 .8rem system-ui, sans-serif; }
 .atlas-view { flex: 1; min-height: 0; font: 14px/1.45 system-ui, sans-serif; color: #17364b; background: #f2f6fa; }
-.atlas-view > main { height: 100%; max-height: 100%; margin: 0; }
+.atlas-view > main { height: 100%; max-height: 100%; margin: 0 auto; }
 /* Quarto assigns non-sidebar asides to its margin grid with !important. */
 .atlas-view > main > #panel { grid-column: auto !important; }
 #content > button { display: block; margin: 1rem auto; }

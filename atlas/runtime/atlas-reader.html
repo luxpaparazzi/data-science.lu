@@ -3,21 +3,22 @@
 window.atlasReady = loadAtlas(async (catalog, all) => {
 const {toolItems,toolTable,enableToolFilters}=await import('./atlas-tools.js');
 const {experimentMarkup,initializeExperiments}=await import('./atlas-experiments.js');
+const {benchmarkMarkup}=await import('./atlas-benchmark.js');
 const {createAtlasRenderParts}=await import('./atlas-render-parts.js');
 const {createAtlasArt}=await import('./atlas-art.js');
 const {formatted}=await import('./atlas-code-format.js');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let current,expanded=false,last=0,searching=false;
-const navigationState={chapters:new Map(),groups:new Map()},searchState={chapters:new Map(),groups:new Map()};
-const treeState=()=>$('search').value?searchState:navigationState,link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;
+const navigationState={roots:new Map(),chapters:new Map(),groups:new Map()},searchState={roots:new Map(),chapters:new Map(),groups:new Map()};
+const treeState=()=>$('search').value?searchState:navigationState,link=(v,label,fragment,className)=>`<a${className?` class="${esc(className)}"`:''} href="#${esc(fragment||v.id)}">${esc(label??v.name)}</a>`;
 function matchesTopic(v,q){
  return JSON.stringify([v.name,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(catalog,v),v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
 }
 function tree(){let q=$('search').value.toLowerCase();
-if(!!q!==searching){searchState.chapters.clear();searchState.groups.clear();searching=!!q}
+if(!!q!==searching){searchState.roots.clear();searchState.chapters.clear();searchState.groups.clear();searching=!!q}
 const state=treeState(),isOpen=(map,id,active)=>map.has(id)?map.get(id):expanded||!!q||active;
 const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
-$('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
+const chapterMarkup=c=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&matchesTopic(v,q));
  if(!shown.length)return '';
@@ -30,13 +31,22 @@ $('tree').innerHTML=item(all[0])+catalog.chapters.map(c=>{
  return `<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(landing,g.name)}</summary>${rows.filter(v=>g.include_landing_in_list||v.id!==g.landing).map(v=>item(v)).join('')}</details>`
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
  return `<details data-tree-chapter="${esc(c.id)}" ${isOpen(state.chapters,c.id,current?.c===c)?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
-}).join('')}
+};
+let previousGroup;
+const branches=catalog.chapters.filter(c=>c.id!=='tools').map(c=>{
+ const body=chapterMarkup(c);if(!body)return '';
+ const label=c.navigation_group&&c.navigation_group!==previousGroup?'<div class="atlas-tree-group">'+esc(c.navigation_group)+'</div>':'';
+ previousGroup=c.navigation_group;return label+body;
+}).join('');
+const root=all[0],rootOpen=isOpen(state.roots,root.id,!current?.c||current.c.id!=='tools');
+$('tree').innerHTML=(branches?`<details data-tree-root="${esc(root.id)}" ${rootOpen?'open':''}><summary>${item(root)}</summary>${branches}</details>`:item(root))+catalog.chapters.filter(c=>c.id==='tools').map(chapterMarkup).join('')
+}
 $('tree').addEventListener('click',e=>{
  const summary=e.target.closest('summary'),details=summary?.parentElement;
- const chapter=details?.dataset.treeChapter,group=details?.dataset.treeGroup;
- if((!chapter&&!group)||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
- const open=!details.open;
- (chapter?treeState().chapters:treeState().groups).set(chapter||group,open);
+ const chapter=details?.dataset.treeChapter,group=details?.dataset.treeGroup,root=details?.dataset.treeRoot;
+ if((!root&&!chapter&&!group)||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ const open=e.target.closest('a')?true:!details.open;
+ (root?treeState().roots:chapter?treeState().chapters:treeState().groups).set(root||chapter||group,open);
  if(e.target.closest('a'))details.open=open;
 });
 function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
@@ -60,7 +70,7 @@ function wantPortrait(){
 }
 let usePortrait=wantPortrait();
 pane.dataset.layout=usePortrait?'portrait':'original';
-const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name}:v;
+const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,lesson_context:v.lesson_context}:v;
 const {art,spots}=createAtlasArt({catalog,byId});
 function updateArt(figure,v){
  if(v.wide?.length||figure.querySelector('.atlas-panel')){figure.innerHTML=art(v);return}
@@ -83,14 +93,15 @@ function downloads(v){
   $(id).removeAttribute('download');$(id).target='_blank';$(id).rel='noopener noreferrer'
  }
 }
-const techOf=(v,e)=>['Shell','Text','TOML'].includes(e.language)?(v.g?.name==='Git'?'Git':'Python'):e.language;
+const techOf=(v,e)=>catalog.sections.find(s=>s.id===e.section)?.technology||e.language;
 const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
 const settings=[...new Set([...technologies,'Tools','External resources'])];
 const prefKey='dataAtlas.openExamples';
 let wanted=new Set();
 try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>settings.includes(t)))}catch(error){console.warn('Could not read Atlas display preferences',error)}
 $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(t==='External resources'?'aria-label="External sources" ':'')+(wanted.has(t)?'checked':'')+'> '+esc(t==='External resources'?'Ext.Sources':t)+'</label>').join('');
-const {renderTopic}=createAtlasRenderParts({catalog,all,wanted,link,formatted,toolTable,art,edition,experimentMarkup});
+const exampleLink=(v,id,label)=>`<a data-atlas-example href="#${encodeURIComponent(id)}">${esc(label)}</a>`;
+const {renderTopic}=createAtlasRenderParts({catalog,all,wanted,link,exampleLink,formatted,toolTable,art,edition,experimentMarkup,benchmarkMarkup});
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
  if(!tech)return;
@@ -140,10 +151,20 @@ function go(i,push=true){
  if(push&&location.hash!=='#'+v.id)history.pushState(null,'','#'+v.id);
  $('panel').classList.remove('show');active(i);pane.scrollTop=pages[i].offsetTop
 }
-function route(){const alias=catalog.page_aliases?.[location.hash.slice(1)];if(alias)history.replaceState(null,'','#'+alias);go(Math.max(0,all.findIndex(v=>v.id===location.hash.slice(1))),false)}
+function showExample(id,push){
+ const target=$(id),index=target?pages.findIndex(page=>page.contains(target)):-1;
+ if(index<0||!target)return false;
+ if(push&&location.hash!=='#'+encodeURIComponent(id))history.pushState(null,'','#'+encodeURIComponent(id));
+ $('panel').classList.remove('show');active(index);
+ for(let node=target.parentElement;node&&node!==pane;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ target.focus({preventScroll:true});pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top-10;
+ return true;
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1));if(showExample(id,false))return;const alias=catalog.page_aliases?.[id];if(alias)history.replaceState(null,'','#'+alias);go(Math.max(0,all.findIndex(v=>v.id===(alias||id))),false)}
 history.scrollRestoration='manual';
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(a.hasAttribute('data-atlas-example')){e.preventDefault();showExample(decodeURIComponent(a.hash.slice(1)),true);return}
  const i=all.findIndex(v=>v.id===a.hash.slice(1));if(i>=0){e.preventDefault();go(i);if(current.c)tree()}
 });
 pane.onscroll=()=>{
@@ -156,8 +177,8 @@ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('menu').onclick=()=>$('panel').classList.toggle('show');$('search').oninput=tree;
 $('toggle').onclick=()=>{expanded=!expanded;document.querySelectorAll('#tree details').forEach(x=>{
  x.open=expanded;
- const chapter=x.dataset.treeChapter,group=x.dataset.treeGroup;
- if(chapter||group)(chapter?treeState().chapters:treeState().groups).set(chapter||group,expanded);
+ const chapter=x.dataset.treeChapter,group=x.dataset.treeGroup,root=x.dataset.treeRoot;
+ if(root||chapter||group)(root?treeState().roots:chapter?treeState().chapters:treeState().groups).set(root||chapter||group,expanded);
 })};
 function vertical(d,step){
  pane.scrollBy(0,d*step)

@@ -12,16 +12,36 @@ import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { Worker } from "node:worker_threads";
 
 test("declared and edited sample files are selected and validated", () => {
-  const available = ["data.csv", "patient_tools.py", "data.txt", "project/config.toml"];
+  const available = ["data.csv", "patient_tools.py", "data.txt", "project/config.toml", "Demo-Luxembourg-Population/data/rows.json"];
   const declared = [{ path: "sample_data/patient_tools.py", access: "local" }];
   assert.deepEqual(sampleFileNames('open("sample_data/data.csv")', declared, available), ["patient_tools.py", "data.csv"]);
   assert.deepEqual(sampleFileNames('base = "sample_data/"', [], available), available);
-  assert.deepEqual(sampleFileNames("print('edited')", declared, available, true), ["patient_tools.py", "data.csv", "data.txt", "project/config.toml"]);
+  assert.deepEqual(sampleFileNames("print('edited')", declared, available, true), ["patient_tools.py", "data.csv", "data.txt", "project/config.toml", "Demo-Luxembourg-Population/data/rows.json"]);
   assert.deepEqual(sampleFileNames('open("sample_data/project/config.toml")', declared, available), ["patient_tools.py", "project/config.toml"]);
   assert.throws(() => sampleFileNames("", [{ path: "sample_data/../data.csv" }], available), /Invalid sample file path/);
   assert.throws(() => sampleFileNames("", [{ path: "sample_data/project/../data.csv" }], available), /Invalid sample file path/);
   assert.throws(() => sampleFileNames("", [{ path: "sample_data/missing.csv" }], available), /not available/);
+  assert.deepEqual(sampleFileNames("", [{ path: "Demo-Luxembourg-Population/data/rows.json" }], available), ["Demo-Luxembourg-Population/data/rows.json"]);
+  assert.throws(() => sampleFileNames("", [{ path: "Demo-Luxembourg-Population/data/../rows.json" }], available), /Invalid sample file path/);
   assert.deepEqual(sampleFileNames('open("sample_data/new.csv", "w")', declared, available), ["patient_tools.py"]);
+});
+
+test("demo data files are staged at their declared paths", async () => {
+  const worker = new Worker(new URL("./atlas-build-worker.js", import.meta.url));
+  try {
+    const result = await new Promise((resolve, reject) => {
+      worker.once("message", resolve);
+      worker.once("error", reject);
+      worker.postMessage({
+        code: 'import json\nwith open("Demo-Luxembourg-Population/data/rows.json") as file:\n    print(len(json.load(file)))',
+        requiredFiles: [{ path: "Demo-Luxembourg-Population/data/rows.json", access: "local" }],
+      });
+    });
+    assert.equal(result.error, undefined);
+    assert.deepEqual(result.stdout, ["100"]);
+  } finally {
+    await worker.terminate();
+  }
 });
 
 test("nested sample files are staged for Python examples", async () => {
@@ -87,16 +107,24 @@ open("sample_data/data.csv", "w").write("changed")
 test("web import examples run against the browser sample adapter", async () => {
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const examples = atlasPages(catalog).find((page) => page.id === "web_api_data_import").examples;
-  const expected = ["CSV preview:", "HTTP status: 200", "Page title:", "API records:",
-    "Header prepared: True", "Collected rows: 6"];
+  const expected = new Map([
+    ["Inspect the saved SDMX response", "Dataflows:"],
+    ["Decode the JSON snapshot", "Population in 2026: 690959"],
+    ["Identify the dataset and its coverage", "Areas: 113"],
+    ["HTTP requests and status codes", "HTTP status: 200"],
+    ["Parse HTML with BeautifulSoup", "Page title:"],
+    ["Authentication and errors", "Header prepared: True"],
+    ["Cursor pagination — collect API results in a DataFrame", "Collected rows: 6"],
+  ]);
   const ready = loadPyodide();
-  for (const [index, example] of examples.entries()) {
+  for (const example of examples) {
     const files = Object.fromEntries(await Promise.all(example.required_files.map(async ({ path }) =>
-      [path.slice("sample_data/".length), await readFile(`assets/data_atlas/${path}`)])));
+      [path.startsWith("sample_data/") ? path.slice("sample_data/".length) : path, await readFile(`assets/data_atlas/${path}`)])));
     const result = await executePython(ready, `${example.setup}\n\n${example.code}`, files,
       example.required_files, example.required_packages);
     assert.equal(result.error, undefined, example.title);
-    assert.ok(result.stdout.some((line) => line.startsWith(expected[index])), example.title);
+    assert.ok(expected.has(example.title), example.title);
+    assert.ok(result.stdout.some((line) => line.startsWith(expected.get(example.title))), example.title);
   }
 });
 

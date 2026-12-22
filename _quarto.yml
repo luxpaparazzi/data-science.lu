@@ -10,12 +10,16 @@ project:
     - atlas/publish-direct-atlas.ts
     - atlas/fix-blog-feed.ts
     - atlas/validate-seo.ts
+    - atlas/build-jupyterlite.ts
   resources:
     - assets/home-data-wave.svg
     - assets/home-icons.svg
     - assets/home-disciplines.svg
     - assets/home-navigation-icons.svg
     - assets/site-navigation.js
+    - assets/population-demo.js
+    - assets/population-demo-frame.css
+    - assets/population-live.js
     - assets/profile_pic.png
     - assets/data_atlas
     - assets/social
@@ -46,6 +50,7 @@ website:
     type: express
   navbar:
     title: false
+    pinned: true
     logo: assets/data_atlas/data-science-lu-horizontal.svg
     left:
       - text: "The data atlas"
@@ -82,8 +87,14 @@ website:
             text: SQL
           - href: /data-atlas/git-overview/
             text: Git
-      - href: experiments.qmd
-        text: Experiments
+          - href: /data-atlas/publishing-overview/
+            text: Data Publishing & CMS Integration
+      - text: Demo
+        menu:
+          - href: demos/luxembourg-population.qmd
+            text: "Luxembourg Population - Analytics technology comparison"
+          - href: experiments.qmd
+            text: Testing
       - href: about.qmd
         text: About the author
       - href: blog.qmd

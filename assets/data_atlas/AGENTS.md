@@ -2,6 +2,10 @@
 
 This is the single instruction file for Atlas content, diagrams, examples, the reader, site integration and releases. Keep new instructions here. Update a superseded rule in place.
 
+## Future full demos
+
+Start from templates/full-demo/ and use Demo-Luxembourg-Population/ as the worked reference. Follow the draft README and SITEBUILDER checklist. A single technology is a complete demo. In that case omit technology tabs, comparison language, engine comparisons and unused dependencies. Add a comparison only when the same question can be answered meaningfully in several ways. Keep interface patterns, accessible source views, current-settings sharing, targeted metadata and standalone landscape and portrait share images consistent across demos. Never publish the draft itself.
+
 ## Before publishing a lesson
 
 1) Identify what the reader will understand or be able to do. Name that concept in the title. Give a definition, explain why it matters, then introduce the example. If the page merely repeats another lesson with different figures, incorporate the example into the existing lesson.
@@ -31,7 +35,7 @@ When tools serve the same purpose, state that shared purpose once in tools.intro
 
 Before dating a revision, ask what a returning reader can now learn or do. Apply the editorial history and blog rules below. When uncertain, retain the previous editorial date.
 
-Review external resources by learning objective. Give each source a specific job, such as a visual explanation, primary reference or guided exercise. Keep the strongest match for each job and place each lesson at its most relevant topic. Test destinations and video availability. Distinguish access restrictions from broken links. Keep tool pricing and plan comparisons out of conceptual reading lists.
+Review external resources by learning objective. Give each source a specific job, such as a visual explanation, primary reference or guided exercise. Keep all distinct treatments that add depth and place each at its most relevant topic. Test destinations and video availability. Distinguish access restrictions from broken links. Keep tool pricing and plan comparisons out of conceptual reading lists.
 
 ## Visual hierarchy
 
@@ -49,7 +53,7 @@ Keep `infographics.json` as the sole catalogue. Follow its `blog_policy`. Never 
 
 ### Public blog eligibility
 
-Use `editorial.blog_status` for both inclusion and the public label. Assign exactly one of these values.
+Use `editorial.blog_status` only for eligibility. Assign exactly one of these values.
 
 | Value | When to use it |
 | --- | --- |
@@ -57,20 +61,20 @@ Use `editorial.blog_status` for both inclusion and the public label. Assign exac
 | `new` | A genuinely new, independently useful subject. Check earlier releases, page aliases, redirects and lesson content before assigning this status. |
 | `updated` | A substantial teaching revision or a dedicated lesson split from existing material. For a split, set `editorial.split_from` to the source page ID and explain what the reader gains. |
 
-Classify pages by purpose. A standalone lesson such as Reinforcement Learning remains eligible even when it occupies a navigation heading. Renaming, moving or reordering a lesson preserves its publication history. A new filename, ID or URL alone never establishes a new subject.
+Classify pages by purpose. A lesson needs a self-contained question, worked investigation and useful conclusion to be selected. A new lesson or substantive edit alone does not qualify. Renaming, moving or reordering a lesson preserves its publication history. A new filename, ID or URL alone never establishes a new subject.
 
 ### Page history and dates
 
 1) Set `created_on` once. Preserve `first_seen_release` and `creation_basis`. Use `confirmed` for documented dates, `release_history` for dates inferred between archived snapshots and `first_recorded` when the earliest available snapshot already contains the page. Display inferred dates as approximate and first-recorded dates as such. Correct inferred dates only with stronger evidence.
 2) A newly created page starts with `change_type` set to `new` and `last_major_update_on` set to null. These fields describe the page history. For example, Testing Intent Classification was split from Conversational AI. Its public status is `updated` and its source is `conversational_ai`, even on its creation day. Never invent an earlier creation date or a second date to force a public label.
-3) Compare the lesson with the previous release. Only a new concept, substantially clearer explanation, additional skill or new decision warrants a major update. An interactive experiment qualifies when readers can investigate a new relationship. For a qualifying change after the creation day, set `last_major_update_on` to the actual change date and `change_type` to `updated`. Update the public status of eligible lessons. Same-day revisions keep the original page dates.
+3) Compare the lesson with the previous release. Only a new concept, substantially clearer explanation, additional skill or new decision warrants a major update. An interactive experiment qualifies when readers can investigate a new relationship. For a qualifying change after the creation day, set `last_major_update_on` to the actual change date and `change_type` to `updated`. Review blog eligibility separately from revision history. Same-day revisions keep the original page dates.
 4) Preserve the editorial record for bug fixes, minor corrections, links, resource changes, routine tool maintenance, equivalent code rewrites, typography, clipping, layout, navigation, SEO, social metadata, rebuilds and version changes. Never derive publication dates from file timestamps or build dates.
 5) Write `change_summary` as two to four short plain-text lines describing the learning benefit and a concrete example. For a revision, explain what changed and why it matters.
 
 ### Blog rendering and release checks
 
 1) Traverse records with `share` and `editorial` in `root_pages`, then `chapters`. Include only statuses in `blog_policy.include_statuses`. Exclude all other records before building blog filters, counting, sorting or paginating.
-2) Render one entry per eligible page. Sort newest first using `last_major_update_on` or, when null, `created_on`. Preserve traversal order for ties. Link `seo.h1` to `share.url`, use `open_graph.image_url` and display `editorial.blog_status` and `editorial.change_summary`.
+2) Render one entry per eligible page. Sort newest first using `last_major_update_on` or, when null, `created_on`. Preserve traversal order for ties. Link `seo.h1` to `share.url`, show only the category, date and editorial.blog_excerpt.
 3) Validate every status, overview exclusion and split source against the catalogue. Review changes in dates and public status against the previous release. Confirm that renamed or moved lessons have no duplicate entries and overview pages never appear in the feed. Synchronise `atlas-offline.js` and run `python metadata_release.py` with assertions enabled.
 
 ## ML terminology and prerequisites
@@ -81,7 +85,7 @@ Use Machine Learning (ML) at first mention and ML thereafter. Capitalise both wo
 
 ## Data Analytics scope
 
-Keep the Data Disciplines diagram as the organising model. Data Analytics contains the four objectives in its introduction and a shared case showing the disciplines working together. Keep specialist lessons, business investigations, business cases, their formulas and follow-up material in their respective chapters. Treat further and formula_summary as optional.
+Keep the Data Disciplines diagram as the organising model. Data Analytics contains the four objectives in its introduction and a shared case showing the disciplines working together, followed by open data and the applied lifecycle. Keep specialist lessons, business investigations, business cases, their formulas and follow-up material in their respective chapters. Treat further and formula_summary as optional.
 
 ## Review scope
 
@@ -94,6 +98,10 @@ Discuss any proposed new runtime, build or hosting dependency or change to the o
 Maintain and deliver the Data Atlas files and complete ZIP export only. The site owner manages the website repository and integration; do not make GitHub commits, branches or pull requests unless directly requested. Use the catalogue as the canonical source and regenerate the offline copy for file:// viewing, with readable multiline formatting. Do not add a separate code approval mechanism, hashes, review manifests or reviewed-code snapshots. Keep browser compatibility and dependency metadata because these describe technical runtime requirements, not approval status. Test code and explain limitations without duplicating it.
 
 ## External reference sites and learning goals
+
+Check the book editions listed in reference_policy.books and relevant Wikipedia articles alongside every site in external_reference_sites for both core and Go Further lessons. Verify subject, edition, chapter and page before quoting a location. Check Wikipedia redirects, disambiguation and anchors. Link only when the source adds relevant detail. Include locally runnable open-source software alongside relevant commercial alternatives. Place local tutorials before managed alternatives. Include targeted Databricks, AWS, Azure and Google Cloud instructions when they explain a distinct deployment or operating choice. Keep the subject method-led. Label local and cloud options via environment on tools.items and readings. Free means access to the material. Distinguish account and usage costs. Do not mark reference or tool changes as blog updates.
+
+For every core and Further Reading resource list, compare the actual lesson with all sites in external_reference_sites. Include every verified, directly relevant resource that adds depth, including distinct treatments by the same partner. Do not impose a numerical cap on partner resources. Remove duplicate destinations, shallow restatements and irrelevant material. Keep specialist sources. Record inaccessible or inconclusive results separately. Do not infer that a missing link means the provider has no material.
 
 Make Data-Science.lu the starting point for exploring the data world. Help readers understand the question, read the visual, interpret the result and decide what to explore next. Keep the essential explanation on the Atlas page. Link to a focused external lesson, worked example or experiment for depth.
 
@@ -137,7 +145,7 @@ Validate every target and both SVG paths against infographics.json. Verify both 
 
 ## Navigation
 
-Follow show_groups for every chapter. Tools groups Python, SQL and Git. Ungrouped chapters list lessons directly. Match breadcrumb depth to the menu. Preserve SVG and 2000 px PNG downloads.
+Follow show_groups for every chapter. Tools groups Python, SQL, Git and Data Publishing & CMS Integration. Ungrouped chapters list lessons directly. Match breadcrumb depth to the menu. Preserve SVG and 2000 px PNG downloads.
 
 ## Further reading in the menu
 
@@ -145,7 +153,29 @@ In the web reader each chapter except Tools with relevant follow-up material end
 
 ## Tools navigation
 
-Tools and its three group headings open their own introductions. Keep the chapter and group landing pages in the reading order. In the reader, each Tools group can end with its own Go Further page when relevant. Finish Tools with Other tools, a sibling of the three groups. Include only alternatives without dedicated Atlas coverage, with a specific use case and starter resource. Never add a generic Tools follow-up. Show SVG and PNG controls only on graphics. Keep docs entries with name and URL attached to each example in the catalogue. Render each snippet’s deduplicated documentation links immediately below its code inside the matching technology section. Keep dialect and library names visible. Never regroup by domain or add nested documentation controls. Identify SQL dialect differences.
+Tools and its four group headings open their own introductions. Keep the chapter and group landing pages in the reading order. In the reader, each Tools group can end with its own Go Further page when relevant. Finish Tools with the complete Tool directory, a sibling of the four groups. Include every registered tool, its uses and its exact tutorial destination when available. Never add a generic Tools follow-up. Show SVG and PNG controls only on graphics. Keep docs entries with name and URL attached to each example in the catalogue. Render each snippet’s deduplicated documentation links immediately below its code inside the matching technology section. Keep dialect and library names visible. Never regroup by domain or add nested documentation controls. Identify SQL dialect differences.
+
+## Data publishing and CMS integration
+
+Keep Data Publishing & CMS Integration immediately after Git. Its overview links to notebook publication, scientific publishing and HTML generation, CMS architectures, static and dynamic report integration, browser analytics, Parquet and dashboard performance, embedded BI, enterprise authentication and migration. End with the subgroup’s Further Reading and then the Tools formula recap. The complete directory remains the last Tools destination. Maintain both overview maps.
+
+Teach each subject where it belongs. Data Analytics owns the workflow and open data. Business Intelligence owns report capabilities, providers, governance and report parity. Data Science covers reproducibility and communication of findings. Data Engineering covers Parquet, pipelines, caches, data lineage and freshness. Data Visualization covers chart design and interactions. Data Modelling owns measure definitions and filter context. Cross-link those lessons to the practical publishing route. Compare CMS integrations by maintenance workload, roles and scale from one administrator to an enterprise team. Start with open-source choices and identify paid features, commercial alternatives and edition limits.
+
+Differentiate local rendering, static hosting, offline use, browser-side filtering, cached queries, imported models and live access to a database or cube. Include the data cut-off and refresh failure behaviour. Show what stays intact during a CMS change and what must be recreated and tested during a BI migration. Check totals, subtotals, calendars, drill-through, exports, sessions and roles on a fixed dataset. Keep real credentials, notebook inputs, private outputs and service keys out of public artefacts. Test signed-in direct URLs, frame origins, token scope, access after clearing filters, cache isolation, revocation and rollback on a configured test deployment. Mark integration fragments that need infrastructure. Never imply that a collapsed cell, a hidden field or a CMS login alone protects data.
+
+Reserve the synthetic monthly extract, its notebook and its exports for optional instruction that explicitly requires different inputs. Keep each complete example reproducible.
+
+## Demonstrations and optional examples
+
+Preserve original project example IDs and use the exact order of applied_project. Follow the Luxembourg Population rules below in both viewers and in sitebuilder instructions.
+
+Lead publishing_demo.groups with the Luxembourg project. Keep other applications under collapsed Additional examples, outside project navigation.
+
+## Reproducible dashboard benchmark
+
+Maintain parquet_dashboard_performance after browser_analytics. Connect the same benchmark to File formats, Analytical architecture, Reports and dashboards, Dashboard applications and Measure additivity through benchmark_link. Keep numeric results and tables consistent in the catalogue, browser viewer, both SVG orientations, standalone downloads and both PDFs. Render the benchmark object with browser_rows and query_rows, measure units, pair order, direct viewer and CSV links, hardware, methods and limitations. Reflow each source into a labelled group at phone widths. Include both measured tables in the full book.
+
+Use identical synthetic rows, filters, orders and verified results for CSV, JSON Lines, sorted and unsorted Parquet, DuckDB SQL and indexed SQLite. Separate creation time, first data view, filter and detail queries. Distinguish no application result cache from an empty OS or database cache. Measure repeated requests with authorised cached results. Report query and browser trials separately, timer boundaries, repetitions, preconditions, device and network. Do not equate server lookup time with screen response. Record that a two-frame rendering proxy has a timing floor. Do not claim Power BI parity without testing an equivalent report, model, identity and workload. If benchmark inputs or code change, rerun both scripts, verify all results, and update the raw CSVs, displayed medians and lessons. Package reproducible scripts and compact measurements. Keep generated multi-million-row intermediates temporary.
 
 ## SQL presentation
 
@@ -155,7 +185,7 @@ Keep SQL examples multiline, with indented projections, subqueries and window fu
 
 For readings and Wikipedia, use the published article heading and, for a section link, append › and the exact section heading. Place the publication or platform in the provider field. Verify the destination after redirects, the fragment in the delivered page, and the subject in that section. Prefer a standalone article or a verified section over a topic directory. Keep an interactive tool or a focused article at its opening when that is the most useful entry point. Do not invent anchors.
 
-Use “External resources” for lessons, books with chapter and section references, and up to two relevant YouTube videos. Use the exact published YouTube title, preserving punctuation and capitalization. Check the video ID and playback status. Confirm the specific teaching point against the description, chapter markers or transcript for each Atlas placement. Replace tangential matches. Link to a verified chapter timestamp when it saves substantial searching. Keep the platform outside the title. Use the exact chapter number and title from the cited edition, followed by the exact section heading when applicable. Use › for nested headings and / for separate headings. For entries without pages, verify the full path in the detailed contents and link to that chapter when available. Keep Atlas summaries out of the heading. Cite a range only if the cited edition explicitly confirms the full span or the pages have been checked directly. If only the starting page is verified, use that single page. Never infer an ending from the next heading. If no page is verified, omit `pages` and keep the chapter and section without a qualification. Under Go further, keep only practical one-sentence reminders. Place resources under each topic without a shared reading footer or second heading.
+Use “External resources” for lessons, books with chapter and section references, and relevant YouTube videos. Use the exact published YouTube title, preserving punctuation and capitalization. Check the video ID and playback status. Confirm the specific teaching point against the description, chapter markers or transcript for each Atlas placement. Replace tangential matches. Link to a verified chapter timestamp when it saves substantial searching. Keep the platform outside the title. Use the exact chapter number and title from the cited edition, followed by the exact section heading when applicable. Use › for nested headings and / for separate headings. For entries without pages, verify the full path in the detailed contents and link to that chapter when available. Keep Atlas summaries out of the heading. Cite a range only if the cited edition explicitly confirms the full span or the pages have been checked directly. If only the starting page is verified, use that single page. Never infer an ending from the next heading. If no page is verified, omit `pages` and keep the chapter and section without a qualification. Keep the description concise. Place resources under each topic without a shared reading footer.
 
 ## Responsive behaviour
 
@@ -164,8 +194,6 @@ Both HTML viewers must work directly from disk. Keep one portrait SVG per origin
 Auto selects portrait when the viewport is portrait, the reading pane is taller than wide or its width is at most 45rem. Preserve the manual layout override for viewing only. Use relative CSS sizing for containers.
 
 Compare the two SVGs directly. Fit both complete drawings initially. Reading size allows a portrait width in centimetres. Calibrate using the measured line after a change in display or browser zoom. Arrow keys change pairs. Review flags use local browser storage when available.
-
-Choose Go further topics that build on chapter evidence and teach a concrete additional technique useful in professional practice. Check existing infographics and examples for duplication. Name the technique precisely and define its practical application in one or two short sentences. Use a direct chapter, section, specific lesson or video that actually teaches it. No generic link lists, tangential book sections or filler to meet a topic count.
 
 ## Portrait layout
 
@@ -180,17 +208,17 @@ Always download the landscape original for the current topic. Resolve SVG from t
 ## Reader content
 
 Use short application examples with the illustrated inputs, units and conventions. Separate calculations from plotting. Avoid unrelated examples and full scripts. Check numerical results against the artwork.
-Use one responsive row of Videos, Readings and Courses; stack columns on narrow displays. Within each category list free resources first, then narrow, pale green “free” and pale orange “paid” bars with small, quiet vertical labels beside their respective lists without a separator line followed by subscription/paid entries. Omit empty categories and empty price sections. Classify DataCamp and LinkedIn Learning lessons as Courses with course and lesson titles and provider in parentheses. Merge books with readings, preserve sections and page numbers, link legitimate free editions and identify providers in parentheses. Label links with the actual destination. Choose relevant Wikipedia articles, DataCamp and LinkedIn lessons, and Packt chapters only where useful. Use a concise list of named Go Further subjects with a direct resource per topic.
+Use one responsive row of Videos, Readings and Courses; stack columns on narrow displays. Within each category list free resources first, then narrow, pale green “free” and pale orange “paid” bars with small, quiet vertical labels beside their respective lists without a separator line followed by subscription/paid entries. Omit empty categories and empty price sections. Classify DataCamp and LinkedIn Learning lessons as Courses with course and lesson titles and provider in parentheses. Merge books with readings, preserve sections and page numbers, link legitimate free editions and identify providers in parentheses. Label links with the actual destination. Choose relevant Wikipedia articles, DataCamp and LinkedIn lessons, and Packt chapters only where useful. Follow the Further Reading rules for each subject.
 
 ## Reader controls
 
-Place related links as centred, subtly outlined buttons directly below the graphic, prefixed with “related: ”. Group examples by technology in collapsed sections with only the section name and native disclosure arrow. Keep the navigation checkboxes for default expansion and save preferences locally. Keep each example associated with its own setup after grouping. Keep external resources separate from code documentation. Each collapsible section has one toggle at the top and no footer button. Make Go further collapsible per chapter. Place Open by default directly beneath the Atlas title, before search. Only SQL, Python and Git are selectable. Put packaging examples under Python. Go further and External resources always start collapsed. Ignore obsolete preferences. Keep compare.html for standalone testing only and omit its navigation button. Include concise plotting examples alongside calculations for quantitative charts. Use the illustrated data wherever available and label simulated data.
+Place related links as centred, subtly outlined buttons directly below the graphic, prefixed with “related: ”. Group examples by technology in collapsed sections with only the section name and native disclosure arrow. Keep the navigation checkboxes for default expansion and save preferences locally. Keep each example associated with its own setup after grouping. Keep external resources separate from code documentation. Each collapsible section has one toggle at the top and no footer button. Make Go further collapsible per chapter. Place Open by default directly beneath the Atlas title, before search. SQL, Python, Git and Publishing are selectable. Put packaging examples under Python. Go further and External resources always start collapsed. Ignore obsolete preferences. Keep compare.html for standalone testing only and omit its navigation button. Include concise plotting examples alongside calculations for quantitative charts. Use the illustrated data wherever available and label simulated data.
 
 Use the section name alone on each disclosure in both states. Keep documentation immediately below its snippet with a minimal gap. Format each documentation link as function or topic (package or platform). Use middle dots only between links in this row.
 
 Use the same small, muted, regular-weight style for “Documentation:” and “related:”. Identify SQLite in the SQL code header. Give collapsed headers a slightly stronger tint and weight to mark section endings. Do not insert a horizontal divider before them.
 
-For Go Further, apply the subject and resource rules below.
+For Further Reading, apply the subject and resource rules below.
 
 For SQL only, use compact aligned documentation rows under each snippet in this order: SQLite, SQL Server, MariaDB, PostgreSQL, Tutorials, Files. Skip empty rows. Store each link’s group and display label explicitly. Show the dialect once per row. Separate links within rows with middle dots. Label cross-dialect reference pages by subject when syntax differs. Keep W3Schools in Tutorials.
 
@@ -264,7 +292,7 @@ Publish sample_data/ at the domain root. Web examples use http://www.Data-Scienc
 
 Keep SQLite databases and companion .sql queries in sample_data/. Test each query against its database and link both files under SQLite in the matching examples.
 
-All runnable SQL in examples, setup, diagrams and sample scripts must be SQLite. Explain other dialects in plain prose in dialect_note outside the copied code. Retain the SQL technology group and use dialect SQLite. Store database as the relative sample_data path. Use only core SQLite functions supported by the site run module. Do not rely on optional math functions, extensions, registered helpers or setup statements for statistics. Compute square roots in the same statement with a recursive CTE. Test with optional math functions blocked, including zero and NULL cases. Generate companion SQL files and offline data from infographics.json. Test each example independently and repeatedly against a writable copy, including column labels and output size. Never require external extensions or a server.
+All SQL offered to the built-in SQLite runner in examples, setup, diagrams and sample scripts must be SQLite. Explain other dialects in plain prose in dialect_note outside the copied code. Retain the SQL technology group and use dialect SQLite. Store database as the relative sample_data path. Use only core SQLite functions supported by the site run module. Do not rely on optional math functions, extensions, registered helpers or setup statements for statistics. Compute square roots in the same statement with a recursive CTE. Test with optional math functions blocked, including zero and NULL cases. Generate companion SQL files and offline data from infographics.json. Test each example independently and repeatedly against a writable copy, including column labels and output size. Never require external extensions or a server. An explicitly labelled DuckDB Parquet example may run separately in DuckDB. Never send it to the SQLite runner.
 
 ## Python dependencies for the Run module
 
@@ -326,7 +354,7 @@ Keep three navigation levels. Statistics opens statistics_overview. Each of its 
 
 ## Reader and export structure
 
-Use the ordered sections in schema 41. Match examples by their section ID. Render Tools, Python coding, Plotting with Python, SQL queries and External resources in that order, omitting empty sections. Git lessons retain Git commands between Tools and resources. Keep Setup with its example. Use heading.title and heading.subtitles for both layouts. Resolve heading.links by zero-based subtitle line, label and target. Give Go Further the same heading style with its group or chapter name and keep the disclosure control.
+Use the catalogue’s ordered sections. Match examples by their section ID. Render Tools, Python coding, Plotting with Python, SQL queries, Git commands, Publishing and integration examples, and External resources in that order, omitting empty sections. Git lessons retain Git commands between Tools and resources. Keep Setup with its example. Use heading.title and heading.subtitles for both layouts. Resolve heading.links by zero-based subtitle line, label and target. Give Go Further the same heading style with its group or chapter name and keep the disclosure control.
 
 The online landscape and portrait SVGs omit the title band. Respect each display file's viewBox origin, width and height. The percentage hotspots and portrait wide strips already refer to the displayed area. Place overlays on the artwork alone. Use share_path and png_path for standalone branded downloads, and open_graph.image_path for social previews.
 
@@ -340,12 +368,18 @@ Keep DataScienceLU and TheDataAtlas first on every record. Apply the mandatory m
 
 The print edition uses the same infographics.json as the reader. These rules apply to every release, including changes to chapter order, lesson groups, tools or URLs. The v111 print edition is the layout reference. Recalculate all counts and page references on each build.
 
-1. Traverse root_pages and the ordered chapters. Include each landing page, lesson and group landing exactly once. Preserve all Tools introductions and the full alphabetical directory at the end. Strip every Go Further record, including Python, SQL and Git, from print navigation, local topic lists, body, bookmarks, index, links and QR destinations. Keep other-tools even though it uses a gap container. Attach a recap formerly anchored to a removed page to the last retained lesson before the directory.
+1. Traverse root_pages and the ordered chapters. Include each landing page, lesson and group landing exactly once. Preserve all Tools introductions and the full alphabetical directory at the end. Include every registered tool. Mark a tool with no retained print lesson as Online and link to the main directory. Strip every Go Further record, including Python, SQL, Git and Data Publishing & CMS Integration, from print navigation, local topic lists, body, bookmarks, index, links and QR destinations. Keep other-tools even though it uses a gap container. Attach a recap formerly anchored to a removed page to the last retained lesson before the directory.
 2. Keep diagrams, explanatory prose, examples embedded in diagrams, all stack comparison columns and notes, formula recaps and complete recommendation tables. Print all tool names, descriptions, applications, roles and licences without filters. Keep Tools beside the lesson. Fit a small table on the lesson page where legible. If it needs another page, move supporting explanation alongside it, repeat column headings and keep rows intact. Never move lesson tools into a separate chapter appendix.
 3. Exclude runnable code blocks, setup, documentation, external resources and interactive controls. Use static examples for interactive diagrams. Each retained subject gets its canonical share.url as readable text, a clickable link and a QR code. Keep one set on its first page, clear of the content. Compare all three values and decode each QR from the rendered PDF. Report live route availability separately from QR decoding.
 4. Build a linked chapter overview with index, start and formula page numbers. Group the subject index by chapter, with subheadings for Statistics, Data Visualization, Data Engineering, Machine Learning and Tools. Print each heading once per group. Include a lesson page and a Tools page column. Leave Tools blank when absent. Point to the actual table page even when it follows the lesson. Include a directory locator, hierarchical PDF bookmarks, links from the directory and recaps to lessons, and footers linking to chapters, subject index and tool directory.
 5. Compose A4 pages in reading order. Minimise sparse pages and isolated final rows by balancing text, spacing and table breaks before reducing diagram size. Inspect every short page. Keep labels readable and avoid clipping, overlap and stranded headings. Reflow the index as needed. Keep the final page count divisible by four for duplex booklet printing.
 6. Verify all internal destinations, index and recap numbers, chapter order, tool coverage, QR codes and exclusions. Compare rendered pages with the catalogue, including the last row of each table. Ship Data_Atlas_Print.pdf inside data_atlas_vNNN.zip with AGENTS.md at the archive root. Include the same PDF as a separate deliverable. Do not publish or edit a repository unless requested.
+
+## Continuity and changes PDF for every release
+
+Before editing, use the most recent complete Atlas package and compare its catalogue with the proposed release. Preserve the overall Data Analytics lifecycle overview and the ordered applied_project links across all eight Luxembourg population stages. Check the Open Data and SDMX lessons, import examples, local source copies, official URLs and return links after rebuilding. Preserve the grouped External resources and Further Reading improvements, learning links on individual topics, local tool lists, direct Tutorial destinations and final alphabetical directory. Reconcile catalogue counts from the records. Update the landscape and vertical portrait art, download, social and Pinterest previews, image maps, reader and print output together. Test both offline HTML entry points, mobile widths, navigation and each new asset.
+
+Provide the complete ZIP and the identical full print edition separately. Also supply Data_Atlas_Changes.pdf as a separate review copy for the release. Include every new and substantively revised lesson, both orientations of new or redrawn graphics, code with setup and interpretation, training and reference links, tool changes, Further Reading, workflow connections, instructions and validation limits. Link to the corresponding Atlas topics. Preserve the standard print edition exclusions. Generate the review directly from the catalogue differences without introducing another catalogue or retaining duplicate code manifests. Include applicable changes to these instructions in this single root AGENTS.md.
 
 ## Tools recommendations
 
@@ -355,7 +389,7 @@ Read the label from sections with id tools. Render each page's tools.intro follo
 
 ## Tool licences
 
-Use tool_groups as filter values. Display group and licence in the last column. Classify by edition, excluding trials from free tiers. Prefer a short task-specific selection. Preserve the four Data Engineering topics big_data, nosql, newsql and cap_theorem and publish their share.url routes before printing.
+Use tool_groups as filter values. Display group and licence in the last column. Classify by edition, excluding trials from free tiers. Include each option that offers a distinct practical choice. Preserve the four Data Engineering topics big_data, nosql, newsql and cap_theorem and publish their share.url routes before printing.
 
 ## Tool directory and reader integration
 
@@ -381,11 +415,31 @@ Render the optional experiment after the explanation and before Tools. Follow in
 
 Choose widely used languages and platforms for chapter overviews. Include a specialist library only where the lesson demonstrates its specific purpose. Review directory links and filters after changing a recommendation.
 
-## Go Further
+## Further Reading
 
-Choose zero to five distinct subjects worth studying next. There is no quota. Each must build on earlier material and introduce a useful concept, method or application. Name the subject, explain its value in one or two sentences, and link directly to specific learning material. Exclude exercises, quiz prompts, solutions, answer reveals, obscure exceptions, repetition and filler. Omit empty sections. Go Further is online and offline reader content only.
+Use one stable, globally unique id for every Further Reading subject. Keep it when moving or renaming the subject. Resolve IDs from infographics.json. Show nonempty groups in this order only: Concepts, Methods, Tools and technologies, Business implementation. Classify by what the reader learns. Put algorithms and workflows under Methods. Keep technology introductions and named product tutorials together. Use kind to distinguish tutorials from other subjects. Preserve 1 to 15 subjects per section, including industry applications.
 
-Store each entry as title, body, builds_on and readings in gap.topics. Display the learning link and provider directly, followed by the prerequisite lesson link. Do not generate a check field, solutions or exercise instructions. Update share text, metadata and social previews when subjects change.
+Teach the concept before the example. Introduce a tutorial tool in an earlier core lesson with its concrete role, then link to one tutorial. For specialist tools whose first relevant use is an extension, define the role there. Prefer tools used in the chapter. Register independent packages and services under their own catalogue IDs. Map individual features to the product with feature_name and feature_url. Keep the directory complete and searchable by product and feature. Cross-link methods, tools and applications without repeating the explanation.
+
+Always use tool_catalogue[tool_id].name and .url for the primary product anchor. Use the official product or project landing page. Place a literal line break after that anchor and put a separate small, normal-weight "(check our Tutorial)" link on the next line only for a valid tutorial_id. Neither the name nor the product URL may include the tutorial. Keep feature_url, feature_name, reference_url, examples and readings distinct from product identity. Put documentation links and readings in External resources. Keep Tools and External resources as sibling disclosures on Further Reading pages. Verify the layout with shared CSS disabled. Include comparison rows, paired tools, the directory and Further Reading tools. Suppress self-links. In the directory link each distinct tool and topic pair once. Resolve further_links and related_topics to the exact article, and lesson_id back to the core lesson. On routed sites use the containing page’s canonical URL plus the topic fragment. On click, reload and browser Back, open the section and resources and bring the correct heading into view. Test these paths on mobile and desktop, both hosted and offline.
+
+Keep the disciplines before shared methods. Teach the lifecycle before the open data example. Keep class imbalance diagnosis in EDA and weight selection in ML. After Git, separate container runtime topics from branch management. Reuse datasets. When revisiting a method, teach a different operation and explain its output. Label the Luxembourg application separately. Check for duplicate executable bodies, orphan catalogue entries and invalid destinations on each release. Preserve creation dates and do not promote formatting, links or catalogue maintenance to blog updates.
+
+Include Business implementation as the final Further Reading group. Title each subject with a transferable method, explain its purpose in body, then render applications[] in order. Display industry and description for each example, with matching learning materials in readings. Show how the data, action and decision differ across industries. Distinguish documented practice, vendor case studies and worked examples. Never present an illustrative result as a measured business outcome. Count these subjects within the chapter limit of 15.
+
+Group each Further Reading section visibly by Concepts, Methods, Tools and technologies, and Business implementation. Set gap.topics[].group and render the nonempty headings in gap.group_order with one count per group. Keep related topics in teaching order inside each group. The 1 to 15 subject range applies to the whole chapter section. Check LinkedIn Learning and DataCamp for directly relevant lessons, including tool subjects, and never force a match. Keep direct tutorials in readings and subscription lessons in courses.
+
+Include standalone tool subjects in Further Reading when the chapter already introduces the tool and a reader can try a meaningful workflow. Use the product name as the subject title. Explain the connection to the chapter and link directly to practical learning material, sample data or a guided environment. Describe access requirements, free editions, trials and billable services accurately. A mention in a Tools table or a tutorial under a different subject does not count as a standalone tool subject. Preserve the 1 to 15 subject range including tool subjects. Use the optional topic id for direct navigation from the directory.
+
+Further Reading should motivate independent learning outside the Atlas. Start with the tools already introduced for the topic and chapter. Link directly to relevant worked tutorials, guided courses, case studies and book sections. State what readers will learn or build and which tool they will use. Include complementary routes with no quota per provider or tool. Distinguish access to the material from software licences and cloud charges. Skip installation-only pages, generic landing pages and bare command lists. Do not expand the tool catalogue to fill a reading list.
+
+Each Go Further section contains 1 to 15 relevant subjects. This range applies only to subjects. Each subject has three parts in order. 1) Name the technology, concept, method or tool in title. 2) In body, briefly define it and explain how it builds on the chapter. 3) Present External resources with direct links to learning material. Give priority to training for technologies already covered in the chapter. Keep these subjects in Further Reading unless the owner explicitly requests a new lesson. Define the subject before any application. Never use a business case or exercise as the subject. Present External resources immediately after the explanation. Keep the existing tool comparison as an optional disclosure at the bottom of External resources. Name the relevant feature and explain what a reader can accomplish with it. When tools overlap, explain their shared purpose and the practical difference. Prefer Python for programming tutorials.
+
+Show gap.topics[].tools.intro, then every item with its access and environment. Render gap.topics[].tools.items in a compact Tools disclosure inside External resources, below the learning links. Resolve tool_id through tool_catalogue and prefer feature_name and feature_url when provided. Show application as the explanation and omit filters inside topic cards. Preserve headings and free/paid groupings.
+
+Review the resources already linked in the Atlas, including their contents and course outlines. Compare their subjects with all lessons, graphics and code examples. Select 1 to 15 relevant subjects per existing section. Each item contains a clear title, a short explanation of the concept and its value, then direct external resources with providers. Verify the source teaches the new concept. Exclude exercises, isolated implementation details and subjects already taught elsewhere.
+
+Use heading.title for the section heading. For each gap.topics entry, assess whether the subject fills a gap and what readers gain from it. Check independent explanations and a useful demonstration or course. Prefer complementary sources. A single link is a signal to check coverage again. Source count alone does not establish relevance. Never fill a category with marginal material. Use the same resource fields and renderer as a regular lesson, including youtube, videos, readings, books, courses, datacamp and linkedin_learning where applicable. Show title, body, Tools, then the standard External resources disclosure. Group Videos, Readings and Courses with providers, free before paid. Omit empty groups. Keep builds_on internal. Preserve the existing chapter structure, including the Data Analytics introduction and its onward links. Keep the online and offline readers aligned. Refresh metadata and social previews when subjects change. Preserve publication history for reference curation.
 
 ## Chapter navigation
 
@@ -400,6 +454,8 @@ Use tool_catalogue roles to label the illustrated storage or integration roles i
 Review AWS, Microsoft and Google Cloud coverage by workload. Omit forced equivalents. Use tool_catalogue.provider for first-party cloud services and roles for the capability demonstrated. Leave independent tools unassigned. Offer the optional third filter alongside licence and section. Combine active filters and reset them together. Keep the unfiltered print table.
 
 ## Comparable tools
+
+Compare alternatives by the task readers want to accomplish. State the common goal first. Include relevant open-source, locally runnable, commercial and managed options. Explain the difference each makes to the work. Label deployment separately from licence and cost. Give readers the information to choose. Never rank products or apply a fixed count per topic, provider, licence or environment. Exclude filler and duplicate links.
 
 When a mainstream product is featured, consider its major practical alternatives, including established open-source options. Show comparable products together with distinct use cases and licences. Keep separate directory entries. Avoid filling a quota or adding unrelated competitors.
 
@@ -430,16 +486,16 @@ Audit the full catalogue on every build, including root pages, chapter and subje
 1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Keep the branding tags available in the catalogue. Use only the selected destination’s share.platforms fields when composing a post. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
 2. Maintain a distinct, descriptive search title, page-specific summary, natural keyword phrases, heading, language, canonical HTTPS URL, robots policy and internal links. Give each Go Further page a recognisable topic. Keep keyword phrases separate from hashtags. Never invent publication dates, ratings, authors, credentials or social handles. Use verified authorship and actual publication and modification dates when available. Derive counts from the catalogue.
 3. Render a complete head in the initial HTML. Keep the canonical, share URL, og:url, sitemap and JSON-LD URLs identical. Include Open Graph title, description, type, site, locale, article section and tags, absolute image URL, MIME type, dimensions and descriptive alt text. Supply matching large-image X/Twitter metadata. Use accurate WebPage, Article, LearningResource, ImageObject and BreadcrumbList structured data consistent with visible content. Expose a real heading, visible text, accessible image descriptions and crawlable links. Include canonical pages in the sitemap. Avoid duplicate theme metadata, fragment-only URLs and client-only replacements.
-4. Every 1200 × 630 PNG social preview must prominently display the original Data-Science.lu logo, legible topic title, concise explanatory text and a meaningful excerpt of the actual infographic. For text-only pages use a closely related Atlas graphic, record the source and verify the connection. Preserve complete labels and diagrams, with safe margins. Keep png/<id>_social.png separate from the full download. Rebuild previews after changing text, counts, graphics, navigation, branding or crops. Review every rendered card at full size and feed scale.
+4. Use share_lesson in infographics.json for both social formats. Every topic, including Further Reading, needs a self-contained takeaway. Lead with the central question and give three short steps or alternatives with a diagram, example or calculation. Fulfil every promise in the headline. Use a compact original logo. Omit links, calls to visit, navigation labels and cropped panels. Keep a maximum of two lines of explanation per Pinterest step and four on social cards. Check actual text bounds, maths, contrast, whitespace and readability at feed scale. Keep full diagrams available separately.
 5. Regenerate the offline catalogue, head fragments, sitemap and preview gallery. Run python metadata_release.py in the extracted Atlas root. Review the rendered result and resolve warnings. Confirm the deployment asset base before publishing. On the deployed build check actual HTML responses, image availability, redirects, canonical links, crawl permissions, structured data and social previews. Report local checks separately from live verification.
 
 ## Blog categories and search topics
 
-Use blog_category for the blog category filter. Choose one established discipline per page. Group Python, SQL and Git under Tools. Keep Data Atlas as the overview’s catalogue category. Excluded pages never contribute to blog filters. Use seo.keywords for topic filters. Never turn hashtags, tools mentioned in passing, examples or names from resource lists into categories.
+Use blog_category for the blog category filter. Choose one established discipline per page. Group Python, SQL, Git and Data Publishing & CMS Integration under Tools. Keep Data Atlas as the overview’s catalogue category. Excluded pages never contribute to blog filters. Use seo.keywords for topic filters. Never turn hashtags, tools mentioned in passing, examples or names from resource lists into categories.
 
 Choose the specific subject a reader comes to learn as seo.primary_topic and the first seo.keywords entry. Include additional phrases only for substantial co-topics. Most pages need one to three. Test each phrase by asking whether a reader searching for that topic would learn it here. Avoid quotas, redundant variants and keyword stuffing. Keep JSON-LD keywords and Open Graph article tags in sync. Preserve the separate social hashtag rules.
 
-For each standalone canonical lesson, use metadata/heads/{id}.html in the initial document head and metadata/introductions/{id}.html as its visible heading and lead before the infographic. Alternatively render seo.h1 and seo.description directly with HTML escaping. Replace any duplicate heading or lead. Keep the lesson explanation as visible HTML. Link to canonical lessons with descriptive anchor text using real href links. Use accurate image descriptions. Avoid meta keywords tags. The combined Atlas keeps its own heading hierarchy. Verify rendered pages after publishing.
+For Further Reading, always render heading.title in the disclosure and use SEO titles only as metadata. For Further Reading, always render heading.title in the disclosure and use SEO titles only as metadata. For each standalone canonical lesson, use metadata/heads/{id}.html in the initial document head and metadata/introductions/{id}.html as its visible heading and lead before the infographic. Alternatively render seo.h1 and seo.description directly with HTML escaping. Replace any duplicate heading or lead. Keep the lesson explanation as visible HTML. Link to canonical lessons with descriptive anchor text using real href links. Use accurate image descriptions. Avoid meta keywords tags. The combined Atlas keeps its own heading hierarchy. Verify rendered pages after publishing.
 
 Keep PDF filenames stable across releases. Use Data_Atlas_Print.pdf as the only PDF in the Atlas archive. Keep review PDFs outside the ZIP. Preserve the shared studio example across the Data Analysis / Business Analytics lessons.
 
@@ -473,7 +529,7 @@ Begin every overview and lesson with a short statement describing the subject an
 
 ## Preview assets and lesson links
 
-Use open_graph.image_url for a 1200 × 630 social preview and pinterest.image_url for a 1000 × 1500 Pin. Use pinterest.url as the destination and pinterest.image_alt as the image description. Serve both PNGs from png/. Keep the title and brand compact. Use the landscape diagram for social cards and the portrait diagram for Pins. Check both using metadata/gallery.html. The previews are excerpts, so retain the complete original infographic for the lesson and its download.
+Use open_graph.image_url for 1200 × 630 social images and pinterest.image_url for 1000 × 1500 Pins. Rebuild with python render_share.py from the package root after updating share_lesson and corresponding alt text, then run metadata_release.py. Preserve the existing png/ paths. Use pinterest.url as the destination and pinterest.image_alt as the image description.
 
 Use the page IDs in hotspots to resolve local anchors against the full catalogue. Render each orientation's own hotspots. Expand a targeted Go Further disclosure before scrolling to it. Show youtube[].channel beside the platform when available. Render gap.topics[].readings per topic, including its provider. Keep model checkpoints separate from dialogue frameworks and distinguish reactive notebooks from language models.
 
@@ -597,7 +653,7 @@ The supplied metadata/heads/<id>.html files are head fragments for the existing 
 
 ## Data Analytics navigation
 
-Render only the introduction and analytical_disciplines_together in Data Analytics. A chapter can omit further and formula_summary. Guard both before rendering. Use the chapter order and lesson paths in infographics.json. Publish the new lesson and redirect /data-atlas/data-analytics-further/ to /data-atlas/data-analysis-further/. Resolve the matching fragment through page_aliases. Keep the existing public URLs for the two relocated lessons. Resolve old SVG paths through redirects. Publish the updated metadata and sitemap with the artwork.
+Render all Data Analytics lessons in catalogue order, including open_data_sdmx and data_analytics_lifecycle. A chapter can omit further and formula_summary. Guard both before rendering. Use the chapter order and lesson paths in infographics.json. Publish the new lesson and redirect /data-atlas/data-analytics-further/ to /data-atlas/data-analysis-further/. Resolve the matching fragment through page_aliases. Keep the existing public URLs for the two relocated lessons. Resolve old SVG paths through redirects. Publish the updated metadata and sitemap with the artwork.
 
 ## Rendering code examples and diagrams
 
@@ -608,3 +664,139 @@ Use the SVG viewBox and preserve embedded font sizes and transforms. Cap the por
 ## Rendering tool comparisons
 
 If tools.comparison is present, show tools.intro once, then the optional tools.check. Use columns Tool, comparison[0], comparison[1] and comparison[2] or Licence. Rows use the catalogue name and URL, item.application, item.choose_when and item.availability or the catalogue licence. Use item.feature_group for licence filters where present. Hide generic tool descriptions in this view and retain column labels on mobile. Use the same values for print. Keep the existing layout for other sections.
+
+## Applied project navigation and data
+
+Read applied_project in infographics.json. The overview field identifies the lifecycle lesson. Render stages and their examples in catalogue order. Within each applied_project stage, group examples by subject in first-appearance order. Render one linked lesson heading per subject using the lesson name and canonical URL. Under it, indent each example and link to that URL plus # followed by its existing example ID. Open the correct code section on click, reload and browser history navigation. Keep the original flat sequence for Previous, Next and Restart. Test all eight stages, 34 lesson headings and 36 examples on desktop and mobile. Resolve each subject and its examples[].id to the existing code block. Link to the exact example, expand its Python or plotting section and retain the fragment for refresh and browser history. Provide Previous example, View complete lifecycle and Next example on each block. Close the loop from the last example to the first question. Show a link above each participating lesson's code. See index.html for the working standalone implementation. For a routed website use the lesson canonical path plus the example fragment. Avoid duplicating code or inventing a second project manifest.
+
+Publish sample_data/luxembourg_population.csv as supplied. Keep area codes as strings and retain blank observations. Use this file by default and put the official source URL in a Python comment. The optional XML comparison uses sample_data/lustat_population.xml. Stage required_files at the specified relative paths for browser Run. No live requests during the demo. When updating the snapshot, check boundaries, chronology, revisions, plots, forecast scores, examples and the print edition together.
+
+Keep Further Reading method-led. Place Monte Carlo simulation and linear programming in Data Science Further Reading. Render videos, readings and courses for each topic with the same resources component used elsewhere. Do not generate separate graphics for individual supplementary topics.
+
+## Publishing updates from v178
+
+Use Open Data to Decision Making as the applied project heading. Keep the 36-step notebook, its data and the business-facing Quarto source and HTML together. Resolve project_files from the lifecycle page. Reconcile all figures with the saved snapshot. Verify the business page offline. Explain capabilities and limitations before collapsed tool lists. Keep tool introductions independent of the worked case unless the case is necessary. Distinguish build-time generation, browser JavaScript and services needed at request time. Mention both Wagtail and django CMS in the CMS comparison. Lead with labelled charts of measured browser times and stored size in the web and print versions. Use benchmark.charts for the SVG paths and storage_rows for decimal MB. Preserve accessible exact values under a disclosure. Rebuild all charts and the vertical version if the measured data change.
+
+## Demo delivery
+Keep Luxembourg Population sources, prepared data, runtime assets and rendered examples in Demo-Luxembourg-Population. Use action-based names. Pair source and results in all five modes. Stack those on narrow screens. Include direct canonical Atlas lesson URLs on every example. Serve explore.html over static HTTPS. Never require a live notebook kernel, API or remote map service to read the published demo. Keep both diagram orientations and offline mirrors aligned with the architecture field in infographics.json. Check municipal identifiers, yearly totals, shared filters and drill-through before packaging. The change review covers only pages changed since the immediately preceding release.
+
+## Diagram labels and navigation
+Use Django as the compact label in diagrams only. Use django CMS for the product and its official link. Explain static delivery and live service before the first colour-coded figure. Keep numbered paths visually distinct and arrows clear of every box. Use descriptive underlined lesson links without standalone arrow glyphs. Keep each demo linked from the lifecycle and publishing overviews, with the return links visible before scrolling.
+
+Preserve the existing interactive Python and SQLite runners, including their WebAssembly dependencies. Restrict only the new DuckDB engine, worker, client and Parquet extension to the optional SQL action in explore.html and explicit local runs in benchmark.html. Keep the JavaScript view functional before and during download and after an error. Publish the entire demo folder without executing the engine at build time. Test cold load, cache reuse, SQL failure and unchanged filters. Refresh the published national snapshot when updating the dataset.
+
+## Layout review and query comparisons
+
+Keep the searchable chapter and group menu in compare.html. Retain layout calibration, review flags and original SVG styles. Show standalone SVG, social PNG and Pinterest PNG. Keep the full PNG as an alternate file link beside the SVG without duplicating the preview. For pages without diagrams show available shareable images. Verify desktop, mobile, offline and hosted views. In the performance lab distinguish the real population test from synthetic scaling. Check equivalent outputs and separate startup and preparation from measured query costs.
+
+Keep the compact demo header and put context below the panes. Omit a second host page title and introductory block above the iframe.
+
+## Demo teaching and publishing rules · v185
+
+- Use one introduction to explain the common population extract and decision. Describe each mode’s distinctive purpose. Preserve five hash routes. Render analyse.ipynb directly with Quarto, saved cell outputs, visible Python and eight stages in the contents. Keep present.qmd as the downloadable business report source. Keep the notebook full width and pair the report with its source.
+- Show a visible action button per analytical example, never a source dropdown. Keep report filters. Teach the actual commented calculations and queries. Keep the actual Quarto source available. Exclude template HTML, CSS, packaging and maintenance scripts from dashboard lesson controls. Label equivalent examples explicitly. Keep the two offline builds and source/lessons.js synchronised.
+- Before optional DuckDB activation explain the download, unchanged figures, different code and extra comparison. Keep JSON calculations available without SQL. Mark preview versus running SQL, preserve selections when switching and test failure, cache reuse, SQL totals and the 12 canton winners. Only the SQL version implements the extra comparison here. JavaScript could implement it too.
+- After the results compare all five modes on initial transfer, browser work and larger workloads. Distinguish the demo’s complete local copies from production partitioning and server queries. Link the benchmark with its limitations. Give each Atlas link a purpose and keep SITEBUILDER.md and README.md consistent with the shipped demo.
+- Keep the separate load test and synthetic publishing files in closed Additional examples. Do not mix their navigation with the population project.
+
+## Luxembourg Population · v186
+
+1. Replace the Atlas catalogue, viewer, metadata, graphics, sample_data and Demo-Luxembourg-Population together. Keep the existing five demo modes. Generate the offline copy from infographics.json.
+2. Use Luxembourg Population across the Atlas. Show one Project walkthrough group first for demo_role=walkthrough and demo_name=Luxembourg Population. Keep Python, plots and SQL in their own disclosures. Preserve source indices for copy and run. Display plot_path below its code with an SVG download.
+3. Build Previous, Next and lifecycle links only for the 36 example IDs in applied_project, in their eight-stage order. Lesson headings open lessons. Example links open the right disclosure and focus the snippet. Never infer membership from a technology or dataset name.
+4. Use other data only when the method requires it. Explain why in additional_context. Render demo_role=additional inside closed Additional examples without project navigation. Respect publishing_demo.groups and keep the simulated visit benchmark separate and collapsed.
+5. Serve sample_data/population_annual.csv, population.sqlite and population.sql together. Use the database indicated by each SQLite example. Run the separate DuckDB read_parquet example only with DuckDB. Reconcile Python, plots, SQL and dashboards to the saved STATEC snapshot across all years. Keep the public source link and use the local copy by default.
+6. Link Hyparquet to https://github.com/hyparam/hyparquet and place the smaller internal tutorial link below it using publishing-further--hyparquet. Hyparquet reads Parquet in JavaScript. Keep the shared dashboard filters independent of the optional DuckDB-Wasm SQL engine. Serve the browser snippet from the Atlas root or resolve its relative URLs against that root.
+
+## Chapter and example hierarchy · v187
+
+1. Use the existing navy #153952 title with its turquoise #23b6ad left edge once per chapter. Keep the chapter contents together and leave a larger gap before the next chapter. Reserve that full-width treatment for chapter starts.
+2. Use pale blue #dcebf3 with dark text for table and code headings. Keep syntax highlighting on the code itself. Give subsections smaller headings. Retain the distinct colours that identify parallel methods, series or interactive controls.
+3. Draw conclusions and interpretation panels on pale mint #e7f3f1 with dark #164454 text, thin #bedbd7 border and normal body weight. Avoid a second title bar. Link only explicit labels and controls. In Data Mining keep the validation chapter under Related and leave the error comparison free of click targets.
+4. Lead with the technical objective. When a lesson opens with a scenario, explain which comparison or method it teaches, then give the decision, why it matters and the relevant inputs. Use italics for the business question and example context. Keep headings, equations, chart scales, code and technical instructions upright. Use the same order in portrait. Avoid adding a scenario to a purely technical reference.
+5. For lessons with lesson_context, technical_objective, business_question and example_data are already visible in both SVGs when embedded_in_svg is true. Do not duplicate them above or below the graphic. Expose them once to assistive technology through the accessible summary. Preserve the catalogue's updated dimensions and percentage hotspots. Rebuild downloadable SVGs, full PNGs and print assets together.
+
+## Static demo source and runtime · v188
+
+1. Replace Demo-Luxembourg-Population as a unit. Remove the old vendor/duckdb-mvp.wasm and source/reshape.sql from deployment. Keep the matching Parquet extension under vendor/extensions. Keep the client, worker, licences, engine.json and the versioned engine-*.bin. Serve the packed bytes unchanged without a Content-Encoding header for the original gzip payload. Do not fetch the runtime until the visitor activates SQL or starts the benchmark. If gzip stream decoding is unavailable, keep the JavaScript map and saved benchmark available.
+2. Embed index.html once. Remove any host-injected source tabs, Run button, editor, Open full page link or fullscreen control. Use the packaged divider arrows. The package owns syntax highlighting, file buttons, the right-aligned Run beside Save code, reset and the result preview. Keep this separate from the Atlas Python and SQLite runners.
+3. Preserve same-origin access between index.html and explore.html. Serve JavaScript modules with their proper MIME type. Keep static iframe scripts, downloads and workers available. The edited JavaScript runs in its own sandboxed frame with scripts only and a short-lived blob worker. Never grant that inner scratch frame same-origin access. The SQL runner accepts only names of the three active queries. Do not submit SQL from the page to a server.
+4. Keep local.js, calculate.js and query.js together. The .sql tabs show generated queries that follow the current filters. Save code exports a snapshot. No static rank.sql, trend.sql or leaders.sql files need to be deployed. Verify activation, 12 leaders, returning to JavaScript, and preserved filters. Test the map on HTTP or HTTPS.
+5. Rebuild Quarto source and dashboard examples with python build-source.py. Preserve source/lessons.js and source/rows.js.
+6. Keep pack-engine.py for upgrades. Run python pack-engine.py /path/to/duckdb-mvp.wasm with the matching version outside the published tree. Verify the manifest, remove obsolete engine payloads, and deploy only the new compressed engine with its matching client, worker and extension. Do not ignore all .wasm files.
+
+Keep the short purpose below each map filename. The three .sql buttons show generated queries for the ranking, annual trend and canton leaders. Keep the notebook full width.
+
+## Reading views · v190
+
+Use one notebook pane. Pair only the Quarto report with its source. Serve both frames from the same origin for linked navigation.
+
+Use blog.html at the Atlas root as the reference for the host blog list. Read blog_policy.card and editorial.blog_excerpt from infographics.json. Show a linked title, one sentence and a quiet category and date line. Display zero keyword chips, hashtags, status badges or images on the list. Omit the language and date disclaimer. Use only the selected articles. Apply editorial.blog_status before counts, filtering and pagination. Keep excluded items in the Atlas. Preserve original dates and full article links. Do not create a second blog catalogue.
+
+### Curated blog · v190
+
+Only 16 articles are selected in this release. This is an editorial choice, not a fixed quota. Exclude short references, indexes, tool lists and topic collections even if recently added. Keep new lessons excluded until individually selected. Never fall back to change_type for eligibility. Choose SEO phrases by relevance to the specific lesson. Keep a secondary term only if the page teaches it and it helps readers find the lesson. Remove broad labels, repeated variants, incidental mentions and instructional headings from keyword lists. Keep the existing sharing hashtag lists and platform settings unchanged. Keep both keywords and hashtags off blog cards. Keep search of Atlas lesson bodies independent of blog selection.
+
+## v193 · Demo maintenance
+
+## v200 · Demo sharing artwork and metadata
+
+Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
+
+Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.text with preferred_hashtags once where supported. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
+ 
+To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
+
+## v199 · One Share button
+
+1. The demo now owns #shareDemo in index.html. Remove the old extra share action. Preserve this button on all tabs and when code is hidden. It uses device sharing or a copy-link dialog without a host adapter.
+2. To reuse the normal site menu, connect the existing button once after the same-origin frame loads. Adapt the frame and menu names to the host. For a direct page use window instead of demoFrame.contentWindow.
+
+```js
+import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
+const demo = demoFrame.contentWindow;
+demo.openDemoShare = ({ title, text }, trigger) => openStandardShareMenu({
+  title, text, trigger, url: currentShareURL(location.href, demo)
+});
+```
+
+3. Use this link for every destination including Copy link. Forward the public query and hash to the embedded demo on arrival. Preserve report filters, tab, layout and selected Quarto file. Exclude edited code and notebook contents.
+4. For the live notebook set demoFrame.contentDocument.getElementById('work').dataset.session to 'live' or 'saved' on each switch. On ?session=live#analyse open the published notebook in JupyterLite without executing cells. The saved view can restore a numbered exercise. A recipient uses their own browser storage.
+5. Check that sharing restores the mode, layout, report page and controls. The map opens with its JavaScript calculation. DuckDB activation remains optional. Keep the workspace height defined in demo.css and omit duplicate Atlas bars above the dashboard.
+
+## v199 · Quarto source buttons
+
+The four filenames switch the read-only source pane. Keep the report mounted. Do not convert these buttons to downloads. Deploy the whole source/ folder including all four highlighted previews. Refresh them using python build-source.py when files change.
+
+## v197 · Quarto
+
+Deploy present.html as a static report. Keep present.qmd, present.js, present.css and municipalities.json as the editable originals. Run python render-brief.py to rebuild with Quarto and Jupyter. Python prepares the rankings and comparisons before publication. The browser only draws and switches the results. The source preview is read-only. The Quarto visual editor is available in [RStudio](https://quarto.org/docs/visual-editor/) and [VS Code](https://quarto.org/docs/tools/vscode/).
+
+## v195 · Notebook controls
+
+Remove the standalone .ipynb download button from the host and demo. Keep analyse.ipynb available to JupyterLite. Use its built-in Save and Export options. Keep the introduction once and preserve all other modes’ downloads.
+
+## v193 · Demo integration
+
+- Replace the demo folder and retain your live JupyterLite integration. Keep the saved and live controls in #rightTools. Remove the obsolete source/analyse.ipynb.html preview and any injected notebook source pane or duplicate notice.
+- Keep one introduction per tab. Use the divider arrows for Quarto, JavaScript, Parquet and DuckDB. Let demo.css size #work and #codePanel. Remove host height caps and clipping on the editor. On mobile the arrows switch panes.
+- Forward the public URL settings to the demo as described in v197.
+- Verify that hiding and restoring code preserves filters, SQL and edits. The Atlas link explains the eight stages of the analysis.
+
+## Live notebooks (pagebuilder implementation)
+
+1. Deploy [JupyterLite](https://jupyterlite.readthedocs.io/) with its Pyodide kernel on static HTTPS hosting. Keep the existing direct Pyodide runner for individual Atlas code blocks. Do not inject a custom cell editor.
+2. On #analyse show analyse.html immediately. Add **Open live notebook** in the result toolbar. Only on request, open analyse.ipynb in JupyterLite’s Notebook interface in that pane. Keep **Saved view** available. Use native cells, Run and Shift+Enter. Do not auto-run code or redirect exercise shortcuts into the live frame.
+3. Publish analyse.ipynb beside sample_data/ with luxembourg_population.csv, lustat_population.xml and area_names.csv. Verify [kernel file access](https://jupyterlite.readthedocs.io/en/stable/reference/contents.html) and [compatible packages](https://jupyterlite.readthedocs.io/en/stable/howto/pyodide/packages.html). Keep the file tree intact.
+4. In a fresh browser restart the kernel and run all 42 code cells in order. Check 690,959 residents and a gain of 8,986, plots, scikit-learn, SQLite, ipywidgets and the PyArrow Parquet round trip. Flag unsupported steps and offer saved results or local JupyterLab. Never label saved output as a successful run.
+
+Keep the packaged introduction once. JupyterLite normally stores notebooks in IndexedDB for this site and browser profile. Clearing site data can remove edits. Use only JupyterLite’s built-in Save and Export actions.
+
+## Demo layout
+
+Copy the entire demo folder. Keep the five tabs directly above the panes and the compact toolbar inside each pane. Keep Python visible before saved outputs. Preserve demo.css, notebook.css, source/source.css and present.css. Offer present.qmd, present.css, present.js and municipalities.json together. The generated present.html remains self-contained.
+
+
+## v196 · Demo page title
+
+Use “Luxembourg Population - Analytics technology comparison” for the host page title, navigation entry and sharing title. Keep the existing URL and the single heading supplied by the demo. Retain “Luxembourg Population” as the dataset and project name.

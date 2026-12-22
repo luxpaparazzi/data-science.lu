@@ -61,9 +61,9 @@ function fold(label,body,tech=''){
 function examples(v,i){
  return catalog.sections.filter(s=>s.technology).map(s=>fold(s.label,v.examples.map((e,k)=>e.section!==s.id?'':`<div class="snippet"${e.language==='Python'?` data-browser-runnable="${e.browser_runnable===true}"${e.browser_reason?` data-browser-reason="${esc(e.browser_reason)}"`:''}`:''}><div class="codehead"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.setup?.trim()?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre></div>${e.interpretation?'<p class="interpretation"><b>Interpretation:</b> '+esc(e.interpretation)+'</p>':''}${e.dialect_note?'<p class="dialect-note">'+esc(e.dialect_note)+'</p>':''}${documentation(e)}`).join(''),s.technology)).join('')
 }
-function headline(v,tag='div',title=v.heading.title){
+function headline(v,tag='div'){
  const h=v.heading;
- return '<'+tag+' class="subject"><h1>'+esc(title)+'</h1>'+h.subtitles.map((line,i)=>{
+ return '<'+tag+' class="subject"><h1>'+esc(h.title)+'</h1>'+h.subtitles.map((line,i)=>{
   let text=esc(line);
   for(const a of h.links||[])if(a.line===i)text=text.replace(esc(a.label),link(byId.get(a.target),a.label));
   return '<p>'+text+'</p>'
@@ -71,7 +71,7 @@ function headline(v,tag='div',title=v.heading.title){
 }
 function recap(c){
  const f=c.formula_summary;
- return '<div class="recap"><h2>'+esc(f.title)+' · '+esc(c.name)+'</h2><div class="recap-scroll" role="region" aria-label="'+esc(f.title+' · '+c.name)+'" tabindex="0"><table><thead><tr>'+f.columns.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+f.rows.map(r=>'<tr><th scope="row">'+link(byId.get(r.subject),r.label)+'</th><td>'+esc(r.formula)+'</td><td>'+esc(r.meaning)+'</td></tr>').join('')+'</tbody></table></div></div>'
+ return '<div class="recap"><h2>'+esc(f.title)+' · '+esc(c.name)+'</h2><div class="recap-scroll" role="region" aria-label="'+esc(f.title+' · '+c.name)+'" tabindex="0"><table><thead><tr>'+f.columns.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+f.rows.map(r=>'<tr><th scope="row" data-label="'+esc(f.columns[0])+'">'+link(byId.get(r.subject),r.label)+'</th><td data-label="'+esc(f.columns[1])+'">'+esc(r.formula)+'</td><td data-label="'+esc(f.columns[2])+'">'+esc(r.meaning)+'</td></tr>').join('')+'</tbody></table></div></div>'
 }
 function explanation(v){
  const x=v.explanation;
@@ -92,21 +92,20 @@ function furtherCards(v){
   return `<article><h2>${esc(t.title)}</h2><small>Builds on ${link(prior)}</small><p>${esc(t.body)}</p>${references(t,true)}</article>`
  }).join('')
 }
-function renderTopic(v,i,directHeading=false){
+function renderTopic(v,i){
  let className='',html;
- const title=directHeading?v.seo.h1:v.heading.title;
  if(v.intro){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
-  html=headline(v,'div',title)+(v.path?`<figure>${art(edition(v))}</figure>`+explanation(v):'')+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  html=headline(v)+(v.path?`<figure>${art(edition(v))}</figure>`+explanation(v):'')+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)html+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   html+=toolSection(v)+references(v);
  }else if(v.gap){
   className='further';
   const cards=v.id===catalog.tool_directory.subject?'':furtherCards(v);
-  html=v.id===catalog.tool_directory.subject?headline(v,'div',title)+toolTable(catalog,all,v,true,link):'<details class="more" data-tech="Go further" open>'+headline(v,'summary',directHeading?title:title+' · '+(v.g||v.c).name)+'<div class="nextstudy">'+cards+'</div></details>';
+  html=v.id===catalog.tool_directory.subject?headline(v)+toolTable(catalog,all,v,true,link):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+cards+'</div></details>';
  }else{
-  html=headline(v,'div',title)+`<figure>${art(edition(v))}</figure>
+  html=headline(v)+`<figure>${art(edition(v))}</figure>
  ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+experimentMarkup(v)+toolSection(v)+examples(v,i)+references(v);
  }
  if(!v.intro&&v.c?.formula_summary?.after_subject===v.id)html+=recap(v.c);

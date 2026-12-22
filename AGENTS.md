@@ -21,6 +21,7 @@
 - The sharable-pages directory shows social and Pinterest previews where available, exposes hashtags, and supports combinable type, language, category and hashtag filters with browser history.
 - Atlas breadcrumbs start with "Disciplines" except in Tools; the sidebar retains "Data Disciplines".
 - Show catalogue explanations below their matching atlas graphics. Additional non-duplicated context from former discipline pages is retained in `archive/atlas-additional-context.qmd` for later review; keep the supplied reader unchanged.
+- Render visible infographic and Further Reading titles from `heading.title`, independently of SEO metadata. Below 600px, stack formula and tool-table records with labels derived from their catalogue columns while preserving desktop tables.
 - Keep the atlas chapters in catalogue order. Data Analytics is an editorial umbrella for Data Analysis / Business Analytics, Business Intelligence and Data Science; Data Engineering supports them. These are useful relationships, not universal job boundaries.
 - Keep shared topics in one primary chapter, with related links where appropriate. Statistics and machine learning are transversal; experimental design belongs to Statistics.
 - On other site pages, the Data Atlas and Tools headings both open dropdown menus. The Data Atlas menu links to chapter introductions; Tools contains only the top-level Python, SQL and Git introductions. Preserve accessible mouse, keyboard and touch navigation and links back to the main site.

@@ -1377,6 +1377,21 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 	}
 }
 
+@media (max-width: 760px) {
+	#quarto-header .navbar .navbar-container {
+		flex-wrap: wrap;
+		padding-right: 0.5rem;
+	}
+
+	#quarto-header .navbar-brand-container {
+		flex: 0 0 calc(100% - 3rem);
+	}
+
+	#quarto-header .navbar .navbar-collapse {
+		flex: 1 1 100%;
+	}
+}
+
 @media (max-width: 500px) {
 	#quarto-header .navbar .navbar-nav .nav-item,
 	#quarto-header .navbar .navbar-nav .nav-item + .nav-item {

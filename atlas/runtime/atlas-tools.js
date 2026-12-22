@@ -11,6 +11,7 @@ export function toolItems(catalog, topic) {
 
 export function toolTable(catalog, pages, topic, full, topicLink) {
   const directory = catalog.tool_directory;
+  const columns = full ? directory.columns : directory.local_columns;
   const entries = full ? Object.keys(catalog.tool_catalogue).map((tool_id) => ({ tool_id })) : topic.tools.items;
   const rows = entries.map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
@@ -36,10 +37,9 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
     const example = full && (tool.example || readings)
       ? `<div class="toolExample">${esc(tool.example || "")}${readings ? ` ${readings}` : ""}</div>` : "";
     const task = full ? example : `<div class="toolExample">${esc(application)}</div>`;
-    const topics = full ? `<td>${uses.map((page) => topicLink(page)).join(" · ")}</td>` : "";
-    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a></th><td>${esc(tool.introduction)}${task}</td>${topics}<td><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
+    const topics = full ? `<td data-label="${esc(columns[2])}">${uses.map((page) => topicLink(page)).join(" · ")}</td>` : "";
+    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a></th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
   }).join("");
-  const columns = full ? directory.columns : directory.local_columns;
   return `<div class="directory"><p>${esc(full ? directory.intro : topic.tools.intro)}</p>${controls}<div class="toolTableScroll" role="region" aria-label="${esc(full ? directory.title : catalog.sections.find((section) => section.id === "tools").label)}" tabindex="0"><table><thead><tr>${columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${controls ? '<p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p>' : ""}</div>`;
 }
 

@@ -21,7 +21,7 @@ Deno.test("tool tables use catalogue order, applications and directory reference
   const topic = pages.find((page: { id: string }) => page.id === "data_analytics_introduction");
   const items = toolItems(catalog, topic);
   const local = toolTable(catalog, pages, topic, false, topicLink);
-  const localNames = [...local.matchAll(/<th scope="row"><a [^>]+>(.*?)<\/a>/g)].map((match) => match[1]);
+  const localNames = [...local.matchAll(/<th scope="row" data-label="[^"]*"><a [^>]+>(.*?)<\/a>/g)].map((match) => match[1]);
   const escape = (text: string) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   if (!items.length || !local.includes(topic.tools.intro) ||
@@ -34,10 +34,12 @@ Deno.test("tool tables use catalogue order, applications and directory reference
   const names = Object.values<{ name: string }>(catalog.tool_catalogue).map((tool) => tool.name)
     .sort((a, b) => a.localeCompare(b, "en")).map((name) =>
       name.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"));
-  const renderedNames = [...directory.matchAll(/<th scope="row"><a [^>]+>(.*?)<\/a>/g)].map((match) => match[1]);
+  const renderedNames = [...directory.matchAll(/<th scope="row" data-label="[^"]*"><a [^>]+>(.*?)<\/a>/g)].map((match) => match[1]);
   if (renderedNames.join("\0") !== names.join("\0") ||
       !directory.includes('href="#data_analytics_introduction"') ||
-      !directory.includes('data-field="query"') || !directory.includes('data-field="provider"')) {
+      !directory.includes('data-field="query"') || !directory.includes('data-field="provider"') ||
+      !catalog.tool_directory.columns.every((column: string) => directory.includes(`data-label="${escape(column)}"`)) ||
+      !catalog.tool_directory.local_columns.every((column: string) => local.includes(`data-label="${escape(column)}"`))) {
     throw new Error("Tool directory is missing entries, alphabetical order, or topic links");
   }
   const unsafe = { ...topic, tools: { intro: "<intro>", items: [{ tool_id: "excel", application: "<task>" }] } };

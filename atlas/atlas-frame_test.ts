@@ -865,6 +865,8 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
     const html = render.recap(chapter);
     if ((html.match(/scope="row"/g) ?? []).length !== summary.rows.length ||
         !summary.columns.every((column: string) => html.includes(`>${column}</th>`)) ||
+        !summary.columns.every((column: string) =>
+          (html.match(new RegExp(`data-label="${column}"`, "g")) ?? []).length === summary.rows.length) ||
         !summary.rows.every((row: { subject: string }) => html.includes(`href="#${row.subject}"`))) {
       throw new Error(`Incorrect recap rows or links for ${chapter.id}`);
     }
@@ -873,7 +875,8 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
 
 Deno.test("Go Further sections start expanded and remain collapsible", async () => {
   const topic = {
-    id: "data-analytics-further", name: "Go Further", heading: { title: "Go Further", subtitles: [] },
+    id: "data-analytics-further", name: "Go Further", heading: { title: "Further Reading", subtitles: [] },
+    seo: { h1: "Search engine heading" },
     c: { name: "Data Analytics" }, gap: { topics: [] },
   };
   const render = createAtlasRenderParts({
@@ -883,8 +886,8 @@ Deno.test("Go Further sections start expanded and remain collapsible", async () 
   });
   const { html } = render.renderTopic(topic, 0);
   if (!html.includes('<details class="more" data-tech="Go further" open>') ||
-      !html.includes('<summary class="subject"><h1>Go Further · Data Analytics</h1></summary>')) {
-    throw new Error("Go Further should initially be an open disclosure");
+      !html.includes('<summary class="subject"><h1>Further Reading</h1></summary>')) {
+    throw new Error("Go Further should use its catalogue heading in an open disclosure");
   }
 });
 

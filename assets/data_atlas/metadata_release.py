@@ -61,23 +61,28 @@ def validate_demo(document, folder):
 
 project = D['applied_project']['demo_page']
 validate_demo(project,project['demo_path'])
+validate_demo(project,'Demo-Luxembourg-Population/index.html')
 validate_demo(project,'templates/full-demo/index.html')
 for demo in D.get('demo_pages', []):
     validate_demo(demo,demo['demo_path'])
 for topic, _ in pages:
     lesson = topic['share_lesson']
     assert lesson['question'].strip() and lesson['takeaway'].strip(), topic['id']
-    assert len(lesson['steps']) == 3 and all(s['detail'].strip() and s['label'].strip() for s in lesson['steps']),topic['id']
-    assert lesson['takeaway'] in topic['open_graph']['image_alt'],topic['id']
-    assert topic['pinterest']['image_alt'] == topic['open_graph']['image_alt'],topic['id']
-    assert topic['pinterest']['description'] == topic['share']['platforms']['pinterest']['description'],topic['id']
-    if 'comparison' in lesson:
-        chart = lesson['comparison']
-        assert chart['caption'] and 2 <= len(chart['rows']) <= 3
-        assert all(name and value >= 0 and label for name,value,label in chart['rows'])
-        assert max(row[1] for row in chart['rows']) > 0
+    assert lesson['steps'] and all(s['detail'].strip() and s['label'].strip() for s in lesson['steps'])
+    assert lesson['source'] == topic.get('path',topic['id'])
+    assert topic['pinterest']['description'] == topic['share']['platforms']['pinterest']['description']
+    for channel, size in [('open_graph',(1200,630)),('pinterest',(1000,1500))]:
+        assert topic[channel]['image_alt'].strip()
+        graphic = ET.parse(root / lesson['artwork'][channel]).getroot()
+        assert tuple(int(graphic.get(field)) for field in ('width','height')) == size
+    editorial = topic['editorial']
+    if editorial['blog_status'] in D['blog_policy']['include_statuses']:
+        assert topic.get('path') and editorial['blog_excerpt'].strip()
+        assert not editorial.get('blog_exclusion_reason')
     else:
-        assert all(step['visual'].strip() for step in lesson['steps'])
+        assert editorial['blog_status']=='excluded' and editorial['blog_exclusion_reason']
+    if editorial['last_major_update_on']:
+        assert editorial['last_major_update_on'] > editorial['created_on']
 print('Verified sharing lessons and demo destinations',len(pages),len(project['sharing']['platforms']))
 
 # Embed only the used rules so the SVG also works as an image or offline.

@@ -503,7 +503,7 @@ function projectBlock(v){
     '<div class="projectGrid">'+project.stages.map(stageLessons).join('')+'</div></div>';
  }
  const rows=routeItems.filter(r=>r.subject===v.id);
- if(!rows.length&&v.population_examples)return '<div class="journey"><strong>'+link(byId.get(project.overview),'Luxembourg Population')+'</strong> · <a href="Demo-Luxembourg-Population/index.html" target="_blank" rel="noopener">Compare the five published views</a></div>';
+ if(!rows.length&&v.population_examples)return '<div class="journey"><strong>'+link(byId.get(project.overview),'Luxembourg Population')+'</strong> · <a href="demos/luxembourg-population/index.html" target="_blank" rel="noopener">Compare the five published views</a></div>';
  return rows.length?'<div class="journey"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong> &nbsp; '+rows.map(r=>exampleLink(r)).join(' · ')+'</div>':'';
 }
 function projectNav(e){

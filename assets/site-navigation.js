@@ -13,7 +13,8 @@
     picture.append(portrait, logo);
   });
   const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
-    .replace(/^data-atlas\/index\.html$/, "data-atlas/") || "index.html";
+    .replace(/^data-atlas\/index\.html$/, "data-atlas/")
+    .replace(/^demos\/luxembourg-population\/?$/, "demos/luxembourg-population/index.html") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
@@ -29,7 +30,7 @@
       pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung"],
     },
   };
-  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population.html"];
+  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population/index.html"];
   const preferenceKey = "site-language";
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
@@ -40,7 +41,8 @@
   navbar.setAttribute("lang", active);
   const localizedPath = (target, page) => {
     const localized = target !== "en" && window.localizedPages[target]?.includes(page);
-    return localized ? `${target}/${page}` : page === "index.html" ? "" : page;
+    const destination = page === "demos/luxembourg-population/index.html" ? "demos/luxembourg-population" : page;
+    return localized ? `${target}/${destination}` : page === "index.html" ? "" : destination;
   };
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("a[href]").forEach((link) => {
@@ -101,7 +103,9 @@
       if (text) text.textContent = labels[active].topics;
       return;
     }
-    const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname);
+    const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname ||
+      (page === "demos/luxembourg-population/index.html" &&
+        target.pathname === new URL("demos/luxembourg-population", root).pathname));
     if (index < 0) return;
     link.href = new URL(localizedPath(active, pages[index]), root).href;
     const text = link.querySelector(".menu-text, .dropdown-text");
@@ -185,10 +189,10 @@
     if (text) text.classList.add("visually-hidden");
     const demoHome = document.createElement("a");
     demoHome.className = "nav-link demo-home-link";
-    demoHome.href = new URL(localizedPath(active, "demos/luxembourg-population.html"), root).href;
+    demoHome.href = new URL(localizedPath(active, "demos/luxembourg-population/index.html"), root).href;
     demoHome.textContent = labels[active].demo;
-    demoHome.classList.toggle("active", path === "demos/luxembourg-population.html");
-    if (path === "demos/luxembourg-population.html") demoHome.setAttribute("aria-current", "page");
+    demoHome.classList.toggle("active", path === "demos/luxembourg-population/index.html");
+    if (path === "demos/luxembourg-population/index.html") demoHome.setAttribute("aria-current", "page");
     demoDropdown.before(demoHome);
     demoDropdown.setAttribute("aria-label", { en: "Open Demo menu", fr: "Ouvrir le menu Démo", de: "Demo-Menü öffnen" }[active]);
     demoDropdown.classList.toggle("active", path === "experiments.html");

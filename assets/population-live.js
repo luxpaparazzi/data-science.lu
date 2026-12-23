@@ -34,7 +34,7 @@
   open.addEventListener("click", () => showLive(true));
   saved.addEventListener("click", () => showLive(false));
   function changeMode() {
-    const analyse = !location.hash || location.hash === "#analyse";
+    const analyse = location.hash === "#analyse";
     controls.hidden = !analyse;
     if (!analyse) {
       result.hidden = false;

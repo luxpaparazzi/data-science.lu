@@ -92,7 +92,7 @@ website:
             text: Data Publishing & CMS Integration
       - text: Demo
         menu:
-          - href: demos/luxembourg-population.qmd
+          - href: demos/luxembourg-population/index.qmd
             text: "Luxembourg Population - Analytics technology comparison"
           - href: experiments.qmd
             text: Testing

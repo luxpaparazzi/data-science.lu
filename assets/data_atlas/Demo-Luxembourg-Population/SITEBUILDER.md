@@ -1,3 +1,8 @@
+
+## v206 · Luxembourg Population
+
+Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. Keep the .html compatibility redirect or configure a permanent redirect preserving the query and fragment. Deploy Demo-Luxembourg-Population/ at the same root as demos/ for the supplied standalone layout. If Atlas assets are under /data-atlas/, set the public page base to /data-atlas/Demo-Luxembourg-Population/ and remove its dynamic base adjustment. Keep navigation fragments on the host page. Do not inject a default notebook or JavaScript fragment. An empty route opens Quarto (#present). Explicit links to all five modes, filters and layout settings take priority. Publish the canonical link and og:url without .html.
+
 # Sitebuilder · Luxembourg Population - Analytics technology comparison
 
 ## v201 · Readable JavaScript

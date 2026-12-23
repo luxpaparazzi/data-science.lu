@@ -588,7 +588,7 @@ const fields = {
   'compare-parquet': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
   explore: ['page', 'year', 'region', 'code', 'metric', 'order', 'zoom'],
 };
-const entryMode = location.hash.slice(1) || 'analyse';
+const entryMode = location.hash.slice(1) || 'present';
 let initial;
 function publicFields(params) {
   const clean = new URLSearchParams();
@@ -621,7 +621,7 @@ window.demoShareState = () => {
 };
 function display() {
   mode = location.hash.slice(1);
-  if (!Object.hasOwn(pages, mode)) mode = 'analyse';
+  if (!Object.hasOwn(pages, mode)) mode = 'present';
   initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
@@ -746,7 +746,7 @@ $('shareDemo').onclick = async () => {
   $('copyStatus').textContent = '';
   if (online) {
     const { mode, params } = window.demoShareState();
-    const url = new URL(location.pathname, location.origin);
+    const url = new URL(document.querySelector('link[rel=canonical]') && location.hostname.endsWith('data-science.lu') ? '/demos/luxembourg-population' : location.pathname, location.origin);
     url.search = params;
     url.hash = mode;
     const sharing = JSON.parse($('demoSharing').textContent);

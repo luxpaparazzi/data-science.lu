@@ -131,21 +131,21 @@
     "image_alt": "Testing: Datenexplorationen und Notebooks",
     "label": "Testing"
   },
-  "/demos/luxembourg-population.html": {
+  "/demos/luxembourg-population/index.html": {
     "title": "Luxembourg Population",
     "description": "Follow Luxembourg population data from public records to an interactive report.",
     "image": "luxembourg-population.png",
     "image_alt": "Luxembourg Population: public data and an interactive report",
     "label": "Luxembourg Population"
   },
-  "/fr/demos/luxembourg-population.html": {
+  "/fr/demos/luxembourg-population/index.html": {
     "title": "Population luxembourgeoise",
     "description": "Suivez les données sur la population luxembourgeoise jusqu'au rapport interactif.",
     "image": "luxembourg-population-fr.png",
     "image_alt": "Population luxembourgeoise : données publiques et rapport interactif",
     "label": "Population luxembourgeoise"
   },
-  "/de/demos/luxembourg-population.html": {
+  "/de/demos/luxembourg-population/index.html": {
     "title": "Luxemburger Bevölkerung",
     "description": "Verfolgen Sie Luxemburger Bevölkerungsdaten bis zum interaktiven Bericht.",
     "image": "luxembourg-population-de.png",

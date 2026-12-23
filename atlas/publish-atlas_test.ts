@@ -83,9 +83,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       "/fr/index.html": social,
       "/de/index.html": social,
       "/blog.html": { ...social, title: "Blog | Data-Science.lu", description: "Atlas history" },
-      "/demos/luxembourg-population.html": social,
-      "/fr/demos/luxembourg-population.html": social,
-      "/de/demos/luxembourg-population.html": social,
+      "/demos/luxembourg-population/index.html": social,
+      "/fr/demos/luxembourg-population/index.html": social,
+      "/de/demos/luxembourg-population/index.html": social,
       "/data-atlas/index.html": social,
       "/atlas-topics.html": social,
       "/demo.html": social,
@@ -107,7 +107,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/de/index.html", '<html lang="de"><head><title>Start</title><link rel="canonical" href="https://www.data-science.lu/de/index.html"></head><body></body></html>');
     await write("_site/blog.html", '<html><head><title>Blog</title><link rel="canonical" href="https://www.data-science.lu/blog.html"></head><body></body></html>');
     for (const prefix of ["", "fr/", "de/"]) {
-      await write(`_site/${prefix}demos/luxembourg-population.html`, `<html lang="${prefix.slice(0, 2) || "en"}"><head><title>Demo</title><link rel="canonical" href="https://www.data-science.lu/${prefix}demos/luxembourg-population.html"></head><body></body></html>`);
+      await write(`_site/${prefix}demos/luxembourg-population/index.html`, `<html lang="${prefix.slice(0, 2) || "en"}"><head><title>Demo</title><link rel="canonical" href="https://www.data-science.lu/${prefix}demos/luxembourg-population/index.html"></head><body></body></html>`);
     }
     await write("_site/data-atlas/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas/index.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/atlas-topics.html", '<html><head><title>Topics</title></head><body><!-- atlas-topics:start --><!-- atlas-topics:end --></body></html>');
@@ -124,9 +124,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       <url><loc>https://www.data-science.lu/fr/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/index.html</loc></url>
       <url><loc>https://www.data-science.lu/blog.html</loc></url>
-      <url><loc>https://www.data-science.lu/demos/luxembourg-population.html</loc></url>
-      <url><loc>https://www.data-science.lu/fr/demos/luxembourg-population.html</loc></url>
-      <url><loc>https://www.data-science.lu/de/demos/luxembourg-population.html</loc></url>
+      <url><loc>https://www.data-science.lu/demos/luxembourg-population/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/fr/demos/luxembourg-population/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/de/demos/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
       <url><loc>https://www.data-science.lu/demo.html</loc></url>
       <url><loc>https://www.data-science.lu/fr/demo.html</loc></url>
@@ -153,10 +153,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("The supplied atlas resource was modified");
     }
     for (const prefix of ["", "fr/", "de/"]) {
-      const redirect = await Deno.readTextFile(`${root}/_site/${prefix}demo/luxembourg-population.html`);
-      if (!redirect.includes(`href="https://www.data-science.lu/${prefix}demos/luxembourg-population.html"`) ||
-          !redirect.includes(`location.replace("/${prefix}demos/luxembourg-population.html"+location.search+location.hash)`)) {
-        throw new Error(`The old ${prefix}population URL must redirect with its search and fragment`);
+      for (const folder of ["demo", "demos"]) {
+        const redirect = await Deno.readTextFile(`${root}/_site/${prefix}${folder}/luxembourg-population.html`);
+        if (!redirect.includes(`href="https://www.data-science.lu/${prefix}demos/luxembourg-population"`) ||
+            !redirect.includes(`location.replace("/${prefix}demos/luxembourg-population"+location.search+location.hash)`)) {
+          throw new Error(`The old ${prefix}population URL must redirect with its search and fragment`);
+        }
       }
     }
     if (await Deno.readTextFile(`${root}/_site/assets/atlas-catalog.js`) !== "site runtime") {
@@ -192,9 +194,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       } catch (error) {
         if (!(error instanceof Deno.errors.NotFound)) throw error;
       }
-      const demoHtml = await Deno.readTextFile(`${root}/_site/demos/luxembourg-population.html`);
+      const demoHtml = await Deno.readTextFile(`${root}/_site/demos/luxembourg-population/index.html`);
       if (!demoHtml.includes(`content="${source.applied_project.demo_page.open_graph.image_url}"`) ||
-          !demoHtml.includes('property="og:url" content="https://www.data-science.lu/demos/luxembourg-population.html"') ||
+          !demoHtml.includes('property="og:url" content="https://www.data-science.lu/demos/luxembourg-population"') ||
           !demoHtml.includes(`content="${source.applied_project.demo_page.pinterest.image_url}"`) ||
           !demoHtml.includes('name="share:caption"')) {
         throw new Error("Demo page must publish catalogue sharing metadata at its canonical URL");
@@ -445,7 +447,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !demo.includes('property="og:site_name" content="Data-Science.lu"')) {
         throw new Error(`Invalid demo metadata: ${prefix}`);
       }
-      const population = await Deno.readTextFile(`${root}/_site/${prefix}demos/luxembourg-population.html`);
+      const population = await Deno.readTextFile(`${root}/_site/${prefix}demos/luxembourg-population/index.html`);
       const pin = source.applied_project.demo_page.pinterest;
       const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
         .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -541,12 +543,15 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("The Atlas topics sharing card must open the topics directory");
     }
     const demoCard = [...directory.matchAll(/<article class="share-directory-card"[^>]*>[\s\S]*?<\/article>/g)]
-      .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/demos/luxembourg-population.html"'))?.[0];
+      .find((match) => match[0].includes('"pageUrl":"https://www.data-science.lu/demos/luxembourg-population"'))?.[0];
     if (!demoCard?.includes(`src="/data-atlas/${source.applied_project.demo_page.open_graph.image_path}"`) ||
         !demoCard.includes(`src="/data-atlas/${source.applied_project.demo_page.pinterest.image_path}"`) ||
         !demoCard.includes(`data-pin-media="${source.applied_project.demo_page.pinterest.image_url}"`) ||
-        !demoCard.includes('data-pin-url="https://www.data-science.lu/demos/luxembourg-population.html"')) {
+        !demoCard.includes('data-pin-url="https://www.data-science.lu/demos/luxembourg-population"')) {
       throw new Error("The demo sharing card must use its published social and Pinterest images");
+    }
+    if (!demoCard.includes(`"platforms":${JSON.stringify(source.applied_project.demo_page.sharing.platforms)}`)) {
+      throw new Error("The demo sharing card must preserve platform-specific text");
     }
     const rootPin = source.root_pages[0].pinterest;
     const topicHtml = await Deno.readTextFile(`${root}/_site${source.root_pages[0].share.url_path}index.html`);

@@ -256,7 +256,7 @@ const oldAtlas = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
 await Deno.writeTextFile("_site/data-atlas.html", oldAtlas);
 
 for (const prefix of ["", "fr/", "de/"]) {
-  const destination = `/${prefix}demos/luxembourg-population.html`;
+  const destination = `/${prefix}demos/luxembourg-population`;
   const html = `<!doctype html><html lang="${prefix ? prefix.slice(0, -1) : "en"}"><head>` +
     `<meta charset="utf-8"><meta name="robots" content="noindex,follow">` +
     `<link rel="canonical" href="${site}${destination}"><meta http-equiv="refresh" content="1;url=${destination}">` +
@@ -264,6 +264,8 @@ for (const prefix of ["", "fr/", "de/"]) {
     `</head><body><p><a href="${destination}">Luxembourg Population</a></p></body></html>`;
   await Deno.mkdir(`_site/${prefix}demo`, { recursive: true });
   await Deno.writeTextFile(`_site/${prefix}demo/luxembourg-population.html`, html);
+  await Deno.mkdir(`_site/${prefix}demos`, { recursive: true });
+  await Deno.writeTextFile(`_site/${prefix}demos/luxembourg-population.html`, html);
 }
 
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -710,6 +712,9 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
       url.pathname === "/sharable-pages.html" || demos.includes(url.pathname) ||
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
+  if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population\/index\.html$/.test(url.pathname)) {
+    url.pathname = url.pathname.slice(0, -"/index.html".length);
+  }
   return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");
 });
 if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
@@ -730,9 +735,10 @@ const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const siteUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)]) {
   const url = new URL(urlString);
-  if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html")) continue;
-  const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname === atlas ? `${atlas}index.html` : url.pathname);
-  const isPopulation = /^\/(?:fr\/|de\/)?demos\/luxembourg-population\.html$/.test(pathname);
+  const isPopulation = /^\/(?:fr\/|de\/)?demos\/luxembourg-population$/.test(url.pathname);
+  if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") && !isPopulation) continue;
+  const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" :
+    url.pathname === atlas ? `${atlas}index.html` : isPopulation ? `${url.pathname}/index.html` : url.pathname);
   const social = siteSocial[pathname];
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
@@ -762,9 +768,9 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
   const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonicalTag && !canonicalHref) throw new Error(`Invalid canonical URL in ${pathname}`);
-  const canonical = pathname === "/index.html" ? `${site}/` :
+  const canonical = isPopulation ? url.href : pathname === "/index.html" ? `${site}/` :
     pathname === `${atlas}index.html` ? `${site}${atlas}` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
-  if (canonicalTag && (pathname === "/index.html" || pathname === `${atlas}index.html`)) {
+  if (canonicalTag && (isPopulation || pathname === "/index.html" || pathname === `${atlas}index.html`)) {
     html = html.replace(canonicalTag, `<link rel="canonical" href="${canonical}">`);
   } else if (!canonicalTag) {
     html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n</head>`);
@@ -863,7 +869,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   );
   if (isPopulation) html = html.replace(/<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi, "");
   html = html.replace(/<link\b(?=[^>]*\bdata-site-hreflang(?:\s|=|>))[^>]*>\s*/gi, "");
-  const basePath = pathname.replace(/^\/(?:fr|de)\//, "/");
+  const basePath = (isPopulation ? url.pathname : pathname).replace(/^\/(?:fr|de)\//, "/");
   const alternates = [
     { lang: "en", path: basePath === "/index.html" ? "/" : basePath },
     { lang: "fr", path: `/fr${basePath}` },
@@ -925,6 +931,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
         pinterestTitle: demoPage.pinterest.title,
         pinterestDescription: demoPage.pinterest.description,
         threadsTag: demoPage.sharing.threads_tag,
+        platforms: demoPage.sharing.platforms,
       } : {}),
       hashtags: shared.hashtags, kind: pathname === "/data-atlas/index.html" || pathname === "/atlas-topics.html" ? "Data Atlas" : "Other",
       language: language.split("-")[0], category: "Site pages",

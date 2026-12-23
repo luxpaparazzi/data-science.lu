@@ -30,17 +30,17 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
       !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Navigation menus must target the catalogue introductions in order");
   }
-  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\.qmd\s+text: "Luxembourg Population - Analytics technology comparison"\s+- href: experiments\.qmd\s+text: Testing/.test(config)) {
+  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\/index\.qmd\s+text: "Luxembourg Population - Analytics technology comparison"\s+- href: experiments\.qmd\s+text: Testing/.test(config)) {
     throw new Error("Demo navigation must list Luxembourg Population first and preserve Testing's URL");
   }
   for (const prefix of ["", "fr/", "de/"]) {
-    const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population.qmd`, import.meta.url));
+    const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population/index.qmd`, import.meta.url));
     const testing = await Deno.readTextFile(new URL(`../${prefix}experiments.qmd`, import.meta.url));
     if ((page.match(/<iframe\b/g) ?? []).length !== 1 ||
         !page.includes('src="/assets/data_atlas/Demo-Luxembourg-Population/index.html"') ||
         !page.includes("body-classes: population-demo-page") ||
         !page.includes("{.column-screen}") || testing.includes("<iframe")) {
-      throw new Error(`${prefix}demos/luxembourg-population.qmd must embed the demo once, separately from Testing`);
+      throw new Error(`${prefix}demos/luxembourg-population/index.qmd must embed the demo once, separately from Testing`);
     }
   }
 
@@ -121,13 +121,15 @@ Deno.test("demo runs each editable JavaScript example with its dependencies", as
   const demo = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/demo.js");
   const lessonsScript = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/source/lessons.js");
   const lessons: Record<string, string> = new Function(`${lessonsScript}\nreturn lessons;`)();
-  const handler = demo.match(/\$\('run'\)\.onclick=async\(\)=>\{([\s\S]*?)\n\};\nasync function snapshot/)?.[1];
-  if (!handler) throw new Error("Missing demo Run handler");
+  const handler = demo.match(/\$\('run'\)\.onclick\s*=\s*async\s*\(\)\s*=>\s*\{([\s\S]*?)\n\};\nasync function snapshot/)?.[1];
+  const preview = demo.match(/function previewSource\(key\) \{[\s\S]*?\n\}/)?.[0];
+  if (!handler || !preview) throw new Error("Missing demo Run handler or source assembly");
   const run = new Function(
     "$", "selected", "snapshot", "runJS", "lessons",
     `let serial=0, state={year:2026,code:'',region:'',k:'gain',low:false}, drafts={};
      const common=['filter.js','measure.js','rank.js'], isSQL=key=>key.endsWith('SQL');
      const renderRows=rows=>JSON.stringify(rows);
+     ${preview}
      return (async()=>{${handler}\n})();`,
   );
   const rows = [{ code: "0302", canton: "C", municipality: "Contern", y2025: 4716, y2026: 5006 }];
@@ -243,8 +245,8 @@ Deno.test("new and changed content falls back to English without losing translat
     await write("blog.qmd", "Blog");
     await write("demo.qmd", "Demo");
     await write("experiments.qmd", "Experiments");
-    await write("demos/luxembourg-population.qmd", "Population demo");
-    await write("fr/demos/luxembourg-population.qmd", "Démo population");
+    await write("demos/luxembourg-population/index.qmd", "Population demo");
+    await write("fr/demos/luxembourg-population/index.qmd", "Démo population");
     await write("posts/article.qmd", "Article");
     await write("atlas/internal.qmd", "Atlas build source");
     await write("archive/retired.qmd", "Archived source");
@@ -475,7 +477,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     addEventListener(type: string, listener: (event: ClickEvent) => void, capture: boolean) {
       if (type === "click" && capture) clickCaptures.push(listener);
     },
-    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html", "demos/luxembourg-population.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
+    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html", "demos/luxembourg-population/index.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
     bootstrap: {
       Dropdown: {
         getOrCreateInstance(toggle: { setAttribute(name: string, value: string): void }) {
@@ -523,7 +525,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const visualization = makeLink("https://example.com/data-visualization.html", "Data Visualization");
     const analysis = makeLink("https://example.com/data-analysis-foundations.html", "Data Analysis / Business Analytics");
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
-    const population = makeLink("https://example.com/demos/luxembourg-population.html", "Luxembourg Population");
+    const population = makeLink("https://example.com/demos/luxembourg-population/index.html", "Luxembourg Population");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
     const atlasStats = makeLink("https://example.com/data-atlas/statistics_overview/", "Statistics");
@@ -618,9 +620,9 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.overview.href !== "https://example.com/fr/data-disciplines.html" ||
       frenchPage.experiments.href !== "https://example.com/fr/experiments.html" ||
       frenchPage.experiments.label.textContent !== "Tests" ||
-      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population.html" ||
+      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population" ||
       frenchPage.population.label.textContent !== "Population luxembourgeoise" ||
-      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population.html" ||
+      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population" ||
       frenchPage.demoDropdown.inserted?.textContent !== "Démo" ||
       frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démo" ||
       frenchPage.python.href !== "https://example.com/python.html" ||

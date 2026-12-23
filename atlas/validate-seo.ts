@@ -12,7 +12,8 @@ const localFile = (url: string) => {
   if (parsed.origin !== origin) fail(`Non-canonical local URL: ${url}`);
   const path = decodeURIComponent(parsed.pathname);
   if (path.split("/").includes("..")) fail(`Invalid path: ${url}`);
-  return `${root}${path}${path.endsWith("/") ? "index.html" : ""}`;
+  const population = /^\/(?:fr\/|de\/)?demos\/luxembourg-population$/.test(path);
+  return `${root}${path}${path.endsWith("/") ? "index.html" : population ? "/index.html" : ""}`;
 };
 const exists = async (path: string) => {
   try { return (await Deno.stat(path)).isFile; }

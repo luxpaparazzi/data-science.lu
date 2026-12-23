@@ -14,6 +14,12 @@
     if (!doc?.getElementById("work") || initialized.has(doc)) return;
     initialized.add(doc);
     observer?.disconnect();
+    frame.contentWindow.addEventListener("hashchange", () => {
+      const hash = frame.contentWindow.location.hash;
+      if (window.location.hash !== hash) {
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + hash);
+      }
+    });
     doc.addEventListener("pointerdown", (event) => {
       if (!event.target.closest("#shareDemo")) window.closeSiteSharing?.();
     });
@@ -56,10 +62,10 @@
 
     if (doc.getElementById("shareDemo")) {
       import("/assets/population-share-demo.js").then(({ currentShareURL }) => {
-        frame.contentWindow.openDemoShare = (_payload, trigger) => {
+        frame.contentWindow.openDemoShare = (payload, trigger) => {
           const canonical = document.querySelector('link[rel="canonical"]').href;
           const url = currentShareURL(canonical, frame.contentWindow);
-          window.openSiteSharing({ url }, trigger);
+          window.openSiteSharing({ url, platforms: payload.platforms }, trigger);
         };
       }).catch((error) => console.error("Could not initialize demo sharing", error));
     }
@@ -79,5 +85,10 @@
 
   frame.addEventListener("load", setup);
   window.addEventListener("resize", () => update?.());
+  window.addEventListener("hashchange", () => {
+    if (frame.contentWindow?.location.hash !== window.location.hash) {
+      frame.contentWindow.location.replace(window.location.hash || frame.contentWindow.location.pathname + frame.contentWindow.location.search);
+    }
+  });
   if (frame.contentDocument?.getElementById("work")) setup();
 })();

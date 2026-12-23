@@ -2819,70 +2819,70 @@
           "path": "portrait/analysis_overview.svg",
           "wide": [],
           "width": 550,
-          "height": 2402.625,
+          "height": 2113.625,
           "hotspots": [
             {
               "target": "data_analysis_introduction",
               "left": 7.090909090909091,
-              "top": 23.058113521669007,
+              "top": 22.142054527174878,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.554852445443255
             },
             {
               "target": "business_question_to_decision",
               "left": 7.090909090909091,
-              "top": 25.555382134124137,
+              "top": 24.980779466556278,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.554852445443255
             },
             {
               "target": "comparative_analysis_benchmarking",
               "left": 7.090909090909091,
-              "top": 49.52916081369336,
+              "top": 47.2174581583772,
               "width": 85.45454545454545,
-              "height": 2.2336680366959745
+              "height": 2.5390817513355803
             },
             {
               "target": "trend_time_series_analysis",
               "left": 7.090909090909091,
-              "top": 52.012555711634846,
+              "top": 50.04041240365092,
               "width": 85.45454545454545,
-              "height": 2.2336680366959745
+              "height": 2.5390817513355803
             },
             {
               "target": "segmentation_cohort_analysis",
               "left": 7.090909090909091,
-              "top": 54.49595060957633,
+              "top": 52.86336664892464,
               "width": 85.45454545454545,
-              "height": 2.2336680366959745
+              "height": 2.5390817513355803
             },
             {
               "target": "diagnostic_analysis_business_drivers",
               "left": 7.090909090909091,
-              "top": 76.00020810571772,
+              "top": 75.13158672896093,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.554852445443255
             },
             {
               "target": "decision_analysis_business_cases",
               "left": 7.090909090909091,
-              "top": 78.49747671817283,
+              "top": 77.9703116683423,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.554852445443255
             },
             {
               "target": "exploratory_data_analysis",
               "left": 2.25,
               "width": 95.5,
-              "top": 94.16263461838614,
-              "height": 2.4036210394880597
+              "top": 93.36448045419598,
+              "height": 2.7322727541545917
             },
             {
               "target": "data_visualization_principles",
               "left": 2.25,
               "width": 95.5,
-              "top": 97.08131730919307,
-              "height": 2.4036210394880597
+              "top": 96.68224022709799,
+              "height": 2.7322727541545917
             }
           ]
         },
@@ -8740,63 +8740,63 @@
           "path": "portrait/bi_overview.svg",
           "wide": [],
           "width": 550,
-          "height": 2402.625,
+          "height": 2053.625,
           "hotspots": [
             {
               "target": "business_intelligence_introduction",
               "left": 7.090909090909091,
-              "top": 23.058113521669007,
+              "top": 22.788970722502892,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "kpis_performance_measurement",
               "left": 7.090909090909091,
-              "top": 25.555382134124137,
+              "top": 25.710633635644296,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "time_intelligence",
               "left": 7.090909090909091,
-              "top": 49.52916081369336,
+              "top": 48.59699312191856,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "reports_dashboards_analytical_exploration",
               "left": 7.090909090909091,
-              "top": 52.02642942614848,
+              "top": 51.518656035059955,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "bi_governance_security",
               "left": 7.090909090909091,
-              "top": 76.00020810571772,
+              "top": 74.40501552133424,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "bi_stack",
               "left": 7.090909090909091,
-              "top": 78.49747671817283,
+              "top": 77.32667843447562,
               "width": 85.45454545454545,
-              "height": 2.2475417512096145
+              "height": 2.629496621827257
             },
             {
               "target": "data_modelling_overview",
               "left": 2.25,
               "width": 95.5,
-              "top": 94.16263461838614,
-              "height": 2.4036210394880597
+              "top": 93.17061294053198,
+              "height": 2.8121005538985937
             },
             {
               "target": "data_visualization_principles",
               "left": 2.25,
               "width": 95.5,
-              "top": 97.08131730919307,
-              "height": 2.4036210394880597
+              "top": 96.58530647026599,
+              "height": 2.8121005538985937
             }
           ]
         },
@@ -21422,35 +21422,35 @@
               "path": "portrait/architecture_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1812.0,
               "hotspots": [
                 {
                   "target": "data_engineering_architecture",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.538631346578367,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "oltp_vs_olap",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 53.47682119205298,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "data_structures_storage_formats",
                   "left": 7.090909090909091,
-                  "top": 55.55555555555556,
+                  "top": 56.788079470198674,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "big_data",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.7262693156733,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 }
               ]
             },
@@ -23986,35 +23986,35 @@
               "path": "portrait/database_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1812.0,
               "hotspots": [
                 {
                   "target": "nosql",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.538631346578367,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "cap_theorem",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 53.47682119205298,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "newsql",
                   "left": 7.090909090909091,
-                  "top": 55.55555555555556,
+                  "top": 56.788079470198674,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "warehouses_lakes_lakehouses",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.7262693156733,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 }
               ]
             },
@@ -26181,35 +26181,35 @@
               "path": "portrait/pipelines_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1812.0,
               "hotspots": [
                 {
                   "target": "etl_elt_data_pipelines",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.538631346578367,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "batch_streaming_incremental_processing",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 53.47682119205298,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "distributed_data_processing",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 79.4150110375276,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "pipeline_orchestration_reliability",
                   "left": 7.090909090909091,
-                  "top": 83.82222222222222,
+                  "top": 82.72626931567329,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 }
               ]
             },
@@ -29627,28 +29627,28 @@
               "path": "portrait/platform_design_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1721.0,
               "hotspots": [
                 {
                   "target": "data_governance_metadata_lineage",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.193492155723415,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.137710633352702
                 },
                 {
                   "target": "analytical_architecture_performance",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 54.50319581638582,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.137710633352702
                 },
                 {
                   "target": "modern_data_stacks",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 81.81289947704825,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.137710633352702
                 }
               ]
             },
@@ -53273,28 +53273,28 @@
               "portrait": {
                 "path": "portrait/linear_regression.svg",
                 "width": 400,
-                "height": 1151.25,
+                "height": 1874.7102161100195,
                 "name": "Simple Linear Regression",
                 "hotspots": [
                   {
                     "target": "covariance_correlation",
                     "left": 3.125,
                     "width": 91.25,
-                    "top": 26.97068403908795,
-                    "height": 5.428881650380024
+                    "top": 16.56255976693189,
+                    "height": 3.3338485843260663
                   },
                   {
                     "target": "regression_diagnostics",
                     "left": 1.75,
                     "width": 93.125,
-                    "top": 86.68838219326818,
-                    "height": 3.9087947882736205
+                    "top": 53.2348941945186,
+                    "height": 2.4003709807147695
                   }
                 ],
                 "wide": [
                   [
                     286.0,
-                    865.25,
+                    762.5,
                     730
                   ]
                 ]
@@ -54583,21 +54583,21 @@
               "portrait": {
                 "path": "portrait/regression_diagnostics.svg",
                 "width": 400,
-                "height": 1052.0783705334802,
+                "height": 1809.9836959772674,
                 "name": "Regression Diagnostics and Model Fit",
                 "hotspots": [
                   {
                     "target": "linear_regression",
                     "left": 1.25,
                     "width": 92.0,
-                    "top": 52.728961599952065,
-                    "height": 2.6138737160859526
+                    "top": 30.649447353196905,
+                    "height": 1.519350702501875
                   }
                 ],
                 "wide": [
                   [
                     286.0000000000001,
-                    766.0783705334801,
+                    651.0783705334801,
                     730
                   ]
                 ]
@@ -57937,35 +57937,35 @@
               "path": "portrait/visual_design_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1812.0,
               "hotspots": [
                 {
                   "target": "visual_encoding",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.538631346578367,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "scales_axes",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 53.47682119205298,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "misleading_visualizations",
                   "left": 7.090909090909091,
-                  "top": 55.55555555555556,
+                  "top": 56.788079470198674,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "colour_accessibility",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.7262693156733,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 }
               ]
             },
@@ -60284,28 +60284,28 @@
               "path": "portrait/specialised_views_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1752.0,
               "hotspots": [
                 {
                   "target": "multivariate_visualization",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 28.48173515981735,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "visualizing_uncertainty",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 55.30821917808219,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "geographical_visualization",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.13470319634705,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 }
               ]
             },
@@ -62294,35 +62294,35 @@
               "path": "portrait/interactive_views_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1781.0,
               "hotspots": [
                 {
                   "target": "visualization_stack",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 26.277372262773724,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0320044918585065
                 },
                 {
                   "target": "interactive_visualization",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 52.667040988208875,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0320044918585065
                 },
                 {
                   "target": "dashboard_apps",
                   "left": 7.090909090909091,
-                  "top": 55.55555555555556,
+                  "top": 56.035934868051655,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0320044918585065
                 },
                 {
                   "target": "visual_communication_storytelling",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.42560359348683,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0320044918585065
                 }
               ]
             },
@@ -65284,49 +65284,49 @@
           "path": "portrait/data_modelling_overview.svg",
           "wide": [],
           "width": 550,
-          "height": 2250,
+          "height": 1932.0,
           "hotspots": [
             {
               "target": "relational_data_modelling",
               "left": 7.090909090909091,
-              "top": 24.622222222222224,
+              "top": 25.82815734989648,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             },
             {
               "target": "relationships_cardinality",
               "left": 7.090909090909091,
-              "top": 27.28888888888889,
+              "top": 28.933747412008287,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             },
             {
               "target": "dimensional_semantic_data_modelling",
               "left": 7.090909090909091,
-              "top": 52.888888888888886,
+              "top": 53.26086956521739,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             },
             {
               "target": "dimensions_measures_calculation_context",
               "left": 7.090909090909091,
-              "top": 55.55555555555556,
+              "top": 56.36645962732919,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             },
             {
               "target": "measure_additivity",
               "left": 7.090909090909091,
-              "top": 81.15555555555557,
+              "top": 80.69358178053832,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             },
             {
               "target": "historical_data_change_management",
               "left": 7.090909090909091,
-              "top": 83.82222222222222,
+              "top": 83.7991718426501,
               "width": 85.45454545454545,
-              "height": 2.4
+              "height": 2.7950310559006213
             }
           ]
         },
@@ -73208,28 +73208,28 @@
               "path": "portrait/training_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1752.0,
               "hotspots": [
                 {
                   "target": "ml_features_training",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 28.48173515981735,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "training_validation_testing",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 55.30821917808219,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "machine_learning_pipelines_data_leakage",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.13470319634705,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 }
               ]
             },
@@ -75533,28 +75533,28 @@
               "path": "portrait/supervised_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2576,
+              "height": 2078.0,
               "hotspots": [
                 {
                   "target": "logistic_regression",
                   "left": 7.090909090909091,
-                  "top": 34.161490683229815,
+                  "top": 39.70163618864293,
                   "width": 85.45454545454545,
-                  "height": 2.0962732919254656
+                  "height": 2.5986525505293545
                 },
                 {
                   "target": "distance_measures_knn",
                   "left": 7.090909090909091,
-                  "top": 58.850931677018636,
+                  "top": 62.31953801732435,
                   "width": 85.45454545454545,
-                  "height": 2.0962732919254656
+                  "height": 2.5986525505293545
                 },
                 {
                   "target": "decision_trees_ensemble",
                   "left": 7.090909090909091,
-                  "top": 83.54037267080747,
+                  "top": 84.9374398460058,
                   "width": 85.45454545454545,
-                  "height": 2.0962732919254656
+                  "height": 2.5986525505293545
                 }
               ]
             },
@@ -77856,28 +77856,28 @@
               "path": "portrait/evaluation_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1752.0,
               "hotspots": [
                 {
                   "target": "model_evaluation",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 28.48173515981735,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "classification_thresholds_roc",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 55.30821917808219,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "generalization_optimization",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.13470319634705,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 }
               ]
             },
@@ -78433,7 +78433,7 @@
                 "image_type": "image/png",
                 "image_width": 1200,
                 "image_height": 630,
-                "image_alt": "Ten cases give 60% accuracy and 40% recall. Four predicted stays have mean absolute error 1 day, root mean squared error 1.22 days and R² of 0.70.",
+                "image_alt": "Model Evaluation and Performance Metrics. Classification. A confusion matrix counts hits, misses, false alarms and correct negatives. With two hits, one false alarm and three misses, precision is 2/3 and recall is 2/5. Numeric prediction. Mean absolute error measures typical error magnitude. Squaring errors gives large misses more weight. RMSE returns to the target’s units. Baseline comparison. R² compares squared error with predicting the mean. It can be negative on unseen cases if the model performs worse. Choose metrics for the target type and the consequences of errors. Report results on unseen observations.",
                 "image_url": "https://www.data-science.lu/data-atlas/png/model_evaluation_social.png",
                 "url": "https://www.data-science.lu/data-atlas/model_evaluation/",
                 "article_tags": [
@@ -78567,7 +78567,7 @@
                 "title": "Model Evaluation and Performance Metrics",
                 "description": "A confusion matrix shows which cases a classifier gets wrong.",
                 "image": "https://www.data-science.lu/data-atlas/png/model_evaluation_social.png",
-                "image_alt": "Ten cases give 60% accuracy and 40% recall. Four predicted stays have mean absolute error 1 day, root mean squared error 1.22 days and R² of 0.70."
+                "image_alt": "Model Evaluation and Performance Metrics. Classification. A confusion matrix counts hits, misses, false alarms and correct negatives. With two hits, one false alarm and three misses, precision is 2/3 and recall is 2/5. Numeric prediction. Mean absolute error measures typical error magnitude. Squaring errors gives large misses more weight. RMSE returns to the target’s units. Baseline comparison. R² compares squared error with predicting the mean. It can be negative on unseen cases if the model performs worse. Choose metrics for the target type and the consequences of errors. Report results on unseen observations."
               },
               "editorial": {
                 "created_on": "2026-12-17",
@@ -78589,7 +78589,7 @@
                 "image_width": 1000,
                 "image_height": 1500,
                 "image_type": "image/png",
-                "image_alt": "Ten cases give 60% accuracy and 40% recall. Four predicted stays have mean absolute error 1 day, root mean squared error 1.22 days and R² of 0.70.",
+                "image_alt": "Model Evaluation and Performance Metrics. Classification. A confusion matrix counts hits, misses, false alarms and correct negatives. With two hits, one false alarm and three misses, precision is 2/3 and recall is 2/5. Numeric prediction. Mean absolute error measures typical error magnitude. Squaring errors gives large misses more weight. RMSE returns to the target’s units. Baseline comparison. R² compares squared error with predicting the mean. It can be negative on unseen cases if the model performs worse. Choose metrics for the target type and the consequences of errors. Report results on unseen observations.",
                 "url": "https://www.data-science.lu/data-atlas/model_evaluation/",
                 "title": "Model Evaluation and Performance Metrics",
                 "description": "Which metric tells you how a model fails? Choose metrics for the target type and the consequences of errors. Report results on unseen observations."
@@ -80217,42 +80217,42 @@
               "path": "portrait/unsupervised_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1872.0,
               "hotspots": [
                 {
                   "target": "clustering",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 26.655982905982906,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.8846153846153846
                 },
                 {
                   "target": "density_based_clustering",
                   "left": 7.090909090909091,
-                  "top": 27.28888888888889,
+                  "top": 29.861111111111118,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.8846153846153846
                 },
                 {
                   "target": "hierarchical_clustering",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 54.967948717948715,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.8846153846153846
                 },
                 {
                   "target": "dimensionality_reduction",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 80.07478632478634,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.8846153846153846
                 },
                 {
                   "target": "nonlinear_dimensionality_reduction",
                   "left": 7.090909090909091,
-                  "top": 83.82222222222222,
+                  "top": 83.27991452991454,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.8846153846153846
                 }
               ]
             },
@@ -88741,35 +88741,35 @@
               "path": "portrait/deep_learning_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1812.0,
               "hotspots": [
                 {
                   "target": "neural_networks",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 27.538631346578367,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "deep_learning",
                   "left": 7.090909090909091,
-                  "top": 27.28888888888889,
+                  "top": 30.84988962472407,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "computer_vision_cnn",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 56.788079470198674,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 },
                 {
                   "target": "recurrent_neural_networks",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.7262693156733,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 2.980132450331126
                 }
               ]
             },
@@ -91338,56 +91338,56 @@
               "path": "portrait/generative_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2332.5,
+              "height": 1985.5,
               "hotspots": [
                 {
                   "target": "natural_language_processing",
                   "left": 7.090909090909091,
-                  "top": 23.7513397642015,
+                  "top": 25.132208511709898,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "transformers",
                   "left": 7.090909090909091,
-                  "top": 51.01822079314041,
+                  "top": 50.365147318055904,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "large_language_models",
                   "left": 7.090909090909091,
-                  "top": 53.59056806002144,
+                  "top": 53.38705615713928,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "generative_ai",
                   "left": 7.090909090909091,
-                  "top": 78.28510182207933,
+                  "top": 77.05867539662555,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "conversational_ai",
                   "left": 7.090909090909091,
-                  "top": 80.85744908896034,
+                  "top": 80.08058423570888,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "hugging_face_ecosystem",
                   "left": 7.090909090909091,
-                  "top": 83.42979635584138,
+                  "top": 83.10249307479225,
                   "width": 85.45454545454545,
-                  "height": 2.315112540192926
+                  "height": 2.719717955175019
                 },
                 {
                   "target": "testing_intent_classification",
                   "left": 2.25,
                   "width": 95.5,
-                  "top": 96.9935691318328,
-                  "height": 2.4758842443729905
+                  "top": 96.46814404432133,
+                  "height": 2.9085872576177287
                 }
               ]
             },
@@ -96223,28 +96223,28 @@
               "path": "portrait/ml_systems_overview.svg",
               "wide": [],
               "width": 550,
-              "height": 2250,
+              "height": 1752.0,
               "hotspots": [
                 {
                   "target": "ml_stack",
                   "left": 7.090909090909091,
-                  "top": 24.622222222222224,
+                  "top": 28.48173515981735,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "mlops_lifecycle",
                   "left": 7.090909090909091,
-                  "top": 52.888888888888886,
+                  "top": 55.30821917808219,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 },
                 {
                   "target": "mlops_lifecycle",
                   "left": 7.090909090909091,
-                  "top": 81.15555555555557,
+                  "top": 82.13470319634705,
                   "width": 85.45454545454545,
-                  "height": 2.4
+                  "height": 3.0821917808219177
                 }
               ]
             },

@@ -130,6 +130,7 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
     addEventListener: (name, callback) => { handlers[name] = callback; },
   };
   const window = {
+    innerHeight: 720,
     addEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.add(callback); },
     removeEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.delete(callback); },
   };
@@ -142,6 +143,7 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
   );
   handlers.load();
   assert.equal(properties["--study-dialog-top"], "12px");
+  assert.equal(properties["--study-dialog-height"], "636px");
   frameTop = -500;
   for (const callback of scrollHandlers) callback();
   assert.equal(properties["--study-dialog-top"], "572px");

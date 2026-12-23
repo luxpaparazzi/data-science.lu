@@ -16,7 +16,8 @@
     removeScrollListener?.();
     const style = doc.createElement("style");
     style.textContent = ".mast > div { display: none; } .mast { justify-content: flex-end; } " +
-      "#shareDialog[open] { position: absolute; top: var(--study-dialog-top, 1rem); left: 0; right: 0; margin: 0 auto; }";
+      "dialog[open] { position: absolute; top: var(--study-dialog-top, 1rem); left: 0; right: 0; " +
+      "margin: 0 auto; max-height: var(--study-dialog-height, 80vh); overflow: auto; }";
     doc.head.append(style);
     doc.querySelectorAll(".method a").forEach((link) => {
       const match = link.pathname.match(/\/demos\/(luxembourg-population(?:-ds-ml)?)\/(?:index\.html)?$/);
@@ -27,8 +28,10 @@
     });
     const positionDialog = () => {
       const header = document.querySelector("#quarto-header");
-      const top = Math.max(12, -frame.getBoundingClientRect().top + (header?.getBoundingClientRect().height ?? 0) + 12);
+      const headerHeight = header?.getBoundingClientRect().height ?? 0;
+      const top = Math.max(12, -frame.getBoundingClientRect().top + headerHeight + 12);
       doc.documentElement.style.setProperty("--study-dialog-top", `${Math.round(top)}px`);
+      doc.documentElement.style.setProperty("--study-dialog-height", `${Math.max(100, window.innerHeight - headerHeight - 24)}px`);
     };
     const resize = () => {
       frame.style.height = `${Math.ceil(doc.body.getBoundingClientRect().height)}px`;
@@ -37,7 +40,11 @@
     observer = new ResizeObserver(resize);
     observer.observe(doc.body);
     window.addEventListener("scroll", positionDialog, { passive: true });
-    removeScrollListener = () => window.removeEventListener("scroll", positionDialog);
+    window.addEventListener("resize", positionDialog);
+    removeScrollListener = () => {
+      window.removeEventListener("scroll", positionDialog);
+      window.removeEventListener("resize", positionDialog);
+    };
     resize();
 
     const replace = inner.history.replaceState.bind(inner.history);

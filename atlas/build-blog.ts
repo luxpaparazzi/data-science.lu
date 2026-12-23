@@ -35,7 +35,7 @@ for (const topic of topics) {
   if (!/^[a-z0-9_-]+$/.test(id) || share?.url_path !== `/data-atlas/${id}/` ||
       share.url !== `https://www.data-science.lu${share.url_path}` ||
       !topic.blog_category?.trim() || !seo?.h1?.trim() || !seo.primary_topic?.trim() ||
-      !validStrings(seo.keywords) || !validStrings(share.hashtags) ||
+      !validStrings(seo.keywords) ||
       !editorial.blog_excerpt?.trim() ||
       !date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       !editorial.created_on) {

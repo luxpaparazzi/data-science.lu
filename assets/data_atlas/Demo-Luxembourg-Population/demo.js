@@ -1,411 +1,788 @@
-const $ = id => document.getElementById(id);
-const common = ['filter.js','measure.js','rank.js'];
+const $ = (id) => document.getElementById(id);
+const common = ['filter.js', 'measure.js', 'rank.js'];
 const pages = {
-  analyse: ['Explore the notebook', 'JupyterLite runs Python in your browser. Use Save for local edits or Export for a file. Some packages and widgets may be unavailable.', 'analyse.html', 'analyse.ipynb', null, [], [0,1,7]],
-  present: ['Read the Quarto report', 'Python calculates growth when Quarto builds the report. Change the ranking or municipality to explore the results.', 'present.html', 'present.qmd', 'present.qmd', [], [8,6,0]],
-  'compare-js': ['Filter with JavaScript', 'Choose a canton or municipality. JavaScript recalculates totals and rankings from the JSON data in your browser.', 'compare-js.html','compare-js.html','Save offline dashboard',['load-js.js',...common],[1,4,9]],
-  'compare-parquet': ['Read Parquet in the browser', 'Hyparquet reads the Parquet file. Try the same filters as in JavaScript and compare the totals.', 'compare-parquet.html','compare-parquet.html','Save offline dashboard',['load-parquet.js',...common],[5,4,9]],
-  explore: ['Query the map with DuckDB', 'The map starts in JavaScript. Load DuckDB to run SQL on Parquet and see the leading municipality in each canton.', 'explore.html',null,null,['local.js','calculate.js','query.js','rankSQL','trendSQL','leadersSQL'],[2,3,4,5,9,6]]
+  analyse: [
+    'Explore the notebook',
+    'JupyterLite runs Python in your browser. Use Save for local edits or Export for a file. Some packages and widgets may be unavailable.',
+    'analyse.html',
+    'analyse.ipynb',
+    null,
+    [],
+    [0, 1, 7],
+  ],
+  present: [
+    'Read the Quarto report',
+    'Python calculates growth when Quarto builds the report. Change the ranking or municipality to explore the results.',
+    'present.html',
+    'present.qmd',
+    'present.qmd',
+    [],
+    [8, 6, 0],
+  ],
+  'compare-js': [
+    'Filter with JavaScript',
+    'Choose a canton or municipality. JavaScript recalculates totals and rankings from the JSON data in your browser.',
+    'compare-js.html',
+    'compare-js.html',
+    'Save offline dashboard',
+    ['load-js.js', ...common],
+    [1, 4, 9],
+  ],
+  'compare-parquet': [
+    'Read Parquet in the browser',
+    'Hyparquet reads the Parquet file. Try the same filters as in JavaScript and compare the totals.',
+    'compare-parquet.html',
+    'compare-parquet.html',
+    'Save offline dashboard',
+    ['load-parquet.js', ...common],
+    [5, 4, 9],
+  ],
+  explore: [
+    'Query the map with DuckDB',
+    'The map starts in JavaScript. Load DuckDB to run SQL on Parquet and see the leading municipality in each canton.',
+    'explore.html',
+    null,
+    null,
+    ['local.js', 'calculate.js', 'query.js', 'rankSQL', 'trendSQL', 'leadersSQL'],
+    [2, 3, 4, 5, 9, 6],
+  ],
 };
 const topics = [
- ['data_analytics_lifecycle','Trace the eight analysis stages','to see how a population comparison supports a planning decision.'],
- ['open_data_sdmx','Check the SDMX area codes','before summing records. Adding both cantons and municipalities would count residents twice.'],
- ['sql_advanced','Study SQL window functions','to see why the query finds the previous population before filtering to the reporting year.'],
- ['geographical_visualization','Choose a map measure','to distinguish places adding the most people from places growing fastest.'],
- ['browser_analytics','Compare browser calculation methods','to decide whether the flexibility of SQL justifies loading an engine.'],
- ['parquet_dashboard_performance','Examine Parquet performance','to separate download size from decoding time and the cost of each filter.'],
- ['cms_architectures','Plan how to publish the report','by checking which data can be shared publicly and which require controlled access.'],
- ['notebook_publication','Review the notebook before publication','to identify code, outputs and embedded data that readers will receive.'],
- ['scientific_publishing','See how Quarto builds a static report','and why the ranking still works without a Python server.'],
- ['benchmark.html','Try the interactive benchmark','to compare simple scans, optimised JavaScript and SQL on larger datasets.']
+  [
+    'data_analytics_lifecycle',
+    'Trace the eight analysis stages',
+    'to see how a population comparison supports a planning decision.',
+  ],
+  [
+    'open_data_sdmx',
+    'Check the SDMX area codes',
+    'before summing records. Adding both cantons and municipalities would count residents twice.',
+  ],
+  [
+    'sql_advanced',
+    'Study SQL window functions',
+    'to see why the query finds the previous population before filtering to the reporting year.',
+  ],
+  [
+    'geographical_visualization',
+    'Choose a map measure',
+    'to distinguish places adding the most people from places growing fastest.',
+  ],
+  [
+    'browser_analytics',
+    'Compare browser calculation methods',
+    'to decide whether the flexibility of SQL justifies loading an engine.',
+  ],
+  [
+    'parquet_dashboard_performance',
+    'Examine Parquet performance',
+    'to separate download size from decoding time and the cost of each filter.',
+  ],
+  [
+    'cms_architectures',
+    'Plan how to publish the report',
+    'by checking which data can be shared publicly and which require controlled access.',
+  ],
+  [
+    'notebook_publication',
+    'Review the notebook before publication',
+    'to identify code, outputs and embedded data that readers will receive.',
+  ],
+  [
+    'scientific_publishing',
+    'See how Quarto builds a static report',
+    'and why the ranking still works without a Python server.',
+  ],
+  [
+    'benchmark.html',
+    'Try the interactive benchmark',
+    'to compare simple scans, optimised JavaScript and SQL on larger datasets.',
+  ],
 ];
 const examples = {
-  'load-js.js':['Read JSON','The page already contains the records. Parse them once before applying filters.'],
-  'load-parquet.js':['Read Parquet','Restore the embedded bytes, then decode the columns into the same records as the JSON view.'],
-  'filter.js':['Filter places','Select the canton first. Its municipalities form the comparison group even when you select one place.'],
-  'measure.js':['Calculate growth','Sum the counts before dividing. This gives each resident equal weight in the growth rate.'],
-  'rank.js':['Rank places','Changing the ranking changes the bar order while keeping the same total.'],
-  'local.js':['JavaScript','This function reads the JSON snapshot, ranks peers and builds the trend. The sort direction comes from the dashboard.'],
-  leadersSQL:['Canton leaders','Select Compare all 12 canton leaders on the map to see these results. PARTITION BY canton starts a separate ranking for each canton.'],
-  rankSQL:['Rank places','This query orders the municipalities in the ranking. Change Compare by on the map to see ORDER BY change.'],
-  trendSQL:['Sum by year','This query supplies the annual trend. Select Contern and look for 0302 in WHERE. Clear the selection to sum the group.'],
-  'calculate.js':['Choose the engine','The map passes db.query here after loading DuckDB. Promise.all runs the three queries built below. Before activation, only localResult runs.'],
-  'query.js':['Connect to DuckDB','On activation, explore.js calls connect(). This starts the worker, reads Parquet and creates 1,600 observations. The returned query() function executes the SQL in calculate.js.']
+  'load-js.js': [
+    'Read JSON',
+    'The page already contains the records. Parse them once before applying filters.',
+  ],
+  'load-parquet.js': [
+    'Read Parquet',
+    'Restore the embedded bytes, then decode the columns into the same records as the JSON view.',
+  ],
+  'filter.js': [
+    'Filter places',
+    'Select the canton first. Its municipalities form the comparison group even when you select one place.',
+  ],
+  'measure.js': [
+    'Calculate growth',
+    'Sum the counts before dividing. This gives each resident equal weight in the growth rate.',
+  ],
+  'rank.js': [
+    'Rank places',
+    'Changing the ranking changes the bar order while keeping the same total.',
+  ],
+  'local.js': [
+    'JavaScript',
+    'This function reads the JSON snapshot, ranks peers and builds the trend. The sort direction comes from the dashboard.',
+  ],
+  leadersSQL: [
+    'Canton leaders',
+    'Select Compare all 12 canton leaders on the map to see these results. PARTITION BY canton starts a separate ranking for each canton.',
+  ],
+  rankSQL: [
+    'Rank places',
+    'This query orders the municipalities in the ranking. Change Compare by on the map to see ORDER BY change.',
+  ],
+  trendSQL: [
+    'Sum by year',
+    'This query supplies the annual trend. Select Contern and look for 0302 in WHERE. Clear the selection to sum the group.',
+  ],
+  'calculate.js': [
+    'Choose the engine',
+    'The map passes db.query here after loading DuckDB. Promise.all runs the three queries built below. Before activation, only localResult runs.',
+  ],
+  'query.js': [
+    'Connect to DuckDB',
+    'On activation, explore.js calls connect(). This starts the worker, reads Parquet and creates 1,600 observations. The returned query() function executes the SQL in calculate.js.',
+  ],
 };
-let mode, selected, active=false, live={}, blob, state, drafts={}, serial=0;
-const isSQL=key=>key.endsWith('SQL');
-const fileName=key=>({rankSQL:'rank.sql',trendSQL:'trend.sql',leadersSQL:'leaders.sql'})[key]||key;
-const editable=key=>['local.js','measure.js','filter.js','rank.js'].includes(key);
-function paint(text){
- const target=$('code');
- target.replaceChildren();
- const pattern=/(\/\/[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b(?:function|return|const|let|var|if|else|of|for|async|await|new|import|from|export|try|finally|throw|catch|true|false|null|SELECT|AS|BY|FROM|GROUP|ORDER|PARTITION|OVER|WHERE|WITH|UNPIVOT|CREATE|TABLE|DESC|ASC|JOIN|ON|AND|QUALIFY|ALL|UNION|SUM|LAG|ROW_NUMBER)\b|\b\d+(?:\.\d+)?\b|\b\w+(?=\s*\())/gi;
- let start=0;
- for(const match of text.matchAll(pattern)){
-   const t=match[0],node=document.createElement('span');
-   node.textContent=t;
-   node.className=/^(\/\/|--|\/\*)/.test(t)?'comment':/^['"]/.test(t)?'string':/^\d/.test(t)?'numeric':/^\s*\(/.test(text.slice(match.index+t.length))?'method':'keyword';
-   target.append(text.slice(start,match.index),node);start=match.index+t.length;
- }
- target.append(text.slice(start));
- if(blob)URL.revokeObjectURL(blob);
- blob=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
- $('raw').href=blob;$('raw').download=fileName(selected);
+let mode,
+  selected,
+  active = false,
+  live = {},
+  blob,
+  state,
+  drafts = {},
+  serial = 0;
+const isSQL = (key) => key.endsWith('SQL');
+const fileName = (key) =>
+  ({ rankSQL: 'rank.sql', trendSQL: 'trend.sql', leadersSQL: 'leaders.sql' })[key] || key;
+const editable = (key) => ['local.js', 'measure.js', 'filter.js', 'rank.js'].includes(key);
+function paint(text) {
+  const target = $('code');
+  target.replaceChildren();
+  const pattern =
+    /(\/\/[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|\b(?:function|return|const|let|var|if|else|of|for|async|await|new|import|from|export|try|finally|throw|catch|true|false|null|SELECT|AS|BY|FROM|GROUP|ORDER|PARTITION|OVER|WHERE|WITH|UNPIVOT|CREATE|TABLE|DESC|ASC|JOIN|ON|AND|QUALIFY|ALL|UNION|SUM|LAG|ROW_NUMBER)\b|\b\d+(?:\.\d+)?\b|\b\w+(?=\s*\())/gi;
+  let start = 0;
+  for (const match of text.matchAll(pattern)) {
+    const t = match[0],
+      node = document.createElement('span');
+    node.textContent = t;
+    node.className = /^(\/\/|--|\/\*)/.test(t)
+      ? 'comment'
+      : /^['"]/.test(t)
+        ? 'string'
+        : /^\d/.test(t)
+          ? 'numeric'
+          : /^\s*\(/.test(text.slice(match.index + t.length))
+            ? 'method'
+            : 'keyword';
+    target.append(text.slice(start, match.index), node);
+    start = match.index + t.length;
+  }
+  target.append(text.slice(start));
+  // Preserve the last empty line when a draft ends in a newline.
+  if (text.endsWith('\n')) target.append('\u200b');
+  if (blob) URL.revokeObjectURL(blob);
+  blob = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  $('raw').href = blob;
+  $('raw').download = fileName(selected);
 }
-function scrollEditor(){
- $('paint').scrollTop=$('edit').scrollTop;
- $('paint').scrollLeft=$('edit').scrollLeft;
+function scrollEditor() {
+  $('paint').scrollTop = $('edit').scrollTop;
+  $('paint').scrollLeft = $('edit').scrollLeft;
 }
-$('edit').onscroll=scrollEditor;
-$('edit').oninput=()=>{
- $('run').disabled=false;
- drafts[selected]=$('edit').value;paint(drafts[selected]);scrollEditor();
- $('out').hidden=true;$('resetEdit').hidden=false;serial++;
+$('edit').onscroll = scrollEditor;
+$('edit').oninput = () => {
+  $('run').disabled = false;
+  drafts[selected] = $('edit').value;
+  paint(drafts[selected]);
+  scrollEditor();
+  $('out').hidden = true;
+  $('resetEdit').hidden = false;
+  serial++;
 };
-$('resetEdit').onclick=()=>{delete drafts[selected];showCode(selected)};
-function showCode(key){
- const change=selected!==key;selected=key;serial++;
- const sql=isSQL(key),canEdit=editable(key),text=drafts[key]??live[key]??lessons[key];
- for(const b of $('steps').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===key));
- $('filename').textContent=fileName(key);
- const label=mode==='explore'&&location.protocol==='file:'?'Preview only. Serve the map over HTTP. ':sql?(active?'Live SQL · Run shows the current rows. ':'Preview · Load DuckDB on the map to run SQL. '):key==='local.js'?(active?'JavaScript comparison · SQL is active. ':'JavaScript mode · '):'';
- $('about').textContent=label+examples[key][1]+(canEdit?' Select Run to preview your edits below. The dashboard stays unchanged.':'');
- $('edit').hidden=!canEdit;
- $('paint').classList.toggle('mirror',canEdit);
- $('paint').tabIndex=canEdit?-1:0;
- $('paint').setAttribute('aria-hidden',String(canEdit));
- $('out').hidden=true;
- $('run').hidden=!(canEdit||sql&&active);
- $('run').disabled=false;
- $('resetEdit').hidden=!Object.hasOwn(drafts,key);
- if(canEdit&&$('edit').value!==text)$('edit').value=text;
- paint(text);
- if(change)for(const e of [$('paint'),$('edit')])e.scrollTo(0,0);
- if(canEdit)scrollEditor();
+$('resetEdit').onclick = () => {
+  delete drafts[selected];
+  showCode(selected);
+};
+function showCode(key) {
+  const change = selected !== key;
+  selected = key;
+  serial++;
+  const sql = isSQL(key),
+    canEdit = editable(key),
+    text = drafts[key] ?? live[key] ?? lessons[key];
+  for (const b of $('steps').querySelectorAll('button'))
+    b.setAttribute('aria-pressed', String(b.value === key));
+  $('filename').textContent = fileName(key);
+  const label =
+    mode === 'explore' && location.protocol === 'file:'
+      ? 'Preview only. Serve the map over HTTP. '
+      : sql
+        ? active
+          ? 'Live SQL · Run shows the current rows. '
+          : 'Preview · Load DuckDB on the map to run SQL. '
+        : key === 'local.js'
+          ? active
+            ? 'JavaScript comparison · SQL is active. '
+            : 'JavaScript mode · '
+          : '';
+  $('about').textContent =
+    label +
+    examples[key][1] +
+    (canEdit
+      ? ' Select Run to preview your edits below. The dashboard stays unchanged.'
+      : '');
+  $('edit').hidden = !canEdit;
+  $('paint').classList.toggle('mirror', canEdit);
+  $('paint').tabIndex = canEdit ? -1 : 0;
+  $('paint').setAttribute('aria-hidden', String(canEdit));
+  $('out').hidden = true;
+  $('run').hidden = !(canEdit || (sql && active));
+  $('run').disabled = false;
+  $('resetEdit').hidden = !Object.hasOwn(drafts, key);
+  if (canEdit && $('edit').value !== text) $('edit').value = text;
+  paint(text);
+  if (change) for (const e of [$('paint'), $('edit')]) e.scrollTo(0, 0);
+  if (canEdit) scrollEditor();
 }
-function renderRows(rows){
- if(!rows.length)return 'No matching rows.';
- const keys=Object.keys(rows[0]).filter(k=>!/^y\d+$/.test(k));
- return [rows.length===1?'1 row':rows.length+' rows · first '+Math.min(rows.length,5),keys.join('  '),...rows.slice(0,5).map(r=>keys.map(k=>typeof r[k]==='number'?+r[k].toFixed(3):r[k]).join('  '))].join('\n');
+function renderRows(rows) {
+  if (!rows.length) return 'No matching rows.';
+  const columns = [];
+  for (const name of Object.keys(rows[0])) {
+    if (!/^y\d+$/.test(name)) columns.push(name);
+  }
+  const lines = [
+    rows.length + ' rows · first ' + Math.min(rows.length, 5),
+    columns.join('  '),
+  ];
+  if (rows.length === 1) lines[0] = '1 row';
+  for (const row of rows.slice(0, 5)) {
+    const values = [];
+    for (const name of columns) {
+      let value = row[name];
+      if (typeof value === 'number') value = Number(value.toFixed(3));
+      values.push(value);
+    }
+    lines.push(values.join('  '));
+  }
+  return lines.join('\n');
 }
 // An opaque sandbox starts a short-lived worker. Edits cannot reach the map or its database.
-function runJS(program,inputs){
- return new Promise((resolve,reject)=>{
-  const frame=document.createElement('iframe');
-  frame.hidden=true;frame.setAttribute('sandbox','allow-scripts');
-  const stop=()=>{clearTimeout(timer);window.removeEventListener('message',receive);frame.remove()};
-  const timer=setTimeout(()=>{stop();reject(Error('Example stopped after 4 seconds.'))},4000);
-  function receive(e){
-    if(e.source!==frame.contentWindow)return;
-    const result=e.data;stop();
-    if(result.error)reject(Error(result.error));else resolve(result.rows);
-  }
-  window.addEventListener('message',receive);
-  frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'"><script>
+function runJS(program, inputs) {
+  return new Promise((resolve, reject) => {
+    const frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.setAttribute('sandbox', 'allow-scripts');
+    const stop = () => {
+      clearTimeout(timer);
+      window.removeEventListener('message', receive);
+      frame.remove();
+    };
+    const timer = setTimeout(() => {
+      stop();
+      reject(Error('Example stopped after 4 seconds.'));
+    }, 4000);
+    function receive(e) {
+      if (e.source !== frame.contentWindow) return;
+      const result = e.data;
+      stop();
+      if (result.error) reject(Error(result.error));
+      else resolve(result.rows);
+    }
+    window.addEventListener('message', receive);
+    frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'"><script>
    onmessage=e=>{
     const w=new Worker(URL.createObjectURL(new Blob([e.data.program],{type:'text/javascript'})));
     w.onmessage=m=>{w.terminate();parent.postMessage(m.data,'*')};
     w.onerror=x=>{w.terminate();parent.postMessage({error:x.message},'*')};
     w.postMessage(e.data.inputs);
    }<\/script>`;
-  frame.onload=()=>frame.contentWindow.postMessage({program,inputs},'*');
-  document.body.append(frame);
- });
-}
-$('run').onclick=async()=>{
- const ticket=++serial,key=selected;
- $('run').disabled=true;$('out').hidden=false;$('out').textContent='Running…';
- try{
-  let result;
-  if(isSQL(key))result=await $('result').contentWindow.runLesson(key);
-  else{
-   let q={};
-   try{q=Object.fromEntries(new URLSearchParams($('result').contentWindow.location.hash.slice(1)))}catch{}
-   const {year=2026,code='',region='',k='gain',low=false}=state||{year:+q.year||2026,code:q.place,region:q.canton};
-   const rows=await snapshot();
-   const expression={'local.js':'localResult(data.filter(r=>!region||r.canton===region),code,year,k,low)[0]','filter.js':'selectRows(comparePlaces(selectPeers(data,region),year),code)','measure.js':'[measure(selectRows(selectPeers(data,region),code),year)]','rank.js':'topTen(comparePlaces(selectPeers(data,region),year),rank)'}[key];
-   const source=key==='local.js'
-    ? $('edit').value.replace(/\bexport\s+(?=function\s+localResult\b)/,'')
-    : common.map(name=>name===key?$('edit').value:drafts[name]??lessons[name]).join('\n');
-   const program=`onmessage=({data:{data,year,code,region,k,low,rank}})=>{try{
-    ${source}
-    postMessage({rows:${expression}})
-   }catch(e){postMessage({error:e.message})}}`;
-   result=await runJS(program,{data:rows,year,code,region,k,low,rank:q.rank||'change'});
-  }
-  if(ticket===serial)$('out').textContent=renderRows(result);
- }catch(e){if(ticket===serial)$('out').textContent=e.message}
- finally{if(ticket===serial)$('run').disabled=false}
-};
-async function snapshot(){
- if(location.protocol==='file:'){
-  if(!window.lessonRows)await new Promise((ok,fail)=>{
-   const s=document.createElement('script');s.src='source/rows.js';s.onload=ok;s.onerror=fail;document.head.append(s);
+    frame.onload = () => frame.contentWindow.postMessage({ program, inputs }, '*');
+    document.body.append(frame);
   });
-  return window.lessonRows;
- }
- return (await fetch('data/rows.json')).json();
+}
+// The map runs its own calculation. Other demos share three editable files.
+function previewSource(key) {
+  if (key === 'local.js') {
+    // The preview runs as a worker script rather than an ES module.
+    return $('edit').value.replace(/\bexport\s+(?=function\s+localResult\b)/, '');
+  }
+
+  const snippets = [];
+  for (const name of common) {
+    let source = lessons[name];
+    if (Object.hasOwn(drafts, name)) source = drafts[name];
+    if (name === key) source = $('edit').value;
+    snippets.push(source);
+  }
+  return snippets.join('\n');
 }
 
+// Resizing the output area changes how many code lines fit in the editor.
+new ResizeObserver(scrollEditor).observe($('editor'));
+
+$('run').onclick = async () => {
+  const ticket = ++serial,
+    key = selected;
+  $('run').disabled = true;
+  $('out').hidden = false;
+  $('out').textContent = 'Running…';
+  try {
+    let result;
+    if (isSQL(key)) result = await $('result').contentWindow.runLesson(key);
+    else {
+      let q = {};
+      try {
+        q = Object.fromEntries(
+          new URLSearchParams($('result').contentWindow.location.hash.slice(1)),
+        );
+      } catch {}
+      const {
+        year = 2026,
+        code = '',
+        region = '',
+        k = 'gain',
+        low = false,
+      } = state || { year: +q.year || 2026, code: q.place, region: q.canton };
+      const rows = await snapshot();
+      const source = previewSource(key);
+      const program = `onmessage = function(event) {
+     try {
+       ${source}
+       const {data, year, code, region, k, low, rank} = event.data;
+       // A local preview must be independent of drafts in the other modes.
+       let peers;
+       if ('${key}' === 'local.js') {
+         peers = [];
+         for (const place of data) {
+           if (!region || place.canton === region) peers.push(place);
+         }
+       } else {
+         peers = selectPeers(data, region);
+       }
+       let rows;
+       switch ('${key}') {
+         case 'local.js':
+           rows = localResult(peers, code, year, k, low)[0];
+           break;
+         case 'filter.js':
+           rows = selectRows(comparePlaces(peers, year), code);
+           break;
+         case 'measure.js':
+           rows = [measure(selectRows(peers, code), year)];
+           break;
+         case 'rank.js':
+           rows = topTen(comparePlaces(peers, year), rank);
+           break;
+       }
+       postMessage({rows});
+     } catch (error) { postMessage({error:error.message}); }
+   }`;
+      result = await runJS(program, {
+        data: rows,
+        year,
+        code,
+        region,
+        k,
+        low,
+        rank: q.rank || 'change',
+      });
+    }
+    if (ticket === serial) $('out').textContent = renderRows(result);
+  } catch (e) {
+    if (ticket === serial) $('out').textContent = e.message;
+  } finally {
+    if (ticket === serial) $('run').disabled = false;
+  }
+};
+async function snapshot() {
+  if (location.protocol === 'file:') {
+    if (!window.lessonRows)
+      await new Promise((ok, fail) => {
+        const s = document.createElement('script');
+        s.src = 'source/rows.js';
+        s.onload = ok;
+        s.onerror = fail;
+        document.head.append(s);
+      });
+    return window.lessonRows;
+  }
+  return (await fetch('data/rows.json')).json();
+}
 
 // A share link can choose the initial layout without locking the reader into it.
 const compact = matchMedia('(max-width:980px)');
 const requested = new URLSearchParams(location.search).get('view');
-let preferred = ['code','result','both'].includes(requested) ? requested : null;
-function layout(){
- const notebook = mode==='analyse';
- const report = mode==='present';
- const view = notebook ? 'notebook' : compact.matches && preferred!=='code' ? 'result' : preferred || 'both';
- $('work').dataset.view=view;
- $('work').className=report?'report':'';
- $('divider').hidden=notebook;
- $('codePanel').hidden=notebook||report||view==='result';
- $('documentPanel').hidden=!report||view==='result';
- $('renderPanel').hidden=view==='code';
- const left=$('leftArrow'),right=$('rightArrow');
- left.hidden=view==='result';
- right.hidden=view==='code';
- function arrow(btn,target,label){
-   btn.title=label;
-   btn.setAttribute('aria-label',label);
-   btn.onclick=()=>{
-     preferred=target;
-     layout();
-     (left.hidden?right:right.hidden?left:btn).focus({preventScroll:true});
-   };
- }
- arrow(left,view==='both'||compact.matches?'result':'both',view==='both'?'Hide code':'Show result');
- arrow(right,view==='both'||compact.matches?'code':'both',view==='both'?'Hide result':'Show code');
+let preferred = ['code', 'result', 'both'].includes(requested) ? requested : null;
+function layout() {
+  const notebook = mode === 'analyse';
+  const report = mode === 'present';
+  const view = notebook
+    ? 'notebook'
+    : compact.matches && preferred !== 'code'
+      ? 'result'
+      : preferred || 'both';
+  $('work').dataset.view = view;
+  $('work').className = report ? 'report' : '';
+  $('divider').hidden = notebook;
+  $('codePanel').hidden = notebook || report || view === 'result';
+  $('documentPanel').hidden = !report || view === 'result';
+  $('renderPanel').hidden = view === 'code';
+  const left = $('leftArrow'),
+    right = $('rightArrow');
+  left.hidden = view === 'result';
+  right.hidden = view === 'code';
+  function arrow(btn, target, label) {
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.onclick = () => {
+      preferred = target;
+      layout();
+      (left.hidden ? right : right.hidden ? left : btn).focus({ preventScroll: true });
+    };
+  }
+  arrow(
+    left,
+    view === 'both' || compact.matches ? 'result' : 'both',
+    view === 'both' ? 'Hide code' : 'Show result',
+  );
+  arrow(
+    right,
+    view === 'both' || compact.matches ? 'code' : 'both',
+    view === 'both' ? 'Hide result' : 'Show code',
+  );
 }
-compact.addEventListener('change',layout);
+compact.addEventListener('change', layout);
 // Switch the source alone. The interactive report stays mounted.
-const fileButtons = [...$('sourceFiles').querySelectorAll('button')];
+const fileButtons = Array.from($('sourceFiles').querySelectorAll('button'));
 function showSource(name) {
- const selected = fileButtons.find(b => b.dataset.file === name) || fileButtons[0];
- const file = selected.dataset.file;
- for(const b of fileButtons) b.setAttribute('aria-pressed',String(b===selected));
- $('work').dataset.file=file;
- const main=file==='present.qmd';
- $('documentSource').hidden=!main;
- $('otherSource').hidden=main;
- if(!main){
-   $('otherSource').title=file;
-   $('otherSource').src='source/'+file+'.html';
- }
+  const selected = fileButtons.find((b) => b.dataset.file === name) || fileButtons[0];
+  const file = selected.dataset.file;
+  for (const b of fileButtons) b.setAttribute('aria-pressed', String(b === selected));
+  $('work').dataset.file = file;
+  const main = file === 'present.qmd';
+  $('documentSource').hidden = !main;
+  $('otherSource').hidden = main;
+  if (!main) {
+    $('otherSource').title = file;
+    $('otherSource').src = 'source/' + file + '.html';
+  }
 }
-for(const button of fileButtons) button.onclick=()=>showSource(button.dataset.file);
-function setupDocuments(download){
+for (const button of fileButtons) button.onclick = () => showSource(button.dataset.file);
+function setupDocuments(download) {
+  const notebook = mode === 'analyse',
+    left = $('documentSource'),
+    right = $('result');
+  $('sourceLabel').textContent = 'Source';
+  $('renderLabel').textContent = notebook
+    ? 'Notebook · saved outputs'
+    : 'Interactive report';
+  left.title = 'present.qmd';
 
- const notebook=mode==='analyse',left=$('documentSource'),right=$('result');
- $('sourceLabel').textContent='Source';
- $('renderLabel').textContent=notebook?'Notebook · saved outputs':'Interactive report';
- left.title='present.qmd';
-
- const bar=$('match');bar.replaceChildren();
- let ready=notebook?1:0;
- function loaded(){
-  if(++ready!==2 || (!notebook && !left.contentDocument) || !right.contentDocument)return;
-  const src=left.contentDocument,res=right.contentDocument;
-  function button(name,action){
-   const b=document.createElement('button');b.textContent=name;b.onclick=action;bar.append(b);return b;
+  const bar = $('match');
+  bar.replaceChildren();
+  let ready = notebook ? 1 : 0;
+  function loaded() {
+    if (++ready !== 2 || (!notebook && !left.contentDocument) || !right.contentDocument)
+      return;
+    const src = left.contentDocument,
+      res = right.contentDocument;
+    function button(name, action) {
+      const b = document.createElement('button');
+      b.textContent = name;
+      b.onclick = action;
+      bar.append(b);
+      return b;
+    }
+    function align(node, offset = 8) {
+      if (node)
+        node.ownerDocument.defaultView.scrollBy(
+          0,
+          node.getBoundingClientRect().top - offset,
+        );
+    }
+    if (notebook) {
+      const link = res.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'notebook.css';
+      res.head.append(link);
+    }
+    function pair(a, b) {
+      align(a);
+      align(b, 14);
+    }
+    if (notebook) {
+      const heading = /^\d{2}\s*·/;
+      const result = Array.from(res.querySelectorAll('h3')).filter((a) =>
+        heading.test(a.textContent.trim()),
+      );
+      if (result.length !== 36) return;
+      let current = -1;
+      function step(i) {
+        current = i;
+        prev.disabled = i === 0;
+        next.disabled = i === 35;
+        next.textContent = 'Next';
+        label.textContent = 'Exercise ' + (i + 1) + ' of 36';
+        $('work').dataset.exercise = i + 1;
+        align(result[i], 14);
+      }
+      const prev = button('Previous', () => step(current - 1));
+      prev.disabled = true;
+      const next = button('Start exercise 1', () => step(current + 1));
+      const label = document.createElement('span');
+      label.textContent = 'Introduction';
+      bar.append(label);
+      button('Top', () => {
+        current = -1;
+        delete $('work').dataset.exercise;
+        prev.disabled = true;
+        next.disabled = false;
+        next.textContent = 'Start exercise 1';
+        label.textContent = 'Introduction';
+        res.defaultView.scrollTo(0, 0);
+      });
+      const n = Number(initial.get('exercise'));
+      if (Number.isInteger(n) && n >= 1 && n <= 36) step(n - 1);
+    } else {
+      for (const [id, title] of [
+        ['rank', 'Growth ranking'],
+        ['place', 'Compare places'],
+      ]) {
+        const jump = button(title, () => {
+          showSource('present.qmd');
+          pair(
+            src.getElementById(id),
+            res.getElementById(
+              id === 'rank' ? 'which-places-need-a-closer-look' : 'check-a-municipality',
+            ),
+          );
+          $('work').dataset.section = id;
+        });
+        jump.title = 'Show the Python calculation and matching report section';
+        if (initial.get('section') === id) jump.click();
+      }
+      button('Top', () => {
+        showSource('present.qmd');
+        delete $('work').dataset.section;
+        src.defaultView.scrollTo(0, 0);
+        res.defaultView.scrollTo(0, 0);
+      });
+    }
+    if (!notebook && initial.has('file')) showSource(initial.get('file'));
+    bar.hidden = false;
   }
-  function align(node,offset=8){
-   if(node)node.ownerDocument.defaultView.scrollBy(0,node.getBoundingClientRect().top-offset);
-  }
-  if(notebook){
-   const link=res.createElement('link');
-   link.rel='stylesheet';
-   link.href='notebook.css';
-   res.head.append(link);
-  }
-  function pair(a,b){
-   align(a);align(b,14);
-  }
-  if(notebook){
-   const heading=/^\d{2}\s*·/;
-   const result=[...res.querySelectorAll('h3')].filter(a=>heading.test(a.textContent.trim()));
-   if(result.length!==36)return;
-   let current=-1;
-   function step(i){
-    current=i;prev.disabled=i===0;next.disabled=i===35;next.textContent='Next';
-    label.textContent='Exercise '+(i+1)+' of 36';
-    $('work').dataset.exercise=i+1;align(result[i],14);
-   }
-   const prev=button('Previous',()=>step(current-1));prev.disabled=true;
-   const next=button('Start exercise 1',()=>step(current+1));
-   const label=document.createElement('span');label.textContent='Introduction';bar.append(label);
-   button('Top',()=>{current=-1;delete $('work').dataset.exercise;prev.disabled=true;next.disabled=false;next.textContent='Start exercise 1';label.textContent='Introduction';res.defaultView.scrollTo(0,0)});
-   const n=Number(initial.get('exercise'));if(Number.isInteger(n)&&n>=1&&n<=36)step(n-1);
-  }else{
-   for(const [id,title] of [['rank','Growth ranking'],['place','Compare places']]){
-    const jump=button(title,()=>{
-     showSource('present.qmd');
-     pair(src.getElementById(id),res.getElementById(id==='rank'?'which-places-need-a-closer-look':'check-a-municipality'));
-     $('work').dataset.section=id;
-    });
-    jump.title='Show the Python calculation and matching report section';
-    if(initial.get('section')===id) jump.click();
-   }
-   button('Top',()=>{showSource('present.qmd');delete $('work').dataset.section;src.defaultView.scrollTo(0,0);res.defaultView.scrollTo(0,0)});
-  }
-  if(!notebook && initial.has('file'))showSource(initial.get('file'));
-  bar.hidden=false;
- }
- left.onload=()=>{if(left.contentDocument?.URL!=='about:blank')loaded()};
- right.onload=loaded;
- if(!notebook)left.src='source/'+download+'.html';
+  left.onload = () => {
+    if (left.contentDocument?.URL !== 'about:blank') loaded();
+  };
+  right.onload = loaded;
+  if (!notebook) left.src = 'source/' + download + '.html';
 }
 
 // Copy only public report controls. Never serialise source, notebook content or edited code.
-const fields={
- analyse:['exercise','session'],present:['place','rank','section','file'],
- 'compare-js':['year','canton','place','rank','sort','dir'],
- 'compare-parquet':['year','canton','place','rank','sort','dir'],
- explore:['page','year','region','code','metric','order','zoom']
+const fields = {
+  analyse: ['exercise', 'session'],
+  present: ['place', 'rank', 'section', 'file'],
+  'compare-js': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
+  'compare-parquet': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
+  explore: ['page', 'year', 'region', 'code', 'metric', 'order', 'zoom'],
 };
-const entryMode=location.hash.slice(1)||'analyse';
+const entryMode = location.hash.slice(1) || 'analyse';
 let initial;
-function publicFields(params){
- const clean=new URLSearchParams();
- for(const key of fields[mode]){
-   const value=params.get(key);
-   if(value && value.length<=70)clean.set(key,value);
- }
- return clean;
+function publicFields(params) {
+  const clean = new URLSearchParams();
+  for (const key of fields[mode]) {
+    const value = params.get(key);
+    if (value && value.length <= 70) clean.set(key, value);
+  }
+  return clean;
 }
-window.demoShareState=()=>{
- const state=new URLSearchParams();
- const view=$('work').dataset.view;
- if(mode!=='analyse')state.set('view',view);
- const child=$('result').contentWindow;
- if(mode!=='analyse' && child && child.location.pathname.endsWith('/'+pages[mode][2])){
-   const current=publicFields(new URLSearchParams(child.location.hash.slice(1)));
-   for(const [key,value] of current)state.set(key,value);
- }
- const {exercise,section,session}=$('work').dataset;
- if(mode==='analyse' && session==='live')state.set('session','live');
- else if(mode==='analyse' && exercise)state.set('exercise',exercise);
- if(mode==='present' && view!=='result' && $('work').dataset.file!=='present.qmd')state.set('file',$('work').dataset.file);
- if(mode==='present'&&section)state.set('section',section);
- return {mode,params:state.toString()};
+window.demoShareState = () => {
+  const state = new URLSearchParams();
+  const view = $('work').dataset.view;
+  if (mode !== 'analyse') state.set('view', view);
+  const child = $('result').contentWindow;
+  if (
+    mode !== 'analyse' &&
+    child &&
+    child.location.pathname.endsWith('/' + pages[mode][2])
+  ) {
+    const current = publicFields(new URLSearchParams(child.location.hash.slice(1)));
+    for (const [key, value] of current) state.set(key, value);
+  }
+  const { exercise, section, session } = $('work').dataset;
+  if (mode === 'analyse' && session === 'live') state.set('session', 'live');
+  else if (mode === 'analyse' && exercise) state.set('exercise', exercise);
+  if (mode === 'present' && view !== 'result' && $('work').dataset.file !== 'present.qmd')
+    state.set('file', $('work').dataset.file);
+  if (mode === 'present' && section) state.set('section', section);
+  return { mode, params: state.toString() };
 };
-function display(){
+function display() {
   mode = location.hash.slice(1);
-  if(!Object.hasOwn(pages,mode)) mode='analyse';
-  initial=publicFields(new URLSearchParams(mode===entryMode?location.search:''));
+  if (!Object.hasOwn(pages, mode)) mode = 'analyse';
+  initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
   delete $('work').dataset.session;
-  const [title,tip,route,download,label,files,links]=pages[mode];
-  for(const a of document.querySelectorAll('nav a')){
-    if(a.hash==='#'+mode) a.setAttribute('aria-current','page');
+  const [title, tip, route, download, label, files, links] = pages[mode];
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === '#' + mode) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
-  for(const row of document.querySelectorAll('[data-mode]'))row.classList.toggle('current',row.dataset.mode===mode);
-  $('heading').textContent=title;
-  $('tip').textContent=tip;
+  for (const row of document.querySelectorAll('[data-mode]'))
+    row.classList.toggle('current', row.dataset.mode === mode);
+  $('heading').textContent = title;
+  $('tip').textContent = tip;
 
-  $('rightTools').hidden=!!files.length;
-  if(mode==='present')showSource('present.qmd');
-  $('downloads').hidden=!files.length||!download;
-  $('download').href=download||'';
-  $('download').textContent=label||'';
+  $('rightTools').hidden = !!files.length;
+  if (mode === 'present') showSource('present.qmd');
+  $('downloads').hidden = !files.length || !download;
+  $('download').href = download || '';
+  $('download').textContent = label || '';
 
-  $('match').hidden=true;
-  $('documentPanel').hidden=true;
-  $('renderPanel').hidden=false;
-  $('renderLabel').hidden=!!files.length;
-  $('documentSource').onload=null;
+  $('match').hidden = true;
+  $('documentPanel').hidden = true;
+  $('renderPanel').hidden = false;
+  $('renderLabel').hidden = !!files.length;
+  $('documentSource').onload = null;
   $('documentSource').removeAttribute('src');
-  $('result').onload=null;
+  $('result').onload = null;
   layout();
   $('steps').replaceChildren();
-  live={}; active=false; selected=null;
-  state=null;drafts={};serial++;
-  for(const sql of [false,true]){
-    const keys=files.filter(key=>isSQL(key)===sql);
-    if(!keys.length)continue;
-    const row=document.createElement('div'),label=document.createElement('small');
-    label.textContent=sql?'DuckDB':'JavaScript';row.append(label);
-    for(const key of keys){
-      const button=document.createElement('button');
-      button.value=key;button.textContent=fileName(key);
-      button.title=examples[key][0];
-      if(mode==='explore'){
-        const caption=document.createElement('span');
-        caption.className='purpose';
-        caption.textContent=({'local.js':'JSON totals','calculate.js':'Switch engines','query.js':'Read Parquet',rankSQL:'Ranking',trendSQL:'Annual trend',leadersSQL:'Canton leaders'})[key];
+  live = {};
+  active = false;
+  selected = null;
+  state = null;
+  drafts = {};
+  serial++;
+  for (const sql of [false, true]) {
+    const keys = files.filter((key) => isSQL(key) === sql);
+    if (!keys.length) continue;
+    const row = document.createElement('div'),
+      label = document.createElement('small');
+    label.textContent = sql ? 'DuckDB' : 'JavaScript';
+    row.append(label);
+    for (const key of keys) {
+      const button = document.createElement('button');
+      button.value = key;
+      button.textContent = fileName(key);
+      button.title = examples[key][0];
+      if (mode === 'explore') {
+        const caption = document.createElement('span');
+        caption.className = 'purpose';
+        caption.textContent = {
+          'local.js': 'JSON totals',
+          'calculate.js': 'Switch engines',
+          'query.js': 'Read Parquet',
+          rankSQL: 'Ranking',
+          trendSQL: 'Annual trend',
+          leadersSQL: 'Canton leaders',
+        }[key];
         button.append(caption);
       }
-      button.onclick=()=>showCode(key);row.append(button);
+      button.onclick = () => showCode(key);
+      row.append(button);
     }
     $('steps').append(row);
   }
-  if(files.length)showCode(files[0]);
+  if (files.length) showCode(files[0]);
   $('links').replaceChildren();
-  for(const i of links){
-    const [path,action,why]=topics[i];
-    const li=document.createElement('li'), a=document.createElement('a');
-    a.href=path.endsWith('.html')?path:'https://www.data-science.lu/data-atlas/'+path+'/';
-    a.textContent=action; a.target='_blank'; a.rel='noopener';
-    li.append(a,' '+why); $('links').append(li);
+  for (const i of links) {
+    const [path, action, why] = topics[i];
+    const li = document.createElement('li'),
+      a = document.createElement('a');
+    a.href = path.endsWith('.html')
+      ? path
+      : 'https://www.data-science.lu/data-atlas/' + path + '/';
+    a.textContent = action;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    li.append(a, ' ' + why);
+    $('links').append(li);
   }
-  $('result').title=title;
-  if(!files.length)setupDocuments(download);
-  const filters=new URLSearchParams(initial);
-  for(const key of ['exercise','section','session','file'])filters.delete(key);
-  $('result').src=route+(filters.size?'#'+filters:'');
+  $('result').title = title;
+  if (!files.length) setupDocuments(download);
+  const filters = new URLSearchParams(initial);
+  for (const key of ['exercise', 'section', 'session', 'file']) filters.delete(key);
+  $('result').src = route + (filters.size ? '#' + filters : '');
 }
 // Changing the code example never reloads the report or clears the filters.
-window.addEventListener('message',e=>{
-  if(mode!=='explore'||e.origin!==location.origin||e.source!==$('result').contentWindow)return;
-  if(e.data?.type==='atlas-leaders' && active){showCode('leadersSQL');return}
-  if(e.data?.type!=='atlas-queries')return;
-  state=e.data;
-  const {rankSQL,trendSQL,leadersSQL}=state;
-  if(typeof rankSQL!=='string'||typeof trendSQL!=='string'||typeof leadersSQL!=='string')return;
-  live={rankSQL:rankSQL+';',trendSQL:trendSQL+';',leadersSQL:leadersSQL+';'};
-  const changed=active!==e.data.active;
-  active=e.data.active;
-  if(changed)showCode(active?(selected.endsWith('SQL')?selected:'rankSQL'):'local.js');
+window.addEventListener('message', (e) => {
+  if (
+    mode !== 'explore' ||
+    e.origin !== location.origin ||
+    e.source !== $('result').contentWindow
+  )
+    return;
+  if (e.data?.type === 'atlas-leaders' && active) {
+    showCode('leadersSQL');
+    return;
+  }
+  if (e.data?.type !== 'atlas-queries') return;
+  state = e.data;
+  const { rankSQL, trendSQL, leadersSQL } = state;
+  if (
+    typeof rankSQL !== 'string' ||
+    typeof trendSQL !== 'string' ||
+    typeof leadersSQL !== 'string'
+  )
+    return;
+  live = { rankSQL: rankSQL + ';', trendSQL: trendSQL + ';', leadersSQL: leadersSQL + ';' };
+  const changed = active !== e.data.active;
+  active = e.data.active;
+  if (changed)
+    showCode(active ? (selected.endsWith('SQL') ? selected : 'rankSQL') : 'local.js');
   else showCode(selected);
 });
-window.addEventListener('hashchange',display);
+window.addEventListener('hashchange', display);
 display();
 
 // Share only the report's public settings. The host can supply its usual share menu.
-$('shareDemo').onclick=async()=>{
- const online=['https:','http:'].includes(location.protocol);
- const box=$('shareBox');
- $('copyStatus').textContent='';
- if(online){
-   const {mode,params}=window.demoShareState();
-   const url=new URL(location.pathname,location.origin);
-   url.search=params;
-   url.hash=mode;
-   const text=['demo-caption','demo-hashtags'].map(key=>document.getElementsByName(key)[0].content).join('\n\n');
-   const payload={title:document.title,url:url.href,text};
-   try{
-     if(typeof window.openDemoShare==='function'){
-       await window.openDemoShare(payload,$('shareDemo'));return;
-     }
-     if(navigator.share){await navigator.share(payload);return;}
-   }catch(error){if(error.name==='AbortError')return;}
-   $('shareURL').value=url.href;
- }
- $('shareURL').hidden=$('copyLink').hidden=!online;
- $('shareNote').textContent=online
-   ? 'The link keeps your report settings. Edited code and notebook contents stay private.'
-   : 'Open the published demo to share this view. A local file link only works on this device.';
- box.showModal();
- if(online)$('shareURL').select();
+$('shareDemo').onclick = async () => {
+  const online = ['https:', 'http:'].includes(location.protocol);
+  const box = $('shareBox');
+  $('copyStatus').textContent = '';
+  if (online) {
+    const { mode, params } = window.demoShareState();
+    const url = new URL(location.pathname, location.origin);
+    url.search = params;
+    url.hash = mode;
+    const sharing = JSON.parse($('demoSharing').textContent);
+    const platforms = sharing.platforms;
+    const hashtags = [];
+    for (const tag of sharing.preferred_hashtags) hashtags.push('#' + tag);
+    const text = platforms.native.text + '\n\n' + hashtags.join(' ');
+    const payload = { title: platforms.native.title, url: url.href, text };
+    try {
+      if (typeof window.openDemoShare === 'function') {
+        // The site selects the destination. Keep the public view URL separate.
+        await window.openDemoShare(Object.assign({ platforms }, payload), $('shareDemo'));
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share(payload);
+        return;
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+    $('shareURL').value = url.href;
+  }
+  $('shareURL').hidden = $('copyLink').hidden = !online;
+  $('shareNote').textContent = online
+    ? 'The link keeps your report settings. Edited code and notebook contents stay private.'
+    : 'Open the published demo to share this view. A local file link only works on this device.';
+  box.showModal();
+  if (online) $('shareURL').select();
 };
-$('copyLink').onclick=async()=>{
- $('shareURL').select();
- try{
-   await navigator.clipboard.writeText($('shareURL').value);
-   $('copyStatus').textContent='Link copied.';
- }catch{
-   $('copyStatus').textContent='Use your device’s Copy command on the selected link.';
- }
+$('copyLink').onclick = async () => {
+  $('shareURL').select();
+  try {
+    await navigator.clipboard.writeText($('shareURL').value);
+    $('copyStatus').textContent = 'Link copied.';
+  } catch {
+    $('copyStatus').textContent = 'Use your device’s Copy command on the selected link.';
+  }
 };

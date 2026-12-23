@@ -230,64 +230,176 @@ th,td{padding:8px 3px}table,thead th{font-size:12px}.sub{margin-bottom:10px}
 </script>
 <script>
 'use strict';
-const byId=id=>document.getElementById(id);
-const clinic=byId('clinic'), month=byId('month');
-const rows=JSON.parse(byId('extract').textContent);
-const names=['','January','February','March','April','May'];
-function sums(group){
- const visits=group.reduce((n,r)=>n+r.visits,0);
- const minutes=group.reduce((n,r)=>n+r.total_minutes,0);
- return {visits,minutes,mean:minutes/visits};
+const byId = (id) => document.getElementById(id);
+const clinic = byId('clinic'),
+  month = byId('month');
+const rows = JSON.parse(byId('extract').textContent);
+const names = ['', 'January', 'February', 'March', 'April', 'May'];
+function sums(group) {
+  // Combine waiting times before dividing so every visit has equal weight.
+  let visits = 0;
+  let minutes = 0;
+  for (const record of group) {
+    visits += record.visits;
+    minutes += record.total_minutes;
+  }
+  return { visits, minutes, mean: minutes / visits };
 }
-const all=sums(rows);
-const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:1});
-function update(){
- const c=clinic.value, m=Number(month.value);
- const cohort=rows.filter(r=>!c||r.clinic===c);
- const current=cohort.filter(r=>!m||r.month===m);
- const result=sums(current), delta=result.mean-all.mean;
- const scope=c?'Clinic '+c:'All clinics';
- byId('mean').textContent=fmt(result.mean)+' min';
- byId('scope').textContent=scope+' · '+(names[m]||'Jan–May');
- byId('visits').textContent=result.visits;
- byId('duration').textContent=fmt(result.minutes)+' total minutes';
- byId('difference').textContent=(delta>0?'+':delta<0?'−':'')+fmt(Math.abs(delta))+' min';
- byId('guided').textContent=c==='B'&&!m?'See B in April →':c==='B'&&m===4?'See all visits →':'Explore Clinic B →';
- const means=names.slice(1).map((_,i)=>sums(cohort.filter(r=>r.month===i+1)).mean);
- byId('explanation').textContent=m?
-   (c==='B'&&m===4?'April at Clinic B averaged 38 minutes across 16 visits. Review appointment times and types before changing staffing.':
-   names[m]+' averaged '+fmt(result.mean)+' minutes. Across all five months, '+(c?scope:'all clinics')+' averaged '+fmt(sums(cohort).mean)+' minutes.'):
-   'April had the longest mean wait at '+fmt(means[3])+' minutes. The monthly figures alone cannot explain the increase.';
- byId('heading').textContent='Monthly mean wait · '+scope;
- byId('chartnote').textContent=m?names[m]+' is highlighted. Other months remain for comparison.':'Average minutes per visit from January to May.';
- const y=v=>190-v*4;
- const desc=means.map((v,i)=>names[i+1]+' '+fmt(v)+' minutes').join(', ');
- let svg='<desc id="chartdesc">'+desc+'. Reference mean 26.5 minutes.</desc>';
- for(let v=0;v<=40;v+=10){
-  svg+='<path stroke="#dae2e5" d="M32 '+y(v)+' H418"/><text x="23" text-anchor="end" y="'+(y(v)+4)+'" fill="#496172" font-size="13">'+v+'</text>';
- }
- means.forEach((v,i)=>{
-  const x=71+i*76, selected=m===i+1;
-  svg+='<rect x="'+(x-22)+'" y="'+y(v)+'" width="44" height="'+v*4+'" rx="3" fill="'+(selected?'#b74a1c':m?'#91bcbc':'#00756f')+'"/>';
- });
- svg+='<path stroke="#fff" stroke-width="4" d="M32 '+y(all.mean)+' H418"/><path stroke="#455d70" stroke-width="1.8" stroke-dasharray="6 4" d="M32 '+y(all.mean)+' H418"/>';
- means.forEach((v,i)=>{
-  const x=71+i*76,selected=m===i+1;
-  const valY=Math.abs(v-all.mean)<=6?Math.max(y(v),y(all.mean))+23:y(v)-8;
-  const inside=valY>y(v);
-  svg+='<text x="'+x+'" y="'+valY+'" text-anchor="middle" fill="'+(inside&&(!m||selected)?'#fff':'#122f43')+'" font-size="16" font-weight="700">'+fmt(v)+'</text>';
-  svg+='<text text-anchor="middle" x="'+x+'" y="212" fill="'+(selected?'#9c4019':'#122f43')+'" font-size="15" font-weight="'+(selected?800:500)+'">'+names[i+1].slice(0,3)+'</text>';
-  if(selected)svg+='<path stroke="#b74a1c" stroke-width="3" d="M'+(x-16)+' 218h32"/>';
- });
- byId('chart').innerHTML=svg;
- byId('shown').textContent=current.length+' of '+rows.length+' rows · '+scope+' · '+(names[m]||'January–May');
- byId('records').innerHTML=current.map(r=>'<tr><th scope="row">'+r.clinic+'</th><td>'+names[r.month]+'</td><td>'+r.visits+'</td><td>'+fmt(r.total_minutes)+'</td><td>'+fmt(r.total_minutes/r.visits)+'</td></tr>').join('');
- byId('total').innerHTML='<tr><th scope="row" colspan="2">Selection</th><td>'+result.visits+'</td><td>'+fmt(result.minutes)+'</td><td>'+fmt(result.mean)+'</td></tr>';
+const all = sums(rows);
+const fmt = (n) => n.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+function update() {
+  const c = clinic.value,
+    m = Number(month.value);
+  const cohort = rows.filter((r) => !c || r.clinic === c);
+  const current = cohort.filter((r) => !m || r.month === m);
+  const result = sums(current),
+    delta = result.mean - all.mean;
+  const scope = c ? 'Clinic ' + c : 'All clinics';
+  byId('mean').textContent = fmt(result.mean) + ' min';
+  byId('scope').textContent = scope + ' · ' + (names[m] || 'Jan–May');
+  byId('visits').textContent = result.visits;
+  byId('duration').textContent = fmt(result.minutes) + ' total minutes';
+  byId('difference').textContent =
+    (delta > 0 ? '+' : delta < 0 ? '−' : '') + fmt(Math.abs(delta)) + ' min';
+  byId('guided').textContent =
+    c === 'B' && !m
+      ? 'See B in April →'
+      : c === 'B' && m === 4
+        ? 'See all visits →'
+        : 'Explore Clinic B →';
+  const means = [];
+  for (let monthNumber = 1; monthNumber < names.length; monthNumber++) {
+    const monthlyRows = [];
+    for (const record of cohort) {
+      if (record.month === monthNumber) monthlyRows.push(record);
+    }
+    means.push(sums(monthlyRows).mean);
+  }
+  byId('explanation').textContent = m
+    ? c === 'B' && m === 4
+      ? 'April at Clinic B averaged 38 minutes across 16 visits. Review appointment times and types before changing staffing.'
+      : names[m] +
+        ' averaged ' +
+        fmt(result.mean) +
+        ' minutes. Across all five months, ' +
+        (c ? scope : 'all clinics') +
+        ' averaged ' +
+        fmt(sums(cohort).mean) +
+        ' minutes.'
+    : 'April had the longest mean wait at ' +
+      fmt(means[3]) +
+      ' minutes. The monthly figures alone cannot explain the increase.';
+  byId('heading').textContent = 'Monthly mean wait · ' + scope;
+  byId('chartnote').textContent = m
+    ? names[m] + ' is highlighted. Other months remain for comparison.'
+    : 'Average minutes per visit from January to May.';
+  const y = (v) => 190 - v * 4;
+  const desc = means.map((v, i) => names[i + 1] + ' ' + fmt(v) + ' minutes').join(', ');
+  let svg = '<desc id="chartdesc">' + desc + '. Reference mean 26.5 minutes.</desc>';
+  for (let v = 0; v <= 40; v += 10) {
+    svg +=
+      '<path stroke="#dae2e5" d="M32 ' +
+      y(v) +
+      ' H418"/><text x="23" text-anchor="end" y="' +
+      (y(v) + 4) +
+      '" fill="#496172" font-size="13">' +
+      v +
+      '</text>';
+  }
+  means.forEach((v, i) => {
+    const x = 71 + i * 76,
+      selected = m === i + 1;
+    svg +=
+      '<rect x="' +
+      (x - 22) +
+      '" y="' +
+      y(v) +
+      '" width="44" height="' +
+      v * 4 +
+      '" rx="3" fill="' +
+      (selected ? '#b74a1c' : m ? '#91bcbc' : '#00756f') +
+      '"/>';
+  });
+  svg +=
+    '<path stroke="#fff" stroke-width="4" d="M32 ' +
+    y(all.mean) +
+    ' H418"/><path stroke="#455d70" stroke-width="1.8" stroke-dasharray="6 4" d="M32 ' +
+    y(all.mean) +
+    ' H418"/>';
+  means.forEach((v, i) => {
+    const x = 71 + i * 76,
+      selected = m === i + 1;
+    const valY = Math.abs(v - all.mean) <= 6 ? Math.max(y(v), y(all.mean)) + 23 : y(v) - 8;
+    const inside = valY > y(v);
+    svg +=
+      '<text x="' +
+      x +
+      '" y="' +
+      valY +
+      '" text-anchor="middle" fill="' +
+      (inside && (!m || selected) ? '#fff' : '#122f43') +
+      '" font-size="16" font-weight="700">' +
+      fmt(v) +
+      '</text>';
+    svg +=
+      '<text text-anchor="middle" x="' +
+      x +
+      '" y="212" fill="' +
+      (selected ? '#9c4019' : '#122f43') +
+      '" font-size="15" font-weight="' +
+      (selected ? 800 : 500) +
+      '">' +
+      names[i + 1].slice(0, 3) +
+      '</text>';
+    if (selected)
+      svg += '<path stroke="#b74a1c" stroke-width="3" d="M' + (x - 16) + ' 218h32"/>';
+  });
+  byId('chart').innerHTML = svg;
+  byId('shown').textContent =
+    current.length +
+    ' of ' +
+    rows.length +
+    ' rows · ' +
+    scope +
+    ' · ' +
+    (names[m] || 'January–May');
+  byId('records').innerHTML = current
+    .map(
+      (r) =>
+        '<tr><th scope="row">' +
+        r.clinic +
+        '</th><td>' +
+        names[r.month] +
+        '</td><td>' +
+        r.visits +
+        '</td><td>' +
+        fmt(r.total_minutes) +
+        '</td><td>' +
+        fmt(r.total_minutes / r.visits) +
+        '</td></tr>',
+    )
+    .join('');
+  byId('total').innerHTML =
+    '<tr><th scope="row" colspan="2">Selection</th><td>' +
+    result.visits +
+    '</td><td>' +
+    fmt(result.minutes) +
+    '</td><td>' +
+    fmt(result.mean) +
+    '</td></tr>';
 }
-function select(c,m){clinic.value=c;month.value=m;update()}
-clinic.onchange=month.onchange=update;
-byId('reset').onclick=()=>select('','');
-byId('guided').onclick=()=>clinic.value!=='B'||(month.value&&month.value!=='4')?select('B',''):month.value?select('',''):select('B','4');
+function select(c, m) {
+  clinic.value = c;
+  month.value = m;
+  update();
+}
+clinic.onchange = month.onchange = update;
+byId('reset').onclick = () => select('', '');
+byId('guided').onclick = function showNextSelection() {
+  if (clinic.value !== 'B' || (month.value && month.value !== '4')) select('B', '');
+  else if (month.value) select('', '');
+  else select('B', '4');
+};
 update();
 </script>
 </html>

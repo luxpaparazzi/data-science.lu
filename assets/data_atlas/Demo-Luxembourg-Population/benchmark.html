@@ -40,7 +40,8 @@ function chooseKind(){
  const kind=$('kind').value;
  rows=data.filter(r=>r.kind===kind);
  if(!rows.length){$('kind').value='population';return chooseKind()}
- $('size').replaceChildren(...rows.map(r=>new Option(fmt(r.n),r.n)));
+ $('size').replaceChildren();
+ for(const row of rows) $('size').add(new Option(fmt(row.n),row.n));
  $('size').value=(rows.find(r=>r.n===5000000)||rows.at(-1)).n;
  $('question').textContent=questions[kind];
  $('method').disabled=kind!=='day';$('method').value='js';
@@ -51,9 +52,11 @@ function render(){
  const r=chosen,day=r.kind==='day',keys=day?['js','db','seek']:['js','db'];
  $('sample').textContent=r.label;
  $('keys').innerHTML=keys.map(k=>'<span><i style="background:'+colors[k]+'"></i>'+names[k]+'</span>').join('');
- const top=Math.max(...rows.flatMap(row=>keys.map(k=>row[k])));
+ let top=0;
+ for(const row of rows){for(const key of keys)top=Math.max(top,row[key]);}
  $('bars').innerHTML=rows.map(row=>'<button class="case '+(row===r?'selected':'')+'" value="'+row.n+'"><strong>'+label(row.n)+'</strong><div>'+keys.map(k=>'<div class="bar"><i style="background:'+colors[k]+';width:calc((100% - 68px) * '+row[k]/top+')"></i><span>'+ms(row[k])+'</span></div>').join('')+'</div></button>').join('');
- const fast=keys.reduce((a,b)=>r[a]<r[b]?a:b);
+ let fast=keys[0];
+ for(const key of keys){if(r[key]<=r[fast])fast=key;}
  $('takeaway').textContent=fmt(r.n)+' observations · '+names[fast]+' had the lowest median at '+ms(r[fast])+'. '+(day?'The timestamp order gives JavaScript a shortcut if you implement it.':'This is a fixed calculation with a dedicated JavaScript implementation.');
  $('costdesc').textContent='Startup was '+ms(r.jsBoot)+' for JavaScript and '+ms(r.dbBoot)+' for DuckDB.'+(r.kind==='population'?'':' Building this sample added '+ms(r.jsPrep)+' and '+ms(r.dbPrep)+', respectively.');
  $('query').textContent=r.sql;
@@ -80,15 +83,24 @@ if(typeof DecompressionStream!=='function'){
  $('run').onclick=async()=>{
   $('run').disabled=true;$('test').disabled=true;
   const mode=$('test').value;
-  const sizes=mode==='small'?[10000,100000]:mode==='grouped'?[10000,50000,100000,250000,500000,1000000,2000000,3000000]:[];
-  const days=mode==='small'?[10000,100000]:mode==='grouped'?[]:[10000,100000,250000,500000,1000000,2000000,3000000,5000000,...(mode==='large'?[8000000,12000000]:[])];
+  let sizes = [];
+  let days = [];
+  if (mode === 'small') {
+    sizes = [10000, 100000];
+    days = [10000, 100000];
+  } else if (mode === 'grouped') {
+    sizes = [10000, 50000, 100000, 250000, 500000, 1000000, 2000000, 3000000];
+  } else {
+    days = [10000, 100000, 250000, 500000, 1000000, 2000000, 3000000, 5000000];
+    if (mode === 'large') days.push(8000000, 12000000);
+  }
   $('status').textContent='Starting worker…';
   try{
    const {measure,sqlText}=await import('./measure.js');
    const r=await measure(sizes,(message,s)=>$('status').textContent=message+' · '+s.cases.length+' comparisons verified',days);
    data=r.cases.map(row=>{
     const prep=r.prep.find(t=>t.n===row.n&&((row.kind==='day')===(t.kind==='day')));
-    return {...row,label:'This device · '+row.times.length+' measured queries · '+(r.saved?'stored engine':'fresh SQL session'),jsBoot:r.jsBoot,dbBoot:r.dbBoot,jsPrep:prep?.js||0,dbPrep:prep?.db||0,sql:row.kind==='day'?data.find(x=>x.kind==='day').sql:sqlText(row.kind,row.kind==='population'?2026:9)};
+    return Object.assign({},row,{label:'This device · '+row.times.length+' measured queries · '+(r.saved?'stored engine':'fresh SQL session'),jsBoot:r.jsBoot,dbBoot:r.dbBoot,jsPrep:prep?.js||0,dbPrep:prep?.db||0,sql:row.kind==='day'?data.find(x=>x.kind==='day').sql:sqlText(row.kind,row.kind==='population'?2026:9)});
    });
    for(const option of $('kind').options)option.disabled=!data.some(row=>row.kind===option.value);
    $('kind').value=days.length?'day':'distinct';chooseKind();

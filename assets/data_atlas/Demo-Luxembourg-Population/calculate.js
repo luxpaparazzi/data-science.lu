@@ -1,31 +1,38 @@
-import {localResult} from './local.js';
+import { localResult } from './local.js';
 
-// Called after each change of year, canton, place or measure.
+// Update the same dashboard whichever engine is active.
 export async function calculate(run, peers, code, year, k, region, low) {
- // 1. Build SQL previews for the active filters.
- const {rankSQL,trendSQL,leadersSQL} =
-   buildQueries(code,year,k,region,low);
+  const queries = buildQueries(code, year, k, region, low);
+  let ranked, trend, winners;
 
- // 2. The map passes db.query from query.js
- // only after you load the engine.
- const [ranked,trend,winners] = run
-   ? await Promise.all([
-       run(rankSQL),
-       run(trendSQL),
-       run(leadersSQL)
-     ])
-   : localResult(peers,code,year,k,low);
+  if (run) {
+    // DuckDB reads Parquet. Submit the three reports together.
+    const ranking = run(queries.rankSQL);
+    const history = run(queries.trendSQL);
+    const leaders = run(queries.leadersSQL);
+    [ranked, trend, winners] = await Promise.all([ranking, history, leaders]);
+  } else {
+    // JavaScript reads JSON. The canton leaders require SQL.
+    [ranked, trend] = localResult(peers, code, year, k, low);
+  }
 
- // 3. JavaScript draws both sets of results.
- return {ranked,trend,winners,
-         rankSQL,trendSQL,leadersSQL};
+  // Keep the SQL available for inspection in both modes.
+  return Object.assign({ ranked, trend, winners }, queries);
 }
 
-function buildQueries(code,year,k,region,low) {
- // Only validated options from the extract enter the query.
- const group=region?" WHERE canton = '"+region.replaceAll("'","''")+"'":'';
- const filter=code?" WHERE code = '"+code+"'":group;
- const rankSQL=`-- 1. Keep all years for each municipality.
+function buildQueries(code, year, k, region, low) {
+  // Rank neighbours together, even when the trend covers one place.
+  let group = '';
+  if (region) {
+    const canton = region.replaceAll("'", "''");
+    group = " WHERE canton = '" + canton + "'";
+  }
+  let filter = group;
+  if (code) filter = " WHERE code = '" + code + "'";
+
+  let direction = 'DESC';
+  if (low) direction = 'ASC';
+  const rankSQL = `-- 1. Keep all years for each municipality.
 WITH years AS (
   SELECT code, municipality, canton, yr, residents AS pop,
          -- 2. Match each row to its previous year.
@@ -42,16 +49,16 @@ FROM years
 -- Filter only after finding the previous year.
 WHERE yr = ${year}
 -- 4. Rank peers using the selected measure.
-ORDER BY ${k} ${low?'ASC':'DESC'}, municipality`;
- const trendSQL=`-- 1. Keep the chosen place, canton or country.
+ORDER BY ${k} ${direction}, municipality`;
+  const trendSQL = `-- 1. Keep the chosen place, canton or country.
 SELECT yr, sum(residents)::INTEGER AS pop
 FROM observations${filter}
 -- 2. Sum residents for each reference date.
 GROUP BY yr
 -- 3. Put the earliest year first for the chart.
 ORDER BY yr`;
- // This comparison deliberately includes every canton.
- const leadersSQL=`-- 1. Pair the same place across two dates.
+  // This comparison deliberately includes every canton.
+  const leadersSQL = `-- 1. Pair the same place across two dates.
 WITH changes AS (
   SELECT a.canton, a.municipality, a.code,
          a.residents AS pop,
@@ -72,5 +79,5 @@ QUALIFY row_number() OVER (
 ) = 1
 -- 3. Return only the 12 winners.
 ORDER BY canton`;
- return {rankSQL,trendSQL,leadersSQL};
+  return { rankSQL, trendSQL, leadersSQL };
 }

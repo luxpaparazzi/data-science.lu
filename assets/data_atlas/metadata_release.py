@@ -21,6 +21,65 @@ def walk(n,required=()):
 pages=list(walk(D['root_pages']))+list(walk(D['chapters']))
 byid={v['id']:v for v,_ in pages}
 assert len(byid)==len(pages)
+# A demo uses the same destination fields as an Atlas lesson, even with one mode.
+def validate_demo(document, folder):
+    sharing = document['sharing']
+    platforms = sharing['platforms']
+    required = D['sharing']['hashtag_limits']
+    assert required.keys() <= platforms.keys(), (document['id'], required.keys() - platforms.keys())
+    reference = pages[0][0]['share']['platforms']
+    for name, limit in required.items():
+        fields = platforms[name]
+        for field in reference[name]:
+            assert field in fields, (name, field)
+            if field != 'hashtags':
+                assert isinstance(fields[field], str) and fields[field].strip(), (name, field)
+        tags = fields.get('hashtags', [])
+        assert isinstance(tags, list) and len(tags) <= limit and len(tags) == len(set(tags)), name
+        assert all(tag in sharing['hashtags'] and re.fullmatch(r'\w+', tag) for tag in tags), name
+    assert platforms['threads']['tag'] == sharing['threads_tag']
+    assert platforms['pinterest']['media'] == document['pinterest']['image_url']
+    assert platforms['native']['text'] == sharing['text']
+    assert set(sharing['preferred_hashtags']) <= set(sharing['hashtags'])
+    for key, size in [('open_graph', (1200,630)), ('pinterest', (1000,1500))]:
+        image = document[key]
+        assert image['image_alt'].strip() and image['image_url'].startswith('https://')
+        with (root / image['image_path']).open('rb') as f:
+            assert struct.unpack('>II', f.read(24)[16:24]) == size
+    # Embed a small generated copy so sharing never downloads the entire Atlas.
+    page = root / folder
+    source = page.read_text(encoding='utf-8')
+    data = json.dumps(sharing, indent=2, ensure_ascii=False).replace('<',r'\u003c')
+    pattern = r'(<script id="demoSharing" type="application/json">).*?(</script>)'
+    updated, count = re.subn(pattern, lambda m:m[1]+'\n'+data+'\n    '+m[2], source, flags=re.S)
+    assert count == 1, (folder, 'missing or duplicated demoSharing')
+    for key, value in [('demo-caption', sharing['text']), ('demo-hashtags', ' '.join('#'+tag for tag in sharing['preferred_hashtags']))]:
+        pattern = r'(<meta name="'+key+r'" content=")[^"]*(")'
+        updated = re.sub(pattern, lambda m:m[1]+html.escape(value,quote=True)+m[2], updated)
+    if updated != source:
+        page.write_text(updated,encoding='utf-8')
+
+project = D['applied_project']['demo_page']
+validate_demo(project,project['demo_path'])
+validate_demo(project,'templates/full-demo/index.html')
+for demo in D.get('demo_pages', []):
+    validate_demo(demo,demo['demo_path'])
+for topic, _ in pages:
+    lesson = topic['share_lesson']
+    assert lesson['question'].strip() and lesson['takeaway'].strip(), topic['id']
+    assert len(lesson['steps']) == 3 and all(s['detail'].strip() and s['label'].strip() for s in lesson['steps']),topic['id']
+    assert lesson['takeaway'] in topic['open_graph']['image_alt'],topic['id']
+    assert topic['pinterest']['image_alt'] == topic['open_graph']['image_alt'],topic['id']
+    assert topic['pinterest']['description'] == topic['share']['platforms']['pinterest']['description'],topic['id']
+    if 'comparison' in lesson:
+        chart = lesson['comparison']
+        assert chart['caption'] and 2 <= len(chart['rows']) <= 3
+        assert all(name and value >= 0 and label for name,value,label in chart['rows'])
+        assert max(row[1] for row in chart['rows']) > 0
+    else:
+        assert all(step['visual'].strip() for step in lesson['steps'])
+print('Verified sharing lessons and demo destinations',len(pages),len(project['sharing']['platforms']))
+
 # Embed only the used rules so the SVG also works as an image or offline.
 import sys,os
 css=root/'infograph.css'

@@ -25,3 +25,15 @@ Copy this directory to Demo-<Project-Name>/ before editing. The draft stays outs
 - Provide accessible alt text, page title, description, canonical URL, Open Graph and large-image card metadata, a short caption and relevant hashtags. Keep Copy link URL-only. Avoid keyword lists in the visible UI.
 - Check keyboard navigation, small screens, desktop, iframe height, one-mode and multi-mode behaviour, source accuracy, links, saved outputs, share restoration and performance. Activate large engines on demand. State what needs a backend.
 - Ship the complete project with reproducible build instructions and the updated Atlas package. Include only changed pages in any review PDF.
+
+## Writing JavaScript for analysis
+
+Readers should be able to follow the calculation without taking a JavaScript course. Use descriptive names, named functions and short loops. Separate filtering, calculation and ranking. Explain the reason for each analytical step, especially which rows count and why. Use an explicit copy such as `Object.assign({}, row, metrics)` when enriching a record. Avoid spread syntax, nested callbacks, chained transformations and nested conditional expressions in teaching examples.
+
+Keep displayed code and executable code together. Rebuild generated views, test Run with an edit, and check totals, rankings and filters against the previous version. Leave third-party bundles intact.
+
+## Sharing checklist for every demo
+
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+
+Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.

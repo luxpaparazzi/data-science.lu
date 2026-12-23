@@ -1,31 +1,43 @@
+// Calculate the map values from the JSON snapshot.
 export function localResult(peers, code, year, key, low) {
-  // 1. Read the selected and previous year from JSON.
-  const ranked = peers.map(row => {
-    const pop = row['y' + year];
-    const prior_pop = row['y' + (year - 1)];
-    const gain = pop - prior_pop;
-    const rate = 100 * gain / prior_pop;
-    return { ...row, pop, prior_pop, gain, rate };
-  });
+  const ranked = [];
+  const selected = [];
 
-  // 2. Rank all neighbours within the active canton.
-  // Break ties by name to keep the order stable.
-  ranked.sort((a, b) =>
-    (low ? 1 : -1) * (a[key] - b[key]) ||
-    (a.municipality < b.municipality ? -1 :
-     a.municipality > b.municipality ? 1 : 0)
-  );
+  // 1. Compare each place with its own previous population.
+  for (const row of peers) {
+    const place = Object.assign({}, row);
+    place.pop = row['y' + year];
+    place.prior_pop = row['y' + (year - 1)];
+    place.gain = place.pop - place.prior_pop;
+    place.rate = 100 * place.gain / place.prior_pop;
+    ranked.push(place);
 
-  // 3. Restrict the trend to the selected place.
-  const areas = code
-    ? peers.filter(row => row.code === code)
-    : peers;
-  const trend = Array.from({length: 16}, (_, i) => {
-    const yr = 2011 + i;
-    const pop = areas.reduce(
-      (sum, row) => sum + row['y' + yr], 0
-    );
-    return { yr, pop };
-  });
+    // Only the trend narrows to the chosen municipality.
+    if (!code || row.code === code) {
+      selected.push(row);
+    }
+  }
+
+  // 2. Rank all peers. Break ties by municipality name.
+  function compareValues(first, second) {
+    if (first[key] !== second[key]) {
+      if (low) return first[key] - second[key];
+      return second[key] - first[key];
+    }
+    if (first.municipality < second.municipality) return -1;
+    if (first.municipality > second.municipality) return 1;
+    return 0;
+  }
+  ranked.sort(compareValues);
+
+  // 3. Add the selected populations separately for each year.
+  const trend = [];
+  for (let yr = 2011; yr <= 2026; yr++) {
+    let residents = 0;
+    for (const place of selected) {
+      residents += place['y' + yr];
+    }
+    trend.push({ yr: yr, pop: residents });
+  }
   return [ranked, trend];
 }

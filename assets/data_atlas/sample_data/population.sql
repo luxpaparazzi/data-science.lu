@@ -1,5 +1,10 @@
 BEGIN TRANSACTION;
-CREATE TABLE municipalities(code TEXT PRIMARY KEY, municipality TEXT NOT NULL, canton TEXT NOT NULL);
+-- Store names once per municipality. Keep leading zeros in codes.
+CREATE TABLE municipalities (
+    code TEXT PRIMARY KEY,
+    municipality TEXT NOT NULL,
+    canton TEXT NOT NULL
+);
 INSERT INTO "municipalities" VALUES('0101','Dippach','Capellen');
 INSERT INTO "municipalities" VALUES('0102','Garnich','Capellen');
 INSERT INTO "municipalities" VALUES('0103','Habscht','Capellen');
@@ -100,8 +105,13 @@ INSERT INTO "municipalities" VALUES('1205','Remich','Remich');
 INSERT INTO "municipalities" VALUES('1206','Schengen','Remich');
 INSERT INTO "municipalities" VALUES('1207','Stadtbredimus','Remich');
 INSERT INTO "municipalities" VALUES('1209','Bous-Waldbredimus','Remich');
-CREATE TABLE population(code TEXT REFERENCES municipalities(code) NOT NULL, year INTEGER NOT NULL,
- residents INTEGER NOT NULL CHECK(residents>=0), PRIMARY KEY(code,year));
+-- Each place has one population count per January snapshot.
+CREATE TABLE population (
+    code TEXT REFERENCES municipalities(code) NOT NULL,
+    year INTEGER NOT NULL,
+    residents INTEGER NOT NULL CHECK (residents >= 0),
+    PRIMARY KEY (code, year)
+);
 INSERT INTO "population" VALUES('0101',2011,3544);
 INSERT INTO "population" VALUES('0102',2011,1861);
 INSERT INTO "population" VALUES('0103',2011,3840);
@@ -1702,10 +1712,23 @@ INSERT INTO "population" VALUES('1205',2026,4156);
 INSERT INTO "population" VALUES('1206',2026,5265);
 INSERT INTO "population" VALUES('1207',2026,2023);
 INSERT INTO "population" VALUES('1209',2026,3368);
-CREATE INDEX by_year ON population(year,code);
-CREATE VIEW annual AS SELECT p.code, municipality, canton, year, residents
- FROM population p JOIN municipalities m ON m.code=p.code;
-CREATE VIEW changes AS SELECT *, residents-prior AS gain,
- 100.0*(residents-prior)/NULLIF(prior,0) AS growth FROM
- (SELECT *, LAG(residents) OVER(PARTITION BY code ORDER BY year) AS prior FROM annual);
+CREATE INDEX by_year ON population(year, code);
+-- Add display names after loading the observations.
+CREATE VIEW annual AS
+SELECT p.code, m.municipality, m.canton, p.year, p.residents
+FROM population AS p
+JOIN municipalities AS m ON m.code = p.code;
+CREATE VIEW changes AS
+WITH history AS (
+    -- Compare only observations from the same municipality.
+    SELECT
+        annual.*,
+        LAG(residents) OVER (PARTITION BY code ORDER BY year) AS prior
+    FROM annual
+)
+SELECT
+    history.*,
+    residents - prior AS gain,
+    100.0 * (residents - prior) / NULLIF(prior, 0) AS growth
+FROM history;
 COMMIT;

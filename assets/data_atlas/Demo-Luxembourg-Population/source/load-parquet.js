@@ -6,9 +6,10 @@ async function readSnapshot() {
   const binary = atob(element.textContent);
 
   // 2. Restore the original bytes.
-  const bytes = Uint8Array.from(
-    binary, ch => ch.charCodeAt(0)
-  );
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) {
+    bytes[index] = binary.charCodeAt(index);
+  }
 
   // 3. Hyparquet decodes all 100 rows once.
   // Subsequent filters use the same JavaScript

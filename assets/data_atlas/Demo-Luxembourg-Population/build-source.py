@@ -8,8 +8,8 @@ for name in ['local.js','calculate.js','query.js']:
     lessons[name]=(root/name).read_text()
 controller=lessons['calculate.js']
 for name in ['rankSQL','trendSQL','leadersSQL']:
-    sql=re.search('const '+name+r'=`([^`]+)`',controller)[1]
-    for key,value in [('group',''),('filter',''),('year','2026'),('k','gain'),("low?'ASC':'DESC'",'DESC')]:
+    sql=re.search(r'const\s+'+name+r'\s*=\s*`([^`]+)`',controller)[1]
+    for key,value in [('group',''),('filter',''),('year','2026'),('k','gain'),("direction",'DESC')]:
         sql=sql.replace('${'+key+'}',value)
     assert '${' not in sql
     lessons[name]=sql+';'

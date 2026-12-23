@@ -1,5 +1,10 @@
 # Luxembourg Population - Analytics technology comparison
 
+## v201 · Readable JavaScript
+
+The population examples now show how each municipality is selected, measured and ranked. Run previews changes in isolation. From the demo directory run `python source/build-comparisons.py` and `python build-source.py` after changing the lessons. Render the Quarto report again when its script changes.
+
+
 Start at index.html. The first four examples can be viewed from the extracted folder. The fifth uses browser modules, a worker, WebAssembly and same-origin data files. For all five, use ordinary static hosting. For a local preview only, open a terminal in the extracted folder, run python -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/. No Python service, database server or hosted notebook is needed for publication. The hosting platform must allow same-origin workers, WebAssembly and JavaScript.
 
 ## Shared Atlas data
@@ -69,7 +74,7 @@ Use one notebook pane. Pair only the Quarto report with its source. Serve both f
 
 Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
 
-Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.text with preferred_hashtags once where supported. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
+Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.platforms for the selected destination. Reserve sharing.text and preferred_hashtags for generic fallback. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
  
 To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
 
@@ -81,8 +86,8 @@ To refresh, capture share-preview.html in a browser at the two export sizes with
 ```js
 import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
 const demo = demoFrame.contentWindow;
-demo.openDemoShare = ({ title, text }, trigger) => openStandardShareMenu({
-  title, text, trigger, url: currentShareURL(location.href, demo)
+demo.openDemoShare = ({ title, text, platforms }, trigger) => openStandardShareMenu({
+  title, text, platforms, trigger, url: currentShareURL(location.href, demo)
 });
 ```
 
@@ -122,3 +127,8 @@ Keep the packaged introduction once. JupyterLite normally stores notebooks in In
 
 Copy the entire demo folder. Keep the five tabs directly above the panes and the compact toolbar inside each pane. Keep Python visible before saved outputs. Preserve demo.css, notebook.css, source/source.css and present.css. Offer present.qmd, present.css, present.js and municipalities.json together. The generated present.html remains self-contained.
 
+## Sharing checklist for every demo
+
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+
+Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.

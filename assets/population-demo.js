@@ -29,6 +29,31 @@
     liveNotebook.src = "/assets/population-live.js";
     doc.head.append(liveNotebook);
 
+    const result = doc.getElementById("result");
+    const setupNotebookNavigation = () => {
+      const notebook = result.contentDocument;
+      const notebookWindow = result.contentWindow;
+      if (!notebook?.getElementById("TOC") || !notebookWindow.location.pathname.endsWith("/analyse.html")) return;
+      const scrollToHash = () => {
+        const target = notebook.getElementById(decodeURIComponent(notebookWindow.location.hash.slice(1)));
+        if (target) notebookWindow.scrollTo({ top: notebookWindow.scrollY + target.getBoundingClientRect().top });
+      };
+      notebook.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const anchor = event.target.closest("#TOC a[href^='#']");
+        if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
+        const target = notebook.getElementById(decodeURIComponent(anchor.hash.slice(1)));
+        if (!target) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        notebookWindow.history.pushState(null, "", anchor.hash);
+        scrollToHash();
+      }, true);
+      notebookWindow.addEventListener("popstate", scrollToHash);
+    };
+    result.addEventListener("load", setupNotebookNavigation);
+    if (result.contentDocument?.readyState === "complete") setupNotebookNavigation();
+
     if (doc.getElementById("shareDemo")) {
       import("/assets/population-share-demo.js").then(({ currentShareURL }) => {
         frame.contentWindow.openDemoShare = (_payload, trigger) => {

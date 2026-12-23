@@ -1,3 +1,4 @@
+-- The final two records repeat earlier imports. Keep them for the audit.
 BEGIN TRANSACTION;
 CREATE TABLE "raw_stays" (
 "discharge_id" INTEGER,
@@ -1009,5 +1010,8 @@ INSERT INTO "raw_stays" VALUES(999,'A',1,3,0,999);
 INSERT INTO "raw_stays" VALUES(1000,'B',2,3,0,1000);
 INSERT INTO "raw_stays" VALUES(1,'A',2,1,1,1);
 INSERT INTO "raw_stays" VALUES(2,'B',3,1,1,2);
-CREATE VIEW stays AS SELECT DISTINCT * FROM raw_stays;
+
+-- Remove only exact repeats after checking the import log.
+CREATE VIEW stays AS
+SELECT DISTINCT * FROM raw_stays;
 COMMIT;

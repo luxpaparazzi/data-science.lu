@@ -1,5 +1,10 @@
 # Sitebuilder · Luxembourg Population - Analytics technology comparison
 
+## v201 · Readable JavaScript
+
+Publish the rebuilt demo, the updated clinic examples and the matching infographics.json and atlas-offline.js together. Refresh cached assets. Keep the examples readable during the build and serve source/lessons.js from the same release as the dashboards. Check that editing measure.js and pressing Run changes the preview only. Reset should restore the original calculation. Sharing settings are unchanged.
+
+
 For new demos use templates/full-demo/ from the package root. The Luxembourg project is the worked comparison example. Exclude templates/ from publishing.
 
 ## v196 · Demo page title
@@ -10,7 +15,7 @@ Use “Luxembourg Population - Analytics technology comparison” for the host p
 
 Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
 
-Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.text with preferred_hashtags once where supported. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
+Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.platforms for the selected destination. Reserve sharing.text and preferred_hashtags for generic fallback. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
  
 To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
 
@@ -22,8 +27,8 @@ To refresh, capture share-preview.html in a browser at the two export sizes with
 ```js
 import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
 const demo = demoFrame.contentWindow;
-demo.openDemoShare = ({ title, text }, trigger) => openStandardShareMenu({
-  title, text, trigger, url: currentShareURL(location.href, demo)
+demo.openDemoShare = ({ title, text, platforms }, trigger) => openStandardShareMenu({
+  title, text, platforms, trigger, url: currentShareURL(location.href, demo)
 });
 ```
 
@@ -146,3 +151,9 @@ Replace the 188 social and 188 Pinterest PNGs at the same paths. Publish their u
 ### Curated blog
 
 Only 16 articles are selected in this release. This is an editorial choice, not a fixed quota. Exclude short references, indexes, tool lists and topic collections even if recently added. Keep new lessons excluded until individually selected. Never fall back to change_type for eligibility. Use at most four specific SEO phrases per page, including its primary topic, and zero chips or hashtags on the feed. Keep search of Atlas lesson bodies independent of blog selection.
+
+## Sharing checklist for every demo
+
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+
+Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.

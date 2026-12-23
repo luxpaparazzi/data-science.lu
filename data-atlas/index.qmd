@@ -104,7 +104,7 @@ format:
     siteShareItem.className = "site-share-item";
     const siteImageLinks = { svg: document.createElement("a"), png: document.createElement("a") };
     const siteShare = window.initAtlasSharing({
-      doc: document, container: siteShareItem, child, reader, imageLinks: siteImageLinks, language: navbar.lang,
+      doc: document, container: siteShareItem, child, reader, imageLinks: siteImageLinks, language: navbar.lang || document.documentElement.lang,
       onOpen: () => {
         closeSearch(false);
         share.close();
@@ -122,7 +122,7 @@ format:
     siteShareItem.prepend(siteShare.button);
     navbar.querySelector("#navbarCollapse").append(siteShareItem);
     const share = window.initAtlasSharing({
-      doc, child, reader, imageLinks, language: navbar.lang,
+      doc, child, reader, imageLinks, language: navbar.lang || document.documentElement.lang,
       onOpen: () => {
         closeSearch(false);
         siteShare.close();
@@ -298,7 +298,7 @@ format:
     let headingTopic;
     const headingImages = { svg: doc.createElement("a"), png: doc.createElement("a") };
     const headingShare = window.initAtlasSharing({
-      doc, child, reader, imageLinks: headingImages, language: navbar.lang, idSuffix: "-heading",
+      doc, child, reader, imageLinks: headingImages, language: navbar.lang || document.documentElement.lang, idSuffix: "-heading",
       getTopic: () => headingTopic,
       onOpen: (button) => {
         headingTopic = headingTopics.get(button);

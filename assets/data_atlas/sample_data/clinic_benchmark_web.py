@@ -5,6 +5,7 @@ installing duckdb. Allow 2 GB of temporary space. Visit the displayed URL,
 press Run and keep the tab visible until all five rounds are complete.
 Download clinic_browser_results.csv. Stop with Ctrl+C to clean up.
 """
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json
@@ -43,10 +44,17 @@ const order = ORDER_PLACEHOLDER;
 function plot(action, rows) {
   const title = action === 'Drill' ? ['Visit ID','Minutes'] :
     [action === 'Open' ? 'Clinic' : 'Month','Visits','Mean (min)'];
-  $('chart').innerHTML = '<thead><tr>' + title.map(s=>'<th>'+s+'</th>').join('') +
-    '<th>Wait</th></tr></thead><tbody>' + rows.map(row =>
-    '<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+
-    '<td><i style="width:'+Math.min(100,row.at(-1)*2)+'%"></i></td></tr>').join('')+'</tbody>';
+  let html = '<thead><tr>';
+  for (const label of title) html += '<th>' + label + '</th>';
+  html += '<th>Wait</th></tr></thead><tbody>';
+  for (const row of rows) {
+    html += '<tr>';
+    for (const value of row) html += '<td>' + value + '</td>';
+    const minutes = row[row.length - 1];
+    const width = Math.min(100, minutes * 2);
+    html += '<td><i style="width:' + width + '%"></i></td></tr>';
+  }
+  $('chart').innerHTML = html + '</tbody>';
 }
 const frame = () => new Promise(resolve=>requestAnimationFrame(resolve));
 async function measure(value,action,mode) {
@@ -108,7 +116,11 @@ def serve(paths, host="127.0.0.1", port=8051):
             if self.path == "/":
                 return self.send_bytes("text/html; charset=utf-8", page)
             parts = self.path.split("/")
-            if len(parts) != 5 or parts[1] != "run" or parts[2] not in {str(i) for i in range(len(SOURCES))}:
+            if (
+                len(parts) != 5
+                or parts[1] != "run"
+                or parts[2] not in {str(i) for i in range(len(SOURCES))}
+            ):
                 return self.send_error(404)
             name, action, mode = SOURCES[int(parts[2])], parts[3], parts[4]
             if action not in QUERIES or mode not in ("query", "cached"):
@@ -124,7 +136,9 @@ def serve(paths, host="127.0.0.1", port=8051):
                     state["payloads"].clear()
                 if state["source"] != name:
                     return self.send_error(409)
-                state["payloads"][key] = response(state["db"], state["reader"], action)
+                state["payloads"][key] = response(
+                    state["db"], state["reader"], action
+                )
             if key not in state["payloads"]:
                 return self.send_error(409)
             self.send_bytes("application/json", state["payloads"][key])
@@ -135,7 +149,10 @@ def serve(paths, host="127.0.0.1", port=8051):
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'",
+            )
             self.end_headers()
             self.wfile.write(payload)
 

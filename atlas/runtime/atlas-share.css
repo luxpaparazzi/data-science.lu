@@ -25,7 +25,7 @@
   font: inherit;
 }
 .atlas-share-download { display: inline-flex; align-items: center; text-decoration: none; }
-.atlas-share-popup input, .atlas-share-popup textarea { width: 100%; padding: 8px; font: inherit; color: #17364b; background: white; }
+.atlas-share-popup input, .atlas-share-popup textarea, .atlas-share-popup select { width: 100%; padding: 8px; font: inherit; color: #17364b; background: white; }
 .atlas-share-editor { display: grid; gap: 6px; margin-top: 8px; }
 .atlas-share-details label { display: grid; gap: 2px; margin-top: 6px; }
 .atlas-share-editor fieldset { min-width: 0; margin: 0; padding: 8px; border: 1px solid #ccdbe6; border-radius: 6px; }

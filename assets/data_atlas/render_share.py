@@ -74,25 +74,65 @@ function graph(tag,x,y,z,col){
  }
  c.restore()
 }
-rect(0,0,W,H,'#f4f8fa');rect(0,0,W,pin?114:82,'white');
-c.drawImage(logo,W-(pin?284:257),pin?29:18,pin?237:214,pin?50:46);
-text(lesson.title,pin?52:36,0,pin?637:890,pin?114:82,pin?35:30,19,700,cols[1],'left',2);
-rect(0,pin?114:82,W,pin?204:126,ink);
-text(lesson.question,pin?50:36,pin?114:82,pin?900:1128,pin?204:126,pin?55:45,30,700,'white','left',2);
-lesson.steps.forEach(({label,visual,detail},i)=>{
- let x=pin?40:30+386*i,y=pin?350+381*i:235,w=pin?920:368,h=pin?354:366,k=cols[i];
- rect(x,y,w,h,'white',19);
- if(pin){
-  rect(x+32,y+24,60,58,k,14);text('0'+(i+1),x+32,y+24,60,58,27,25,700,'white');
-  text(label,x+116,y+18,770,70,42,28,700,k,'left');
- }else text(label,x+7,y+6,w-14,70,27,18,700,k);
- let bx=x+(pin?32:15),by=y+(pin?105:78),bw=w-(pin?64:30),bh=pin?113:110;
- rect(bx,by,bw,bh,pales[i],12);
- if(visual.startsWith('@'))graph(visual,bx+bw/2,by+bh/2,pin?1:.92,k);
- else text(visual,bx+8,by,bw-16,bh,pin?54:36,pin?32:18,700,k,'center',pin?1:2);
- if(pin)text(detail,x+34,y+227,w-68,114,36,29,400,body,'left',2);
- else text(detail,x+21,y+199,w-42,154,24,20,400,body,'center',4);
-});
+const titleHeight=pin?112:76;
+rect(0,0,W,H,'#f3f7fa');
+rect(0,0,W,titleHeight,'white');
+c.drawImage(logo,W-(pin?284:257),pin?29:15,pin?237:214,pin?50:46);
+text(lesson.title,pin?46:36,0,pin?643:895,titleHeight,pin?35:30,19,700,cols[1],'left',2);
+const headingHeight=pin?194:114;
+rect(0,titleHeight,W,headingHeight,ink);
+text(lesson.question,pin?46:36,titleHeight,pin?908:1128,headingHeight,pin?54:42,28,700,'white','left',2);
+const comparison=lesson.comparison;
+if(comparison){
+  const x=pin?36:28,y=pin?330:212,w=pin?928:510,h=pin?423:300;
+  rect(x,y,w,h,'white',16);
+  text(comparison.caption,x+25,y+9,w-50,pin?105:78,pin?32:22,pin?25:17,700,ink,'left',2);
+  const rows=comparison.rows;
+  const max=Math.max(...rows.map(r=>r[1]));
+  const step=(h-(pin?120:88))/rows.length;
+  rows.forEach(([label,value,number],j)=>{
+    const top=y+(pin?106:82)+j*step;
+    const lineH=Math.min(step*.52,pin?65:48);
+    const barWidth=w-54;
+    const size=pin?36:24;
+    text(label,x+27,top,barWidth*.69,lineH,size,pin?25:17,600,body,'left');
+    c.font='700 '+size+'px "DejaVu Sans",sans-serif';
+    c.textAlign='right';c.textBaseline='middle';c.fillStyle=cols[j];
+    c.fillText(number,x+w-27,top+lineH/2);
+    rect(x+27,top+lineH+3,barWidth,pin?25:16,'#e6edf2',5);
+    rect(x+27,top+lineH+3,barWidth*value/max,pin?25:16,cols[j],5);
+  });
+  lesson.steps.forEach(({label,detail},i)=>{
+    const left=pin?44:563,top=pin?785+i*164:204+i*105;
+    rect(left,top+5,6,pin?135:88,cols[i],3);
+    text(label,left+22,top,pin?886:587,pin?53:33,pin?36:24,18,700,cols[i],'left');
+    text(detail,left+22,top+(pin?53:34),pin?885:585,pin?98:62,pin?33:22,pin?24:17,400,body,'left',pin?3:2);
+  });
+}else{
+ lesson.steps.forEach(({label,visual,detail},i)=>{
+  const x=pin?38:27+i*387,y=pin?335+311*i:212,w=pin?924:372,h=pin?290:300,k=cols[i];
+  rect(x,y,w,h,'white',14);
+  if(pin){
+    rect(x+26,y+22,57,51,k,10);
+    text('0'+(i+1),x+26,y+22,57,51,26,22,700,'white');
+    text(label,x+102,y+11,w-126,70,38,26,700,k,'left');
+  }else{
+    rect(x+16,y+17,42,38,k,8);
+    text('0'+(i+1),x+16,y+17,42,38,20,19,700,'white');
+    text(label,x+72,y+4,w-85,64,25,17,700,k,'left');
+  }
+  const bx=x+(pin?26:14),by=y+(pin?86:69),bw=w-(pin?52:28),bh=pin?91:86;
+  rect(bx,by,bw,bh,pales[i],10);
+  if(visual.startsWith('@'))graph(visual,bx+bw/2,by+bh/2,.77,k);
+  else text(visual,bx+8,by,bw-16,bh,pin?47:33,pin?28:18,700,k,'center',pin?1:2);
+  if(pin)text(detail,x+28,y+183,w-56,101,34,25,400,body,'left',3);
+  else text(detail,x+18,y+160,w-36,132,23,18,400,body,'left',4);
+ });
+}
+const start=pin?1280:533;
+rect(0,start,W,H-start,'#ddf2ee');
+rect(0,start,pin?12:9,H-start,cols[1]);
+text(lesson.takeaway,pin?48:36,start,pin?905:1128,H-start,pin?39:28,pin?27:21,700,ink,'left',pin?4:2);
 return [cv.toDataURL().split(',')[1],audit]
 }"""
 if __name__=='__main__':

@@ -6,7 +6,9 @@
   const item = document.createElement("div");
   item.className = "site-share-item";
   let overrides;
-  const share = window.initSiteSharing({ doc: document, container: item, language: navbar.lang, getOverrides: () => overrides });
+  const share = window.initSiteSharing({
+    doc: document, container: item, language: navbar.lang || document.documentElement.lang, getOverrides: () => overrides,
+  });
   item.prepend(share.button);
   controls.append(item);
   if (document.body.classList.contains("population-demo-page")) {

@@ -486,7 +486,7 @@ Audit the full catalogue on every build, including root pages, chapter and subje
 1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Keep the branding tags available in the catalogue. Use only the selected destination’s share.platforms fields when composing a post. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
 2. Maintain a distinct, descriptive search title, page-specific summary, natural keyword phrases, heading, language, canonical HTTPS URL, robots policy and internal links. Give each Go Further page a recognisable topic. Keep keyword phrases separate from hashtags. Never invent publication dates, ratings, authors, credentials or social handles. Use verified authorship and actual publication and modification dates when available. Derive counts from the catalogue.
 3. Render a complete head in the initial HTML. Keep the canonical, share URL, og:url, sitemap and JSON-LD URLs identical. Include Open Graph title, description, type, site, locale, article section and tags, absolute image URL, MIME type, dimensions and descriptive alt text. Supply matching large-image X/Twitter metadata. Use accurate WebPage, Article, LearningResource, ImageObject and BreadcrumbList structured data consistent with visible content. Expose a real heading, visible text, accessible image descriptions and crawlable links. Include canonical pages in the sitemap. Avoid duplicate theme metadata, fragment-only URLs and client-only replacements.
-4. Use share_lesson in infographics.json for both social formats. Every topic, including Further Reading, needs a self-contained takeaway. Lead with the central question and give three short steps or alternatives with a diagram, example or calculation. Fulfil every promise in the headline. Use a compact original logo. Omit links, calls to visit, navigation labels and cropped panels. Keep a maximum of two lines of explanation per Pinterest step and four on social cards. Check actual text bounds, maths, contrast, whitespace and readability at feed scale. Keep full diagrams available separately.
+4. Use share_lesson in infographics.json for both social formats. Every topic, including Further Reading, needs a self-contained takeaway. Lead with the central question and give three short steps or alternatives with a diagram, example or calculation. Fulfil every promise in the headline. Use a compact original logo. Omit links, calls to visit, navigation labels and cropped panels. Keep a maximum of three lines of explanation per Pinterest step and four on social cards. Check actual text bounds, maths, contrast, whitespace and readability at feed scale. Keep full diagrams available separately.
 5. Regenerate the offline catalogue, head fragments, sitemap and preview gallery. Run python metadata_release.py in the extracted Atlas root. Review the rendered result and resolve warnings. Confirm the deployment asset base before publishing. On the deployed build check actual HTML responses, image availability, redirects, canonical links, crawl permissions, structured data and social previews. Report local checks separately from live verification.
 
 ## Blog categories and search topics
@@ -743,7 +743,7 @@ Only 16 articles are selected in this release. This is an editorial choice, not 
 
 Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
 
-Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.text with preferred_hashtags once where supported. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
+Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.platforms for the selected destination. Reserve sharing.text and preferred_hashtags for generic fallback. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
  
 To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
 
@@ -755,8 +755,8 @@ To refresh, capture share-preview.html in a browser at the two export sizes with
 ```js
 import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
 const demo = demoFrame.contentWindow;
-demo.openDemoShare = ({ title, text }, trigger) => openStandardShareMenu({
-  title, text, trigger, url: currentShareURL(location.href, demo)
+demo.openDemoShare = ({ title, text, platforms }, trigger) => openStandardShareMenu({
+  title, text, platforms, trigger, url: currentShareURL(location.href, demo)
 });
 ```
 
@@ -800,3 +800,23 @@ Copy the entire demo folder. Keep the five tabs directly above the panes and the
 ## v196 · Demo page title
 
 Use “Luxembourg Population - Analytics technology comparison” for the host page title, navigation entry and sharing title. Keep the existing URL and the single heading supplied by the demo. Retain “Luxembourg Population” as the dataset and project name.
+
+## Writing JavaScript for analysis
+
+Readers should be able to follow the calculation without taking a JavaScript course. Use descriptive names, named functions and short loops. Separate filtering, calculation and ranking. Explain the reason for each analytical step, especially which rows count and why. Use an explicit copy such as `Object.assign({}, row, metrics)` when enriching a record. Avoid spread syntax, nested callbacks, chained transformations and nested conditional expressions in teaching examples.
+
+Keep displayed code and executable code together. Rebuild generated views, test Run with an edit, and check totals, rankings and filters against the previous version. Leave third-party bundles intact.
+
+## Sharing checklist for every demo
+
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+
+Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
+
+## Editorial and code checks for every release
+
+- Read each landscape graphic and Pin in isolation. Can a reader answer the headline, explain the evidence and name a useful next question without opening the Atlas? Replace vague slogans, arrow labels and unexplained numbers. Show a worked example, comparison or diagram that teaches the central idea. Give units, period, denominator and source as relevant. Mark illustrative data clearly. Separate observed results from forecasts and causal claims. State a conclusion and its limits in plain language.
+- Check every chapter and Further Reading topic against its source. Use Luxembourg Population across compatible examples. Keep specialist scenarios separate. Lead with the technical objective and distinguish the business decision. Use dark navy for chapter headings and a light background for conclusions.
+- Update `share_lesson`, both image descriptions and platform copy together. Rebuild with `python render_share.py` and then `python metadata_release.py`. Check both formats at feed size for legibility and clipping. Reject graphics that need a caption to make sense. Automated checks cannot judge the argument.
+- Write teaching examples in Python, SQL and JavaScript for readers learning analytics. Prefer explicit steps, descriptive names and short comments about why each transformation matters. Explain filters, row grain, joins and denominators. Keep setup separate. Run examples with the supplied data and compare outputs, including plots and empty selections.
+- Test edited modules together and local.js separately. Keep the editor as the only scrollable code layer. Check highlight alignment after edits, resizing and mode changes on desktop and mobile.

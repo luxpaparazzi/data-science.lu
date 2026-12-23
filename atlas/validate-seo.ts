@@ -69,7 +69,6 @@ for (const url of urls) {
   }
   if (getMeta("share:url").length && one(getMeta("share:url"), `share:url in ${url}`) !== url) fail(`Incorrect sharing URL: ${url}`);
   if (/\/blog\.html$/.test(parsed.pathname) && one(getMeta("share:url"), `share:url in ${url}`) !== url) fail(`Incorrect blog sharing URL: ${url}`);
-  if (/\/blog\.html$/.test(parsed.pathname)) one(getMeta("share:hashtags"), `share:hashtags in ${url}`);
   if (getMeta("robots").some((value) => /noindex/i.test(value ?? ""))) fail(`Indexed sitemap page is noindex: ${url}`);
   for (const key of ["og:image", "twitter:image"]) images.add(one(getMeta(key), `${key} in ${url}`));
   imageObjects.push({

@@ -8,6 +8,7 @@ Open http://127.0.0.1:8050/ and press Ctrl+C in the terminal to stop.
 Keep clinic_monthly.csv and clinic_monthly.parquet next to this file.
 The example serves one local user. Restart it after replacing either input.
 """
+
 from functools import lru_cache
 from pathlib import Path
 from statistics import median
@@ -22,7 +23,9 @@ CSV = BASE / "clinic_monthly.csv"
 PARQUET = BASE / "clinic_monthly.parquet"
 MONTHS = ["All months", "January", "February", "March", "April", "May"]
 CLINICS = ["All clinics", "A", "B", "C", "D"]
-SCHEMA = dict(clinic="VARCHAR", month="BIGINT", visits="BIGINT", total_minutes="BIGINT")
+SCHEMA = dict(
+    clinic="VARCHAR", month="BIGINT", visits="BIGINT", total_minutes="BIGINT"
+)
 db = duckdb.connect(":memory:")
 
 
@@ -58,35 +61,47 @@ def saved(clinic, month):
     return query(parquet_rows, clinic, month)
 
 
-def time_call(call):
+def memory_rows():
+    return db.table("monthly")
+
+
+def time_call(call, *arguments):
     start = perf_counter_ns()
-    totals = call()
+    totals = call(*arguments)
     return totals, (perf_counter_ns() - start) / 1_000_000
 
 
 def profile(clinic, month):
     # One cache lookup per interaction exposes the real miss or hit.
     hits = saved.cache_info().hits
-    totals, elapsed = time_call(lambda: saved(clinic, month))
+    totals, elapsed = time_call(saved, clinic, month)
     hit = saved.cache_info().hits > hits
     timings = []
     for label, source in [
         ("CSV file", csv_rows),
         ("Parquet file", parquet_rows),
-        ("DuckDB table in memory", lambda: db.table("monthly")),
+        ("DuckDB table in memory", memory_rows),
     ]:
+        # Check agreement on every run before comparing median timings.
         samples = []
         for _ in range(5):
-            result, duration = time_call(lambda: query(source, clinic, month))
+            result, duration = time_call(query, source, clinic, month)
             if result != totals:
-                raise ValueError("Results diverged. Check both files and restart.")
+                raise ValueError(
+                    "Results diverged. Check both files and restart."
+                )
             samples.append(duration)
         timings.append((label, median(samples)))
     timings.append(("Result cache" + (" · hit" if hit else " · miss"), elapsed))
     return totals, timings
 
 
-app = Dash(__name__, title="Clinic query lab", serve_locally=True, include_assets_files=False)
+app = Dash(
+    __name__,
+    title="Clinic query lab",
+    serve_locally=True,
+    include_assets_files=False,
+)
 app.index_string = """<!doctype html>
 <html lang="en"><head>{%metas%}<title>{%title%}</title>{%favicon%}{%css%}
 <style>
@@ -113,46 +128,86 @@ small{display:block;color:#405c6b;margin:10px 0}
 
 
 def selector(key, title, options):
-    return html.Div([html.Label(title, htmlFor=key),
-                     dcc.Dropdown(options, options[0], id=key, clearable=False)])
+    return html.Div(
+        [
+            html.Label(title, htmlFor=key),
+            dcc.Dropdown(options, options[0], id=key, clearable=False),
+        ]
+    )
 
 
-app.layout = html.Main([
-    html.B("The Data Atlas   /   Local query lab"),
-    html.H1("How quickly does a clinic filter respond?"),
-    html.P("Select B, then April. Run the same selection again to see what the cache saves."),
-    html.Section([selector("clinic", "Clinic", CLINICS), selector("month", "Month", MONTHS),
-                  html.Button("Run again", id="repeat", n_clicks=0)]),
-    html.Div(id="result", **{"aria-live": "polite"}),
-    html.Small("The first three timings show the median of five local queries. The last row "
-               "measures one lookup. A miss includes the Parquet query. A hit reuses its totals."),
-    html.H2("What can these timings tell us?"),
-    html.P(f"Both files contain 20 simulated monthly totals. CSV uses {CSV.stat().st_size:,} bytes "
-           f"and Parquet uses {PARQUET.stat().st_size:,} bytes. Opening a tiny file can dominate "
-           "its scan. The database table was loaded once before timing began."),
-    html.P("DuckDB runs all three queries. The timer includes Python and fetching the result. "
-           "It excludes network and display time. Operating-system caches may already be warm. "
-           "Test realistic files, filters and concurrent readers before choosing a storage format."),
-    html.Small("January–May · Restart after updating both files to reload the table and clear the cache.")
-])
+app.layout = html.Main(
+    [
+        html.B("The Data Atlas   /   Local query lab"),
+        html.H1("How quickly does a clinic filter respond?"),
+        html.P(
+            "Select B, then April. Run the same selection again to see what the cache saves."
+        ),
+        html.Section(
+            [
+                selector("clinic", "Clinic", CLINICS),
+                selector("month", "Month", MONTHS),
+                html.Button("Run again", id="repeat", n_clicks=0),
+            ]
+        ),
+        html.Div(id="result", **{"aria-live": "polite"}),
+        html.Small(
+            "The first three timings show the median of five local queries. The last row "
+            "measures one lookup. A miss includes the Parquet query. A hit reuses its totals."
+        ),
+        html.H2("What can these timings tell us?"),
+        html.P(
+            f"Both files contain 20 simulated monthly totals. CSV uses {CSV.stat().st_size:,} bytes "
+            f"and Parquet uses {PARQUET.stat().st_size:,} bytes. Opening a tiny file can dominate "
+            "its scan. The database table was loaded once before timing began."
+        ),
+        html.P(
+            "DuckDB runs all three queries. The timer includes Python and fetching the result. "
+            "It excludes network and display time. Operating-system caches may already be warm. "
+            "Test realistic files, filters and concurrent readers before choosing a storage format."
+        ),
+        html.Small(
+            "January–May · Restart after updating both files to reload the table and clear the cache."
+        ),
+    ]
+)
 
 
-@app.callback(Output("result", "children"), Input("clinic", "value"),
-              Input("month", "value"), Input("repeat", "n_clicks"))
+@app.callback(
+    Output("result", "children"),
+    Input("clinic", "value"),
+    Input("month", "value"),
+    Input("repeat", "n_clicks"),
+)
 def refresh(clinic, month, _):
     (visits, minutes), timings = profile(clinic, month)
     longest = max(ms for _, ms in timings) or 1
     lines = []
     for label, ms in timings:
         bar = html.I(style={"width": f"{100 * ms / longest}%"})
-        lines.append(html.Tr([html.Th(label, scope="row"), html.Td(bar, className="track"),
-                              html.Td(f"{ms:.4f}" if ms >= .0001 else "<0.0001")]))
+        lines.append(
+            html.Tr(
+                [
+                    html.Th(label, scope="row"),
+                    html.Td(bar, className="track"),
+                    html.Td(f"{ms:.4f}" if ms >= 0.0001 else "<0.0001"),
+                ]
+            )
+        )
     return [
-        html.P(f"{minutes / visits:g} min mean wait · {visits} visits · {minutes:,} total minutes",
-               className="summary"),
+        html.P(
+            f"{minutes / visits:g} min mean wait · {visits} visits · {minutes:,} total minutes",
+            className="summary",
+        ),
         html.H2("Time to return the same totals"),
-        html.Table([html.Thead(html.Tr([html.Th("Query path", colSpan=2), html.Th("ms")])),
-                    html.Tbody(lines)]),
+        html.Table(
+            [
+                html.Thead(
+                    html.Tr([html.Th("Query path", colSpan=2), html.Th("ms")])
+                ),
+                html.Tbody(lines),
+            ]
+        ),
     ]
 
 
@@ -161,11 +216,18 @@ def check():
         for m in MONTHS:
             profile(c, m)
     saved.cache_clear()
-    for c, m, expected in [("All clinics", "All months", (200, 5300)),
-                           ("B", "All months", (80, 2400)), ("B", "April", (16, 608))]:
+    for c, m, expected in [
+        ("All clinics", "All months", (200, 5300)),
+        ("B", "All months", (80, 2400)),
+        ("B", "April", (16, 608)),
+    ]:
         result, first = profile(c, m)
         _, repeat = profile(c, m)
-        assert result == expected and first[-1][0].endswith("miss") and repeat[-1][0].endswith("hit")
+        assert (
+            result == expected
+            and first[-1][0].endswith("miss")
+            and repeat[-1][0].endswith("hit")
+        )
         print(c, m, "mean minutes", result[1] / result[0])
     print("All 30 selections agree. Cache checks passed.")
 

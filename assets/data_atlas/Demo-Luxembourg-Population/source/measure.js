@@ -1,16 +1,16 @@
-// 1. Add residents across the selected municipalities.
-// Each row holds one place and a column for each year.
+// Each year has its own column, such as y2026.
 function total(rows, year) {
   const column = 'y' + year;
-  return rows.reduce(
-    (sum, row) => sum + row[column], 0
-  );
+  let residents = 0;
+
+  for (const row of rows) {
+    residents += row[column];
+  }
+  return residents;
 }
 
-// 2. Compare the same places on two consecutive dates.
-// Divide the change in totals by last year's total.
-// Averaging local percentages would give a small
-// village the same weight as a large city.
+// Compare the same places at two consecutive dates.
+// Sum first so each resident has the same weight.
 function measure(rows, year) {
   const pop = total(rows, year);
   const prior = total(rows, year - 1);

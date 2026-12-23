@@ -199,7 +199,8 @@ type Topic = {
     section: string; image_path: string; image_type: string; image_width: number; image_height: number; image_alt: string;
     url: string; image_url: string; article_tags: string[]; author: string; modified_time?: string;
   };
-  pinterest: { image_path: string; image_url: string; image_width: number; image_height: number; image_alt: string };
+  pinterest: { title: string; description: string; image_path: string; image_url: string;
+    image_width: number; image_height: number; image_alt: string };
   share: { url_path: string; url: string; text: string; hashtags: string[]; platforms: Record<string, unknown> & {
     pinterest: { media: string }; linkedin: { caption: string; hashtags: string[] };
   } };
@@ -316,17 +317,21 @@ const metadataRows = (html: string) => {
 type DirectoryShare = { title: string; url: string; previewImage: string; previewSource: string;
   previewAlt: string; caption: string; hashtags?: string[]; label?: string; pageUrl?: string;
   downloadSource?: string; downloadAlt?: string;
-  atlasTopic?: boolean; pinterestImage?: string; pinterestSource?: string; pinterestAlt?: string; platforms?: Record<string, unknown>;
+  atlasTopic?: boolean; threadsTag?: string; pinterestTitle?: string; pinterestDescription?: string;
+  pinterestImage?: string; pinterestSource?: string; pinterestAlt?: string; platforms?: Record<string, unknown>;
   kind: "Data Atlas" | "Other"; language: string; category: string; filterHashtags?: string[]; debug?: unknown };
 const directoryCard = (data: DirectoryShare, html: string) => {
   const json = JSON.stringify(data).replaceAll("<", "\\u003c");
   const hashtags = data.filterHashtags ?? data.hashtags ?? [];
   const rows = metadataRows(html).map(([key, value]) =>
     `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(value)}</dd>`).join("");
+  const pinAttributes = data.pinterestImage
+    ? ` data-pin-description="${escapeHtml(data.pinterestDescription ?? data.caption)}" data-pin-media="${escapeHtml(data.pinterestImage)}" data-pin-url="${escapeHtml(data.url)}"`
+    : "";
   return `<article class="share-directory-card" data-kind="${escapeHtml(data.kind)}" data-language="${escapeHtml(data.language)}" data-category="${escapeHtml(data.category)}"><h3>${escapeHtml(data.label ?? data.title)}</h3>` +
-    `<div class="share-directory-images"><figure data-share-image="social"><a href="${escapeHtml(data.previewSource)}"><img loading="lazy" src="${escapeHtml(data.previewSource)}" alt="${escapeHtml(data.previewAlt)}"></a><figcaption>Social preview</figcaption></figure>` +
-    (data.downloadSource ? `<figure data-share-image="download" hidden><a href="${escapeHtml(data.downloadSource)}"><img loading="lazy" src="${escapeHtml(data.downloadSource)}" alt="${escapeHtml(data.downloadAlt ?? data.previewAlt)}"></a><figcaption>Download PNG</figcaption></figure>` : "") +
-    (data.pinterestImage ? `<figure data-share-image="pinterest"><a href="${escapeHtml(new URL(data.pinterestImage).pathname)}"><img loading="lazy" src="${escapeHtml(new URL(data.pinterestImage).pathname)}" alt="${escapeHtml(data.pinterestAlt ?? data.previewAlt)}"></a><figcaption>Pinterest</figcaption></figure>` : "") +
+    `<div class="share-directory-images"><figure data-share-image="social"><a href="${escapeHtml(data.previewSource)}"><img loading="lazy" src="${escapeHtml(data.previewSource)}" alt="${escapeHtml(data.previewAlt)}"${pinAttributes}></a><figcaption>Social preview</figcaption></figure>` +
+    (data.downloadSource ? `<figure data-share-image="download" hidden><a href="${escapeHtml(data.downloadSource)}"><img loading="lazy" src="${escapeHtml(data.downloadSource)}" alt="${escapeHtml(data.downloadAlt ?? data.previewAlt)}"${pinAttributes}></a><figcaption>Download PNG</figcaption></figure>` : "") +
+    (data.pinterestImage ? `<figure data-share-image="pinterest"><a href="${escapeHtml(new URL(data.pinterestImage).pathname)}"><img loading="lazy" src="${escapeHtml(new URL(data.pinterestImage).pathname)}" alt="${escapeHtml(data.pinterestAlt ?? data.previewAlt)}"${pinAttributes}></a><figcaption>Pinterest</figcaption></figure>` : "") +
     `</div>` +
     `<p><a href="${escapeHtml(new URL(data.pageUrl ?? data.url).pathname)}">Open page</a> ` +
     `<span class="share-directory-control"><button type="button" aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i></button>` +
@@ -364,16 +369,15 @@ for (const topic of topics) {
   const { seo, open_graph: og, share } = topic;
   for (const [platform, fields] of Object.entries(platformFields)) {
     const data = share?.platforms?.[platform] as Record<string, unknown> | undefined;
-    if (!data || fields.some((field) => field === "hashtags"
-      ? !Array.isArray(data[field]) || data[field].some((value: unknown) => typeof value !== "string" || !value.trim())
-      : typeof data[field] !== "string" || !(data[field] as string).trim())) {
+    if (!data || fields.some((field) => field !== "hashtags" && field !== "tag" &&
+      (typeof data[field] !== "string" || !(data[field] as string).trim()))) {
       throw new Error(`Invalid ${platform} sharing fields for ${topic.id}`);
     }
   }
   if (!seo?.title || !seo.h1 || !seo.primary_topic || !seo.description || !Array.isArray(seo.keywords) ||
       !og?.title || !og.description || !og.type || !og.site_name || !og.locale || !og.section ||
       !og.image_alt || og.image_type !== "image/png" || share?.url_path !== `/data-atlas/${topic.id}/` ||
-      !share.text || !Array.isArray(share.hashtags) || !share.hashtags.length ||
+      !share.text ||
       seo.language !== "en-GB" || !seo.robots || !Array.isArray(seo.json_ld?.["@graph"]) ||
       !Array.isArray(og.article_tags)) {
     throw new Error(`Missing or invalid sharing metadata for ${topic.id}`);
@@ -401,7 +405,8 @@ for (const topic of topics) {
   }
   const imageUrl = og.image_url;
   const pin = topic.pinterest;
-  if (!pin || !/^png\/[a-z0-9_-]+\.png$/.test(pin.image_path) || !pin.image_alt ||
+  if (!pin || !/^png\/[a-z0-9_-]+\.png$/.test(pin.image_path) ||
+      !pin.title?.trim() || !pin.description?.trim() || !pin.image_alt ||
       pin.image_url !== `${site}/data-atlas/${pin.image_path}` || share.platforms?.pinterest?.media !== pin.image_url) {
     throw new Error(`Invalid Pinterest metadata for ${topic.id}`);
   }
@@ -471,7 +476,7 @@ for (const topic of topics) {
   ].filter((text): text is string => Boolean(text));
   if (!paragraphs.length) paragraphs.push(seo.description);
   const graphic = topic.png_path
-    ? `<figure><img src="/assets/data_atlas/${escapeHtml(topic.png_path)}" alt="${escapeHtml(og.image_alt)}"></figure>`
+    ? `<figure><img src="/assets/data_atlas/${escapeHtml(topic.png_path)}" alt="${escapeHtml(og.image_alt)}" data-pin-description="${escapeHtml(pin.description)}" data-pin-media="${escapeHtml(pin.image_url)}" data-pin-url="${escapeHtml(shareUrl)}"></figure>`
     : "";
   if (topic.png_path) {
     if (!/^png\/[a-z0-9_-]+\.png$/.test(topic.png_path)) throw new Error(`Invalid graphic path for ${topic.id}`);
@@ -509,6 +514,8 @@ for (const topic of topics) {
     tag("twitter:card", topic.twitter.card, "name"), tag("twitter:title", topic.twitter.title, "name"),
     tag("twitter:description", topic.twitter.description, "name"), tag("twitter:image", topic.twitter.image, "name"),
     tag("twitter:image:alt", topic.twitter.image_alt, "name"),
+    tag("share:pinterest-title", pin.title, "name"), tag("share:pinterest-description", pin.description, "name"),
+    tag("share:pinterest-image", pin.image_url, "name"), tag("share:pinterest-alt", pin.image_alt, "name"),
   ].map((line) => `    ${line}`).join("\n");
   const html = `<!doctype html>
 <html lang="${escapeHtml(seo.language)}">
@@ -561,6 +568,7 @@ ${metadata}
     downloadAlt: `${topic.heading?.title ?? topic.name} infographic`,
     hashtags: share.platforms.linkedin.hashtags, atlasTopic: true, pinterestImage: pin.image_url,
     pinterestSource: `/data-atlas/${pin.image_path}`, pinterestAlt: pin.image_alt,
+    pinterestTitle: pin.title, pinterestDescription: pin.description,
     platforms: share.platforms, filterHashtags: share.hashtags,
     debug: { seo: topic.seo, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest, share },
     kind: "Data Atlas", language: "en", category: topic.blog_category,
@@ -663,8 +671,8 @@ try {
 
 const demoPage = catalog.applied_project.demo_page;
 if (!demoPage?.seo?.title || !demoPage.seo.description || !Array.isArray(demoPage.seo.keywords) ||
-    !demoPage.open_graph || !demoPage.twitter || !demoPage.pinterest || !demoPage.sharing?.text ||
-    !Array.isArray(demoPage.sharing.preferred_hashtags)) {
+    !demoPage.open_graph || !demoPage.twitter || !demoPage.pinterest?.title?.trim() ||
+    !demoPage.pinterest?.description?.trim() || !demoPage.sharing?.text) {
   throw new Error("Missing demo sharing metadata");
 }
 for (const image of [demoPage.open_graph, demoPage.pinterest]) {
@@ -728,9 +736,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const social = siteSocial[pathname];
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
-  ) || typeof social.image !== "string" || !/^[a-z0-9-]+\.png$/.test(social.image) ||
-      (social.hashtags !== undefined && (!Array.isArray(social.hashtags) ||
-        social.hashtags.some((tag) => typeof tag !== "string" || !/^[a-z0-9_]+$/i.test(tag))))) {
+  ) || typeof social.image !== "string" || !/^[a-z0-9-]+\.png$/.test(social.image)) {
     throw new Error(`Missing or invalid site social metadata for ${pathname}`);
   }
   const shared: SiteSocial = isPopulation ? {
@@ -852,7 +858,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   }
   html = html.replace(/<script\b(?=[^>]*\bid=["']site-structured-data["'])[^>]*>[\s\S]*?<\/script>\s*/gi, "");
   html = html.replace(
-    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:description|og:(?:type|url|locale|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url|caption|pinterest-image|pinterest-alt))["'])[^>]*>\s*/gi,
+    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:description|og:(?:type|url|locale|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url|caption|threads-tag|pinterest-title|pinterest-description|pinterest-image|pinterest-alt))["'])[^>]*>\s*/gi,
     "",
   );
   if (isPopulation) html = html.replace(/<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi, "");
@@ -882,6 +888,9 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(isPopulation ? [
       tag("share:caption", demoPage.sharing.text, "name"),
+      ...(demoPage.sharing.threads_tag ? [tag("share:threads-tag", demoPage.sharing.threads_tag, "name")] : []),
+      tag("share:pinterest-title", demoPage.pinterest.title, "name"),
+      tag("share:pinterest-description", demoPage.pinterest.description, "name"),
       tag("share:pinterest-image", demoPage.pinterest.image_url, "name"),
       tag("share:pinterest-alt", demoPage.pinterest.image_alt, "name"),
     ] : []),
@@ -913,6 +922,9 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
         pinterestImage: demoPage.pinterest.image_url,
         pinterestSource: `/data-atlas/${demoPage.pinterest.image_path}`,
         pinterestAlt: demoPage.pinterest.image_alt,
+        pinterestTitle: demoPage.pinterest.title,
+        pinterestDescription: demoPage.pinterest.description,
+        threadsTag: demoPage.sharing.threads_tag,
       } : {}),
       hashtags: shared.hashtags, kind: pathname === "/data-atlas/index.html" || pathname === "/atlas-topics.html" ? "Data Atlas" : "Other",
       language: language.split("-")[0], category: "Site pages",

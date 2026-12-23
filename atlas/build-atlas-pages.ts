@@ -127,7 +127,7 @@ for (const [index, topic] of topics.entries()) {
   const publishedHead = published.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
   if (!publishedHead) throw new Error(`Missing published metadata for ${topic.id}`);
   const metadata = [
-    ...publishedHead.matchAll(/<meta (?:name="(?:description|robots|twitter:[^"]+|fediverse:creator)"|property="(?:og:|article:)[^"]+")[^>]*>/g),
+    ...publishedHead.matchAll(/<meta (?:name="(?:description|robots|twitter:[^"]+|share:pinterest-[^"]+|fediverse:creator)"|property="(?:og:|article:)[^"]+")[^>]*>/g),
     ...publishedHead.matchAll(/<link rel="(?:canonical|me)"[^>]*>/g),
     ...publishedHead.matchAll(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g),
   ].map((match) => match[0]).filter((tag) => production || !tag.startsWith('<meta name="robots"')).join("\n");

@@ -33,28 +33,49 @@ format:
 <span class="c1"># 3. Read the browser controls now. Insert them after the selectors below.</span>
 <span class="n">javascript</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"present.js"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 
-<span class="k">assert</span> <span class="nb">len</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">})</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
+<span class="c1"># Check that each of the 100 municipalities appears once.</span>
+<span class="n">codes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">codes</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">])</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">codes</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
 
 <span class="c1"># Recalculate the indicators from the two January population counts.</span>
 <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
     <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span>
     <span class="n">row</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">/</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span>
 
-<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
-<span class="n">gain</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">)</span>
-<span class="n">national_rate</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">gain</span> <span class="o">/</span> <span class="p">(</span><span class="n">total</span> <span class="o">-</span> <span class="n">gain</span><span class="p">)</span>
-<span class="n">declines</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">declines</span><span class="p">)</span>
+<span class="c1"># Sum the two snapshots separately. Keep losses as a positive magnitude.</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">previous_total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">declines</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">+=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span>
+    <span class="n">previous_total</span> <span class="o">+=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">declines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">-=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span>
+
+<span class="n">gain</span> <span class="o">=</span> <span class="n">total</span> <span class="o">-</span> <span class="n">previous_total</span>
+<span class="n">national_rate</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">gain</span> <span class="o">/</span> <span class="n">previous_total</span>
 <span class="k">assert</span> <span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="n">gain</span><span class="p">,</span> <span class="n">loss</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">690959</span><span class="p">,</span> <span class="mi">8986</span><span class="p">,</span> <span class="mi">318</span><span class="p">)</span>
 ```</pre></article><article><label>Quarto</label><pre>
 
 </pre></article><article><label>Python</label><pre>```{python}
 <span class="c1">#| output: asis</span>
 <span class="c1"># Separate the largest increases in residents from the fastest growth rates.</span>
-<span class="n">leaders</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">resident_change</span><span class="p">(</span><span class="n">place</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">place</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">growth_rate</span><span class="p">(</span><span class="n">place</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">place</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">]</span>
+
+<span class="n">by_gain</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">resident_change</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">by_growth</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">growth_rate</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">leaders</span> <span class="o">=</span> <span class="n">by_gain</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
 <span class="n">added</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">)</span>
 <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">escape</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">]</span>
-<span class="n">fastest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">])</span>
+<span class="n">fastest</span> <span class="o">=</span> <span class="n">by_growth</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
 <span class="s2">&lt;header&gt;</span>
@@ -81,9 +102,9 @@ format:
       <span class="sa">f</span><span class="s1">'adding </span><span class="si">{</span><span class="n">fastest</span><span class="p">[</span><span class="s2">"change"</span><span class="p">]</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1"> residents to a smaller base.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
 <span class="n">rankings</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"gain"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
-    <span class="s2">"growth"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="o">-</span><span class="n">r</span><span class="p">[</span><span class="s2">"growth"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
-    <span class="s2">"loss"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">declines</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"change"</span><span class="p">])[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"gain"</span><span class="p">:</span> <span class="n">by_gain</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"growth"</span><span class="p">:</span> <span class="n">by_growth</span><span class="p">[:</span><span class="mi">5</span><span class="p">],</span>
+    <span class="s2">"loss"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">declines</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">resident_change</span><span class="p">)[:</span><span class="mi">5</span><span class="p">],</span>
 <span class="p">}</span>
 ```</pre></article><article><label>Quarto</label><pre>
 
@@ -116,8 +137,17 @@ format:
       <span class="sa">f</span><span class="s1">'The </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">declines</span><span class="p">)</span><span class="si">}</span><span class="s1"> shrinking municipalities lost </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s1">,</span><span class="si">}</span><span class="s1">.</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
 <span class="c1"># Embed only the approved public figures needed by the two selectors.</span>
-<span class="n">snapshot</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"places"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]),</span>
-            <span class="s2">"rankings"</span><span class="p">:</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">group</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">rankings</span><span class="o">.</span><span class="n">items</span><span class="p">()}}</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">place_name</span><span class="p">(</span><span class="n">place</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">place</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]</span>
+
+<span class="c1"># Link each ranking to its records using stable municipal codes.</span>
+<span class="n">ranking_codes</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">rankings</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ranking_codes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">place</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
+        <span class="n">ranking_codes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">place</span><span class="p">[</span><span class="s2">"code"</span><span class="p">])</span>
+
+<span class="n">snapshot</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"places"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">place_name</span><span class="p">),</span> <span class="s2">"rankings"</span><span class="p">:</span> <span class="n">ranking_codes</span><span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'&lt;div id="snapshot" hidden data-json="'</span> <span class="o">+</span> <span class="n">escape</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">))</span> <span class="o">+</span> <span class="s1">'"&gt;&lt;/div&gt;'</span><span class="p">)</span>
 ```</pre></article><article><label>Quarto</label><pre>
 

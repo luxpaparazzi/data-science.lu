@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import twitterText from "twitter-text";
+
+const { parseTweet } = twitterText;
 
 const source = await readFile("atlas/runtime/atlas-share.js", "utf8");
 const siteSource = await readFile("atlas/runtime/site-share.js", "utf8");
@@ -26,13 +29,15 @@ const topic = {
   share: { url_path: "/data-atlas/data_cleaning/", url: "https://www.data-science.lu/data-atlas/data_cleaning/",
     text: "Generic caption", hashtags: ["DataScienceLU", "TheDataAtlas", "Everything"], platforms },
   open_graph: { title: "Data Cleaning", image_path: "png/data_cleaning_social.png", image_alt: "Social preview" },
-  pinterest: { image_alt: "Pinterest preview" }, seo: { title: "Data Cleaning | The Data Atlas" },
+  pinterest: { title: "Catalogue Pin title", description: "Catalogue Pin description",
+    image_url: platforms.pinterest.media, image_alt: "Pinterest preview" },
+  seo: { title: "Data Cleaning | The Data Atlas" },
 };
 
 function setup({ current = topic, navigator = {} } = {}) {
   const listeners = new Map();
   const makeElement = () => ({
-    callbacks: new Map(), children: [], attributes: {}, hidden: false, value: "",
+    callbacks: new Map(), children: [], attributes: {}, dataset: {}, hidden: false, value: "",
     classList: { add() {} },
     append(...children) { this.children.push(...children); },
     replaceChildren(...children) { this.children = children; },
@@ -50,7 +55,7 @@ function setup({ current = topic, navigator = {} } = {}) {
     addEventListener(name, callback) { listeners.set(name, callback); },
   };
   const child = { atlasPages: [current], location: { hash: `#${current.id}` } };
-  const window = { navigator };
+  const window = { navigator, parseShareTweet: parseTweet };
   new Function("window", source)(window);
   const imageLinks = { png: makeElement(), svg: makeElement() };
   const share = window.initAtlasSharing({
@@ -58,14 +63,15 @@ function setup({ current = topic, navigator = {} } = {}) {
     language: "en", onOpen() {},
   });
   const [social, actions, fallback, status, details] = parent.children[0].children;
-  const [, linkLabel, preview, pin, pinMissing, , editor] = details.children;
+  const [, linkLabel, atlasLink, preview, pin, pinMissing, platformLabel, publicationLabel, counts, suggestedTopic, , editor] = details.children;
   const link = linkLabel.children[0];
   const [linkedin, facebook, reddit, x, bluesky,
     pinterest, mastodon, threads, whatsapp, telegram, email, copy] = social.children;
   const [native, copyPost, png, svg] = actions.children;
   const field = (platform, label) => editor.children.find((group) => group.children[0].textContent === platform)
     .children.find((item) => item.textContent === label).children[0];
-  return { share, child, listeners, social, link, editor, fallback, status, preview, pin, pinMissing, details, field,
+  return { share, child, listeners, social, link, atlasLink, platformSelect: platformLabel.children[0],
+    publication: publicationLabel.children[0], counts, suggestedTopic, editor, fallback, status, preview, pin, pinMissing, details, field,
     linkedin, facebook, reddit, x, bluesky, pinterest, mastodon,
     threads, whatsapp, telegram, email, native, copy, copyPost, png, svg };
 }
@@ -79,25 +85,30 @@ test("each destination uses its own catalogue fields and canonical URL", async (
   ui.share.button.callbacks.get("click")();
   assert.equal(ui.link.value, url);
   assert.equal(params(ui.linkedin).get("url"), url);
+  assert.equal(new URL(ui.linkedin.href).pathname, "/sharing/share-offsite/");
   assert.deepEqual([...params(ui.linkedin).keys()], ["url"]);
   assert.equal(params(ui.facebook).get("u"), url);
   assert.equal(params(ui.reddit).get("title"), "Reddit title");
   assert.equal(params(ui.reddit).get("url"), url);
-  assert.equal(params(ui.x).get("text"), "X text\n\n#XTag");
+  assert.equal(params(ui.reddit).get("text"), null);
+  assert.equal(new URL(ui.x.href).origin, "https://x.com");
+  assert.equal(params(ui.x).get("text"), "X text");
   assert.equal(params(ui.x).get("url"), url);
-  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n#SkyTag\n\n${url}`);
+  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n${url}`);
   assert.equal(params(ui.threads).get("text"), "Threads text");
   assert.equal(params(ui.threads).get("tag"), "ThreadTag");
   assert.equal(params(ui.threads).get("url"), url);
   assert.equal(params(ui.pinterest).get("media"), platforms.pinterest.media);
-  assert.equal(params(ui.pinterest).get("title"), "Pinterest title");
-  assert.equal(params(ui.pinterest).get("description"), "Pinterest description");
+  assert.equal(params(ui.pinterest).get("url"), url);
+  assert.equal(params(ui.pinterest).get("title"), "Catalogue Pin title");
+  assert.equal(params(ui.pinterest).get("description"), "Catalogue Pin description");
   assert.equal(params(ui.whatsapp).get("text"), `WhatsApp text\n\n${url}`);
   assert.equal(params(ui.telegram).get("text"), "Telegram text");
   assert.equal(params(ui.telegram).get("url"), url);
-  assert.equal(decodeURIComponent(ui.mastodon.href.split("#text=")[1]), `Mastodon text\n\n#MastodonTag\n\n${url}`);
+  assert.equal(decodeURIComponent(ui.mastodon.href.split("#text=")[1]), `Mastodon text\n\n${url}`);
   assert.equal(params(ui.email).get("subject"), "Email subject");
-  assert.equal(params(ui.email).get("body"), `Email body\n\n${url}`);
+  assert.equal(params(ui.email).get("body"), `Email body\r\n\r\n${url}`);
+  assert.match(ui.email.href, /%0D%0A%0D%0A/);
   await ui.native.callbacks.get("click")();
   assert.deepEqual(sent, [{ title: "Native title", text: "Native text", url }]);
   assert.equal(ui.social.children.length, 12);
@@ -119,11 +130,12 @@ test("edits remain specific to the selected platform and enforce limits", async 
   hashtags.value = "#Custom #Custom";
   hashtags.callbacks.get("input")();
   caption.callbacks.get("input")();
-  assert.equal(params(ui.x).get("text"), "Edited X\n\n#Custom");
+  assert.equal(params(ui.x).get("text"), "Edited X");
+  assert.equal(hashtags.value, "#Custom #Custom");
   assert.equal(ui.copyPost.textContent, "Copy full post (X)");
-  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n#SkyTag\n\n${url}`);
+  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n${url}`);
   await ui.copyPost.callbacks.get("click")();
-  assert.deepEqual(copied, [`Edited X\n\n#Custom\n\n${url}`]);
+  assert.deepEqual(copied, [`Edited X\n\n${url}`]);
   caption.value = "a".repeat(280);
   caption.callbacks.get("input")();
   assert.equal(ui.x.attributes["aria-disabled"], "true");
@@ -133,11 +145,82 @@ test("edits remain specific to the selected platform and enforce limits", async 
   const bluesky = ui.field("Bluesky", "Text");
   bluesky.value = "a".repeat(300);
   bluesky.callbacks.get("input")();
-  assert.equal(ui.bluesky.attributes["aria-disabled"], "true");
+  assert.equal(ui.bluesky.attributes["aria-disabled"], undefined);
+  assert.ok(params(ui.bluesky).get("text").endsWith(url));
   const mastodon = ui.field("Mastodon", "Text");
   mastodon.value = "a".repeat(500);
   mastodon.callbacks.get("input")();
   assert.equal(ui.mastodon.attributes["aria-disabled"], "true");
+});
+
+test("selector shows the platform post, suggested topic, and separate Atlas link", async () => {
+  const copied = [];
+  const ui = setup({ navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.publication.value, "LinkedIn caption");
+  await ui.copyPost.callbacks.get("click")();
+  ui.platformSelect.value = "threads";
+  ui.platformSelect.callbacks.get("change")();
+  assert.equal(ui.publication.value, `Threads text\n\n${url}`);
+  assert.equal(ui.suggestedTopic.textContent, "Suggested Threads topic: ThreadTag");
+  assert.equal(ui.copyPost.textContent, "Copy full post (Threads)");
+  await ui.copyPost.callbacks.get("click")();
+  await ui.atlasLink.callbacks.get("click")();
+  assert.deepEqual(copied, ["LinkedIn caption", `Threads text\n\n${url}`, "https://www.data-science.lu/data-atlas/"]);
+  assert.equal(ui.link.value, url);
+});
+
+test("X uses the official weighted count for URLs, accented text and emoji", () => {
+  const ui = setup();
+  ui.share.button.callbacks.get("click")();
+  const caption = ui.field("X", "Text");
+  caption.value = `${"a".repeat(252)} é 👨‍👩‍👧‍👦`;
+  caption.callbacks.get("input")();
+  const expected = parseTweet(`${caption.value}\n\n${url}`).weightedLength;
+  assert.equal(ui.counts.textContent, `${expected} / 280`);
+  assert.equal(ui.x.attributes["aria-disabled"], expected > 280 ? "true" : undefined);
+  caption.value = "a".repeat(256);
+  caption.callbacks.get("input")();
+  assert.equal(ui.counts.textContent, "281 / 280");
+  assert.equal(ui.x.attributes["aria-disabled"], "true");
+});
+
+test("Bluesky shortens only the generated caption and preserves the full interactive URL", async () => {
+  const custom = structuredClone(topic);
+  custom.share.url += `?filters=${"a".repeat(190)}#view`;
+  const copied = [];
+  const ui = setup({ current: custom, navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
+  ui.share.button.callbacks.get("click")();
+  const caption = ui.field("Bluesky", "Text");
+  caption.value = "A".repeat(160);
+  caption.callbacks.get("input")();
+  const message = params(ui.bluesky).get("text");
+  assert.ok(message.endsWith(custom.share.url));
+  assert.ok([...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(message)].length <= 300);
+  assert.equal(caption.value, "A".repeat(160));
+  assert.match(ui.status.textContent, /shortened/);
+  assert.equal(ui.publication.value, message);
+  await ui.copyPost.callbacks.get("click")();
+  assert.deepEqual(copied, [message]);
+  caption.value = `${"A".repeat(160)} #KeepThis`;
+  caption.callbacks.get("input")();
+  assert.equal(ui.bluesky.attributes["aria-disabled"], undefined);
+  assert.match(params(ui.bluesky).get("text"), /#KeepThis …\n\n/);
+  assert.equal(caption.value, `${"A".repeat(160)} #KeepThis`);
+  caption.value = `#${"B".repeat(160)}`;
+  caption.callbacks.get("input")();
+  assert.equal(ui.bluesky.attributes["aria-disabled"], "true");
+  assert.equal(caption.value, `#${"B".repeat(160)}`);
+});
+
+test("Bluesky never truncates an oversized URL", () => {
+  const custom = structuredClone(topic);
+  custom.share.url += `?filters=${"a".repeat(310)}`;
+  const ui = setup({ current: custom });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.bluesky.attributes["aria-disabled"], "true");
+  assert.equal(ui.link.value, custom.share.url);
+  assert.match(ui.status.textContent, /complete link/);
 });
 
 test("sharing details start closed and show Pinterest and all destination fields", () => {
@@ -148,12 +231,14 @@ test("sharing details start closed and show Pinterest and all destination fields
   assert.equal(ui.pin.children[0].children[0].alt, "Pinterest preview");
   assert.equal(ui.preview.children[0].children[0].alt, "Social preview");
   assert.equal(ui.editor.children.length, 12);
-  assert.equal(ui.field("Pinterest", "Title").value, "Pinterest title");
+  assert.equal(ui.field("Pinterest", "Title").value, "Catalogue Pin title");
   assert.equal(ui.field("Pinterest", "Image URL").value, platforms.pinterest.media);
   const description = ui.field("Pinterest", "Description");
   description.value = "Updated description";
   description.callbacks.get("input")();
   assert.equal(params(ui.pinterest).get("description"), "Updated description");
+  assert.equal(ui.pin.children[0].children[0].attributes["data-pin-description"], "Updated description");
+  assert.equal(ui.pin.children[0].children[0].attributes["data-pin-url"], url);
   const subject = ui.field("Email", "Subject");
   subject.value = "Updated subject";
   subject.callbacks.get("input")();
@@ -163,10 +248,28 @@ test("sharing details start closed and show Pinterest and all destination fields
   media.callbacks.get("input")();
   assert.equal(params(ui.pinterest).get("media"), media.value);
   assert.equal(ui.pin.children[0].children[0].src, media.value);
+  assert.equal(ui.pin.children[0].children[0].attributes["data-pin-media"], media.value);
   ui.details.open = true;
   ui.share.close();
   ui.share.button.callbacks.get("click")();
   assert.equal(ui.details.open, false);
+});
+
+test("Pinterest copy buttons use the edited fields and catalogue alt text", async () => {
+  const copied = [];
+  const ui = setup({ navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
+  ui.share.button.callbacks.get("click")();
+  const title = ui.field("Pinterest", "Title");
+  title.value = "Edited title";
+  title.callbacks.get("input")();
+  const description = ui.field("Pinterest", "Description");
+  description.value = "Edited description";
+  description.callbacks.get("input")();
+  const fieldset = ui.editor.children.find((group) => group.children[0].textContent === "Pinterest");
+  const controls = fieldset.children.at(-1).children;
+  assert.deepEqual(controls.map((button) => button.textContent), ["Copy title", "Copy description", "Copy alt text"]);
+  for (const control of controls) await control.callbacks.get("click")();
+  assert.deepEqual(copied, ["Edited title", "Edited description", "Pinterest preview"]);
 });
 
 test("current topic changes, missing metadata and manual copy are handled", async () => {
@@ -185,7 +288,7 @@ test("current topic changes, missing metadata and manual copy are handled", asyn
   ui.child.location.hash = "#next_topic";
   ui.share.button.callbacks.get("click")();
   assert.equal(ui.link.value, next.share.url);
-  assert.equal(params(ui.x).get("text"), "Next topic\n\n#XTag");
+  assert.equal(params(ui.x).get("text"), "Next topic");
   ui.share.close();
   ui.child.location.hash = "#missing";
   ui.share.button.callbacks.get("click")();
@@ -213,7 +316,7 @@ test("additional triggers close with Escape and restore focus", () => {
 test("site pages use canonical URLs and previews without implicit branding hashtags", () => {
   const container = { children: [], append(...children) { this.children.push(...children); } };
   const element = () => ({
-    children: [], hidden: false, value: "", classList: { add() {} },
+    children: [], dataset: {}, hidden: false, value: "", classList: { add() {} },
     append(...children) { this.children.push(...children); }, setAttribute() {},
     replaceChildren(...children) { this.children = children; },
     removeAttribute(name) { delete this[name]; }, addEventListener(name, callback) { this[name] = callback; },
@@ -227,21 +330,68 @@ test("site pages use canonical URLs and previews without implicit branding hasht
     'meta[property="og:description"]': { content: "À propos du site" },
   };
   const doc = { createElement: element, addEventListener() {}, querySelector: (selector) => metadata[selector], title: "Fallback" };
-  const window = { location: { origin: "https://preview.example", pathname: "/fr/about.html", hash: "#biography" }, navigator: {} };
+  const window = { location: { origin: "https://preview.example", pathname: "/fr/about.html", hash: "#biography" },
+    navigator: {}, parseShareTweet: parseTweet };
   new Function("window", source)(window);
   const share = window.initSiteSharing({ doc, container, language: "fr" });
   share.button.click();
   const [social, , , , details] = container.children[0].children;
-  const [, linkLabel, preview, pin, , , editor] = details.children;
+  const [, linkLabel, , preview, pin, , , , , , , editor] = details.children;
   const link = linkLabel.children[0];
   assert.equal(link.value, "https://www.data-science.lu/fr/about.html#biography");
   assert.equal(editor.children[0].children[2].children[0].value, "");
-  assert.equal(new URL(social.children[0].href).searchParams.get("text"), `À propos du site\n\n${link.value}`);
+  assert.equal(new URL(social.children[0].href).searchParams.get("url"), link.value);
+  assert.equal(new URL(social.children[0].href).searchParams.get("text"), null);
   assert.equal(preview.children[0].children[0].src, "https://preview.example/assets/profile_pic.png");
   assert.equal(pin.children[0].children[0].src, "https://preview.example/assets/profile_pic.png");
   assert.match(pin.children[1].textContent, /défaut/);
   assert.equal(new URL(social.children[5].href).searchParams.get("media"), "https://www.data-science.lu/assets/profile_pic.png");
+  assert.equal(new URL(social.children[5].href).searchParams.get("description"), "À propos du site");
   assert.equal(details.open, false);
+});
+
+test("site Pinterest metadata and copy controls work in all languages", async () => {
+  for (const [language, labels] of Object.entries({
+    en: ["Copy title", "Copy description", "Copy alt text"],
+    fr: ["Copier le titre", "Copier la description", "Copier le texte alternatif"],
+    de: ["Titel kopieren", "Beschreibung kopieren", "Alternativtext kopieren"],
+  })) {
+    const copied = [];
+    const container = { children: [], append(...children) { this.children.push(...children); } };
+    const element = () => ({
+      children: [], attributes: {}, dataset: {}, hidden: false, value: "", classList: { add() {} },
+      append(...children) { this.children.push(...children); }, replaceChildren(...children) { this.children = children; },
+      setAttribute(name, value) { this.attributes[name] = value; }, removeAttribute(name) { delete this.attributes[name]; },
+      addEventListener(name, callback) { this[name] = callback; }, contains() { return false; },
+    });
+    const metadata = {
+      'link[rel="canonical"]': { href: "https://www.data-science.lu/demos/luxembourg-population.html" },
+      'meta[property="og:title"]': { content: "Open Graph title" },
+      'meta[property="og:description"]': { content: "Social caption" },
+      'meta[name="share:hashtags"]': { content: "One Two" },
+      'meta[name="share:pinterest-title"]': { content: "Pin title" },
+      'meta[name="share:pinterest-description"]': { content: "Pin description" },
+      'meta[name="share:pinterest-image"]': { content: "https://www.data-science.lu/data-atlas/png/pin.png" },
+      'meta[name="share:pinterest-alt"]': { content: "Pin alt" },
+    };
+    const doc = { createElement: element, addEventListener() {}, querySelector: (selector) => metadata[selector] };
+    const window = { location: { origin: "https://preview.example", hash: "" }, parseShareTweet: parseTweet,
+      navigator: { clipboard: { writeText: async (value) => copied.push(value) } } };
+    new Function("window", source)(window);
+    const share = window.initSiteSharing({ doc, container, language });
+    share.button.click();
+    const [social, , , , details] = container.children[0].children;
+    const pin = new URL(social.children[5].href).searchParams;
+    assert.equal(pin.get("title"), "Pin title");
+    assert.equal(pin.get("description"), "Pin description");
+    assert.equal(pin.get("media"), metadata['meta[name="share:pinterest-image"]'].content);
+    assert.equal(pin.get("url"), metadata['link[rel="canonical"]'].href);
+    const fieldset = details.children[11].children.find((group) => group.children[0].textContent === "Pinterest");
+    const controls = fieldset.children.at(-1).children;
+    assert.deepEqual(controls.map((control) => control.textContent), labels);
+    for (const control of controls) await control.click();
+    assert.deepEqual(copied, ["Pin title", "Pin description", "Pin alt"]);
+  }
 });
 
 test("site share control is independent of the language selector", () => {
@@ -249,6 +399,7 @@ test("site share control is independent of the language selector", () => {
   const navbar = { lang: "en", querySelector: (selector) => selector === "#navbarCollapse" ? controls : null };
   const doc = {
     body: { classList: { contains: () => false } },
+    documentElement: { lang: "fr" },
     querySelector: (selector) => selector === "#quarto-header nav" ? navbar : null,
     createElement: () => ({ children: [], prepend(item) { this.children.unshift(item); } }),
   };
@@ -257,6 +408,20 @@ test("site share control is independent of the language selector", () => {
   new Function("document", "window", siteSource)(doc, window);
   assert.equal(controls.children[0].className, "site-share-item");
   assert.equal(controls.children[0].children[0], button);
+});
+
+test("site share control uses the document language when the navbar has none", () => {
+  const controls = { append() {} };
+  const navbar = { lang: "", querySelector: () => controls };
+  const doc = {
+    body: { classList: { contains: () => false } }, documentElement: { lang: "de-DE" },
+    querySelector: (selector) => selector === "#quarto-header nav" ? navbar : null,
+    createElement: () => ({ prepend() {} }),
+  };
+  let language;
+  const window = { initSiteSharing: (options) => { language = options.language; return { button: {} }; } };
+  new Function("document", "window", siteSource)(doc, window);
+  assert.equal(language, "de-DE");
 });
 
 test("home share guide focuses the toolbar button for two seconds", () => {

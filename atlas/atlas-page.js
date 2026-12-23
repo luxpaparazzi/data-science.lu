@@ -137,7 +137,7 @@ if (config.topicBase === "/data-atlas/") {
   const images = { png: document.createElement("a"), svg: document.createElement("a") };
   siteShare = window.initAtlasSharing({
     doc: document, container, reader: new URL("/assets/", location.href), imageLinks: images,
-    language: navbar.lang, getTopic: () => topics[current],
+    language: navbar.lang || document.documentElement.lang, getTopic: () => topics[current],
     onOpen: () => {
       closeSearch(false);
       share.close();

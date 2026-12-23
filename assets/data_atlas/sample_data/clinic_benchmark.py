@@ -8,6 +8,7 @@ The default run creates temporary files for three million rows and writes
 clinic_benchmark_run.csv to the working directory. Allow 2 GB of free space.
 Use --copies 500 --runs 3 for a quick 100,000-row check. Run on a local disk.
 """
+
 import argparse
 import csv
 import json
@@ -22,19 +23,53 @@ from time import perf_counter_ns
 import duckdb
 
 INPUT = Path(__file__).with_name("clinic_visits.csv")
-SOURCES = ("CSV", "JSON Lines", "Parquet", "DuckDB SQL", "SQLite SQL",
-           "Parquet unsorted")
+SOURCES = (
+    "CSV",
+    "JSON Lines",
+    "Parquet",
+    "DuckDB SQL",
+    "SQLite SQL",
+    "Parquet unsorted",
+)
+# Compare the same three requests for each storage format.
 QUERIES = {
-    "Open": """SELECT clinic, COUNT(*) AS visits, SUM(wait_min) AS minutes
-               FROM {source} GROUP BY clinic ORDER BY clinic""",
-    "Filter": """SELECT month, COUNT(*) AS visits, SUM(wait_min) AS minutes
-                 FROM {source} WHERE clinic = 'B' GROUP BY month ORDER BY month""",
-    "Drill": """SELECT visit_id, wait_min FROM {source}
-                WHERE clinic = 'B' AND month = 4 ORDER BY visit_id LIMIT 20"""
+    # The overview summarises every clinic.
+    "Open": """
+        SELECT clinic, COUNT(*) AS visits, SUM(wait_min) AS minutes
+        FROM {source}
+        GROUP BY clinic
+        ORDER BY clinic
+    """,
+    # The filter narrows the overview to one clinic and groups by month.
+    "Filter": """
+        SELECT month, COUNT(*) AS visits, SUM(wait_min) AS minutes
+        FROM {source}
+        WHERE clinic = 'B'
+        GROUP BY month
+        ORDER BY month
+    """,
+    # Retrieve a limited set of individual visits for the selected month.
+    "Drill": """
+        SELECT visit_id, wait_min
+        FROM {source}
+        WHERE clinic = 'B' AND month = 4
+        ORDER BY visit_id
+        LIMIT 20
+    """,
 }
 TYPES = "{'visit_id':'INTEGER','month':'INTEGER','clinic':'VARCHAR','wait_min':'INTEGER'}"
-FIELDS = ("source", "action", "rows", "bytes", "setup_ms", "run",
-          "no_cache_ms", "cached_ms", "result_rows", "response_bytes")
+FIELDS = (
+    "source",
+    "action",
+    "rows",
+    "bytes",
+    "setup_ms",
+    "run",
+    "no_cache_ms",
+    "cached_ms",
+    "result_rows",
+    "response_bytes",
+)
 
 
 def quoted(path):
@@ -61,17 +96,31 @@ def prepare(folder, copies):
             CROSS JOIN read_csv({quoted(INPUT)}, header=true)
             ORDER BY visit_id
         """)
-        count, total = con.execute("SELECT COUNT(*), SUM(wait_min) FROM raw").fetchone()
+        count, total = con.execute(
+            "SELECT COUNT(*), SUM(wait_min) FROM raw"
+        ).fetchone()
         assert (count, total) == (200 * copies, 5300 * copies)
-        con.execute("CREATE TABLE ordered AS SELECT * FROM raw ORDER BY clinic, month, visit_id")
+        con.execute(
+            "CREATE TABLE ordered AS SELECT * FROM raw ORDER BY clinic, month, visit_id"
+        )
         # All sources except the control use the same order. Common preparation
         # and sorting are excluded from setup_ms. It measures writing each format.
         paths = {}
         for name, file, relation, options in [
             ("CSV", "visits.csv", "ordered", "FORMAT CSV, HEADER"),
             ("JSON Lines", "visits.jsonl", "ordered", "FORMAT JSON, ARRAY FALSE"),
-            ("Parquet", "visits.parquet", "ordered", "FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536"),
-            ("Parquet unsorted", "unsorted.parquet", "raw", "FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536"),
+            (
+                "Parquet",
+                "visits.parquet",
+                "ordered",
+                "FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536",
+            ),
+            (
+                "Parquet unsorted",
+                "unsorted.parquet",
+                "raw",
+                "FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536",
+            ),
         ]:
             path = folder / file
             start = perf_counter_ns()
@@ -87,11 +136,15 @@ def prepare(folder, copies):
         start = perf_counter_ns()
         db = sqlite3.connect(path)
         try:
-            db.execute("CREATE TABLE visits (visit_id INTEGER, month INTEGER, clinic TEXT, wait_min INTEGER)")
+            db.execute(
+                "CREATE TABLE visits (visit_id INTEGER, month INTEGER, clinic TEXT, wait_min INTEGER)"
+            )
             result = con.execute("SELECT * FROM ordered")
             while chunk := result.fetchmany(50000):
                 db.executemany("INSERT INTO visits VALUES (?,?,?,?)", chunk)
-            db.execute("CREATE INDEX clinic_lookup ON visits(clinic, month, visit_id, wait_min)")
+            db.execute(
+                "CREATE INDEX clinic_lookup ON visits(clinic, month, visit_id, wait_min)"
+            )
             db.commit()
         finally:
             db.close()
@@ -140,7 +193,9 @@ def run(paths, copies, runs):
                     uncached = elapsed(start)
                     rows = json.loads(payload)
                     if payload != expected.setdefault(action, payload):
-                        raise ValueError(f"{name} returned a different {action} result")
+                        raise ValueError(
+                            f"{name} returned a different {action} result"
+                        )
                     if action == "Open":
                         assert sum(r[1] for r in rows) == 200 * copies
                         assert rows[1] == ["B", 80 * copies, 30.0]
@@ -158,9 +213,20 @@ def run(paths, copies, runs):
                         hit = cache[key]
                     cached = elapsed(start_hit) / loops
                     assert hit == payload
-                    timings.append([name, action, copies * 200, path.stat().st_size,
-                                    round(setup, 3), run_id, round(uncached, 6),
-                                    round(cached, 9), len(rows), len(payload)])
+                    timings.append(
+                        [
+                            name,
+                            action,
+                            copies * 200,
+                            path.stat().st_size,
+                            round(setup, 3),
+                            run_id,
+                            round(uncached, 6),
+                            round(cached, 9),
+                            len(rows),
+                            len(payload),
+                        ]
+                    )
             finally:
                 db.close()
         print(f"Verified round {run_id} of {runs}", flush=True)
@@ -171,14 +237,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--copies", type=int, default=15000)
     parser.add_argument("--runs", type=int, default=5)
-    parser.add_argument("--output", type=Path, default=Path("clinic_benchmark_run.csv"))
+    parser.add_argument(
+        "--output", type=Path, default=Path("clinic_benchmark_run.csv")
+    )
     args = parser.parse_args()
-    if not (5 <= args.copies <= 1000000 and args.copies % 5 == 0 and args.runs > 0):
-        parser.error("Use a positive run count and a multiple of five copies from 5 to 1000000.")
+    if not (
+        5 <= args.copies <= 1000000 and args.copies % 5 == 0 and args.runs > 0
+    ):
+        parser.error(
+            "Use a positive run count and a multiple of five copies from 5 to 1000000."
+        )
     if args.output.suffix.lower() != ".csv" or args.output.exists():
-        parser.error("Choose a new CSV filename with --output. Existing files are preserved.")
-    print("Python", platform.python_version(), "DuckDB", duckdb.__version__,
-          "SQLite", sqlite3.sqlite_version, platform.system(), platform.machine())
+        parser.error(
+            "Choose a new CSV filename with --output. Existing files are preserved."
+        )
+    print(
+        "Python",
+        platform.python_version(),
+        "DuckDB",
+        duckdb.__version__,
+        "SQLite",
+        sqlite3.sqlite_version,
+        platform.system(),
+        platform.machine(),
+    )
     with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:
         data = prepare(Path(temp), args.copies)
         values = run(data, args.copies, args.runs)
@@ -186,12 +268,20 @@ def main():
         writer = csv.writer(out)
         writer.writerow(FIELDS)
         writer.writerows(values)
-    print("Median elapsed milliseconds. Cache hits exclude transport and rendering.")
+    print(
+        "Median elapsed milliseconds. Cache hits exclude transport and rendering."
+    )
     for name in SOURCES:
         for action in QUERIES:
             group = [r for r in values if r[0] == name and r[1] == action]
-            print(name, action, "no result cache", round(median(r[6] for r in group), 3),
-                  "cache hit", round(median(r[7] for r in group), 7))
+            print(
+                name,
+                action,
+                "no result cache",
+                round(median(r[6] for r in group), 3),
+                "cache hit",
+                round(median(r[7] for r in group), 7),
+            )
     print("Saved the individual measurements to", args.output)
 
 

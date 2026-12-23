@@ -875,3 +875,15 @@ header .wrap>.line {min-height:40px}
   #methodBar #shareDemo{padding-inline:7px}
   #methodBar #shareDemo svg{display:none}
 }
+
+/* Keep implementation metadata inside the existing collapsible guide. */
+#implementation h3,#implementation p{display:none}
+#implementation dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 12px;margin:6px 0 9px}
+#implementation dl div{border-top:1px solid #b5cdcd;padding-top:4px;overflow-wrap:anywhere}
+#implementation dt{font-size:12px;color:#365668}
+#implementation dd{font-size:13px;font-weight:650;margin:0}
+@media(max-width:980px){
+  #implementation h3,#implementation p{display:block;margin:6px 0}
+  #implementation dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:540px){#implementation dl{grid-template-columns:repeat(2,minmax(0,1fr))}}

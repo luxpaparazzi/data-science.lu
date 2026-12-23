@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>present.qmd</title><link rel="stylesheet" href="source.css">
 <main class="src"><article><label>Quarto</label><pre>---
-pagetitle: "Luxembourg Population (BI) | Where to review service capacity"
+pagetitle: "Luxembourg Population (BI) | Interactive report generation with Quarto"
 lang: en-GB
 jupyter: python3
 editor: visual
@@ -60,7 +60,7 @@ format:
 
 </pre></article><article><label>Python</label><pre>```{python}
 <span class="c1">#| output: asis</span>
-<span class="c1"># Solve the national planning question before offering local comparisons.</span>
+<span class="c1"># Build a reproducible reference value for the default ranking.</span>
 <span class="n">gain</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">country</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">country</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y2026"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y2025"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">leaders</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
@@ -68,16 +68,15 @@ format:
 <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">escape</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
 <span class="s2">&lt;header&gt;</span>
-<span class="s2">  &lt;small&gt;LUXEMBOURG / SERVICE PLANNING / 2026&lt;/small&gt;</span>
-<span class="s2">  &lt;h1&gt;Three municipalities accounted for </span><span class="si">{</span><span class="n">added</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">gain</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of national growth&lt;/h1&gt;</span>
-<span class="s2">  &lt;p&gt;</span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> City, </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> added </span><span class="si">{</span><span class="n">added</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> residents</span>
-<span class="s2">  between January 2025 and January 2026. Start the capacity review here and</span>
-<span class="s2">  check service use before committing funds.&lt;/p&gt;</span>
+<span class="s2">  &lt;small&gt;LUXEMBOURG POPULATION / BI&lt;/small&gt;</span>
+<span class="s2">  &lt;h1&gt;Interactive report generation with Quarto&lt;/h1&gt;</span>
+<span class="s2">  &lt;p&gt;Quarto runs Python to calculate rankings and embeds the results as JSON. JavaScript updates the view when you change a filter.&lt;/p&gt;</span>
+<span class="s2">  &lt;p&gt;&lt;strong&gt;2026 check&lt;/strong&gt; · </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> City, </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> added </span><span class="si">{</span><span class="n">added</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> residents, </span><span class="si">{</span><span class="n">added</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">gain</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of national growth.&lt;/p&gt;</span>
 <span class="s2">&lt;/header&gt;</span>
 <span class="s2">"""</span><span class="p">)</span>
 ```</pre></article><article><label>Quarto</label><pre>
 
-<span class="gu">## Which places need a closer look?</span>
+<span class="gu">## Interactive ranking and filtering</span>
 
 </pre></article><article id="rank"><label>Python</label><pre>```{python}
 <span class="c1">#| output: asis</span>
@@ -136,7 +135,7 @@ format:
 &lt;small id="barNote"&gt;&lt;/small&gt;
 ```
 
-<span class="gu">## Check a municipality</span>
+<span class="gu">## Municipality drill-down</span>
 
 </pre></article><article id="place"><label>Python</label><pre>```{python}
 <span class="c1">#| output: asis</span>
@@ -186,11 +185,11 @@ format:
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;script&gt;</span><span class="si">{</span><span class="n">javascript</span><span class="si">}</span><span class="s2">&lt;/script&gt;"</span><span class="p">)</span>
 ```</pre></article><article><label>Quarto</label><pre>
 
-<span class="gu">## What should change in the next planning cycle?</span>
+<span class="gu">## Report architecture and publication</span>
 
-<span class="k">1.</span> <span class="gs">**Operations**</span> should compare places adding the most residents with actual service usage, waiting times and capacity.
-<span class="k">2.</span> <span class="gs">**Finance**</span> should check whether smaller, fast-growing places have enough spare capacity to absorb the increase.
-<span class="k">3.</span> <span class="gs">**Reporting**</span> should verify area codes, boundaries and national totals before updating the briefing.
+<span class="k">1.</span> <span class="gs">**Build**</span> · Quarto combines Markdown and Python output into HTML. CSS controls layout and adapts the report to smaller screens.
+<span class="k">2.</span> <span class="gs">**Interact**</span> · JavaScript reads the embedded JSON and selects the precomputed rankings for the chosen year and canton.
+<span class="k">3.</span> <span class="gs">**Refresh**</span> · Validate geographic codes and national totals, export the updated data and render the document again.
 
 Population counts alone cannot explain why a place grew or establish unmet demand. Each record describes one municipality on 1 January. Add the municipal counts separately at each date, then divide the change by the earlier total.
 

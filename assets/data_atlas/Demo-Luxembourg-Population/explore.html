@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Explore population · Data Atlas</title><link rel="stylesheet" href="report.css">
-<header><div class="wrap"><div><small>DATA-SCIENCE.LU &nbsp; / &nbsp; DEMO</small><h1>Luxembourg Population (BI)</h1></div><nav id="tabs"><button value="overview">Overview</button><button value="map">Municipality map</button><button value="detail">Drill-through</button></nav></div></header>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SQL analytics · DuckDB-Wasm</title><link rel="stylesheet" href="report.css">
+<header><div class="wrap"><div><small>DATA-SCIENCE.LU &nbsp; / &nbsp; DEMO</small><h1>SQL rankings and trends · DuckDB-Wasm</h1></div><nav id="tabs"><button value="overview">Overview</button><button value="map">Municipality map</button><button value="detail">Drill-through</button></nav></div></header>
 <main><div id="status" role="status"><noscript>Enable JavaScript to explore the map.</noscript></div>
 <section id="firstView" aria-label="Published 2026 snapshot"><strong>1 January 2026 · National snapshot</strong><div>690,959 residents &nbsp; · &nbsp; +8,986 in one year &nbsp; · &nbsp; +1.32%</div><a href="compare-js.html">Open the lightweight report</a></section>
 <div id="report" hidden>
@@ -35,8 +35,15 @@
  const saved=mode==='analyse', liveSQL=mode==='explore';
  const host=document.createElement('div'), root=host.attachShadow({mode:'open'});
  host.id='density-comparison';
- const anchor=saved?document.querySelector(ds?'main h1':'main header'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
- anchor.insertAdjacentElement(liveSQL&&!ds?'afterend':'beforebegin',host);
+ const anchor=saved?document.querySelector(ds?'main h3':'main .cell'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
+ anchor.insertAdjacentElement(!ds && (liveSQL || mode==='present') ? 'afterend' : 'beforebegin',host);
+ const operation = {
+   analyse: ds ? 'Feature evaluation and forecast errors' : 'Validation of growth and density indicators',
+   present: ds ? 'Published model errors and density profiles' : 'Interactive growth and density rankings',
+   'compare-js': ds ? 'Scoring JSON predictions' : 'Aggregating JSON records',
+   'compare-parquet': ds ? 'Scoring decoded Parquet predictions' : 'Aggregating decoded Parquet rows',
+   explore: ds ? 'Forecast error and density checks' : 'Population and density query results'
+ }[mode];
  const q=s=>root.querySelector(s), opt=(v,l)=>`<option value="${v}">${l}</option>`;
  const measures={rate:'Growth %',gain:'Net change',pop:'Residents',density:'Residents / km²',delta:'Density change'};
  if(ds)Object.assign(measures,{error:'Forecast miss (pp)',risk:'Decline probability',group:'Density profiles'});
@@ -84,7 +91,7 @@
  #all th:first-child{z-index:2}#all button{white-space:normal;text-align:left}
  }
  </style><article>
- <header>${ds?'Growth forecasts and density':'Municipal population and density'}<small id="engineNote"></small></header>
+ <header>${operation}<small id="engineNote"></small></header>
  <div class="tools"><label>Municipality<select id="city">${[...rows].sort((a,b)=>a.municipality.localeCompare(b.municipality)).map(x=>opt(x.code,x.municipality)).join('')}</select></label>
  <label>1 January<select id="yr">${Array.from({length:ds?3:15},(_,i)=>opt(2026-i,2026-i)).join('')}</select></label>
  <label>Map and ranking<select id="measure">${Object.entries(measures).map(([k,v])=>opt(k,v)).join('')}</select></label>
@@ -191,7 +198,7 @@
  function ml(y,k,p){
    const f=A.features, e=A.errors[k], a=A.years[y],h=A.halves;
    const node=q('#extra'),open=[...node.querySelectorAll('details')].map(d=>d.open);
-   node.innerHTML=`<div class="note"><strong>Does density improve the forecast?</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
+   node.innerHTML=`<div class="note"><strong>Feature evaluation · Population density</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
    <details><summary>Seven growth forecasts and the density test</summary>
    <div class="scroll">${table(['Method','Test MAE (pp)','MAE / km²'],Object.keys(data.models).sort((a,b)=>data.scores[a]-data.scores[b]).map(m=>[data.models[m],num(data.scores[m],3),num(A.errors[m].perkm,3)]))}</div>
    <p>Each model uses preceding growth rates. The additional comparison holds the three lags fixed and adds log density from the previous 1 January. Train through 2021 for validation, then through 2023 for testing. Lower mean absolute error (MAE) is better.</p>

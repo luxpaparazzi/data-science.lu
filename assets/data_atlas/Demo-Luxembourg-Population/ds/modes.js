@@ -1,10 +1,10 @@
-// DS/ML starts where the validated BI material ends. Same five routes, new questions.
+// DS/ML starts where the validated BI material ends. Five views of the same model outputs.
 window.dsModes = {
-  analyse:['Fit and test the models','Follow the saved Python analysis from three lagged rates to out-of-time tests. Live execution uses the site’s optional JupyterLite session.','analyse.html','analyse.ipynb',null,[],[0,1,2,3,4,8]],
-  present:['Publish the findings','Quarto checks the exported scores in Python. Use the four questions to examine the published results.','present.html','present.qmd','present.qmd',[],[3,4,5,6,9]],
-  'compare-js':['Recalculate errors in JavaScript','Choose a method, year or cutoff. The browser scores the saved predictions from JSON. Run previews an edited calculation separately.','compare-js.html',null, null,['read-json.js','score.js','profiles.js'],[1,3,4,5,6]],
-  'compare-parquet':['Read the fitted results from Parquet','Hyparquet decodes 100 profiles and 500 forecasts. The same scoring functions operate on the decoded columns.','compare-parquet.html',null, null,['read-parquet.js','score.js','profiles.js'],[7,2,3,4,6]],
-  explore:['Verify scores with SQL','Load DuckDB to query both Parquet tables. SQL recalculates the metrics and checks them against JavaScript.','explore.html',null,null,['query.js','queries.js','scoreSQL','errorSQL','classSQL','profileSQL'],[10,2,3,4,5,6]]
+  analyse:["Machine learning with Python and scikit-learn","Standardise features, cluster municipalities and test regression and classification models on later years. The notebook shows saved outputs.",'analyse.html','analyse.ipynb',null,[],[0,1,2,3,4,8]],
+  present:["Publishing reproducible model evaluations with Quarto","Python verifies exported scores at publication time. JavaScript updates evaluation metrics from embedded predictions.",'present.html','present.qmd','present.qmd',[],[3,4,5,6,9]],
+  'compare-js':["Client-side model evaluation with JavaScript","Parse saved JSON predictions, recalculate forecast errors and test alert thresholds. Run previews code edits separately.",'compare-js.html',null, null,['read-json.js','score.js','profiles.js'],[1,3,4,5,6]],
+  'compare-parquet':["Loading model outputs from Parquet with Hyparquet","Decode 100 profiles and 500 predictions from two columnar files. Reuse the JavaScript scoring functions.",'compare-parquet.html',null, null,['read-parquet.js','score.js','profiles.js'],[7,2,3,4,6]],
+  explore:["Model evaluation and validation with DuckDB-Wasm","Load DuckDB to join Parquet tables, aggregate errors and count classification outcomes. Check SQL results against JavaScript.",'explore.html',null,null,['query.js','queries.js','scoreSQL','errorSQL','classSQL','profileSQL'],[10,2,3,4,5,6]]
 };
 window.dsTopics = [
   ['scientific_problem_formulation','Define the target','as next year’s municipal growth, with one vote per place.'],

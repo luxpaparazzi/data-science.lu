@@ -1,14 +1,14 @@
 # %% [markdown]
-# # Can past growth tell us what comes next?
+# # Machine learning pipeline with Python
 # **Luxembourg Population (DS/ML)** · 100 municipalities · annual counts on 1 January, 2011–2026
 #
-# Start with the reconciled municipal series from [Luxembourg Population (BI)](https://www.data-science.lu/demos/luxembourg-population). We ask which places grew in similar ways, how closely growth relates to size and whether three prior rates help predict the next one.
+# Start with the reconciled municipal series from [Luxembourg Population (BI)](https://www.data-science.lu/demos/luxembourg-population). Use pandas to prepare features and scikit-learn to standardise data, cluster municipalities and train regression and classification models. Evaluate predictions on later years.
 #
-# Each municipality carries equal weight. This answers a local forecasting question. A national population estimate would require a different target and weighting.
+# Each municipality has equal weight. Keep descriptive features from the full series separate from predictors available at each forecast date.
 #
-# [STATEC · DF_X021](https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile) · [Data Atlas · Frame the question](https://www.data-science.lu/data-atlas/scientific_problem_formulation/)
+# [STATEC · DF_X021](https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile) · [Data Atlas · Define the prediction target](https://www.data-science.lu/data-atlas/scientific_problem_formulation/)
 #
-# ### 01 · Start with the BI handoff
+# ### 01 · Import and validate the BI dataset
 # The BI workflow has already excluded canton and country totals. Keep the four-digit code as text. Put years on rows so a shift of one row always means one calendar year.
 # %%
 from pathlib import Path
@@ -30,8 +30,8 @@ print("Annual rates per municipality:", len(rates))
 print("Municipalities:", len(places))
 print("2026 residents:", f"{counts.loc[2026].sum():,}")
 # %% [markdown]
-# ### 02 · Compare headcounts and percentages
-# Does a larger starting population go with more additional residents, faster percentage growth, or both? Check [Pearson correlation](https://www.data-science.lu/data-atlas/covariance_correlation/) with and without the largest municipality. Each point represents a municipality.
+# ### 02 · Correlation of population size with gains and growth rates
+# Compare absolute and relative change using [Pearson correlation](https://www.data-science.lu/data-atlas/covariance_correlation/) with and without the largest municipality. Each point represents a municipality.
 # %%
 import matplotlib.pyplot as plt
 
@@ -56,7 +56,7 @@ plt.close()
 # %% [markdown]
 # Larger places tend to add more residents. The relationship nearly disappears when we divide by the starting population. A near-zero correlation still allows nonlinear patterns. Neither chart identifies the causes of growth.
 #
-# ### 03 · Investigate unusual changes
+# ### 03 · Outlier detection with interquartile fences
 # Find annual rates below the lower quartile minus 1.5 interquartile ranges or above the upper quartile plus 1.5 ranges. Keep all observations. The [fences](https://www.data-science.lu/data-atlas/robust_statistics/) identify places to check against local context.
 # %%
 q1, q3 = observed.quantile([.25, .75])
@@ -68,7 +68,7 @@ print(f"Growth fences: {lower:.3f}% to {upper:.3f}%")
 for code in observed[flag].sort_values().index:
     print(f"{places.at[code, 'municipality']}: {gain[code]:+,} people ({observed[code]:+.2f}%)")
 # %% [markdown]
-# ### 04 · Describe the shape of growth
+# ### 04 · Distribution analysis
 # Use three features for each place. The mean is the arithmetic average of 15 annual rates. Volatility is their population standard deviation. Momentum compares the final five annual rates with the first five. A negative value means slower recent growth and can occur even as population rises.
 #
 # These [features](https://www.data-science.lu/data-atlas/feature_engineering/) describe the complete history through 2026. They must stay outside the forecasting models.
@@ -84,7 +84,7 @@ scaled = StandardScaler().fit_transform(features)
 print("Median municipality across each feature")
 print(features.median().round(3).to_string())
 # %% [markdown]
-# ### 05 · Compare growth profiles
+# ### 05 · Clustering with K-means, Ward and DBSCAN
 # [K-means](https://www.data-science.lu/data-atlas/clustering/) groups places that are close on the three standardised features. Try two to five groups and compare silhouette scores. A value near 1 indicates clear separation. Values near zero suggest overlap.
 # %%
 from sklearn.cluster import KMeans
@@ -128,7 +128,7 @@ print("DBSCAN · groups:", comparison["dbscanGroups"],
 # %% [markdown]
 # Ward and K-means agree only partly. The density rule finds one dense group and leaves 28 places outside it. A three-way split is one way of summarising the histories. It is not a fixed geographic division.
 #
-# ### 06 · Project the three features onto a page
+# ### 06 · Dimensionality reduction with PCA
 # [Principal component analysis](https://www.data-science.lu/data-atlas/dimensionality_reduction/) rotates the feature space. The first two axes retain the greatest available variance in two dimensions. Colour shows membership based on all three features.
 # %%
 from sklearn.decomposition import PCA
@@ -148,7 +148,7 @@ ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(.5, 1), ncol=3, fon
 plt.show()
 plt.close()
 # %% [markdown]
-# ### 07 · Build one-year-ahead forecasts
+# ### 07 · Feature engineering for one-year forecasts
 # Predict the annual growth rate ending in the target year from the previous three annual rates. The earliest target is 2015. The 2026 forecast uses growth for 2023, 2024 and 2025. All 100 places move across the [time split](https://www.data-science.lu/data-atlas/training_validation_testing/) together.
 # %%
 rates.index.name = "year"
@@ -163,7 +163,7 @@ assert len(data) == 1200 and years.min() == 2015
 print("Target year, municipality, observed rate and earlier rates (%)")
 print(data.loc[[(2026, "0302")]].round(3).to_string())
 # %% [markdown]
-# ### 08 · Set the comparison before scoring
+# ### 08 · Chronological training, validation and testing
 # Compare two simple rules against five estimators. Linear regression can weight the lags differently. Ridge shrinks the weights. A shallow tree partitions the rates, a forest averages trees and [nearest neighbours](https://www.data-science.lu/data-atlas/distance_measures_knn/) average similar histories. Scaling inside each pipeline uses training data only.
 #
 # Train through 2021 to validate on 2022–23. Refit through 2023 for the 2024–26 test. Within each block, update the observed lag values each year while holding the fitted parameters fixed. This is a sequence of one-year forecasts. No model sees later years or the descriptive profiles.
@@ -203,7 +203,7 @@ for split, cutoff, stop in [("Validation", 2021, 2023), ("Test", 2023, 2026)]:
     print(f"{split} · {train.sum()} training rows · {len(forecast)} forecasts per method")
 backtest = pd.concat(blocks)
 # %% [markdown]
-# ### 09 · Test whether complexity pays
+# ### 09 · Regression models and baseline comparison
 # [Mean absolute error](https://www.data-science.lu/data-atlas/model_evaluation/) averages the absolute difference between predicted and observed growth rates. One percentage point counts equally for every municipality. Lower is better. Inspect individual test years as well as the pooled score.
 # %%
 from sklearn.metrics import mean_absolute_error
@@ -233,7 +233,7 @@ plt.close()
 # %% [markdown]
 # Compare the three-year average with linear regression. The simple average has a smaller test error. Three test years give limited evidence about performance in later years. Economic shocks can affect many places at once, so 300 rows do not represent 300 independent years.
 #
-# **Where is each forecast least reliable?** Freeze the groups using the last count before the test period. A similar gain in residents corresponds to a larger percentage change in a smaller place. Compare [group errors](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--model-fairness-and-group-error-rates) in percentage points.
+# **Error analysis by population size** Freeze the groups using the last count before the test period. A similar gain in residents corresponds to a larger percentage change in a smaller place. Compare [group errors](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--model-fairness-and-group-error-rates) in percentage points.
 # %%
 median = counts.loc[2023].median()
 smaller = counts.loc[2023].le(median)
@@ -249,7 +249,7 @@ print(pd.DataFrame(size_errors["models"]).set_index("label")[["small","large"]].
 # %% [markdown]
 # Every method has larger percentage-point errors for smaller places. A national summary alone would hide this difference. This comparison does not imply that errors in the number of people are larger there.
 #
-# ### 10 · Check whether a decline warning helps
+# ### 10 · Binary classification and threshold evaluation
 # A decline means strictly negative growth. The [logistic model](https://www.data-science.lu/data-atlas/logistic_regression/) estimates its probability from the same three prior rates. Suppose at most one place in ten can be reviewed. Use the lowest candidate [warning threshold](https://www.data-science.lu/data-atlas/classification_thresholds_roc/) that keeps the fraction flagged within 10% on validation in this retrospective example. Carry it unchanged into the test. The test share may differ. Review both missed declines and false alarms against the rule that always predicts no decline.
 # %%
 from sklearn.metrics import confusion_matrix, roc_auc_score
@@ -274,7 +274,7 @@ for key in ["precision", "recall", "accuracy", "baseline"]:
 #
 # Across all thresholds, area under the receiver operating characteristic curve (ROC AUC) is close to the chance reference of 0.5. For a randomly chosen pair consisting of a decline and a non-decline, the model gives the decline a higher score about 53% of the time, counting ties at half weight.
 #
-# **Check a few alternatives.** The next comparisons are exploratory. Use identical dates and predictors for supervised methods. Use the final split without further tuning. Fit through 2023 and evaluate on 2024–26. Lower MAE and higher ROC AUC are preferable. Compare groupings using all 15 historical rates, separately from forecasting.
+# **Sensitivity analysis** The next comparisons are exploratory. Use identical dates and predictors for supervised methods. Use the final split without further tuning. Fit through 2023 and evaluate on 2024–26. Lower MAE and higher ROC AUC are preferable. Compare groupings using all 15 historical rates, separately from forecasting.
 # %%
 from sklearn.linear_model import ElasticNet
 from sklearn.svm import SVC
@@ -330,7 +330,7 @@ record("Permutation importance", "Change in linear MAE",
 #
 # These comparisons show how conclusions depend on assumptions. Searching for the strongest result after reviewing the test data would require a new, untouched evaluation period. The adjusted Rand index (ARI) measures grouping agreement, while the forecast errors and decline scores answer different questions.
 #
-# ### 11 · Inspect local forecast errors
+# ### 11 · Residual analysis by municipality
 # Use linear regression as a transparent reference for each municipality. Subtract predicted growth from observed growth. A positive residual means actual growth exceeded the forecast. Compare the three-year average and the longer-term profile for context.
 # %%
 last = test.loc[2026]
@@ -351,7 +351,7 @@ print("Growth rates (%) and linear regression residuals (percentage points)")
 print(detail[["municipality", "observed", "predicted", "residual", "average"]]
       .sort_values("municipality").round(3).to_string(max_rows=100))
 # %% [markdown]
-# ### 12 · Put a 2027 projection in perspective
+# ### 12 · Out-of-sample projection and limitations
 # Treat the mean growth rate for 2024–26 as a simple scenario for the year to 1 January 2027. Compare it with the 90th percentile of the absolute errors of the same rule across the 300 test observations. This describes past misses across places. It cannot provide a calibrated prediction interval for a particular municipality.
 # %%
 detail["nextAverage"] = rates.loc[2024:2026].mean()
@@ -394,7 +394,7 @@ for pct in range(5, 91, 5):
                         "Recall (%)": 100 * hit / actual.sum()})
 show_table("Decline warnings at different thresholds", pd.DataFrame(sensitivity))
 # %% [markdown]
-# ### 13 · Publish the same results in each view
+# ### 13 · Export shared model results
 # Save all local profiles and predictions, together with the validation and test rows. The reporting views can recalculate errors or select a municipality without refitting. A browser without PyArrow can still produce JSON. In a live notebook, these outputs stay in your working directory.
 # %%
 summary = dict(models=results, clusters=profiles.reset_index().to_dict("records"),
@@ -422,6 +422,6 @@ for filename, frame in [("places", detail), ("backtest", backtest)]:
     except ImportError:
         print("Parquet needs PyArrow. Use the JSON output or rerun locally with PyArrow.")
 # %% [markdown]
-# **What would change the conclusion?** Repeat the one-year comparison when the next official counts arrive. Keep forecasts as issued. Check for boundary or series changes before interpreting large residuals. The annual counts alone cannot separate migration from births, deaths or other causes.
+# **Monitoring forecast performance** Repeat the one-year comparison when the next official counts arrive. Keep forecasts as issued. Check for boundary or series changes before interpreting large residuals. The annual counts alone cannot separate migration from births, deaths or other causes.
 #
 # [Data Atlas · Evaluate the evidence](https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/) · [Data Atlas · Monitor models](https://www.data-science.lu/data-atlas/mlops_lifecycle/)

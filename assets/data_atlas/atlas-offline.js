@@ -125202,7 +125202,7 @@ window.atlasOffline = {
       "demo_path": "demos/luxembourg-population/index.html",
       "seo": {
         "title": "Luxembourg Population (BI)",
-        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+        "description": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
         "keywords": [
           "Luxembourg population",
           "business intelligence",
@@ -125212,7 +125212,7 @@ window.atlasOffline = {
       },
       "open_graph": {
         "title": "Luxembourg Population (BI)",
-        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+        "description": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_social.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png",
         "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.",
@@ -125222,13 +125222,13 @@ window.atlasOffline = {
       "twitter": {
         "card": "summary_large_image",
         "title": "Luxembourg Population (BI)",
-        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+        "description": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_social.png",
         "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267."
       },
       "pinterest": {
         "title": "Luxembourg Population (BI)",
-        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+        "description": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_pinterest.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png",
         "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.",
@@ -125236,7 +125236,7 @@ window.atlasOffline = {
         "height": 1500
       },
       "sharing": {
-        "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+        "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
         "hashtags": [
           "BusinessIntelligence",
           "Luxembourg",
@@ -125252,7 +125252,7 @@ window.atlasOffline = {
         "threads_tag": "BusinessIntelligence",
         "platforms": {
           "linkedin": {
-            "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "caption": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "BusinessIntelligence",
               "Luxembourg",
@@ -125260,32 +125260,32 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "caption": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": []
           },
           "reddit": {
-            "title": "Who added the most residents and who grew fastest? Compare the two rankings across Luxembourg’s 100 municipalities."
+            "title": "Implement and verify population rankings across five BI views for 100 Luxembourg municipalities."
           },
           "x": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "BusinessIntelligence",
               "Luxembourg"
             ]
           },
           "bluesky": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "BusinessIntelligence",
               "Luxembourg"
             ]
           },
           "threads": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "tag": "BusinessIntelligence"
           },
           "mastodon": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "BusinessIntelligence",
               "Luxembourg",
@@ -125295,22 +125295,22 @@ window.atlasOffline = {
           },
           "pinterest": {
             "title": "Luxembourg’s five densest municipalities",
-            "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "description": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
             "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png"
           },
           "whatsapp": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm."
           },
           "telegram": {
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm."
           },
           "email": {
             "subject": "Luxembourg Population (BI)",
-            "body": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
+            "body": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm."
           },
           "native": {
             "title": "Luxembourg Population (BI)",
-            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
+            "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm."
           }
         }
       },
@@ -125408,7 +125408,7 @@ window.atlasOffline = {
       "demo_path": "demos/luxembourg-population-ds-ml/index.html",
       "seo": {
         "title": "Luxembourg Population (DS/ML)",
-        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
         "keywords": [
           "Luxembourg population",
           "growth forecasting",
@@ -125418,7 +125418,7 @@ window.atlasOffline = {
       },
       "open_graph": {
         "title": "Luxembourg Population (DS/ML)",
-        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_ds_ml_social.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png",
         "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.",
@@ -125428,13 +125428,13 @@ window.atlasOffline = {
       "twitter": {
         "card": "summary_large_image",
         "title": "Luxembourg Population (DS/ML)",
-        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_ds_ml_social.png",
         "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243."
       },
       "pinterest": {
         "title": "Luxembourg Population (DS/ML)",
-        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
         "image_path": "png/luxembourg_population_ds_ml_pinterest.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png",
         "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.",
@@ -125442,7 +125442,7 @@ window.atlasOffline = {
         "height": 1500
       },
       "sharing": {
-        "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
         "hashtags": [
           "MachineLearning",
           "DataScience",
@@ -125458,7 +125458,7 @@ window.atlasOffline = {
         "threads_tag": "MachineLearning",
         "platforms": {
           "linkedin": {
-            "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "caption": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "MachineLearning",
               "DataScience",
@@ -125466,32 +125466,32 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "caption": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": []
           },
           "reddit": {
-            "title": "A simple three-year average beat five fitted models on Luxembourg’s 2024–26 municipal growth data. Did it win every year?"
+            "title": "Backtesting two baselines and five regression models on 300 municipal growth forecasts in Luxembourg."
           },
           "x": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "MachineLearning",
               "DataScience"
             ]
           },
           "bluesky": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "MachineLearning",
               "DataScience"
             ]
           },
           "threads": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "tag": "MachineLearning"
           },
           "mastodon": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "hashtags": [
               "MachineLearning",
               "DataScience",
@@ -125501,22 +125501,22 @@ window.atlasOffline = {
           },
           "pinterest": {
             "title": "Seven ways to forecast Luxembourg’s population growth",
-            "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
             "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png"
           },
           "whatsapp": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
           },
           "telegram": {
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
           },
           "email": {
             "subject": "Luxembourg Population (DS/ML)",
-            "body": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+            "body": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
           },
           "native": {
             "title": "Luxembourg Population (DS/ML)",
-            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+            "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
           }
         }
       },

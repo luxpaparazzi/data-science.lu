@@ -22,10 +22,10 @@ a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-vi
   <div id="ready" hidden>
     <div class="pick"><label for="place">Municipality</label><select id="place"></select><span id="cluster"></span></div>
     <div class="sections" role="group" aria-label="Analyses">
-      <button value="forecast">Forecast errors</button><button value="groups">Growth profiles</button><button value="size">Size &amp; growth</button><button value="risk">Decline alerts</button>
+      <button value="forecast">Model errors</button><button value="groups">Clustering</button><button value="size">Correlation</button><button value="risk">Classification</button>
     </div>
     <section id="forecast">
-      <h2>Which forecast came closest?</h2>
+      <h2>Model comparison · Mean absolute error</h2>
       <p>Each method uses information available a year earlier to predict the next annual growth rate. Lower mean absolute error (MAE) is better. Each municipality has equal weight.</p>
       <div class="options"><label>Test period <select id="period"><option value="test">2024–26</option><option>2024</option><option>2025</option><option>2026</option></select></label><span id="sample"></span></div>
       <div class="panel">
@@ -34,39 +34,42 @@ a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-vi
         <p id="reading"></p>
       </div>
       <p class="hint">Select a model above to inspect its errors. The three-year average uses the three most recent annual rates.</p>
-      <h3>Are errors larger in small places?</h3><p id="segmentation"></p>
+      <h3>Error analysis by population size</h3><p id="segmentation"></p>
       <h3 id="focus"></h3><div class="stats" id="errors"></div>
       <p id="residual"></p>
       <h3 id="largest"></h3><div id="misses"></div>
-      <details><summary>How were the forecasts tested?</summary>
+      <details><summary>Training, validation and test strategy</summary>
         <p>Three lagged growth rates give 12 usable target years. Train on 2015–21, compare on 2022–23, then refit through 2023. Keep the fitted models fixed in 2024–26. Each prediction uses the preceding three observed rates. These are one-year forecasts, not a three-year projection made in 2023.</p>
         <div class="scroll"><table><thead><tr><th>MAE · pp</th><th>Valid.</th><th>Test</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody id="history"></tbody></table></div>
         <p>Three test years give limited evidence. A small gap may reverse. Using the test ranking to tune another model would need a new test period.</p>
-      </details>
+      <p class="hint">Data Atlas · <a href="https://www.data-science.lu/data-atlas/training_validation_testing/" target="_blank" rel="noopener">Chronological splits</a></p>
+    </details>
       <div class="aside" id="projection"></div>
     </section>
     <section id="groups" hidden>
-      <h2>Which places grew in similar ways?</h2>
+      <h2>K-means clustering</h2>
       <p>K-means groups municipalities by mean annual growth, variability and the shift in pace. The map shows where they are. Geography played no part in the fit.</p>
       <div class="pair"><div id="map"></div><div><div id="legend"></div><div id="profile" class="aside"></div></div></div>
       <p class="hint">Choose a place on the map or in the list. ACT municipal boundaries, 2023 (CC0). All 15 annual rates from 2012 to 2026 enter these profiles.</p>
       <div class="scroll"><table><thead><tr><th>Profile</th><th>Places</th><th>Mean</th><th>SD</th><th>Shift</th></tr></thead><tbody id="groupsTable"></tbody></table></div>
       <p>SD measures year-to-year variability. Shift compares mean growth in 2022–26 with 2012–16. Both use percentage points. All three inputs were standardised.</p>
-      <h3>How distinct are the groups?</h3>
-      <div id="pca"></div><p id="variance"></p><p id="sensitivity"></p>
+      <h3>Cluster separation and validation</h3>
+      <div id="pca"></div><p id="variance"></p><p id="clusterComparison"></p>
       <p>These profiles use the full period and would leak future information into a historical forecast. They stay out of the prediction models.</p>
+    <p class="hint">Data Atlas · <a href="https://www.data-science.lu/data-atlas/dimensionality_reduction/" target="_blank" rel="noopener">Principal component analysis</a></p>
     </section>
     <section id="size" hidden>
-      <h2>Does a larger population mean faster growth?</h2>
+      <h2>Correlation analysis · Pearson’s r</h2>
       <p>Compare the population on 1 January 2025 with the following year’s change. Each point is a municipality.</p>
       <label>Vertical axis <select id="axis"><option value="gain">Residents gained</option><option value="growth">Percentage growth</option></select></label>
       <div id="scatter"></div><div id="corr" class="aside"></div><p id="local"></p>
-      <h3>Which changes stand out?</h3>
+      <h3>Outlier detection</h3>
       <p id="fences"></p><div id="outliers"></div>
       <p>These are flags for follow-up. A single year of counts cannot explain migration, births, housing development or changes to local services.</p>
+    <p class="hint">Data Atlas · <a href="https://www.data-science.lu/data-atlas/robust_statistics/" target="_blank" rel="noopener">Interquartile fences</a></p>
     </section>
     <section id="risk" hidden>
-      <h2>Can we flag a falling population?</h2>
+      <h2>Binary classification · Precision and recall</h2>
       <p>Logistic regression estimates the probability of a decline. A lower threshold sends more cases for review. Check how many extra warnings are false alarms.</p>
       <label class="cut">Flag at or above <input id="cutoff" type="range" min="5" max="90" value="15" step="5"><output for="cutoff" id="cut"></output></label>
       <div id="matrix"></div><div id="metrics" class="stats"></div>
@@ -74,7 +77,7 @@ a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-vi
       <p>Precision is the share of alerts that correctly flag a decline. Recall is the share of actual declines found. The threshold is illustrative. Any operational choice needs validation against the cost of missed cases and unnecessary reviews.</p>
     </section>
     <details><summary>Inspect all 100 municipalities · 2026</summary><p>Choose a name to inspect its results. Forecast and error here always refer to linear regression. Rates are percentages, errors are percentage points.</p><div class="scroll"><table><thead><tr><th>Place</th><th>Growth</th><th>Forecast</th><th>Error</th><th>Profile</th></tr></thead><tbody id="all"></tbody></table></div></details>
-    <details><summary>Would other methods change the conclusions?</summary>
+    <details><summary>Sensitivity analysis</summary>
       <p>These additional checks use the same observations. Compare error measures only within the same task. A lower growth error is better. A higher ROC AUC indicates better ranking. The adjusted Rand index (ARI) measures agreement between groupings.</p>
       <div id="sensitivity"></div>
       <p>These exploratory comparisons cannot be used to select and certify a new model on the same test period.</p>
@@ -232,7 +235,7 @@ const tones = ['#177a73','#97511c','#495896'];
 const color = row => tones[summary.clusters.findIndex(c=>c.label===row.cluster)];
 const dot = row => `<span class="dot" style="background:${color(row)}"></span>`;
 const cell = (name,val) => `<div>${name}<b>${val}</b></div>`;
-const atlasLinks = {forecast:['model_evaluation','How to read an error metric'],groups:['clustering','Cluster analysis'],size:['covariance_correlation','Correlation and covariance'],risk:['classification_thresholds_roc','Classification thresholds']};
+const atlasLinks = {forecast:['model_evaluation','Model evaluation metrics'],groups:['clustering','Cluster analysis'],size:['covariance_correlation','Correlation and covariance'],risk:['classification_thresholds_roc','Classification thresholds']};
 
 function chart(x,y,xLabel,yLabel,selected,groups=false) {
   const values = f=>places.map(f);
@@ -272,7 +275,7 @@ function forecast(p, scores, ranked, year){
   el('misses').innerHTML=list(ranked.slice(0,5),r=>r.residual,pp);
   const segment=summary.sizeErrors.models.find(m=>m.key===model);
   el('segmentation').textContent=`Across 2024–26, ${label(model)} had a mean absolute error of ${segment.small.toFixed(3)} percentage points in the 50 municipalities with at most ${summary.sizeErrors.median.toLocaleString('en-GB')} residents in 2023, compared with ${segment.large.toFixed(3)} in the larger 50. Each group contributes 150 forecasts. A change of ten people moves a small place’s rate more.`;
-  el('projection').innerHTML=`<b>What would the simple rule give for 2027?</b><br>For ${p.municipality}, averaging the 2024–26 rates gives ${pct(p.nextAverage)}. This is an illustration, not an official forecast. In the 300 historical tests, 90% of absolute errors for this rule were at most ${summary.errorP90.toFixed(2)} percentage points. That figure describes past errors across all places.`;
+  el('projection').innerHTML=`<b>Baseline projection for 2027</b><br>For ${p.municipality}, averaging the 2024–26 rates gives ${pct(p.nextAverage)}. This is an illustration, not an official forecast. In the 300 historical tests, 90% of absolute errors for this rule were at most ${summary.errorP90.toFixed(2)} percentage points. That figure describes past errors across all places.`;
 }
 function risk(p,c,limit){
   const {tp,fp,tn,fn}=c;
@@ -296,7 +299,7 @@ function groups(p, clusters){
   el('pca').innerHTML=chart(p=>p.pc1,p=>p.pc2,'Principal component 1','Principal component 2',p,true);
   const alt=summary.clusteringComparison;
   el('variance').textContent=`The first two principal components preserve ${(summary.variance[0]+summary.variance[1]).toFixed(1)}% of the variation in the three standardised features. The gold point marks ${p.municipality}. The silhouette score is ${summary.silhouette.toFixed(3)} for three groups versus ${summary.silhouettes['2'].toFixed(3)} for two. Three gives a more detailed description, with some overlap.`;
-  el('sensitivity').textContent=`The grouping depends on the method. Ward’s three groups only partly agree with K-means (adjusted Rand index ${alt.wardARI.toFixed(2)}, where 1 is exact agreement). DBSCAN found ${alt.dbscanGroups} dense group and left ${alt.dbscanNoise} places unassigned at the notebook settings.`;
+  el('clusterComparison').textContent=`The grouping depends on the method. Ward’s three groups only partly agree with K-means (adjusted Rand index ${alt.wardARI.toFixed(2)}, where 1 is exact agreement). DBSCAN found ${alt.dbscanGroups} dense group and left ${alt.dbscanNoise} places unassigned at the notebook settings.`;
 }
 function size(p){
   const gain=el('axis').value==='gain';
@@ -364,7 +367,7 @@ async function start(){
   el('place').value=byCode.has(params.get('place'))?params.get('place'):'0302';
   for(const key of ['period','axis'])if([...el(key).options].some(o=>o.value===params.get(key)))el(key).value=params.get(key);
   el('cutoff').value=params.get('cutoff')||'15';
-  el('method').textContent={js:'JavaScript · JSON',parquet:'Hyparquet',sql:'DuckDB-Wasm',present:'Quarto · Python'}[method];
+  el('method').textContent={js:'JavaScript · JSON',parquet:'Parquet · Hyparquet',sql:'DuckDB-Wasm',present:'Quarto · Python'}[method];
   el('all').innerHTML=places.map(p=>`<tr><td><button data-code="${p.code}">${p.municipality}</button></td><td>${pct(p.observed)}</td><td>${pct(p.predicted)}</td><td>${signed(p.residual)}</td><td>${p.cluster}</td></tr>`).join('');
   el('legend').innerHTML=summary.clusters.map(c=>`<p>${dot({cluster:c.label})}${c.label} · ${c.count}</p>`).join('');
   el('map').innerHTML=`<svg role="img" aria-label="Municipalities coloured by growth profile" viewBox="0 0 ${shapes.width} 609">${places.map(p=>`<path data-code="${p.code}" fill="${color(p)}" fill-rule="evenodd" d="${shapes.paths[p.code]}"><title>${p.municipality} · ${p.cluster}</title></path>`).join('')}</svg>`;
@@ -406,8 +409,15 @@ start().catch(reportError);
  const saved=mode==='analyse', liveSQL=mode==='explore';
  const host=document.createElement('div'), root=host.attachShadow({mode:'open'});
  host.id='density-comparison';
- const anchor=saved?document.querySelector(ds?'main h1':'main header'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
- anchor.insertAdjacentElement(liveSQL&&!ds?'afterend':'beforebegin',host);
+ const anchor=saved?document.querySelector(ds?'main h3':'main .cell'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
+ anchor.insertAdjacentElement(!ds && (liveSQL || mode==='present') ? 'afterend' : 'beforebegin',host);
+ const operation = {
+   analyse: ds ? 'Feature evaluation and forecast errors' : 'Validation of growth and density indicators',
+   present: ds ? 'Published model errors and density profiles' : 'Interactive growth and density rankings',
+   'compare-js': ds ? 'Scoring JSON predictions' : 'Aggregating JSON records',
+   'compare-parquet': ds ? 'Scoring decoded Parquet predictions' : 'Aggregating decoded Parquet rows',
+   explore: ds ? 'Forecast error and density checks' : 'Population and density query results'
+ }[mode];
  const q=s=>root.querySelector(s), opt=(v,l)=>`<option value="${v}">${l}</option>`;
  const measures={rate:'Growth %',gain:'Net change',pop:'Residents',density:'Residents / km²',delta:'Density change'};
  if(ds)Object.assign(measures,{error:'Forecast miss (pp)',risk:'Decline probability',group:'Density profiles'});
@@ -455,7 +465,7 @@ start().catch(reportError);
  #all th:first-child{z-index:2}#all button{white-space:normal;text-align:left}
  }
  </style><article>
- <header>${ds?'Growth forecasts and density':'Municipal population and density'}<small id="engineNote"></small></header>
+ <header>${operation}<small id="engineNote"></small></header>
  <div class="tools"><label>Municipality<select id="city">${[...rows].sort((a,b)=>a.municipality.localeCompare(b.municipality)).map(x=>opt(x.code,x.municipality)).join('')}</select></label>
  <label>1 January<select id="yr">${Array.from({length:ds?3:15},(_,i)=>opt(2026-i,2026-i)).join('')}</select></label>
  <label>Map and ranking<select id="measure">${Object.entries(measures).map(([k,v])=>opt(k,v)).join('')}</select></label>
@@ -562,7 +572,7 @@ start().catch(reportError);
  function ml(y,k,p){
    const f=A.features, e=A.errors[k], a=A.years[y],h=A.halves;
    const node=q('#extra'),open=[...node.querySelectorAll('details')].map(d=>d.open);
-   node.innerHTML=`<div class="note"><strong>Does density improve the forecast?</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
+   node.innerHTML=`<div class="note"><strong>Feature evaluation · Population density</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
    <details><summary>Seven growth forecasts and the density test</summary>
    <div class="scroll">${table(['Method','Test MAE (pp)','MAE / km²'],Object.keys(data.models).sort((a,b)=>data.scores[a]-data.scores[b]).map(m=>[data.models[m],num(data.scores[m],3),num(A.errors[m].perkm,3)]))}</div>
    <p>Each model uses preceding growth rates. The additional comparison holds the three lags fixed and adds log density from the previous 1 January. Train through 2021 for validation, then through 2023 for testing. Lower mean absolute error (MAE) is better.</p>

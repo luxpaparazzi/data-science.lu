@@ -1,5 +1,5 @@
 ---
-pagetitle: "Can past growth tell us what comes next?"
+pagetitle: "Reproducible model evaluation with Quarto"
 lang: en-GB
 jupyter: python3
 format:

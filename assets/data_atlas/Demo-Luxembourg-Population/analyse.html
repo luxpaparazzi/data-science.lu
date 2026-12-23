@@ -2286,7 +2286,7 @@ main h3 {
     <h2 id="toc-title">Analysis stages</h2>
    
   <ul>
-  <li><a href="#frame-the-question" id="toc-frame-the-question" class="nav-link active" data-scroll-target="#frame-the-question">1. Frame the question</a></li>
+  <li><a href="#define-the-analytical-dataset" id="toc-define-the-analytical-dataset" class="nav-link active" data-scroll-target="#define-the-analytical-dataset">1. Define the analytical dataset</a></li>
   <li><a href="#import-and-validate" id="toc-import-and-validate" class="nav-link" data-scroll-target="#import-and-validate">2. Import and validate</a></li>
   <li><a href="#model-the-data" id="toc-model-the-data" class="nav-link" data-scroll-target="#model-the-data">3. Model the data</a></li>
   <li><a href="#report-the-indicators" id="toc-report-the-indicators" class="nav-link" data-scroll-target="#report-the-indicators">4. Report the indicators</a></li>
@@ -2299,7 +2299,7 @@ main h3 {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Luxembourg Population (BI)</h1>
+<h1 class="title">Building a reproducible BI pipeline</h1>
 </div>
 
 
@@ -2316,11 +2316,11 @@ main h3 {
 </header>
 
 
-<p><strong>Local service planning · 1 January 2025 to 1 January 2026</strong></p>
-<p>Where should a planning team investigate demand? Luxembourg gained <strong>8,986 residents (+1.32%)</strong>, yet 17 municipalities lost residents. The first 18 exercises trace the path from raw STATEC records to a dashboard. In the final four, validate the full 2011–2026 series, compare places, check the results in SQL and publish the data for reuse.</p>
+<p><strong>Luxembourg Population (BI) · Annual municipal data, 2011–2026</strong></p>
+<p>Use Python and SQL to turn official statistics into a validated dataset. Import SDMX-CSV and XML, separate geographic levels and join tables in pandas. Calculate growth and density, plot changes with Matplotlib and verify rankings in SQLite. Export the results for the interactive reports and the DS/ML notebook.</p>
 <p><strong>Run the notebook</strong> — In JupyterLab, keep the supplied sample_data folder beside this notebook. Restart the kernel and run all cells in order. The first 18 tasks also work independently after setup. PyArrow is needed for the final export. The saved view includes the results for every year and place.</p>
 <p><a target="_blank" rel="noopener" href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC · LUSTAT, annual population, DF_X021</a> · The saved CSV and teaching XML keep this edition reproducible. The supplier field CANTON includes several geographic levels. Preserve leading zeros.</p>
-<p>Follow the <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/">eight stages of the analysis</a> to see how the comparison informs a decision. Check <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/">how SDMX identifies geographic levels</a> before adding any counts.</p>
+<p>Follow the <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/">eight stages of the analysis</a> to see how validated records feed the dashboard. Check <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/">how SDMX identifies geographic levels</a> before adding any counts.</p>
 <div id="557c0b6b" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the local inputs before running the exercises.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -2337,15 +2337,15 @@ main h3 {
 pandas version: 2.2.3</code></pre>
 </div>
 </div>
-<section id="frame-the-question" class="level2">
-<h2 class="anchored" data-anchor-id="frame-the-question">1. Frame the question</h2>
-<p>Define the comparison before calculating growth.</p>
-<section id="define-a-local-planning-question" class="level3">
-<h3 class="anchored" data-anchor-id="define-a-local-planning-question">01 · Define a local planning question</h3>
-<p>Compare the 2025 and 2026 resident counts for each municipality. National growth can hide local declines.<br>
-<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/business_question_to_decision/">Atlas lesson · From Business Question to Decision</a></p>
+<section id="define-the-analytical-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="define-the-analytical-dataset">1. Define the analytical dataset</h2>
+<p>Choose the geographic level, reporting date and comparison period.</p>
+<section id="define-the-observation-grain-and-indicators" class="level3">
+<h3 class="anchored" data-anchor-id="define-the-observation-grain-and-indicators">01 · Define the observation grain and indicators</h3>
+<p>Keep one count per municipality and reference date. Subtract the 2025 count from the 2026 count for each code, then count positive and negative changes.<br>
+<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/">Atlas lesson · Dimensional and semantic data modelling</a></p>
 <div id="4baf09b8" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a local planning question.</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the observation grain and indicators.</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Official STATEC download: https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile</span></span>
@@ -2376,7 +2376,7 @@ pandas version: 2.2.3</code></pre>
 Municipalities losing residents: 17</code></pre>
 </div>
 </div>
-<p><strong>Interpretation</strong> — The national gain of 8,986 hides losses in 17 municipalities. Check local service demand before allocating capacity.</p>
+<p><strong>Interpretation</strong> — The national gain of 8,986 hides losses in 17 municipalities. Check the sign of each municipal change before aggregation.</p>
 </section>
 <section id="identify-the-dataset-and-its-coverage" class="level3">
 <h3 class="anchored" data-anchor-id="identify-the-dataset-and-its-coverage">02 · Identify the dataset and its coverage</h3>
@@ -3235,7 +3235,7 @@ SQL check for 2026
 Residents, net change, up, down, unchanged
 (690959, 8986, 83, 17, 0)
 </code></pre></div></div>
-<p><strong>Planning decision</strong> — Luxembourg City added 1,517 residents. Contern grew fastest at 6.15% (+290). Bettendorf recorded the largest loss (65). Compare service use and spare places in both high-growth groups before committing funds. Population counts alone cannot establish unmet demand.</p>
+<p><strong>Ranking checks</strong> — Luxembourg City added 1,517 residents. Contern grew fastest at 6.15% (+290). Bettendorf recorded the largest loss (65). Verify each ranking independently. Absolute gains and percentage rates use different sort keys.</p>
 <h3 id="trace-a-place-through-time">21 · Trace a place through time</h3>
 <p>Open the national, canton or municipal details below to read each January count, annual change, growth rate and national population share. Each row refers to 1 January. The first year supplies the baseline. Each rate uses the preceding count for the same area.<br />
 <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/time_intelligence/">Atlas lesson · Time intelligence</a></p>
@@ -17308,7 +17308,7 @@ Annual observations: 1600
 Next review: reconcile the new release and recheck boundaries and codes.
 </code></pre></div></div>
 <p><strong>Continue with the checked data</strong> — <a target="_top" href="../demos/luxembourg-population-ds-ml/index.html">Luxembourg Population (DS/ML)</a> starts with the 100 municipal histories in <code>data/rows.json</code>. Compare growth patterns and test whether earlier years can predict later changes.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/notebook_publication/">Review the notebook before publishing</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/decision_analysis_business_cases/">Plan the capacity review</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/notebook_publication/">Review the notebook before publishing</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/scientific_publishing/">Publish a reproducible report</a></p>
 <!-- density:start --><h2>Join reference areas and validate density</h2><p>Use the 2018 DF_X010 areas in km². Pool the two pairs of merged municipalities and match the 100 current codes. Check every calculated result against DF_X020 only after the join. Keep both series unrounded until display.</p><pre style="overflow:auto">from pathlib import Path
 import sys, json
 sys.path.insert(0, str(Path(&quot;.&quot;).resolve()))
@@ -17860,8 +17860,15 @@ if (location.protocol==='file:') {
  const saved=mode==='analyse', liveSQL=mode==='explore';
  const host=document.createElement('div'), root=host.attachShadow({mode:'open'});
  host.id='density-comparison';
- const anchor=saved?document.querySelector(ds?'main h1':'main header'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
- anchor.insertAdjacentElement(liveSQL&&!ds?'afterend':'beforebegin',host);
+ const anchor=saved?document.querySelector(ds?'main h3':'main .cell'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
+ anchor.insertAdjacentElement(!ds && (liveSQL || mode==='present') ? 'afterend' : 'beforebegin',host);
+ const operation = {
+   analyse: ds ? 'Feature evaluation and forecast errors' : 'Validation of growth and density indicators',
+   present: ds ? 'Published model errors and density profiles' : 'Interactive growth and density rankings',
+   'compare-js': ds ? 'Scoring JSON predictions' : 'Aggregating JSON records',
+   'compare-parquet': ds ? 'Scoring decoded Parquet predictions' : 'Aggregating decoded Parquet rows',
+   explore: ds ? 'Forecast error and density checks' : 'Population and density query results'
+ }[mode];
  const q=s=>root.querySelector(s), opt=(v,l)=>`<option value="${v}">${l}</option>`;
  const measures={rate:'Growth %',gain:'Net change',pop:'Residents',density:'Residents / km²',delta:'Density change'};
  if(ds)Object.assign(measures,{error:'Forecast miss (pp)',risk:'Decline probability',group:'Density profiles'});
@@ -17909,7 +17916,7 @@ if (location.protocol==='file:') {
  #all th:first-child{z-index:2}#all button{white-space:normal;text-align:left}
  }
  </style><article>
- <header>${ds?'Growth forecasts and density':'Municipal population and density'}<small id="engineNote"></small></header>
+ <header>${operation}<small id="engineNote"></small></header>
  <div class="tools"><label>Municipality<select id="city">${[...rows].sort((a,b)=>a.municipality.localeCompare(b.municipality)).map(x=>opt(x.code,x.municipality)).join('')}</select></label>
  <label>1 January<select id="yr">${Array.from({length:ds?3:15},(_,i)=>opt(2026-i,2026-i)).join('')}</select></label>
  <label>Map and ranking<select id="measure">${Object.entries(measures).map(([k,v])=>opt(k,v)).join('')}</select></label>
@@ -18016,7 +18023,7 @@ if (location.protocol==='file:') {
  function ml(y,k,p){
    const f=A.features, e=A.errors[k], a=A.years[y],h=A.halves;
    const node=q('#extra'),open=[...node.querySelectorAll('details')].map(d=>d.open);
-   node.innerHTML=`<div class="note"><strong>Does density improve the forecast?</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
+   node.innerHTML=`<div class="note"><strong>Feature evaluation · Population density</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
    <details><summary>Seven growth forecasts and the density test</summary>
    <div class="scroll">${table(['Method','Test MAE (pp)','MAE / km²'],Object.keys(data.models).sort((a,b)=>data.scores[a]-data.scores[b]).map(m=>[data.models[m],num(data.scores[m],3),num(A.errors[m].perkm,3)]))}</div>
    <p>Each model uses preceding growth rates. The additional comparison holds the three lags fixed and adds log density from the previous 1 January. Train through 2021 for validation, then through 2023 for testing. Lower mean absolute error (MAE) is better.</p>

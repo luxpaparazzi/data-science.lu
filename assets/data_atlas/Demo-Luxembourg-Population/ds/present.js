@@ -15,7 +15,7 @@ const tones = ['#177a73','#97511c','#495896'];
 const color = row => tones[summary.clusters.findIndex(c=>c.label===row.cluster)];
 const dot = row => `<span class="dot" style="background:${color(row)}"></span>`;
 const cell = (name,val) => `<div>${name}<b>${val}</b></div>`;
-const atlasLinks = {forecast:['model_evaluation','How to read an error metric'],groups:['clustering','Cluster analysis'],size:['covariance_correlation','Correlation and covariance'],risk:['classification_thresholds_roc','Classification thresholds']};
+const atlasLinks = {forecast:['model_evaluation','Model evaluation metrics'],groups:['clustering','Cluster analysis'],size:['covariance_correlation','Correlation and covariance'],risk:['classification_thresholds_roc','Classification thresholds']};
 
 function chart(x,y,xLabel,yLabel,selected,groups=false) {
   const values = f=>places.map(f);
@@ -55,7 +55,7 @@ function forecast(p, scores, ranked, year){
   el('misses').innerHTML=list(ranked.slice(0,5),r=>r.residual,pp);
   const segment=summary.sizeErrors.models.find(m=>m.key===model);
   el('segmentation').textContent=`Across 2024–26, ${label(model)} had a mean absolute error of ${segment.small.toFixed(3)} percentage points in the 50 municipalities with at most ${summary.sizeErrors.median.toLocaleString('en-GB')} residents in 2023, compared with ${segment.large.toFixed(3)} in the larger 50. Each group contributes 150 forecasts. A change of ten people moves a small place’s rate more.`;
-  el('projection').innerHTML=`<b>What would the simple rule give for 2027?</b><br>For ${p.municipality}, averaging the 2024–26 rates gives ${pct(p.nextAverage)}. This is an illustration, not an official forecast. In the 300 historical tests, 90% of absolute errors for this rule were at most ${summary.errorP90.toFixed(2)} percentage points. That figure describes past errors across all places.`;
+  el('projection').innerHTML=`<b>Baseline projection for 2027</b><br>For ${p.municipality}, averaging the 2024–26 rates gives ${pct(p.nextAverage)}. This is an illustration, not an official forecast. In the 300 historical tests, 90% of absolute errors for this rule were at most ${summary.errorP90.toFixed(2)} percentage points. That figure describes past errors across all places.`;
 }
 function risk(p,c,limit){
   const {tp,fp,tn,fn}=c;
@@ -79,7 +79,7 @@ function groups(p, clusters){
   el('pca').innerHTML=chart(p=>p.pc1,p=>p.pc2,'Principal component 1','Principal component 2',p,true);
   const alt=summary.clusteringComparison;
   el('variance').textContent=`The first two principal components preserve ${(summary.variance[0]+summary.variance[1]).toFixed(1)}% of the variation in the three standardised features. The gold point marks ${p.municipality}. The silhouette score is ${summary.silhouette.toFixed(3)} for three groups versus ${summary.silhouettes['2'].toFixed(3)} for two. Three gives a more detailed description, with some overlap.`;
-  el('sensitivity').textContent=`The grouping depends on the method. Ward’s three groups only partly agree with K-means (adjusted Rand index ${alt.wardARI.toFixed(2)}, where 1 is exact agreement). DBSCAN found ${alt.dbscanGroups} dense group and left ${alt.dbscanNoise} places unassigned at the notebook settings.`;
+  el('clusterComparison').textContent=`The grouping depends on the method. Ward’s three groups only partly agree with K-means (adjusted Rand index ${alt.wardARI.toFixed(2)}, where 1 is exact agreement). DBSCAN found ${alt.dbscanGroups} dense group and left ${alt.dbscanNoise} places unassigned at the notebook settings.`;
 }
 function size(p){
   const gain=el('axis').value==='gain';
@@ -147,7 +147,7 @@ async function start(){
   el('place').value=byCode.has(params.get('place'))?params.get('place'):'0302';
   for(const key of ['period','axis'])if([...el(key).options].some(o=>o.value===params.get(key)))el(key).value=params.get(key);
   el('cutoff').value=params.get('cutoff')||'15';
-  el('method').textContent={js:'JavaScript · JSON',parquet:'Hyparquet',sql:'DuckDB-Wasm',present:'Quarto · Python'}[method];
+  el('method').textContent={js:'JavaScript · JSON',parquet:'Parquet · Hyparquet',sql:'DuckDB-Wasm',present:'Quarto · Python'}[method];
   el('all').innerHTML=places.map(p=>`<tr><td><button data-code="${p.code}">${p.municipality}</button></td><td>${pct(p.observed)}</td><td>${pct(p.predicted)}</td><td>${signed(p.residual)}</td><td>${p.cluster}</td></tr>`).join('');
   el('legend').innerHTML=summary.clusters.map(c=>`<p>${dot({cluster:c.label})}${c.label} · ${c.count}</p>`).join('');
   el('map').innerHTML=`<svg role="img" aria-label="Municipalities coloured by growth profile" viewBox="0 0 ${shapes.width} 609">${places.map(p=>`<path data-code="${p.code}" fill="${color(p)}" fill-rule="evenodd" d="${shapes.paths[p.code]}"><title>${p.municipality} · ${p.cluster}</title></path>`).join('')}</svg>`;

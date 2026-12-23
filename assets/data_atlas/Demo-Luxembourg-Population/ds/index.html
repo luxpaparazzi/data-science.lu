@@ -3,7 +3,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Luxembourg Population (DS/ML)</title>
     <link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/">
-    <meta name="description" content="How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.">
+    <meta name="description" content="Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.">
     <meta name="keywords" content="Luxembourg population, growth forecasting, clustering, model evaluation">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:url" content="https://www.data-science.lu/demos/luxembourg-population-ds-ml/">
@@ -11,7 +11,7 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Luxembourg Population (DS/ML)">
-    <meta property="og:description" content="How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.">
+    <meta property="og:description" content="Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.">
     <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta property="og:image:type" content="image/png">
@@ -20,16 +20,16 @@
     <meta property="og:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Luxembourg Population (DS/ML)">
-    <meta name="twitter:description" content="How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.">
+    <meta name="twitter:description" content="Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.">
     <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta name="twitter:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
     <meta name="pinterest-image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png">
-    <meta name="demo-caption" content="How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.">
+    <meta name="demo-caption" content="Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.">
     <meta name="demo-hashtags" content="#MachineLearning #DataScience #Luxembourg">
     <link rel="stylesheet" href="../demo.css">
     <script id="demoSharing" type="application/json">
 {
-  "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+  "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
   "hashtags": [
     "MachineLearning",
     "DataScience",
@@ -45,7 +45,7 @@
   "threads_tag": "MachineLearning",
   "platforms": {
     "linkedin": {
-      "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "caption": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "hashtags": [
         "MachineLearning",
         "DataScience",
@@ -53,32 +53,32 @@
       ]
     },
     "facebook": {
-      "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "caption": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "hashtags": []
     },
     "reddit": {
-      "title": "A simple three-year average beat five fitted models on Luxembourg’s 2024–26 municipal growth data. Did it win every year?"
+      "title": "Backtesting two baselines and five regression models on 300 municipal growth forecasts in Luxembourg."
     },
     "x": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "hashtags": [
         "MachineLearning",
         "DataScience"
       ]
     },
     "bluesky": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "hashtags": [
         "MachineLearning",
         "DataScience"
       ]
     },
     "threads": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "tag": "MachineLearning"
     },
     "mastodon": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "hashtags": [
         "MachineLearning",
         "DataScience",
@@ -88,22 +88,22 @@
     },
     "pinterest": {
       "title": "Seven ways to forecast Luxembourg’s population growth",
-      "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+      "description": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
       "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png"
     },
     "whatsapp": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
     },
     "telegram": {
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
     },
     "email": {
       "subject": "Luxembourg Population (DS/ML)",
-      "body": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+      "body": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
     },
     "native": {
       "title": "Luxembourg Population (DS/ML)",
-      "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+      "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm."
     }
   }
 }
@@ -116,7 +116,8 @@
     <main>
       <details class="workflow"><summary><span>Clustering, forecasting and classification</span><b>Workflow &amp; Data Atlas</b></summary>
         <p>Use the validated BI data to group municipalities, test forecasts on later years and evaluate alerts for population decline. All five views use the same Python model results. <a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Full lifecycle</a></p>
-        <div class="stageList"><div><h3>1 · Start with BI</h3><p>Read the reconciled municipal series. Compare 2025 population with the gain and the rate in 2026. Inspect unusual changes before interpreting them.</p><a class="step" data-exercise="2" href="?exercise=2#analyse">Notebook step 2</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/" data-lesson="exploratory_data_analysis" target="_blank" rel="noopener">Exploratory Data Analysis (EDA)</a> · <a href="https://www.data-science.lu/data-atlas/covariance_correlation/" data-lesson="covariance_correlation" target="_blank" rel="noopener">Covariance and Correlation</a> · <a href="https://www.data-science.lu/data-atlas/robust_statistics/" data-lesson="robust_statistics" target="_blank" rel="noopener">Standardisation, Outliers and Robust Statistics</a></p></div><div><h3>2 · Find profiles</h3><p>Standardise the mean, variability and change in pace. Compare K-means, Ward and DBSCAN. Project the results onto two PCA axes.</p><a class="step" data-exercise="5" href="?exercise=5#analyse">Notebook step 5</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/clustering/" data-lesson="clustering" target="_blank" rel="noopener">Clustering</a> · <a href="https://www.data-science.lu/data-atlas/density_based_clustering/" data-lesson="density_based_clustering" target="_blank" rel="noopener">Density-Based Clustering</a> · <a href="https://www.data-science.lu/data-atlas/hierarchical_clustering/" data-lesson="hierarchical_clustering" target="_blank" rel="noopener">Hierarchical Clustering</a> · <a href="https://www.data-science.lu/data-atlas/dimensionality_reduction/" data-lesson="dimensionality_reduction" target="_blank" rel="noopener">Dimensionality Reduction: PCA and NMF</a></p></div><div><h3>3 · Forecast & backtest</h3><p>Keep the three previous rates. Compare two baselines with five fitted models on later years. Check who gets the largest errors.</p><a class="step" data-exercise="7" href="?exercise=7#analyse">Notebook step 7</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/feature_engineering/" data-lesson="feature_engineering" target="_blank" rel="noopener">Feature Engineering</a> · <a href="https://www.data-science.lu/data-atlas/training_validation_testing/" data-lesson="training_validation_testing" target="_blank" rel="noopener">Training, Validation and Testing</a> · <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/" data-lesson="machine_learning_pipelines_data_leakage" target="_blank" rel="noopener">ML Pipelines and Data Leakage</a> · <a href="https://www.data-science.lu/data-atlas/model_evaluation/" data-lesson="model_evaluation" target="_blank" rel="noopener">Model Evaluation and Performance Metrics</a></p></div><div><h3>4 · Assess warnings</h3><p>Estimate the probability of decline. Compare false alarms with missed declines and check the effect of the threshold.</p><a class="step" data-exercise="10" href="?exercise=10#analyse">Notebook step 10</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/logistic_regression/" data-lesson="logistic_regression" target="_blank" rel="noopener">Logistic Regression</a> · <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/" data-lesson="classification_thresholds_roc" target="_blank" rel="noopener">Classification Thresholds and ROC Curves</a> · <a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/" data-lesson="scientific_evaluation_interpretation" target="_blank" rel="noopener">Scientific Evaluation and Interpretation</a></p></div></div>
+        <div id="implementation"></div>
+        <div class="stageList"><div><h3>1 · Import the BI dataset</h3><p>Read the reconciled municipal series. Compare 2025 population with the gain and the rate in 2026. Inspect unusual changes before interpreting them.</p><a class="step" data-exercise="2" href="?exercise=2#analyse">Notebook step 2</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/" data-lesson="exploratory_data_analysis" target="_blank" rel="noopener">Exploratory Data Analysis (EDA)</a> · <a href="https://www.data-science.lu/data-atlas/covariance_correlation/" data-lesson="covariance_correlation" target="_blank" rel="noopener">Covariance and Correlation</a> · <a href="https://www.data-science.lu/data-atlas/robust_statistics/" data-lesson="robust_statistics" target="_blank" rel="noopener">Standardisation, Outliers and Robust Statistics</a></p></div><div><h3>2 · Cluster growth profiles</h3><p>Standardise the mean, variability and change in pace. Compare K-means, Ward and DBSCAN. Project the results onto two PCA axes.</p><a class="step" data-exercise="5" href="?exercise=5#analyse">Notebook step 5</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/clustering/" data-lesson="clustering" target="_blank" rel="noopener">Clustering</a> · <a href="https://www.data-science.lu/data-atlas/density_based_clustering/" data-lesson="density_based_clustering" target="_blank" rel="noopener">Density-Based Clustering</a> · <a href="https://www.data-science.lu/data-atlas/hierarchical_clustering/" data-lesson="hierarchical_clustering" target="_blank" rel="noopener">Hierarchical Clustering</a> · <a href="https://www.data-science.lu/data-atlas/dimensionality_reduction/" data-lesson="dimensionality_reduction" target="_blank" rel="noopener">Dimensionality Reduction: PCA and NMF</a></p></div><div><h3>3 · Forecast & backtest</h3><p>Keep the three previous rates. Compare two baselines with five fitted models on later years. Check who gets the largest errors.</p><a class="step" data-exercise="7" href="?exercise=7#analyse">Notebook step 7</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/feature_engineering/" data-lesson="feature_engineering" target="_blank" rel="noopener">Feature Engineering</a> · <a href="https://www.data-science.lu/data-atlas/training_validation_testing/" data-lesson="training_validation_testing" target="_blank" rel="noopener">Training, Validation and Testing</a> · <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/" data-lesson="machine_learning_pipelines_data_leakage" target="_blank" rel="noopener">ML Pipelines and Data Leakage</a> · <a href="https://www.data-science.lu/data-atlas/model_evaluation/" data-lesson="model_evaluation" target="_blank" rel="noopener">Model Evaluation and Performance Metrics</a></p></div><div><h3>4 · Evaluate classification thresholds</h3><p>Estimate the probability of decline. Compare false alarms with missed declines and check the effect of the threshold.</p><a class="step" data-exercise="10" href="?exercise=10#analyse">Notebook step 10</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/logistic_regression/" data-lesson="logistic_regression" target="_blank" rel="noopener">Logistic Regression</a> · <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/" data-lesson="classification_thresholds_roc" target="_blank" rel="noopener">Classification Thresholds and ROC Curves</a> · <a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/" data-lesson="scientific_evaluation_interpretation" target="_blank" rel="noopener">Scientific Evaluation and Interpretation</a></p></div></div>
       </details>
       <div class="line" id="dash">
         <h2 id="heading"></h2>
@@ -210,7 +211,7 @@
         </section>
       </div>
       <section tabindex="-1" id="scale" aria-labelledby="scaleTitle">
-        <h2 id="scaleTitle">One fit, five ways to inspect it</h2>
+        <h2 id="scaleTitle">Model training and evaluation across five implementations</h2>
         <p>Each model uses information available before its target year. The three-year average scored 1.213 percentage points of mean absolute error across 300 test cases. The fitted linear model scored 1.243. Each presentation must reproduce those figures.</p>
         <ul><li class="head"><span>Method</span><span>Where the work happens</span><span>How to check it</span></li>
         <li data-mode="analyse"><b>Jupyter Notebook</b><span>Python fits the models and creates the profile and prediction tables from the reconciled BI data.</span><span>Check chronological splits in steps 7–9. The final tables list all 300 test cases.</span></li>
@@ -218,13 +219,13 @@
         <li data-mode="compare-js"><b>JavaScript</b><span>Two JSON tables supply the 100 municipal profiles and 500 validation and test predictions.</span><span>Open score.js. Run previews changes to the scoring calculation in isolation.</span></li>
         <li data-mode="compare-parquet"><b>Parquet</b><span>Hyparquet reads two columnar files. Both carry the same fitted values as the JSON tables.</span><span>Compare the decoding code, then check the same model, threshold and municipality.</span></li>
         <li data-mode="explore"><b>DuckDB-Wasm</b><span>On request, SQL reads the Parquet tables, groups errors and joins forecasts to place names.</span><span>Change the period or alert cutoff. Inspect the active SQL and verify agreement with JavaScript.</span></li></ul>
-        <h2>Which questions can these data answer?</h2>
+        <h2>Dataset coverage and model limitations</h2>
         <p>Annual counts support comparisons, growth distributions, unusual changes, correlations, clustering, dimensionality reduction, regression and decline classification. The full history describes profiles. Only information available at forecast time enters a predictive model.</p>
         <p>There are 100 municipalities but just 15 annual changes per place. Neighbouring areas can share shocks. Three held-out years reveal little about long-term stability. A population total cannot identify age, nationality, migration, causes, service use or the effect of a policy. Those questions require additional records or a suitable study design.</p>
         <small>Source · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC DF_X021</a> · <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">ACT boundaries</a>. <a href="places.json" download>100 local profiles</a> · <a href="backtest.json" download>500 predictions</a> · <a href="summary.json" download>Model summaries</a></small>
       </section>
       <section id="learn">
-        <h2>Use the Data Atlas to check your reasoning</h2>
+        <h2>Related implementation techniques</h2>
         <ul id="links"></ul>
       </section>
     </main>

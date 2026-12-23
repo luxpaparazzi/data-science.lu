@@ -7,8 +7,8 @@ const atlasLink = key => offline ? (ds ? '../../' : '../') + 'index.html#' + key
 for (const node of document.querySelectorAll('[data-lesson]')) node.href=atlasLink(node.dataset.lesson);
 const pages = window.dsModes || {
   analyse: [
-    'Explore the notebook',
-    'Follow the saved Python and SQL checks from the source file to the validated municipal series. Live execution requires JupyterLite.',
+    "Data preparation and validation with Python and SQL",
+    "Import SDMX, reconcile totals, build a fact table and export validated indicators. The notebook shows saved outputs.",
     'analyse.html',
     'analyse.ipynb',
     null,
@@ -16,8 +16,8 @@ const pages = window.dsModes || {
     [0, 1, 7],
   ],
   present: [
-    'Read the Quarto report',
-    'Python calculates growth when Quarto builds the report. Change the ranking or municipality to explore the results.',
+    "Generating an interactive HTML report with Quarto",
+    "Python builds rankings at publication time. JavaScript updates the report from embedded JSON when filters change.",
     'present.html',
     'present.qmd',
     'present.qmd',
@@ -25,24 +25,24 @@ const pages = window.dsModes || {
     [8, 6, 0],
   ],
   'compare-js': [
-    'Filter with JavaScript',
-    'Choose a canton or municipality. JavaScript recalculates totals and rankings from the JSON data in your browser.',
+    "Client-side analytics with JavaScript and JSON",
+    "Parse embedded JSON once. Filter records, calculate indicators and redraw rankings in the browser.",
     'compare-js.html',
     null, null,
     ['load-js.js', ...common],
     [1, 4, 9],
   ],
   'compare-parquet': [
-    'Read Parquet in the browser',
-    'Hyparquet reads the Parquet file. Try the same filters as in JavaScript and compare the totals.',
+    "Columnar data processing with Hyparquet",
+    "Decode embedded Parquet columns into rows, then reuse the JSON view’s JavaScript filters and measures.",
     'compare-parquet.html',
     null, null,
     ['load-parquet.js', ...common],
     [5, 4, 9],
   ],
   explore: [
-    'Query the map with DuckDB',
-    'The map starts in JavaScript. Load DuckDB to run SQL on Parquet and see the leading municipality in each canton.',
+    "In-browser SQL analytics with DuckDB-Wasm",
+    "Start with JavaScript, then load DuckDB to run SQL on Parquet and compare rankings and trends.",
     'explore.html',
     null,
     null,
@@ -50,11 +50,130 @@ const pages = window.dsModes || {
     [2, 3, 4, 5, 9, 6],
   ],
 };
+// The guide follows the selected method, including direct hash navigation.
+const implementations = ds ? {
+  "analyse": [
+    "BI time series",
+    "pandas and scikit-learn",
+    "Python kernel",
+    "Python",
+    "Chronological splits",
+    "Tables and charts"
+  ],
+  "present": [
+    "Profiles and predictions",
+    "Quarto and Python",
+    "Build, then browser",
+    "Trained in Python",
+    "Python checks and JS",
+    "Interactive HTML"
+  ],
+  "compare-js": [
+    "Two JSON tables",
+    "JSON.parse",
+    "Browser",
+    "Trained in Python",
+    "JavaScript",
+    "HTML and CSS"
+  ],
+  "compare-parquet": [
+    "Two Parquet files",
+    "Hyparquet",
+    "Browser",
+    "Trained in Python",
+    "JavaScript",
+    "HTML and CSS"
+  ],
+  "explore": [
+    "Two Parquet files",
+    "DuckDB-Wasm",
+    "Browser worker",
+    "Trained in Python",
+    "SQL and JavaScript",
+    "HTML and CSS"
+  ]
+} : {
+  "analyse": [
+    "SDMX-CSV and XML",
+    "Python and SQLite",
+    "Python kernel",
+    "pandas and PyArrow",
+    "pandas and SQL",
+    "Tables and charts"
+  ],
+  "present": [
+    "Validated JSON",
+    "Quarto and Python",
+    "Build, then browser",
+    "Precomputed rankings",
+    "JavaScript filters",
+    "HTML and CSS"
+  ],
+  "compare-js": [
+    "Embedded JSON",
+    "JSON.parse",
+    "Browser",
+    "JavaScript",
+    "Array filters and totals",
+    "HTML and CSS"
+  ],
+  "compare-parquet": [
+    "Embedded Parquet",
+    "Hyparquet",
+    "Browser",
+    "JavaScript",
+    "Shared filters and totals",
+    "HTML and CSS"
+  ],
+  "explore": [
+    "JSON and Parquet",
+    "DuckDB-Wasm",
+    "Browser worker",
+    "SQL on request",
+    "SQL and JavaScript",
+    "Map and charts"
+  ]
+};
+function describeImplementation(mode, title, tip) {
+  const box = $('implementation');
+  const labels = ds
+    ? ['Data format','Reader / engine','Execution','Model training','Evaluation','Visualisation']
+    : ['Data format','Reader / engine','Execution','Processing','Calculation','Visualisation'];
+  const heading = document.createElement('h3');
+  heading.textContent = title;
+  const intro = document.createElement('p');
+  intro.textContent = tip;
+  const list = document.createElement('dl');
+  implementations[mode].forEach((value,i) => {
+    const group = document.createElement('div');
+    const term = document.createElement('dt'), detail = document.createElement('dd');
+    term.textContent = labels[i];
+    detail.textContent = value;
+    group.append(term,detail);
+    list.append(group);
+  });
+  const topic = {
+    analyse: ds ? ['scikit_learn','scikit-learn'] : ['pandas_sampling','pandas'],
+    present: ['scientific_publishing','Quarto'],
+    'compare-js': ['browser_analytics','JavaScript in the browser'],
+    'compare-parquet': ['parquet_dashboard_performance','Parquet performance'],
+    explore: ['sql_advanced','SQL queries']
+  }[mode];
+  const reference = document.createElement('a');
+  reference.href = atlasLink(topic[0]);
+  reference.target = '_blank';
+  reference.rel = 'noopener';
+  const term = list.children[1].querySelector('dd');
+  term.title = 'Data Atlas · ' + topic[1];
+  reference.textContent = term.textContent;
+  term.replaceChildren(reference);
+  box.replaceChildren(heading,intro,list);
+}
 const topics = window.dsTopics || [
   [
     'data_analytics_lifecycle',
     'Trace the eight analysis stages',
-    'to see how a population comparison supports a planning decision.',
+    'to follow the data from extraction to publication.',
   ],
   [
     'open_data_sdmx',
@@ -573,15 +692,15 @@ function setupDocuments(download) {
       if (Number.isInteger(n) && n >= 1 && n <= result.length) step(n - 1);
     } else if (!ds) {
       for (const [id, title] of [
-        ['rank', 'Growth ranking'],
-        ['place', 'Compare places'],
+        ['rank', 'Ranking'],
+        ['place', 'Drill-down'],
       ]) {
         const jump = button(title, () => {
           showSource('present.qmd');
           pair(
             src.getElementById(id),
             res.getElementById(
-              id === 'rank' ? 'which-places-need-a-closer-look' : 'check-a-municipality',
+              id === 'rank' ? 'interactive-ranking-and-filtering' : 'municipality-drill-down',
             ),
           );
           $('work').dataset.section = id;
@@ -713,6 +832,7 @@ function display() {
     row.classList.toggle('current', row.dataset.mode === mode);
   $('heading').textContent = title;
   $('tip').textContent = tip;
+  describeImplementation(mode,title,tip);
 
   $('rightTools').hidden = !!files.length;
   if (mode === 'present') showSource('present.qmd');

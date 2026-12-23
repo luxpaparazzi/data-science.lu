@@ -70,3 +70,8 @@ Replace the existing population item under **Demo** with the two items below, in
 ## Existing Atlas integration
 
 Keep the Atlas Python and SQLite runners, lesson layout, Tools tutorial links, shared artwork, grouped walkthrough, additional examples and blog eligibility rules unchanged. Use the current catalogue and metadata heads together. Keep the simulated benchmark separate from the real population results. See the package’s AGENTS.md for the standing publishing rules.
+
+
+### v220 · Technical implementation guides
+
+Deploy both demo entry pages with their matching Demo-Luxembourg-Population folder, including ds, source previews, demo.js and demo.css. Refresh cached assets together. Each existing Workflow & Data Atlas panel shows the implementation for the current method. On mobile the Guide button opens the same content. Keep the report source and method selector in sync across all five fragments. No new routes or changes to the public study are required.

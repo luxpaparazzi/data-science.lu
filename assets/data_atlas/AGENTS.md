@@ -16,6 +16,18 @@ For mathematics introduce notation and the general formula before values. For an
 
 The reader renders optional technology_choice rows from infographics.json after intro and before the exercise. Each row gives the alternative, when to choose the featured technology and when to choose the alternative. Optional library_guide paragraphs explain the ecosystem in a compact disclosure. Keep the table readable on narrow screens and include it in print.
 
+## Technical demos and public studies
+
+| Section | Purpose | Opening | Code and conclusion |
+| --- | --- | --- | --- |
+| Data Atlas | Understand a concept | Definition and purpose | Focused examples explain the concept. |
+| Demo | Learn an implementation | Technology, workflow and execution environment | Show the implementation, how to verify it and its trade-offs. |
+| Study | Understand the subject | Accessible finding or relevant public question | Interpret evidence and limitations. Keep source inspection optional. |
+
+Check the whole demo, including navigation, guides, notebook Markdown, exercise titles, Quarto sources, chart titles, report headings, source viewers, generated HTML and compatibility routes. Name specific techniques in headings. Keep factual findings with the outputs they verify. Avoid invented planning scenarios and recommendations unsupported by the data.
+
+Use the existing collapsible guide for each method’s input, reader or engine, execution location, processing or model training, calculation or evaluation, and visualisation. Explain what happens during publication and what runs in the browser. Identify saved predictions, SQL activation and preview modes accurately. Preserve cross-method results and link the relevant Data Atlas lessons. Check direct navigation, switching methods, source links, narrow screens and independent visibility of results before release.
+
 ## Before publishing a lesson
 
 1) Identify what the reader will understand or be able to do. Name that concept in the title. Give a definition, explain why it matters, then introduce the example. If the page merely repeats another lesson with different figures, incorporate the example into the existing lesson.
@@ -703,7 +715,7 @@ Keep the compact demo header and put context below the panes. Omit a second host
 
 ## Demo teaching and publishing rules · v185
 
-- Lead technical demo banners with the methods demonstrated. Keep the summary short and declarative. Explain the common input and the workflow in the expanded panel. Reserve analytical questions for the relevant exercise or result. Apply this to all public and compatibility routes. Describe each mode’s distinctive purpose. Preserve five hash routes. Render the focused notebooks with saved cell outputs and visible Python. The complete eight-stage reference remains in lifecycle/. Keep present.qmd as the downloadable business report source. Keep the notebook full width and pair the report with its source.
+- Lead technical demo banners with the methods demonstrated. Keep the summary short and declarative. Explain the common input and the workflow in the expanded panel. Reserve analytical questions for the relevant exercise or result. Apply this to all public and compatibility routes. Describe each mode’s distinctive purpose. Preserve five hash routes. Render the focused notebooks with saved cell outputs and visible Python. The complete eight-stage reference remains in lifecycle/. Keep present.qmd as the Quarto implementation source. Keep the notebook full width and pair the report with its source.
 - Show a visible action button per analytical example, never a source dropdown. Keep report filters. Teach the actual commented calculations and queries. Keep the actual Quarto source available. Exclude template HTML, CSS, packaging and maintenance scripts from dashboard lesson controls. Label equivalent examples explicitly. Keep the two offline builds and source/lessons.js synchronised.
 - Before optional DuckDB activation explain the download, unchanged figures, different code and extra comparison. Keep JSON calculations available without SQL. Mark preview versus running SQL, preserve selections when switching and test failure, cache reuse, SQL totals and the 12 canton winners. Only the SQL version implements the extra comparison here. JavaScript could implement it too.
 - After the results compare all five modes on initial transfer, browser work and larger workloads. Distinguish the demo’s complete local copies from production partitioning and server queries. Link the benchmark with its limitations. Give each Atlas link a purpose and keep SITEBUILDER.md and README.md consistent with the shipped demo.

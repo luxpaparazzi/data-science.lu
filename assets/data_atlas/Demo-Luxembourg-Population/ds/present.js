@@ -106,8 +106,10 @@ async function draw(){
     el(btn.value).hidden=btn.value!==topic;
   }
   const link=atlasLinks[topic];
-  el('atlas').href='https://www.data-science.lu/data-atlas/'+link[0]+'/';
-  el('atlas').textContent='Data Atlas · '+link[1];
+  el('atlas').href=['www.data-science.lu','data-science.lu'].includes(location.hostname)
+    ? 'https://www.data-science.lu/data-atlas/'+link[0]+'/'
+    : '../../index.html#'+link[0];
+  el('atlas').textContent='Atlas · '+link[1]+' ↗';
   let scores=summary.models.map(m=>({method:m.key,mae:score(cases,m.key,period),n:period==='test'?300:100}));
   let ranked=residuals(cases,model,year), alerts=classify(cases,cutoff), clusters=profiles(places);
   if(method==='sql'){

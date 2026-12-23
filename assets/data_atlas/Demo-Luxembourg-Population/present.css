@@ -255,3 +255,22 @@ h3 {font-size: 1.06em; margin: 20px 0 10px}
 .trendTable th,.trendTable td { padding:.28em .45em; border-bottom:1px solid #d5e0e5; }
 .trendTable th:first-child,.trendTable td:first-child { text-align:left; }
 .trendTable .highlight { background:#e2f4f0; font-weight:650; }
+
+/* The two-year comparison remains visible in the embedded and standalone report. */
+body {width:min(1230px,99%); margin:4px auto 16px;font:15px/1.4 "Segoe UI","Liberation Sans",Arial,sans-serif}
+header {display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap;background:#e6f4f2;color:#12394f;border:0;border-left:3px solid #08786d;border-radius:3px;padding:5px 9px}
+header h1 {font-size:17px;margin:0;line-height:1.25;letter-spacing:normal}
+header small {font-size:12px;color:#09635e;letter-spacing:0}
+header p {font-size:13px;margin:0;max-width:none;line-height:1.35}
+header p:first-of-type {flex-basis:100%}
+h2 {font-size:18px}
+h3 {font-size:16px;margin:12px 0 4px}
+body>h2 {margin-top:12px;padding-top:8px}
+section,.stats {padding:10px;margin:8px 0;border-radius:6px}
+.stats {gap:6px}
+.filters {gap:6px}
+.filters select {padding:5px}
+#detail {padding:8px;margin:8px 0}
+#bars {margin:9px 0}
+@media(max-width:525px){body{width:100%}header{padding:5px 7px}header p{font-size:12px}select{font-size:16px}}
+

@@ -4,6 +4,7 @@ type Topic = {
   id: string;
   blog_category: string;
   seo: { h1: string; primary_topic: string; keywords: string[] };
+  pinterest: { image_path: string; image_alt: string };
   share: { url: string; url_path: string; hashtags: string[] };
   editorial: {
     created_on: string;
@@ -24,7 +25,7 @@ if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "d
 const topics = catalogTopics<Topic>(catalog).map(({ topic }) => topic);
 const entries = [];
 for (const topic of topics) {
-  const { id, seo, share, editorial } = topic;
+  const { id, seo, share, editorial, pinterest } = topic;
   if (!["new", "updated", "excluded"].includes(editorial?.blog_status)) {
     throw new Error(`Invalid Atlas blog status for ${id}`);
   }
@@ -35,14 +36,20 @@ for (const topic of topics) {
   if (!/^[a-z0-9_-]+$/.test(id) || share?.url_path !== `/data-atlas/${id}/` ||
       share.url !== `https://www.data-science.lu${share.url_path}` ||
       !topic.blog_category?.trim() || !seo?.h1?.trim() || !seo.primary_topic?.trim() ||
+      !/^png\/[a-z0-9_-]+_pinterest\.png$/.test(pinterest?.image_path ?? "") ||
+      !pinterest?.image_alt?.trim() ||
       !validStrings(seo.keywords) ||
       !editorial.blog_excerpt?.trim() ||
       !date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       !editorial.created_on) {
     throw new Error(`Invalid Atlas blog metadata for ${id}`);
   }
+  if (!(await Deno.stat(`assets/data_atlas/${pinterest.image_path}`)).isFile) {
+    throw new Error(`Invalid Atlas blog image for ${id}`);
+  }
   entries.push({
     title: seo.h1, path: share.url_path, date, description: editorial.blog_excerpt,
+    "atlas-image": `/data-atlas/${pinterest.image_path}`, "atlas-image-alt": pinterest.image_alt,
     categories: [topic.blog_category],
     "atlas-keywords": [...new Set(seo.keywords)],
     "atlas-hashtags": [...new Set(share.hashtags.map((tag) => tag.replace(/^#+/, "")))],

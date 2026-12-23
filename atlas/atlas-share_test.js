@@ -116,6 +116,10 @@ test("each destination uses its own catalogue fields and canonical URL", async (
   assert.deepEqual(sent, [{ title: "Native title", text: "Native text", url }]);
   assert.equal(ui.social.children.length, 12);
   assert.equal(ui.social.children.at(-1), ui.copy);
+  const image = ui.actions.children.find((item) => item.textContent === "Open share image to attach");
+  assert.equal(image.href, "https://preview.example/data-atlas/png/data_cleaning_social.png");
+  assert.equal(image.hidden, false);
+  assert.match(ui.actions.children.at(-1).textContent, /LinkedIn and Facebook share the link only/);
   assert.doesNotMatch(ui.x.href, /DataScienceLU|TheDataAtlas|Everything/);
   for (const link of [ui.linkedin, ui.facebook, ui.reddit, ui.x, ui.bluesky, ui.pinterest, ui.mastodon]) {
     assert.equal(link.target, "_blank");

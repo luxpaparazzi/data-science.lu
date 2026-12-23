@@ -46,7 +46,8 @@ Before rendering:
 * _translations\build-notebooks.ts prepares localization information and
   generated notebook translations, using English when translations are absent.
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
-  blog listings.
+  blog listings. The site displays Pinterest thumbnails on eligible Atlas
+  entries, overriding the supplied catalogue's image-free card presentation.
 * atlas\build-atlas-examples.js runs applicable Python examples, stores results
   and reports failures or examples needing another runtime.
 * atlas\build-atlas-sql.js runs the SQLite examples and stores their results.
@@ -72,6 +73,8 @@ After rendering:
   Platform-specific captions and hashtags come from the catalogue; other site
   pages use their share metadata. LinkedIn and Facebook offer copy-and-open
   controls, and Reddit offers link and text posts with separate copy controls.
+  Link previews depend on each service; the share image can be opened separately
+  for manual attachment, including in email.
 * atlas\publish-direct-atlas.ts builds the individual Atlas pages and their
   supporting data from the catalogue. Site pages share the Atlas's centered
   maximum width defined in styles.css; the population demo remains full width.

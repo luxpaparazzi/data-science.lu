@@ -112,12 +112,12 @@ head = """<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,follow">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#16364c;font:16px/1.53 system-ui,sans-serif}
-main{max-width:1000px;padding:20px clamp(14px,4vw,36px) 48px;margin:auto}
+body{margin:0;color:#16364c;font:15px/1.43 "Segoe UI","Liberation Sans",Arial,sans-serif}
+main{max-width:1230px;padding:4px 5px 28px;margin:auto}
 h1,h3{line-height:1.25;letter-spacing:-.03em;color:#103249}
-h1{font-size:clamp(24px,4vw,32px);margin:0 0 12px}
+h1{font-size:17px;margin:0 0 4px}
 h3{font-size:clamp(19px,3vw,23px);border-top:1px solid #c8d6dd;padding-top:22px;margin:32px 0 12px}
-p{margin:10px 0;max-width:87ch}
+p{margin:6px 0;max-width:60rem}
 a{color:#006e79;text-underline-offset:3px}
 pre{margin:0;max-width:100%;overflow:auto;font:14px/1.55 ui-monospace,Consolas,monospace;tab-size:4}
 .input{background:#f5f8fa;border:1px solid #deeaee;border-radius:6px;margin:14px 0}

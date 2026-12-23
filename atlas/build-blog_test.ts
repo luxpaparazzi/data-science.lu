@@ -80,7 +80,9 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
       ] as const) {
         const entry = contents[index];
         if (entry.title !== `Title ${id}` || entry.date !== date ||
-            entry.path !== `/data-atlas/${id}/` || "image" in entry || "atlas-change-type" in entry ||
+            entry.path !== `/data-atlas/${id}/` ||
+            entry["atlas-image"] !== `/data-atlas/png/${id}_pinterest.png` ||
+            entry["atlas-image-alt"] !== `Pinterest ${id}` || "atlas-change-type" in entry ||
             entry.description !== `Excerpt ${id}.` ||
             JSON.stringify(entry.categories) !== JSON.stringify(["Statistics"]) ||
             JSON.stringify(entry["atlas-keywords"]) !== JSON.stringify(["Data", "Analysis"]) ||

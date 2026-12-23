@@ -2,9 +2,22 @@ const $ = (id) => document.getElementById(id);
 const common = ['filter.js', 'measure.js', 'rank.js'];
 const ds = Boolean(window.dsModes);
 const offline = location.protocol === 'file:';
-const atlasLink = key => offline ? (ds ? '../../' : '../') + 'index.html#' + key :
-    'https://www.data-science.lu/data-atlas/' + key + '/';
-for (const node of document.querySelectorAll('[data-lesson]')) node.href=atlasLink(node.dataset.lesson);
+// Packaged reports resolve lessons beside the demo folder, even with a wrapper <base>.
+// Preserve the public canonical route (including the anchor for a Further Reading topic).
+const publicAtlas = ['www.data-science.lu','data-science.lu'].includes(location.hostname);
+const atlasLink = (key, fragment='') => publicAtlas
+  ? 'https://www.data-science.lu/data-atlas/' + key + '/' + fragment
+  : new URL((ds ? '../../' : '../') + 'index.html' + (fragment || '#' + key), document.baseURI).href;
+function routeLessons(scope) {
+  for (const a of scope.querySelectorAll('a[href^="https://www.data-science.lu/data-atlas/"]')) {
+    const lesson = a.pathname.split('/')[2];
+    if (!lesson || !/^[a-z0-9_-]+$/i.test(lesson)) continue;
+    a.href = atlasLink(lesson, a.hash);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+}
+routeLessons(document);
 const pages = window.dsModes || {
   analyse: [
     "Data preparation and validation with Python and SQL",
@@ -159,6 +172,13 @@ function describeImplementation(mode, title, tip) {
     'compare-parquet': ['parquet_dashboard_performance','Parquet performance'],
     explore: ['sql_advanced','SQL queries']
   }[mode];
+  // Keep the method visible above the report. The report links separately to its selected measure.
+  methodLesson.href = atlasLink(topic[0]);
+  methodLesson.dataset.lesson = topic[0];
+  methodLesson.dataset.label=topic[1];
+  methodLesson.title = 'Data Atlas · ' + topic[1] + ' (opens in a new tab)';
+  methodLesson.setAttribute('aria-label', methodLesson.title);
+  methodLesson.textContent = phone.matches ? 'Atlas ↗' : 'Atlas · ' + topic[1] + ' ↗';
   const reference = document.createElement('a');
   reference.href = atlasLink(topic[0]);
   reference.target = '_blank';
@@ -963,17 +983,23 @@ picker.onchange=()=>{location.hash=picker.value};
 const guide=document.querySelector('.workflow');
 const quickLinks=document.querySelector('header .cross');
 const titleLine=quickLinks.parentElement;
+const methodLesson=quickLinks.querySelector('[data-lesson]');
+methodLesson.id='atlasMethod';
 const guideSummary=guide.querySelector('summary');
 const methodBar=document.createElement('div');
 methodBar.id='methodBar';
 guide.before(methodBar);
 function placeControls(){
   if(phone.matches){
+    titleLine.append(methodLesson);
+    methodLesson.textContent='Atlas ↗';
     methodBar.append(picker,guide,$('shareDemo'));
     guideSummary.after(quickLinks,$('match'));
     guideSummary.querySelector('b').textContent='Guide';
     guideSummary.setAttribute('aria-label','Workflow, related pages and report shortcuts');
   }else{
+    quickLinks.prepend(methodLesson);
+    if (methodLesson.dataset.label) methodLesson.textContent='Atlas · '+methodLesson.dataset.label+' ↗';
     titleLine.append(quickLinks,$('match'));
     methodBar.after(guide);
     $('dash').append($('shareDemo'));

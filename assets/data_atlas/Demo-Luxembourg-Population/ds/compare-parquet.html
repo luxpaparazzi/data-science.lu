@@ -14,6 +14,18 @@ table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;backgr
 .pair{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:14px}.pair svg{display:block;max-height:340px;margin:auto;width:100%}svg text{font:13px system-ui;fill:#35576b}svg [data-code]{cursor:pointer}svg [data-code]:hover{stroke:#172e42;stroke-width:2px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}#legend>p{font-size:14px}#profile{font-size:14px}.cut{background:#eaf1f5;padding:12px 8px}.cut input{flex:1;accent-color:#006d68;min-width:100px}#matrix{margin:14px 0}#matrix td{font-size:16px}#matrix td:first-child{font-size:14px}#matrix td.hit{background:#d7efe5;color:#00564d}#matrix td.miss{background:#fbecdf;color:#8b3c18}
 a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ca711b;outline-offset:1px}
 @media(max-width:500px){body{font-size:14px}.sections button{flex:1 0 45%}.pair{display:block}.pair svg{height:250px}#legend{display:flex;flex-wrap:wrap;gap:6px}#legend>p{font-size:12px;margin:0}.stats>div{padding:7px;font-size:12px}.pick>span{width:100%}.panel{padding:8px}.row{font-size:12px}.score{gap:4px;font-size:12px}#matrix th{position:static} .item{font-size:12px}}
+
+body,button,select {font-family:"Segoe UI","Liberation Sans",Arial,sans-serif}
+#lab {max-width:1230px;padding:4px 5px 20px}
+h2 {font-size:18px;line-height:1.25;letter-spacing:normal}
+h3 {font-size:16px;margin-top:12px}
+p {margin:5px 0;max-width:60rem}
+.pick,.options,.sections,.panel {margin:6px 0}
+.panel {padding:8px}
+#engine {margin:0 0 4px;padding:4px 6px;gap:5px}
+#message {min-width:145px;font-size:12px}
+@media(max-width:525px){#lab{padding:2px 0 12px}.sections button,.pick select{min-height:38px}.eyebrow{padding-inline:4px}}
+
 </style>
 <main id="lab" data-mode="parquet">
   <div class="eyebrow"><span>LU &nbsp; / &nbsp; 100 municipalities</span><span id="method"></span></div>
@@ -24,6 +36,7 @@ a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-vi
     <div class="sections" role="group" aria-label="Analyses">
       <button value="forecast">Model errors</button><button value="groups">Clustering</button><button value="size">Correlation</button><button value="risk">Classification</button>
     </div>
+    <a target="_blank" rel="noopener" id="atlas" style="display:inline-flex;align-items:center;min-height:26px;font-size:13px;font-weight:600">Data Atlas</a>
     <section id="forecast">
       <h2>Model comparison · Mean absolute error</h2>
       <p>Each method uses information available a year earlier to predict the next annual growth rate. Lower mean absolute error (MAE) is better. Each municipality has equal weight.</p>
@@ -82,7 +95,7 @@ a{color:#006d68;text-underline-offset:3px}footer{margin-top:16px}button:focus-vi
       <div id="sensitivity"></div>
       <p>These exploratory comparisons cannot be used to select and certify a new model on the same test period.</p>
     </details>
-    <footer>Source · STATEC LUSTAT DF_X021, 2011–26 · <a target="_blank" rel="noopener" id="atlas">Data Atlas</a></footer>
+    <footer>Source · STATEC LUSTAT DF_X021, 2011–26</footer>
   </div>
 </main>
 
@@ -299,8 +312,10 @@ async function draw(){
     el(btn.value).hidden=btn.value!==topic;
   }
   const link=atlasLinks[topic];
-  el('atlas').href='https://www.data-science.lu/data-atlas/'+link[0]+'/';
-  el('atlas').textContent='Data Atlas · '+link[1];
+  el('atlas').href=['www.data-science.lu','data-science.lu'].includes(location.hostname)
+    ? 'https://www.data-science.lu/data-atlas/'+link[0]+'/'
+    : '../../index.html#'+link[0];
+  el('atlas').textContent='Atlas · '+link[1]+' ↗';
   let scores=summary.models.map(m=>({method:m.key,mae:score(cases,m.key,period),n:period==='test'?300:100}));
   let ranked=residuals(cases,model,year), alerts=classify(cases,cutoff), clusters=profiles(places);
   if(method==='sql'){
@@ -380,10 +395,74 @@ start().catch(reportError);
  const $=id=>document.getElementById(id);
  const data=JSON.parse($('density-data').textContent),{ds,mode,rows,analysis:A,paths}=data;
  const saved=mode==='analyse', liveSQL=mode==='explore';
+ // Packaged reports resolve lessons beside the demo folder, even with a wrapper <base>.
+ // Preserve the public canonical route (including the anchor for a Further Reading topic).
+ const publicAtlas = ['www.data-science.lu','data-science.lu'].includes(location.hostname);
+ const atlasLink = (key, fragment='') => publicAtlas
+   ? 'https://www.data-science.lu/data-atlas/' + key + '/' + fragment
+   : new URL((ds ? '../../' : '../') + 'index.html' + (fragment || '#' + key), document.baseURI).href;
+ function routeLessons(scope) {
+   for (const a of scope.querySelectorAll('a[href^="https://www.data-science.lu/data-atlas/"]')) {
+     const lesson = a.pathname.split('/')[2];
+     if (!lesson || !/^[a-z0-9_-]+$/i.test(lesson)) continue;
+     a.href = atlasLink(lesson, a.hash);
+     a.target = '_blank';
+     a.rel = 'noopener';
+   }
+ }
+ routeLessons(document);
+ const measureLessons = {
+   rate:['measure_additivity','Growth rates'],
+   gain:['time_intelligence','Yearly change'],
+   pop:['geographical_visualization','Mapping counts'],
+   density:['measure_additivity','Ratios of totals'],
+   delta:['time_intelligence','Yearly change'],
+   error:['model_evaluation','Forecast errors'],
+   risk:['classification_thresholds_roc','Alert thresholds'],
+   group:['clustering','Clustering']
+ };
  const host=document.createElement('div'), root=host.attachShadow({mode:'open'});
  host.id='density-comparison';
  const anchor=saved?document.querySelector(ds?'main h3':'main .cell'):ds?document.querySelector('.pick'):liveSQL?$('engine'):mode==='present'?document.querySelector('body header'):document.querySelector('.filters');
  anchor.insertAdjacentElement(!ds && (liveSQL || mode==='present') ? 'afterend' : 'beforebegin',host);
+ // Keep complete source notes and instructions close to the data.
+ // The demo already names the active method and shows its implementation guide.
+ const framed = window.self !== window.top;
+ function foldBefore(node, label, content) {
+   const box=document.createElement('details'), summary=document.createElement('summary');
+   box.className='reportNotes';
+   summary.textContent=label;
+   summary.style.cssText='color:#00625e;font:600 13px/1.35 "Segoe UI",Arial,sans-serif;cursor:pointer;padding:5px 0';
+   box.append(summary);
+   node.before(box);
+   for(const item of content)box.append(item);
+ }
+ function visualLabel(node){
+   if(node)node.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0';
+ }
+ if(saved){
+   const notes=[];
+   for(let p=host.previousElementSibling;p && p.matches('p');p=p.previousElementSibling)notes.unshift(p);
+   if(notes.length)foldBefore(host,'Notebook setup, sources and workflow',notes);
+   if(framed)visualLabel(document.querySelector(ds?'main>h1':'#title-block-header'));
+ }else if(ds){
+   if(framed)visualLabel(document.querySelector('.eyebrow'));
+ }else if(mode==='present'){
+   if(framed){
+     const intro=document.querySelector('body header');
+     // Keep the 2026 reference check visible beside the interactive results.
+     for(const el of intro.querySelectorAll('h1,small,p:first-of-type'))visualLabel(el);
+   }
+ }else if(liveSQL){
+   if(framed)visualLabel(document.querySelector('header .wrap>div'));
+   const reason=$('reason'),cost=$('costNote');
+   if(reason && cost && location.protocol!=='file:'){
+     foldBefore(reason,'How SQL uses Parquet and preserves filters',[reason,cost]);
+   }
+ }else if(framed){
+   visualLabel(document.querySelector('header h1'));
+   visualLabel(document.querySelector('header b'));
+ }
  const operation = {
    analyse: ds ? 'Feature evaluation and forecast errors' : 'Validation of growth and density indicators',
    present: ds ? 'Published model errors and density profiles' : 'Interactive growth and density rankings',
@@ -437,8 +516,45 @@ start().catch(reportError);
  #all button{min-height:40px}#all td:first-child,#all th:first-child{position:sticky;left:0;background:#eff6f7;max-width:124px;white-space:normal}
  #all th:first-child{z-index:2}#all button{white-space:normal;text-align:left}
  }
+
+ :host{font-family:"Segoe UI","Liberation Sans",Arial,sans-serif;margin:3px auto}
+ article{padding:5px 8px;border-radius:4px}
+ header{gap:2px 8px;font-size:14px;line-height:1.26}
+ .tools{margin:3px 0 6px}
+ .tools label{min-width:0}
+ .tools select{min-height:30px;font:14px/1.2 "Segoe UI","Liberation Sans",Arial,sans-serif;padding:3px 4px}
+ .stats{padding:6px 10px;gap:4px 8px}
+ .stats b{font-size:17px}
+ .grid{margin:6px 0}
+ h3{margin:3px 0;font-size:14px}
+ #shape{height:225px}
+ #rank button.pick{min-height:30px;padding:4px 2px 6px}
+ #measureLesson{white-space:nowrap}
+ @container(max-width:525px){
+   article{padding:4px 6px}
+   header{font-size:14px;gap:0 6px}
+   .tools{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(75px,.7fr);gap:4px 6px}
+   .tools label,.tools label:nth-child(2),.tools label:nth-child(3){min-width:0}
+   .tools label:nth-child(3):last-child{grid-column:1/-1}
+   .tools select{min-height:38px;font-size:16px;margin-top:1px}
+   .tools:has(#model){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+   #shape{height:278px}
+   .stats{padding:5px 7px;line-height:1.3}
+   .stats b{font-size:16px}
+   #rank button.pick{min-height:40px}
+   #compare td,#compare th{padding:4px 2px}
+ }
+ @container(max-width:345px){
+   .tools:has(#model) select{font-size:14px;padding-inline:1px}
+   .stats{font-size:11.5px}
+ }
+ @container(max-width:325px){
+   .tools:has(#model){grid-template-columns:minmax(0,1.3fr) minmax(75px,.7fr)}
+   .tools:has(#model) label:nth-child(n+3){grid-column:1/-1}
+   .tools:has(#model) select{font-size:16px;padding-inline:3px}
+ }
  </style><article>
- <header>${operation}<small id="engineNote"></small></header>
+ <header>${operation}<small id="engineNote"></small><a id="measureLesson" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:24px;font-size:13px;font-weight:600;text-underline-offset:3px"></a></header>
  <div class="tools"><label>Municipality<select id="city">${[...rows].sort((a,b)=>a.municipality.localeCompare(b.municipality)).map(x=>opt(x.code,x.municipality)).join('')}</select></label>
  <label>1 January<select id="yr">${Array.from({length:ds?3:15},(_,i)=>opt(2026-i,2026-i)).join('')}</select></label>
  <label>Map and ranking<select id="measure">${Object.entries(measures).map(([k,v])=>opt(k,v)).join('')}</select></label>
@@ -497,6 +613,10 @@ start().catch(reportError);
   const key=[p.code,y,m,k,low,engine].join('|');if(last===key)return;last=key;
   if(parent!==window)parent.postMessage({type:'comparison-state',settings:{lens:m,direction:low?'low':'high',focusPlace:p.code,focusYear:String(y),focusModel:k||''}},location.protocol==='file:'?'*':location.origin);
   q('#engineNote').textContent=engine;
+  const [lesson,label]=measureLessons[m], ref=q('#measureLesson');
+  ref.href=atlasLink(lesson);
+  ref.textContent='Atlas · '+label+' ↗';
+  ref.title='Data Atlas · '+label+' (opens in a new tab)';
   const canton=rows.filter(r=>r.canton===p.canton);
   const pred=r=>data.predictions[y][r.code][k],err=r=>rate(r,y)-pred(r);
   const get={rate:r=>rate(r,y),gain:r=>gain(r,y),density:r=>den(r,y),pop:r=>pop(r,y),delta:r=>den(r,y)-den(r,y-1),
@@ -540,7 +660,8 @@ start().catch(reportError);
   q('#source').textContent=liveSQL?sql:mode.startsWith('compare')?calc.toString()+'\n'+loadFacts.toString():data.python;
   q('#method').textContent=engine+' · '+(liveSQL?'SQL runs after activation. JSON is used before activation.':'Source for the density calculation.');
   if(ds)ml(y,k,p);
-  else q('#extra').innerHTML=`<small>${rows.filter(r=>gain(r,y)>0).length} grew · ${rows.filter(r=>gain(r,y)<0).length} fell · ${rows.filter(r=>gain(r,y)===0).length} unchanged. Density uses total population divided by total area. <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/measure_additivity/">Data Atlas · Additivity</a></small>`;
+  else q('#extra').innerHTML=`<small>${rows.filter(r=>gain(r,y)>0).length} grew · ${rows.filter(r=>gain(r,y)<0).length} fell · ${rows.filter(r=>gain(r,y)===0).length} unchanged. Density uses total population divided by total area.</small>`;
+  routeLessons(root);
  }
  function ml(y,k,p){
    const f=A.features, e=A.errors[k], a=A.years[y],h=A.halves;
@@ -548,11 +669,11 @@ start().catch(reportError);
    node.innerHTML=`<div class="note"><strong>Feature evaluation · Population density</strong> Across 300 forecasts, adding prior density reduced linear regression error from ${num(f.test.base.mae,3)} to ${num(f.test.density.mae,3)} percentage points. The three-year average still led at ${num(data.scores.average,3)}. The extra feature increased error in 2024.</div>
    <details><summary>Seven growth forecasts and the density test</summary>
    <div class="scroll">${table(['Method','Test MAE (pp)','MAE / km²'],Object.keys(data.models).sort((a,b)=>data.scores[a]-data.scores[b]).map(m=>[data.models[m],num(data.scores[m],3),num(A.errors[m].perkm,3)]))}</div>
-   <p>Each model uses preceding growth rates. The additional comparison holds the three lags fixed and adds log density from the previous 1 January. Train through 2021 for validation, then through 2023 for testing. Lower mean absolute error (MAE) is better.</p>
+   <p>Each model uses preceding growth rates. The additional comparison holds the three lags fixed and adds log density from the previous 1 January. Train through 2021 for validation, then through 2023 for testing. Lower mean absolute error (MAE) is better. <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/model_evaluation/">Atlas · Model evaluation</a></p>
    <div class="scroll">${table(['Linear regression','2022–23','2024','2025','2026','2024–26'],['base','density'].map(m=>[m==='base'?'Rates only':'Rates + density',num(f.validation[m].mae,3),...[2024,2025,2026].map(t=>num(f.test[m].byyear[t],3)),num(f.test[m].mae,3)]))}</div>
    <p>Errors in percentage points (pp) weight each municipality equally. Multiplying the rate error by prior density and dividing by 100 converts it to people per km².</p></details>
    <details><summary>Density, growth and forecast errors</summary>
-   <p>For ${y}, previous density and subsequent growth have Pearson r = ${num(a.r,3)} and Spearman ρ = ${num(a.rank,3)}. Regressing growth on log₂ density gives ${sign(a.slope)} pp per doubling. These associations do not establish cause.</p>
+   <p>For ${y}, previous density and subsequent growth have Pearson r = ${num(a.r,3)} and Spearman ρ = ${num(a.rank,3)}. Regressing growth on log₂ density gives ${sign(a.slope)} pp per doubling. These associations do not establish cause. <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/covariance_correlation/">Atlas · Correlation</a></p>
    <p>Split municipalities once at the 2011 median density. Each half has 50 places. Growth is the mean of individual 2011–26 changes. Declines and errors cover 150 observations per half in 2024–26.</p>
    <div class="scroll">${table(['2011 half','Growth','Median density 2011 → 2026','Declines',data.models[k]+' MAE'],['lower','upper'].map(t=>[t,num(h[t].mean,1)+'%',num(h[t].start,1)+' → '+num(h[t].end,1),h[t].declines+' / 150',num(e[t],3)+' pp']))}</div>
    <p>The lower half grew faster in percentage terms while the gap in median residents per km² widened. Correlation between prior density and absolute forecast error for ${data.models[k]} is ${num(e.correlation,3)}.</p></details>
@@ -560,7 +681,7 @@ start().catch(reportError);
    <p>${p.municipality} belongs to group ${A.local[p.code].group+1}. K-means uses standardised log density in 2023, mean growth and growth volatility over 2012–23. Groups are ordered by median density. The growth-only profiles below use different inputs.</p>
    <div class="scroll">${table(['Group','Places','Median / km²','Mean growth','Volatility (pp)','2024–26 growth'],A.clusters.map((c,i)=>[i+1,c.n,num(c.median,1),num(c.growth)+'%',num(c.sd),num(c.future)+'%']))}</div>
    <p>Adding previous density to the logistic model changed test AUC from ${num(f.test.base.auc,3)} to ${num(f.test.density.auc,3)} and Brier score from ${num(f.test.base.brier,3)} to ${num(f.test.density.brier,3)}. Higher AUC and lower Brier are better. Discrimination remains weak. The original 15% alert rule caught 6 of 45 declines with 16 false alarms. Map probabilities use that original model.</p>
-   <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/model_evaluation/">Data Atlas · Model evaluation</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/clustering/">Clustering</a></details>`;
+   <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/clustering/">Atlas · Clustering</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/">Alert thresholds</a></details>`;
    node.querySelectorAll('details').forEach((d,i)=>d.open=!!open[i]);
  }
  const town=$('town')||$('place'),date=ds?$('period'):$('year'),scope=$('region')||$('canton')||$('cant');

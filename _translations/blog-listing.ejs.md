@@ -13,6 +13,9 @@
       <% if (item.description) { %><p><%= item.description %></p><% } %>
     </div>
   </div>
+  <% if (item['atlas-image']) { %>
+  <a class="blog-image" href="<%= item.path %>"><img src="<%= item['atlas-image'] %>" alt="<%= item['atlas-image-alt'] || '' %>" loading="lazy" width="1000" height="1500"></a>
+  <% } %>
 </article>
 ```
 <% } %>

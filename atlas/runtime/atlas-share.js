@@ -41,7 +41,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyOpen: "Copy text and open", pasteCopied: "Text copied. Paste it into the publication.",
       popupBlocked: "Text copied, but the sharing window was blocked. Open it using the platform link.",
       redditText: "Reddit text post", redditBody: "Copy Reddit body",
-      manualHelp: "Paste copied text where needed. For Reddit, copy the title and body if they are not prefilled; select the suggested topic in Threads if needed.",
+      openImage: "Open share image to attach",
+      manualHelp: "LinkedIn and Facebook share the link only: use Copy text and open, then paste. Reddit link posts do not include a body; use the text post or copy its title and body. Link previews depend on each platform; attach the image manually if needed. Select the suggested Threads topic if necessary.",
     },
     fr: {
       share: "Partager", shareImage: "Partager l’image et le lien", shareLink: "Partager le lien",
@@ -72,7 +73,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyOpen: "Copier le texte et ouvrir", pasteCopied: "Texte copié. Collez-le dans la publication.",
       popupBlocked: "Texte copié, mais la fenêtre a été bloquée. Ouvrez-la avec le lien de la plateforme.",
       redditText: "Publication texte Reddit", redditBody: "Copier le corps Reddit",
-      manualHelp: "Collez le texte copié si nécessaire. Sur Reddit, copiez le titre et le corps s’ils ne sont pas préremplis ; sélectionnez le sujet suggéré sur Threads si nécessaire.",
+      openImage: "Ouvrir l’image à joindre",
+      manualHelp: "LinkedIn et Facebook partagent uniquement le lien : utilisez Copier le texte et ouvrir, puis collez le texte. Les liens Reddit n’incluent pas de corps ; utilisez une publication texte ou copiez le titre et le corps. Les aperçus dépendent des plateformes ; joignez l’image si nécessaire. Sur Threads, sélectionnez le sujet suggéré si besoin.",
     },
     de: {
       share: "Teilen", shareImage: "Bild und Link teilen", shareLink: "Link teilen",
@@ -103,7 +105,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       copyOpen: "Text kopieren und öffnen", pasteCopied: "Text kopiert. Fügen Sie ihn in den Beitrag ein.",
       popupBlocked: "Text kopiert, aber das Fenster wurde blockiert. Öffnen Sie es über den Plattform-Link.",
       redditText: "Reddit-Textbeitrag", redditBody: "Reddit-Text kopieren",
-      manualHelp: "Fügen Sie kopierten Text bei Bedarf ein. Kopieren Sie bei Reddit Titel und Text, falls sie nicht vorausgefüllt sind; wählen Sie bei Threads gegebenenfalls das vorgeschlagene Thema.",
+      openImage: "Bild zum Anhängen öffnen",
+      manualHelp: "LinkedIn und Facebook teilen nur den Link: Nutzen Sie Text kopieren und öffnen und fügen Sie den Text ein. Reddit-Linkbeiträge enthalten keinen Beitragstext; nutzen Sie einen Textbeitrag oder kopieren Sie Titel und Text. Linkvorschauen hängen von der Plattform ab; hängen Sie das Bild bei Bedarf an. Wählen Sie bei Threads gegebenenfalls das vorgeschlagene Thema.",
     },
   };
   const text = labels[language?.toLowerCase().split("-")[0]] || labels.en;
@@ -198,7 +201,12 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   redditBody.textContent = text.redditBody;
   const manualHelp = doc.createElement("p");
   manualHelp.textContent = text.manualHelp;
-  actions.append(redditText, redditTitle, redditBody, manualHelp);
+  const openImage = doc.createElement("a");
+  openImage.textContent = text.openImage;
+  openImage.className = "atlas-share-download";
+  openImage.target = "_blank";
+  openImage.rel = "noopener noreferrer";
+  actions.append(redditText, redditTitle, redditBody, openImage, manualHelp);
   const status = doc.createElement("p");
   status.setAttribute("role", "status");
   const preview = doc.createElement("figure");
@@ -529,9 +537,13 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     renderEditor();
     if (page.previewImage) {
       previewLink.href = page.previewSource || page.previewImage;
+      openImage.href = previewLink.href;
       previewImage.alt = page.previewAlt || text.preview;
       previewImage.src = previewLink.href;
+    } else {
+      openImage.removeAttribute("href");
     }
+    openImage.hidden = !page.previewImage;
     updatePlatforms();
     if (!links.Pinterest.hidden && drafts.pinterest.media.trim() && pinterestConsentAllowed(doc) &&
         !pinterestScriptRequested && typeof window.PinUtils?.pinOne !== "function") {

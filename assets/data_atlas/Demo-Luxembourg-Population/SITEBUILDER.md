@@ -1,4 +1,12 @@
-# Pagebuilder · Luxembourg Population · v214
+# Pagebuilder · Luxembourg Population · v223
+
+## v223 · From a demo to its Atlas lesson
+
+- Deploy both demo entry pages with the full `Demo-Luxembourg-Population/` folder. Refresh `demo.css`, `demo.js` and all ten saved reports together. Show the method once, with implementation details in the guide, notebook instructions under setup and interactive results at the top. Do not wrap either demo in another title or banner.
+- Keep the Atlas shortcut in the title row on phones and desktops. It follows the active method. The link beside the map follows the selected measure. The DS/ML analysis tabs also link to their matching lesson. The full lifecycle remains in the guide.
+- Open lessons in a separate tab with `target="_blank" rel="noopener"`. If the host embeds a demo, allow the report frame to open links. Keep the report mounted when a lesson opens so returning to the demo preserves filters, code and position. Leave the isolated code runner sandbox unchanged.
+- Production uses `https://www.data-science.lu/data-atlas/<lesson>/`. Preserve the fragment of each Further Reading URL. For a local file or a test server, keep the packaged reader and its catalogue beside the demo directory. Links then resolve to `index.html#<lesson-or-topic>`. Preserve the wrapper's asset base. When regenerating reports, include the updated `density-view.js` via `publish-density.py` and keep `ds/panel.html` and `ds/present.js` together.
+- Check every method on each demo. Select Esch-sur-Alzette and Residents / km², open the lesson on ratios and return to the same selection. In DS/ML change the map to Decline probability and follow the alert threshold link. In the lower analysis choose Correlation and verify the link changes to Correlation and covariance. Follow an Atlas link back to the DS/ML clustering report and check the active topic.
 
 ## v214 update from v213
 

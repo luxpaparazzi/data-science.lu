@@ -1,5 +1,5 @@
 ---
-pagetitle: "Luxembourg | Where to review service capacity"
+pagetitle: "Luxembourg Population (BI) | Where to review service capacity"
 lang: en-GB
 jupyter: python3
 editor: visual
@@ -15,78 +15,63 @@ format:
 
 ```{python}
 #| output: asis
-# Quarto runs this Python cell in the folder containing present.qmd.
+# Quarto runs Python once, when we publish this report.
 from pathlib import Path
 from html import escape
 import json
 
-# 1. Load the notebook export. JSON keeps leading zeros in the area codes.
-data = Path("municipalities.json").read_text(encoding="utf-8")
-rows = json.loads(data)
+# The BI notebook exports a two-year brief and a complete municipal history.
+brief = json.loads(Path("municipalities.json").read_text(encoding="utf-8"))
+rows = json.loads(Path("data/rows.json").read_text(encoding="utf-8"))
+by_code = {row["code"]: row for row in rows}
+assert len(rows) == len(by_code) == len(brief) == 100
+assert {row["code"] for row in brief} == set(by_code)
+for record in brief:
+    place = by_code[record["code"]]
+    assert record["municipality"] == place["municipality"]
+    assert record["prior"] == place["y2025"]
+    assert record["current"] == place["y2026"]
 
-# 2. Read the stylesheet and embed it in the offline report.
+# Each January is a separate stock. Sum places first and then divide.
+years = range(2011, 2027)
+def totals(group):
+    return [sum(r[f"y{year}"] for r in group) for year in years]
+
+def measure(counts, i):
+    previous, current = counts[i-1:i+1]
+    change = current - previous
+    return change, 100 * change / previous
+
+country = totals(rows)
+assert country[-2:] == [681973, 690959]
+history = {r["code"]: totals([r]) for r in rows}
+cantons = sorted({r["canton"] for r in rows})
+groups = {"": rows}
+for canton in cantons:
+    groups[canton] = [r for r in rows if r["canton"] == canton]
+assert len(cantons) == 12
+
 css = Path("present.css").read_text(encoding="utf-8")
-print(f"<style>{css}</style>")
-
-# 3. Read the browser controls now. Insert them after the selectors below.
 javascript = Path("present.js").read_text(encoding="utf-8")
-
-# Check that each of the 100 municipalities appears once.
-codes = set()
-for row in rows:
-    codes.add(row["code"])
-assert len(codes) == len(rows) == 100
-
-# Recalculate the indicators from the two January population counts.
-for row in rows:
-    row["change"] = row["current"] - row["prior"]
-    row["growth"] = 100 * row["change"] / row["prior"]
-
-# Sum the two snapshots separately. Keep losses as a positive magnitude.
-total = 0
-previous_total = 0
-declines = []
-loss = 0
-for row in rows:
-    total += row["current"]
-    previous_total += row["prior"]
-    if row["change"] < 0:
-        declines.append(row)
-        loss -= row["change"]
-
-gain = total - previous_total
-national_rate = 100 * gain / previous_total
-assert (total, gain, loss) == (690959, 8986, 318)
+print(f"<style>{css}</style>")
 ```
 
 ```{python}
 #| output: asis
-# Separate the largest increases in residents from the fastest growth rates.
-def resident_change(place):
-    return place["change"]
-
-def growth_rate(place):
-    return place["growth"]
-
-by_gain = sorted(rows, key=resident_change, reverse=True)
-by_growth = sorted(rows, key=growth_rate, reverse=True)
-leaders = by_gain[:3]
-added = sum(r["change"] for r in leaders)
+# Solve the national planning question before offering local comparisons.
+gain, _ = measure(country, len(country) - 1)
+ordered = sorted(rows, key=lambda r: r["y2026"] - r["y2025"], reverse=True)
+leaders = ordered[:3]
+added = sum(r["y2026"] - r["y2025"] for r in leaders)
 names = [escape(r["municipality"]) for r in leaders]
-fastest = by_growth[0]
-
 print(f"""
 <header>
   <small>LUXEMBOURG / SERVICE PLANNING / 2026</small>
-  <h1>Three municipalities accounted for {added / gain:.0%} of Luxembourg’s net growth</h1>
-  <p>{names[0]} City, {names[1]} and {names[2]} added {added:,} residents.
-  Check local queues and available places before expanding services.</p>
+  <h1>Three municipalities accounted for {added / gain:.0%} of national growth</h1>
+  <p>{names[0]} City, {names[1]} and {names[2]} added {added:,} residents
+  between January 2025 and January 2026. Start the capacity review here and
+  check service use before committing funds.</p>
 </header>
-<div class="stats">
-  <div><b>{total:,}</b>Residents on 1 January 2026</div>
-  <div><b>{gain:+,}</b>Annual change ({national_rate:+.2f}%)</div>
-  <div><b>{len(declines)} of {len(rows)}</b>Municipalities lost residents</div>
-</div>
 """)
 ```
 
@@ -94,84 +79,124 @@ print(f"""
 
 ```{python}
 #| output: asis
-# Prepare three rankings. The browser only switches between prepared results.
-print(f'{names[0]} City added the most residents. '
-      f'{fastest["municipality"]} grew fastest at {fastest["growth"]:.2f}%, '
-      f'adding {fastest["change"]:,} residents to a smaller base.\n')
-
-rankings = {
-    "gain": by_gain[:5],
-    "growth": by_growth[:5],
-    "loss": sorted(declines, key=resident_change)[:5],
-}
+# Precompute each year's peer ranking at national and canton level.
+# Codes break ties consistently with the order in the annual extract.
+reports = {}
+for scope, group in groups.items():
+    counts = totals(group)
+    reports[scope] = {"history": counts, "years": {}}
+    for i, year in enumerate(years):
+        if i == 0:
+            continue  # 2011 supplies the first denominator.
+        changes = {r["code"]: measure(history[r["code"]], i) for r in group}
+        growing = [key for key, (gain, _) in changes.items() if gain > 0]
+        shrinking = [key for key, (gain, _) in changes.items() if gain < 0]
+        rankings = {
+            "gain": sorted(growing, key=lambda k: -changes[k][0])[:10],
+            "growth": sorted(changes, key=lambda k: -changes[k][1])[:10],
+            "loss": sorted(shrinking, key=lambda k: changes[k][0])[:10],
+            "pop": sorted(changes, key=lambda k: -history[k][i])[:10],
+        }
+        added = sum(changes[k][0] for k in growing)
+        lost = -sum(changes[k][0] for k in shrinking)
+        change, growth = measure(counts, i)
+        assert added - lost == change
+        reports[scope]["years"][year] = {
+            "up": len(growing), "down": len(shrinking),
+            "unchanged": len(group) - len(growing) - len(shrinking),
+            "added": added, "lost": lost, "change": change, "growth": growth,
+            "share": 100 * counts[i] / country[i], "rankings": rankings,
+        }
 ```
 
 ```{=html}
-<label>Rank by
-  <select id="rank">
-    <option value="gain">Residents added</option>
-    <option value="growth">Percentage growth</option>
-    <option value="loss">Residents lost</option>
-  </select>
-</label>
+<div class="filters">
+  <label>Year ending 1 January<select id="year"></select></label>
+  <label>Canton<select id="canton"></select></label>
+  <label>Rank by
+    <select id="rank">
+      <option value="gain">Residents added</option>
+      <option value="growth">Percentage growth</option>
+      <option value="loss">Residents lost</option>
+      <option value="pop">Residents</option>
+    </select>
+  </label>
+</div>
+<p id="scope"></p>
+<div class="stats" aria-live="polite">
+  <div><b id="population"></b><span id="previous"></span></div>
+  <div><b id="gain"></b><span id="rate"></span></div>
+  <div><b id="updown"></b><span id="steady"></span></div>
+</div>
+<p id="summary"></p>
+<p id="comparison"></p>
 <div id="bars" aria-live="polite"></div>
-<small>Top five · January 2025 to January 2026. Each scale starts at zero.</small>
+<small id="barNote"></small>
 ```
 
 ## Check a municipality
 
 ```{python}
 #| output: asis
-# Compare each place with the national rate in percentage points.
+# Rates are on the same scale. Subtract them to obtain percentage points.
+places = []
 for r in rows:
-    difference = r["growth"] - national_rate
-    direction = "above" if difference > 0 else "below"
-    r["comparison"] = (
-        f'{r["prior"]:,} residents in 2025 → {r["current"]:,} in 2026. '
-        f'Growth was {abs(difference):.2f} percentage points {direction} the national rate.'
-    )
+    values = history[r["code"]]
+    annual = {}
+    for i, year in enumerate(years):
+        if i == 0:
+            continue
+        change, rate = measure(values, i)
+        difference = rate - reports[""]["years"][year]["growth"]
+        annual[year] = {
+            "change": change, "growth": rate, "difference": difference,
+            "share": 100 * values[i] / country[i],
+        }
+    places.append({
+        "code": r["code"], "municipality": r["municipality"],
+        "canton": r["canton"], "history": values, "years": annual,
+    })
 
-print(f'The growing municipalities gained {gain + loss:,} residents. '
-      f'The {len(declines)} shrinking municipalities lost {loss:,}.\n')
-
-# Embed only the approved public figures needed by the two selectors.
-def place_name(place):
-    return place["municipality"]
-
-# Link each ranking to its records using stable municipal codes.
-ranking_codes = {}
-for key, group in rankings.items():
-    ranking_codes[key] = []
-    for place in group:
-        ranking_codes[key].append(place["code"])
-
-snapshot = {"places": sorted(rows, key=place_name), "rankings": ranking_codes}
-print('<div id="snapshot" hidden data-json="' + escape(json.dumps(snapshot)) + '"></div>')
+snapshot = {"places": places, "reports": reports, "years": list(years)}
+encoded = json.dumps(snapshot, ensure_ascii=False, separators=(",", ":"))
+print('<div id="snapshot" hidden data-json="' + escape(encoded) + '"></div>')
 ```
 
 ```{=html}
 <label>Municipality <select id="place"></select></label>
 <div id="detail" aria-live="polite"></div>
+<h3 id="historyTitle"></h3>
+<div id="trend"></div>
+<p id="readout"></p>
+<details class="trendTable">
+  <summary>Compare annual counts for the municipality, canton and country</summary>
+  <div class="tableScroll"><table>
+    <thead><tr><th>1 January</th><th id="placeName"></th><th id="cantonName"></th><th>Country</th></tr></thead>
+    <tbody id="yearTable"></tbody>
+  </table></div>
+</details>
+<small>Population on 1 January. Bars start at zero. Select a year to update the comparison. The first count in 2011 supplies the starting point for 2012.</small>
 ```
 
 ```{python}
 #| output: asis
-# The browser runs this script once the public data and both menus exist.
+# The browser changes the view without running Python or querying a server.
 print(f"<script>{javascript}</script>")
 ```
 
 ## What should change in the next planning cycle?
 
-1. **Operations** should compare the five largest gains with local service usage, waiting times and capacity.
-2. **Finance** should check whether smaller, fast-growing places can accommodate the increase before approving permanent spending.
-3. **Planning** should retain the three-year average as the forecasting benchmark. In the notebook’s 2024–2026 tests its mean absolute error was 1.21 percentage points, slightly below regression (1.24) and a decision tree (1.29).
+1. **Operations** should compare places adding the most residents with actual service usage, waiting times and capacity.
+2. **Finance** should check whether smaller, fast-growing places have enough spare capacity to absorb the increase.
+3. **Reporting** should verify area codes, boundaries and national totals before updating the briefing.
 
-Population counts alone cannot explain why people moved or establish unmet demand.
-The calculations use municipal records only. Annual growth divides the change by the previous population.
+Population counts alone cannot explain why a place grew or establish unmet demand. Each record describes one municipality on 1 January. Add the municipal counts separately at each date, then divide the change by the earlier total.
 
-Source · [STATEC annual population](https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile)
+[Continue to Luxembourg Population (DS/ML)](../demos/luxembourg-population-ds-ml/index.html){target="_top"} to compare growth patterns and test how well earlier years anticipate later changes.
 
-[Follow the analysis](https://www.data-science.lu/data-atlas/data_analytics_lifecycle/) ·
-[How Quarto publishes the report](https://www.data-science.lu/data-atlas/scientific_publishing/) ·
-[Chart design](https://www.data-science.lu/data-atlas/data_visualization_principles/) ·
-[CMS publishing](https://www.data-science.lu/data-atlas/cms_architectures/)
+Source · [STATEC annual population](https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile){target="_blank" rel="noopener"}
+
+[Define a KPI](https://www.data-science.lu/data-atlas/kpis_performance_measurement/){target="_blank" rel="noopener"} ·
+[Compare time periods](https://www.data-science.lu/data-atlas/time_intelligence/){target="_blank" rel="noopener"} ·
+[Choose a drill-down](https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/){target="_blank" rel="noopener"} ·
+[Publish with Quarto](https://www.data-science.lu/data-atlas/scientific_publishing/){target="_blank" rel="noopener"}

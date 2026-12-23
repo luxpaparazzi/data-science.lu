@@ -503,8 +503,11 @@ function projectBlock(v){
     '<div class="projectGrid">'+project.stages.map(stageLessons).join('')+'</div></div>';
  }
  const rows=routeItems.filter(r=>r.subject===v.id);
- if(!rows.length&&v.population_examples)return '<div class="journey"><strong>'+link(byId.get(project.overview),'Luxembourg Population')+'</strong> · <a href="demos/luxembourg-population/index.html" target="_blank" rel="noopener">Compare the five published views</a></div>';
- return rows.length?'<div class="journey"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong> &nbsp; '+rows.map(r=>exampleLink(r)).join(' · ')+'</div>':'';
+ const placement=v.population_demo;
+ const page=placement&&[project.demo_page,...(catalog.demo_pages||[])].find(p=>p.id===placement.page_id);
+ const destination=page?'<a target="_blank" rel="noopener" href="'+esc(page.demo_path+placement.settings)+'">'+esc(page.name)+' · '+esc(placement.label)+'</a>':'';
+ if(!rows.length&&!v.population_examples&&!page)return '';
+ return '<div class="journey"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong> &nbsp; '+[...rows.map(r=>exampleLink(r)),destination].filter(Boolean).join(' · ')+'</div>';
 }
 function projectNav(e){
  const i=stepMap.get(e.id);if(i===undefined)return '';
@@ -733,12 +736,16 @@ $('choices').onchange=e=>{
  if(page)pane.scrollTop=page.offsetTop+Math.min(offset,page.offsetHeight-1);
 };
 
+function comparison(v){
+ if(!v.technology_choice)return '';
+ return '<h2>When to choose '+esc(v.name)+'</h2><table style="width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere"><thead><tr><th style="width:21%">Alternative</th><th>Use '+esc(v.name)+'</th><th>Use the alternative</th></tr></thead><tbody>'+v.technology_choice.map(row=>'<tr>'+row.map((x,i)=>'<td style="vertical-align:top;padding:.45em;border-bottom:1px solid #c7dce0">'+(i?esc(x):'<strong>'+esc(x)+'</strong>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(v.library_guide?'<details><summary style="cursor:pointer;padding:12px 0;font-weight:bold">Python libraries by task</summary>'+v.library_guide.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'');
+}
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
  if(v.intro){
   page.className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
-  page.innerHTML=headline(v)+(v.path?`<figure>${art(edition(v))}</figure>`:"")+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  page.innerHTML=headline(v)+(v.path?`<figure>${art(edition(v))}</figure>`:"")+`<p>${esc(v.intro)}</p>${comparison(v)}`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   page.innerHTML+=architectureBlock(v)+benchBlock(v)+toolSection(v)+references(v);pane.append(page);continue
  }

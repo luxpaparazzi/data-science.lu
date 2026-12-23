@@ -783,3 +783,95 @@ header .wrap > .line {min-height:34px}
   #work #about {line-height:1.3;padding-bottom:5px}
   #work #out {max-height:78px}
 }
+
+/* Common navigation and method guide for both technical workflows. */
+header .wrap>.line {min-height:40px}
+.cross {display:flex;gap:7px 16px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.cross a {text-decoration:none;font-size:13px}
+.cross a:hover{text-decoration:underline}
+.workflow{margin:2px 0 5px;padding:0 12px;border:1px solid #c9dedf;background:#e7f3f1;border-radius:6px;color:#114848;font-size:14px}
+.workflow summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0;gap:3px 12px;cursor:pointer}
+.workflow summary span{font-weight:600}
+.workflow summary b{font-size:13px;color:#005d5a}
+.workflow summary b::after{content:" +"}
+.workflow[open] summary b::after{content:" −"}
+.stageList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:15px;margin:12px 0}
+.stageList>div{border-top:1px solid #b5cdcd}
+.stageList h3{margin:8px 0 4px;color:#113e56;font-size:15px}
+.workflow p{color:#2c5362;margin:4px 0 6px}
+.workflow .atlasLinks{font-size:13px}
+.workflow .step{font-weight:650}
+#match:empty{display:none}
+#work{--pane:max(515px,calc(100dvh - 211px))}
+#dash{min-height:36px}
+@media(max-width:980px){
+  header .wrap>.line{min-height:unset;padding:3px 0}
+  .cross{margin-left:0}
+  #dash{min-height:unset}
+  #work{--pane:max(450px,calc(100dvh - 258px))}
+  #dash #tip{font-size:13px;flex-basis:100%}
+  #work .paneTitle{padding:5px}
+  #scale li span:last-child:before{content:none}
+}
+@media(max-width:600px){
+  #work{--pane:max(440px,calc(100dvh - 311px))}
+  .cross a,.workflow summary span{font-size:13px}
+  .workflow{padding:0 9px}
+  #dash h2{flex:1}
+  #dash #downloads{margin-right:auto;margin-left:0}
+  #dash #tip{font-size:12px}
+  #shareDemo {font-size:13px}
+  #work #steps button{font-size:12px}
+}
+
+@media(max-width:600px){
+  .cross{gap:4px 12px}
+  .cross a{font-size:12px}
+  .workflow summary{font-size:12px}
+}
+
+@media(max-width:600px){
+  .workflow:not([open]) summary span,#dash #tip{display:none}
+  .workflow summary{min-height:35px}
+  .cross{gap:4px 10px}.cross a{font-size:12px}
+  #work{--pane:max(490px,calc(100dvh - 235px))}
+  #shareURL{font-size:16px}
+  nav a{min-height:37px;display:grid;place-items:center}
+}
+
+/* Let the report take the larger share. Keep both single-pane states intact. */
+@media(min-width:981px){
+  #work[data-view="both"]{grid-template-columns:clamp(300px,27%,440px) 32px minmax(0,1fr)}
+  #work.report[data-view="both"]{grid-template-columns:clamp(290px,25%,420px) 32px minmax(0,1fr)}
+  #work[data-view="both"] #steps button{overflow-wrap:anywhere;min-width:0}
+  #work[data-view="both"] #sourceFiles{min-width:0}
+  #work[data-view="both"] #sourceFiles button{font-size:12px;padding:4px 6px}
+}
+#methodBar{display:none}
+@media(max-width:980px){
+  header .wrap{padding-block:5px}
+  header h1{font-size:clamp(15px,4.2vw,18px)}
+  nav,#dash h2,#dash #tip,#methodBar .workflow summary span{display:none}
+  #methodBar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:start;margin-bottom:5px}
+  #methodPicker,#methodBar summary,#methodBar #shareDemo{min-height:42px}
+  #methodPicker{width:100%;font:600 16px system-ui;background:#143d52;color:white;border:1px solid #143d52;border-radius:6px;padding:0 6px}
+  #methodBar #shareDemo{grid-column:3;grid-row:1;margin:0;padding:5px 10px}
+  #methodBar .workflow{grid-column:2;grid-row:1;margin:0;padding:0 9px;border:none}
+  #methodBar .workflow[open]{grid-column:1/-1;grid-row:2}
+  #methodBar .workflow summary{justify-content:center}
+  #methodBar .workflow[open] summary{justify-content:flex-start}
+  #methodBar .cross{justify-content:flex-start;gap:5px 12px}
+  #methodBar .cross a{color:#005d5a;font-size:13px;padding:5px 0}
+  #methodBar #match{margin:5px 0;gap:4px}
+  #methodBar #match button{min-height:36px}
+  #dash:not(:has(#downloads:not([hidden]))){display:none}
+  #dash #downloads{margin-bottom:5px}
+  #work{--pane:max(420px,calc(100dvh - 106px))}
+  #work[data-view=result] #rightTools:not(:has(button,select,a)){display:none}
+  #work #rightTools:has(button,select,a){min-height:40px;height:auto}
+}
+@media(max-width:365px){
+  #methodBar{gap:4px}
+  #methodBar #shareDemo{padding-inline:7px}
+  #methodBar #shareDemo svg{display:none}
+}

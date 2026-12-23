@@ -36,6 +36,7 @@ for i,part in enumerate(re.split(r"(```\{python\}.*?```)",qmd,flags=re.S)):
     text = (escape(part[:part.index(chr(10))+1]) + colour(part.split(chr(10),1)[1][:-3],lexer) + chr(96)*3) if i%2 else colour(part,lexer)
     parts.append(f'<article{anchor}><label>{title}</label><pre>{text}</pre></article>')
 save('present.qmd','', ''.join(parts))
+(src/'map.js').write_text('window.lessonMap='+ (root/'data/map.json').read_text()+';')
 (src/'rows.js').write_text('window.lessonRows='+ (root/'data/rows.json').read_text()+';')
 
 # Pre-render the actual files for instant, read-only viewing, even offline.
@@ -45,3 +46,6 @@ for filename, lexer in [('present.css', CssLexer), ('present.js', JavascriptLexe
     content = (root / filename).read_text(encoding='utf-8')
     save(filename, '', '<article><label>' + filename + '</label><pre>'
          + colour(content, lexer) + '</pre></article>')
+save('rows.json', '', '<article><label>data/rows.json</label><pre>'
+     + colour(json.dumps(json.loads((root/'data/rows.json').read_text()), ensure_ascii=False, indent=2), JsonLexer)
+     + '</pre></article>')

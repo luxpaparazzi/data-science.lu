@@ -6,6 +6,16 @@ This is the single instruction file for Atlas content, diagrams, examples, the r
 
 Start from templates/full-demo/ and use Demo-Luxembourg-Population/ as the worked reference. Follow the draft README and SITEBUILDER checklist. A single technology is a complete demo. In that case omit technology tabs, comparison language, engine comparisons and unused dependencies. Add a comparison only when the same question can be answered meaningfully in several ways. Keep interface patterns, accessible source views, current-settings sharing, targeted metadata and standalone landscape and portrait share images consistent across demos. Never publish the draft itself.
 
+## Technology introductions
+
+For languages, libraries, tools, platforms and architectures, start with a plain definition, the mechanism that distinguishes the technology and a concrete reason to choose it. Explain a practical limitation and when a credible alternative fits better. Name complementary tools where relevant. A small syntax example or diagram should demonstrate the mechanism.
+
+Keep the opening independent of a case study. Reserve business questions, dataset names, numerical findings, setup steps and file paths for the worked example or exercise after the explanation. Apply the same order to the subtitle, diagram, portrait, downloads, print edition and sharing previews. Check the first screen at desktop and mobile widths. Read the opening without the exercise and verify that it still explains the technology.
+
+For mathematics introduce notation and the general formula before values. For analytical methods state the purpose and assumptions before the example. Demos may organise a technical walkthrough around shared data. Studies lead with a public finding and link to the demo for implementation details.
+
+The reader renders optional technology_choice rows from infographics.json after intro and before the exercise. Each row gives the alternative, when to choose the featured technology and when to choose the alternative. Optional library_guide paragraphs explain the ecosystem in a compact disclosure. Keep the table readable on narrow screens and include it in print.
+
 ## Before publishing a lesson
 
 1) Identify what the reader will understand or be able to do. Name that concept in the title. Give a definition, explain why it matters, then introduce the example. If the page merely repeats another lesson with different figures, incorporate the example into the existing lesson.
@@ -675,10 +685,10 @@ Keep Further Reading method-led. Place Monte Carlo simulation and linear program
 
 ## Publishing updates from v178
 
-Use Open Data to Decision Making as the applied project heading. Keep the 36-step notebook, its data and the business-facing Quarto source and HTML together. Resolve project_files from the lifecycle page. Reconcile all figures with the saved snapshot. Verify the business page offline. Explain capabilities and limitations before collapsed tool lists. Keep tool introductions independent of the worked case unless the case is necessary. Distinguish build-time generation, browser JavaScript and services needed at request time. Mention both Wagtail and django CMS in the CMS comparison. Lead with labelled charts of measured browser times and stored size in the web and print versions. Use benchmark.charts for the SVG paths and storage_rows for decimal MB. Preserve accessible exact values under a disclosure. Rebuild all charts and the vertical version if the measured data change.
+Use Open Data to Decision Making as the applied project heading. Preserve the 36-step reference notebook and its data under Demo-Luxembourg-Population/lifecycle/. Keep the BI report source and HTML in the parent folder. Resolve project_files from the lifecycle page. Reconcile all figures with the saved snapshot. Verify the business page offline. Explain capabilities and limitations before collapsed tool lists. Keep tool introductions independent of the worked case unless the case is necessary. Distinguish build-time generation, browser JavaScript and services needed at request time. Mention both Wagtail and django CMS in the CMS comparison. Lead with labelled charts of measured browser times and stored size in the web and print versions. Use benchmark.charts for the SVG paths and storage_rows for decimal MB. Preserve accessible exact values under a disclosure. Rebuild all charts and the vertical version if the measured data change.
 
 ## Demo delivery
-Keep Luxembourg Population sources, prepared data, runtime assets and rendered examples in Demo-Luxembourg-Population. Use action-based names. Pair source and results in all five modes. Stack those on narrow screens. Include direct canonical Atlas lesson URLs on every example. Serve explore.html over static HTTPS. Never require a live notebook kernel, API or remote map service to read the published demo. Keep both diagram orientations and offline mirrors aligned with the architecture field in infographics.json. Check municipal identifiers, yearly totals, shared filters and drill-through before packaging. The change review covers only pages changed since the immediately preceding release.
+Keep Luxembourg Population sources, prepared data, runtime assets and rendered examples in Demo-Luxembourg-Population. Use action-based names. Pair source and results in all five modes. Switch panes with the divider on narrow screens. Include direct canonical Atlas lesson URLs on every example. Serve explore.html over static HTTPS. Never require a live notebook kernel, API or remote map service to read the published demo. Keep both diagram orientations and offline mirrors aligned with the architecture field in infographics.json. Check municipal identifiers, yearly totals, shared filters and drill-through before packaging. The change review covers only pages changed since the immediately preceding release.
 
 ## Diagram labels and navigation
 Use Django as the compact label in diagrams only. Use django CMS for the product and its official link. Explain static delivery and live service before the first colour-coded figure. Keep numbered paths visually distinct and arrows clear of every box. Use descriptive underlined lesson links without standalone arrow glyphs. Keep each demo linked from the lifecycle and publishing overviews, with the return links visible before scrolling.
@@ -693,7 +703,7 @@ Keep the compact demo header and put context below the panes. Omit a second host
 
 ## Demo teaching and publishing rules · v185
 
-- Use one introduction to explain the common population extract and decision. Describe each mode’s distinctive purpose. Preserve five hash routes. Render analyse.ipynb directly with Quarto, saved cell outputs, visible Python and eight stages in the contents. Keep present.qmd as the downloadable business report source. Keep the notebook full width and pair the report with its source.
+- Lead technical demo banners with the methods demonstrated. Keep the summary short and declarative. Explain the common input and the workflow in the expanded panel. Reserve analytical questions for the relevant exercise or result. Apply this to all public and compatibility routes. Describe each mode’s distinctive purpose. Preserve five hash routes. Render the focused notebooks with saved cell outputs and visible Python. The complete eight-stage reference remains in lifecycle/. Keep present.qmd as the downloadable business report source. Keep the notebook full width and pair the report with its source.
 - Show a visible action button per analytical example, never a source dropdown. Keep report filters. Teach the actual commented calculations and queries. Keep the actual Quarto source available. Exclude template HTML, CSS, packaging and maintenance scripts from dashboard lesson controls. Label equivalent examples explicitly. Keep the two offline builds and source/lessons.js synchronised.
 - Before optional DuckDB activation explain the download, unchanged figures, different code and extra comparison. Keep JSON calculations available without SQL. Mark preview versus running SQL, preserve selections when switching and test failure, cache reuse, SQL totals and the 12 canton winners. Only the SQL version implements the extra comparison here. JavaScript could implement it too.
 - After the results compare all five modes on initial transfer, browser work and larger workloads. Distinguish the demo’s complete local copies from production partitioning and server queries. Link the benchmark with its limitations. Give each Atlas link a purpose and keep SITEBUILDER.md and README.md consistent with the shipped demo.
@@ -713,14 +723,14 @@ Keep the compact demo header and put context below the panes. Omit a second host
 1. Use the existing navy #153952 title with its turquoise #23b6ad left edge once per chapter. Keep the chapter contents together and leave a larger gap before the next chapter. Reserve that full-width treatment for chapter starts.
 2. Use pale blue #dcebf3 with dark text for table and code headings. Keep syntax highlighting on the code itself. Give subsections smaller headings. Retain the distinct colours that identify parallel methods, series or interactive controls.
 3. Draw conclusions and interpretation panels on pale mint #e7f3f1 with dark #164454 text, thin #bedbd7 border and normal body weight. Avoid a second title bar. Link only explicit labels and controls. In Data Mining keep the validation chapter under Related and leave the error comparison free of click targets.
-4. Lead with the technical objective. When a lesson opens with a scenario, explain which comparison or method it teaches, then give the decision, why it matters and the relevant inputs. Use italics for the business question and example context. Keep headings, equations, chart scales, code and technical instructions upright. Use the same order in portrait. Avoid adding a scenario to a purely technical reference.
-5. For lessons with lesson_context, technical_objective, business_question and example_data are already visible in both SVGs when embedded_in_svg is true. Do not duplicate them above or below the graphic. Expose them once to assistive technology through the accessible summary. Preserve the catalogue's updated dimensions and percentage hotspots. Rebuild downloadable SVGs, full PNGs and print assets together.
+4. Lead with the technical objective. When an applied analysis introduces a scenario, explain which comparison or method it teaches, then give the decision, why it matters and the relevant inputs. Use italics for the business question and example context. Keep headings, equations, chart scales, code and technical instructions upright. Use the same order in portrait. Avoid adding a scenario to a purely technical reference.
+5. For lessons with lesson_context, technical_objective, the technical_check with its check_label (or business_question for applied analysis) and example_data are already visible in both SVGs when embedded_in_svg is true. Do not duplicate them above or below the graphic. Expose them once to assistive technology through the accessible summary. Preserve the catalogue's updated dimensions and percentage hotspots. Rebuild downloadable SVGs, full PNGs and print assets together.
 
 ## Static demo source and runtime · v188
 
 1. Replace Demo-Luxembourg-Population as a unit. Remove the old vendor/duckdb-mvp.wasm and source/reshape.sql from deployment. Keep the matching Parquet extension under vendor/extensions. Keep the client, worker, licences, engine.json and the versioned engine-*.bin. Serve the packed bytes unchanged without a Content-Encoding header for the original gzip payload. Do not fetch the runtime until the visitor activates SQL or starts the benchmark. If gzip stream decoding is unavailable, keep the JavaScript map and saved benchmark available.
 2. Embed index.html once. Remove any host-injected source tabs, Run button, editor, Open full page link or fullscreen control. Use the packaged divider arrows. The package owns syntax highlighting, file buttons, the right-aligned Run beside Save code, reset and the result preview. Keep this separate from the Atlas Python and SQLite runners.
-3. Preserve same-origin access between index.html and explore.html. Serve JavaScript modules with their proper MIME type. Keep static iframe scripts, downloads and workers available. The edited JavaScript runs in its own sandboxed frame with scripts only and a short-lived blob worker. Never grant that inner scratch frame same-origin access. The SQL runner accepts only names of the three active queries. Do not submit SQL from the page to a server.
+3. Preserve same-origin access between index.html and explore.html. Serve JavaScript modules with their proper MIME type. Keep static iframe scripts, downloads and workers available. The edited JavaScript runs in its own sandboxed frame with scripts only and a short-lived blob worker. Never grant that inner scratch frame same-origin access. The SQL runner accepts only names of the active queries (three for BI or four for DS/ML). Do not submit SQL from the page to a server.
 4. Keep local.js, calculate.js and query.js together. The .sql tabs show generated queries that follow the current filters. Save code exports a snapshot. No static rank.sql, trend.sql or leaders.sql files need to be deployed. Verify activation, 12 leaders, returning to JavaScript, and preserved filters. Test the map on HTTP or HTTPS.
 5. Rebuild Quarto source and dashboard examples with python build-source.py. Preserve source/lessons.js and source/rows.js.
 6. Keep pack-engine.py for upgrades. Run python pack-engine.py /path/to/duckdb-mvp.wasm with the matching version outside the published tree. Verify the manifest, remove obsolete engine payloads, and deploy only the new compressed engine with its matching client, worker and extension. Do not ignore all .wasm files.
@@ -737,69 +747,17 @@ Use blog.html at the Atlas root as the reference for the host blog list. Read bl
 
 Include every infographic that teaches its subject independently. No fixed count. Preserve historic dates when restoring entries. Never fall back to change_type for eligibility. Choose SEO phrases by relevance to the specific lesson. Keep a secondary term only if the page teaches it and it helps readers find the lesson. Remove broad labels, repeated variants, incidental mentions and instructional headings from keyword lists. Keep the existing sharing hashtag lists and platform settings unchanged. Keep both keywords and hashtags off blog cards. Keep search of Atlas lesson bodies independent of blog selection.
 
-## v193 · Demo maintenance
+## Population demonstrations and Studies · v213
 
-## v200 · Demo sharing artwork and metadata
+Use the menu labels and deployment contract in `Demo-Luxembourg-Population/SITEBUILDER.md`. The pagebuilder owns the site navigation. Preserve the existing BI route and compatibility redirect. Use the BI and DS/ML workflows under Demo and the independent Luxembourg Population article under Studies. Never use a technical demo as the default share destination for the article.
 
-Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
-
-Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.platforms for the selected destination. Reserve sharing.text and preferred_hashtags for generic fallback. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
- 
-To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
-
-## v199 · One Share button
-
-1. The demo now owns #shareDemo in index.html. Remove the old extra share action. Preserve this button on all tabs and when code is hidden. It uses device sharing or a copy-link dialog without a host adapter.
-2. To reuse the normal site menu, connect the existing button once after the same-origin frame loads. Adapt the frame and menu names to the host. For a direct page use window instead of demoFrame.contentWindow.
-
-```js
-import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
-const demo = demoFrame.contentWindow;
-demo.openDemoShare = ({ title, text, platforms }, trigger) => openStandardShareMenu({
-  title, text, platforms, trigger, url: currentShareURL(location.href, demo)
-});
-```
-
-3. Use this link for every destination including Copy link. Forward the public query and hash to the embedded demo on arrival. Preserve report filters, tab, layout and selected Quarto file. Exclude edited code and notebook contents.
-4. For the live notebook set demoFrame.contentDocument.getElementById('work').dataset.session to 'live' or 'saved' on each switch. On ?session=live#analyse open the published notebook in JupyterLite without executing cells. The saved view can restore a numbered exercise. A recipient uses their own browser storage.
-5. Check that sharing restores the mode, layout, report page and controls. The map opens with its JavaScript calculation. DuckDB activation remains optional. Keep the workspace height defined in demo.css and omit duplicate Atlas bars above the dashboard.
-
-## v199 · Quarto source buttons
-
-The four filenames switch the read-only source pane. Keep the report mounted. Do not convert these buttons to downloads. Deploy the whole source/ folder including all four highlighted previews. Refresh them using python build-source.py when files change.
-
-## v197 · Quarto
-
-Deploy present.html as a static report. Keep present.qmd, present.js, present.css and municipalities.json as the editable originals. Run python render-brief.py to rebuild with Quarto and Jupyter. Python prepares the rankings and comparisons before publication. The browser only draws and switches the results. The source preview is read-only. The Quarto visual editor is available in [RStudio](https://quarto.org/docs/visual-editor/) and [VS Code](https://quarto.org/docs/tools/vscode/).
-
-## v195 · Notebook controls
-
-Remove the standalone .ipynb download button from the host and demo. Keep analyse.ipynb available to JupyterLite. Use its built-in Save and Export options. Keep the introduction once and preserve all other modes’ downloads.
-
-## v193 · Demo integration
-
-- Replace the demo folder and retain your live JupyterLite integration. Keep the saved and live controls in #rightTools. Remove the obsolete source/analyse.ipynb.html preview and any injected notebook source pane or duplicate notice.
-- Keep one introduction per tab. Use the divider arrows for Quarto, JavaScript, Parquet and DuckDB. Let demo.css size #work and #codePanel. Remove host height caps and clipping on the editor. On mobile the arrows switch panes.
-- Forward the public URL settings to the demo as described in v197.
-- Verify that hiding and restoring code preserves filters, SQL and edits. The Atlas link explains the eight stages of the analysis.
-
-## Live notebooks (pagebuilder implementation)
-
-1. Deploy [JupyterLite](https://jupyterlite.readthedocs.io/) with its Pyodide kernel on static HTTPS hosting. Keep the existing direct Pyodide runner for individual Atlas code blocks. Do not inject a custom cell editor.
-2. On #analyse show analyse.html immediately. Add **Open live notebook** in the result toolbar. Only on request, open analyse.ipynb in JupyterLite’s Notebook interface in that pane. Keep **Saved view** available. Use native cells, Run and Shift+Enter. Do not auto-run code or redirect exercise shortcuts into the live frame.
-3. Publish analyse.ipynb beside sample_data/ with luxembourg_population.csv, lustat_population.xml and area_names.csv. Verify [kernel file access](https://jupyterlite.readthedocs.io/en/stable/reference/contents.html) and [compatible packages](https://jupyterlite.readthedocs.io/en/stable/howto/pyodide/packages.html). Keep the file tree intact.
-4. In a fresh browser restart the kernel and run all 42 code cells in order. Check 690,959 residents and a gain of 8,986, plots, scikit-learn, SQLite, ipywidgets and the PyArrow Parquet round trip. Flag unsupported steps and offer saved results or local JupyterLab. Never label saved output as a successful run.
-
-Keep the packaged introduction once. JupyterLite normally stores notebooks in IndexedDB for this site and browser profile. Clearing site data can remove edits. Use only JupyterLite’s built-in Save and Export actions.
-
-## Demo layout
-
-Copy the entire demo folder. Keep the five tabs directly above the panes and the compact toolbar inside each pane. Keep Python visible before saved outputs. Preserve demo.css, notebook.css, source/source.css and present.css. Offer present.qmd, present.css, present.js and municipalities.json together. The generated present.html remains self-contained.
-
-
-## v196 · Demo page title
-
-Use “Luxembourg Population - Analytics technology comparison” for the host page title, navigation entry and sharing title. Keep the existing URL and the single heading supplied by the demo. Retain “Luxembourg Population” as the dataset and project name.
+- The catalogue holds BI in `applied_project.demo_page`, DS/ML in `demo_pages` and public articles in `study_pages`. Keep the old 36-step lifecycle and its full notebook under `lifecycle/` as the Atlas reference. Each technical demo has its own focused notebook, report and three dashboards. Record the steps, targets and relevant lessons in `workflow`. Resolve `population_demo.page_id` and `settings` back to the corresponding workflow. Check both directions after any topic rename.
+- Keep the compact report in all ten saved views. Rebuild ds/density_analysis.py after the original model exports. Use artwork/render.py for all six population cards. Check study tables and municipal selection at widths from 320 px up.
+- Calculate density with DF_X010 and DF_X021, validate independently against DF_X020 and keep ACT polygons for maps. Run density.py before publication and publish-density.py after rebuilding the reports. Follow the population README for merger mappings and release checks.
+- BI reconciles and publishes the 100 municipal histories in `data/rows.json` and `data/population.parquet`. Keep municipality codes as text. DS/ML reads that handoff and never requires a prior visitor session. Fit in Python and make the predictions and profiles available to all presentations. Compare scores on identical cases, periods and units. Treat validation, test and illustrative projections separately. Check every ranking, test year, threshold and profile across technologies. Keep saved views usable offline.
+- Keep JupyterLite optional and user-initiated. Show saved cells and results first. Preserve native notebook saving and export. Use Pyodide directly in Atlas snippets. Check each notebook in a clean browser with the original relative input paths before claiming browser compatibility. Keep Python, Quarto and generated previews in sync. Preserve labelled source buttons, the split controls and editable JavaScript previews. Keep DuckDB optional on both routes.
+- Publish a study as a self-contained narrative for a general audience. Lead with the finding and reference dates, give meaningful comparisons and a practical local lookup, and identify sources and uncertainties. Limit technical content to a short method note and links back to Demo. Keep the study free of teaching code, model experiments, platform comparisons and benchmarks. Only add an interaction if it answers an analytical question. Recheck all headline numbers, local claims and chart labels against the snapshot.
+- Use one Share action per context. Keep shareable query settings, active modes and allowed layout state. Do not copy notebook contents, code edits or storage. Keep distinct social and Pinterest artwork, canonical URLs, accessible descriptions and destination text for each demo and study. Verify the reloaded link, delivery under static hosting and file previews. Read `README.md` in the demonstration folder for rebuild order.
 
 ## Writing JavaScript for analysis
 
@@ -809,7 +767,7 @@ Keep displayed code and executable code together. Rebuild generated views, test 
 
 ## Sharing checklist for every demo
 
-Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for BI, `demo_pages[].sharing.platforms` for DS/ML and `study_pages[].sharing.platforms` for public articles. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
 
 Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
 
@@ -841,7 +799,7 @@ For each topic individually, read the source graphic first. Identify what the re
 - Use available width and increase type where margins dominate. Keep linked chart labels, units, totals, uncertainty and conclusions. Never switch samples between a plot and its calculation without a clear reason and an explicit label.
 - Inspect at feed size, including first and last rows, legends, axis endpoints, marker shapes and full words. Check the actual PNG after rendering. Review related layouts across the Atlas when a fault recurs. Keep image descriptions and sharing copy consistent with each format.
 
-## v206 · Luxembourg Population
+## Existing BI compatibility route
 
 Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. Keep the .html compatibility redirect or configure a permanent redirect preserving the query and fragment. Deploy Demo-Luxembourg-Population/ at the same root as demos/ for the supplied standalone layout. If Atlas assets are under /data-atlas/, set the public page base to /data-atlas/Demo-Luxembourg-Population/ and remove its dynamic base adjustment. Keep navigation fragments on the host page. Do not inject a default notebook or JavaScript fragment. An empty route opens Quarto (#present). Explicit links to all five modes, filters and layout settings take priority. Publish the canonical link and og:url without .html.
 
@@ -855,7 +813,7 @@ Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. 
 ## v207 · Preserve the visual explanation
 
 - Check the current full chapter and both earlier sharing images before revising a topic. List which comparisons, diagrams, values and formulas convey the lesson. Keep every complementary graph when adding material. Restore prior graphics when a later version dropped evidence. Remove repeated prose first.
-- Keep the chapter title and brand. Use a short question that the image actually answers. Align corresponding groups on the same baseline. Use regular-weight neutral labels for observations, restrained strokes and consistent colour for matched quantities. Draw ranges, distances, thresholds and other spans explicitly. Keep labels clear of marks and guide lines.
+- Keep the chapter title and brand. Use a concise technical statement for technology introductions or a short question that the image answers for applied analysis. Align corresponding groups on the same baseline. Use regular-weight neutral labels for observations, restrained strokes and consistent colour for matched quantities. Draw ranges, distances, thresholds and other spans explicitly. Keep labels clear of marks and guide lines.
 - A box plot needs the observed extremes, whiskers, quartiles, median and fences. Show the interval comparison with both distributions. Show baseline and fitted values with residual examples. Keep learning illustrations within their hierarchy. Show the score, sigmoid, odds and classification examples together. Pair the neighbour plot with both distance paths and the ranked vote.
 - Only use illustrative values when clearly identified. Keep a single sample across a calculation. The eight-wait bootstrap example uses NumPy default_rng(42), 10,000 replacement draws of eight waits and the 2.5th and 97.5th percentiles of the means.
 - Check social and portrait independently at feed size. Review annotations, minimum label sizes, first and last code lines, table headings, clipping and contrast. Rebuild images from the actual standalone SVGs. Compare PDF pixels with the ZIP. Keep every change visible in the before-and-after review. Leave unrelated artwork, public routing and editorial dates unchanged.
@@ -864,7 +822,7 @@ Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. 
 
 Use the approved v207 sharing artwork, including the v208 title breaks and restored model evaluation, as the visual reference for every new lesson. Maintain the SVG sources in sharing-artwork and export actual PNGs to png with the names recorded in infographics.json. The two formats each need their own composition.
 
-- Use the navy header, the white logo panel at upper right, a white title and one pale question. On a 1000 × 1500 pin allow about 132 px for the header, 25 px for the left inset and 710 px for the title. Start the second line before “and” for paired subjects. Keep noun phrases together. Never isolate a final word. On a 1200 × 630 social image keep the 90 px header and use one line when it fits.
+- Use the navy header, the white logo panel at upper right, a white title and a pale technical subtitle or analytical question. On a 1000 × 1500 pin allow about 132 px for the header, 25 px for the left inset and 710 px for the title. Start the second line before “and” for paired subjects. Keep noun phrases together. Never isolate a final word. On a 1200 × 630 social image keep the 90 px header and use one line when it fits.
 - Draw the central comparison first. Use the same values, formulas, scales and category meanings as the full lesson. Remove repeated prose before reducing graph size. Use light strokes, dark regular-weight labels, bold key numbers and visible endpoints. Match blue, teal, purple and green section colours across layouts. Give colour a second cue such as shape or direct labels.
 - Use the actual sharing-artwork files as examples. See descriptive_statistics for range and fence labels, bootstrapping_confidence_intervals for distributions plus a shared scale, regression_diagnostics for fitted models plus residuals, ai_ml_hierarchy for diagrams within a hierarchy, distance_measures_knn for a large primary chart with supporting diagrams and model_evaluation for the coloured confusion matrix with plain-language calculations.
 - Keep the original portrait lesson complete. Stack small charts where that improves legibility. Keep code indentation and use a contrasting background. Place topic links directly under the associated explanation. When dimensions change, adjust the viewBox, portrait height, wide regions and percentage hotspots. Verify all destinations in both layouts.
@@ -873,5 +831,5 @@ Use the approved v207 sharing artwork, including the v208 title breaks and resto
 ### Original landscape lessons (v209)
 
 - Keep the chapter heading in the website layout. For full-size downloads, add the branded title, a short teaching question or subtitle and the horizontal logo above the entire chapter viewBox. Preserve nested diagrams and opening formula rows. Generate the PNG from the same artwork.
-- Use aligned panels for the objective and business question, clear section headings, distinct code backgrounds and consistent rules for conclusions. Preserve meaningful chart colours, line weights and all worked examples.
+- Use aligned panels for the objective and the relevant technical choice or analytical question, clear section headings, distinct code backgrounds and consistent rules for conclusions. Preserve meaningful chart colours, line weights and all worked examples.
 - Check every linked label against its click area. Compare each exported body with the website render, then compare the old and new downloads side by side. Keep the portrait, social and Pinterest artwork separate.

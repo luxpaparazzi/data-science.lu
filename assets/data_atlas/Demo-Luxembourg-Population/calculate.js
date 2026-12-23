@@ -1,7 +1,7 @@
-import { localResult } from './local.js';
+// The report loads local.js before this script so localResult also works offline.
 
 // Update the same dashboard whichever engine is active.
-export async function calculate(run, peers, code, year, k, region, low) {
+async function calculate(run, peers, code, year, k, region, low) {
   const queries = buildQueries(code, year, k, region, low);
   let ranked, trend, winners;
 
@@ -49,7 +49,7 @@ FROM years
 -- Filter only after finding the previous year.
 WHERE yr = ${year}
 -- 4. Rank peers using the selected measure.
-ORDER BY ${k} ${direction}, municipality`;
+ORDER BY ${k} ${direction}, code`;
   const trendSQL = `-- 1. Keep the chosen place, canton or country.
 SELECT yr, sum(residents)::INTEGER AS pop
 FROM observations${filter}

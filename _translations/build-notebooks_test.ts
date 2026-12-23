@@ -30,8 +30,8 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
       !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Navigation menus must target the catalogue introductions in order");
   }
-  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\/index\.qmd\s+text: "Luxembourg Population - Analytics technology comparison"\s+- href: experiments\.qmd\s+text: Testing/.test(config)) {
-    throw new Error("Demo navigation must list Luxembourg Population first and preserve Testing's URL");
+  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\/index\.qmd\s+text: "Luxembourg Population \(BI\)"\s+- href: demos\/luxembourg-population-ds-ml\/index\.qmd\s+text: "Luxembourg Population \(DS\/ML\)"\s+- href: experiments\.qmd\s+text: Testing\s+- text: Studies\s+menu:\s+- href: studies\/luxembourg-population\/index\.qmd/.test(config)) {
+    throw new Error("Demo and Studies navigation must list both workflows and the public study");
   }
   for (const prefix of ["", "fr/", "de/"]) {
     const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population/index.qmd`, import.meta.url));
@@ -79,6 +79,7 @@ Deno.test("embedded demo resizes its outer frame to the content", async () => {
   const child = {
     getElementById: (id: string) => elements.get(id),
     querySelector: () => element(),
+    querySelectorAll: () => [],
     documentElement: { style: { setProperty: (key: string, value: string) => properties.set(key, value) } },
     body: { getBoundingClientRect: () => ({ height: contentHeight }) },
     createElement: () => ({ ...element(), rel: "", href: "" }),
@@ -127,7 +128,7 @@ Deno.test("demo runs each editable JavaScript example with its dependencies", as
   const run = new Function(
     "$", "selected", "snapshot", "runJS", "lessons",
     `let serial=0, state={year:2026,code:'',region:'',k:'gain',low:false}, drafts={};
-     const common=['filter.js','measure.js','rank.js'], isSQL=key=>key.endsWith('SQL');
+     const common=['filter.js','measure.js','rank.js'], isSQL=key=>key.endsWith('SQL'), ds=false, offline=false;
      const renderRows=rows=>JSON.stringify(rows);
      ${preview}
      return (async()=>{${handler}\n})();`,
@@ -180,7 +181,7 @@ Deno.test("live notebook is opened on demand without replacing the saved view", 
   work.dataset = {};
   const classes = new Set<string>();
   const listeners = new Map<string, () => void>();
-  const location = { hash: "#analyse", search: "" };
+  const location = { hash: "#analyse", search: "", pathname: "/Demo-Luxembourg-Population/index.html" };
   const document = {
     getElementById: (id: string) => ({ result, rightTools: tools, renderLabel: label, work }[id]),
     createElement: () => new Element(),
@@ -526,6 +527,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const analysis = makeLink("https://example.com/data-analysis-foundations.html", "Data Analysis / Business Analytics");
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
     const population = makeLink("https://example.com/demos/luxembourg-population/index.html", "Luxembourg Population");
+    const study = makeLink("https://example.com/studies/luxembourg-population/index.html", "Luxembourg Population");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
     const atlasStats = makeLink("https://example.com/data-atlas/statistics_overview/", "Statistics");
@@ -569,8 +571,14 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       },
     };
     const toolsDropdown = Object.assign(makeLink("", "Tools"), { parentElement: toolsNav });
-    const demoNav = { ...toolsNav, addEventListener() {} };
+    const demoNav = { ...toolsNav, querySelector(query: string) {
+      return query === ".dropdown-menu a.dropdown-item[href]" ? population : { style: { setProperty() {} } };
+    }, addEventListener() {} };
     const demoDropdown = Object.assign(makeLink("", "Demo"), { parentElement: demoNav });
+    const studiesNav = { ...toolsNav, querySelector(query: string) {
+      return query === ".dropdown-menu a.dropdown-item[href]" ? study : { style: { setProperty() {} } };
+    }, addEventListener() {} };
+    const studiesDropdown = Object.assign(makeLink("", "Studies"), { parentElement: studiesNav });
     const dropdown = Object.assign(makeLink("", "The data atlas"), {
       id: "nav-menu-the-data-atlas", parentElement: worldNav,
     });
@@ -580,11 +588,12 @@ Deno.test("navigation remembers the selected language across English fallbacks",
         if (query === "#nav-menu-the-data-atlas") return dropdown;
         if (query === "#nav-menu-tools") return toolsDropdown;
         if (query === "#nav-menu-demo") return demoDropdown;
+        if (query === "#nav-menu-studies") return studiesDropdown;
         if (query === "#nav-menu-tools .menu-text") return toolsLabel;
         if (query === "#navbarCollapse") return collapse;
         return selector;
       },
-      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, population, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory]; },
+      querySelectorAll() { return [home, overview, stats, analytics, visualization, analysis, experiments, population, study, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory]; },
       setAttribute() {},
     };
     const ready: (() => void)[] = [];
@@ -602,7 +611,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       link.href = link.href.replace(/\/index\.html(?=[?#]|$)/, "/");
     }
     ready.forEach((callback) => callback());
-    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, population, demoDropdown, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
+    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, population, study, demoDropdown, studiesDropdown, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
   };
 
   const frenchPage = render("/fr/index.html", "fr");
@@ -621,10 +630,14 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.experiments.href !== "https://example.com/fr/experiments.html" ||
       frenchPage.experiments.label.textContent !== "Tests" ||
       frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population/" ||
-      frenchPage.population.label.textContent !== "Population luxembourgeoise" ||
+      frenchPage.population.label.textContent !== "Population luxembourgeoise (BI)" ||
       frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population/" ||
       frenchPage.demoDropdown.inserted?.textContent !== "Démo" ||
       frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démo" ||
+      frenchPage.study.href !== "https://example.com/studies/luxembourg-population/" ||
+      frenchPage.studiesDropdown.inserted?.href !== "https://example.com/studies/luxembourg-population/" ||
+      frenchPage.studiesDropdown.inserted?.textContent !== "Études" ||
+      frenchPage.studiesDropdown.attributes.get("aria-label") !== "Ouvrir le menu Études" ||
       frenchPage.python.href !== "https://example.com/python.html" ||
       frenchPage.sql.href !== "https://example.com/sql.html" ||
       frenchPage.toolsLabel.textContent !== "Outils" ||

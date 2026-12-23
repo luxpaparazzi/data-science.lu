@@ -15,7 +15,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     source.root_pages[0].editorial.creation_basis = "confirmed";
     await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify(source));
     await Deno.mkdir(`${root}/assets/data_atlas/png`, { recursive: true });
-    for (const image of [source.applied_project.demo_page.open_graph, source.applied_project.demo_page.pinterest]) {
+    for (const image of [source.applied_project.demo_page, ...source.demo_pages, ...source.study_pages]
+      .flatMap((page: { open_graph: { image_path: string }; pinterest: { image_path: string } }) => [page.open_graph, page.pinterest])) {
       await Deno.copyFile(new URL(`../assets/data_atlas/${image.image_path}`, import.meta.url), `${root}/assets/data_atlas/${image.image_path}`);
     }
     const topics = [
@@ -119,6 +120,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     for (const prefix of ["", "fr/", "de/"]) {
       await write(`_site/${prefix}demos/luxembourg-population/index.html`, `<html lang="${prefix.slice(0, 2) || "en"}"><head><title>Demo</title><link rel="canonical" href="https://www.data-science.lu/${prefix}demos/luxembourg-population/index.html"></head><body></body></html>`);
     }
+    for (const page of [...source.demo_pages, ...source.study_pages]) {
+      await write(`_site${page.public_path}index.html`, `<html lang="en"><head><title>Population</title><link rel="canonical" href="https://www.data-science.lu${page.public_path}index.html"></head><body></body></html>`);
+    }
     await write("_site/data-atlas/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas/index.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/atlas-topics.html", '<html><head><title>Topics</title></head><body><!-- atlas-topics:start --><!-- atlas-topics:end --></body></html>');
     for (const prefix of ["", "fr/", "de/"]) {
@@ -142,6 +146,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       <url><loc>https://www.data-science.lu/demos/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/fr/demos/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/demos/luxembourg-population/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/demos/luxembourg-population-ds-ml/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/studies/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
       <url><loc>https://www.data-science.lu/demo.html</loc></url>
       <url><loc>https://www.data-science.lu/fr/demo.html</loc></url>
@@ -163,6 +169,16 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }).output();
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
+    for (const page of [...source.demo_pages, ...source.study_pages]) {
+      const html = await Deno.readTextFile(`${root}/_site${page.public_path}index.html`);
+      const canonical = `https://www.data-science.lu${page.public_path}`;
+      if (!html.includes(`rel="canonical" href="${canonical}"`) ||
+          !html.includes(`property="og:url" content="${canonical}"`) ||
+          !html.includes(`content="${page.open_graph.image_url}"`) ||
+          !html.includes(`content="${page.pinterest.image_url}"`)) {
+        throw new Error(`Missing population metadata for ${page.id}`);
+      }
+    }
 
     if (await Deno.readTextFile(`${root}/_site/assets/data_atlas/index.html`) !== reader) {
       throw new Error("The supplied atlas resource was modified");
@@ -599,7 +615,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         !directory.includes('id="share-image-social" checked') ||
         !directory.includes('id="share-image-download"') || !directory.includes('id="share-image-pinterest" checked') ||
         !directory.includes('data-share-image="download" hidden><a href="/assets/data_atlas/png/data_disciplines.png"') ||
-        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 10 ||
+        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 12 ||
         ["/demo.html", "/fr/demo.html", "/de/demo.html"].some((path) =>
           directory.includes(`href="${path}"`) || directory.includes(`"pageUrl":"https://www.data-science.lu${path}"`)) ||
         sitemap.includes("/sharable-pages.html")) {

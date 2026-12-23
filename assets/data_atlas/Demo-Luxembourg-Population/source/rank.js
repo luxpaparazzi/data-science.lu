@@ -9,6 +9,9 @@ function topTen(stats, mode) {
 
   // 2. The largest loss is the most negative change.
   function compareValues(first, second) {
+    // Rank equal values by the four-digit identifier in every view.
+    const field = mode === 'loss' ? 'change' : mode;
+    if (first[field] === second[field]) return first.code.localeCompare(second.code);
     if (mode === 'loss') {
       return first.change - second.change;
     }

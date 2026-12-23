@@ -14,23 +14,23 @@
   });
   const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
     .replace(/^data-atlas\/index\.html$/, "data-atlas/")
-    .replace(/^demos\/luxembourg-population\/?$/, "demos/luxembourg-population/index.html") || "index.html";
+    .replace(/^((?:demos|studies)\/luxembourg-population(?:-ds-ml)?)\/?$/, "$1/index.html") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
-      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demo", topics: "All Atlas topics",
-      pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Testing", "About the author", "Blog", "Python", "SQL", "Luxembourg Population"],
+      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demo", studies: "Studies", topics: "All Atlas topics",
+      pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Testing", "About the author", "Blog", "Python", "SQL", "Luxembourg Population (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
     fr: {
-      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", demo: "Démo", topics: "Tous les sujets de l'atlas",
-      pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Tests", "À propos de l'auteur", "Blog", "Python", "SQL", "Population luxembourgeoise"],
+      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", demo: "Démo", studies: "Études", topics: "Tous les sujets de l'atlas",
+      pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Tests", "À propos de l'auteur", "Blog", "Python", "SQL", "Population luxembourgeoise (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
     de: {
-      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", demo: "Demo", topics: "Alle Atlas-Themen",
-      pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung"],
+      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", demo: "Demo", studies: "Studien", topics: "Alle Atlas-Themen",
+      pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
   };
-  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population/index.html"];
+  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population/index.html", "demos/luxembourg-population-ds-ml/index.html", "studies/luxembourg-population/index.html"];
   const preferenceKey = "site-language";
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
@@ -41,7 +41,7 @@
   navbar.setAttribute("lang", active);
   const localizedPath = (target, page) => {
     const localized = target !== "en" && window.localizedPages[target]?.includes(page);
-    const destination = page === "demos/luxembourg-population/index.html" ? "demos/luxembourg-population/" : page;
+    const destination = /^(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(page) ? page.slice(0, -"index.html".length) : page;
     return localized ? `${target}/${destination}` : page === "index.html" ? "" : destination;
   };
   document.addEventListener("DOMContentLoaded", () => {
@@ -104,9 +104,9 @@
       return;
     }
     const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname ||
-      (page === "demos/luxembourg-population/index.html" &&
-        [new URL("demos/luxembourg-population", root).pathname,
-          new URL("demos/luxembourg-population/", root).pathname].includes(target.pathname)));
+      (/^(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(page) &&
+        [new URL(page.replace(/\/index\.html$/, ""), root).pathname,
+          new URL(page.replace(/index\.html$/, ""), root).pathname].includes(target.pathname)));
     if (index < 0) return;
     link.href = new URL(localizedPath(active, pages[index]), root).href;
     const text = link.querySelector(".menu-text, .dropdown-text");
@@ -188,16 +188,36 @@
     demoDropdown.parentElement.classList.add("demo-nav");
     const text = demoDropdown.querySelector(".menu-text");
     if (text) text.classList.add("visually-hidden");
+    const firstItem = demoDropdown.parentElement.querySelector(".dropdown-menu a.dropdown-item[href]");
+    if (!firstItem) throw new Error("Demo menu has no first page");
     const demoHome = document.createElement("a");
     demoHome.className = "nav-link demo-home-link";
-    demoHome.href = new URL(localizedPath(active, "demos/luxembourg-population/index.html"), root).href;
+    demoHome.href = firstItem.href;
     demoHome.textContent = labels[active].demo;
     demoHome.classList.toggle("active", path === "demos/luxembourg-population/index.html");
     if (path === "demos/luxembourg-population/index.html") demoHome.setAttribute("aria-current", "page");
     demoDropdown.before(demoHome);
     demoDropdown.setAttribute("aria-label", { en: "Open Demo menu", fr: "Ouvrir le menu Démo", de: "Demo-Menü öffnen" }[active]);
-    demoDropdown.classList.toggle("active", path === "experiments.html");
+    demoDropdown.classList.toggle("active", path === "experiments.html" || path === "demos/luxembourg-population-ds-ml/index.html");
     enableHoverDropdown(demoDropdown);
+  }
+  const studiesDropdown = navbar.querySelector("#nav-menu-studies");
+  if (studiesDropdown) {
+    studiesDropdown.parentElement.classList.add("studies-nav");
+    const text = studiesDropdown.querySelector(".menu-text");
+    if (text) text.classList.add("visually-hidden");
+    const firstItem = studiesDropdown.parentElement.querySelector(".dropdown-menu a.dropdown-item[href]");
+    if (!firstItem) throw new Error("Studies menu has no first page");
+    const studiesHome = document.createElement("a");
+    studiesHome.className = "nav-link studies-home-link";
+    studiesHome.href = firstItem.href;
+    studiesHome.textContent = labels[active].studies;
+    studiesHome.classList.toggle("active", path.startsWith("studies/"));
+    if (path.startsWith("studies/")) studiesHome.setAttribute("aria-current", "page");
+    studiesDropdown.before(studiesHome);
+    studiesDropdown.setAttribute("aria-label", { en: "Open Studies menu", fr: "Ouvrir le menu Études", de: "Studien-Menü öffnen" }[active]);
+    studiesDropdown.classList.toggle("active", path.startsWith("studies/"));
+    enableHoverDropdown(studiesDropdown);
   }
 
   const languageLinks = { English: "en", Français: "fr", Deutsch: "de" };

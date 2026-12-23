@@ -1,164 +1,72 @@
+# Pagebuilder · Luxembourg Population · v214
 
-## v206 · Luxembourg Population
+## v214 update from v213
 
-Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. Keep the .html compatibility redirect or configure a permanent redirect preserving the query and fragment. Deploy Demo-Luxembourg-Population/ at the same root as demos/ for the supplied standalone layout. If Atlas assets are under /data-atlas/, set the public page base to /data-atlas/Demo-Luxembourg-Population/ and remove its dynamic base adjustment. Keep navigation fragments on the host page. Do not inject a default notebook or JavaScript fragment. An empty route opens Quarto (#present). Explicit links to all five modes, filters and layout settings take priority. Publish the canonical link and og:url without .html.
+Deploy the shared demo.css and demo.js together for both demos. Keep the existing HTML structure and tab fragments. At 980 px or narrower a method selector replaces the tabs. Guide contains workflow links, related pages and report shortcuts. Share stays beside it. On larger screens the result has priority in the split view, with the arrows retaining full-width report and code views.
 
-# Sitebuilder · Luxembourg Population - Analytics technology comparison
+Replace the DS/ML social and Pinterest PNGs in png/ at their current URLs. Refresh their caches and the two demo assets. The study, BI sharing images, measurements and site routes are unchanged. The updated artwork sources are under Demo-Luxembourg-Population/artwork/. To rebuild only the DS/ML pair set ONLY_CARD=ds_ml when running render.py.
 
-## v201 · Readable JavaScript
+## Release checklist for a fresh installation
 
-Publish the rebuilt demo, the updated clinic examples and the matching infographics.json and atlas-offline.js together. Refresh cached assets. Keep the examples readable during the build and serve source/lessons.js from the same release as the dashboards. Check that editing measure.js and pressing Run changes the preview only. Reset should restore the original calculation. Sharing settings are unchanged.
+1. Deploy the population demo folder, both route wrappers, the study folder, the catalogue, offline catalogue and all six Luxembourg PNGs together. Invalidate cached HTML, JS, CSS, PNG and Parquet responses. Keep the existing menu structure. There is no new service to run.
+2. Keep the viewport declaration on all pages. Allow zoom. Let the study use the full available width up to 1,310 px. Do not set a minimum width, fixed height or desktop scale. Keep the study in the normal page scroll. If embedding, resize the outer frame as details open. Keep the demo code/results switch on phones and the two-pane option on larger screens.
+3. Preserve the original query and hash. Also pass through lens, direction, focusPlace, focusYear and focusModel. These carry the compact comparison when changing tabs and reopening shared links. The study uses place and measure. Keep the built-in result frame and its messages on one origin.
+4. Use each record’s open_graph and twitter landscape card (1200 × 630) and pinterest portrait (1000 × 1500). Keep the current asset names and publish at /data-atlas/png/. Use the matching alt text per destination. Test all three share previews and refresh platform caches after deployment.
+5. On a 320 px phone, select Lac de la Haute-Sûre, change to Density, expand the yearly history and both 100-place comparisons, then select a municipality and reopen Share place. The selector and charts must fit. Under 621 px the study tables use labelled rows. Keep technical tables scrollable inside their own containers.
+
+## Compact public study
+
+Replace the study HTML, study.css and study.js together. Keep population.js and the local logo alongside them. Use the full available content width, up to 1,310 px, without a separate article title, cover or sidebar. Keep the study styles isolated from host styles. If the site already supplies the masthead, retain a single working Share study action.
+
+Preserve the optional measure parameter (rate, gain or density) alongside the four-digit place and fragment. Test `?measure=density&place=0204#local` for Esch-sur-Alzette, rank 2. Selecting a municipality or ranking entry must update the profile, chart and map. Check both list directions. The three measures use the existing study data. Keep the three routes below. Replace the demo files as a unit for this release.
+
+## Menu and routes
+
+Replace the existing population item under **Demo** with the two items below, in order. Add **Studies** as a separate top-level menu. Use the existing site navigation and mount each supplied page once. Keep its own heading.
+
+| Menu | Label | Public route | File in the package |
+| --- | --- | --- | --- |
+| Demo | Luxembourg Population (BI) | `/demos/luxembourg-population` | `demos/luxembourg-population/index.html` |
+| Demo | Luxembourg Population (DS/ML) | `/demos/luxembourg-population-ds-ml/` | `demos/luxembourg-population-ds-ml/index.html` |
+| Studies | Luxembourg Population | `/studies/luxembourg-population/` | `studies/luxembourg-population/index.html` |
+
+1. Keep the existing BI route and its `.html` redirect. Preserve query strings and fragments. The new DS/ML demo starts with the BI data. The public study is an independent JavaScript article. Its only technical links belong in the footer. Leave the tabs, code, notebooks, benchmarks and model controls in Demo.
+2. Copy `Demo-Luxembourg-Population/` intact, including `ds/`, `source/`, `vendor/`, `data/` and both sets of reports. The supplied routes expect this folder alongside `demos/` and `studies/`. If the assets live under `/data-atlas/`, set each demo’s `base` to `/data-atlas/` plus its `asset_path`, and remove the dynamic base adjustment. When adding the host navigation use root-relative links. Resolve BI report links to the public DS/ML route too. Keep the study’s CSS, scripts and logo beside its HTML. Exclude `templates/` from publication.
+3. Read `applied_project.demo_page` for BI, `demo_pages[]` for DS/ML and `study_pages[]` for studies in `infographics.json`. Use `public_path` for site links and `demo_path` for package previews. On lessons with `population_demo`, resolve `page_id` to its demo, append `settings` unchanged and display `label` beside the existing project link. Keep `project_files`, `publishing_demo.groups` and the 36-step Atlas navigation. The original full notebook lives under `lifecycle/`.
+4. Both demos default to `#present`. Preserve `#analyse`, `#present`, `#compare-js`, `#compare-parquet` and `#explore`, plus the public query settings. Keep the existing split controls, source previews and one Share button. If embedded, use a same-origin frame and forward both search and hash on arrival. Use `currentShareURL(location.href, demoFrame.contentWindow)` from `share-demo.mjs` when opening the host share menu. Copy the full view URL, excluding edits.
+5. Keep the page’s initial SEO, canonical, Open Graph and Twitter metadata. Publish all six `png/luxembourg_population*` cards under `/data-atlas/png/`. Use each record’s `sharing.platforms` and its own Pinterest image. A municipal study link such as `?place=0302#local` must reopen Contern. Use the study’s national preview for every selection. Include all three canonical URLs in the site sitemap.
+
+## Density integration for v213
+
+1. Keep the three menu entries above. Deploy the two demo folders and the study together. Replace all ten report HTML files, both notebooks, and the study HTML, JavaScript and CSS together. Invalidate cached copies including population.js. No new route, runtime API or database is required. Leave the existing host routing and redirects in place.
+2. Keep the embedded comparison and its data in every result document. Jupyter’s saved view and Quarto use Python-prepared densities. JavaScript uses JSON. Hyparquet decodes the municipal fact table. DuckDB starts on demand and calculates density in SQL, joining forecasts for DS/ML. Keep data/density/facts.parquet accessible over HTTP. Preserve the offline fallback and existing vendor folder. All modes share the rendering code. Each demo retains its detailed exercises below the common comparison.
+3. For live JupyterLite keep density.py next to the BI notebook, data/rows.json, data/map.json, data/density/areas.json and both DF_X010.csv and DF_X020.csv in data/density/. Keep ds/density_analysis.py, ds/summary.json and ds/backtest.json with the DS notebook. Preserve the original directory layout. Do not convert municipality codes to numbers. Use the same scikit-learn version as the published run when retraining. The live notebook displays native Python outputs. The saved view carries the compact interactive map.
+4. The study is independent. Serve its updated local population.js with the article. Preserve `?place=0204#local` and the `#density` anchor. Keep the map polygons for display only. Do not calculate areas from them or use DF_X020 as the displayed density.
+5. On future releases follow the README rebuild order. Publish only after all 1,600 comparisons pass. Recheck the two-city story before changing years. The two mergers are already handled in the data build.
+
+## Runtime
+
+- **JupyterLite** — Start with saved outputs. In `#rightTools` offer the existing live and saved switch only for `#analyse`. Open the appropriate `notebook` on request, preserving its directory. BI needs `sample_data/` and a writable `data/`. DS/ML needs `ds/analyse.ipynb` with `../data/rows.json` already present. A user can start directly in DS/ML. Keep native cells, Save and Export. Set `data-session` on `#work` to `live` or `saved`. Never auto-run code from a link. Keep Pyodide for individual Atlas examples. If a browser package fails, offer saved results or local JupyterLab.
+- **DuckDB** — Use HTTPS and a single origin. Serve JavaScript modules, workers, the signed Parquet extension and WebAssembly with the proper MIME types. Serve the versioned `.bin` as raw binary without another Content-Encoding. Keep the engine lazy. JavaScript remains available if SQL fails. Leave the isolated edit preview sandbox unchanged.
+- **Studies** — No Python service, SQL engine, notebook or Atlas runtime. Keep working native sharing and copy links. Retain the report’s single local selector and municipal map.
+
+## Acceptance checks
+
+- Reopen a link with lens=density, focusPlace=0204 and focusYear=2026, switch between the five modes and check Esch-sur-Alzette in second place with 2,667.25 residents per km². The public study rounds to one decimal.
+- Check all three study measures and the local 2026 forecast. Contern shows +4.13% estimated and +6.15% observed.
+- Confirm the three-year average scores 1.213 pp and the regression with prior log density scores 1.234 pp. This is a separate comparison alongside the original seven methods. Keep the 2024–26 period distinct from the 2022–23 validation.
 
 
-For new demos use templates/full-demo/ from the package root. The Luxembourg project is the worked comparison example. Exclude templates/ from publishing.
+- In every demo mode, Contern should show 243.60 residents/km² for 2026 and the country 267.15. Switch to 2025 in interactive views and check 229.49 for Contern. Expand the calculation, check 100 rows and change the sort order.
+- Check the DS three-year average against 3.223 residents/km² for the pooled test. Linear regression gives 3.376. The original growth errors below retain their percentage-point units.
+- In the study, open the 100-place ranking and choose Esch-sur-Alzette. Its density rank should be 2, with a January 2026 value of 2,667.2. Test the yearly history and reopen the share link at phone width.
 
-## v196 · Demo page title
+- Visit both demo URLs without a fragment, then open all five tabs on desktop and phone. Confirm one heading and no duplicate toolbar. Switch code panes and reopen a shared link.
+- BI must show 690,959 residents, +8,986 (+1.32%), 83 increases and 17 declines for 2026. Verify Contern at +6.15% before and after activating SQL.
+- DS/ML must show test MAE of 1.213 percentage points for the three-year average and 1.243 for linear regression. Confirm 6 correct alerts and 16 false alarms at 15%. Load SQL, change the year and check agreement.
+- Restart both live notebooks in a clean browser and run all cells. Compare with the saved outputs. Verify study sharing and the two footer links. Check the original BI bookmark and an Atlas link to `?topic=groups#compare-parquet`.
 
-Use “Luxembourg Population - Analytics technology comparison” for the host page title, navigation entry and sharing title. Keep the existing URL and the single heading supplied by the demo. Retain “Luxembourg Population” as the dataset and project name.
 
-## v200 · Demo sharing artwork and metadata
+## Existing Atlas integration
 
-Use infographics.json → applied_project.demo_page. Copy the demo head metadata into the initial public page HTML. Set canonical and og:url to the real demo route without filters. Keep the full current settings URL for sending and copying. The social card is a national example for every selection.
-
-Publish png/luxembourg_population_social.png (1200 × 630) and png/luxembourg_population_pinterest.png (1000 × 1500) under /data-atlas/. Use the portrait for Pinterest. Use the supplied alt text. Use sharing.platforms for the selected destination. Reserve sharing.text and preferred_hashtags for generic fallback. Leave Copy link URL-only. Do not display hashtags in the demo or blog.
- 
-To refresh, capture share-preview.html in a browser at the two export sizes with device scale 1. It reads source/rows.js and source/measure.js. Verify both images in compare.html#luxembourg_population and review dates and captions after data changes.
-
-## v199 · One Share button
-
-1. The demo now owns #shareDemo in index.html. Remove the old extra share action. Preserve this button on all tabs and when code is hidden. It uses device sharing or a copy-link dialog without a host adapter.
-2. To reuse the normal site menu, connect the existing button once after the same-origin frame loads. Adapt the frame and menu names to the host. For a direct page use window instead of demoFrame.contentWindow.
-
-```js
-import { currentShareURL } from "./Demo-Luxembourg-Population/share-demo.mjs";
-const demo = demoFrame.contentWindow;
-demo.openDemoShare = ({ title, text, platforms }, trigger) => openStandardShareMenu({
-  title, text, platforms, trigger, url: currentShareURL(location.href, demo)
-});
-```
-
-3. Use this link for every destination including Copy link. Forward the public query and hash to the embedded demo on arrival. Preserve report filters, tab, layout and selected Quarto file. Exclude edited code and notebook contents.
-4. For the live notebook set demoFrame.contentDocument.getElementById('work').dataset.session to 'live' or 'saved' on each switch. On ?session=live#analyse open the published notebook in JupyterLite without executing cells. The saved view can restore a numbered exercise. A recipient uses their own browser storage.
-5. Check that sharing restores the mode, layout, report page and controls. The map opens with its JavaScript calculation. DuckDB activation remains optional. Keep the workspace height defined in demo.css and omit duplicate Atlas bars above the dashboard.
-
-## v199 · Quarto source buttons
-
-The four filenames switch the read-only source pane. Keep the report mounted. Do not convert these buttons to downloads. Deploy the whole source/ folder including all four highlighted previews. Refresh them using python build-source.py when files change.
-
-## v197 · Quarto
-
-Deploy present.html as a static report. Keep present.qmd, present.js, present.css and municipalities.json as the editable originals. Run python render-brief.py to rebuild with Quarto and Jupyter. Python prepares the rankings and comparisons before publication. The browser only draws and switches the results. The source preview is read-only. The Quarto visual editor is available in [RStudio](https://quarto.org/docs/visual-editor/) and [VS Code](https://quarto.org/docs/tools/vscode/).
-
-## v195 · Notebook controls
-
-Remove the standalone .ipynb download button from the host and demo. Keep analyse.ipynb available to JupyterLite. Use its built-in Save and Export options. Keep the introduction once and preserve all other modes’ downloads.
-
-## v193 · Demo integration
-
-- Replace the demo folder and retain your live JupyterLite integration. Keep the saved and live controls in #rightTools. Remove the obsolete source/analyse.ipynb.html preview and any injected notebook source pane or duplicate notice.
-- Keep one introduction per tab. Use the divider arrows for Quarto, JavaScript, Parquet and DuckDB. Let demo.css size #work and #codePanel. Remove host height caps and clipping on the editor. On mobile the arrows switch panes.
-- Forward the public URL settings to the demo as described in v197.
-- Verify that hiding and restoring code preserves filters, SQL and edits. The Atlas link explains the eight stages of the analysis.
-
-## Live notebooks (pagebuilder implementation)
-
-1. Deploy [JupyterLite](https://jupyterlite.readthedocs.io/) with its Pyodide kernel on static HTTPS hosting. Keep the existing direct Pyodide runner for individual Atlas code blocks. Do not inject a custom cell editor.
-2. On #analyse show analyse.html immediately. Add **Open live notebook** in the result toolbar. Only on request, open analyse.ipynb in JupyterLite’s Notebook interface in that pane. Keep **Saved view** available. Use native cells, Run and Shift+Enter. Do not auto-run code or redirect exercise shortcuts into the live frame.
-3. Publish analyse.ipynb beside sample_data/ with luxembourg_population.csv, lustat_population.xml and area_names.csv. Verify [kernel file access](https://jupyterlite.readthedocs.io/en/stable/reference/contents.html) and [compatible packages](https://jupyterlite.readthedocs.io/en/stable/howto/pyodide/packages.html). Keep the file tree intact.
-4. In a fresh browser restart the kernel and run all 42 code cells in order. Check 690,959 residents and a gain of 8,986, plots, scikit-learn, SQLite, ipywidgets and the PyArrow Parquet round trip. Flag unsupported steps and offer saved results or local JupyterLab. Never label saved output as a successful run.
-
-Keep the packaged introduction once. JupyterLite normally stores notebooks in IndexedDB for this site and browser profile. Clearing site data can remove edits. Use only JupyterLite’s built-in Save and Export actions.
-
-## Demo layout
-
-Copy the entire demo folder. Keep the five tabs directly above the panes and the compact toolbar inside each pane. Keep Python visible before saved outputs. Preserve demo.css, notebook.css, source/source.css and present.css. Offer present.qmd, present.css, present.js and municipalities.json together. The generated present.html remains self-contained.
-
-## Search terms
-
-Choose SEO phrases by relevance to the specific lesson. Keep a secondary term only if the page teaches it and it helps readers find the lesson. Remove broad labels, repeated variants, incidental mentions and instructional headings from keyword lists. Keep the existing sharing hashtag lists and platform settings unchanged. Keep both keywords and hashtags off blog cards. Regenerate the page heads from metadata/heads.
-
-## Changes since v188
-
-Use one notebook pane. Pair only the Quarto report with its source. Serve both frames from the same origin for linked navigation.
-
-Use blog.html at the Atlas root as the reference for the host blog list. Read blog_policy.card and editorial.blog_excerpt from infographics.json. Show a linked title, one sentence and a quiet category and date line. Display zero keyword chips, hashtags, status badges or images on the list. Omit the language and date disclaimer. Use only the selected articles. Apply editorial.blog_status before counts, filtering and pagination. Keep excluded items in the Atlas. Preserve original dates and full article links. Do not create a second blog catalogue.
-
-## Changes since v188
-
-Replace demo.js and index.html together. Keep the short purpose below each map filename. The three .sql buttons show generated queries for the ranking, annual trend and canton leaders. Keep the notebook full width.
-
-## Changes since v187
-
-1. Replace Demo-Luxembourg-Population as a unit. Remove the old vendor/duckdb-mvp.wasm and source/reshape.sql from deployment. Keep the matching Parquet extension under vendor/extensions. Keep the client, worker, licences, engine.json and the versioned engine-*.bin. Serve the packed bytes unchanged without a Content-Encoding header for the original gzip payload. Do not fetch the runtime until the visitor activates SQL or starts the benchmark. If gzip stream decoding is unavailable, keep the JavaScript map and saved benchmark available.
-2. Embed index.html once. For the three dashboard tabs, remove any host-injected source tabs, Run button, editor, Open full page link or fullscreen control. Use the packaged divider arrows. The package owns syntax highlighting, file buttons, the right-aligned Run beside Save code, reset and the result preview. Keep this separate from the Atlas Python and SQLite runners.
-3. Preserve same-origin access between index.html and explore.html. Serve JavaScript modules with their proper MIME type. Keep static iframe scripts, downloads and workers available. The edited JavaScript runs in its own sandboxed frame with scripts only and a short-lived blob worker. Never grant that inner scratch frame same-origin access. The SQL runner accepts only names of the three active queries. Do not submit SQL from the page to a server.
-4. Keep local.js, calculate.js and query.js together. The .sql tabs show generated queries that follow the current filters. Save code exports a snapshot. No static rank.sql, trend.sql or leaders.sql files need to be deployed. Verify activation, 12 leaders, returning to JavaScript, and preserved filters. Test the map on HTTP or HTTPS.
-5. Rebuild Quarto source and dashboard examples with python build-source.py. Preserve source/lessons.js and source/rows.js.
-6. Keep pack-engine.py for upgrades. Run python pack-engine.py /path/to/duckdb-mvp.wasm with the matching version outside the published tree. Verify the manifest, remove obsolete engine payloads, and deploy only the new compressed engine with its matching client, worker and extension. Do not ignore all .wasm files.
-
-## Changes since v186
-
-Replace infographics.json, atlas-offline.js, index.html, both SVG layouts, downloads, metadata and the refreshed notebook files together. Keep the existing five demo modes. The saved views need no new runtime.
-
-## Chapter and example hierarchy · v187
-
-1. Use the existing navy #153952 title with its turquoise #23b6ad left edge once per chapter. Keep the chapter contents together and leave a larger gap before the next chapter. Reserve that full-width treatment for chapter starts.
-2. Use pale blue #dcebf3 with dark text for table and code headings. Keep syntax highlighting on the code itself. Give subsections smaller headings. Retain the distinct colours that identify parallel methods, series or interactive controls.
-3. Draw conclusions and interpretation panels on pale mint #e7f3f1 with dark #164454 text, thin #bedbd7 border and normal body weight. Avoid a second title bar. Link only explicit labels and controls. In Data Mining keep the validation chapter under Related and leave the error comparison free of click targets.
-4. Lead with the technical objective. When a lesson opens with a scenario, explain which comparison or method it teaches, then give the decision, why it matters and the relevant inputs. Use italics for the business question and example context. Keep headings, equations, chart scales, code and technical instructions upright. Use the same order in portrait. Avoid adding a scenario to a purely technical reference.
-5. For lessons with lesson_context, technical_objective, business_question and example_data are already visible in both SVGs when embedded_in_svg is true. Do not duplicate them above or below the graphic. Expose them once to assistive technology through the accessible summary. Preserve the catalogue's updated dimensions and percentage hotspots. Rebuild downloadable SVGs, full PNGs and print assets together.
-
-## Changes since v185
-
-1. Replace the Atlas catalogue, viewer, metadata, graphics, sample_data and Demo-Luxembourg-Population together. Keep the existing five demo modes. Generate the offline copy from infographics.json.
-2. Use Luxembourg Population across the Atlas. Show one Project walkthrough group first for demo_role=walkthrough and demo_name=Luxembourg Population. Keep Python, plots and SQL in their own disclosures. Preserve source indices for copy and run. Display plot_path below its code with an SVG download.
-3. Build Previous, Next and lifecycle links only for the 36 example IDs in applied_project, in their eight-stage order. Lesson headings open lessons. Example links open the right disclosure and focus the snippet. Never infer membership from a technology or dataset name.
-4. Use other data only when the method requires it. Explain why in additional_context. Render demo_role=additional inside closed Additional examples without project navigation. Respect publishing_demo.groups and keep the simulated visit benchmark separate and collapsed.
-5. Serve sample_data/population_annual.csv, population.sqlite and population.sql together. Use the database indicated by each SQLite example. Run the separate DuckDB read_parquet example only with DuckDB. Reconcile Python, plots, SQL and dashboards to the saved STATEC snapshot across all years. Keep the public source link and use the local copy by default.
-6. Link Hyparquet to https://github.com/hyparam/hyparquet and place the smaller internal tutorial link below it using publishing-further--hyparquet. Hyparquet reads Parquet in JavaScript. Keep the shared dashboard filters independent of the optional DuckDB-Wasm SQL engine. Serve the browser snippet from the Atlas root or resolve its relative URLs against that root.
-
-## Changes since v184
-
-1. Replace Demo-Luxembourg-Population intact, including demo.js, source/lessons.js and vendor/. Keep the existing site menu. Mount index.html once at full width without a second white introduction, title, source viewer or selector. Allow scrolling to reach the comparison below the results. Prefer a direct page. When embedding use same-origin hosting and allow scripts, downloads, workers and opening links in a new tab.
-2. Keep the five existing hash routes. The notebook and report are pre-rendered. Place analyse.html and present.html in the result pane. Keep the four Quarto file buttons. Retire results.html and source/view-* panes. Old public requests to results.html can redirect to analyse.html.
-3. For the three dashboards use the packaged labelled buttons. Preserve all code choices on mobile. Keep year, place and metric controls. Only the source selector has been removed. Keep same-origin messages between explore.html and its parent so the displayed SQL follows the filters.
-4. Keep the explanation before the optional DuckDB download. Verify 2026 growth for Contern (+6.15%) before and after activation. Open the 12 canton leaders, change the measure, switch back and confirm that the original filters remain. Never preload DuckDB elsewhere.
-5. Keep the five-view comparison and contextual Atlas links below the results. The highlighted row follows the active mode. The comparison explains what this edition downloads and what larger deployments would change.
-6. The saved views are ready to publish. If refreshing sources, follow README.md. Quarto renders the executed notebook directly with saved outputs. The business report uses present.qmd. No persistent Python process is required.
-
-7. Update the Atlas catalogue and offline viewer too. In publishing-overview, render publishing_demo.groups in order. For each group display title, text and the files whose paths begin with path_prefix. Add the benchmark lesson only where include_benchmark is true. Keep the fictional waiting time exercise separate from STATEC population data. Keep the lifecycle project_files labels in sync.
-
-## Standing integration instructions
-
-1. Under Tools, link Data Publishing & CMS Integration to /data-atlas/publishing-overview/. Render each architecture field from infographics.json before Tools, using path on desktop, vertical on mobile, summary and example. Render project_files on data_analytics_lifecycle.
-2. Rename Experiments to Demo. Keep any existing inbound links working. Use the existing dark Luxembourg Population header and its Data Analytics Lifecycle link as the single introduction. Remove the white wrapper title, subtitle, introductory paragraph and redundant direct link above the iframe. Disable the host title block for this route only. Keep the site navigation and the demo’s Atlas links.
-3. Copy Demo-Luxembourg-Population/ intact. Use its index.html as the page or embed it once in a full-width iframe. The packaged page owns the layout. Use the packaged split view for all five modes. On phones the code appears above the dashboard.
-4. Keep #analyse, #present, #compare-js, #compare-parquet and #explore as the five tab links. The notebook and Quarto outputs are pre-rendered.
-5. Serve over HTTPS from one origin, including vendor/, data/, source/ and the Parquet extension .wasm as application/wasm. Preserve the worker and extension paths. Check the map by choosing Growth rate and Contern in 2026. Expect 5,006 residents and +6.15%.
-6. Across every Tools display, link name to url. If tutorial_id resolves to another Atlas topic, put a separate smaller, normal-weight “(check our Tutorial)” link below it using an explicit line break. Use the parent page URL plus #topic-id. Put feature_url, reference_url and readings under External resources. Keep that section separate from Tools.
-7. [v180] Keep the colour explanation above each diagram. Use both project_files and publishing_demo.files for direct access to every demo. Preserve the links back to Data Atlas in each demo header.
-8. [v181] Within each applied_project stage, group examples by subject in first-appearance order. Render one linked lesson heading per subject using the lesson name and canonical URL. Under it, indent each example and link to that URL plus # followed by its existing example ID. Open the correct code section on click, reload and browser history navigation. Keep the original flat sequence for Previous, Next and Restart. No new catalogue fields are needed.
-
-## DuckDB delivery
-
-1. Keep the existing Python and SQLite runners and their WebAssembly files. No changes to those runners are needed.
-2. Copy the demo folder intact. Do not preload DuckDB on the Atlas, the Demo landing page or the initial map. Only the Load DuckDB SQL button or an explicit Run locally in benchmark.html should request its engine, worker, extension and client files.
-3. Serve vendor/engine.json with revalidation. Keep the generated engine-*.bin as binary data. Its contents are already gzip packed for application-side decoding. Do not label those original bytes with a Content-Encoding header. Omit the uncompressed engine. Keep the Parquet extension. No compilation or installation step is needed.
-4. Test with an empty browser cache and repeat after a reload. Only the versioned engine is explicitly cached. The extension, worker and other resources follow normal HTTP caching. If browser storage is unavailable, the demo still works. Confirm that JS filters stay usable if SQL loading fails.
-
-## v183
-
-Keep compare.html at the Atlas root beside atlas.js. Show share_path, open_graph.image_path and pinterest.image_path. Offer png_path as an alternate download alongside the SVG. Preserve chapter navigation and the image-only fallback for non-diagram topics. Copy the full demo folder including benchmark.html. The saved results need no SQL download.
-
-## v184
-Replace the 188 social and 188 Pinterest PNGs at the same paths. Publish their updated alt text and metadata from infographics.json. The two files are complete compositions. Show them uncropped with contain sizing. Do not generate previews from the first SVG panel. Refresh cached previews after deployment where supported.
-
-### Curated blog
-
-Only 16 articles are selected in this release. This is an editorial choice, not a fixed quota. Exclude short references, indexes, tool lists and topic collections even if recently added. Keep new lessons excluded until individually selected. Never fall back to change_type for eligibility. Use at most four specific SEO phrases per page, including its primary topic, and zero chips or hashtags on the feed. Keep search of Atlas lesson bodies independent of blog selection.
-
-## Sharing checklist for every demo
-
-Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
-
-Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
+Keep the Atlas Python and SQLite runners, lesson layout, Tools tutorial links, shared artwork, grouped walkthrough, additional examples and blog eligibility rules unchanged. Use the current catalogue and metadata heads together. Keep the simulated benchmark separate from the real population results. See the package’s AGENTS.md for the standing publishing rules.

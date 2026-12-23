@@ -1781,31 +1781,23 @@ window.atlasOffline = {
             "description": "Eight stages turn a question into a decision. Revisit the decision when new data arrive. Population growth alone cannot establish service demand."
           },
           "project_files": {
-            "title": "Luxembourg Population · Open Data to Decision Making",
+            "title": "Luxembourg Population · From source data to a public study",
             "files": [
               {
-                "name": "Luxembourg Population - Analytics technology comparison",
+                "name": "Luxembourg Population (BI)",
                 "path": "demos/luxembourg-population/index.html"
               },
               {
-                "name": "Jupyter notebook",
-                "path": "Demo-Luxembourg-Population/analyse.html"
+                "name": "Luxembourg Population (DS/ML)",
+                "path": "demos/luxembourg-population-ds-ml/index.html"
               },
               {
-                "name": "Quarto report",
-                "path": "Demo-Luxembourg-Population/present.html"
+                "name": "Study · Luxembourg Population",
+                "path": "studies/luxembourg-population/index.html"
               },
               {
-                "name": "JavaScript dashboard",
-                "path": "Demo-Luxembourg-Population/compare-js.html"
-              },
-              {
-                "name": "Parquet dashboard with Hyparquet",
-                "path": "Demo-Luxembourg-Population/compare-parquet.html"
-              },
-              {
-                "name": "DuckDB-Wasm map",
-                "path": "Demo-Luxembourg-Population/explore.html"
+                "name": "Full Atlas walkthrough · 36 exercises",
+                "path": "Demo-Luxembourg-Population/lifecycle/analyse.html"
               }
             ]
           },
@@ -2184,7 +2176,8 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "open data formats"
                     }
-                  ]
+                  ],
+                  "dateModified": "2026-12-23"
                 }
               ]
             },
@@ -2211,7 +2204,8 @@ window.atlasOffline = {
               "Luxembourg population"
             ],
             "source_subject": "open_data_sdmx",
-            "author": "https://www.data-science.lu/about.html"
+            "author": "https://www.data-science.lu/about.html",
+            "modified_time": "2026-12-23"
           },
           "share": {
             "url_path": "/data-atlas/open_data_sdmx/",
@@ -2302,7 +2296,7 @@ window.atlasOffline = {
           "heading": {
             "title": "Open Data and SDMX",
             "subtitles": [
-              "STATEC • Luxembourg population on 1 January, 2023–2025"
+              "Statistical Data and Metadata eXchange (SDMX) for publishing open statistics"
             ]
           },
           "twitter": {
@@ -2316,14 +2310,14 @@ window.atlasOffline = {
             "created_on": "2026-12-22",
             "creation_basis": "confirmed",
             "first_seen_release": "v167",
-            "last_major_update_on": null,
-            "change_type": "new",
+            "last_major_update_on": "2026-12-23",
+            "change_type": "updated",
             "change_summary": [
-              "Find open datasets and use SDMX dimensions to interpret population counts for Luxembourg.",
-              "Distinguish a multidimensional model from a flat CSV export."
+              "Clarifies the role of the technology in the opening line.",
+              "Statistical Data and Metadata eXchange (SDMX) for publishing open statistics."
             ],
-            "blog_status": "new",
-            "blog_excerpt": "Use area codes, dates and units to compare Luxembourg population figures without adding the same residents twice."
+            "blog_status": "updated",
+            "blog_excerpt": "Statistical Data and Metadata eXchange (SDMX) for publishing open statistics."
           },
           "blog_category": "Data Analytics",
           "readings": [
@@ -2467,7 +2461,12 @@ window.atlasOffline = {
             },
             "layout": "vector"
           },
-          "population_examples": true
+          "population_examples": true,
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
+          }
         }
       ],
       "hashtags": [
@@ -4055,6 +4054,11 @@ window.atlasOffline = {
             "business_question": "Should the fitness studio test a renewal offer?",
             "example_data": "Fewer buyers returned in December. A trial costs up to €30. Each extra renewal contributes €5, but some buyers would renew anyway.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
           }
         },
         {
@@ -4582,6 +4586,11 @@ window.atlasOffline = {
             "business_question": "Did the studio miss its sales target?",
             "example_data": "December revenue was €900. Last December brought in €1,000, but the current target was €950. The two gaps answer different questions.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Inspect the interactive dashboard",
+            "settings": "#compare-js"
           }
         },
         {
@@ -5282,6 +5291,11 @@ window.atlasOffline = {
             "business_question": "Has the studio recovered from its sales decline?",
             "example_data": "Sales rose from €800 in November to €900 in December. Last December they reached €1,000, so a monthly rise may be seasonal.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
           }
         },
         {
@@ -5978,6 +5992,11 @@ window.atlasOffline = {
             "business_question": "Should the studio focus on attracting buyers or keeping them?",
             "example_data": "December buyers fell from 100 to 90. First-time purchases held at 40, so the shortfall came from returning buyers.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Compare growth profiles",
+            "settings": "?topic=groups#compare-parquet"
           }
         },
         {
@@ -7122,6 +7141,11 @@ window.atlasOffline = {
             "business_question": "Should the studio email former buyers or call them?",
             "example_data": "The studio has €30. Calls cost more than email, so they must generate enough extra renewals to justify the difference.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
           }
         }
       ],
@@ -8964,6 +8988,11 @@ window.atlasOffline = {
             "pinterest": "sharing-artwork/bi_overview_pinterest.svg"
           },
           "layout": "vector"
+        },
+        "population_demo": {
+          "page_id": "luxembourg_population",
+          "label": "Compare municipal results",
+          "settings": "#present"
         }
       },
       "infographics": [
@@ -9509,7 +9538,12 @@ window.atlasOffline = {
             },
             "layout": "vector"
           },
-          "population_examples": true
+          "population_examples": true,
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
+          }
         },
         {
           "order": 2,
@@ -10209,7 +10243,12 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "population_examples": true,
-          "additional_context": "Sales targets are required to calculate target attainment."
+          "additional_context": "Sales targets are required to calculate target attainment.",
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
+          }
         },
         {
           "order": 3,
@@ -10879,7 +10918,12 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "population_examples": true,
-          "additional_context": "Monthly transactions support calendar periods that annual counts cannot show."
+          "additional_context": "Monthly transactions support calendar periods that annual counts cannot show.",
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Compare municipal results",
+            "settings": "#present"
+          }
         },
         {
           "order": 4,
@@ -11538,6 +11582,11 @@ window.atlasOffline = {
             "business_question": "Where should the manager look for the sales shortfall?",
             "example_data": "The dashboard flags a missed target. The detailed report lets the manager check which transactions contributed to the gap.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Inspect the interactive dashboard",
+            "settings": "#compare-js"
           }
         },
         {
@@ -12091,7 +12140,7 @@ window.atlasOffline = {
           "heading": {
             "title": "Business Intelligence Technology Stack",
             "subtitles": [
-              "Follow sales and capacity from source records to a shared calculation"
+              "Storage, shared measures and interactive reports"
             ]
           },
           "also_in": [],
@@ -12524,7 +12573,7 @@ window.atlasOffline = {
                       "name": "Business Intelligence Technology Stack"
                     }
                   ],
-                  "dateModified": "2026-12-21"
+                  "dateModified": "2026-12-23"
                 }
               ]
             },
@@ -12550,7 +12599,7 @@ window.atlasOffline = {
             ],
             "source_subject": "bi_stack",
             "author": "https://www.data-science.lu/about.html",
-            "modified_time": "2026-12-21"
+            "modified_time": "2026-12-23"
           },
           "explanation": {
             "summary": "A BI technology stack connects stored records, shared business calculations and the reports people use. A simple acceptance test checks that the same measure survives every step.",
@@ -12768,14 +12817,14 @@ window.atlasOffline = {
             "created_on": "2026-12-20",
             "creation_basis": "release_history",
             "first_seen_release": "v110",
-            "last_major_update_on": "2026-12-21",
+            "last_major_update_on": "2026-12-23",
             "change_type": "updated",
             "change_summary": [
-              "See how joining tables at different levels can double-count capacity and distort a dashboard.",
-              "Change the size of one branch and compare the average of branch rates with total paid passes divided by total capacity."
+              "Clarifies the role of the technology in the opening line.",
+              "Storage, shared measures and interactive reports."
             ],
             "blog_status": "updated",
-            "blog_excerpt": "Trace the studio’s capacity measure from database records to a dashboard."
+            "blog_excerpt": "Storage, shared measures and interactive reports."
           },
           "blog_category": "Business Intelligence",
           "pinterest": {
@@ -14654,6 +14703,11 @@ window.atlasOffline = {
             "pinterest": "sharing-artwork/data_science_introduction_pinterest.svg"
           },
           "layout": "vector"
+        },
+        "population_demo": {
+          "page_id": "luxembourg_population_ds_ml",
+          "label": "Inspect training and validation",
+          "settings": "#analyse"
         }
       },
       "infographics": [
@@ -15171,6 +15225,11 @@ window.atlasOffline = {
             "business_question": "Should the hospital pilot follow-up calls?",
             "example_data": "Readmissions rose from 10% to 12%. The hospital needs evidence that calls could reduce returns within 30 days.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Inspect training and validation",
+            "settings": "#analyse"
           }
         },
         {
@@ -15632,6 +15691,11 @@ window.atlasOffline = {
             "business_question": "Would follow-up calls help prevent readmissions?",
             "example_data": "Past records show who returned. The hospital also needs to know whether changing follow-up care would alter that outcome.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Inspect training and validation",
+            "settings": "#analyse"
           }
         },
         {
@@ -16247,6 +16311,11 @@ window.atlasOffline = {
             "business_question": "Should analysts use age to refine the risk groups?",
             "example_data": "Prior admissions already separate two groups. An extra age cutoff adds complexity, so it should improve predictions on new records.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Compare growth profiles",
+            "settings": "?topic=groups#compare-parquet"
           }
         },
         {
@@ -16789,6 +16858,11 @@ window.atlasOffline = {
             "business_question": "How many returns should the hospital plan for under usual care?",
             "example_data": "The next 200 patients have a different mix of prior admissions. Using one historical average could understate demand.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Inspect training and validation",
+            "settings": "#analyse"
           }
         },
         {
@@ -17385,6 +17459,11 @@ window.atlasOffline = {
             "business_question": "Should the hospital extend its calling programme?",
             "example_data": "The pilot recorded 12 returns among 100 people offered a call and 16 among 100 receiving usual care. The difference could reflect chance.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Compare model errors",
+            "settings": "?topic=forecast#present"
           }
         }
       ],
@@ -22418,7 +22497,7 @@ window.atlasOffline = {
                           "name": "OLAP"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -22445,7 +22524,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "oltp_vs_olap",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/oltp_vs_olap/",
@@ -22551,14 +22630,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "OLTP records individual changes. OLAP compares many records at once.",
-                  "The two jobs can share a database. Separate them when long scans interfere with updates, and tell readers how recently the reporting copy refreshed."
+                  "Replaces the business prompt with a technical check.",
+                  "Separate short writes from intensive reporting queries."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Compare how a transaction system records each hospital stay and how an analytical system summarises many stays."
+                "blog_excerpt": "Separate short writes from intensive reporting queries."
               },
               "blog_category": "Data Engineering",
               "pinterest": {
@@ -22645,9 +22724,10 @@ window.atlasOffline = {
               },
               "lesson_context": {
                 "technical_objective": "Choose a database workload by the operation it must support. Compare the cost of updating one record with summarising many.",
-                "business_question": "Can staff record discharges while managers run reports?",
                 "example_data": "Staff need immediate confirmation of a single update. A monthly review reads many stays and could compete with those updates.",
-                "embedded_in_svg": true
+                "embedded_in_svg": true,
+                "technical_check": "Separate short writes from intensive reporting queries.",
+                "check_label": "Workload isolation"
               }
             },
             {
@@ -23237,7 +23317,12 @@ window.atlasOffline = {
               "further_links": [
                 "publishing-further--hyparquet"
               ],
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Read the Parquet extract",
+                "settings": "#compare-parquet"
+              }
             },
             {
               "id": "big_data",
@@ -26993,7 +27078,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Trace the checked data",
+                "settings": "#analyse"
+              }
             },
             {
               "order": 2,
@@ -27334,7 +27424,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "CSV export"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -27360,7 +27451,8 @@ window.atlasOffline = {
                   "LUSTAT REST API"
                 ],
                 "source_subject": "import_sdmx",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/import_sdmx/",
@@ -27453,7 +27545,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Importing SDMX with Python",
                 "subtitles": [
-                  "STATEC • Luxembourg population on 1 January, 2023–2025"
+                  "Retrieve observations and their metadata through an SDMX API"
                 ]
               },
               "twitter": {
@@ -27467,14 +27559,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v167",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Compare SDMX-CSV and XML for one STATEC query. Import a local copy with Python and check the resulting rows.",
-                  "Compare a cached download with the offline exercise."
+                  "Clarifies the role of the technology in the opening line.",
+                  "Retrieve observations and their metadata through an SDMX API."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Compare SDMX-CSV and XML for one STATEC query."
+                "blog_status": "updated",
+                "blog_excerpt": "Retrieve observations and their metadata through an SDMX API."
               },
               "blog_category": "Data Engineering",
               "readings": [
@@ -27543,7 +27635,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Trace the checked data",
+                "settings": "#analyse"
+              }
             },
             {
               "order": 3,
@@ -29328,6 +29425,11 @@ window.atlasOffline = {
                 "business_question": "Can the team release the report after a failed run?",
                 "example_data": "The discharge file and ward list arrive separately. Missing or repeated records would distort the published rates.",
                 "embedded_in_svg": true
+              },
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Trace the checked data",
+                "settings": "#analyse"
               }
             }
           ],
@@ -32533,7 +32635,12 @@ window.atlasOffline = {
           },
           "layout": "vector"
         },
-        "population_examples": true
+        "population_examples": true,
+        "population_demo": {
+          "page_id": "luxembourg_population_ds_ml",
+          "label": "Compare changes and rates",
+          "settings": "?topic=size#compare-js"
+        }
       },
       "infographics": [
         {
@@ -33141,6 +33248,11 @@ window.atlasOffline = {
             "business_question": "Can staff use the combined measurements?",
             "example_data": "The register contains six visits and the scale logged five readings. A patient can visit more than once, so a name alone is insufficient.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
           }
         },
         {
@@ -33903,6 +34015,11 @@ window.atlasOffline = {
             "business_question": "Can the team trust the reported figures?",
             "example_data": "An unusual stay or weight might be genuine. Editing it without verification could bias the result.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
           }
         },
         {
@@ -34497,6 +34614,11 @@ window.atlasOffline = {
             "business_question": "Can the team identify risk at discharge?",
             "example_data": "A patient may return weeks later. Using that later visit as an input would make historical predictions look unrealistically accurate.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Inspect training and validation",
+            "settings": "#analyse"
           }
         },
         {
@@ -35245,6 +35367,11 @@ window.atlasOffline = {
             "business_question": "Can the model score the next visit consistently?",
             "example_data": "A new measurement may be missing or extreme. Recalculating the rules each time would change the meaning of the inputs.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population_ds_ml",
+            "label": "Inspect training and validation",
+            "settings": "#analyse"
           }
         }
       ],
@@ -38984,7 +39111,12 @@ window.atlasOffline = {
                 "layout": "vector",
                 "example": "The range runs from −12 to 34, a span of 46. The middle half spans 4 to 10, with median 7. The fences are −5 and 19. Four values lie outside them."
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare changes and rates",
+                "settings": "?topic=size#compare-js"
+              }
             },
             {
               "id": "distribution_shape",
@@ -39468,7 +39600,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare changes and rates",
+                "settings": "?topic=size#compare-js"
+              }
             },
             {
               "id": "robust_statistics",
@@ -40009,7 +40146,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare changes and rates",
+                "settings": "?topic=size#compare-js"
+              }
             },
             {
               "order": 4,
@@ -40578,7 +40720,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare changes and rates",
+                "settings": "?topic=size#compare-js"
+              }
             }
           ],
           "hashtags": [
@@ -53697,7 +53844,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             },
             {
               "id": "regression_inference",
@@ -54723,7 +54875,12 @@ window.atlasOffline = {
                 "layout": "vector",
                 "example": "The sum of squared residuals falls from 42 to 23.49, so the line explains 44.1% of the variation. Three examples show random scatter, curvature and increasing spread."
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             },
             {
               "id": "multiple_linear_regression",
@@ -55255,7 +55412,12 @@ window.atlasOffline = {
                 "example": "One outcome depends on two or more predictors. The example holds Z fixed, then shows how the age slope changes by group."
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             }
           ],
           "hashtags": [
@@ -60898,6 +61060,11 @@ window.atlasOffline = {
                 "business_question": "Which clinic should managers review first?",
                 "example_data": "Four clinics differ in both activity and waiting time. The longest average wait may affect relatively few visitors.",
                 "embedded_in_svg": true
+              },
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare growth profiles",
+                "settings": "?topic=groups#compare-parquet"
               }
             },
             {
@@ -61984,6 +62151,11 @@ window.atlasOffline = {
                 "business_question": "Where is demand for visits highest?",
                 "example_data": "Districts have different populations. The district with the most visits may have fewer visits per resident than a smaller district.",
                 "embedded_in_svg": true
+              },
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Query annual growth",
+                "settings": "#explore"
               }
             }
           ],
@@ -62819,7 +62991,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Data Visualization Technology Stack"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -62844,7 +63017,8 @@ window.atlasOffline = {
                   "Data Visualization Technology Stack"
                 ],
                 "source_subject": "visualization_stack",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "explanation": {
                 "summary": "Each tool has a specific job between the original visit file and the published chart.",
@@ -63016,14 +63190,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-20",
                 "creation_basis": "release_history",
                 "first_seen_release": "v110",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Each tool has a specific job between the original visit file and the published chart.",
-                  "The same table can supply a static report or an interactive page. A chart should retain its units, group sizes and main finding when printed."
+                  "Replaces the business prompt with a technical check.",
+                  "Keep the same inclusion rules across plotting tools."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Each tool has a specific job between the original visit file and the published chart."
+                "blog_status": "updated",
+                "blog_excerpt": "Keep the same inclusion rules across plotting tools."
               },
               "blog_category": "Data Visualization",
               "diagram_steps": [
@@ -63101,9 +63275,10 @@ window.atlasOffline = {
               "population_examples": true,
               "lesson_context": {
                 "technical_objective": "Trace the calculation behind a chart from the source records through aggregation, plotting and publication.",
-                "business_question": "Can readers reproduce the published average wait?",
                 "example_data": "A visit file contains one row per visit. If different tools exclude different rows, the reported averages can disagree.",
-                "embedded_in_svg": true
+                "embedded_in_svg": true,
+                "technical_check": "Keep the same inclusion rules across plotting tools.",
+                "check_label": "Calculation checks"
               }
             },
             {
@@ -63737,7 +63912,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Inspect the interactive dashboard",
+                "settings": "#compare-js"
+              }
             },
             {
               "id": "dashboard_apps",
@@ -64413,7 +64593,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Inspect the interactive dashboard",
+                "settings": "#compare-js"
+              }
             },
             {
               "order": 4,
@@ -66501,6 +66686,11 @@ window.atlasOffline = {
             "business_question": "Why did the order count rise after adding product details?",
             "example_data": "One order can contain several lines. Counting joined rows as orders overstates sales activity.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
           }
         },
         {
@@ -67076,6 +67266,11 @@ window.atlasOffline = {
             "business_question": "Can teams use the same totals across reports?",
             "example_data": "One order may contain several products. Analysts need a shared rule for counting orders and summing line amounts.",
             "embedded_in_svg": true
+          },
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
           }
         },
         {
@@ -68461,7 +68656,12 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "population_examples": true,
-          "additional_context": "Transaction amounts and customer identifiers are needed to demonstrate financial margins and distinct buyers."
+          "additional_context": "Transaction amounts and customer identifiers are needed to demonstrate financial margins and distinct buyers.",
+          "population_demo": {
+            "page_id": "luxembourg_population",
+            "label": "Trace the checked data",
+            "settings": "#analyse"
+          }
         },
         {
           "order": 6,
@@ -73936,7 +74136,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect training and validation",
+                "settings": "#analyse"
+              }
             },
             {
               "order": 2,
@@ -74656,7 +74861,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect training and validation",
+                "settings": "#analyse"
+              }
             },
             {
               "order": 3,
@@ -75229,7 +75439,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect training and validation",
+                "settings": "#analyse"
+              }
             }
           ],
           "hashtags": [
@@ -76242,7 +76457,12 @@ window.atlasOffline = {
                 "layout": "vector",
                 "example": "A score of −3 plus 0.5 per day gives probabilities of 0.119, 0.500 and 0.731 for stays of 2, 6 and 8 days. A cutoff of 0.50 assigns classes 0, 1 and 1."
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect decline warnings",
+                "settings": "?topic=risk#explore"
+              }
             },
             {
               "order": 2,
@@ -76817,7 +77037,12 @@ window.atlasOffline = {
                 "layout": "vector",
                 "example": "The three nearest cases are A, B and C. A and C predict a return. For the separate distance example, moving 3 across and 4 up gives Euclidean distance 5 and Manhattan distance 7."
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             },
             {
               "order": 3,
@@ -77552,7 +77777,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             }
           ],
           "hashtags": [
@@ -78627,7 +78857,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             },
             {
               "order": 2,
@@ -79259,7 +79494,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect decline warnings",
+                "settings": "?topic=risk#explore"
+              }
             },
             {
               "order": 3,
@@ -79897,7 +80137,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare model errors",
+                "settings": "?topic=forecast#present"
+              }
             }
           ],
           "hashtags": [
@@ -80342,6 +80587,11 @@ window.atlasOffline = {
                 "pinterest": "sharing-artwork/unsupervised_overview_pinterest.svg"
               },
               "layout": "vector"
+            },
+            "population_demo": {
+              "page_id": "luxembourg_population_ds_ml",
+              "label": "Compare growth profiles",
+              "settings": "?topic=groups#compare-parquet"
             }
           },
           "infographics": [
@@ -80958,7 +81208,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare growth profiles",
+                "settings": "?topic=groups#compare-parquet"
+              }
             },
             {
               "id": "density_based_clustering",
@@ -81876,7 +82131,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare growth profiles",
+                "settings": "?topic=groups#compare-parquet"
+              }
             },
             {
               "id": "hierarchical_clustering",
@@ -82447,7 +82707,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare growth profiles",
+                "settings": "?topic=groups#compare-parquet"
+              }
             },
             {
               "order": 4,
@@ -83093,7 +83358,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Compare growth profiles",
+                "settings": "?topic=groups#compare-parquet"
+              }
             },
             {
               "id": "nonlinear_dimensionality_reduction",
@@ -95311,7 +95581,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Pretrained Models and the Hugging Face Ecosystem",
                 "subtitles": [
-                  "A pretrained model needs a compatible input pipeline and a local test."
+                  "The Hugging Face Hub hosts models, datasets and applications"
                 ]
               },
               "also_in": [],
@@ -95636,7 +95906,7 @@ window.atlasOffline = {
                           "name": "Pretrained Models"
                         }
                       ],
-                      "dateModified": "2026-12-21"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -95663,7 +95933,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "hugging_face_ecosystem",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-21"
+                "modified_time": "2026-12-23"
               },
               "explanation": {
                 "summary": "A pretrained model needs a test that reflects its intended users.",
@@ -95866,14 +96136,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-20",
                 "creation_basis": "release_history",
                 "first_seen_release": "v110",
-                "last_major_update_on": "2026-12-21",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Test one pretrained checkpoint on train-number requests in two languages.",
-                  "Compare the generated answer with the requested digits and inspect what exact-match scoring counts as a failure."
+                  "Clarifies the role of the technology in the opening line.",
+                  "The Hugging Face Hub hosts models, datasets and applications."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "A pretrained model needs a test that reflects its intended users."
+                "blog_excerpt": "The Hugging Face Hub hosts models, datasets and applications."
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -96401,7 +96671,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Machine Learning Technology Stack",
                 "subtitles": [
-                  "A prediction depends on the fitted transformations and decision rule."
+                  "An ML stack combines tools for preparing data, training and serving models"
                 ]
               },
               "also_in": [],
@@ -96712,7 +96982,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Machine Learning Technology Stack"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -96737,7 +97008,8 @@ window.atlasOffline = {
                   "Machine Learning Technology Stack"
                 ],
                 "source_subject": "ml_stack",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "explanation": {
                 "summary": "The same input should produce the same score after deployment.",
@@ -96951,14 +97223,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-20",
                 "creation_basis": "release_history",
                 "first_seen_release": "v110",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Introduced the tools used from model development to deployment.",
-                  "Follow the same transformation from model training to prediction and apply a decision threshold to a new observation."
+                  "Clarifies the role of the technology in the opening line.",
+                  "An ML stack combines tools for preparing data, training and serving models."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "The same input should produce the same score after deployment."
+                "blog_status": "updated",
+                "blog_excerpt": "An ML stack combines tools for preparing data, training and serving models."
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -97688,7 +97960,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect training and validation",
+                "settings": "#analyse"
+              }
             }
           ],
           "hashtags": [
@@ -98046,7 +98323,8 @@ window.atlasOffline = {
                 "summary": "Python basics for data work include variables, types, collections, conditions, loops and operations on structured observations.",
                 "paragraphs": [
                   "Variables refer to values; lists are ordered and mutable, tuples are immutable sequences, dictionaries associate keys with values and sets store unique elements. Indexing begins at zero and slicing excludes the stop position. Conditions and loops control which code runs and how values are processed.",
-                  "Use meaningful names and check types when importing data. Equality uses ==, assignment uses =, and None represents absence rather than a numerical zero. Vectorized library operations can later replace many manual loops on tabular data."
+                  "Use meaningful names and check types when importing data. Equality uses ==, assignment uses =, and None represents absence rather than a numerical zero. Vectorized library operations can later replace many manual loops on tabular data.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -98175,7 +98453,7 @@ window.atlasOffline = {
                           "name": "Python Basics"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -98201,7 +98479,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "python_basics",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/python_basics/",
@@ -98293,7 +98571,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Python Basics",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Variables, collections and control flow"
                 ]
               },
               "twitter": {
@@ -98307,14 +98585,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how basic Python operations fit together in a program.",
-                  "Learn how Python variables, collections, conditions and loops work together in short examples with numerical data."
+                  "Introduces the technical concept before the example.",
+                  "Python names refer to values. Conditions choose which instructions run, and loops repeat them for each item in a collection."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Learn how Python variables, collections, conditions and loops work together in short examples with numerical data."
+                "blog_excerpt": "Python names refer to values. Conditions choose which instructions run, and loops repeat them for each item in a collection."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -98667,7 +98945,8 @@ window.atlasOffline = {
                 "summary": "Advanced Python techniques help turn repeated analysis code into reusable functions, objects and predictable transformations.",
                 "paragraphs": [
                   "A function receives arguments and returns a value; a default argument provides a fallback. Lambda expressions define simple anonymous functions, and comprehensions and tools such as map, filter and sorted apply common collection operations. Classes group data and behaviour when useful.",
-                  "Choose clear functions over unnecessarily complex one-line expressions. Printing is not returning: a returned value can be used by other code. Handle expected errors explicitly, avoid unexpected mutation and test reusable logic with representative and edge-case inputs."
+                  "Choose clear functions over unnecessarily complex one-line expressions. Printing is not returning: a returned value can be used by other code. Handle expected errors explicitly, avoid unexpected mutation and test reusable logic with representative and edge-case inputs.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -98795,7 +99074,7 @@ window.atlasOffline = {
                           "name": "Advanced Python"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -98821,7 +99100,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "python_advanced",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/python_advanced/",
@@ -98911,7 +99190,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Python Advanced",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Reusable functions and transformations"
                 ]
               },
               "twitter": {
@@ -98925,14 +99204,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Added guidance on organising reusable Python logic.",
-                  "Use Python functions, classes, comprehensions and exception handling to organise an analysis into reusable parts."
+                  "Introduces the technical concept before the example.",
+                  "Python functions give a calculation a name. Parameters let you apply the same logic to different inputs."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Use Python functions, classes, comprehensions and exception handling to organise an analysis into reusable parts."
+                "blog_excerpt": "Python functions give a calculation a name. Parameters let you apply the same logic to different inputs."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -99329,7 +99608,8 @@ window.atlasOffline = {
                 "summary": "NumPy provides typed multidimensional arrays and fast array operations for numerical computing, simulation and data analysis in Python.",
                 "paragraphs": [
                   "The example array has shape (2, 3): two rows, three columns and six elements. An aggregation with axis=0 collapses the row dimension and returns one value per column; axis=1 collapses columns and returns one value per row. Broadcasting applies compatible shapes without explicitly repeating data, and reshape preserves the number of elements.",
-                  "Check shapes before arithmetic and distinguish elementwise operations from matrix multiplication. Use a random generator and fixed seed for reproducible examples; sample versus population variance requires choosing the appropriate degrees-of-freedom convention."
+                  "Check shapes before arithmetic and distinguish elementwise operations from matrix multiplication. Use a random generator and fixed seed for reproducible examples; sample versus population variance requires choosing the appropriate degrees-of-freedom convention.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -99457,7 +99737,7 @@ window.atlasOffline = {
                           "name": "NumPy"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -99491,7 +99771,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "numpy",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/numpy/",
@@ -99583,7 +99863,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "NumPy",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Numerical computing with Python arrays"
                 ]
               },
               "tools": {
@@ -99614,14 +99894,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how array operations replace repeated calculations.",
-                  "Create and reshape NumPy arrays, select values with masks and use broadcasting for calculations across rows and columns."
+                  "Introduces the technical concept before the example.",
+                  "NumPy stores values in arrays with a common data type. Array operations apply calculations across many values at once."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Create and reshape NumPy arrays, select values with masks and use broadcasting for calculations across rows and columns."
+                "blog_excerpt": "NumPy stores values in arrays with a common data type. Array operations apply calculations across many values at once."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -100042,7 +100322,8 @@ window.atlasOffline = {
                 "summary": "Pandas supports selecting, cleaning, summarizing and sampling rows in labelled tabular DataFrames.",
                 "paragraphs": [
                   "Use loc for label-based selection and iloc for positional selection. Inspect missing values and types before transformations; groupby combines observations into group-level summaries. Random sampling selects a subset, while sampling with replacement supports resampling methods such as the bootstrap.",
-                  "A DataFrame index is a label, not necessarily a row number. Check whether a count excludes missing values and whether duplicates represent errors. Use a reproducible random state for examples and design the sampling process to match the intended population."
+                  "A DataFrame index is a label, not necessarily a row number. Check whether a count excludes missing values and whether duplicates represent errors. Use a reproducible random state for examples and design the sampling process to match the intended population.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -100178,7 +100459,7 @@ window.atlasOffline = {
                           "name": "Sampling"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -100213,7 +100494,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "pandas_sampling",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/pandas_sampling/",
@@ -100304,7 +100585,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Pandas & Sampling",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Working with labelled tables in Python"
                 ]
               },
               "twitter": {
@@ -100318,14 +100599,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Added a walkthrough of sampling rows from a table.",
-                  "Select, filter and group pandas records, then compare random, weighted and stratified samples."
+                  "Introduces the technical concept before the example.",
+                  "A pandas DataFrame organises data into named columns and indexed rows. Select columns, filter rows or draw a sample."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Select, filter and group pandas records, then compare random, weighted and stratified samples."
+                "blog_excerpt": "A pandas DataFrame organises data into named columns and indexed rows. Select columns, filter rows or draw a sample."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -100765,7 +101046,8 @@ window.atlasOffline = {
                 "summary": "Advanced pandas operations join, concatenate, reshape and transform DataFrames while preserving meaningful labels and relationships.",
                 "paragraphs": [
                   "Each annual observation matches one municipality code. Validate this many-to-one relationship before aggregating. Concatenation aligns tables by index. Pivot turns years into columns, and melt restores the long form.",
-                  "Check grain, keys, row counts and index alignment after merges or concatenations. A many-to-many merge can multiply rows, and pivoting requires unique keys or a consciously selected aggregation. Prefer explicit operations with understandable resulting shapes."
+                  "Check grain, keys, row counts and index alignment after merges or concatenations. A many-to-many merge can multiply rows, and pivoting requires unique keys or a consciously selected aggregation. Prefer explicit operations with understandable resulting shapes.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -100893,7 +101175,7 @@ window.atlasOffline = {
                           "name": "Advanced Pandas"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -100939,7 +101221,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "pandas_advanced",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/pandas_advanced/",
@@ -101031,7 +101313,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Pandas Advanced",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Grouped calculations and table transformations"
                 ]
               },
               "tools": {
@@ -101065,14 +101347,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how to combine and summarise tabular data.",
-                  "Merge tables, validate join relationships, reshape data and clean text and dates using pandas."
+                  "Introduces the technical concept before the example.",
+                  "pandas can split a table into groups, apply a calculation within each group and combine the results."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Merge tables, validate join relationships, reshape data and clean text and dates using pandas."
+                "blog_excerpt": "pandas can split a table into groups, apply a calculation within each group and combine the results."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -101581,7 +101863,8 @@ window.atlasOffline = {
                 "summary": "Web and API data import retrieves external records, checks HTTP responses and parses them into analysis-ready Python objects or tables.",
                 "paragraphs": [
                   "Pandas can read compatible CSV or JSON files from URLs, while an HTTP client can send parameters to APIs and inspect status codes. JSON may contain nested records requiring normalization; HTML tables or pages need an appropriate parser. Paginated endpoints require retrieval of all intended pages, not only the first response.",
-                  "Validate response status, content type, field structure and record counts. Follow the source's usage rules, handle timeouts and rate limits, and keep credentials outside published code. A successful response does not guarantee complete or valid data."
+                  "Validate response status, content type, field structure and record counts. Follow the source's usage rules, handle timeouts and rate limits, and keep credentials outside published code. A successful response does not guarantee complete or valid data.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -101709,7 +101992,7 @@ window.atlasOffline = {
                           "name": "API Data Import"
                         }
                       ],
-                      "dateModified": "2026-12-21"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -101735,7 +102018,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "web_api_data_import",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-21"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/web_api_data_import/",
@@ -101828,7 +102111,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Web & API Data Import",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Retrieving structured data with Python"
                 ]
               },
               "twitter": {
@@ -101842,14 +102125,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-21",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Inspect an API with Swagger UI and use the response to build a table in Python.",
-                  "Check request parameters, status codes and returned fields before automating the import."
+                  "Introduces the technical concept before the example.",
+                  "A web API lets a program request data from a service. Check the response before converting its records into a table."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Inspect a Web API with Swagger UI, check the HTTP response and turn records into a Python DataFrame."
+                "blog_excerpt": "A web API lets a program request data from a service. Check the response before converting its records into a table."
               },
               "blog_category": "Tools",
               "readings": [
@@ -102383,7 +102666,8 @@ window.atlasOffline = {
                 "summary": "Matplotlib and Seaborn create charts in Python for exploring distributions, comparisons, relationships and trends.",
                 "paragraphs": [
                   "Matplotlib exposes the figure canvas and individual axes, giving control over titles, scales, units and export. Seaborn provides convenient statistical plotting interfaces around DataFrames, such as histograms, box plots and scatterplots with group encodings. Both can work together on the same axes.",
-                  "Choose the plot for the analytical question, inspect binning and aggregation defaults, and label axes and uncertainty meaningfully. A chart's appearance should not hide how values were summarized. Save vector formats for scalable diagrams when appropriate."
+                  "Choose the plot for the analytical question, inspect binning and aggregation defaults, and label axes and uncertainty meaningfully. A chart's appearance should not hide how values were summarized. Save vector formats for scalable diagrams when appropriate.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -102518,7 +102802,7 @@ window.atlasOffline = {
                           "name": "Seaborn"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -102561,7 +102845,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "matplotlib_seaborn",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/matplotlib_seaborn/",
@@ -102652,7 +102936,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Matplotlib & Seaborn",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Custom plots and statistical graphics in Python"
                 ]
               },
               "tools": {
@@ -102688,14 +102972,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how Matplotlib and Seaborn work together.",
-                  "Build labelled figures, compare distributions, plot relationships and customise charts with Matplotlib and Seaborn."
+                  "Introduces the technical concept before the example.",
+                  "Matplotlib gives you control over axes and marks. Seaborn builds on it to map table columns to visual properties."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Build labelled figures, compare distributions, plot relationships and customise charts with Matplotlib and Seaborn."
+                "blog_excerpt": "Matplotlib gives you control over axes and marks. Seaborn builds on it to map table columns to visual properties."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -103208,7 +103492,8 @@ window.atlasOffline = {
                 "summary": "SciPy's statistics module provides probability distributions, quantiles, confidence-related calculations and statistical tests in Python.",
                 "paragraphs": [
                   "A normal distribution object uses loc and scale for its mean and standard deviation. PDF evaluates density, CDF returns cumulative probability, SF returns upper-tail probability, PPF returns a quantile and rvs generates random observations. For discrete distributions use PMF for exact outcomes; inference functions implement tests for suitable designs.",
-                  "Choose the right distribution, alternative hypothesis, degrees of freedom and test assumptions. A function's p-value is conditional on its null model, not the probability that a hypothesis is true. Use survival functions rather than subtracting nearly equal floating-point numbers in extreme upper tails."
+                  "Choose the right distribution, alternative hypothesis, degrees of freedom and test assumptions. A function's p-value is conditional on its null model, not the probability that a hypothesis is true. Use survival functions rather than subtracting nearly equal floating-point numbers in extreme upper tails.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -103336,7 +103621,7 @@ window.atlasOffline = {
                           "name": "SciPy"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -103380,7 +103665,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "scipy",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/scipy/",
@@ -103471,7 +103756,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "SciPy",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Scientific computing and statistical tests in Python"
                 ]
               },
               "tools": {
@@ -103503,14 +103788,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Added guidance on applying numerical methods with SciPy.",
-                  "Calculate probabilities, run statistical tests and estimate uncertainty with SciPy examples for analysis in Python."
+                  "Introduces the technical concept before the example.",
+                  "SciPy provides numerical algorithms for tasks such as optimisation and statistical testing. It works with NumPy arrays."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Calculate probabilities, run statistical tests and estimate uncertainty with SciPy examples for analysis in Python."
+                "blog_excerpt": "SciPy provides numerical algorithms for tasks such as optimisation and statistical testing. It works with NumPy arrays."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -103982,7 +104267,8 @@ window.atlasOffline = {
                 "summary": "Statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for interpreting relationships in Python.",
                 "paragraphs": [
                   "The formula gain ~ prior fits annual change against the previous population. Include C(canton) to estimate separate intercepts. Inspect the fitted coefficients, uncertainties and residuals. Use a binary model to estimate the chance of a decline.",
-                  "A significant coefficient need not be causal or practically important. Check the model specification, residuals, independence and appropriate uncertainty estimates. For predictive use, evaluate on unseen observations rather than relying solely on the fitted summary."
+                  "A significant coefficient need not be causal or practically important. Check the model specification, residuals, independence and appropriate uncertainty estimates. For predictive use, evaluate on unseen observations rather than relying solely on the fitted summary.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -104110,7 +104396,7 @@ window.atlasOffline = {
                           "name": "Statsmodels"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -104146,7 +104432,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "statsmodels",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/statsmodels/",
@@ -104237,7 +104523,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Statsmodels",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Statistical models and parameter estimates in Python"
                 ]
               },
               "tools": {
@@ -104268,14 +104554,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how to interpret statistical model output in Python.",
-                  "Fit regression models in statsmodels, interpret coefficients and compare intervals for average and individual predictions."
+                  "Introduces the technical concept before the example.",
+                  "statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for assessing model assumptions."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Fit regression models in statsmodels, interpret coefficients and compare intervals for average and individual predictions."
+                "blog_excerpt": "statsmodels fits statistical models and reports estimates, uncertainty and diagnostics for assessing model assumptions."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -104884,7 +105170,8 @@ window.atlasOffline = {
                 "summary": "Scikit-learn offers a consistent Python interface for preprocessing, ML model fitting, prediction and validation.",
                 "paragraphs": [
                   "Use fit to learn parameters, transform for learned preprocessing, predict for output labels or values, and predict_proba where supported for class probabilities. A pipeline chains fitted preprocessing with an estimator, while cross-validation compares candidate settings and held-out data evaluates final performance.",
-                  "Keep the target separate from features, fit transformations only within training data and select model metrics according to the task. Use a representative split and reproducible settings; a successful fit call does not establish real-world usefulness."
+                  "Keep the target separate from features, fit transformations only within training data and select model metrics according to the task. Use a representative split and reproducible settings; a successful fit call does not establish real-world usefulness.",
+                  "Luxembourg Population exercise. Use the Setup block for each example. The municipal series covers 2011–2026. The table places contains the 2026 observations."
                 ]
               },
               "seo": {
@@ -105013,7 +105300,7 @@ window.atlasOffline = {
                           "name": "Scikit-learn"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -105039,7 +105326,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "scikit_learn",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/scikit_learn/",
@@ -105130,7 +105417,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Scikit-learn",
                 "subtitles": [
-                  "Luxembourg Population · Python · population_annual.csv"
+                  "Machine learning with a common Python interface"
                 ]
               },
               "tools": {
@@ -105167,14 +105454,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Added a walkthrough of fitting and evaluating a model in scikit-learn.",
-                  "Split data, fit a scikit-learn estimator, combine transformations in a pipeline and evaluate predictions on held-out records."
+                  "Introduces the technical concept before the example.",
+                  "Scikit-learn gives models a common interface. Fit a model on training data and evaluate its predictions on unseen cases."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Split data, fit a scikit-learn estimator, combine transformations in a pipeline and evaluate predictions on held-out records."
+                "blog_excerpt": "Scikit-learn gives models a common interface. Fit a model on training data and evaluate its predictions on unseen cases."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -105236,7 +105523,12 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series."
+              "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
+              "population_demo": {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Inspect training and validation",
+                "settings": "#analyse"
+              }
             },
             {
               "order": 11,
@@ -105876,7 +106168,7 @@ window.atlasOffline = {
           "landing_page": {
             "id": "python-overview",
             "name": "Python",
-            "intro": "Python is a programming language for automating tasks and analysing data. Start with variables, functions and collections. Then use pandas to organise records, NumPy for array calculations and plotting libraries to inspect patterns.",
+            "intro": "Python works well when you need to connect several tools. A script can query a database, validate the result and regenerate a chart on a schedule. Large tables can exhaust memory, and loops over individual values can be slow. Filter early in SQL, use array operations where possible and record package versions so others can rerun your code.",
             "order": 0,
             "books": [
               {
@@ -105920,7 +106212,7 @@ window.atlasOffline = {
             ],
             "seo": {
               "title": "Python | The Data Atlas",
-              "description": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+              "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "keywords": [
                 "Python"
               ],
@@ -105939,7 +106231,7 @@ window.atlasOffline = {
                     "breadcrumb": {
                       "@id": "https://www.data-science.lu/data-atlas/python-overview/#breadcrumbs"
                     },
-                    "description": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                    "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                     "primaryImageOfPage": {
                       "@type": "ImageObject",
                       "url": "https://www.data-science.lu/data-atlas/png/python-overview_social.png",
@@ -106013,7 +106305,7 @@ window.atlasOffline = {
                     ],
                     "@id": "https://www.data-science.lu/data-atlas/python-overview/#lesson",
                     "headline": "Python",
-                    "description": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                    "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                     "inLanguage": "en-GB",
                     "image": "https://www.data-science.lu/data-atlas/png/python-overview_social.png",
                     "mainEntityOfPage": {
@@ -106061,7 +106353,7 @@ window.atlasOffline = {
                         "name": "Explore and model"
                       }
                     ],
-                    "dateModified": "2026-12-19"
+                    "dateModified": "2026-12-23"
                   }
                 ]
               },
@@ -106070,7 +106362,7 @@ window.atlasOffline = {
             },
             "open_graph": {
               "title": "Python",
-              "description": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+              "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "type": "article",
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
@@ -106079,7 +106371,7 @@ window.atlasOffline = {
               "image_type": "image/png",
               "image_width": 1200,
               "image_height": 630,
-              "image_alt": "Python. Load. Read the 6,780-row STATEC extract and preserve geographic codes. Separate the 100 municipalities from higher-level totals. Calculate. Sort each municipality’s observations by year. Subtract the previous January count within the same code. Inspect and plot. Plot annual gains and check the local distribution. Luxembourg gained 8,986 residents in 2025–26 while 17 municipalities lost residents. Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start.",
+              "image_alt": "Python is a high-level, general-purpose programming language with dynamic typing. Readable syntax. sum([2, 4, 6])  →  12. Specialist libraries. pandas  +  NumPy. Reusable workflows. Script  →  model  →  API.",
               "image_url": "https://www.data-science.lu/data-atlas/png/python-overview_social.png",
               "url": "https://www.data-science.lu/data-atlas/python-overview/",
               "article_tags": [
@@ -106087,10 +106379,10 @@ window.atlasOffline = {
               ],
               "source_subject": "python-overview",
               "author": "https://www.data-science.lu/about.html",
-              "modified_time": "2026-12-19"
+              "modified_time": "2026-12-23"
             },
             "share": {
-              "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+              "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "url": "https://www.data-science.lu/data-atlas/python-overview/",
               "url_path": "/data-atlas/python-overview/",
               "hashtags": [
@@ -106113,7 +106405,7 @@ window.atlasOffline = {
               "threads_tag": "Python",
               "platforms": {
                 "linkedin": {
-                  "caption": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "caption": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "hashtags": [
                     "Python",
                     "DataTools",
@@ -106121,32 +106413,32 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "caption": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "hashtags": []
                 },
                 "reddit": {
                   "title": "Python"
                 },
                 "x": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "hashtags": [
                     "Python",
                     "DataTools"
                   ]
                 },
                 "bluesky": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "hashtags": [
                     "Python",
                     "DataTools"
                   ]
                 },
                 "threads": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "tag": "Python"
                 },
                 "mastodon": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "hashtags": [
                     "Python",
                     "DataTools",
@@ -106156,29 +106448,29 @@ window.atlasOffline = {
                 },
                 "pinterest": {
                   "title": "Python",
-                  "description": "How does Python make an analysis reproducible? Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start.",
+                  "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
                   "media": "https://www.data-science.lu/data-atlas/png/python-overview_pinterest.png"
                 },
                 "whatsapp": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions."
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation."
                 },
                 "telegram": {
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions."
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation."
                 },
                 "email": {
                   "subject": "Python",
-                  "body": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions."
+                  "body": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation."
                 },
                 "native": {
                   "title": "Python",
-                  "text": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions."
+                  "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation."
                 }
               }
             },
             "heading": {
               "title": "Python",
               "subtitles": [
-                "Luxembourg Population · How do we analyse a population series?"
+                "One language for automation, analysis and machine learning"
               ]
             },
             "tools": {
@@ -106229,22 +106521,22 @@ window.atlasOffline = {
             "twitter": {
               "card": "summary_large_image",
               "title": "Python",
-              "description": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+              "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "image": "https://www.data-science.lu/data-atlas/png/python-overview_social.png",
-              "image_alt": "Python. Load. Read the 6,780-row STATEC extract and preserve geographic codes. Separate the 100 municipalities from higher-level totals. Calculate. Sort each municipality’s observations by year. Subtract the previous January count within the same code. Inspect and plot. Plot annual gains and check the local distribution. Luxembourg gained 8,986 residents in 2025–26 while 17 municipalities lost residents. Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start."
+              "image_alt": "Python is a high-level, general-purpose programming language with dynamic typing. Readable syntax. sum([2, 4, 6])  →  12. Specialist libraries. pandas  +  NumPy. Reusable workflows. Script  →  model  →  API."
             },
             "editorial": {
               "created_on": "2026-12-17",
               "creation_basis": "release_history",
               "first_seen_release": "v15",
-              "last_major_update_on": "2026-12-19",
+              "last_major_update_on": "2026-12-23",
               "change_type": "updated",
               "change_summary": [
-                "Added a practice exercise connecting Python operations to an analysis.",
-                "Start with variables and functions, then use Python to organise records, calculate statistics and plot results."
+                "Explains when to use Python and how it works.",
+                "Python is a high-level, general-purpose programming language with dynamic typing."
               ],
               "blog_status": "updated",
-              "blog_excerpt": "Use Python to prepare municipal population records, calculate the changes and plot the result."
+              "blog_excerpt": "Python is a high-level, general-purpose programming language with dynamic typing."
             },
             "blog_category": "Tools",
             "path": "tools-graphs/python-overview.svg",
@@ -106255,28 +106547,28 @@ window.atlasOffline = {
               "path": "portrait/python-overview.svg",
               "wide": [],
               "width": 400,
-              "height": 1164,
+              "height": 1220,
               "hotspots": [
                 {
-                  "target": "web_api_data_import",
-                  "left": 5.5,
-                  "top": 28.00687,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "target": "python_basics",
+                  "left": 5.75,
+                  "top": 29.83606557377049,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
                   "target": "pandas_sampling",
-                  "left": 5.5,
-                  "top": 54.89691,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 58.032786885245905,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
-                  "target": "matplotlib_seaborn",
-                  "left": 5.5,
-                  "top": 81.78694,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "target": "scikit_learn",
+                  "left": 5.75,
+                  "top": 86.22950819672131,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 }
               ]
             },
@@ -106284,8 +106576,9 @@ window.atlasOffline = {
             "also_in": [],
             "examples": [],
             "explanation": {
-              "summary": "Python connects the steps. Functions make the work reusable, tables organise the records and specialist libraries answer different analytical questions.",
+              "summary": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "paragraphs": [
+                "Python works well when you need to connect several tools. A script can query a database, validate the result and regenerate a chart on a schedule. Large tables can exhaust memory, and loops over individual values can be slow. Filter early in SQL, use array operations where possible and record package versions so others can rerun your code.",
                 "A Jupyter notebook (.ipynb) combines Markdown explanations, code cells and saved outputs. A kernel runs the code and remembers variables between cells. Restart the kernel and run all cells in order to check that the analysis can be reproduced.",
                 "JupyterLite brings that workflow to the browser. Its Pyodide kernel runs Python using WebAssembly on your device. Change a year in a population calculation and rerun the dependent cells to see the effect. A saved chart stays unchanged until you rerun its code."
               ]
@@ -106294,31 +106587,31 @@ window.atlasOffline = {
             "height": 699,
             "hotspots": [
               {
-                "target": "web_api_data_import",
-                "left": 2.125,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "target": "python_basics",
+                "left": 2.4375,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               },
               {
                 "target": "pandas_sampling",
-                "left": 34.875,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "left": 35.1875,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               },
               {
-                "target": "matplotlib_seaborn",
-                "left": 67.625,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "target": "scikit_learn",
+                "left": 67.9375,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               }
             ],
             "map_links": [
-              "web_api_data_import",
+              "python_basics",
               "pandas_sampling",
-              "matplotlib_seaborn"
+              "scikit_learn"
             ],
             "pinterest": {
               "image_path": "png/python-overview_pinterest.png",
@@ -106326,36 +106619,68 @@ window.atlasOffline = {
               "image_width": 1000,
               "image_height": 1500,
               "image_type": "image/png",
-              "image_alt": "Python. Load. Read the 6,780-row STATEC extract and preserve geographic codes. Separate the 100 municipalities from higher-level totals. Calculate. Sort each municipality’s observations by year. Subtract the previous January count within the same code. Inspect and plot. Plot annual gains and check the local distribution. Luxembourg gained 8,986 residents in 2025–26 while 17 municipalities lost residents. Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start.",
+              "image_alt": "Python is a high-level, general-purpose programming language with dynamic typing. Readable syntax. sum([2, 4, 6])  →  12. Specialist libraries. pandas  +  NumPy. Reusable workflows. Script  →  model  →  API.",
               "url": "https://www.data-science.lu/data-atlas/python-overview/",
               "title": "Python",
-              "description": "How does Python make an analysis reproducible? Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start."
+              "description": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation."
             },
             "share_lesson": {
               "title": "Python",
-              "question": "How does Python make an analysis reproducible?",
+              "question": "Python is a high-level, general-purpose programming language with dynamic typing.",
               "steps": [
                 {
-                  "label": "Load",
-                  "detail": "Read the 6,780-row STATEC extract and preserve geographic codes. Separate the 100 municipalities from higher-level totals."
+                  "label": "Readable syntax",
+                  "detail": "Built-in functions express common operations directly. Here, sum adds the numbers in a list. A value has a type, and Python checks operations on it as the program runs."
                 },
                 {
-                  "label": "Calculate",
-                  "detail": "Sort each municipality’s observations by year. Subtract the previous January count within the same code."
+                  "label": "Specialist libraries",
+                  "detail": "Use pandas for labelled tables and NumPy for calculations on arrays. A single expression can apply a calculation to an entire column, leaving the heavy work to compiled code."
                 },
                 {
-                  "label": "Inspect and plot",
-                  "detail": "Plot annual gains and check the local distribution. Luxembourg gained 8,986 residents in 2025–26 while 17 municipalities lost residents."
+                  "label": "Reusable workflows",
+                  "detail": "A function you test in a notebook can run in a scheduled script. Use scikit-learn to train a model and FastAPI to make its predictions available to other applications."
                 }
               ],
-              "takeaway": "Keep inputs, transformations, figures and interpretation together in a notebook that runs from a clean start.",
+              "takeaway": "Choose Python when the same project needs data preparation, statistical analysis and automation.",
               "source": "tools-graphs/python-overview.svg",
               "artwork": {
                 "open_graph": "sharing-artwork/python-overview_social.svg",
                 "pinterest": "sharing-artwork/python-overview_pinterest.svg"
               },
               "layout": "vector"
-            }
+            },
+            "technology_choice": [
+              [
+                "SQL",
+                "Combine query results with files, APIs or a model.",
+                "Filter, join or aggregate tables inside the database."
+              ],
+              [
+                "R",
+                "Integrate a model into a larger application.",
+                "Use a specialist statistics package or an existing R workflow."
+              ],
+              [
+                "Excel",
+                "Repeat the same checks across hundreds of files.",
+                "Inspect a small table and edit assumptions by hand."
+              ],
+              [
+                "Power BI",
+                "Implement a custom calculation or train a model.",
+                "Give readers interactive reports with shared measures."
+              ],
+              [
+                "C++",
+                "Test an idea quickly using existing libraries.",
+                "Control memory or reduce latency in a critical loop."
+              ]
+            ],
+            "library_guide": [
+              "SQLAlchemy connects Python to databases. Use pandas or Polars for tables, NumPy for arrays and PySpark for distributed processing.",
+              "SciPy provides numerical methods and statsmodels estimates statistical models. Matplotlib and Seaborn create charts.",
+              "Scikit-learn and XGBoost support predictive modelling. PyTorch and TensorFlow support neural networks. Streamlit builds interactive apps and FastAPI exposes functions as web services."
+            ]
           },
           "further": {
             "id": "python-further",
@@ -107129,6 +107454,78 @@ window.atlasOffline = {
                   },
                   "lesson_id": "pandas_sampling",
                   "kind": "application"
+                },
+                {
+                  "title": "What the Python interpreter does",
+                  "body": "An interpreter runs Python code. CPython first compiles source into bytecode and executes it. Type hints help editors and static checkers detect mistakes, but Python generally checks operations at runtime.",
+                  "videos": [],
+                  "courses": [],
+                  "readings": [
+                    {
+                      "name": "What the Python interpreter does",
+                      "url": "https://docs.python.org/3/tutorial/interpreter.html",
+                      "provider": "Python",
+                      "free": true
+                    }
+                  ],
+                  "group": "Concepts",
+                  "id": "python-further--interpreter",
+                  "lesson_id": "python-overview",
+                  "kind": "concept"
+                },
+                {
+                  "title": "Isolate project dependencies",
+                  "body": "A virtual environment keeps a project’s installed packages separate. Create one with python -m venv .venv, select its interpreter and use python -m pip to install packages. Record the Python and dependency versions with the project.",
+                  "videos": [],
+                  "courses": [],
+                  "readings": [
+                    {
+                      "name": "Isolate project dependencies",
+                      "url": "https://docs.python.org/3/tutorial/venv.html",
+                      "provider": "Python",
+                      "free": true
+                    }
+                  ],
+                  "group": "Concepts",
+                  "id": "python-further--environments",
+                  "lesson_id": "python-overview",
+                  "kind": "concept"
+                },
+                {
+                  "title": "Vectorisation and memory",
+                  "body": "For a NumPy array x, x * 2 doubles every element in a compiled loop for standard numeric types. Broadcasting can avoid repeated copies of inputs, although a large result still needs memory.",
+                  "videos": [],
+                  "courses": [],
+                  "readings": [
+                    {
+                      "name": "Vectorisation and memory",
+                      "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+                      "provider": "NumPy",
+                      "free": true
+                    }
+                  ],
+                  "group": "Concepts",
+                  "id": "python-further--arrays",
+                  "lesson_id": "python-overview",
+                  "kind": "concept"
+                },
+                {
+                  "title": "Notebook, script or IDE",
+                  "body": "Use Jupyter for short experiments with visible results. Move repeated steps into functions in a .py file. An integrated development environment (IDE) provides an editor and debugger for working across modules.",
+                  "videos": [],
+                  "courses": [],
+                  "readings": [
+                    {
+                      "name": "Notebook, script or IDE",
+                      "url": "https://jupyter.org/try",
+                      "provider": "Jupyter",
+                      "free": true
+                    }
+                  ],
+                  "group": "Concepts",
+                  "id": "python-further--workspace",
+                  "lesson_id": "python-overview",
+                  "kind": "concept"
                 }
               ],
               "group_order": [
@@ -107275,7 +107672,7 @@ window.atlasOffline = {
                       "Python performance profiling"
                     ],
                     "educationalUse": "Self-study",
-                    "dateModified": "2026-12-22"
+                    "dateModified": "2026-12-23"
                   }
                 ]
               },
@@ -107301,7 +107698,7 @@ window.atlasOffline = {
               ],
               "source_subject": "python-further",
               "author": "https://www.data-science.lu/about.html",
-              "modified_time": "2026-12-22"
+              "modified_time": "2026-12-23"
             },
             "share": {
               "url_path": "/data-atlas/python-further/",
@@ -107402,11 +107799,11 @@ window.atlasOffline = {
               "created_on": "2026-12-19",
               "creation_basis": "release_history",
               "first_seen_release": "v87",
-              "last_major_update_on": "2026-12-22",
+              "last_major_update_on": "2026-12-23",
               "change_type": "updated",
               "change_summary": [
-                "Regular expressions — Regular expressions describe patterns in text.",
-                "Hierarchical indexing in pandas — A hierarchical index identifies a row by several labels, such as ward and month."
+                "Added four Python reading topics.",
+                "Covers the interpreter, virtual environments, vectorisation and development tools."
               ],
               "blog_status": "excluded",
               "blog_exclusion_reason": "reading_list"
@@ -107885,7 +108282,8 @@ window.atlasOffline = {
                   "Open population.sqlite. The population table stores one row per code and year. The municipalities table supplies the names and cantons. The annual view joins them. The changes view adds prior population, gain and percentage growth.",
                   "SELECT chooses columns or expressions, WHERE filters source rows, GROUP BY groups records and aggregate functions calculate group-level results. HAVING filters aggregated groups, JOIN combines tables on matching keys, and ORDER BY defines result order. LIMIT restricts returned rows in SQLite.",
                   "NULL is not equivalent to zero or an empty string; use IS NULL for missing values. Check the join keys and data grain before aggregating, and apply explicit ordering before taking a reproducible subset. Syntax differs across SQL database engines.",
-                  "DuckDB runs analytical SQL directly on local files. The same selection, grouping and join concepts carry over to a shared warehouse."
+                  "DuckDB runs analytical SQL directly on local files. The same selection, grouping and join concepts carry over to a shared warehouse.",
+                  "Luxembourg Population exercise. Use population.sqlite. The annual view joins names to counts. The changes view compares each place with the previous year."
                 ]
               },
               "seo": {
@@ -108013,7 +108411,7 @@ window.atlasOffline = {
                           "name": "SQL Basics"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -108039,7 +108437,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "sql_basics",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/sql_basics/",
@@ -108130,7 +108528,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "SQL Basics",
                 "subtitles": [
-                  "Luxembourg Population · SQLite · population.sqlite"
+                  "Selecting, filtering and grouping rows in SQL"
                 ]
               },
               "twitter": {
@@ -108144,14 +108542,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Explained how a query turns records into a summary.",
-                  "Select and filter records in SQL, join tables on shared keys and use grouped summaries to answer questions about data."
+                  "Introduces the technical concept before the example.",
+                  "A SELECT query defines the output columns. WHERE filters input rows and GROUP BY forms groups for aggregation."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Select and filter records in SQL, join tables on shared keys and use grouped summaries to answer questions about data."
+                "blog_excerpt": "A SELECT query defines the output columns. WHERE filters input rows and GROUP BY forms groups for aggregation."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -108705,7 +109103,8 @@ window.atlasOffline = {
                   "Open population.sqlite. The population table stores one row per code and year. The municipalities table supplies the names and cantons. The annual view joins them. The changes view adds prior population, gain and percentage growth.",
                   "A subquery supplies a scalar, set or existence condition; a CTE names an intermediate result. A window function computes a ranking, running total or group comparison while retaining row-level records, unlike GROUP BY which collapses rows. PARTITION BY determines groups and ORDER BY determines sequence for ordered windows.",
                   "Check window frame definitions, stable sorting for ties, NULL behaviour and join cardinality. A CTE is not necessarily materialized or faster than a subquery; inspect the execution plan for costly queries. The runnable examples use SQLite syntax.",
-                  "On a shared warehouse, check how much data the query scans and which compute resources it uses. BigQuery and Snowflake expose different controls for the same analytical query."
+                  "On a shared warehouse, check how much data the query scans and which compute resources it uses. BigQuery and Snowflake expose different controls for the same analytical query.",
+                  "Luxembourg Population exercise. Use population.sqlite. The annual view joins names to counts. The changes view compares each place with the previous year."
                 ]
               },
               "seo": {
@@ -108837,7 +109236,7 @@ window.atlasOffline = {
                           "name": "Advanced SQL"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -108933,7 +109332,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "sql_advanced",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-23"
               },
               "share": {
                 "url_path": "/data-atlas/sql_advanced/",
@@ -109025,7 +109424,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "SQL Advanced",
                 "subtitles": [
-                  "Luxembourg Population · SQLite · population.sqlite"
+                  "Window functions and comparisons across rows"
                 ]
               },
               "twitter": {
@@ -109039,14 +109438,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "Added guidance on structuring more complex queries.",
-                  "Use subqueries, common table expressions and window functions to compare rows, calculate rankings and track changes over time."
+                  "Introduces the technical concept before the example.",
+                  "SQL window functions calculate over related rows while keeping each row visible. The OVER clause defines the window."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Use SQL window functions to compare each municipality with its neighbours and its own previous year."
+                "blog_excerpt": "SQL window functions calculate over related rows while keeping each row visible. The OVER clause defines the window."
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -109122,14 +109521,19 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Query annual growth",
+                "settings": "#explore"
+              }
             }
           ],
           "landing": "sql-overview",
           "landing_page": {
             "id": "sql-overview",
             "name": "SQL",
-            "intro": "SQL is a language for working with relational databases. Describe the rows and columns you need, join tables on shared keys and use aggregates to summarise groups. Window functions let you compare individual rows without collapsing them.",
+            "intro": "SQL is especially useful when several reports need the same calculation. A database view can give them a shared definition. Check the database dialect when moving queries between systems, especially for dates and text functions.",
             "order": 0,
             "books": [
               {
@@ -109155,7 +109559,7 @@ window.atlasOffline = {
             ],
             "seo": {
               "title": "SQL | The Data Atlas",
-              "description": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+              "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "keywords": [
                 "SQL"
               ],
@@ -109174,7 +109578,7 @@ window.atlasOffline = {
                     "breadcrumb": {
                       "@id": "https://www.data-science.lu/data-atlas/sql-overview/#breadcrumbs"
                     },
-                    "description": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                    "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                     "primaryImageOfPage": {
                       "@type": "ImageObject",
                       "url": "https://www.data-science.lu/data-atlas/png/sql-overview_social.png",
@@ -109239,7 +109643,7 @@ window.atlasOffline = {
                     ],
                     "@id": "https://www.data-science.lu/data-atlas/sql-overview/#lesson",
                     "headline": "SQL",
-                    "description": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                    "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                     "inLanguage": "en-GB",
                     "image": "https://www.data-science.lu/data-atlas/png/sql-overview_social.png",
                     "mainEntityOfPage": {
@@ -109287,7 +109691,7 @@ window.atlasOffline = {
                         "name": "Compare within groups"
                       }
                     ],
-                    "dateModified": "2026-12-19"
+                    "dateModified": "2026-12-23"
                   }
                 ]
               },
@@ -109296,7 +109700,7 @@ window.atlasOffline = {
             },
             "open_graph": {
               "title": "SQL",
-              "description": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+              "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "type": "article",
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
@@ -109305,7 +109709,7 @@ window.atlasOffline = {
               "image_type": "image/png",
               "image_width": 1200,
               "image_height": 630,
-              "image_alt": "SQL. Select records. Filter 1,600 municipality-year records to 2026. The result contains one row for each of 100 municipalities. Join and aggregate. Join geography by code. GROUP BY canton with SUM(residents) produces one total per canton. Calculate within groups. A window using PARTITION BY canton ranks municipalities while retaining their rows. Filter to rank one to select 12 leaders with a tie-breaker. Grouping changes the level of detail. A window adds information to the rows already present.",
+              "image_alt": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Filter rows. WHERE score >= 80. Connect tables. JOIN … ON a.id = b.id. Summarise or compare. GROUP BY team.",
               "image_url": "https://www.data-science.lu/data-atlas/png/sql-overview_social.png",
               "url": "https://www.data-science.lu/data-atlas/sql-overview/",
               "article_tags": [
@@ -109313,10 +109717,10 @@ window.atlasOffline = {
               ],
               "source_subject": "sql-overview",
               "author": "https://www.data-science.lu/about.html",
-              "modified_time": "2026-12-19"
+              "modified_time": "2026-12-23"
             },
             "share": {
-              "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+              "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "url": "https://www.data-science.lu/data-atlas/sql-overview/",
               "url_path": "/data-atlas/sql-overview/",
               "hashtags": [
@@ -109338,7 +109742,7 @@ window.atlasOffline = {
               "threads_tag": "SQL",
               "platforms": {
                 "linkedin": {
-                  "caption": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "caption": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "hashtags": [
                     "SQL",
                     "DataTools",
@@ -109346,32 +109750,32 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "caption": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "hashtags": []
                 },
                 "reddit": {
                   "title": "SQL"
                 },
                 "x": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "hashtags": [
                     "SQL",
                     "DataTools"
                   ]
                 },
                 "bluesky": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "hashtags": [
                     "SQL",
                     "DataTools"
                   ]
                 },
                 "threads": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "tag": "SQL"
                 },
                 "mastodon": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "hashtags": [
                     "SQL",
                     "DataTools",
@@ -109381,29 +109785,29 @@ window.atlasOffline = {
                 },
                 "pinterest": {
                   "title": "SQL",
-                  "description": "What does one row of a SQL result represent? Grouping changes the level of detail. A window adds information to the rows already present.",
+                  "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
                   "media": "https://www.data-science.lu/data-atlas/png/sql-overview_pinterest.png"
                 },
                 "whatsapp": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible."
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling."
                 },
                 "telegram": {
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible."
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling."
                 },
                 "email": {
                   "subject": "SQL",
-                  "body": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible."
+                  "body": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling."
                 },
                 "native": {
                   "title": "SQL",
-                  "text": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible."
+                  "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling."
                 }
               }
             },
             "heading": {
               "title": "SQL",
               "subtitles": [
-                "Luxembourg Population · How does the question determine a SQL result?"
+                "A declarative language for querying relational databases"
               ]
             },
             "tools": {
@@ -109433,22 +109837,22 @@ window.atlasOffline = {
             "twitter": {
               "card": "summary_large_image",
               "title": "SQL",
-              "description": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+              "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "image": "https://www.data-science.lu/data-atlas/png/sql-overview_social.png",
-              "image_alt": "SQL. Select records. Filter 1,600 municipality-year records to 2026. The result contains one row for each of 100 municipalities. Join and aggregate. Join geography by code. GROUP BY canton with SUM(residents) produces one total per canton. Calculate within groups. A window using PARTITION BY canton ranks municipalities while retaining their rows. Filter to rank one to select 12 leaders with a tie-breaker. Grouping changes the level of detail. A window adds information to the rows already present."
+              "image_alt": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Filter rows. WHERE score >= 80. Connect tables. JOIN … ON a.id = b.id. Summarise or compare. GROUP BY team."
             },
             "editorial": {
               "created_on": "2026-12-17",
               "creation_basis": "release_history",
               "first_seen_release": "v15",
-              "last_major_update_on": "2026-12-19",
+              "last_major_update_on": "2026-12-23",
               "change_type": "updated",
               "change_summary": [
-                "Added a practice exercise in querying a shared dataset.",
-                "Start with a table of records and build a SQL query that filters, joins and summarises the rows needed for an analysis."
+                "Explains when to use SQL and how it works.",
+                "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it."
               ],
               "blog_status": "updated",
-              "blog_excerpt": "Compare joins, grouping and window functions by tracking which records survive each step."
+              "blog_excerpt": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it."
             },
             "blog_category": "Tools",
             "path": "tools-graphs/sql-overview.svg",
@@ -109459,28 +109863,28 @@ window.atlasOffline = {
               "path": "portrait/sql-overview.svg",
               "wide": [],
               "width": 400,
-              "height": 1164,
+              "height": 1220,
               "hotspots": [
                 {
                   "target": "sql_basics",
-                  "left": 5.5,
-                  "top": 28.00687,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 29.83606557377049,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
                   "target": "relationships_cardinality",
-                  "left": 5.5,
-                  "top": 54.89691,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 58.032786885245905,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
                   "target": "sql_advanced",
-                  "left": 5.5,
-                  "top": 81.78694,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 86.22950819672131,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 }
               ]
             },
@@ -109488,7 +109892,7 @@ window.atlasOffline = {
             "also_in": [],
             "examples": [],
             "explanation": {
-              "summary": "Decide what one output row represents. Joins can multiply rows, grouping reduces them and window functions keep individual records visible.",
+              "summary": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "paragraphs": []
             },
             "width": 1600,
@@ -109496,24 +109900,24 @@ window.atlasOffline = {
             "hotspots": [
               {
                 "target": "sql_basics",
-                "left": 2.125,
-                "top": 70.66849,
-                "width": 30.125,
-                "height": 7.36698
+                "left": 2.4375,
+                "top": 73.80627557980901,
+                "width": 29.625,
+                "height": 7.503410641200546
               },
               {
                 "target": "relationships_cardinality",
-                "left": 34.875,
-                "top": 70.66849,
-                "width": 30.125,
-                "height": 7.36698
+                "left": 35.1875,
+                "top": 73.80627557980901,
+                "width": 29.625,
+                "height": 7.503410641200546
               },
               {
                 "target": "sql_advanced",
-                "left": 67.625,
-                "top": 70.66849,
-                "width": 30.125,
-                "height": 7.36698
+                "left": 67.9375,
+                "top": 73.80627557980901,
+                "width": 29.625,
+                "height": 7.503410641200546
               }
             ],
             "map_links": [
@@ -109527,29 +109931,29 @@ window.atlasOffline = {
               "image_width": 1000,
               "image_height": 1500,
               "image_type": "image/png",
-              "image_alt": "SQL. Select records. Filter 1,600 municipality-year records to 2026. The result contains one row for each of 100 municipalities. Join and aggregate. Join geography by code. GROUP BY canton with SUM(residents) produces one total per canton. Calculate within groups. A window using PARTITION BY canton ranks municipalities while retaining their rows. Filter to rank one to select 12 leaders with a tie-breaker. Grouping changes the level of detail. A window adds information to the rows already present.",
+              "image_alt": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Filter rows. WHERE score >= 80. Connect tables. JOIN … ON a.id = b.id. Summarise or compare. GROUP BY team.",
               "url": "https://www.data-science.lu/data-atlas/sql-overview/",
               "title": "SQL",
-              "description": "What does one row of a SQL result represent? Grouping changes the level of detail. A window adds information to the rows already present."
+              "description": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling."
             },
             "share_lesson": {
               "title": "SQL",
-              "question": "What does one row of a SQL result represent?",
+              "question": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it.",
               "steps": [
                 {
-                  "label": "Select records",
-                  "detail": "Filter 1,600 municipality-year records to 2026. The result contains one row for each of 100 municipalities."
+                  "label": "Filter rows",
+                  "detail": "A query specifies which columns to return and which rows qualify. Filtering in the database reduces how much data the application needs to download."
                 },
                 {
-                  "label": "Join and aggregate",
-                  "detail": "Join geography by code. GROUP BY canton with SUM(residents) produces one total per canton."
+                  "label": "Connect tables",
+                  "detail": "A join matches rows using a condition. One customer can match several orders, so a customer may appear more than once in the result."
                 },
                 {
-                  "label": "Calculate within groups",
-                  "detail": "A window using PARTITION BY canton ranks municipalities while retaining their rows. Filter to rank one to select 12 leaders with a tie-breaker."
+                  "label": "Summarise or compare",
+                  "detail": "Grouping produces one row per team when you calculate a team average. A window function can show that average beside each individual score."
                 }
               ],
-              "takeaway": "Grouping changes the level of detail. A window adds information to the rows already present.",
+              "takeaway": "Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
               "source": "tools-graphs/sql-overview.svg",
               "artwork": {
                 "open_graph": "sharing-artwork/sql-overview_social.svg",
@@ -111936,7 +112340,7 @@ window.atlasOffline = {
           "landing_page": {
             "id": "git-overview",
             "name": "Git",
-            "intro": "Git tracks changes to files. A commit records a snapshot of your work. Branches let you try an alternative approach, and merging brings reviewed changes back into the main project. Start with local commits before working with a remote repository.",
+            "intro": "Git shows line-by-line changes in text files. Large binary files make repositories grow and are difficult to compare. Keep large datasets in versioned storage and record their identifiers alongside the code. GitHub and GitLab add hosting and review tools. Git also works locally.",
             "order": 0,
             "books": [
               {
@@ -111964,7 +112368,7 @@ window.atlasOffline = {
             ],
             "seo": {
               "title": "Git | The Data Atlas",
-              "description": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+              "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "keywords": [
                 "Git"
               ],
@@ -111983,7 +112387,7 @@ window.atlasOffline = {
                     "breadcrumb": {
                       "@id": "https://www.data-science.lu/data-atlas/git-overview/#breadcrumbs"
                     },
-                    "description": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                    "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                     "primaryImageOfPage": {
                       "@type": "ImageObject",
                       "url": "https://www.data-science.lu/data-atlas/png/git-overview_social.png",
@@ -112048,7 +112452,7 @@ window.atlasOffline = {
                     ],
                     "@id": "https://www.data-science.lu/data-atlas/git-overview/#lesson",
                     "headline": "Git",
-                    "description": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                    "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                     "inLanguage": "en-GB",
                     "image": "https://www.data-science.lu/data-atlas/png/git-overview_social.png",
                     "mainEntityOfPage": {
@@ -112096,7 +112500,7 @@ window.atlasOffline = {
                         "name": "Synchronise copies"
                       }
                     ],
-                    "dateModified": "2026-12-19"
+                    "dateModified": "2026-12-23"
                   }
                 ]
               },
@@ -112105,7 +112509,7 @@ window.atlasOffline = {
             },
             "open_graph": {
               "title": "Git",
-              "description": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+              "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "type": "article",
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
@@ -112114,7 +112518,7 @@ window.atlasOffline = {
               "image_type": "image/png",
               "image_width": 1200,
               "image_height": 630,
-              "image_alt": "Git. Save a baseline. Stage the query and expected result, review the changes and commit a working version. Test a revision. Create a branch to change the calculation. Compare its output with the baseline and inspect the code differences. Share and integrate. Push the branch for review. Merge after checks pass and record which commit produced the report. Version the logic and identify the input snapshot so a change in figures can be traced to code or data.",
+              "image_alt": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Record a change. git add  →  git commit. Work in parallel. git switch -c feature. Share a version. git push origin main.",
               "image_url": "https://www.data-science.lu/data-atlas/png/git-overview_social.png",
               "url": "https://www.data-science.lu/data-atlas/git-overview/",
               "article_tags": [
@@ -112122,10 +112526,10 @@ window.atlasOffline = {
               ],
               "source_subject": "git-overview",
               "author": "https://www.data-science.lu/about.html",
-              "modified_time": "2026-12-19"
+              "modified_time": "2026-12-23"
             },
             "share": {
-              "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+              "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "url": "https://www.data-science.lu/data-atlas/git-overview/",
               "url_path": "/data-atlas/git-overview/",
               "hashtags": [
@@ -112146,7 +112550,7 @@ window.atlasOffline = {
               "threads_tag": "Git",
               "platforms": {
                 "linkedin": {
-                  "caption": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "caption": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "hashtags": [
                     "Git",
                     "DataTools",
@@ -112154,32 +112558,32 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "caption": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "hashtags": []
                 },
                 "reddit": {
                   "title": "Git"
                 },
                 "x": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "hashtags": [
                     "Git",
                     "DataTools"
                   ]
                 },
                 "bluesky": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "hashtags": [
                     "Git",
                     "DataTools"
                   ]
                 },
                 "threads": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "tag": "Git"
                 },
                 "mastodon": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "hashtags": [
                     "Git",
                     "DataTools",
@@ -112189,29 +112593,29 @@ window.atlasOffline = {
                 },
                 "pinterest": {
                   "title": "Git",
-                  "description": "How does Git make an analysis traceable? Version the logic and identify the input snapshot so a change in figures can be traced to code or data.",
+                  "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
                   "media": "https://www.data-science.lu/data-atlas/png/git-overview_pinterest.png"
                 },
                 "whatsapp": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history."
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors."
                 },
                 "telegram": {
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history."
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors."
                 },
                 "email": {
                   "subject": "Git",
-                  "body": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history."
+                  "body": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors."
                 },
                 "native": {
                   "title": "Git",
-                  "text": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history."
+                  "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors."
                 }
               }
             },
             "heading": {
               "title": "Git",
               "subtitles": [
-                "Luxembourg Population · Which change produced the published result?"
+                "Distributed version control for code and text files"
               ]
             },
             "tools": {
@@ -112235,22 +112639,22 @@ window.atlasOffline = {
             "twitter": {
               "card": "summary_large_image",
               "title": "Git",
-              "description": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+              "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "image": "https://www.data-science.lu/data-atlas/png/git-overview_social.png",
-              "image_alt": "Git. Save a baseline. Stage the query and expected result, review the changes and commit a working version. Test a revision. Create a branch to change the calculation. Compare its output with the baseline and inspect the code differences. Share and integrate. Push the branch for review. Merge after checks pass and record which commit produced the report. Version the logic and identify the input snapshot so a change in figures can be traced to code or data."
+              "image_alt": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Record a change. git add  →  git commit. Work in parallel. git switch -c feature. Share a version. git push origin main."
             },
             "editorial": {
               "created_on": "2026-12-17",
               "creation_basis": "release_history",
               "first_seen_release": "v15",
-              "last_major_update_on": "2026-12-19",
+              "last_major_update_on": "2026-12-23",
               "change_type": "updated",
               "change_summary": [
-                "Added an exercise on tracking changes to an analysis.",
-                "Use Git to record changes to an analysis, try alternatives on branches and merge reviewed work into a reproducible history."
+                "Explains when to use Git and how it works.",
+                "Git records snapshots of a project. A full local clone includes its history, so you can work offline."
               ],
               "blog_status": "updated",
-              "blog_excerpt": "Use branches to review a proposed change and merge it into the shared Git history."
+              "blog_excerpt": "Git records snapshots of a project. A full local clone includes its history, so you can work offline."
             },
             "blog_category": "Tools",
             "path": "tools-graphs/git-overview.svg",
@@ -112261,28 +112665,28 @@ window.atlasOffline = {
               "path": "portrait/git-overview.svg",
               "wide": [],
               "width": 400,
-              "height": 1164,
+              "height": 1220,
               "hotspots": [
                 {
                   "target": "git_fundamentals",
-                  "left": 5.5,
-                  "top": 28.00687,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 29.83606557377049,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
                   "target": "git_intermediate",
-                  "left": 5.5,
-                  "top": 54.89691,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "left": 5.75,
+                  "top": 58.032786885245905,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 },
                 {
-                  "target": "sql_advanced",
-                  "left": 5.5,
-                  "top": 81.78694,
-                  "width": 89.0,
-                  "height": 4.63918
+                  "target": "python_package_development",
+                  "left": 5.75,
+                  "top": 86.22950819672131,
+                  "width": 88.5,
+                  "height": 3.5245901639344264
                 }
               ]
             },
@@ -112290,7 +112694,7 @@ window.atlasOffline = {
             "also_in": [],
             "examples": [],
             "explanation": {
-              "summary": "Commits preserve snapshots. Branches let changes evolve separately. Review and merge connect the agreed changes to the shared history.",
+              "summary": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "paragraphs": []
             },
             "width": 1600,
@@ -112298,30 +112702,30 @@ window.atlasOffline = {
             "hotspots": [
               {
                 "target": "git_fundamentals",
-                "left": 2.125,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "left": 2.4375,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               },
               {
                 "target": "git_intermediate",
-                "left": 34.875,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "left": 35.1875,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               },
               {
-                "target": "sql_advanced",
-                "left": 67.625,
-                "top": 74.10587,
-                "width": 30.125,
-                "height": 7.72532
+                "target": "python_package_development",
+                "left": 67.9375,
+                "top": 72.53218884120172,
+                "width": 29.625,
+                "height": 7.868383404864091
               }
             ],
             "map_links": [
               "git_fundamentals",
               "git_intermediate",
-              "sql_advanced"
+              "python_package_development"
             ],
             "pinterest": {
               "image_path": "png/git-overview_pinterest.png",
@@ -112329,29 +112733,29 @@ window.atlasOffline = {
               "image_width": 1000,
               "image_height": 1500,
               "image_type": "image/png",
-              "image_alt": "Git. Save a baseline. Stage the query and expected result, review the changes and commit a working version. Test a revision. Create a branch to change the calculation. Compare its output with the baseline and inspect the code differences. Share and integrate. Push the branch for review. Merge after checks pass and record which commit produced the report. Version the logic and identify the input snapshot so a change in figures can be traced to code or data.",
+              "image_alt": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Record a change. git add  →  git commit. Work in parallel. git switch -c feature. Share a version. git push origin main.",
               "url": "https://www.data-science.lu/data-atlas/git-overview/",
               "title": "Git",
-              "description": "How does Git make an analysis traceable? Version the logic and identify the input snapshot so a change in figures can be traced to code or data."
+              "description": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors."
             },
             "share_lesson": {
               "title": "Git",
-              "question": "How does Git make an analysis traceable?",
+              "question": "Git records snapshots of a project. A full local clone includes its history, so you can work offline.",
               "steps": [
                 {
-                  "label": "Save a baseline",
-                  "detail": "Stage the query and expected result, review the changes and commit a working version."
+                  "label": "Record a change",
+                  "detail": "Stage the changes that belong together, then record a snapshot with a message explaining why they belong together. Each commit has an identifier you can refer to later."
                 },
                 {
-                  "label": "Test a revision",
-                  "detail": "Create a branch to change the calculation. Compare its output with the baseline and inspect the code differences."
+                  "label": "Work in parallel",
+                  "detail": "A branch gives a line of work a name. You can try a change in isolation, compare it with the main branch and merge it after review."
                 },
                 {
-                  "label": "Share and integrate",
-                  "detail": "Push the branch for review. Merge after checks pass and record which commit produced the report."
+                  "label": "Share a version",
+                  "detail": "A push sends commits to a remote repository. A release tag gives a chosen commit a memorable name so others can find the code behind a package."
                 }
               ],
-              "takeaway": "Version the logic and identify the input snapshot so a change in figures can be traced to code or data.",
+              "takeaway": "Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
               "source": "tools-graphs/git-overview.svg",
               "artwork": {
                 "open_graph": "sharing-artwork/git-overview_social.svg",
@@ -113525,7 +113929,7 @@ window.atlasOffline = {
               ],
               "youtube": [],
               "explanation": {
-                "summary": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                "summary": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "paragraphs": [
                   "A document generator runs before publication. The reader needs only the finished file. If an interaction must execute Python, a running service must handle it unless the computation has been moved into the browser.",
                   "For hands-on learning, JupyterLite lets readers edit and run a notebook on a static site. The initial download includes a browser kernel and any required packages. The Atlas uses Pyodide directly for individual Python examples. JupyterLite adds the notebook interface and can use Pyodide as its kernel.",
@@ -113622,7 +114026,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "From Notebook to Web Publication",
                 "subtitles": [
-                  "Luxembourg Population · What should a reader receive?"
+                  "Jupyter notebooks combine executable code, explanations and output"
                 ]
               },
               "path": "tools-graphs/notebook_publication.svg",
@@ -113633,28 +114037,28 @@ window.atlasOffline = {
               "portrait": {
                 "path": "portrait/notebook_publication.svg",
                 "width": 400,
-                "height": 1161,
+                "height": 1220,
                 "hotspots": [
                   {
-                    "target": "enterprise_integration",
-                    "left": 5.5,
-                    "top": 25.83979,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "target": "python_basics",
+                    "left": 5.75,
+                    "top": 29.83606557377049,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   },
                   {
-                    "target": "measure_additivity",
-                    "left": 5.5,
-                    "top": 52.79931,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "target": "enterprise_integration",
+                    "left": 5.75,
+                    "top": 58.032786885245905,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   },
                   {
                     "target": "scientific_publishing",
-                    "left": 5.5,
-                    "top": 79.75883,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "left": 5.75,
+                    "top": 86.22950819672131,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   }
                 ],
                 "name": "From Notebook to Web Publication",
@@ -113662,30 +114066,30 @@ window.atlasOffline = {
               },
               "hotspots": [
                 {
-                  "target": "enterprise_integration",
-                  "left": 2.125,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "target": "python_basics",
+                  "left": 2.4375,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 },
                 {
-                  "target": "measure_additivity",
-                  "left": 34.875,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "target": "enterprise_integration",
+                  "left": 35.1875,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 },
                 {
                   "target": "scientific_publishing",
-                  "left": 67.625,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "left": 67.9375,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 }
               ],
               "map_links": [
+                "python_basics",
                 "enterprise_integration",
-                "measure_additivity",
                 "scientific_publishing"
               ],
               "further_links": [
@@ -113695,7 +114099,7 @@ window.atlasOffline = {
               ],
               "seo": {
                 "title": "From Notebook to Web Publication | The Data Atlas",
-                "description": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "keywords": [
                   "From Notebook to Web Publication",
                   "Jupyter notebook export",
@@ -113718,7 +114122,7 @@ window.atlasOffline = {
                       "breadcrumb": {
                         "@id": "https://www.data-science.lu/data-atlas/notebook_publication/#breadcrumbs"
                       },
-                      "description": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                      "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                       "primaryImageOfPage": {
                         "@type": "ImageObject",
                         "url": "https://www.data-science.lu/data-atlas/png/notebook_publication_social.png",
@@ -113790,7 +114194,7 @@ window.atlasOffline = {
                       ],
                       "@id": "https://www.data-science.lu/data-atlas/notebook_publication/#lesson",
                       "headline": "From Notebook to Web Publication",
-                      "description": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                      "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                       "inLanguage": "en-GB",
                       "image": "https://www.data-science.lu/data-atlas/png/notebook_publication_social.png",
                       "mainEntityOfPage": {
@@ -113833,14 +114237,15 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "safe HTML publication"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
               },
               "open_graph": {
                 "title": "From Notebook to Web Publication",
-                "description": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "type": "article",
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
@@ -113849,7 +114254,7 @@ window.atlasOffline = {
                 "image_type": "image/png",
                 "image_width": 1200,
                 "image_height": 630,
-                "image_alt": "From Notebook to Web Publication. Jupyter notebook. Keep code and results in analyse.ipynb. Restart and run in order. Verify the headline gain of 8,986 residents against the source. Quarto report. Build present.html from the report source. Lead with the finding and show the comparisons a decision maker needs. Publication. Test the saved snapshot, figures and controls on another device. Verify that every embedded record is suitable for public release. The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable.",
+                "image_alt": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Explore in Jupyter. .ipynb  +  kernel. Verify the run. Restart  →  run all. Publish a report. nbconvert  →  HTML.",
                 "image_url": "https://www.data-science.lu/data-atlas/png/notebook_publication_social.png",
                 "url": "https://www.data-science.lu/data-atlas/notebook_publication/",
                 "article_tags": [
@@ -113858,18 +114263,19 @@ window.atlasOffline = {
                   "Quarto"
                 ],
                 "source_subject": "notebook_publication",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
                 "title": "From Notebook to Web Publication",
-                "description": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "image": "https://www.data-science.lu/data-atlas/png/notebook_publication_social.png",
-                "image_alt": "From Notebook to Web Publication. Jupyter notebook. Keep code and results in analyse.ipynb. Restart and run in order. Verify the headline gain of 8,986 residents against the source. Quarto report. Build present.html from the report source. Lead with the finding and show the comparisons a decision maker needs. Publication. Test the saved snapshot, figures and controls on another device. Verify that every embedded record is suitable for public release. The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable."
+                "image_alt": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Explore in Jupyter. .ipynb  +  kernel. Verify the run. Restart  →  run all. Publish a report. nbconvert  →  HTML."
               },
               "share": {
                 "url_path": "/data-atlas/notebook_publication/",
-                "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "hashtags": [
                   "DataScienceLU",
                   "TheDataAtlas",
@@ -113889,7 +114295,7 @@ window.atlasOffline = {
                 "threads_tag": "Jupyter",
                 "platforms": {
                   "linkedin": {
-                    "caption": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "caption": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "hashtags": [
                       "Jupyter",
                       "NotebookPublishing",
@@ -113897,32 +114303,32 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "caption": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "hashtags": []
                   },
                   "reddit": {
                     "title": "From Notebook to Web Publication"
                   },
                   "x": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "hashtags": [
                       "Jupyter",
                       "NotebookPublishing"
                     ]
                   },
                   "bluesky": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "hashtags": [
                       "Jupyter",
                       "NotebookPublishing"
                     ]
                   },
                   "threads": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "tag": "Jupyter"
                   },
                   "mastodon": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "hashtags": [
                       "Jupyter",
                       "NotebookPublishing",
@@ -113932,22 +114338,22 @@ window.atlasOffline = {
                   },
                   "pinterest": {
                     "title": "From Notebook to Web Publication",
-                    "description": "What should a reader receive from a notebook project? The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable.",
+                    "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                     "media": "https://www.data-science.lu/data-atlas/png/notebook_publication_pinterest.png"
                   },
                   "whatsapp": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file."
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report."
                   },
                   "telegram": {
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file."
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report."
                   },
                   "email": {
                     "subject": "From Notebook to Web Publication",
-                    "body": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file."
+                    "body": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report."
                   },
                   "native": {
                     "title": "From Notebook to Web Publication",
-                    "text": "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file."
+                    "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report."
                   }
                 }
               },
@@ -113957,42 +114363,42 @@ window.atlasOffline = {
                 "image_width": 1000,
                 "image_height": 1500,
                 "image_type": "image/png",
-                "image_alt": "From Notebook to Web Publication. Jupyter notebook. Keep code and results in analyse.ipynb. Restart and run in order. Verify the headline gain of 8,986 residents against the source. Quarto report. Build present.html from the report source. Lead with the finding and show the comparisons a decision maker needs. Publication. Test the saved snapshot, figures and controls on another device. Verify that every embedded record is suitable for public release. The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable.",
+                "image_alt": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Explore in Jupyter. .ipynb  +  kernel. Verify the run. Restart  →  run all. Publish a report. nbconvert  →  HTML.",
                 "url": "https://www.data-science.lu/data-atlas/notebook_publication/",
                 "title": "From Notebook to Web Publication",
-                "description": "What should a reader receive from a notebook project? The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable."
+                "description": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report."
               },
               "editorial": {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Turn a Jupyter analysis into a short report for readers. Check the exported data, code and credentials before releasing the file.",
-                  "The private notebook and the public clinic summary contain different information."
+                  "Explains when to use From Notebook to Web Publication and how it works.",
+                  "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Turn a Jupyter analysis into a public report and inspect what readers can recover from the published files."
+                "blog_status": "updated",
+                "blog_excerpt": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results."
               },
               "share_lesson": {
                 "title": "From Notebook to Web Publication",
-                "question": "What should a reader receive from a notebook project?",
+                "question": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results.",
                 "steps": [
                   {
-                    "label": "Jupyter notebook",
-                    "detail": "Keep code and results in analyse.ipynb. Restart and run in order. Verify the headline gain of 8,986 residents against the source."
+                    "label": "Explore in Jupyter",
+                    "detail": "A notebook stores code, Markdown and outputs in cells. Running cells out of order can leave variables in memory that a new session cannot reproduce."
                   },
                   {
-                    "label": "Quarto report",
-                    "detail": "Build present.html from the report source. Lead with the finding and show the comparisons a decision maker needs."
+                    "label": "Verify the run",
+                    "detail": "Start with a clean kernel and execute the cells in order. Check that the notebook loads its inputs, recreates its figures and leaves private data out of the output."
                   },
                   {
-                    "label": "Publication",
-                    "detail": "Test the saved snapshot, figures and controls on another device. Verify that every embedded record is suitable for public release."
+                    "label": "Publish a report",
+                    "detail": "An HTML export lets readers inspect results without installing Python. Share the notebook and environment details as well if readers need to change the calculation."
                   }
                 ],
-                "takeaway": "The notebook lets readers reproduce the calculation. The report explains the decision. Hidden code or data may still be recoverable.",
+                "takeaway": "Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
                 "source": "tools-graphs/notebook_publication.svg",
                 "artwork": {
                   "open_graph": "sharing-artwork/notebook_publication_social.svg",
@@ -114137,7 +114543,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Scientific Publishing and HTML Generation",
                 "subtitles": [
-                  "Choose a single page, an offline file or a navigable collection"
+                  "Generate HTML from notebooks and source documents"
                 ]
               },
               "path": "tools-graphs/scientific_publishing.svg",
@@ -114348,7 +114754,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Jupyter Book"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -114373,7 +114780,8 @@ window.atlasOffline = {
                   "Jupyter Book"
                 ],
                 "source_subject": "scientific_publishing",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -114481,14 +114889,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Compare Quarto, nbconvert and Jupyter Book. Learn when a rendered HTML report can be read offline and when a server must run the analysis.",
-                  "Three publishing routes separate file generation, distribution and offline reading."
+                  "Introduces the technical concept before the example.",
+                  "A document generator turns code, text and figures into a report."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Choose between nbconvert, Quarto and Jupyter Book for a single page, an offline report or a collection."
+                "blog_status": "updated",
+                "blog_excerpt": "A document generator turns code, text and figures into a report."
               },
               "share_lesson": {
                 "title": "Scientific Publishing and HTML Generation",
@@ -114515,7 +114923,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Compare municipal results",
+                "settings": "#present"
+              }
             },
             {
               "order": 3,
@@ -114646,7 +115059,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "CMS and Web Publishing Architectures",
                 "subtitles": [
-                  "Who owns the page, the report and the data connection?"
+                  "Content management systems and report delivery"
                 ]
               },
               "path": "tools-graphs/cms_architectures.svg",
@@ -114860,7 +115273,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Wagtail"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -114884,7 +115298,8 @@ window.atlasOffline = {
                   "CMS report embedding"
                 ],
                 "source_subject": "cms_architectures",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -114992,14 +115407,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Choose a CMS for one editor or an enterprise team. Compare a linked file, an approved report block and a separate application fed by APIs.",
-                  "Three hosting models connect an editor, a web page and a separate analytical service."
+                  "Introduces the technical concept before the example.",
+                  "A CMS manages web pages and can delegate queries to a report service."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Choose a CMS for one editor or an enterprise team."
+                "blog_status": "updated",
+                "blog_excerpt": "A CMS manages web pages and can delegate queries to a report service."
               },
               "share_lesson": {
                 "title": "CMS and Web Publishing Architectures",
@@ -115145,7 +115560,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Integrating Static and Dynamic Reports",
                 "subtitles": [
-                  "Where the query runs and when a new record can change a result"
+                  "Static exports, live queries and data freshness"
                 ]
               },
               "path": "tools-graphs/report_integration.svg",
@@ -115371,7 +115786,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "live data connections"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -115396,7 +115812,8 @@ window.atlasOffline = {
                   "live data connections"
                 ],
                 "source_subject": "report_integration",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -115504,14 +115921,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Trace a report from static HTML to browser queries, cached results and live connections. Identify when new records appear in each view.",
-                  "Four paths show when an update reaches a file, browser, cache or database query."
+                  "Introduces the technical concept before the example.",
+                  "A static report can filter saved data. Live queries can fetch updates."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Trace a report from static HTML to browser queries, cached results and live connections."
+                "blog_status": "updated",
+                "blog_excerpt": "A static report can filter saved data. Live queries can fetch updates."
               },
               "benchmark_link": {
                 "target": "parquet_dashboard_performance",
@@ -115683,7 +116100,7 @@ window.atlasOffline = {
               "books": [],
               "youtube": [],
               "explanation": {
-                "summary": "A browser can filter a public extract without a permanent application server. The file format determines how records are read. The query engine determines how they are analysed.",
+                "summary": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "paragraphs": [
                   "JavaScript can parse JSON directly. Hyparquet is an MIT-licensed JavaScript library that reads Apache Parquet in browsers and Node.js. The Luxembourg demo uses it to decode the embedded file once. The same JavaScript then filters records and calculates growth in both dashboards.",
                   "DuckDB-Wasm adds a SQL engine. It reads Parquet independently and runs joins, rankings and grouped queries. For 1,600 observations the JavaScript dashboard avoids the engine download. SQL becomes useful when the questions change frequently.",
@@ -115792,7 +116209,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Browser-Based Analytical Applications",
                 "subtitles": [
-                  "Luxembourg Population · Where does the calculation happen?"
+                  "Client-side analytics with JavaScript and DuckDB-Wasm"
                 ]
               },
               "path": "tools-graphs/browser_analytics.svg",
@@ -115803,28 +116220,28 @@ window.atlasOffline = {
               "portrait": {
                 "path": "portrait/browser_analytics.svg",
                 "width": 400,
-                "height": 1161,
+                "height": 1220,
                 "hotspots": [
                   {
                     "target": "data_structures_storage_formats",
-                    "left": 5.5,
-                    "top": 25.83979,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "left": 5.75,
+                    "top": 29.83606557377049,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   },
                   {
                     "target": "parquet_dashboard_performance",
-                    "left": 5.5,
-                    "top": 52.79931,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "left": 5.75,
+                    "top": 58.032786885245905,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   },
                   {
                     "target": "sql_advanced",
-                    "left": 5.5,
-                    "top": 79.75883,
-                    "width": 89.0,
-                    "height": 4.65116
+                    "left": 5.75,
+                    "top": 86.22950819672131,
+                    "width": 88.5,
+                    "height": 3.5245901639344264
                   }
                 ],
                 "name": "Browser-Based Analytical Applications",
@@ -115833,24 +116250,24 @@ window.atlasOffline = {
               "hotspots": [
                 {
                   "target": "data_structures_storage_formats",
-                  "left": 2.125,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "left": 2.4375,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 },
                 {
                   "target": "parquet_dashboard_performance",
-                  "left": 34.875,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "left": 35.1875,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 },
                 {
                   "target": "sql_advanced",
-                  "left": 67.625,
-                  "top": 70.66849,
-                  "width": 30.125,
-                  "height": 7.36698
+                  "left": 67.9375,
+                  "top": 73.80627557980901,
+                  "width": 29.625,
+                  "height": 7.503410641200546
                 }
               ],
               "map_links": [
@@ -115865,7 +116282,7 @@ window.atlasOffline = {
               ],
               "seo": {
                 "title": "Browser-Based Analytical Applications | The Data Atlas",
-                "description": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "keywords": [
                   "Browser-Based Analytical Applications",
                   "DuckDB-Wasm",
@@ -115888,7 +116305,7 @@ window.atlasOffline = {
                       "breadcrumb": {
                         "@id": "https://www.data-science.lu/data-atlas/browser_analytics/#breadcrumbs"
                       },
-                      "description": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                      "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                       "primaryImageOfPage": {
                         "@type": "ImageObject",
                         "url": "https://www.data-science.lu/data-atlas/png/browser_analytics_social.png",
@@ -115960,7 +116377,7 @@ window.atlasOffline = {
                       ],
                       "@id": "https://www.data-science.lu/data-atlas/browser_analytics/#lesson",
                       "headline": "Browser-Based Analytical Applications",
-                      "description": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                      "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                       "inLanguage": "en-GB",
                       "image": "https://www.data-science.lu/data-atlas/png/browser_analytics_social.png",
                       "mainEntityOfPage": {
@@ -116003,14 +116420,15 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "browser Parquet queries"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
               },
               "open_graph": {
                 "title": "Browser-Based Analytical Applications",
-                "description": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "type": "article",
                 "site_name": "Data-Science.lu",
                 "locale": "en_GB",
@@ -116019,7 +116437,7 @@ window.atlasOffline = {
                 "image_type": "image/png",
                 "image_width": 1200,
                 "image_height": 630,
-                "image_alt": "Browser-Based Analytical Applications. JavaScript and JSON. Read the 100 municipalities and their 16 yearly counts. Filter records and calculate population change in JavaScript. Parquet and Hyparquet. Hyparquet decodes the columnar file in JavaScript. The same filtering and ranking code can use the decoded records. DuckDB-Wasm. Load a browser SQL engine to query Parquet. A window function can identify all 12 canton leaders in one query. All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL.",
+                "image_alt": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Read records. JSON.parse(text). Read selected columns. Parquet  →  columns. Run SQL locally. DuckDB-Wasm.",
                 "image_url": "https://www.data-science.lu/data-atlas/png/browser_analytics_social.png",
                 "url": "https://www.data-science.lu/data-atlas/browser_analytics/",
                 "article_tags": [
@@ -116028,18 +116446,19 @@ window.atlasOffline = {
                   "Hyparquet"
                 ],
                 "source_subject": "browser_analytics",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
                 "title": "Browser-Based Analytical Applications",
-                "description": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "image": "https://www.data-science.lu/data-atlas/png/browser_analytics_social.png",
-                "image_alt": "Browser-Based Analytical Applications. JavaScript and JSON. Read the 100 municipalities and their 16 yearly counts. Filter records and calculate population change in JavaScript. Parquet and Hyparquet. Hyparquet decodes the columnar file in JavaScript. The same filtering and ranking code can use the decoded records. DuckDB-Wasm. Load a browser SQL engine to query Parquet. A window function can identify all 12 canton leaders in one query. All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL."
+                "image_alt": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Read records. JSON.parse(text). Read selected columns. Parquet  →  columns. Run SQL locally. DuckDB-Wasm."
               },
               "share": {
                 "url_path": "/data-atlas/browser_analytics/",
-                "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "hashtags": [
                   "DataScienceLU",
                   "TheDataAtlas",
@@ -116059,7 +116478,7 @@ window.atlasOffline = {
                 "threads_tag": "DuckDB",
                 "platforms": {
                   "linkedin": {
-                    "caption": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "caption": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "hashtags": [
                       "DuckDB",
                       "WebAssembly",
@@ -116067,32 +116486,32 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "caption": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "hashtags": []
                   },
                   "reddit": {
                     "title": "Browser-Based Analytical Applications"
                   },
                   "x": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "hashtags": [
                       "DuckDB",
                       "WebAssembly"
                     ]
                   },
                   "bluesky": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "hashtags": [
                       "DuckDB",
                       "WebAssembly"
                     ]
                   },
                   "threads": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "tag": "DuckDB"
                   },
                   "mastodon": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "hashtags": [
                       "DuckDB",
                       "WebAssembly",
@@ -116102,22 +116521,22 @@ window.atlasOffline = {
                   },
                   "pinterest": {
                     "title": "Browser-Based Analytical Applications",
-                    "description": "What work can a browser do with the same data? All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL.",
+                    "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                     "media": "https://www.data-science.lu/data-atlas/png/browser_analytics_pinterest.png"
                   },
                   "whatsapp": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ."
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows."
                   },
                   "telegram": {
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ."
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows."
                   },
                   "email": {
                     "subject": "Browser-Based Analytical Applications",
-                    "body": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ."
+                    "body": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows."
                   },
                   "native": {
                     "title": "Browser-Based Analytical Applications",
-                    "text": "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ."
+                    "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows."
                   }
                 }
               },
@@ -116127,23 +116546,23 @@ window.atlasOffline = {
                 "image_width": 1000,
                 "image_height": 1500,
                 "image_type": "image/png",
-                "image_alt": "Browser-Based Analytical Applications. JavaScript and JSON. Read the 100 municipalities and their 16 yearly counts. Filter records and calculate population change in JavaScript. Parquet and Hyparquet. Hyparquet decodes the columnar file in JavaScript. The same filtering and ranking code can use the decoded records. DuckDB-Wasm. Load a browser SQL engine to query Parquet. A window function can identify all 12 canton leaders in one query. All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL.",
+                "image_alt": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Read records. JSON.parse(text). Read selected columns. Parquet  →  columns. Run SQL locally. DuckDB-Wasm.",
                 "url": "https://www.data-science.lu/data-atlas/browser_analytics/",
                 "title": "Browser-Based Analytical Applications",
-                "description": "What work can a browser do with the same data? All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL."
+                "description": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows."
               },
               "editorial": {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Compare JSON, Hyparquet and DuckDB-Wasm on Luxembourg population data. See how file decoding, JavaScript filters and SQL differ.",
-                  "An extract of monthly visit totals feeds a browser query and three waiting-time comparisons."
+                  "Explains when to use Browser-Based Analytical Applications and how it works.",
+                  "Browser analytics runs calculations on the reader’s device using data that the browser can access."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Follow the switch from JavaScript to DuckDB on the Luxembourg map and trace how one query finds all 12 canton leaders."
+                "blog_status": "updated",
+                "blog_excerpt": "Browser analytics runs calculations on the reader’s device using data that the browser can access."
               },
               "benchmark_link": {
                 "target": "parquet_dashboard_performance",
@@ -116182,22 +116601,22 @@ window.atlasOffline = {
               },
               "share_lesson": {
                 "title": "Browser-Based Analytical Applications",
-                "question": "What work can a browser do with the same data?",
+                "question": "Browser analytics runs calculations on the reader’s device using data that the browser can access.",
                 "steps": [
                   {
-                    "label": "JavaScript and JSON",
-                    "detail": "Read the 100 municipalities and their 16 yearly counts. Filter records and calculate population change in JavaScript."
+                    "label": "Read records",
+                    "detail": "JavaScript can turn a small JSON file into objects. Filtering an array is simple, but downloading and decoding every record takes time and memory."
                   },
                   {
-                    "label": "Parquet and Hyparquet",
-                    "detail": "Hyparquet decodes the columnar file in JavaScript. The same filtering and ranking code can use the decoded records."
+                    "label": "Read selected columns",
+                    "detail": "Parquet stores data by column. With a compatible reader and server support for range requests, a query can fetch just the parts of a file it needs."
                   },
                   {
-                    "label": "DuckDB-Wasm",
-                    "detail": "Load a browser SQL engine to query Parquet. A window function can identify all 12 canton leaders in one query."
+                    "label": "Run SQL locally",
+                    "detail": "WebAssembly lets a database engine run in the browser. DuckDB-Wasm can join and aggregate local tables without sending each query to a database server."
                   }
                 ],
-                "takeaway": "All three show 5,006 residents and 6.15% growth for Contern in 2026. Compare startup cost with the flexibility of SQL.",
+                "takeaway": "Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
                 "source": "tools-graphs/browser_analytics.svg",
                 "artwork": {
                   "open_graph": "sharing-artwork/browser_analytics_social.svg",
@@ -116205,7 +116624,12 @@ window.atlasOffline = {
                 },
                 "layout": "vector"
               },
-              "population_examples": true
+              "population_examples": true,
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Inspect the interactive dashboard",
+                "settings": "#compare-js"
+              }
             },
             {
               "id": "parquet_dashboard_performance",
@@ -116733,7 +117157,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Parquet and Dashboard Performance",
                 "subtitles": [
-                  "How file layout, aggregation and caching affect a reader’s wait"
+                  "Parquet stores columns separately so readers can skip unused fields"
                 ]
               },
               "path": "tools-graphs/parquet_dashboard_performance.svg",
@@ -116972,7 +117396,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "SQL dashboard caching"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -116997,7 +117422,8 @@ window.atlasOffline = {
                   "query caching"
                 ],
                 "source_subject": "parquet_dashboard_performance",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -117106,14 +117532,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Measure first view, filtering and drill-down for CSV, JSON Lines, Parquet and two SQL databases. Compare the same interactions with and without cached results.",
-                  "A comparison of row scans, column selection and database lookups accompanies measured browser and server timings."
+                  "Replaces the business prompt with a technical check.",
+                  "Measure the bytes read for the same query."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Compare file size, first load and repeated filters on three million simulated records, with and without caching."
+                "blog_status": "updated",
+                "blog_excerpt": "Measure the bytes read for the same query."
               },
               "share_lesson": {
                 "title": "Parquet and Dashboard Performance",
@@ -117144,9 +117570,15 @@ window.atlasOffline = {
               "additional_context": "The performance experiment uses synthetic visits to control row count and file layout.",
               "lesson_context": {
                 "technical_objective": "Separate transfer, decoding and query time. Compare how much data each format must read to answer the same filtered query.",
-                "business_question": "Will a different file format make the report faster?",
                 "example_data": "A reader wants only the April average for clinic B. Reading every visit for every month can delay the first result.",
-                "embedded_in_svg": true
+                "embedded_in_svg": true,
+                "technical_check": "Measure the bytes read for the same query.",
+                "check_label": "Read efficiency"
+              },
+              "population_demo": {
+                "page_id": "luxembourg_population",
+                "label": "Read the Parquet extract",
+                "settings": "#compare-parquet"
               }
             },
             {
@@ -117293,7 +117725,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Embedded Business Intelligence",
                 "subtitles": [
-                  "Bring filters, governed measures and detail views into a CMS"
+                  "Interactive reports and shared measures inside a website"
                 ]
               },
               "path": "tools-graphs/embedded_bi.svg",
@@ -117505,7 +117937,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Power BI integration"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -117530,7 +117963,8 @@ window.atlasOffline = {
                   "Power BI embedding"
                 ],
                 "source_subject": "embedded_bi",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -117638,14 +118072,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Embed a governed dashboard in a CMS. Test cross-filtering, weighted totals and drill-through against the behaviour of an existing Power BI report.",
-                  "A studio dashboard recalculates revenue and occupancy when the owner selects North."
+                  "Introduces the technical concept before the example.",
+                  "Embedded BI places a report inside an existing application."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Test cross-filtering, weighted totals and drill-through when embedding a dashboard in a CMS."
+                "blog_status": "updated",
+                "blog_excerpt": "Embedded BI places a report inside an existing application."
               },
               "share_lesson": {
                 "title": "Embedded Business Intelligence",
@@ -117905,7 +118339,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Enterprise Integration and Authentication",
                 "subtitles": [
-                  "A signed-in manager, a row policy and a report that respects both"
+                  "Authentication, authorisation and row-level access"
                 ]
               },
               "path": "tools-graphs/enterprise_integration.svg",
@@ -118115,7 +118549,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "single sign-on"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -118140,7 +118575,8 @@ window.atlasOffline = {
                   "single sign-on"
                 ],
                 "source_subject": "enterprise_integration",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -118248,14 +118684,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Separate single sign-on from row-level access. Test a restricted dashboard through direct links, filters, exports and cached responses.",
-                  "The same report returns different data for the owner, a North manager and an unknown user."
+                  "Replaces the business prompt with a technical check.",
+                  "Verify that row permissions survive filter changes."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Separate single sign-on from row-level access."
+                "blog_status": "updated",
+                "blog_excerpt": "Verify that row permissions survive filter changes."
               },
               "architecture": {
                 "title": "Add a protected service",
@@ -118316,9 +118752,10 @@ window.atlasOffline = {
               "additional_context": "This exercise uses separate inputs for a technique outside the municipal series.",
               "lesson_context": {
                 "technical_objective": "Distinguish identity verification from data access. Check that the service enforces permissions even when report filters change.",
-                "business_question": "Can regional managers see another region’s data?",
                 "example_data": "The North manager may clear every visible filter. The service must still restrict the records it returns to that account.",
-                "embedded_in_svg": true
+                "embedded_in_svg": true,
+                "technical_check": "Verify that row permissions survive filter changes.",
+                "check_label": "Row-level access"
               }
             },
             {
@@ -118525,7 +118962,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Report Migration and Deployment",
                 "subtitles": [
-                  "Move a CMS page, replace a BI engine or change both in stages"
+                  "Moving a report between platforms"
                 ]
               },
               "path": "tools-graphs/report_migration.svg",
@@ -118737,7 +119174,8 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "report validation"
                         }
-                      ]
+                      ],
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 }
@@ -118762,7 +119200,8 @@ window.atlasOffline = {
                   "report validation"
                 ],
                 "source_subject": "report_migration",
-                "author": "https://www.data-science.lu/about.html"
+                "author": "https://www.data-science.lu/about.html",
+                "modified_time": "2026-12-23"
               },
               "twitter": {
                 "card": "summary_large_image",
@@ -118870,14 +119309,14 @@ window.atlasOffline = {
                 "created_on": "2026-12-22",
                 "creation_basis": "confirmed",
                 "first_seen_release": "v177",
-                "last_major_update_on": null,
-                "change_type": "new",
+                "last_major_update_on": "2026-12-23",
+                "change_type": "updated",
                 "change_summary": [
-                  "Plan a move between CMS platforms or rebuild a BI report. Compare measures, filters and permissions before switching readers to the new version.",
-                  "A CMS move preserves the report while an engine change requires measure and access tests."
+                  "Introduces the technical concept before the example.",
+                  "Report migration moves the presentation, calculation engine or both."
                 ],
-                "blog_status": "new",
-                "blog_excerpt": "Plan a move between CMS platforms or rebuild a BI report."
+                "blog_status": "updated",
+                "blog_excerpt": "Report migration moves the presentation, calculation engine or both."
               },
               "share_lesson": {
                 "title": "Report Migration and Deployment",
@@ -118988,7 +119427,7 @@ window.atlasOffline = {
             "heading": {
               "title": "Data Publishing & CMS Integration",
               "subtitles": [
-                "From a private analysis to an open report or a restricted dashboard"
+                "Report formats, execution and access controls"
               ]
             },
             "path": "tools-graphs/publishing-overview.svg",
@@ -119280,7 +119719,8 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "CMS integration"
                       }
-                    ]
+                    ],
+                    "dateModified": "2026-12-23"
                   }
                 ]
               }
@@ -119303,7 +119743,8 @@ window.atlasOffline = {
                 "Data Publishing & CMS Integration"
               ],
               "source_subject": "publishing-overview",
-              "author": "https://www.data-science.lu/about.html"
+              "author": "https://www.data-science.lu/about.html",
+              "modified_time": "2026-12-23"
             },
             "twitter": {
               "card": "summary_large_image",
@@ -119410,14 +119851,14 @@ window.atlasOffline = {
               "created_on": "2026-12-22",
               "creation_basis": "confirmed",
               "first_seen_release": "v177",
-              "last_major_update_on": null,
-              "change_type": "new",
+              "last_major_update_on": "2026-12-23",
+              "change_type": "updated",
               "change_summary": [
-                "Choose an offline file, a public website or an authenticated portal. Follow the same analysis from a private notebook to a report readers can use.",
-                "A notebook, a website and a restricted report illustrate how publication choices affect readers."
+                "Introduces the technical concept before the example.",
+                "Publishing determines where code runs and which data reach the reader."
               ],
-              "blog_status": "new",
-              "blog_excerpt": "Choose an offline file, a public website or an authenticated portal."
+              "blog_status": "updated",
+              "blog_excerpt": "Publishing determines where code runs and which data reach the reader."
             },
             "publishing_demo": {
               "title": "Publish the Luxembourg Population project",
@@ -119425,28 +119866,16 @@ window.atlasOffline = {
               "benchmark": "parquet_dashboard_performance",
               "files": [
                 {
-                  "name": "Luxembourg Population - Analytics technology comparison",
+                  "name": "Luxembourg Population (BI)",
                   "path": "demos/luxembourg-population/index.html"
                 },
                 {
-                  "name": "Jupyter notebook",
-                  "path": "Demo-Luxembourg-Population/analyse.html"
+                  "name": "Luxembourg Population (DS/ML)",
+                  "path": "demos/luxembourg-population-ds-ml/index.html"
                 },
                 {
-                  "name": "Quarto report",
-                  "path": "Demo-Luxembourg-Population/present.html"
-                },
-                {
-                  "name": "JavaScript dashboard",
-                  "path": "Demo-Luxembourg-Population/compare-js.html"
-                },
-                {
-                  "name": "Parquet dashboard with Hyparquet",
-                  "path": "Demo-Luxembourg-Population/compare-parquet.html"
-                },
-                {
-                  "name": "DuckDB-Wasm map",
-                  "path": "Demo-Luxembourg-Population/explore.html"
+                  "name": "Study · Luxembourg Population",
+                  "path": "studies/luxembourg-population/index.html"
                 },
                 {
                   "name": "Read the waiting time report",
@@ -119463,9 +119892,14 @@ window.atlasOffline = {
               ],
               "groups": [
                 {
-                  "title": "Luxembourg Population · STATEC open data",
-                  "text": "Compare the same 100 municipalities in a Jupyter notebook, a Quarto report and three interactive dashboards. Open the five views together to see the code and compare how each approach scales.",
-                  "path_prefix": "Demo-Luxembourg-Population/"
+                  "title": "One dataset, two technical demos",
+                  "text": "Compare five ways to publish a BI workflow. Continue with the same checked figures to fit models, compare errors and describe groups.",
+                  "path_prefix": "demos/"
+                },
+                {
+                  "title": "Publish for a general audience",
+                  "text": "See how the local findings read without teaching material or a code panel.",
+                  "path_prefix": "studies/"
                 },
                 {
                   "title": "Additional examples · Simulated waiting times",
@@ -120670,7 +121104,7 @@ window.atlasOffline = {
                     "name": "web publishing"
                   }
                 ],
-                "dateModified": "2026-12-22"
+                "dateModified": "2026-12-23"
               }
             ]
           }
@@ -120694,7 +121128,7 @@ window.atlasOffline = {
           ],
           "source_subject": "tools-overview",
           "author": "https://www.data-science.lu/about.html",
-          "modified_time": "2026-12-22"
+          "modified_time": "2026-12-23"
         },
         "share": {
           "url_path": "/data-atlas/tools-overview/",
@@ -120827,14 +121261,14 @@ window.atlasOffline = {
           "created_on": "2026-12-17",
           "creation_basis": "release_history",
           "first_seen_release": "v15",
-          "last_major_update_on": "2026-12-22",
+          "last_major_update_on": "2026-12-23",
           "change_type": "updated",
           "change_summary": [
-            "Follow an analysis from the initial SQL query to a published report.",
-            "Choose between an offline summary and a dashboard with restricted access."
+            "Replaces the business prompt with a technical check.",
+            "Record the input version and the code revision."
           ],
           "blog_status": "updated",
-          "blog_excerpt": "Use SQL to retrieve data, Python to analyse it and Git to review changes."
+          "blog_excerpt": "Record the input version and the code revision."
         },
         "blog_category": "Tools",
         "path": "tools-graphs/tools-overview.svg",
@@ -120987,9 +121421,10 @@ window.atlasOffline = {
         },
         "lesson_context": {
           "technical_objective": "Choose tools by the role they play in a reproducible analysis. Separate extraction, calculation, version control and publication.",
-          "business_question": "Can the team reproduce last month’s figures?",
           "example_data": "A published visit report depends on both its source records and the version of the calculation that produced it.",
-          "embedded_in_svg": true
+          "embedded_in_svg": true,
+          "technical_check": "Record the input version and the code revision.",
+          "check_label": "Reproducibility"
         }
       },
       "other_tools": {
@@ -124763,124 +125198,175 @@ window.atlasOffline = {
     "data_note": "Use one row per municipality and year. The prepared files contain 100 municipalities on 16 reference dates from 2011 to 2026. The original STATEC file also contains canton and national totals. Never add those totals to the municipal rows.",
     "demo_page": {
       "id": "luxembourg_population",
-      "name": "Luxembourg Population - Analytics technology comparison",
+      "name": "Luxembourg Population (BI)",
       "demo_path": "demos/luxembourg-population/index.html",
       "seo": {
-        "title": "Luxembourg Population - Analytics technology comparison",
-        "description": "Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm.",
+        "title": "Luxembourg Population (BI)",
+        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
         "keywords": [
           "Luxembourg population",
-          "municipal population growth",
-          "open data dashboards"
+          "business intelligence",
+          "municipal dashboards",
+          "STATEC"
         ]
       },
       "open_graph": {
-        "title": "Luxembourg Population - Analytics technology comparison",
-        "description": "Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm.",
+        "title": "Luxembourg Population (BI)",
+        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
         "image_path": "png/luxembourg_population_social.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png",
-        "image_alt": "Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents.",
+        "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.",
         "width": 1200,
         "height": 630
       },
       "twitter": {
         "card": "summary_large_image",
-        "title": "Luxembourg Population - Analytics technology comparison",
-        "description": "Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm.",
+        "title": "Luxembourg Population (BI)",
+        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
         "image_path": "png/luxembourg_population_social.png",
-        "image_alt": "Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents."
+        "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267."
       },
       "pinterest": {
-        "title": "Luxembourg population growth by municipality",
-        "description": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views.",
+        "title": "Luxembourg Population (BI)",
+        "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
         "image_path": "png/luxembourg_population_pinterest.png",
         "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png",
-        "image_alt": "Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents.",
+        "image_alt": "Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.",
         "width": 1000,
         "height": 1500
       },
       "sharing": {
-        "text": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views.",
+        "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
         "hashtags": [
+          "BusinessIntelligence",
           "Luxembourg",
           "OpenData",
-          "DataVisualization",
-          "Python",
-          "STATEC"
+          "DataScienceLU",
+          "TheDataAtlas"
         ],
         "preferred_hashtags": [
+          "BusinessIntelligence",
           "Luxembourg",
-          "OpenData",
-          "DataVisualization"
+          "OpenData"
         ],
-        "threads_tag": "OpenData",
+        "threads_tag": "BusinessIntelligence",
         "platforms": {
           "linkedin": {
-            "caption": "Luxembourg gained 8,986 residents in one year, while 17 municipalities lost population. Compare the same STATEC figures in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm.",
+            "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
             "hashtags": [
-              "Luxembourg",
-              "OpenData",
-              "DataVisualization"
-            ]
-          },
-          "facebook": {
-            "caption": "Did your municipality grow faster than Luxembourg as a whole? Choose a place and compare its population in January 2025 and January 2026.",
-            "hashtags": []
-          },
-          "reddit": {
-            "title": "Luxembourg gained 8,986 residents in 2025–2026. Where did the growth happen?"
-          },
-          "x": {
-            "text": "Luxembourg grew by 1.32% in a year. Which municipalities grew faster, and which lost residents?",
-            "hashtags": [
+              "BusinessIntelligence",
               "Luxembourg",
               "OpenData"
             ]
           },
-          "bluesky": {
-            "text": "83 Luxembourg municipalities grew and 17 declined from January 2025 to January 2026. Explore the changes on the map or in the table.",
+          "facebook": {
+            "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "hashtags": []
+          },
+          "reddit": {
+            "title": "Who added the most residents and who grew fastest? Compare the two rankings across Luxembourg’s 100 municipalities."
+          },
+          "x": {
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
             "hashtags": [
-              "Luxembourg",
-              "STATEC"
+              "BusinessIntelligence",
+              "Luxembourg"
+            ]
+          },
+          "bluesky": {
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "hashtags": [
+              "BusinessIntelligence",
+              "Luxembourg"
             ]
           },
           "threads": {
-            "text": "Luxembourg gained 8,986 residents. How did your municipality compare with the national growth rate of 1.32%?",
-            "tag": "OpenData"
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+            "tag": "BusinessIntelligence"
           },
           "mastodon": {
-            "text": "Explore STATEC population counts for 100 Luxembourg municipalities from 2011 to 2026. Compare the browser results with the Python notebook and SQL queries.",
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
             "hashtags": [
+              "BusinessIntelligence",
               "Luxembourg",
               "OpenData",
-              "Python",
-              "DataVisualization"
+              "DataScienceLU"
             ]
           },
           "pinterest": {
-            "title": "Luxembourg population growth by municipality",
-            "description": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views.",
+            "title": "Luxembourg’s five densest municipalities",
+            "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
             "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png"
           },
           "whatsapp": {
-            "text": "How did your municipality grow? Compare Luxembourg’s January 2025 and 2026 population counts."
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
           },
           "telegram": {
-            "text": "Explore 100 municipalities in Luxembourg and compare local population growth from 2011 to 2026."
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
           },
           "email": {
-            "subject": "Luxembourg population by municipality, 2011–2026",
-            "body": "Open this view to compare local population changes with Luxembourg’s national growth. The link keeps the selected report settings."
+            "subject": "Luxembourg Population (BI)",
+            "body": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
           },
           "native": {
-            "title": "Luxembourg Population - Analytics technology comparison",
-            "text": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views."
+            "title": "Luxembourg Population (BI)",
+            "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
           }
         }
       },
       "public_path": "/demos/luxembourg-population",
-      "default_mode": "present"
-    }
+      "default_mode": "present",
+      "asset_path": "Demo-Luxembourg-Population/",
+      "modes": {
+        "analyse": "Demo-Luxembourg-Population/analyse.html",
+        "present": "Demo-Luxembourg-Population/present.html",
+        "compare-js": "Demo-Luxembourg-Population/compare-js.html",
+        "compare-parquet": "Demo-Luxembourg-Population/compare-parquet.html",
+        "explore": "Demo-Luxembourg-Population/explore.html"
+      },
+      "notebook": "Demo-Luxembourg-Population/analyse.ipynb",
+      "study_id": "luxembourg_population_study",
+      "workflow": [
+        {
+          "title": "Source & grain",
+          "description": "Use the STATEC area codes to keep one row per municipality per year. Exclude both country and canton totals before adding residents.",
+          "notebook_step": 1,
+          "lessons": [
+            "open_data_sdmx",
+            "import_sdmx"
+          ]
+        },
+        {
+          "title": "Validate & model",
+          "description": "Join the place names once. Reconcile all 1,600 counts with 12 cantons and the country, year by year.",
+          "notebook_step": 8,
+          "lessons": [
+            "relationships_cardinality",
+            "dimensional_semantic_data_modelling"
+          ]
+        },
+        {
+          "title": "Calculate indicators",
+          "description": "Sum the counts first. Divide the net change by the prior total. Changing the denominator changes the ranking.",
+          "notebook_step": 11,
+          "lessons": [
+            "measure_additivity",
+            "kpis_performance_measurement",
+            "time_intelligence"
+          ]
+        },
+        {
+          "title": "Report & hand over",
+          "description": "Compare absolute and percentage gains. Use the complete series to investigate local differences in the DS/ML demo.",
+          "notebook_step": 19,
+          "lessons": [
+            "reports_dashboards_analytical_exploration",
+            "comparative_analysis_benchmarking"
+          ]
+        }
+      ]
+    },
+    "lifecycle_notebook": "Demo-Luxembourg-Population/lifecycle/analyse.html"
   },
   "reference_policy": {
     "sites": "external_reference_sites",
@@ -124914,5 +125400,311 @@ window.atlasOffline = {
     ],
     "encyclopedia": "English Wikipedia",
     "guidance": "Check the named sites, book editions and Wikipedia for direct coverage. Cite verified sections. Prefer locally runnable open-source tools and include managed alternatives when they add a distinct capability. A free tutorial may require paid infrastructure. Include all distinct resources that deepen the subject, without per-source quotas. Check relevant book chapters, Wikipedia articles, partner materials and official tutorials for local and managed alternatives."
-  }
+  },
+  "demo_pages": [
+    {
+      "id": "luxembourg_population_ds_ml",
+      "name": "Luxembourg Population (DS/ML)",
+      "demo_path": "demos/luxembourg-population-ds-ml/index.html",
+      "seo": {
+        "title": "Luxembourg Population (DS/ML)",
+        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "keywords": [
+          "Luxembourg population",
+          "growth forecasting",
+          "clustering",
+          "model evaluation"
+        ]
+      },
+      "open_graph": {
+        "title": "Luxembourg Population (DS/ML)",
+        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "image_path": "png/luxembourg_population_ds_ml_social.png",
+        "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png",
+        "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.",
+        "width": 1200,
+        "height": 630
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Luxembourg Population (DS/ML)",
+        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "image_path": "png/luxembourg_population_ds_ml_social.png",
+        "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243."
+      },
+      "pinterest": {
+        "title": "Luxembourg Population (DS/ML)",
+        "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "image_path": "png/luxembourg_population_ds_ml_pinterest.png",
+        "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png",
+        "image_alt": "Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.",
+        "width": 1000,
+        "height": 1500
+      },
+      "sharing": {
+        "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+        "hashtags": [
+          "MachineLearning",
+          "DataScience",
+          "Luxembourg",
+          "TheDataAtlas",
+          "DataScienceLU"
+        ],
+        "preferred_hashtags": [
+          "MachineLearning",
+          "DataScience",
+          "Luxembourg"
+        ],
+        "threads_tag": "MachineLearning",
+        "platforms": {
+          "linkedin": {
+            "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience",
+              "Luxembourg"
+            ]
+          },
+          "facebook": {
+            "caption": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "hashtags": []
+          },
+          "reddit": {
+            "title": "A simple three-year average beat five fitted models on Luxembourg’s 2024–26 municipal growth data. Did it win every year?"
+          },
+          "x": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience"
+            ]
+          },
+          "bluesky": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience"
+            ]
+          },
+          "threads": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "tag": "MachineLearning"
+          },
+          "mastodon": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience",
+              "Luxembourg",
+              "TheDataAtlas"
+            ]
+          },
+          "pinterest": {
+            "title": "Seven ways to forecast Luxembourg’s population growth",
+            "description": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities.",
+            "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png"
+          },
+          "whatsapp": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+          },
+          "telegram": {
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+          },
+          "email": {
+            "subject": "Luxembourg Population (DS/ML)",
+            "body": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+          },
+          "native": {
+            "title": "Luxembourg Population (DS/ML)",
+            "text": "How well can we predict local growth? A three-year average beat five fitted models and the previous year across 300 forecasts for Luxembourg municipalities."
+          }
+        }
+      },
+      "public_path": "/demos/luxembourg-population-ds-ml/",
+      "default_mode": "present",
+      "builds_on": "luxembourg_population",
+      "asset_path": "Demo-Luxembourg-Population/ds/",
+      "modes": {
+        "analyse": "Demo-Luxembourg-Population/ds/analyse.html",
+        "present": "Demo-Luxembourg-Population/ds/present.html",
+        "compare-js": "Demo-Luxembourg-Population/ds/compare-js.html",
+        "compare-parquet": "Demo-Luxembourg-Population/ds/compare-parquet.html",
+        "explore": "Demo-Luxembourg-Population/ds/explore.html"
+      },
+      "notebook": "Demo-Luxembourg-Population/ds/analyse.ipynb",
+      "study_id": "luxembourg_population_study",
+      "workflow": [
+        {
+          "title": "Start with BI",
+          "description": "Read the reconciled municipal series. Compare 2025 population with the gain and the rate in 2026. Inspect unusual changes before interpreting them.",
+          "notebook_step": 2,
+          "lessons": [
+            "exploratory_data_analysis",
+            "covariance_correlation",
+            "robust_statistics"
+          ]
+        },
+        {
+          "title": "Find profiles",
+          "description": "Standardise the mean, variability and change in pace. Compare K-means, Ward and DBSCAN. Project the results onto two PCA axes.",
+          "notebook_step": 5,
+          "lessons": [
+            "clustering",
+            "density_based_clustering",
+            "hierarchical_clustering",
+            "dimensionality_reduction"
+          ]
+        },
+        {
+          "title": "Forecast & backtest",
+          "description": "Keep the three previous rates. Compare two baselines with five fitted models on later years. Check who gets the largest errors.",
+          "notebook_step": 7,
+          "lessons": [
+            "feature_engineering",
+            "training_validation_testing",
+            "machine_learning_pipelines_data_leakage",
+            "model_evaluation"
+          ]
+        },
+        {
+          "title": "Assess warnings",
+          "description": "Estimate the probability of decline. Compare false alarms with missed declines and check the effect of the threshold.",
+          "notebook_step": 10,
+          "lessons": [
+            "logistic_regression",
+            "classification_thresholds_roc",
+            "scientific_evaluation_interpretation"
+          ]
+        }
+      ]
+    }
+  ],
+  "study_pages": [
+    {
+      "id": "luxembourg_population_study",
+      "name": "Luxembourg Population",
+      "demo_path": "studies/luxembourg-population/index.html",
+      "seo": {
+        "title": "Where is Luxembourg growing?",
+        "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+        "keywords": [
+          "Luxembourg population",
+          "municipalities",
+          "communes",
+          "population growth",
+          "STATEC",
+          "2026"
+        ]
+      },
+      "open_graph": {
+        "title": "Where is Luxembourg growing?",
+        "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+        "image_path": "png/luxembourg_population_study_social.png",
+        "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_study_social.png",
+        "image_alt": "Map of Luxembourg split into two groups of 50 municipalities by 2011 population density. Mean growth to 2026 was 37.3% for the less dense half in teal and 32.2% for the denser half in orange.",
+        "width": 1200,
+        "height": 630
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Where is Luxembourg growing?",
+        "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+        "image_path": "png/luxembourg_population_study_social.png",
+        "image_alt": "Map of Luxembourg split into two groups of 50 municipalities by 2011 population density. Mean growth to 2026 was 37.3% for the less dense half in teal and 32.2% for the denser half in orange."
+      },
+      "pinterest": {
+        "title": "Where is Luxembourg growing?",
+        "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+        "image_path": "png/luxembourg_population_study_pinterest.png",
+        "image_url": "https://www.data-science.lu/data-atlas/png/luxembourg_population_study_pinterest.png",
+        "image_alt": "Map of Luxembourg split into two groups of 50 municipalities by 2011 population density. Mean growth to 2026 was 37.3% for the less dense half in teal and 32.2% for the denser half in orange.",
+        "width": 1000,
+        "height": 1500
+      },
+      "sharing": {
+        "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+        "hashtags": [
+          "Luxembourg",
+          "Population",
+          "STATEC",
+          "DataScienceLU"
+        ],
+        "preferred_hashtags": [
+          "Luxembourg",
+          "Population",
+          "STATEC"
+        ],
+        "threads_tag": "Luxembourg",
+        "platforms": {
+          "linkedin": {
+            "caption": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "hashtags": [
+              "Luxembourg",
+              "Population",
+              "STATEC"
+            ]
+          },
+          "facebook": {
+            "caption": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "hashtags": []
+          },
+          "reddit": {
+            "title": "How much has your municipality grown since 2011? See where Luxembourg gained and lost residents last year."
+          },
+          "x": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "hashtags": [
+              "Luxembourg",
+              "Population"
+            ]
+          },
+          "bluesky": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "hashtags": [
+              "Luxembourg",
+              "Population"
+            ]
+          },
+          "threads": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "tag": "Luxembourg"
+          },
+          "mastodon": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "hashtags": [
+              "Luxembourg",
+              "Population",
+              "STATEC",
+              "DataScienceLU"
+            ]
+          },
+          "pinterest": {
+            "title": "Where did Luxembourg grow faster?",
+            "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+            "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_study_pinterest.png"
+          },
+          "whatsapp": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality."
+          },
+          "telegram": {
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality."
+          },
+          "email": {
+            "subject": "Where is Luxembourg growing?",
+            "body": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality."
+          },
+          "native": {
+            "title": "Where is Luxembourg growing?",
+            "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality."
+          }
+        }
+      },
+      "public_path": "/studies/luxembourg-population/",
+      "method": "JavaScript",
+      "related_demos": [
+        "luxembourg_population",
+        "luxembourg_population_ds_ml"
+      ]
+    }
+  ]
 };

@@ -1,0 +1,251 @@
+STRUCTURE,STRUCTURE_ID,STRUCTURE_NAME,ACTION,SPECIFICATION,Specification,SURFACE_AREA,Surface Area,FREQ,Frequency,TIME_PERIOD,Time period,OBS_VALUE,Observation value,NOTE_SPECIFICATION_2,Note specification 2,NOTE_SPECIFICATION_1,Note specification 1,NOTE_SURFACE_AREA_2,Note Surface Area 2,NOTE_SURFACE_AREA_1,Note Surface Area 1,OBS_STATUS,Observation status,DECIMALS,Decimals
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL004,South (Cantons Capellen and Esch-sur-Alzette),A,Annual,2018,,170.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL007,Kopstal,A,Annual,2018,,7.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL009,Canton Esch-sur-Alzette (14 municipalities),A,Annual,2018,,242.77,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL015,Kayl,A,Annual,2018,,5.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL032,Strassen,A,Annual,2018,,4.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL036,Colmar-Berg,A,Annual,2018,,4.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL037,Fischbach,A,Annual,2018,,19.61,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL041,Lintgen,A,Annual,2018,,15.25,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL053,Préizerdaul,A,Annual,2018,,6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL058,Vichten,A,Annual,2018,,12.26,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL070,Putscheid,A,Annual,2018,,10.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL075,Goesdorf,A,Annual,2018,,29.41,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL087,Betzdorf,A,Annual,2018,,10.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL091,Junglinster,A,Annual,2018,,21.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL092,Manternach,A,Annual,2018,,27.68,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL096,Dalheim,A,Annual,2018,,18.98,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,L04,The 12 cantons and 102 municipalities,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL002,Garnich,A,Annual,2018,,8.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL019,Reckange-sur-Mess,A,Annual,2018,,7.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL023,Schifflange,A,Annual,2018,,3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL040,Larochette,A,Annual,2018,,6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL013,Canton Redange (10 municipalities),A,Annual,2018,,267.49,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL050,Beckerich,A,Annual,2018,,28.41,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL054,Rambrouch,A,Annual,2018,,79.09,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL057,Useldange,A,Annual,2018,,9.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL071,Tandel,A,Annual,2018,,41.72,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL074,Esch-sur-Sûre,A,Annual,2018,,19.8221191028616,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL078,Wiltz,A,Annual,2018,,15.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL017,Canton Echternach (7 municipalities),A,Annual,2018,,71.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL088,Biwer,A,Annual,2018,,23.08,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL095,Bous,A,Annual,2018,,6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,L01,The Grand Duchy,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL008,Canton Capellen (9 municipalities),A,Annual,2018,,77,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL009,Canton Esch-sur-Alzette (14 municipalities),A,Annual,2018,,93.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL010,Bettembourg,A,Annual,2018,,8.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL011,Differdange,A,Annual,2018,,8.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL033,Walferdange,A,Annual,2018,,7.06,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL044,Nommern,A,Annual,2018,,8.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL049,Wincrange,A,Annual,2018,,113.36,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL058,Vichten,A,Annual,2018,,4.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL063,Erpeldange-sur-Sûre,A,Annual,2018,,17.97,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL065,Feulen,A,Annual,2018,,8.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL070,Putscheid,A,Annual,2018,,27.13,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL079,Winseler,A,Annual,2018,,11.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL084,Echternach,A,Annual,2018,,20.49,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL018,Canton Grevenmacher (8 municipalities),A,Annual,2018,,211.37,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL005,"East (Cantons Echternach, Grevenmacher and Remich)",A,Annual,2018,,524.78,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL003,Habscht,A,Annual,2018,,12.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL020,Roeser,A,Annual,2018,,23.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL024,Luxembourg-City,A,Annual,2018,,19.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL028,Niederanven,A,Annual,2018,,41.36,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL031,Steinsel,A,Annual,2018,,8.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL045,Clervaux,A,Annual,2018,,32.8886310904872,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL052,Grosbous,A,Annual,2018,,7.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL062,Diekirch,A,Annual,2018,,12.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL066,Mertzig,A,Annual,2018,,4.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL016,Canton Wiltz (7 municipalities),A,Annual,2018,,102.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL083,Consdorf,A,Annual,2018,,25.72,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL097,Lenningen,A,Annual,2018,,20.35,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL100,Schengen,A,Annual,2018,,12.1500386697602,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL003,Éisleck (Oesling) in the north,A,Annual,2018,,320.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL006,Center (Cantons Luxembourg and Mersch),A,Annual,2018,,462.36,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL001,Dippach,A,Annual,2018,,6.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL002,Garnich,A,Annual,2018,,20.95,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL004,Käerjeng,A,Annual,2018,,33.67,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL006,Koerich,A,Annual,2018,,18.88,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL016,Leudelange,A,Annual,2018,,5.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL039,Helperknapp,A,Annual,2018,,14.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL042,Lorentzweiler,A,Annual,2018,,17.45,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL054,Rambrouch,A,Annual,2018,,30.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL059,Wahl,A,Annual,2018,,19.74,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL061,Bourscheid,A,Annual,2018,,36.86,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL069,Vallée de l'Ernz,A,Annual,2018,,15.3634957463264,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL086,Waldbillig,A,Annual,2018,,9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL018,Canton Grevenmacher (8 municipalities),A,Annual,2018,,81.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL007,"North (Cantons Clervaux, Diekirch, Redange, Vianden and Wiltz)",A,Annual,2018,,447.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL012,Dudelange,A,Annual,2018,,8.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL015,Kayl,A,Annual,2018,,14.86,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL019,Reckange-sur-Mess,A,Annual,2018,,20.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL010,Canton Luxembourg (11 municipalities),A,Annual,2018,,238.46,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL026,Contern,A,Annual,2018,,8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL029,Sandweiler,A,Annual,2018,,7.73,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL029,Sandweiler,A,Annual,2018,,3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL046,Parc Hosingen,A,Annual,2018,,70.65,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL057,Useldange,A,Annual,2018,,23.92,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL067,Reisdorf,A,Annual,2018,,5.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL071,Tandel,A,Annual,2018,,16.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL074,Esch-sur-Sûre,A,Annual,2018,,51.26,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL082,Berdorf,A,Annual,2018,,8.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL099,Remich,A,Annual,2018,,5.29,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL099,Remich,A,Annual,2018,,2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL013,Esch-sur-Alzette,A,Annual,2018,,5.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL016,Leudelange,A,Annual,2018,,13.57,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL027,Hesperange,A,Annual,2018,,10.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL028,Niederanven,A,Annual,2018,,16,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL030,Schuttrange,A,Annual,2018,,16.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL031,Steinsel,A,Annual,2018,,21.81,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL032,Strassen,A,Annual,2018,,10.71,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL043,Mersch,A,Annual,2018,,19.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL085,Rosport-Mompach,A,Annual,2018,,57.07,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL087,Betzdorf,A,Annual,2018,,26.08,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL096,Dalheim,A,Annual,2018,,7.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL097,Lenningen,A,Annual,2018,,7.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL098,Mondorf-les-Bains,A,Annual,2018,,5.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL101,Stadtbredimus,A,Annual,2018,,10.17,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL005,"East (Cantons Echternach, Grevenmacher and Remich)",A,Annual,2018,,202.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL008,Canton Capellen (9 municipalities),A,Annual,2018,,199.21,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL003,Habscht,A,Annual,2018,,32.51,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL014,Frisange,A,Annual,2018,,7.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL017,Mondercange,A,Annual,2018,,21.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL041,Lintgen,A,Annual,2018,,5.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL042,Lorentzweiler,A,Annual,2018,,6.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL044,Nommern,A,Annual,2018,,22.44,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL045,Clervaux,A,Annual,2018,,85.05,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL056,Saeul,A,Annual,2018,,5.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL072,Vianden,A,Annual,2018,,9.67,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL083,Consdorf,A,Annual,2018,,9.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL084,Echternach,A,Annual,2018,,7.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL086,Waldbillig,A,Annual,2018,,23.28,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL100,Schengen,A,Annual,2018,,31.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL002,Gutland (Good-country) in the south,A,Annual,2018,,679.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL007,"North (Cantons Clervaux, Diekirch, Redange, Vianden and Wiltz)",A,Annual,2018,,1157.24,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL005,Kehlen,A,Annual,2018,,28.18,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL009,Steinfort,A,Annual,2018,,12.16,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL017,Mondercange,A,Annual,2018,,8.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL034,Weiler-la-Tour,A,Annual,2018,,6.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL039,Helperknapp,A,Annual,2018,,37.61,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL051,Ell,A,Annual,2018,,8.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL055,Redange,A,Annual,2018,,12.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL056,Saeul,A,Annual,2018,,14.86,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL072,Vianden,A,Annual,2018,,3.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL073,Boulaide,A,Annual,2018,,32.13,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL077,Lac de la Haute-Sûre,A,Annual,2018,,48.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL089,Flaxweiler,A,Annual,2018,,11.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL094,Wormeldange,A,Annual,2018,,17.25,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL019,Canton Remich (8 municipalities),A,Annual,2018,,49.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL003,Éisleck (Oesling) in the north,A,Annual,2018,,828.23,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL006,Center (Cantons Luxembourg and Mersch),A,Annual,2018,,178.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL001,Dippach,A,Annual,2018,,17.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL018,Pétange,A,Annual,2018,,11.93,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL022,Sanem,A,Annual,2018,,24.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL026,Contern,A,Annual,2018,,20.55,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL030,Schuttrange,A,Annual,2018,,6.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL043,Mersch,A,Annual,2018,,49.74,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL047,Troisvierges,A,Annual,2018,,14.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL060,Bettendorf,A,Annual,2018,,23.24,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL064,Ettelbruck,A,Annual,2018,,15.18,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL064,Ettelbruck,A,Annual,2018,,5.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL068,Schieren,A,Annual,2018,,4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL081,Bech,A,Annual,2018,,23.31,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL085,Rosport-Mompach,A,Annual,2018,,22.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL098,Mondorf-les-Bains,A,Annual,2018,,13.66,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL102,Waldbredimus,A,Annual,2018,,4.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,L02,The two natural regions,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,L03,The four electoral constituencies,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL009,Steinfort,A,Annual,2018,,4.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL013,Esch-sur-Alzette,A,Annual,2018,,14.35,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL014,Frisange,A,Annual,2018,,18.43,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL010,Canton Luxembourg (11 municipalities),A,Annual,2018,,92.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL025,Bertrange,A,Annual,2018,,6.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL035,Bissen,A,Annual,2018,,20.75,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL046,Parc Hosingen,A,Annual,2018,,27.3201856148492,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL047,Troisvierges,A,Annual,2018,,37.86,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL060,Bettendorf,A,Annual,2018,,9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL068,Schieren,A,Annual,2018,,10.41,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL080,Beaufort,A,Annual,2018,,5.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL081,Bech,A,Annual,2018,,9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL082,Berdorf,A,Annual,2018,,21.93,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL102,Waldbredimus,A,Annual,2018,,12.57,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL004,Käerjeng,A,Annual,2018,,13.02,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL027,Hesperange,A,Annual,2018,,27.22,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL034,Weiler-la-Tour,A,Annual,2018,,17.07,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL011,Canton Mersch (10 municipalities),A,Annual,2018,,223.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL038,Heffingen,A,Annual,2018,,5.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL012,Canton Clervaux (5 municipalities),A,Annual,2018,,342.17,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL048,Weiswampach,A,Annual,2018,,35.25,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL055,Redange,A,Annual,2018,,31.95,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL059,Wahl,A,Annual,2018,,7.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL069,Vallée de l'Ernz,A,Annual,2018,,39.73,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL015,Canton Vianden (3 municipalities),A,Annual,2018,,30.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL073,Boulaide,A,Annual,2018,,12.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL089,Flaxweiler,A,Annual,2018,,30.17,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL090,Grevenmacher,A,Annual,2018,,16.48,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL093,Mertert,A,Annual,2018,,5.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL094,Wormeldange,A,Annual,2018,,6.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL019,Canton Remich (8 municipalities),A,Annual,2018,,127.87,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL101,Stadtbredimus,A,Annual,2018,,3.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL001,Total area,A,Annual,2018,,1000,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,L03,The four electoral constituencies,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL004,South (Cantons Capellen and Esch-sur-Alzette),A,Annual,2018,,441.98,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL018,Pétange,A,Annual,2018,,4.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL020,Roeser,A,Annual,2018,,9.2,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL021,Rumelange,A,Annual,2018,,6.83,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL023,Schifflange,A,Annual,2018,,7.71,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL025,Bertrange,A,Annual,2018,,17.39,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL035,Bissen,A,Annual,2018,,8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL037,Fischbach,A,Annual,2018,,7.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL040,Larochette,A,Annual,2018,,15.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL076,Kiischpelt,A,Annual,2018,,33.58,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL088,Biwer,A,Annual,2018,,8.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL091,Junglinster,A,Annual,2018,,55.38,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL093,Mertert,A,Annual,2018,,15.25,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,L01,The Grand Duchy,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL005,Kehlen,A,Annual,2018,,10.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL008,Mamer,A,Annual,2018,,27.54,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL012,Dudelange,A,Annual,2018,,21.38,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL022,Sanem,A,Annual,2018,,9.5,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL033,Walferdange,A,Annual,2018,,2.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL036,Colmar-Berg,A,Annual,2018,,12.31,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL050,Beckerich,A,Annual,2018,,11,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL053,Préizerdaul,A,Annual,2018,,15.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL014,Canton Diekirch (10 municipalities),A,Annual,2018,,79.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL075,Goesdorf,A,Annual,2018,,11.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL078,Wiltz,A,Annual,2018,,39.25,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL017,Canton Echternach (7 municipalities),A,Annual,2018,,185.54,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL092,Manternach,A,Annual,2018,,10.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL095,Bous,A,Annual,2018,,15.43,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,L04,The 12 cantons and 102 municipalities,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL006,Koerich,A,Annual,2018,,7.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL008,Mamer,A,Annual,2018,,10.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL011,Differdange,A,Annual,2018,,22.18,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL011,Canton Mersch (10 municipalities),A,Annual,2018,,86.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL013,Canton Redange (10 municipalities),A,Annual,2018,,103.4,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL051,Ell,A,Annual,2018,,21.55,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL014,Canton Diekirch (10 municipalities),A,Annual,2018,,204.51,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL061,Bourscheid,A,Annual,2018,,14.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL062,Diekirch,A,Annual,2018,,4.8,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL063,Erpeldange-sur-Sûre,A,Annual,2018,,6.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL065,Feulen,A,Annual,2018,,22.76,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL066,Mertzig,A,Annual,2018,,11.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL067,Reisdorf,A,Annual,2018,,14.84,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL015,Canton Vianden (3 municipalities),A,Annual,2018,,78.52,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL016,Canton Wiltz (7 municipalities),A,Annual,2018,,264.55,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL077,Lac de la Haute-Sûre,A,Annual,2018,,18.7,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL001,Total area,A,Annual,2018,,2586.36,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,L02,The two natural regions,A,Annual,2018,,,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SL002,Gutland (Good-country) in the south,A,Annual,2018,,1758.13,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL007,Kopstal,A,Annual,2018,,3.1,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL010,Bettembourg,A,Annual,2018,,21.49,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL021,Rumelange,A,Annual,2018,,2.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL024,Luxembourg-City,A,Annual,2018,,51.46,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL038,Heffingen,A,Annual,2018,,13.34,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SL012,Canton Clervaux (5 municipalities),A,Annual,2018,,132.3,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL048,Weiswampach,A,Annual,2018,,13.6,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL049,Wincrange,A,Annual,2018,,43.9,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL052,Grosbous,A,Annual,2018,,20.11,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL076,Kiischpelt,A,Annual,2018,,13,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL079,Winseler,A,Annual,2018,,30.42,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S01,Area in km²,SSL080,Beaufort,A,Annual,2018,,13.74,,,,,,,,,,,,1,One
+DATAFLOW,LU1:DF_X010(1.0),Territorial subdivisions (Situation on 1st January 2018),I,S02,Area in per mill of the country,SSL090,Grevenmacher,A,Annual,2018,,6.4,,,,,,,,,,,,1,One

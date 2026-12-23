@@ -10,9 +10,12 @@ test("saved notebook stage links scroll only the notebook and preserve history",
   const windowHandlers = {};
   const scrolls = [];
   const target = { getBoundingClientRect: () => ({ top: 750 }) };
+  const reportLink = { href: "https://example.test/assets/data_atlas/demos/luxembourg-population-ds-ml/index.html?topic=groups#compare-parquet", target: "" };
+  const externalLink = { href: "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html", target: "" };
   const notebook = {
     readyState: "complete",
     getElementById: (id) => id === "TOC" ? {} : id === "import-and-validate" ? target : null,
+    querySelectorAll: () => [reportLink, externalLink],
     addEventListener: (name, handler) => { notebookHandlers[name] = handler; },
   };
   const notebookWindow = {
@@ -31,17 +34,22 @@ test("saved notebook stage links scroll only the notebook and preserve history",
     documentElement: { style: { setProperty() {} } },
     head: { append() {} },
     createElement: () => ({ addEventListener() {} }),
+    querySelectorAll: () => [],
     addEventListener() {},
     getElementById: (id) => id === "work" ? {} : id === "result" ? result : null,
   };
   const frame = {
-    src: "https://example.test/demo/", contentDocument: doc, contentWindow: { addEventListener() {} }, style: {},
+    src: "https://example.test/demo/", contentDocument: doc,
+    contentWindow: { location: { origin: "https://example.test" }, addEventListener() {} }, style: {},
     addEventListener() {},
   };
   const window = { location: { search: "", hash: "" }, innerHeight: 900, addEventListener() {} };
   const document = { querySelector: (selector) => selector === ".population-demo-frame" ? frame : null };
   class ResizeObserver { observe() {} disconnect() {} }
   new Function("window", "document", "ResizeObserver", source)(window, document, ResizeObserver);
+  assert.equal(reportLink.href, "/demos/luxembourg-population-ds-ml/?topic=groups#compare-parquet");
+  assert.equal(reportLink.target, "_top");
+  assert.equal(externalLink.href, "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html");
   assert.equal(typeof handlers.load, "function");
   const anchor = { hash: "#import-and-validate", target: "", hasAttribute: () => false };
   const event = {
@@ -69,6 +77,7 @@ test("demo sharing forwards platform-specific text with the current public URL",
     documentElement: { style: { setProperty() {} } },
     head: { append() {} },
     createElement: () => ({ addEventListener() {} }),
+    querySelectorAll: () => [],
     addEventListener() {},
     getElementById: (id) => id === "work" || id === "shareDemo" ? {} : id === "result" ? result : null,
   };
@@ -100,4 +109,42 @@ test("demo sharing forwards platform-specific text with the current public URL",
   const trigger = {};
   frame.contentWindow.openDemoShare({ platforms }, trigger);
   assert.deepEqual(calls, [[{ url: publicUrl, platforms }, trigger]]);
+});
+
+test("study share dialog follows the visible viewport and cleans up on reload", async () => {
+  const studySource = await readFile("assets/population-study.js", "utf8");
+  const handlers = {};
+  const scrollHandlers = new Set();
+  const properties = {};
+  let frameTop = 100;
+  const doc = {
+    querySelector: () => ({}), querySelectorAll: () => [],
+    createElement: () => ({}), head: { append() {} },
+    documentElement: { style: { setProperty: (name, value) => { properties[name] = value; } } },
+    body: { getBoundingClientRect: () => ({ height: 2000 }) },
+  };
+  const inner = { history: { replaceState() {} }, location: { search: "", hash: "" } };
+  const frame = {
+    src: "https://example.test/study/", contentDocument: doc, contentWindow: inner, style: {},
+    getBoundingClientRect: () => ({ top: frameTop }),
+    addEventListener: (name, callback) => { handlers[name] = callback; },
+  };
+  const window = {
+    addEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.add(callback); },
+    removeEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.delete(callback); },
+  };
+  const document = { querySelector: (selector) => selector === ".population-study-frame" ? frame :
+    selector === "#quarto-header" ? { getBoundingClientRect: () => ({ height: 60 }) } : null };
+  class ResizeObserver { observe() {} disconnect() {} }
+  const location = new URL("https://example.test/study/");
+  new Function("window", "document", "ResizeObserver", "location", "history", studySource)(
+    window, document, ResizeObserver, location, { replaceState() {} },
+  );
+  handlers.load();
+  assert.equal(properties["--study-dialog-top"], "12px");
+  frameTop = -500;
+  for (const callback of scrollHandlers) callback();
+  assert.equal(properties["--study-dialog-top"], "572px");
+  handlers.load();
+  assert.equal(scrollHandlers.size, 1);
 });

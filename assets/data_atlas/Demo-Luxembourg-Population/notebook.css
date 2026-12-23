@@ -45,3 +45,15 @@ main h3 {
     top: 3px;
   }
 }
+.historyTables { min-width: 0; max-width: 100%; }
+.historyTables details { padding: 5px 8px; border-bottom: 1px solid #dfe6ea; }
+.historyTables summary { color:#006e69; font-weight:600; cursor:pointer; }
+.historyTables table { width:100%; font-size: .88em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.historyTables td, .historyTables th { padding: 3px 7px; text-align:right; }
+.historyTables tbody tr:nth-child(odd) { background:#f0f7f8; }
+.historyTables thead { color:#17394e; }
+@media (max-width: 550px) {
+  .historyTables { padding-left: 0 !important; border-left: none !important; }
+  .historyTables details { padding: 5px 0; }
+  .historyTables td, .historyTables th { padding: 3px 2px; font-size:12px; }
+}

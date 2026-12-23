@@ -104,6 +104,7 @@ test("each destination uses its own catalogue fields and canonical URL", async (
   assert.equal(params(ui.pinterest).get("url"), url);
   assert.equal(params(ui.pinterest).get("title"), "Catalogue Pin title");
   assert.equal(params(ui.pinterest).get("description"), "Catalogue Pin description");
+  assert.equal(ui.pinterest.attributes["data-pin-do"], "none");
   assert.equal(params(ui.whatsapp).get("text"), `WhatsApp text\n\n${url}`);
   assert.equal(params(ui.telegram).get("text"), "Telegram text");
   assert.equal(params(ui.telegram).get("url"), url);

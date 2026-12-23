@@ -1,133 +1,123 @@
 <!doctype html>
-<html lang="en-GB">
-  <head>
-    <link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population" />
-    <meta property="og:url" content="https://www.data-science.lu/demos/luxembourg-population" />
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Luxembourg Population - Analytics technology comparison</title>
-    <meta name="description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
-    <meta name="keywords" content="Luxembourg population, municipal population growth, open data dashboards" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Data-Science.lu" />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:title" content="Luxembourg Population - Analytics technology comparison" />
-    <meta property="og:description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
-    <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
-    <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Luxembourg Population - Analytics technology comparison" />
-    <meta name="twitter:description" content="Explore population changes across 100 Luxembourg municipalities from 2011 to 2026. Compare the same data in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm." />
-    <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png" />
-    <meta name="twitter:image:alt" content="Luxembourg had 690,959 residents on 1 January 2026, up 8,986 (+1.32%). The Parquet dashboard shows the growth calculation, population trend and five largest municipal gains. Luxembourg City led with 1,517 additional residents." />
-    <meta name="demo-caption" content="Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views." />
-    <meta name="demo-hashtags" content="#Luxembourg #OpenData #DataVisualization" />
-    <meta name="pinterest-image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png" />
-    <link rel="stylesheet" href="demo.css" />
-  <script id="demoSharing" type="application/json">
+<html lang="en-GB"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Luxembourg Population (BI)</title>
+    <link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population">
+    <meta name="description" content="Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.">
+    <meta name="keywords" content="Luxembourg population, business intelligence, municipal dashboards, STATEC">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:url" content="https://www.data-science.lu/demos/luxembourg-population">
+    <meta property="og:site_name" content="Data-Science.lu">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Luxembourg Population (BI)">
+    <meta property="og:description" content="Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.">
+    <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png">
+    <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Luxembourg Population (BI)">
+    <meta name="twitter:description" content="Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.">
+    <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_social.png">
+    <meta name="twitter:image:alt" content="Luxembourg’s five densest municipalities on 1 January 2026, in residents per km². Luxembourg City 2,675, Esch-sur-Alzette 2,667, Pétange 1,785, Schifflange 1,514 and Differdange 1,417. National average 267.">
+    <meta name="pinterest-image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png">
+    <meta name="demo-caption" content="Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.">
+    <meta name="demo-hashtags" content="#BusinessIntelligence #Luxembourg #OpenData">
+    <link rel="stylesheet" href="demo.css">
+    <script id="demoSharing" type="application/json">
 {
-  "text": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views.",
+  "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
   "hashtags": [
+    "BusinessIntelligence",
     "Luxembourg",
     "OpenData",
-    "DataVisualization",
-    "Python",
-    "STATEC"
+    "DataScienceLU",
+    "TheDataAtlas"
   ],
   "preferred_hashtags": [
+    "BusinessIntelligence",
     "Luxembourg",
-    "OpenData",
-    "DataVisualization"
+    "OpenData"
   ],
-  "threads_tag": "OpenData",
+  "threads_tag": "BusinessIntelligence",
   "platforms": {
     "linkedin": {
-      "caption": "Luxembourg gained 8,986 residents in one year, while 17 municipalities lost population. Compare the same STATEC figures in Jupyter, Quarto, JavaScript, Parquet and DuckDB-Wasm.",
+      "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
       "hashtags": [
-        "Luxembourg",
-        "OpenData",
-        "DataVisualization"
-      ]
-    },
-    "facebook": {
-      "caption": "Did your municipality grow faster than Luxembourg as a whole? Choose a place and compare its population in January 2025 and January 2026.",
-      "hashtags": []
-    },
-    "reddit": {
-      "title": "Luxembourg gained 8,986 residents in 2025–2026. Where did the growth happen?"
-    },
-    "x": {
-      "text": "Luxembourg grew by 1.32% in a year. Which municipalities grew faster, and which lost residents?",
-      "hashtags": [
+        "BusinessIntelligence",
         "Luxembourg",
         "OpenData"
       ]
     },
-    "bluesky": {
-      "text": "83 Luxembourg municipalities grew and 17 declined from January 2025 to January 2026. Explore the changes on the map or in the table.",
+    "facebook": {
+      "caption": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+      "hashtags": []
+    },
+    "reddit": {
+      "title": "Who added the most residents and who grew fastest? Compare the two rankings across Luxembourg’s 100 municipalities."
+    },
+    "x": {
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
       "hashtags": [
-        "Luxembourg",
-        "STATEC"
+        "BusinessIntelligence",
+        "Luxembourg"
+      ]
+    },
+    "bluesky": {
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+      "hashtags": [
+        "BusinessIntelligence",
+        "Luxembourg"
       ]
     },
     "threads": {
-      "text": "Luxembourg gained 8,986 residents. How did your municipality compare with the national growth rate of 1.32%?",
-      "tag": "OpenData"
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
+      "tag": "BusinessIntelligence"
     },
     "mastodon": {
-      "text": "Explore STATEC population counts for 100 Luxembourg municipalities from 2011 to 2026. Compare the browser results with the Python notebook and SQL queries.",
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
       "hashtags": [
+        "BusinessIntelligence",
         "Luxembourg",
         "OpenData",
-        "Python",
-        "DataVisualization"
+        "DataScienceLU"
       ]
     },
     "pinterest": {
-      "title": "Luxembourg population growth by municipality",
-      "description": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views.",
+      "title": "Luxembourg’s five densest municipalities",
+      "description": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views.",
       "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_pinterest.png"
     },
     "whatsapp": {
-      "text": "How did your municipality grow? Compare Luxembourg’s January 2025 and 2026 population counts."
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
     },
     "telegram": {
-      "text": "Explore 100 municipalities in Luxembourg and compare local population growth from 2011 to 2026."
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
     },
     "email": {
-      "subject": "Luxembourg population by municipality, 2011–2026",
-      "body": "Open this view to compare local population changes with Luxembourg’s national growth. The link keeps the selected report settings."
+      "subject": "Luxembourg Population (BI)",
+      "body": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
     },
     "native": {
-      "title": "Luxembourg Population - Analytics technology comparison",
-      "text": "Luxembourg gained 8,986 residents in one year. Which municipalities grew fastest? Explore the 2025–2026 changes in five views."
+      "title": "Luxembourg Population (BI)",
+      "text": "Luxembourg City and Esch-sur-Alzette are only eight residents per km² apart. Compare density, growth and population across all 100 municipalities in five BI views."
     }
   }
 }
     </script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <div class="line">
-          <h1>Luxembourg Population - Analytics technology comparison</h1>
-          <a
-            href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/"
-            target="_blank"
-            rel="noopener"
-          >
-            Follow the eight stages from open data to a planning decision ↗
-          </a>
-          <div id="match" class="tools" hidden></div>
-        </div>
-      </div>
-    </header>
+    <header><div class="wrap"><div class="line"><h1>Luxembourg Population (BI)</h1>
+          <div class="cross"><a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Data Atlas</a><a data-route="/demos/luxembourg-population-ds-ml/" href="../demos/luxembourg-population-ds-ml/index.html" target="_top">DS/ML workflow →</a><a data-route="/studies/luxembourg-population/" href="../studies/luxembourg-population/index.html" target="_top">Read the public study</a></div>
+          <div id="match" class="tools" hidden></div></div></div></header>
     <main>
+      <details class="workflow"><summary><span>Data validation, KPI calculation and reporting</span><b>Workflow &amp; Data Atlas</b></summary>
+        <p>Import STATEC records, reconcile municipal totals and calculate growth and density. Compare the same indicators across five reporting methods. <a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Full lifecycle</a></p>
+        <div class="stageList"><div><h3>1 · Source & grain</h3><p>Use the STATEC area codes to keep one row per municipality per year. Exclude both country and canton totals before adding residents.</p><a class="step" data-exercise="1" href="?exercise=1#analyse">Notebook step 1</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/open_data_sdmx/" data-lesson="open_data_sdmx" target="_blank" rel="noopener">Open Data and SDMX</a> · <a href="https://www.data-science.lu/data-atlas/import_sdmx/" data-lesson="import_sdmx" target="_blank" rel="noopener">Importing SDMX with Python</a></p></div><div><h3>2 · Validate & model</h3><p>Join the place names once. Reconcile all 1,600 counts with 12 cantons and the country, year by year.</p><a class="step" data-exercise="8" href="?exercise=8#analyse">Notebook step 8</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/relationships_cardinality/" data-lesson="relationships_cardinality" target="_blank" rel="noopener">Relationships and Cardinality</a> · <a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/" data-lesson="dimensional_semantic_data_modelling" target="_blank" rel="noopener">Dimensional and Semantic Data Modelling</a></p></div><div><h3>3 · Calculate indicators</h3><p>Sum the counts first. Divide the net change by the prior total. Changing the denominator changes the ranking.</p><a class="step" data-exercise="11" href="?exercise=11#analyse">Notebook step 11</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/measure_additivity/" data-lesson="measure_additivity" target="_blank" rel="noopener">Measure Additivity</a> · <a href="https://www.data-science.lu/data-atlas/kpis_performance_measurement/" data-lesson="kpis_performance_measurement" target="_blank" rel="noopener">KPIs and Performance Measurement</a> · <a href="https://www.data-science.lu/data-atlas/time_intelligence/" data-lesson="time_intelligence" target="_blank" rel="noopener">Time Intelligence: MTD, QTD and YTD</a></p></div><div><h3>4 · Report & hand over</h3><p>Compare absolute and percentage gains. Use the complete series to investigate local differences in the DS/ML demo.</p><a class="step" data-exercise="19" href="?exercise=19#analyse">Notebook step 19</a><p class="atlasLinks"><a href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/" data-lesson="reports_dashboards_analytical_exploration" target="_blank" rel="noopener">Reports, Dashboards and Analytical Exploration</a> · <a href="https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/" data-lesson="comparative_analysis_benchmarking" target="_blank" rel="noopener">Comparative Analysis and Benchmarking</a></p></div></div>
+      </details>
       <div class="line" id="dash">
         <h2 id="heading"></h2>
         <p id="tip"></p>
@@ -198,7 +188,7 @@
               <button type="button" data-file="present.qmd">present.qmd</button>
               <button type="button" data-file="present.css">present.css</button>
               <button type="button" data-file="present.js">present.js</button>
-              <button type="button" data-file="municipalities.json">municipalities.json</button>
+              <button type="button" data-file="municipalities.json">municipalities.json</button><button type="button" data-file="rows.json">rows.json</button>
             </div>
           </div>
           <iframe id="documentSource" title="present.qmd"></iframe>
@@ -220,7 +210,8 @@
         </section>
       </div>
       <section tabindex="-1" id="scale" aria-labelledby="scaleTitle">
-        <h2 id="scaleTitle">What changes when the data grows?</h2>
+        <h2 id="scaleTitle">How do the five methods compare?</h2>
+        <p><strong>Check the 2026 results.</strong> Of 100 municipalities, 83 grew and 17 declined. Luxembourg City added the most residents (+1,517), Contern grew fastest (+6.15%) and Bettendorf recorded the largest loss (−65). Compare the same 1 January dates in every view. The country grew by 1.32%.</p>
         <p>
           All five views start from the same STATEC series for 100
           municipalities. Luxembourg gained 8,986 residents from January 2025 to
@@ -249,7 +240,7 @@
           <li data-mode="present">
             <b>Quarto report</b>
             <span>
-              The report embeds 100 municipal summaries. Filters use those
+              The report embeds the municipal history and precomputed rankings. Filters use those
               summaries, so readers can explore only the detail you publish.
             </span>
             <span>
@@ -342,6 +333,17 @@
         <p id="copyStatus" role="status"></p>
       </form>
     </dialog>
+    <script>
+      for (const link of document.querySelectorAll('nav a[href^="#"]')) link.href=location.href.split('#')[0]+link.getAttribute('href');
+      for (const link of document.querySelectorAll('[data-exercise]')) {
+        const to=new URL(location.href);
+        to.search='?exercise='+link.dataset.exercise;
+        to.hash='analyse';
+        link.href=to.href;
+      }
+      if (location.hostname==='www.data-science.lu' || location.hostname==='data-science.lu')
+        for (const a of document.querySelectorAll('[data-route]')) a.href=a.dataset.route;
+    </script>
     <script src="source/lessons.js"></script>
     <script src="demo.js"></script>
   </body>

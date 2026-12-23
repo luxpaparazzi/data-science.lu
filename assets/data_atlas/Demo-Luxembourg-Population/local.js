@@ -1,5 +1,5 @@
 // Calculate the map values from the JSON snapshot.
-export function localResult(peers, code, year, key, low) {
+function localResult(peers, code, year, key, low) {
   const ranked = [];
   const selected = [];
 
@@ -18,14 +18,14 @@ export function localResult(peers, code, year, key, low) {
     }
   }
 
-  // 2. Rank all peers. Break ties by municipality name.
+  // 2. Rank all peers. Break ties by municipal code.
   function compareValues(first, second) {
     if (first[key] !== second[key]) {
       if (low) return first[key] - second[key];
       return second[key] - first[key];
     }
-    if (first.municipality < second.municipality) return -1;
-    if (first.municipality > second.municipality) return 1;
+    if (first.code < second.code) return -1;
+    if (first.code > second.code) return 1;
     return 0;
   }
   ranked.sort(compareValues);

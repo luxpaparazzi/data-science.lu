@@ -1,0 +1,67 @@
+<main id="lab">
+  <div class="eyebrow"><span>LU &nbsp; / &nbsp; 100 municipalities</span><span id="method"></span></div>
+  <div hidden id="engine"><button id="activate">Load DuckDB SQL</button> <span id="message" role="status">JavaScript preview · Load the SQL engine (9.18 MB plus supporting files) to check and run four queries.</span></div>
+  <p id="status" role="status">Reading the saved model outputs…</p>
+  <div id="ready" hidden>
+    <div class="pick"><label for="place">Municipality</label><select id="place"></select><span id="cluster"></span></div>
+    <div class="sections" role="group" aria-label="Analyses">
+      <button value="forecast">Forecast errors</button><button value="groups">Growth profiles</button><button value="size">Size &amp; growth</button><button value="risk">Decline alerts</button>
+    </div>
+    <section id="forecast">
+      <h2>Which forecast came closest?</h2>
+      <p>Each method uses information available a year earlier to predict the next annual growth rate. Lower mean absolute error (MAE) is better. Each municipality has equal weight.</p>
+      <div class="options"><label>Test period <select id="period"><option value="test">2024–26</option><option>2024</option><option>2025</option><option>2026</option></select></label><span id="sample"></span></div>
+      <div class="panel">
+        <div class="row"><b>Method</b><span>MAE in percentage points</span></div>
+        <div id="scores"></div>
+        <p id="reading"></p>
+      </div>
+      <p class="hint">Select a model above to inspect its errors. The three-year average uses the three most recent annual rates.</p>
+      <h3>Are errors larger in small places?</h3><p id="segmentation"></p>
+      <h3 id="focus"></h3><div class="stats" id="errors"></div>
+      <p id="residual"></p>
+      <h3 id="largest"></h3><div id="misses"></div>
+      <details><summary>How were the forecasts tested?</summary>
+        <p>Three lagged growth rates give 12 usable target years. Train on 2015–21, compare on 2022–23, then refit through 2023. Keep the fitted models fixed in 2024–26. Each prediction uses the preceding three observed rates. These are one-year forecasts, not a three-year projection made in 2023.</p>
+        <div class="scroll"><table><thead><tr><th>MAE · pp</th><th>Valid.</th><th>Test</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody id="history"></tbody></table></div>
+        <p>Three test years give limited evidence. A small gap may reverse. Using the test ranking to tune another model would need a new test period.</p>
+      </details>
+      <div class="aside" id="projection"></div>
+    </section>
+    <section id="groups" hidden>
+      <h2>Which places grew in similar ways?</h2>
+      <p>K-means groups municipalities by mean annual growth, variability and the shift in pace. The map shows where they are. Geography played no part in the fit.</p>
+      <div class="pair"><div id="map"></div><div><div id="legend"></div><div id="profile" class="aside"></div></div></div>
+      <p class="hint">Choose a place on the map or in the list. ACT municipal boundaries, 2023 (CC0). All 15 annual rates from 2012 to 2026 enter these profiles.</p>
+      <div class="scroll"><table><thead><tr><th>Profile</th><th>Places</th><th>Mean</th><th>SD</th><th>Shift</th></tr></thead><tbody id="groupsTable"></tbody></table></div>
+      <p>SD measures year-to-year variability. Shift compares mean growth in 2022–26 with 2012–16. Both use percentage points. All three inputs were standardised.</p>
+      <h3>How distinct are the groups?</h3>
+      <div id="pca"></div><p id="variance"></p><p id="sensitivity"></p>
+      <p>These profiles use the full period and would leak future information into a historical forecast. They stay out of the prediction models.</p>
+    </section>
+    <section id="size" hidden>
+      <h2>Does a larger population mean faster growth?</h2>
+      <p>Compare the population on 1 January 2025 with the following year’s change. Each point is a municipality.</p>
+      <label>Vertical axis <select id="axis"><option value="gain">Residents gained</option><option value="growth">Percentage growth</option></select></label>
+      <div id="scatter"></div><div id="corr" class="aside"></div><p id="local"></p>
+      <h3>Which changes stand out?</h3>
+      <p id="fences"></p><div id="outliers"></div>
+      <p>These are flags for follow-up. A single year of counts cannot explain migration, births, housing development or changes to local services.</p>
+    </section>
+    <section id="risk" hidden>
+      <h2>Can we flag a falling population?</h2>
+      <p>Logistic regression estimates the probability of a decline. A lower threshold sends more cases for review. Check how many extra warnings are false alarms.</p>
+      <label class="cut">Flag at or above <input id="cutoff" type="range" min="5" max="90" value="15" step="5"><output for="cutoff" id="cut"></output></label>
+      <div id="matrix"></div><div id="metrics" class="stats"></div>
+      <p id="quality"></p><p id="auc"></p><div class="aside" id="flag"></div>
+      <p>Precision is the share of alerts that correctly flag a decline. Recall is the share of actual declines found. The threshold is illustrative. Any operational choice needs validation against the cost of missed cases and unnecessary reviews.</p>
+    </section>
+    <details><summary>Inspect all 100 municipalities · 2026</summary><p>Choose a name to inspect its results. Forecast and error here always refer to linear regression. Rates are percentages, errors are percentage points.</p><div class="scroll"><table><thead><tr><th>Place</th><th>Growth</th><th>Forecast</th><th>Error</th><th>Profile</th></tr></thead><tbody id="all"></tbody></table></div></details>
+    <details><summary>Would other methods change the conclusions?</summary>
+      <p>These additional checks use the same observations. Compare error measures only within the same task. A lower growth error is better. A higher ROC AUC indicates better ranking. The adjusted Rand index (ARI) measures agreement between groupings.</p>
+      <div id="sensitivity"></div>
+      <p>These exploratory comparisons cannot be used to select and certify a new model on the same test period.</p>
+    </details>
+    <footer>Source · STATEC LUSTAT DF_X021, 2011–26 · <a target="_blank" rel="noopener" id="atlas">Data Atlas</a></footer>
+  </div>
+</main>

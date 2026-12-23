@@ -28,6 +28,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 *.[zZ][iI][pP]
+*.[pP][dD][fF]
 
 # Local environment variables and OS metadata
 .env

@@ -26,7 +26,8 @@ body:not(.population-demo-page) #quarto-content {
 	--atlas-layout-width: var(--site-layout-width);
 }
 
-.population-demo-frame {
+.population-demo-frame,
+.population-study-frame {
 	border: 0;
 	display: block;
 	height: 65rem;
@@ -38,6 +39,16 @@ body:not(.population-demo-page) #quarto-content {
 }
 
 .population-demo-page #quarto-content > #quarto-document-content {
+	grid-column: screen-start / screen-end;
+	margin: 0;
+	padding: 0;
+}
+
+.population-study-page #title-block-header {
+	display: none;
+}
+
+.population-study-page #quarto-content > #quarto-document-content {
 	grid-column: screen-start / screen-end;
 	margin: 0;
 	padding: 0;
@@ -1199,19 +1210,22 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 	flex-wrap: wrap;
 }
 
-#quarto-header .navbar .navbar-nav .demo-nav {
+#quarto-header .navbar .navbar-nav .demo-nav,
+#quarto-header .navbar .navbar-nav .studies-nav {
 	align-items: center;
 	display: flex;
 }
 
-#quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .demo-home-link {
+#quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .demo-home-link,
+#quarto-header .navbar .navbar-nav.me-auto > .studies-nav > .studies-home-link {
 	border-right: 0 !important;
 	border-radius: 999px 0 0 999px;
 	box-shadow: none;
 	padding-right: .25rem;
 }
 
-#quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .dropdown-toggle {
+#quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .dropdown-toggle,
+#quarto-header .navbar .navbar-nav.me-auto > .studies-nav > .dropdown-toggle {
 	align-self: stretch;
 	border-left: 0 !important;
 	border-radius: 0 999px 999px 0;
@@ -1224,7 +1238,10 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 
 #quarto-header .navbar .navbar-nav.me-auto > .demo-nav:hover > .nav-link,
 #quarto-header .navbar .navbar-nav.me-auto > .demo-nav:focus-within > .nav-link,
-#quarto-header .navbar .navbar-nav.me-auto > .demo-nav:has(> .nav-link.active) > .nav-link {
+#quarto-header .navbar .navbar-nav.me-auto > .demo-nav:has(> .nav-link.active) > .nav-link,
+#quarto-header .navbar .navbar-nav.me-auto > .studies-nav:hover > .nav-link,
+#quarto-header .navbar .navbar-nav.me-auto > .studies-nav:focus-within > .nav-link,
+#quarto-header .navbar .navbar-nav.me-auto > .studies-nav:has(> .nav-link.active) > .nav-link {
 	background: #e7f4f1 !important;
 	border-color: #8dbfba !important;
 	box-shadow: none;
@@ -1232,14 +1249,16 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 
 #quarto-header .navbar .data-world-nav > .dropdown-toggle:focus-visible,
 #quarto-header .navbar .tools-nav > .dropdown-toggle:focus-visible,
-#quarto-header .navbar .demo-nav > .dropdown-toggle:focus-visible {
+#quarto-header .navbar .demo-nav > .dropdown-toggle:focus-visible,
+#quarto-header .navbar .studies-nav > .dropdown-toggle:focus-visible {
 	outline: 2px solid #20374f;
 	outline-offset: 3px;
 }
 
 #quarto-header .navbar .data-world-nav .dropdown-menu,
 #quarto-header .navbar .tools-nav .dropdown-menu,
-#quarto-header .navbar .demo-nav .dropdown-menu {
+#quarto-header .navbar .demo-nav .dropdown-menu,
+#quarto-header .navbar .studies-nav .dropdown-menu {
 	border: 1px solid #d8e6e8;
 	border-radius: 14px;
 	box-shadow: 0 16px 36px rgba(13, 33, 55, 0.16);
@@ -1250,7 +1269,8 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 
 #quarto-header .navbar .data-world-nav .dropdown-item,
 #quarto-header .navbar .tools-nav .dropdown-item,
-#quarto-header .navbar .demo-nav .dropdown-item {
+#quarto-header .navbar .demo-nav .dropdown-item,
+#quarto-header .navbar .studies-nav .dropdown-item {
 	border-radius: 8px;
 	color: #20374f;
 	padding: 0.5rem 0.7rem;
@@ -1262,7 +1282,9 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 #quarto-header .navbar .tools-nav .dropdown-item:hover,
 #quarto-header .navbar .tools-nav .dropdown-item:focus-visible,
 #quarto-header .navbar .demo-nav .dropdown-item:hover,
-#quarto-header .navbar .demo-nav .dropdown-item:focus-visible {
+#quarto-header .navbar .demo-nav .dropdown-item:focus-visible,
+#quarto-header .navbar .studies-nav .dropdown-item:hover,
+#quarto-header .navbar .studies-nav .dropdown-item:focus-visible {
 	background: #164b5b;
 	color: #ffffff;
 }

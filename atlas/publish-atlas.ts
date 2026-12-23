@@ -674,24 +674,27 @@ try {
 }
 
 const demoPage = catalog.applied_project.demo_page;
-if (!demoPage?.seo?.title || !demoPage.seo.description || !Array.isArray(demoPage.seo.keywords) ||
-    !demoPage.open_graph || !demoPage.twitter || !demoPage.pinterest?.title?.trim() ||
-    !demoPage.pinterest?.description?.trim() || !demoPage.sharing?.text) {
-  throw new Error("Missing demo sharing metadata");
-}
-for (const image of [demoPage.open_graph, demoPage.pinterest]) {
-  if (!/^png\/[a-z0-9_]+\.png$/.test(image.image_path) ||
-      image.image_url !== `${site}/data-atlas/${image.image_path}` || !image.image_alt?.trim()) {
-    throw new Error("Invalid demo sharing image metadata");
+const populationPages = [demoPage, ...(catalog.demo_pages ?? []), ...(catalog.study_pages ?? [])];
+for (const page of populationPages) {
+  if (!page?.seo?.title || !page.seo.description || !Array.isArray(page.seo.keywords) ||
+      !page.open_graph || !page.twitter || !page.pinterest?.title?.trim() ||
+      !page.pinterest?.description?.trim() || !page.sharing?.text) {
+    throw new Error("Missing population sharing metadata");
   }
-  const bytes = await Deno.readFile(`assets/data_atlas/${image.image_path}`);
-  const dimensions = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (bytes.length < 24 || ![137, 80, 78, 71, 13, 10, 26, 10].every((value, i) => bytes[i] === value) ||
-      dimensions.getUint32(16) !== image.width || dimensions.getUint32(20) !== image.height) {
-    throw new Error(`Invalid demo sharing image: ${image.image_path}`);
+  for (const image of [page.open_graph, page.pinterest]) {
+    if (!/^png\/[a-z0-9_]+\.png$/.test(image.image_path) ||
+        image.image_url !== `${site}/data-atlas/${image.image_path}` || !image.image_alt?.trim()) {
+      throw new Error("Invalid population sharing image metadata");
+    }
+    const bytes = await Deno.readFile(`assets/data_atlas/${image.image_path}`);
+    const dimensions = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    if (bytes.length < 24 || ![137, 80, 78, 71, 13, 10, 26, 10].every((value, i) => bytes[i] === value) ||
+        dimensions.getUint32(16) !== image.width || dimensions.getUint32(20) !== image.height) {
+      throw new Error(`Invalid population sharing image: ${image.image_path}`);
+    }
+    await Deno.mkdir("_site/data-atlas/png", { recursive: true });
+    await Deno.copyFile(`assets/data_atlas/${image.image_path}`, `_site/data-atlas/${image.image_path}`);
   }
-  await Deno.mkdir("_site/data-atlas/png", { recursive: true });
-  await Deno.copyFile(`assets/data_atlas/${image.image_path}`, `_site/data-atlas/${image.image_path}`);
 }
 
 // The supplied standalone reader is copied without modification.
@@ -714,7 +717,6 @@ for (const path of [`${publishedDemo}/index.html`, "_site/assets/data_atlas/demo
 const demoScriptPath = `${publishedDemo}/demo.js`;
 const demoScript = await Deno.readTextFile(demoScriptPath);
 const demoPathPattern = /(["'])\/demos\/luxembourg-population\/?\1/g;
-if (!demoPathPattern.test(demoScript)) throw new Error(`Missing standalone demo sharing URL: ${demoScriptPath}`);
 await Deno.writeTextFile(demoScriptPath, demoScript.replace(demoPathPattern, (_match, quote) =>
   `${quote}/demos/luxembourg-population/${quote}`));
 for (const path of ["_site/assets/data_atlas/infographics.json", "_site/assets/data_atlas/atlas-offline.js"]) {
@@ -748,7 +750,7 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
       url.pathname === "/sharable-pages.html" || demos.includes(url.pathname) ||
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
-  if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population\/index\.html$/.test(url.pathname)) {
+  if (/^\/(?:fr\/|de\/)?(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(url.pathname)) {
     url.pathname = url.pathname.slice(0, -"index.html".length);
   }
   return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");
@@ -771,20 +773,25 @@ const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const siteUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)]) {
   const url = new URL(urlString);
-  const isPopulation = /^\/(?:fr\/|de\/)?demos\/luxembourg-population\/$/.test(url.pathname);
+  const populationPath = url.pathname.replace(/^\/(?:fr|de)\//, "/");
+  const populationPage = populationPages.find((page) => page.public_path.replace(/\/?$/, "/") === populationPath);
+  const isPopulation = Boolean(populationPage);
   if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") && !isPopulation) continue;
   const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" :
     url.pathname === atlas ? `${atlas}index.html` : isPopulation ? `${url.pathname}index.html` : url.pathname);
-  const social = siteSocial[pathname];
+  const social = siteSocial[pathname] ?? (populationPage ? {
+    title: populationPage.seo.title, description: populationPage.seo.description,
+    image: "home-share.png", image_alt: populationPage.open_graph.image_alt,
+  } : undefined);
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
   ) || typeof social.image !== "string" || !/^[a-z0-9-]+\.png$/.test(social.image)) {
     throw new Error(`Missing or invalid site social metadata for ${pathname}`);
   }
   const shared: SiteSocial = isPopulation ? {
-    title: demoPage.seo.title, description: demoPage.seo.description,
-    image: demoPage.open_graph.image_path, image_alt: demoPage.open_graph.image_alt,
-    hashtags: demoPage.sharing.preferred_hashtags,
+    title: populationPage.seo.title, description: populationPage.seo.description,
+    image: populationPage.open_graph.image_path, image_alt: populationPage.open_graph.image_alt,
+    hashtags: populationPage.sharing.preferred_hashtags,
   } : social.share_source ? siteSocial[social.share_source] : social;
   if (!shared || shared.share_source) throw new Error(`Invalid sharing source for ${pathname}`);
   const image = await Deno.readFile(isPopulation ? `_site/data-atlas/${shared.image}` : `_site/assets/social/${shared.image}`);
@@ -815,7 +822,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const shareUrl = social.share_source
     ? new URL(social.share_source === "/index.html" ? "/" : social.share_source, site).href
     : isBlog ? decodeHtml(canonical) : undefined;
-  const imageUrl = isPopulation ? demoPage.open_graph.image_url : `${site}/assets/social/${shared.image}`;
+  const imageUrl = isPopulation ? populationPage.open_graph.image_url : `${site}/assets/social/${shared.image}`;
   const tag = (key: string, value: string | number, attr = "property") =>
     `<meta ${attr}="${key}" content="${escapeHtml(String(value))}">`;
   const pageUrl = decodeHtml(canonical);
@@ -826,7 +833,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       if (target.origin !== site) return attribute;
       if (target.pathname === "/index.html") target.pathname = "/";
       else if (target.pathname === "/fr/" || target.pathname === "/de/") target.pathname += "index.html";
-      else if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population(?:\/index\.html|\/?)$/.test(target.pathname)) {
+      else if (/^\/(?:fr\/|de\/)?(?:demos|studies)\/luxembourg-population(?:-ds-ml)?(?:\/index\.html|\/?)$/.test(target.pathname)) {
         target.pathname = target.pathname.replace(/(?:\/index\.html|\/?)$/, "/");
       }
       else return attribute;
@@ -921,23 +928,23 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const locale = ({ en: "en_GB", fr: "fr_FR", de: "de_DE" } as Record<string, string>)[language.split("-")[0]];
   const socialTags = [
     tag("description", isPopulation ? shared.description : social.description, "name"),
-    ...(isPopulation ? [tag("keywords", demoPage.seo.keywords.join(", "), "name")] : []),
-    tag("og:type", isNotebook ? "article" : "website"), `<meta property="og:url" content="${canonical}">`,
+    ...(isPopulation ? [tag("keywords", populationPage.seo.keywords.join(", "), "name")] : []),
+    tag("og:type", isNotebook || url.pathname.startsWith("/studies/") ? "article" : "website"), `<meta property="og:url" content="${canonical}">`,
     tag("og:site_name", "Data-Science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", title),
     tag("og:description", shared.description), tag("og:image", imageUrl),
     tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
     tag("og:image:alt", shared.image_alt), tag("twitter:card", "summary_large_image", "name"),
-    tag("twitter:title", isPopulation ? demoPage.twitter.title : title, "name"), tag("twitter:description", isPopulation ? demoPage.twitter.description : shared.description, "name"),
-    tag("twitter:image", isPopulation ? `${site}/data-atlas/${demoPage.twitter.image_path}` : imageUrl, "name"),
-    tag("twitter:image:alt", isPopulation ? demoPage.twitter.image_alt : shared.image_alt, "name"),
+    tag("twitter:title", isPopulation ? populationPage.twitter.title : title, "name"), tag("twitter:description", isPopulation ? populationPage.twitter.description : shared.description, "name"),
+    tag("twitter:image", isPopulation ? `${site}/data-atlas/${populationPage.twitter.image_path}` : imageUrl, "name"),
+    tag("twitter:image:alt", isPopulation ? populationPage.twitter.image_alt : shared.image_alt, "name"),
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(isPopulation ? [
-      tag("share:caption", demoPage.sharing.text, "name"),
-      ...(demoPage.sharing.threads_tag ? [tag("share:threads-tag", demoPage.sharing.threads_tag, "name")] : []),
-      tag("share:pinterest-title", demoPage.pinterest.title, "name"),
-      tag("share:pinterest-description", demoPage.pinterest.description, "name"),
-      tag("share:pinterest-image", demoPage.pinterest.image_url, "name"),
-      tag("share:pinterest-alt", demoPage.pinterest.image_alt, "name"),
+      tag("share:caption", populationPage.sharing.text, "name"),
+      ...(populationPage.sharing.threads_tag ? [tag("share:threads-tag", populationPage.sharing.threads_tag, "name")] : []),
+      tag("share:pinterest-title", populationPage.pinterest.title, "name"),
+      tag("share:pinterest-description", populationPage.pinterest.description, "name"),
+      tag("share:pinterest-image", populationPage.pinterest.image_url, "name"),
+      tag("share:pinterest-alt", populationPage.pinterest.image_alt, "name"),
     ] : []),
     ...(shareUrl ? [tag("share:url", shareUrl, "name")] : []),
     ...(isDemo ? [tag("robots", "noindex,follow", "name")] : []),
@@ -962,15 +969,15 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       title, label: isPopulation ? shared.title : social.title, url: shareUrl ?? canonical.replaceAll("&amp;", "&"),
       pageUrl: canonical.replaceAll("&amp;", "&"), previewImage: imageUrl,
       previewSource: isPopulation ? `/data-atlas/${shared.image}` : `/assets/social/${shared.image}`,
-      previewAlt: shared.image_alt, caption: isPopulation ? demoPage.sharing.text : shared.description,
+      previewAlt: shared.image_alt, caption: isPopulation ? populationPage.sharing.text : shared.description,
       ...(isPopulation ? {
-        pinterestImage: demoPage.pinterest.image_url,
-        pinterestSource: `/data-atlas/${demoPage.pinterest.image_path}`,
-        pinterestAlt: demoPage.pinterest.image_alt,
-        pinterestTitle: demoPage.pinterest.title,
-        pinterestDescription: demoPage.pinterest.description,
-        threadsTag: demoPage.sharing.threads_tag,
-        platforms: demoPage.sharing.platforms,
+        pinterestImage: populationPage.pinterest.image_url,
+        pinterestSource: `/data-atlas/${populationPage.pinterest.image_path}`,
+        pinterestAlt: populationPage.pinterest.image_alt,
+        pinterestTitle: populationPage.pinterest.title,
+        pinterestDescription: populationPage.pinterest.description,
+        threadsTag: populationPage.sharing.threads_tag,
+        platforms: populationPage.sharing.platforms,
       } : {}),
       hashtags: shared.hashtags, kind: pathname === "/data-atlas/index.html" || pathname === "/atlas-topics.html" ? "Data Atlas" : "Other",
       language: language.split("-")[0], category: "Site pages",

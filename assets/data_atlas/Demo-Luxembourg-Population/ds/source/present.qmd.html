@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luxembourg Population (DS/ML)</title></head><body>
+<link rel="stylesheet" href="../../source/source.css"><main class="src"><article><label>present.qmd</label><pre>---
+pagetitle: &quot;Can past growth tell us what comes next?&quot;
+lang: en-GB
+jupyter: python3
+format:
+  html:
+    theme: none
+    embed-resources: true
+    toc: false
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+<span class="c1">#| output: asis</span>
+<span class="c1"># Quarto runs these checks against the notebook export before publication.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+<span class="n">profiles</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"places"</span><span class="p">)</span>
+<span class="n">predictions</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"backtest"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">predictions</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2024</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)</span> <span class="o">==</span> <span class="mi">300</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">profiles</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">({(</span><span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">})</span> <span class="o">==</span> <span class="mi">300</span>
+
+<span class="c1"># Reproduce each test error independently with standard Python.</span>
+<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"models"</span><span class="p">]:</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">mean</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="n">model</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s2">"test"</span><span class="p">]</span> <span class="o">-</span> <span class="n">error</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+
+<span class="c1"># Check the classification result at the threshold chosen on validation.</span>
+<span class="n">threshold</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"classification"</span><span class="p">][</span><span class="s2">"threshold"</span><span class="p">]</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"declineProbability"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">threshold</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span>
+           <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">hits</span> <span class="o">==</span> <span class="n">results</span><span class="p">[</span><span class="s2">"classification"</span><span class="p">][</span><span class="s2">"tp"</span><span class="p">]</span>
+
+<span class="c1"># Embed the complete data so a reader can compare all places offline.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">publish</span><span class="w"> </span><span class="kn">import</span> <span class="n">panel</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">panel</span><span class="p">(</span><span class="s2">"present"</span><span class="p">,</span> <span class="p">[</span><span class="n">profiles</span><span class="p">,</span> <span class="n">predictions</span><span class="p">],</span> <span class="n">results</span><span class="p">))</span>
+```</pre></article></main></body></html>

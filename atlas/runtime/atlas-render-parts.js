@@ -26,7 +26,11 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
    }).join('')+'</div></div>';
   }
   const rows=steps.filter(step=>step.subject===v.id);
-  return rows.length?'<div class="journey"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong> · '+rows.map(step=>stepLink(step)).join(' · ')+'</div>':'';
+  const placement=v.population_demo;
+  const page=placement&&[project.demo_page,...(catalog.demo_pages||[])].find(item=>item.id===placement.page_id);
+  if(placement&&!page)throw new Error(`Unknown population demo ${placement.page_id} in ${v.id}`);
+  const destination=page?'<a href="'+esc(publicPageUrl(page)+placement.settings)+'">'+esc(page.name+' · '+placement.label)+'</a>':'';
+  return rows.length||destination?'<div class="journey"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong> · '+[...rows.map(step=>stepLink(step)),destination].filter(Boolean).join(' · ')+'</div>':'';
  }
  function projectNav(v,e){
   const index=stepMap.get(v.id+'\0'+e.id);
@@ -180,11 +184,14 @@ function toolSection(v){
  return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
 }
 function assetUrl(path){
- const demo='demos/luxembourg-population/index.html';
- if(path===demo||path.startsWith(demo+'#')||path.startsWith(demo+'?'))
-  return '/demos/luxembourg-population/'+path.slice(demo.length);
+ const page=[project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].find(item=>item&&(path===item.demo_path||path.startsWith(item.demo_path+'#')||path.startsWith(item.demo_path+'?')));
+ if(page)return publicPageUrl(page)+path.slice(page.demo_path.length);
  const base=catalog.url||'/assets/data_atlas/infographics.json';
  return new URL(path,base).href;
+}
+function publicPageUrl(page){
+ if(!/^\/(?:demos|studies)\/[a-z0-9-]+\/?$/.test(page.public_path))throw new Error(`Invalid public page path: ${page.public_path}`);
+ return page.public_path.replace(/\/?$/,'/');
 }
 function architecture(v){
  const a=v.architecture;
@@ -210,7 +217,7 @@ function projectFiles(v){
  }).join('')+'</div></section>';
 }
 function publishingAssetUrl(path){
- if(path==='demos/luxembourg-population/index.html')return assetUrl(path);
+ if([project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].some(page=>page?.demo_path===path))return assetUrl(path);
  if(!/^(?:sample_data|Demo-Luxembourg-Population)\/[A-Za-z0-9._~/-]+$/.test(path)||path.split('/').some(part=>!part||part==='.'||part==='..'))
   throw new Error('Invalid catalogue sample path: '+path);
  return path.startsWith('sample_data/')?'/'+path:'/assets/data_atlas/'+path;

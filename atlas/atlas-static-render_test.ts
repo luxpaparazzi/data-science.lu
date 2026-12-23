@@ -117,3 +117,25 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
   if (!lesson.includes("Save this plot as SVG") || !lesson.includes("lu-descriptive-statistics-2"))
     throw new Error("Population plots must be visible and downloadable");
 });
+
+Deno.test("population placements and project files resolve to their public destinations", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const pages = [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages];
+  for (const topic of renderer.pages) {
+    if (!topic.population_demo) continue;
+    const page = pages.find((item: { id: string }) => item.id === topic.population_demo.page_id);
+    if (!page) throw new Error(`Unknown population demo on ${topic.id}`);
+    const url = page.public_path.replace(/\/?$/, "/") + topic.population_demo.settings;
+    if (!renderer.render(topic.id).includes(`href="${url.replaceAll("&", "&amp;")}"`)) {
+      throw new Error(`Missing population placement on ${topic.id}: ${url}`);
+    }
+  }
+  const overview = renderer.render(catalog.applied_project.overview);
+  for (const page of pages) {
+    if (!overview.includes(`href="${page.public_path.replace(/\/?$/, "/")}"`)) {
+      throw new Error(`Missing project destination ${page.id}`);
+    }
+  }
+});

@@ -19,6 +19,7 @@ project:
     - assets/home-navigation-icons.svg
     - assets/site-navigation.js
     - assets/population-demo.js
+    - assets/population-study.js
     - assets/population-demo-frame.css
     - assets/population-live.js
     - assets/profile_pic.png
@@ -93,9 +94,15 @@ website:
       - text: Demo
         menu:
           - href: demos/luxembourg-population/index.qmd
-            text: "Luxembourg Population - Analytics technology comparison"
+            text: "Luxembourg Population (BI)"
+          - href: demos/luxembourg-population-ds-ml/index.qmd
+            text: "Luxembourg Population (DS/ML)"
           - href: experiments.qmd
             text: Testing
+      - text: Studies
+        menu:
+          - href: studies/luxembourg-population/index.qmd
+            text: Luxembourg Population
       - href: about.qmd
         text: About the author
       - href: blog.qmd

@@ -40,8 +40,9 @@ function restore() {
   sort = Object.hasOwn(columns(), q.get('sort')) ? q.get('sort') : 'pop';
   dir = q.get('dir') === '1' ? 1 : -1;
   $('year').value = q.get('year') || '2026';
-  $('cant').value = q.get('canton') || '';
-  $('rank').value = q.get('rank') || 'change';
+  const chosen = data.find(row => row.code === q.get('place'));
+  $('cant').value = chosen ? chosen.canton : (q.get('canton') || '');
+  $('rank').value = q.get('rank') === 'gain' ? 'change' : (q.get('rank') || 'change');
   draw(q.get('place') || '');
 }
 function selectPlace(k) {
@@ -69,6 +70,8 @@ function draw(code = $('place').value) {
     '',
     '#' + new URLSearchParams({ year: y, canton: c, place: code, rank: mode, sort, dir }),
   );
+  if(parent!==window && location.protocol==='file:')
+    parent.postMessage({type:'offline-filters',params:location.hash.slice(1)},'*');
   $('path').innerHTML =
     (c ? '<button id="country">Luxembourg</button> / ' : '') +
     (code ? '<button id="back">Canton of ' + c + '</button> / ' : '') +
@@ -132,31 +135,23 @@ function draw(code = $('place').value) {
   });
   const stats = comparePlaces(peers, y);
   visible = selectRows(stats, code);
-  let up = 0;
-  let down = 0;
-  for (const place of visible) {
-    if (place.change > 0) up++;
-    if (place.change < 0) down++;
+  // The text and ranking describe the same comparison group.
+  let up = 0, down = 0, gains = 0, losses = 0;
+  for (const place of stats) {
+    if (place.change > 0) { up++; gains += place.change; }
+    if (place.change < 0) { down++; losses -= place.change; }
   }
-  $('summary').textContent = code
-    ? scope +
-      ' changed by ' +
-      pct(100 * (m.pop / values[0] - 1)) +
-      ' from 2011 to ' +
-      y +
-      '. The canton changed by ' +
-      pct(measure(peers, y).growth) +
-      ' in the last year.'
-    : up +
-      ' municipalities gained residents, ' +
-      down +
-      ' lost residents and ' +
-      (rows.length - up - down) +
-      ' were unchanged from ' +
-      (y - 1) +
-      ' to ' +
-      y +
-      '.';
+  const context = code
+    ? scope + ' changed by ' + pct(100 * (m.pop / values[0] - 1)) +
+      ' from 2011 to ' + y + '. The canton changed by ' +
+      pct(measure(peers, y).growth) + ' in the last year. Across this canton, '
+    : '';
+  $('summary').textContent = context + up +
+    (up === 1 ? ' municipality gained residents, ' : ' municipalities gained residents, ') +
+    down + ' lost residents and ' + (stats.length - up - down) +
+    ((stats.length - up - down) === 1 ? ' was' : ' were') + ' unchanged from ' +
+    (y - 1) + ' to ' + y + '. Gains of ' + num(gains) + ' and losses of ' +
+    num(losses) + ' give a net change of ' + delta(gains - losses) + '.';
   const key = mode === 'loss' ? 'change' : mode;
   const ranked = topTen(stats, mode);
   $('rankTitle').textContent = code ? 'Canton comparison' : 'Municipalities';
@@ -165,7 +160,7 @@ function draw(code = $('place').value) {
     ranked.length +
     ' in ' +
     (c ? 'the canton of ' + c : 'the country') +
-    ' · Select a bar to drill down.';
+    ' · Select a bar to drill down. Ties use municipal codes.';
   let max = 1e-8;
   for (const place of ranked) max = Math.max(max, Math.abs(place[key]));
   $('ranking').innerHTML =
@@ -212,7 +207,7 @@ function table() {
   const cols = columns();
   function compareRows(a, b) {
     if (typeof a[sort] === 'string') return dir * a[sort].localeCompare(b[sort]);
-    return dir * (a[sort] - b[sort]);
+    return dir * (a[sort] - b[sort]) || a.code.localeCompare(b.code);
   }
   visible.sort(compareRows);
   let headings = '';

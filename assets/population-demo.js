@@ -14,8 +14,27 @@
     if (!doc?.getElementById("work") || initialized.has(doc)) return;
     initialized.add(doc);
     observer?.disconnect();
+    doc.querySelectorAll("a[data-route]").forEach((link) => {
+      link.href = link.dataset.route.replace(/\/?$/, "/");
+    });
+    doc.getElementById("methodPicker")?.addEventListener("change", (event) => {
+      const hash = `#${event.target.value}`;
+      if (window.location.hash !== hash) {
+        window.history.pushState(window.history.state, "", window.location.pathname + window.location.search + hash);
+      }
+    });
     doc.addEventListener("click", (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const step = event.target.closest("a[data-exercise]");
+      if (step && !step.target && !step.hasAttribute("download")) {
+        const target = new URL(step.href);
+        if (target.origin === frame.contentWindow.location.origin && target.pathname === frame.contentWindow.location.pathname) {
+          event.preventDefault();
+          window.history.pushState(window.history.state, "", window.location.pathname + target.search + target.hash);
+          frame.contentWindow.location.replace(target.href);
+          return;
+        }
+      }
       const link = event.target.closest("nav[aria-label='Five ways to explore the same data'] a[href^='#']");
       if (!link || link.target || link.hasAttribute("download")) return;
       event.preventDefault();
@@ -49,7 +68,16 @@
     const setupNotebookNavigation = () => {
       const notebook = result.contentDocument;
       const notebookWindow = result.contentWindow;
-      if (!notebook?.getElementById("TOC") || !notebookWindow.location.pathname.endsWith("/analyse.html")) return;
+      if (!notebook || !notebookWindow) return;
+      notebook.querySelectorAll("a[href]").forEach((anchor) => {
+        const target = new URL(anchor.href);
+        const match = target.pathname.match(/\/(demos|studies)\/(luxembourg-population(?:-ds-ml)?)\/index\.html$/);
+        if (match && target.origin === frame.contentWindow.location.origin) {
+          anchor.href = `/${match[1]}/${match[2]}/${target.search}${target.hash}`;
+          anchor.target = "_top";
+        }
+      });
+      if (!notebook.getElementById("TOC") || !notebookWindow.location.pathname.endsWith("/analyse.html")) return;
       const scrollToHash = () => {
         const target = notebook.getElementById(decodeURIComponent(notebookWindow.location.hash.slice(1)));
         if (target) notebookWindow.scrollTo({ top: notebookWindow.scrollY + target.getBoundingClientRect().top });
@@ -96,8 +124,10 @@
   frame.addEventListener("load", setup);
   window.addEventListener("resize", () => update?.());
   const syncFragment = () => {
-    if (frame.contentWindow?.location.hash !== window.location.hash) {
+    if (frame.contentWindow?.location.hash !== window.location.hash ||
+        frame.contentWindow?.location.search !== window.location.search) {
       const target = new URL(frame.contentWindow.location.href);
+      target.search = window.location.search;
       target.hash = window.location.hash;
       frame.contentWindow.location.replace(target.href);
     }

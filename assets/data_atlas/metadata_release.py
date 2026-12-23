@@ -65,6 +65,10 @@ validate_demo(project,'Demo-Luxembourg-Population/index.html')
 validate_demo(project,'templates/full-demo/index.html')
 for demo in D.get('demo_pages', []):
     validate_demo(demo,demo['demo_path'])
+    if demo.get('asset_path'):
+        validate_demo(demo, demo['asset_path']+'index.html')
+for study in D.get('study_pages', []):
+    validate_demo(study,study['demo_path'])
 for topic, _ in pages:
     lesson = topic['share_lesson']
     assert lesson['question'].strip() and lesson['takeaway'].strip(), topic['id']

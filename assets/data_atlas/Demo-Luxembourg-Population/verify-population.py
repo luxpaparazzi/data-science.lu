@@ -1,0 +1,150 @@
+"""Verify the frozen public release and all three publication paths locally.
+
+Run after both notebooks and the reports have been rebuilt. This checks stored
+values independently of a running web server. See SITEBUILDER.md for UI checks.
+"""
+from pathlib import Path
+import base64, json, csv, html, io, re, statistics
+import pandas as pd
+here = Path(__file__).resolve().parent
+atlas = here.parent
+ds = here / 'ds'
+study = atlas / 'studies/luxembourg-population'
+read = lambda file: file.read_text(encoding='utf-8')
+load = lambda file: json.loads(read(file))
+raw = {(r['CANTON'],int(r['TIME_PERIOD'])):r['OBS_VALUE']
+       for r in csv.DictReader((here/'sample_data/luxembourg_population.csv').open(encoding='utf-8-sig'))}
+places = load(here/'data/rows.json')
+by_code = {p['code']:p for p in places}
+years = list(range(2011,2027))
+assert len(by_code) == len(places) == 100
+for year in years:
+    for code, p in by_code.items():
+        assert p['y'+str(year)] == int(raw[code,year])
+    assert sum(p['y'+str(year)] for p in places) == int(raw['T',year])
+    for n in range(1,13):
+        prefix = f'{n:02}'
+        assert sum(p['y'+str(year)] for p in places if p['code'].startswith(prefix)) == int(raw['C'+prefix,year])
+assert pd.read_parquet(here/'data/population.parquet').to_dict('records') == places
+public = json.loads(read(study/'population.js').split('const municipalities = ',1)[1].strip().rstrip(';'))
+assert len(public)==100 and set(p['code'] for p in public)==set(by_code)
+for r in public:
+    place = by_code[r['code']]
+    assert r['counts'] == [place['y'+str(y)] for y in years]
+    assert r['name']==place['municipality'] and r['path']
+print('Reconciled the country, 12 cantons, 100 municipalities and the study on all 16 dates.')
+snapshot = json.loads(html.unescape(re.search(r'<div id="snapshot".*?data-json="([^"]+)"', read(here/'present.html'))[1]))
+n = 0
+for scope, data in snapshot['reports'].items():
+    area = [p for p in places if not scope or p['canton']==scope]
+    assert data['history']==[sum(p['y'+str(y)] for p in area) for y in years]
+    for year in years[1:]:
+        def pop(p): return p[f'y{year}']
+        def prior(p): return p[f'y{year-1}']
+        def gain(p): return pop(p)-prior(p)
+        def growth(p): return 100*gain(p)/prior(p)
+        stats = data['years'][str(year)]
+        for label,metric in [('gain',gain),('growth',growth),('loss',gain),('pop',pop)]:
+            candidates = [p for p in area if (label!='loss' or gain(p)<0) and (label!='gain' or gain(p)>0)]
+            order = sorted(candidates,key=lambda p:((1 if label=='loss' else -1)*metric(p),p['code']))
+            assert stats['rankings'][label] == [p['code'] for p in order[:10]]
+            n+=1
+        assert stats['change'] == sum(map(gain,area))
+        assert stats['up']==sum(gain(p)>0 for p in area) and stats['down']==sum(gain(p)<0 for p in area)
+assert n == 780
+print('Verified all 780 reporting rankings, including tied values.')
+summary = load(ds/'summary.json')
+records = load(ds/'backtest.json')
+profiles = load(ds/'places.json')
+close = lambda a,b:abs(a-b)<1e-8
+assert len(records)==len({(r['code'],r['year']) for r in records})==500
+assert set(r['year'] for r in records)==set(range(2022,2027))
+assert set(r['code'] for r in profiles)==set(by_code)
+for r in records:
+    p = by_code[r['code']]
+    rate = lambda y: 100*(p['y'+str(y)]/p['y'+str(y-1)]-1)
+    y = r['year']
+    assert close(r['observed'],rate(y)) and close(r['previous'],rate(y-1))
+    assert close(r['average'],statistics.mean(rate(y-i) for i in [1,2,3]))
+for model in summary['models']:
+    for column,dates in [('test',[2024,2025,2026]),('validation',[2022,2023])]:
+        mae=statistics.mean(abs(r['observed']-r[model['key']]) for r in records if r['year'] in dates)
+        assert close(mae,model[column])
+for k in ['tp','fp','tn','fn']:
+    signs={'tp':(True,True),'fp':(True,False),'tn':(False,False),'fn':(False,True)}
+    cl=summary['classification']
+    assert cl[k]==sum((r['declineProbability']>=cl['threshold'],r['observed']<0)==signs[k]
+                      for r in records if r['year']>=2024)
+for page in ('present','compare-js','compare-parquet','explore'):
+    code=read(ds/(page+'.html'))
+    for key,expected in [('summary',summary),('places',profiles),('backtest',records)]:
+        embedded=re.search('<script[^>]+id="'+key+'">([^<]+)</script>',code)[1]
+        if page=='compare-parquet' and key!='summary':
+            found=pd.read_parquet(io.BytesIO(base64.b64decode(embedded))).to_dict('records')
+        else:
+            found=json.loads(embedded)
+        assert found==expected
+for base in [here,ds,here/'lifecycle']:
+    notebook=load(base/'analyse.ipynb')
+    code=[c for c in notebook['cells'] if c['cell_type']=='code']
+    assert all(c.get('execution_count') is not None for c in code)
+    assert not any(o['output_type']=='error' for c in code for o in c['outputs'])
+print('Verified scoring, prediction files, embedded results and saved notebook status.')
+catalogue = load(atlas/'infographics.json')
+pages = [catalogue['applied_project']['demo_page'],*catalogue['demo_pages'],*catalogue['study_pages']]
+for record in pages:
+    assert (atlas/record['demo_path']).exists()
+    for path in record.get('modes',{}).values():
+        assert (atlas/path).exists()
+    source=read(atlas/record['demo_path'])
+    assert 'https://www.data-science.lu'+record['public_path']+'"' in source
+    assert json.loads(re.search(r'<script id="demoSharing" type="application/json">(.*?)</script>',source,re.S)[1]) == record['sharing']
+print('Checked canonical routes, mode files and all sharing records.')
+
+from density import reconcile
+panel, areas, actual, reference = reconcile(here/'data')
+assert all(p['area']==areas[p['code']] for p in public)
+for folder in [here,ds]:
+    for mode in ('analyse','present','compare-js','compare-parquet','explore'):
+        content=read(folder/(mode+'.html'))
+        assert content.count('id="density-data"')==1
+        payload=json.loads(content.split('id="density-data">')[1].split('</script>')[0])
+        assert payload['mode']==mode and payload['ds']==(folder==ds)
+        assert len(payload['rows'])==100
+        for p in payload['rows']:
+            c=p['code']
+            assert p['area']==areas[c]
+            assert all(p['y'+str(y)]/p['area']==actual[c,y] and p['check'][y-2011]==reference[c,y] for y in years)
+        if folder==ds:
+            for r in records:
+                if r['year']>=2024:
+                    assert all(payload['predictions'][str(r['year'])][r['code']][m['key']]==r[m['key']] for m in summary['models'])
+print("Verified ten density panels, the study areas and all seven forecast series.")
+
+# Compare the actual embedded series, supplementary findings and all mobile report maps.
+import math
+analysis = load(ds/'density_results.json')
+fact= pd.read_parquet(here/'data/density/facts.parquet')
+assert len(fact)==1600 and not fact.duplicated(['code','yr']).any()
+for row in fact.itertuples():
+    assert abs(row.residents/row.area-actual[row.code,row.yr])<1e-10
+for folder in [here,ds]:
+    for mode in ('analyse','present','compare-js','compare-parquet','explore'):
+        content=read(folder/(mode+'.html'))
+        payload=json.loads(content.split('id="density-data">')[1].split('</script>')[0])
+        assert payload['paths']==load(here/'data/map.json')['paths']
+        if mode=='compare-parquet':
+            assert base64.b64decode(payload['parquet'])==(here/'data/density/facts.parquet').read_bytes()
+        if mode in ('analyse','present'):
+            assert all(p['d']==[actual[p['code'],y] for y in years] for p in payload['rows'])
+        if folder==ds:
+            assert payload['analysis']==analysis
+            assert all(payload['risk'][str(r['year'])][r['code']]==r['declineProbability'] for r in records if r['year']>=2024)
+for model in summary['models']:
+    key=model['key']
+    testrows=[r for r in records if r['year']>=2024]
+    errors=[abs(r['observed']-r[key])*actual[r['code'],r['year']-1]/100 for r in testrows]
+    assert math.isclose(sum(errors)/300,analysis['errors'][key]['perkm'])
+assert sum(c['n'] for c in analysis['clusters'])==100
+assert sum(h['declines'] for h in analysis['halves'].values())==45
+print('Verified all card inputs, native densities, group totals, seven density error scores and decline probabilities.')

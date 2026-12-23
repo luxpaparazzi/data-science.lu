@@ -59,9 +59,16 @@ After rendering:
   and demo integration resources. It corrects the population demo's directory
   URLs in generated standalone files and both published catalogues without
   changing the supplied source files.
+  The Demo menu links to BI and DS/ML workflows; Studies links to the separate
+  public Luxembourg Population study. Their sharing metadata comes from the
+  corresponding catalogue records. New pages fall back to English.
+  New menu headings without their own page link to the first menu item; their
+  separate dropdown controls remain accessible.
 * atlas\build-sharing.ts bundles the website's sharing code. Opening the share
   panel loads Pinterest's Save script only with targeting consent. If consent
   is declined or the script is unavailable, the Pinterest link still works.
+  The link opts out of Pinterest's automatic button styling; the site's
+  sharing handler still calls the official API when available.
 * atlas\publish-direct-atlas.ts builds the individual Atlas pages and their
   supporting data from the catalogue. Site pages share the Atlas's centered
   maximum width defined in styles.css; the population demo remains full width.

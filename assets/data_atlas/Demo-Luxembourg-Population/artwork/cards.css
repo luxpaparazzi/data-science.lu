@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:#102f44;color:white;display:grid;grid-template-rows:92px 1fr 62px;height:100vh;font:normal 26px/1.36 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 56px;background:white;color:#0b695f;letter-spacing:.085em;text-transform:uppercase;font-size:21px;font-weight:720;border-bottom:5px solid #35bfa9}
+header img{width:261px}
+footer{margin:0 56px;border-top:1px solid #4d697a;font-size:19px;color:#c9e2ec}
+footer span:first-child{color:#fff;font-weight:630}
+main{display:grid;padding:0 56px}
+h1{font-size:71px;font-weight:745;letter-spacing:-.05em;line-height:1.04}
+h2{font-size:29px;letter-spacing:-.025em;line-height:1.2}
+em,.overline{color:#79e7cc;font-style:normal}
+p{color:#d5eaf2}
+strong{color:white}
+section p{margin-top:22px}
+.study main{grid-template-columns:58% 42%;grid-template-rows:auto auto;align-content:center;row-gap:24px}
+.study .map{grid-row:1 / 3;grid-column:2;align-self:center;display:flex;justify-content:center}
+.study svg{height:424px;display:block}
+.study h1{max-width:595px}
+.study p{max-width:555px;font-size:27px}
+.key{display:grid;gap:6px;color:#e3f1f5;font-weight:520;font-size:24px}
+.key div{display:flex;align-items:center;gap:13px}
+.key b{color:#fff;font-size:30px}
+.key i{display:block;width:21px;height:21px;border-radius:4px;background:#6fe1c5}
+.key div+div i{background:#ffae6f}
+.ds_ml main{grid-template-columns:42% 54%;gap:4%;align-items:center}
+.overline{display:block;text-transform:uppercase;color:#b6dfeb;letter-spacing:.09em;font-size:18px;font-weight:720;margin-bottom:17px}
+.ds_ml h1{font-size:64px}
+.ds_ml section p{font-size:24px;line-height:1.43}
+.results{padding:23px 26px;background:#193f54;border-radius:12px}
+.results p{font-size:20px;margin-top:3px}
+.chart{margin-top:17px;display:grid;gap:15px}
+.item{display:grid;grid-template-columns:204px 1fr 65px;align-items:center;gap:13px;font-size:20px}
+.item b{text-align:right;font-size:22px;font-weight:650}
+.item:first-child{color:#79e7cc;font-weight:700}
+.item i{display:block;height:16px;background:#345770}
+.item i:after{content:"";display:block;width:var(--width);height:100%;background:#76abc7}
+.item:first-child i:after{background:#79e7cc}
+.pin{grid-template-rows:122px 1fr 99px}
+.pin header{font-size:25px;border-bottom-width:7px}
+.pin header img{width:320px}
+.pin footer{font-size:22px}
+.pin main{grid-template-columns:1fr;grid-template-rows:auto auto;gap:44px;align-content:center;padding:0 65px}
+.pin h1{font-size:87px}
+.pin section p{font-size:35px;line-height:1.36}
+.pin.study main{grid-template-rows:auto auto auto;gap:31px}
+.pin.study .map{grid-row:2;grid-column:1}
+.pin.study svg{height:610px}
+.pin.study h1,.pin.study p{max-width:none}
+.pin .key{font-size:26px;display:flex;justify-content:space-between}
+.pin .key b{font-size:34px}
+.pin .key i{width:26px;height:26px}
+.pin .key div{gap:12px}
+.pin .overline{font-size:26px}
+.pin .results{padding:42px}
+.pin h2{font-size:43px}
+.pin .results p{font-size:30px}
+.pin .chart{gap:33px;margin-top:37px}
+.pin .item{font-size:29px;grid-template-columns:293px 1fr 89px;gap:14px}
+.pin .item i{height:24px}
+.pin .item b{font-size:32px}
+.study.wide h1{font-size:61px}.study.wide p{font-size:24px}.pin.study h1{font-size:76px}.pin.study section p{font-size:31px}.pin .item{grid-template-columns:309px 1fr 98px}.wide .item{grid-template-columns:214px 1fr 74px}
+/* Give model names and estimates more space at feed size. */
+.wide[data-page=ds_ml] main{grid-template-columns:36% 61%;gap:3%}
+.wide[data-page=ds_ml] h1{font-size:58px}
+.wide[data-page=ds_ml] .results{padding:20px 22px}
+.wide[data-page=ds_ml] .results p{font-size:23px}
+.wide[data-page=ds_ml] .item{font-size:26px;grid-template-columns:276px 1fr 85px;gap:10px}
+.wide[data-page=ds_ml] .item b{font-size:28px}
+.wide[data-page=ds_ml] .chart{gap:11px}
+.pin[data-page=ds_ml] .item{font-size:38px;grid-template-columns:400px 1fr 119px;gap:14px}
+.pin[data-page=ds_ml] .item b{font-size:41px}
+.pin[data-page=ds_ml] .results{padding:32px}
+.pin[data-page=ds_ml] .results p{font-size:34px}
+.pin[data-page=ds_ml] .chart{gap:25px;margin-top:27px}
+.pin[data-page=ds_ml] h1{font-size:78px}

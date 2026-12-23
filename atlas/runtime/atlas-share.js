@@ -141,6 +141,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   for (const [name, symbol] of Object.entries(services)) {
     const anchor = doc.createElement("a");
     anchor.innerHTML = `${icon(symbol)}${name}`;
+    if (name === "Pinterest") anchor.setAttribute("data-pin-do", "none");
     if (name !== "Email") {
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";

@@ -1,0 +1,12 @@
+---
+title: "Where is Luxembourg growing?"
+description: "Explore population growth and density across Luxembourg municipalities."
+page-layout: full
+body-classes: population-study-page
+---
+
+::: {.column-screen}
+<iframe class="population-study-frame" src="/assets/data_atlas/studies/luxembourg-population/index.html" title="Where is Luxembourg growing?" loading="lazy"></iframe>
+:::
+
+<script src="/assets/population-study.js" defer></script>

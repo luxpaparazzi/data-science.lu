@@ -25,6 +25,8 @@ loadAtlas((catalog,all)=>{
 const $=id=>document.getElementById(id),narrow=matchMedia('(max-width:1050px)');
 const data=all.filter(v=>v.open_graph?.image_path||v.path);
 if(catalog.applied_project?.demo_page)data.push({...catalog.applied_project.demo_page,c:{id:'demo',name:'Demo'}});
+for(const page of catalog.demo_pages||[])data.push({...page,c:{id:'demo',name:'Demo'}});
+for(const page of catalog.study_pages||[])data.push({...page,c:{id:'studies',name:'Studies'}});
 let flags=new Set(),list=data,v,share=false;
 try{flags=new Set(JSON.parse(localStorage.getItem('atlasReview16')||'[]').filter(id=>data.some(t=>t.id===id)))}catch{}
 const panel=open=>{$('panel').hidden=!open;$('menu').setAttribute('aria-expanded',open)};

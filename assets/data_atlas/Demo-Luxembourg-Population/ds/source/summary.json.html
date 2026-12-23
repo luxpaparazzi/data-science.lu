@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luxembourg Population (DS/ML)</title></head><body>
+<link rel="stylesheet" href="../../source/source.css"><main class="src"><article><label>summary.json</label><pre><span class="p">{</span>
+<span class="w">  </span><span class="nt">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"previous"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Previous year"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.7285079653831175</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2482166242473713</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2670906837680866</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4025698961546598</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.4146050911328587</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"average"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Three-year average"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.438606181687477</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9734509555741399</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2280624469635082</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2895148674582015</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2133731947417083</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linear"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linear regression"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3313347173307124</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1225540924327286</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2749839350505023</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1542595070577593</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2429575816046479</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tree"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Decision tree"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.336499459775721</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1843816410848276</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3542883216505768</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.181284853769484</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2917231408370415</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ridge"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ridge regression"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3328159283912047</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1342221933174823</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2837149311380314</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1595316017146962</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2502510176155726</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forest"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Random forest"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.296576971390934</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2020403447406958</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3565651553407898</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1920836041713443</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2850608238241399</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"knn"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nearest neighbours"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"byYear"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"2024"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2953697102730624</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2025"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2087439885922884</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"2026"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.3270150618719774</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"validation"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2181402990191492</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"test"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2770429202457763</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"clusters"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Slowing growth"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0561274305470554</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"volatility"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.9892041353006893</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"momentum"</span><span class="p">:</span><span class="w"> </span><span class="mf">-2.0037633696956574</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Steadier growth"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">54</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.7021913478875927</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"volatility"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.153288106790375</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"momentum"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.13545700128655017</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Faster recent growth"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.8634721841631334</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"volatility"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.222309168166936</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"momentum"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9112397916818964</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"silhouette"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.325164676349722</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"silhouettes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"2"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3411997453333958</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.325164676349722</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"4"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2662589169315463</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"5"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.293008390837052</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"variance"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="mf">42.73707489279288</span><span class="p">,</span>
+<span class="w">    </span><span class="mf">35.81739450021051</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"correlations"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"gain"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9018839594711902</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"gainWithoutLargest"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7237140415086506</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"growth"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.013806094257954118</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"growthWithoutLargest"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0576191150869767</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"outliers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"lower"</span><span class="p">:</span><span class="w"> </span><span class="mf">-2.3025795749132882</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"upper"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.938538001631798</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"classification"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"tp"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fp"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tn"</span><span class="p">:</span><span class="w"> </span><span class="mi">239</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"fn"</span><span class="p">:</span><span class="w"> </span><span class="mi">39</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"auc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5329847494553377</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"precision"</span><span class="p">:</span><span class="w"> </span><span class="mf">27.272727272727273</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"recall"</span><span class="p">:</span><span class="w"> </span><span class="mf">13.333333333333334</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"accuracy"</span><span class="p">:</span><span class="w"> </span><span class="mf">81.66666666666667</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"baseline"</span><span class="p">:</span><span class="w"> </span><span class="mf">85.0</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"clusteringComparison"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"wardARI"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.49724992076836727</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"wardSilhouette"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.27319561055133074</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"dbscanGroups"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"dbscanNoise"</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"errorP90"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.696476417630392</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sizeErrors"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mi">3443</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"smallN"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"largeN"</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"previous"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Previous year"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.7132224199842074</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.11598776228151</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"average"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Three-year average"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.499072826334924</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9276735631484925</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"linear"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linear regression"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5138411257073194</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9720740375019762</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tree"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Decision tree"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5330129852582952</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0504332964157879</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ridge"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ridge regression"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5188312993490074</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.981670735882138</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"forest"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Random forest"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5634613501469747</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0066602975013048</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"knn"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Nearest neighbours"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"small"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5387850334770337</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"large"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0153008070145186</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"sensitivity"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Elastic net"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Growth MAE"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.263 pp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Mixes two penalties on the lag weights."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Support vector machine"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Decline ROC AUC"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.537"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ranks cases by distance from a curved decision boundary."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gaussian na\u00efve Bayes"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Decline ROC AUC"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.528"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Assumes independent lag values within each class."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Weighted logistic regression"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Decline ROC AUC"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.535"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gives decline and non-decline equal total weight during fitting."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gaussian mixture"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Agreement with K-means"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.422 ARI"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Assigns each place to its most probable component. A value of 1 indicates identical partitions."</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Permutation importance"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Change in linear MAE"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"result"</span><span class="p">:</span><span class="w"> </span><span class="s2">"+0.051, +0.017, +0.008 pp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shuffle lags 1, 2 and 3 separately within years. Larger increases suggest greater reliance on that lag."</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></article></main></body></html>

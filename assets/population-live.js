@@ -20,7 +20,8 @@
       live = document.createElement("iframe");
       live.id = "population-live-notebook";
       live.title = "Live Luxembourg Population notebook";
-      live.src = "/jupyterlite/notebooks/index.html?path=analyse.ipynb";
+      const notebook = location.pathname.includes("/ds/") ? "ds/analyse.ipynb" : "analyse.ipynb";
+      live.src = `/jupyterlite/notebooks/index.html?path=${encodeURIComponent(notebook)}`;
       result.after(live);
     }
     result.hidden = active;

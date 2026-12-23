@@ -15,7 +15,7 @@ const steps = [
     args: [
       "test", "--allow-read", "--allow-write", "--allow-run",
       "_translations/build-notebooks_test.ts", "atlas/atlas-benchmark_test.ts", "atlas/atlas-examples_test.ts",
-      "atlas/build-atlas-pages_test.ts", "atlas/build-blog_test.ts", "atlas/fix-blog-feed_test.ts",
+      "atlas/build-atlas-pages_test.ts", "atlas/atlas-static-render_test.ts", "atlas/build-blog_test.ts", "atlas/fix-blog-feed_test.ts",
       "atlas/publish-atlas_test.ts", "atlas/validate-seo_test.ts",
     ],
   },

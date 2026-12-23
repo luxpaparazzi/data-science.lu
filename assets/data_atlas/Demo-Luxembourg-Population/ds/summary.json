@@ -1,0 +1,232 @@
+{
+  "models": [
+    {
+      "key": "previous",
+      "label": "Previous year",
+      "byYear": {
+        "2024": 1.7285079653831175,
+        "2025": 1.2482166242473713,
+        "2026": 1.2670906837680866
+      },
+      "validation": 1.4025698961546598,
+      "test": 1.4146050911328587
+    },
+    {
+      "key": "average",
+      "label": "Three-year average",
+      "byYear": {
+        "2024": 1.438606181687477,
+        "2025": 0.9734509555741399,
+        "2026": 1.2280624469635082
+      },
+      "validation": 1.2895148674582015,
+      "test": 1.2133731947417083
+    },
+    {
+      "key": "linear",
+      "label": "Linear regression",
+      "byYear": {
+        "2024": 1.3313347173307124,
+        "2025": 1.1225540924327286,
+        "2026": 1.2749839350505023
+      },
+      "validation": 1.1542595070577593,
+      "test": 1.2429575816046479
+    },
+    {
+      "key": "tree",
+      "label": "Decision tree",
+      "byYear": {
+        "2024": 1.336499459775721,
+        "2025": 1.1843816410848276,
+        "2026": 1.3542883216505768
+      },
+      "validation": 1.181284853769484,
+      "test": 1.2917231408370415
+    },
+    {
+      "key": "ridge",
+      "label": "Ridge regression",
+      "byYear": {
+        "2024": 1.3328159283912047,
+        "2025": 1.1342221933174823,
+        "2026": 1.2837149311380314
+      },
+      "validation": 1.1595316017146962,
+      "test": 1.2502510176155726
+    },
+    {
+      "key": "forest",
+      "label": "Random forest",
+      "byYear": {
+        "2024": 1.296576971390934,
+        "2025": 1.2020403447406958,
+        "2026": 1.3565651553407898
+      },
+      "validation": 1.1920836041713443,
+      "test": 1.2850608238241399
+    },
+    {
+      "key": "knn",
+      "label": "Nearest neighbours",
+      "byYear": {
+        "2024": 1.2953697102730624,
+        "2025": 1.2087439885922884,
+        "2026": 1.3270150618719774
+      },
+      "validation": 1.2181402990191492,
+      "test": 1.2770429202457763
+    }
+  ],
+  "clusters": [
+    {
+      "label": "Slowing growth",
+      "count": 30,
+      "mean": 2.0561274305470554,
+      "volatility": 1.9892041353006893,
+      "momentum": -2.0037633696956574
+    },
+    {
+      "label": "Steadier growth",
+      "count": 54,
+      "mean": 1.7021913478875927,
+      "volatility": 1.153288106790375,
+      "momentum": -0.13545700128655017
+    },
+    {
+      "label": "Faster recent growth",
+      "count": 16,
+      "mean": 2.8634721841631334,
+      "volatility": 2.222309168166936,
+      "momentum": 0.9112397916818964
+    }
+  ],
+  "silhouette": 0.325164676349722,
+  "silhouettes": {
+    "2": 0.3411997453333958,
+    "3": 0.325164676349722,
+    "4": 0.2662589169315463,
+    "5": 0.293008390837052
+  },
+  "variance": [
+    42.73707489279288,
+    35.81739450021051
+  ],
+  "correlations": {
+    "gain": 0.9018839594711902,
+    "gainWithoutLargest": 0.7237140415086506,
+    "growth": 0.013806094257954118,
+    "growthWithoutLargest": 0.0576191150869767
+  },
+  "outliers": {
+    "lower": -2.3025795749132882,
+    "upper": 4.938538001631798,
+    "count": 2
+  },
+  "classification": {
+    "tp": 6,
+    "fp": 16,
+    "tn": 239,
+    "fn": 39,
+    "threshold": 0.15,
+    "auc": 0.5329847494553377,
+    "precision": 27.272727272727273,
+    "recall": 13.333333333333334,
+    "accuracy": 81.66666666666667,
+    "baseline": 85.0
+  },
+  "clusteringComparison": {
+    "wardARI": 0.49724992076836727,
+    "wardSilhouette": 0.27319561055133074,
+    "dbscanGroups": 1,
+    "dbscanNoise": 28
+  },
+  "errorP90": 2.696476417630392,
+  "sizeErrors": {
+    "median": 3443,
+    "smallN": 150,
+    "largeN": 150,
+    "models": [
+      {
+        "key": "previous",
+        "label": "Previous year",
+        "small": 1.7132224199842074,
+        "large": 1.11598776228151
+      },
+      {
+        "key": "average",
+        "label": "Three-year average",
+        "small": 1.499072826334924,
+        "large": 0.9276735631484925
+      },
+      {
+        "key": "linear",
+        "label": "Linear regression",
+        "small": 1.5138411257073194,
+        "large": 0.9720740375019762
+      },
+      {
+        "key": "tree",
+        "label": "Decision tree",
+        "small": 1.5330129852582952,
+        "large": 1.0504332964157879
+      },
+      {
+        "key": "ridge",
+        "label": "Ridge regression",
+        "small": 1.5188312993490074,
+        "large": 0.981670735882138
+      },
+      {
+        "key": "forest",
+        "label": "Random forest",
+        "small": 1.5634613501469747,
+        "large": 1.0066602975013048
+      },
+      {
+        "key": "knn",
+        "label": "Nearest neighbours",
+        "small": 1.5387850334770337,
+        "large": 1.0153008070145186
+      }
+    ]
+  },
+  "sensitivity": [
+    {
+      "method": "Elastic net",
+      "metric": "Growth MAE",
+      "result": "1.263 pp",
+      "note": "Mixes two penalties on the lag weights."
+    },
+    {
+      "method": "Support vector machine",
+      "metric": "Decline ROC AUC",
+      "result": "0.537",
+      "note": "Ranks cases by distance from a curved decision boundary."
+    },
+    {
+      "method": "Gaussian na\u00efve Bayes",
+      "metric": "Decline ROC AUC",
+      "result": "0.528",
+      "note": "Assumes independent lag values within each class."
+    },
+    {
+      "method": "Weighted logistic regression",
+      "metric": "Decline ROC AUC",
+      "result": "0.535",
+      "note": "Gives decline and non-decline equal total weight during fitting."
+    },
+    {
+      "method": "Gaussian mixture",
+      "metric": "Agreement with K-means",
+      "result": "0.422 ARI",
+      "note": "Assigns each place to its most probable component. A value of 1 indicates identical partitions."
+    },
+    {
+      "method": "Permutation importance",
+      "metric": "Change in linear MAE",
+      "result": "+0.051, +0.017, +0.008 pp",
+      "note": "Shuffle lags 1, 2 and 3 separately within years. Larger increases suggest greater reliance on that lag."
+    }
+  ]
+}

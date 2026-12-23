@@ -1,9 +1,14 @@
 const $ = (id) => document.getElementById(id);
 const common = ['filter.js', 'measure.js', 'rank.js'];
-const pages = {
+const ds = Boolean(window.dsModes);
+const offline = location.protocol === 'file:';
+const atlasLink = key => offline ? (ds ? '../../' : '../') + 'index.html#' + key :
+    'https://www.data-science.lu/data-atlas/' + key + '/';
+for (const node of document.querySelectorAll('[data-lesson]')) node.href=atlasLink(node.dataset.lesson);
+const pages = window.dsModes || {
   analyse: [
     'Explore the notebook',
-    'JupyterLite runs Python in your browser. Use Save for local edits or Export for a file. Some packages and widgets may be unavailable.',
+    'Follow the saved Python and SQL checks from the source file to the validated municipal series. Live execution requires JupyterLite.',
     'analyse.html',
     'analyse.ipynb',
     null,
@@ -23,8 +28,7 @@ const pages = {
     'Filter with JavaScript',
     'Choose a canton or municipality. JavaScript recalculates totals and rankings from the JSON data in your browser.',
     'compare-js.html',
-    'compare-js.html',
-    'Save offline dashboard',
+    null, null,
     ['load-js.js', ...common],
     [1, 4, 9],
   ],
@@ -32,8 +36,7 @@ const pages = {
     'Read Parquet in the browser',
     'Hyparquet reads the Parquet file. Try the same filters as in JavaScript and compare the totals.',
     'compare-parquet.html',
-    'compare-parquet.html',
-    'Save offline dashboard',
+    null, null,
     ['load-parquet.js', ...common],
     [5, 4, 9],
   ],
@@ -47,7 +50,7 @@ const pages = {
     [2, 3, 4, 5, 9, 6],
   ],
 };
-const topics = [
+const topics = window.dsTopics || [
   [
     'data_analytics_lifecycle',
     'Trace the eight analysis stages',
@@ -99,7 +102,7 @@ const topics = [
     'to compare simple scans, optimised JavaScript and SQL on larger datasets.',
   ],
 ];
-const examples = {
+const examples = window.dsExamples || {
   'load-js.js': [
     'Read JSON',
     'The page already contains the records. Parse them once before applying filters.',
@@ -155,8 +158,8 @@ let mode,
   serial = 0;
 const isSQL = (key) => key.endsWith('SQL');
 const fileName = (key) =>
-  ({ rankSQL: 'rank.sql', trendSQL: 'trend.sql', leadersSQL: 'leaders.sql' })[key] || key;
-const editable = (key) => ['local.js', 'measure.js', 'filter.js', 'rank.js'].includes(key);
+  ({ scoreSQL:'scores.sql', classSQL:'alerts.sql', errorSQL:'errors.sql', profileSQL:'groups.sql', rankSQL: 'rank.sql', trendSQL: 'trend.sql', leadersSQL: 'leaders.sql' })[key] || key;
+const editable = (key) => ds ? ['score.js','profiles.js'].includes(key) : ['local.js', 'measure.js', 'filter.js', 'rank.js'].includes(key);
 function paint(text) {
   const target = $('code');
   target.replaceChildren();
@@ -217,11 +220,11 @@ function showCode(key) {
   $('filename').textContent = fileName(key);
   const label =
     mode === 'explore' && location.protocol === 'file:'
-      ? 'Preview only. Serve the map over HTTP. '
+      ? 'Offline preview. SQL requires HTTP. '
       : sql
         ? active
           ? 'Live SQL · Run shows the current rows. '
-          : 'Preview · Load DuckDB on the map to run SQL. '
+          : 'Preview · Load DuckDB in the report to run SQL. '
         : key === 'local.js'
           ? active
             ? 'JavaScript comparison · SQL is active. '
@@ -331,6 +334,28 @@ $('run').onclick = async () => {
   try {
     let result;
     if (isSQL(key)) result = await $('result').contentWindow.runLesson(key);
+    else if (ds) {
+      // Only public saved values are sent into the isolated preview worker.
+      const q = state?.settings || {};
+      if (!window.dsInputs) await new Promise((ok,fail)=>{
+        const tag=document.createElement('script');
+        tag.src='source/inputs.js'; tag.onload=ok; tag.onerror=fail;
+        document.head.append(tag);
+      });
+      const model = q.model || 'average', period = q.period || 'test';
+      const cutoff = Number(q.cutoff || 15) / 100;
+      const program = `onmessage = function(e){
+        try {
+          ${$('edit').value}
+          const {places,cases,model,period,cutoff}=e.data;
+          const rows=${key==='score.js'?
+            '[{model, MAE:score(cases,model,period), ...classify(cases,cutoff)}]':
+            'profiles(places)'};
+          postMessage({rows});
+        } catch(e) {postMessage({error:e.message});}
+      }`;
+      result = await runJS(program,{...window.dsInputs,model,period,cutoff});
+    }
     else {
       let q = {};
       try {
@@ -338,6 +363,7 @@ $('run').onclick = async () => {
           new URLSearchParams($('result').contentWindow.location.hash.slice(1)),
         );
       } catch {}
+      if(offline)q=Object.fromEntries(new URLSearchParams(offlineFilters));
       const {
         year = 2026,
         code = '',
@@ -502,7 +528,7 @@ function setupDocuments(download) {
           node.getBoundingClientRect().top - offset,
         );
     }
-    if (notebook) {
+    if (notebook && !ds) {
       const link = res.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'notebook.css';
@@ -517,14 +543,14 @@ function setupDocuments(download) {
       const result = Array.from(res.querySelectorAll('h3')).filter((a) =>
         heading.test(a.textContent.trim()),
       );
-      if (result.length !== 36) return;
+      if (!result.length) return;
       let current = -1;
       function step(i) {
         current = i;
         prev.disabled = i === 0;
-        next.disabled = i === 35;
+        next.disabled = i === result.length - 1;
         next.textContent = 'Next';
-        label.textContent = 'Exercise ' + (i + 1) + ' of 36';
+        label.textContent = 'Exercise ' + (i + 1) + ' of ' + result.length;
         $('work').dataset.exercise = i + 1;
         align(result[i], 14);
       }
@@ -544,8 +570,8 @@ function setupDocuments(download) {
         res.defaultView.scrollTo(0, 0);
       });
       const n = Number(initial.get('exercise'));
-      if (Number.isInteger(n) && n >= 1 && n <= 36) step(n - 1);
-    } else {
+      if (Number.isInteger(n) && n >= 1 && n <= result.length) step(n - 1);
+    } else if (!ds) {
       for (const [id, title] of [
         ['rank', 'Growth ranking'],
         ['place', 'Compare places'],
@@ -583,11 +609,34 @@ function setupDocuments(download) {
 // Copy only public report controls. Never serialise source, notebook content or edited code.
 const fields = {
   analyse: ['exercise', 'session'],
-  present: ['place', 'rank', 'section', 'file'],
+  present: ['year','canton','place', 'rank', 'section', 'file'],
   'compare-js': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
   'compare-parquet': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
   explore: ['page', 'year', 'region', 'code', 'metric', 'order', 'zoom'],
 };
+if (ds) {
+  for (const name of ['present','compare-js','compare-parquet','explore'])
+    fields[name] = ['place','topic','model','period','axis','cutoff',...(name === 'present'?['file']:[])];
+}
+let comparisonState={};
+const publicComparison=['lens','direction','focusPlace','focusYear','focusModel'];
+for(const keys of Object.values(fields))keys.push(...publicComparison);
+window.addEventListener('message',e=>{
+ if(e.source!==$('result').contentWindow||(!offline&&e.origin!==location.origin))return;
+ if(e.data?.type==='comparison-ready'){
+   const settings=Object.fromEntries(publicComparison.map(k=>[k,initial.get(k)]).filter(([,v])=>v));
+   e.source.postMessage({type:'comparison-init',settings},offline?'*':location.origin);
+ }
+ if(e.data?.type==='comparison-state'){
+   comparisonState=Object.fromEntries(publicComparison.filter(k=>typeof e.data.settings?.[k]==='string'&&/^[a-z0-9]{1,14}$/i.test(e.data.settings[k])).map(k=>[k,e.data.settings[k]]));
+ }
+});
+let lastFilters = new URLSearchParams(), offlineFilters = '';
+// Local HTML frames have opaque origins. Receive only their public controls.
+window.addEventListener('message', e=>{
+  if (!offline || e.source !== $('result').contentWindow || e.data?.type !== 'offline-filters') return;
+  if (typeof e.data.params==='string') offlineFilters=publicFields(new URLSearchParams(e.data.params)).toString();
+});
 const entryMode = location.hash.slice(1) || 'present';
 let initial;
 function publicFields(params) {
@@ -617,15 +666,44 @@ window.demoShareState = () => {
   if (mode === 'present' && view !== 'result' && $('work').dataset.file !== 'present.qmd')
     state.set('file', $('work').dataset.file);
   if (mode === 'present' && section) state.set('section', section);
+  for(const [key,value] of Object.entries(comparisonState))state.set(key,value);
   return { mode, params: state.toString() };
 };
 function display() {
+  const previous = mode;
+  if (previous && previous !== 'analyse') {
+    try {
+      lastFilters = new URLSearchParams(offline ? offlineFilters : $('result').contentWindow.location.hash.slice(1));
+      if (!ds && previous === 'explore') {
+        lastFilters.set('canton',lastFilters.get('region') || '');
+        lastFilters.set('place',lastFilters.get('code') || '');
+        lastFilters.set('rank',lastFilters.get('metric')==='rate'?'growth':
+          lastFilters.get('metric')==='pop'?'pop':lastFilters.get('order')==='low'?'loss':'change');
+      }
+      if (!ds && previous === 'present') {
+        if (lastFilters.get('rank')==='gain') lastFilters.set('rank','change');
+        // A report highlights a place alongside its totals. Keep the report scope.
+        lastFilters.delete('place');
+      }
+    } catch {}
+  }
   mode = location.hash.slice(1);
   if (!Object.hasOwn(pages, mode)) mode = 'present';
-  initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
+  if (previous && mode!=='analyse' && lastFilters.size) {
+    const carry = new URLSearchParams(lastFilters);
+    if (!ds && mode === 'explore') {
+      carry.set('region',carry.get('canton') || '');
+      carry.set('code',carry.get('place') || '');
+      carry.set('metric',({growth:'rate',pop:'pop'})[carry.get('rank')]||'gain');
+      carry.set('order',carry.get('rank')==='loss'?'low':'high');
+    }
+    initial = publicFields(carry);
+  } else initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
+  if(previous)for(const [key,value] of Object.entries(comparisonState))initial.set(key,value);
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
   delete $('work').dataset.session;
+  picker.value=mode;
   const [title, tip, route, download, label, files, links] = pages[mode];
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === '#' + mode) a.setAttribute('aria-current', 'page');
@@ -672,7 +750,7 @@ function display() {
       if (mode === 'explore') {
         const caption = document.createElement('span');
         caption.className = 'purpose';
-        caption.textContent = {
+        caption.textContent = ds ? examples[key][0] : {
           'local.js': 'JSON totals',
           'calculate.js': 'Switch engines',
           'query.js': 'Read Parquet',
@@ -695,7 +773,7 @@ function display() {
       a = document.createElement('a');
     a.href = path.endsWith('.html')
       ? path
-      : 'https://www.data-science.lu/data-atlas/' + path + '/';
+      : atlasLink(path);
     a.textContent = action;
     a.target = '_blank';
     a.rel = 'noopener';
@@ -706,16 +784,27 @@ function display() {
   if (!files.length) setupDocuments(download);
   const filters = new URLSearchParams(initial);
   for (const key of ['exercise', 'section', 'session', 'file']) filters.delete(key);
+  const step = Number(initial.get('exercise'));
+  if (offline && mode==='analyse' && Number.isInteger(step) && step>0) filters.set('exercise',step);
   $('result').src = route + (filters.size ? '#' + filters : '');
 }
 // Changing the code example never reloads the report or clears the filters.
 window.addEventListener('message', (e) => {
   if (
     mode !== 'explore' ||
-    e.origin !== location.origin ||
+    (!offline && e.origin !== location.origin) ||
     e.source !== $('result').contentWindow
   )
     return;
+  if (ds && e.data?.type === 'ds-queries') {
+    const keys = ['scoreSQL','errorSQL','classSQL','profileSQL'];
+    if (!keys.every(k=>typeof e.data.statements?.[k]==='string')) return;
+    live=Object.fromEntries(keys.map(k=>[k,e.data.statements[k]+';']));
+    const justStarted = !active && e.data.active;
+    active = !!e.data.active;
+    showCode(justStarted && !isSQL(selected)?'scoreSQL':selected);
+    return;
+  }
   if (e.data?.type === 'atlas-leaders' && active) {
     showCode('leadersSQL');
     return;
@@ -736,6 +825,44 @@ window.addEventListener('message', (e) => {
     showCode(active ? (selected.endsWith('SQL') ? selected : 'rankSQL') : 'local.js');
   else showCode(selected);
 });
+if(ds) window.addEventListener('message', e=>{
+  if(e.source!==$('result').contentWindow || (!offline && e.origin!==location.origin) || e.data?.type!=='ds-settings')return;
+  state={settings:e.data.settings};
+  if(offline)offlineFilters=publicFields(new URLSearchParams(e.data.settings)).toString();
+});
+// The phone picker uses the same fragment routes as the wider navigation.
+const phone = matchMedia('(max-width:980px)');
+const picker = document.createElement('select');
+picker.id='methodPicker';
+picker.setAttribute('aria-label','Report method');
+for (const link of document.querySelectorAll('nav a')) {
+  const name=link.textContent.trim().replace(/^\d+\s*/, '');
+  picker.add(new Option(name,link.hash.slice(1)));
+}
+picker.onchange=()=>{location.hash=picker.value};
+const guide=document.querySelector('.workflow');
+const quickLinks=document.querySelector('header .cross');
+const titleLine=quickLinks.parentElement;
+const guideSummary=guide.querySelector('summary');
+const methodBar=document.createElement('div');
+methodBar.id='methodBar';
+guide.before(methodBar);
+function placeControls(){
+  if(phone.matches){
+    methodBar.append(picker,guide,$('shareDemo'));
+    guideSummary.after(quickLinks,$('match'));
+    guideSummary.querySelector('b').textContent='Guide';
+    guideSummary.setAttribute('aria-label','Workflow, related pages and report shortcuts');
+  }else{
+    titleLine.append(quickLinks,$('match'));
+    methodBar.after(guide);
+    $('dash').append($('shareDemo'));
+    guideSummary.querySelector('b').textContent='Workflow & Data Atlas';
+    guideSummary.removeAttribute('aria-label');
+  }
+}
+phone.addEventListener('change',placeControls);
+placeControls();
 window.addEventListener('hashchange', display);
 display();
 
@@ -746,7 +873,7 @@ $('shareDemo').onclick = async () => {
   $('copyStatus').textContent = '';
   if (online) {
     const { mode, params } = window.demoShareState();
-    const url = new URL(document.querySelector('link[rel=canonical]') && location.hostname.endsWith('data-science.lu') ? '/demos/luxembourg-population' : location.pathname, location.origin);
+    const url = new URL(document.querySelector('link[rel=canonical]') && location.hostname.endsWith('data-science.lu') ? document.querySelector('link[rel=canonical]').href : location.pathname, location.origin);
     url.search = params;
     url.hash = mode;
     const sharing = JSON.parse($('demoSharing').textContent);

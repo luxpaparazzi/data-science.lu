@@ -2,6 +2,7 @@ const root = Deno.cwd();
 const source = `${root}/assets/data_atlas/Demo-Luxembourg-Population`;
 const work = `${root}/.quarto/jupyterlite`;
 const contents = `${work}/contents`;
+await Deno.mkdir(contents, { recursive: true });
 for (const path of [
   "analyse.ipynb",
   "sample_data/luxembourg_population.csv",

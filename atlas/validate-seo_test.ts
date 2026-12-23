@@ -66,6 +66,29 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/robots.txt", "User-agent: *\nAllow: /\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
+    await write("_site/probe/index.html", "<html></html>");
+    await write("_site/old-probe.html",
+      '<meta http-equiv="refresh" content="1;url=/probe"><script>location.replace("/probe/")</script>');
+    const badRefresh = await run();
+    if (badRefresh.success || !badRefresh.error.includes("Directory redirect missing trailing slash")) {
+      throw new Error(`Failed to detect unslashed refresh redirect: ${badRefresh.error}`);
+    }
+    await write("_site/old-probe.html",
+      '<meta http-equiv="refresh" content="1;url=/probe/"><script>location.replace("/probe"+location.search+location.hash)</script>');
+    const badScript = await run();
+    if (badScript.success || !badScript.error.includes("Directory redirect missing trailing slash")) {
+      throw new Error(`Failed to detect unslashed JavaScript redirect: ${badScript.error}`);
+    }
+    await write("_site/old-probe.html",
+      '<meta http-equiv="refresh" content="1;url=/probe/"><script>location.replace("/probe/"+location.search+location.hash)</script>');
+    const safeRedirect = await run();
+    if (!safeRedirect.success) throw new Error(`Safe directory redirect rejected: ${safeRedirect.error}`);
+    await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/blog.html</loc></url><url><loc>${origin}/atlas-topics.html</loc></url><url><loc>${topicUrl}</loc></url><url><loc>${origin}/probe</loc></url></urlset>`);
+    const badSitemap = await run();
+    if (badSitemap.success || !badSitemap.error.includes("Directory URL missing trailing slash in sitemap")) {
+      throw new Error(`Failed to detect unslashed sitemap URL: ${badSitemap.error}`);
+    }
+    await write("_site/sitemap.xml", `<urlset><url><loc>${origin}/</loc></url><url><loc>${origin}/blog.html</loc></url><url><loc>${origin}/atlas-topics.html</loc></url><url><loc>${topicUrl}</loc></url></urlset>`);
     await write("_site/index.html", page(`${origin}/`, '<img src="/image.png" alt="Value > threshold">'));
     const comparisonAlt = await run();
     if (!comparisonAlt.success) throw new Error(`Comparison in image alt rejected: ${comparisonAlt.error}`);

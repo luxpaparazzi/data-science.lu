@@ -114,6 +114,8 @@ format:
     theme:
       - cosmo
       - brand
+    grid:
+      body-width: 1300px
     css: styles.css
     toc: true
     include-in-header:

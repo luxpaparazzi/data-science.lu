@@ -256,7 +256,7 @@ const oldAtlas = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
 await Deno.writeTextFile("_site/data-atlas.html", oldAtlas);
 
 for (const prefix of ["", "fr/", "de/"]) {
-  const destination = `/${prefix}demos/luxembourg-population`;
+  const destination = `/${prefix}demos/luxembourg-population/`;
   const html = `<!doctype html><html lang="${prefix ? prefix.slice(0, -1) : "en"}"><head>` +
     `<meta charset="utf-8"><meta name="robots" content="noindex,follow">` +
     `<link rel="canonical" href="${site}${destination}"><meta http-equiv="refresh" content="1;url=${destination}">` +
@@ -619,8 +619,10 @@ const searchDocs: { objectID: string; href: string; title: string; section: stri
 const atlasUrls = new Set(topics.map((topic) => topic.share.url_path.slice(1)));
 const otherDocs = searchDocs.filter((doc) => !atlasUrls.has(doc.href)).map((doc) => ({
   ...doc,
-  href: doc.href.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/"),
-  objectID: doc.objectID.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/"),
+  href: doc.href.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/")
+    .replace(/^((?:fr\/|de\/)?demos\/luxembourg-population\/)index\.html(?=$|#)/, "$1"),
+  objectID: doc.objectID.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/")
+    .replace(/^((?:fr\/|de\/)?demos\/luxembourg-population\/)index\.html(?=$|#)/, "$1"),
 }));
 const atlasDocs = topics.map((topic) => ({
   objectID: topic.share.url_path.slice(1),
@@ -692,9 +694,43 @@ for (const image of [demoPage.open_graph, demoPage.pinterest]) {
   await Deno.copyFile(`assets/data_atlas/${image.image_path}`, `_site/data-atlas/${image.image_path}`);
 }
 
-// The supplied standalone reader and all of its assets are copied without modification.
+// The supplied standalone reader is copied without modification.
 await Deno.stat(`_site${reader}`);
 await Deno.stat(`_site${suppliedReader}`);
+
+const demoUrl = `${site}/demos/luxembourg-population/`;
+const publishedDemo = "_site/assets/data_atlas/Demo-Luxembourg-Population";
+const canonicalPattern = /(<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
+const openGraphPattern = /(<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*\bcontent=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
+for (const path of [`${publishedDemo}/index.html`, "_site/assets/data_atlas/demos/luxembourg-population/index.html"]) {
+  let html = await Deno.readTextFile(path);
+  if (!canonicalPattern.test(html) || !openGraphPattern.test(html)) {
+    throw new Error(`Missing standalone demo URL metadata: ${path}`);
+  }
+  html = html.replace(canonicalPattern, (_match, start, end) => `${start}${demoUrl}${end}`)
+    .replace(openGraphPattern, (_match, start, end) => `${start}${demoUrl}${end}`);
+  await Deno.writeTextFile(path, html);
+}
+const demoScriptPath = `${publishedDemo}/demo.js`;
+const demoScript = await Deno.readTextFile(demoScriptPath);
+const demoPathPattern = /(["'])\/demos\/luxembourg-population\/?\1/g;
+if (!demoPathPattern.test(demoScript)) throw new Error(`Missing standalone demo sharing URL: ${demoScriptPath}`);
+await Deno.writeTextFile(demoScriptPath, demoScript.replace(demoPathPattern, (_match, quote) =>
+  `${quote}/demos/luxembourg-population/${quote}`));
+for (const path of ["_site/assets/data_atlas/infographics.json", "_site/assets/data_atlas/atlas-offline.js"]) {
+  const contents = await Deno.readTextFile(path);
+  const publicPath = /("public_path"\s*:\s*")\/demos\/luxembourg-population\/?(")/;
+  if (!publicPath.test(contents)) throw new Error(`Missing demo public path: ${path}`);
+  await Deno.writeTextFile(path, contents.replace(publicPath, '$1/demos/luxembourg-population/$2'));
+}
+
+// Correct the published standalone redirect without changing the supplied source.
+await Deno.writeTextFile("_site/assets/data_atlas/demos/luxembourg-population.html",
+  `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+  `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${demoUrl}">` +
+  `<meta http-equiv="refresh" content="1;url=luxembourg-population/">` +
+  `<title>Luxembourg Population</title><script>location.replace("luxembourg-population/"+location.search+location.hash);</script>` +
+  `</head><body><p><a href="luxembourg-population/">Luxembourg Population</a></p></body></html>`);
 
 // Include canonical topic pages, but not redirects or fragment URLs.
 const sitemapFile = "_site/sitemap.xml";
@@ -713,7 +749,7 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
   if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population\/index\.html$/.test(url.pathname)) {
-    url.pathname = url.pathname.slice(0, -"/index.html".length);
+    url.pathname = url.pathname.slice(0, -"index.html".length);
   }
   return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");
 });
@@ -735,10 +771,10 @@ const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const siteUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)]) {
   const url = new URL(urlString);
-  const isPopulation = /^\/(?:fr\/|de\/)?demos\/luxembourg-population$/.test(url.pathname);
+  const isPopulation = /^\/(?:fr\/|de\/)?demos\/luxembourg-population\/$/.test(url.pathname);
   if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") && !isPopulation) continue;
   const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" :
-    url.pathname === atlas ? `${atlas}index.html` : isPopulation ? `${url.pathname}/index.html` : url.pathname);
+    url.pathname === atlas ? `${atlas}index.html` : isPopulation ? `${url.pathname}index.html` : url.pathname);
   const social = siteSocial[pathname];
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
@@ -790,6 +826,9 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       if (target.origin !== site) return attribute;
       if (target.pathname === "/index.html") target.pathname = "/";
       else if (target.pathname === "/fr/" || target.pathname === "/de/") target.pathname += "index.html";
+      else if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population(?:\/index\.html|\/?)$/.test(target.pathname)) {
+        target.pathname = target.pathname.replace(/(?:\/index\.html|\/?)$/, "/");
+      }
       else return attribute;
       return `${prefix}${quote}${escapeHtml(target.pathname + target.search + target.hash)}${quote}`;
     },

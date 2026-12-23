@@ -34,7 +34,7 @@ const topic = {
   seo: { title: "Data Cleaning | The Data Atlas" },
 };
 
-function setup({ current = topic, navigator = {} } = {}) {
+function setup({ current = topic, navigator = {}, cookie = "" } = {}) {
   const listeners = new Map();
   const makeElement = () => ({
     callbacks: new Map(), children: [], attributes: {}, dataset: {}, hidden: false, value: "",
@@ -44,12 +44,14 @@ function setup({ current = topic, navigator = {} } = {}) {
     setAttribute(name, value) { this.attributes[name] = value; },
     removeAttribute(name) { delete this.attributes[name]; if (name === "href" || name === "src") delete this[name]; },
     addEventListener(name, callback) { this.callbacks.set(name, callback); },
+    remove() { this.removed = true; },
     contains(target) { return this === target || this.children.includes(target); },
     focus() { this.focused = true; },
     select() { this.selected = true; },
   });
   const parent = makeElement();
   const doc = {
+    cookie, body: makeElement(),
     createElement: makeElement,
     getElementById() { return { parentElement: parent }; },
     addEventListener(name, callback) { listeners.set(name, callback); },
@@ -70,7 +72,7 @@ function setup({ current = topic, navigator = {} } = {}) {
   const [native, copyPost, png, svg] = actions.children;
   const field = (platform, label) => editor.children.find((group) => group.children[0].textContent === platform)
     .children.find((item) => item.textContent === label).children[0];
-  return { share, child, listeners, social, link, atlasLink, platformSelect: platformLabel.children[0],
+  return { share, child, doc, window, listeners, social, link, atlasLink, platformSelect: platformLabel.children[0],
     publication: publicationLabel.children[0], counts, suggestedTopic, editor, fallback, status, preview, pin, pinMissing, details, field,
     linkedin, facebook, reddit, x, bluesky, pinterest, mastodon,
     threads, whatsapp, telegram, email, native, copy, copyPost, png, svg };
@@ -270,6 +272,86 @@ test("Pinterest copy buttons use the edited fields and catalogue alt text", asyn
   assert.deepEqual(controls.map((button) => button.textContent), ["Copy title", "Copy description", "Copy alt text"]);
   for (const control of controls) await control.callbacks.get("click")();
   assert.deepEqual(copied, ["Edited title", "Edited description", "Pinterest preview"]);
+});
+
+test("Pinterest loads once with targeting consent and uses the edited values in pinOne", () => {
+  const ui = setup({ cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}` });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.doc.body.children.length, 1);
+  assert.equal(ui.doc.body.children[0].src, "https://assets.pinterest.com/js/pinit.js");
+  ui.share.button.callbacks.get("click")();
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.doc.body.children.length, 1);
+  const description = ui.field("Pinterest", "Description");
+  description.value = "Edited description";
+  description.callbacks.get("input")();
+  const media = ui.field("Pinterest", "Image URL");
+  media.value = "https://example.com/edited.png";
+  media.callbacks.get("input")();
+  let received;
+  ui.window.PinUtils = { pinOne: (options) => { received = options; } };
+  const event = { button: 0, preventDefault() { this.defaultPrevented = true; } };
+  ui.pinterest.callbacks.get("click")(event);
+  assert.deepEqual(received, { url, media: media.value, description: description.value, v: event });
+  assert.equal(event.defaultPrevented, true);
+  assert.equal(params(ui.pinterest).get("title"), "Catalogue Pin title");
+  received = undefined;
+  ui.pinterest.callbacks.get("click")({ button: 0, ctrlKey: true });
+  assert.equal(received, undefined);
+  ui.doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: false }))}`;
+  const declined = { button: 0, preventDefault() { this.defaultPrevented = true; } };
+  ui.pinterest.callbacks.get("click")(declined);
+  assert.equal(received, undefined);
+  assert.equal(declined.defaultPrevented, undefined);
+});
+
+test("Pinterest passes the catalogue description to pinOne as plain text", () => {
+  const current = structuredClone(topic);
+  current.pinterest.description = "A & B: 100% café\nSecond line";
+  const ui = setup({ current, cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}` });
+  let received;
+  ui.window.PinUtils = { pinOne: (options) => { received = options; } };
+  ui.share.button.callbacks.get("click")();
+  ui.pinterest.callbacks.get("click")({ button: 0, preventDefault() {} });
+  assert.equal(received.description, current.pinterest.description);
+  assert.equal(received.media, current.pinterest.image_url);
+  assert.equal(received.url, current.share.url);
+});
+
+test("Pinterest falls back to its existing link without consent or when the script is unavailable", () => {
+  const ui = setup();
+  let calls = 0;
+  ui.window.PinUtils = { pinOne: () => { calls++; } };
+  ui.share.button.callbacks.get("click")();
+  const event = { button: 0, preventDefault() { this.defaultPrevented = true; } };
+  ui.pinterest.callbacks.get("click")(event);
+  assert.equal(calls, 0);
+  assert.equal(event.defaultPrevented, undefined);
+  assert.equal(ui.doc.body.children.length, 0);
+  assert.equal(params(ui.pinterest).get("url"), url);
+  ui.doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`;
+  delete ui.window.PinUtils;
+  ui.pinterest.callbacks.get("click")(event);
+  assert.equal(event.defaultPrevented, undefined);
+  assert.equal(params(ui.pinterest).get("media"), platforms.pinterest.media);
+});
+
+test("Pinterest retains the link when the official API throws", () => {
+  const ui = setup({ cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}` });
+  ui.window.PinUtils = { pinOne: () => { throw new Error("blocked"); } };
+  ui.share.button.callbacks.get("click")();
+  const event = { button: 0, preventDefault() { this.defaultPrevented = true; } };
+  const logged = [];
+  const originalError = console.error;
+  console.error = (...args) => logged.push(args);
+  try {
+    ui.pinterest.callbacks.get("click")(event);
+  } finally {
+    console.error = originalError;
+  }
+  assert.equal(event.defaultPrevented, undefined);
+  assert.equal(params(ui.pinterest).get("url"), url);
+  assert.match(logged[0][0], /using the sharing link/);
 });
 
 test("current topic changes, missing metadata and manual copy are handled", async () => {

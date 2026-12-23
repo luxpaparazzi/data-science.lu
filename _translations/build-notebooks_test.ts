@@ -620,9 +620,9 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.overview.href !== "https://example.com/fr/data-disciplines.html" ||
       frenchPage.experiments.href !== "https://example.com/fr/experiments.html" ||
       frenchPage.experiments.label.textContent !== "Tests" ||
-      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population" ||
+      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population/" ||
       frenchPage.population.label.textContent !== "Population luxembourgeoise" ||
-      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population" ||
+      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population/" ||
       frenchPage.demoDropdown.inserted?.textContent !== "Démo" ||
       frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démo" ||
       frenchPage.python.href !== "https://example.com/python.html" ||

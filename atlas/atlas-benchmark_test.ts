@@ -42,7 +42,7 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   }
   has(html, '<details class="projectFiles extraExamples">');
   for (const file of demo.files) {
-    const published = file.path === "demos/luxembourg-population/index.html" ? "/demos/luxembourg-population" :
+    const published = file.path === "demos/luxembourg-population/index.html" ? "/demos/luxembourg-population/" :
       file.path.startsWith("sample_data/") ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
     has(html, `href="${published}">${esc(file.name)}</a>`);
     if (!(await Deno.stat(`assets/data_atlas/${file.path}`)).isFile) throw new Error(`Missing ${file.path}`);

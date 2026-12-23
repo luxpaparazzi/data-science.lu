@@ -1,3 +1,16 @@
+let pinterestScriptRequested = false;
+
+const pinterestConsentAllowed = (doc) => {
+  const cookie = (doc.cookie || "").split("; ").find((item) => item.startsWith("cookie_consent_level="));
+  if (!cookie) return false;
+  try {
+    return JSON.parse(decodeURIComponent(cookie.slice(cookie.indexOf("=") + 1))).targeting === true;
+  } catch (error) {
+    console.error("Could not read Pinterest consent", error);
+    return false;
+  }
+};
+
 const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, idSuffix = "" }) => {
   const labels = {
     en: {
@@ -477,6 +490,19 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       previewImage.src = previewLink.href;
     }
     updatePlatforms();
+    if (!links.Pinterest.hidden && drafts.pinterest.media.trim() && pinterestConsentAllowed(doc) &&
+        !pinterestScriptRequested && typeof window.PinUtils?.pinOne !== "function") {
+      pinterestScriptRequested = true;
+      const script = doc.createElement("script");
+      script.async = true;
+      script.src = "https://assets.pinterest.com/js/pinit.js";
+      script.addEventListener("error", (error) => {
+        pinterestScriptRequested = false;
+        script.remove();
+        console.error("Could not load Pinterest's Save script; using the sharing link", error);
+      });
+      doc.body.append(script);
+    }
     social.hidden = false;
     if (typeof window.navigator.share === "function") {
       native.innerHTML = `${icon("share")}<span>${text.shareLink}</span>`;
@@ -496,6 +522,19 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     });
   };
   addTrigger(button);
+  links.Pinterest.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || !pinterestConsentAllowed(doc) ||
+        typeof window.PinUtils?.pinOne !== "function" || !drafts.pinterest.media.trim()) return;
+    try {
+      window.PinUtils.pinOne({
+        url: page.url, media: drafts.pinterest.media.trim(), description: drafts.pinterest.description, v: event,
+      });
+      event.preventDefault();
+    } catch (error) {
+      console.error("Could not open Pinterest's Save dialog; using the sharing link", error);
+    }
+  });
   native.addEventListener("click", async () => {
     try {
       await window.navigator.share(shareData);

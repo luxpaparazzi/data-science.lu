@@ -41,7 +41,7 @@
   navbar.setAttribute("lang", active);
   const localizedPath = (target, page) => {
     const localized = target !== "en" && window.localizedPages[target]?.includes(page);
-    const destination = page === "demos/luxembourg-population/index.html" ? "demos/luxembourg-population" : page;
+    const destination = page === "demos/luxembourg-population/index.html" ? "demos/luxembourg-population/" : page;
     return localized ? `${target}/${destination}` : page === "index.html" ? "" : destination;
   };
   document.addEventListener("DOMContentLoaded", () => {
@@ -105,7 +105,8 @@
     }
     const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname ||
       (page === "demos/luxembourg-population/index.html" &&
-        target.pathname === new URL("demos/luxembourg-population", root).pathname));
+        [new URL("demos/luxembourg-population", root).pathname,
+          new URL("demos/luxembourg-population/", root).pathname].includes(target.pathname)));
     if (index < 0) return;
     link.href = new URL(localizedPath(active, pages[index]), root).href;
     const text = link.querySelector(".menu-text, .dropdown-text");

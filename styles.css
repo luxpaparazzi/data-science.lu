@@ -1,12 +1,29 @@
 /* css styles */
 
+:root {
+	--site-layout-width: calc(275px + 76rem);
+}
+
 #quarto-header .navbar .navbar-container {
-	max-width: 120rem;
+	max-width: var(--site-layout-width);
 	margin-inline: auto;
+}
+
+body:not(.population-demo-page) #quarto-header .navbar {
+	padding-inline: 0;
+}
+
+body:not(.population-demo-page) #quarto-content {
+	margin-inline: auto;
+	max-width: var(--site-layout-width);
 }
 
 .population-demo-page #quarto-header .navbar .navbar-container {
 	max-width: none;
+}
+
+.data-atlas-page {
+	--atlas-layout-width: var(--site-layout-width);
 }
 
 .population-demo-frame {
@@ -541,7 +558,8 @@
 	.home-landing #quarto-document-content {
 		grid-column: screen-start / screen-end;
 		margin-inline: auto;
-		width: min(86%, 106rem);
+		padding-inline: 1rem;
+		width: 100%;
 	}
 
 	.home-page {
@@ -587,7 +605,8 @@
 	.home-landing #quarto-document-content {
 		grid-column: screen-start / screen-end;
 		margin-inline: auto;
-		width: min(96%, 140rem);
+		padding-inline: 1rem;
+		width: 100%;
 	}
 
 	.home-page {
@@ -926,7 +945,6 @@ a.footnote-ref + a.footnote-ref {
 	box-shadow: 0 16px 34px rgba(31, 42, 31, 0.08);
 	color: var(--about-ink);
 	margin: 0 auto 2rem;
-	max-width: 980px;
 	padding: 1.4rem 1.3rem;
 }
 

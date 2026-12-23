@@ -56,10 +56,15 @@ After rendering:
 
 * atlas\publish-atlas.ts reads the catalogue and prepares Atlas pages, sharing
   and SEO metadata, image paths, redirects, search entries, sitemap entries
-  and demo integration resources.
-* atlas\build-sharing.ts bundles the website's sharing code.
+  and demo integration resources. It corrects the population demo's directory
+  URLs in generated standalone files and both published catalogues without
+  changing the supplied source files.
+* atlas\build-sharing.ts bundles the website's sharing code. Opening the share
+  panel loads Pinterest's Save script only with targeting consent. If consent
+  is declined or the script is unavailable, the Pinterest link still works.
 * atlas\publish-direct-atlas.ts builds the individual Atlas pages and their
-  supporting data from the catalogue.
+  supporting data from the catalogue. Site pages share the Atlas's centered
+  maximum width defined in styles.css; the population demo remains full width.
 * atlas\fix-blog-feed.ts adjusts the blog feed.
 * atlas\validate-seo.ts checks published metadata, paths and other SEO-related
   invariants. Passing it is not a guarantee of search ranking or crawler
@@ -98,6 +103,8 @@ browser test.
   SEO validation and generated links.
 * Check affected Atlas topics, image paths and variants, chapter navigation,
   older links and redirects, and language versions or English fallbacks.
+  Directory URLs must end in a slash, including redirect targets: GitHub Pages
+  can otherwise serve a same-named .html file instead of the directory.
 * For demo changes, check the relevant modes, report and source selections,
   filters, sharing and URL restoration, browser history and notebook behavior.
   Test JupyterLite execution separately when its notebook or runtime changes.

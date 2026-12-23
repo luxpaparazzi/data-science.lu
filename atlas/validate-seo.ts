@@ -12,13 +12,12 @@ const localFile = (url: string) => {
   if (parsed.origin !== origin) fail(`Non-canonical local URL: ${url}`);
   const path = decodeURIComponent(parsed.pathname);
   if (path.split("/").includes("..")) fail(`Invalid path: ${url}`);
-  const population = /^\/(?:fr\/|de\/)?demos\/luxembourg-population$/.test(path);
-  return `${root}${path}${path.endsWith("/") ? "index.html" : population ? "/index.html" : ""}`;
+  return `${root}${path}${path.endsWith("/") ? "index.html" : ""}`;
 };
 const exists = async (path: string) => {
   try { return (await Deno.stat(path)).isFile; }
   catch (error) {
-    if (error instanceof Deno.errors.NotFound) return false;
+    if (error instanceof Deno.errors.NotFound || error instanceof Deno.errors.NotADirectory) return false;
     throw error;
   }
 };
@@ -41,8 +40,35 @@ const alternateGroups = new Map<string, Map<string, string>>();
 const images = new Set<string>();
 const imageObjects: { url: string; width?: number; height?: number }[] = [];
 
+async function checkRedirects(directory: string, relative = ""): Promise<void> {
+  for await (const entry of Deno.readDir(directory)) {
+    const path = relative ? `${relative}/${entry.name}` : entry.name;
+    if (entry.isDirectory) {
+      await checkRedirects(`${directory}/${entry.name}`, path);
+    } else if (entry.isFile && entry.name.endsWith(".html")) {
+      const html = await Deno.readTextFile(`${directory}/${entry.name}`);
+      const targets = tags(html, "meta")
+        .filter((tag) => tag.get("http-equiv")?.toLowerCase() === "refresh")
+        .map((tag) => tag.get("content")?.match(/^\s*\d+(?:\.\d+)?\s*;\s*url\s*=\s*(.+?)\s*$/i)?.[1])
+        .filter((value): value is string => Boolean(value));
+      targets.push(...[...html.matchAll(/location\.(?:replace|assign)\(\s*(["'])(.*?)\1/gi)].map((match) => match[2]));
+      for (const target of targets) {
+        const url = new URL(target, new URL(`/${path}`, origin));
+        if (url.origin === origin && !url.pathname.endsWith("/") &&
+            await exists(`${root}${decodeURIComponent(url.pathname)}/index.html`)) {
+          fail(`Directory redirect missing trailing slash: /${path} -> ${url.pathname}`);
+        }
+      }
+    }
+  }
+}
+await checkRedirects(root);
+
 for (const url of urls) {
   const parsed = new URL(url);
+  if (!parsed.pathname.endsWith("/") && await exists(`${root}${decodeURIComponent(parsed.pathname)}/index.html`)) {
+    fail(`Directory URL missing trailing slash in sitemap: ${url}`);
+  }
   const expectedModified = topicsByUrl.has(url)
     ? editorialDates(topicsByUrl.get(url)!.editorial, topicsByUrl.get(url)!.id).modified : undefined;
   const lastmods = [...(sitemapEntries.get(url) ?? "").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);

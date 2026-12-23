@@ -182,7 +182,7 @@ function toolSection(v){
 function assetUrl(path){
  const demo='demos/luxembourg-population/index.html';
  if(path===demo||path.startsWith(demo+'#')||path.startsWith(demo+'?'))
-  return '/demos/luxembourg-population'+path.slice(demo.length);
+  return '/demos/luxembourg-population/'+path.slice(demo.length);
  const base=catalog.url||'/assets/data_atlas/infographics.json';
  return new URL(path,base).href;
 }

@@ -83,6 +83,22 @@ Deno.test("chapters without a further page do not create an empty topic", () => 
   }
 });
 
+Deno.test("plain catalogue traversal retains original topic references", () => {
+  const root = { id: "root" };
+  const landing = { id: "landing" };
+  const lesson = { id: "lesson" };
+  const group = { landing_page: lesson, infographics: [] };
+  const chapter = { landing_page: landing, groups: [group] };
+  const catalog = { root_pages: [root], chapters: [chapter] };
+  const plain = atlasPages(catalog);
+  const contextual = contextualAtlasPages(catalog);
+  if (plain[0] !== root || plain[1] !== landing || plain[2] !== lesson ||
+      contextual[0] !== root || contextual[1].c !== chapter ||
+      contextual[2].c !== chapter || contextual[2].g !== group) {
+    throw new Error("Catalogue traversal lost original references or chapter context");
+  }
+});
+
 Deno.test("catalogue setup and pedagogical code remain authoritative", async () => {
   const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const outputs = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));

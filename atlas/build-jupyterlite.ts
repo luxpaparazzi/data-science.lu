@@ -14,6 +14,7 @@ for (const path of [
 
 const command = new Deno.Command("jupyter-lite", {
   args: ["build", "--lite-dir", work, "--contents", contents, "--output-dir", `${root}/_site/jupyterlite`],
+  cwd: work,
   stdout: "inherit",
   stderr: "inherit",
 });

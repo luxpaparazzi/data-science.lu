@@ -66,7 +66,8 @@ After rendering:
   acceptance.
 * atlas\build-jupyterlite.ts assembles JupyterLite with the supplied notebook
   and sample data. This builds the environment; it does not prove that every
-  notebook cell has been successfully executed.
+  notebook cell has been successfully executed. Its build cache stays under
+  .quarto\jupyterlite instead of changing the repository-root cache file.
 
 Some scripts write generated files in the working tree as well as _site.
 Inspect those changes; do not assume every changed file is disposable.
@@ -78,6 +79,8 @@ not automatically understand all its Atlas-specific fields. Project scripts
 read it during the build to produce pages and metadata. The browser-side Atlas
 loader also fetches the published catalogue and combines it with site-specific
 example data. The build performs a similar merge for generated pages.
+Both catalogue traversal modes share the same ordering logic; the plain mode
+retains the original topic references needed to attach example results.
 
 Consequently, simply replacing the published JSON can leave generated pages,
 navigation, search, sharing previews or metadata out of sync. Build and deploy
@@ -102,13 +105,21 @@ browser test.
   affected. Compare landscape and portrait artwork when either changes.
 * Inspect the worktree and whitespace. Never discard unrelated changes.
 
-The full render can be run from the repository root on Windows with:
+The standard local build and focused tests can be run together from the
+repository root on Windows with:
+
+  quarto run atlas\validate-site.ts --no-execute
+
+This runs the Node regression tests, a full render, and then the Atlas
+publication tests. It stops on failure and does not deploy. The same script
+runs in CI without --no-execute. To run only the full render, use:
 
   quarto render --no-execute
 
 The build requires the project's dependencies, including the JupyterLite
-command. CI installs its own dependencies before rendering. Tests are separate
-commands; GitHub Pages deployment does not by itself prove they were run.
+command. CI installs its own dependencies. These checks do not replace browser
+testing or cover every behavior. Running one standard command may reduce
+repeated approval prompts, but approval decisions remain with the host.
 
 6. Images and small updates
 ---------------------------
@@ -131,11 +142,12 @@ the resulting build.
 
 7. Deployment
 -------------
-.github\workflows\static.yml deploys pushes to main: it checks out the source,
-sets up Quarto, Node and Python, installs the declared dependencies, renders the
-site, and deploys _site to GitHub Pages. A successful local render does not
-publish anything. Verify the workflow and the published URLs after deployment;
-do not assume that a local preview is the live site.
+.github\workflows\static.yml checks pull requests targeting main and pushes to
+main. It sets up Quarto, Node and Python, installs dependencies, runs focused
+tests and renders the site. Only a successful push build uploads _site and
+deploys it to GitHub Pages; a pull request does not deploy. A successful local
+render does not publish anything. Verify the workflow and the published URLs
+after deployment; do not assume that a local preview is the live site.
 
 8. Could more be handed over to Quarto?
 --------------------------------------
@@ -146,9 +158,14 @@ Quarto's built-in features from merely having Quarto invoke custom code.
   already use Quarto features where configured. Review whether more generated
   page metadata or listings can use Quarto's standard mechanisms without
   losing the catalogue's fields, stable URLs or language behavior.
+  The blog already uses a Quarto custom listing; a project script prepares its
+  entries from the Atlas catalogue.
 * Some custom page generation might be redesigned as Quarto templates, filters
   or extensions. Those would still be project-specific code, and would need to
   preserve the initial HTML metadata used by crawlers and sharing services.
+  The publisher currently writes intermediate topic pages, from which the
+  direct-page builder reads metadata before replacing those pages. Measure
+  this step and preserve its metadata and validation before simplifying it.
 * Automated catalogue comparisons, link checks and focused browser tests could
   be expanded in CI. That would reduce repetitive manual work, but is CI/test
   automation rather than an inherent Quarto feature.

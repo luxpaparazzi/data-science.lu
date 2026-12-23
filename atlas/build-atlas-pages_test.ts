@@ -289,7 +289,7 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
 Deno.test("prototype generator refuses output inside the repository", async () => {
   const command = new Deno.Command(Deno.execPath(), {
     args: ["run", "--allow-read", "--allow-write", new URL("./build-atlas-pages.ts", import.meta.url).href,
-      Deno.cwd() + "\\_site\\__atlas-prototype"],
+      Deno.cwd() + (Deno.build.os === "windows" ? "\\_site\\__atlas-prototype" : "/_site/__atlas-prototype")],
     stdout: "piped",
     stderr: "piped",
   });

@@ -2,16 +2,13 @@ name: Deploy Quarto site
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
-  pages: write
-  id-token: write
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: quarto-dev/quarto-actions/setup@v2
@@ -26,9 +23,21 @@ jobs:
           cache: pip
           cache-dependency-path: atlas/jupyterlite-requirements.txt
       - run: python -m pip install -r atlas/jupyterlite-requirements.txt
-      - run: quarto render
+      - run: quarto run atlas/validate-site.ts
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push'
         with:
           path: _site
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

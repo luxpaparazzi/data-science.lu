@@ -1,28 +1,28 @@
-export function atlasPages(catalog) {
+function catalogPages(catalog, contextual) {
+  const page = (topic, c, g) => {
+    if (!contextual || !c) return topic;
+    return g ? { ...topic, c, g } : { ...topic, c };
+  };
   return [
     ...catalog.root_pages,
     ...catalog.chapters.flatMap((chapter) => [
-      chapter.landing_page,
+      page(chapter.landing_page, chapter),
       ...(chapter.groups
-        ? chapter.groups.flatMap((group) => [group.landing_page, ...group.infographics, group.further].filter(Boolean))
-        : chapter.infographics || []),
-      chapter.other_tools || chapter.further,
+        ? chapter.groups.flatMap((group) =>
+          [group.landing_page, ...group.infographics, group.further].filter(Boolean)
+            .map((topic) => page(topic, chapter, group)))
+        : (chapter.infographics || []).map((topic) => page(topic, chapter))),
+      ...[chapter.other_tools || chapter.further].filter(Boolean).map((topic) => page(topic, chapter)),
     ].filter(Boolean)),
   ];
 }
 
+export function atlasPages(catalog) {
+  return catalogPages(catalog, false);
+}
+
 export function contextualAtlasPages(catalog) {
-  return [
-    ...catalog.root_pages,
-    ...catalog.chapters.flatMap((c) => [
-      { ...c.landing_page, c },
-      ...(c.groups
-        ? c.groups.flatMap((g) =>
-          [g.landing_page, ...g.infographics, g.further].filter(Boolean).map((page) => ({ ...page, c, g })))
-        : (c.infographics || []).map((page) => ({ ...page, c }))),
-      ...[c.other_tools || c.further].filter(Boolean).map((page) => ({ ...page, c })),
-    ]),
-  ];
+  return catalogPages(catalog, true);
 }
 
 export function mergeAtlasDeltas(catalog, gitOutputs) {

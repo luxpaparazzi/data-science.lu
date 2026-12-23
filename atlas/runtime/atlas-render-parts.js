@@ -10,7 +10,8 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  }));
  const stepMap=new Map(steps.map((step,i)=>[step.subject+'\0'+step.example.id,i]));
  const stepLink=(step,label)=>exampleLink(step.page,step.example.id,label||step.example.title);
- const sampleUrl=path=>path.startsWith('sample_data/')?'/'+path:path;
+ const sampleUrl=path=>path.startsWith('sample_data/')?'/'+path:
+  path.startsWith('demos/luxembourg-population/index.html')?assetUrl(path):path;
  function projectBlock(v){
   if(!project)return '';
   if(v.id===project.overview){
@@ -179,6 +180,9 @@ function toolSection(v){
  return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
 }
 function assetUrl(path){
+ const demo='demos/luxembourg-population/index.html';
+ if(path===demo||path.startsWith(demo+'#')||path.startsWith(demo+'?'))
+  return '/demos/luxembourg-population'+path.slice(demo.length);
  const base=catalog.url||'/assets/data_atlas/infographics.json';
  return new URL(path,base).href;
 }
@@ -206,6 +210,7 @@ function projectFiles(v){
  }).join('')+'</div></section>';
 }
 function publishingAssetUrl(path){
+ if(path==='demos/luxembourg-population/index.html')return assetUrl(path);
  if(!/^(?:sample_data|Demo-Luxembourg-Population)\/[A-Za-z0-9._~/-]+$/.test(path)||path.split('/').some(part=>!part||part==='.'||part==='..'))
   throw new Error('Invalid catalogue sample path: '+path);
  return path.startsWith('sample_data/')?'/'+path:'/assets/data_atlas/'+path;
@@ -215,7 +220,8 @@ function publishingDemo(v){
  if(!d)return '';
  for(const file of d.files||[])publishingAssetUrl(file.path);
  if(d.groups)return d.groups.map(group=>{
-  const files=(d.files||[]).filter(file=>file.path.startsWith(group.path_prefix));
+  const files=(d.files||[]).filter(file=>file.path.startsWith(group.path_prefix)||
+   (group.path_prefix==='Demo-Luxembourg-Population/'&&file.path==='demos/luxembourg-population/index.html'));
   const links=files.map(file=>{
    const url=publishingAssetUrl(file.path)+(file.fragment?'#'+encodeURIComponent(file.fragment):'');
    return '<a href="'+esc(url)+'">'+esc(file.name)+'</a>';

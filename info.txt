@@ -1,0 +1,165 @@
+DATA ATLAS UPDATES: HOW THIS SITE IS BUILT
+=========================================
+
+Purpose
+-------
+This document describes the current update workflow, including work done by
+project scripts and checks that still need human attention. It is not a record
+of a particular release. Not every check applies to every update.
+
+The supplied Atlas files are source material. Do not edit them unless their
+owner explicitly authorizes it. Read the latest instructions, especially
+assets\data_atlas\Demo-Luxembourg-Population\SITEBUILDER.md, before integrating
+an update. Preserve unrelated work and do not deploy without authorization.
+
+1. What happens when an update arrives
+-------------------------------------
+Review the supplied instructions and changes, not just the pictures. Compare
+the catalogue and supplied files with the previous version: new, changed and
+removed topics, paths, topic IDs, links, examples, data, demo files, metadata
+and artwork. Check that the supplied offline catalogue and JSON agree. Which
+checks are needed depends on what changed.
+
+If the supplied version introduces a new requirement or changes an existing
+interface, update the site's own integration where necessary. Examples include
+navigation, redirects, sharing, localization, iframe behavior and demo
+integration. This is development work, not an automatic Quarto feature.
+Preserve existing URLs, behavior and translations unless a change is intended.
+
+2. What Quarto does
+------------------
+The configuration in _quarto.yml tells Quarto which source pages to render,
+which resources to include, and which scripts to run before and after rendering.
+Quarto renders the site's QMD, Markdown, notebook and other configured sources
+into the static _site directory. It supplies the common website framework,
+including configured navigation, page layout, search and sitemap.
+
+Quarto invokes the configured scripts, but their Atlas-specific logic belongs
+to this project, not to Quarto itself. Running "quarto render --no-execute"
+still runs those scripts; --no-execute affects execution of document code.
+The deployment workflow currently uses "quarto render" without that option.
+
+3. Project scripts run by the render
+------------------------------------
+Before rendering:
+
+* _translations\build-notebooks.ts prepares localization information and
+  generated notebook translations, using English when translations are absent.
+* atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
+  blog listings.
+* atlas\build-atlas-examples.js runs applicable Python examples, stores results
+  and reports failures or examples needing another runtime.
+* atlas\build-atlas-sql.js runs the SQLite examples and stores their results.
+  Other SQL dialects are not thereby tested on their target databases.
+
+After rendering:
+
+* atlas\publish-atlas.ts reads the catalogue and prepares Atlas pages, sharing
+  and SEO metadata, image paths, redirects, search entries, sitemap entries
+  and demo integration resources.
+* atlas\build-sharing.ts bundles the website's sharing code.
+* atlas\publish-direct-atlas.ts builds the individual Atlas pages and their
+  supporting data from the catalogue.
+* atlas\fix-blog-feed.ts adjusts the blog feed.
+* atlas\validate-seo.ts checks published metadata, paths and other SEO-related
+  invariants. Passing it is not a guarantee of search ranking or crawler
+  acceptance.
+* atlas\build-jupyterlite.ts assembles JupyterLite with the supplied notebook
+  and sample data. This builds the environment; it does not prove that every
+  notebook cell has been successfully executed.
+
+Some scripts write generated files in the working tree as well as _site.
+Inspect those changes; do not assume every changed file is disposable.
+
+4. How the JSON is used
+-----------------------
+assets\data_atlas\infographics.json is an authoritative input, but Quarto does
+not automatically understand all its Atlas-specific fields. Project scripts
+read it during the build to produce pages and metadata. The browser-side Atlas
+loader also fetches the published catalogue and combines it with site-specific
+example data. The build performs a similar merge for generated pages.
+
+Consequently, simply replacing the published JSON can leave generated pages,
+navigation, search, sharing previews or metadata out of sync. Build and deploy
+the matching site and assets together. Supplied metadata remains the source for
+the fields the integration uses; changing the JSON does not create support for
+new fields or new behavior by itself.
+
+5. Checks outside the normal render
+-----------------------------------
+Select checks according to the change, and report failures or anything not
+tested. A successful render is necessary for site changes but is not a complete
+browser test.
+
+* Run relevant automated tests, and review render warnings, example results,
+  SEO validation and generated links.
+* Check affected Atlas topics, image paths and variants, chapter navigation,
+  older links and redirects, and language versions or English fallbacks.
+* For demo changes, check the relevant modes, report and source selections,
+  filters, sharing and URL restoration, browser history and notebook behavior.
+  Test JupyterLite execution separately when its notebook or runtime changes.
+* Check keyboard accessibility, mobile layout and horizontal scrolling when
+  affected. Compare landscape and portrait artwork when either changes.
+* Inspect the worktree and whitespace. Never discard unrelated changes.
+
+The full render can be run from the repository root on Windows with:
+
+  quarto render --no-execute
+
+The build requires the project's dependencies, including the JupyterLite
+command. CI installs its own dependencies before rendering. Tests are separate
+commands; GitHub Pages deployment does not by itself prove they were run.
+
+6. Images and small updates
+---------------------------
+For a visual-only change, replacing the correct source image at the same path
+and deploying a fresh build is often enough if its dimensions, aspect ratio,
+hotspots, links and descriptions still fit. Check the actual result.
+
+The build does not automatically redraw or synchronize separate landscape and
+portrait SVGs, downloadable graphics, PNGs, social cards or Pinterest images.
+Update whichever variants should change. If dimensions, paths, labels, links,
+hotspots, alternative descriptions or metadata change, update the relevant
+source catalogue and assets consistently, then rebuild and test. Browser or
+CDN caching can temporarily show older files.
+
+Editing only the local _site output is not durable: it is generated and can be
+overwritten by the next render. Publishing only an image directly may work in a
+particular deployment, but it bypasses normal source and consistency checks and
+can be overwritten by the next build. Prefer updating the source and deploying
+the resulting build.
+
+7. Deployment
+-------------
+.github\workflows\static.yml deploys pushes to main: it checks out the source,
+sets up Quarto, Node and Python, installs the declared dependencies, renders the
+site, and deploys _site to GitHub Pages. A successful local render does not
+publish anything. Verify the workflow and the published URLs after deployment;
+do not assume that a local preview is the live site.
+
+8. Could more be handed over to Quarto?
+--------------------------------------
+Some simplification is possible, but it is important to distinguish using
+Quarto's built-in features from merely having Quarto invoke custom code.
+
+* Ordinary pages, navigation, resources, page metadata, search and sitemap
+  already use Quarto features where configured. Review whether more generated
+  page metadata or listings can use Quarto's standard mechanisms without
+  losing the catalogue's fields, stable URLs or language behavior.
+* Some custom page generation might be redesigned as Quarto templates, filters
+  or extensions. Those would still be project-specific code, and would need to
+  preserve the initial HTML metadata used by crawlers and sharing services.
+* Automated catalogue comparisons, link checks and focused browser tests could
+  be expanded in CI. That would reduce repetitive manual work, but is CI/test
+  automation rather than an inherent Quarto feature.
+* Image variants could be generated with a separate asset pipeline if the
+  source format and desired output allow it. Quarto alone cannot infer intended
+  layout, editable artwork, hotspots or social crops.
+* Interactive demo behavior, platform-specific sharing, redirects with URL
+  state, example runtimes and JupyterLite integration still require suitable
+  custom integration or external tools. Visual, accessibility and editorial
+  review also remain necessary.
+
+These are options for further investigation, not changes already made.
+Evaluate each against build speed, maintainability and existing behavior before
+replacing working code.

@@ -14,6 +14,16 @@
     if (!doc?.getElementById("work") || initialized.has(doc)) return;
     initialized.add(doc);
     observer?.disconnect();
+    doc.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("nav[aria-label='Five ways to explore the same data'] a[href^='#']");
+      if (!link || link.target || link.hasAttribute("download")) return;
+      event.preventDefault();
+      if (window.location.hash !== link.hash) {
+        window.history.pushState(window.history.state, "", window.location.pathname + window.location.search + link.hash);
+        frame.contentWindow.location.replace(new URL(link.hash, frame.contentWindow.location.href).href);
+      }
+    }, true);
     frame.contentWindow.addEventListener("hashchange", () => {
       const hash = frame.contentWindow.location.hash;
       if (window.location.hash !== hash) {
@@ -85,10 +95,14 @@
 
   frame.addEventListener("load", setup);
   window.addEventListener("resize", () => update?.());
-  window.addEventListener("hashchange", () => {
+  const syncFragment = () => {
     if (frame.contentWindow?.location.hash !== window.location.hash) {
-      frame.contentWindow.location.replace(window.location.hash || frame.contentWindow.location.pathname + frame.contentWindow.location.search);
+      const target = new URL(frame.contentWindow.location.href);
+      target.hash = window.location.hash;
+      frame.contentWindow.location.replace(target.href);
     }
-  });
+  };
+  window.addEventListener("hashchange", syncFragment);
+  window.addEventListener("popstate", syncFragment);
   if (frame.contentDocument?.getElementById("work")) setup();
 })();

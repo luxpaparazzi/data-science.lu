@@ -53,6 +53,6 @@ Für diese Website nutze ich KI-Werkzeuge zur Unterstützung beim Erstellen und 
 
 Ich spiele außerdem Trompete bei der Groussbus-Waler Musek. Seit 2025 bin ich Präsident des Vorstands und unterstütze die mit Drupal erstellte Website des Vereins.
 
-[Groussbus-Waler Musek besuchen](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
+[Groussbus-Waler Musek (GWM)](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
 :::
 :::

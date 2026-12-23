@@ -54,6 +54,22 @@ body:not(.population-demo-page) #quarto-content {
 	padding: 0;
 }
 
+.population-study-frame {
+	margin: 0;
+}
+
+html.population-study-modal-open {
+	overflow: hidden;
+}
+
+.population-study-page #quarto-content.page-rows-contents {
+	grid-template-rows: [content-top] auto [content-bottom page-bottom];
+}
+
+.population-study-page .adsense-placement {
+	margin-block: 0.75rem;
+}
+
 .data-atlas-page #title-block-header,
 .data-atlas-page .publication-date,
 .data-atlas-page > .footer {

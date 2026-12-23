@@ -2,6 +2,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "highlight.js": "11.11.1",
     "pyodide": "0.27.7",
     "sql.js": "1.13.0",
     "twitter-text": "3.1.0"

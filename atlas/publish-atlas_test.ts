@@ -169,13 +169,16 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }).output();
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
-    for (const page of [...source.demo_pages, ...source.study_pages]) {
+    for (const page of [source.applied_project.demo_page, ...source.demo_pages, ...source.study_pages]) {
       const html = await Deno.readTextFile(`${root}/_site${page.public_path}index.html`);
       const canonical = `https://www.data-science.lu${page.public_path}`;
+      const platforms = JSON.stringify(page.sharing.platforms).replaceAll("&", "&amp;").replaceAll('"', "&quot;")
+        .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("'", "&#39;");
       if (!html.includes(`rel="canonical" href="${canonical}"`) ||
           !html.includes(`property="og:url" content="${canonical}"`) ||
           !html.includes(`content="${page.open_graph.image_url}"`) ||
-          !html.includes(`content="${page.pinterest.image_url}"`)) {
+          !html.includes(`content="${page.pinterest.image_url}"`) ||
+          !html.includes(`<meta name="share:platforms" content="${platforms}">`)) {
         throw new Error(`Missing population metadata for ${page.id}`);
       }
     }

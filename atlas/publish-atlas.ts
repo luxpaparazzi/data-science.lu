@@ -910,7 +910,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   }
   html = html.replace(/<script\b(?=[^>]*\bid=["']site-structured-data["'])[^>]*>[\s\S]*?<\/script>\s*/gi, "");
   html = html.replace(
-    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:description|og:(?:type|url|locale|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url|caption|threads-tag|pinterest-title|pinterest-description|pinterest-image|pinterest-alt))["'])[^>]*>\s*/gi,
+    /<meta\b(?=[^>]*\b(?:property|name)=["'](?:description|og:(?:type|url|locale|site_name|title|description|image(?::(?:type|width|height|alt))?)|twitter:(?:card|title|description|image(?::alt)?)|share:(?:hashtags|url|caption|platforms|threads-tag|pinterest-title|pinterest-description|pinterest-image|pinterest-alt))["'])[^>]*>\s*/gi,
     "",
   );
   if (isPopulation) html = html.replace(/<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi, "");
@@ -940,6 +940,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(isPopulation ? [
       tag("share:caption", populationPage.sharing.text, "name"),
+      tag("share:platforms", JSON.stringify(populationPage.sharing.platforms), "name"),
       ...(populationPage.sharing.threads_tag ? [tag("share:threads-tag", populationPage.sharing.threads_tag, "name")] : []),
       tag("share:pinterest-title", populationPage.pinterest.title, "name"),
       tag("share:pinterest-description", populationPage.pinterest.description, "name"),

@@ -91,6 +91,8 @@ website:
             text: Git
           - href: /data-atlas/publishing-overview/
             text: Data Publishing & CMS Integration
+          - href: /data-atlas/other-tools/
+            text: Tool Directory
       - text: Demo
         menu:
           - href: demos/luxembourg-population/index.qmd

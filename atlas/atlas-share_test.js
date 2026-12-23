@@ -10,8 +10,8 @@ const siteSource = await readFile("atlas/runtime/site-share.js", "utf8");
 
 const platforms = {
   linkedin: { caption: "LinkedIn caption", hashtags: ["LinkedInTag"] },
-  facebook: { caption: "Facebook caption", hashtags: [] },
-  reddit: { title: "Reddit title" },
+  facebook: { caption: "Facebook caption", hashtags: ["FacebookTag"] },
+  reddit: { title: "Reddit title", body: "Reddit body", hashtags: ["RedditTag"] },
   x: { text: "X text", hashtags: ["XTag"] },
   bluesky: { text: "Bluesky text", hashtags: ["SkyTag"] },
   threads: { text: "Threads text", tag: "ThreadTag" },
@@ -34,7 +34,7 @@ const topic = {
   seo: { title: "Data Cleaning | The Data Atlas" },
 };
 
-function setup({ current = topic, navigator = {}, cookie = "" } = {}) {
+function setup({ current = topic, navigator = {}, cookie = "", openWindow } = {}) {
   const listeners = new Map();
   const makeElement = () => ({
     callbacks: new Map(), children: [], attributes: {}, dataset: {}, hidden: false, value: "",
@@ -57,7 +57,7 @@ function setup({ current = topic, navigator = {}, cookie = "" } = {}) {
     addEventListener(name, callback) { listeners.set(name, callback); },
   };
   const child = { atlasPages: [current], location: { hash: `#${current.id}` } };
-  const window = { navigator, parseShareTweet: parseTweet };
+  const window = { navigator, parseShareTweet: parseTweet, open: openWindow };
   new Function("window", source)(window);
   const imageLinks = { png: makeElement(), svg: makeElement() };
   const share = window.initAtlasSharing({
@@ -72,7 +72,7 @@ function setup({ current = topic, navigator = {}, cookie = "" } = {}) {
   const [native, copyPost, png, svg] = actions.children;
   const field = (platform, label) => editor.children.find((group) => group.children[0].textContent === platform)
     .children.find((item) => item.textContent === label).children[0];
-  return { share, child, doc, window, listeners, social, link, atlasLink, platformSelect: platformLabel.children[0],
+  return { share, child, doc, window, listeners, social, actions, link, atlasLink, platformSelect: platformLabel.children[0],
     publication: publicationLabel.children[0], counts, suggestedTopic, editor, fallback, status, preview, pin, pinMissing, details, field,
     linkedin, facebook, reddit, x, bluesky, pinterest, mastodon,
     threads, whatsapp, telegram, email, native, copy, copyPost, png, svg };
@@ -94,9 +94,9 @@ test("each destination uses its own catalogue fields and canonical URL", async (
   assert.equal(params(ui.reddit).get("url"), url);
   assert.equal(params(ui.reddit).get("text"), null);
   assert.equal(new URL(ui.x.href).origin, "https://x.com");
-  assert.equal(params(ui.x).get("text"), "X text");
+  assert.equal(params(ui.x).get("text"), "X text\n\n#XTag");
   assert.equal(params(ui.x).get("url"), url);
-  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n${url}`);
+  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n#SkyTag\n\n${url}`);
   assert.equal(params(ui.threads).get("text"), "Threads text");
   assert.equal(params(ui.threads).get("tag"), "ThreadTag");
   assert.equal(params(ui.threads).get("url"), url);
@@ -108,7 +108,7 @@ test("each destination uses its own catalogue fields and canonical URL", async (
   assert.equal(params(ui.whatsapp).get("text"), `WhatsApp text\n\n${url}`);
   assert.equal(params(ui.telegram).get("text"), "Telegram text");
   assert.equal(params(ui.telegram).get("url"), url);
-  assert.equal(decodeURIComponent(ui.mastodon.href.split("#text=")[1]), `Mastodon text\n\n${url}`);
+  assert.equal(decodeURIComponent(ui.mastodon.href.split("#text=")[1]), `Mastodon text\n\n#MastodonTag\n\n${url}`);
   assert.equal(params(ui.email).get("subject"), "Email subject");
   assert.equal(params(ui.email).get("body"), `Email body\r\n\r\n${url}`);
   assert.match(ui.email.href, /%0D%0A%0D%0A/);
@@ -133,12 +133,12 @@ test("edits remain specific to the selected platform and enforce limits", async 
   hashtags.value = "#Custom #Custom";
   hashtags.callbacks.get("input")();
   caption.callbacks.get("input")();
-  assert.equal(params(ui.x).get("text"), "Edited X");
+  assert.equal(params(ui.x).get("text"), "Edited X\n\n#Custom #Custom");
   assert.equal(hashtags.value, "#Custom #Custom");
   assert.equal(ui.copyPost.textContent, "Copy full post (X)");
-  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n${url}`);
+  assert.equal(params(ui.bluesky).get("text"), `Bluesky text\n\n#SkyTag\n\n${url}`);
   await ui.copyPost.callbacks.get("click")();
-  assert.deepEqual(copied, [`Edited X\n\n${url}`]);
+  assert.deepEqual(copied, [`Edited X\n\n#Custom #Custom\n\n${url}`]);
   caption.value = "a".repeat(280);
   caption.callbacks.get("input")();
   assert.equal(ui.x.attributes["aria-disabled"], "true");
@@ -160,7 +160,7 @@ test("selector shows the platform post, suggested topic, and separate Atlas link
   const copied = [];
   const ui = setup({ navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
   ui.share.button.callbacks.get("click")();
-  assert.equal(ui.publication.value, "LinkedIn caption");
+  assert.equal(ui.publication.value, "LinkedIn caption\n\n#LinkedInTag");
   await ui.copyPost.callbacks.get("click")();
   ui.platformSelect.value = "threads";
   ui.platformSelect.callbacks.get("change")();
@@ -169,8 +169,59 @@ test("selector shows the platform post, suggested topic, and separate Atlas link
   assert.equal(ui.copyPost.textContent, "Copy full post (Threads)");
   await ui.copyPost.callbacks.get("click")();
   await ui.atlasLink.callbacks.get("click")();
-  assert.deepEqual(copied, ["LinkedIn caption", `Threads text\n\n${url}`, "https://www.data-science.lu/data-atlas/"]);
+  assert.deepEqual(copied, ["LinkedIn caption\n\n#LinkedInTag", `Threads text\n\n${url}`, "https://www.data-science.lu/data-atlas/"]);
   assert.equal(ui.link.value, url);
+});
+
+test("copy and open uses each platform caption and reports clipboard or popup failures", async () => {
+  const copied = [];
+  const opened = [];
+  const ui = setup({
+    navigator: { clipboard: { writeText: async (value) => copied.push(value) } },
+    openWindow: () => { const target = { location: {} }; opened.push(target); return target; },
+  });
+  ui.share.button.callbacks.get("click")();
+  for (const name of ["LinkedIn", "Facebook"]) {
+    await ui.actions.children.find((item) => item.textContent === `Copy text and open ${name}`)
+      .callbacks.get("click")();
+    assert.equal(opened.at(-1).location.href, ui[name.toLowerCase()].href);
+    assert.equal(opened.at(-1).opener, null);
+    assert.match(ui.status.textContent, /Paste/);
+  }
+  assert.deepEqual(copied, ["LinkedIn caption\n\n#LinkedInTag", "Facebook caption\n\n#FacebookTag"]);
+  ui.window.open = () => null;
+  await ui.actions.children.find((item) => item.textContent === "Copy text and open Facebook")
+    .callbacks.get("click")();
+  assert.match(ui.status.textContent, /blocked/);
+  const blank = { location: {}, close() { this.closed = true; } };
+  ui.window.open = () => blank;
+  ui.window.navigator.clipboard.writeText = async () => { throw new Error("clipboard denied"); };
+  const originalError = console.error;
+  console.error = () => {};
+  try {
+    await ui.actions.children.find((item) => item.textContent === "Copy text and open LinkedIn")
+      .callbacks.get("click")();
+  } finally {
+    console.error = originalError;
+  }
+  assert.equal(blank.closed, true);
+  assert.equal(ui.fallback.value, "LinkedIn caption\n\n#LinkedInTag");
+  assert.match(ui.status.textContent, /Could not copy/);
+});
+
+test("Reddit offers link and text posts and separate complete body and title copies", async () => {
+  const copied = [];
+  const ui = setup({ navigator: { clipboard: { writeText: async (value) => copied.push(value) } } });
+  ui.share.button.callbacks.get("click")();
+  assert.equal(params(ui.reddit).get("type"), "LINK");
+  const textPost = ui.actions.children.find((item) => item.textContent === "Reddit text post");
+  assert.equal(params(textPost).get("type"), "TEXT");
+  assert.equal(params(textPost).get("title"), "Reddit title");
+  assert.equal(params(textPost).get("text"), `Reddit body\n\n#RedditTag\n\n${url}`);
+  for (const label of ["Copy title (Reddit)", "Copy Reddit body"]) {
+    await ui.actions.children.find((item) => item.textContent === label).callbacks.get("click")();
+  }
+  assert.deepEqual(copied, ["Reddit title", `Reddit body\n\n#RedditTag\n\n${url}`]);
 });
 
 test("X uses the official weighted count for URLs, accented text and emoji", () => {
@@ -179,10 +230,10 @@ test("X uses the official weighted count for URLs, accented text and emoji", () 
   const caption = ui.field("X", "Text");
   caption.value = `${"a".repeat(252)} é 👨‍👩‍👧‍👦`;
   caption.callbacks.get("input")();
-  const expected = parseTweet(`${caption.value}\n\n${url}`).weightedLength;
+  const expected = parseTweet(`${caption.value}\n\n#XTag\n\n${url}`).weightedLength;
   assert.equal(ui.counts.textContent, `${expected} / 280`);
   assert.equal(ui.x.attributes["aria-disabled"], expected > 280 ? "true" : undefined);
-  caption.value = "a".repeat(256);
+  caption.value = "a".repeat(249);
   caption.callbacks.get("input")();
   assert.equal(ui.counts.textContent, "281 / 280");
   assert.equal(ui.x.attributes["aria-disabled"], "true");
@@ -208,7 +259,7 @@ test("Bluesky shortens only the generated caption and preserves the full interac
   caption.value = `${"A".repeat(160)} #KeepThis`;
   caption.callbacks.get("input")();
   assert.equal(ui.bluesky.attributes["aria-disabled"], undefined);
-  assert.match(params(ui.bluesky).get("text"), /#KeepThis …\n\n/);
+  assert.match(params(ui.bluesky).get("text"), /#KeepThis #SkyTag …\n\n/);
   assert.equal(caption.value, `${"A".repeat(160)} #KeepThis`);
   caption.value = `#${"B".repeat(160)}`;
   caption.callbacks.get("input")();
@@ -371,12 +422,20 @@ test("current topic changes, missing metadata and manual copy are handled", asyn
   ui.child.location.hash = "#next_topic";
   ui.share.button.callbacks.get("click")();
   assert.equal(ui.link.value, next.share.url);
-  assert.equal(params(ui.x).get("text"), "Next topic");
+  assert.equal(params(ui.x).get("text"), "Next topic\n\n#XTag");
   ui.share.close();
   ui.child.location.hash = "#missing";
   ui.share.button.callbacks.get("click")();
   assert.equal(ui.social.hidden, true);
   assert.match(ui.status.textContent, /Could not find/);
+});
+
+test("standalone Atlas sharing preserves the current query and fragment", () => {
+  const ui = setup();
+  ui.window.location = { pathname: "/data-atlas/data_cleaning/", search: "?filter=example", hash: "#details" };
+  ui.share.button.callbacks.get("click")();
+  assert.equal(ui.link.value, `${url}?filter=example#details`);
+  assert.equal(params(ui.x).get("url"), ui.link.value);
 });
 
 test("additional triggers close with Escape and restore focus", () => {
@@ -431,6 +490,34 @@ test("site pages use canonical URLs and previews without implicit branding hasht
   assert.equal(new URL(social.children[5].href).searchParams.get("media"), "https://www.data-science.lu/assets/profile_pic.png");
   assert.equal(new URL(social.children[5].href).searchParams.get("description"), "À propos du site");
   assert.equal(details.open, false);
+});
+
+test("site sharing uses platform metadata and preserves query and fragment", () => {
+  const container = { children: [], append(...children) { this.children.push(...children); } };
+  const element = () => ({
+    children: [], dataset: {}, hidden: false, value: "", classList: { add() {} },
+    append(...children) { this.children.push(...children); }, replaceChildren(...children) { this.children = children; },
+    setAttribute() {}, removeAttribute(name) { delete this[name]; },
+    addEventListener(name, callback) { this[name] = callback; }, contains() { return false; },
+  });
+  const metadata = {
+    'link[rel="canonical"]': { href: "https://www.data-science.lu/studies/luxembourg-population/" },
+    'meta[property="og:title"]': { content: "Study" },
+    'meta[name="share:caption"]': { content: "Fallback caption" },
+    'meta[name="share:hashtags"]': { content: "Fallback One" },
+    'meta[name="share:platforms"]': { content: JSON.stringify({ x: { text: "Study X", hashtags: ["Study"] } }) },
+  };
+  const doc = { createElement: element, addEventListener() {}, querySelector: (selector) => metadata[selector] };
+  const window = { location: { origin: "https://preview.example", search: "?measure=density&place=0204", hash: "#local" },
+    navigator: {}, parseShareTweet: parseTweet };
+  new Function("window", source)(window);
+  const share = window.initSiteSharing({ doc, container, language: "en" });
+  share.button.click();
+  const [social, , , , details] = container.children[0].children;
+  assert.equal(new URL(social.children[3].href).searchParams.get("text"), "Study X\n\n#Study");
+  assert.equal(new URL(social.children[3].href).searchParams.get("url"),
+    "https://www.data-science.lu/studies/luxembourg-population/?measure=density&place=0204#local");
+  assert.equal(details.children[7].children[0].value, "Fallback caption\n\n#Fallback #One");
 });
 
 test("site Pinterest metadata and copy controls work in all languages", async () => {

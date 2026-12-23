@@ -9,16 +9,40 @@
   let removeScrollListener;
 
   frame.addEventListener("load", () => {
+    document.documentElement.classList.remove("population-study-modal-open");
     const doc = frame.contentDocument;
     const inner = frame.contentWindow;
     if (!doc?.querySelector(".mast") || !inner) return;
     observer?.disconnect();
     removeScrollListener?.();
     const style = doc.createElement("style");
-    style.textContent = ".mast > div { display: none; } .mast { justify-content: flex-end; } " +
+    style.textContent = ".mast { display: none; } " +
       "dialog[open] { position: absolute; top: var(--study-dialog-top, 1rem); left: 0; right: 0; " +
-      "margin: 0 auto; max-height: var(--study-dialog-height, 80vh); overflow: auto; }";
+      "margin: 0 auto; max-height: var(--study-dialog-height, 80vh); overflow: auto; box-sizing: border-box; } " +
+      "#sourceDialog[open] { display: flex; flex-direction: column; " +
+      "height: var(--study-dialog-height, 80vh); overflow: hidden; } " +
+      "#sourceReferences { max-height: calc(var(--study-dialog-height, 80vh) * .3); overflow: auto; } " +
+      "#sourceDialog pre { flex: 1 1 0; min-height: 0; max-width: 100%; box-sizing: border-box; overflow: auto; } " +
+      "#studyCode .hljs-keyword, #studyCode .hljs-literal { color: #8bdcff; } " +
+      "#studyCode .hljs-string, #studyCode .hljs-regexp { color: #f1df8d; } " +
+      "#studyCode .hljs-number { color: #d3b2ff; } " +
+      "#studyCode .hljs-comment { color: #b7c8c0; } " +
+      "#studyCode .hljs-title, #studyCode .hljs-built_in { color: #c3ec9a; }";
     doc.head.append(style);
+    const sourceDialog = doc.getElementById("sourceDialog");
+    doc.getElementById("showSource")?.addEventListener("click", () => {
+      document.documentElement.classList.add("population-study-modal-open");
+      const code = doc.getElementById("studyCode");
+      if (code && !code.dataset.highlighted) {
+        if (typeof window.highlightStudySource === "function") {
+          window.highlightStudySource(code);
+          code.dataset.highlighted = "true";
+        } else console.error("Study source syntax highlighting is unavailable");
+      }
+    });
+    sourceDialog?.addEventListener("close", () => {
+      document.documentElement.classList.remove("population-study-modal-open");
+    });
     doc.querySelectorAll(".method a").forEach((link) => {
       const match = link.pathname.match(/\/demos\/(luxembourg-population(?:-ds-ml)?)\/(?:index\.html)?$/);
       if (match) {
@@ -26,6 +50,23 @@
         link.target = "_top";
       }
     });
+    doc.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-share]");
+      if (!button || typeof window.openSiteSharing !== "function") return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const url = new URL(document.querySelector('link[rel="canonical"]').href);
+      url.search = location.search;
+      url.hash = location.hash;
+      if (button.dataset.share === "place") {
+        url.searchParams.set("place", doc.querySelector("#place").value);
+        const measure = doc.querySelector('#metrics [aria-pressed="true"]').dataset.mode;
+        if (measure === "rate") url.searchParams.delete("measure");
+        else url.searchParams.set("measure", measure);
+        url.hash = "local";
+      }
+      window.openSiteSharing({ url: url.href }, button);
+    }, true);
     const positionDialog = () => {
       const header = document.querySelector("#quarto-header");
       const headerHeight = header?.getBoundingClientRect().height ?? 0;

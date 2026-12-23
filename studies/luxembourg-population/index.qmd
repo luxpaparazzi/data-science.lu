@@ -9,4 +9,5 @@ body-classes: population-study-page
 <iframe class="population-study-frame" src="/assets/data_atlas/studies/luxembourg-population/index.html" title="Where is Luxembourg growing?" loading="lazy"></iframe>
 :::
 
+<script src="/assets/study-highlight.js" defer></script>
 <script src="/assets/population-study.js" defer></script>

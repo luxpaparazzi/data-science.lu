@@ -115,10 +115,18 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
   const studySource = await readFile("assets/population-study.js", "utf8");
   const handlers = {};
   const scrollHandlers = new Set();
+  const documentHandlers = {};
+  const sourceHandlers = {};
+  const classes = new Set();
+  const code = { dataset: {}, textContent: "const value = 1;" };
   const properties = {};
   let frameTop = 100;
   const doc = {
     querySelector: () => ({}), querySelectorAll: () => [],
+    addEventListener: (name, callback) => { documentHandlers[name] = callback; },
+    getElementById: (id) => id === "studyCode" ? code :
+      id === "showSource" || id === "sourceDialog"
+        ? { addEventListener: (event, callback) => { sourceHandlers[`${id}:${event}`] = callback; } } : null,
     createElement: () => ({}), head: { append() {} },
     documentElement: { style: { setProperty: (name, value) => { properties[name] = value; } } },
     body: { getBoundingClientRect: () => ({ height: 2000 }) },
@@ -134,8 +142,11 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
     addEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.add(callback); },
     removeEventListener: (name, callback) => { if (name === "scroll") scrollHandlers.delete(callback); },
   };
-  const document = { querySelector: (selector) => selector === ".population-study-frame" ? frame :
-    selector === "#quarto-header" ? { getBoundingClientRect: () => ({ height: 60 }) } : null };
+  const document = {
+    documentElement: { classList: { add: (value) => classes.add(value), remove: (value) => classes.delete(value) } },
+    querySelector: (selector) => selector === ".population-study-frame" ? frame :
+      selector === "#quarto-header" ? { getBoundingClientRect: () => ({ height: 60 }) } : null,
+  };
   class ResizeObserver { observe() {} disconnect() {} }
   const location = new URL("https://example.test/study/");
   new Function("window", "document", "ResizeObserver", "location", "history", studySource)(
@@ -144,9 +155,28 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
   handlers.load();
   assert.equal(properties["--study-dialog-top"], "12px");
   assert.equal(properties["--study-dialog-height"], "636px");
+  let highlighted = 0;
+  window.highlightStudySource = (element) => { assert.equal(element, code); highlighted++; };
+  sourceHandlers["showSource:click"]();
+  sourceHandlers["showSource:click"]();
+  assert.equal(highlighted, 1);
+  assert.equal(classes.has("population-study-modal-open"), true);
+  sourceHandlers["sourceDialog:close"]();
+  assert.equal(classes.has("population-study-modal-open"), false);
   frameTop = -500;
   for (const callback of scrollHandlers) callback();
   assert.equal(properties["--study-dialog-top"], "572px");
   handlers.load();
   assert.equal(scrollHandlers.size, 1);
+  location.search = "?year=2026&measure=gain";
+  doc.querySelector = (selector) => selector === "#place" ? { value: "0204" } :
+    selector === '#metrics [aria-pressed="true"]' ? { dataset: { mode: "density" } } : {};
+  document.querySelector = (selector) => selector === 'link[rel="canonical"]'
+    ? { href: "https://example.test/study/" } : null;
+  const calls = [];
+  window.openSiteSharing = (...args) => calls.push(args);
+  const button = { dataset: { share: "place" } };
+  const event = { target: { closest: () => button }, preventDefault() {}, stopImmediatePropagation() {} };
+  documentHandlers.click(event);
+  assert.deepEqual(calls, [[{ url: "https://example.test/study/?year=2026&measure=density&place=0204#local" }, button]]);
 });

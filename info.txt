@@ -69,6 +69,9 @@ After rendering:
   is declined or the script is unavailable, the Pinterest link still works.
   The link opts out of Pinterest's automatic button styling; the site's
   sharing handler still calls the official API when available.
+  Platform-specific captions and hashtags come from the catalogue; other site
+  pages use their share metadata. LinkedIn and Facebook offer copy-and-open
+  controls, and Reddit offers link and text posts with separate copy controls.
 * atlas\publish-direct-atlas.ts builds the individual Atlas pages and their
   supporting data from the catalogue. Site pages share the Atlas's centered
   maximum width defined in styles.css; the population demo remains full width.

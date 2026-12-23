@@ -44,11 +44,11 @@ dialog p {margin:.65rem 0;font-size:.86rem}
 dialog button+button {margin-left:.5rem}
 :root{font-size:15px;line-height:1.38;background:#f3f7f8}
 .wrap{width:min(1310px,96%);margin:auto}
-.mast{padding:9px 0}.mast img{width:156px;height:auto}
+.mast>div{padding:9px 0}.mast>div:empty{display:none}.mast img{width:156px;height:auto}
 button{min-height:34px;padding:6px 11px}
 .title,.controls,.picker,.rankTop,.name,.key,.tables,.method{display:flex;align-items:center;gap:10px}
 .title,.controls,.name,.rankTop{justify-content:space-between}
-.title{padding:8px 0 15px}.title span,.name span,figcaption,.charts p{font-size:13px;color:var(--muted)}
+.title{padding:8px 0 15px;display:grid;grid-template-columns:1fr auto auto}.title span,.name span,figcaption,.charts p{font-size:13px;color:var(--muted)}
 h1{font-size:clamp(23px,2.1vw,30px)}h2{font-size:18px}h3{font-size:15px}
 .stats{background:#10364b;color:#cae2e8;display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;border-radius:9px;padding:14px 0;font-size:13px}
 .stats div{padding:0 10%;border-right:1px solid #416379}
@@ -101,7 +101,7 @@ ol{display:grid;grid-template-columns:1fr 1fr;gap:0 25px;grid-template-rows:repe
 }
 @media(max-width:760px){
 .wrap{width:94%}.mast span{display:none}.mast img{width:137px}
-.title{display:block;padding:4px 0 10px}.title span{display:block;margin-top:5px}
+.title{grid-template-columns:1fr auto;gap:4px 6px;padding:4px 0 10px}.title h1{grid-column:1/-1}.title span{grid-column:1}.title #showSource{grid-column:2;grid-row:2}
 .stats{grid-template-columns:1fr 1fr 1fr;row-gap:10px;padding:10px 0;font-size:12px}
 .stats div:nth-child(3){border:0}.stats div:last-child{grid-column:span 2}.stats i{margin-left:8px;font-size:17px}
 .compare,.charts{grid-template-columns:100%}.compare>*{min-height:0;padding:12px}
@@ -174,6 +174,8 @@ body:has(#sourceDialog[open]) {overflow:hidden}
   .mast {flex-wrap:wrap;gap:4px}
   #sourceDialog pre {font-size:13px;padding:.65rem}
 }
-#showSource {width:44px;height:44px;justify-content:center;padding:0}
-#showSource svg {width:22px;height:22px}
+#showSource {width:auto;height:30px;min-height:0;justify-content:center;padding:0 5px;gap:4px;white-space:nowrap;font-size:12px;background:transparent;border-color:transparent}
+#showSource:hover,#showSource:focus-visible {background:white;border-color:var(--teal)}
+@media(max-width:760px),(pointer:coarse){#showSource{height:44px}}
+#showSource svg {width:16px;height:16px}
 @media print {#showSource,#sourceDialog {display:none!important}}

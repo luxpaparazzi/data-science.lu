@@ -54,11 +54,20 @@
       ]
     },
     "facebook": {
-      "caption": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
-      "hashtags": []
+      "caption": "How much has your municipality grown since 2011? By 2026, the 50 municipalities with lower population density in 2011 had grown by 37.3% on average. The other 50 averaged 32.2%. Explore the map to see where your municipality fits.",
+      "hashtags": [
+        "Luxembourg",
+        "Population",
+        "STATEC"
+      ]
     },
     "reddit": {
-      "title": "How much has your municipality grown since 2011? See where Luxembourg gained and lost residents last year."
+      "title": "How much has your municipality grown since 2011? See where Luxembourg gained and lost residents last year.",
+      "body": "I grouped Luxembourg’s 100 municipalities by their population density in 2011 and compared their growth through 2026. The average growth rate was 37.3% in the less densely populated half and 32.2% in the denser half. Each municipality counted equally.\n\nWhich places stand out to you? Would you expect the same pattern if larger municipalities carried more weight?",
+      "hashtags": [
+        "Luxembourg",
+        "Population"
+      ]
     },
     "x": {
       "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
@@ -113,12 +122,13 @@
 <body>
   <header class="wrap mast">
     <div><img src="data-science-lu-horizontal.svg" width="180" height="38" alt="Data-Science.lu"><span>Studies</span></div>
-    <button id="showSource" type="button" aria-haspopup="dialog" aria-controls="sourceDialog" title="Show source" aria-label="Show source" hidden>
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-    </button>
   </header>
   <main class="wrap">
-    <div class="title"><h1>Where is Luxembourg growing?</h1><span>1 January 2026 · Compared with 1 January 2025</span></div>
+    <div class="title"><h1>Where is Luxembourg growing?</h1><span>1 January 2026 · Compared with 1 January 2025</span>
+    <button id="showSource" type="button" aria-haspopup="dialog" aria-controls="sourceDialog" title="View source" aria-label="View source" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>View source
+    </button>
+    </div>
     <div class="stats">
       <div>Residents<b>690,959</b></div><div>Annual gain<b>+8,986</b></div><div>Growth<b>+1.32%</b></div><div>Residents / km²<b>267.2</b></div><div>Municipalities<b>83 grew <i>17 fell</i></b></div>
     </div>

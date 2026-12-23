@@ -7,12 +7,14 @@
   item.className = "site-share-item";
   let overrides;
   const share = window.initSiteSharing({
-    doc: document, container: item, language: navbar.lang || document.documentElement.lang, getOverrides: () => overrides,
+    doc: document, container: item, language: navbar.lang || document.documentElement.lang,
+    getOverrides: () => { const current = overrides; overrides = undefined; return current; },
   });
   item.prepend(share.button);
   controls.append(item);
-  if (document.body.classList.contains("population-demo-page")) {
-    share.button.hidden = true;
+  const isDemo = document.body.classList.contains("population-demo-page");
+  if (isDemo || document.body.classList.contains("population-study-page")) {
+    if (isDemo) share.button.hidden = true;
     window.openSiteSharing = (data, trigger) => {
       overrides = data;
       share.close();

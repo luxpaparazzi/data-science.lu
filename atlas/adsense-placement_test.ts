@@ -58,6 +58,36 @@ Deno.test("an advertising script that finishes after consent withdrawal does not
   }
 });
 
+Deno.test("the study places its footer ad before the footer after the document is ready", () => {
+  const body = new Element("BODY");
+  const placements: Element[] = [];
+  const listeners: Record<string, () => void> = {};
+  const doc = {
+    body: Object.assign(body, { classList: { contains: (name: string) => name === "population-study-page" } }),
+    documentElement: { lang: "en" }, readyState: "loading",
+    cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
+    createElement: (tag: string) => new Element(tag.toUpperCase()),
+    getElementById: () => null,
+    querySelector: (selector: string) => selector === "body.population-study-page > footer.footer"
+      ? { before: (node: Element) => placements.push(node) } : null,
+    addEventListener: (name: string, listener: () => void) => { listeners[name] = listener; },
+  };
+  const win: { adsbygoogle?: object[] } = {};
+  const adCount = () => win.adsbygoogle?.length ?? 0;
+  new Function("document", "window", "location", "queueMicrotask", source)(
+    doc, win, { reload() {} }, queueMicrotask,
+  );
+  if (placements.length || adCount()) throw new Error("The ad must wait for the footer");
+  doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: false }))}`;
+  listeners.DOMContentLoaded();
+  if (placements.length || adCount()) throw new Error("A delayed ad must respect withdrawn consent");
+  doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`;
+  listeners.DOMContentLoaded();
+  if (placements.length !== 1 || body.children.length || adCount() !== 1) {
+    throw new Error("The study ad must precede the footer and be requested once");
+  }
+});
+
 Deno.test("the continuous Atlas requests one ad at each chapter boundary, only when approached", async () => {
   const sections = Array.from({ length: 5 }, () => new Element("SECTION"));
   const content = { children: sections };

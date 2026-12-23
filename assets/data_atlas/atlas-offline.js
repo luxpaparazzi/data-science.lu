@@ -479,11 +479,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Use one readmission example to distinguish descriptive, diagnostic, predictive and prescriptive questions from the disciplines that answer them.",
-              "hashtags": []
+              "caption": "When hospital readmissions rise, which question would you investigate first?\n\nBI measures the change, analysts investigate it and data scientists test forecasts. All need reliable records.",
+              "hashtags": [
+                "DataAnalytics",
+                "BusinessAnalytics",
+                "DecisionMaking"
+              ]
             },
             "reddit": {
-              "title": "Data Analytics"
+              "title": "Data Analytics",
+              "body": "In a hospital example, 30-day returns rose from 100 to 120 per 1,000 discharges.\n\nWhen hospital readmissions rise, which question would you investigate first?",
+              "hashtags": [
+                "DataAnalytics",
+                "BusinessAnalytics"
+              ]
             },
             "x": {
               "text": "Use one readmission example to distinguish descriptive, diagnostic, predictive and prescriptive questions from the disciplines that answer them.",
@@ -1108,11 +1117,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Follow BI, analysts and data scientists from a rise in hospital readmissions to a controlled pilot of follow-up calls.",
-                "hashtags": []
+                "caption": "How does a team test a proposed action?\n\nFour fewer returns per 100 could reflect chance. Check uncertainty before expanding the pilot.",
+                "hashtags": [
+                  "DataAnalytics",
+                  "BusinessAnalytics",
+                  "BusinessIntelligence"
+                ]
               },
               "reddit": {
-                "title": "How Analytical Disciplines Work Together"
+                "title": "How Analytical Disciplines Work Together",
+                "body": "Link each discharge to later admissions and count each 30-day return once.\n\nHow does a team test a proposed action?",
+                "hashtags": [
+                  "DataAnalytics",
+                  "BusinessAnalytics"
+                ]
               },
               "x": {
                 "text": "Follow BI, analysts and data scientists from a rise in hospital readmissions to a controlled pilot of follow-up calls.",
@@ -1662,11 +1680,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Follow Luxembourg population data from an SDMX import to a dashboard, local analysis and a forecast check.",
-                "hashtags": []
+                "caption": "What evidence would you want before expanding a public service in a growing municipality?\n\nRevisit the decision when new data arrive. Population growth alone cannot establish service demand.",
+                "hashtags": [
+                  "DataAnalytics",
+                  "DataEngineering",
+                  "BusinessIntelligence"
+                ]
               },
               "reddit": {
-                "title": "The Data Analytics Lifecycle"
+                "title": "The Data Analytics Lifecycle",
+                "body": "STATEC population counts show which municipalities grew fastest. A growing population can put pressure on schools, transport and other services.\n\nWhat evidence would you want before expanding a public service in a growing municipality?",
+                "hashtags": [
+                  "DataAnalytics",
+                  "DataEngineering"
+                ]
               },
               "x": {
                 "text": "Follow Luxembourg population data from an SDMX import to a dashboard, local analysis and a forecast check.",
@@ -2239,11 +2266,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Find open datasets and use SDMX dimensions to interpret population counts for Luxembourg.",
-                "hashtags": []
+                "caption": "What makes an open statistic reusable?\n\nBefore combining releases, match the geography, reference date, unit and codes. Keep leading zeros.",
+                "hashtags": [
+                  "OpenData",
+                  "SDMX",
+                  "DataAnalytics"
+                ]
               },
               "reddit": {
-                "title": "Open Data and SDMX"
+                "title": "Open Data and SDMX",
+                "body": "Open data permits reuse and redistribution under published terms. Check the licence and credit the publisher.\n\nWhat makes an open statistic reusable?",
+                "hashtags": [
+                  "OpenData",
+                  "SDMX"
+                ]
               },
               "x": {
                 "text": "Find open datasets and use SDMX dimensions to interpret population counts for Luxembourg.",
@@ -2760,11 +2796,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "A falling total is a signal. A fair comparison locates the change, and a test shows whether a proposed action helps.",
-              "hashtags": []
+              "caption": "How does a sales decline become a decision?\n\nAnalysis locates and explains a change. Business analytics uses the evidence to choose and evaluate an action.",
+              "hashtags": [
+                "BusinessAnalytics",
+                "DataAnalysis",
+                "DataAnalytics"
+              ]
             },
             "reddit": {
-              "title": "Data Analysis & Business Analytics overview"
+              "title": "Data Analysis & Business Analytics overview",
+              "body": "Decide what could change, how success will be measured and what comparison would be fair.\n\nHow does a sales decline become a decision?",
+              "hashtags": [
+                "BusinessAnalytics",
+                "DataAnalysis"
+              ]
             },
             "x": {
               "text": "A falling total is a signal. A fair comparison locates the change, and a test shows whether a proposed action helps.",
@@ -3325,11 +3370,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Use a studio’s sales decline to see how business analysts turn a shared measure into a finding and a recommendation.",
-                "hashtags": []
+                "caption": "What does a €100 sales shortfall tell us?\n\nGive management the likely cause, the cost of acting and a way to check whether the response worked.",
+                "hashtags": [
+                  "DataAnalysis",
+                  "BusinessAnalytics",
+                  "DataAnalytics"
+                ]
               },
               "reddit": {
-                "title": "Sales variance analysis"
+                "title": "Sales variance analysis",
+                "body": "Compare the same month in two years. €900 minus €1,000 gives a €100 decline, or 10%.\n\nWhat does a €100 sales shortfall tell us?",
+                "hashtags": [
+                  "DataAnalysis",
+                  "BusinessAnalytics"
+                ]
               },
               "x": {
                 "text": "Use a studio’s sales decline to see how business analysts turn a shared measure into a finding and a recommendation.",
@@ -3919,11 +3973,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Define a measurable decision rule, estimate the effect of a renewal offer and calculate how many additional sales cover its cost.",
-                "hashtags": []
+                "caption": "How do you make a business question testable?\n\nDecide what counts as success before testing. More renewals can still leave the studio worse off.",
+                "hashtags": [
+                  "DecisionMaking",
+                  "DataAnalysis",
+                  "BusinessAnalytics"
+                ]
               },
               "reddit": {
-                "title": "From Business Question to Decision"
+                "title": "From Business Question to Decision",
+                "body": "A studio has €30 to test a renewal offer. It needs to decide what gain would justify spending the money.\n\nHow do you make a business question testable?",
+                "hashtags": [
+                  "DecisionMaking",
+                  "DataAnalysis"
+                ]
               },
               "x": {
                 "text": "Define a measurable decision rule, estimate the effect of a renewal offer and calculate how many additional sales cover its cost.",
@@ -4455,11 +4518,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Compare €900 with last December, the plan and November. Distinguish a relative decline from a percentage-point change.",
-                "hashtags": []
+                "caption": "Which benchmark answers your question?\n\nA 10% sales decline and an 8 percentage point fall in utilisation describe the same change on different scales.",
+                "hashtags": [
+                  "Benchmarking",
+                  "DataAnalysis",
+                  "BusinessAnalytics"
+                ]
               },
               "reddit": {
-                "title": "Comparative Analysis and Benchmarking"
+                "title": "Comparative Analysis and Benchmarking",
+                "body": "Compare €900 with the target to judge the plan, last month for recent momentum or last December for annual change.\n\nWhich benchmark answers your question?",
+                "hashtags": [
+                  "Benchmarking",
+                  "DataAnalysis"
+                ]
               },
               "x": {
                 "text": "Compare €900 with last December, the plan and November. Distinguish a relative decline from a percentage-point change.",
@@ -5125,11 +5197,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Read two years of pass sales to compare December with November, the same month last year and a trailing average.",
-                "hashtags": []
+                "caption": "How do you separate trend from seasonality?\n\nA seasonal rise can mask a longer decline. Show both the short-term change and the year-on-year comparison.",
+                "hashtags": [
+                  "TimeSeries",
+                  "Seasonality",
+                  "DataAnalysis"
+                ]
               },
               "reddit": {
-                "title": "Time Series: Trends and Seasonality"
+                "title": "Time Series: Trends and Seasonality",
+                "body": "December revenue of €900 was 12.5% above November’s €800.\n\nHow do you separate trend from seasonality?",
+                "hashtags": [
+                  "TimeSeries",
+                  "Seasonality"
+                ]
               },
               "x": {
                 "text": "Read two years of pass sales to compare December with November, the same month last year and a trailing average.",
@@ -5857,11 +5938,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Reconcile 90 December buyers with a cohort table and compare first renewals at the same elapsed month.",
-                "hashtags": []
+                "caption": "How would you distinguish a change in the customer mix from a change in retention?\n\nSegments locate the loss. Cohorts show when retention weakened. Leave future months blank.",
+                "hashtags": [
+                  "CohortAnalysis",
+                  "Segmentation",
+                  "DataAnalysis"
+                ]
               },
               "reddit": {
-                "title": "Segmentation and Cohort Analysis"
+                "title": "Segmentation and Cohort Analysis",
+                "body": "Split December buyers into first-time and returning customers. New buyers held at 40. Returners fell from 60 to 50.\n\nHow would you distinguish a change in the customer mix from a change in retention?",
+                "hashtags": [
+                  "CohortAnalysis",
+                  "Segmentation"
+                ]
               },
               "x": {
                 "text": "Reconcile 90 December buyers with a cohort table and compare first renewals at the same elapsed month.",
@@ -6424,11 +6514,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Use a price and volume breakdown to trace a €100 loss to repeat purchases and identify evidence needed to investigate the cause.",
-                "hashtags": []
+                "caption": "Which business driver explains a revenue change?\n\nThe effects add to −€100. Investigate lost buyers first. The calculation does not explain why they left.",
+                "hashtags": [
+                  "DataAnalysis",
+                  "BusinessAnalytics",
+                  "DataAnalytics"
+                ]
               },
               "reddit": {
-                "title": "Diagnostic Analysis and Business Drivers"
+                "title": "Diagnostic Analysis and Business Drivers",
+                "body": "Revenue equals passes sold times average price. The studio sold 100 passes at €10, then 90 at €10.\n\nWhich business driver explains a revenue change?",
+                "hashtags": [
+                  "DataAnalysis",
+                  "BusinessAnalytics"
+                ]
               },
               "x": {
                 "text": "Use a price and volume breakdown to trace a €100 loss to repeat purchases and identify evidence needed to investigate the cause.",
@@ -7003,11 +7102,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Compare email and calls under a €30 limit, calculate net benefit and ROI, and find the sales level that changes the recommendation.",
-                "hashtags": []
+                "caption": "Which pilot offers the better return?\n\nThe best choice depends on the budget, the objective and how reliable the sales estimates are.",
+                "hashtags": [
+                  "DecisionAnalysis",
+                  "BusinessCase",
+                  "DataAnalysis"
+                ]
               },
               "reddit": {
-                "title": "Decision Analysis and Business Cases"
+                "title": "Decision Analysis and Business Cases",
+                "body": "At €5 per extra sale, six email sales earn €30 less €15 cost. Ten call sales earn €50 less €30 cost.\n\nWhich pilot offers the better return?",
+                "hashtags": [
+                  "DecisionAnalysis",
+                  "BusinessCase"
+                ]
               },
               "x": {
                 "text": "Compare email and calls under a €30 limit, calculate net benefit and ROI, and find the sales level that changes the recommendation.",
@@ -8222,11 +8330,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Branches can disagree with the company forecast. Forecast reconciliation brings the totals together, while influence diagrams show which assumptions drive a decision.",
-              "hashtags": []
+              "caption": "How do forecasts inform business decisions?\n\nA forecast becomes useful when you know how much error the decision can tolerate.",
+              "hashtags": [
+                "Forecasting",
+                "DataAnalysis",
+                "CustomerLifetimeValue"
+              ]
             },
             "reddit": {
-              "title": "Data Analysis & Business Analytics · Further Reading"
+              "title": "Data Analysis & Business Analytics · Further Reading",
+              "body": "A shop sells more every December. Compare like months, forecast a range and check that regional forecasts sum to the national plan.\n\nHow do forecasts inform business decisions?",
+              "hashtags": [
+                "Forecasting",
+                "DataAnalysis"
+              ]
             },
             "x": {
               "text": "Branches can disagree with the company forecast. Forecast reconciliation brings the totals together, while influence diagrams show which assumptions drive a decision.",
@@ -8707,11 +8824,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Agree on what counts before comparing performance. The same definition must survive changes of date, report and user.",
-              "hashtags": []
+              "caption": "How does BI make performance comparable?\n\nBusiness intelligence turns operational records into consistent measures that people can monitor and investigate.",
+              "hashtags": [
+                "BusinessIntelligence",
+                "DataAnalytics",
+                "DataScience"
+              ]
             },
             "reddit": {
-              "title": "Business Intelligence overview"
+              "title": "Business Intelligence overview",
+              "body": "Define what counts as a paid sale and which date, unit and exclusions apply.\n\nHow does BI make performance comparable?",
+              "hashtags": [
+                "BusinessIntelligence",
+                "DataAnalytics"
+              ]
             },
             "x": {
               "text": "Agree on what counts before comparing performance. The same definition must survive changes of date, report and user.",
@@ -9370,11 +9496,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Define what a metric counts, which records qualify and how to combine them. See why two reports need the same definition.",
-                "hashtags": []
+                "caption": "What belongs in a metric definition?\n\nTwo dashboards can both calculate correctly and disagree if their definitions differ.",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics",
+                  "Dashboards"
+                ]
               },
               "reddit": {
-                "title": "Shared Metric Definitions"
+                "title": "Shared Metric Definitions",
+                "body": "Specify what one row represents. A buyer can purchase several passes, so buyer and pass counts can differ.\n\nWhat belongs in a metric definition?",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics"
+                ]
               },
               "x": {
                 "text": "Define what a metric counts, which records qualify and how to combine them. See why two reports need the same definition.",
@@ -10082,11 +10217,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Build a capacity KPI for 90 paid passes out of 125 places. See why 72% capacity use represents 94.7% of the target.",
-                "hashtags": []
+                "caption": "When does a measure become a KPI?\n\nA key performance indicator links a measured result to an objective and shows how much action is needed.",
+                "hashtags": [
+                  "KPIs",
+                  "BusinessIntelligence",
+                  "DataAnalytics"
+                ]
               },
               "reddit": {
-                "title": "KPIs and Performance Measurement"
+                "title": "KPIs and Performance Measurement",
+                "body": "The studio wants to fill at least 95 of 125 places. Its target utilisation is 76%.\n\nWhen does a measure become a KPI?",
+                "hashtags": [
+                  "KPIs",
+                  "BusinessIntelligence"
+                ]
               },
               "x": {
                 "text": "Build a capacity KPI for 90 paid passes out of 125 places. See why 72% capacity use represents 94.7% of the target.",
@@ -10782,11 +10926,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Use a calendar to calculate MTD, QTD and YTD from paid pass sales and distinguish a calendar quarter from a rolling window.",
-                "hashtags": []
+                "caption": "When would a rolling three-month total be more useful than a calendar quarter?\n\nCalendar totals reset at fixed boundaries. A rolling three-month window moves with the reporting date.",
+                "hashtags": [
+                  "TimeIntelligence",
+                  "BusinessIntelligence",
+                  "DataAnalytics"
+                ]
               },
               "reddit": {
-                "title": "Time Intelligence: MTD, QTD and YTD"
+                "title": "Time Intelligence: MTD, QTD and YTD",
+                "body": "At 31 December, include sales since 1 December. December revenue is €900.\n\nWhen would a rolling three-month total be more useful than a calendar quarter?",
+                "hashtags": [
+                  "TimeIntelligence",
+                  "BusinessIntelligence"
+                ]
               },
               "x": {
                 "text": "Use a calendar to calculate MTD, QTD and YTD from paid pass sales and distinguish a calendar quarter from a rolling window.",
@@ -11360,11 +11513,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Connect a December dashboard to a branch report and verify that filtering to North preserves the date and the paid-sales definition.",
-                "hashtags": []
+                "caption": "How do you investigate a dashboard warning?\n\nKeep the same dates, filters and metric definition as you move from a warning to the records behind it.",
+                "hashtags": [
+                  "Dashboards",
+                  "Reports",
+                  "BusinessIntelligence"
+                ]
               },
               "reddit": {
-                "title": "Reports, Dashboards and Analytical Exploration"
+                "title": "Reports, Dashboards and Analytical Exploration",
+                "body": "Monitor a small set of indicators. The studio sold 90 passes, filling 72% of places against a 76% target.\n\nHow do you investigate a dashboard warning?",
+                "hashtags": [
+                  "Dashboards",
+                  "Reports"
+                ]
               },
               "x": {
                 "text": "Connect a December dashboard to a branch report and verify that filtering to North preserves the date and the paid-sales definition.",
@@ -11867,11 +12029,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Test access to sales records for two branch managers and the owner. Distinguish report filters from row-level security.",
-                "hashtags": []
+                "caption": "Who can see which records in a BI report?\n\nA report filter changes the view. Access rules must still apply when the user changes that view.",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics",
+                  "DataGovernance"
+                ]
               },
               "reddit": {
-                "title": "BI Governance and Security"
+                "title": "BI Governance and Security",
+                "body": "Assign responsibility for the metric and its access rules. The owner can see €300 North plus €600 South.\n\nWho can see which records in a BI report?",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics"
+                ]
               },
               "x": {
                 "text": "Test access to sales records for two branch managers and the owner. Distinguish report filters from row-level security.",
@@ -12398,11 +12569,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Trace the studio’s capacity measure from database records to a dashboard. Check why averaging branch rates gives 70% while pooling places gives 72%.",
-                "hashtags": []
+                "caption": "How does a BI stack produce a trustworthy KPI?\n\nStorage preserves the facts, the model defines their meaning and reports expose the result.",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics",
+                  "SemanticModels"
+                ]
               },
               "reddit": {
-                "title": "Business Intelligence Technology Stack"
+                "title": "Business Intelligence Technology Stack",
+                "body": "Sales have one row per paid pass. Capacity has one row per branch and month. Keep those levels separate.\n\nHow does a BI stack produce a trustworthy KPI?",
+                "hashtags": [
+                  "BusinessIntelligence",
+                  "DataAnalytics"
+                ]
               },
               "x": {
                 "text": "Trace the studio’s capacity measure from database records to a dashboard. Check why averaging branch rates gives 70% while pooling places gives 72%.",
@@ -13817,11 +13997,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "A shared model can support department dashboards, printed statements and reports inside an app. Release pipelines let teams test changes before publishing.",
-              "hashtags": []
+              "caption": "How do teams reuse BI without losing control?\n\nChoose a BI tool by how it supports shared definitions, delivery and controlled releases.",
+              "hashtags": [
+                "SelfServiceBI",
+                "BusinessIntelligence",
+                "EmbeddedAnalytics"
+              ]
             },
             "reddit": {
-              "title": "Business Intelligence · Further Reading"
+              "title": "Business Intelligence · Further Reading",
+              "body": "Two branches report different revenue. Publish one definition, limit access by branch and test both reports before release.\n\nHow do teams reuse BI without losing control?",
+              "hashtags": [
+                "SelfServiceBI",
+                "BusinessIntelligence"
+              ]
             },
             "x": {
               "text": "A shared model can support department dashboards, printed statements and reports inside an app. Release pipelines let teams test changes before publishing.",
@@ -14534,11 +14723,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Connect problem formulation, exploration, modelling and evaluation in a data science investigation, including work that needs no predictive model.",
-              "hashtags": []
+              "caption": "How does data science build evidence?\n\nThe question determines the method. A useful investigation can answer it without training a model.",
+              "hashtags": [
+                "DataScience",
+                "ScientificMethod",
+                "ResearchMethods"
+              ]
             },
             "reddit": {
-              "title": "Data Science"
+              "title": "Data Science",
+              "body": "Specify a measurable outcome, the population and what evidence would change a decision.\n\nHow does data science build evidence?",
+              "hashtags": [
+                "DataScience",
+                "ScientificMethod"
+              ]
             },
             "x": {
               "text": "Connect problem formulation, exploration, modelling and evaluation in a data science investigation, including work that needs no predictive model.",
@@ -15083,11 +15281,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Define a 30-day return, the eligible population and a fair comparison before testing hospital follow-up calls.",
-                "hashtags": []
+                "caption": "What makes a scientific question testable?\n\nThe historical increase motivates the question. A controlled comparison tests the proposed response.",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod",
+                  "ResearchMethods"
+                ]
               },
               "reddit": {
-                "title": "Scientific Problem Formulation"
+                "title": "Scientific Problem Formulation",
+                "body": "Identify eligible hospital discharges and count a readmission within 30 days once per discharge.\n\nWhat makes a scientific question testable?",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod"
+                ]
               },
               "x": {
                 "text": "Define a 30-day return, the eligible population and a fair comparison before testing hospital follow-up calls.",
@@ -15522,11 +15729,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "A pattern in past records can suggest a predictor. A separate experiment can test whether acting on it helps.",
-                "hashtags": []
+                "caption": "Would the patients most likely to return also benefit most from a follow-up call?\n\nPredicting who will return and establishing who benefits from a call require different evidence.",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod",
+                  "ResearchMethods"
+                ]
               },
               "reddit": {
-                "title": "Scientific Investigation"
+                "title": "Scientific Investigation",
+                "body": "Data mining searches groups for differences in readmission rates. A pattern suggests a hypothesis.\n\nWould the patients most likely to return also benefit most from a follow-up call?",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod"
+                ]
               },
               "x": {
                 "text": "A pattern in past records can suggest a predictor. A separate experiment can test whether acting on it helps.",
@@ -15952,11 +16168,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Compare a search across fixed groups with a decision tree. Test whether a direct age scan can reproduce the tree on 1,000 discharges.",
-                "hashtags": []
+                "caption": "How does data mining find useful patterns?\n\nA search can uncover a pattern that fits past data without improving predictions on new cases.",
+                "hashtags": [
+                  "DataMining",
+                  "DataScience",
+                  "ScientificMethod"
+                ]
               },
               "reddit": {
-                "title": "Data Mining"
+                "title": "Data Mining",
+                "body": "In an illustrative hospital dataset, 48 of 200 patients with prior admissions returned versus 72 of 800 others.\n\nHow does data mining find useful patterns?",
+                "hashtags": [
+                  "DataMining",
+                  "DataScience"
+                ]
               },
               "x": {
                 "text": "Compare a search across fixed groups with a decision tree. Test whether a direct age scan can reproduce the tree on 1,000 discharges.",
@@ -16732,11 +16957,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Estimate expected readmissions for a new group using historical rates and compare the forecast with a simple baseline.",
-                "hashtags": []
+                "caption": "How does a model learn to predict returns?\n\nThe model predicts outcomes under usual care. Measuring the effect of a new intervention takes a separate study.",
+                "hashtags": [
+                  "MachineLearning",
+                  "DataScience",
+                  "ScientificMethod"
+                ]
               },
               "reddit": {
-                "title": "Machine Learning in Data Science"
+                "title": "Machine Learning in Data Science",
+                "body": "Use prior admission as the input and a 30-day return as the outcome. Historical return rates were 24% and 9%.\n\nHow does a model learn to predict returns?",
+                "hashtags": [
+                  "MachineLearning",
+                  "DataScience"
+                ]
               },
               "x": {
                 "text": "Estimate expected readmissions for a new group using historical rates and compare the forecast with a simple baseline.",
@@ -17301,11 +17535,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Interpret a randomised comparison of follow-up calls using absolute risk reduction and a confidence interval.",
-                "hashtags": []
+                "caption": "How much does a trial result tell us?\n\nThe estimate favours calls, but the pilot is too imprecise to establish a benefit.",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod",
+                  "ResearchMethods"
+                ]
               },
               "reddit": {
-                "title": "Scientific Evaluation and Interpretation"
+                "title": "Scientific Evaluation and Interpretation",
+                "body": "In an illustrative randomised pilot, 16 of 100 usual-care patients returned versus 12 of 100 offered calls.\n\nHow much does a trial result tell us?",
+                "hashtags": [
+                  "DataScience",
+                  "ScientificMethod"
+                ]
               },
               "x": {
                 "text": "Interpret a randomised comparison of follow-up calls using absolute risk reduction and a confidence interval.",
@@ -18712,11 +18955,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "A proxy can misrepresent an outcome. Matching and comparisons over time help investigate effects, while network and security models reveal patterns in connected data.",
-              "hashtags": []
+              "caption": "How do you choose a method for an investigation?\n\nChoose the method by the claim you need to support and the assumptions your data can satisfy.",
+              "hashtags": [
+                "CausalInference",
+                "DataScience",
+                "Cybersecurity"
+              ]
             },
             "reddit": {
-              "title": "Data Science · Further Reading"
+              "title": "Data Science · Further Reading",
+              "body": "A high readmission risk identifies patients likely to return. To learn whether calls help, compare outcomes under different follow-up policies.\n\nHow do you choose a method for an investigation?",
+              "hashtags": [
+                "CausalInference",
+                "DataScience"
+              ]
             },
             "x": {
               "text": "A proxy can misrepresent an outcome. Matching and comparisons over time help investigate effects, while network and security models reveal patterns in connected data.",
@@ -19435,11 +19687,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Data engineering makes source records dependable enough for other people to reuse.",
-              "hashtags": []
+              "caption": "What does data engineering deliver?\n\nData engineering makes records dependable and reusable across the whole analytical workflow.",
+              "hashtags": [
+                "DataEngineering",
+                "DataInfrastructure",
+                "DataPipelines"
+              ]
             },
             "reddit": {
-              "title": "Data Engineering"
+              "title": "Data Engineering",
+              "body": "Bring together transactions, files, API responses, events and model outputs. Record where each came from.\n\nWhat does data engineering deliver?",
+              "hashtags": [
+                "DataEngineering",
+                "DataInfrastructure"
+              ]
             },
             "x": {
               "text": "Data engineering makes source records dependable enough for other people to reuse.",
@@ -21032,11 +21293,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Late events can change yesterday’s totals. Data contracts set expectations, recovery plans limit disruption and FinOps connects cloud spending to business value.",
-              "hashtags": []
+              "caption": "What keeps data platforms reliable as they grow?\n\nDefine what consumers can rely on, then test how the platform behaves when inputs or systems fail.",
+              "hashtags": [
+                "DataContracts",
+                "DataEngineering",
+                "FinOps"
+              ]
             },
             "reddit": {
-              "title": "Data Engineering · Further Reading"
+              "title": "Data Engineering · Further Reading",
+              "body": "An event arrives after the daily count closes. Use its event time, correct the affected day and ensure that replaying it cannot count it twice.\n\nWhat keeps data platforms reliable as they grow?",
+              "hashtags": [
+                "DataContracts",
+                "DataEngineering"
+              ]
             },
             "x": {
               "text": "Late events can change yesterday’s totals. Data contracts set expectations, recovery plans limit disruption and FinOps connects cloud spending to business value.",
@@ -21444,11 +21714,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Compare row and column storage using hospital stays. See how a report’s choice of fields affects the amount of data it reads.",
-                  "hashtags": []
+                  "caption": "Which storage design fits the workload?\n\nChoose the architecture by what must be written, read and kept consistent. A file format is only one part of that choice.",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure",
+                    "DataArchitecture"
+                  ]
                 },
                 "reddit": {
-                  "title": "Architecture and storage formats"
+                  "title": "Architecture and storage formats",
+                  "body": "A transactional database records a single discharge reliably. A stable identifier prevents repeat imports from doubling the count.\n\nWhich storage design fits the workload?",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure"
+                  ]
                 },
                 "x": {
                   "text": "Compare row and column storage using hospital stays. See how a report’s choice of fields affects the amount of data it reads.",
@@ -22083,11 +22362,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "An architecture assigns responsibility for each handoff between a source and its users.",
-                    "hashtags": []
+                    "caption": "When a transfer fails halfway through, how would you restart it without duplicating records?\n\nAt every handoff, define who owns the data, what it contains and how a failed transfer is recovered.",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure",
+                      "DataArchitecture"
+                    ]
                   },
                   "reddit": {
-                    "title": "Data Engineering Architecture"
+                    "title": "Data Engineering Architecture",
+                    "body": "Operational databases, files and APIs record events and measurements.\n\nWhen a transfer fails halfway through, how would you restart it without duplicating records?",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "x": {
                     "text": "An architecture assigns responsibility for each handoff between a source and its users.",
@@ -22559,11 +22847,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "OLTP records individual changes. OLAP compares many records at once.",
-                    "hashtags": []
+                    "caption": "Why separate transactions from analysis?\n\nSeparate heavy scans from operational updates so a reporting query does not slow down data entry.",
+                    "hashtags": [
+                      "OLTP",
+                      "OLAP",
+                      "DataEngineering"
+                    ]
                   },
                   "reddit": {
-                    "title": "OLTP vs. OLAP"
+                    "title": "OLTP vs. OLAP",
+                    "body": "Online transaction processing saves one discharge at a time. Short writes must leave a valid patient record.\n\nWhy separate transactions from analysis?",
+                    "hashtags": [
+                      "OLTP",
+                      "OLAP"
+                    ]
                   },
                   "x": {
                     "text": "OLTP records individual changes. OLAP compares many records at once.",
@@ -23093,11 +23390,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A database manages records and updates. Parquet defines how a file stores values by column.",
-                    "hashtags": []
+                    "caption": "How do data structures differ from storage formats?\n\nA file stores records. A database can also manage concurrent updates and enforce transaction rules.",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure",
+                      "DataArchitecture"
+                    ]
                   },
                   "reddit": {
-                    "title": "Data Structures and Storage Formats"
+                    "title": "Data Structures and Storage Formats",
+                    "body": "A table has typed columns. A JSON document can nest optional events. A clinical note contains free text.\n\nHow do data structures differ from storage formats?",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "x": {
                     "text": "A database manages records and updates. Parquet defines how a file stores values by column.",
@@ -23440,11 +23746,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Big Data requires scalable storage or processing to meet time and cost limits.",
-                    "hashtags": []
+                    "caption": "When does a workload need more than one machine?\n\nScale out when the workload justifies the cost of coordination, transfers and recovery.",
+                    "hashtags": [
+                      "BigData",
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "reddit": {
-                    "title": "Big Data"
+                    "title": "Big Data",
+                    "body": "Volume tells you how much to store. Velocity tells you how quickly new readings must be processed.\n\nWhen does a workload need more than one machine?",
+                    "hashtags": [
+                      "BigData",
+                      "DataEngineering"
+                    ]
                   },
                   "x": {
                     "text": "Big Data requires scalable storage or processing to meet time and cost limits.",
@@ -24014,11 +24329,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "How can two clinics avoid double-booking a slot? Explore database consistency and the storage choices behind reliable hospital reports.",
-                  "hashtags": []
+                  "caption": "How do you choose a database?\n\nStart with what must be retrieved, which rules writes must preserve and how much history analysis will scan.",
+                  "hashtags": [
+                    "Databases",
+                    "DataEngineering",
+                    "DataInfrastructure"
+                  ]
                 },
                 "reddit": {
-                  "title": "Databases and analytical storage"
+                  "title": "Databases and analytical storage",
+                  "body": "Related tables suit joins. A document can retrieve a stay and its events together. Other NoSQL stores favour keys or graph links.\n\nHow do you choose a database?",
+                  "hashtags": [
+                    "Databases",
+                    "DataEngineering"
+                  ]
                 },
                 "x": {
                   "text": "How can two clinics avoid double-booking a slot? Explore database consistency and the storage choices behind reliable hospital reports.",
@@ -24296,11 +24620,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A relational design links stays and events by ID. A document database can return the stay and its events in one read.",
-                    "hashtags": []
+                    "caption": "Which queries would lead you to choose a document database over a relational one?\n\nChoose around frequent queries. A document that is easy to retrieve may need flattening before reporting by ward.",
+                    "hashtags": [
+                      "NoSQL",
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "reddit": {
-                    "title": "NoSQL"
+                    "title": "NoSQL",
+                    "body": "Look up the status of discharge D101 directly by its identifier.\n\nWhich queries would lead you to choose a document database over a relational one?",
+                    "hashtags": [
+                      "NoSQL",
+                      "DataEngineering"
+                    ]
                   },
                   "x": {
                     "text": "A relational design links stays and events by ID. A document database can return the stay and its events in one read.",
@@ -24718,11 +25051,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "CAP asks what a replicated database can guarantee when a network failure separates its copies.",
-                    "hashtags": []
+                    "caption": "What happens when replicas lose contact?\n\nDuring a network partition, a distributed system cannot guarantee both a current, consistent answer and availability for every request.",
+                    "hashtags": [
+                      "CAPTheorem",
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "reddit": {
-                    "title": "CAP Theorem"
+                    "title": "CAP Theorem",
+                    "body": "Two clinics share a slot. The link fails and clinic A confirms a booking. Clinic B still sees the slot as free.\n\nWhat happens when replicas lose contact?",
+                    "hashtags": [
+                      "CAPTheorem",
+                      "DataEngineering"
+                    ]
                   },
                   "x": {
                     "text": "CAP asks what a replicated database can guarantee when a network failure separates its copies.",
@@ -25091,11 +25433,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "NewSQL systems distribute relational transactions across machines while preserving database rules.",
-                    "hashtags": []
+                    "caption": "How can SQL transactions span machines?\n\nNewSQL combines relational transactions with horizontal scaling. Coordination can add latency or delay a write during failure.",
+                    "hashtags": [
+                      "NewSQL",
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "reddit": {
-                    "title": "NewSQL"
+                    "title": "NewSQL",
+                    "body": "Two clinics request the same appointment. A unique constraint prevents both bookings from succeeding.\n\nHow can SQL transactions span machines?",
+                    "hashtags": [
+                      "NewSQL",
+                      "DataEngineering"
+                    ]
                   },
                   "x": {
                     "text": "NewSQL systems distribute relational transactions across machines while preserving database rules.",
@@ -25719,11 +26070,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Choose the analytical store by what readers need to do with the history of stays.",
-                    "hashtags": []
+                    "caption": "Where should analytical data live?\n\nChoose by the structure you need, the source material you must retain and how readers share updates.",
+                    "hashtags": [
+                      "DataWarehouse",
+                      "DataLake",
+                      "DataEngineering"
+                    ]
                   },
                   "reddit": {
-                    "title": "Data Warehouses, Data Lakes and Lakehouses"
+                    "title": "Data Warehouses, Data Lakes and Lakehouses",
+                    "body": "Agreed tables and definitions support repeatable SQL reports, such as a return rate based on one row per eligible stay.\n\nWhere should analytical data live?",
+                    "hashtags": [
+                      "DataWarehouse",
+                      "DataLake"
+                    ]
                   },
                   "x": {
                     "text": "Choose the analytical store by what readers need to do with the history of stays.",
@@ -26209,11 +26569,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Compare batch schedules, incremental loads and distributed processing. Learn how to rerun a discharge pipeline without counting records twice.",
-                  "hashtags": []
+                  "caption": "How should a pipeline process arriving data?\n\nDesign for the required freshness, the cost of moving data and the ability to reproduce a correct result after failure.",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure",
+                    "DataPipelines"
+                  ]
                 },
                 "reddit": {
-                  "title": "Pipelines and distributed processing"
+                  "title": "Pipelines and distributed processing",
+                  "body": "ETL cleans data before loading. ELT loads source records first and transforms them in the target system.\n\nHow should a pipeline process arriving data?",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure"
+                  ]
                 },
                 "x": {
                   "text": "Compare batch schedules, incremental loads and distributed processing. Learn how to rerun a discharge pipeline without counting records twice.",
@@ -26881,11 +27250,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "ETL and ELT differ in where the hospital transforms the records.",
-                    "hashtags": []
+                    "caption": "Where should transformation happen?\n\nThe order changes where work happens and who can see raw records. Both routes should produce the same checked counts.",
+                    "hashtags": [
+                      "DataPipelines",
+                      "ETL",
+                      "ELT"
+                    ]
                   },
                   "reddit": {
-                    "title": "ETL, ELT and Data Pipelines"
+                    "title": "ETL, ELT and Data Pipelines",
+                    "body": "Read discharges and later visits. Preserve their identifiers so a return can be linked to the correct stay.\n\nWhere should transformation happen?",
+                    "hashtags": [
+                      "DataPipelines",
+                      "ETL"
+                    ]
                   },
                   "x": {
                     "text": "ETL and ELT differ in where the hospital transforms the records.",
@@ -27488,11 +27866,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare SDMX-CSV and XML for one STATEC query. Import a local copy with Python and check the resulting rows.",
-                    "hashtags": []
+                    "caption": "How do you import comparable SDMX observations?\n\nCSV and XML can encode the same statistics. Compare the keys and values after parsing, even if the structures differ.",
+                    "hashtags": [
+                      "SDMX",
+                      "Python",
+                      "DataEngineering"
+                    ]
                   },
                   "reddit": {
-                    "title": "Importing SDMX with Python"
+                    "title": "Importing SDMX with Python",
+                    "body": "For STATEC DF_X021, request A.T for annual national totals and restrict the years to 2023–2025.\n\nHow do you import comparable SDMX observations?",
+                    "hashtags": [
+                      "SDMX",
+                      "Python"
+                    ]
                   },
                   "x": {
                     "text": "Compare SDMX-CSV and XML for one STATEC query. Import a local copy with Python and check the resulting rows.",
@@ -28088,11 +28475,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Timing tells you when to process data. Scope tells you how much to read.",
-                    "hashtags": []
+                    "caption": "When do you process data, and how much?\n\nTiming and scope are independent. A nightly batch can load only changes and still recover missed records.",
+                    "hashtags": [
+                      "BatchProcessing",
+                      "StreamProcessing",
+                      "DataEngineering"
+                    ]
                   },
                   "reddit": {
-                    "title": "Batch, Streaming and Incremental Processing"
+                    "title": "Batch, Streaming and Incremental Processing",
+                    "body": "Process a set on a schedule. A nightly job can rebuild yesterday’s report in one run.\n\nWhen do you process data, and how much?",
+                    "hashtags": [
+                      "BatchProcessing",
+                      "StreamProcessing"
+                    ]
                   },
                   "x": {
                     "text": "Timing tells you when to process data. Scope tells you how much to read.",
@@ -28632,11 +29028,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Workers can count locally before sending subtotals to the worker responsible for each ward.",
-                    "hashtags": []
+                    "caption": "How do workers calculate one grouped total?\n\nLocal aggregation reduces network traffic. For rates, combine numerators and denominators before dividing.",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure",
+                      "DataPipelines"
+                    ]
                   },
                   "reddit": {
-                    "title": "Distributed Data Processing"
+                    "title": "Distributed Data Processing",
+                    "body": "Split the discharge records across three workers. Each worker sees only part of each ward’s history.\n\nHow do workers calculate one grouped total?",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "x": {
                     "text": "Workers can count locally before sending subtotals to the worker responsible for each ward.",
@@ -29219,11 +29624,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A reliable pipeline can repeat a failed run without counting a discharge twice.",
-                    "hashtags": []
+                    "caption": "How does orchestration make a pipeline reliable?\n\nA successful retry should leave the same report as one successful first run.",
+                    "hashtags": [
+                      "Orchestration",
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "reddit": {
-                    "title": "Pipeline Orchestration and Reliability"
+                    "title": "Pipeline Orchestration and Reliability",
+                    "body": "Read discharges and ward codes in parallel. Wait for both before validating keys and computing ward totals.\n\nHow does orchestration make a pipeline reliable?",
+                    "hashtags": [
+                      "Orchestration",
+                      "DataEngineering"
+                    ]
                   },
                   "x": {
                     "text": "A reliable pipeline can repeat a failed run without counting a discharge twice.",
@@ -29672,11 +30086,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Trace a slow report back to its source, check joins and row counts, then measure performance before choosing a new data platform.",
-                  "hashtags": []
+                  "caption": "How do you design a trustworthy data platform?\n\nCompare alternatives on the same workload. Verify that faster delivery preserves meaning and access rules.",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure",
+                    "DataPlatforms"
+                  ]
                 },
                 "reddit": {
-                  "title": "Governance, performance and platform design"
+                  "title": "Governance, performance and platform design",
+                  "body": "Identify owners and document the path from each source field to the reported measure.\n\nHow do you design a trustworthy data platform?",
+                  "hashtags": [
+                    "DataEngineering",
+                    "DataInfrastructure"
+                  ]
                 },
                 "x": {
                   "text": "Trace a slow report back to its source, check joins and row counts, then measure performance before choosing a new data platform.",
@@ -30145,11 +30568,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Lineage shows how a reported number was produced. Governance assigns responsibility for its definition.",
-                    "hashtags": []
+                    "caption": "How can a reader trace and trust a measure?\n\nMetadata explains what a measure means. Lineage shows how it was built. Governance assigns responsibility.",
+                    "hashtags": [
+                      "DataGovernance",
+                      "Metadata",
+                      "DataLineage"
+                    ]
                   },
                   "reddit": {
-                    "title": "Data Governance, Metadata and Lineage"
+                    "title": "Data Governance, Metadata and Lineage",
+                    "body": "An owner sets access, quality and retention rules. Stewards apply checks and investigate exceptions.\n\nHow can a reader trace and trust a measure?",
+                    "hashtags": [
+                      "DataGovernance",
+                      "Metadata"
+                    ]
                   },
                   "x": {
                     "text": "Lineage shows how a reported number was produced. Governance assigns responsibility for its definition.",
@@ -30647,11 +31079,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A dashboard can read a saved copy, query the source or combine both.",
-                    "hashtags": []
+                    "caption": "Where does a dashboard get its answers?\n\nChoose by acceptable delay, response time and source capacity. Display the data cutoff alongside the report.",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure",
+                      "DataPlatforms"
+                    ]
                   },
                   "reddit": {
-                    "title": "Cached, live and hybrid queries"
+                    "title": "Cached, live and hybrid queries",
+                    "body": "Copy records during refresh. Filters run against the saved data quickly, but new changes wait for the next refresh.\n\nWhere does a dashboard get its answers?",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "x": {
                     "text": "A dashboard can read a saved copy, query the source or combine both.",
@@ -31162,11 +31603,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Two technology stacks should reproduce the same result from the same input.",
-                    "hashtags": []
+                    "caption": "How can two technology stacks agree on a result?\n\nBoth stacks report 120 returns per 1,000 eligible stays. Compare the same snapshot, filters and definition.",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure",
+                      "DataPlatforms"
+                    ]
                   },
                   "reddit": {
-                    "title": "Modern Data Stacks"
+                    "title": "Modern Data Stacks",
+                    "body": "Fabric and an open lakehouse both receive 1,002 rows. Remove duplicates to retain 1,000 eligible discharges.\n\nHow can two technology stacks agree on a result?",
+                    "hashtags": [
+                      "DataEngineering",
+                      "DataInfrastructure"
+                    ]
                   },
                   "x": {
                     "text": "Two technology stacks should reproduce the same result from the same input.",
@@ -32483,11 +32933,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Use missing-value grids, histograms and scatter plots to investigate data quality, unusual observations and relationships before modelling.",
-              "hashtags": []
+              "caption": "What should you learn before fitting a model?\n\nAn exploratory pattern suggests a question. Test it with independent evidence before treating it as a finding.",
+              "hashtags": [
+                "ExploratoryDataAnalysis",
+                "DataAnalysis",
+                "DataPreparation"
+              ]
             },
             "reddit": {
-              "title": "Exploratory Data Analysis (EDA)"
+              "title": "Exploratory Data Analysis (EDA)",
+              "body": "Check units, missing values, duplicates and unusual observations. Trace suspicious values back to their source.\n\nWhat should you learn before fitting a model?",
+              "hashtags": [
+                "ExploratoryDataAnalysis",
+                "DataAnalysis"
+              ]
             },
             "x": {
               "text": "Use missing-value grids, histograms and scatter plots to investigate data quality, unusual observations and relationships before modelling.",
@@ -33081,11 +33540,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Link a scale reading to the correct hospital visit, convert grams to kilograms and check for missing weights.",
-                "hashtags": []
+                "caption": "How do you combine measurements across sources?\n\nCorrect units cannot repair a wrong match. Validate both the identity of the observation and the meaning of its fields.",
+                "hashtags": [
+                  "DataQuality",
+                  "DataIntegration",
+                  "DataHarmonization"
+                ]
               },
               "reddit": {
-                "title": "Data Quality, Integration and Harmonization"
+                "title": "Data Quality, Integration and Harmonization",
+                "body": "Use a visit key and verify dates. The same patient can have two visits, so patient ID alone may match the wrong measurement.\n\nHow do you combine measurements across sources?",
+                "hashtags": [
+                  "DataQuality",
+                  "DataIntegration"
+                ]
               },
               "x": {
                 "text": "Link a scale reading to the correct hospital visit, convert grams to kilograms and check for missing weights.",
@@ -33805,11 +34273,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Remove a confirmed duplicate visit and check its effect on the mean without discarding a genuine long stay.",
-                "hashtags": []
+                "caption": "Which records should you correct or keep?\n\nRecheck counts and distributions after cleaning. Deleting unusual but valid records can bias the analysis.",
+                "hashtags": [
+                  "DataCleaning",
+                  "DataPreparation",
+                  "DataScience"
+                ]
               },
               "reddit": {
-                "title": "Data Cleaning"
+                "title": "Data Cleaning",
+                "body": "Check identifiers, missing fields, impossible dates, duplicate visits and unusually large measurements.\n\nWhich records should you correct or keep?",
+                "hashtags": [
+                  "DataCleaning",
+                  "DataPreparation"
+                ]
               },
               "x": {
                 "text": "Remove a confirmed duplicate visit and check its effect on the mean without discarding a genuine long stay.",
@@ -34487,11 +34964,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Calculate stay length, recency and prior visits using only records available at discharge.",
-                "hashtags": []
+                "caption": "How do past events become useful features?\n\nRecompute duration, recency and frequency at each cutoff. Future information would leak the answer into the inputs.",
+                "hashtags": [
+                  "FeatureEngineering",
+                  "DataPreparation",
+                  "DataScience"
+                ]
               },
               "reddit": {
-                "title": "Feature Engineering"
+                "title": "Feature Engineering",
+                "body": "Order visits by patient and time. For a prediction at discharge on 21 March, exclude later events.\n\nHow do past events become useful features?",
+                "hashtags": [
+                  "FeatureEngineering",
+                  "DataPreparation"
+                ]
               },
               "x": {
                 "text": "Calculate stay length, recency and prior visits using only records available at discharge.",
@@ -35239,11 +35725,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Impute weight, apply min–max scaling and encode a ward using rules fitted on earlier hospital visits.",
-                "hashtags": []
+                "caption": "How do you prepare new records consistently?\n\nApply the training rules unchanged to later visits. Preserve the original records and keep test data out of fitting.",
+                "hashtags": [
+                  "DataPreparation",
+                  "DataScience",
+                  "MachineLearning"
+                ]
               },
               "reddit": {
-                "title": "Feature Preparation and Transformation"
+                "title": "Feature Preparation and Transformation",
+                "body": "Five earlier weights give a median of 70 kg, a minimum of 50 and a maximum of 140. Save these values and the known wards.\n\nHow do you prepare new records consistently?",
+                "hashtags": [
+                  "DataPreparation",
+                  "DataScience"
+                ]
               },
               "x": {
                 "text": "Impute weight, apply min–max scaling and encode a ward using rules fitted on earlier hospital visits.",
@@ -36176,11 +36671,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "An analysis can miss entire groups, count the same person twice or rely on incomplete records. Each problem calls for a different remedy.",
-              "hashtags": []
+              "caption": "What can go wrong before modelling starts?\n\nA clean-looking table can still contain selection bias, false matches or leaked answers.",
+              "hashtags": [
+                "RecordLinkage",
+                "DataPreparation",
+                "MissingData"
+              ]
             },
             "reddit": {
-              "title": "Exploratory Data Analysis & Preparation · Further Reading"
+              "title": "Exploratory Data Analysis & Preparation · Further Reading",
+              "body": "A survey of current subscribers misses people who cancelled. Better matching can remove duplicates but cannot recover the missing group.\n\nWhat can go wrong before modelling starts?",
+              "hashtags": [
+                "RecordLinkage",
+                "DataPreparation"
+              ]
             },
             "x": {
               "text": "An analysis can miss entire groups, count the same person twice or rely on incomplete records. Each problem calls for a different remedy.",
@@ -36616,11 +37120,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Explore how descriptive statistics summarise observations, inference quantifies uncertainty and models estimate outcomes.",
-              "hashtags": []
+              "caption": "What can statistics tell us about data?\n\nDistinguish a fact about observed records from an estimate about a population or a prediction for a new case.",
+              "hashtags": [
+                "Statistics",
+                "DataScience",
+                "StatisticalAnalysis"
+              ]
             },
             "reddit": {
-              "title": "Statistics"
+              "title": "Statistics",
+              "body": "Of 100 visitors, 45 complete a form. The observed rate is 45%. A new sample can give a different rate even if the underlying chance stays fixed.\n\nWhat can statistics tell us about data?",
+              "hashtags": [
+                "Statistics",
+                "DataScience"
+              ]
             },
             "x": {
               "text": "Explore how descriptive statistics summarise observations, inference quantifies uncertainty and models estimate outcomes.",
@@ -37990,11 +38503,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Likelihood and Bayesian inference estimate unknown quantities. Multiple comparisons identify group differences, while survival and count models describe events over time.",
-              "hashtags": []
+              "caption": "Which statistical method fits the question?\n\nStart with the outcome, sampling design and uncertainty you need to quantify.",
+              "hashtags": [
+                "BayesianInference",
+                "Statistics",
+                "SurvivalAnalysis"
+              ]
             },
             "reddit": {
-              "title": "Statistics · Further Reading"
+              "title": "Statistics · Further Reading",
+              "body": "Testing 20 independent true null hypotheses at 5% gives a 1 − 0.95²⁰ ≈ 64% chance of at least one false positive.\n\nWhich statistical method fits the question?",
+              "hashtags": [
+                "BayesianInference",
+                "Statistics"
+              ]
             },
             "x": {
               "text": "Likelihood and Bayesian inference estimate unknown quantities. Multiple comparisons identify group differences, while survival and count models describe events over time.",
@@ -38356,11 +38878,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Use six observations to compare the mean and range, then explore distribution shape, outliers, covariance and correlation.",
-                  "hashtags": []
+                  "caption": "How do you describe a dataset beyond its mean?\n\nUse summaries alongside plots. Two datasets can share a mean and still differ in spread, shape or relationships.",
+                  "hashtags": [
+                    "DescriptiveStatistics",
+                    "Statistics",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Descriptive Statistics"
+                  "title": "Descriptive Statistics",
+                  "body": "Replace 10 with 40 in the six values below. The mean rises from 6 to 11, the median stays at 6 and the range jumps from 8 to 38.\n\nHow do you describe a dataset beyond its mean?",
+                  "hashtags": [
+                    "DescriptiveStatistics",
+                    "Statistics"
+                  ]
                 },
                 "x": {
                   "text": "Use six observations to compare the mean and range, then explore distribution shape, outliers, covariance and correlation.",
@@ -38995,11 +39526,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Read a box plot from sorted values. Calculate the median, quartiles, outlier fences, variance and standard deviation.",
-                    "hashtags": []
+                    "caption": "How much of the range lies outside the middle half?\n\nThe middle half spans 6 units, but the full range spans 46. The whiskers end at 0 and 14.",
+                    "hashtags": [
+                      "DescriptiveStatistics",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Descriptive Statistics, Position and Dispersion"
+                    "title": "Descriptive Statistics, Position and Dispersion",
+                    "body": "The range runs from −12 to 34, a span of 46. The middle half spans 4 to 10, with median 7. The fences are −5 and 19. Four values lie outside them.\n\nHow much of the range lies outside the middle half?",
+                    "hashtags": [
+                      "DescriptiveStatistics",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Read a box plot from sorted values. Calculate the median, quartiles, outlier fences, variance and standard deviation.",
@@ -39472,11 +40012,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare long tails and symmetric distributions to see what skewness and excess kurtosis reveal beyond the mean and standard deviation.",
-                    "hashtags": []
+                    "caption": "What do the tails tell you about shape?\n\nSymmetry can cancel cubed deviations while extreme values still affect fourth powers. Small samples give unstable estimates.",
+                    "hashtags": [
+                      "DistributionShape",
+                      "Skewness",
+                      "Kurtosis"
+                    ]
                   },
                   "reddit": {
-                    "title": "Distribution Shape — Skewness and Kurtosis"
+                    "title": "Distribution Shape — Skewness and Kurtosis",
+                    "body": "Subtract the mean and divide by the standard deviation so observations can be compared on a common scale.\n\nWhat do the tails tell you about shape?",
+                    "hashtags": [
+                      "DistributionShape",
+                      "Skewness"
+                    ]
                   },
                   "x": {
                     "text": "Compare long tails and symmetric distributions to see what skewness and excess kurtosis reveal beyond the mean and standard deviation.",
@@ -40010,11 +40559,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Replace one observation and compare the effect on the mean, median and median absolute deviation. Use the IQR to flag unusual values.",
-                    "hashtags": []
+                    "caption": "How do you judge an unusual observation?\n\nA flag calls for a source check. Keep valid extremes and show how much they affect the conclusion.",
+                    "hashtags": [
+                      "RobustStatistics",
+                      "Outliers",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Standardisation, Outliers and Robust Statistics"
+                    "title": "Standardisation, Outliers and Robust Statistics",
+                    "body": "A z-score measures distance from the mean in standard deviations. With mean 6 and SD 2.90, a value of 10 scores about 1.38.\n\nHow do you judge an unusual observation?",
+                    "hashtags": [
+                      "RobustStatistics",
+                      "Outliers"
+                    ]
                   },
                   "x": {
                     "text": "Replace one observation and compare the effect on the mean, median and median absolute deviation. Use the IQR to flag unusual values.",
@@ -40605,11 +41163,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Follow six paired observations from deviations around each mean to sample covariance and Pearson’s correlation coefficient.",
-                    "hashtags": []
+                    "caption": "How do two variables move together?\n\nInspect the scatterplot. Outliers and curves can mislead, and a correlation cannot establish cause.",
+                    "hashtags": [
+                      "Covariance",
+                      "Correlation",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Covariance and Correlation"
+                    "title": "Covariance and Correlation",
+                    "body": "Multiply paired deviations from their means and sum them. Divide by n − 1 for sample covariance. Its sign gives direction.\n\nHow do two variables move together?",
+                    "hashtags": [
+                      "Covariance",
+                      "Correlation"
+                    ]
                   },
                   "x": {
                     "text": "Follow six paired observations from deviations around each mean to sample covariance and Pearson’s correlation coefficient.",
@@ -41010,11 +41577,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Start with two coin tosses, count outcomes and connect event probabilities to conditional probability, random variables and distributions.",
-                  "hashtags": []
+                  "caption": "Why do we add probabilities for some variables and calculate areas for others?\n\nA distribution assigns probabilities to values. Use sums for discrete outcomes and areas for continuous ranges.",
+                  "hashtags": [
+                    "Probability",
+                    "Distributions",
+                    "Statistics"
+                  ]
                 },
                 "reddit": {
-                  "title": "Probability and Distributions"
+                  "title": "Probability and Distributions",
+                  "body": "Number of heads in two tosses      0 heads  ·  25%          1 head  ·  50%          2 heads  ·  25%\n\nWhy do we add probabilities for some variables and calculate areas for others?",
+                  "hashtags": [
+                    "Probability",
+                    "Distributions"
+                  ]
                 },
                 "x": {
                   "text": "Start with two coin tosses, count outcomes and connect event probabilities to conditional probability, random variables and distributions.",
@@ -41477,11 +42053,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Count outcomes for two coin tosses. Use complements and the addition rule to combine events without counting an outcome twice.",
-                    "hashtags": []
+                    "caption": "How do you combine probabilities without double counting?\n\nIndependent events can overlap. Mutually exclusive events cannot occur together.",
+                    "hashtags": [
+                      "Probability",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Probability Fundamentals"
+                    "title": "Probability Fundamentals",
+                    "body": "For two independent fair tosses, HH, HT, TH and TT are equally likely. The first toss is heads in two of four cases.\n\nHow do you combine probabilities without double counting?",
+                    "hashtags": [
+                      "Probability",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Count outcomes for two coin tosses. Use complements and the addition rule to combine events without counting an outcome twice.",
@@ -41984,11 +42569,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Use a two-way table to distinguish joint, marginal and conditional probability. See how restricting the denominator changes the result.",
-                    "hashtags": []
+                    "caption": "Which denominator belongs to each probability?\n\nConditioning changes the reference group. Write down who is in the denominator before dividing.",
+                    "hashtags": [
+                      "ConditionalProbability",
+                      "JointProbability",
+                      "MarginalProbability"
+                    ]
                   },
                   "reddit": {
-                    "title": "Joint, Marginal and Conditional Probability"
+                    "title": "Joint, Marginal and Conditional Probability",
+                    "body": "Of 1,000 people, 90 have condition D and a positive test. The probability of both events is 90 ÷ 1,000 = 9%.\n\nWhich denominator belongs to each probability?",
+                    "hashtags": [
+                      "ConditionalProbability",
+                      "JointProbability"
+                    ]
                   },
                   "x": {
                     "text": "Use a two-way table to distinguish joint, marginal and conditional probability. See how restricting the denominator changes the result.",
@@ -42413,11 +43007,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Follow 1,000 people through a probability tree and see how the base rate changes the probability of a condition after a positive result.",
-                    "hashtags": []
+                    "caption": "How does a positive result update a probability?\n\nThe chance of D after a positive depends on the starting prevalence as well as both test rates.",
+                    "hashtags": [
+                      "BayesTheorem",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Bayes’ Theorem"
+                    "title": "Bayes’ Theorem",
+                    "body": "In an illustrative group of 1,000 people, 100 have condition D. The starting probability is 10%.\n\nHow does a positive result update a probability?",
+                    "hashtags": [
+                      "BayesTheorem",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Follow 1,000 people through a probability tree and see how the base rate changes the probability of a condition after a positive result.",
@@ -42900,11 +43503,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Turn two coin tosses into a count of heads, then use the possible values and their probabilities to calculate expectation and variance.",
-                    "hashtags": []
+                    "caption": "How does a random variable turn outcomes into an average?\n\nExpected value describes the long-run average. An individual pair of tosses may still give zero or two heads.",
+                    "hashtags": [
+                      "RandomVariables",
+                      "ExpectedValue",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Random Variables and Expected Value"
+                    "title": "Random Variables and Expected Value",
+                    "body": "Let X count heads in two independent fair tosses. TT gives 0, HT and TH give 1, and HH gives 2.\n\nHow does a random variable turn outcomes into an average?",
+                    "hashtags": [
+                      "RandomVariables",
+                      "ExpectedValue"
+                    ]
                   },
                   "x": {
                     "text": "Turn two coin tosses into a count of heads, then use the possible values and their probabilities to calculate expectation and variance.",
@@ -43546,11 +44158,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare probability mass, density, cumulative probability, survival and quantile functions for discrete and continuous variables.",
-                    "hashtags": []
+                    "caption": "Which function answers your probability question?\n\nExactly five heads has probability 24.6%. At most five includes every smaller count as well.",
+                    "hashtags": [
+                      "Probability",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Probability Distribution Functions"
+                    "title": "Probability Distribution Functions",
+                    "body": "The PMF gives the probability of a discrete count. The PDF gives continuous density. Area under it gives interval probability.\n\nWhich function answers your probability question?",
+                    "hashtags": [
+                      "Probability",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Compare probability mass, density, cumulative probability, survival and quantile functions for discrete and continuous variables.",
@@ -44206,11 +44827,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Match count and measurement data to Bernoulli, binomial, Poisson, uniform, normal and Student’s t distributions.",
-                    "hashtags": []
+                    "caption": "Which distribution matches the process?\n\nCheck possible values, independence and how observations arise before choosing a distribution by its shape.",
+                    "hashtags": [
+                      "Distributions",
+                      "Probability",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Probability Distributions"
+                    "title": "Probability Distributions",
+                    "body": "Bernoulli models a single yes or no. Binomial counts successes in a fixed number of independent trials with the same chance.\n\nWhich distribution matches the process?",
+                    "hashtags": [
+                      "Distributions",
+                      "Probability"
+                    ]
                   },
                   "x": {
                     "text": "Match count and measurement data to Bernoulli, binomial, Poisson, uniform, normal and Student’s t distributions.",
@@ -44687,11 +45317,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare the normal, t, chi-square and F distributions. Identify which tail areas matter for each statistical test.",
-                    "hashtags": []
+                    "caption": "Why do different tests use different reference curves?\n\nThe null model sets the curve. The test statistic and alternative determine which tail areas give the p-value.",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience",
+                      "StatisticalAnalysis"
+                    ]
                   },
                   "reddit": {
-                    "title": "Statistical Reference Distributions"
+                    "title": "Statistical Reference Distributions",
+                    "body": "Compare a mean with a reference using an estimated standard error. For one sample of size n, use n − 1 degrees of freedom.\n\nWhy do different tests use different reference curves?",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "x": {
                     "text": "Compare the normal, t, chi-square and F distributions. Identify which tail areas matter for each statistical test.",
@@ -45083,11 +45722,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Use clinic waiting times to connect random sampling, the standard error of a mean and the uncertainty in a population estimate.",
-                  "hashtags": []
+                  "caption": "How can a sample tell us about a population?\n\nA large sample can reduce random error while leaving systematic selection bias intact.",
+                  "hashtags": [
+                    "StatisticalInference",
+                    "Sampling",
+                    "Statistics"
+                  ]
                 },
                 "reddit": {
-                  "title": "Sampling and Statistical Inference"
+                  "title": "Sampling and Statistical Inference",
+                  "body": "For 100 visits the sample mean is 18 minutes. A sample standard deviation of 10 minutes gives a standard error of 1 minute.\n\nHow can a sample tell us about a population?",
+                  "hashtags": [
+                    "StatisticalInference",
+                    "Sampling"
+                  ]
                 },
                 "x": {
                   "text": "Use clinic waiting times to connect random sampling, the standard error of a mean and the uncertainty in a population estimate.",
@@ -45661,11 +46309,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare simple random, systematic, stratified and cluster sampling using the same population. Identify sources of selection and non-response bias.",
-                    "hashtags": []
+                    "caption": "How should you select 12 of 48 patients?\n\nCheck who is missing from the register or unlikely to respond. Random sampling cannot repair missing coverage.",
+                    "hashtags": [
+                      "SamplingMethods",
+                      "Sampling",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Sampling Methods"
+                    "title": "Sampling Methods",
+                    "body": "Draw 12 distinct patients at random from the complete register. Every possible set of 12 has the same chance.\n\nHow should you select 12 of 48 patients?",
+                    "hashtags": [
+                      "SamplingMethods",
+                      "Sampling"
+                    ]
                   },
                   "x": {
                     "text": "Compare simple random, systematic, stratified and cluster sampling using the same population. Identify sources of selection and non-response bias.",
@@ -46251,11 +46908,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare individual waits with sample means. See how sample size affects the standard error of a mean or proportion.",
-                    "hashtags": []
+                    "caption": "How precise is a sample mean?\n\nStandard deviation describes variation between visits. Standard error describes uncertainty in the estimated average.",
+                    "hashtags": [
+                      "SamplingDistributions",
+                      "StandardError",
+                      "Sampling"
+                    ]
                   },
                   "reddit": {
-                    "title": "Population, Sampling Distributions and Standard Error"
+                    "title": "Population, Sampling Distributions and Standard Error",
+                    "body": "The horizontal scale stays fixed. The mean is 10 minutes and the standard error drops from 10 to 5 to 1.83 as sample size increases.\n\nHow precise is a sample mean?",
+                    "hashtags": [
+                      "SamplingDistributions",
+                      "StandardError"
+                    ]
                   },
                   "x": {
                     "text": "Compare individual waits with sample means. See how sample size affects the standard error of a mean or proportion.",
@@ -46727,11 +47393,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "See why averages stabilise and how their sampling distribution becomes more nearly normal, even when individual waits are skewed.",
-                    "hashtags": []
+                    "caption": "What changes as the sample grows?\n\nThe mean’s standard error is σ ÷ √n. Quadrupling the sample halves the error without changing individual variability.",
+                    "hashtags": [
+                      "LawOfLargeNumbers",
+                      "CentralLimitTheorem",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Law of Large Numbers and Central Limit Theorem"
+                    "title": "Law of Large Numbers and Central Limit Theorem",
+                    "body": "Independent draws from the same population can remain highly skewed even when you collect many more of them.\n\nWhat changes as the sample grows?",
+                    "hashtags": [
+                      "LawOfLargeNumbers",
+                      "CentralLimitTheorem"
+                    ]
                   },
                   "x": {
                     "text": "See why averages stabilise and how their sampling distribution becomes more nearly normal, even when individual waits are skewed.",
@@ -47294,11 +47969,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Build a t interval and a bootstrap percentile interval from eight waits. See why the two methods can disagree about seven minutes.",
-                    "hashtags": []
+                    "caption": "Same eight waits. Why does only one interval include 7 minutes?\n\nThe t interval includes 7 minutes. The bootstrap interval excludes it. With only eight waits, the method matters.",
+                    "hashtags": [
+                      "Bootstrapping",
+                      "ConfidenceIntervals",
+                      "Bootstrap"
+                    ]
                   },
                   "reddit": {
-                    "title": "Bootstrapping and Confidence Intervals"
+                    "title": "Bootstrapping and Confidence Intervals",
+                    "body": "Eight waits average 11 minutes. The 95% t interval runs from 6.90 to 15.10 minutes. The bootstrap interval runs from 7.75 to 14.25. Only the first includes 7.\n\nSame eight waits. Why does only one interval include 7 minutes?",
+                    "hashtags": [
+                      "Bootstrapping",
+                      "ConfidenceIntervals"
+                    ]
                   },
                   "x": {
                     "text": "Build a t interval and a bootstrap percentile interval from eight waits. See why the two methods can disagree about seven minutes.",
@@ -47726,11 +48410,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Plan a test from the study design through the choice of statistic. Compare methods for means, proportions, counts and ranked outcomes.",
-                  "hashtags": []
+                  "caption": "How do you design a fair test of a difference?\n\nStatistical evidence for a difference and evidence that the gain is worth the cost are separate decisions.",
+                  "hashtags": [
+                    "HypothesisTesting",
+                    "ExperimentalDesign",
+                    "Statistics"
+                  ]
                 },
                 "reddit": {
-                  "title": "Hypothesis Testing and Experimental Design"
+                  "title": "Hypothesis Testing and Experimental Design",
+                  "body": "The numbered guide runs from a one-sample test through power, design, group comparisons and A/B testing to test selection.\n\nHow do you design a fair test of a difference?",
+                  "hashtags": [
+                    "HypothesisTesting",
+                    "ExperimentalDesign"
+                  ]
                 },
                 "x": {
                   "text": "Plan a test from the study design through the choice of statistic. Compare methods for means, proportions, counts and ranked outcomes.",
@@ -48393,11 +49086,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Work through a one-sample test from the null hypothesis to a p-value. Compare left-tailed, right-tailed and two-sided alternatives.",
-                    "hashtags": []
+                    "caption": "Does the mean wait differ from seven minutes?\n\nAt a 5% threshold the evidence is insufficient to reject seven minutes. Equality remains unproven.",
+                    "hashtags": [
+                      "HypothesisTesting",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Hypothesis Testing — One-Sample Mean"
+                    "title": "Hypothesis Testing — One-Sample Mean",
+                    "body": "For eight waits, the test statistic is 2.31. The two-sided p-value of 5.42% exceeds 5%, so the data are insufficient to reject a mean of seven.\n\nDoes the mean wait differ from seven minutes?",
+                    "hashtags": [
+                      "HypothesisTesting",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Work through a one-sample test from the null hypothesis to a p-value. Compare left-tailed, right-tailed and two-sided alternatives.",
@@ -48942,11 +49644,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare false positives, missed effects and statistical power. See how effect size, sample size and variability affect study planning.",
-                    "hashtags": []
+                    "caption": "How many observations do you need to detect a change?\n\nChoose the smallest meaningful effect and test direction before calculating the sample size.",
+                    "hashtags": [
+                      "StatisticalPower",
+                      "EffectSize",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Statistical Power and Effect Size"
+                    "title": "Statistical Power and Effect Size",
+                    "body": "A worthwhile difference of 5 days divided by a common standard deviation of 10 days gives Cohen’s d = 0.5.\n\nHow many observations do you need to detect a change?",
+                    "hashtags": [
+                      "StatisticalPower",
+                      "EffectSize"
+                    ]
                   },
                   "x": {
                     "text": "Compare false positives, missed effects and statistical power. See how effect size, sample size and variability affect study planning.",
@@ -49536,11 +50247,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Distinguish observational studies from randomised experiments and see how blocking, controls and factorial designs address different questions.",
-                    "hashtags": []
+                    "caption": "Does treatment B shorten recovery, or were its patients less ill?\n\nIf severity influences both treatment and recovery, a difference in outcomes may reflect which patients received each treatment.",
+                    "hashtags": [
+                      "ExperimentalDesign",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Experimental Design"
+                    "title": "Experimental Design",
+                    "body": "In the illustrative observational groups, A has 3 mild cases and B has 9. One random allocation gives 7 and 5. Severity may affect recovery. Random assignment balances groups on average.\n\nDoes treatment B shorten recovery, or were its patients less ill?",
+                    "hashtags": [
+                      "ExperimentalDesign",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Distinguish observational studies from randomised experiments and see how blocking, controls and factorial designs address different questions.",
@@ -49959,11 +50679,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare independent and paired t-tests using recovery times. See why the same difference in means can have a different standard error.",
-                    "hashtags": []
+                    "caption": "Are the two groups independent or paired?\n\nChoose the test from how the observations were collected. Matching rows after seeing the results does not create pairs.",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience",
+                      "StatisticalAnalysis"
+                    ]
                   },
                   "reddit": {
-                    "title": "Comparing Two Means"
+                    "title": "Comparing Two Means",
+                    "body": "For unrelated groups, Welch’s t-test compares the two means using both group variances and sample sizes.\n\nAre the two groups independent or paired?",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "x": {
                     "text": "Compare independent and paired t-tests using recovery times. See why the same difference in means can have a different standard error.",
@@ -50350,11 +51079,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare booking completion rates of 45% and 60%. Calculate the percentage-point difference and test whether the population rates differ.",
-                    "hashtags": []
+                    "caption": "How do two completion rates differ?\n\nState both the reference rate and the absolute change. A 15-point rise and a 33% lift describe the same result.",
+                    "hashtags": [
+                      "Proportions",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Comparing Proportions"
+                    "title": "Comparing Proportions",
+                    "body": "45 of 100 visitors complete A and 60 of 100 complete B. The difference is 60% − 45% = 15 percentage points.\n\nHow do two completion rates differ?",
+                    "hashtags": [
+                      "Proportions",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Compare booking completion rates of 45% and 60%. Calculate the percentage-point difference and test whether the population rates differ.",
@@ -50761,11 +51499,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare observed and expected booking counts in a contingency table and calculate each cell’s contribution to the chi-square statistic.",
-                    "hashtags": []
+                    "caption": "Are category counts consistent with independence?\n\nThe p-value is about 0.034. Inspect the rates to see the direction of the association.",
+                    "hashtags": [
+                      "ChiSquareTest",
+                      "ChiSquare",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Chi-Square Tests"
+                    "title": "Chi-Square Tests",
+                    "body": "Page A had 45 completions and 55 failures. Page B had 60 completions and 40 failures.\n\nAre category counts consistent with independence?",
+                    "hashtags": [
+                      "ChiSquareTest",
+                      "ChiSquare"
+                    ]
                   },
                   "x": {
                     "text": "Compare observed and expected booking counts in a contingency table and calculate each cell’s contribution to the chi-square statistic.",
@@ -51195,11 +51942,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Split variation into differences between treatments and variation within groups, then calculate the F statistic for three recovery-time samples.",
-                    "hashtags": []
+                    "caption": "Do the group means differ more than noise suggests?\n\nA significant overall test would indicate at least one difference. Follow-up comparisons identify which groups differ.",
+                    "hashtags": [
+                      "ANOVA",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "One-Way Analysis of Variance (ANOVA)"
+                    "title": "One-Way Analysis of Variance (ANOVA)",
+                    "body": "One-way ANOVA compares the spread of group means with variation among observations inside each group.\n\nDo the group means differ more than noise suggests?",
+                    "hashtags": [
+                      "ANOVA",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Split variation into differences between treatments and variation within groups, then calculate the F statistic for three recovery-time samples.",
@@ -51638,11 +52394,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Rank observations, handle tied values and choose a nonparametric test for independent groups, paired measurements or several groups.",
-                    "hashtags": []
+                    "caption": "When should you compare ranks instead of means?\n\nCheck the shape assumptions before interpreting a rank test as a difference in medians.",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience",
+                      "StatisticalAnalysis"
+                    ]
                   },
                   "reddit": {
-                    "title": "Non-Parametric Tests — Comparing Ranks"
+                    "title": "Non-Parametric Tests — Comparing Ranks",
+                    "body": "Order pooled values. Ties at positions 4 and 5 each receive rank 4.5. Ranking preserves order but loses the size of gaps.\n\nWhen should you compare ranks instead of means?",
+                    "hashtags": [
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "x": {
                     "text": "Rank observations, handle tied values and choose a nonparametric test for independent groups, paired measurements or several groups.",
@@ -52096,11 +52861,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare two booking pages and interpret a confidence interval against a minimum worthwhile gain before deciding on rollout.",
-                    "hashtags": []
+                    "caption": "Is the improvement large enough to launch?\n\nThe test supports an improvement. It leaves the minimum business target uncertain.",
+                    "hashtags": [
+                      "ABTesting",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "A/B Testing — From Assignment to Decision"
+                    "title": "A/B Testing — From Assignment to Decision",
+                    "body": "Set a minimum useful gain of five percentage points. Randomly assign 100 visitors to each booking page.\n\nIs the improvement large enough to launch?",
+                    "hashtags": [
+                      "ABTesting",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Compare two booking pages and interpret a confidence interval against a minimum worthwhile gain before deciding on rollout.",
@@ -52696,11 +53470,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Choose a statistical test by outcome type, number of groups and pairing. Check assumptions and consider alternatives for ranked data.",
-                    "hashtags": []
+                    "caption": "Which statistical test fits the study design?\n\nIdentify the outcome and independent units first. Then check the assumptions required by the test.",
+                    "hashtags": [
+                      "StatisticalTests",
+                      "TestSelection",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Statistical Test Selection"
+                    "title": "Statistical Test Selection",
+                    "body": "Compare one sample with a reference using a one-sample t-test. Use Welch’s test for independent groups and paired t for matched observations.\n\nWhich statistical test fits the study design?",
+                    "hashtags": [
+                      "StatisticalTests",
+                      "TestSelection"
+                    ]
                   },
                   "x": {
                     "text": "Choose a statistical test by outcome type, number of groups and pairing. Check assumptions and consider alternatives for ranked data.",
@@ -53078,11 +53861,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Compare a mean baseline with a fitted line, quantify uncertainty in its slope and use residuals to assess the fit.",
-                  "hashtags": []
+                  "caption": "How do you know whether a model adds information?\n\nA closer fit to training data can coexist with poor predictions. Choose the model for its intended use.",
+                  "hashtags": [
+                    "StatisticalModelling",
+                    "Statistics",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Statistical Modelling"
+                  "title": "Statistical Modelling",
+                  "body": "For X = 4 the baseline is 6, the fitted value is 6.51 and the observed value is 5, giving a residual of -1.51.\n\nHow do you know whether a model adds information?",
+                  "hashtags": [
+                    "StatisticalModelling",
+                    "Statistics"
+                  ]
                 },
                 "x": {
                   "text": "Compare a mean baseline with a fitted line, quantify uncertainty in its slope and use residuals to assess the fit.",
@@ -53724,11 +54516,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Calculate a regression line from six paired values. Read the slope and intercept, predict a response and measure its residual.",
-                    "hashtags": []
+                    "caption": "How does a straight line summarise a relationship?\n\nLeast squares chooses the line with the smallest sum of squared residuals. The slope describes association.",
+                    "hashtags": [
+                      "SimpleLinearRegression",
+                      "LinearRegression",
+                      "Regression"
+                    ]
                   },
                   "reddit": {
-                    "title": "Simple Linear Regression"
+                    "title": "Simple Linear Regression",
+                    "body": "Divide sample covariance by the variance of X. Here 3.60 ÷ 3.50 ≈ 1.03 units of Y for each additional unit of X.\n\nHow does a straight line summarise a relationship?",
+                    "hashtags": [
+                      "SimpleLinearRegression",
+                      "LinearRegression"
+                    ]
                   },
                   "x": {
                     "text": "Calculate a regression line from six paired values. Read the slope and intercept, predict a response and measure its residual.",
@@ -54158,11 +54959,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Estimate a slope’s standard error and confidence interval. Compare uncertainty about the mean response with uncertainty for one new observation.",
-                    "hashtags": []
+                    "caption": "How uncertain is a fitted regression line?\n\nExact textbook t intervals rely on a linear mean and independent normal errors with constant variance.",
+                    "hashtags": [
+                      "Regression",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Regression Inference and Assumptions"
+                    "title": "Regression Inference and Assumptions",
+                    "body": "Use the estimated slope and its standard error to build a t interval. With six observations the example interval includes zero.\n\nHow uncertain is a fitted regression line?",
+                    "hashtags": [
+                      "Regression",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Estimate a slope’s standard error and confidence interval. Compare uncertainty about the mean response with uncertainty for one new observation.",
@@ -54679,11 +55489,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare a fitted line with a mean baseline using R², then inspect residual patterns for curvature and changing variability.",
-                    "hashtags": []
+                    "caption": "How much does the fitted line improve on the mean?\n\nA high R² does not guarantee reliable predictions. Check performance on observations kept out of fitting.",
+                    "hashtags": [
+                      "ModelFit",
+                      "Regression",
+                      "Statistics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Regression Diagnostics and Model Fit"
+                    "title": "Regression Diagnostics and Model Fit",
+                    "body": "The sum of squared residuals falls from 42 to 23.49, so the line explains 44.1% of the variation. Three examples show random scatter, curvature and increasing spread.\n\nHow much does the fitted line improve on the mean?",
+                    "hashtags": [
+                      "ModelFit",
+                      "Regression"
+                    ]
                   },
                   "x": {
                     "text": "Compare a fitted line with a mean baseline using R², then inspect residual patterns for curvature and changing variability.",
@@ -55236,11 +56055,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Interpret a coefficient while holding other predictors fixed. Explore interaction terms and the effect of correlated predictors.",
-                    "hashtags": []
+                    "caption": "What does a slope mean with several predictors?\n\nState which variables are fixed and whether the effect changes across groups. An adjusted association alone cannot show cause.",
+                    "hashtags": [
+                      "Regression",
+                      "Statistics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Multiple Linear Regression"
+                    "title": "Multiple Linear Regression",
+                    "body": "One outcome depends on two or more predictors. The example holds Z fixed, then shows how the age slope changes by group.\n\nWhat does a slope mean with several predictors?",
+                    "hashtags": [
+                      "Regression",
+                      "Statistics"
+                    ]
                   },
                   "x": {
                     "text": "Interpret a coefficient while holding other predictors fixed. Explore interaction terms and the effect of correlated predictors.",
@@ -56334,11 +57162,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "A chart makes a particular comparison easier to see.",
-              "hashtags": []
+              "caption": "Which chart answers the reader’s question?\n\nStart with the comparison the reader needs. Use scales, labels and colours that make it easy to see.",
+              "hashtags": [
+                "DataVisualization",
+                "VisualAnalytics",
+                "DataScience"
+              ]
             },
             "reddit": {
-              "title": "Data Visualization Principles"
+              "title": "Data Visualization Principles",
+              "body": "Use aligned dots or bars to compare categories. Sort by value when order itself has no meaning.\n\nWhich chart answers the reader’s question?",
+              "hashtags": [
+                "DataVisualization",
+                "VisualAnalytics"
+              ]
             },
             "x": {
               "text": "A chart makes a particular comparison easier to see.",
@@ -57627,11 +58464,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Violin plots reveal hidden peaks. Sankey diagrams show where quantities go, and map projections influence how large regions appear.",
-              "hashtags": []
+              "caption": "Which visual form reveals the structure of the data?\n\nChoose a chart by what its marks represent. A wide flow, a large area and a dense cluster answer different questions.",
+              "hashtags": [
+                "NetworkVisualization",
+                "DataVisualization",
+                "Cartography"
+              ]
             },
             "reddit": {
-              "title": "Data Visualization · Further Reading"
+              "title": "Data Visualization · Further Reading",
+              "body": "To compare clinics, map travel time, use a violin plot for the spread of waits and a flow diagram for referrals between sites.\n\nWhich visual form reveals the structure of the data?",
+              "hashtags": [
+                "NetworkVisualization",
+                "DataVisualization"
+              ]
             },
             "x": {
               "text": "Violin plots reveal hidden peaks. Sankey diagrams show where quantities go, and map projections influence how large regions appear.",
@@ -58041,11 +58887,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "See how position, axis limits, colour and labels affect comparisons between clinics. Check whether a chart still works in greyscale.",
-                  "hashtags": []
+                  "caption": "How do design choices shape a comparison?\n\nA reader should be able to recover the comparison even without colour or an accompanying caption.",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Visual design and accessibility"
+                  "title": "Visual design and accessibility",
+                  "body": "Use position or length for numerical comparisons. Use hue and shape for categories.\n\nHow do design choices shape a comparison?",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics"
+                  ]
                 },
                 "x": {
                   "text": "See how position, axis limits, colour and labels affect comparisons between clinics. Check whether a chart still works in greyscale.",
@@ -58615,11 +59470,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A visual encoding links a data field to something the reader can see.",
-                    "hashtags": []
+                    "caption": "How do visual marks carry numerical meaning?\n\nUse aligned position or length for precise comparisons. Label the measure and its unit directly.",
+                    "hashtags": [
+                      "VisualEncoding",
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Visual Encoding"
+                    "title": "Visual Encoding",
+                    "body": "Place clinic waits along a common scale. Dots at 20 and 30 minutes make the ten-minute gap easy to read.\n\nHow do visual marks carry numerical meaning?",
+                    "hashtags": [
+                      "VisualEncoding",
+                      "DataVisualization"
+                    ]
                   },
                   "x": {
                     "text": "A visual encoding links a data field to something the reader can see.",
@@ -59078,11 +59942,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A linear scale preserves differences. A logarithmic scale preserves ratios.",
-                    "hashtags": []
+                    "caption": "What does an equal distance on the axis mean?\n\nChoose a linear scale for absolute differences and a log scale for relative changes among positive values.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Scales and Axes"
+                    "title": "Scales and Axes",
+                    "body": "Equal steps show equal additions. The move from 500 to 1,000 residents is the same distance as 1,000 to 1,500.\n\nWhat does an equal distance on the axis mean?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "A linear scale preserves differences. A logarithmic scale preserves ratios.",
@@ -59559,11 +60432,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A palette should show whether values are ordered, differ from a reference or belong to separate groups.",
-                    "hashtags": []
+                    "caption": "How can a chart work without relying on colour?\n\nA reader who cannot distinguish two colours should still be able to identify the groups and compare their values.",
+                    "hashtags": [
+                      "Accessibility",
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Colour and Accessibility"
+                    "title": "Colour and Accessibility",
+                    "body": "Use ordered shades for longer waits, diverging colours around a target and distinct hues for unrelated categories.\n\nHow can a chart work without relying on colour?",
+                    "hashtags": [
+                      "Accessibility",
+                      "DataVisualization"
+                    ]
                   },
                   "x": {
                     "text": "A palette should show whether values are ordered, differ from a reference or belong to separate groups.",
@@ -60030,11 +60912,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A fair chart needs a defensible scale and the right unit of comparison.",
-                    "hashtags": []
+                    "caption": "How much can a change in the baseline or denominator alter the story a chart tells?\n\nThe baseline changes what readers see. The denominator changes which question the number answers.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Misleading Visualizations"
+                    "title": "Misleading Visualizations",
+                    "body": "Clinics C and D average 25 and 27 minutes. Starting bars at 24 makes the second bar look three times as long.\n\nHow much can a change in the baseline or denominator alter the story a chart tells?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "A fair chart needs a defensible scale and the right unit of comparison.",
@@ -60389,11 +61280,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Explore relationships between variables, show uncertainty with intervals and compare districts on a map while accounting for population size.",
-                  "hashtags": []
+                  "caption": "How do you add context to a chart?\n\nAdd a visual cue only when it answers a distinct question about the comparison.",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Multivariate, uncertainty and map views"
+                  "title": "Multivariate, uncertainty and map views",
+                  "body": "Use two axes for paired measurements. Distinguish groups by shape or colour and check whether each group follows the overall trend.\n\nHow do you add context to a chart?",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics"
+                  ]
                 },
                 "x": {
                   "text": "Explore relationships between variables, show uncertainty with intervals and compare districts on a map while accounting for population size.",
@@ -60910,11 +61810,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A multivariate chart keeps several measurements connected to the same observation.",
-                    "hashtags": []
+                    "caption": "How can you compare several variables at once?\n\nThe joint view identifies a busy clinic. Small multiples reveal a pattern shared across the system.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Multivariate Visualization"
+                    "title": "Multivariate Visualization",
+                    "body": "Place visits on one axis and mean waiting time on the other. Label each clinic so workload and delay can be compared together.\n\nHow can you compare several variables at once?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "A multivariate chart keeps several measurements connected to the same observation.",
@@ -61416,11 +62325,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A confidence interval estimates a population mean. A prediction interval covers one future observation under the model.",
-                    "hashtags": []
+                    "caption": "How uncertain is the average and how variable is one visit?\n\nLabel the target and confidence level. A well-estimated average can coexist with widely varying individual waits.",
+                    "hashtags": [
+                      "Uncertainty",
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Visualizing Uncertainty"
+                    "title": "Visualizing Uncertainty",
+                    "body": "Eight visits to clinic A in April averaged 28 minutes. The point marks the sample mean on the same scale as both intervals.\n\nHow uncertain is the average and how variable is one visit?",
+                    "hashtags": [
+                      "Uncertainty",
+                      "DataVisualization"
+                    ]
                   },
                   "x": {
                     "text": "A confidence interval estimates a population mean. A prediction interval covers one future observation under the model.",
@@ -61989,11 +62907,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Map shading compares rates. Proportional circles compare totals. Dots show locations.",
-                    "hashtags": []
+                    "caption": "Should a map show totals, rates or locations?\n\nFor workload, compare counts. For use relative to population, compare rates. For local clusters, show locations.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Geographical Visualization"
+                    "title": "Geographical Visualization",
+                    "body": "Shade areas by visits per 1,000 residents. District C has 30 visits among 500 residents, the highest rate at 60 per 1,000.\n\nShould a map show totals, rates or locations?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "Map shading compares rates. Proportional circles compare totals. Dots show locations.",
@@ -62408,11 +63335,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Compare filtering and highlighting, coordinate dashboard views and use annotations to explain what changed in a chart.",
-                  "hashtags": []
+                  "caption": "How does an interactive chart become a useful report?\n\nA dashboard lets the reader investigate. A clear narrative explains what the evidence already shows.",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Interactive tools, dashboards and storytelling"
+                  "title": "Interactive tools, dashboards and storytelling",
+                  "body": "Prepare records, specify the aggregation and map fields to labelled visual marks.\n\nHow does an interactive chart become a useful report?",
+                  "hashtags": [
+                    "DataVisualization",
+                    "VisualAnalytics"
+                  ]
                 },
                 "x": {
                   "text": "Compare filtering and highlighting, coordinate dashboard views and use annotations to explain what changed in a chart.",
@@ -62812,11 +63748,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Each tool has a specific job between the original visit file and the published chart.",
-                    "hashtags": []
+                    "caption": "What happens between raw records and a published chart?\n\nKeep the calculation separate from presentation so a change of plotting tool preserves the result.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Data Visualization Technology Stack"
+                    "title": "Data Visualization Technology Stack",
+                    "body": "Check dates, categories and missing values. Use SQL or a dataframe to group visits and calculate mean wait.\n\nWhat happens between raw records and a published chart?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "Each tool has a specific job between the original visit file and the published chart.",
@@ -63714,11 +64659,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Highlighting changes emphasis. Filtering changes the records used in the calculation.",
-                    "hashtags": []
+                    "caption": "What changes when you select a mark?\n\nHighlighting changes attention. Filtering changes the records behind the calculation.",
+                    "hashtags": [
+                      "InteractiveVisualization",
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "reddit": {
-                    "title": "Interactive Visualization"
+                    "title": "Interactive Visualization",
+                    "body": "Emphasise clinic B while keeping the other clinics visible. The all-clinic mean remains 26.5 minutes over 200 visits.\n\nWhat changes when you select a mark?",
+                    "hashtags": [
+                      "InteractiveVisualization",
+                      "DataVisualization"
+                    ]
                   },
                   "x": {
                     "text": "Highlighting changes emphasis. Filtering changes the records used in the calculation.",
@@ -64136,11 +65090,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A dashboard links controls to a shared set of records. A data application can also accept input and run a calculation.",
-                    "hashtags": []
+                    "caption": "How do linked dashboard views stay in sync?\n\nCheck the displayed totals after each change. Keep the same filters when opening detail and provide a reset.",
+                    "hashtags": [
+                      "Dashboards",
+                      "Dash",
+                      "DataVisualization"
+                    ]
                   },
                   "reddit": {
-                    "title": "Interactive Dashboards and Data Applications"
+                    "title": "Interactive Dashboards and Data Applications",
+                    "body": "Store the selected clinic and period once. Every chart, count and waiting-time measure reads the same selection.\n\nHow do linked dashboard views stay in sync?",
+                    "hashtags": [
+                      "Dashboards",
+                      "Dash"
+                    ]
                   },
                   "x": {
                     "text": "A dashboard links controls to a shared set of records. A data application can also accept input and run a calculation.",
@@ -64990,11 +65953,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A useful annotation states the change, its size and the period being compared.",
-                    "hashtags": []
+                    "caption": "How do you turn a chart into a defensible finding?\n\nShow the context, quantify the change and make clear what the chart leaves unanswered.",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Visual Communication and Storytelling"
+                    "title": "Visual Communication and Storytelling",
+                    "body": "Plot all four clinics from January to May. The mean wait rose from 22.5 minutes in January to 26.5 in March.\n\nHow do you turn a chart into a defensible finding?",
+                    "hashtags": [
+                      "DataVisualization",
+                      "VisualAnalytics"
+                    ]
                   },
                   "x": {
                     "text": "A useful annotation states the change, its size and the period being compared.",
@@ -65412,11 +66384,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "A model connects the records a shop enters to the figures its reports show.",
-              "hashtags": []
+              "caption": "How does a data model keep totals reliable?\n\nA reliable total depends on what each row means, how tables connect and which records the calculation includes.",
+              "hashtags": [
+                "DataModelling",
+                "DataArchitecture",
+                "DataScience"
+              ]
             },
             "reddit": {
-              "title": "Data Modelling"
+              "title": "Data Modelling",
+              "body": "Separate customers, orders and order lines. Give each a key so repeated appearances of the same customer are recognisable.\n\nHow does a data model keep totals reliable?",
+              "hashtags": [
+                "DataModelling",
+                "DataArchitecture"
+              ]
             },
             "x": {
               "text": "A model connects the records a shop enters to the figures its reports show.",
@@ -66010,11 +66991,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "A key lets the shop record an order without copying the customer’s details onto every line.",
-                "hashtags": []
+                "caption": "Why split a sales spreadsheet into related tables?\n\nSeparating facts by what determines them reduces inconsistent updates while preserving the original sale.",
+                "hashtags": [
+                  "DataModelling",
+                  "DataArchitecture",
+                  "SQL"
+                ]
               },
               "reddit": {
-                "title": "Relational Data Modelling"
+                "title": "Relational Data Modelling",
+                "body": "Store customer details once per customer and product details once per product. Keep order information separate from items.\n\nWhy split a sales spreadsheet into related tables?",
+                "hashtags": [
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "x": {
                 "text": "A key lets the shop record an order without copying the customer’s details onto every line.",
@@ -66544,11 +67534,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Cardinality describes possible matches. A join creates one output row for each matching pair.",
-                "hashtags": []
+                "caption": "When can a valid join inflate sales?\n\nCardinality tells you how many matches are possible. Filter direction determines which records remain visible.",
+                "hashtags": [
+                  "Cardinality",
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "reddit": {
-                "title": "Relationships and Cardinality"
+                "title": "Relationships and Cardinality",
+                "body": "Order 101 contains two lines. Counting joined rows counts items. Count distinct order IDs for the number of orders.\n\nWhen can a valid join inflate sales?",
+                "hashtags": [
+                  "Cardinality",
+                  "DataModelling"
+                ]
               },
               "x": {
                 "text": "Cardinality describes possible matches. A join creates one output row for each matching pair.",
@@ -67105,11 +68104,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "A dimensional model organises records for analysis. A semantic model adds business names, relationships and reusable calculations.",
-                "hashtags": []
+                "caption": "How does a star schema support a report?\n\nThe star organises records. The semantic model gives reports consistent definitions and filter behaviour.",
+                "hashtags": [
+                  "DimensionalModelling",
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "reddit": {
-                "title": "Dimensional and Semantic Data Modelling"
+                "title": "Dimensional and Semantic Data Modelling",
+                "body": "Record one row per order line with amounts and keys for the date, product and customer.\n\nHow does a star schema support a report?",
+                "hashtags": [
+                  "DimensionalModelling",
+                  "DataModelling"
+                ]
               },
               "x": {
                 "text": "A dimensional model organises records for analysis. A semantic model adds business names, relationships and reusable calculations.",
@@ -67710,11 +68718,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Dimensions describe how to group records. Measures calculate a result for each group.",
-                "hashtags": []
+                "caption": "Why does the same measure return different values?\n\nA filter changes the rows used by a measure. Averaging the line percentages can give a different margin.",
+                "hashtags": [
+                  "Measures",
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "reddit": {
-                "title": "Dimensions, Measures and Calculation Context"
+                "title": "Dimensions, Measures and Calculation Context",
+                "body": "Product and month determine which sales lines are visible. All four lines contain €400 sales and €130 profit.\n\nWhy does the same measure return different values?",
+                "hashtags": [
+                  "Measures",
+                  "DataModelling"
+                ]
               },
               "x": {
                 "text": "Dimensions describe how to group records. Measures calculate a result for each group.",
@@ -68529,11 +69546,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "Additivity depends on what the measure represents and which dimension you combine.",
-                "hashtags": []
+                "caption": "Which measures can you add safely?\n\nAdding Luxembourg’s municipal, canton and national counts together would count each resident three times.",
+                "hashtags": [
+                  "DataModelling",
+                  "DataArchitecture",
+                  "BusinessIntelligence"
+                ]
               },
               "reddit": {
-                "title": "Measure Additivity"
+                "title": "Measure Additivity",
+                "body": "Sum disjoint sales lines across products and dates. For population on one date, add municipalities once without also adding canton totals.\n\nWhich measures can you add safely?",
+                "hashtags": [
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "x": {
                 "text": "Additivity depends on what the measure represents and which dimension you combine.",
@@ -69164,11 +70190,20 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "A slowly changing dimension determines which version of a customer belongs to a sale.",
-                "hashtags": []
+                "caption": "Which region owns a sale after a customer moves?\n\nUse the stable ID for lifetime spend of €350. Use version keys to preserve historical regional totals.",
+                "hashtags": [
+                  "SlowlyChangingDimensions",
+                  "DataModelling",
+                  "DataArchitecture"
+                ]
               },
               "reddit": {
-                "title": "Historical Data and Change Management"
+                "title": "Historical Data and Change Management",
+                "body": "Keep the original region forever with Type 0. Overwrite it with the current region using Type 1, losing the previous assignment.\n\nWhich region owns a sale after a customer moves?",
+                "hashtags": [
+                  "SlowlyChangingDimensions",
+                  "DataModelling"
+                ]
               },
               "x": {
                 "text": "A slowly changing dimension determines which version of a customer belongs to a sale.",
@@ -70224,11 +71259,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Candidate keys identify records. Bridge tables connect overlapping groups, while accumulating snapshots capture the time between stages of a process.",
-              "hashtags": []
+              "caption": "How do you model relationships and change?\n\nChoose the record type by what you want to count. Two memberships can belong to one person.",
+              "hashtags": [
+                "GraphModelling",
+                "DataModelling",
+                "DimensionalModelling"
+              ]
             },
             "reddit": {
-              "title": "Data Modelling · Further Reading"
+              "title": "Data Modelling · Further Reading",
+              "body": "An order with two salespeople appears twice after a join. Use a bridge with explicit allocation weights to avoid doubling revenue.\n\nHow do you model relationships and change?",
+              "hashtags": [
+                "GraphModelling",
+                "DataModelling"
+              ]
             },
             "x": {
               "text": "Candidate keys identify records. Bridge tables connect overlapping groups, while accumulating snapshots capture the time between stages of a process.",
@@ -70902,11 +71946,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Machine Learning connects a task, a source of feedback and a model.",
-              "hashtags": []
+              "caption": "Where do neural networks and language models fit?\n\nAI names the broad field. Learning describes how a system improves, architecture describes its structure and generation describes a task.",
+              "hashtags": [
+                "MachineLearning",
+                "ArtificialIntelligence",
+                "AI"
+              ]
             },
             "reddit": {
-              "title": "Artificial Intelligence and Machine Learning"
+              "title": "Artificial Intelligence and Machine Learning",
+              "body": "Machine learning sits within artificial intelligence. Examples show regression, classification, clustering, dimension reduction and learning from rewards. Deep learning includes convolutional networks, recurrent networks and transformers.\n\nWhere do neural networks and language models fit?",
+              "hashtags": [
+                "MachineLearning",
+                "ArtificialIntelligence"
+              ]
             },
             "x": {
               "text": "Machine Learning connects a task, a source of feedback and a model.",
@@ -72702,11 +73755,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Margins and word frequencies offer different ways to classify messages. Overlapping clusters, individual predictions and group errors reveal more than a single score.",
-              "hashtags": []
+              "caption": "How can you investigate a model beyond its accuracy?\n\nModel choice, error analysis and explanations answer different questions. Check each on data representative of actual use.",
+              "hashtags": [
+                "RecommenderSystems",
+                "MachineLearning",
+                "Fairness"
+              ]
             },
             "reddit": {
-              "title": "Machine Learning · Further Reading"
+              "title": "Machine Learning · Further Reading",
+              "body": "A rare class can disappear behind high accuracy. Compare recall for each class and check whether error rates differ between groups.\n\nHow can you investigate a model beyond its accuracy?",
+              "hashtags": [
+                "RecommenderSystems",
+                "MachineLearning"
+              ]
             },
             "x": {
               "text": "Margins and word frequencies offer different ways to classify messages. Overlapping clusters, individual predictions and group errors reveal more than a single score.",
@@ -73350,11 +74412,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Training turns past observations into a rule for new cases.",
-                  "hashtags": []
+                  "caption": "How do you keep model selection separate from testing?\n\nRepeatedly tuning on the test result makes that result part of model selection.",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI",
+                    "ArtificialIntelligence"
+                  ]
                 },
                 "reddit": {
-                  "title": "Training and validation"
+                  "title": "Training and validation",
+                  "body": "Specify one observation, the target and the inputs available at the time a prediction is made.\n\nHow do you keep model selection separate from testing?",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "x": {
                   "text": "Training turns past observations into a rule for new cases.",
@@ -74019,11 +75090,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A fitted model can make predictions between observed values.",
-                    "hashtags": []
+                    "caption": "What does a supervised model learn?\n\nFeatures are available when predicting. Targets teach the model during training and let us check predictions later.",
+                    "hashtags": [
+                      "ModelTraining",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Features, Targets and Model Training"
+                    "title": "Features, Targets and Model Training",
+                    "body": "Each row pairs input features such as age with a known target such as measured blood pressure.\n\nWhat does a supervised model learn?",
+                    "hashtags": [
+                      "ModelTraining",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A fitted model can make predictions between observed values.",
@@ -74724,11 +75804,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Each split answers a different question about the model.",
-                    "hashtags": []
+                    "caption": "Why split data into three parts?\n\nThe split proportions can change. The final evaluation must remain independent of model selection.",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI",
+                      "ArtificialIntelligence"
+                    ]
                   },
                   "reddit": {
-                    "title": "Training, Validation and Testing"
+                    "title": "Training, Validation and Testing",
+                    "body": "Fit preprocessing and learn model parameters from 60% of the example data.\n\nWhy split data into three parts?",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "x": {
                     "text": "Each split answers a different question about the model.",
@@ -75314,11 +76403,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A pipeline keeps preparation consistent across training and prediction.",
-                    "hashtags": []
+                    "caption": "How does information leak into a model?\n\nA leaked answer can inflate test scores even when the final estimator never directly sees the test labels.",
+                    "hashtags": [
+                      "DataLeakage",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "ML Pipelines and Data Leakage"
+                    "title": "ML Pipelines and Data Leakage",
+                    "body": "A discharge prediction cannot use a later visit. Exclude information recorded after the prediction cutoff.\n\nHow does information leak into a model?",
+                    "hashtags": [
+                      "DataLeakage",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A pipeline keeps preparation consistent across training and prediction.",
@@ -75690,11 +76788,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Supervised models learn from cases with known outcomes.",
-                  "hashtags": []
+                  "caption": "Which classification errors would matter most in your application?\n\nUse the same held-out cases to compare methods. Choose the errors that matter before selecting a classifier.",
+                  "hashtags": [
+                    "SupervisedLearning",
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "reddit": {
-                  "title": "Supervised learning"
+                  "title": "Supervised learning",
+                  "body": "Combine features into a score and convert it to a probability. A threshold turns the probability into a class.\n\nWhich classification errors would matter most in your application?",
+                  "hashtags": [
+                    "SupervisedLearning",
+                    "MachineLearning"
+                  ]
                 },
                 "x": {
                   "text": "Supervised models learn from cases with known outcomes.",
@@ -76335,11 +77442,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Logistic regression separates the probability estimate from the decision.",
-                    "hashtags": []
+                    "caption": "How does a score become a probability and then a decision?\n\nCoefficients describe changes in log odds. The decision threshold is chosen separately to balance the costs of errors.",
+                    "hashtags": [
+                      "LogisticRegression",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Logistic Regression"
+                    "title": "Logistic Regression",
+                    "body": "A score of −3 plus 0.5 per day gives probabilities of 0.119, 0.500 and 0.731 for stays of 2, 6 and 8 days. A cutoff of 0.50 assigns classes 0, 1 and 1.\n\nHow does a score become a probability and then a decision?",
+                    "hashtags": [
+                      "LogisticRegression",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Logistic regression separates the probability estimate from the decision.",
@@ -76911,11 +78027,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A neighbour vote depends on the distance measure and the scale of each feature.",
-                    "hashtags": []
+                    "caption": "Which three neighbours decide the prediction?\n\nSmall k follows local detail. Larger k smooths predictions. Validate the choice of k, scaling and distance together.",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI",
+                      "ArtificialIntelligence"
+                    ]
                   },
                   "reddit": {
-                    "title": "Distance Measures and K-Nearest Neighbors"
+                    "title": "Distance Measures and K-Nearest Neighbors",
+                    "body": "The three nearest cases are A, B and C. A and C predict a return. For the separate distance example, moving 3 across and 4 up gives Euclidean distance 5 and Manhattan distance 7.\n\nWhich three neighbours decide the prediction?",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "x": {
                     "text": "A neighbour vote depends on the distance measure and the scale of each feature.",
@@ -77631,11 +78756,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Each tree split groups cases with more similar outcomes.",
-                    "hashtags": []
+                    "caption": "How do ensembles improve on a single tree?\n\nA single tree is easy to trace. Validate whether combining trees improves performance enough to justify added complexity.",
+                    "hashtags": [
+                      "DecisionTrees",
+                      "EnsembleLearning",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Decision Trees and Ensemble Learning"
+                    "title": "Decision Trees and Ensemble Learning",
+                    "body": "Ask a sequence of questions about features. Each split makes the child groups more alike in their outcomes. A leaf gives the prediction.\n\nHow do ensembles improve on a single tree?",
+                    "hashtags": [
+                      "DecisionTrees",
+                      "EnsembleLearning"
+                    ]
                   },
                   "x": {
                     "text": "Each tree split groups cases with more similar outcomes.",
@@ -78028,11 +79162,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Evaluation links the kind of prediction to the cost of a mistake.",
-                  "hashtags": []
+                  "caption": "How do you turn prediction errors into a model choice?\n\nSelect the model and decision rule together. The best setting depends on what the errors cost in use.",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI",
+                    "ArtificialIntelligence"
+                  ]
                 },
                 "reddit": {
-                  "title": "Evaluation and optimisation"
+                  "title": "Evaluation and optimisation",
+                  "body": "For classification, count missed positives and false alarms. For numeric predictions, measure the size of residuals.\n\nHow do you turn prediction errors into a model choice?",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "x": {
                   "text": "Evaluation links the kind of prediction to the cost of a mistake.",
@@ -78713,11 +79856,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A confusion matrix shows which cases a classifier gets wrong.",
-                    "hashtags": []
+                    "caption": "Which metric tells you how a model fails?\n\nChoose metrics for the target type and the consequences of errors. Report results on unseen observations.",
+                    "hashtags": [
+                      "ModelEvaluation",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Model Evaluation and Performance Metrics"
+                    "title": "Model Evaluation and Performance Metrics",
+                    "body": "A confusion matrix counts hits, misses, false alarms and correct negatives. With two hits, one false alarm and three misses, precision is 2/3 and recall is 2/5.\n\nWhich metric tells you how a model fails?",
+                    "hashtags": [
+                      "ModelEvaluation",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A confusion matrix shows which cases a classifier gets wrong.",
@@ -79377,11 +80529,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A threshold changes decisions while the ranking stays fixed.",
-                    "hashtags": []
+                    "caption": "What changes when the classification threshold moves?\n\nArea under the ROC curve summarises ranking across cutoffs. Choose an operating point using error costs and capacity.",
+                    "hashtags": [
+                      "Classification",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Classification Thresholds and ROC Curves"
+                    "title": "Classification Thresholds and ROC Curves",
+                    "body": "At 0.80, three of ten patients are flagged. Two return and one does not. Three other returns are missed.\n\nWhat changes when the classification threshold moves?",
+                    "hashtags": [
+                      "Classification",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A threshold changes decisions while the ranking stays fixed.",
@@ -79994,11 +81155,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Validation reveals when extra flexibility stops helping.",
-                    "hashtags": []
+                    "caption": "How much model complexity is useful?\n\nSelect complexity for performance on new observations. Training error alone rewards unnecessary flexibility.",
+                    "hashtags": [
+                      "Optimization",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Generalization and Model Optimization"
+                    "title": "Generalization and Model Optimization",
+                    "body": "A model that is too simple misses the pattern. Both training and validation errors remain high.\n\nHow much model complexity is useful?",
+                    "hashtags": [
+                      "Optimization",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Validation reveals when extra flexibility stops helping.",
@@ -80404,11 +81574,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Unsupervised learning can group observations or simplify their description.",
-                  "hashtags": []
+                  "caption": "How do you find structure without target labels?\n\nCheck sensitivity to scaling, distance and settings. A visible group on a projection may disappear in the original data.",
+                  "hashtags": [
+                    "UnsupervisedLearning",
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "reddit": {
-                  "title": "Unsupervised learning"
+                  "title": "Unsupervised learning",
+                  "body": "K-means assigns points to centres. Density-based methods connect crowded regions and can leave isolated points unassigned.\n\nHow do you find structure without target labels?",
+                  "hashtags": [
+                    "UnsupervisedLearning",
+                    "MachineLearning"
+                  ]
                 },
                 "x": {
                   "text": "Unsupervised learning can group observations or simplify their description.",
@@ -81066,11 +82245,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "K-means alternates between assigning points and moving centres.",
-                    "hashtags": []
+                    "caption": "How does k-means turn points into groups?\n\nK-means favours compact groups. Density methods and hierarchies offer alternatives when that shape is unsuitable.",
+                    "hashtags": [
+                      "Clustering",
+                      "KMeans",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Clustering"
+                    "title": "Clustering",
+                    "body": "Choose k starting centres and assign each observation to the nearest centre. Feature scales affect which centre is nearest.\n\nHow does k-means turn points into groups?",
+                    "hashtags": [
+                      "Clustering",
+                      "KMeans"
+                    ]
                   },
                   "x": {
                     "text": "K-means alternates between assigning points and moving centres.",
@@ -81407,11 +82595,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "DBSCAN builds groups from connected dense neighbourhoods.",
-                    "hashtags": []
+                    "caption": "How does DBSCAN find clusters without choosing their number?\n\nThe radius and minimum count define density. Rescaling a feature can change both the clusters and the noise labels.",
+                    "hashtags": [
+                      "DBSCAN",
+                      "Clustering",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Density-Based Clustering"
+                    "title": "Density-Based Clustering",
+                    "body": "Choose a radius and minimum count. With radius 1.1 and minimum 3 including itself, point 1 has neighbours 0, 1 and 2.\n\nHow does DBSCAN find clusters without choosing their number?",
+                    "hashtags": [
+                      "DBSCAN",
+                      "Clustering"
+                    ]
                   },
                   "x": {
                     "text": "DBSCAN builds groups from connected dense neighbourhoods.",
@@ -82384,11 +83581,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A dendrogram records the distances at which groups merge.",
-                    "hashtags": []
+                    "caption": "How does hierarchical clustering build a tree?\n\nThe tree records nested groupings. Both the linkage rule and the cut height affect the clusters you report.",
+                    "hashtags": [
+                      "Clustering",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Hierarchical Clustering"
+                    "title": "Hierarchical Clustering",
+                    "body": "At positions 0, 1, 6 and 8, the nearest pair merges at distance 1. The other pair merges at distance 2.\n\nHow does hierarchical clustering build a tree?",
+                    "hashtags": [
+                      "Clustering",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A dendrogram records the distances at which groups merge.",
@@ -83216,11 +84422,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "PCA and NMF simplify data in different ways.",
-                    "hashtags": []
+                    "caption": "How can a few components represent many features?\n\nPCA emphasises directions of variation. NMF is useful when adding interpretable parts makes sense.",
+                    "hashtags": [
+                      "DimensionalityReduction",
+                      "PCA",
+                      "NMF"
+                    ]
                   },
                   "reddit": {
-                    "title": "Dimensionality Reduction: PCA and NMF"
+                    "title": "Dimensionality Reduction: PCA and NMF",
+                    "body": "Centre the data and find perpendicular directions that capture the most variance. Component weights can be positive or negative.\n\nHow can a few components represent many features?",
+                    "hashtags": [
+                      "DimensionalityReduction",
+                      "PCA"
+                    ]
                   },
                   "x": {
                     "text": "PCA and NMF simplify data in different ways.",
@@ -83638,11 +84853,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A two-dimensional map can show local structure while distorting distances.",
-                    "hashtags": []
+                    "caption": "Can you trust the groups on a two-dimensional map?\n\nRepeat with different settings and check neighbours in the original features. Add known species labels only after fitting.",
+                    "hashtags": [
+                      "TSNE",
+                      "DimensionalityReduction",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Nonlinear Dimensionality Reduction"
+                    "title": "Nonlinear Dimensionality Reduction",
+                    "body": "Standardise the four flower measurements and project onto two linear directions. Use this as a reference.\n\nCan you trust the groups on a two-dimensional map?",
+                    "hashtags": [
+                      "TSNE",
+                      "DimensionalityReduction"
+                    ]
                   },
                   "x": {
                     "text": "A two-dimensional map can show local structure while distorting distances.",
@@ -88389,11 +89613,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Reinforcement learning connects a sequence of actions to a delayed reward.",
-                  "hashtags": []
+                  "caption": "How does an agent learn from delayed rewards?\n\nThe fastest first step can lose the race. Reinforcement learning aims to maximise expected cumulative reward.",
+                  "hashtags": [
+                    "ReinforcementLearning",
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "reddit": {
-                  "title": "Reinforcement Learning (RL)"
+                  "title": "Reinforcement Learning (RL)",
+                  "body": "An agent observes a state, chooses an action according to a policy and receives a reward and a new state.\n\nHow does an agent learn from delayed rewards?",
+                  "hashtags": [
+                    "ReinforcementLearning",
+                    "MachineLearning"
+                  ]
                 },
                 "x": {
                   "text": "Reinforcement learning connects a sequence of actions to a delayed reward.",
@@ -88953,11 +90186,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Neural networks learn intermediate representations of their inputs.",
-                  "hashtags": []
+                  "caption": "How do neural networks handle different inputs?\n\nDepth combines simpler features into richer representations. Architecture determines which input relationships are easiest to learn.",
+                  "hashtags": [
+                    "NeuralNetworks",
+                    "DeepLearning",
+                    "MachineLearning"
+                  ]
                 },
                 "reddit": {
-                  "title": "Neural networks and deep learning"
+                  "title": "Neural networks and deep learning",
+                  "body": "Each unit combines inputs using learned weights and a bias. A nonlinear activation lets layers represent more complex patterns.\n\nHow do neural networks handle different inputs?",
+                  "hashtags": [
+                    "NeuralNetworks",
+                    "DeepLearning"
+                  ]
                 },
                 "x": {
                   "text": "Neural networks learn intermediate representations of their inputs.",
@@ -89368,11 +90610,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Sigmoid maps one score to a binary probability. Softmax compares scores across alternatives.",
-                    "hashtags": []
+                    "caption": "How does a neural network compute a prediction?\n\nTraining adjusts weights to reduce loss. Prediction passes new inputs through the learned layers.",
+                    "hashtags": [
+                      "NeuralNetworks",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Neural Networks"
+                    "title": "Neural Networks",
+                    "body": "Multiply each input by its weight, add the results and include a bias. A perceptron turns the resulting score into a binary decision.\n\nHow does a neural network compute a prediction?",
+                    "hashtags": [
+                      "NeuralNetworks",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Sigmoid maps one score to a binary probability. Softmax compares scores across alternatives.",
@@ -89900,11 +91151,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Successive layers combine simple features into larger patterns.",
-                    "hashtags": []
+                    "caption": "How do many layers learn a complex pattern?\n\nDepth lets the model learn a sequence of representations from simple measurements to task-specific features.",
+                    "hashtags": [
+                      "DeepLearning",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Deep Learning"
+                    "title": "Deep Learning",
+                    "body": "In a small image, dark pixels on the left and bright pixels on the right create a vertical boundary.\n\nHow do many layers learn a complex pattern?",
+                    "hashtags": [
+                      "DeepLearning",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Successive layers combine simple features into larger patterns.",
@@ -90458,11 +91718,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A convolutional filter detects the same pattern at different locations.",
-                    "hashtags": []
+                    "caption": "How does a convolutional network read an image?\n\nReusing weights lets the same feature detector respond at different positions without learning a separate rule for every pixel.",
+                    "hashtags": [
+                      "ComputerVision",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Computer Vision and CNNs"
+                    "title": "Computer Vision and CNNs",
+                    "body": "A colour pixel has red, green and blue values. A 3 × 3 filter spanning three channels uses 27 weights and one bias.\n\nHow does a convolutional network read an image?",
+                    "hashtags": [
+                      "ComputerVision",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A convolutional filter detects the same pattern at different locations.",
@@ -90969,11 +92238,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A recurrent model carries information from earlier steps in a hidden state.",
-                    "hashtags": []
+                    "caption": "How does a recurrent network remember earlier inputs?\n\nOrder matters because each update depends on earlier state. Long-range information can fade in a simple recurrent network.",
+                    "hashtags": [
+                      "NeuralNetworks",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Recurrent Neural Networks"
+                    "title": "Recurrent Neural Networks",
+                    "body": "Read one value at a time. In the example, the new state equals the current input plus half the previous state.\n\nHow does a recurrent network remember earlier inputs?",
+                    "hashtags": [
+                      "NeuralNetworks",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A recurrent model carries information from earlier steps in a hidden state.",
@@ -91550,11 +92828,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Context changes which words are likely to come next.",
-                  "hashtags": []
+                  "caption": "How does a language model generate text?\n\nA fluent continuation can contain factual errors. Check claims against reliable sources or retrieved records.",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI",
+                    "ArtificialIntelligence"
+                  ]
                 },
                 "reddit": {
-                  "title": "Large Language Models (LLMs) and generative AI"
+                  "title": "Large Language Models (LLMs) and generative AI",
+                  "body": "Split a sentence into tokens and convert token IDs into vectors. A token may be a word, part of a word or punctuation.\n\nHow does a language model generate text?",
+                  "hashtags": [
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "x": {
                   "text": "Context changes which words are likely to come next.",
@@ -91950,11 +93237,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Word counts become more informative when we compare documents.",
-                    "hashtags": []
+                    "caption": "How does language become data a model can use?\n\nChoose a representation for the task. Keyword matching, intent classification and text generation need different information.",
+                    "hashtags": [
+                      "NaturalLanguageProcessing",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Natural Language Processing (NLP)"
+                    "title": "Natural Language Processing (NLP)",
+                    "body": "Split text into units. A lemmatiser can reduce “trains” to “train” when the word is a plural noun.\n\nHow does language become data a model can use?",
+                    "hashtags": [
+                      "NaturalLanguageProcessing",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Word counts become more informative when we compare documents.",
@@ -92641,11 +93937,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A word tagger can use an encoder to label a number using clues that come later.",
-                    "hashtags": []
+                    "caption": "How does attention turn tokens into context?\n\nAttention builds a weighted combination of value vectors. Multiple heads can capture different relationships in the same text.",
+                    "hashtags": [
+                      "Transformers",
+                      "Attention",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Transformers"
+                    "title": "Transformers",
+                    "body": "Compare a token’s query with keys from tokens it can attend to. A larger scaled score gives a position more influence.\n\nHow does attention turn tokens into context?",
+                    "hashtags": [
+                      "Transformers",
+                      "Attention"
+                    ]
                   },
                   "x": {
                     "text": "A word tagger can use an encoder to label a number using clues that come later.",
@@ -93433,11 +94738,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Language models learn patterns in text. There is no fixed size cutoff for “large”.",
-                    "hashtags": []
+                    "caption": "What does a large language model actually learn?\n\nA larger parameter count alone cannot guarantee a better answer. Evaluate the model on the intended task.",
+                    "hashtags": [
+                      "LargeLanguageModels",
+                      "LLMs",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Large Language Models (LLMs)"
+                    "title": "Large Language Models (LLMs)",
+                    "body": "Parameters store learned patterns. Pretraining a generative model repeatedly predicts tokens from context. Model size counts parameters.\n\nWhat does a large language model actually learn?",
+                    "hashtags": [
+                      "LargeLanguageModels",
+                      "LLMs"
+                    ]
                   },
                   "x": {
                     "text": "Language models learn patterns in text. There is no fixed size cutoff for “large”.",
@@ -93956,11 +95270,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Generative models use different processes to create text and images.",
-                    "hashtags": []
+                    "caption": "How do models generate text, images and audio?\n\nEvaluate the result against the request and its medium. Plausible words, details or sounds can still be wrong.",
+                    "hashtags": [
+                      "GenerativeAI",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Generative AI"
+                    "title": "Generative AI",
+                    "body": "A prompt such as “a train at dusk” could request a paragraph, an illustration or a soundscape. Each needs a different representation.\n\nHow do models generate text, images and audio?",
+                    "hashtags": [
+                      "GenerativeAI",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Generative models use different processes to create text and images.",
@@ -94479,11 +95802,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Conversational AI lets people ask questions and complete tasks through dialogue.",
-                    "hashtags": []
+                    "caption": "How does a chatbot answer a question about a live train?\n\nThe assistant manages context and tools. The language model supplies wording. Live facts must come from a current source.",
+                    "hashtags": [
+                      "ConversationalAI",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Conversational AI and Large Language Models (LLMs)"
+                    "title": "Conversational AI and Large Language Models (LLMs)",
+                    "body": "The assistant remembers train 101 for a platform question. Rules, logistic regression, a transformer classifier and a generative model handle the request differently.\n\nHow does a chatbot answer a question about a live train?",
+                    "hashtags": [
+                      "ConversationalAI",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "Conversational AI lets people ask questions and complete tasks through dialogue.",
@@ -95110,11 +96442,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "An intent classifier decides whether a passenger wants a delay update or a platform number.",
-                    "hashtags": []
+                    "caption": "How do you compare intent classifiers fairly?\n\nRead the changed cases as well as overall accuracy. A higher score can hide new mistakes on a particular intent.",
+                    "hashtags": [
+                      "IntentClassification",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Testing Intent Classification"
+                    "title": "Testing Intent Classification",
+                    "body": "Word counts favour platform. DistilBERT and Qwen identify the delay. With 40 examples, the encoder fixes nine errors and adds one.\n\nHow do you compare intent classifiers fairly?",
+                    "hashtags": [
+                      "IntentClassification",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "An intent classifier decides whether a passenger wants a delay update or a platform number.",
@@ -95719,11 +97060,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A pretrained model needs a test that reflects its intended users.",
-                    "hashtags": []
+                    "caption": "What must travel with a pretrained model?\n\nA model repository supplies more than weights. The exact preprocessing, version and evaluation determine whether you can reuse it.",
+                    "hashtags": [
+                      "HuggingFace",
+                      "PretrainedModels",
+                      "MachineLearning"
+                    ]
                   },
                   "reddit": {
-                    "title": "Pretrained Models and the Hugging Face Ecosystem"
+                    "title": "Pretrained Models and the Hugging Face Ecosystem",
+                    "body": "Read the model card for its intended task, training limitations and licence. Pin a revision for reproducibility.\n\nWhat must travel with a pretrained model?",
+                    "hashtags": [
+                      "HuggingFace",
+                      "PretrainedModels"
+                    ]
                   },
                   "x": {
                     "text": "A pretrained model needs a test that reflects its intended users.",
@@ -96435,11 +97785,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "A deployed prediction depends on the whole system.",
-                  "hashtags": []
+                  "caption": "What turns a trained model into a service?\n\nA model remains useful only while the deployed service meets the same requirements used to approve it.",
+                  "hashtags": [
+                    "MLOps",
+                    "MachineLearning",
+                    "AI"
+                  ]
                 },
                 "reddit": {
-                  "title": "ML systems and MLOps"
+                  "title": "ML systems and MLOps",
+                  "body": "Version data, code, settings and fitted transformations together. Log how each candidate was evaluated.\n\nWhat turns a trained model into a service?",
+                  "hashtags": [
+                    "MLOps",
+                    "MachineLearning"
+                  ]
                 },
                 "x": {
                   "text": "A deployed prediction depends on the whole system.",
@@ -96803,11 +98162,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "The same input should produce the same score after deployment.",
-                    "hashtags": []
+                    "caption": "Which parts of a machine learning stack must work together?\n\nServing must apply exactly the same feature rules as training. A model file alone cannot reproduce those inputs.",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI",
+                      "ArtificialIntelligence"
+                    ]
                   },
                   "reddit": {
-                    "title": "Machine Learning Technology Stack"
+                    "title": "Machine Learning Technology Stack",
+                    "body": "Split 1,000 discharges into 600 training, 200 validation and 200 final test cases before fitting anything.\n\nWhich parts of a machine learning stack must work together?",
+                    "hashtags": [
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "x": {
                     "text": "The same input should produce the same score after deployment.",
@@ -97482,11 +98850,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A release decision combines error costs and service limits.",
-                    "hashtags": []
+                    "caption": "When should a new model replace the current one?\n\nMonitor the deployed version, investigate regressions and keep rollback available. A better score can still fail a service requirement.",
+                    "hashtags": [
+                      "MLOps",
+                      "MachineLearning",
+                      "AI"
+                    ]
                   },
                   "reddit": {
-                    "title": "MLOps and the Model Lifecycle"
+                    "title": "MLOps and the Model Lifecycle",
+                    "body": "Record data version, code, environment and settings so both candidates can be reproduced.\n\nWhen should a new model replace the current one?",
+                    "hashtags": [
+                      "MLOps",
+                      "MachineLearning"
+                    ]
                   },
                   "x": {
                     "text": "A release decision combines error costs and service limits.",
@@ -98514,11 +99891,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Learn how Python variables, collections, conditions and loops work together in short examples with numerical data.",
-                    "hashtags": []
+                    "caption": "How do Python building blocks work together?\n\nChoose a structure that preserves the information you need. A list of numbers alone cannot identify a municipality.",
+                    "hashtags": [
+                      "PythonBasics",
+                      "Python",
+                      "DataTools"
+                    ]
                   },
                   "reddit": {
-                    "title": "Python Basics"
+                    "title": "Python Basics",
+                    "body": "Luxembourg gained 8,986 residents in one year. Reproducing that figure in Python means reading the counts, calculating the change and checking the result.\n\nHow do Python building blocks work together?",
+                    "hashtags": [
+                      "PythonBasics",
+                      "Python"
+                    ]
                   },
                   "x": {
                     "text": "Learn how Python variables, collections, conditions and loops work together in short examples with numerical data.",
@@ -99133,11 +100519,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Use Python functions, classes, comprehensions and exception handling to organise an analysis into reusable parts.",
-                    "hashtags": []
+                    "caption": "How can you make analytical code reusable?\n\nMake exceptional cases explicit. A missing municipality and a municipality with zero residents have different meanings.",
+                    "hashtags": [
+                      "Python",
+                      "DataTools",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Python Advanced"
+                    "title": "Python Advanced",
+                    "body": "A function that calculates population growth for Luxembourg should also work for one municipality. Missing data and a starting population of zero need separate handling.\n\nHow can you make analytical code reusable?",
+                    "hashtags": [
+                      "Python",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Use Python functions, classes, comprehensions and exception handling to organise an analysis into reusable parts.",
@@ -99806,11 +101201,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Create and reshape NumPy arrays, select values with masks and use broadcasting for calculations across rows and columns.",
-                    "hashtags": []
+                    "caption": "How do NumPy arrays compare places across years?\n\nNumPy calculates across whole arrays. Which axis represents time determines what a difference or total means.",
+                    "hashtags": [
+                      "NumPy",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "NumPy"
+                    "title": "NumPy",
+                    "body": "Sixteen annual population counts for each of 100 municipalities give us 1,500 year-to-year changes. The order of the axes determines what we subtract.\n\nHow do NumPy arrays compare places across years?",
+                    "hashtags": [
+                      "NumPy",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Create and reshape NumPy arrays, select values with masks and use broadcasting for calculations across rows and columns.",
@@ -100528,11 +101932,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Select, filter and group pandas records, then compare random, weighted and stratified samples.",
-                    "hashtags": []
+                    "caption": "How do you explore and sample a pandas table?\n\nA fixed random seed reproduces a draw. It cannot make unequal selection probabilities representative of the population.",
+                    "hashtags": [
+                      "Pandas",
+                      "Sampling",
+                      "DataTools"
+                    ]
                   },
                   "reddit": {
-                    "title": "Pandas & Sampling"
+                    "title": "Pandas & Sampling",
+                    "body": "Sampling one municipality from each canton gives every canton a place in the sample. Municipalities in smaller cantons have a higher chance of selection.\n\nHow do you explore and sample a pandas table?",
+                    "hashtags": [
+                      "Pandas",
+                      "Sampling"
+                    ]
                   },
                   "x": {
                     "text": "Select, filter and group pandas records, then compare random, weighted and stratified samples.",
@@ -101256,11 +102669,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Merge tables, validate join relationships, reshape data and clean text and dates using pandas.",
-                    "hashtags": []
+                    "caption": "How do you reshape data without losing meaning?\n\nCheck keys, row counts and totals after each change of shape.",
+                    "hashtags": [
+                      "Pandas",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "Pandas Advanced"
+                    "title": "Pandas Advanced",
+                    "body": "A table with 100 municipalities and 16 annual counts becomes 1,600 rows when each municipality and year gets its own record.\n\nHow do you reshape data without losing meaning?",
+                    "hashtags": [
+                      "Pandas",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Merge tables, validate join relationships, reshape data and clean text and dates using pandas.",
@@ -102054,11 +103476,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Inspect a Web API with Swagger UI, check the HTTP response and turn records into a Python DataFrame.",
-                    "hashtags": []
+                    "caption": "How do you turn a data response into a trusted table?\n\nBoth formats should reproduce 690,959 Luxembourg residents on 1 January 2026. A mismatch calls for a check of keys and filters.",
+                    "hashtags": [
+                      "DataImport",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "Web & API Data Import"
+                    "title": "Web & API Data Import",
+                    "body": "The saved SDMX data contains a code such as 0204. Treating it as a number drops the first zero and can break a join.\n\nHow do you turn a data response into a trusted table?",
+                    "hashtags": [
+                      "DataImport",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Inspect a Web API with Swagger UI, check the HTTP response and turn records into a Python DataFrame.",
@@ -102879,11 +104310,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Build labelled figures, compare distributions, plot relationships and customise charts with Matplotlib and Seaborn.",
-                    "hashtags": []
+                    "caption": "How do Matplotlib and Seaborn answer different chart questions?\n\nSeaborn maps table columns to visual marks. Matplotlib controls axes, labels, annotations and final layout.",
+                    "hashtags": [
+                      "Matplotlib",
+                      "Seaborn",
+                      "DataTools"
+                    ]
                   },
                   "reddit": {
-                    "title": "Matplotlib & Seaborn"
+                    "title": "Matplotlib & Seaborn",
+                    "body": "Track national population in thousands from 2011 to 2026.\n\nHow do Matplotlib and Seaborn answer different chart questions?",
+                    "hashtags": [
+                      "Matplotlib",
+                      "Seaborn"
+                    ]
                   },
                   "x": {
                     "text": "Build labelled figures, compare distributions, plot relationships and customise charts with Matplotlib and Seaborn.",
@@ -103699,11 +105139,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Calculate probabilities, run statistical tests and estimate uncertainty with SciPy examples for analysis in Python.",
-                    "hashtags": []
+                    "caption": "How does SciPy connect a question to a statistical calculation?\n\nChoose the statistical model before calling a function. Check independence, sampling design and the direction of the tail.",
+                    "hashtags": [
+                      "SciPy",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "SciPy"
+                    "title": "SciPy",
+                    "body": "A municipality with more residents may also add more people each year. The choice of statistical test depends on which relationship we want to measure.\n\nHow does SciPy connect a question to a statistical calculation?",
+                    "hashtags": [
+                      "SciPy",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Calculate probabilities, run statistical tests and estimate uncertainty with SciPy examples for analysis in Python.",
@@ -104466,11 +105915,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Fit regression models in statsmodels, interpret coefficients and compare intervals for average and individual predictions.",
-                    "hashtags": []
+                    "caption": "What does a fitted Statsmodels regression tell you?\n\nHC3 standard errors account for unequal variance. They do not resolve dependence between nearby municipalities.",
+                    "hashtags": [
+                      "Statsmodels",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "Statsmodels"
+                    "title": "Statsmodels",
+                    "body": "Fit an intercept, plot residuals, add canton controls and compute a robust slope interval for the simple model.\n\nWhat does a fitted Statsmodels regression tell you?",
+                    "hashtags": [
+                      "Statsmodels",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Fit regression models in statsmodels, interpret coefficients and compare intervals for average and individual predictions.",
@@ -105360,11 +106818,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Split data, fit a scikit-learn estimator, combine transformations in a pipeline and evaluate predictions on held-out records.",
-                    "hashtags": []
+                    "caption": "How do you build and check a scikit-learn workflow?\n\nSupervised scores check predictions against known targets. Unsupervised patterns require a separate interpretation.",
+                    "hashtags": [
+                      "ScikitLearn",
+                      "DataTools",
+                      "Python"
+                    ]
                   },
                   "reddit": {
-                    "title": "Scikit-learn"
+                    "title": "Scikit-learn",
+                    "body": "For a population forecast, fitting preprocessing steps on all years can leak future information into training. The example uses earlier years to fit the pipeline.\n\nHow do you build and check a scikit-learn workflow?",
+                    "hashtags": [
+                      "ScikitLearn",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Split data, fit a scikit-learn estimator, combine transformations in a pipeline and evaluate predictions on held-out records.",
@@ -106013,11 +107480,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Organise a Python package, define project metadata, run tests and build a distribution that others can install.",
-                    "hashtags": []
+                    "caption": "How does a Python project become installable?\n\nTest the artifact users will install. Keep publishing credentials outside the project.",
+                    "hashtags": [
+                      "Python",
+                      "DataTools",
+                      "DataScience"
+                    ]
                   },
                   "reddit": {
-                    "title": "Python Package Development"
+                    "title": "Python Package Development",
+                    "body": "An analysis runs locally but fails after installation because a module is missing. Testing the installed package in a clean environment can expose that problem.\n\nHow does a Python project become installable?",
+                    "hashtags": [
+                      "Python",
+                      "DataTools"
+                    ]
                   },
                   "x": {
                     "text": "Organise a Python package, define project metadata, run tests and build a distribution that others can install.",
@@ -106413,11 +107889,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
-                  "hashtags": []
+                  "caption": "Which part of your analysis would you automate first with Python?\n\nChoose Python when the same project needs data preparation, statistical analysis and automation.",
+                  "hashtags": [
+                    "Python",
+                    "DataTools",
+                    "DataScience"
+                  ]
                 },
                 "reddit": {
-                  "title": "Python"
+                  "title": "Python",
+                  "body": "Built-in functions express common operations directly. Here, sum adds the numbers in a list. A value has a type, and Python checks operations on it as the program runs.\n\nWhich part of your analysis would you automate first with Python?",
+                  "hashtags": [
+                    "Python",
+                    "DataTools"
+                  ]
                 },
                 "x": {
                   "text": "Python is a high-level, general-purpose programming language with dynamic typing. Choose Python when the same project needs data preparation, statistical analysis and automation.",
@@ -107730,11 +109215,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Regular expressions extract values from text. Hierarchical indexes organise groups, and logging records what happened during an unattended run.",
-                  "hashtags": []
+                  "caption": "What changes when a Python analysis grows?\n\nChoose tools for the measured bottleneck. Compare results with a small trusted example after optimising.",
+                  "hashtags": [
+                    "PythonPerformance",
+                    "Python",
+                    "Concurrency"
+                  ]
                 },
                 "reddit": {
-                  "title": "Python · Further Reading"
+                  "title": "Python · Further Reading",
+                  "body": "For a file larger than memory, read chunks and keep each sum and count. Divide the total sum by the total count to recover the overall mean.\n\nWhat changes when a Python analysis grows?",
+                  "hashtags": [
+                    "PythonPerformance",
+                    "Python"
+                  ]
                 },
                 "x": {
                   "text": "Regular expressions extract values from text. Hierarchical indexes organise groups, and logging records what happened during an unattended run.",
@@ -108471,11 +109965,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Select and filter records in SQL, join tables on shared keys and use grouped summaries to answer questions about data.",
-                    "hashtags": []
+                    "caption": "How do you build a SQL result from rows?\n\nWHERE selects input rows. HAVING selects completed groups. Moving a condition can change the result.",
+                    "hashtags": [
+                      "DataTools",
+                      "SQL",
+                      "Databases"
+                    ]
                   },
                   "reddit": {
-                    "title": "SQL Basics"
+                    "title": "SQL Basics",
+                    "body": "To find the five largest municipalities, SQL needs to select the reporting year, sort by population and limit the result. Changing the order of those steps can change the answer.\n\nHow do you build a SQL result from rows?",
+                    "hashtags": [
+                      "DataTools",
+                      "SQL"
+                    ]
                   },
                   "x": {
                     "text": "Select and filter records in SQL, join tables on shared keys and use grouped summaries to answer questions about data.",
@@ -109367,11 +110870,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Use subqueries, common table expressions and window functions to compare rows, calculate rankings and track changes over time.",
-                    "hashtags": []
+                    "caption": "How can SQL compare rows while keeping their detail?\n\nFiltering too early removes the history needed by the calculation. Check for missing years before treating three rows as three years.",
+                    "hashtags": [
+                      "DataTools",
+                      "SQL",
+                      "Databases"
+                    ]
                   },
                   "reddit": {
-                    "title": "SQL Advanced"
+                    "title": "SQL Advanced",
+                    "body": "Each municipality needs its own row alongside a benchmark for its canton. A simple GROUP BY on canton would lose the individual rows.\n\nHow can SQL compare rows while keeping their detail?",
+                    "hashtags": [
+                      "DataTools",
+                      "SQL"
+                    ]
                   },
                   "x": {
                     "text": "Use subqueries, common table expressions and window functions to compare rows, calculate rankings and track changes over time.",
@@ -109750,11 +111262,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
-                  "hashtags": []
+                  "caption": "Where do you draw the line between SQL and Python in a data project?\n\nChoose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
+                  "hashtags": [
+                    "SQL",
+                    "DataTools",
+                    "Databases"
+                  ]
                 },
                 "reddit": {
-                  "title": "SQL"
+                  "title": "SQL",
+                  "body": "A query specifies which columns to return and which rows qualify. Filtering in the database reduces how much data the application needs to download.\n\nWhere do you draw the line between SQL and Python in a data project?",
+                  "hashtags": [
+                    "SQL",
+                    "DataTools"
+                  ]
                 },
                 "x": {
                   "text": "In Structured Query Language (SQL), you describe the result. The database plans how to retrieve it. Choose SQL for filtering, joining and summarising data where it is stored. Use Python or R for specialised modelling.",
@@ -110962,11 +112483,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Transactions keep changes together. Recursive queries follow hierarchies, spatial joins match locations and full-text search ranks documents.",
-                  "hashtags": []
+                  "caption": "Which SQL features solve problems beyond filtering?\n\nCheck which features your database supports and whether results must be current, consistent or fast to retrieve.",
+                  "hashtags": [
+                    "SpatialSQL",
+                    "SQL",
+                    "FullTextSearch"
+                  ]
                 },
                 "reddit": {
-                  "title": "SQL · Further Reading"
+                  "title": "SQL · Further Reading",
+                  "body": "A transfer debits one account and credits another. Commit both updates together or roll them both back if the second update fails.\n\nWhich SQL features solve problems beyond filtering?",
+                  "hashtags": [
+                    "SpatialSQL",
+                    "SQL"
+                  ]
                 },
                 "x": {
                   "text": "Transactions keep changes together. Recursive queries follow hierarchies, spatial joins match locations and full-text search ranks documents.",
@@ -111523,11 +113053,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Track an analysis with Git, stage changes and create commits. Inspect history and recover earlier file versions.",
-                    "hashtags": []
+                    "caption": "What does Git save when you commit?\n\nA later edit remains unstaged until you add it again. A local commit reaches a remote only when you share it.",
+                    "hashtags": [
+                      "DataTools",
+                      "Git",
+                      "VersionControl"
+                    ]
                   },
                   "reddit": {
-                    "title": "Git Fundamentals"
+                    "title": "Git Fundamentals",
+                    "body": "Imagine editing a file, staging it and then making one more change before committing. The working directory and staging area now hold different versions.\n\nWhat does Git save when you commit?",
+                    "hashtags": [
+                      "DataTools",
+                      "Git"
+                    ]
                   },
                   "x": {
                     "text": "Track an analysis with Git, stage changes and create commits. Inspect history and recover earlier file versions.",
@@ -112184,11 +113723,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Create a branch for an experiment, compare changes and resolve conflicts when merging work into a shared project.",
-                    "hashtags": []
+                    "caption": "How do branches let people work on the same project?\n\nA branch names a line of development. A merge brings histories together while preserving the original commits.",
+                    "hashtags": [
+                      "DataTools",
+                      "Git",
+                      "VersionControl"
+                    ]
                   },
                   "reddit": {
-                    "title": "Intermediate Git"
+                    "title": "Intermediate Git",
+                    "body": "The feature branch starts at B. Main advances to C. Merge commit M has C and G as its two parents.\n\nHow do branches let people work on the same project?",
+                    "hashtags": [
+                      "DataTools",
+                      "Git"
+                    ]
                   },
                   "x": {
                     "text": "Create a branch for an experiment, compare changes and resolve conflicts when merging work into a shared project.",
@@ -112558,11 +114106,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
-                  "hashtags": []
+                  "caption": "Which parts of an analysis do you keep under version control?\n\nChoose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
+                  "hashtags": [
+                    "Git",
+                    "DataTools",
+                    "VersionControl"
+                  ]
                 },
                 "reddit": {
-                  "title": "Git"
+                  "title": "Git",
+                  "body": "Stage the changes that belong together, then record a snapshot with a message explaining why they belong together. Each commit has an identifier you can refer to later.\n\nWhich parts of an analysis do you keep under version control?",
+                  "hashtags": [
+                    "Git",
+                    "DataTools"
+                  ]
                 },
                 "x": {
                   "text": "Git records snapshots of a project. A full local clone includes its history, so you can work offline. Choose Git when you need to inspect changes, recover an earlier version or combine work from several contributors.",
@@ -113708,11 +115265,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Tags identify the code behind a result. Git can trace a faulty change, automated checks catch failures and containers preserve the software environment.",
-                  "hashtags": []
+                  "caption": "How do teams check and release changes with Git?\n\nA release should identify both the exact source revision and the environment needed to run it.",
+                  "hashtags": [
+                    "ContinuousIntegration",
+                    "Git",
+                    "Docker"
+                  ]
                 },
                 "reddit": {
-                  "title": "Git · Further Reading"
+                  "title": "Git · Further Reading",
+                  "body": "A report changed unexpectedly. Use Git bisect with a known test to locate the first failing revision, then add the test to every build.\n\nHow do teams check and release changes with Git?",
+                  "hashtags": [
+                    "ContinuousIntegration",
+                    "Git"
+                  ]
                 },
                 "x": {
                   "text": "Tags identify the code behind a result. Git can trace a faulty change, automated checks catch failures and containers preserve the software environment.",
@@ -114303,11 +115869,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
-                    "hashtags": []
+                    "caption": "When would you turn a notebook into a script or a published report?\n\nChoose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
+                    "hashtags": [
+                      "Jupyter",
+                      "NotebookPublishing",
+                      "DataSecurity"
+                    ]
                   },
                   "reddit": {
-                    "title": "From Notebook to Web Publication"
+                    "title": "From Notebook to Web Publication",
+                    "body": "A notebook stores code, Markdown and outputs in cells. Running cells out of order can leave variables in memory that a new session cannot reproduce.\n\nWhen would you turn a notebook into a script or a published report?",
+                    "hashtags": [
+                      "Jupyter",
+                      "NotebookPublishing"
+                    ]
                   },
                   "x": {
                     "text": "A notebook kernel runs code and keeps variables in memory. An exported report captures the saved results. Choose a notebook for exploration and explanation. Use a script for scheduled jobs and HTML for a fixed report.",
@@ -114820,11 +116395,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Compare Quarto, nbconvert and Jupyter Book. Learn when a rendered HTML report can be read offline and when a server must run the analysis.",
-                    "hashtags": []
+                    "caption": "Which publishing route fits the analysis?\n\nTest a deep link and an offline copy. A successful local build does not prove that readers have every required asset.",
+                    "hashtags": [
+                      "Quarto",
+                      "HTML",
+                      "ScientificPublishing"
+                    ]
                   },
                   "reddit": {
-                    "title": "Scientific Publishing and HTML Generation"
+                    "title": "Scientific Publishing and HTML Generation",
+                    "body": "Convert an executed notebook into HTML for readers who need its saved reasoning and results without running a kernel.\n\nWhich publishing route fits the analysis?",
+                    "hashtags": [
+                      "Quarto",
+                      "HTML"
+                    ]
                   },
                   "x": {
                     "text": "Compare Quarto, nbconvert and Jupyter Book. Learn when a rendered HTML report can be read offline and when a server must run the analysis.",
@@ -115338,11 +116922,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Choose a CMS for one editor or an enterprise team. Compare a linked file, an approved report block and a separate application fed by APIs.",
-                    "hashtags": []
+                    "caption": "What should a CMS manage and where should analysis run?\n\nChoose by freshness, permissions and maintenance effort. Stable report URLs simplify future CMS moves.",
+                    "hashtags": [
+                      "CMS",
+                      "Drupal",
+                      "Wagtail"
+                    ]
                   },
                   "reddit": {
-                    "title": "CMS and Web Publishing Architectures"
+                    "title": "CMS and Web Publishing Architectures",
+                    "body": "Generate HTML before publication. Link to it from the content management system and replace the file when the analysis changes.\n\nWhat should a CMS manage and where should analysis run?",
+                    "hashtags": [
+                      "CMS",
+                      "Drupal"
+                    ]
                   },
                   "x": {
                     "text": "Choose a CMS for one editor or an enterprise team. Compare a linked file, an approved report block and a separate application fed by APIs.",
@@ -115852,11 +117445,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Trace a report from static HTML to browser queries, cached results and live connections. Identify when new records appear in each view.",
-                    "hashtags": []
+                    "caption": "When will a reader see a changed value?\n\nInteractive controls do not establish freshness. Show the data cutoff and last successful refresh for every delivery method.",
+                    "hashtags": [
+                      "DataFreshness",
+                      "Caching",
+                      "DataArchitecture"
+                    ]
                   },
                   "reddit": {
-                    "title": "Integrating Static and Dynamic Reports"
+                    "title": "Integrating Static and Dynamic Reports",
+                    "body": "A published number stays fixed until a new build replaces the file. Label the data cutoff and build date.\n\nWhen will a reader see a changed value?",
+                    "hashtags": [
+                      "DataFreshness",
+                      "Caching"
+                    ]
                   },
                   "x": {
                     "text": "Trace a report from static HTML to browser queries, cached results and live connections. Identify when new records appear in each view.",
@@ -116486,11 +118088,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
-                    "hashtags": []
+                    "caption": "How do you decide which calculations can run in a browser?\n\nChoose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
+                    "hashtags": [
+                      "DuckDB",
+                      "WebAssembly",
+                      "Parquet"
+                    ]
                   },
                   "reddit": {
-                    "title": "Browser-Based Analytical Applications"
+                    "title": "Browser-Based Analytical Applications",
+                    "body": "JavaScript can turn a small JSON file into objects. Filtering an array is simple, but downloading and decoding every record takes time and memory.\n\nHow do you decide which calculations can run in a browser?",
+                    "hashtags": [
+                      "DuckDB",
+                      "WebAssembly"
+                    ]
                   },
                   "x": {
                     "text": "Browser analytics runs calculations on the reader’s device using data that the browser can access. Choose local queries for public data that fits on the device. Enforce access restrictions before sending any rows.",
@@ -117463,11 +119074,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Measure first view, filtering and drill-down for CSV, JSON Lines, Parquet and two SQL databases. Compare the same interactions with and without cached results.",
-                    "hashtags": []
+                    "caption": "Why do some dashboard filters run faster?\n\nIn the local 3-million-row test, first-view medians were 350 ms for CSV and 67 ms for Parquet. Results depend on the workload.",
+                    "hashtags": [
+                      "Parquet",
+                      "DashboardPerformance",
+                      "DuckDB"
+                    ]
                   },
                   "reddit": {
-                    "title": "Parquet and Dashboard Performance"
+                    "title": "Parquet and Dashboard Performance",
+                    "body": "CSV and JSON Lines generally require scanning records. Parquet can skip unused columns and row groups when metadata and filters allow.\n\nWhy do some dashboard filters run faster?",
+                    "hashtags": [
+                      "Parquet",
+                      "DashboardPerformance"
+                    ]
                   },
                   "x": {
                     "text": "Measure first view, filtering and drill-down for CSV, JSON Lines, Parquet and two SQL databases. Compare the same interactions with and without cached results.",
@@ -118003,11 +119623,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Embed a governed dashboard in a CMS. Test cross-filtering, weighted totals and drill-through against the behaviour of an existing Power BI report.",
-                    "hashtags": []
+                    "caption": "What must an embedded BI report preserve?\n\nWhen moving an embedded report, compare its answers and permitted actions as carefully as its appearance.",
+                    "hashtags": [
+                      "EmbeddedBI",
+                      "Superset",
+                      "PowerBI"
+                    ]
                   },
                   "reddit": {
-                    "title": "Embedded Business Intelligence"
+                    "title": "Embedded Business Intelligence",
+                    "body": "North fills 30 of 50 spaces and South 60 of 75. Combined occupancy is 90 ÷ 125 = 72%, rather than the unweighted 70%.\n\nWhat must an embedded BI report preserve?",
+                    "hashtags": [
+                      "EmbeddedBI",
+                      "Superset"
+                    ]
                   },
                   "x": {
                     "text": "Embed a governed dashboard in a CMS. Test cross-filtering, weighted totals and drill-through against the behaviour of an existing Power BI report.",
@@ -118615,11 +120244,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Separate single sign-on from row-level access. Test a restricted dashboard through direct links, filters, exports and cached responses.",
-                    "hashtags": []
+                    "caption": "How does a portal protect a report beyond sign-in?\n\nA portal can hide a control, but every route to the underlying data must enforce the same access policy.",
+                    "hashtags": [
+                      "SingleSignOn",
+                      "RowLevelSecurity",
+                      "AccessControl"
+                    ]
                   },
                   "reddit": {
-                    "title": "Enterprise Integration and Authentication"
+                    "title": "Enterprise Integration and Authentication",
+                    "body": "Verify the user’s identity and session. Signing in identifies the North manager.\n\nHow does a portal protect a report beyond sign-in?",
+                    "hashtags": [
+                      "SingleSignOn",
+                      "RowLevelSecurity"
+                    ]
                   },
                   "x": {
                     "text": "Separate single sign-on from row-level access. Test a restricted dashboard through direct links, filters, exports and cached responses.",
@@ -119240,11 +120878,20 @@ window.atlasOffline = {
                     ]
                   },
                   "facebook": {
-                    "caption": "Plan a move between CMS platforms or rebuild a BI report. Compare measures, filters and permissions before switching readers to the new version.",
-                    "hashtags": []
+                    "caption": "How do you move a report without changing its meaning?\n\nRelease to a small audience first. Keep the previous report available until figures, permissions and refreshes agree.",
+                    "hashtags": [
+                      "ReportMigration",
+                      "Testing",
+                      "BusinessIntelligence"
+                    ]
                   },
                   "reddit": {
-                    "title": "Report Migration and Deployment"
+                    "title": "Report Migration and Deployment",
+                    "body": "For a CMS change, keep the approved report service and rebuild the embed. A platform change may require rebuilding calculations and interactions.\n\nHow do you move a report without changing its meaning?",
+                    "hashtags": [
+                      "ReportMigration",
+                      "Testing"
+                    ]
                   },
                   "x": {
                     "text": "Plan a move between CMS platforms or rebuild a BI report. Compare measures, filters and permissions before switching readers to the new version.",
@@ -119782,11 +121429,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Choose an offline file, a public website or an authenticated portal. Follow the same analysis from a private notebook to a report readers can use.",
-                  "hashtags": []
+                  "caption": "How does an analysis become a maintained web publication?\n\nPublishing includes the calculation, the reader experience and the process for keeping both correct over time.",
+                  "hashtags": [
+                    "DataPublishing",
+                    "CMS",
+                    "EmbeddedAnalytics"
+                  ]
                 },
                 "reddit": {
-                  "title": "Data Publishing & CMS Integration"
+                  "title": "Data Publishing & CMS Integration",
+                  "body": "Run the notebook, verify figures and render a report with sources, interpretation and a clear data cutoff.\n\nHow does an analysis become a maintained web publication?",
+                  "hashtags": [
+                    "DataPublishing",
+                    "CMS"
+                  ]
                 },
                 "x": {
                   "text": "Choose an offline file, a public website or an authenticated portal. Follow the same analysis from a private notebook to a report readers can use.",
@@ -120845,11 +122501,20 @@ window.atlasOffline = {
                   ]
                 },
                 "facebook": {
-                  "caption": "Practise notebook publishing, CMS integration and dashboard access tests with guided examples for local and managed environments.",
-                  "hashtags": []
+                  "caption": "What should you verify before publishing a report?\n\nPublish only when the interpretation, calculations and delivery all survive an independent check.",
+                  "hashtags": [
+                    "PublishingTutorials",
+                    "CMS",
+                    "ReportTesting"
+                  ]
                 },
                 "reddit": {
-                  "title": "Publishing reports securely across websites and portals"
+                  "title": "Publishing reports securely across websites and portals",
+                  "body": "A dashboard refreshed today can still contain last month’s figures. Show the data cut-off separately from the publication time.\n\nWhat should you verify before publishing a report?",
+                  "hashtags": [
+                    "PublishingTutorials",
+                    "CMS"
+                  ]
                 },
                 "x": {
                   "text": "Practise notebook publishing, CMS integration and dashboard access tests with guided examples for local and managed environments.",
@@ -121160,11 +122825,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Use SQL to retrieve data, Python to analyse it and Git to review changes. Choose how to publish the result based on who needs access and how often the data changes.",
-              "hashtags": []
+              "caption": "How do analytical tools work together?\n\nA tool change should preserve the definition of a visit from the source query to the figure a reader sees.",
+              "hashtags": [
+                "DataTools",
+                "SQL",
+                "Python"
+              ]
             },
             "reddit": {
-              "title": "Tools"
+              "title": "Tools",
+              "body": "Join visits to clinic records and keep one row per visit. Check that joining did not multiply the records.\n\nHow do analytical tools work together?",
+              "hashtags": [
+                "DataTools",
+                "SQL"
+              ]
             },
             "x": {
               "text": "Use SQL to retrieve data, Python to analyse it and Git to review changes. Choose how to publish the result based on who needs access and how often the data changes.",
@@ -121587,11 +123261,20 @@ window.atlasOffline = {
               ]
             },
             "facebook": {
-              "caption": "Explore 236 tools by task, licence and Atlas section. Follow a topic link to see how a tool fits into an analysis or data pipeline.",
-              "hashtags": []
+              "caption": "Which tool fits each part of an analysis?\n\nNarrow the directory by task and licence, then check the linked Atlas example to see what the tool actually does.",
+              "hashtags": [
+                "DataTools",
+                "OpenSource",
+                "DataAnalytics"
+              ]
             },
             "reddit": {
-              "title": "Data Tools Directory by Task and Licence"
+              "title": "Data Tools Directory by Task and Licence",
+              "body": "A reproducible report can start with one SQL row per visit, use pandas to calculate waiting times and publish the chart with Quarto.\n\nWhich tool fits each part of an analysis?",
+              "hashtags": [
+                "DataTools",
+                "OpenSource"
+              ]
             },
             "x": {
               "text": "Explore 236 tools by task, licence and Atlas section. Follow a topic link to see how a tool fits into an analysis or data pipeline.",
@@ -122312,11 +123995,20 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "See how data engineering, business intelligence, data analysis and data science connect operational records to decisions.",
-            "hashtags": []
+            "caption": "How do data disciplines fit together?\n\nManagement uses the evidence to decide. The outcome feeds back into the next analysis.",
+            "hashtags": [
+              "DataCareers",
+              "DataAnalytics",
+              "DataScience"
+            ]
           },
           "reddit": {
-            "title": "Data Disciplines"
+            "title": "Data Disciplines",
+            "body": "Engineers run databases and infrastructure. Users and stewards create and check operational records.\n\nHow do data disciplines fit together?",
+            "hashtags": [
+              "DataCareers",
+              "DataAnalytics"
+            ]
           },
           "x": {
             "text": "See how data engineering, business intelligence, data analysis and data science connect operational records to decisions.",
@@ -122570,8 +124262,8 @@ window.atlasOffline = {
     "asset_base_url": "https://www.data-science.lu/data-atlas/",
     "hashtag_limits": {
       "linkedin": 3,
-      "facebook": 0,
-      "reddit": 0,
+      "facebook": 3,
+      "reddit": 2,
       "x": 2,
       "bluesky": 2,
       "threads": 0,
@@ -125260,11 +126952,20 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
-            "hashtags": []
+            "caption": "Who gained the most residents in Luxembourg, and who grew fastest? The rankings change when you divide each increase by the municipality’s starting population. Compare both measures across all 100 municipalities.",
+            "hashtags": [
+              "BusinessIntelligence",
+              "Luxembourg",
+              "OpenData"
+            ]
           },
           "reddit": {
-            "title": "Implement and verify population rankings across five BI views for 100 Luxembourg municipalities."
+            "title": "Implement and verify population rankings across five BI views for 100 Luxembourg municipalities.",
+            "body": "The same STATEC figures produce two different rankings when you switch between residents added and percentage growth. I built five views of the data so you can compare the calculations.\n\nWhich measure would you use to plan local services, and what else would you need to know?",
+            "hashtags": [
+              "BusinessIntelligence",
+              "Luxembourg"
+            ]
           },
           "x": {
             "text": "Validate STATEC records in Python and SQL. Compare growth and density calculations in Quarto, JavaScript, Parquet and DuckDB-Wasm.",
@@ -125314,7 +127015,7 @@ window.atlasOffline = {
           }
         }
       },
-      "public_path": "/demos/luxembourg-population",
+      "public_path": "/demos/luxembourg-population/",
       "default_mode": "present",
       "asset_path": "Demo-Luxembourg-Population/",
       "modes": {
@@ -125466,11 +127167,20 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
-            "hashtags": []
+            "caption": "Can five fitted models beat a three-year average? Across 300 forecasts of population growth in Luxembourg municipalities, the average performed better overall. The demo lets you compare the results by year.",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience",
+              "Luxembourg"
+            ]
           },
           "reddit": {
-            "title": "Backtesting two baselines and five regression models on 300 municipal growth forecasts in Luxembourg."
+            "title": "Backtesting two baselines and five regression models on 300 municipal growth forecasts in Luxembourg.",
+            "body": "I compared five fitted models with two simple benchmarks for population growth across Luxembourg’s municipalities. The three-year average performed best overall across 300 forecasts.\n\nHow would you check whether that advantage holds across years and municipalities of different sizes?",
+            "hashtags": [
+              "MachineLearning",
+              "DataScience"
+            ]
           },
           "x": {
             "text": "Train models in Python, publish with Quarto and verify 300 Luxembourg growth forecasts using JavaScript, Parquet and DuckDB-Wasm.",
@@ -125645,11 +127355,20 @@ window.atlasOffline = {
             ]
           },
           "facebook": {
-            "caption": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
-            "hashtags": []
+            "caption": "How much has your municipality grown since 2011? By 2026, the 50 municipalities with lower population density in 2011 had grown by 37.3% on average. The other 50 averaged 32.2%. Explore the map to see where your municipality fits.",
+            "hashtags": [
+              "Luxembourg",
+              "Population",
+              "STATEC"
+            ]
           },
           "reddit": {
-            "title": "How much has your municipality grown since 2011? See where Luxembourg gained and lost residents last year."
+            "title": "How much has your municipality grown since 2011? See where Luxembourg gained and lost residents last year.",
+            "body": "I grouped Luxembourg’s 100 municipalities by their population density in 2011 and compared their growth through 2026. The average growth rate was 37.3% in the less densely populated half and 32.2% in the denser half. Each municipality counted equally.\n\nWhich places stand out to you? Would you expect the same pattern if larger municipalities carried more weight?",
+            "hashtags": [
+              "Luxembourg",
+              "Population"
+            ]
           },
           "x": {
             "text": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",

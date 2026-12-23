@@ -16,7 +16,7 @@ Replace the DS/ML social and Pinterest PNGs in png/ at their current URLs. Refre
 
 ## Compact public study
 
-Replace the study HTML, study.css and study.js together. Keep population.js and the local logo alongside them. Use the full available content width, up to 1,310 px, without a separate article title, cover or sidebar. Keep the study styles isolated from host styles. If the site already supplies the masthead, retain a single working Share study action.
+Replace the study HTML, study.css and study.js together. Keep population.js and the local logo alongside them. Use the full available content width, up to 1,310 px, without a separate article title, cover or sidebar. Keep the study styles isolated from host styles. Keep the site-wide share control and the municipality-specific Share place button. Omit the separate Share study button.
 
 Preserve the optional measure parameter (rate, gain or density) alongside the four-digit place and fragment. Test `?measure=density&place=0204#local` for Esch-sur-Alzette, rank 2. Selecting a municipality or ranking entry must update the profile, chart and map. Check both list directions. The three measures use the existing study data. Keep the three routes below. Replace the demo files as a unit for this release.
 
@@ -26,7 +26,7 @@ Replace the existing population item under **Demo** with the two items below, in
 
 | Menu | Label | Public route | File in the package |
 | --- | --- | --- | --- |
-| Demo | Luxembourg Population (BI) | `/demos/luxembourg-population` | `demos/luxembourg-population/index.html` |
+| Demo | Luxembourg Population (BI) | `/demos/luxembourg-population/` | `demos/luxembourg-population/index.html` |
 | Demo | Luxembourg Population (DS/ML) | `/demos/luxembourg-population-ds-ml/` | `demos/luxembourg-population-ds-ml/index.html` |
 | Studies | Luxembourg Population | `/studies/luxembourg-population/` | `studies/luxembourg-population/index.html` |
 
@@ -75,3 +75,10 @@ Keep the Atlas Python and SQLite runners, lesson layout, Tools tutorial links, s
 ### v220 · Technical implementation guides
 
 Deploy both demo entry pages with their matching Demo-Luxembourg-Population folder, including ds, source previews, demo.js and demo.css. Refresh cached assets together. Each existing Workflow & Data Atlas panel shows the implementation for the current method. On mobile the Guide button opens the same content. Keep the report source and method selector in sync across all five fragments. No new routes or changes to the public study are required.
+
+
+### v221 · Sharing metadata
+
+Use each destination’s own fields from share.platforms for Atlas lessons and sharing.platforms for demos and studies. The small demoSharing blocks are generated copies. Preserve line breaks. Append the supplied hashtags once, adding # to each bare tag. For Facebook, offer Copy caption using facebook.caption and facebook.hashtags alongside URL sharing. For Reddit, use reddit.title and offer Copy post using reddit.body and reddit.hashtags. Keep the v220 technical headings. Use /demos/luxembourg-population/ for the BI canonical and share URL.
+
+For the public study, omit the entire standalone header.mast when the site menu supplies branding. Keep #showSource inside main .title beside the comparison date. Do not wrap it in a separate toolbar or reserve an empty row above the study. Deploy the updated HTML and study.css together.

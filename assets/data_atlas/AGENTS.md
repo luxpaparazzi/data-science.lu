@@ -634,12 +634,15 @@ Use each record’s `open_graph.image_path` for both Open Graph and Twitter card
 function shareOptions(page, origin) {
   const url = pageURL(page, origin);
   const platforms = page.share.platforms;
-  const compose = p => [p.text || p.caption, (p.hashtags || []).map(h => "#" + h).join(" ")].filter(Boolean).join("\n\n");
+  const compose = p => [p.text || p.caption || p.body, (p.hashtags || []).map(h => "#" + h).join(" ")].filter(Boolean).join("\n\n");
   const text = compose(platforms.linkedin);
   const post = text + "\n\n" + url;
   const link = (base, values) => base + "?" + new URLSearchParams(values);
   return {
     text, post, url,
+    facebookCaption: compose(platforms.facebook),
+    redditTitle: platforms.reddit.title,
+    redditBody: compose(platforms.reddit),
     linkedin: link("https://www.linkedin.com/sharing/share-offsite/", {url}),
     facebook: link("https://www.facebook.com/sharer/sharer.php", {u: url}),
     telegram: link("https://t.me/share/url", {url, text: platforms.telegram.text}),
@@ -651,7 +654,8 @@ function shareOptions(page, origin) {
 }
 ```
 
-- **LinkedIn and Facebook** — show a separate **Copy caption** button beside the share action. Copy `options.text` on an explicit click with `navigator.clipboard.writeText(options.text)`. After success tell readers they can paste it into the composer. Pass only the URL to the share button. Open Graph controls the preview suggestion. It does not insert the caption in the author's text box.
+- **LinkedIn and Facebook** — show a separate **Copy caption** button beside the share action. Use `options.facebookCaption` for Facebook and `options.text` for LinkedIn. Copy only on an explicit click. After success tell readers they can paste it into the composer. Pass only the URL to the share button. Open Graph controls the preview suggestion. It does not insert the caption in the author's text box.
+- **Reddit** — use the destination title and provide a Copy post action for the Reddit body and tags. Keep the link separate.
 - **Telegram and X** — send text and URL separately. Do not pass an additional hashtag parameter.
 - **Bluesky and WhatsApp** — pass the combined post in the text field. Test each intent on the target devices before enabling it.
 - **Native share** — call `navigator.share(options.native)` directly from a click if supported. The receiving app may omit fields. Treat cancellation as a normal exit.
@@ -813,7 +817,7 @@ For each topic individually, read the source graphic first. Identify what the re
 
 ## Existing BI compatibility route
 
-Serve /demos/luxembourg-population from demos/luxembourg-population/index.html. Keep the .html compatibility redirect or configure a permanent redirect preserving the query and fragment. Deploy Demo-Luxembourg-Population/ at the same root as demos/ for the supplied standalone layout. If Atlas assets are under /data-atlas/, set the public page base to /data-atlas/Demo-Luxembourg-Population/ and remove its dynamic base adjustment. Keep navigation fragments on the host page. Do not inject a default notebook or JavaScript fragment. An empty route opens Quarto (#present). Explicit links to all five modes, filters and layout settings take priority. Publish the canonical link and og:url without .html.
+Serve /demos/luxembourg-population/ from demos/luxembourg-population/index.html. Keep the .html compatibility redirect or configure a permanent redirect preserving the query and fragment. Deploy Demo-Luxembourg-Population/ at the same root as demos/ for the supplied standalone layout. If Atlas assets are under /data-atlas/, set the public page base to /data-atlas/Demo-Luxembourg-Population/ and remove its dynamic base adjustment. Keep navigation fragments on the host page. Do not inject a default notebook or JavaScript fragment. An empty route opens Quarto (#present). Explicit links to all five modes, filters and layout settings take priority. Publish the canonical link and og:url without .html.
 
 ## v206 · Sharing images
 

@@ -6,7 +6,10 @@ const steps = [
   {
     name: "Node regression tests",
     command: "node",
-    args: ["--test", "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share_test.js", "atlas/population-demo_test.js"],
+    args: [
+      "--test", "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share-directory_test.js", "atlas/atlas-share_test.js",
+      "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js",
+    ],
   },
   { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args] },
   {
@@ -14,19 +17,56 @@ const steps = [
     command: Deno.execPath(),
     args: [
       "test", "--allow-read", "--allow-write", "--allow-run",
-      "_translations/build-notebooks_test.ts", "atlas/atlas-benchmark_test.ts", "atlas/atlas-examples_test.ts",
+      "_translations/build-notebooks_test.ts", "atlas/adsense-placement_test.ts", "atlas/atlas-architecture_test.ts",
+      "atlas/atlas-benchmark_test.ts", "atlas/atlas-examples_test.ts", "atlas/atlas-experiments_test.ts",
+      "atlas/atlas-frame_test.ts", "atlas/atlas-pageviews_test.ts", "atlas/atlas-python-worker_test.ts",
+      "atlas/atlas-tools_test.ts",
       "atlas/build-atlas-pages_test.ts", "atlas/atlas-static-render_test.ts", "atlas/build-blog_test.ts", "atlas/fix-blog-feed_test.ts",
       "atlas/publish-atlas_test.ts", "atlas/validate-seo_test.ts",
     ],
   },
 ];
 
-for (const step of steps) {
-  console.log(`\n${step.name}`);
-  const result = await new Deno.Command(step.command, {
-    args: step.args,
-    stdout: "inherit",
-    stderr: "inherit",
-  }).output();
-  if (!result.success) throw new Error(`${step.name} failed (${result.code})`);
+if (!Deno.env.get("GITHUB_ACTIONS")) {
+  steps[0].args.push("atlas/indexnow/indexnow_test.js");
+}
+
+try {
+  for (const step of steps) {
+    console.log(`\n${step.name}`);
+    const result = await new Deno.Command(step.command, {
+      args: step.args,
+      stdout: "inherit",
+      stderr: "inherit",
+    }).output();
+    if (!result.success) throw new Error(`${step.name} failed (${result.code})`);
+    if (step.name === "Quarto render" && !Deno.env.get("GITHUB_ACTIONS")) {
+      console.log("\nIndexNow local preview (read-only; no submission)");
+      const audit = await new Deno.Command("node", {
+        args: ["atlas/indexnow/submit.js", "--local-preview", "_site"],
+        stdout: "inherit",
+        stderr: "inherit",
+      }).output();
+      if (!audit.success) console.error("IndexNow preview failed; review the warning before deployment. The site build is unaffected.");
+    }
+  }
+} finally {
+  if (!Deno.env.get("GITHUB_ACTIONS")) {
+    for (const check of [
+      { name: "Git status", command: "git", args: ["--no-pager", "status", "--short"] },
+      { name: "Git unstaged whitespace check", command: "git", args: ["--no-pager", "-c", "core.safecrlf=false", "diff", "--check"] },
+      { name: "Git staged whitespace check", command: "git", args: ["--no-pager", "-c", "core.safecrlf=false", "diff", "--cached", "--check"] },
+      { name: "Latest GitHub IndexNow report", command: "node", args: ["atlas/indexnow/last-deployment.js"] },
+    ]) {
+      console.log(`\n${check.name}`);
+      try {
+        const result = await new Deno.Command(check.command, {
+          args: check.args, stdout: "inherit", stderr: "inherit",
+        }).output();
+        if (!result.success) console.error(`${check.name} failed (${result.code}); review the output above.`);
+      } catch (error) {
+        console.error(`${check.name} could not run: ${error}`);
+      }
+    }
+  }
 }

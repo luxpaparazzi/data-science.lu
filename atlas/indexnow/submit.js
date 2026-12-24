@@ -177,7 +177,24 @@ async function preview(site) {
   await audit(previous.manifest, current);
 }
 
+export async function localPreview(site, readPrevious = async () => {
+  const { stdout } = await git("git", ["show", "refs/remotes/origin/indexnow-state:manifest.json"], {
+    maxBuffer: 10 * 1024 * 1024,
+  });
+  return JSON.parse(stdout);
+}) {
+  console.log("IndexNow local preview uses the cached origin/indexnow-state reference; it may be out of date.");
+  const previous = await readPrevious();
+  const current = await buildManifest(site);
+  const raw = changes(previous, current);
+  console.log(`Before reconciliation: new ${raw.added.length}; modified ${raw.modified.length}; deleted ${raw.deleted.length}.`);
+  for (const url of raw.added) console.log(`NEW ${url}`);
+  for (const url of raw.deleted) console.log(`DELETED ${url}`);
+  return audit(previous, current);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const action = process.argv[2] === "--preview" ? preview(process.argv[3] ?? "") : run(process.argv[2] ?? "");
+  const action = process.argv[2] === "--preview" ? preview(process.argv[3] ?? "") :
+    process.argv[2] === "--local-preview" ? localPreview(process.argv[3] ?? "") : run(process.argv[2] ?? "");
   action.catch((error) => { console.error(`IndexNow failed: ${error.stack}`); process.exitCode = 1; });
 }

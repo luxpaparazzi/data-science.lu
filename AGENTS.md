@@ -57,7 +57,7 @@
 - Publish the supplied `assets/data_atlas/sample_data/` files unchanged at `/sample_data/` and block both paths in robots.txt. Python examples use fresh copies of the supplied files; sample web responses use the downloaded files in the browser and must not send authentication headers to them.
 - SQLite examples use the supplied database named by the catalogue, loaded into a fresh in-memory copy for each run. Keep its download accessible, allow editing a catalogue setup when present, and regenerate results for all supported SQL examples.
 - Use the catalogue's example setup without site-generated substitutes. Setup disclosures share one lazily loaded, reusable iframe editor; Copy and Run combine the edited setup and code. Offer Python Run only when the catalogue marks it browser-runnable.
-- Atlas results are generated during Quarto pre-render, including with `--no-execute`. The build needs Node.js and access to Pyodide packages. Attempt all Python and supported SQL examples without a separate review list; report runtime limitations and execution failures explicitly.
+- Atlas results are generated during Quarto pre-render, including with `--no-execute`. The build needs Node.js and access to Pyodide packages. Attempt all Python and supported SQL examples without a separate review list; report runtime limitations and execution failures explicitly. PyTorch, Dash and other unsupported browser packages need a separate runtime; do not treat these expected limitations as successful example executions.
 - Avoid duplicated explanations and graphics unless the extra context serves a clear purpose.
 
 ## Localization and search
@@ -87,11 +87,15 @@
 
 Try to use as less commands as possible. Visual studio has direct access to the atlas json file, no need to use weird commands for this. Also no need for git, except asked exceptionaly.
 
-When required, try to reduce to the commands below, which shall be run from the repository root:
+For a complete build and the main automated checks, run this single command from the repository root:
 
 ```powershell
-quarto render --no-execute
+quarto run atlas/validate-site.ts --no-execute
 ```
+
+Locally this also runs the IndexNow tests and a read-only preview using the existing `origin/indexnow-state` tracking reference; it does not submit URLs, and the reference may be stale. At the end it checks Git status and staged/unstaged whitespace, then reports the latest main-branch GitHub deployment and confirmed IndexNow submissions. Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access; without it the report explicitly says the submission details are unavailable. These checks do not change Git state. Missing references, reconciliation mismatches and unavailable reports are reported for review without blocking the site build. GitHub Actions runs IndexNow tests and the authoritative preview separately and submits only after deployment. Browser checks and the Pillow-dependent social-card test still require separate validation. Node dependencies for the site and IndexNow, and JupyterLite on `PATH`, are prerequisites.
+
+For focused checks, use:
 
 ```powershell
 & 'C:\Program Files\Quarto\bin\tools\x86_64\deno.exe' test --allow-read --allow-write --allow-run atlas\atlas-frame_test.ts _translations\build-notebooks_test.ts atlas\publish-atlas_test.ts

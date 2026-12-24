@@ -72,7 +72,7 @@ for (const page of pages) {
         result.error.startsWith("Error: No known package with name");
       if (unsupportedRuntime) {
         unavailable++;
-        console.warn(`Atlas example requires another runtime: ${page.name}: ${example.title}\n${result.error}`);
+        console.warn(`Atlas example requires another runtime: ${page.name}: ${example.title} (${example.browser_reason || "not available in Pyodide"})`);
         result.error = `${example.browser_reason || "This example requires another runtime."}\n${result.error}`;
       } else {
         failed++;

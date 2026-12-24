@@ -1,7 +1,10 @@
 import { experimentMarkup, experimentResult, initializeExperiments } from "./runtime/atlas-experiments.js";
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-const topics = catalog.chapters.flatMap((chapter: { infographics?: { experiment?: object }[] }) => chapter.infographics ?? []);
+const topics = catalog.chapters.flatMap((chapter: {
+  groups?: { infographics: { experiment?: object }[] }[];
+  infographics?: { experiment?: object }[];
+}) => chapter.groups ? chapter.groups.flatMap((group) => group.infographics) : chapter.infographics ?? []);
 const topic = (id: string) => {
   const found = topics.find((item: { id: string }) => item.id === id);
   if (!found?.experiment) throw new Error(`Missing experiment ${id}`);

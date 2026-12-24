@@ -413,7 +413,15 @@ test("Pinterest retains the link when the official API throws", () => {
 test("current topic changes, missing metadata and manual copy are handled", async () => {
   const ui = setup();
   ui.share.button.callbacks.get("click")();
-  await ui.copy.callbacks.get("click")();
+  const logged = [];
+  const originalError = console.error;
+  console.error = (...args) => logged.push(args);
+  try {
+    await ui.copy.callbacks.get("click")();
+  } finally {
+    console.error = originalError;
+  }
+  assert.match(logged[0][0], /Could not copy the Atlas topic link/);
   assert.equal(ui.details.open, true);
   assert.equal(ui.link.selected, true);
   ui.share.close();

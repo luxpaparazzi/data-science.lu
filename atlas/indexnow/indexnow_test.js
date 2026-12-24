@@ -6,9 +6,65 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { buildManifest, changes, ORIGIN } from "./manifest.js";
-import { createOrphanState, submit, run } from "./submit.js";
+import { createOrphanState, localPreview, submit, run } from "./submit.js";
+import { acceptedFromLog, reportLastDeployment } from "./last-deployment.js";
 
 const git = promisify(execFile);
+
+test("last deployment reports only accepted URLs, in submission order and with timestamps", () => {
+  const log = [
+    `2026-12-24T23:10:50Z MODIFIED ${ORIGIN}/z/`,
+    `2026-12-24T23:10:50Z NEW ${ORIGIN}/a/`,
+    "2026-12-24T23:10:51Z IndexNow accepted 1 URLs (HTTP 202; key validation pending)",
+  ].join("\n");
+  assert.deepEqual(acceptedFromLog(log), {
+    noChanges: false,
+    batches: [{ time: "2026-12-24T23:10:51Z", count: 1, status: 202, urls: [`${ORIGIN}/a/`] }],
+  });
+  assert.deepEqual(acceptedFromLog(log.split("\n").slice(0, 2).join("\n")).batches, []);
+  assert.throws(() => acceptedFromLog("2026-12-24T23:10:51Z IndexNow accepted 1 URLs (HTTP 200)"),
+    /Cannot match accepted/);
+});
+
+test("last deployment reports missing log access without claiming a submission", async (t) => {
+  const output = [];
+  t.mock.method(console, "log", (...args) => output.push(args.join(" ")));
+  const fetcher = async (url) => {
+    if (url.includes("/workflows/")) return Response.json({ workflow_runs: [{
+      id: 1, html_url: "https://github.com/example/run", run_started_at: "2026-12-24T23:00:00Z",
+      status: "completed", conclusion: "success",
+    }] });
+    if (url.endsWith("/runs/1/jobs?per_page=100")) return Response.json({ jobs: [{
+      id: 2, name: "indexnow", status: "completed", conclusion: "failure", completed_at: "2026-12-24T23:10:59Z",
+    }] });
+    return new Response("", { status: 403 });
+  };
+  await assert.rejects(reportLastDeployment(fetcher, ""), /Actions read access.*HTTP 403/);
+  assert.ok(output.some((line) => line.includes("conclusion: failure")));
+  assert.ok(output.every((line) => !line.includes("accepted")));
+});
+
+test("last deployment lists the confirmed URLs and acceptance time", async (t) => {
+  const output = [];
+  t.mock.method(console, "log", (...args) => output.push(args.join(" ")));
+  const fetcher = async (url, options) => {
+    assert.equal(options.headers.authorization, "Bearer test-token");
+    if (url.includes("/workflows/")) return Response.json({ workflow_runs: [{
+      id: 1, html_url: "https://github.com/example/run", run_started_at: "2026-12-24T23:00:00Z",
+      status: "completed", conclusion: "success",
+    }] });
+    if (url.endsWith("/runs/1/jobs?per_page=100")) return Response.json({ jobs: [{
+      id: 2, name: "indexnow", status: "completed", conclusion: "success", completed_at: "2026-12-24T23:11:00Z",
+    }] });
+    return new Response([
+      `2026-12-24T23:10:50Z NEW ${ORIGIN}/lesson/`,
+      "2026-12-24T23:10:51Z IndexNow accepted 1 URLs (HTTP 200)",
+    ].join("\n"));
+  };
+  await reportLastDeployment(fetcher, "test-token");
+  assert.ok(output.some((line) => line.includes("2026-12-24T23:10:51Z") && line.includes("HTTP 200")));
+  assert.ok(output.some((line) => line.trim() === `${ORIGIN}/lesson/`));
+});
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), "indexnow-test-"));
@@ -47,6 +103,19 @@ test("detects new, edited, renamed and deleted canonical pages without resubmitt
   assert.equal(diff.urls.length, 5);
   assert.equal(changes(current, await buildManifest(f.root)).urls.length, 0);
   assert.equal(changes(null, current).added.length, 4);
+});
+
+test("local preview compares the build without submitting or modifying state", async (t) => {
+  t.mock.method(console, "log", () => {});
+  const f = await fixture(t);
+  await f.page("lesson");
+  await f.sitemap(["lesson"]);
+  const previous = await buildManifest(f.root);
+  await f.page("new");
+  await f.sitemap(["lesson", "new"]);
+  const diff = await localPreview(f.root, async () => previous);
+  assert.deepEqual(diff.urls, [`${ORIGIN}/new/`]);
+  assert.deepEqual(Object.keys(previous.pages), [`${ORIGIN}/lesson/`]);
 });
 
 test("reconciliation skips only exact approved fingerprint transitions", () => {
@@ -213,7 +282,9 @@ test("rejects sitemap query strings, fragments and noncanonical pages", async (t
   await assert.rejects(buildManifest(f.root), /Canonical mismatch/);
 });
 
-test("batches requests, retries transient failures and accepts 200 and 202", async () => {
+test("batches mocked requests, retries transient failures and accepts 200 and 202", async (t) => {
+  t.mock.method(console, "log", () => {});
+  t.mock.method(console, "warn", () => {});
   const requests = [], waits = [];
   let attempts = 0;
   const fetcher = async (_url, options) => {
@@ -230,7 +301,8 @@ test("batches requests, retries transient failures and accepts 200 and 202", asy
   await assert.rejects(submit([`${ORIGIN}/`], async () => new Response("bad", { status: 400 })), /HTTP 400/);
 });
 
-test("persists only after successful submission and skips unchanged deployments", async (t) => {
+test("mock submissions persist only on success and skip unchanged deployments", async (t) => {
+  t.mock.method(console, "log", () => {});
   const f = await fixture(t);
   await f.page("lesson");
   await f.sitemap(["lesson"]);

@@ -92,7 +92,14 @@ function show(id,push=true){
  const available=!!(v.path&&v.portrait?.path),shared=share||!available;
  $('layouts').disabled=!available;$('layouts').setAttribute('aria-pressed',!shared);$('shared').setAttribute('aria-pressed',shared);
  $('cards').classList.toggle('compact',!available);$('cards').classList.toggle('share',shared);$('cards').replaceChildren();
- if(!shared){card('Original',v.path,'wide',v);card('Portrait',v.portrait.path,'tall',v.portrait)}
+ if(!shared){
+  card('Concept · Landscape',v.path,'wide',v);card('Concept · Portrait',v.portrait.path,'tall',v.portrait);
+  const w=v.worked_example;
+  if(w?.path&&w.portrait?.path){
+    card('Worked example · Landscape',w.path,'wide',w);
+    card('Worked example · Portrait',w.portrait.path,'tall',w.portrait);
+  }
+ }
  else{
   card('Standalone SVG',v.share_path);card('Pinterest PNG',v.pinterest?.image_path,'tall');card('Social PNG',v.open_graph?.image_path);
  }

@@ -30,6 +30,14 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
   const ids = new Set(renderer.pages.map((topic: { id: string }) => topic.id));
   for (const topic of renderer.pages) {
     const html = renderer.render(topic.id);
+    const date = topic.editorial.last_major_update_on ?? topic.editorial.created_on;
+    const label = topic.editorial.date_label === "New"
+      ? (topic.editorial.published_on === date ? "Published" : "First recorded")
+      : topic.editorial.date_label;
+    if ((html.match(/class="atlas-date"/g) ?? []).length !== 1 ||
+        !html.includes(`class="atlas-date">${label} <time datetime="${date}">${date}</time>`)) {
+      throw new Error(`Incorrect visible editorial date for ${topic.id}`);
+    }
     if (topic.lesson_context?.embedded_in_svg) {
       for (const text of [topic.lesson_context.technical_objective, topic.lesson_context.business_question, topic.lesson_context.example_data]) {
         const escaped = String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -105,17 +113,23 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
     }
   }
   const html = renderer.render("data_cleaning");
-  const headings = ["Project walkthrough · Luxembourg Population", "Additional examples"];
-  const positions = headings.map((heading) => html.indexOf(heading));
+  const headings = [merged.example_groups[0].label, merged.example_groups[3].label];
+  const positions = headings.map((heading) => html.indexOf(heading.replaceAll("&", "&amp;").replaceAll('"', "&quot;")));
   if (positions.some((position) => position < 0) || positions.some((position, i) => i && position <= positions[i - 1])) {
     throw new Error("Project and additional examples are not grouped in order");
   }
   const topic = renderer.pages.find((page: { id: string }) => page.id === "data_cleaning");
-  if (!html.includes('<details class="demoGroup extraExamples" data-demo-role="additional">') ||
-      !html.includes(topic.additional_context || "These examples use other inputs.")) throw new Error("Missing closed additional examples or their context");
+  if (!html.includes('data-section="python" data-tech="Python"') ||
+      !html.includes(topic.additional_context || "These examples use other inputs.")) throw new Error("Missing additional examples or their context");
   const lesson = renderer.render("descriptive_statistics");
-  if (!lesson.includes("Save this plot as SVG") || !lesson.includes("lu-descriptive-statistics-2"))
-    throw new Error("Population plots must be visible and downloadable");
+  if (!lesson.includes('class="savedOutput"') || !lesson.includes("lu-descriptive-statistics-2") ||
+      lesson.includes("Save this plot as SVG")) {
+    throw new Error("Population plots must appear in the example output, not after its documentation");
+  }
+  const preparation = renderer.render("feature_preparation");
+  if (!preparation.includes("Standardised") || preparation.includes("lu-feature-preparation-3.svg")) {
+    throw new Error("Standardisation must retain its text output without an unrelated plot");
+  }
 });
 
 Deno.test("population placements and project files resolve to their public destinations", async () => {
@@ -124,12 +138,13 @@ Deno.test("population placements and project files resolve to their public desti
   const renderer = createStaticAtlasRenderer(catalog);
   const pages = [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages];
   for (const topic of renderer.pages) {
-    if (!topic.population_demo) continue;
-    const page = pages.find((item: { id: string }) => item.id === topic.population_demo.page_id);
-    if (!page) throw new Error(`Unknown population demo on ${topic.id}`);
-    const url = page.public_path.replace(/\/?$/, "/") + topic.population_demo.settings;
-    if (!renderer.render(topic.id).includes(`href="${url.replaceAll("&", "&amp;")}"`)) {
-      throw new Error(`Missing population placement on ${topic.id}: ${url}`);
+    for (const placement of [topic.population_demo, ...(topic.population_demo_links ?? [])].filter(Boolean)) {
+      const page = pages.find((item: { id: string }) => item.id === placement.page_id);
+      if (!page) throw new Error(`Unknown population demo on ${topic.id}`);
+      const url = page.public_path.replace(/\/?$/, "/") + placement.settings;
+      if (!renderer.render(topic.id).includes(`href="${url.replaceAll("&", "&amp;")}"`)) {
+        throw new Error(`Missing population placement on ${topic.id}: ${url}`);
+      }
     }
   }
   const overview = renderer.render(catalog.applied_project.overview);

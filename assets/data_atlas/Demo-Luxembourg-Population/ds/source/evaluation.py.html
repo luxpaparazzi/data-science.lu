@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>evaluation.py</title>
+  <link rel="stylesheet" href="../../source/source.css">
+</head>
+<body>
+ <main class="src">
+  <article>
+   <label>evaluation.py</label>
+   <pre><span class="sd">"""Check each model on the same 300 observations before publication."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s2">".json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+
+<span class="n">profiles</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"places"</span><span class="p">)</span>
+<span class="n">predictions</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"backtest"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">load</span><span class="p">(</span><span class="s2">"summary"</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">predictions</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">2024</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)</span> <span class="o">==</span> <span class="mi">300</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">profiles</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">({(</span><span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">})</span> <span class="o">==</span> <span class="mi">300</span>
+
+<span class="c1"># Reproduce each test error independently with standard Python.</span>
+<span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"models"</span><span class="p">]:</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">mean</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="n">model</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s2">"test"</span><span class="p">]</span> <span class="o">-</span> <span class="n">error</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span>
+
+<span class="c1"># Check the classification result at the threshold chosen on validation.</span>
+<span class="n">threshold</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"classification"</span><span class="p">][</span><span class="s2">"threshold"</span><span class="p">]</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+    <span class="n">row</span><span class="p">[</span><span class="s2">"declineProbability"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">threshold</span> <span class="ow">and</span> <span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">hits</span> <span class="o">==</span> <span class="n">results</span><span class="p">[</span><span class="s2">"classification"</span><span class="p">][</span><span class="s2">"tp"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">period_results</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Score each tested method on the same set of municipality-years."""</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"models"</span><span class="p">]:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">model</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="nb">abs</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">])</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"method"</span><span class="p">:</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"mae"</span><span class="p">:</span> <span class="n">mean</span><span class="p">(</span><span class="n">errors</span><span class="p">),</span> <span class="s2">"n"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">score</span><span class="p">:</span> <span class="n">score</span><span class="p">[</span><span class="s2">"mae"</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">residuals</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Retain the sign of the error while ordering by its magnitude."""</span>
+    <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">error</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">-</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"code"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span>
+                <span class="s2">"predicted"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">],</span>
+                <span class="s2">"observed"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">],</span>
+                <span class="s2">"residual"</span><span class="p">:</span> <span class="n">error</span><span class="p">,</span>
+                <span class="s2">"magnitude"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">error</span><span class="p">),</span>
+                <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"above"</span> <span class="k">if</span> <span class="n">error</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"below"</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="n">row</span><span class="p">[</span><span class="s2">"magnitude"</span><span class="p">],</span> <span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percent</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">part</span> <span class="o">/</span> <span class="n">total</span> <span class="k">if</span> <span class="n">total</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">alerts_at</span><span class="p">(</span><span class="n">cutoff</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The slider changes the alert rule, always using all 300 test observations."""</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"tp"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"fp"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"tn"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"fn"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span><span class="p">:</span>
+        <span class="n">decline</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span>
+        <span class="n">alert</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"declineProbability"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cutoff</span> <span class="o">/</span> <span class="mi">100</span>
+        <span class="n">outcome</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"tp"</span> <span class="k">if</span> <span class="n">decline</span> <span class="k">else</span> <span class="s2">"fp"</span><span class="p">)</span> <span class="k">if</span> <span class="n">alert</span> <span class="k">else</span> <span class="p">(</span><span class="s2">"fn"</span> <span class="k">if</span> <span class="n">decline</span> <span class="k">else</span> <span class="s2">"tn"</span><span class="p">)</span>
+        <span class="n">counts</span><span class="p">[</span><span class="n">outcome</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">tp</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">tn</span><span class="p">,</span> <span class="n">fn</span> <span class="o">=</span> <span class="p">(</span><span class="n">counts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tp"</span><span class="p">,</span> <span class="s2">"fp"</span><span class="p">,</span> <span class="s2">"tn"</span><span class="p">,</span> <span class="s2">"fn"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="o">**</span><span class="n">counts</span><span class="p">,</span>
+        <span class="s2">"precision"</span><span class="p">:</span> <span class="n">percent</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">),</span>
+        <span class="s2">"recall"</span><span class="p">:</span> <span class="n">percent</span><span class="p">(</span><span class="n">tp</span><span class="p">,</span> <span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">),</span>
+        <span class="s2">"accuracy"</span><span class="p">:</span> <span class="n">percent</span><span class="p">(</span><span class="n">tp</span> <span class="o">+</span> <span class="n">tn</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">test</span><span class="p">)),</span>
+        <span class="s2">"declines"</span><span class="p">:</span> <span class="n">tp</span> <span class="o">+</span> <span class="n">fn</span><span class="p">,</span>
+        <span class="s2">"alerts"</span><span class="p">:</span> <span class="n">tp</span> <span class="o">+</span> <span class="n">fp</span><span class="p">,</span>
+        <span class="s2">"flags"</span><span class="p">:</span> <span class="p">{</span><span class="n">p</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]:</span> <span class="n">p</span><span class="p">[</span><span class="s2">"declineProbability"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">cutoff</span> <span class="o">/</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profiles</span><span class="p">},</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">report_tables</span><span class="p">():</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"test"</span><span class="p">:</span> <span class="n">period_results</span><span class="p">(</span><span class="n">test</span><span class="p">)}</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">2025</span><span class="p">,</span> <span class="mi">2026</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span> <span class="o">==</span> <span class="n">year</span><span class="p">]</span>
+        <span class="n">scores</span><span class="p">[</span><span class="n">year</span><span class="p">]</span> <span class="o">=</span> <span class="n">period_results</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+        <span class="n">errors</span><span class="p">[</span><span class="n">year</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]:</span> <span class="n">residuals</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">m</span><span class="p">[</span><span class="s2">"key"</span><span class="p">])</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">results</span><span class="p">[</span><span class="s2">"models"</span><span class="p">]}</span>
+
+    <span class="n">groups</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">place</span><span class="p">[</span><span class="s2">"cluster"</span><span class="p">]</span> <span class="k">for</span> <span class="n">place</span> <span class="ow">in</span> <span class="n">profiles</span><span class="p">}):</span>
+        <span class="n">members</span> <span class="o">=</span> <span class="p">[</span><span class="n">place</span> <span class="k">for</span> <span class="n">place</span> <span class="ow">in</span> <span class="n">profiles</span> <span class="k">if</span> <span class="n">place</span><span class="p">[</span><span class="s2">"cluster"</span><span class="p">]</span> <span class="o">==</span> <span class="n">label</span><span class="p">]</span>
+        <span class="n">averages</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">field</span><span class="p">:</span> <span class="n">mean</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">members</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"volatility"</span><span class="p">,</span> <span class="s2">"momentum"</span><span class="p">)</span>
+        <span class="p">}</span>
+        <span class="n">groups</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">),</span> <span class="o">**</span><span class="n">averages</span><span class="p">})</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"scores"</span><span class="p">:</span> <span class="n">scores</span><span class="p">,</span>
+        <span class="s2">"errors"</span><span class="p">:</span> <span class="n">errors</span><span class="p">,</span>
+        <span class="s2">"groups"</span><span class="p">:</span> <span class="n">groups</span><span class="p">,</span>
+        <span class="s2">"alerts"</span><span class="p">:</span> <span class="p">{</span><span class="n">limit</span><span class="p">:</span> <span class="n">alerts_at</span><span class="p">(</span><span class="n">limit</span><span class="p">)</span> <span class="k">for</span> <span class="n">limit</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">5</span><span class="p">)},</span>
+        <span class="s2">"variance"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"variance"</span><span class="p">][:</span><span class="mi">2</span><span class="p">]),</span>
+        <span class="s2">"places"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="n">p</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]:</span> <span class="p">{</span>
+                <span class="s2">"prior"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="s2">"population"</span><span class="p">]</span> <span class="o">-</span> <span class="n">p</span><span class="p">[</span><span class="s2">"gain"</span><span class="p">],</span>
+                <span class="s2">"risk"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">p</span><span class="p">[</span><span class="s2">"declineProbability"</span><span class="p">],</span>
+            <span class="p">}</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profiles</span>
+        <span class="p">},</span>
+        <span class="s2">"outliers"</span><span class="p">:</span> <span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">profiles</span> <span class="k">if</span> <span class="n">p</span><span class="p">[</span><span class="s2">"outlier"</span><span class="p">]],</span>
+    <span class="p">}</span>
+</pre>
+  </article>
+ </main>
+</body>
+</html>

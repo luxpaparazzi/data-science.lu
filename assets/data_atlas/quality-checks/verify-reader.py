@@ -1,0 +1,138 @@
+"""Optional Chromium checks for the extracted Atlas. Requires Python Playwright."""
+
+import json
+import os
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DEMO = ROOT / "Demo-Luxembourg-Population"
+
+
+def require(condition, detail):
+    if not condition:
+        raise RuntimeError(detail)
+
+
+def count_examples(tree):
+    if isinstance(tree, dict):
+        return sum(count_examples(value) for value in tree.values())
+    if isinstance(tree, list):
+        if tree and isinstance(tree[0], dict) and "code" in tree[0] and "language" in tree[0]:
+            return len(tree)
+        return sum(count_examples(item) for item in tree)
+    return 0
+
+
+def check_dates(page, catalog):
+    def records(tree):
+        if isinstance(tree, list):
+            for item in tree:
+                yield from records(item)
+        elif isinstance(tree, dict):
+            if 'editorial' in tree:
+                yield tree['id'], tree['editorial']
+            else:
+                for item in tree.values():
+                    yield from records(item)
+
+    expected = {key: item['last_major_update_on'] or item['created_on']
+                for key, item in records(catalog)}
+    dates = page.locator('#content .atlas-date time').evaluate_all(
+        'nodes => nodes.map(n => [n.closest("[data-subject]").dataset.subject, n.dateTime])')
+    require(len(dates) == len(expected) and dict(dates) == expected, 'Reader date mismatch')
+    print(f"Checked {len(dates)} reader dates")
+
+
+def check_examples(page, expected):
+    page.goto((ROOT / "index.html").as_uri() + "#apache_arrow_pyarrow_parquet")
+    page.locator(".editSnippet").first.wait_for(state="attached")
+    checked = page.evaluate((HERE / "check-editors.js").read_text(encoding="utf-8"))
+    require(checked == expected, f"Rendered {checked} of {expected} examples")
+    topic = page.locator('#content [data-subject="apache_arrow_pyarrow_parquet"]')
+    groups = topic.locator(".exampleCode")
+    boxes = topic.locator(".snippet")
+    for pos, draft in enumerate(("Python edit", "Query edit")):
+        groups.nth(pos).evaluate("group => {group.open = true}")
+        box = boxes.nth(pos)
+        box.locator(".editSnippet").click()
+        box.locator(":scope > textarea").fill(draft)
+    boxes.nth(1).locator(".resetSnippet").click()
+    first = boxes.first.locator(":scope > textarea")
+    require(first.input_value() == "Python edit", "Reset affected the other example")
+    boxes.first.locator(".resetSnippet").click()
+    print(f"Checked {checked} examples and independent reset at {page.viewport_size['width']} px")
+
+
+def check_notebook(page, folder):
+    book = json.loads((folder / "analyse.ipynb").read_text(encoding="utf-8"))
+    count = sum(cell["cell_type"] == "code" for cell in book["cells"])
+    page.goto((folder / "analyse.html").as_uri())
+    page.locator("#density-comparison").wait_for(state="attached")
+    inputs = page.locator("main > section.input")
+    require(inputs.count() == count, "Missing saved code cells")
+    require(inputs.first.locator(":scope > pre > code").first.is_visible(), "First code hidden")
+    panel = inputs.last.locator(":scope > pre ~ #notebook-dashboard > #density-comparison")
+    require(panel.count() == 1, "Dashboard outside last output or before last input")
+    require(page.locator("#density-comparison").count() == 1, "Duplicate dashboard")
+    require(page.evaluate("window.scrollY") == 0, "Opening skipped the introduction")
+    require(panel.locator("select").count() > 0, "Missing interactive controls")
+    print(f"{folder.name} dashboard follows cell {count} at {page.viewport_size['width']} px")
+
+
+def check_blog(page, catalog):
+    ordered = list(catalog["root_pages"])
+    for chapter in catalog["chapters"]:
+        ordered.append(chapter["landing_page"])
+        for group in chapter.get("groups", []):
+            ordered.extend([group["landing_page"], *group["infographics"], group.get("further")])
+        if not chapter.get("groups"):
+            ordered.extend(chapter["infographics"])
+        ordered.append(chapter.get("other_tools") or chapter.get("further"))
+    expected = []
+    for record in ordered:
+        if not record or "editorial" not in record:
+            continue
+        e = record["editorial"]
+        if e["blog_status"] in catalog["blog_policy"]["include_statuses"]:
+            expected.append([record["share"]["url"], e["last_major_update_on"] or e["created_on"],
+                             e["date_label"], record["seo"]["h1"], e["blog_excerpt"]])
+    expected.sort(key=lambda card: card[1], reverse=True)
+    page.goto((ROOT / "blog.html").as_uri())
+    page.locator("article").first.wait_for()
+    rendered = page.locator("article").evaluate_all("""cards => cards.map(card => {
+        const link = card.querySelector('a');
+        const time = card.querySelector('time');
+        return [link.href, time.dateTime, time.textContent.split(' · ')[0],
+                link.textContent, card.querySelector('p').textContent];
+    })""")
+    require(rendered == expected, "Blog eligibility, order, dates or content changed")
+    require(page.evaluate("document.body.scrollWidth <= innerWidth"), "Blog overflow")
+    print(f"Checked {len(rendered)} blog cards at {page.viewport_size['width']} px")
+
+
+def main():
+    catalog = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
+    expected = count_examples(catalog)
+    with sync_playwright() as runtime:
+        browser = runtime.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        for width in (1280, 360):
+            errors = []
+            page = browser.new_page(viewport={"width": width, "height": 850})
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.route("https://**", lambda route: route.abort())
+            page.route("http://**", lambda route: route.abort())
+            check_blog(page, catalog)
+            check_examples(page, expected)
+            check_dates(page, catalog)
+            for folder in (DEMO, DEMO / "ds"):
+                check_notebook(page, folder)
+            require(not errors, str(errors))
+            page.close()
+        browser.close()
+
+
+if __name__ == "__main__":
+    main()

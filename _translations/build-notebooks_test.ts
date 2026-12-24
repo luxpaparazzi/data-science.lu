@@ -169,6 +169,7 @@ Deno.test("live notebook is opened on demand without replacing the saved view", 
     events = new Map<string, () => void>();
     attributes = new Map<string, string>();
     append(...nodes: Element[]) { this.children.push(...nodes); }
+    querySelector() { return null; }
     after(node: Element) { this.children.push(node); }
     addEventListener(name: string, handler: () => void) { this.events.set(name, handler); }
     setAttribute(name: string, value: string) { this.attributes.set(name, value); }
@@ -185,13 +186,16 @@ Deno.test("live notebook is opened on demand without replacing the saved view", 
   const document = {
     getElementById: (id: string) => ({ result, rightTools: tools, renderLabel: label, work }[id]),
     createElement: () => new Element(),
+    head: new Element(),
     body: { classList: {
       toggle: (name: string, enabled: boolean) => enabled ? classes.add(name) : classes.delete(name),
       remove: (name: string) => classes.delete(name),
     } },
   };
-  new Function("document", "window", "location", script)(
+  new Function("document", "window", "location", "fetch", script)(
     document, { addEventListener: (name: string, fn: () => void) => listeners.set(name, fn) }, location,
+    async (url: string) => ({ ok: true, text: async () => url.includes("index.html")
+      ? "../atlas-config-v232.js" : "config.contentsStorageName = name" }),
   );
   const [open, saved] = tools.children[0].children;
   if (result.children.length || result.hidden || open.attributes.get("aria-pressed") !== "false") {

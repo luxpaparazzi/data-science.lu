@@ -130,9 +130,10 @@ test("web import examples run against the browser sample adapter", async () => {
 
 test("Plotly figures are captured as real interactive output", async () => {
   const result = await executePython(loadPyodide(),
-    "import plotly.express as px\npx.scatter(x=[1, 2], y=[3, 4]).show()");
+    "import numpy as np\nimport plotly.express as px\npx.scatter(x=np.array([1, 2]), y=np.array([3, 4])).show()");
   assert.equal(result.error, undefined);
   assert.deepEqual(JSON.parse(result.interactiveFigures[0]).data[0].x, [1, 2]);
+  assert.deepEqual(JSON.parse(result.interactiveFigures[0]).data[0].y, [3, 4]);
 });
 
 test("archived Python and SQLite examples query the same fictional cohort records", async () => {

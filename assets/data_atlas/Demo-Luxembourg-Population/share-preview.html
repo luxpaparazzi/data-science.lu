@@ -26,38 +26,5 @@
 <footer><strong id="finding"></strong><span>Source · STATEC / LUSTAT</span></footer>
 <script src="source/rows.js"></script>
 <script src="source/measure.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString('en-GB');
-const rows = window.lessonRows;
-const national = measure(rows, 2026);
-$('pop').textContent = fmt(national.pop);
-$('gain').textContent = '+' + fmt(national.change);
-$('rate').textContent = '+' + national.growth.toFixed(2) + '%';
-$('snippet').innerHTML = measure.toString().replace(/\b(const|return|function)\b/g,'<em>$1</em>').replace(/\b(total|measure)\b/g,'<i>$1</i>').replace('100','<u>100</u>');
-for (let year = 2011; year <= 2026; year++) {
-  const bar = document.createElement('i');
-  bar.style.height = 100 * total(rows,year) / national.pop + '%';
-  $('trend').append(bar);
-}
-const ranked = [];
-for (const place of rows) {
-  const metrics = measure([place], 2026);
-  ranked.push([place.municipality, metrics.change]);
-}
-function largestGainFirst(left, right) {
-  return right[1] - left[1];
-}
-ranked.sort(largestGainFirst);
-for (const [town,change] of ranked.slice(0,5)) {
-  const row = document.createElement('div');
-  row.innerHTML = '<span></span><i></i><b>+'+fmt(change)+'</b>';
-  row.firstChild.textContent = town;
-  row.children[1].style.width = change / ranked[0][1] * 100 + '%';
-  $('ranking').append(row);
-}
-const gains = ranked.filter(r=>r[1]>0).length;
-const losses = ranked.filter(r=>r[1]<0).length;
-$('finding').textContent = '2025–2026 · '+gains+' municipalities gained residents, '+losses+' lost residents.';
-</script>
+<script src="share-preview.js"></script>
 </body></html>

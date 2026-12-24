@@ -1,4 +1,5 @@
 import { catalogTopics, editorialDates, type Editorial } from "./catalog-topics.ts";
+import { retiredPlots } from "./retired-plots.js";
 
 // Publish legacy URLs as client-side redirects while preserving the original QMD sources.
 const atlas = "/data-atlas/";
@@ -197,7 +198,7 @@ type Topic = {
   open_graph: {
     title: string; description: string; type: string; site_name: string; locale: string;
     section: string; image_path: string; image_type: string; image_width: number; image_height: number; image_alt: string;
-    url: string; image_url: string; article_tags: string[]; author: string; modified_time?: string;
+    url: string; image_url: string; article_tags: string[]; author: string; published_time?: string; modified_time?: string;
   };
   pinterest: { title: string; description: string; image_path: string; image_url: string;
     image_width: number; image_height: number; image_alt: string };
@@ -446,8 +447,8 @@ for (const topic of topics) {
   lesson.publisher = { "@id": publisherId };
   const dates = editorialDates(topic.editorial, topic.id);
   const author = lesson.author as { "@id"?: string; name?: string; url?: string } | undefined;
-  if (lesson.datePublished !== undefined || lesson.dateModified !== dates.modified ||
-      og.modified_time !== dates.modified || author?.["@id"] !== personId || !author.name ||
+  if (lesson.datePublished !== dates.published || lesson.dateModified !== dates.modified ||
+      og.published_time !== dates.published || og.modified_time !== dates.modified || author?.["@id"] !== personId || !author.name ||
       author.url !== og.author || !lesson.educationalUse || !Array.isArray(lesson.teaches) || !lesson.teaches.length) {
     throw new Error(`Inconsistent author or modification date for ${topic.id}`);
   }
@@ -512,6 +513,7 @@ for (const topic of topics) {
     tag("og:image:width", width), tag("og:image:height", height), tag("og:image:alt", og.image_alt),
     tag("article:author", og.author), tag("article:section", og.section),
     ...og.article_tags.map((keyword) => tag("article:tag", keyword)),
+    ...(og.published_time ? [tag("article:published_time", og.published_time)] : []),
     ...(og.modified_time ? [tag("article:modified_time", og.modified_time)] : []),
     tag("twitter:card", topic.twitter.card, "name"), tag("twitter:title", topic.twitter.title, "name"),
     tag("twitter:description", topic.twitter.description, "name"), tag("twitter:image", topic.twitter.image, "name"),
@@ -652,6 +654,15 @@ async function publishFiles(source: string, target: string) {
   }
 }
 await publishFiles("assets/data_atlas/sample_data", "_site/sample_data");
+for (const path of retiredPlots) {
+  for (const root of ["_site/sample_data", "_site/assets/data_atlas/sample_data"]) {
+    try {
+      await Deno.remove(`${root}/${path}`);
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
+}
 await publishFiles(
   "assets/data_atlas/Demo-Luxembourg-Population",
   "_site/assets/data_atlas/Demo-Luxembourg-Population",
@@ -667,7 +678,7 @@ for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
-for (const directory of ["templates", "website-changes"]) {
+for (const directory of ["templates", "website-changes", "quality-checks"]) {
   try {
     await Deno.remove(`_site/assets/data_atlas/${directory}`, { recursive: true });
   } catch (error) {
@@ -761,7 +772,7 @@ if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
 }
 sitemap = sitemap.replace("</urlset>", `${topics.map((topic) => {
-  const modified = editorialDates(topic.editorial, topic.id).modified;
+  const modified = editorialDates(topic.editorial, topic.id).sitemapModified;
   return `  <url><loc>${site}${topic.share.url_path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`;
 }).join("\n")}\n</urlset>`);
 await Deno.writeTextFile(sitemapFile, sitemap);

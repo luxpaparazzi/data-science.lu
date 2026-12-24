@@ -1,115 +1,164 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript or DuckDB? · Data Atlas</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#143249;font:16px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1060px;margin:auto;padding:21px}header{background:#12354c;color:white;border-bottom:5px solid #21b9a2}header small{color:#8ce5d2;letter-spacing:1.6px;font-weight:bold}h1{font-size:clamp(26px,4vw,36px);margin:7px 0;letter-spacing:-.7px}h2{font-size:20px;margin:0 0 6px}p{margin:6px 0 12px}section,details{background:white;border:1px solid #dae5eb;border-radius:12px;padding:20px;margin-bottom:16px}select,button,input{font:inherit;padding:8px;color:#15354e;background:white;border:1px solid #b1c6d0;border-radius:6px;max-width:100%}button{background:#006b62;color:white;cursor:pointer}button:disabled{opacity:.6}label,small,footer,summary{font-size:14px;color:#426072}summary{cursor:pointer;font-weight:bold}label{font-weight:600}select{display:block;width:100%;margin-top:5px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.controls label{flex:1;min-width:min(100%,210px)}.keys{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:600;margin:18px 0}.keys i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.case{display:grid;grid-template-columns:77px 1fr;width:100%;cursor:pointer;color:inherit;background:white;text-align:left;border:1px solid transparent;align-items:center;font-size:14px;padding:7px 8px;gap:4px}.case:hover,.case.selected{background:#eef6fa;border-color:#c3d9e3}.bar{height:19px;display:flex;align-items:center;gap:6px;font-size:12px}.bar i{display:block;height:11px;border-radius:0 3px 3px 0}.bar span{white-space:nowrap}#takeaway,#balance{padding:14px;background:#e6f5f2;border-left:3px solid #067e70;margin:14px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.cards div{background:#f1f6f9;padding:12px;border-radius:6px}.cards b{display:block;font-size:23px}a{color:#006e66}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f6;padding:14px;font-size:14px}#status{margin-top:12px}#n{width:98px}#download{margin:12px 0;display:block}#download[hidden]{display:none}
-@media(max-width:580px){main,header>div{padding:12px}section,details{padding:12px}.case{grid-template-columns:55px 1fr;padding:6px 3px}.keys{gap:7px}.cards{grid-template-columns:1fr}.cards b{display:inline;font-size:17px;margin-left:10px}body{font-size:15px}}
-</style>
-<header><div><small>DATA-SCIENCE.LU &nbsp; / &nbsp; BROWSER LAB</small><h1>When does DuckDB beat JavaScript?</h1><p>Change the question, then compare the cost of one click with the cost of a whole session.</p></div></header>
-<main>
-<section id="runner" hidden><h2>Measure this device</h2><p>The saved measurements are below. Running a test loads the bundled SQL engine and checks every answer against JavaScript. Large runs can take minutes and several hundred MB. Start small on phones.</p>
-<div class="controls"><label>Test<select id="test"><option value="small">Quick · up to 100,000 rows</option><option value="day">Daily drill · up to 5 million</option><option value="large">Daily drill · up to 12 million</option><option value="grouped">Grouped metrics · up to 3 million</option></select></label><button id="run">Run locally</button><button onclick="location.reload()">Reset / stop</button></div><div id="status" role="status"></div><a id="download" hidden download="my-results.json">Save measurements</a></section>
-<section>
-<div class="controls"><label>Business question<select id="kind"><option value="day">One day of service requests</option><option value="sum">Total service time by area</option><option value="distinct">Distinct users by area</option><option value="p90">90th percentile by area</option><option value="population">Population by canton · STATEC</option></select></label><label>Number of records<select id="size"></select></label></div>
-<p id="question"></p><small id="sample"></small>
-<div class="keys" id="keys"></div><div id="bars"></div>
-<small>Median milliseconds per request. Shorter is faster. Select a row to compare session costs.</small>
-<div id="takeaway"></div></section>
-<section><h2>How many interactions pay for setup?</h2>
-<p id="costdesc"></p>
-<div class="controls"><label>JavaScript method<select id="method"><option value="js">Full scan</option><option value="seek">Binary search</option></select></label>
-<label>Setup cost<select id="setup"><option value="all">Startup and dataset preparation</option><option value="boot">Startup only</option><option value="none">Both engines ready</option></select></label>
-<label>Interactions<br><input type="number" id="n" min="1" max="1000000" value="50"></label></div>
-<div class="cards" id="cards"></div><div id="balance"></div>
-<small>Estimates multiply median query time by the number of interactions. No chart rendering, result cache or internet latency is included. Startup uses a local static host.</small></section>
-<details open><summary>What does this query do?</summary><pre id="query"></pre><p id="methodnote"></p></details>
-<details><summary>Data, timing protocol and limitations</summary>
-<p>The real population test sums one annual column for 100 municipalities across 12 cantons. The dataset has 1,600 annual observations. JavaScript uses 100 wide JSON objects. DuckDB loads Parquet and reshapes it to 1,600 rows. The timed requests measure this actual design difference.</p>
-<p>The other tests are deterministic simulations, not official Luxembourg records. For the grouped tasks the programs create matching service events in memory, filter to the first 6–12 months, and compute 100 group results. Distinct means exact unique user IDs per area. P90 means the smallest time at or above the 90th percentile by rank, using a discrete quantile.</p>
-<p>The daily test constructs a year of time-ordered requests, returning a count and total seconds for one day. The JavaScript scan reads every timestamp. The binary-search version locates both boundaries and visits only that slice. DuckDB gets the same ordering and a SQL range predicate. No index is added. No Parquet downloads are timed in these synthetic queries.</p>
-<p>Both run in dedicated browser workers. Timings include sending the request and receiving the result. Runs alternate or rotate order, discard two warm-ups and vary the filter. Every answer is checked. Medians use seven timed queries for grouped metrics and nine for daily ranges per run. Tiny values are close to browser timer resolution. JavaScript uses typed arrays, Sets and typed-array sorting. Different data layouts and algorithms can change the winner.</p>
-<p>The saved results use headless Chromium 158 on Linux, AMD EPYC 9V74, single-worker DuckDB-Wasm MVP. Cold startup includes local transfer, decoding, worker setup and population loading. Synthetic preparation includes generating each dataset in its own engine. Internet latency, cached launches, concurrent requests, joins and memory pressure may change the result.</p>
-</details><footer><a href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/">Data Analytics Lifecycle</a> · <a href="https://www.data-science.lu/data-atlas/browser_analytics/">Browser analytics</a> · <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">Parquet and dashboard performance</a> · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC source</a></footer>
-</main><script>
-const $=id=>document.getElementById(id);
-let data=[{"n": 10000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 0.2, "jsPrep": 1.4, "jsBoot": 16.9, "db": 3.2, "dbPrep": 14.3, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 100000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 0.3, "jsPrep": 5, "jsBoot": 16.9, "db": 3.3, "dbPrep": 35.7, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 250000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 0.4, "jsPrep": 7.5, "jsBoot": 16.9, "db": 2.5, "dbPrep": 73.5, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 500000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 0.7, "jsPrep": 17.2, "jsBoot": 16.9, "db": 2.9, "dbPrep": 102, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 1000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 1.5, "jsPrep": 20.2, "jsBoot": 16.9, "db": 3.8, "dbPrep": 194.8, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 2000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 2.3, "jsPrep": 33.2, "jsBoot": 16.9, "db": 3.2, "dbPrep": 370.4, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 3000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 3.7, "jsPrep": 48.8, "jsBoot": 16.9, "db": 3.4, "dbPrep": 606.1, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 5000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 5.6, "jsPrep": 159.8, "jsBoot": 16.9, "db": 4, "dbPrep": 860.1, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 8000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 9, "jsPrep": 179.2, "jsBoot": 16.9, "db": 4.5, "dbPrep": 1538, "dbBoot": 1529, "seek": 0.1, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 12000000, "kind": "day", "label": "Synthetic data · 3 runs × 9 requests · median of run medians", "js": 13.8, "jsPrep": 328.4, "jsBoot": 16.9, "db": 4.6, "dbPrep": 2102.8, "dbBoot": 1529, "seek": 0.2, "sql": "SELECT count(*), sum(duration)\nFROM history\nWHERE stamp >= 3110400 AND stamp < 3196800;"}, {"n": 10000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.2, "jsPrep": 1.9, "jsBoot": 37, "db": 3.3, "dbPrep": 14.7, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 50000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.3, "jsPrep": 7.4, "jsBoot": 37, "db": 3.6, "dbPrep": 33.8, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 100000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.8, "jsPrep": 8.2, "jsBoot": 37, "db": 4.8, "dbPrep": 39.2, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 250000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.9, "jsPrep": 18.2, "jsBoot": 37, "db": 4.8, "dbPrep": 97.3, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 500000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 1.7, "jsPrep": 57.9, "jsBoot": 37, "db": 8.7, "dbPrep": 181.3, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 1000000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 3.5, "jsPrep": 89.2, "jsBoot": 37, "db": 13.6, "dbPrep": 374.4, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 2000000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 6.7, "jsPrep": 179.1, "jsBoot": 37, "db": 25.6, "dbPrep": 794.4, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 3000000, "kind": "sum", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 8.6, "jsPrep": 253, "jsBoot": 37, "db": 32.7, "dbPrep": 974.1, "dbBoot": 2355.1, "sql": "SELECT area, sum(seconds)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 10000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.5, "jsPrep": 1.9, "jsBoot": 37, "db": 4.5, "dbPrep": 14.7, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 50000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 2, "jsPrep": 7.4, "jsBoot": 37, "db": 6.6, "dbPrep": 33.8, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 100000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 4.2, "jsPrep": 8.2, "jsBoot": 37, "db": 9.1, "dbPrep": 39.2, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 250000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 9.4, "jsPrep": 18.2, "jsBoot": 37, "db": 22.6, "dbPrep": 97.3, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 500000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 24.3, "jsPrep": 57.9, "jsBoot": 37, "db": 59.5, "dbPrep": 181.3, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 1000000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 66.7, "jsPrep": 89.2, "jsBoot": 37, "db": 189.7, "dbPrep": 374.4, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 2000000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 208.9, "jsPrep": 179.1, "jsBoot": 37, "db": 554.4, "dbPrep": 794.4, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 3000000, "kind": "distinct", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 399.1, "jsPrep": 253, "jsBoot": 37, "db": 650.3, "dbPrep": 974.1, "dbBoot": 2355.1, "sql": "SELECT area, count(DISTINCT person)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 10000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 0.7, "jsPrep": 1.9, "jsBoot": 37, "db": 7.6, "dbPrep": 14.7, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 50000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 1.3, "jsPrep": 7.4, "jsBoot": 37, "db": 14.4, "dbPrep": 33.8, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 100000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 2.4, "jsPrep": 8.2, "jsBoot": 37, "db": 20.9, "dbPrep": 39.2, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 250000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 7.4, "jsPrep": 18.2, "jsBoot": 37, "db": 45.5, "dbPrep": 97.3, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 500000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 17, "jsPrep": 57.9, "jsBoot": 37, "db": 98.3, "dbPrep": 181.3, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 1000000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 25, "jsPrep": 89.2, "jsBoot": 37, "db": 201, "dbPrep": 374.4, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 2000000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 54.4, "jsPrep": 179.1, "jsBoot": 37, "db": 321.1, "dbPrep": 794.4, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 3000000, "kind": "p90", "label": "Synthetic data · 1 run × 7 requests · median of run medians", "js": 96.1, "jsPrep": 253, "jsBoot": 37, "db": 575.2, "dbPrep": 974.1, "dbBoot": 2355.1, "sql": "SELECT area, quantile_disc(seconds, 0.9)\nFROM events WHERE mon < 9\nGROUP BY area ORDER BY area;"}, {"n": 1600, "kind": "population", "label": "STATEC population · 4 runs × 7 requests · median of run medians", "js": 0.15, "jsPrep": 0, "jsBoot": 20.4, "db": 5.5, "dbPrep": 0, "dbBoot": 1942.05, "sql": "SELECT canton, sum(residents)\nFROM observations WHERE yr = 2026\nGROUP BY canton ORDER BY canton;"}];
-const colors={js:'#205e9c',seek:'#007766',db:'#7750a6'},names={js:'JavaScript scan',seek:'JavaScript binary search',db:'DuckDB-Wasm'};
-const questions={day:'A reader selects one day in a year of time-ordered events. How many requests arrived and how long did they take in total?',sum:'After a month filter, how many seconds of work did each area receive?',distinct:'How many different people used the service in each area during the selected period?',p90:'Within each area, how long did 90% of requests take or less?',population:'For one selected year, how many people lived in each of the 12 cantons?'};
-const label=n=>n>=1e6?n/1e6+'M':n/1000+'k';
-const ms=x=>x.toFixed(x<1?2:1)+' ms',fmt=x=>x.toLocaleString('en-US');
-let rows,chosen;
-function chooseKind(){
- const kind=$('kind').value;
- rows=data.filter(r=>r.kind===kind);
- if(!rows.length){$('kind').value='population';return chooseKind()}
- $('size').replaceChildren();
- for(const row of rows) $('size').add(new Option(fmt(row.n),row.n));
- $('size').value=(rows.find(r=>r.n===5000000)||rows.at(-1)).n;
- $('question').textContent=questions[kind];
- $('method').disabled=kind!=='day';$('method').value='js';
- render();
-}
-function render(){
- chosen=rows.find(r=>r.n===+$('size').value);
- const r=chosen,day=r.kind==='day',keys=day?['js','db','seek']:['js','db'];
- $('sample').textContent=r.label;
- $('keys').innerHTML=keys.map(k=>'<span><i style="background:'+colors[k]+'"></i>'+names[k]+'</span>').join('');
- let top=0;
- for(const row of rows){for(const key of keys)top=Math.max(top,row[key]);}
- $('bars').innerHTML=rows.map(row=>'<button class="case '+(row===r?'selected':'')+'" value="'+row.n+'"><strong>'+label(row.n)+'</strong><div>'+keys.map(k=>'<div class="bar"><i style="background:'+colors[k]+';width:calc((100% - 68px) * '+row[k]/top+')"></i><span>'+ms(row[k])+'</span></div>').join('')+'</div></button>').join('');
- let fast=keys[0];
- for(const key of keys){if(r[key]<=r[fast])fast=key;}
- $('takeaway').textContent=fmt(r.n)+' observations · '+names[fast]+' had the lowest median at '+ms(r[fast])+'. '+(day?'The timestamp order gives JavaScript a shortcut if you implement it.':'This is a fixed calculation with a dedicated JavaScript implementation.');
- $('costdesc').textContent='Startup was '+ms(r.jsBoot)+' for JavaScript and '+ms(r.dbBoot)+' for DuckDB.'+(r.kind==='population'?'':' Building this sample added '+ms(r.jsPrep)+' and '+ms(r.dbPrep)+', respectively.');
- $('query').textContent=r.sql;
- $('methodnote').textContent=day?'The SQL engine receives a date range. In JavaScript, the binary-search code is valid only because the time column is sorted.':r.kind==='population'?'The simple computation runs on the public Luxembourg data used by the demo.':'The SQL describes the requested measure. The JavaScript worker implements each calculation separately.';
- calculate()
-}
-function calculate(){
- const n=Math.max(1,Math.min(1e6,Math.floor(+$('n').value||1))),r=chosen,k=$('method').value,setup=$('setup').value;
- const fixed=m=>setup==='none'?0:r[m+'Boot']+(setup==='all'?r[m+'Prep']:0);
- const js=fixed('js')+r[k]*n,db=fixed('db')+r.db*n,saving=r[k]-r.db;
- const threshold=saving>0?Math.max(1,Math.floor((fixed('db')-fixed('js'))/saving)+1):null;
- $('cards').innerHTML=[['JavaScript total',ms(js)],['DuckDB total',ms(db)],['DuckDB first wins',threshold?fmt(threshold)+' calls':'No crossover']].map(([a,b])=>'<div>'+a+' <b>'+b+'</b></div>').join('');
- $('balance').textContent=(js<=db?'JavaScript':'DuckDB')+' saves '+ms(Math.abs(js-db))+' over '+fmt(n)+' interactions. '+(threshold?'DuckDB saves '+saving.toFixed(2)+' ms per warm request.':'DuckDB has no per-request time advantage in this comparison.')
-}
-$('bars').onclick=e=>{const b=e.target.closest('button');if(b){$('size').value=b.value;render()}};
-$('kind').onchange=chooseKind;$('size').onchange=render;
-for(const k of ['method','setup','n'])$(k).oninput=calculate;
-chooseKind();
-if(typeof DecompressionStream!=='function'){
- $('runner').hidden=false;
- $('runner').textContent='This browser cannot unpack DuckDB. The saved benchmark results remain available.';
-}else if(location.protocol.startsWith('http')){
- $('runner').hidden=false;
- $('run').onclick=async()=>{
-  $('run').disabled=true;$('test').disabled=true;
-  const mode=$('test').value;
-  let sizes = [];
-  let days = [];
-  if (mode === 'small') {
-    sizes = [10000, 100000];
-    days = [10000, 100000];
-  } else if (mode === 'grouped') {
-    sizes = [10000, 50000, 100000, 250000, 500000, 1000000, 2000000, 3000000];
-  } else {
-    days = [10000, 100000, 250000, 500000, 1000000, 2000000, 3000000, 5000000];
-    if (mode === 'large') days.push(8000000, 12000000);
-  }
-  $('status').textContent='Starting worker…';
-  try{
-   const {measure,sqlText}=await import('./measure.js');
-   const r=await measure(sizes,(message,s)=>$('status').textContent=message+' · '+s.cases.length+' comparisons verified',days);
-   data=r.cases.map(row=>{
-    const prep=r.prep.find(t=>t.n===row.n&&((row.kind==='day')===(t.kind==='day')));
-    return Object.assign({},row,{label:'This device · '+row.times.length+' measured queries · '+(r.saved?'stored engine':'fresh SQL session'),jsBoot:r.jsBoot,dbBoot:r.dbBoot,jsPrep:prep?.js||0,dbPrep:prep?.db||0,sql:row.kind==='day'?data.find(x=>x.kind==='day').sql:sqlText(row.kind,row.kind==='population'?2026:9)});
-   });
-   for(const option of $('kind').options)option.disabled=!data.some(row=>row.kind===option.value);
-   $('kind').value=days.length?'day':'distinct';chooseKind();
-   $('download').href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));$('download').hidden=false;
-   $('status').textContent='All results matched. Charts now show this device. Reset to restore saved runs.';
-  }catch(e){$('status').textContent='Stopped. '+e.message+' · Reset and try the quick test.'}
- }
-}else{
- $('runner').hidden=false;$('runner').innerHTML='To run new tests, serve this folder over HTTP as described in README.md. The saved results work offline.';
-}
-
-</script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript or DuckDB? · Data Atlas</title>
+  <link rel="stylesheet" href="benchmark.css" />
+  <header>
+    <div>
+      <small>DATA-SCIENCE.LU &nbsp; / &nbsp; BROWSER LAB</small>
+      <h1>When does DuckDB beat JavaScript?</h1>
+      <p>
+        Change the question, then compare the cost of one click with the cost of a whole
+        session.
+      </p>
+    </div>
+  </header>
+  <main>
+    <section id="runner" hidden>
+      <h2>Measure this device</h2>
+      <p>
+        The saved measurements are below. Running a test loads the bundled SQL engine and
+        checks every answer against JavaScript. Large runs can take minutes and several
+        hundred MB. Start small on phones.
+      </p>
+      <div class="controls">
+        <label>
+          Test
+          <select id="test">
+            <option value="small">Quick · up to 100,000 rows</option>
+            <option value="day">Daily drill · up to 5 million</option>
+            <option value="large">Daily drill · up to 12 million</option>
+            <option value="grouped">Grouped metrics · up to 3 million</option>
+          </select>
+        </label>
+        <button id="run">Run locally</button>
+        <button id="stopTest">Reset / stop</button>
+      </div>
+      <div id="status" role="status"></div>
+      <a id="download" hidden download="my-results.json">Save measurements</a>
+    </section>
+    <section>
+      <div class="controls">
+        <label>
+          Business question
+          <select id="kind">
+            <option value="day">One day of service requests</option>
+            <option value="sum">Total service time by area</option>
+            <option value="distinct">Distinct users by area</option>
+            <option value="p90">90th percentile by area</option>
+            <option value="population">Population by canton · STATEC</option>
+          </select>
+        </label>
+        <label>
+          Number of records
+          <select id="size"></select>
+        </label>
+      </div>
+      <p id="question"></p>
+      <small id="sample"></small>
+      <div class="keys" id="keys"></div>
+      <div id="bars"></div>
+      <small>
+        Median milliseconds per request. Shorter is faster. Select a row to compare session
+        costs.
+      </small>
+      <div id="takeaway"></div>
+    </section>
+    <section>
+      <h2>How many interactions pay for setup?</h2>
+      <p id="costdesc"></p>
+      <div class="controls">
+        <label>
+          JavaScript method
+          <select id="method">
+            <option value="js">Full scan</option>
+            <option value="seek">Binary search</option>
+          </select>
+        </label>
+        <label>
+          Setup cost
+          <select id="setup">
+            <option value="all">Startup and dataset preparation</option>
+            <option value="boot">Startup only</option>
+            <option value="none">Both engines ready</option>
+          </select>
+        </label>
+        <label>
+          Interactions
+          <br />
+          <input type="number" id="n" min="1" max="1000000" value="50" />
+        </label>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div id="balance"></div>
+      <small>
+        Estimates multiply median query time by the number of interactions. No chart
+        rendering, result cache or internet latency is included. Startup uses a local static
+        host.
+      </small>
+    </section>
+    <details open>
+      <summary>What does this query do?</summary>
+      <pre id="query"></pre>
+      <p id="methodnote"></p>
+    </details>
+    <details>
+      <summary>Data, timing protocol and limitations</summary>
+      <p>
+        The real population test sums one annual column for 100 municipalities across 12
+        cantons. The dataset has 1,600 annual observations. JavaScript uses 100 wide JSON
+        objects. DuckDB loads Parquet and reshapes it to 1,600 rows. The timed requests
+        measure this actual design difference.
+      </p>
+      <p>
+        The other tests are deterministic simulations, not official Luxembourg records. For
+        the grouped tasks the programs create matching service events in memory, filter to
+        the first 6–12 months, and compute 100 group results. Distinct means exact unique
+        user IDs per area. P90 means the smallest time at or above the 90th percentile by
+        rank, using a discrete quantile.
+      </p>
+      <p>
+        The daily test constructs a year of time-ordered requests, returning a count and
+        total seconds for one day. The JavaScript scan reads every timestamp. The
+        binary-search version locates both boundaries and visits only that slice. DuckDB
+        gets the same ordering and a SQL range predicate. No index is added. No Parquet
+        downloads are timed in these synthetic queries.
+      </p>
+      <p>
+        Both run in dedicated browser workers. Timings include sending the request and
+        receiving the result. Runs alternate or rotate order, discard two warm-ups and vary
+        the filter. Every answer is checked. Medians use seven timed queries for grouped
+        metrics and nine for daily ranges per run. Tiny values are close to browser timer
+        resolution. JavaScript uses typed arrays, Sets and typed-array sorting. Different
+        data layouts and algorithms can change the winner.
+      </p>
+      <p>
+        The saved results use headless Chromium 158 on Linux, AMD EPYC 9V74, single-worker
+        DuckDB-Wasm MVP. Cold startup includes local transfer, decoding, worker setup and
+        population loading. Synthetic preparation includes generating each dataset in its
+        own engine. Internet latency, cached launches, concurrent requests, joins and memory
+        pressure may change the result.
+      </p>
+    </details>
+    <footer>
+      <a href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/">
+        Data Analytics Lifecycle
+      </a>
+      ·
+      <a href="https://www.data-science.lu/data-atlas/browser_analytics/">
+        Browser analytics
+      </a>
+      ·
+      <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">
+        Parquet and dashboard performance
+      </a>
+      ·
+      <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">
+        STATEC source
+      </a>
+    </footer>
+  </main>
+  <script src="benchmark-data.js"></script>
+  <script src="benchmark.js"></script>
+</html>

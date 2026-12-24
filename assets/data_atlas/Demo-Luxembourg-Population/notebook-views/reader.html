@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>{{ title }}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+<main id="quarto-document-content">
+{% for cell in cells %}
+  {% if cell.type == "markdown" %}
+    <section class="prose">{{ cell.body | safe }}</section>
+  {% else %}
+    <section class="input" aria-label="Python cell {{ cell.number }}">
+      {% if cell.setup %}
+        <details class="setup">
+          <summary>Setup · Python</summary>
+          <pre tabindex="0"><code>{{ cell.setup | safe }}</code></pre>
+        </details>
+      {% endif %}
+      {% if cell.sql %}
+        <details class="query" open>
+          <summary>SQL · {{ cell.sql }}</summary>
+          <pre tabindex="0"><code>{{ cell.query | safe }}</code></pre>
+        </details>
+      {% endif %}
+      <div class="label">Python · In [{{ cell.number }}]</div>
+      <pre tabindex="0"><code>{{ cell.body | safe }}</code></pre>
+      {% for output in cell.outputs %}
+        {% if output.type == 'text' %}
+          {% if output.value.count('\n') > 75 %}
+          <details class="atlas-table">
+            <summary>View all municipal forecasts and errors</summary>
+            <div tabindex="0"><pre>{{ output.value }}</pre></div>
+          </details>
+          {% else %}
+          <pre class="result" tabindex="0">{{ output.value }}</pre>
+          {% endif %}
+        {% elif output.type == 'png' %}
+          <img alt="{{ output.caption }}" src="data:image/png;base64,{{ output.value }}">
+        {% elif output.type == 'dashboard' %}
+          {{ output.value | safe }}
+        {% else %}
+          <div class="result visual">{{ output.value | safe }}</div>
+        {% endif %}
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endfor %}
+</main>
+</body>
+</html>

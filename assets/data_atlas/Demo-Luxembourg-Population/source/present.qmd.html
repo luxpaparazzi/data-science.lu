@@ -1,6 +1,16 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>present.qmd</title><link rel="stylesheet" href="source.css">
-<main class="src"><article><label>Quarto</label><pre>---
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>present.qmd</title>
+  <link rel="stylesheet" href="source.css">
+</head>
+<body>
+ <main class="src">
+  <article>
+   <label>present.qmd</label>
+   <pre>---
 pagetitle: "Luxembourg Population (BI) | Interactive report generation with Quarto"
 lang: en-GB
 jupyter: python3
@@ -15,190 +25,17 @@ format:
 <span class="gu">    toc: false</span>
 <span class="gu">---</span>
 
-</pre></article><article><label>Python</label><pre>```{python}
-<span class="c1">#| output: asis</span>
-<span class="c1"># Quarto runs Python once, when we publish this report.</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+```{python}
+<span class="gh">#| output: asis</span>
+<span class="gh"># Python prepares all indicator tables before publication.</span>
+<span class="gh"># JS only selects results and draws the requested view.</span>
+<span class="gh"># The panel combines panel.html, present.css and present.js for offline use.</span>
+from publish import panel
 
-<span class="c1"># The BI notebook exports a two-year brief and a complete municipal history.</span>
-<span class="n">brief</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"municipalities.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">rows</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"data/rows.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">by_code</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]:</span> <span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">by_code</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">brief</span><span class="p">)</span> <span class="o">==</span> <span class="mi">100</span>
-<span class="k">assert</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">brief</span><span class="p">}</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">by_code</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">brief</span><span class="p">:</span>
-    <span class="n">place</span> <span class="o">=</span> <span class="n">by_code</span><span class="p">[</span><span class="n">record</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]]</span>
-    <span class="k">assert</span> <span class="n">record</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]</span> <span class="o">==</span> <span class="n">place</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">]</span>
-    <span class="k">assert</span> <span class="n">record</span><span class="p">[</span><span class="s2">"prior"</span><span class="p">]</span> <span class="o">==</span> <span class="n">place</span><span class="p">[</span><span class="s2">"y2025"</span><span class="p">]</span>
-    <span class="k">assert</span> <span class="n">record</span><span class="p">[</span><span class="s2">"current"</span><span class="p">]</span> <span class="o">==</span> <span class="n">place</span><span class="p">[</span><span class="s2">"y2026"</span><span class="p">]</span>
-
-<span class="c1"># Each January is a separate stock. Sum places first and then divide.</span>
-<span class="n">years</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2011</span><span class="p">,</span> <span class="mi">2027</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">totals</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
-    <span class="k">return</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="sa">f</span><span class="s2">"y</span><span class="si">{</span><span class="n">year</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">group</span><span class="p">)</span> <span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="n">years</span><span class="p">]</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
-    <span class="n">previous</span><span class="p">,</span> <span class="n">current</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">change</span> <span class="o">=</span> <span class="n">current</span> <span class="o">-</span> <span class="n">previous</span>
-    <span class="k">return</span> <span class="n">change</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">change</span> <span class="o">/</span> <span class="n">previous</span>
-
-<span class="n">country</span> <span class="o">=</span> <span class="n">totals</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">country</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span> <span class="o">==</span> <span class="p">[</span><span class="mi">681973</span><span class="p">,</span> <span class="mi">690959</span><span class="p">]</span>
-<span class="n">history</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]:</span> <span class="n">totals</span><span class="p">([</span><span class="n">r</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
-<span class="n">cantons</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">r</span><span class="p">[</span><span class="s2">"canton"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">})</span>
-<span class="n">groups</span> <span class="o">=</span> <span class="p">{</span><span class="s2">""</span><span class="p">:</span> <span class="n">rows</span><span class="p">}</span>
-<span class="k">for</span> <span class="n">canton</span> <span class="ow">in</span> <span class="n">cantons</span><span class="p">:</span>
-    <span class="n">groups</span><span class="p">[</span><span class="n">canton</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"canton"</span><span class="p">]</span> <span class="o">==</span> <span class="n">canton</span><span class="p">]</span>
-<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">cantons</span><span class="p">)</span> <span class="o">==</span> <span class="mi">12</span>
-
-<span class="n">css</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"present.css"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="n">javascript</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"present.js"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;style&gt;</span><span class="si">{</span><span class="n">css</span><span class="si">}</span><span class="s2">&lt;/style&gt;"</span><span class="p">)</span>
-```</pre></article><article><label>Quarto</label><pre>
-
-</pre></article><article><label>Python</label><pre>```{python}
-<span class="c1">#| output: asis</span>
-<span class="c1"># Build a reproducible reference value for the default ranking.</span>
-<span class="n">gain</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">country</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">country</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y2026"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y2025"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">leaders</span> <span class="o">=</span> <span class="n">ordered</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
-<span class="n">added</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"y2026"</span><span class="p">]</span> <span class="o">-</span> <span class="n">r</span><span class="p">[</span><span class="s2">"y2025"</span><span class="p">]</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">)</span>
-<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">escape</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">])</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">leaders</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
-<span class="s2">&lt;header&gt;</span>
-<span class="s2">  &lt;small&gt;LUXEMBOURG POPULATION / BI&lt;/small&gt;</span>
-<span class="s2">  &lt;h1&gt;Interactive report generation with Quarto&lt;/h1&gt;</span>
-<span class="s2">  &lt;p&gt;Quarto runs Python to calculate rankings and embeds the results as JSON. JavaScript updates the view when you change a filter.&lt;/p&gt;</span>
-<span class="s2">  &lt;p&gt;&lt;strong&gt;2026 check&lt;/strong&gt; · </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> City, </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> added </span><span class="si">{</span><span class="n">added</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> residents, </span><span class="si">{</span><span class="n">added</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">gain</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of national growth.&lt;/p&gt;</span>
-<span class="s2">&lt;/header&gt;</span>
-<span class="s2">"""</span><span class="p">)</span>
-```</pre></article><article><label>Quarto</label><pre>
-
-<span class="gu">## Interactive ranking and filtering</span>
-
-</pre></article><article id="rank"><label>Python</label><pre>```{python}
-<span class="c1">#| output: asis</span>
-<span class="c1"># Precompute each year's peer ranking at national and canton level.</span>
-<span class="c1"># Codes break ties consistently with the order in the annual extract.</span>
-<span class="n">reports</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="k">for</span> <span class="n">scope</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">counts</span> <span class="o">=</span> <span class="n">totals</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-    <span class="n">reports</span><span class="p">[</span><span class="n">scope</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"history"</span><span class="p">:</span> <span class="n">counts</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">:</span> <span class="p">{}}</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">years</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">continue</span>  <span class="c1"># 2011 supplies the first denominator.</span>
-        <span class="n">changes</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]:</span> <span class="n">measure</span><span class="p">(</span><span class="n">history</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]],</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">group</span><span class="p">}</span>
-        <span class="n">growing</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="n">gain</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">changes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">gain</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
-        <span class="n">shrinking</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="p">(</span><span class="n">gain</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">changes</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">gain</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">]</span>
-        <span class="n">rankings</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"gain"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">growing</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="o">-</span><span class="n">changes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">])[:</span><span class="mi">10</span><span class="p">],</span>
-            <span class="s2">"growth"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">changes</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="o">-</span><span class="n">changes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">1</span><span class="p">])[:</span><span class="mi">10</span><span class="p">],</span>
-            <span class="s2">"loss"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">shrinking</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">changes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">])[:</span><span class="mi">10</span><span class="p">],</span>
-            <span class="s2">"pop"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">changes</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="o">-</span><span class="n">history</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">i</span><span class="p">])[:</span><span class="mi">10</span><span class="p">],</span>
-        <span class="p">}</span>
-        <span class="n">added</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">changes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">growing</span><span class="p">)</span>
-        <span class="n">lost</span> <span class="o">=</span> <span class="o">-</span><span class="nb">sum</span><span class="p">(</span><span class="n">changes</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">shrinking</span><span class="p">)</span>
-        <span class="n">change</span><span class="p">,</span> <span class="n">growth</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
-        <span class="k">assert</span> <span class="n">added</span> <span class="o">-</span> <span class="n">lost</span> <span class="o">==</span> <span class="n">change</span>
-        <span class="n">reports</span><span class="p">[</span><span class="n">scope</span><span class="p">][</span><span class="s2">"years"</span><span class="p">][</span><span class="n">year</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"up"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">growing</span><span class="p">),</span> <span class="s2">"down"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">shrinking</span><span class="p">),</span>
-            <span class="s2">"unchanged"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">growing</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">shrinking</span><span class="p">),</span>
-            <span class="s2">"added"</span><span class="p">:</span> <span class="n">added</span><span class="p">,</span> <span class="s2">"lost"</span><span class="p">:</span> <span class="n">lost</span><span class="p">,</span> <span class="s2">"change"</span><span class="p">:</span> <span class="n">change</span><span class="p">,</span> <span class="s2">"growth"</span><span class="p">:</span> <span class="n">growth</span><span class="p">,</span>
-            <span class="s2">"share"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">country</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">"rankings"</span><span class="p">:</span> <span class="n">rankings</span><span class="p">,</span>
-        <span class="p">}</span>
-```</pre></article><article><label>Quarto</label><pre>
-
-```{=html}
-&lt;div class="filters"&gt;
-  &lt;label&gt;Year ending 1 January&lt;select id="year"&gt;&lt;/select&gt;&lt;/label&gt;
-  &lt;label&gt;Canton&lt;select id="canton"&gt;&lt;/select&gt;&lt;/label&gt;
-  &lt;label&gt;Rank by
-    &lt;select id="rank"&gt;
-      &lt;option value="gain"&gt;Residents added&lt;/option&gt;
-      &lt;option value="growth"&gt;Percentage growth&lt;/option&gt;
-      &lt;option value="loss"&gt;Residents lost&lt;/option&gt;
-      &lt;option value="pop"&gt;Residents&lt;/option&gt;
-    &lt;/select&gt;
-  &lt;/label&gt;
-&lt;/div&gt;
-&lt;p id="scope"&gt;&lt;/p&gt;
-&lt;div class="stats" aria-live="polite"&gt;
-  &lt;div&gt;&lt;b id="population"&gt;&lt;/b&gt;&lt;span id="previous"&gt;&lt;/span&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;b id="gain"&gt;&lt;/b&gt;&lt;span id="rate"&gt;&lt;/span&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;b id="updown"&gt;&lt;/b&gt;&lt;span id="steady"&gt;&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;p id="summary"&gt;&lt;/p&gt;
-&lt;p id="comparison"&gt;&lt;/p&gt;
-&lt;div id="bars" aria-live="polite"&gt;&lt;/div&gt;
-&lt;small id="barNote"&gt;&lt;/small&gt;
-```
-
-<span class="gu">## Municipality drill-down</span>
-
-</pre></article><article id="place"><label>Python</label><pre>```{python}
-<span class="c1">#| output: asis</span>
-<span class="c1"># Rates are on the same scale. Subtract them to obtain percentage points.</span>
-<span class="n">places</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]]</span>
-    <span class="n">annual</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">year</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">years</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="n">change</span><span class="p">,</span> <span class="n">rate</span> <span class="o">=</span> <span class="n">measure</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
-        <span class="n">difference</span> <span class="o">=</span> <span class="n">rate</span> <span class="o">-</span> <span class="n">reports</span><span class="p">[</span><span class="s2">""</span><span class="p">][</span><span class="s2">"years"</span><span class="p">][</span><span class="n">year</span><span class="p">][</span><span class="s2">"growth"</span><span class="p">]</span>
-        <span class="n">annual</span><span class="p">[</span><span class="n">year</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"change"</span><span class="p">:</span> <span class="n">change</span><span class="p">,</span> <span class="s2">"growth"</span><span class="p">:</span> <span class="n">rate</span><span class="p">,</span> <span class="s2">"difference"</span><span class="p">:</span> <span class="n">difference</span><span class="p">,</span>
-            <span class="s2">"share"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">country</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
-        <span class="p">}</span>
-    <span class="n">places</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-        <span class="s2">"code"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">],</span> <span class="s2">"municipality"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"municipality"</span><span class="p">],</span>
-        <span class="s2">"canton"</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="s2">"canton"</span><span class="p">],</span> <span class="s2">"history"</span><span class="p">:</span> <span class="n">values</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">:</span> <span class="n">annual</span><span class="p">,</span>
-    <span class="p">})</span>
-
-<span class="n">snapshot</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"places"</span><span class="p">:</span> <span class="n">places</span><span class="p">,</span> <span class="s2">"reports"</span><span class="p">:</span> <span class="n">reports</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">years</span><span class="p">)}</span>
-<span class="n">encoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'&lt;div id="snapshot" hidden data-json="'</span> <span class="o">+</span> <span class="n">escape</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span> <span class="o">+</span> <span class="s1">'"&gt;&lt;/div&gt;'</span><span class="p">)</span>
-```</pre></article><article><label>Quarto</label><pre>
-
-```{=html}
-&lt;label&gt;Municipality &lt;select id="place"&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;div id="detail" aria-live="polite"&gt;&lt;/div&gt;
-&lt;h3 id="historyTitle"&gt;&lt;/h3&gt;
-&lt;div id="trend"&gt;&lt;/div&gt;
-&lt;p id="readout"&gt;&lt;/p&gt;
-&lt;details class="trendTable"&gt;
-  &lt;summary&gt;Compare annual counts for the municipality, canton and country&lt;/summary&gt;
-  &lt;div class="tableScroll"&gt;&lt;table&gt;
-    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;1 January&lt;/th&gt;&lt;th id="placeName"&gt;&lt;/th&gt;&lt;th id="cantonName"&gt;&lt;/th&gt;&lt;th&gt;Country&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-    &lt;tbody id="yearTable"&gt;&lt;/tbody&gt;
-  &lt;/table&gt;&lt;/div&gt;
-&lt;/details&gt;
-&lt;small&gt;Population on 1 January. Bars start at zero. Select a year to update the comparison. The first count in 2011 supplies the starting point for 2012.&lt;/small&gt;
-```
-
-</pre></article><article><label>Python</label><pre>```{python}
-<span class="c1">#| output: asis</span>
-<span class="c1"># The browser changes the view without running Python or querying a server.</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;script&gt;</span><span class="si">{</span><span class="n">javascript</span><span class="si">}</span><span class="s2">&lt;/script&gt;"</span><span class="p">)</span>
-```</pre></article><article><label>Quarto</label><pre>
-
-<span class="gu">## Report architecture and publication</span>
-
-<span class="k">1.</span> <span class="gs">**Build**</span> · Quarto combines Markdown and Python output into HTML. CSS controls layout and adapts the report to smaller screens.
-<span class="k">2.</span> <span class="gs">**Interact**</span> · JavaScript reads the embedded JSON and selects the precomputed rankings for the chosen year and canton.
-<span class="k">3.</span> <span class="gs">**Refresh**</span> · Validate geographic codes and national totals, export the updated data and render the document again.
-
-Population counts alone cannot explain why a place grew or establish unmet demand. Each record describes one municipality on 1 January. Add the municipal counts separately at each date, then divide the change by the earlier total.
-
-[<span class="nt">Continue to Luxembourg Population (DS/ML)</span>](<span class="na">../demos/luxembourg-population-ds-ml/index.html</span>){target="_top"} to compare growth patterns and test how well earlier years anticipate later changes.
-
-Source · [<span class="nt">STATEC annual population</span>](<span class="na">https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile</span>){target="_blank" rel="noopener"}
-
-[<span class="nt">Define a KPI</span>](<span class="na">https://www.data-science.lu/data-atlas/kpis_performance_measurement/</span>){target="_blank" rel="noopener"} ·
-[<span class="nt">Compare time periods</span>](<span class="na">https://www.data-science.lu/data-atlas/time_intelligence/</span>){target="_blank" rel="noopener"} ·
-[<span class="nt">Choose a drill-down</span>](<span class="na">https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/</span>){target="_blank" rel="noopener"} ·
-[<span class="nt">Publish with Quarto</span>](<span class="na">https://www.data-science.lu/data-atlas/scientific_publishing/</span>){target="_blank" rel="noopener"}
-</pre></article></main></html>
+print(panel())
+<span class="sb">```</span>
+</pre>
+  </article>
+ </main>
+</body>
+</html>

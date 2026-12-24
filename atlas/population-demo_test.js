@@ -4,6 +4,18 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile("assets/population-demo.js", "utf8");
 
+test("the embedded demo bounds the pane even when its method explanation is visible", async () => {
+  const css = await readFile("assets/population-demo-frame.css", "utf8");
+  const rules = [...css.matchAll(/([^{}]+)\{\s*--pane:\s*([^;]+);/g)];
+  assert.equal(rules.length, 4);
+  for (const [, selector, pane] of rules) {
+    assert.match(selector, /#work\[data-view\]/);
+    assert.match(selector, /#tip:not\(\[hidden\]\)\s*\+\s*#work/);
+    assert.match(pane, /var\(--population-viewport-height\)/);
+    assert.doesNotMatch(pane, /\bdvh\b/);
+  }
+});
+
 test("embedded demo lesson links retain site navigation, including links inside shadow DOM", () => {
   const handlers = {};
   const initial = { tagName: "A", href: "https://example.test/assets/data_atlas/index.html#measure_additivity" };

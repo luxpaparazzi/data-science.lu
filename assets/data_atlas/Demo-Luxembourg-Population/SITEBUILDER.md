@@ -1,11 +1,71 @@
-# Pagebuilder · Luxembourg Population · v223
+# Sitebuilder · v235 release
+
+## Notebook and chart updates
+
+Follow the [website integration checklist](../website-changes/README.md). Replace the BI and lifecycle notebooks and saved HTML views. Rebuild JupyterLite with the staged files below. Check the shared examples for distribution shape, sampling means and visual encoding against the Atlas. Keep existing editorial dates and the print edition.
+
+## Quarto publication retained from v233
+
+Python computes BI indicators and rankings, DS/ML scores, residuals, cluster summaries and all 18 alert thresholds, plus the maps in both reports. JS selects, formats and draws saved results. New options require a Python rebuild. Keep both QMD sources, indicators.py, ds/evaluation.py, quarto_metrics.py, the publishers and the shared dashboard in sync. From Demo-Luxembourg-Population run `python -B publish-density.py` and `python -B verify-rebuild.py --check-shipped` for source changes. The supplied HTML is ready to serve.
+
+Keep the How it works explanation visible before code at desktop and phone widths for every method. Preserve the JS preview label until DuckDB-Wasm starts. Publish both wrappers and all 30 source previews with the regenerated reports. Invalidate cached report and wrapper assets together. Test the DS/ML Quarto slider at 15% for 6 true positives and 16 false positives. Check the BI map against the same year and municipality in JS + JSON.
+
+## Deploy the Atlas and rebuild JupyterLite together
+
+1. Install the complete v235 Atlas asset tree under `assets/data_atlas/`. Keep `website-changes/` outside public assets. Its README covers the existing host integration. Preserve later website edits. Replace both notebooks, both saved HTML views, the ten reports including those views, dashboard code, source files, data and offline catalogue together.
+2. Regenerate navigation, search, topic routes, static heads, sitemap, share previews and the print download from this release. Serve `/data-atlas/apache_arrow_pyarrow_parquet/` directly with the matching canonical URL. Place the lesson between Data Structures and Storage Formats and Big Data. Publish the two infographic orientations, worked example pair, downloadable SVG and PNG, 1200 × 630 social card and 1000 × 1500 Pinterest card at the catalogue paths. Keep the existing six benchmark links.
+3. Match the root reader in `index.html`. Render the primary `population_demo` plus each optional `population_demo_links[]` entry. Resolve page IDs against `applied_project.demo_page` and `demo_pages`, retaining query before fragment. Link to BI `?exercise=22#analyse` and DS/ML `?exercise=13#analyse`. Show the optional catalogue tool `lesson_id` alongside its vendor link. Keep `tutorial_id` for Further Reading. Append each topic’s `related_lessons[]` beside its existing parent lesson. Verify the backlinks from DuckDB, DuckDB-Wasm, Hyparquet, PyArrow and both saved and live notebooks. Keep the PyArrow conversion and the DuckDB query in separate disclosures. The query reads the published 19-column population.parquet. The BI municipalities.parquet is a separate six-column brief.
+4. Rebuild the live notebook distribution separately. Replacing the demo HTML alone leaves JupyterLite serving the previous notebooks. From this folder, use a fresh path for each build. With the site's existing JupyterLite environment and configuration, run these commands or pass equivalent arguments to its build job.
+
+```sh
+python stage-jupyterlite.py ../lite-input-v235
+jupyter lite build --contents ../lite-input-v235 --output-dir ../lite-site-v235
+python ../website-changes/atlas/install-notebook-recovery.py ../lite-site-v235
+```
+
+Run the last command after each Lite build, from this extracted demo folder. In a merged source tree use the equivalent installer in the website’s atlas/ directory. It creates atlas-config-v232.js for the notebook entry point and preserves the normal workspace. If the startup hook changes, review the new distribution before releasing it. Mount the contents at the root of the existing Lite distribution. Deploy its generated output to the current Lite route. Keep `analyse.ipynb` and `ds/analyse.ipynb` at their exact paths. Use all 26 files listed by stage-jupyterlite.py. This includes the dashboard helpers, all three density-view sources, notebook_views.py, notebook-views/, check-annual.sql, map and area inputs, CSV, XML and the BI handoff for a direct DS/ML start. Check the generated contents listings and served file bytes against staging. Allow writes in the notebook working folders and data directory. Exclude staging folders from Atlas assets.
+
+5. Keep the Pyodide kernel and package assets available, including PyArrow for BI and scikit-learn for DS/ML. **Do not preload PyArrow globally.** BI imports it before pandas, writes buffered Parquet bytes and verifies both files. DS/ML uses JSON in the browser to conserve memory. Build the public DS/ML Parquet assets with desktop Python. Keep the public Parquet and SQL methods enabled. No Python server is required.
+6. Refresh the site and Lite caches together, including the service worker, `jupyter-lite.json`, `api/contents/` and `files/`. Existing browser workspaces may retain edited copies. Keep native Save and Export. Check **Download original** in the saved view and **Open original copy** after opening the live notebook. The latter uses a fresh storage name in a new tab. Edit and save a cell, open the original, then return to the existing tab and check the draft survived. Never clear browser storage, force global script trust or auto-run a notebook.
+
+## Build and check both demos
+
+Use the [README build order](README.md) from this folder. Install the dependencies in requirements.txt in the release environment. The build uses Python 3.11 or later. Run the full publication command only in the working source copy.
+
+```sh
+python -B publish-density.py
+python -B verify-notebooks.py
+python -B verify-population.py
+python -B verify-rebuild.py --check-shipped
+```
+
+- Publish both wrappers and links.js with all report templates, styles, scripts, notebooks and data. Keep source, ds/source, notebook-views and vendor intact. Generate all 30 source previews from the shipped files. Leave executable dashboard assets and source previews at the paths used by the demo.
+- The BI SQL activation belongs in explore.js and DS/ML activation in ds/present.js. Each calls checkDensitySQL once. The publisher replaces the marked dashboard region. Never add a validation call by replacing an existing activation line. The shared dashboard defines the function. Each activation runs one density query. Switching from SQL to a different method must leave that engine idle. DS/ML Parquet shares one pending read of each input between the report and dashboard.
+- The release checks cover all ten views and reject duplicated source calls, script imports and injected validation. The rebuild verifier works on a temporary copy and compares both complete builds and two additional panel refreshes byte for byte. Run it before publishing regenerated reports.
+- Try **Run**, **Reset file** and **Reset all files** with two edited files. Confirm a method switch preserves drafts while a reset affects only the selected file or method. **Reset filters** only changes selections. Save code before reloading. The SQL source views are read-only.
+
+### Notebook reading order and calculation methods
+
+- Replace both saved `analyse.html` files, both `analyse.ipynb` files and the shared dashboard scripts together. The former saved-view script mounted a dashboard before the first BI cell and the first DS/ML heading. Remove any such injection. Keep the existing final-cell mount inside the last input section, after its Python. Clear cached HTML as well as JS because each saved view contains an embedded controller.
+- Visit `#analyse` without `exercise`, first directly and then by changing methods. Expect an introduction and In [1] first. Check that the only `#density-comparison` lives inside `#notebook-dashboard` in the last input section, In [28] for BI and In [25] for DS/ML. Keep explicit exercise links working. The separate Quarto report has its own presentation order.
+- Use the supplied desktop labels, mobile choices and active method explanation. In 03 JS calculates from JSON. In 04 Hyparquet decodes Parquet and JS calculates. In 05 JS loads DuckDB-Wasm on request, and SQL runs on Parquet after activation. All three use a JS interface. Keep the preview distinct from an active SQL result. Keep the existing fragment names and use one toolbar.
+- The strict release comparison requires the build environment used to serialize the shipped Parquet files, including PyArrow 25.0.1. In a different environment, run the verifier without `--check-shipped` to check two fresh builds against each other. Review any changes in output before publication.
+
+## Release checks on the host
+
+- Check a clean profile and one that opened v231. Confirm each notebook opens at the introduction. Start DS/ML independently. Restart each kernel and run all cells. Expect 28 BI and 25 DS/ML code cells, no errors and a working final dashboard. BI must reload both non-empty Parquet files. DS/ML must validate 100 municipality and 500 backtest records. Save and reopen a copy.
+- In both dashboards select Esch-sur-Alzette, density and 2026. Expect 2,667.25 residents per km² and rank 2 of 100. Switch to 2025 and reverse the sort. In DS/ML also change model and measure. Check both exercise links and return links, phone and desktop layouts, method switching, refresh and shared URLs. Check the saved notebook remains available when Lite is offline.
+- The package was tested with a local copy of the Lite environment. Verify deployed response paths, cache updates, saved edits and the host’s iframe policy after publishing.
+
+## Integration details for existing routes
+
 
 ## v223 · From a demo to its Atlas lesson
 
-- Deploy both demo entry pages with the full `Demo-Luxembourg-Population/` folder. Refresh `demo.css`, `demo.js` and all ten saved reports together. Show the method once, with implementation details in the guide, notebook instructions under setup and interactive results at the top. Do not wrap either demo in another title or banner.
+- Deploy both demo entry pages with the full `Demo-Luxembourg-Population/` folder. Refresh `demo.css`, `demo.js` and all ten saved reports together. Show the method once, with implementation details in the guide, and a visible introduction before the first notebook cell. Keep the interactive dashboard at the end of both notebooks. The four report modes can lead with the results. Do not wrap either demo in another title or banner.
 - Keep the Atlas shortcut in the title row on phones and desktops. It follows the active method. The link beside the map follows the selected measure. The DS/ML analysis tabs also link to their matching lesson. The full lifecycle remains in the guide.
 - Open lessons in a separate tab with `target="_blank" rel="noopener"`. If the host embeds a demo, allow the report frame to open links. Keep the report mounted when a lesson opens so returning to the demo preserves filters, code and position. Leave the isolated code runner sandbox unchanged.
-- Production uses `https://www.data-science.lu/data-atlas/<lesson>/`. Preserve the fragment of each Further Reading URL. For a local file or a test server, keep the packaged reader and its catalogue beside the demo directory. Links then resolve to `index.html#<lesson-or-topic>`. Preserve the wrapper's asset base. When regenerating reports, include the updated `density-view.js` via `publish-density.py` and keep `ds/panel.html` and `ds/present.js` together.
+- Production uses `https://www.data-science.lu/data-atlas/<lesson>/`. Preserve the fragment of each Further Reading URL. For a local file or a test server, keep the packaged reader and its catalogue beside the demo directory. Links then resolve to `index.html#<lesson-or-topic>`. Preserve the wrapper's asset base. When regenerating reports, include the updated `density-view.html`, `density-view.css` and `density-view.js` via `publish-density.py` and keep `ds/panel.html` and `ds/present.js` together.
 - Check every method on each demo. Select Esch-sur-Alzette and Residents / km², open the lesson on ratios and return to the same selection. In DS/ML change the map to Decline probability and follow the alert threshold link. In the lower analysis choose Correlation and verify the link changes to Correlation and covariance. Follow an Atlas link back to the DS/ML clustering report and check the active topic.
 
 ## v214 update from v213
@@ -38,7 +98,7 @@ Replace the existing population item under **Demo** with the two items below, in
 | Demo | Luxembourg Population (DS/ML) | `/demos/luxembourg-population-ds-ml/` | `demos/luxembourg-population-ds-ml/index.html` |
 | Studies | Luxembourg Population | `/studies/luxembourg-population/` | `studies/luxembourg-population/index.html` |
 
-1. Keep the existing BI route and its `.html` redirect. Preserve query strings and fragments. The new DS/ML demo starts with the BI data. The public study is an independent JavaScript article. Its only technical links belong in the footer. Leave the tabs, code, notebooks, benchmarks and model controls in Demo.
+1. Keep the existing BI route and its `.html` redirect. Preserve query strings and fragments. The new DS/ML demo starts with the BI data. The public study is an independent JS article. Its only technical links belong in the footer. Leave the tabs, code, notebooks, benchmarks and model controls in Demo.
 2. Copy `Demo-Luxembourg-Population/` intact, including `ds/`, `source/`, `vendor/`, `data/` and both sets of reports. The supplied routes expect this folder alongside `demos/` and `studies/`. If the assets live under `/data-atlas/`, set each demo’s `base` to `/data-atlas/` plus its `asset_path`, and remove the dynamic base adjustment. When adding the host navigation use root-relative links. Resolve BI report links to the public DS/ML route too. Keep the study’s CSS, scripts and logo beside its HTML. Exclude `templates/` from publication.
 3. Read `applied_project.demo_page` for BI, `demo_pages[]` for DS/ML and `study_pages[]` for studies in `infographics.json`. Use `public_path` for site links and `demo_path` for package previews. On lessons with `population_demo`, resolve `page_id` to its demo, append `settings` unchanged and display `label` beside the existing project link. Keep `project_files`, `publishing_demo.groups` and the 36-step Atlas navigation. The original full notebook lives under `lifecycle/`.
 4. Both demos default to `#present`. Preserve `#analyse`, `#present`, `#compare-js`, `#compare-parquet` and `#explore`, plus the public query settings. Keep the existing split controls, source previews and one Share button. If embedded, use a same-origin frame and forward both search and hash on arrival. Use `currentShareURL(location.href, demoFrame.contentWindow)` from `share-demo.mjs` when opening the host share menu. Copy the full view URL, excluding edits.
@@ -46,16 +106,16 @@ Replace the existing population item under **Demo** with the two items below, in
 
 ## Density integration for v213
 
-1. Keep the three menu entries above. Deploy the two demo folders and the study together. Replace all ten report HTML files, both notebooks, and the study HTML, JavaScript and CSS together. Invalidate cached copies including population.js. No new route, runtime API or database is required. Leave the existing host routing and redirects in place.
-2. Keep the embedded comparison and its data in every result document. Jupyter’s saved view and Quarto use Python-prepared densities. JavaScript uses JSON. Hyparquet decodes the municipal fact table. DuckDB starts on demand and calculates density in SQL, joining forecasts for DS/ML. Keep data/density/facts.parquet accessible over HTTP. Preserve the offline fallback and existing vendor folder. All modes share the rendering code. Each demo retains its detailed exercises below the common comparison.
-3. For live JupyterLite keep density.py next to the BI notebook, data/rows.json, data/map.json, data/density/areas.json and both DF_X010.csv and DF_X020.csv in data/density/. Keep ds/density_analysis.py, ds/summary.json and ds/backtest.json with the DS notebook. Preserve the original directory layout. Do not convert municipality codes to numbers. Use the same scikit-learn version as the published run when retraining. The live notebook displays native Python outputs. The saved view carries the compact interactive map.
+1. Keep the three menu entries above. Deploy the two demo folders and the study together. Replace all ten report HTML files, both notebooks, and the study HTML, JS and CSS together. Invalidate cached copies including population.js. No new route, runtime API or database is required. Leave the existing host routing and redirects in place.
+2. Keep the embedded comparison and its data in every result document. Jupyter’s saved view and Quarto use Python-prepared densities. JS uses JSON. Hyparquet decodes the municipal fact table. DuckDB starts on demand and calculates density in SQL, joining forecasts for DS/ML. Keep data/density/facts.parquet accessible over HTTP. Preserve the offline fallback and existing vendor folder. All modes share the rendering code. For both analyse.html pages the final dashboard follows all numbered exercises and their code. Preserve the final output position when applying host styles.
+3. For live JupyterLite stage the complete file set above, including the shared helpers, data/rows.json, data/map.json, data/density/areas.json and both DF_X010.csv and DF_X020.csv in data/density/. Keep ds/density_analysis.py, ds/summary.json and ds/backtest.json with the DS notebook. Preserve the original directory layout. Do not convert municipality codes to numbers. Use the same scikit-learn version as the published run when retraining. The final Python cell builds the interactive view and saves population-dashboard.html in the working folder. Provide write access in both folders. If a viewer blocks iframe output, open that HTML file separately. Retain the native map cells. Never enable untrusted scripts globally.
 4. The study is independent. Serve its updated local population.js with the article. Preserve `?place=0204#local` and the `#density` anchor. Keep the map polygons for display only. Do not calculate areas from them or use DF_X020 as the displayed density.
 5. On future releases follow the README rebuild order. Publish only after all 1,600 comparisons pass. Recheck the two-city story before changing years. The two mergers are already handled in the data build.
 
 ## Runtime
 
 - **JupyterLite** — Start with saved outputs. In `#rightTools` offer the existing live and saved switch only for `#analyse`. Open the appropriate `notebook` on request, preserving its directory. BI needs `sample_data/` and a writable `data/`. DS/ML needs `ds/analyse.ipynb` with `../data/rows.json` already present. A user can start directly in DS/ML. Keep native cells, Save and Export. Set `data-session` on `#work` to `live` or `saved`. Never auto-run code from a link. Keep Pyodide for individual Atlas examples. If a browser package fails, offer saved results or local JupyterLab.
-- **DuckDB** — Use HTTPS and a single origin. Serve JavaScript modules, workers, the signed Parquet extension and WebAssembly with the proper MIME types. Serve the versioned `.bin` as raw binary without another Content-Encoding. Keep the engine lazy. JavaScript remains available if SQL fails. Leave the isolated edit preview sandbox unchanged.
+- **DuckDB** — Use HTTPS and a single origin. Serve JS modules, workers, the signed Parquet extension and WebAssembly with the proper MIME types. Serve the versioned `.bin` as raw binary without another Content-Encoding. Keep the engine lazy. JS remains available if SQL fails. Leave the isolated edit preview sandbox unchanged.
 - **Studies** — No Python service, SQL engine, notebook or Atlas runtime. Keep working native sharing and copy links. Retain the report’s single local selector and municipal map.
 
 ## Acceptance checks
@@ -77,7 +137,7 @@ Replace the existing population item under **Demo** with the two items below, in
 
 ## Existing Atlas integration
 
-Keep the Atlas Python and SQLite runners, lesson layout, Tools tutorial links, shared artwork, grouped walkthrough, additional examples and blog eligibility rules unchanged. Use the current catalogue and metadata heads together. Keep the simulated benchmark separate from the real population results. See the package’s AGENTS.md for the standing publishing rules.
+Follow the [Atlas renderer checklist](../website-changes/README.md) for the updated example groups and Reset controls. Retain Tools tutorial links, shared artwork and blog eligibility rules. Use the current catalogue and metadata heads together. Keep the simulated benchmark separate from the real population results. See the package’s AGENTS.md for the standing publishing rules.
 
 
 ### v220 · Technical implementation guides

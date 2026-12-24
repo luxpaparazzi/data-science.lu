@@ -1,3 +1,8 @@
+function element(tag, ...content) {
+  const node = document.createElement(tag);
+  node.append(...content);
+  return node;
+}
 function $(id) {
   return document.getElementById(id);
 }
@@ -40,9 +45,9 @@ function restore() {
   sort = Object.hasOwn(columns(), q.get('sort')) ? q.get('sort') : 'pop';
   dir = q.get('dir') === '1' ? 1 : -1;
   $('year').value = q.get('year') || '2026';
-  const chosen = data.find(row => row.code === q.get('place'));
-  $('cant').value = chosen ? chosen.canton : (q.get('canton') || '');
-  $('rank').value = q.get('rank') === 'gain' ? 'change' : (q.get('rank') || 'change');
+  const chosen = data.find((row) => row.code === q.get('place'));
+  $('cant').value = chosen ? chosen.canton : q.get('canton') || '';
+  $('rank').value = q.get('rank') === 'gain' ? 'change' : q.get('rank') || 'change';
   draw(q.get('place') || '');
 }
 function selectPlace(k) {
@@ -70,41 +75,50 @@ function draw(code = $('place').value) {
     '',
     '#' + new URLSearchParams({ year: y, canton: c, place: code, rank: mode, sort, dir }),
   );
-  if(parent!==window && location.protocol==='file:')
-    parent.postMessage({type:'offline-filters',params:location.hash.slice(1)},'*');
-  $('path').innerHTML =
-    (c ? '<button id="country">Luxembourg</button> / ' : '') +
-    (code ? '<button id="back">Canton of ' + c + '</button> / ' : '') +
-    scope;
+  if (parent !== window && location.protocol === 'file:')
+    parent.postMessage({ type: 'offline-filters', params: location.hash.slice(1) }, '*');
+
+  const path = $('path');
+  path.replaceChildren();
+  if (c) {
+    const country = element('button', 'Luxembourg');
+    country.id = 'country';
+    path.append(country, ' / ');
+  }
+  if (code) {
+    const canton = element('button', 'Canton of ' + c);
+    canton.id = 'back';
+    path.append(canton, ' / ');
+  }
+  path.append(scope);
+
   if (c) $('country').onclick = () => selectPlace('');
   if (code) $('back').onclick = () => draw('');
   const m = measure(rows, y),
     national = measure(data, y),
     share = (m.pop / national.pop) * 100;
-  const card = (title, val, sub, cls = '') =>
-    '<article><small>' +
-    title +
-    '</small><strong class="' +
-    cls +
-    '">' +
-    val +
-    '</strong><small>' +
-    sub +
-    '</small></article>';
-  $('kpis').innerHTML =
-    card('Residents · ' + y, num(m.pop), num(m.prior) + ' in ' + (y - 1)) +
-    card('Net change', delta(m.change), 'Residents in one year', tone(m.change)) +
+
+  function card(title, value, note, tone = '') {
+    const number = element('strong', value);
+    number.className = tone;
+    return element('article', element('small', title), number, element('small', note));
+  }
+  $('kpis').replaceChildren(
+    card('Residents · ' + y, num(m.pop), num(m.prior) + ' in ' + (y - 1)),
+    card('Net change', delta(m.change), 'Residents in one year', tone(m.change)),
     card(
       'Annual growth',
       pct(m.growth),
       'National ' + pct(national.growth),
       tone(m.change),
-    ) +
+    ),
     card(
       'National share',
       share.toFixed(2) + '%',
       rows.length === 1 ? '1 municipality' : rows.length + ' municipalities',
-    );
+    ),
+  );
+
   // Keep the chart scale consistent across the full date range.
   const values = [];
   let top = 0;
@@ -122,7 +136,10 @@ function draw(code = $('place').value) {
     b.title = t + ' · ' + num(values[i]);
     b.setAttribute('aria-label', b.title);
     b.className = y === t ? 'active' : '';
-    b.innerHTML = '<i style="height:' + (100 * values[i]) / top + '%"></i>';
+
+    const bar = element('i');
+    bar.style.setProperty('--height', (100 * values[i]) / top + '%');
+    b.append(bar);
     b.onmouseenter = b.onfocus = () => read(i);
     b.onmouseleave = b.onblur = () => read(y - 2011);
     if (i)
@@ -136,22 +153,49 @@ function draw(code = $('place').value) {
   const stats = comparePlaces(peers, y);
   visible = selectRows(stats, code);
   // The text and ranking describe the same comparison group.
-  let up = 0, down = 0, gains = 0, losses = 0;
+  let up = 0,
+    down = 0,
+    gains = 0,
+    losses = 0;
   for (const place of stats) {
-    if (place.change > 0) { up++; gains += place.change; }
-    if (place.change < 0) { down++; losses -= place.change; }
+    if (place.change > 0) {
+      up++;
+      gains += place.change;
+    }
+    if (place.change < 0) {
+      down++;
+      losses -= place.change;
+    }
   }
   const context = code
-    ? scope + ' changed by ' + pct(100 * (m.pop / values[0] - 1)) +
-      ' from 2011 to ' + y + '. The canton changed by ' +
-      pct(measure(peers, y).growth) + ' in the last year. Across this canton, '
+    ? scope +
+      ' changed by ' +
+      pct(100 * (m.pop / values[0] - 1)) +
+      ' from 2011 to ' +
+      y +
+      '. The canton changed by ' +
+      pct(measure(peers, y).growth) +
+      ' in the last year. Across this canton, '
     : '';
-  $('summary').textContent = context + up +
+  $('summary').textContent =
+    context +
+    up +
     (up === 1 ? ' municipality gained residents, ' : ' municipalities gained residents, ') +
-    down + ' lost residents and ' + (stats.length - up - down) +
-    ((stats.length - up - down) === 1 ? ' was' : ' were') + ' unchanged from ' +
-    (y - 1) + ' to ' + y + '. Gains of ' + num(gains) + ' and losses of ' +
-    num(losses) + ' give a net change of ' + delta(gains - losses) + '.';
+    down +
+    ' lost residents and ' +
+    (stats.length - up - down) +
+    (stats.length - up - down === 1 ? ' was' : ' were') +
+    ' unchanged from ' +
+    (y - 1) +
+    ' to ' +
+    y +
+    '. Gains of ' +
+    num(gains) +
+    ' and losses of ' +
+    num(losses) +
+    ' give a net change of ' +
+    delta(gains - losses) +
+    '.';
   const key = mode === 'loss' ? 'change' : mode;
   const ranked = topTen(stats, mode);
   $('rankTitle').textContent = code ? 'Canton comparison' : 'Municipalities';
@@ -163,25 +207,23 @@ function draw(code = $('place').value) {
     ' · Select a bar to drill down. Ties use municipal codes.';
   let max = 1e-8;
   for (const place of ranked) max = Math.max(max, Math.abs(place[key]));
-  $('ranking').innerHTML =
-    ranked
-      .map(
-        (r) =>
-          '<button data-code="' +
-          r.code +
-          '" aria-pressed="' +
-          (code === r.code) +
-          '"><span>' +
-          r.municipality +
-          '</span><i><em class="' +
-          (r[key] < 0 ? 'down' : '') +
-          '" style="width:' +
-          (Math.abs(r[key]) * 100) / max +
-          '%"></em></i><b>' +
-          format(r, key) +
-          '</b></button>',
-      )
-      .join('') || 'No matching municipalities for this year.';
+
+  const buttons = ranked.map((place) => {
+    const bar = element('em');
+    bar.classList.toggle('down', place[key] < 0);
+    bar.style.setProperty('--width', (100 * Math.abs(place[key])) / max + '%');
+    const button = element(
+      'button',
+      element('span', place.municipality),
+      element('i', bar),
+      element('b', format(place, key)),
+    );
+    button.dataset.code = place.code;
+    button.setAttribute('aria-pressed', String(code === place.code));
+    return button;
+  });
+  if (!buttons.length) buttons.push('No matching municipalities for this year.');
+  $('ranking').replaceChildren(...buttons);
   $('detail').textContent = 'Municipality detail · ' + visible.length;
   table();
 }
@@ -210,25 +252,28 @@ function table() {
     return dir * (a[sort] - b[sort]) || a.code.localeCompare(b.code);
   }
   visible.sort(compareRows);
-  let headings = '';
-  for (const key of Object.keys(cols)) {
-    let label = cols[key];
-    if (sort === key) label += dir === 1 ? ' ↑' : ' ↓';
-    headings += '<th><button data-sort="' + key + '">' + label + '</button></th>';
+
+  const header = element('tr');
+  for (const [key, name] of Object.entries(cols)) {
+    const arrow = sort === key ? (dir === 1 ? ' ↑' : ' ↓') : '';
+    const button = element('button', name + arrow);
+    button.dataset.sort = key;
+    header.append(element('th', button));
   }
-  $('head').innerHTML = '<tr>' + headings + '</tr>';
-  let body = '';
-  for (const row of visible) {
-    let cells = '';
+  $('head').replaceChildren(header);
+  const records = visible.map((row) => {
+    const record = element('tr');
     for (const key of Object.keys(cols)) {
       let value = format(row, key);
-      if (key === 'municipality')
-        value = '<button data-code="' + row.code + '">' + value + '</button>';
-      cells += '<td>' + value + '</td>';
+      if (key === 'municipality') {
+        value = element('button', value);
+        value.dataset.code = row.code;
+      }
+      record.append(element('td', value));
     }
-    body += '<tr>' + cells + '</tr>';
-  }
-  $('body').innerHTML = body;
+    return record;
+  });
+  $('body').replaceChildren(...records);
 }
 document.onclick = (e) => {
   const b = e.target.closest('button');

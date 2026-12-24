@@ -14,33 +14,10 @@ execute:
 
 ```{python}
 #| output: asis
-# Quarto runs these checks against the notebook export before publication.
-from pathlib import Path
-import json
-from statistics import mean
-
-def load(name):
-    return json.loads(Path(name + ".json").read_text(encoding="utf-8"))
-
-profiles = load("places")
-predictions = load("backtest")
-results = load("summary")
-test = [row for row in predictions if row["year"] >= 2024]
-assert len(test) == 300 and len(profiles) == 100
-assert len({(row["code"], row["year"]) for row in test}) == 300
-
-# Reproduce each test error independently with standard Python.
-for model in results["models"]:
-    error = mean(abs(row["observed"] - row[model["key"]]) for row in test)
-    assert abs(model["test"] - error) < 1e-8
-
-# Check the classification result at the threshold chosen on validation.
-threshold = results["classification"]["threshold"]
-hits = sum(row["declineProbability"] >= threshold and row["observed"] < 0
-           for row in test)
-assert hits == results["classification"]["tp"]
-
-# Embed the complete data so a reader can compare all places offline.
+# Python scores saved forecasts for every period, model and alert threshold.
+# JS selects the published rows and draws them without fitting or scoring.
+from evaluation import profiles, predictions, results, report_tables
 from publish import panel
-print(panel("present", [profiles, predictions], results))
+
+print(panel("present", [profiles, predictions], results, report_tables()))
 ```

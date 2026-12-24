@@ -24,6 +24,13 @@ jobs:
           cache-dependency-path: atlas/jupyterlite-requirements.txt
       - run: python -m pip install -r atlas/jupyterlite-requirements.txt
       - run: quarto run atlas/validate-site.ts
+      - run: npm ci --prefix atlas/indexnow
+        continue-on-error: true
+      - name: Audit IndexNow candidates against the last submission
+        continue-on-error: true
+        run: node atlas/indexnow/submit.js --preview _site
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Mark deployed build
         if: github.event_name == 'push'
         continue-on-error: true

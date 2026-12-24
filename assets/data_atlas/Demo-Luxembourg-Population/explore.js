@@ -1,5 +1,10 @@
 // Use classic scripts for local files. The optional SQL worker still loads over HTTP(S).
 async function initialisePopulationMap() {
+  function element(tag, ...content) {
+    const node = document.createElement(tag);
+    node.append(...content);
+    return node;
+  }
   const offline = location.protocol === 'file:';
 
   const $ = (id) => document.getElementById(id);
@@ -32,8 +37,8 @@ async function initialisePopulationMap() {
     if (!$('year').value) $('year').value = '2026';
     $('metric').value = query.get('metric') || 'gain';
     if (!$('metric').value) $('metric').value = 'gain';
-    const selected = places.find(r => r.code === query.get('code'));
-    $('region').value = selected ? selected.canton : (query.get('region') || '');
+    const selected = places.find((r) => r.code === query.get('code'));
+    $('region').value = selected ? selected.canton : query.get('region') || '';
     if (!$('region').value) $('region').value = '';
     refresh(query.get('code') || '');
   }
@@ -96,7 +101,11 @@ async function initialisePopulationMap() {
     currentSQL = { rankSQL, trendSQL, leadersSQL };
     // Keep the lesson in sync with the SQL used by this report.
     if (parent !== window) {
-      if(offline)parent.postMessage({type:'offline-filters',params:location.hash.slice(1)},'*');
+      if (offline)
+        parent.postMessage(
+          { type: 'offline-filters', params: location.hash.slice(1) },
+          '*',
+        );
       parent.postMessage(
         {
           type: 'atlas-queries',
@@ -146,41 +155,74 @@ async function initialisePopulationMap() {
       historyRows.push(yearRow);
     }
     const selected = [];
-    let gained = 0, declined = 0, added = 0, lost = 0;
+    let gained = 0,
+      declined = 0,
+      added = 0,
+      lost = 0;
     let rank = 0;
     for (const place of ranked) {
-      if (place.gain > 0) { gained++; added += place.gain; }
-      if (place.gain < 0) { declined++; lost -= place.gain; }
+      if (place.gain > 0) {
+        gained++;
+        added += place.gain;
+      }
+      if (place.gain < 0) {
+        declined++;
+        lost -= place.gain;
+      }
       if (!code || place.code === code) selected.push(place);
       if (place.code === code) rank = ranked.indexOf(place) + 1;
     }
-    const totals = (title, value, sub, cls = '') =>
-      `<article>${title}<b class="${cls}">${value}</b>${sub}</article>`;
+
+    function totals(title, value, note, tone = '') {
+      const number = element('b', value);
+      number.className = tone;
+      return element('article', title, number, note);
+    }
     const color = gain < 0 ? 'neg' : 'pos';
-    $('kpi').innerHTML =
-      totals('Residents', fmt(pop), '1 January ' + year) +
-      totals('Net change', signed(gain), 'Since ' + (year - 1), color) +
-      totals('Annual growth', percent(rate), 'From ' + fmt(prior), color) +
-      (code
+    $('kpi').replaceChildren(
+      totals('Residents', fmt(pop), '1 January ' + year),
+      totals('Net change', signed(gain), 'Since ' + (year - 1), color),
+      totals('Annual growth', percent(rate), 'From ' + fmt(prior), color),
+      code
         ? totals(
             'Canton rank',
             rank + ' / ' + ranked.length,
             (low ? 'Lowest ' : 'Highest ') + labels[k].toLowerCase(),
           )
-        : totals('Gained residents', gained + ' / ' + ranked.length, 'Municipalities'));
+        : totals('Gained residents', gained + ' / ' + ranked.length, 'Municipalities'),
+    );
     const unchanged = ranked.length - gained - declined;
     const national = places.reduce((sum, r) => sum + r['y' + year], 0);
     const previous = places.reduce((sum, r) => sum + r['y' + (year - 1)], 0);
     const comparisonScope = region ? 'Canton of ' + region : 'Luxembourg';
     $('summary').textContent =
-      comparisonScope + ' · ' + gained +
-      (gained === 1 ? ' municipality gained residents, ' : ' municipalities gained residents, ') +
-      declined + ' lost residents and ' + unchanged + (unchanged === 1 ? ' was' : ' were') + ' unchanged. ' +
-      'Gains of ' + fmt(added) + ' and losses of ' + fmt(lost) +
-      ' give a net change of ' + signed(added - lost) + '.' +
-      (region ? ' ' + name + ' accounts for ' + (pop * 100 / national).toFixed(2) +
-        '% of residents nationwide. National growth was ' +
-        percent(100 * (national - previous) / previous) + '.' : '');
+      comparisonScope +
+      ' · ' +
+      gained +
+      (gained === 1
+        ? ' municipality gained residents, '
+        : ' municipalities gained residents, ') +
+      declined +
+      ' lost residents and ' +
+      unchanged +
+      (unchanged === 1 ? ' was' : ' were') +
+      ' unchanged. ' +
+      'Gains of ' +
+      fmt(added) +
+      ' and losses of ' +
+      fmt(lost) +
+      ' give a net change of ' +
+      signed(added - lost) +
+      '.' +
+      (region
+        ? ' ' +
+          name +
+          ' accounts for ' +
+          ((pop * 100) / national).toFixed(2) +
+          '% of residents nationwide. National growth was ' +
+          percent((100 * (national - previous)) / previous) +
+          '.'
+        : '');
     $('scope').textContent = name + ' · ' + year;
     $('panels').className = 'grid ' + view;
     for (const b of $('tabs').children) b.classList.toggle('on', b.value === view);
@@ -190,10 +232,20 @@ async function initialisePopulationMap() {
         : code
           ? 'View local history →'
           : 'View annual totals →';
-    $('direction').textContent = k === 'gain'
-      ? (low ? 'Show gains' : 'Show losses') : (low ? 'Show highest' : 'Show lowest');
-    const rankName = k === 'gain' ? (low ? 'Largest losses' : 'Largest gains') :
-      (low ? 'Lowest ' : 'Highest ') + labels[k].toLowerCase();
+    $('direction').textContent =
+      k === 'gain'
+        ? low
+          ? 'Show gains'
+          : 'Show losses'
+        : low
+          ? 'Show highest'
+          : 'Show lowest';
+    const rankName =
+      k === 'gain'
+        ? low
+          ? 'Largest losses'
+          : 'Largest gains'
+        : (low ? 'Lowest ' : 'Highest ') + labels[k].toLowerCase();
     $('rankTitle').textContent = rankName + ' · ' + (region || 'national');
     $('maptitle').textContent = labels[k] + ' · ' + year;
     const dict = new Map();
@@ -212,12 +264,17 @@ async function initialisePopulationMap() {
       return palette[bins.filter((v) => n >= v).length];
     }
     const tick = (n) => (k === 'pop' ? n / 1000 + 'k' : n + (k === 'rate' ? '%' : ''));
-    $('legend').innerHTML = palette
-      .map(
-        (col, i) =>
-          `<span><i style="background:${col}"></i>${!i ? '&lt; ' + tick(bins[0]) : i === 5 ? '≥ ' + tick(bins[4]) : tick(bins[i - 1]) + ' to &lt; ' + tick(bins[i])}</span>`,
-      )
-      .join('');
+
+    const legend = palette.map((color, i) => {
+      const marker = element('i');
+      marker.style.setProperty('--tone', color);
+      let label;
+      if (i === 0) label = '< ' + tick(bins[0]);
+      else if (i === bins.length) label = '≥ ' + tick(bins.at(-1));
+      else label = tick(bins[i - 1]) + ' to < ' + tick(bins[i]);
+      return element('span', marker, label);
+    });
+    $('legend').replaceChildren(...legend);
     const tip = (r) =>
       r.municipality + ' · ' + show(r[k], k) + ' · ' + fmt(r.pop) + ' residents';
     const base = code ? tip(dict.get(code)) : 'Select a municipality to update the report.';
@@ -227,12 +284,25 @@ async function initialisePopulationMap() {
     const sorted = places
       .slice()
       .sort((a, b) => Number(a.code === code) - Number(b.code === code));
-    map.innerHTML = sorted
-      .map((r) => {
-        const row = dict.get(r.code);
-        return `<path d="${shape.paths[r.code]}" fill="${row ? fill(row[k]) : '#dae3e9'}" fill-rule="evenodd" class="${code === r.code ? 'sel' : ''}" data-id="${r.code}" role="button" aria-label="${row ? tip(row) : r.municipality}" tabindex="0"><title>${row ? tip(row) : r.municipality}</title></path>`;
-      })
-      .join('');
+
+    const regions = sorted.map((place) => {
+      const row = dict.get(place.code);
+      const label = row ? tip(row) : place.municipality;
+      const path = document.createElementNS(map.namespaceURI, 'path');
+      const title = document.createElementNS(map.namespaceURI, 'title');
+      title.textContent = label;
+      path.append(title);
+      path.dataset.id = place.code;
+      path.classList.toggle('sel', code === place.code);
+      path.setAttribute('d', shape.paths[place.code]);
+      path.setAttribute('fill', row ? fill(row[k]) : '#dae3e9');
+      path.setAttribute('fill-rule', 'evenodd');
+      path.setAttribute('tabindex', '0');
+      path.setAttribute('role', 'button');
+      path.setAttribute('aria-label', label);
+      return path;
+    });
+    map.replaceChildren(...regions);
     const bounds = [];
     for (const node of map.children) {
       const key = node.dataset.id,
@@ -265,31 +335,56 @@ async function initialisePopulationMap() {
         right = Math.max(right, box.x + box.width + 6);
         bottom = Math.max(bottom, box.y + box.height + 6);
       }
-      map.setAttribute('viewBox', [left, topEdge, right - left, bottom - topEdge].join(' '));
+      map.setAttribute(
+        'viewBox',
+        [left, topEdge, right - left, bottom - topEdge].join(' '),
+      );
     }
     // Keep the full set for the map and totals. Restrict only the bar chart.
-    const leaders = ranked.filter(r =>
-      k !== 'gain' || (low ? r.gain < 0 : r.gain > 0)
-    ).slice(0, 10);
-    const max = Math.max(1e-8, ...leaders.map(r => Math.abs(r[k])));
+    const leaders = ranked
+      .filter((r) => k !== 'gain' || (low ? r.gain < 0 : r.gain > 0))
+      .slice(0, 10);
+    const max = Math.max(1e-8, ...leaders.map((r) => Math.abs(r[k])));
     $('rankingNote').textContent = leaders.length
-      ? 'Top ' + leaders.length + ' · Select a bar to open that municipality. Ties use municipal codes.'
+      ? 'Top ' +
+        leaders.length +
+        ' · Select a bar to open that municipality. Ties use municipal codes.'
       : 'No municipalities match this ranking for the selected year.';
-    $('bars').innerHTML = leaders
-      .map(
-        (r) =>
-          `<button data-id="${r.code}" class="${code === r.code ? 'chosen' : ''}"><span>${r.municipality}</span><i style="width:${(100 * Math.abs(r[k])) / max}%;background:${r[k] < 0 ? '#c45b33' : '#098478'}"></i><b>${show(r[k], k)}</b></button>`,
-      )
-      .join('');
+
+    const buttons = leaders.map((place) => {
+      const bar = element('i');
+      bar.style.setProperty('--width', (100 * Math.abs(place[k])) / max + '%');
+      bar.classList.toggle('negative', place[k] < 0);
+      const button = element(
+        'button',
+        element('span', place.municipality),
+        bar,
+        element('b', show(place[k], k)),
+      );
+      button.dataset.id = place.code;
+      button.classList.toggle('chosen', code === place.code);
+      return button;
+    });
+    $('bars').replaceChildren(...buttons);
     let top = 0;
     for (const yearRow of trend) top = Math.max(top, yearRow.pop);
     $('caption').textContent = 'Choose a year to compare it with the previous January.';
-    $('trend').innerHTML = trend
-      .map(
-        (r) =>
-          `<button ${r.yr === 2011 ? 'disabled' : ''} data-year="${r.yr}" title="${r.yr} · ${fmt(r.pop)}" class="${r.yr === year ? 'on' : ''}"><i style="height:${(100 * r.pop) / top}%"></i><span>’${String(r.yr).slice(-2)}</span></button>`,
-      )
-      .join('');
+
+    const historyButtons = trend.map((row) => {
+      const bar = element('i');
+      bar.style.setProperty('--height', (100 * row.pop) / top + '%');
+      const button = element(
+        'button',
+        bar,
+        element('span', '’' + String(row.yr).slice(-2)),
+      );
+      button.disabled = row.yr === 2011;
+      button.dataset.year = row.yr;
+      button.title = row.yr + ' · ' + fmt(row.pop);
+      button.classList.toggle('on', row.yr === year);
+      return button;
+    });
+    $('trend').replaceChildren(...historyButtons);
     const detail = view === 'detail';
     $('tableTitle').textContent = detail
       ? 'Year-by-year comparison · ' + name
@@ -304,15 +399,27 @@ async function initialisePopulationMap() {
       'Change',
       'Growth (%)',
     ];
-    $('head').innerHTML =
-      '<tr>' + headers.map((t) => '<th>' + t + '</th>').join('') + '</tr>';
+
+    $('head').replaceChildren(
+      element('tr', ...headers.map((title) => element('th', title))),
+    );
     const list = detail ? historyRows.reverse() : selected;
-    $('rows').innerHTML = list
-      .map(
-        (r) =>
-          `<tr class="${r.yr === year ? 'chosen' : ''}"><td><button ${detail ? 'data-year="' + r.yr + '"' : 'data-open="' + r.code + '"'}>${detail ? r.yr : r.municipality}</button></td><td>${fmt(r.prior_pop)}</td><td>${fmt(r.pop)}</td><td>${signed(r.gain)}</td><td>${percent(r.rate)}</td></tr>`,
-      )
-      .join('');
+    const records = list.map((row) => {
+      const button = element('button', detail ? row.yr : row.municipality);
+      if (detail) button.dataset.year = row.yr;
+      else button.dataset.open = row.code;
+      const fields = [
+        button,
+        fmt(row.prior_pop),
+        fmt(row.pop),
+        signed(row.gain),
+        percent(row.rate),
+      ];
+      const line = element('tr', ...fields.map((value) => element('td', value)));
+      line.classList.toggle('chosen', row.yr === year);
+      return line;
+    });
+    $('rows').replaceChildren(...records);
     exportRows = [['Municipality or scope', 'Year'].concat(headers.slice(1))];
     for (const row of list) {
       exportRows.push([
@@ -409,31 +516,32 @@ async function initialisePopulationMap() {
     run = useSQL ? readyQuery : null;
     await window.checkDensitySQL(run);
     await draw($('town').value);
-    $('activeMode').textContent = useSQL ? 'DuckDB SQL mode' : 'JavaScript mode';
+    $('activeMode').textContent = useSQL ? 'DuckDB SQL mode' : 'JS mode';
     $('hint').textContent = 'Both engines are ready. Switching keeps your selection.';
     $('reason').textContent = useSQL
-      ? 'SQL now calculates the rankings and trends from Parquet. JavaScript draws the charts. Open Canton leaders below to compare all 12 cantons.'
-      : 'JavaScript now calculates the figures from JSON. The SQL preview follows your filters.';
+      ? 'SQL now calculates the rankings and trends from Parquet. JS draws the charts. Open Canton leaders below to compare all 12 cantons.'
+      : 'JS now calculates the figures from JSON. The SQL preview follows your filters.';
     $('costNote').hidden = true;
     $('winnerLink').hidden = !useSQL;
     $('message').textContent = 'The two datasets match across all 1,600 observations.';
     $('sqlHeading').textContent = useSQL
       ? 'Active SQL and measure definitions'
       : 'Equivalent SQL and measure definitions';
-    b.textContent = useSQL ? 'Switch to JavaScript' : 'Switch to DuckDB SQL';
+    b.textContent = useSQL ? 'Switch to JS' : 'Switch to DuckDB SQL';
     b.disabled = false;
   }
   const loadLabel = 'Load DuckDB SQL · 9.18 MB engine';
   if (offline) {
     $('activate').hidden = true;
-    $('activeMode').textContent = 'Offline · JavaScript';
+    $('activeMode').textContent = 'Offline · JS';
     $('hint').textContent = 'The map, rankings and filters use the saved population data.';
-    $('reason').textContent = 'DuckDB SQL requires HTTP or HTTPS for the browser worker. The SQL below is a preview.';
+    $('reason').textContent =
+      'DuckDB SQL requires HTTP or HTTPS for the browser worker. The SQL below is a preview.';
     $('costNote').hidden = true;
   } else if (typeof DecompressionStream !== 'function') {
     $('activate').hidden = true;
     $('costNote').textContent =
-      'This browser cannot unpack DuckDB. The JavaScript map and its filters remain available.';
+      'This browser cannot unpack DuckDB. The JS map and its filters remain available.';
     $('reason').textContent =
       'Use a browser with gzip stream support to run the SQL examples.';
   }
@@ -473,19 +581,24 @@ async function initialisePopulationMap() {
       b.textContent = 'Retry SQL';
       $('meter').hidden = true;
       $('message').textContent =
-        'SQL could not start. All filters still work in JavaScript mode.';
+        'SQL could not start. All filters still work in JS mode.';
     }
   };
   try {
     if (offline) {
       // file:// cannot fetch JSON in most browsers. Use the same records as classic scripts.
-      await Promise.all(['map', 'rows'].map(name => new Promise((resolve, reject) => {
-        const file = document.createElement('script');
-        file.src = 'source/' + name + '.js';
-        file.onload = resolve;
-        file.onerror = reject;
-        document.head.append(file);
-      })));
+      await Promise.all(
+        ['map', 'rows'].map(
+          (name) =>
+            new Promise((resolve, reject) => {
+              const file = document.createElement('script');
+              file.src = 'source/' + name + '.js';
+              file.onload = resolve;
+              file.onerror = reject;
+              document.head.append(file);
+            }),
+        ),
+      );
       shape = window.lessonMap;
       places = window.lessonRows;
     } else {
@@ -515,7 +628,9 @@ async function initialisePopulationMap() {
         const elapsed = (performance.now() - start) / 1000;
         if (received && elapsed > 0.5 && received < totalBytes) {
           label.textContent +=
-            ' · about ' + Math.ceil((elapsed * (totalBytes - received)) / received) + ' s left';
+            ' · about ' +
+            Math.ceil((elapsed * (totalBytes - received)) / received) +
+            ' s left';
         }
       }
       showTransfer();
@@ -550,8 +665,14 @@ async function initialisePopulationMap() {
     window.onhashchange();
   } catch (e) {
     console.error(e);
-    $('status').innerHTML =
-      'Unable to load the map data. Check the static files or <a href="compare-parquet.html">open the lighter report</a>.';
+
+    const link = element('a', 'open the lighter report');
+    link.href = 'compare-parquet.html';
+    $('status').replaceChildren(
+      'Unable to load the map data. Check the static files or ',
+      link,
+      '.',
+    );
   }
 
   // Run only the dashboard's own filter-bound SQL. The parent supplies a name,

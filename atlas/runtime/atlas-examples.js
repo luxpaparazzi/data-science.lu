@@ -88,7 +88,15 @@
         }
         plotlyReady.then((plotly) => {
           const chart = JSON.parse(figure);
-          return plotly.newPlot(target, chart.data, { ...chart.layout, height: 204, margin: { t: 30, r: 25, b: 40, l: 50 } },
+          const animated = Boolean(chart.frames?.length);
+          return plotly.newPlot(target, chart.data, {
+            ...chart.layout,
+            height: animated ? 360 : 254,
+            sliders: chart.layout.sliders?.map((slider) => ({ ...slider, pad: { ...slider.pad, t: 80 } })),
+            margin: { t: 24, r: 18, b: animated ? 118 : 58, l: 60 },
+            xaxis: { ...chart.layout.xaxis, automargin: true },
+            yaxis: { ...chart.layout.yaxis, automargin: true },
+          },
             { responsive: true, displaylogo: false }).then(() =>
             chart.frames?.length ? plotly.addFrames(target, chart.frames) : undefined);
         }).catch((error) => {
@@ -312,7 +320,49 @@
       if (activePopup) activePopup.details.open = false;
     });
 
+    function attachReset(header, editor, setup, run, cancel, restoreOutput) {
+      const initialText = editor.value;
+      const initialSetup = setup?.value;
+      const reset = doc.createElement("button");
+      reset.type = "button";
+      reset.className = "atlas-reset-example";
+      reset.textContent = "Reset example";
+      reset.title = "Restore the supplied code, Setup and result for this example";
+      reset.hidden = true;
+      header.insertBefore(reset, run);
+      const update = () => {
+        const changed = editor.value !== initialText || setup?.value !== initialSetup;
+        reset.hidden = !changed;
+        if (!cancel.hidden) {
+          cancel.click();
+          if (changed) header.closest(".snippet").querySelector('[role="status"]').textContent =
+            "Code changed during the run. Run again for the new result.";
+        }
+        if (!changed) restoreOutput();
+      };
+      editor.addEventListener("input", update);
+      if (setup) {
+        const changed = setup.onChange;
+        setup.onChange = () => { changed(); update(); };
+      }
+      reset.addEventListener("click", () => {
+        if (setup) {
+          setup.value = initialSetup;
+          if (activePopup === setup && popupEntry) {
+            popupEntry.editor.value = initialSetup;
+            highlight(popupEntry);
+          }
+          setup.details.open = false;
+        }
+        editor.value = initialText;
+        editor.scrollTop = editor.scrollLeft = 0;
+        editor.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
+        editor.focus({ preventScroll: true });
+      });
+    }
+
     return (root, findExample, built, sql) => root.querySelectorAll(".snippet").forEach((snippet) => {
+      if (snippet.dataset.outputInstalled) return;
       const header = snippet.querySelector(".codehead");
       const code = snippet.querySelector(":scope > pre > code");
       const copy = header?.querySelector(".copycode");
@@ -320,12 +370,15 @@
         console.error("Atlas example is missing its code or copy control", snippet);
         return;
       }
-      const language = header.querySelector("b")?.textContent.split(" · ").at(-1);
       const example = findExample(copy);
       if (!example) {
         console.error("Atlas example is missing from the catalogue", snippet);
         return;
       }
+      const language = example.language;
+      snippet.dataset.outputInstalled = "true";
+      snippet.querySelector(":scope > .savedOutput")?.remove();
+      header.querySelectorAll("a.exampleInput, a.atlas-download").forEach((link) => link.remove());
       for (const file of example.required_files || []) {
         if (!/^(?:sample_data\/|Demo-Luxembourg-Population\/data\/)(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
           console.error("Invalid example file path", file.path);
@@ -375,7 +428,7 @@
 
       if (language === "Python") {
         const runnable = snippet.dataset.browserRunnable === "true" && !externalRuntime;
-        const title = header.querySelector("b").textContent.slice(0, -" · Python".length);
+        const title = example.title;
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
         const result = built.results?.[`${topic}\0${title}`];
         const supplied = snippet.querySelector(":scope > details.inputs");
@@ -391,9 +444,9 @@
         const editor = doc.createElement("textarea");
         editor.className = "atlas-code-editor";
         const source = example.code;
-        const displayed = example.site.displayed;
+        const displayed = example.site?.displayed ?? source;
         const extra = result && result.source === source && result.setup === setup
-          ? example.site.extra : "";
+          ? example.site?.extra : "";
         editor.value = extra ? `${displayed}\n\n${extra}` : displayed;
         editor.readOnly = !runnable;
         editor.setAttribute("aria-label", `${runnable ? "Editable" : "Read-only"} Python code: ${header.querySelector("b").textContent}`);
@@ -448,16 +501,41 @@
           header.append(run);
           header.append(cancel);
         }
+        function restoreOriginal() {
+          const matches = result && result.source === source && result.displayed === displayed &&
+            result.setup === setup && (result.extra ?? "") === (extra ?? "");
+          const saved = example.saved_plot;
+          const hasFigure = result?.figures?.length || result?.interactiveFigures?.length;
+          if (matches && !result.error && (!saved || hasFigure)) {
+            showResult(output, result);
+          } else if (saved && /^sample_data\/population_plots\/[a-zA-Z0-9_-]+\.svg$/.test(saved)) {
+            const image = doc.createElement("img");
+            image.alt = example.title;
+            image.src = "/" + saved;
+            image.addEventListener("error", () => {
+              if (output.contains(image)) output.textContent = "Saved figure unavailable.";
+            });
+            output.replaceChildren(image);
+          } else if (example.saved_text) {
+            const text = doc.createElement("pre");
+            text.textContent = example.saved_text;
+            output.replaceChildren(text);
+          } else if (!runnable && (!result || result.error)) {
+            output.textContent = unavailableReason;
+          } else if (built.error) {
+            output.textContent = `Pre-rendered output could not be loaded: ${built.error}`;
+          } else if (matches) {
+            showResult(output, result);
+          } else {
+            output.textContent = "Pre-rendered output is unavailable or out of date.";
+          }
+        }
         if (externalRuntime) {
           snippet.classList.add("atlas-external-runtime");
           output.textContent = example.browser_reason || "This example requires a local PySpark environment.";
           snippet.append(output);
-        } else if (built.error) {
-          output.textContent = `Pre-rendered output could not be loaded: ${built.error}`;
-        } else if (result && result.source === source && result.displayed === displayed && result.setup === setup && result.extra === extra) {
-          showResult(output, result);
         } else {
-          output.textContent = "Pre-rendered output is unavailable or out of date.";
+          restoreOriginal();
         }
         if (!externalRuntime) panel.append(output);
         run.addEventListener("click", () => {
@@ -508,6 +586,9 @@
           }
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
+        if (runnable) {
+          attachReset(header, editor, setupControl, run, cancel, restoreOriginal);
+        }
         if (externalRuntime) return;
       } else if (example.language === "SQL" && example.dialect === "SQLite") {
         const title = header.querySelector("b").textContent.replace(/ · (?:SQLite|SQL(?: Server)?)$/, "");
@@ -670,6 +751,7 @@
           sqlWorker.postMessage({ setup: setupControl?.value || "", code: main.editor.value, database });
         });
         cancel.addEventListener("click", () => stopSql("Execution stopped."));
+        attachReset(header, main.editor, setupControl, run, cancel, () => showSqlResult(result));
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
@@ -689,12 +771,12 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
       } else {
-        if (example.site.output) {
+        if (example.site?.output) {
           const text = doc.createElement("pre");
           text.textContent = example.site.output;
           output.append(text);
         } else {
-          output.textContent = "This example describes a file or command; its output depends on the environment.";
+          output.textContent = example.browser_reason || "The result of this file or command depends on your local environment.";
         }
         panel.append(output);
       }

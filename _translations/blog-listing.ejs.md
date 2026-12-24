@@ -6,6 +6,7 @@
   <div class="blog-content">
     <div class="blog-meta">
       <% for (const category of item.categories || []) { %><a href="#category=<%= encodeURIComponent(category) %>" data-blog-filter="category" data-value="<%= category %>"><%= category %></a><% } %>
+      <% if (item['atlas-date-label']) { %><span><%= item['atlas-date-label'] %></span><% } %>
       <% if (item.date) { %><time class="listing-date"><%= item.date %></time><% } %>
     </div>
     <h3 class="listing-title"><a href="<%= item.path %>"><%= item.title %></a></h3>

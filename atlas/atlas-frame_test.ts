@@ -1,3 +1,4 @@
+import "../assets/data_atlas/example-groups.js";
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
@@ -675,7 +676,7 @@ Deno.test("breadcrumbs include a group's landing lesson when it appears in the l
 
 Deno.test("Tools menu links to the atlas group introductions", async () => {
   const config = await Deno.readTextFile("_quarto.yml");
-  const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - href:)/m)?.[1];
+  const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - (?:text|href):)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
   const links = [...tools.matchAll(/href: \/data-atlas\/([^/\s]+)\/\s+text: ([^\r\n]+)/g)]
     .map((match) => ({ id: match[1], name: match[2] }));
@@ -683,7 +684,7 @@ Deno.test("Tools menu links to the atlas group introductions", async () => {
   const groups = catalog.chapters.find((chapter: { name: string }) => chapter.name === "Tools").groups;
   const expected = groups.map((group: { name: string; landing: string }) => ({
     id: group.landing, name: group.name,
-  }));
+  })).concat([{ id: "other-tools", name: "Tool Directory" }]);
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
   }
@@ -724,7 +725,8 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
     }
   }
   const compare = await Deno.readTextFile(`${root}/compare.html`);
-  if (!compare.includes('src="atlas.js"') || !compare.includes("loadAtlas(")) {
+  const comparisonScript = await Deno.readTextFile(`${root}/compare.js`);
+  if (!compare.includes('src="atlas.js"') || !compare.includes('src="compare.js"') || !comparisonScript.includes("loadAtlas(")) {
     throw new Error("The supplied comparison viewer must use the shared catalogue loader");
   }
 
@@ -767,6 +769,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const wanted = new Set();
     const catalog = {
       url: "https://example.com/assets/data_atlas/infographics.json",
+      applied_project: { title: "Project", stages: [] },
+      example_groups: [],
       tool_directory: { subject: "other-tools" },
       tool_catalogue: {
         alpha: {
@@ -903,9 +907,12 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
     ${functions}
     return { headline, recap };
   `)(pages);
-  const headingTopic = pages.find((page: { id: string }) => page.id === "statistical_test_selection");
+  const headingTopic = structuredClone(pages.find((page: { id: string }) => page.id === "statistical_test_selection"));
+  headingTopic.heading.subtitles = ["Related lesson"];
+  headingTopic.heading.links = [{ target: pages[0].id, label: "Related lesson", line: 0 }];
   const heading = render.headline(headingTopic);
-  if (!heading.includes("<h1>") || !heading.includes('href="#experimental_design">study design</a>')) {
+  const headingLink = headingTopic.heading.links[0];
+  if (!heading.includes("<h1>") || !heading.includes(`href="#${headingLink.target}">${headingLink.label}</a>`)) {
     throw new Error("Heading title or linked subtitle is missing");
   }
   for (const chapter of catalog.chapters) {

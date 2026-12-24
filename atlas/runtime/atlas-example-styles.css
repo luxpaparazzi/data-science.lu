@@ -7,7 +7,7 @@
         overflow-wrap: anywhere; font-size: 12px; font-weight: 500; }
       .snippet .codehead .atlas-download { display: inline-flex; align-items: center; justify-content: center;
         background: transparent; color: #153952; border: 1px solid #7796a6; border-radius: 5px;
-        font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: nowrap; text-decoration: none; }
+        font-size: 12px; min-width: 76px; padding: 4px 8px; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
       .snippet .codehead .atlas-download:hover, .snippet .codehead .atlas-download:focus-visible {
         background: #365266; color: white; border-color: white; }
       .snippet .codehead .atlas-run-unavailable { color: #c4cbd0; background: #39434a;
@@ -22,6 +22,18 @@
         .atlas-run-control { flex-basis: 100%; }
         .atlas-run-hint { left: 0; right: auto; width: min(20rem, calc(100vw - 3rem)); }
       }
+
+.snippet .codehead .atlas-reset-example {
+  color: #68390d;
+  background: #fff0d6;
+  border: 1px solid #e8c588;
+  padding: .3rem .6rem;
+  font-weight: 600;
+  white-space: normal;
+}
+.snippet .codehead .atlas-reset-example:hover { background: #ffe0aa; }
+.snippet .codehead .atlas-reset-example[hidden] { display: none !important; }
+.snippet .codehead .atlas-reset-example:focus-visible { outline: 3px solid #259c92; }
       .snippet.atlas-external-runtime > pre,
       .snippet.atlas-external-runtime > p { grid-column: 1 / -1; }
       .snippet.atlas-external-runtime > p { margin: .4rem .6rem; font-size: 12px; }
@@ -92,9 +104,9 @@
         border-top: 1px solid #d5e2e8; }
       .atlas-example-output pre { margin: 0; padding: 0; background: transparent; color: inherit;
         font: 12px/1.5 monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .atlas-example-output img { display: block; max-width: min(100%, 26rem); max-height: 12.75rem;
+      .atlas-example-output img { display: block; max-width: min(100%, 28rem); max-height: 22rem;
         width: auto; height: auto; }
-      .atlas-interactive-plot { width: min(100%, 26rem); height: 12.75rem; }
+      .atlas-interactive-plot { width: min(100%, 28rem); min-height: 254px; }
       .atlas-example-output table { border-collapse: collapse; width: max-content; max-width: none;
         margin: 0 0 0.75rem; font: 11px/1.35 monospace; }
       .atlas-example-output th, .atlas-example-output td { padding: 2px 4px; border: 1px solid #d5e2e8;
@@ -108,3 +120,5 @@
         .atlas-example-output { height: 100%; max-height: max(14rem, var(--atlas-code-height, 0px));
           align-self: stretch; border-top: 0; border-left: 1px solid #d5e2e8; }
       }
+      .atlas-example-output:has(img, .atlas-interactive-plot) { max-height: none; height: auto; }
+      .atlas-example-output img { margin-inline: auto; }

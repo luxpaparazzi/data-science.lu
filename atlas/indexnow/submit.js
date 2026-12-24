@@ -10,6 +10,7 @@ const KEY = "e3607a8c4981429b12a5b79e01595424";
 const BRANCH = "indexnow-state";
 const STATE_FILE = "manifest.json";
 const API = "https://api.indexnow.org/indexnow";
+const RECONCILIATION = new URL("./reconciliation.json", import.meta.url);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const git = promisify(execFile);
 
@@ -138,9 +139,7 @@ export async function run(site, createState = createOrphanState) {
   const current = await buildManifest(site);
   await waitForDeployment(marker);
   const previous = await loadState();
-  const diff = changes(previous.manifest, current);
-  const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length;
-  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; submitting: ${diff.urls.length}`);
+  const diff = await audit(previous.manifest, current);
   if (!diff.urls.length) {
     console.log("Submitted: 0; manifest remains unchanged.");
     return;
@@ -150,6 +149,35 @@ export async function run(site, createState = createOrphanState) {
   console.log(`Submitted: ${diff.urls.length}; manifest saved.`);
 }
 
+export async function audit(previous, current) {
+  const reconciliation = JSON.parse(await readFile(RECONCILIATION, "utf8"));
+  if (reconciliation.version !== 1 || !reconciliation.pages || typeof reconciliation.pages !== "object" ||
+      Array.isArray(reconciliation.pages)) throw new Error("Invalid IndexNow reconciliation");
+  for (const [url, pair] of Object.entries(reconciliation.pages)) {
+    const parsed = new URL(url);
+    if (parsed.origin !== ORIGIN || parsed.search || parsed.hash ||
+        !pair || !/^[a-f0-9]{64}$/.test(pair.previous) || !/^[a-f0-9]{64}$/.test(pair.current) ||
+        pair.previous === pair.current) throw new Error(`Invalid IndexNow reconciliation entry: ${url}`);
+  }
+  const diff = changes(previous, current, reconciliation.pages);
+  const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length - diff.reconciled.length;
+  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; reconciled: ${diff.reconciled.length}; candidates: ${diff.urls.length}`);
+  for (const url of diff.added) console.log(`NEW ${url}`);
+  for (const url of diff.modified) console.log(`MODIFIED ${url}`);
+  for (const url of diff.deleted) console.log(`DELETED ${url}`);
+  return diff;
+}
+
+async function preview(site) {
+  if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY) {
+    throw new Error("IndexNow preview requires GitHub Actions and repository credentials");
+  }
+  const current = await buildManifest(site);
+  const previous = await loadState();
+  await audit(previous.manifest, current);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  run(process.argv[2] ?? "").catch((error) => { console.error(`IndexNow failed: ${error.stack}`); process.exitCode = 1; });
+  const action = process.argv[2] === "--preview" ? preview(process.argv[3] ?? "") : run(process.argv[2] ?? "");
+  action.catch((error) => { console.error(`IndexNow failed: ${error.stack}`); process.exitCode = 1; });
 }

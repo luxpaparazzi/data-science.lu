@@ -6,10 +6,13 @@ export type Editorial = {
   creation_basis: string;
   change_type: string;
   last_major_update_on: string | null;
+  published_on?: string | null;
+  sitemap_lastmod_on?: string | null;
 };
 
-export function editorialDates(editorial: Editorial, id: string): { modified?: string } {
-  const { created_on: created, creation_basis: basis, change_type: change, last_major_update_on: updated } = editorial;
+export function editorialDates(editorial: Editorial, id: string): { published?: string; modified?: string; sitemapModified?: string } {
+  const { created_on: created, creation_basis: basis, change_type: change, last_major_update_on: updated,
+    published_on: published, sitemap_lastmod_on: sitemap } = editorial;
   const validDate = (date: string) => {
     const time = Date.parse(`${date}T00:00:00Z`);
     return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(time) &&
@@ -17,11 +20,13 @@ export function editorialDates(editorial: Editorial, id: string): { modified?: s
   };
   if (!validDate(created) || !["confirmed", "first_recorded", "release_history"].includes(basis) ||
       !["new", "updated"].includes(change) || (updated !== null && !validDate(updated)) ||
+      (published != null && !validDate(published)) || (sitemap != null && !validDate(sitemap)) ||
       (change === "updated") !== (updated !== null) ||
       (basis === "confirmed" && updated !== null && updated < created)) {
     throw new Error(`Invalid editorial dates for ${id}`);
   }
-  return { modified: updated ?? undefined };
+  return { published: published ?? undefined, modified: updated ?? undefined,
+    sitemapModified: (sitemap === undefined ? updated : sitemap) ?? undefined };
 }
 
 export function catalogTopics<T extends { id: string }>(catalog: Catalog): { topic: T; chapter?: Chapter }[] {

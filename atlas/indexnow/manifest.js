@@ -233,14 +233,22 @@ export async function buildManifest(directory) {
   return { version: 1, pages, excluded };
 }
 
-export function changes(previous, current) {
+export function changes(previous, current, reconciliation = {}) {
   if (previous && (previous.version !== 1 || !previous.pages || Array.isArray(previous.pages) ||
       typeof previous.pages !== "object" || Object.values(previous.pages).some((value) => !/^[a-f0-9]{64}$/.test(value)))) {
     throw new Error("Invalid IndexNow manifest");
   }
   const old = previous?.pages ?? {}, now = current.pages;
   const added = Object.keys(now).filter((url) => !Object.hasOwn(old, url));
-  const modified = Object.keys(now).filter((url) => Object.hasOwn(old, url) && old[url] !== now[url]);
+  const changed = Object.keys(now).filter((url) => Object.hasOwn(old, url) && old[url] !== now[url]);
+  const unexpected = changed.filter((url) =>
+    reconciliation[url]?.previous === old[url] && reconciliation[url]?.current !== now[url]);
+  if (unexpected.length) {
+    throw new Error(`IndexNow reconciliation no longer matches ${unexpected.length} page(s); review before submission: ${unexpected.join(", ")}`);
+  }
+  const reconciled = changed.filter((url) =>
+    reconciliation[url]?.previous === old[url] && reconciliation[url]?.current === now[url]);
+  const modified = changed.filter((url) => !reconciled.includes(url));
   const ignored = new Set(current.excluded ?? []);
   const deleted = Object.keys(old).filter((url) => !Object.hasOwn(now, url) &&
     !ignored.has(url) && !excludedPath(new URL(url).pathname));
@@ -248,5 +256,5 @@ export function changes(previous, current) {
     const parsed = new URL(url);
     if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) throw new Error(`Invalid manifest URL: ${url}`);
   }
-  return { added, modified, deleted, urls: [...added, ...modified, ...deleted].sort() };
+  return { added, modified, deleted, reconciled, urls: [...added, ...modified, ...deleted].sort() };
 }

@@ -4,6 +4,7 @@ Run after both notebooks and the reports have been rebuilt. This checks stored
 values independently of a running web server. See SITEBUILDER.md for UI checks.
 """
 from pathlib import Path
+from report_checks import check_all
 import base64, json, csv, html, io, re, statistics
 import pandas as pd
 here = Path(__file__).resolve().parent
@@ -26,6 +27,13 @@ for year in years:
         prefix = f'{n:02}'
         assert sum(p['y'+str(year)] for p in places if p['code'].startswith(prefix)) == int(raw['C'+prefix,year])
 assert pd.read_parquet(here/'data/population.parquet').to_dict('records') == places
+for mode in ("compare-js", "compare-parquet"):
+    page = read(here / (mode + ".html"))
+    embedded = page.split('id="snapshot">')[1].split('</script>')[0]
+    if mode == "compare-parquet":
+        assert base64.b64decode(embedded) == (here / "data/population.parquet").read_bytes()
+    else:
+        assert json.loads(embedded) == places
 public = json.loads(read(study/'population.js').split('const municipalities = ',1)[1].strip().rstrip(';'))
 assert len(public)==100 and set(p['code'] for p in public)==set(by_code)
 for r in public:
@@ -148,3 +156,81 @@ for model in summary['models']:
 assert sum(c['n'] for c in analysis['clusters'])==100
 assert sum(h['declines'] for h in analysis['halves'].values())==45
 print('Verified all card inputs, native densities, group totals, seven density error scores and decline probabilities.')
+
+# The dashboard must be reproducible by the final input in both teaching notebooks.
+for folder in [here, ds]:
+    cells = load(folder/'analyse.ipynb')['cells']
+    assert cells[0]['cell_type'] == 'markdown'
+    assert cells[-1]['id'] == 'density-dashboard'
+    count = 0
+    for i, cell in enumerate(cells):
+        if cell['cell_type'] != 'code':
+            continue
+        count += 1
+        assert cell['execution_count'] == count and cell['outputs']
+        intro = cells[i-1]
+        assert intro['cell_type'] == 'markdown' and any(
+            t.strip() and not t.startswith('#') for t in intro['source'])
+        assert ('show_dashboard(graphic)' in ''.join(cell['source'])) == (i == len(cells)-1)
+    result = ''.join(cells[-1]['outputs'][0]['data']['text/html'])
+    saved = read(folder/'analyse.html')
+    portable = read(folder/'population-dashboard.html')
+    assert portable in html.unescape(result)
+    assert saved.count('id="notebook-dashboard"') == 1
+    assert saved.index('<h1') < saved.index('show_dashboard') < saved.index('id="notebook-dashboard"') < saved.index('</main>')
+    assert 'anchor.replaceChildren(host)' in saved
+    assert "saved?document.querySelector" not in saved
+    def dashboard(page):
+        return json.loads(page.split('id="density-data">')[1].split('</script>')[0])
+    assert dashboard(portable) == dict(dashboard(saved), standalone=True)
+    print(folder.name, count, 'explained inputs and final dashboard verified.')
+
+# Verify what the reader actually sees, including generated syntax highlighting.
+count = 0
+for folder in [here, ds]:
+    lessons = json.loads(read(folder / "source/lessons.js").split("=", 1)[1].strip().rstrip(";"))
+    for name, source in lessons.items():
+        if not name.endswith(".js"):
+            continue
+        candidates = [folder / "source" / name, folder / name, here / name]
+        original = next(path for path in candidates if path.is_file())
+        assert source == read(original), original
+        count += 1
+    for preview in sorted((folder / "source").glob("*.html.html")) + [
+        folder / "source" / (name + ".html") for name in [
+            "present.js", "present.css", "present.qmd", "publish.py",
+            *(["evaluation.py", "summary.json"] if folder == ds else
+              ["quarto_metrics.py", "indicators.py", "municipalities.json", "rows.json"])
+        ]
+    ]:
+        original = folder / preview.stem
+        if original.name == "rows.json":
+            original = here / "data/rows.json"
+        raw = re.search(r"<pre>(.*?)</pre>", read(preview), re.S)[1]
+        shown = html.unescape(re.sub(r"<[^>]*>", "", raw))
+        if original.suffix == ".json":
+            assert json.loads(shown) == load(original), original
+        else:
+            assert shown.strip() == read(original).strip(), original
+        count += 1
+    for mode in ("analyse", "present", "compare-js", "compare-parquet", "explore"):
+        document = read(folder / (mode + ".html"))
+        assert document.count('id="density-data"') == 1
+        panel = dashboard(document)
+        assert panel["viewHTML"] == read(here / "density-view.html")
+        assert panel["viewCSS"] == read(here / "density-view.css")
+        assert read(here / "density-view.js").strip() in document
+        if mode == "explore":
+            assert panel["sql"] == read(folder / "source/density.sql")
+        if folder == ds and mode != "analyse":
+            assert read(ds / "present.js").strip() in document
+        if folder == here and mode == "present":
+            assert read(here / "present.js").strip() in document
+assert count == 30
+print("Verified", count, "file previews and shared dashboard assets.")
+check_all()
+
+from quarto_checks import check_map, check_scores
+for folder in (here, ds):
+    check_map(dashboard(read(folder / "present.html")))
+check_scores(ds)

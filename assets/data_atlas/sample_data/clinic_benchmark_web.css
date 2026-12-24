@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box
+}
+
+body {
+  max-width: 880px;
+  margin: auto;
+  padding: 20px;
+  color: #143550;
+  font: 16px/1.5 system-ui, sans-serif
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.15
+}
+
+h2 {
+  font-size: 20px
+}
+
+a,
+button {
+  padding: .75em 1em;
+  color: white;
+  background: #06716c;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 650
+}
+
+button:disabled {
+  background: #687b86
+}
+
+th,
+td {
+  text-align: left;
+  padding: .35em;
+  border-bottom: 1px solid #d5e5e9
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums
+}
+
+td:last-child {
+  width: 40%
+}
+
+i {
+  display: block;
+  height: .5em;
+  background: #10847e
+}
+
+small {
+  font-size: 14px;
+  color: #425969
+}
+
+b {
+  color: #05756f
+}
+
+progress {
+  width: 100%;
+  accent-color: #077972
+}
+
+#chart progress {
+  accent-color: #10847e;
+  width: 100%;
+  height: .65rem;
+}

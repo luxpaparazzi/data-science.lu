@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>panel.html</title>
+  <link rel="stylesheet" href="source.css">
+</head>
+<body>
+ <main class="src">
+  <article>
+   <label>panel.html</label>
+   <pre><span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>LUXEMBOURG POPULATION / BI<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Interactive report generation with Quarto<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+    Quarto runs Python to calculate rankings and embeds the results as JSON. JS
+    updates the view when you change a filter.
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>2026 check<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    · $check
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">class</span><span class="o">=</span><span class="s">"anchored"</span> <span class="na">id</span><span class="o">=</span><span class="s">"interactive-ranking-and-filtering"</span><span class="p">&gt;</span>
+  Interactive ranking and filtering
+<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"filters"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+    Year ending 1 January
+    <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"year"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+    Canton
+    <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"canton"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+    Rank by
+    <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"rank"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"gain"</span><span class="p">&gt;</span>Residents added<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"growth"</span><span class="p">&gt;</span>Percentage growth<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"loss"</span><span class="p">&gt;</span>Residents lost<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"pop"</span><span class="p">&gt;</span>Residents<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"scope"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"stats"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">b</span> <span class="na">id</span><span class="o">=</span><span class="s">"population"</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"previous"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">b</span> <span class="na">id</span><span class="o">=</span><span class="s">"gain"</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"rate"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">b</span> <span class="na">id</span><span class="o">=</span><span class="s">"updown"</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"steady"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"summary"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"comparison"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"bars"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"barNote"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">class</span><span class="o">=</span><span class="s">"anchored"</span> <span class="na">id</span><span class="o">=</span><span class="s">"municipality-drill-down"</span><span class="p">&gt;</span>Municipality drill-down<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"snapshot"</span> <span class="na">hidden</span> <span class="na">data-json</span><span class="o">=</span><span class="s">"$snapshot"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+  Municipality
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"place"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"detail"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">h3</span> <span class="na">id</span><span class="o">=</span><span class="s">"historyTitle"</span><span class="p">&gt;&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"trend"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"readout"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">details</span> <span class="na">class</span><span class="o">=</span><span class="s">"trendTable"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Compare annual counts for the municipality, canton and country<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"tableScroll"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>1 January<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">th</span> <span class="na">id</span><span class="o">=</span><span class="s">"placeName"</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">th</span> <span class="na">id</span><span class="o">=</span><span class="s">"cantonName"</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Country<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">tbody</span> <span class="na">id</span><span class="o">=</span><span class="s">"yearTable"</span><span class="p">&gt;&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>
+  Population on 1 January. Bars start at zero. Select a year to update the comparison. The
+  first count in 2011 supplies the starting point for 2012.
+<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="nt">h2</span> <span class="na">class</span><span class="o">=</span><span class="s">"anchored"</span> <span class="na">id</span><span class="o">=</span><span class="s">"report-architecture-and-publication"</span><span class="p">&gt;</span>
+  Report architecture and publication
+<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">ol</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Build<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    · Quarto combines Markdown and Python output into HTML. CSS controls layout and adapts
+    the report to smaller screens.
+  <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Interact<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    · JS reads the embedded JSON and selects the precomputed rankings for the chosen
+    year and canton.
+  <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Refresh<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    · Validate geographic codes and national totals, export the updated data and render the
+    document again.
+  <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">ol</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+  Population counts alone cannot explain why a place grew or establish unmet demand. Each
+  record describes one municipality on 1 January. Add the municipal counts separately at
+  each date, then divide the change by the earlier total.
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"../demos/luxembourg-population-ds-ml/index.html"</span> <span class="na">target</span><span class="o">=</span><span class="s">"_top"</span><span class="p">&gt;</span>
+    Continue to Luxembourg Population (DS/ML)
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  to compare growth patterns and test how well earlier years anticipate later changes.
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+  Source ·
+  <span class="p">&lt;</span><span class="nt">a</span>
+    <span class="na">href</span><span class="o">=</span><span class="s">"https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile"</span>
+    <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+    <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+  <span class="p">&gt;</span>
+    STATEC annual population
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">a</span>
+    <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/kpis_performance_measurement/"</span>
+    <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+    <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+  <span class="p">&gt;</span>
+    Define a KPI
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  ·
+  <span class="p">&lt;</span><span class="nt">a</span>
+    <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/time_intelligence/"</span>
+    <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+    <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+  <span class="p">&gt;</span>
+    Compare time periods
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  ·
+  <span class="p">&lt;</span><span class="nt">a</span>
+    <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/"</span>
+    <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+    <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+  <span class="p">&gt;</span>
+    Choose a drill-down
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  ·
+  <span class="p">&lt;</span><span class="nt">a</span>
+    <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/scientific_publishing/"</span>
+    <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+    <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+  <span class="p">&gt;</span>
+    Publish with Quarto
+  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</pre>
+  </article>
+ </main>
+</body>
+</html>

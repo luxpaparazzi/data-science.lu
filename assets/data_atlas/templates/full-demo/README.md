@@ -2,6 +2,12 @@
 
 Copy this directory to Demo-<Project-Name>/ before editing. The draft stays outside public navigation, search and blog feeds. The completed Luxembourg Population demo is the reference implementation. Keep only the features that serve the new analysis.
 
+## Source and release checks
+
+Apply the code and teaching standard in the Atlas root AGENTS.md. Keep HTML, CSS, JavaScript, Python and SQL in their own source files. Build previews directly from them. Match the Atlas question, inputs, dates, units and limitations. Keep preparation separate from the calculation. Preserve local drafts across methods. For editable projects offer Reset file and Reset all files within the exercise. For notebooks preserve the current draft when opening an original copy.
+
+Rebuild in a temporary copy twice. Compare output bytes. Check that each report has one controller, one initial data load per input and a single validation per activation. Reject repeated injections before writing the refreshed set. Include a negative test that deliberately duplicates a call. See report_checks.py and verify-rebuild.py in the population demo.
+
 ## Start with a question
 
 - **Question** — What does the reader want to know, and what decision could change?

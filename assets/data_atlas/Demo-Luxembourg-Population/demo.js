@@ -4,12 +4,18 @@ const ds = Boolean(window.dsModes);
 const offline = location.protocol === 'file:';
 // Packaged reports resolve lessons beside the demo folder, even with a wrapper <base>.
 // Preserve the public canonical route (including the anchor for a Further Reading topic).
-const publicAtlas = ['www.data-science.lu','data-science.lu'].includes(location.hostname);
-const atlasLink = (key, fragment='') => publicAtlas
-  ? 'https://www.data-science.lu/data-atlas/' + key + '/' + fragment
-  : new URL((ds ? '../../' : '../') + 'index.html' + (fragment || '#' + key), document.baseURI).href;
+const publicAtlas = ['www.data-science.lu', 'data-science.lu'].includes(location.hostname);
+const atlasLink = (key, fragment = '') =>
+  publicAtlas
+    ? 'https://www.data-science.lu/data-atlas/' + key + '/' + fragment
+    : new URL(
+        (ds ? '../../' : '../') + 'index.html' + (fragment || '#' + key),
+        document.baseURI,
+      ).href;
 function routeLessons(scope) {
-  for (const a of scope.querySelectorAll('a[href^="https://www.data-science.lu/data-atlas/"]')) {
+  for (const a of scope.querySelectorAll(
+    'a[href^="https://www.data-science.lu/data-atlas/"]',
+  )) {
     const lesson = a.pathname.split('/')[2];
     if (!lesson || !/^[a-z0-9_-]+$/i.test(lesson)) continue;
     a.href = atlasLink(lesson, a.hash);
@@ -20,8 +26,8 @@ function routeLessons(scope) {
 routeLessons(document);
 const pages = window.dsModes || {
   analyse: [
-    "Data preparation and validation with Python and SQL",
-    "Import SDMX, reconcile totals, build a fact table and export validated indicators. The notebook shows saved outputs.",
+    'Data preparation and validation with Python and SQL',
+    'Python and SQLite validate the source data. Read the saved cells or run them in Jupyter. JS displays the final map.',
     'analyse.html',
     'analyse.ipynb',
     null,
@@ -29,8 +35,8 @@ const pages = window.dsModes || {
     [0, 1, 7],
   ],
   present: [
-    "Generating an interactive HTML report with Quarto",
-    "Python builds rankings at publication time. JavaScript updates the report from embedded JSON when filters change.",
+    'Generating an interactive HTML report with Quarto',
+    'Python calculates growth, density and rankings before publication. Quarto embeds the results. JS selects and displays them.',
     'present.html',
     'present.qmd',
     'present.qmd',
@@ -38,24 +44,26 @@ const pages = window.dsModes || {
     [8, 6, 0],
   ],
   'compare-js': [
-    "Client-side analytics with JavaScript and JSON",
-    "Parse embedded JSON once. Filter records, calculate indicators and redraw rankings in the browser.",
+    'Calculate growth from JSON records',
+    'JS reads the embedded JSON, calculates growth and updates the charts.',
     'compare-js.html',
-    null, null,
+    null,
+    null,
     ['load-js.js', ...common],
     [1, 4, 9],
   ],
   'compare-parquet': [
-    "Columnar data processing with Hyparquet",
-    "Decode embedded Parquet columns into rows, then reuse the JSON view’s JavaScript filters and measures.",
+    'Calculate growth from Parquet records',
+    'Hyparquet decodes Parquet. JS runs the same growth calculations.',
     'compare-parquet.html',
-    null, null,
+    null,
+    null,
     ['load-parquet.js', ...common],
     [5, 4, 9],
   ],
   explore: [
-    "In-browser SQL analytics with DuckDB-Wasm",
-    "Start with JavaScript, then load DuckDB to run SQL on Parquet and compare rankings and trends.",
+    'Compare growth calculations in JS and SQL',
+    'JS preview · Load DuckDB-Wasm to query Parquet with SQL.',
     'explore.html',
     null,
     null,
@@ -64,118 +72,135 @@ const pages = window.dsModes || {
   ],
 };
 // The guide follows the selected method, including direct hash navigation.
-const implementations = ds ? {
-  "analyse": [
-    "BI time series",
-    "pandas and scikit-learn",
-    "Python kernel",
-    "Python",
-    "Chronological splits",
-    "Tables and charts"
-  ],
-  "present": [
-    "Profiles and predictions",
-    "Quarto and Python",
-    "Build, then browser",
-    "Trained in Python",
-    "Python checks and JS",
-    "Interactive HTML"
-  ],
-  "compare-js": [
-    "Two JSON tables",
-    "JSON.parse",
-    "Browser",
-    "Trained in Python",
-    "JavaScript",
-    "HTML and CSS"
-  ],
-  "compare-parquet": [
-    "Two Parquet files",
-    "Hyparquet",
-    "Browser",
-    "Trained in Python",
-    "JavaScript",
-    "HTML and CSS"
-  ],
-  "explore": [
-    "Two Parquet files",
-    "DuckDB-Wasm",
-    "Browser worker",
-    "Trained in Python",
-    "SQL and JavaScript",
-    "HTML and CSS"
-  ]
-} : {
-  "analyse": [
-    "SDMX-CSV and XML",
-    "Python and SQLite",
-    "Python kernel",
-    "pandas and PyArrow",
-    "pandas and SQL",
-    "Tables and charts"
-  ],
-  "present": [
-    "Validated JSON",
-    "Quarto and Python",
-    "Build, then browser",
-    "Precomputed rankings",
-    "JavaScript filters",
-    "HTML and CSS"
-  ],
-  "compare-js": [
-    "Embedded JSON",
-    "JSON.parse",
-    "Browser",
-    "JavaScript",
-    "Array filters and totals",
-    "HTML and CSS"
-  ],
-  "compare-parquet": [
-    "Embedded Parquet",
-    "Hyparquet",
-    "Browser",
-    "JavaScript",
-    "Shared filters and totals",
-    "HTML and CSS"
-  ],
-  "explore": [
-    "JSON and Parquet",
-    "DuckDB-Wasm",
-    "Browser worker",
-    "SQL on request",
-    "SQL and JavaScript",
-    "Map and charts"
-  ]
-};
+const implementations = ds
+  ? {
+      analyse: [
+        'BI time series',
+        'pandas and scikit-learn',
+        'Python kernel',
+        'Python',
+        'Chronological splits',
+        'Tables and charts',
+      ],
+      present: [
+        'Profiles and predictions',
+        'Quarto and Python',
+        'Build, then browser',
+        'Python notebook',
+        'Python before publication',
+        'JS filters and charts',
+      ],
+      'compare-js': [
+        'Two JSON tables',
+        'JSON.parse',
+        'Browser',
+        'Python notebook',
+        'JS',
+        'JS charts',
+      ],
+      'compare-parquet': [
+        'Parquet profiles and forecasts',
+        'Hyparquet',
+        'Browser',
+        'Python notebook',
+        'JS',
+        'JS charts',
+      ],
+      explore: [
+        'JSON preview, then Parquet',
+        'DuckDB-Wasm',
+        'Browser, then SQL worker',
+        'Python notebook',
+        'SQL after activation',
+        'JS charts',
+      ],
+    }
+  : {
+      analyse: [
+        'SDMX-CSV and XML',
+        'Python and SQLite',
+        'Python kernel',
+        'pandas and PyArrow',
+        'pandas and SQL',
+        'Tables and charts',
+      ],
+      present: [
+        'Validated JSON',
+        'Quarto and Python',
+        'Build, then browser',
+        'Precomputed rankings',
+        'Python before publication',
+        'JS charts',
+      ],
+      'compare-js': [
+        'Embedded JSON',
+        'JSON.parse',
+        'Browser',
+        'JS',
+        'Array filters and totals',
+        'JS charts',
+      ],
+      'compare-parquet': [
+        'Embedded Parquet',
+        'Hyparquet',
+        'Browser',
+        'JS',
+        'Shared filters and totals',
+        'JS charts',
+      ],
+      explore: [
+        'JSON preview, then Parquet',
+        'DuckDB-Wasm',
+        'Browser, then SQL worker',
+        'JS and SQL',
+        'SQL after activation',
+        'JS charts',
+      ],
+    };
 function describeImplementation(mode, title, tip) {
   const box = $('implementation');
   const labels = ds
-    ? ['Data format','Reader / engine','Execution','Model training','Evaluation','Visualisation']
-    : ['Data format','Reader / engine','Execution','Processing','Calculation','Visualisation'];
+    ? [
+        'Data format',
+        'Reader / engine',
+        'Execution',
+        'Model training',
+        'Evaluation',
+        'Visualisation',
+      ]
+    : [
+        'Data format',
+        'Reader / engine',
+        'Execution',
+        'Processing',
+        'Calculation',
+        'Visualisation',
+      ];
   const heading = document.createElement('h3');
   heading.textContent = title;
   const intro = document.createElement('p');
   intro.textContent = tip;
   const list = document.createElement('dl');
-  implementations[mode].forEach((value,i) => {
+  implementations[mode].forEach((value, i) => {
     const group = document.createElement('div');
-    const term = document.createElement('dt'), detail = document.createElement('dd');
+    const term = document.createElement('dt'),
+      detail = document.createElement('dd');
     term.textContent = labels[i];
     detail.textContent = value;
-    group.append(term,detail);
+    group.append(term, detail);
     list.append(group);
   });
   const topic = {
-    analyse: ds ? ['scikit_learn','scikit-learn'] : ['pandas_sampling','pandas'],
-    present: ['scientific_publishing','Quarto'],
-    'compare-js': ['browser_analytics','JavaScript in the browser'],
-    'compare-parquet': ['parquet_dashboard_performance','Parquet performance'],
-    explore: ['sql_advanced','SQL queries']
+    analyse: ds ? ['scikit_learn', 'scikit-learn'] : ['pandas_sampling', 'pandas'],
+    present: ['scientific_publishing', 'Quarto'],
+    'compare-js': ['browser_analytics', 'JS in the browser'],
+    'compare-parquet': ['parquet_dashboard_performance', 'Parquet performance'],
+    explore: ['sql_advanced', 'SQL queries'],
   }[mode];
   // Keep the method visible above the report. The report links separately to its selected measure.
   methodLesson.href = atlasLink(topic[0]);
   methodLesson.dataset.lesson = topic[0];
-  methodLesson.dataset.label=topic[1];
+  methodLesson.dataset.label = topic[1];
   methodLesson.title = 'Data Atlas · ' + topic[1] + ' (opens in a new tab)';
   methodLesson.setAttribute('aria-label', methodLesson.title);
   methodLesson.textContent = phone.matches ? 'Atlas ↗' : 'Atlas · ' + topic[1] + ' ↗';
@@ -187,7 +212,37 @@ function describeImplementation(mode, title, tip) {
   term.title = 'Data Atlas · ' + topic[1];
   reference.textContent = term.textContent;
   term.replaceChildren(reference);
-  box.replaceChildren(heading,intro,list);
+  box.replaceChildren(heading, intro, list);
+  if (mode === 'analyse' || mode === 'present') return;
+
+  intro.textContent =
+    'JS handles filters and charts in all three browser views. ' +
+    'In 03 it reads JSON. In 04 Hyparquet decodes Parquet for the same JS calculations. ' +
+    'In 05 JS starts with JSON, then sends SQL to DuckDB-Wasm when you load it.' +
+    (ds
+      ? ' The notebook trains the models in Python. These views score saved forecasts without retraining.'
+      : '');
+}
+
+// The SQL tab starts in JS. Only the report can confirm a successful switch.
+function describeCalculation() {
+  const note = $('tip');
+  note.hidden = false;
+  if (note.hidden) return;
+  let description = pages[mode][1];
+  if (mode === 'explore') {
+    if (offline) {
+      description =
+        'JS preview · Open over HTTP or HTTPS to load DuckDB-Wasm and run SQL.';
+    } else if (active) {
+      description = ds
+        ? 'SQL active · DuckDB-Wasm scores saved forecasts. JS updates the charts.'
+        : 'SQL active · DuckDB-Wasm queries Parquet. JS updates the charts.';
+    }
+  }
+  const label = document.createElement('strong');
+  label.textContent = 'How it works';
+  note.replaceChildren(label, document.createTextNode(description));
 }
 const topics = window.dsTopics || [
   [
@@ -238,7 +293,7 @@ const topics = window.dsTopics || [
   [
     'benchmark.html',
     'Try the interactive benchmark',
-    'to compare simple scans, optimised JavaScript and SQL on larger datasets.',
+    'to compare simple scans, optimised JS and SQL on larger datasets.',
   ],
 ];
 const examples = window.dsExamples || {
@@ -248,7 +303,7 @@ const examples = window.dsExamples || {
   ],
   'load-parquet.js': [
     'Read Parquet',
-    'Restore the embedded bytes, then decode the columns into the same records as the JSON view.',
+    'Hyparquet decodes the columns into the same records used by the JSON view.',
   ],
   'filter.js': [
     'Filter places',
@@ -263,7 +318,7 @@ const examples = window.dsExamples || {
     'Changing the ranking changes the bar order while keeping the same total.',
   ],
   'local.js': [
-    'JavaScript',
+    'JS',
     'This function reads the JSON snapshot, ranks peers and builds the trend. The sort direction comes from the dashboard.',
   ],
   leadersSQL: [
@@ -295,10 +350,45 @@ let mode,
   state,
   drafts = {},
   serial = 0;
+// Drafts belong to this page session and delivery method. Neither sharing
+// nor switching between the report and its source sends code elsewhere.
+const draftsByMethod = new Map();
+const lastFile = new Map();
+const resetFile = $('resetEdit');
+resetFile.textContent = 'Reset file';
+resetFile.title = 'Restore the original code in the active file';
+const resetAll = document.createElement('button');
+resetAll.id = 'resetAll';
+resetAll.type = 'button';
+resetAll.textContent = 'Reset all files';
+resetAll.title = 'Restore every file for this method. Other methods keep their edits.';
+resetAll.hidden = true;
+resetFile.after(resetAll);
+function updateDraftControls() {
+  const keys = Object.keys(drafts);
+  resetFile.hidden = !Object.hasOwn(drafts, selected);
+  resetAll.hidden = keys.length === 0;
+  for (const button of $('steps').querySelectorAll('button')) {
+    button.classList.toggle('edited', keys.includes(button.value));
+    if (keys.includes(button.value)) button.setAttribute('aria-description', 'Edited');
+    else button.removeAttribute('aria-description');
+  }
+}
 const isSQL = (key) => key.endsWith('SQL');
 const fileName = (key) =>
-  ({ scoreSQL:'scores.sql', classSQL:'alerts.sql', errorSQL:'errors.sql', profileSQL:'groups.sql', rankSQL: 'rank.sql', trendSQL: 'trend.sql', leadersSQL: 'leaders.sql' })[key] || key;
-const editable = (key) => ds ? ['score.js','profiles.js'].includes(key) : ['local.js', 'measure.js', 'filter.js', 'rank.js'].includes(key);
+  ({
+    scoreSQL: 'scores.sql',
+    classSQL: 'alerts.sql',
+    errorSQL: 'errors.sql',
+    profileSQL: 'groups.sql',
+    rankSQL: 'rank.sql',
+    trendSQL: 'trend.sql',
+    leadersSQL: 'leaders.sql',
+  })[key] || key;
+const editable = (key) =>
+  ds
+    ? ['score.js', 'profiles.js'].includes(key)
+    : ['local.js', 'measure.js', 'filter.js', 'rank.js'].includes(key);
 function paint(text) {
   const target = $('code');
   target.replaceChildren();
@@ -336,20 +426,28 @@ function scrollEditor() {
 $('edit').onscroll = scrollEditor;
 $('edit').oninput = () => {
   $('run').disabled = false;
-  drafts[selected] = $('edit').value;
-  paint(drafts[selected]);
+  const value = $('edit').value;
+  if (value === lessons[selected]) delete drafts[selected];
+  else drafts[selected] = value;
+  paint(value);
   scrollEditor();
   $('out').hidden = true;
-  $('resetEdit').hidden = false;
+  updateDraftControls();
   serial++;
 };
-$('resetEdit').onclick = () => {
-  delete drafts[selected];
+function restoreFiles(files) {
+  for (const name of files) delete drafts[name];
+  $('out').replaceChildren();
   showCode(selected);
-};
+  const target = editable(selected) ? $('edit') : $('paint');
+  target.focus({ preventScroll: true });
+}
+resetFile.onclick = () => restoreFiles([selected]);
+resetAll.onclick = () => restoreFiles(Object.keys(drafts));
 function showCode(key) {
   const change = selected !== key;
   selected = key;
+  lastFile.set(mode, key);
   serial++;
   const sql = isSQL(key),
     canEdit = editable(key),
@@ -366,14 +464,14 @@ function showCode(key) {
           : 'Preview · Load DuckDB in the report to run SQL. '
         : key === 'local.js'
           ? active
-            ? 'JavaScript comparison · SQL is active. '
-            : 'JavaScript mode · '
+            ? 'JS comparison · SQL is active. '
+            : 'JS mode · '
           : '';
   $('about').textContent =
     label +
     examples[key][1] +
     (canEdit
-      ? ' Select Run to preview your edits below. The dashboard stays unchanged.'
+      ? ' Run previews edits here. The dashboard stays unchanged. Drafts stay with this method until reload.'
       : '');
   $('edit').hidden = !canEdit;
   $('paint').classList.toggle('mirror', canEdit);
@@ -382,7 +480,7 @@ function showCode(key) {
   $('out').hidden = true;
   $('run').hidden = !(canEdit || (sql && active));
   $('run').disabled = false;
-  $('resetEdit').hidden = !Object.hasOwn(drafts, key);
+  updateDraftControls();
   if (canEdit && $('edit').value !== text) $('edit').value = text;
   paint(text);
   if (change) for (const e of [$('paint'), $('edit')]) e.scrollTo(0, 0);
@@ -433,13 +531,7 @@ function runJS(program, inputs) {
       else resolve(result.rows);
     }
     window.addEventListener('message', receive);
-    frame.srcdoc = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'"><script>
-   onmessage=e=>{
-    const w=new Worker(URL.createObjectURL(new Blob([e.data.program],{type:'text/javascript'})));
-    w.onmessage=m=>{w.terminate();parent.postMessage(m.data,'*')};
-    w.onerror=x=>{w.terminate();parent.postMessage({error:x.message},'*')};
-    w.postMessage(e.data.inputs);
-   }<\/script>`;
+    frame.srcdoc = lessons.previewFrame;
     frame.onload = () => frame.contentWindow.postMessage({ program, inputs }, '*');
     document.body.append(frame);
   });
@@ -476,33 +568,38 @@ $('run').onclick = async () => {
     else if (ds) {
       // Only public saved values are sent into the isolated preview worker.
       const q = state?.settings || {};
-      if (!window.dsInputs) await new Promise((ok,fail)=>{
-        const tag=document.createElement('script');
-        tag.src='source/inputs.js'; tag.onload=ok; tag.onerror=fail;
-        document.head.append(tag);
-      });
-      const model = q.model || 'average', period = q.period || 'test';
+      if (!window.dsInputs)
+        await new Promise((ok, fail) => {
+          const tag = document.createElement('script');
+          tag.src = 'source/inputs.js';
+          tag.onload = ok;
+          tag.onerror = fail;
+          document.head.append(tag);
+        });
+      const model = q.model || 'average',
+        period = q.period || 'test';
       const cutoff = Number(q.cutoff || 15) / 100;
       const program = `onmessage = function(e){
         try {
           ${$('edit').value}
           const {places,cases,model,period,cutoff}=e.data;
-          const rows=${key==='score.js'?
-            '[{model, MAE:score(cases,model,period), ...classify(cases,cutoff)}]':
-            'profiles(places)'};
+          const rows=${
+            key === 'score.js'
+              ? '[{model, MAE:score(cases,model,period), ...classify(cases,cutoff)}]'
+              : 'profiles(places)'
+          };
           postMessage({rows});
         } catch(e) {postMessage({error:e.message});}
       }`;
-      result = await runJS(program,{...window.dsInputs,model,period,cutoff});
-    }
-    else {
+      result = await runJS(program, { ...window.dsInputs, model, period, cutoff });
+    } else {
       let q = {};
       try {
         q = Object.fromEntries(
           new URLSearchParams($('result').contentWindow.location.hash.slice(1)),
         );
       } catch {}
-      if(offline)q=Object.fromEntries(new URLSearchParams(offlineFilters));
+      if (offline) q = Object.fromEntries(new URLSearchParams(offlineFilters));
       const {
         year = 2026,
         code = '',
@@ -620,6 +717,15 @@ function layout() {
 }
 compact.addEventListener('change', layout);
 // Switch the source alone. The interactive report stays mounted.
+// A Quarto document delegates calculations and layout to separate source files.
+for (const name of ds ? ['quarto_metrics.py', 'evaluation.py'] : ['publish.py', 'panel.html', 'quarto_metrics.py', 'indicators.py']) {
+  if ($('sourceFiles').querySelector('[data-file="' + name + '"]')) continue;
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.dataset.file = name;
+  tab.textContent = name;
+  $('sourceFiles').querySelector('[data-file="present.qmd"]').after(tab);
+}
 const fileButtons = Array.from($('sourceFiles').querySelectorAll('button'));
 function showSource(name) {
   const selected = fileButtons.find((b) => b.dataset.file === name) || fileButtons[0];
@@ -630,8 +736,10 @@ function showSource(name) {
   $('documentSource').hidden = !main;
   $('otherSource').hidden = main;
   if (!main) {
+    $('otherSource').onload = null;
     $('otherSource').title = file;
-    $('otherSource').src = 'source/' + file + '.html';
+    const folder = ds && file === 'quarto_metrics.py' ? '../source/' : 'source/';
+    $('otherSource').src = folder + file + '.html';
   }
 }
 for (const button of fileButtons) button.onclick = () => showSource(button.dataset.file);
@@ -716,13 +824,17 @@ function setupDocuments(download) {
         ['place', 'Drill-down'],
       ]) {
         const jump = button(title, () => {
-          showSource('present.qmd');
-          pair(
-            src.getElementById(id),
-            res.getElementById(
-              id === 'rank' ? 'interactive-ranking-and-filtering' : 'municipality-drill-down',
-            ),
-          );
+          showSource('indicators.py');
+          $('otherSource').onload = () => {
+            pair(
+              $('otherSource').contentDocument?.getElementById(id),
+              res.getElementById(
+                id === 'rank'
+                  ? 'interactive-ranking-and-filtering'
+                  : 'municipality-drill-down',
+              ),
+            );
+          };
           $('work').dataset.section = id;
         });
         jump.title = 'Show the Python calculation and matching report section';
@@ -735,7 +847,8 @@ function setupDocuments(download) {
         res.defaultView.scrollTo(0, 0);
       });
     }
-    if (!notebook && initial.has('file')) showSource(initial.get('file'));
+    if (!notebook && initial.has('file') && !initial.has('section'))
+      showSource(initial.get('file'));
     bar.hidden = false;
   }
   left.onload = () => {
@@ -748,33 +861,62 @@ function setupDocuments(download) {
 // Copy only public report controls. Never serialise source, notebook content or edited code.
 const fields = {
   analyse: ['exercise', 'session'],
-  present: ['year','canton','place', 'rank', 'section', 'file'],
+  present: ['year', 'canton', 'place', 'rank', 'section', 'file'],
   'compare-js': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
   'compare-parquet': ['year', 'canton', 'place', 'rank', 'sort', 'dir'],
   explore: ['page', 'year', 'region', 'code', 'metric', 'order', 'zoom'],
 };
 if (ds) {
-  for (const name of ['present','compare-js','compare-parquet','explore'])
-    fields[name] = ['place','topic','model','period','axis','cutoff',...(name === 'present'?['file']:[])];
+  for (const name of ['present', 'compare-js', 'compare-parquet', 'explore'])
+    fields[name] = [
+      'place',
+      'topic',
+      'model',
+      'period',
+      'axis',
+      'cutoff',
+      ...(name === 'present' ? ['file'] : []),
+    ];
 }
-let comparisonState={};
-const publicComparison=['lens','direction','focusPlace','focusYear','focusModel'];
-for(const keys of Object.values(fields))keys.push(...publicComparison);
-window.addEventListener('message',e=>{
- if(e.source!==$('result').contentWindow||(!offline&&e.origin!==location.origin))return;
- if(e.data?.type==='comparison-ready'){
-   const settings=Object.fromEntries(publicComparison.map(k=>[k,initial.get(k)]).filter(([,v])=>v));
-   e.source.postMessage({type:'comparison-init',settings},offline?'*':location.origin);
- }
- if(e.data?.type==='comparison-state'){
-   comparisonState=Object.fromEntries(publicComparison.filter(k=>typeof e.data.settings?.[k]==='string'&&/^[a-z0-9]{1,14}$/i.test(e.data.settings[k])).map(k=>[k,e.data.settings[k]]));
- }
+let comparisonState = {};
+const publicComparison = ['lens', 'direction', 'focusPlace', 'focusYear', 'focusModel'];
+for (const keys of Object.values(fields)) keys.push(...publicComparison);
+window.addEventListener('message', (e) => {
+  if (e.source !== $('result').contentWindow || (!offline && e.origin !== location.origin))
+    return;
+  if (e.data?.type === 'comparison-ready') {
+    const settings = Object.fromEntries(
+      publicComparison.map((k) => [k, initial.get(k)]).filter(([, v]) => v),
+    );
+    e.source.postMessage(
+      { type: 'comparison-init', settings },
+      offline ? '*' : location.origin,
+    );
+  }
+  if (e.data?.type === 'comparison-state') {
+    comparisonState = Object.fromEntries(
+      publicComparison
+        .filter(
+          (k) =>
+            typeof e.data.settings?.[k] === 'string' &&
+            /^[a-z0-9]{1,14}$/i.test(e.data.settings[k]),
+        )
+        .map((k) => [k, e.data.settings[k]]),
+    );
+  }
 });
-let lastFilters = new URLSearchParams(), offlineFilters = '';
+let lastFilters = new URLSearchParams(),
+  offlineFilters = '';
 // Local HTML frames have opaque origins. Receive only their public controls.
-window.addEventListener('message', e=>{
-  if (!offline || e.source !== $('result').contentWindow || e.data?.type !== 'offline-filters') return;
-  if (typeof e.data.params==='string') offlineFilters=publicFields(new URLSearchParams(e.data.params)).toString();
+window.addEventListener('message', (e) => {
+  if (
+    !offline ||
+    e.source !== $('result').contentWindow ||
+    e.data?.type !== 'offline-filters'
+  )
+    return;
+  if (typeof e.data.params === 'string')
+    offlineFilters = publicFields(new URLSearchParams(e.data.params)).toString();
 });
 const entryMode = location.hash.slice(1) || 'present';
 let initial;
@@ -786,15 +928,15 @@ function publicFields(params) {
   }
   return clean;
 }
-function carryComparison(params){
-  for(const [key,value] of Object.entries(comparisonState)){
+function carryComparison(params) {
+  for (const [key, value] of Object.entries(comparisonState)) {
     // The full test period already displays 2026 in the comparison.
     // Reapplying that derived year would narrow the report to one year.
-    if(ds && key==='focusYear' && value==='2026' && params.get('period')==='test'){
+    if (ds && key === 'focusYear' && value === '2026' && params.get('period') === 'test') {
       params.delete(key);
       continue;
     }
-    params.set(key,value);
+    params.set(key, value);
   }
 }
 window.demoShareState = () => {
@@ -823,15 +965,25 @@ function display() {
   const previous = mode;
   if (previous && previous !== 'analyse') {
     try {
-      lastFilters = new URLSearchParams(offline ? offlineFilters : $('result').contentWindow.location.hash.slice(1));
+      lastFilters = new URLSearchParams(
+        offline ? offlineFilters : $('result').contentWindow.location.hash.slice(1),
+      );
       if (!ds && previous === 'explore') {
-        lastFilters.set('canton',lastFilters.get('region') || '');
-        lastFilters.set('place',lastFilters.get('code') || '');
-        lastFilters.set('rank',lastFilters.get('metric')==='rate'?'growth':
-          lastFilters.get('metric')==='pop'?'pop':lastFilters.get('order')==='low'?'loss':'change');
+        lastFilters.set('canton', lastFilters.get('region') || '');
+        lastFilters.set('place', lastFilters.get('code') || '');
+        lastFilters.set(
+          'rank',
+          lastFilters.get('metric') === 'rate'
+            ? 'growth'
+            : lastFilters.get('metric') === 'pop'
+              ? 'pop'
+              : lastFilters.get('order') === 'low'
+                ? 'loss'
+                : 'change',
+        );
       }
       if (!ds && previous === 'present') {
-        if (lastFilters.get('rank')==='gain') lastFilters.set('rank','change');
+        if (lastFilters.get('rank') === 'gain') lastFilters.set('rank', 'change');
         // A report highlights a place alongside its totals. Keep the report scope.
         lastFilters.delete('place');
       }
@@ -839,21 +991,22 @@ function display() {
   }
   mode = location.hash.slice(1);
   if (!Object.hasOwn(pages, mode)) mode = 'present';
-  if (previous && mode!=='analyse' && lastFilters.size) {
+  if (previous && mode !== 'analyse' && lastFilters.size) {
     const carry = new URLSearchParams(lastFilters);
     if (!ds && mode === 'explore') {
-      carry.set('region',carry.get('canton') || '');
-      carry.set('code',carry.get('place') || '');
-      carry.set('metric',({growth:'rate',pop:'pop'})[carry.get('rank')]||'gain');
-      carry.set('order',carry.get('rank')==='loss'?'low':'high');
+      carry.set('region', carry.get('canton') || '');
+      carry.set('code', carry.get('place') || '');
+      carry.set('metric', { growth: 'rate', pop: 'pop' }[carry.get('rank')] || 'gain');
+      carry.set('order', carry.get('rank') === 'loss' ? 'low' : 'high');
     }
     initial = publicFields(carry);
-  } else initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
-  if(previous)carryComparison(initial);
+  } else
+    initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
+  if (previous) carryComparison(initial);
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
   delete $('work').dataset.session;
-  picker.value=mode;
+  picker.value = mode;
   const [title, tip, route, download, label, files, links] = pages[mode];
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === '#' + mode) a.setAttribute('aria-current', 'page');
@@ -862,8 +1015,7 @@ function display() {
   for (const row of document.querySelectorAll('[data-mode]'))
     row.classList.toggle('current', row.dataset.mode === mode);
   $('heading').textContent = title;
-  $('tip').textContent = tip;
-  describeImplementation(mode,title,tip);
+  describeImplementation(mode, title, tip);
 
   $('rightTools').hidden = !!files.length;
   if (mode === 'present') showSource('present.qmd');
@@ -882,16 +1034,18 @@ function display() {
   $('steps').replaceChildren();
   live = {};
   active = false;
+  describeCalculation();
   selected = null;
   state = null;
-  drafts = {};
+  if (!draftsByMethod.has(mode)) draftsByMethod.set(mode, {});
+  drafts = draftsByMethod.get(mode);
   serial++;
   for (const sql of [false, true]) {
     const keys = files.filter((key) => isSQL(key) === sql);
     if (!keys.length) continue;
     const row = document.createElement('div'),
       label = document.createElement('small');
-    label.textContent = sql ? 'DuckDB' : 'JavaScript';
+    label.textContent = sql ? 'DuckDB' : 'JS';
     row.append(label);
     for (const key of keys) {
       const button = document.createElement('button');
@@ -901,14 +1055,16 @@ function display() {
       if (mode === 'explore') {
         const caption = document.createElement('span');
         caption.className = 'purpose';
-        caption.textContent = ds ? examples[key][0] : {
-          'local.js': 'JSON totals',
-          'calculate.js': 'Switch engines',
-          'query.js': 'Read Parquet',
-          rankSQL: 'Ranking',
-          trendSQL: 'Annual trend',
-          leadersSQL: 'Canton leaders',
-        }[key];
+        caption.textContent = ds
+          ? examples[key][0]
+          : {
+              'local.js': 'JSON totals',
+              'calculate.js': 'Switch engines',
+              'query.js': 'Read Parquet',
+              rankSQL: 'Ranking',
+              trendSQL: 'Annual trend',
+              leadersSQL: 'Canton leaders',
+            }[key];
         button.append(caption);
       }
       button.onclick = () => showCode(key);
@@ -916,15 +1072,13 @@ function display() {
     }
     $('steps').append(row);
   }
-  if (files.length) showCode(files[0]);
+  if (files.length) showCode(lastFile.get(mode) || files[0]);
   $('links').replaceChildren();
   for (const i of links) {
     const [path, action, why] = topics[i];
     const li = document.createElement('li'),
       a = document.createElement('a');
-    a.href = path.endsWith('.html')
-      ? path
-      : atlasLink(path);
+    a.href = path.endsWith('.html') ? path : atlasLink(path);
     a.textContent = action;
     a.target = '_blank';
     a.rel = 'noopener';
@@ -936,7 +1090,8 @@ function display() {
   const filters = new URLSearchParams(initial);
   for (const key of ['exercise', 'section', 'session', 'file']) filters.delete(key);
   const step = Number(initial.get('exercise'));
-  if (offline && mode==='analyse' && Number.isInteger(step) && step>0) filters.set('exercise',step);
+  if (offline && mode === 'analyse' && Number.isInteger(step) && step > 0)
+    filters.set('exercise', step);
   $('result').src = route + (filters.size ? '#' + filters : '');
 }
 // Changing the code example never reloads the report or clears the filters.
@@ -948,12 +1103,13 @@ window.addEventListener('message', (e) => {
   )
     return;
   if (ds && e.data?.type === 'ds-queries') {
-    const keys = ['scoreSQL','errorSQL','classSQL','profileSQL'];
-    if (!keys.every(k=>typeof e.data.statements?.[k]==='string')) return;
-    live=Object.fromEntries(keys.map(k=>[k,e.data.statements[k]+';']));
+    const keys = ['scoreSQL', 'errorSQL', 'classSQL', 'profileSQL'];
+    if (!keys.every((k) => typeof e.data.statements?.[k] === 'string')) return;
+    live = Object.fromEntries(keys.map((k) => [k, e.data.statements[k] + ';']));
     const justStarted = !active && e.data.active;
     active = !!e.data.active;
-    showCode(justStarted && !isSQL(selected)?'scoreSQL':selected);
+    describeCalculation();
+    showCode(justStarted && !isSQL(selected) ? 'scoreSQL' : selected);
     return;
   }
   if (e.data?.type === 'atlas-leaders' && active) {
@@ -972,53 +1128,67 @@ window.addEventListener('message', (e) => {
   live = { rankSQL: rankSQL + ';', trendSQL: trendSQL + ';', leadersSQL: leadersSQL + ';' };
   const changed = active !== e.data.active;
   active = e.data.active;
+  describeCalculation();
   if (changed)
     showCode(active ? (selected.endsWith('SQL') ? selected : 'rankSQL') : 'local.js');
   else showCode(selected);
 });
-if(ds) window.addEventListener('message', e=>{
-  if(e.source!==$('result').contentWindow || (!offline && e.origin!==location.origin) || e.data?.type!=='ds-settings')return;
-  state={settings:e.data.settings};
-  if(offline)offlineFilters=publicFields(new URLSearchParams(e.data.settings)).toString();
-});
+if (ds)
+  window.addEventListener('message', (e) => {
+    if (
+      e.source !== $('result').contentWindow ||
+      (!offline && e.origin !== location.origin) ||
+      e.data?.type !== 'ds-settings'
+    )
+      return;
+    state = { settings: e.data.settings };
+    if (offline)
+      offlineFilters = publicFields(new URLSearchParams(e.data.settings)).toString();
+  });
 // The phone picker uses the same fragment routes as the wider navigation.
 const phone = matchMedia('(max-width:980px)');
 const picker = document.createElement('select');
-picker.id='methodPicker';
-picker.setAttribute('aria-label','Report method');
+picker.id = 'methodPicker';
+picker.setAttribute('aria-label', 'Report method');
 for (const link of document.querySelectorAll('nav a')) {
-  const name=link.textContent.trim().replace(/^\d+\s*/, '');
-  picker.add(new Option(name,link.hash.slice(1)));
+  const name = link.textContent.trim().replace(/^\d+\s*/, '');
+  const shortName = name.replace(' (DuckDB-Wasm)', '');
+  const option = new Option(shortName, link.hash.slice(1));
+  option.title = name;
+  picker.add(option);
 }
-picker.onchange=()=>{location.hash=picker.value};
-const guide=document.querySelector('.workflow');
-const quickLinks=document.querySelector('header .cross');
-const titleLine=quickLinks.parentElement;
-const methodLesson=quickLinks.querySelector('[data-lesson]');
-methodLesson.id='atlasMethod';
-const guideSummary=guide.querySelector('summary');
-const methodBar=document.createElement('div');
-methodBar.id='methodBar';
+picker.onchange = () => {
+  location.hash = picker.value;
+};
+const guide = document.querySelector('.workflow');
+const quickLinks = document.querySelector('header .cross');
+const titleLine = quickLinks.parentElement;
+const methodLesson = quickLinks.querySelector('[data-lesson]');
+methodLesson.id = 'atlasMethod';
+const guideSummary = guide.querySelector('summary');
+const methodBar = document.createElement('div');
+methodBar.id = 'methodBar';
 guide.before(methodBar);
-function placeControls(){
-  if(phone.matches){
+function placeControls() {
+  if (phone.matches) {
     titleLine.append(methodLesson);
-    methodLesson.textContent='Atlas ↗';
-    methodBar.append(picker,guide,$('shareDemo'));
-    guideSummary.after(quickLinks,$('match'));
-    guideSummary.querySelector('b').textContent='Guide';
-    guideSummary.setAttribute('aria-label','Workflow, related pages and report shortcuts');
-  }else{
+    methodLesson.textContent = 'Atlas ↗';
+    methodBar.append(picker, guide, $('shareDemo'));
+    guideSummary.after(quickLinks, $('match'));
+    guideSummary.querySelector('b').textContent = 'Guide';
+    guideSummary.setAttribute('aria-label', 'Workflow, related pages and report shortcuts');
+  } else {
     quickLinks.prepend(methodLesson);
-    if (methodLesson.dataset.label) methodLesson.textContent='Atlas · '+methodLesson.dataset.label+' ↗';
-    titleLine.append(quickLinks,$('match'));
+    if (methodLesson.dataset.label)
+      methodLesson.textContent = 'Atlas · ' + methodLesson.dataset.label + ' ↗';
+    titleLine.append(quickLinks, $('match'));
     methodBar.after(guide);
     $('dash').append($('shareDemo'));
-    guideSummary.querySelector('b').textContent='Workflow & Data Atlas';
+    guideSummary.querySelector('b').textContent = 'Workflow & Data Atlas';
     guideSummary.removeAttribute('aria-label');
   }
 }
-phone.addEventListener('change',placeControls);
+phone.addEventListener('change', placeControls);
 placeControls();
 window.addEventListener('hashchange', display);
 display();
@@ -1030,7 +1200,13 @@ $('shareDemo').onclick = async () => {
   $('copyStatus').textContent = '';
   if (online) {
     const { mode, params } = window.demoShareState();
-    const url = new URL(document.querySelector('link[rel=canonical]') && location.hostname.endsWith('data-science.lu') ? document.querySelector('link[rel=canonical]').href : location.pathname, location.origin);
+    const url = new URL(
+      document.querySelector('link[rel=canonical]') &&
+      location.hostname.endsWith('data-science.lu')
+        ? document.querySelector('link[rel=canonical]').href
+        : location.pathname,
+      location.origin,
+    );
     url.search = params;
     url.hash = mode;
     const sharing = JSON.parse($('demoSharing').textContent);

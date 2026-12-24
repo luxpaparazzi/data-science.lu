@@ -1,3 +1,4 @@
+import "../assets/data_atlas/example-groups.js";
 import { contextualAtlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
 import { formatted } from "./runtime/atlas-code-format.js";

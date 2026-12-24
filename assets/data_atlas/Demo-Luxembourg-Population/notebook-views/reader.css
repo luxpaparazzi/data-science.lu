@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: white;
+  color: #19364b;
+  font: 15px/1.48 "Segoe UI", "Liberation Sans", Arial, sans-serif;
+}
+main { width: min(100%, 1160px); margin: auto; padding: 6px clamp(6px, 1.8vw, 22px) 28px; }
+h1, h2, h3 { color: #12334c; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 19px; margin: 3px 0; }
+h2 { font-size: 20px; margin: 32px 0 6px; }
+h3 { font-size: 18px; border-top: 1px solid #c8d6dd; margin: 24px 0 8px; padding-top: 16px; }
+p { max-width: 77ch; margin: 6px 0 12px; }
+a { color: #12669c; text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible, pre:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #12669c;
+  outline-offset: 1px;
+}
+.prose { overflow-wrap: anywhere; }
+.label { color: #264967; font-weight: 600; margin: 6px 0 3px; font-size: 13px; }
+.input { margin: 10px 0 14px; }
+.input > pre, .input > details > pre {
+  font: 13.5px/1.5 "DejaVu Sans Mono", Consolas, monospace;
+  margin: 4px 0;
+  padding: 9px 12px;
+  overflow-x: auto;
+  tab-size: 4;
+  white-space: pre;
+  background: #f5f8fa;
+  border-radius: 4px;
+}
+.input > pre.result, .visual { border-left: 3px solid #16857c; padding: 7px 10px; background: white; }
+.visual { max-width: 100%; overflow-x: auto; }
+.input > img, .visual svg { display: block; max-width: 100%; height: auto; margin: 10px auto; }
+.input > .setup, .input > .query {
+  border: 1px solid #cfdee3;
+  border-radius: 4px;
+  margin: 0 0 5px;
+  padding: 2px 8px;
+}
+.setup summary, .query summary, .atlas-table summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: #066960;
+  font-weight: 600;
+  font-size: 14px;
+}
+.atlas-table { border-bottom: 1px solid #dae5e8; }
+.atlas-table > div { max-height: 26rem; overflow: auto; }
+.visual table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.visual :is(td, th) { padding: .3em .65em; text-align: right; white-space: nowrap; }
+.visual tbody tr:nth-child(odd) { background: #eff7f7; }
+.visual thead { color: #18384f; }
+@media (max-width: 550px) {
+  .input > pre, .input > details > pre { font-size: 12.5px; padding: 8px; }
+  .visual { padding: 4px; }
+}

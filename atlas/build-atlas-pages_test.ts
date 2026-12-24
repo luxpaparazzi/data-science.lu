@@ -6,7 +6,7 @@ import { buildAtlasPages, exampleTechnologies } from "./build-atlas-pages.ts";
 Deno.test("Atlas display choices use example section technologies", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const technologies = exampleTechnologies(catalog.sections, createStaticAtlasRenderer(catalog).pages);
-  if (!technologies.includes("Publishing") || technologies.includes("Shell")) {
+  if (technologies.includes("Publishing") || !technologies.includes("Shell")) {
     throw new Error(`Unexpected Atlas display technologies: ${technologies.join(", ")}`);
   }
 });
@@ -214,9 +214,9 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
         !firstHtml.includes('id="prefs" role="group" aria-labelledby="atlas-display-label"') ||
         !firstHtml.includes('value="Tools"> Tools</label>') ||
         !firstHtml.includes('value="External resources" aria-label="External sources"> Ext.Sources</label>') ||
-        !firstHtml.includes('value="Publishing"> Publishing</label>') ||
-        firstHtml.includes('value="Shell"> Shell</label>')) {
-      throw new Error("The Atlas display controls must use section technologies without exposing Shell as a category");
+        firstHtml.includes('value="Publishing"> Publishing</label>') ||
+        !firstHtml.includes('value="Shell"> Shell</label>')) {
+      throw new Error("The Atlas display controls must use the current section technologies");
     }
     const sharedScript = await Deno.readTextFile(`${root}/atlas-page.js`);
     const sharedJson = sharedScript.match(/const sharedData = (.*);/)?.[1];

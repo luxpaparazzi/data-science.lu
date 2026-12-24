@@ -1,7 +1,13 @@
 import { atlasPages, contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { isCurrentSampleFile, retiredPlots } from "./retired-plots.js";
 
 const join = (...parts: string[]) => parts.map((part) =>
   part.replaceAll("/", Deno.build.os === "windows" ? "\\" : "/")).join(Deno.build.os === "windows" ? "\\" : "/");
+
+Deno.test("retired charts are excluded from the runtime sample manifest", () => {
+  if (retiredPlots.some(isCurrentSampleFile)) throw new Error("Retired plot remains in runtime manifest");
+  if (!isCurrentSampleFile("population_plots/population-distribution-shape.svg")) throw new Error("New plot is excluded");
+});
 
 Deno.test("new Python and SQLite examples are pre-executed without review lists", async () => {
   const root = Deno.cwd();

@@ -70,7 +70,7 @@ for (const url of urls) {
     fail(`Directory URL missing trailing slash in sitemap: ${url}`);
   }
   const expectedModified = topicsByUrl.has(url)
-    ? editorialDates(topicsByUrl.get(url)!.editorial, topicsByUrl.get(url)!.id).modified : undefined;
+    ? editorialDates(topicsByUrl.get(url)!.editorial, topicsByUrl.get(url)!.id).sitemapModified : undefined;
   const lastmods = [...(sitemapEntries.get(url) ?? "").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
   if (lastmods.length !== (expectedModified ? 1 : 0) || lastmods[0] !== expectedModified) {
     fail(`Unverified sitemap date: ${url}`);
@@ -132,7 +132,7 @@ for (const url of urls) {
     const lesson = graph!.find((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource"));
     const dates = editorialDates(topic.editorial, topic.id);
     if (!lesson || (lesson.author as { "@id"?: string } | undefined)?.["@id"] !== `${origin}/about.html#person` ||
-        lesson.datePublished !== undefined || lesson.dateModified !== dates.modified) {
+        lesson.datePublished !== dates.published || lesson.dateModified !== dates.modified) {
       fail(`Incorrect article authorship or dates: ${url}`);
     }
   }

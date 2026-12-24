@@ -267,6 +267,7 @@ object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}
 body > main { max-height: 100dvh; min-height: 0; }
 body > main > article { min-height: 0; }
 #content { min-height: 0; overflow-y: auto; }
+#content .savedOutput img { display: block; max-width: 100%; height: auto; margin: auto; }
 
 /* Catalogue architecture and project files */
 #content .architecture{margin:1.25rem auto;max-width:68rem}

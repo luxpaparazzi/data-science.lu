@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>publish.py</title>
+  <link rel="stylesheet" href="source.css">
+</head>
+<body>
+ <main class="src">
+  <article>
+   <label>publish.py</label>
+   <pre><span class="sd">"""Combine the independent sources into one offline Quarto output."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">string</span><span class="w"> </span><span class="kn">import</span> <span class="n">Template</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">indicators</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">check</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">panel</span><span class="p">():</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+    <span class="n">template</span> <span class="o">=</span> <span class="n">Template</span><span class="p">((</span><span class="n">base</span> <span class="o">/</span> <span class="s2">"panel.html"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">snapshot</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">))</span>
+    <span class="n">markup</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span><span class="n">snapshot</span><span class="o">=</span><span class="n">escape</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">check</span><span class="o">=</span><span class="n">escape</span><span class="p">(</span><span class="n">check</span><span class="p">))</span>
+    <span class="c1"># Bundling is the only point where the separate languages meet.</span>
+    <span class="n">layout</span> <span class="o">=</span> <span class="n">Template</span><span class="p">((</span><span class="n">base</span> <span class="o">/</span> <span class="s2">"source"</span> <span class="o">/</span> <span class="s2">"report.html"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">layout</span><span class="o">.</span><span class="n">substitute</span><span class="p">(</span>
+        <span class="n">css</span><span class="o">=</span><span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="s2">"present.css"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">),</span>
+        <span class="n">markup</span><span class="o">=</span><span class="n">markup</span><span class="p">,</span>
+        <span class="n">data</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">js</span><span class="o">=</span><span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="s2">"present.js"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">),</span>
+    <span class="p">)</span>
+</pre>
+  </article>
+ </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+#rightTools .population-live-controls {flex-wrap: wrap; align-items: center; gap: .35rem}
+#rightTools .population-live-controls [hidden] {display: none !important}
+#rightTools .population-live-controls a {font-size: .82rem; padding: .3rem .5rem; border-radius: .3rem; background: #e6f4f3; color: #155453; text-decoration: underline}
+#rightTools .population-live-controls a:focus-visible {outline: 2px solid currentColor}
+@media (max-width: 700px) {
+  #rightTools .population-live-controls {max-width: 100%; justify-content: flex-start}
+  #rightTools .population-live-controls :is(button,a) {font-size: .75rem; white-space: normal}
+}

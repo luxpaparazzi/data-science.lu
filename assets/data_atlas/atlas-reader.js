@@ -1,0 +1,951 @@
+loadAtlas((catalog, all) => {
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;const indexed=new WeakMap();
+function tree(){let q=$('search').value.toLowerCase().trim();let match=v=>{
+ if(!q)return true;
+ if(!indexed.has(v))indexed.set(v,JSON.stringify([v.name,v.heading,v.diagram_terms,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')]).toLowerCase());
+ return indexed.get(v).includes(q)
+};const hits=q?[...subjects.values()].filter(t=>t.title.toLowerCase().includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
+const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+$('tree').innerHTML=hits+(match(all[0])?item(all[0]):'')+catalog.chapters.map((c,i)=>{
+ const first=all.find(v=>v.id===c.landing);
+ const shown=all.filter(v=>v.c===c&&match(v));
+ if(!shown.length)return '';
+ const children=shown.filter(v=>v!==first);
+ const body=c.show_groups?c.groups.map(g=>{
+ const rows=children.filter(v=>v.g===g);
+ if(!g.infographics.length&&!g.further)return rows.map(v=>item(v)).join("");
+ if(g.include_landing_in_list)return rows.length?`<details class="mlGroup" ${expanded||q||current?.g===g?'open':''}><summary>${esc(g.name)}</summary>${rows.map(v=>item(v)).join('')}</details>`:'';
+ return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
+ }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
+ return (!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
+}).join('')}
+function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
+const loadArt = new IntersectionObserver(items=>{
+ for(const item of items) if(item.isIntersecting){
+  const node=item.target
+  node.data=node.dataset.file
+  loadArt.unobserve(node)
+ }
+},{rootMargin:'800px'})
+function watchArt(){
+ loadArt.disconnect()
+ document.querySelectorAll('object.atlas[data-file]:not([data])').forEach(node=>loadArt.observe(node))
+}
+const pane=$('content'), pages=[], byId=new Map(all.map(v=>[v.id,v]));
+const portrait=matchMedia('(orientation: portrait)');
+function wantPortrait(){
+ const mode=$('layout').value;
+ return mode==='p'||(mode!=='l'&&(portrait.matches||pane.clientWidth<=pane.clientHeight||pane.clientWidth<=45*parseFloat(getComputedStyle(document.documentElement).fontSize)))
+}
+let usePortrait=wantPortrait();
+pane.dataset.layout=usePortrait?'portrait':'original';
+const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,diagram_topic:v.diagram_topic}:v;
+function art(v){
+ if(!v.wide?.length)return flatArt(v)
+ function slice(start,end,w=0){
+  const h=end-start
+  if(h<.01)return ''
+  const hotspots=(v.hotspots||[]).filter(q=>{const y=(q.top+q.height/2)*v.height/100;return y>=start&&y<end}).map(q=>({...q,top:(q.top*v.height/100-start)*100/h,height:q.height*v.height/h}))
+  const content=flatArt({...v,hotspots}).replace('<object class="atlas" style="',`<object class="atlas" style="position:absolute;left:0;top:${-100*start/h}%;height:auto;`)
+  return `${w?'<div class="panLabel">Scroll across the chart to see all values →</div>':''}<div ${w?'tabindex="0" role="region" aria-label="Scrollable chart"':''} style="overflow-x:auto;max-width:100%;overscroll-behavior-x:contain"><div style="position:relative;overflow:hidden;aspect-ratio:400 / ${h};min-width:${w/16}rem;width:100%">${content}</div></div>`
+ }
+ let html='',last=0
+ for(const [y,h,w] of v.wide){html+=slice(last,y)+slice(y,y+h,w);last=y+h}
+ return html+slice(last,v.height)
+}
+function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${v.path}" tabindex="-1" role="img" aria-label="${esc(v.name||v.path.split("/").pop())}"></object><div class="spots">${(v.hotspots||[]).map(h=>`<a data-rect="${h.left} ${h.top} ${h.width} ${h.height}" href="#${v.diagram_topic?.[h.target]||h.target}" title="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" aria-label="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
+function downloads(v){
+ 
+
+ $('png').hidden=$('save').hidden=!v.path;
+ if(!v.path){
+  for(const id of ['save','png']) {$(id).removeAttribute('href');$(id).removeAttribute('download')}
+  return
+ }
+ for(const [id,path] of [['png',v.png_path],['save',v.share_path]]){
+  $(id).title="Download landscape "+(id==="png"?"PNG":"SVG");$(id).href=path;$(id).download=path.split('/').pop()
+ }
+}
+function locationTag(v){
+ return v.environment?'<small class="where '+v.environment+'">'+(v.environment==='local'?'Local':'Cloud')+'</small>':''
+}
+function resources(v,small=false){
+ const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+'</li>';
+ const books=free=>{
+  const groups=new Map();
+  for(const b of v.books||[]){
+   if(Boolean(b.free)!==free)continue;
+   if(!groups.has(b.title + (b.url || "")))groups.set(b.title + (b.url || ""),{b,sections:[]});
+   groups.get(b.title + (b.url || "")).sections.push(esc(b.section)+(b.pages ? ' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages) : ''))
+  }
+  return [...groups.values()].map(({b,sections})=>{
+   const title=esc(b.title);
+   const name=b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>':title;
+   return '<li><cite>'+name+'</cite>'+(b.provider?' <span>('+esc(b.provider)+')</span>':'')+'<br>'+sections.join('<br>')+'</li>'
+  })
+ };
+ const readings=[...(v.reading?[v.reading]:[]),...(v.readings||[])];
+ const videos=[...(v.youtube||[]).map(r=>({...r,provider:r.channel?r.channel+' · YouTube':'YouTube',free:true})),...(v.videos||[])];
+ const legacyCourses=[v.datacamp,...(v.linkedin_learning||[])].filter(Boolean).map(r=>({...r,provider:r.url.includes('linkedin.com')?'LinkedIn Learning':'DataCamp',free:false}));
+ const courses=[...(v.courses||[]),...legacyCourses];
+ const courseLink=r=>link(r,r.provider,[r.course,r.name].filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).join(' · '));
+ const cells=[
+ ['Videos',videos.filter(r=>r.free!==false).map(r=>link(r,r.provider)),videos.filter(r=>r.free===false).map(r=>link(r,r.provider))],
+ ['Readings',[...readings.filter(r=>r.free!==false).map(r=>link(r,r.provider)),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(r=>link(r,r.provider)),...books(false)]],
+ ['Courses',courses.filter(r=>r.free===true).map(courseLink),courses.filter(r=>r.free!==true).map(courseLink)]
+ ].filter(([,free,paid])=>free.length||paid.length);
+ if(!cells.length)return '';
+ const tag=small?'h3':'h2';
+ return '<div class="resources">'+((v.readings||[]).some(r=>r.environment==='cloud')?'<p class="cloudNote">Cloud guides are free to read. Running them may require an account and incur charges.</p>':'')+'<'+tag+'>External resources</'+tag+'><div class="resgrid">'+cells.map(([label,free,paid])=>'<div class="rescell"><b>'+label+'</b><div class="resbody">'+(free.length?'<div class="rate free"><span>free</span><ul>'+free.join('')+'</ul></div>':'')+(paid.length?'<div class="rate paid"><span>paid</span><ul>'+paid.join('')+'</ul></div>':'')+'</div></div>').join('')+'</div></div>'
+}
+function documentation(e){
+ if(e.language==='SQL'){
+  const rows=['DuckDB','SQLite','SQL Server','MariaDB','PostgreSQL','W3Schools','Files'].map(group=>{
+   const links=new Map(e.docs.filter(r=>r.group===group).map(r=>[r.url,r.label]));
+   if(!links.size)return '';
+   const label=group==='W3Schools'?'Tutorials':group;
+   const items=[...links].map(([url,name])=>'<a '+(url.startsWith('sample_data/')?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name+(group==='W3Schools'?' (W3Schools)':''))+'</a>').join(' · ');
+   return '<div class="sqlRow"><dt>'+label+'</dt><dd>'+items+'</dd></div>'
+  }).join('');
+  return '<div class="inlineDocs sqlDocs"><span class="minorLabel">Documentation:</span><dl>'+rows+'</dl></div>'
+ }
+ const links=new Map();
+ for(const r of e.docs||[]){
+  if(!links.has(r.url))links.set(r.url,r.name)
+ }
+ if(!links.size)return '';
+ return '<div class="inlineDocs"><span class="minorLabel">Documentation:</span> '+[...links].map(([url,name])=>'<a '+(url.startsWith('sample_data/')?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
+}
+const techOf = (page, example) =>
+  catalog.sections.find(section => section.id === example.section)?.technology || example.language;
+const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
+const settings=technologies;
+const prefKey='dataAtlas.openExamples';
+let wanted=new Set();
+try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>settings.includes(t)))}catch{}
+$('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
+function fold(label,body,tech=''){
+ if(!body)return '';
+ const title=esc(label);
+ return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+((wanted.has(tech)||(tech==='Tools'&&catalog.sections.find(s=>s.id==='tools').open_by_default))?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
+}
+function formatted(code, markup){
+ if(!markup)return esc(code);
+ const template=document.createElement('template');
+ template.innerHTML=markup;
+ return template.content.textContent.trimEnd()===code.trimEnd()?markup:esc(code);
+}
+const project=catalog.applied_project;
+const routeItems=project.stages.flatMap((stage,n)=>stage.examples.map(row=>{
+ const page=byId.get(row.subject),example=page.examples.find(e=>e.id===row.example);
+ return {...row,page,title:example.title,stage:n+1,stageName:stage.title};
+}));
+const stepMap=new Map(routeItems.map((r,i)=>[r.example,i]));
+const exampleLink=(r,label)=>'<a href="#'+r.example+'" title="'+esc(r.title)+'">'+esc(label||r.title)+'</a>';
+function stageLessons(stage,index){
+ const groups=new Map();
+ for(const row of routeItems){
+  if(row.stage!==index+1)continue;
+  if(!groups.has(row.subject))groups.set(row.subject,[]);
+  groups.get(row.subject).push(row);
+ }
+ const lessons=Array.from(groups.values(),rows=>{
+  const examples=rows.map(row=>'<li>'+exampleLink(row,row.title.replace(/^Luxembourg population project · /i,''))+'</li>').join('');
+  return '<div class="projectLesson"><h4>'+link(rows[0].page)+'</h4><ul>'+examples+'</ul></div>';
+ });
+ return '<section class="projectStage" role="tabpanel" tabindex="0" aria-labelledby="stageTab'+index+'" id="stagePanel'+index+'"'+(index?' hidden':'')+'>'+lessons.join('')+'</section>';
+}
+function projectBlock(v){
+ if(v.id===project.overview){
+  const n=project.stages.length;
+  const tabs=project.stages.map((s,i)=>'<button type="button" class="stageTab" id="stageTab'+i+'" role="tab" data-stage="'+i+'" aria-controls="stagePanel'+i+'" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(s.title)+'</button>').join('');
+  return '<div class="journey stageProject"><div class="projectGrid" id="projectStages" tabindex="-1" role="region" aria-label="'+esc(project.title)+' project stages">'+
+   '<div class="stageTabs" role="tablist" aria-label="Project stages">'+tabs+'</div>'+
+   '<div class="stageBar"><button type="button" aria-label="Previous stage" title="Previous stage" data-stage-move="-1" aria-disabled="true">←</button>'+
+   '<span id="stagePosition" aria-live="polite" aria-atomic="true">1 / '+n+' · '+esc(project.stages[0].title)+'</span>'+
+   '<button type="button" aria-label="Next stage" title="Next stage" data-stage-move="1" aria-disabled="false">→</button></div>'+
+   '<p class="stageKey">Select a stage, then a lesson or exercise. Project jumps back here.</p>'+
+   project.stages.map(stageLessons).join('')+
+   '<details class="stageData"><summary>Data and downloads</summary><p>'+esc(project.data_note)+'</p><p>The optional XML comparison uses a saved extract.</p>'+
+   '<div><a download href="'+esc(project.file)+'">Original CSV · 6,780 rows</a><a href="'+esc(project.source_url)+'" target="_blank" rel="noopener">Official STATEC download ↗</a>'+
+   '<a download href="'+esc(project.annual_file)+'">Municipal CSV</a><a download href="'+esc(project.sql_file)+'">SQLite database</a><a download href="'+esc(project.sql_script)+'">SQL rebuild script</a></div></details></div></div>';
+ }
+ const rows=routeItems.filter(r=>r.subject===v.id);
+ const destinations=[v.population_demo,...(v.population_demo_links||[])].filter(Boolean).map(placement=>{
+ const page=placement&&[project.demo_page,...(catalog.demo_pages||[])].find(p=>p.id===placement.page_id);
+ return page?'<a target="_blank" rel="noopener" href="'+esc(page.demo_path+placement.settings)+'">'+esc(page.name)+' · '+esc(placement.label)+'</a>':'';
+  }).filter(Boolean);
+ if(!rows.length&&!v.population_examples&&!destinations.length)return '';
+ const links=[...rows.map(r=>exampleLink(r,r.title.replace(/^Luxembourg population project · /i,''))),...destinations].filter(Boolean);
+ return '<div class="journey projectLinks"><strong>'+link(byId.get(project.overview),project.title+' · Lifecycle')+'</strong>'+(links.length?' · '+links.join(' · '):'')+'</div>';
+}
+let selectedStage=0,stageVisited=false;
+function setProjectStage(index,focus=false){
+ const grid=$('projectStages'),n=project.stages.length;
+ if(!grid||index<0||index>=n)return;
+ selectedStage=index;
+ grid.querySelectorAll('.stageTab').forEach((btn,i)=>{
+  btn.setAttribute('aria-selected',String(index===i));btn.tabIndex=index===i?0:-1;
+  $('stagePanel'+i).hidden=index!==i;
+ });
+ grid.querySelectorAll('[data-stage-move]').forEach(btn=>{
+  const to=index+Number(btn.dataset.stageMove);
+  btn.setAttribute('aria-disabled',String(to<0||to>=n));
+ });
+ $('stagePosition').textContent=(index+1)+' / '+n+' · '+project.stages[index].title;
+ if(focus)$('stageTab'+index).focus();
+}
+function returnToProject(){
+ const grid=$('projectStages');
+ if(!grid||location.hash!=='#'+project.overview)return;
+ for(let el=grid.parentElement;el;el=el.parentElement)if(el.matches('details'))el.open=true;
+ (grid.closest('.workedExample')||grid).scrollIntoView({block:'start'});
+ $('stageTab'+selectedStage).focus({preventScroll:true});
+}
+pane.addEventListener('keydown',e=>{
+ const tab=e.target.closest('.stageTab');
+ if(!tab||e.altKey||e.ctrlKey||e.metaKey)return;
+ const n=project.stages.length,cols=[...tab.parentElement.children].filter(b=>b.offsetTop===tab.offsetTop).length;
+ const to={ArrowLeft:selectedStage-1,ArrowRight:selectedStage+1,ArrowDown:selectedStage+cols,ArrowUp:selectedStage-cols,Home:0,End:n-1}[e.key];
+ if(to===undefined)return;
+ e.preventDefault();e.stopPropagation();stageVisited=true;setProjectStage((to+n)%n,true);
+});
+pane.addEventListener('click',e=>{
+ const btn=e.target.closest('.stageTab,[data-stage-move]');
+ if(btn){
+  if(btn.getAttribute('aria-disabled')==='true')return;
+  stageVisited=true;
+  setProjectStage(btn.hasAttribute('data-stage')?Number(btn.dataset.stage):selectedStage+Number(btn.dataset.stageMove));
+  return;
+ }
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;
+ const uid=a.hash.slice(1);
+ if(a.closest('#projectStages'))stageVisited=true;
+ if(stepMap.has(uid)){stageVisited=true;setProjectStage(routeItems[stepMap.get(uid)].stage-1)}
+ if(uid!==project.overview||!a.closest('.journey'))return;
+ const prev=a.closest('.stepNav')?.id;
+ const source=routeItems[stepMap.get(prev)]||routeItems.find(r=>r.subject===a.closest('section[data-subject]')?.dataset.subject);
+ if(source)setProjectStage(source.stage-1);
+ stageVisited=true;requestAnimationFrame(returnToProject);
+});
+function restoreProjectStage(){
+ if(stageVisited&&location.hash==='#'+project.overview)requestAnimationFrame(returnToProject);
+}
+window.addEventListener('popstate',restoreProjectStage);
+window.addEventListener('hashchange',restoreProjectStage);
+function projectNav(e){
+ const i=stepMap.get(e.id);if(i===undefined)return '';
+ const r=routeItems[i];
+ return '<div class="journey stepNav" tabindex="-1" id="'+r.example+'"><strong>'+esc(project.title)+' · Stage '+r.stage+' of '+project.stages.length+' · '+esc(r.stageName)+'</strong><div>'+
+ [i?exampleLink(routeItems[i-1],'← Previous example'):'',link(byId.get(project.overview),'View complete lifecycle'),i+1<routeItems.length?exampleLink(routeItems[i+1],'Next example →'):exampleLink(routeItems[0],'Restart the project')].filter(Boolean).join(' &nbsp; · &nbsp; ')+'</div></div>';
+}
+function showStep(id,push){
+ const r=routeItems[stepMap.get(id)],target=$(id);
+ if(!r||!target)return;
+ if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ $('panel').classList.remove('show');
+ setProjectStage(r.stage-1);
+ stageVisited=true;
+ reveal(target);
+ active(all.indexOf(r.page));
+ target.focus({preventScroll:true});
+ pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top-10;
+}
+
+function architectureBlock(v){
+ const a=v.architecture;if(!a)return '';
+ return '<div class="benchCard"><h2>'+esc(a.title)+'</h2><p>'+esc(a.summary)+'</p><picture><source media="(max-width:680px)" srcset="'+esc(a.vertical)+'"><img loading="lazy" style="display:block;width:100%;max-width:950px;margin:auto" src="'+esc(a.path)+'" alt="'+esc(a.rows.map(r=>r.join(' → ')).join('. '))+'"></picture><div class="bLinks"><a href="'+esc(a.example)+'" target="_blank" rel="noopener">See source and result</a></div></div>';
+}
+function benchBlock(v){
+ const b=v.benchmark, related=v.benchmark_link;
+ const action=(path,label,download=false)=>'<a '+(download?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(path)+'">'+esc(label)+'</a>';
+ const rowLinks=(...parts)=>'<div class="bLinks">'+parts.join('')+'</div>';
+ if(v.project_files)return '<div class="benchCard"><h2>'+esc(v.project_files.title)+'</h2>'+rowLinks(...v.project_files.files.map(f=>action(f.path,f.name,!!f.download)))+'</div>';
+ if(v.publishing_demo){
+  const g=v.publishing_demo;
+  function publishingFile(file) {
+   const open = action(file.path, file.name);
+   if (!file.source_files?.length) return open;
+   const sources = file.source_files.map(path => action(path, path.split('/').pop(), true));
+   return open + '<details class="fileSources"><summary>Source files for ' +
+    esc(file.name) + '</summary><p>Save all three in the same folder.</p>' +
+    rowLinks(...sources) + '</details>';
+  }
+  if(g.groups) return g.groups.map(group=>{
+   const items=g.files.filter(f=>f.path.startsWith(group.path_prefix)).map(publishingFile);
+   if(group.include_benchmark)items.push(link(byId.get(g.benchmark),'Benchmark lesson'));
+   if(group.additional)return '<div class="benchCard"><h2>'+esc(group.title.split(' · ').at(-1))+'</h2><p>'+esc(group.text)+'</p>'+rowLinks(...items)+'</div>';
+   return '<div class="benchCard"><h2>'+esc(group.title)+'</h2><p>'+esc(group.text)+'</p>'+rowLinks(...items)+'</div>';
+  }).join('');
+  return '<div class="benchCard"><h2>'+esc(g.title)+'</h2><p>'+esc(g.text)+'</p>'+rowLinks(...g.files.map(publishingFile),link(byId.get(g.benchmark),'Benchmark lesson'))+'</div>';
+ }
+ if(related)return '<div class="studyLinks">'+action('Demo-Luxembourg-Population/benchmark.html','Compare JavaScript and SQL on population data and synthetic samples')+'</div>';
+ if(!b)return '';
+ const table=(rows,label)=>'<table class="benchTable" aria-label="'+esc(label)+'"><thead><tr>'+b.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map((cell,j)=>{const a=cell.split(' / ');return '<td data-label="'+esc(b.columns[j+1])+'"><span class="bValue">'+esc(a[0])+(a[1]?' / <b>'+esc(a[1])+'</b>':'')+'</span></td>'}).join('')+'</tr>').join('')+'</tbody></table>';
+ return '<p>Start with the <a href="Demo-Luxembourg-Population/benchmark.html">Luxembourg Population benchmark</a> to compare JavaScript and SQL. Try the larger simulated samples to see how the cost changes with scale.</p><div class="benchCard"><h2>'+esc(b.title)+'</h2><p>'+esc(b.intro)+'</p>'+
+ rowLinks(action(b.viewer,'Open interactive results'),action(b.browser_file,'Browser CSV',true),action(b.server_file,'Query CSV',true))+
+ '<h3>Browser response · median milliseconds</h3><picture><source media="(max-width:760px)" srcset="'+esc(b.charts.portrait)+'"><img style="display:block;width:100%" src="'+esc(b.charts.browser)+'" alt="Uncached first view, CSV 350 ms, Parquet 66.7 ms. Cached answers take about 33 ms."></picture><details><summary>Exact browser timings</summary>'+table(b.browser_rows,'Time in milliseconds without / with cache')+'</details><h3>Stored size · decimal MB</h3><img style="width:100%;max-width:650px" src="'+esc(b.charts.storage)+'" alt="JSON Lines 172.85 MB, SQLite 105.12 MB, CSV 43.85 MB, sorted Parquet 9.35 MB, unsorted Parquet 8.21 MB, DuckDB 6.57 MB.">'+'<p class="bNote">'+esc(b.browser_note)+'</p><h3>Query and JSON encoding · median milliseconds</h3><p>Without result cache</p>'+table(b.query_rows,'Server query time without result cache, in milliseconds')+'<p class="bNote">'+esc(b.query_note)+'</p><aside>'+esc(b.takeaway)+'</aside><details><summary>Test method, cache and limitations</summary>'+[b.method,b.cache,b.version,b.limits].map(x=>'<p>'+esc(x)+'</p>').join('')+'</details></div>'
+}
+function examples(v,i){
+ const seenDocs=new Set();
+ function documented(e){
+  const first=(e.docs||[]).filter(d=>!seenDocs.has(d.url));
+  for(const d of first)seenDocs.add(d.url);
+  return first.length?documentation({...e,docs:first}):''
+ }
+ const groups = groupAtlasExamples(catalog, v);
+ const snippet = ({e, k}) => {
+  const language = esc(e.dialect || e.language);
+  const allowRun = e.language === 'Python'
+   ? ' data-browser-runnable="' + String(e.browser_runnable === true) + '"' +
+     (e.browser_reason ? ' data-browser-reason="' + esc(e.browser_reason) + '"' : '')
+   : '';
+  const setup = e.setup?.trim()
+   ? '<details class="inputs"><summary>Setup · included when copied</summary>' +
+     '<pre><code>' + formatted(e.setup, e.setuphtml) + '</code></pre></details>'
+   : '';
+  // The standalone reader has no Python worker. Its saved figure is the entire output.
+  const plot = e.saved_plot
+    ? `<div class="savedOutput"><img loading="lazy" src="${esc(e.saved_plot)}" alt="${esc(e.title)}"></div>`
+    : '';
+  const files = (e.required_files || []).map(({path}) =>
+    `<a class="exampleInput" download href="${esc(path)}">Download ${esc(path.split('/').pop())}</a>`
+  ).join('');
+  return `${projectNav(e)}
+   <div class="snippet${plot ? ' withFigure' : ''}"${allowRun}>
+    <div class="codehead" data-page="${i}" data-code="${k}">
+     <b>${esc(e.title)} · ${language}</b>
+     ${files}
+     <button type="button" class="editSnippet">Edit</button>
+     <button type="button" class="resetSnippet" hidden>Reset example</button>
+     <button type="button" class="copySnippet">Copy</button>
+    </div>
+    <p class="exampleGuide">${esc(e.guide)}</p>
+    ${setup}<pre><code>${formatted(e.code, e.highlighted)}</code></pre>
+    ${plot}
+    <div class="snippetStatus" role="status" hidden></div>
+   </div>
+   <div class="originalResult">
+    ${e.saved_text ? '<pre class="savedText">' + esc(e.saved_text) + '</pre>' : ''}
+    ${e.interpretation ? '<p class="interpretation"><b>Interpretation</b> · ' + esc(e.interpretation) + '</p>' : ''}
+   </div>
+   ${e.requirements ? '<p class="interpretation">' + esc(e.requirements) + '</p>' : ''}
+   ${e.dialect_note ? '<p class="interpretation"><b>Dialect note</b> · ' + esc(e.dialect_note) + '</p>' : ''}
+   ${documented(e)}`;
+ };
+ let contextAdded=false;
+ return groups.map(({section: id, project: isProject, label, technology, list}) => {
+  const contextual=!contextAdded&&list.some(o=>!o.projectStep);
+  const context=contextual?[v.featured_examples,v.additional_context].filter(Boolean).map(text=>'<p class="codeContext">'+esc(text)+'</p>').join(''):'';
+  if(contextual)contextAdded=true;
+  const body = context + list.map(snippet).join('');
+  const attr='class="fold exampleCode" data-section="'+esc(id)+'" data-demo-role="'+(isProject===null?'mixed':isProject?'walkthrough':'additional')+'"'+(isProject?' data-demo-name="'+esc(project.title)+'"':'');
+  return fold(label,body,technology).replace('class="fold"',attr)
+ }).join('')
+}
+function headline(v){
+ const h=v.heading;
+ return '<div class="subject"><h1>'+esc(h.title)+'</h1>'+h.subtitles.map((line,i)=>{
+  let text=esc(line);
+  for(const a of h.links||[])if(a.line===i)text=text.replace(esc(a.label),link(byId.get(a.target),a.label));
+  return '<p>'+text+'</p>'
+ }).join('')+'</div>'
+}
+function recap(c){
+ const f=c.formula_summary, sourceLinks=[...new Set(f.rows.map(row=>row.subject))];
+ return '<details class="recap"><summary>'+esc(f.title)+' · '+esc(c.name)+'</summary><div class="branches">'+sourceLinks.map(id=>link(byId.get(id))).join('')+'</div><table><thead><tr>'+f.columns.map(t=>'<th scope="col">'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+f.rows.map(r=>'<tr><th scope="row">'+esc(r.label)+'</th><td>'+esc(r.formula)+'</td><td>'+esc(r.meaning)+'</td></tr>').join('')+'</tbody></table></details>'
+}
+const appliedMethods=v=>v.id==='analysis_overview'||v.id==='bi_overview';
+function pathways(v){
+ const section=(title,rows)=>'<div class="methodList"><strong>'+title+'</strong>'+rows.map(r=>'<div>'+r+'</div>').join('')+'</div>';
+ if(v.id===all[0].id)return section('Start with the five introductions',catalog.orientation.map((id,i)=>(i+1)+') '+link(byId.get(id))));
+ if(v.method_links)return section('Methods used here',v.method_links.map(m=>link(byId.get(m.target))+(m.application?' &nbsp; '+esc(m.application):'')));
+ return '';
+}
+function explanation(v){
+
+ const x=v.explanation;
+ if(!x)return '';
+ return '<div class="topic-explanation" ><p class="concept-summary">'+esc(x.summary)+'</p>'+(x.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+}
+function stackTable(v){
+ const m=v.stack_comparison;if(!m)return '';
+ const picker=(l,i)=>'<label>'+l+' <select>'+m.columns.slice(1).map((a,j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select></label>';
+ return '<div class="stackTable"><h2>'+esc(m.title)+'</h2><p>'+esc(m.intro)+'</p><p class="stackControls">'+picker('Compare',0)+' '+picker('with',1)+' <button type="button">Show all four</button></p><div tabindex="0" class="stackWrap"><table><thead><tr>'+m.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+m.groups.map(g=>'<tr class="group"><th colspan="5">'+link(byId.get(g.target),g.title)+'</th></tr>'+g.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')).join('')+'</tbody></table></div><ul>'+m.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
+}
+function pairStacks(el,all,changed){
+ const [a,b]=el.querySelectorAll('select');
+ if(a.value===b.value){const other=changed===a?b:a;other.selectedIndex=(changed.selectedIndex+1)%4}
+ el.classList.toggle('comparing',!all);
+ el.querySelector('button').textContent=all?'Compare selected':'Show all four';
+ el.querySelectorAll('tr:not(.group)').forEach(r=>[...r.cells].forEach((c,i)=>c.hidden=!all&&i>0&&i!==+a.value&&i!==+b.value));
+ el.querySelectorAll('.group th').forEach(t=>t.colSpan=all?5:3);
+}
+pane.addEventListener('change',e=>{if(e.target.matches('.stackControls select'))pairStacks(e.target.closest('.stackTable'),false,e.target)});
+pane.addEventListener('click',e=>{if(e.target.matches('.stackControls button')){const t=e.target.closest('.stackTable');pairStacks(t,t.classList.contains('comparing'))}});
+
+function experiment(v){
+ const e=v.experiment;if(!e)return '';
+ const select=(title,values,i)=>'<label>'+title+' <select>'+values.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+esc(String(s))+'</option>').join('')+'</select></label> ';
+ return '<div class="experiment" data-lab="'+v.id+'" style="background:#edf6f7;padding:16px;margin-block:16px"><h3>'+esc(e.title)+'</h3>'+(e.kind==='density'?select('Radius ε',e.radii,1)+select('Minimum samples',e.minimum,1):e.kind==='tree'?'<label>Cut height <input type="range" min="0" max="6" step=".1" value="3"></label>':select('Projection',Object.keys(e.views),0))+'<div aria-live="polite"></div></div>';
+}
+function drawLab(el){
+ const e=byId.get(el.dataset.lab).experiment,[a,b]=el.querySelectorAll('select,input'),colors=['#03766a','#a44216','#5541ae'],dot=(x,y,c,r=5,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+f+'"/>',label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="18" text-anchor="middle" fill="#153953">'+t+'</text>';
+ let art='',note='',h=260;
+ if(e.kind==='density'){
+ h=96;const [ids,cores]=e.runs[a.selectedIndex*e.minimum.length+b.selectedIndex];
+ e.points.forEach((p,i)=>{const x=28+36*p,c=colors[ids[i]]||'#78828d';art+=dot(x,32,c,10,ids[i]<0||cores.includes(i)?c:'white')+label(x,75,p)});
+ note=new Set(ids.filter(i=>i>=0)).size+' clusters · '+ids.filter(i=>i<0).length+' noise points. Filled colours mark core points, rings mark border points and grey marks noise. Each point counts itself.';
+ }else if(e.kind==='tree'){
+ const cut=+a.value,y=t=>220-32*t;
+ art='<path d="M75 220V188H215V220 M385 220V156H525V220 M145 188V60H455V156" fill="none" stroke="#146061" stroke-width="4"/><path d="M44 '+y(cut)+'H565" stroke="#ab461a" stroke-dasharray="7 4" stroke-width="3"/>';
+ [75,215,385,525].forEach((x,i)=>art+=label(x,245,'ABCD'[i]+' ('+e.positions[i]+')'));
+ e.heights.forEach(t=>art+=label(23,y(t)+5,t));
+ note='Cut at '+cut.toFixed(1)+' · '+(4-e.heights.filter(t=>t<=cut).length)+' groups. Include merges at or below the line. '+(cut<1?'A, B, C, D':cut<2?'AB, C, D':cut<5?'AB, CD':'ABCD');
+ }else{
+ const data=e.views[a.value],scale=[0,1].map(i=>{const values=data.map(p=>p[i]),min=Math.min(...values);return x=>(x-min)/(Math.max(...values)-min)});
+ const unit=Math.min(...[0,1].map(i=>{const v=data.map(p=>p[i]);return (i?195:560)/(Math.max(...v)-Math.min(...v))}));
+ const center=[0,1].map(i=>{const v=data.map(p=>p[i]);return (Math.max(...v)+Math.min(...v))/2});
+ data.forEach(([x,y],i)=>art+=dot(300+(x-center[0])*unit,108-(y-center[1])*unit,colors[Math.floor(i/50)],3));
+ e.species.forEach((s,i)=>art+=dot(56+i*190,240,colors[i])+label(123+i*190,246,s));
+ note='Precomputed Iris projections. Colour shows species after fitting. Compare local neighbours across settings. Gaps between islands in t-SNE and UMAP can be misleading.';
+ }
+ el.querySelector('div').innerHTML='<svg style="width:100%;max-width:760px;display:block;margin:auto" viewBox="0 0 600 '+h+'" role="img" aria-label="'+esc(note)+'">'+art+'</svg>'+esc(note);
+}
+
+function toolItems(v){
+ return (v.tools?.items||[]).map(item=>({...catalog.tool_catalogue[item.tool_id],application:item.application}))
+}
+const subjects=new Map(all.flatMap(a=>(a.gap?.topics||[]).map(t=>[t.id,t])));
+function productLink(tool,self){
+ const id=tool.tutorial_id;
+ const primary='<a class="toolProduct" href="'+esc(tool.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tool.name)+'</a>';
+ const secondary=id && id!==self && subjects.has(id) ? '<br><small class="toolHint" style="font-size:.82em;font-weight:400"><a class="tutorialLink" href="#'+esc(id)+'" aria-label="'+esc(tool.name)+' tutorial">'+esc(tool.name)+' tutorial</a></small>' : '';
+ return '<div class="toolLinks">'+primary+secondary+(tool.lesson_id&&tool.lesson_id!==self&&byId.has(tool.lesson_id)?'<br>'+targetLink(tool.lesson_id,tool.name+' lesson'):'')+'</div>'
+}
+function toolResources(v,full=false){
+ const seen=new Set((v.readings||[]).map(r=>r.url)),links=[];
+ const add=(name,url)=>{if(!url||seen.has(url))return;seen.add(url);links.push('<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a></li>')};
+ for(const item of (full?Object.keys(catalog.tool_catalogue).map(tool_id=>({tool_id})):v.tools?.items||[])){
+  const tool=catalog.tool_catalogue[item.tool_id];
+  if(item.feature_url && item.feature_url!==tool.url)add((item.feature_name||tool.name)+' · Feature documentation',item.feature_url);
+  if(full)for(const r of tool.readings||[])add(tool.name+' · '+r.name,r.url);
+  if(full)add(tool.name+' · Reference',tool.reference_url)
+ }
+ return links.length?'<h4>Tool references</h4><ul>'+links.join('')+'</ul>':''
+}
+function topicLinks(ids,label){
+ return ids?.length?'<div class="studyLinks"><b>'+label+'</b> '+ids.map(id=>link(subjects.get(id),subjects.get(id).title)).join(' · ')+'</div>':''
+}
+function toolTable(v,full){
+ const f=catalog.tool_directory, entries=full?Object.keys(catalog.tool_catalogue).map(tool_id=>({tool_id})):v.tools.items;
+ const compare=!full && v.tools.comparison;
+ const rawRows=entries.map(item=>{
+  const id=item.tool_id,t=catalog.tool_catalogue[id],uses=all.flatMap(a=>[...(a.tools?.items?.some(o=>o.tool_id===id)?[a]:[]),...(a.gap?.topics||[]).filter(t=>t.tools?.items?.some(o=>o.tool_id===id)).map(t=>({...a,id:t.id,name:t.title}))]);
+  return {t,id,item,pair:item.paired_with,uses,task:item.application,chapters:[...new Set(uses.map(a=>a.c?.id))]}
+ });
+ const rows=full?rawRows:rawRows.filter(r=>!rawRows.some(a=>a.pair===r.id)).map(r=>({...r,second:rawRows.find(a=>a.id===r.pair)}));
+ const roles=t=>[t.provider,...(t.roles||[])].filter(Boolean).map(x=>'<small style="color:#056461;font-weight:700">'+esc(x)+'</small>').join('');
+ const nameCell=t=>productLink(t,v.id)+roles(t)+(full&&t.features?.length?'<small>'+esc(t.features.join(' · '))+'</small>':'');
+ const licenceCell=t=>'<b class="licenceTag">'+esc(t.group)+'</b><small>'+esc(t.licence)+'</small>';
+ const paired=(t,q,render)=>[t,q.t].map(x=>'<div class="pairPart" data-plan="'+esc(x.group)+'" style="margin-bottom:.55em">'+render(x)+'</div>').join('');
+ if(full)rows.sort((a,b)=>a.t.name.localeCompare(b.t.name,'en'));
+ const select=(key,label,options)=>'<label>'+esc(label)+'<select data-field="'+key+'"><option value="">All</option>'+options.map(([id,n])=>'<option value="'+esc(id)+'">'+esc(n)+'</option>').join('')+'</select></label>';
+ const providers=[...new Set(rawRows.map(r=>r.t.provider).filter(Boolean))].sort();
+ const controls=(full?'<input type="search" aria-label="Find tool, role or feature" placeholder="Find tool, role or feature">':'')+select('licence',f.filters[0],catalog.tool_groups.filter(g=>rawRows.some(r=>(r.item.feature_group||r.t.group)===g)).map(g=>[g,g]))+(providers.length?select('provider',f.filters[2],providers.map(x=>[x,x])):'')+select('section',f.filters[1],catalog.chapters.filter(c=>rows.some(r=>r.chapters.includes(c.id))).map(c=>[c.id,c.name]));
+ return '<div class="directory"><p>'+esc(full?f.intro:v.tools.intro)+'</p>'+(compare && v.tools.check?'<p class="toolCheck">'+esc(v.tools.check)+'</p>':'')+'<div class="toolFilters">'+controls+'<button type="button">Reset</button><output aria-live="polite">'+rows.length+' of '+rows.length+'</output></div><table><thead><tr>'+(full?f.columns:compare?['Tool',compare[0],compare[1],compare[2]||'Licence']:f.local_columns).map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(({t,uses,task,chapters,second,item})=>{
+  if(compare){
+   const cell=(label,content)=>'<td><b class="columnLabel">'+esc(label)+'</b>'+content+'</td>';
+   const availability=item.availability?esc(item.availability):licenceCell(t);
+   return '<tr data-provider="'+esc(t.provider||'')+'" data-licence="'+esc(item.feature_group||t.group)+'" data-section="'+esc(chapters.join(' '))+'"><th scope="row">'+productLink(t,v.id)+'</th>'+cell(compare[0],esc(task))+cell(compare[1],esc(item.choose_when))+cell(compare[2]||'Licence',availability)+'</tr>'
+  }
+  if(second)return '<tr data-licence="'+t.group+'|'+second.t.group+'" data-section="'+chapters.join(' ')+'"><th scope="row">'+paired(t,second,nameCell)+'</th><td>'+paired(t,second,x=>esc(x.introduction)+'<div class="toolExample">'+esc(x===t?task:second.task)+'</div>')+'</td><td>'+paired(t,second,x=>'<strong>'+esc(x.name)+'</strong><br>'+licenceCell(x))+'</td></tr>';
+  const rel=t.open_source_link,peer=rel&&catalog.tool_catalogue[rel.tool_id];
+  const note=peer?'<small>'+esc(rel.relationship)+' · <a href="'+esc(peer.url)+'" target="_blank" rel="noopener noreferrer">'+esc(peer.name)+'</a></small>':'';
+  const more=full&&t.example?worked('<div class="toolExample">'+esc(t.example)+'</div>'):'';
+  return '<tr data-provider="'+esc(t.provider||'')+'" data-licence="'+esc(t.group)+'" data-section="'+esc(chapters.join(' '))+'"><th scope="row">'+nameCell(t)+'</th><td>'+esc(t.introduction)+(full?more:'<div class="toolExample">'+esc(task)+'</div>')+note+'</td>'+(full?'<td>'+uses.filter(a=>a.id!==t.tutorial_id).map(a=>link(a)).join(' · ')+'</td>':'')+'<td><b class="licenceTag">'+esc(t.group)+'</b><small>'+esc(t.licence)+'</small></td></tr>'
+ }).join('')+'</tbody></table><p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p></div>'
+}
+function directory(v){return toolTable(v,true)+fold('External resources',toolResources(v,true),'External resources')}
+function toolSection(v){return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(v,false),'Tools'):''}
+function filterTools(e){
+ const bar=e.target.closest('.toolFilters');
+ if(!bar|| (e.type==='click'&&!e.target.matches('button')))return;
+ const [lic,sec]=bar.querySelectorAll('[data-field=licence],[data-field=section]'),provider=bar.querySelector('[data-field=provider]');
+ const term=bar.querySelector('input');if(e.type==='click'&&term)term.value='';
+ if(e.type==='click')bar.querySelectorAll('select').forEach(x=>x.value='');
+ const rows=bar.parentElement.querySelectorAll('tbody tr');let count=0;
+ for(const row of rows){
+  row.hidden=!!((term?.value&&!row.querySelector('th').textContent.toLowerCase().includes(term.value.toLowerCase().trim()))||(provider?.value&&provider.value!==row.dataset.provider)||(lic.value&&!row.dataset.licence.split('|').includes(lic.value))||(sec.value&&!row.dataset.section.split(' ').includes(sec.value)));
+  row.querySelectorAll('.pairPart').forEach(x=>x.hidden=!!lic.value&&x.dataset.plan!==lic.value);
+  if(!row.hidden)count++
+ }
+ bar.querySelector('output').textContent=count+' of '+rows.length;
+ bar.parentElement.querySelector('.noTools').hidden=count>0;
+}
+pane.addEventListener('input',filterTools);pane.addEventListener('change',filterTools);pane.addEventListener('click',filterTools);
+function topicTools(t){
+ const rows=(t.tools?.items||[]).map(item=>{
+  const tool=catalog.tool_catalogue[item.tool_id];
+  return '<div class="nextTool">'+locationTag(item)+productLink(tool,t.id)+(item.feature_name&&item.feature_name!==tool.name?'<small class="accessInfo">'+esc(item.feature_name)+'</small>':'')+'<small class="accessInfo">'+esc(item.access)+'</small><p>'+esc(item.application)+'</p></div>'
+ }).join('');
+ return fold(catalog.sections.find(s=>s.id==='tools').label,(t.tools?.intro?'<p class="toolPurpose">'+esc(t.tools.intro)+'</p>':'')+rows,'Tools')
+}
+function references(v,topic=false){
+ return fold(catalog.sections.find(s=>s.id==='resources').label,resources(v,true).replace('<h3>External resources</h3>','')+toolResources(v),'External resources')
+}
+$('choices').onchange=e=>{
+ const tech=settings[Number(e.target.value)];
+ if(!tech)return;
+ const page=pages[all.indexOf(current)],offset=page?pane.scrollTop-page.offsetTop:0;
+ if(e.target.checked)wanted.add(tech);else wanted.delete(tech);
+ try{localStorage.setItem(prefKey,JSON.stringify([...wanted]))}catch{}
+ pane.querySelectorAll('details[data-tech]').forEach(node=>{if(node.dataset.tech===tech){node.open=e.target.checked;if(node.open)reveal(node)}});
+ if(page)pane.scrollTop=page.offsetTop+Math.min(offset,page.offsetHeight-1);
+};
+
+const topicOwner=new Map(all.flatMap(a=>(a.gap?.topics||[]).map(t=>[t.id,a])));
+const toolRoutes=v=>new Set((v.tools?.items||[]).map(x=>catalog.tool_catalogue[x.tool_id]?.tutorial_id));
+function targetLink(id,label){
+ const p=byId.get(id)||subjects.get(id);
+ return p?link(p,label||p.title||p.name):''
+}
+function readingPath(v){
+ const n=v.next_step;if(!n)return '';
+ const present=new Set((v.method_links||[]).map(m=>m.target));
+ const related=v.related?.filter(id=>!present.has(id))||[];
+ const expression='<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>';
+ return expression+(related.length?'<div class="connections"><span class="minorLabel">Related</span>'+related.map(id=>targetLink(id)).join('')+'</div>':'')
+}
+function mapLabel(v){
+ const dest=[...new Set((v.hotspots||[]).map(q=>v.diagram_topic?.[q.target]||q.target))];
+ if(!dest.length)return '';
+ if(v.id===catalog.workflow_map.source){
+   const groups=catalog.workflow_map.groups;
+   return '<details class="mapText"><summary>Diagram links by stage</summary><div class="groupLinks">'+groups.map(g=>'<div><strong>'+esc(g.name)+'</strong>'+g.targets.map(id=>targetLink(id)).join('')+'</div>').join('')+'</div></details>'
+ }
+ return '<details class="mapText"><summary>Diagram links ('+dest.length+')</summary><div>'+dest.map(id=>targetLink(id)).join('')+'</div></details>'
+}
+function afterGraphic(v){
+ return mapLabel(v)+explanation(v);
+}
+function continueHere(v){
+ const x=v.gap.continue;if(!x)return '';
+ const lead='<div class="bridge"><b>Continue from '+targetLink(x.source)+'</b><h3>'+(x.task?esc(x.title):targetLink(x.target,x.title))+'</h3>';
+ const exercise='<p>'+esc(x.purpose)+'</p>'+(x.task?worked('<p>'+esc(x.task)+'</p><details><summary>Check your result</summary><p>'+esc(x.answer)+'</p>'+targetLink(x.target)+'</details>'):'');
+ const routes=v.gap.starting_points||[];
+ return lead+exercise+(x.worked_example?worked('<p>'+esc(x.worked_example)+'</p>'):'')+(routes.length?'<div class="branches">'+routes.map(id=>targetLink(id)).join('')+'</div>':'')+'</div>'
+}
+function extensions(v){
+ let ids=(v.further_links||[]).filter(id=>id!==v.next_step?.target&&!Object.values(v.diagram_topic||{}).includes(id));
+ const tools=toolRoutes(v);
+ ids=ids.filter(id=>!tools.has(id));
+ if(ids.length<4)return topicLinks(ids,'Further Reading')
+ return topicLinks(ids.slice(0,2),'Further Reading')+'<details class="options"><summary>More on this subject ('+(ids.length-2)+')</summary>'+topicLinks(ids.slice(2),'More topics')+'</details>'
+}
+function directoryJump(){
+ return '<button type="button" class="toFilter" data-back-filter>↑ Back to filters</button>'
+}
+function reveal(element){
+ for(let a=element?.parentElement;a&&a!==pane;a=a.parentElement)if(a.matches('details'))a.open=true;
+}
+function jumpTo(element,top=true){
+ if(!element)return;
+ reveal(element);
+ if(element.tabIndex<0)element.tabIndex=-1;
+ element.focus({preventScroll:true});
+ if(top)element.scrollIntoView({block:'start'})
+}
+// The map is the top of the original Data Science figure. Crop it at its native
+// coordinates so downloads, the reader and the chapter navigator stay aligned.
+let followFlow=null;
+const smallReader=matchMedia('(max-width:760px)');
+let phoneFlow=smallReader.matches;
+const flow=catalog.workflow_map, flowSource=byId.get(flow.source);
+function flowCoords(){
+ const shape=flow.layouts[usePortrait?'portrait':'landscape'], master=edition(flowSource);
+ return {shape,master,ratio:master.height/shape.crop}
+}
+function frameStyle(q){return 'left:'+q.left+'%;top:'+q.top+'%;width:'+q.width+'%;height:'+q.height+'%'}
+function mountFlow(i,open){
+ const page=pages[i],v=all[i],src=v.id===flow.source,slot=page.querySelector('.flowWindow');
+ const {shape,master,ratio}=flowCoords();
+ if(src){
+   const f=page.querySelector('figure');
+   f.querySelector('.flowHere')?.remove();
+   f.insertAdjacentHTML('beforeend','<span aria-label="Current stage, Data Science" role="img" class="flowHere" style="'+frameStyle(shape.overview)+'"></span>');
+   for(const a of f.querySelectorAll('.spots a'))if(Number(a.dataset.rect.split(' ')[1])*ratio<100)a.dataset.flow='1';
+   return
+ }
+ if(!slot)return;
+ const btn=page.querySelector('.flowToggle'),id=flow.stages[v.id];
+ slot.hidden=!open;btn.setAttribute('aria-expanded',String(open));
+ if(!open){const prev=slot.querySelector('.spots');if(prev)areaObserver.unobserve(prev);slot.replaceChildren();return}
+ if(slot.dataset.file===master.path&&slot.children.length)return;
+ slot.dataset.file=master.path;
+ slot.style.aspectRatio=master.width+' / '+shape.crop;
+ const scale=q=>({...q,top:q.top*ratio,height:q.height*ratio});
+ const parts=[shape.overview,...master.hotspots.filter(q=>q.top*ratio<100)].map(scale);
+ const links=parts.map(q=>{
+   const name=esc(byId.get(q.target).name),current=q.target===id;
+   const pos='data-rect="'+[q.left,q.top,q.width,q.height].join(' ')+'" style="'+frameStyle(q)+'"';
+   if(q.target===v.id)return '<span role="img" class="flowHere" aria-label="Current stage, '+name+'" '+pos+'></span>';
+   return '<a data-flow="1" href="#'+q.target+'" title="'+name+'" aria-label="'+name+'" '+(current?'class="flowHere" aria-current="step" ':'')+pos+'></a>'
+ }).join('');
+ const old=slot.querySelector('.spots');if(old)areaObserver.unobserve(old);
+ slot.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+esc(master.path)+'"><div class="spots">'+links+'</div>';
+ const spots=slot.querySelector('.spots');areaObserver.observe(spots);resizeHotspots(spots)
+}
+function installFlow(){
+ all.forEach((v,i)=>{
+  const pg=pages[i];
+  if(v.id===flow.source){mountFlow(i,true);return}
+  let row=pg.querySelector('.quickAccess');
+  if(!row){
+   row=document.createElement('div');row.className='quickAccess';
+   const gap=pg.querySelector('.nextstudy'),f=pg.querySelector('figure');
+   if(gap)gap.prepend(row);else if(f)f.before(row);else pg.querySelector('.subject').after(row)
+  }
+  const b=document.createElement('button');b.type='button';b.className='flowToggle';
+  const label=flow.labels[flow.stages[v.id]];
+  b.textContent='Workflow';b.title='Show the workflow with '+label+' highlighted';b.setAttribute('aria-label','Workflow map, current stage '+label);
+  const slot=document.createElement('nav');slot.id='flow-'+i;slot.className='flowWindow';slot.setAttribute('aria-label','Workflow, current stage '+label);
+  b.setAttribute('aria-controls',slot.id);row.prepend(b);row.after(slot);
+  b.onclick=()=>{followFlow=slot.hidden;mountFlow(i,followFlow)};
+  mountFlow(i,!phoneFlow&&flow.expanded.includes(v.id));
+  const diagram=v.worked_example?.figure_sections?v.worked_example:v;
+  if(diagram.figure_sections){
+   const select=document.createElement('select');select.setAttribute('aria-label',diagram===v?'Jump within the diagram':'Jump within the example diagram');
+   select.add(new Option(diagram===v?'In diagram…':'In example…',''));
+   for(const pos of diagram.figure_sections)select.add(new Option(pos.label,pos.label));
+   select.onchange=()=>{
+    if(!select.value)return;
+    const pos=diagram.figure_sections[select.selectedIndex-1],f=pg.querySelector(diagram===v?'figure':'.exampleFigure');
+    if(!f)return;reveal(f);
+    const y=pos[usePortrait&&diagram.portrait?'portrait':'landscape']/edition(diagram).height;
+    f.tabIndex=-1;f.focus({preventScroll:true});
+    pane.scrollTop+=f.getBoundingClientRect().top-pane.getBoundingClientRect().top+y*f.clientHeight-5;select.selectedIndex=0;
+   };
+   b.after(select)
+  }
+ })
+}
+function reflowMaps(){
+ pages.forEach((pg,i)=>{if(all[i].id===flow.source||pg.querySelector('.flowWindow:not([hidden])'))mountFlow(i,true)})
+}
+pane.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-flow]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const j=all.findIndex(v=>v.id===a.hash.slice(1));if(j>=0)followFlow=true
+},true);
+
+function quickAccess(){
+ for(const [i,v] of all.entries()){
+  const page=pages[i],heading=page.querySelector('h1'),fig=page.querySelector('figure');
+  if(heading)heading.tabIndex=-1;
+  if(v.reading_hint&&v.id!=='tools-overview')page.querySelector('.subject')?.insertAdjacentHTML('afterend','<div class="readingHint">'+esc(v.reading_hint)+'</div>');
+  if(fig&&v.path){
+   const parts=[['Links','.mapText'],['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Next','.nextStep']];
+   const actions=parts.filter(([name])=>(name!=='Example'||v.id!==project.overview)&&(name!=='Links'||(v.id!==flow.source&&(v.hotspots||[]).length>3))).map(([name,selector])=>[name,page.querySelector(selector)]).filter(x=>x[1]);
+   if(actions.length){
+    const row=document.createElement('div');row.className='quickAccess';
+    actions.forEach(([label,target])=>{
+     const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+     btn.onclick=()=>{if(label==='Project'){stageVisited=true;go(i);returnToProject();return}
+      reveal(target);
+      if(target.matches('details'))target.open=true;
+      
+      jumpTo(target.matches('details')?target.querySelector('summary'):target)
+     };row.append(btn)
+    });fig.before(row)
+   }
+  }
+  if(v.id===catalog.tool_directory.subject){
+    const d=page.querySelector('.directory'), input=d.querySelector('input');
+    const btn=document.createElement('button');btn.className='toFilter';btn.type='button';btn.innerText='↑ Filters';btn.onclick=()=>jumpTo(input);
+    d.prepend(btn);input.setAttribute('placeholder','Find tool, role or feature');
+  }
+  if(v.intro&&v.path){
+   const list=page.querySelector(':scope > ol');
+   if(list){const label=list.previousElementSibling;const d=document.createElement('details');d.className='topicIndex';
+    d.innerHTML='<summary>All topics in this path ('+list.children.length+')</summary>';list.before(d);d.append(list);if(label?.tagName==='H2')label.remove()}
+  }
+ }
+}
+function resizeHotspots(box){
+ const width=box.clientWidth,height=box.clientHeight;
+ if(!width||!height)return;
+ const rects=Array.from(box.children,a=>{
+  const [x,y,w,h]=a.dataset.rect.split(' ').map(Number);
+  const W=w*width/100,H=h*height/100;
+  const cx=x*width/100+W/2,cy=y*height/100+H/2;
+  const ww=Math.min(width,Math.max(W,25)),hh=Math.min(height,Math.max(H,25));
+  return {a,x:Math.max(0,Math.min(width-ww,cx-ww/2)),y:Math.max(0,Math.min(height-hh,cy-hh/2)),w:ww,h:hh,cx,cy}
+ });
+ // Separate neighbouring hit areas along their nearest shared edge.
+ for(let round=0;round<12;round++){
+  let hit=false;
+  for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+   let l=rects[i],r=rects[j];
+   let dx=Math.min(l.x+l.w,r.x+r.w)-Math.max(l.x,r.x),dy=Math.min(l.y+l.h,r.y+r.h)-Math.max(l.y,r.y);
+   if(dx<.02||dy<.02)continue;
+   const hor=(dx<dy&&Math.abs(l.cx-r.cx)>=24)||Math.abs(l.cy-r.cy)<24;
+   const k=hor?'x':'y',size=hor?'w':'h',max=hor?width:height,mid=hor?'cx':'cy';
+   if(l[mid]>r[mid])[l,r]=[r,l];
+   const cut=Math.min(max-24,Math.max(24,(l[k]+l[size]+r[k])/2));
+   const hi=r[k]+r[size];
+   l[size]=Math.max(24,cut-l[k]);l[k]=Math.max(0,cut-l[size]);
+   r[k]=cut;r[size]=Math.max(24,hi-cut);hit=true
+  }
+  if(!hit)break
+ }
+ for(const r of rects)Object.assign(r.a.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'})
+}
+const areaObserver=new ResizeObserver(rows=>{for(const r of rows)resizeHotspots(r.target)});
+function bindAreas(){areaObserver.disconnect();pane.querySelectorAll('.spots').forEach(box=>{areaObserver.observe(box);resizeHotspots(box)})}
+
+function comparison(v){
+ if(!v.technology_choice)return '';
+ return '<h2>'+esc(v.name)+' and other approaches</h2><table class="technologyCompare"><thead><tr><th style="width:21%">Comparison</th><th>'+esc(v.name)+'</th><th>Other approach</th></tr></thead><tbody>'+v.technology_choice.map(row=>'<tr>'+row.map((x,i)=>'<td '+(i?'data-tool="'+esc(i===1?v.name:row[0])+'" ':'')+'style="vertical-align:top;padding:.45em;border-bottom:1px solid #c7dce0">'+(i?esc(x):'<strong>'+esc(x)+'</strong>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(v.library_guide?'<details><summary style="cursor:pointer;padding:12px 0;font-weight:bold">Python libraries by task</summary>'+v.library_guide.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'');
+}
+function worked(body,label='Example',name='',options=''){
+ if(!body)return '';
+ const title=name?' <span class="exampleTitle">'+esc(name)+'</span>':'';
+ const count=options==='projectExample'?'<small>'+project.stages.length+' stages · '+routeItems.length+' exercises</small>':'';
+ const tag=title?'h2':'div';
+ return '<div class="workedExample '+options+'"><'+tag+' class="exampleLabel">'+esc(label)+title+count+'</'+tag+'><div class="exampleBody">'+body+'</div></div>'
+}
+function topicExample(t){
+ const intro=t.worked_example?'<p>'+esc(t.worked_example)+'</p>':'';
+ const plot=t.mini_plot?'<div class="examplePlot"></div>':'';
+ const applications=t.applications?.length?'<div class="industryPair">'+t.applications.map(x=>'<div><h4>'+esc(x.industry)+'</h4><p>'+esc(x.description)+'</p></div>').join('')+'</div>':'';
+ return worked(intro+plot+applications)
+}
+function lessonExample(v,i,exercise=''){
+ const e=v.worked_example;
+ const applied=v.id===project.overview,projectPanel=projectBlock(v);
+ // These diagrams already carry a visible worked-example heading in both layouts.
+ const headed=['analysis_overview','data_analysis_introduction','comparative_analysis_benchmarking'].includes(v.id);
+ const options=applied?'projectExample':headed?'artHeading':'';
+ const illustration=e?.path?'<figure class="exampleFigure">'+art(edition(e))+'</figure>':'';
+ const note=e?explanation(e):'';
+ const detail=illustration?'<div class="exampleDetail">'+illustration+'<div class="exampleNotes">'+mapLabel(e)+note+'</div></div>':note;
+ const widgets=v.chart_data||v.clinic_actions||v.model_check?'<div class="exampleChecks"></div>':'';
+ return worked((applied?projectPanel:'')+detail+widgets+exercise+
+  (v.id==='tools-overview'&&v.reading_hint?'<p>'+esc(v.reading_hint)+'</p>':'')+
+  architectureBlock(v)+benchBlock(v)+(applied?'':projectPanel)+
+  experiment(v)+stackTable(v)+(appliedMethods(v)?pathways(v):''),'Example',e?.name,options)+examples(v,i)
+}
+for(const [i,v] of all.entries()){
+ const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
+ if(v.intro){
+  page.className='intro';
+  const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
+  const task=v.g?(v.exercise?'<p class="exerciseText">'+(v.worked_example?'<strong>'+(v.id==='publishing-overview'?'Luxembourg Population · ':'Try it · ')+'</strong>':'')+esc(v.exercise)+'</p>':''):
+   '<h2 class="exampleTitle">'+esc(v.project_title||'Example')+'</h2><div class="toolcards">'+topics.map(x=>'<div class="guide"><h2>'+link(x)+'</h2>'+esc(x.exercise)+'</div>').join('')+'</div>';
+  const list=v.g?'<h2>Topics</h2><ol>'+topics.map(x=>'<li>'+link(x)+'</li>').join('')+'</ol>':
+   '<div class="branches">'+topics.map(x=>link(x)).join('')+'</div>';
+  page.innerHTML=headline(v)+(v.path?'<figure class="conceptFigure">'+art(edition(v))+'</figure>':'')+mapLabel(v)+'<p class="introCopy">'+esc(v.intro)+'</p>'+comparison(v)+list+lessonExample(v,i,task)+readingPath(v)+extensions(v);
+  if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
+  page.innerHTML+=toolSection(v)+references(v);pane.append(page);continue
+ }
+ if(v.gap){
+ const g=v.gap;
+ page.className='further';
+ const cards=(g.group_order||['']).map(label=>{
+  const items=g.topics.filter(t=>!label||t.group===label);
+  if(!items.length)return '';
+  const heading=label?`<h2 class="studyGroup" data-group="${esc(label)}">${esc(label)}<span>${items.length}</span></h2>`:'';
+  return heading+items.map(t=>`<article${t.id?' id="'+esc(t.id)+'"':''}><h3>${esc(t.title)}</h3><div class="studyLinks"><b>From</b> ${link(byId.get(t.lesson_id))}${(t.related_lessons||[]).map(id=>' · '+targetLink(id)).join('')}</div><p>${esc(t.body)}</p>${topicExample(t)}${t.tools?.items?.length?topicTools(t):''}${references(t,true)}${topicLinks(t.related_topics,'Related subjects')}</article>`).join('')
+ }).join('');
+ const title=esc(v.heading.title);
+ page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+continueHere(v)+cards+'</div></details>';
+ if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
+ pane.append(page);continue
+ }
+ page.innerHTML=headline(v)+'<figure class="conceptFigure">'+art(edition(v))+'</figure>'+
+  afterGraphic(v)+lessonExample(v,i)+(appliedMethods(v)?'':pathways(v))+readingPath(v)+toolSection(v)+extensions(v)+references(v);
+ if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
+ pane.append(page)
+}
+
+// Use the same event as the static introduction. An archive date alone
+// cannot establish when a lesson first became publicly available.
+for (const [index, lesson] of all.entries()) {
+  const e = lesson.editorial;
+  if (!e) continue;
+  const day = e.last_major_update_on || e.created_on;
+  const label = e.date_label === 'New'
+    ? (e.published_on === day ? 'Published' : 'First recorded')
+    : e.date_label;
+  const line = document.createElement('small');
+  line.className = 'atlas-date';
+  const time = document.createElement('time');
+  time.dateTime = day;
+  time.textContent = day;
+  line.append(label + ' ', time);
+  pages[index].querySelector('.subject h1').after(line);
+}
+
+quickAccess();installFlow();bindAreas();
+
+function addAtlasExercises(){
+ const el=(tag,cls='',text='')=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x};
+ const option=title=>{const d=el('details','exerciseOption');d.append(el('summary','',title));return d};
+ function table(d){
+  const t=el('table','clinicData');t.append(el('caption','',d.title));
+  for(const [j,row] of [d.columns,...d.rows].entries()){
+   const tr=t.insertRow();row.forEach((v,k)=>{const a=el((!j||!k)?'th':'td','',''+v);if(!j||!k)a.scope=j?'row':'col';tr.append(a)})
+  }return t
+ }
+ function clinic(d){
+  const frame=el('div','clinicCheck'),answer=el('output'),grid=table({...d,title:'January–May · clinic totals'});
+  frame.append(el('b','',d.title),el('br'));
+  const actions=['Highlight B','Filter to B','Reset'].map((l,i)=>{const b=el('button','',l);b.type='button';b.addEventListener('click',()=>refresh(i));frame.append(b);return b});
+  frame.append(grid,answer);answer.setAttribute('aria-live','polite');
+  function refresh(mode){
+   const keep=d.rows.filter(r=>mode!==1||r[0]==='B'),count=keep.reduce((n,r)=>n+r[1],0),minutes=keep.reduce((n,r)=>n+r[2],0);
+   d.rows.forEach((r,i)=>{const tr=grid.rows[i+1];tr.hidden=!keep.includes(r);tr.classList.toggle('selected',mode!==2&&r[0]==='B');tr.cells[0].textContent=r[0]+(mode!==2&&r[0]==='B'?' ✓':'')});
+   actions.slice(0,2).forEach((a,i)=>a.setAttribute('aria-pressed',String(i===mode)));
+   answer.textContent=['B highlighted · all visits','Only B','All clinics'][mode]+' · '+count+' visits · '+(minutes/count).toFixed(1)+' min mean wait';
+  }refresh(2);return frame
+ }
+ function smallPlot(d){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 420 150');svg.setAttribute('class','miniPlot');svg.setAttribute('role','img');svg.setAttribute('aria-label',d.title);
+  for(const [kind,x,y,a,b,c,k] of d.marks){
+   const tag={label:'text',line:'line',path:'path',dot:'circle',rect:'rect'}[kind];if(!tag)continue;
+   const node=document.createElementNS(ns,tag);
+   const attrs={label:{x,y,fill:b,'font-family':'Arial, sans-serif','font-size':16,'font-weight':600,'text-anchor':'middle'},line:{x1:x,y1:y,x2:a,y2:b,'stroke-width':c,stroke:k},dot:{cx:x,cy:y,r:a,fill:b},rect:{x,y,width:a,height:b,fill:c},path:{d:x,stroke:y,fill:a,'stroke-width':b}}[kind];
+   for(const [attr,v] of Object.entries(attrs))node.setAttribute(attr,v);if(kind==='label')node.textContent=a;svg.append(node)
+  }return svg
+ }
+ for(const [i,v] of all.entries()){
+  const p=pages[i],intro=p.querySelector('.exampleChecks');
+  if(v.chart_data&&intro)intro.append(table(v.chart_data));
+  if(v.clinic_actions&&intro)intro.append(clinic(v.clinic_actions));
+  if(v.model_check&&intro){
+   const d=option(v.model_check.title),copy=el('p','',v.model_check.body+' ');
+   copy.insertAdjacentHTML('beforeend',link(byId.get(v.model_check.target)));d.append(copy);intro.append(d)
+  }
+  if(v.stack_comparison?.toggle){
+   const s=p.querySelector('.stackTable');if(s){const d=option(v.stack_comparison.toggle);s.before(d);d.append(s)}
+  }
+  if(v.benchmark_link?.label&&['dashboard_apps','data_structures_storage_formats','analytical_architecture_performance'].includes(v.id)){
+   const a=p.querySelector('.studyLinks a[href="Demo-Luxembourg-Population/benchmark.html"]');
+   if(a){
+    const block=a.closest('.studyLinks'),ref=p.querySelector('.exerciseOption>.stackTable')?.parentElement;
+    a.textContent=v.benchmark_link.label;a.setAttribute('href',v.benchmark_link.viewer);
+    if(ref)ref.after(block);
+    if(!p.querySelector('a[href="#'+v.benchmark_link.target+'"]'))block.insertAdjacentHTML('beforeend',' · '+link(byId.get(v.benchmark_link.target),'Test method'))
+   }
+  }
+  for(const t of v.gap?.topics||[]){
+   if(!t.mini_plot&&!t.worked_lesson)continue;
+   const node=document.getElementById(t.id);if(!node)continue;
+   if(t.mini_plot)node.querySelector('.examplePlot')?.append(smallPlot(t.mini_plot));
+   if(t.worked_lesson&&!node.querySelector('a[href="#'+t.worked_lesson+'"]')){
+    const lesson=node.querySelector('.exampleBody')||node.querySelector('.studyLinks:last-child')||node;
+    lesson.insertAdjacentHTML('beforeend',' · '+link(byId.get(t.worked_lesson)))
+   }
+  }
+ }
+}
+addAtlasExercises();
+installSnippetEditors(pane, all);
+pane.querySelectorAll('[data-lab]').forEach(el=>{drawLab(el);el.addEventListener('input',()=>drawLab(el))});
+pane.querySelectorAll('.stackTable').forEach(t=>pairStacks(t,innerWidth>850));watchArt();
+function active(i){
+ let v=all[i];if(v===current)return;current=v;
+ document.title=v.seo?.title||v.name+' · The Data Atlas';
+ document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
+ $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
+ downloads(v);
+ $('position').textContent=(i+1)+' / '+all.length;
+
+ tree();let node=$('tree').querySelector('[aria-current]');
+ if(node&&$('panel').offsetWidth)node.scrollIntoView({block:'nearest'});
+}
+function go(i,push=true){
+ if(followFlow!==null&&all[i].id!==flow.source)mountFlow(i,followFlow);
+ const v=all[i];
+ if(v.gap&&v.id!=='other-tools'){const section=pages[i].querySelector('details.more');if(section)section.open=true}
+ if(push&&location.hash!=='#'+v.id)history.pushState(null,'','#'+v.id);
+ $('panel').classList.remove('show');active(i);pane.scrollTop=pages[i].offsetTop;jumpTo(pages[i].querySelector('h1'),false)
+}
+function route(){const step=location.hash.slice(1);
+ const topic=document.getElementById(step);
+ if(topic?.matches('.nextstudy article')){
+  const index=all.findIndex(v=>v.gap?.topics?.some(t=>t.id===step));
+  if(index>=0){go(index,false);const fold=topic.querySelector('details.fold');if(fold)fold.open=true;jumpTo(topic);tree();return}
+ }
+if(stepMap.has(step))return showStep(step,false);const alias=catalog.page_aliases?.[location.hash.slice(1)];if(alias)history.replaceState(null,'','#'+alias);go(Math.max(0,all.findIndex(v=>v.id===location.hash.slice(1))),false)}
+history.scrollRestoration='manual';
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(subjects.has(a.hash.slice(1))){e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route();return}
+ if(stepMap.has(a.hash.slice(1))){e.preventDefault();showStep(a.hash.slice(1),true);return}
+ const i=all.findIndex(v=>v.id===a.hash.slice(1));if(i>=0){e.preventDefault();go(i);if(current.c)tree()}
+});
+let viewWidth=pane.clientWidth,lastPosition=null;
+function rememberPosition(){
+ if(!current)return;
+ const page=pages[all.indexOf(current)],top=pane.getBoundingClientRect().top;
+ const target=[...page.querySelectorAll('.conceptFigure,.exampleFigure,.workedExample>.exampleLabel,.stageProject,.exampleCode,.stepNav,.nextStep,.directory,.topic-explanation,.nextstudy article,.snippet')].filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=top+10).at(-1)||page;
+ lastPosition={page,target,relative:top-target.getBoundingClientRect().top,oldSize:target.offsetHeight};
+}
+pane.onscroll=()=>{
+ if(viewWidth!==pane.clientWidth){syncLayout();return}
+ const y=pane.scrollTop+Math.min(24,pane.clientHeight*.1);
+ let i=pages.length-1;while(i>0&&pages[i].offsetTop>y)i--;
+ if(all[i]!==current){active(i);history.replaceState(null,'','#'+current.id)}
+ rememberPosition();
+};
+function move(d){go((all.indexOf(current)+d+all.length)%all.length)}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('menu').onclick=()=>{if($('panel').classList.toggle('show'))$('search').focus()};$('search').oninput=tree;
+$('toggle').onclick=()=>{expanded=!expanded;document.querySelectorAll('#tree details').forEach(x=>x.open=expanded)};
+function vertical(d,step){
+ pane.scrollBy(0,d*step)
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('panel').classList.contains('show')){e.preventDefault();$('panel').classList.remove('show');$('menu').focus();return}
+ if(e.target.closest('input,textarea,select,summary,button,[contenteditable]')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Escape')$('panel').classList.remove('show');
+ const d=['ArrowDown','ArrowRight','PageDown'].includes(e.key)?1:['ArrowUp','ArrowLeft','PageUp'].includes(e.key)?-1:0;
+ if(!d)return;e.preventDefault();
+ if(['ArrowRight','ArrowLeft'].includes(e.key))move(d);else vertical(d,e.key.startsWith('Page')?pane.clientHeight*.9:70)
+});
+function rotateLayout(){
+ pane.dataset.layout=usePortrait?'portrait':'original';
+ pages.forEach((p,i)=>{
+  const v=all[i],e=v.worked_example;
+  if(v.portrait)p.querySelector('.conceptFigure').innerHTML=art(edition(v));
+  if(e?.path&&e.portrait)p.querySelector('.exampleFigure').innerHTML=art(edition(e));
+ });reflowMaps();watchArt();bindAreas();
+ downloads(current);
+ }
+function syncLayout(){
+ const next=wantPortrait(),width=pane.clientWidth;
+ if(!current||!width||next===usePortrait&&width===viewWidth&&smallReader.matches===phoneFlow)return;
+ const page=pages[all.indexOf(current)];
+ const {target,relative,oldSize}=lastPosition?.page===page?lastPosition:{target:page,relative:0,oldSize:1};
+ viewWidth=width;
+ if(smallReader.matches!==phoneFlow){
+  phoneFlow=smallReader.matches;
+  // Default to the concept on a phone. Keep deliberate choices and map-to-map navigation.
+  if(followFlow===null)all.forEach((v,i)=>{if(v.id!==flow.source&&flow.expanded.includes(v.id))mountFlow(i,!phoneFlow)});
+ }
+ if(next!==usePortrait){usePortrait=next;rotateLayout()}
+ const height=target.offsetHeight;
+ const delta=relative>=oldSize?relative+height-oldSize:relative*height/Math.max(1,oldSize);
+ pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top+delta;
+ rememberPosition()
+}
+$('layout').onchange=syncLayout;
+window.addEventListener('resize',syncLayout);
+if(window.ResizeObserver)new ResizeObserver(syncLayout).observe(pane);
+onhashchange=route;onpopstate=route;route();rememberPosition();
+
+});

@@ -1,5 +1,11 @@
 # Luxembourg Population
 
+## Quarto publication in v233
+
+Python computes BI indicators and rankings, DS/ML scores, residuals, cluster summaries and all 18 alert thresholds, plus the maps in both reports. JS selects, formats and draws saved results. New options require a Python rebuild. Keep both QMD sources, indicators.py, ds/evaluation.py, quarto_metrics.py, the publishers and the shared dashboard in sync. From Demo-Luxembourg-Population run `python -B publish-density.py` and `python -B verify-rebuild.py --check-shipped` for source changes. The supplied HTML is ready to serve.
+
+Keep the How it works explanation visible before code at desktop and phone widths for every method. Preserve the JS preview label until DuckDB-Wasm starts. Publish both wrappers and all 30 source previews with the regenerated reports. Invalidate cached report and wrapper assets together. Test the DS/ML Quarto slider at 15% for 6 true positives and 16 false positives. Check the BI map against the same year and municipality in JS + JSON.
+
 The package contains two teaching workflows and a public article. The official series is [STATEC LUSTAT DF_X021](https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile). All comparisons use 1 January. Local records are already included. See [SITEBUILDER.md](SITEBUILDER.md) for site integration.
 
 ## Open the pages
@@ -11,11 +17,21 @@ The package contains two teaching workflows and a public article. The official s
 
 Open the extracted files directly. The five tabs display saved or interactive results. SQL execution, a live notebook and the browser benchmark require hosting. For a local SQL test run `python -m http.server 8000 --bind 127.0.0.1` from the **package root**, then open [the BI demo](http://127.0.0.1:8000/demos/luxembourg-population/) or [the DS/ML demo](http://127.0.0.1:8000/demos/luxembourg-population-ds-ml/). SQL activates only after the visitor requests it. No build is needed for reading.
 
-## Common comparison in v213
+## Reading or rerunning the notebooks
 
-All five saved views expose a compact map, linked local profile, ranked lists, annual history, unrounded density audit and links to the Atlas. The first reporting year is 2012 for BI. DS/ML uses the three held-out years 2024–26. The 2011 baseline is included in history. Details below this view keep the native workflow. Python prepares density values for the notebook and Quarto. JavaScript calculates on JSON. Hyparquet decodes the embedded facts and predictions. DuckDB divides residents by area on demand. A shared client view renders these results and calculates display summaries.
+Start at the introduction in the Jupyter tab. Each exercise explains what to compute before showing the code and its result. BI reconciles the counts and supplies the municipal histories. DS/ML uses those histories to evaluate forecasts on later years. The last exercise in each notebook builds the interactive comparison.
+
+To rerun, keep the full demo directory together. Use the BI folder as the working directory for BI and its ds subfolder for DS/ML. Restart the kernel and run all cells. Each final cell uses notebook_dashboard.py and density-view.js to produce a self-contained population-dashboard.html in its own folder. Rerunning replaces this generated file. If your notebook viewer restricts interactive HTML, open the file in a browser. The preceding static maps need no JS. The dashboard filters computed values and never retrains models.
+
+## Common comparison
+
+All five saved views expose a compact map, linked local profile, ranked lists, annual history, unrounded density audit and links to the Atlas. The first reporting year is 2012 for BI. DS/ML uses the three held-out years 2024–26. The 2011 baseline is included in history. The notebooks build up to the view. Other methods show the comparison above the details. Python prepares density values for the notebook and Quarto. JS calculates on JSON. Hyparquet decodes the embedded facts and predictions. DuckDB divides residents by area on demand. A shared client view renders these results and calculates display summaries.
 
 The DS extension is exploratory. The original seven methods remain fixed. A separate linear and logistic comparison adds lagged log density to the same three prior growth rates. Validation uses 2022–23 and testing 2024–26. These years have already been inspected, so an independent future period is needed to confirm any advantage. The two halves are fixed from 2011 density. Each municipality has equal weight. Repeated years are dependent. Treat correlations as descriptive. The three density profiles use only pre-test features. They differ from the original growth profiles. Reported density forecasts are conversions of growth forecasts.
+
+## What changes in tabs 03–05?
+
+JS runs the controls and draws the charts in all three views. The tabs separate the file format from the calculation engine. In 03 JS reads JSON. In 04 Hyparquet decodes Parquet so the same JS calculations can work on equivalent rows. In 05 the report opens with a **JS preview** from JSON. Select **Load DuckDB SQL** to query Parquet with DuckDB-Wasm in the browser. The **SQL active** label appears when the report confirms the switch. BI can switch back to JS. All three DS/ML views score saved forecasts. The Python notebook trains the models.
 
 ## Comparable results
 
@@ -23,11 +39,11 @@ The DS extension is exploratory. The original seven methods remain fixed. A sepa
 | --- | --- | --- |
 | Jupyter | Validate imports, totals, rankings, history and the export using Python and SQLite. | Derive features, fit models and save local profiles and predictions with scikit-learn. |
 | Quarto | Compute 15 annual comparisons at national and canton level and show each place’s history. | Recompute test errors and correct alerts in Python before embedding the results. |
-| JavaScript | Filter and aggregate the municipal JSON in the browser. | Recalculate scores and residuals using the JSON exports. |
-| Parquet | Decode the same wide records using Hyparquet. | Decode the profile and prediction columns before applying the same scoring functions. |
-| DuckDB-Wasm | Use SQL to calculate annual totals, rank places and identify canton leaders. | Query two Parquet tables and compare the results with JavaScript for the active selection. |
+| 03 · JS + JSON | Filter and aggregate the municipal JSON in the browser. | Recalculate scores and residuals using the JSON exports. |
+| 04 · JS + Parquet | Decode the same wide records using Hyparquet. | Decode the profile and prediction columns before applying the same scoring functions. |
+| 05 · SQL + Parquet (DuckDB-Wasm) | Use SQL to calculate annual totals, rank places and identify canton leaders. | Query two Parquet tables and compare the results with JS for the active selection. |
 
-The five routes answer the same substantive questions in each demo. The notebook shows its work in cells and tables. The four reports expose controls. The map and query viewer illustrate additional presentation options. Source edits affect a temporary preview only. Training happens in the DS/ML notebook. The browser reports query its outputs.
+The five routes answer the same substantive questions in each demo. The notebook shows its work in cells and tables before exposing the same controls as the four reports. The map and query viewer illustrate additional presentation options. Source edits affect a temporary preview only. Training happens in the DS/ML notebook. The browser reports query its outputs.
 
 The BI fact table has 100 municipalities on 16 dates. Keep four-digit identifiers, including leading zeroes. Reconcile with the published country and 12 canton totals before comparing years. The 2011 baseline gives 15 annual changes. Sum headcounts first to calculate a national rate. Use a simple mean of municipal errors for the separate task of forecasting a typical municipality. Use municipal code to resolve ties.
 
@@ -51,18 +67,31 @@ The build reads local CSV copies of [DF_X010 1.0, areas](https://lustat.statec.l
 
 Divide counts by km² and compare unrounded results with DF_X020. The audit in `data/density/validation.csv` includes the signed difference. A missing key, duplicate, or absolute discrepancy of 0.000001 residents/km² or greater stops the build. Run without Python optimisation. Population forecasts are converted to density using the previous year's observed density and the predicted annual growth rate. DF_X020 never enters a forecast. The selected-year error and pooled score use 100 and 300 observations respectively.
 
+## Reading and editing source files
+
+Open a report’s source pane to follow the calculation. BI uses `indicators.py` for the rankings and DS/ML uses `ds/evaluation.py` to check the forecasts. Both workflows keep the structure in `panel.html`, styling in `present.css`, interaction in `present.js` and the Quarto entry point in `present.qmd`. The shared dashboard uses `density-view.html`, `density-view.css` and `density-view.js`. Open **Calculation source and data** to see the active formula and expand the matching setup or verification code.
+
+For JS examples, **Run** sends the preview to a temporary worker. The report continues to display the published results. **Reset file** restores the selected code. **Reset all files** restores every edited file in the current method, including helpers that affect another example. **Reset filters** changes the report selection only. A dot marks an edited file. Switching methods preserves independent drafts until the page reloads. Use **Save code** to keep an edit. Share links carry public report controls and exclude drafts. The SQL tabs show the current read-only queries after DuckDB activation.
+
+When adding a lesson, state the question, unit, time window and comparison before the calculation. Use descriptive names and explain why a transformation matters. Follow each calculation with a labelled result and a short interpretation. Put repetitive loading, import and display work in Setup or a separate helper. Keep setup visible where it is the subject of the exercise. Give each language its own source file or clearly labelled pane. Generate the offline bundles and syntax-highlighted previews from those sources. Never hand-edit generated previews. Recheck that the displayed code, downloaded file and executed calculation agree.
+
 ## Rebuild this edition
 
-Use the existing Python environment in `requirements.txt`. The saved models were checked with Python 3.12, pandas 2.2.3, NumPy 2.3.5 and scikit-learn 1.8.0. Fitted results can vary with software versions. Review labels, narrative and tests before switching data releases.
+Use the existing Python environment in `requirements.txt`. The saved models were checked with Python 3.12, pandas 2.2.3, NumPy 2.3.5, PyArrow 25.0.1 and scikit-learn 1.8.0. Fitted results can vary with software versions. Review labels, narrative and tests before switching data releases.
 
-1. From this folder, run `python prepare.py` to validate the local STATEC file and rebuild `data/rows.json` and `data/population.parquet`. Run `python build-atlas-data.py` for the parent Atlas CSV, SQLite and SQL exports. Only rerun `python prepare-map.py` when changing the boundary input. The [ACT geometry](https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/) is the 2023 edition (CC0), used consistently for every year.
-2. Run `python density.py` to validate the series and regenerate the area lookup and audit. Run `analyse.ipynb` from this folder, save outputs and regenerate its saved HTML. Keep the adjacent `sample_data/` intact. Render `present.qmd` with Quarto and Jupyter. Its Python cells read the brief and the wide data. Refresh both dashboard bundles with `python source/build-comparisons.py` and all previews with `python build-source.py`.
-3. In `ds/` run `python build-notebook.py` and `python -B publish.py`. The first executes `analyse.py` as notebook cells, exports the notebook with saved outputs and checks the JSON and Parquet pairs. The second runs the report cell, embeds its output, and builds the three dashboard variants and their source views. Use `quarto render present.qmd` for a native Quarto render.
-4. In ds/ run python density_analysis.py to refresh the exploratory comparisons. From the demo folder run `python publish-density.py` last, after all HTML and notebook exports. It adds the density panels, executed notebook cells and source examples to all ten reports, and runs the study refresh script. The script checks the published numbers before refreshing the study snapshot. Keep the study headline, text, map, annual chart, comparisons and both social cards consistent.
-5. Run CHROMIUM=/path/to/chromium python artwork/render.py for all six sharing images. Verify the social and portrait versions, labels, descriptions and page heads. Keep infographics.json and atlas-offline.js synchronised. Run python metadata_release.py in the Atlas root.
-6. Keep the local Hyparquet reader (1.35.3), DuckDB-Wasm (1.33.1-dev57.0), worker, engine manifest, packed binary and matching v1.5.4 MVP Parquet extension together. Licences are under `vendor/`. The optional benchmark illustrates simulated service records separately from the municipal data.
+Run from `Demo-Luxembourg-Population/` with the full Atlas directory in place. The publication step refreshes notebooks, exports, HTML and the public study. Keep a separate copy of any unpublished notebook edits.
+
+1. For a new snapshot, run `python -B prepare.py`, `python -B build-atlas-data.py` and `python -B density.py`. Check the 100 municipal codes, totals and boundaries. Refresh the [ACT geometry](https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/) with `python -B prepare-map.py` only if its input changes.
+2. Run `python -B publish-density.py`. It synchronises the shared Atlas exercises, executes all three notebooks, regenerates density facts and model results, builds the reports and previews from those fresh exports, then refreshes the study. It runs the Python cells of both Quarto documents directly. For a native Quarto render, run `quarto render present.qmd` in each workflow directory, then run `python -B publish-reports.py` from the demo root to attach the shared panels.
+3. For front-end changes alone, run `python -B render-brief.py --skip-previews`, `python -B source/build-comparisons.py`, `python -B ds/publish.py` and `python -B publish-reports.py` in order. `ds/publish.py` refreshes the previews for both demos once. Running either publisher independently without flags also refreshes both sets of previews. Rebuild the notebooks as well after any change to the shared dashboard. Keep `links.js` with the wrappers and preserve `source/`, `ds/source/` and `notebook-views/`. The demo and browser benchmark use local assets.
+4. Run `python -B verify-population.py` and `python -B verify-notebooks.py`. They check the ten saved views, 30 source previews, notebook outputs, public routes and numerical results. Then run `python -B verify-rebuild.py`. It builds the reports twice in a temporary copy, refreshes the panels twice more and compares all ten files byte for byte. In the release environment add `--check-shipped` to compare against the distributed files as well. A different PyArrow version can change Parquet bytes even with identical rows. The test also introduces duplicate calls and scripts in the copy and confirms that the publisher refuses to write those changes. Test direct links, editing, both reset actions, method switching and all seven SQL lessons on desktop and phone. For JupyterLite staging and browser checks follow [SITEBUILDER.md](SITEBUILDER.md).
+5. Run `CHROMIUM=/path/to/chromium python artwork/render.py` for the six sharing images. Verify artwork, labels, descriptions and page heads. Keep `infographics.json` and `atlas-offline.js` synchronised. Run `python -B metadata_release.py` in the Atlas root.
+6. Keep the Hyparquet reader (1.35.3), DuckDB-Wasm (1.33.1-dev57.0), worker, engine manifest, packed binary and matching v1.5.4 MVP Parquet extension together. Licences are under `vendor/`. The optional benchmark illustrates simulated service records separately from the municipal data.
+
+## Prevent duplicate work
+
+The activation handler in `explore.js` or `ds/present.js` owns the SQL validation. On activation each demo makes one density query covering all 1,600 observations. Switching BI back to JS clears the SQL result without querying the database. BI also compares raw population snapshots once when the connection opens. That comparison checks the source counts independently of the density calculation. The DS/ML dashboard and its density panel share one decode of each Parquet input.
+
+Keep each startup call in its source file. The panel publisher replaces the marked dashboard block and leaves the controller untouched. It runs `report_checks.py` on both sources and all ten proposed reports before writing the eight dashboard updates. Run `python -B report_checks.py` on its own for a quick check of the saved reports and wrappers. When adding a method, extend these checks and the isolated rebuild test.
 
 The published study and demos contain only public data. None of their filters restrict access.
-
-
-Run `python verify-population.py` from this folder to check the packaged data, BI rankings, forecast errors, alert counts, delivery payloads, notebook status and canonical sharing metadata.

@@ -1,4 +1,5 @@
 import { readdir } from "node:fs/promises";
+import { isCurrentSampleFile } from "./retired-plots.js";
 
 export async function listSampleFiles(directory, prefix = "") {
   const files = [];
@@ -16,5 +17,6 @@ export async function listAtlasFiles(root) {
     listSampleFiles(`${root}/sample_data`),
     listSampleFiles(`${root}/Demo-Luxembourg-Population/data`),
   ]);
-  return [...samples, ...demo.map((name) => `Demo-Luxembourg-Population/data/${name}`)];
+  return [...samples.filter(isCurrentSampleFile),
+    ...demo.map((name) => `Demo-Luxembourg-Population/data/${name}`)];
 }

@@ -1,0 +1,81 @@
+"""Regression tests for the publication gate. No edits to packaged content."""
+import copy
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from editorial_checks import changes, validate_record, verify_review
+
+
+class EditorialTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json.loads((ROOT / 'infographics.json').read_text(encoding='utf-8'))
+        cls.page = data['root_pages'][0]
+        cls.today = datetime.now(ZoneInfo('Europe/Luxembourg')).date()
+
+    def setUp(self):
+        self.before = {self.page['id']: self.page}
+        self.after = copy.deepcopy(self.before)
+        self.candidate = self.after[self.page['id']]
+        self.e = self.candidate['editorial']
+
+    def test_equivalent_edit(self):
+        self.candidate['name'] += ' '
+        verify_review(set(changes(self.before, self.after)), None)
+
+    def test_future_date(self):
+        self.e['last_major_update_on'] = '9999-12-31'
+        with self.assertRaises(ValueError):
+            validate_record(self.candidate, self.after, self.today)
+
+    def test_mismatched_metadata(self):
+        self.candidate['open_graph']['modified_time'] = '1900-01-01'
+        with self.assertRaises(ValueError):
+            validate_record(self.candidate, self.after, self.today)
+
+    def test_all_dates_agree_but_no_approval(self):
+        stamp = '2026-12-23' if self.e['last_major_update_on'] != '2026-12-23' else '2026-12-22'
+        self.e.update(last_major_update_on=stamp, date_label='Updated', change_type='updated')
+        self.candidate['open_graph']['modified_time'] = stamp
+        self.candidate['seo']['json_ld']['@graph'][-1]['dateModified'] = stamp
+        validate_record(self.candidate, self.after, self.today)
+        with self.assertRaises(ValueError):
+            verify_review(set(changes(self.before, self.after)), None)
+
+    def test_missing_and_new_pages(self):
+        for left, right in (({}, self.after), (self.before, {})):
+            with self.assertRaises(ValueError):
+                verify_review(set(changes(left, right)), None)
+
+    def test_decisions_match_exactly(self):
+        self.e['blog_status'] = 'excluded'
+        expected = set(changes(self.before, self.after))
+        row, = expected
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'review.csv'
+            def write(*notes):
+                with path.open('w', newline='', encoding='utf-8') as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(['id', 'before', 'after', 'reason'])
+                    for note in notes:
+                        writer.writerow((*row, note))
+            for notes in [(' ',), ('Repeated', 'Repeated')]:
+                write(*notes)
+                with self.assertRaises(ValueError):
+                    verify_review(expected, path)
+            write('Now a navigation directory without an independent lesson.')
+            verify_review(expected, path)
+            with self.assertRaises(ValueError):
+                verify_review(set(), path)
+
+
+if __name__ == '__main__':
+    unittest.main()

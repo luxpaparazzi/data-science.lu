@@ -1,6 +1,19 @@
-import { catalogTopics } from "./catalog-topics.ts";
+import { catalogTopics, editorialDates } from "./catalog-topics.ts";
 
 const generator = new URL("./build-blog.ts", import.meta.url);
+
+Deno.test("editorial dates use only documented publication and major updates", () => {
+  const editorial = { created_on: "2025-01-02", creation_basis: "first_recorded",
+    change_type: "updated", last_major_update_on: "2026-03-04" };
+  const check = (actual: unknown, expected: unknown) => {
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`Unexpected dates: ${JSON.stringify(actual)}`);
+  };
+  check(editorialDates(editorial, "example"), { modified: "2026-03-04", sitemapModified: "2026-03-04" });
+  check(editorialDates({ ...editorial, published_on: "2025-01-05", sitemap_lastmod_on: "2026-02-01" }, "example"),
+    { published: "2025-01-05", modified: "2026-03-04", sitemapModified: "2026-02-01" });
+  check(editorialDates({ ...editorial, sitemap_lastmod_on: null }, "example"), { modified: "2026-03-04" });
+  check(editorialDates({ ...editorial, change_type: "new", last_major_update_on: null }, "example"), {});
+});
 
 Deno.test("catalogue traversal keeps grouped topics before chapter follow-ups", () => {
   const page = (id: string) => ({ id, share: {}, editorial: {} });
@@ -36,7 +49,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
     editorial: {
       created_on: "2025-01-02", creation_basis: "first_recorded", last_major_update_on: updated,
       change_type: updated ? "updated" : "new", blog_status: updated ? "updated" : "new",
-      change_summary: ["First change.", "More detail."], blog_excerpt: `Excerpt ${id}.`,
+      change_summary: ["First change.", "More detail."], blog_excerpt: `Excerpt ${id}.`, date_label: updated ? "Updated" : "New",
     },
   });
   try {
@@ -44,7 +57,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
     differentStatus.editorial.blog_status = "updated";
     await write("assets/data_atlas/infographics.json", JSON.stringify({
       blog_policy: { include_statuses: ["new", "updated"], card: {
-        fields: ["blog_category", "date", "seo.h1", "editorial.blog_excerpt"],
+        fields: ["blog_category", "editorial.date_label", "date", "seo.h1", "editorial.blog_excerpt"],
         max_keywords: 0, max_hashtags: 0, show_image: false, show_status: false,
       } },
       root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],
@@ -80,6 +93,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
       ] as const) {
         const entry = contents[index];
         if (entry.title !== `Title ${id}` || entry.date !== date ||
+            entry["atlas-date-label"] !== (id === "updated" ? "Updated" : "New") ||
             entry.path !== `/data-atlas/${id}/` ||
             entry["atlas-image"] !== `/data-atlas/png/${id}_pinterest.png` ||
             entry["atlas-image-alt"] !== `Pinterest ${id}` || "atlas-change-type" in entry ||

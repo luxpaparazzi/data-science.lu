@@ -51,6 +51,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/assets/data_atlas/templates/full-demo/index.html", "template");
     await write("_site/assets/data_atlas/website-changes/README.md", "integration source");
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
+    await write("assets/data_atlas/sample_data/population_plots/lu-feature-preparation-3.svg", "retired original");
+    await write("_site/assets/data_atlas/sample_data/population_plots/lu-feature-preparation-3.svg", "stale output");
     await write("assets/data_atlas/sample_data/project/pyproject.toml", "[project]\n");
     await Deno.writeFile(`${root}/assets/data_atlas/sample_data/project/example.bin`, new Uint8Array([0, 1, 255]));
     const standaloneIndex = '<html><head><link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population">' +
@@ -242,6 +244,17 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");
     }
+    if (await Deno.readTextFile(`${root}/assets/data_atlas/sample_data/population_plots/lu-feature-preparation-3.svg`) !== "retired original") {
+      throw new Error("The original chart must remain unchanged");
+    }
+    for (const prefix of ["_site/sample_data", "_site/assets/data_atlas/sample_data"]) {
+      try {
+        await Deno.stat(`${root}/${prefix}/population_plots/lu-feature-preparation-3.svg`);
+        throw new Error("A retired chart was published");
+      } catch (error) {
+        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      }
+    }
     if (await Deno.readTextFile(`${root}/_site/sample_data/project/pyproject.toml`) !== "[project]\n") {
       throw new Error("Nested sample data was not published");
     }
@@ -389,7 +402,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           lesson?.author?.name !== topic.seo.json_ld["@graph"].find((node: { "@type": string[] }) =>
             Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")).author.name ||
           !lesson?.educationalUse || !lesson?.teaches?.length ||
-          lesson?.datePublished !== undefined ||
+          lesson?.datePublished !== (topic.editorial.published_on ?? undefined) ||
+          (topic.editorial.published_on
+            ? !share.includes(`property="article:published_time" content="${topic.editorial.published_on}"`)
+            : share.includes('property="article:published_time"')) ||
           lesson?.dateModified !== (topic.editorial.last_major_update_on ?? undefined) ||
           !publisher?.sameAs?.includes("https://mastodon.social/@datascience_lu") ||
           breadcrumbs?.itemListElement?.[0]?.item !== "https://www.data-science.lu/data-atlas/" ||

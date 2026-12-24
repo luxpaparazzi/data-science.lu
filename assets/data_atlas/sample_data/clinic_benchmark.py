@@ -31,32 +31,18 @@ SOURCES = (
     "SQLite SQL",
     "Parquet unsorted",
 )
-# Compare the same three requests for each storage format.
-QUERIES = {
-    # The overview summarises every clinic.
-    "Open": """
-        SELECT clinic, COUNT(*) AS visits, SUM(wait_min) AS minutes
-        FROM {source}
-        GROUP BY clinic
-        ORDER BY clinic
-    """,
-    # The filter narrows the overview to one clinic and groups by month.
-    "Filter": """
-        SELECT month, COUNT(*) AS visits, SUM(wait_min) AS minutes
-        FROM {source}
-        WHERE clinic = 'B'
-        GROUP BY month
-        ORDER BY month
-    """,
-    # Retrieve a limited set of individual visits for the selected month.
-    "Drill": """
-        SELECT visit_id, wait_min
-        FROM {source}
-        WHERE clinic = 'B' AND month = 4
-        ORDER BY visit_id
-        LIMIT 20
-    """,
-}
+# Load named statements once, outside the code being timed.
+def read_statements():
+    statements = {}
+    sql = INPUT.with_name("clinic_benchmark.sql").read_text(encoding="utf-8")
+    for section in sql.split("-- name: ")[1:]:
+        name, statement = section.split("\n", 1)
+        statements[name.strip()] = statement.strip().rstrip(";")
+    return statements
+
+
+SQL = read_statements()
+QUERIES = {action: SQL[action] for action in ("Open", "Filter", "Drill")}
 TYPES = "{'visit_id':'INTEGER','month':'INTEGER','clinic':'VARCHAR','wait_min':'INTEGER'}"
 FIELDS = (
     "source",
@@ -87,21 +73,13 @@ def engine(path=":memory:", readonly=False):
 def prepare(folder, copies):
     # The five offsets sum to zero. Each original mean stays unchanged.
     with engine() as con:
-        con.execute(f"""
-            CREATE TABLE raw AS
-            SELECT (200 * i + visit_id)::INTEGER AS visit_id,
-                   month::INTEGER AS month, clinic,
-                   (wait_min + (i % 5) - 2)::INTEGER AS wait_min
-            FROM range({copies}) AS series(i)
-            CROSS JOIN read_csv({quoted(INPUT)}, header=true)
-            ORDER BY visit_id
-        """)
+        con.execute(SQL["CreateSample"].format(copies=copies, file=quoted(INPUT)))
         count, total = con.execute(
-            "SELECT COUNT(*), SUM(wait_min) FROM raw"
+            SQL["Totals"]
         ).fetchone()
         assert (count, total) == (200 * copies, 5300 * copies)
         con.execute(
-            "CREATE TABLE ordered AS SELECT * FROM raw ORDER BY clinic, month, visit_id"
+            SQL["Sort"]
         )
         # All sources except the control use the same order. Common preparation
         # and sorting are excluded from setup_ms. It measures writing each format.
@@ -124,26 +102,26 @@ def prepare(folder, copies):
         ]:
             path = folder / file
             start = perf_counter_ns()
-            con.execute(f"COPY {relation} TO {quoted(path)} ({options})")
+            con.execute(SQL["Export"].format(relation=relation, file=quoted(path), options=options))
             paths[name] = (path, elapsed(start))
         path = folder / "visits.duckdb"
         start = perf_counter_ns()
-        con.execute(f"ATTACH {quoted(path)} AS saved")
-        con.execute("CREATE TABLE saved.visits AS SELECT * FROM ordered")
-        con.execute("DETACH saved")
+        con.execute(SQL["Attach"].format(file=quoted(path)))
+        con.execute(SQL["CreateTable"])
+        con.execute(SQL["Detach"])
         paths["DuckDB SQL"] = (path, elapsed(start))
         path = folder / "visits.sqlite"
         start = perf_counter_ns()
         db = sqlite3.connect(path)
         try:
             db.execute(
-                "CREATE TABLE visits (visit_id INTEGER, month INTEGER, clinic TEXT, wait_min INTEGER)"
+                SQL["SQLiteSchema"]
             )
-            result = con.execute("SELECT * FROM ordered")
+            result = con.execute(SQL["Rows"])
             while chunk := result.fetchmany(50000):
-                db.executemany("INSERT INTO visits VALUES (?,?,?,?)", chunk)
+                db.executemany(SQL["Insert"], chunk)
             db.execute(
-                "CREATE INDEX clinic_lookup ON visits(clinic, month, visit_id, wait_min)"
+                SQL["Index"]
             )
             db.commit()
         finally:

@@ -49,6 +49,20 @@ test("detects new, edited, renamed and deleted canonical pages without resubmitt
   assert.equal(changes(null, current).added.length, 4);
 });
 
+test("reconciliation skips only exact approved fingerprint transitions", () => {
+  const url = `${ORIGIN}/lesson/`, added = `${ORIGIN}/new/`;
+  const previous = { version: 1, pages: { [url]: "a".repeat(64) } };
+  const current = { version: 1, pages: { [url]: "b".repeat(64), [added]: "d".repeat(64) } };
+  const reviewed = { [url]: { previous: "a".repeat(64), current: "b".repeat(64) } };
+  const diff = changes(previous, current, reviewed);
+  assert.deepEqual(diff.reconciled, [url]);
+  assert.deepEqual(diff.urls, [added]);
+  assert.throws(() => changes(previous, { ...current, pages: { [url]: "c".repeat(64) } }, reviewed),
+    /reconciliation no longer matches/);
+  assert.deepEqual(changes({ version: 1, pages: { [url]: "c".repeat(64) } }, current, reviewed).modified, [url]);
+  assert.deepEqual(changes(current, current, reviewed).urls, []);
+});
+
 test("ignores cosmetic markup and generated timestamps, but detects related data and infographic changes", async (t) => {
   const f = await fixture(t);
   await f.write("sample_data/rows.json", '{"value":1,"generated_at":"yesterday"}');

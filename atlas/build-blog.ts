@@ -10,13 +10,14 @@ type Topic = {
     created_on: string;
     last_major_update_on: string | null;
     blog_status: "new" | "updated" | "excluded";
+    date_label: "New" | "Split" | "Updated";
     blog_excerpt: string;
   };
 };
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const policy = catalog.blog_policy;
-if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "date", "seo.h1", "editorial.blog_excerpt"]) ||
+if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "editorial.date_label", "date", "seo.h1", "editorial.blog_excerpt"]) ||
     policy.card.max_keywords !== 0 || policy.card.max_hashtags !== 0 ||
     policy.card.show_image !== false || policy.card.show_status !== false ||
     JSON.stringify(policy.include_statuses) !== JSON.stringify(["new", "updated"])) {
@@ -40,6 +41,7 @@ for (const topic of topics) {
       !pinterest?.image_alt?.trim() ||
       !validStrings(seo.keywords) ||
       !editorial.blog_excerpt?.trim() ||
+      !["New", "Split", "Updated"].includes(editorial.date_label) ||
       !date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       !editorial.created_on) {
     throw new Error(`Invalid Atlas blog metadata for ${id}`);
@@ -49,6 +51,7 @@ for (const topic of topics) {
   }
   entries.push({
     title: seo.h1, path: share.url_path, date, description: editorial.blog_excerpt,
+    "atlas-date-label": editorial.date_label,
     "atlas-image": `/data-atlas/${pinterest.image_path}`, "atlas-image-alt": pinterest.image_alt,
     categories: [topic.blog_category],
     "atlas-keywords": [...new Set(seo.keywords)],

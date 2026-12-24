@@ -1,4 +1,7 @@
 """Validate the complete Atlas catalogue and regenerate static metadata deliverables. Python 3."""
+if not __debug__:
+    raise RuntimeError('Run metadata checks without -O')
+from editorial_checks import preflight, check_outputs, date_line
 import html,json,re,struct,csv
 from pathlib import Path
 from urllib.parse import urljoin
@@ -21,6 +24,7 @@ def walk(n,required=()):
 pages=list(walk(D['root_pages']))+list(walk(D['chapters']))
 byid={v['id']:v for v,_ in pages}
 assert len(byid)==len(pages)
+preflight(root, byid, walk)
 # A demo uses the same destination fields as an Atlas lesson, even with one mode.
 def validate_demo(document, folder):
     sharing = document['sharing']
@@ -178,7 +182,8 @@ for v,parents in pages:
  (heads/(k+'.html')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
  entry=ET.SubElement(xml,'url')
  ET.SubElement(entry,'loc').text=url
- if o.get('modified_time'):ET.SubElement(entry,'lastmod').text=o['modified_time']
+ lastmod=v['editorial'].get('sitemap_lastmod_on',o.get('modified_time'))
+ if lastmod:ET.SubElement(entry,'lastmod').text=lastmod
  img='../'+o['image_path'];label=' '.join('#'+x for x in tags)
  gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · <a href="../{pin["image_path"]}">Pinterest preview</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
  audit.append([k,s['title'],s['description'],url,o['image_url'],o['image_alt'],o['source_subject'],label])
@@ -213,5 +218,8 @@ for record,_ in pages:
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
  assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
- intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n<p>'+esc(seo['description'])+'</p>\n'
+ intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n<p>'+esc(seo['description'])+'</p>\n'
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')
+
+check_outputs(root, byid)
+print('Verified all introductions, head dates, JSON-LD and sitemap entries.')

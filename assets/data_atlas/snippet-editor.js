@@ -1,0 +1,81 @@
+// The standalone reader supports editing and copying without executing visitor code.
+// Each example owns its draft. The catalogue remains the original source.
+function installSnippetEditors(reader, pages) {
+  function notify(box, message) {
+    const status = box.querySelector('.snippetStatus');
+    status.hidden = !message;
+    status.textContent = message;
+  }
+
+  function startEditing(box, source) {
+    const blocks = box.querySelectorAll('pre');
+    const title = source.title;
+    for (const block of blocks) {
+      const isSetup = Boolean(block.closest('.inputs'));
+      const editor = document.createElement('textarea');
+      editor.value = isSetup ? source.setup : source.code;
+      editor.spellcheck = false;
+      editor.wrap = 'off';
+      editor.setAttribute('aria-label', (isSetup ? 'Setup for ' : 'Code for ') + title);
+      editor.rows = Math.min(20, editor.value.split('\n').length + 1);
+      editor.addEventListener('input', () => {
+        box.nextElementSibling.hidden = true;
+        const output = box.querySelector('.savedOutput');
+        if (output) output.hidden = true;
+        notify(box, 'Edited locally. Copy to run the example in its own environment.');
+      });
+      block.hidden = true;
+      block.after(editor);
+    }
+    box.querySelector('.editSnippet').hidden = true;
+    box.querySelector('.resetSnippet').hidden = false;
+    notify(box, 'Edits stay on this page. Copy includes Setup when present.');
+    box.querySelector(':scope > textarea').focus({preventScroll: true});
+  }
+
+  function reset(box) {
+    box.querySelectorAll('textarea').forEach(editor => editor.remove());
+    box.querySelectorAll('pre').forEach(block => { block.hidden = false; });
+    const setup = box.querySelector('details.inputs');
+    if (setup) setup.open = false;
+    box.nextElementSibling.hidden = false;
+    const output = box.querySelector('.savedOutput');
+    if (output) output.hidden = false;
+    box.querySelector('.resetSnippet').hidden = true;
+    const edit = box.querySelector('.editSnippet');
+    edit.hidden = false;
+    edit.focus({preventScroll: true});
+    notify(box, 'Original example restored.');
+  }
+
+  async function copy(box, source) {
+    const setup = box.querySelector('.inputs textarea')?.value ?? source.setup;
+    const main = box.querySelector(':scope > textarea')?.value ?? source.code;
+    const text = [setup, main].filter(Boolean).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      notify(box, setup ? 'Setup and code copied.' : 'Code copied.');
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.setAttribute('aria-label', 'Select and copy the full example');
+      box.append(field);
+      field.select();
+      field.addEventListener('blur', () => field.remove(), {once: true});
+      notify(box, 'Copy the selected text using your browser’s Copy command.');
+    }
+  }
+
+  reader.addEventListener('click', event => {
+    const button = event.target.closest('.codehead button');
+    if (!button) return;
+    const header = button.closest('.codehead');
+    const box = header.closest('.snippet');
+    const example = pages[header.dataset.page]?.examples?.[header.dataset.code];
+    if (!example || !box) return;
+    if (button.matches('.editSnippet')) startEditing(box, example);
+    if (button.matches('.resetSnippet')) reset(box);
+    if (button.matches('.copySnippet')) copy(box, example);
+  });
+}

@@ -9,6 +9,18 @@ for (const path of [
   "sample_data/lustat_population.xml",
   "sample_data/area_names.csv",
   "density.py",
+  "notebook_dashboard.py",
+  "density-view.js",
+  "density-view.css",
+  "density-view.html",
+  "check-annual.sql",
+  "notebook_views.py",
+  "notebook-views/frame.html",
+  "notebook-views/document.html",
+  "notebook-views/dashboard.html",
+  "notebook-views/table.html",
+  "notebook-views/map.svg",
+  "notebook-views/municipality.svg",
   "data/rows.json",
   "data/map.json",
   "data/density/areas.json",
@@ -32,3 +44,33 @@ const command = new Deno.Command("jupyter-lite", {
 });
 const result = await command.output();
 if (!result.success) throw new Error(`JupyterLite build failed (${result.code})`);
+const output = `${root}/_site/jupyterlite`;
+for (const path of ["files/analyse.ipynb", "files/ds/analyse.ipynb"]) await Deno.stat(`${output}/${path}`);
+let storageSupported = false;
+for await (const entry of Deno.readDir(`${output}/build`)) {
+  if (entry.isFile && entry.name.endsWith(".js") &&
+      (await Deno.readTextFile(`${output}/build/${entry.name}`)).includes("contentsStorageName")) {
+    storageSupported = true;
+    break;
+  }
+}
+if (!storageSupported) throw new Error("JupyterLite copy storage support was not found");
+const config = await Deno.readTextFile(`${output}/config-utils.js`);
+const hook = "  const config = await jupyterConfigData();";
+if (config.split(hook).length !== 2) throw new Error("JupyterLite startup changed; review notebook recovery");
+const entryPath = `${output}/notebooks/index.html`;
+const entry = await Deno.readTextFile(entryPath);
+const original = "../config-utils.js";
+const replacement = "../atlas-config-v232.js";
+if (!entry.includes(original) && !entry.includes(replacement)) throw new Error("Missing JupyterLite configuration entry");
+const recovery = `
+  const copy = new URLSearchParams(location.search).get("atlasCopy");
+  if (copy && /^[0-9a-f]{32}$/.test(copy)) {
+    const name = "Data Atlas copy " + copy;
+    config.contentsStorageName = name;
+    config.workspacesStorageName = name;
+    document.title = "Data Atlas · original copy";
+  }
+`;
+await Deno.writeTextFile(`${output}/atlas-config-v232.js`, config.replace(hook, hook + recovery));
+await Deno.writeTextFile(entryPath, entry.replace(original, replacement));

@@ -98,7 +98,8 @@
     const setupNotebookNavigation = () => {
       const notebook = result.contentDocument;
       const notebookWindow = result.contentWindow;
-      if (!notebook || !notebookWindow) return;
+      if (!notebook || !notebookWindow || initialized.has(notebook)) return;
+      initialized.add(notebook);
       connectAtlasLinks(notebook);
       notebook.querySelectorAll("a[href]").forEach((anchor) => {
         const target = new URL(anchor.href);
@@ -108,7 +109,12 @@
           anchor.target = "_top";
         }
       });
-      if (!notebook.getElementById("TOC") || !notebookWindow.location.pathname.endsWith("/analyse.html")) return;
+      if (!notebookWindow.location.pathname.endsWith("/analyse.html")) return;
+      const notebookStyle = notebook.createElement("link");
+      notebookStyle.rel = "stylesheet";
+      notebookStyle.href = "/assets/population-demo-frame.css";
+      notebook.head.append(notebookStyle);
+      if (!notebook.getElementById("TOC")) return;
       const scrollToHash = () => {
         const target = notebook.getElementById(decodeURIComponent(notebookWindow.location.hash.slice(1)));
         if (target) notebookWindow.scrollTo({ top: notebookWindow.scrollY + target.getBoundingClientRect().top });

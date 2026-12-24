@@ -2,6 +2,11 @@
   --pane: min(var(--population-viewport-height), max(570px, calc(var(--population-viewport-height) - 154px)));
 }
 
+main#quarto-document-content {
+  grid-column: page-start / body-content-end !important;
+  min-width: 0;
+}
+
 @media (min-width: 981px) and (max-width: 1450px) {
   #work {
     --pane: min(var(--population-viewport-height), max(570px, calc(var(--population-viewport-height) - 198px)));

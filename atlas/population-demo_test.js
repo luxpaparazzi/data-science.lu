@@ -52,10 +52,12 @@ test("saved notebook stage links scroll only the notebook and preserve history",
   const windowHandlers = {};
   const scrolls = [];
   const target = { getBoundingClientRect: () => ({ top: 750 }) };
+  const stylesheets = [];
   const reportLink = { href: "https://example.test/assets/data_atlas/demos/luxembourg-population-ds-ml/index.html?topic=groups#compare-parquet", target: "" };
   const externalLink = { href: "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html", target: "" };
   const notebook = {
     readyState: "complete",
+    head: { append: (link) => stylesheets.push(link) }, createElement: () => ({}),
     getElementById: (id) => id === "TOC" ? {} : id === "import-and-validate" ? target : null,
     querySelectorAll: () => [reportLink, externalLink],
     addEventListener: (name, handler) => { notebookHandlers[name] = handler; },
@@ -89,6 +91,7 @@ test("saved notebook stage links scroll only the notebook and preserve history",
   const document = { querySelector: (selector) => selector === ".population-demo-frame" ? frame : null };
   class ResizeObserver { observe() {} disconnect() {} }
   new Function("window", "document", "ResizeObserver", source)(window, document, ResizeObserver);
+  assert.equal(stylesheets[0].href, "/assets/population-demo-frame.css");
   assert.equal(reportLink.href, "/demos/luxembourg-population-ds-ml/?topic=groups#compare-parquet");
   assert.equal(reportLink.target, "_top");
   assert.equal(externalLink.href, "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html");

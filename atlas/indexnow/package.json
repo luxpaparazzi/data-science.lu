@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.5",
+    "parse5": "8.1.1"
+  }
+}

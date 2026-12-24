@@ -1,18 +1,45 @@
 (() => {
   const frame = document.querySelector(".population-demo-frame");
   if (!frame) return;
-  const initial = new URL(frame.src);
+  // The host leaves src unset so the parser cannot fetch a default report.
+  const source = frame.dataset?.src || frame.src;
+  if (!source || frame.dataset?.demoInitialized) return;
+  const initial = new URL(source, document.baseURI);
   initial.search = window.location.search;
   initial.hash = window.location.hash;
-  if (frame.src !== initial.href) frame.src = initial.href;
+  if (frame.dataset) frame.dataset.demoInitialized = "true";
   const initialized = new WeakSet();
+  const linkedDocuments = new WeakSet();
   let observer;
   let update;
+
+  function connectAtlasLinks(doc) {
+    if (linkedDocuments.has(doc)) return;
+    linkedDocuments.add(doc);
+    const rewrite = (anchor) => {
+      const target = new URL(anchor.href);
+      if (target.origin !== window.location.origin || target.pathname !== "/assets/data_atlas/index.html" || !target.hash) return;
+      const fragment = target.hash.slice(1);
+      const topic = fragment.split("--")[0];
+      if (!/^[a-z0-9_-]+$/i.test(topic)) return;
+      anchor.href = `${window.location.origin}/data-atlas/${topic}/${fragment === topic ? "" : target.hash}`;
+    };
+    doc.querySelectorAll("a[href], #density-comparison").forEach((node) => {
+      if (node.tagName === "A") rewrite(node);
+      node.shadowRoot?.querySelectorAll("a[href]").forEach(rewrite);
+    });
+    const onInteraction = (event) => {
+      const anchor = event.composedPath().find((node) => node?.tagName === "A" && node.href);
+      if (anchor) rewrite(anchor);
+    };
+    for (const type of ["pointerdown", "click", "contextmenu"]) doc.addEventListener(type, onInteraction, true);
+  }
 
   function setup() {
     const doc = frame.contentDocument;
     if (!doc?.getElementById("work") || initialized.has(doc)) return;
     initialized.add(doc);
+    connectAtlasLinks(doc);
     observer?.disconnect();
     doc.querySelectorAll("a[data-route]").forEach((link) => {
       link.href = link.dataset.route.replace(/\/?$/, "/");
@@ -35,8 +62,11 @@
           return;
         }
       }
-      const link = event.target.closest("nav[aria-label='Five ways to explore the same data'] a[href^='#']");
-      if (!link || link.target || link.hasAttribute("download")) return;
+      const link = event.target.closest("nav[aria-label='Five ways to explore the same data'] a[href]");
+      if (!link || !link.hash || link.target || link.hasAttribute("download")) return;
+      const method = new URL(link.href);
+      const current = frame.contentWindow.location;
+      if (method.origin !== current.origin || method.pathname !== current.pathname) return;
       event.preventDefault();
       if (window.location.hash !== link.hash) {
         window.history.pushState(window.history.state, "", window.location.pathname + window.location.search + link.hash);
@@ -69,6 +99,7 @@
       const notebook = result.contentDocument;
       const notebookWindow = result.contentWindow;
       if (!notebook || !notebookWindow) return;
+      connectAtlasLinks(notebook);
       notebook.querySelectorAll("a[href]").forEach((anchor) => {
         const target = new URL(anchor.href);
         const match = target.pathname.match(/\/(demos|studies)\/(luxembourg-population(?:-ds-ml)?)\/index\.html$/);
@@ -84,7 +115,7 @@
       };
       notebook.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        const anchor = event.target.closest("#TOC a[href^='#']");
+        const anchor = event.target.closest("#TOC a[href]");
         if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
         const target = notebook.getElementById(decodeURIComponent(anchor.hash.slice(1)));
         if (!target) return;
@@ -134,5 +165,7 @@
   };
   window.addEventListener("hashchange", syncFragment);
   window.addEventListener("popstate", syncFragment);
-  if (frame.contentDocument?.getElementById("work")) setup();
+  // Register the listener before starting even a cached navigation.
+  if (frame.src !== initial.href) frame.src = initial.href;
+  else if (frame.contentDocument?.getElementById("work")) setup();
 })();

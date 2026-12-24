@@ -682,12 +682,12 @@ start().catch(reportError);
   }
   render();
  }
- function choose(){
+ function choose(updateYear=true){
   if(!saved&&town?.options.length){
    if(scope&&scope.value&&scope.value!==byCode.get(city.value).canton){
     scope.value='';scope.dispatchEvent(new Event('change'));
    }
-   if(date)date.value=yr.value;
+   if(updateYear&&date)date.value=yr.value;
    town.value=city.value;
    town.dispatchEvent(new Event(ds?'input':'change'));
   }
@@ -709,20 +709,49 @@ start().catch(reportError);
    for(const event of ['change','input','click'])document.addEventListener(event,()=>requestAnimationFrame(sync));
  }
  if(parent!==window){
-   addEventListener('message',e=>{
-     if(e.source!==parent||e.data?.type!=='comparison-init'||(location.protocol!=='file:'&&e.origin!==location.origin))return;
-     const s=e.data.settings;
-     if(!s.lens)return;
-     if(Object.hasOwn(measures,s.lens))measure.value=s.lens;
-     low=s.direction==='low';
-     if(byCode.has(s.focusPlace))city.value=s.focusPlace;
-     if([...yr.options].some(o=>o.value===s.focusYear))yr.value=s.focusYear;
-     if(ds&&Object.hasOwn(data.models,s.focusModel)){
+   // Merge only validated fields while the underlying report builds its controls.
+   let pending={}, waiting;
+   function restore(){
+     if(!saved && town && !town.options.length){
+       if(!waiting){
+         waiting=new MutationObserver(restore);
+         waiting.observe(town,{childList:true,subtree:true});
+       }
+       return;
+     }
+     waiting?.disconnect();
+     waiting=null;
+     const s=pending;
+     pending={};
+     if(s.lens)measure.value=s.lens;
+     if(s.direction)low=s.direction==='low';
+     if(s.focusModel){
        model.value=s.focusModel;
        if(!saved)document.querySelector('#scores [data-key="'+model.value+'"]')?.click();
      }
-     if(saved||town?.options.length)choose();
-     else{const observer=new MutationObserver(()=>{if(town.options.length){observer.disconnect();city.value=s.focusPlace;yr.value=s.focusYear;choose()}});observer.observe(town,{childList:true})}
+     if(s.focusYear)yr.value=s.focusYear;
+     if(s.focusPlace){
+       city.value=s.focusPlace;
+       choose(!!s.focusYear);
+     }else{
+       // A year alone must leave the report's geographic scope intact.
+       if(s.focusYear&&!saved&&date){
+         date.value=yr.value;
+         date.dispatchEvent(new Event(ds?'input':'change'));
+       }
+       render();
+     }
+   }
+   addEventListener('message',e=>{
+     if(e.source!==parent||e.data?.type!=='comparison-init'||(location.protocol!=='file:'&&e.origin!==location.origin))return;
+     const s=e.data.settings;
+     if(!s||typeof s!=='object')return;
+     if(typeof s.lens==='string'&&Object.hasOwn(measures,s.lens))pending.lens=s.lens;
+     if(s.direction==='low'||s.direction==='high')pending.direction=s.direction;
+     if(byCode.has(s.focusPlace))pending.focusPlace=s.focusPlace;
+     if([...yr.options].some(o=>o.value===s.focusYear))pending.focusYear=s.focusYear;
+     if(ds&&typeof s.focusModel==='string'&&Object.hasOwn(data.models,s.focusModel))pending.focusModel=s.focusModel;
+     if(Object.keys(pending).length)restore();
    });
    parent.postMessage({type:'comparison-ready'},location.protocol==='file:'?'*':location.origin);
  }

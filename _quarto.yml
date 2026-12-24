@@ -27,6 +27,7 @@ project:
     - assets/social
     - BingSiteAuth.xml
     - ads.txt
+    - e3607a8c4981429b12a5b79e01595424.txt
     - robots.txt
   render:
     - "*.qmd"

@@ -6,7 +6,7 @@ body-classes: population-demo-page
 ---
 
 ::: {.column-screen}
-<iframe class="population-demo-frame" src="/assets/data_atlas/Demo-Luxembourg-Population/index.html" title="Luxembourg Population demo" loading="lazy" allow="fullscreen"></iframe>
+<iframe class="population-demo-frame" data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html" title="Luxembourg Population demo" loading="lazy" allow="fullscreen"></iframe>
 :::
 
 <script src="/assets/population-demo.js" defer></script>

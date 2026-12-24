@@ -113,6 +113,8 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content[data-layout=portrait] section figure{max-width:31rem;width:100%;margin-inline:auto}
 #content[data-layout=portrait]>section{max-width:37rem;margin-inline:auto}
 #content[data-layout=portrait] pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#content .snippet pre, #content .exampleCode pre, #content .snippet pre code{white-space:pre;overflow-wrap:normal;word-break:normal;max-width:100%;overflow-x:auto}
+#content .snippet pre .c1,#content .snippet pre .c,#content .snippet pre .cm{color:#abd2bd;font-style:italic}
 @container(max-width:35rem){.docs a,.connections a{overflow-wrap:anywhere}.snippet{min-width:0}}
 .bar{flex-wrap:wrap}#layout{font:inherit;background:white;color:inherit;padding:.32em;border:thin solid #ccdbe6;border-radius:.32rem}
 @media(max-width:62rem){.bar .btn span{display:none}#content{padding-inline:.25rem}}
@@ -1209,7 +1211,7 @@ function comparison(v){
  if(!v.technology_choice)return '';
  return '<h2>'+esc(v.name)+' and other approaches</h2><table class="technologyCompare"><thead><tr><th style="width:21%">Comparison</th><th>'+esc(v.name)+'</th><th>Other approach</th></tr></thead><tbody>'+v.technology_choice.map(row=>'<tr>'+row.map((x,i)=>'<td '+(i?'data-tool="'+esc(i===1?v.name:row[0])+'" ':'')+'style="vertical-align:top;padding:.45em;border-bottom:1px solid #c7dce0">'+(i?esc(x):'<strong>'+esc(x)+'</strong>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(v.library_guide?'<details><summary style="cursor:pointer;padding:12px 0;font-weight:bold">Python libraries by task</summary>'+v.library_guide.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'');
 }
-function worked(body,label='Worked example',name='',options=''){
+function worked(body,label='Example',name='',options=''){
  if(!body)return '';
  const title=name?' <span class="exampleTitle">'+esc(name)+'</span>':'';
  const count=options==='projectExample'?'<small>'+project.stages.length+' stages · '+routeItems.length+' exercises</small>':'';
@@ -1235,7 +1237,7 @@ function lessonExample(v,i,exercise=''){
  return worked((applied?projectPanel:'')+detail+widgets+exercise+
   (v.id==='tools-overview'&&v.reading_hint?'<p>'+esc(v.reading_hint)+'</p>':'')+
   architectureBlock(v)+benchBlock(v)+(applied?'':projectPanel)+
-  experiment(v)+stackTable(v)+(appliedMethods(v)?pathways(v):''),v.intro&&v.g&&!e?'Example':'Worked example',e?.name,options)+examples(v,i)
+  experiment(v)+stackTable(v)+(appliedMethods(v)?pathways(v):''),'Example',e?.name,options)+examples(v,i)
 }
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;

@@ -19,6 +19,7 @@
 # Python environments and caches
 /.venv/
 /node_modules/
+/atlas/indexnow/node_modules/
 /atlas/runtime/atlas-example-results.json
 /atlas/runtime/atlas-sql-results.json
 /atlas/runtime/atlas-sample-files.json

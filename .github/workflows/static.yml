@@ -24,6 +24,10 @@ jobs:
           cache-dependency-path: atlas/jupyterlite-requirements.txt
       - run: python -m pip install -r atlas/jupyterlite-requirements.txt
       - run: quarto run atlas/validate-site.ts
+      - name: Mark deployed build
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: printf '%s-%s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > _site/indexnow-deployment.txt
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push'
         with:
@@ -41,3 +45,32 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: atlas/indexnow/package-lock.json
+      - run: npm ci --prefix atlas/indexnow
+      - run: node --test atlas/indexnow/indexnow_test.js
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: indexnow-artifact
+      - run: mkdir indexnow-site && tar -xf indexnow-artifact/artifact.tar -C indexnow-site
+      - name: Submit changed canonical pages
+        run: node atlas/indexnow/submit.js indexnow-site
+        env:
+          GH_TOKEN: ${{ github.token }}

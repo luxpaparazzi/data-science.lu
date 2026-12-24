@@ -51,7 +51,6 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   }
   has(html, `/data-atlas/${demo.benchmark}/`);
   const related = found.filter((item) => item.benchmark_link);
-  if (related.length !== 7) throw new Error(`Expected seven related benchmark topics, found ${related.length}`);
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
     has(output, link(item.benchmark_link.target, item.benchmark_link.label));

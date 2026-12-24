@@ -786,6 +786,17 @@ function publicFields(params) {
   }
   return clean;
 }
+function carryComparison(params){
+  for(const [key,value] of Object.entries(comparisonState)){
+    // The full test period already displays 2026 in the comparison.
+    // Reapplying that derived year would narrow the report to one year.
+    if(ds && key==='focusYear' && value==='2026' && params.get('period')==='test'){
+      params.delete(key);
+      continue;
+    }
+    params.set(key,value);
+  }
+}
 window.demoShareState = () => {
   const state = new URLSearchParams();
   const view = $('work').dataset.view;
@@ -805,7 +816,7 @@ window.demoShareState = () => {
   if (mode === 'present' && view !== 'result' && $('work').dataset.file !== 'present.qmd')
     state.set('file', $('work').dataset.file);
   if (mode === 'present' && section) state.set('section', section);
-  for(const [key,value] of Object.entries(comparisonState))state.set(key,value);
+  carryComparison(state);
   return { mode, params: state.toString() };
 };
 function display() {
@@ -838,7 +849,7 @@ function display() {
     }
     initial = publicFields(carry);
   } else initial = publicFields(new URLSearchParams(mode === entryMode ? location.search : ''));
-  if(previous)for(const [key,value] of Object.entries(comparisonState))initial.set(key,value);
+  if(previous)carryComparison(initial);
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
   delete $('work').dataset.session;

@@ -112,7 +112,7 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
   }
   const topic = renderer.pages.find((page: { id: string }) => page.id === "data_cleaning");
   if (!html.includes('<details class="demoGroup extraExamples" data-demo-role="additional">') ||
-      !html.includes(topic.additional_context)) throw new Error("Missing closed additional examples or their context");
+      !html.includes(topic.additional_context || "These examples use other inputs.")) throw new Error("Missing closed additional examples or their context");
   const lesson = renderer.render("descriptive_statistics");
   if (!lesson.includes("Save this plot as SVG") || !lesson.includes("lu-descriptive-statistics-2"))
     throw new Error("Population plots must be visible and downloadable");

@@ -1,0 +1,12 @@
+---
+title: "Luxembourg Population - Analytics technology comparison"
+description: "Suivez les données sur la population luxembourgeoise jusqu'au rapport interactif."
+page-layout: full
+body-classes: population-demo-page
+---
+
+::: {.column-screen}
+<iframe class="population-demo-frame" data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html" title="Démo de la population luxembourgeoise (en anglais)" loading="lazy" allow="fullscreen"></iframe>
+:::
+
+<script src="/assets/population-demo.js" defer></script>

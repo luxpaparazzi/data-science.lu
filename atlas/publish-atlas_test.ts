@@ -49,6 +49,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/data-atlas/preserved-generated/index.html", "keep this generated page");
     await write("_site/assets/data_atlas/metadata/heads/publishing-overview.html", "generated head");
     await write("_site/assets/data_atlas/templates/full-demo/index.html", "template");
+    await write("_site/assets/data_atlas/website-changes/README.md", "integration source");
     await write("assets/data_atlas/sample_data/example.csv", "id\n1\n");
     await write("assets/data_atlas/sample_data/project/pyproject.toml", "[project]\n");
     await Deno.writeFile(`${root}/assets/data_atlas/sample_data/project/example.bin`, new Uint8Array([0, 1, 255]));
@@ -258,11 +259,13 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       if (await Deno.readTextFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/${path}`) !== "obsolete") {
         throw new Error("Supplied files must remain unchanged");
       }
-      try {
-        await Deno.stat(`${root}/_site/assets/data_atlas/templates`);
-        throw new Error("Demo templates must not be published");
-      } catch (error) {
-        if (!(error instanceof Deno.errors.NotFound)) throw error;
+      for (const directory of ["templates", "website-changes"]) {
+        try {
+          await Deno.stat(`${root}/_site/assets/data_atlas/${directory}`);
+          throw new Error(`Atlas ${directory} must not be published`);
+        } catch (error) {
+          if (!(error instanceof Deno.errors.NotFound)) throw error;
+        }
       }
       const demoHtml = await Deno.readTextFile(`${root}/_site/demos/luxembourg-population/index.html`);
       if (!demoHtml.includes(`content="${source.applied_project.demo_page.open_graph.image_url}"`) ||

@@ -667,10 +667,12 @@ for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
-try {
-  await Deno.remove("_site/assets/data_atlas/templates", { recursive: true });
-} catch (error) {
-  if (!(error instanceof Deno.errors.NotFound)) throw error;
+for (const directory of ["templates", "website-changes"]) {
+  try {
+    await Deno.remove(`_site/assets/data_atlas/${directory}`, { recursive: true });
+  } catch (error) {
+    if (!(error instanceof Deno.errors.NotFound)) throw error;
+  }
 }
 
 const demoPage = catalog.applied_project.demo_page;

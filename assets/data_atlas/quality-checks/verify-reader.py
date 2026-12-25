@@ -49,6 +49,16 @@ def check_dates(page, catalog):
 def check_examples(page, expected):
     page.goto((ROOT / "index.html").as_uri() + "#apache_arrow_pyarrow_parquet")
     page.locator(".editSnippet").first.wait_for(state="attached")
+    require(not page.locator("body > p[role=alert]").count(), "Reader initialisation failed")
+    require(not page.evaluate(r"()=>/\blessons?\b/i.test(document.body.innerText)"), "Course terminology in reader")
+    for lab in page.locator(".tsLab").all():
+        plot = lab.locator(".tsPlot")
+        initial = plot.inner_html()
+        lab.locator("input").first.fill("-0.5")
+        require(initial and initial != plot.inner_html(), "Plot failed to update")
+        lab.locator("button").evaluate("b=>b.click()")
+        require(initial == plot.inner_html(), "Plot reset failed")
+    require(page.locator(".tsLab svg").count() >= 2, "Missing time series plots")
     checked = page.evaluate((HERE / "check-editors.js").read_text(encoding="utf-8"))
     require(checked == expected, f"Rendered {checked} of {expected} examples")
     topic = page.locator('#content [data-subject="apache_arrow_pyarrow_parquet"]')

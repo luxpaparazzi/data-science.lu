@@ -980,7 +980,7 @@ Lost residents: 17</pre>
 </section>
     <section class="prose"><h3 id="step-19">19 · Validate every annual snapshot</h3>
 <p>An incomplete year could produce a false dip followed by a false rebound. Check every year against the published totals for 12 cantons and the country, keeping the counts separate from the totals.<br />
-<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Atlas lesson · Data quality</a></p>
+<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Atlas · Data quality</a></p>
 <p>Check that every municipal code has one positive whole count in each of the 16 years. Sum those counts by canton and nationally, then compare each sum with the corresponding published row.</p>
 </section>
     <section class="input" aria-label="Python cell 20">
@@ -1026,7 +1026,7 @@ Years matching canton and national totals: 16
     </section>
     <section class="prose"><h3 id="step-20">20 · Compare rankings and verify the result in SQL</h3>
 <p>Count residents to identify large additions. Divide by the earlier population to identify rapid growth. Rank before rounding to avoid artificial ties. Change the year to inspect any comparison from 2012 through 2026.<br />
-<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/">Atlas lesson · Comparative analysis</a></p>
+<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/">Atlas · Comparative analysis</a></p>
 <p>Compute both rankings from the same pair of January snapshots. Use SQLite to check the total population, net change and counts of growing, shrinking and unchanged municipalities against pandas. The separate <a target="_blank" rel="noopener" href="check-annual.sql">check-annual.sql</a> query recomputes totals and counts the municipalities that gained residents, lost residents or stayed unchanged.</p>
 </section>
     <section class="input" aria-label="Python cell 21">
@@ -1133,7 +1133,7 @@ Residents, net change, up, down, unchanged
 </section>
     <section class="prose"><h3 id="step-21">21 · Trace a place through time</h3>
 <p>Open the national, canton or municipal details below to read each January count, annual change, growth rate and national population share. Each row refers to 1 January. The first year supplies the baseline. Each rate uses the preceding count for the same area.<br />
-<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/time_intelligence/">Atlas lesson · Time intelligence</a></p>
+<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/time_intelligence/">Atlas · Time intelligence</a></p>
 <p>Divide each area’s count by the national total for the same year to obtain its share. Unlike the annual change, the share is available in the first year.</p>
 </section>
     <section class="input" aria-label="Python cell 22">
@@ -15641,7 +15641,7 @@ Residents, net change, up, down, unchanged
     </section>
     <section class="prose"><h3 id="step-22">22 · Publish the checked extracts</h3>
 <p>The six columns of municipalities.parquet cover two January dates. The full data/population.parquet file has 19 columns, including a separate count for each year. Keep all 16 years in a second table for historical comparisons. Each municipal code stays a string when the annual observations move into separate columns.<br />
-<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/scientific_publishing/">Atlas lesson · Publishing a report</a></p>
+<a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/scientific_publishing/">Atlas · Publishing a report</a></p>
 <p>Write the latest comparison and the full history to JSON and Parquet. Read them back to check that the codes and counts survived the export. The number of annual observations equals municipalities times years.</p>
 <p>PyArrow encodes each table into Parquet bytes in memory. Write those bytes to the file, read them back and decode them before comparing the tables. This also works with the browser’s virtual file system.</p>
 </section>

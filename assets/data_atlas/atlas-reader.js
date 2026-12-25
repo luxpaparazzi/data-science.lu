@@ -22,11 +22,12 @@ function groupedMenu(rows,item,query){
   if(rendered.has(g.id))return '';
   rendered.add(g.id);
   const lessons=rows.filter(l=>seriesByLesson.get(l.id)===g);
+  const heading=lessons.find(l=>l.id===g.heading_target);
   const topics=[...lessons.flatMap(l=>(l.study_topics||[]).map(t=>t.id)),...(g.further_topics||[])];
   const jumps=[...new Set(topics)].map(id=>studyLink(id,true)).join('');
   const chosen=g.lessons.includes(current?.id)||g.further_topics?.includes(location.hash.slice(1));
-  return '<details class="lessonGroup"'+(chosen||query||expanded?' open':'')+'><summary>'+esc(g.name)+'</summary>'+
-    lessons.map(l=>item(l,l.menu_title||l.name)).join('')+
+  return '<details class="lessonGroup"'+(chosen||query||expanded?' open':'')+'><summary>'+(heading?item(heading,g.name):esc(g.name))+'</summary>'+
+    lessons.filter(l=>l!==heading).map(l=>item(l,l.menu_title||l.name)).join('')+
     (jumps?'<div class="studyGroup"><strong>Further study</strong>'+jumps+'</div>':'')+'</details>';
  }).join('');
 }
@@ -34,7 +35,7 @@ function groupIntro(v){
  return (v.group_links||[]).map(id=>{
   const g=lessonGroups.get(id);
   return '<div class="seriesStart" data-lesson-group-id="'+esc(id)+'"><h2>'+esc(g.name)+'</h2><ol>'+
-    g.lessons.map(id=>{const p=byId.get(id);return '<li>'+link(p,p.menu_title||p.name)+'</li>'}).join('')+'</ol></div>';
+    [...g.lessons,...(g.context_links||[])].map(id=>{const p=byId.get(id);return '<li>'+link(p,p.menu_title||p.name)+'</li>'}).join('')+'</ol></div>';
  }).join('');
 }
 function followUp(v){
@@ -60,9 +61,7 @@ const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="pa
 $('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[0],'Data Disciplines')+'</div>':'')+catalog.chapters.map((c,i)=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&match(v));
- const secondary=(catalog.shortcuts||[]).filter(s=>s.chapter===c.id).map(s=>byId.get(s.target)).filter(t=>t&&t.c!==c&&match(t));
- const shortcuts=secondary.length?'<div class="shortcuts"><strong>Related lessons</strong>'+secondary.map(t=>'<a href="#'+esc(t.id)+'">'+esc(t.name)+'<small>'+esc(t.c?.name||'The Data Atlas')+'</small></a>').join('')+'</div>':'';
- if(!shown.length&&!shortcuts)return '';
+ if(!shown.length)return '';
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
@@ -70,7 +69,9 @@ $('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[
  if(g.include_landing_in_list)return rows.length?`<details class="mlGroup" ${expanded||q||current?.g===g?'open':''}><summary>${esc(g.name)}</summary>${rows.map(v=>item(v)).join('')}</details>`:'';
  return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):groupedMenu(children,item,q);
- return (i>0&&!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}${shortcuts}</details>`
+ if(!c.groups&&!c.infographics.length&&!c.further&&!c.other_tools)
+   return '<div class="singleChapter">'+item(first,c.name)+'</div>';
+ return (i>0&&!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
 }).join('')}
 function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
 const loadArt = new IntersectionObserver(items=>{
@@ -238,7 +239,7 @@ function projectBlock(v){
    '<div class="stageBar"><button type="button" aria-label="Previous stage" title="Previous stage" data-stage-move="-1" aria-disabled="true">←</button>'+
    '<span id="stagePosition" aria-live="polite" aria-atomic="true">1 / '+n+' · '+esc(project.stages[0].title)+'</span>'+
    '<button type="button" aria-label="Next stage" title="Next stage" data-stage-move="1" aria-disabled="false">→</button></div>'+
-   '<p class="stageKey">Select a stage, then a lesson or exercise. Project jumps back here.</p>'+
+   '<p class="stageKey">Select a stage, then a topic or practical example. Use Project to return here.</p>'+
    project.stages.map(stageLessons).join('')+
    '<details class="stageData"><summary>Data and downloads</summary><p>'+esc(project.data_note)+'</p><p>The optional XML comparison uses a saved extract.</p>'+
    '<div><a download href="'+esc(project.file)+'">Original CSV · 6,780 rows</a><a href="'+esc(project.source_url)+'" target="_blank" rel="noopener">Official STATEC download ↗</a>'+
@@ -348,11 +349,11 @@ function benchBlock(v){
   }
   if(g.groups) return g.groups.map(group=>{
    const items=g.files.filter(f=>f.path.startsWith(group.path_prefix)).map(publishingFile);
-   if(group.include_benchmark)items.push(link(byId.get(g.benchmark),'Benchmark lesson'));
+   if(group.include_benchmark)items.push(link(byId.get(g.benchmark),'Performance benchmarks'));
    if(group.additional)return '<div class="benchCard"><h2>'+esc(group.title.split(' · ').at(-1))+'</h2><p>'+esc(group.text)+'</p>'+rowLinks(...items)+'</div>';
    return '<div class="benchCard"><h2>'+esc(group.title)+'</h2><p>'+esc(group.text)+'</p>'+rowLinks(...items)+'</div>';
   }).join('');
-  return '<div class="benchCard"><h2>'+esc(g.title)+'</h2><p>'+esc(g.text)+'</p>'+rowLinks(...g.files.map(publishingFile),link(byId.get(g.benchmark),'Benchmark lesson'))+'</div>';
+  return '<div class="benchCard"><h2>'+esc(g.title)+'</h2><p>'+esc(g.text)+'</p>'+rowLinks(...g.files.map(publishingFile),link(byId.get(g.benchmark),'Performance benchmarks'))+'</div>';
  }
  if(related)return '<div class="studyLinks">'+action('Demo-Luxembourg-Population/benchmark.html','Compare JavaScript and SQL on population data and synthetic samples')+'</div>';
  if(!b)return '';
@@ -441,7 +442,16 @@ function explanation(v){
 
  const x=v.explanation;
  if(!x)return '';
- return '<div class="topic-explanation" ><p class="concept-summary">'+esc(x.summary)+'</p>'+(x.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+ const paragraphs=(x.paragraphs||[]).filter(p=>p&&p!==x.summary);
+ const lead=x.summary&&!v.lead?.includes(x.summary)?'<p class="concept-summary">'+esc(x.summary)+'</p>':'';
+ const split=v.lead&&v.path&&paragraphs.length>=4;
+ function paragraph(text,index){
+  const prefix=split&&index<3?text.match(/^([^.!?]{2,58})\. /):null;
+  return prefix?'<p><strong>'+esc(prefix[1])+'</strong> '+esc(text.slice(prefix[0].length))+'</p>':'<p>'+esc(text)+'</p>'
+ }
+ const html=paragraphs.map(paragraph);
+ return '<div class="topic-explanation">'+lead+(split?'<div class="technicalColumns"><div>'+html.slice(0,3).join('')+'</div><div class="technicalDetail">'+html.slice(3).join('')+'</div></div>':html.join(''))+'</div>';
+
 }
 function stackTable(v){
  const m=v.stack_comparison;if(!m)return '';
@@ -496,7 +506,7 @@ function productLink(tool,self){
  const id=tool.tutorial_id;
  const primary='<a class="toolProduct" href="'+esc(tool.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tool.name)+'</a>';
  const secondary=id && id!==self && subjects.has(id) ? '<br><small class="toolHint" style="font-size:.82em;font-weight:400"><a class="tutorialLink" href="#'+esc(id)+'" aria-label="'+esc(tool.name)+' tutorial">'+esc(tool.name)+' tutorial</a></small>' : '';
- return '<div class="toolLinks">'+primary+secondary+(tool.lesson_id&&tool.lesson_id!==self&&byId.has(tool.lesson_id)?'<br>'+targetLink(tool.lesson_id,tool.name+' lesson'):'')+'</div>'
+ return '<div class="toolLinks">'+primary+secondary+(tool.lesson_id&&tool.lesson_id!==self&&byId.has(tool.lesson_id)?'<br>'+targetLink(tool.lesson_id,tool.name):'')+'</div>'
 }
 function toolResources(v,full=false){
  const seen=new Set((v.readings||[]).map(r=>r.url)),links=[];
@@ -595,6 +605,7 @@ function readingPath(v){
   for(const id of catalog.orientation)present.add(id)
  }
  for(const key of v.group_links||[])for(const id of lessonGroups.get(key)?.lessons||[])present.add(id);
+ for(const fig of [v,v.worked_example])for(const dest of fig?.map_links||[])present.add(dest);
  const related=v.related?.filter(id=>!present.has(id)&&id!==n?.target)||[];
  const expression=n?'<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>':'';
  return expression+(related.length?'<div class="connections"><span class="minorLabel">Related</span>'+related.map(id=>targetLink(id)).join('')+'</div>':'')
@@ -639,7 +650,7 @@ function workflows(v){
  const defs=catalog.workflow_map?.stage_definitions||[];
  const full=v.id==='data_disciplines'||v.id==='data_analytics_lifecycle';
  let html='';
- if(v.purposes?.length)html+=workflowTable('Four purposes of analytics',['Purpose','What it helps you do'],v.purposes.map(r=>[topicLink(r.target,r.label),asText(r.text)]),'purposes');
+ if(v.purposes?.length)html+=workflowTable(v.id==='time_series_analysis'?'Contributions by discipline':'Four purposes of analytics',v.id==='time_series_analysis'?['Discipline','Contribution']:['Purpose','What it helps you do'],v.purposes.map(r=>[topicLink(r.target,r.label),asText(r.text)]),'purposes');
  if(full&&defs.length){
   const table=workflowTable('The analytical workflow',['Stage','Activity','Contributors'],defs.map((d,i)=>[topicLink(d.target,(i+1)+'. '+d.label),asText(d.activity),asText(d.contributors)]),'workflowText');
   html+='<details class="mapText"><summary>Workflow in text</summary>'+table+'</details>';
@@ -668,9 +679,77 @@ function introDetail(v){
  unique.delete(v.intro);
  return unique.size?'<div class="topic-explanation">'+[...unique].map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>':''
 }
-function lessonContext(v){return groupIntro(v)+followUp(v)+notesFor(v)+workflows(v)}
+function lessonContext(v){return v.id==='time_series_analysis'?workflows(v)+groupIntro(v)+notesFor(v):groupIntro(v)+followUp(v)+notesFor(v)+workflows(v)}
+function seriesDetail(v){
+ const table=v.reference_table;
+ const reference=table?workflowTable(table.title,table.columns,table.rows.map(row=>row.map(esc)),'acfReference'):'';
+ if(v.ar_explorer)return '<div class="tsLab" data-series-plot="path"><h2>Persistence and random shocks</h2><p>Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-1" max="1" step="0.05" value="0.8"></label><label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="0"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
+ if(table&&v.id==='autocorrelation_pacf')return reference+'<div class="tsLab" data-series-plot="acf"><h2>Sample correlations</h2><p>Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-0.95" max="0.95" step="0.05" value="0.8"></label><label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
+ return reference
+}
+function activateSeriesLab(el){
+ const [phi,amount]=el.querySelectorAll('input'),sample=el.dataset.seriesPlot==='acf';
+ function draw(){
+  const p=+phi.value,n=+amount.value;
+  let seed=714;
+  function uniform(){seed=seed*16807%2147483647;return seed/2147483647}
+  function shock(){return Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform())}
+  const out=el.querySelector('output');
+  let s='',desc='';
+  if(!sample){
+   const means=[10],path=[10];
+   for(let h=1;h<=20;h++){means.push(means[h-1]*p);path.push(path[h-1]*p+n*shock())}
+   const bound=Math.max(10,Math.ceil(Math.max(...path.map(Math.abs))/5)*5);
+   const points=a=>a.map((y,i)=>(56+31*i)+','+(133-97*y/bound)).join(' ');
+   s='<path d="M56 36V230 M56 133H676" stroke="#7191a6"/>';
+   for(const v of [-bound,0,bound])s+='<text x="46" text-anchor="end" y="'+(139-97*v/bound)+'">'+v+'</text>';
+   for(let h=0;h<=20;h+=5)s+='<text x="'+(56+31*h)+'" y="252" text-anchor="middle">'+h+'</text>';
+   if(n)s+='<polyline stroke="#ad4926" stroke-width="3" fill="none" points="'+points(path)+'"/>';
+   s+='<polyline stroke="#155984" stroke-width="4" fill="none" points="'+points(means)+'"/><text x="56" y="21" fill="#155984">Conditional mean</text><text x="420" y="21" fill="#ad4926">'+(n?'Simulated path':'No random shocks')+'</text><text x="365" y="275" text-anchor="middle">Horizon in steps</text>';
+   desc='φ = '+p.toFixed(2)+' · SD = '+n.toFixed(2)+' · At step 20 the mean is '+means[20].toFixed(2)+' and this path reaches '+path[20].toFixed(2)+'.';
+  }else{
+   let x=0,values=[];
+   for(let i=0;i<n+200;i++){x=p*x+shock();if(i>=200)values.push(x)}
+   const mean=values.reduce((a,b)=>a+b)/n,centered=values.map(v=>v-mean);
+   const ac=[1],pa=[1],sum=centered.reduce((a,b)=>a+b*b,0);
+   let coefs=[],variance=1;
+   // Biased sample autocovariances and the Levinson-Durbin recursion.
+   for(let k=1;k<=12;k++){
+    let cross=0;
+    for(let i=k;i<n;i++)cross+=centered[i]*centered[i-k];
+    ac.push(cross/sum);
+    const last=(ac[k]-coefs.reduce((total,c,j)=>total+c*ac[k-1-j],0))/variance;
+    pa.push(last);
+    coefs=coefs.map((c,j)=>c-last*coefs[k-2-j]).concat(last);
+    variance*=1-last*last;
+   }
+   const limit=1.96/Math.sqrt(n);
+   [ac,pa].forEach((a,j)=>{
+    const left=44+j*350,color=j?'#007569':'#215b91';
+    s+='<text x="'+left+'" y="24" fill="'+color+'">'+(j?'PACF':'ACF')+'</text>';
+    for(const level of [-1,-limit,0,limit,1]){
+     const y=137-level*96;
+     s+='<path d="M'+left+' '+y+'h300" stroke="'+(Math.abs(level)===limit?'#ad4926':'#91abba')+'" '+(Math.abs(level)===limit?'stroke-dasharray="6 3"':'')+'/>';
+     if(Number.isInteger(level))s+='<text x="'+(left-6)+'" y="'+(y+6)+'" text-anchor="end">'+level+'</text>'
+    }
+    for(let k=1;k<=12;k++){
+     const x=left+25*k-13,y=137-96*a[k];
+     s+='<path d="M'+x+' 137V'+y+'" stroke="'+color+'" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/><text text-anchor="middle" x="'+x+'" y="254">'+k+'</text>'
+    }
+   });
+   desc='φ = '+p.toFixed(2)+' · n = '+n+' · White-noise limits ±'+limit.toFixed(3)+' · Lag 2 ACF '+ac[2].toFixed(3)+' · Lag 2 PACF '+pa[2].toFixed(3)+'.';
+   s+='<text x="360" y="276" text-anchor="middle">Lag</text>';
+  }
+  el.querySelector('.tsPlot').innerHTML='<svg role="img" aria-label="'+esc(desc)+'" viewBox="0 0 720 284" font-size="17" fill="#12354c">'+s+'</svg>';
+  out.textContent=desc
+ }
+ el.oninput=draw;
+ el.querySelector('button').onclick=()=>{phi.value=phi.defaultValue;amount.value=amount.defaultValue;draw()};
+ draw()
+}
+
 function afterGraphic(v){
- return mapLabel(v)+explanation(v)+lessonContext(v);
+ return mapLabel(v)+seriesDetail(v)+explanation(v)+lessonContext(v);
 }
 function continueHere(v){
  const x=v.gap.continue;if(!x)return '';
@@ -722,7 +801,7 @@ function mountFlow(i,open){
   if(s.target===v.id)return '<span class="stageCell"'+selected+'>'+label+'</span>';
   return '<a data-flow="1" class="stageCell" href="#'+esc(s.target)+'"'+selected+'>'+label+'</a>'
  }).join('');
- slot.innerHTML='<div class="stageGrid">'+cells+'</div><p class="stageCaption">'+(v.workflow_stages?.length?'Highlighted stages apply to this lesson. ':'')+'<a data-flow="1" href="#'+esc(flow.source)+'">Data Disciplines in action</a> · Stages can repeat or overlap.</p>'
+ slot.innerHTML='<div class="stageGrid">'+cells+'</div><p class="stageCaption">'+(v.workflow_stages?.length?'Highlighted stages apply to this topic. ':'')+'<a data-flow="1" href="#'+esc(flow.source)+'">Data Disciplines in action</a> · Stages can repeat or overlap.</p>'
 }
 function installFlow(){
  all.forEach((v,i)=>{
@@ -930,6 +1009,7 @@ for(const page of pages){
   if(!related.querySelector('a'))related.remove();
  }
 }
+pane.querySelectorAll('.tsLab').forEach(activateSeriesLab);
 quickAccess();installFlow();bindAreas();
 
 function addAtlasExercises(){
@@ -1002,7 +1082,7 @@ function active(i){
  let v=all[i];if(v===current)return;current=v;
  document.title=v.seo?.title||v.name+' · The Data Atlas';
  document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
- $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(seriesByLesson.has(v.id)?['<span>'+esc(seriesByLesson.get(v.id).name)+'</span>']:[]),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
+ $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(seriesByLesson.has(v.id)&&seriesByLesson.get(v.id).heading_target!==v.id?['<span>'+esc(seriesByLesson.get(v.id).name)+'</span>']:[]),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
  downloads(v);
  $('position').textContent=(i+1)+' / '+all.length;
 

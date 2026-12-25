@@ -185,7 +185,7 @@ for v,parents in pages:
  lastmod=v['editorial'].get('sitemap_lastmod_on',o.get('modified_time'))
  if lastmod:ET.SubElement(entry,'lastmod').text=lastmod
  img='../'+o['image_path'];label=' '.join('#'+x for x in tags)
- gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View lesson</a> · <a href="../{pin["image_path"]}">Pinterest preview</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
+ gallery.append(f'<article><a href="{img}"><img loading="lazy" src="{img}" alt="{esc(o["image_alt"])}"></a><p><strong>{esc(s["title"])}</strong><br>{esc(label)}</p><p><a href="../index.html#{k}">View topic</a> · <a href="../{pin["image_path"]}">Pinterest preview</a> · Artwork from {esc(byid[o["source_subject"]]["name"])}</p></article>')
  audit.append([k,s['title'],s['description'],url,o['image_url'],o['image_alt'],o['source_subject'],label])
 ET.ElementTree(xml).write(out/'sitemap-atlas.xml',encoding='utf-8',xml_declaration=True)
 (out/'gallery.html').write_text('\n'.join(gallery)+'</main></html>',encoding='utf-8')
@@ -227,9 +227,14 @@ def grouped_citations(row):
   further.append('<section class="claimRow '+('claimChoice' if note.get('role')=='atlas' else '')+'"><h3>'+title+'</h3><p>'+text+' '+sources(tags)+'</p></section>')
  if row['id']=='data_disciplines':
   inline.append('<details><summary>Workflow in text</summary><ol>'+''.join('<li>'+subject(x['target'],x['label'])+' · '+esc(x['activity'])+' ('+esc(x['contributors'])+')</li>'for x in D['workflow_map']['stage_definitions'])+'</ol></details>')
+ if row['id']=='time_series_analysis':
+  inline.append('<section><h2>Contributions by discipline</h2><dl>'+''.join('<dt>'+subject(x['target'],x['label'])+'</dt><dd>'+esc(x['text'])+'</dd>' for x in row['purposes'])+'</dl></section>')
+ if row.get('reference_table'):
+  t=row['reference_table']
+  inline.append('<table><caption>'+esc(t['title'])+'</caption><thead><tr>'+''.join('<th scope="col">'+esc(c)+'</th>' for c in t['columns'])+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+esc(c)+'</td>' for c in r)+'</tr>' for r in t['rows'])+'</tbody></table>')
  for key in row.get('group_links',[]):
   g=next(g for c in D['chapters'] for g in c.get('lesson_groups',[]) if g['id']==key)
-  inline.append('<section id="'+esc(key)+'"><h2>'+esc(g['name'])+'</h2><ol>'+''.join('<li>'+subject(t,byid[t]['menu_title'])+'</li>'for t in g['lessons'])+'</ol></section>')
+  inline.append('<section id="'+esc(key)+'"><h2>'+esc(g['name'])+'</h2><ol>'+''.join('<li>'+subject(t,byid[t].get('menu_title',byid[t]['name']))+'</li>'for t in [*g['lessons'],*g.get('shortcuts',[])])+'</ol></section>')
  for t in row.get('study_topics',[]):
   refs=[dict(label=r['provider']+' · '+r['name'],url=r['url'])for r in t['readings']]
   inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+' '+sources(refs)+'</p></section>')
@@ -254,3 +259,15 @@ for record,_ in pages:
 
 check_outputs(root, byid)
 print('Verified all introductions, head dates, JSON-LD and sitemap entries.')
+
+# Host fallback for previous canonical paths. Use server redirects when available.
+alias_dir=out/'aliases'
+alias_dir.mkdir(exist_ok=True)
+for old,new in D.get('page_aliases',{}).items():
+ assert re.fullmatch(r'[a-zA-Z0-9_-]+',old) and old not in byid and new in byid
+ dest=byid[new]['seo']['canonical_url']
+ markup=('<!doctype html><meta charset="utf-8"><title>Atlas topic moved</title>'
+         '<meta name="robots" content="noindex"><link rel="canonical" href="'+esc(dest)+'">'
+         '<script>location.replace('+json.dumps(dest)+'+location.search+location.hash)</script>'
+         '<a href="'+esc(dest)+'">'+esc(byid[new]['name'])+'</a>')
+ (alias_dir/(old+'.html')).write_text(markup,encoding='utf-8')

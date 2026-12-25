@@ -1,5 +1,5 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
+import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages, exampleTechnologies } from "./build-atlas-pages.ts";
 
@@ -8,6 +8,13 @@ Deno.test("Atlas display choices use example section technologies", async () => 
   const technologies = exampleTechnologies(catalog.sections, createStaticAtlasRenderer(catalog).pages);
   if (technologies.includes("Publishing") || !technologies.includes("Shell")) {
     throw new Error(`Unexpected Atlas display technologies: ${technologies.join(", ")}`);
+  }
+});
+
+Deno.test("Atlas search normalizes spelling and box-plot variants", () => {
+  for (const [left, right] of [["Boxplot", "box plots"], ["modelling", "modeling"], ["colour", "color"],
+    ["visualisation", "visualization"], ["neighbourhood", "neighborhood"]]) {
+    if (normalizeAtlasSearch(left) !== normalizeAtlasSearch(right)) throw new Error(`Search mismatch: ${left}, ${right}`);
   }
 });
 

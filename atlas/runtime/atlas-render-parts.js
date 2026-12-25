@@ -212,9 +212,10 @@ function lessonContext(v){
  const groups=(v.group_links||[]).map(id=>{
   const group=lessonGroups.get(id);
   if(!group)throw new Error(`Unknown lesson group ${id}`);
+  const further=(group.further_topics||[]).map(id=>studyLink(id)).join(' · ');
   return '<section id="'+esc(id)+'" tabindex="-1"><h2>'+esc(group.name)+'</h2><ol>'+[...group.lessons,...(group.context_links||[])].map(id=>{
    const page=byId.get(id);if(!page)throw new Error(`Unknown topic ${id}`);return '<li>'+link(page,page.menu_title||page.name)+'</li>';
-  }).join('')+'</ol></section>';
+  }).join('')+'</ol>'+(further?'<p class="studyLinks"><b>Further Reading:</b> '+further+'</p>':'')+'</section>';
  }).join('');
  const definitions=catalog.workflow_map?.stage_definitions||[];
  const table=(title,head,rows)=>'<div class="atlasWorkflow"><table><caption>'+esc(title)+'</caption><thead><tr>'+head.map(text=>'<th scope="col">'+esc(text)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td data-label="'+esc(head[i])+'">'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';

@@ -1,6 +1,13 @@
 const escape = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+export function normalizeAtlasSearch(value) {
+  return String(value).toLowerCase()
+    .replace(/(visual|general|standard|optim|normal|harmon|special|categor|random|organ|summar|recogn|author|regular|priorit|material)is(ation|ations|e|es|ed|ing)\b/g, "$1iz$2")
+    .replace(/\bbox[ -]?plots?\b/g, "boxplot").replace(/\bmodelling\b/g, "modeling")
+    .replace(/\bneighbour/g, "neighbor").replace(/\bcolour/g, "color");
+}
+
 export function atlasBreadcrumb(data, id) {
   const page = data.pages.find((entry) => entry.id === id);
   if (!page) throw new Error(`Unknown breadcrumb topic: ${id}`);

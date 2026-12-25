@@ -10,7 +10,7 @@ const KEY = "e3607a8c4981429b12a5b79e01595424";
 const BRANCH = "indexnow-state";
 const STATE_FILE = "manifest.json";
 const API = "https://api.indexnow.org/indexnow";
-const RECONCILIATION = new URL("./reconciliation.json", import.meta.url);
+const SUBMISSION_HOLD = "IndexNow submission is paused: the existing fingerprints must be migrated against the last successfully processed deployment and the resulting changes reviewed.";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const git = promisify(execFile);
 
@@ -97,7 +97,7 @@ export async function createOrphanState(remote, content, token) {
 }
 
 async function saveState(manifest, sha, createState) {
-  const raw = `${JSON.stringify({ version: manifest.version, pages: manifest.pages, reconciled_v234: true }, null, 2)}\n`;
+  const raw = `${JSON.stringify({ version: manifest.version, pages: manifest.pages }, null, 2)}\n`;
   const content = Buffer.from(raw).toString("base64");
   if (sha) {
     await github("PUT", `/contents/${STATE_FILE}`, {
@@ -126,6 +126,7 @@ async function waitForDeployment(expected) {
 }
 
 export async function run(site, createState = createOrphanState, compare = audit) {
+  if (SUBMISSION_HOLD) throw new Error(SUBMISSION_HOLD);
   if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY ||
       !process.env.GITHUB_RUN_ID || !process.env.GITHUB_RUN_ATTEMPT) {
     throw new Error("IndexNow submission must run in GitHub Actions with repository credentials");
@@ -141,12 +142,7 @@ export async function run(site, createState = createOrphanState, compare = audit
   const previous = await loadState();
   const diff = await compare(previous.manifest, current);
   if (!diff.urls.length) {
-    if (diff.reconciled.length || (previous.manifest && previous.manifest.reconciled_v234 !== true)) {
-      await saveState(current, previous.sha, createState);
-      console.log("Submitted: 0; reconciled manifest saved.");
-    } else {
-      console.log("Submitted: 0; manifest remains unchanged.");
-    }
+    console.log("Submitted: 0; manifest remains unchanged.");
     return;
   }
   await submit(diff.urls);
@@ -155,22 +151,10 @@ export async function run(site, createState = createOrphanState, compare = audit
 }
 
 export async function audit(previous, current) {
-  let pairs = {};
-  if (previous?.reconciled_v234 !== true) {
-    const reconciliation = JSON.parse(await readFile(RECONCILIATION, "utf8"));
-    if (reconciliation.version !== 1 || !reconciliation.pages || typeof reconciliation.pages !== "object" ||
-        Array.isArray(reconciliation.pages)) throw new Error("Invalid IndexNow reconciliation");
-    for (const [url, pair] of Object.entries(reconciliation.pages)) {
-      const parsed = new URL(url);
-      if (parsed.origin !== ORIGIN || parsed.search || parsed.hash ||
-          !pair || !/^[a-f0-9]{64}$/.test(pair.previous) || !/^[a-f0-9]{64}$/.test(pair.current) ||
-          pair.previous === pair.current) throw new Error(`Invalid IndexNow reconciliation entry: ${url}`);
-    }
-    pairs = reconciliation.pages;
-  }
-  const diff = changes(previous, current, pairs);
-  const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length - diff.reconciled.length;
-  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; reconciled: ${diff.reconciled.length}; candidates: ${diff.urls.length}`);
+  console.log("Legacy fingerprint comparison only; these changes are not approved for submission.");
+  const diff = changes(previous, current);
+  const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length;
+  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; unreviewed: ${diff.urls.length}`);
   for (const url of diff.added) console.log(`NEW ${url}`);
   for (const url of diff.modified) console.log(`MODIFIED ${url}`);
   for (const url of diff.deleted) console.log(`DELETED ${url}`);
@@ -187,18 +171,21 @@ async function preview(site) {
 }
 
 export async function localPreview(site, readPrevious = async () => {
-  const { stdout } = await git("git", ["show", "refs/remotes/origin/indexnow-state:manifest.json"], {
-    maxBuffer: 10 * 1024 * 1024,
+  const repository = process.env.GITHUB_REPOSITORY || "luxpaparazzi/data-science.lu";
+  const response = await request(`https://api.github.com/repos/${repository}/contents/${STATE_FILE}?ref=${BRANCH}`, {
+    headers: {
+      accept: "application/vnd.github+json",
+      ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
+    },
   });
-  return JSON.parse(stdout);
+  if (!response.ok) throw new Error(`Could not read the latest IndexNow state: HTTP ${response.status}`);
+  const file = await response.json();
+  if (file.encoding !== "base64" || !file.content) throw new Error("Invalid latest IndexNow manifest response");
+  return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
 }) {
-  console.log("IndexNow local preview uses the cached origin/indexnow-state reference; it may be out of date.");
+  console.log("IndexNow local preview reads the latest published state without modifying it.");
   const previous = await readPrevious();
   const current = await buildManifest(site);
-  const raw = changes(previous, current);
-  console.log(`Before reconciliation: new ${raw.added.length}; modified ${raw.modified.length}; deleted ${raw.deleted.length}.`);
-  for (const url of raw.added) console.log(`NEW ${url}`);
-  for (const url of raw.deleted) console.log(`DELETED ${url}`);
   return audit(previous, current);
 }
 

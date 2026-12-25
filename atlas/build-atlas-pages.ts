@@ -1,5 +1,5 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
+import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { toolItems } from "./runtime/atlas-tools.js";
 
@@ -97,15 +97,17 @@ type SearchTopic = {
   courses?: unknown; videos?: unknown; wiki?: unknown; books?: unknown; youtube?: unknown; datacamp?: unknown;
   linkedin_learning?: unknown; gap?: unknown; intro?: unknown; explanation?: unknown; seo?: unknown;
   notes?: unknown; study_topics?: unknown; menu_title?: unknown; heading?: unknown; search_aliases?: unknown;
-  purposes?: unknown; workflow_example?: unknown; reference_table?: unknown;
+  purposes?: unknown; workflow_example?: unknown; reference_table?: unknown; diagram_terms?: unknown;
+  worked_example?: unknown; examples?: { title?: string }[];
 };
-const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, JSON.stringify([
+const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, normalizeAtlasSearch(JSON.stringify([
   page.name, page.id === catalog.tool_directory.subject ? catalog.tool_catalogue : null, toolItems(catalog, page),
   page.reading, page.readings, page.courses, page.videos, page.wiki, page.books, page.youtube, page.datacamp,
   page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
   page.notes, page.study_topics, page.menu_title, page.heading, page.search_aliases, page.purposes,
-  page.workflow_example, page.reference_table,
-]).toLowerCase()]));
+  page.workflow_example, page.reference_table, page.diagram_terms, page.worked_example,
+  page.examples?.map((example) => example.title),
+]))]));
 const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));
 const technologies = exampleTechnologies(catalog.sections, renderer.pages);
 const displayOptions = [...new Set([...technologies, "Tools", "External resources"])];

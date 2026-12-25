@@ -1,5 +1,5 @@
 import { createAtlasArt } from "/assets/atlas-art.js";
-import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
+import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
 import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
 import { initializeExperiments, initializeSeriesLabs } from "/assets/atlas-experiments.js";
@@ -158,7 +158,7 @@ if (config.topicBase === "/data-atlas/") {
 }
 
 function drawNavigation() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = normalizeAtlasSearch(searchInput.value.trim());
   if (Boolean(query) !== searching) {
     searchState.roots.clear();
     searchState.chapters.clear();

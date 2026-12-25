@@ -170,6 +170,7 @@ Deno.test("Atlas v243 renders the time-series chapter, project tabs and independ
   if (renderer.pages.length !== 210 ||
       !overview.includes('id="series_fundamentals"') ||
       !overview.includes('/data-atlas/time_series_visualization/') ||
+      !overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--autocorrelation-and-lag-plots') ||
       !overview.includes('Contributions by discipline') ||
       !overview.includes('<th scope="col">Discipline</th>') ||
       !forecasting.includes('id="rolling_origin_validation"') ||

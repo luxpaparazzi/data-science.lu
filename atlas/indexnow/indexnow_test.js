@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { buildManifest, changes, ORIGIN } from "./manifest.js";
-import { audit, createOrphanState, localPreview, submit, run } from "./submit.js";
+import { createOrphanState, localPreview, submit, run } from "./submit.js";
 import { acceptedFromLog, reportLastDeployment } from "./last-deployment.js";
 
 const git = promisify(execFile);
@@ -118,27 +118,24 @@ test("local preview compares the build without submitting or modifying state", a
   assert.deepEqual(Object.keys(previous.pages), [`${ORIGIN}/lesson/`]);
 });
 
-test("reconciliation skips only exact approved fingerprint transitions", () => {
-  const url = `${ORIGIN}/lesson/`, added = `${ORIGIN}/new/`;
-  const previous = { version: 1, pages: { [url]: "a".repeat(64) } };
-  const current = { version: 1, pages: { [url]: "b".repeat(64), [added]: "d".repeat(64) } };
-  const reviewed = { [url]: { previous: "a".repeat(64), current: "b".repeat(64) } };
-  const diff = changes(previous, current, reviewed);
-  assert.deepEqual(diff.reconciled, [url]);
-  assert.deepEqual(diff.urls, [added]);
-  assert.deepEqual(changes(previous, { ...current, pages: { [url]: "c".repeat(64) } }, reviewed).modified, [url]);
-  assert.deepEqual(changes({ version: 1, pages: { [url]: "c".repeat(64) } }, current, reviewed).modified, [url]);
-  assert.deepEqual(changes(current, current, reviewed).urls, []);
-});
-
-test("processed reconciliation is never reapplied to a later change", async (t) => {
+test("local preview reads the latest published state and does not fall back on failure", async (t) => {
   t.mock.method(console, "log", () => {});
-  const rules = JSON.parse(await readFile(new URL("./reconciliation.json", import.meta.url), "utf8"));
-  const [url, pair] = Object.entries(rules.pages)[0];
-  const previous = { version: 1, pages: { [url]: pair.previous } };
-  const current = { version: 1, pages: { [url]: pair.current } };
-  assert.deepEqual((await audit(previous, current)).reconciled, [url]);
-  assert.deepEqual((await audit({ ...previous, reconciled_v234: true }, current)).modified, [url]);
+  const f = await fixture(t);
+  await f.page("lesson");
+  await f.sitemap(["lesson"]);
+  const previous = await buildManifest(f.root);
+  let fail = false, calls = 0;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    calls++;
+    assert.match(String(url), /\/contents\/manifest\.json\?ref=indexnow-state$/);
+    return fail ? new Response("", { status: 403 }) : Response.json({
+      encoding: "base64", content: Buffer.from(JSON.stringify(previous)).toString("base64"),
+    });
+  });
+  assert.deepEqual((await localPreview(f.root)).urls, []);
+  fail = true;
+  await assert.rejects(localPreview(f.root), /latest IndexNow state: HTTP 403/);
+  assert.equal(calls, 2);
 });
 
 test("ignores cosmetic markup and generated timestamps, but detects related data and infographic changes", async (t) => {
@@ -310,62 +307,10 @@ test("batches mocked requests, retries transient failures and accepts 200 and 20
   await assert.rejects(submit([`${ORIGIN}/`], async () => new Response("bad", { status: 400 })), /HTTP 400/);
 });
 
-test("mock submissions persist only on success and skip unchanged deployments", async (t) => {
-  t.mock.method(console, "log", () => {});
-  const f = await fixture(t);
-  await f.page("lesson");
-  await f.sitemap(["lesson"]);
-  await f.write("indexnow-deployment.txt", "123-1");
-  const previousEnv = { ...process.env };
-  Object.assign(process.env, {
-    GITHUB_ACTIONS: "true", GH_TOKEN: "test", GITHUB_REPOSITORY: "owner/repo",
-    GITHUB_SHA: "abc", GITHUB_RUN_ID: "123", GITHUB_RUN_ATTEMPT: "1",
-  });
-  const originalFetch = globalThis.fetch;
-  t.after(() => { globalThis.fetch = originalFetch; process.env = previousEnv; });
-  let saved, submitted = 0, fail = false, writes = 0;
-  globalThis.fetch = async (input, options = {}) => {
-    const url = String(input), method = options.method ?? "GET";
-    if (url.startsWith(`${ORIGIN}/indexnow-deployment.txt`)) return new Response("123-1");
-    if (url.startsWith(`${ORIGIN}/e3607a8c4981429b12a5b79e01595424.txt`)) return new Response("e3607a8c4981429b12a5b79e01595424");
-    if (url === "https://api.indexnow.org/indexnow") {
-      submitted++;
-      return new Response("", { status: fail ? 400 : 200 });
-    }
-    if (url.endsWith("/git/ref/heads/indexnow-state")) return saved ? Response.json({ object: { sha: "state" } }) : new Response("", { status: 404 });
-    if (url.includes("/contents/manifest.json?")) return Response.json({ sha: "blob", encoding: "base64", content: saved });
-    if (url.endsWith("/contents/manifest.json") && method === "PUT") {
-      saved = JSON.parse(options.body).content;
-      writes++;
-      return Response.json({});
-    }
-    throw new Error(`Unexpected request: ${method} ${url}`);
-  };
-  const createState = async (_remote, content) => { saved = Buffer.from(content).toString("base64"); writes++; };
-  await run(f.root, createState);
-  assert.equal(submitted, 1);
-  assert.equal(writes, 1);
-  process.env.GITHUB_RUN_ATTEMPT = "2";
-  await run(f.root, createState);
-  assert.equal(submitted, 1);
-  await f.page("lesson", "Changed");
-  fail = true;
-  await assert.rejects(run(f.root, createState), /IndexNow HTTP 400/);
-  assert.equal(writes, 1);
-  const original = JSON.parse(Buffer.from(saved, "base64").toString("utf8"));
-  assert.equal(original.reconciled_v234, true);
-
-  const legacy = { version: original.version, pages: original.pages };
-  saved = Buffer.from(JSON.stringify(legacy)).toString("base64");
-  const updated = await buildManifest(f.root);
-  const url = `${ORIGIN}/lesson/`;
-  const approved = { [url]: { previous: legacy.pages[url], current: updated.pages[url] } };
-  fail = false;
-  await run(f.root, createState, (previous, current) => changes(previous, current, approved));
-  assert.equal(submitted, 2);
-  assert.equal(writes, 2);
-  assert.equal(JSON.parse(Buffer.from(saved, "base64").toString("utf8")).reconciled_v234, true);
-  await run(f.root, createState);
-  assert.equal(submitted, 2);
-  assert.equal(writes, 2);
+test("holds IndexNow submission and leaves state untouched until semantic migration", async (t) => {
+  let requests = 0, writes = 0;
+  t.mock.method(globalThis, "fetch", async () => { requests++; throw new Error("Unexpected network request"); });
+  await assert.rejects(run("unused", async () => { writes++; }), /submission is paused.*migrated/);
+  assert.equal(requests, 0);
+  assert.equal(writes, 0);
 });

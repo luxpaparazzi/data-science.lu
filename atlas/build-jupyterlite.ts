@@ -74,3 +74,25 @@ const recovery = `
 `;
 await Deno.writeTextFile(`${output}/atlas-config-v232.js`, config.replace(hook, hook + recovery));
 await Deno.writeTextFile(entryPath, entry.replace(original, replacement));
+
+async function noindexJupyterLiteHtml(directory: string): Promise<void> {
+  for await (const entry of await Deno.readDir(directory)) {
+    const file = `${directory}/${entry.name}`;
+    if (entry.isDirectory) await noindexJupyterLiteHtml(file);
+    else if (entry.isFile && entry.name.toLowerCase().endsWith(".html")) {
+      let html = await Deno.readTextFile(file);
+      html = html.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, "");
+      if (/<head\b[^>]*>/i.test(html)) {
+        html = html.replace(/<head\b[^>]*>/i, (head) =>
+          `${head}<meta name="robots" content="noindex,nofollow">`);
+      } else if (/<html\b[^>]*>/i.test(html)) {
+        html = html.replace(/<html\b[^>]*>/i, (htmlTag) =>
+          `${htmlTag}<head><meta name="robots" content="noindex,nofollow"></head>`);
+      } else {
+        html = `<head><meta name="robots" content="noindex,nofollow"></head>\n${html}`;
+      }
+      await Deno.writeTextFile(file, html);
+    }
+  }
+}
+await noindexJupyterLiteHtml(output);

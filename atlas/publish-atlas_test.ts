@@ -60,6 +60,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const standaloneScript = "const url = '/demos/luxembourg-population';";
     await write("assets/data_atlas/Demo-Luxembourg-Population/index.html", standaloneIndex);
     await write("assets/data_atlas/Demo-Luxembourg-Population/demo.js", standaloneScript);
+    await write("assets/data_atlas/Demo-Luxembourg-Population/benchmark.html",
+      "<html><head><title>Browser benchmark</title></head><body>Benchmark</body></html>");
+    await write("assets/data_atlas/Demo-Luxembourg-Population/source/report.html",
+      "<html><head><title>Source report</title></head><body>Source</body></html>");
     await write("assets/data_atlas/demos/luxembourg-population/index.html", standaloneIndex);
     await write("_site/assets/data_atlas/demos/luxembourg-population/index.html", standaloneIndex);
     await write("_site/assets/data_atlas/infographics.json", JSON.stringify(source));
@@ -221,6 +225,17 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !outputHtml.includes('rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population/"') ||
           !outputHtml.includes('property="og:url" content="https://www.data-science.lu/demos/luxembourg-population/"')) {
         throw new Error(`Incorrect standalone demo metadata: ${path}`);
+      }
+    }
+    for (const path of [
+      "Demo-Luxembourg-Population/benchmark.html",
+      "Demo-Luxembourg-Population/source/report.html",
+    ]) {
+      const sourceHtml = await Deno.readTextFile(`${root}/assets/data_atlas/${path}`);
+      const outputHtml = await Deno.readTextFile(`${root}/_site/assets/data_atlas/${path}`);
+      if (sourceHtml.includes("noindex,nofollow") ||
+          !outputHtml.includes('name="robots" content="noindex,nofollow"')) {
+        throw new Error(`Standalone demo HTML must remain source-owned and become noindex: ${path}`);
       }
     }
     if (await Deno.readTextFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/demo.js`) !== standaloneScript ||

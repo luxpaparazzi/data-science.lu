@@ -64,6 +64,42 @@ async function checkRedirects(directory: string, relative = ""): Promise<void> {
 }
 await checkRedirects(root);
 
+async function checkStandaloneCrawlerPolicy(directory: string, relative = ""): Promise<void> {
+  try {
+    for await (const entry of Deno.readDir(directory)) {
+      const path = relative ? `${relative}/${entry.name}` : entry.name;
+      if (!relative && (entry.name === "index.html" || entry.name === "metadata" || entry.name === "templates" ||
+          entry.name === "website-changes" || entry.name === "quality-checks")) continue;
+      if (entry.isDirectory) {
+        await checkStandaloneCrawlerPolicy(`${directory}/${entry.name}`, path);
+      } else if (entry.isFile && entry.name.toLowerCase().endsWith(".html")) {
+        const html = await Deno.readTextFile(`${directory}/${entry.name}`);
+        const head = html.split(/<\/head>/i)[0];
+        const robots = tags(head, "meta")
+          .filter((tag) => tag.get("name") === "robots").map((tag) => tag.get("content")?.toLowerCase());
+        if (robots.length !== 1 || !robots[0]?.includes("noindex")) {
+          fail(`Standalone HTML missing noindex: /${path}`);
+        }
+      }
+    }
+  } catch (error) {
+    if (!(error instanceof Deno.errors.NotFound || error instanceof Deno.errors.NotADirectory)) throw error;
+  }
+}
+await checkStandaloneCrawlerPolicy(`${root}/assets/data_atlas/Demo-Luxembourg-Population`);
+await checkStandaloneCrawlerPolicy(`${root}/assets/data_atlas`);
+await checkStandaloneCrawlerPolicy(`${root}/jupyterlite`);
+
+const robots = await Deno.readTextFile(`${root}/robots.txt`);
+for (const disallow of [
+  "/assets/",
+  "/jupyterlite/",
+]) {
+  if (!new RegExp(`^\\s*Disallow:\\s*${disallow.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}\\s*$`, "im").test(robots)) {
+    fail(`Missing robots.txt disallow: ${disallow}`);
+  }
+}
+
 for (const url of urls) {
   const parsed = new URL(url);
   if (!parsed.pathname.endsWith("/") && await exists(`${root}${decodeURIComponent(parsed.pathname)}/index.html`)) {

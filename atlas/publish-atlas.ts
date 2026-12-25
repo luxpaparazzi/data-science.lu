@@ -668,6 +668,30 @@ await publishFiles(
   "assets/data_atlas/Demo-Luxembourg-Population",
   "_site/assets/data_atlas/Demo-Luxembourg-Population",
 );
+async function noindexAssetHtml(directory: string): Promise<void> {
+  for await (const entry of Deno.readDir(directory)) {
+    const file = `${directory}/${entry.name}`;
+    if (directory === "_site/assets/data_atlas" && entry.name === "index.html") continue;
+    if (directory === "_site/assets/data_atlas" && entry.name === "metadata") continue;
+    if (entry.isDirectory) {
+      await noindexAssetHtml(file);
+    } else if (entry.isFile && entry.name.toLowerCase().endsWith(".html")) {
+      let html = await Deno.readTextFile(file);
+      html = html.replace(/<meta\b(?=[^>]*\bname=["']robots["'])[^>]*>/gi, "");
+      if (/<head\b[^>]*>/i.test(html)) {
+        html = html.replace(/<head\b[^>]*>/i, (head) =>
+          `${head}<meta name="robots" content="noindex,nofollow">`);
+      } else if (/<html\b[^>]*>/i.test(html)) {
+        html = html.replace(/<html\b[^>]*>/i, (htmlTag) =>
+          `${htmlTag}<head><meta name="robots" content="noindex,nofollow"></head>`);
+      } else {
+        html = `<head><meta name="robots" content="noindex,nofollow"></head>\n${html}`;
+      }
+      await Deno.writeTextFile(file, html);
+    }
+  }
+}
+await noindexAssetHtml("_site/assets/data_atlas");
 await Deno.copyFile(
   "assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs",
   "_site/assets/population-share-demo.js",

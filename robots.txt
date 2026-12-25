@@ -1,22 +1,20 @@
 User-agent: facebookexternalhit
 User-agent: Facebot
 Allow: /
+Allow: /assets/social/
 Disallow: /retired-code-snippets
 Disallow: /archive/
-Disallow: /assets/data_atlas/index.html
-Disallow: /assets/data_atlas/compare.html
-Disallow: /assets/data_atlas/metadata/
-Disallow: /assets/data_atlas/sample_data/
+Disallow: /assets/
+Disallow: /jupyterlite/
 Disallow: /sample_data/
 
 User-agent: *
 Allow: /
+Allow: /assets/social/
 Disallow: /retired-code-snippets
 Disallow: /archive/
-Disallow: /assets/data_atlas/index.html
-Disallow: /assets/data_atlas/compare.html
-Disallow: /assets/data_atlas/metadata/
-Disallow: /assets/data_atlas/sample_data/
+Disallow: /assets/
+Disallow: /jupyterlite/
 Disallow: /sample_data/
 
 Sitemap: https://www.data-science.lu/sitemap.xml

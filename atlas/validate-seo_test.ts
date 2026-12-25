@@ -63,7 +63,10 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     await write("_site/sharable-pages.html", '<meta name="robots" content="noindex,follow">');
     for (const prefix of ["", "fr/", "de/"]) await write(`_site/${prefix}demo.html`, '<meta name="robots" content="noindex,follow">');
     await write("_site/assets/atlas-reader.html", '<meta name="robots" content="noindex,follow">');
-    await write("_site/robots.txt", "User-agent: *\nAllow: /\n");
+    await write("_site/robots.txt", "User-agent: *\nAllow: /\n" +
+      "Allow: /assets/social/\n" +
+      "Disallow: /assets/\n" +
+      "Disallow: /jupyterlite/\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
     await write("_site/probe/index.html", "<html></html>");

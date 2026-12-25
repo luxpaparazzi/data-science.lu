@@ -76,12 +76,11 @@ Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
   }
 });
 
-Deno.test("Atlas navigation groups the time-series chapter and retains related shortcuts", async () => {
+Deno.test("Atlas navigation gives v243 topics one home and groups the chapters", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const renderer = createStaticAtlasRenderer(catalog);
   const navigation = {
     chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
-    shortcuts: catalog.shortcuts,
     pages: renderer.pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
       gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string }[] }) => ({
       id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
@@ -92,8 +91,17 @@ Deno.test("Atlas navigation groups the time-series chapter and retains related s
   if (!html.includes('data-tree-chapter="time-series" open') ||
       !html.includes('data-tree-group="forecasting_methods" open') ||
       !html.includes('/data-atlas/time_series_forecasting/') ||
-      !html.includes('class="shortcuts"')) {
-    throw new Error("Missing the time-series chapter, group, lesson or related shortcuts");
+      html.includes('class="shortcuts"') || html.includes('Related lessons') ||
+      html.includes('data-tree-chapter="data-analytics"') ||
+      !html.includes('data-nav-id="data_analytics_introduction"') ||
+      (html.match(/data-nav-id="exploratory_data_analysis"/g) ?? []).length !== 1 ||
+      (html.match(/data-nav-id="time_series_visualization"/g) ?? []).length !== 1 ||
+      !html.includes('<summary><a href="/data-atlas/exploratory_data_analysis/"')) {
+    throw new Error("Incorrect v243 chapter navigation, topic placement or section heading");
+  }
+  const breadcrumb = atlasBreadcrumb(navigation, "time_series_forecasting");
+  if (!breadcrumb.some((item: { name: string }) => item.name === "Forecasting methods")) {
+    throw new Error("The time-series breadcrumb must include its section");
   }
 });
 

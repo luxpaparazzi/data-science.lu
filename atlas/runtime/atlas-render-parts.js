@@ -32,7 +32,7 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
      return '<div class="projectSubject"><h4>'+link(page,page.name)+'</h4><ul>'+stageSteps.filter(step=>step.subject===subject).map(step=>'<li>'+stepLink(step)+'</li>').join('')+'</ul></div>';
     }).join('')+'</section>';
    }).join('');
-   return '<div class="journey stageProject"><h2>Worked project · '+esc(project.title)+'</h2><p>Follow the stages or open any example in its lesson.</p><div class="stageTabs" role="tablist" aria-label="Project stages">'+tabs+'</div>'+panels+'<details><summary>Data and downloads</summary><p><a download href="'+esc(sampleUrl(project.file))+'">Download the local CSV</a> · <a href="'+esc(project.source_url)+'" target="_blank" rel="noopener noreferrer">Official STATEC download</a></p></details></div>';
+   return '<div class="journey stageProject"><h2>Worked project · '+esc(project.title)+'</h2><p>Follow the stages or open any example in its topic.</p><div class="stageTabs" role="tablist" aria-label="Project stages">'+tabs+'</div>'+panels+'<details><summary>Data and downloads</summary><p><a download href="'+esc(sampleUrl(project.file))+'">Download the local CSV</a> · <a href="'+esc(project.source_url)+'" target="_blank" rel="noopener noreferrer">Official STATEC download</a></p></details></div>';
   }
   const rows=steps.filter(step=>step.subject===v.id);
   const placements=[v.population_demo,...(v.population_demo_links||[])].filter(Boolean);
@@ -217,7 +217,7 @@ function lessonContext(v){
   }).join('')+'</ol></section>';
  }).join('');
  const definitions=catalog.workflow_map?.stage_definitions||[];
- const table=(title,head,rows)=>'<div class="atlasWorkflow"><table><caption>'+esc(title)+'</caption><thead><tr>'+head.map(text=>'<th scope="col">'+esc(text)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const table=(title,head,rows)=>'<div class="atlasWorkflow"><table><caption>'+esc(title)+'</caption><thead><tr>'+head.map(text=>'<th scope="col">'+esc(text)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td data-label="'+esc(head[i])+'">'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const mapLinks=v.id===catalog.workflow_map?.source&&v.hotspots?.length?
   '<details class="mapText"><summary>Diagram links</summary><div>'+[...new Set(v.hotspots.map(h=>h.target))].map(id=>{
    const page=byId.get(id);if(!page)throw new Error(`Unknown diagram target ${id}`);return link(page);
@@ -293,7 +293,7 @@ function publishingDemo(v){
    const url=publishingAssetUrl(file.path)+(file.fragment?'#'+encodeURIComponent(file.fragment):'');
    return '<a href="'+esc(url)+'">'+esc(file.name)+'</a>'+(file.source_files||[]).map(source=>'<a href="'+esc(publishingAssetUrl(source))+'">'+esc(source.split('/').at(-1))+'</a>').join('');
   });
-  if(group.include_benchmark)links.push(link(byId.get(d.benchmark),'Benchmark lesson'));
+  if(group.include_benchmark)links.push(link(byId.get(d.benchmark),'Benchmark topic'));
   const body='<p>'+esc(group.text)+'</p><div class="projectFileGrid">'+links.join('')+'</div>';
   return group.additional?'<details class="projectFiles extraExamples"><summary>'+esc(group.title)+'</summary>'+body+'</details>'
    :'<section class="projectFiles publishingDemo"><h2>'+esc(group.title)+'</h2>'+body+'</section>';
@@ -341,7 +341,7 @@ function furtherCards(v){
    const lesson=byId.get(t.lesson_id);
    if(!lesson)throw new Error(`Unknown Further Reading lesson ${t.lesson_id} in ${v.id}`);
    const applications=(t.applications||[]).map(a=>'<div><h4>'+esc(a.industry)+'</h4><p>'+esc(a.description)+'</p></div>').join('');
-   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${notesFor(t)}${applications?'<div class="industryPair">'+applications+'</div>':''}${notesFor(t,true)}${references(t,true)}${toolSection(t)}${topicLinks(t.related_topics,'Related subjects')}<div class="studyLinks"><b>Lesson:</b> ${link(lesson)}${(t.related_lessons||[]).map(id=>{const related=byId.get(id);if(!related)throw new Error('Unknown related lesson '+id);return ' · '+link(related)}).join('')}</div></article>`;
+   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${notesFor(t)}${applications?'<div class="industryPair">'+applications+'</div>':''}${notesFor(t,true)}${references(t,true)}${toolSection(t)}${topicLinks(t.related_topics,'Related subjects')}<div class="studyLinks"><b>Topic:</b> ${link(lesson)}${(t.related_lessons||[]).map(id=>{const related=byId.get(id);if(!related)throw new Error('Unknown related lesson '+id);return ' · '+link(related)}).join('')}</div></article>`;
   }).join('');
  }).join('');
 }

@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from xml.etree import ElementTree
 
 FIELDS = ('created_on', 'first_seen_release', 'creation_basis', 'last_major_update_on',
-          'published_on', 'blog_status', 'split_from', 'sitemap_lastmod_on')
+          'published_on', 'blog_status', 'split_from', 'sitemap_lastmod_on', 'change_summary')
 
 
 def review_key(page):
@@ -17,6 +17,7 @@ def review_key(page):
         return 'absent'
     fields = dict(page['editorial'])
     fields.setdefault('published_on', page['open_graph'].get('published_time'))
+    fields['change_summary'] = json.dumps(fields.get('change_summary'), ensure_ascii=False)
     return '|'.join(fields.get(field) or '-' for field in FIELDS)
 
 
@@ -65,8 +66,8 @@ def validate_record(page, current, today):
         raise ValueError(f'{key} must keep its creation date on same-day edits')
     if published and (published < created or (updated and published > updated)):
         raise ValueError(f'{key} has inconsistent publication chronology')
-    if lastmod and lastmod < (updated or published or created):
-        raise ValueError(f'{key} sitemap predates the page change')
+    if lastmod and lastmod != (updated or published or created):
+        raise ValueError(f'{key} sitemap date differs from editorial history')
     split = e.get('split_from')
     if split and (split == key or split not in current):
         raise ValueError(f'{key} has an invalid split source')

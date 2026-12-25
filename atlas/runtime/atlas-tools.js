@@ -58,7 +58,7 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
     const example = full && tool.example ? `<div class="toolExample">${esc(tool.example)}</div>` : "";
     const task = full ? example : `<div class="toolExample">${esc(application)}</div>`;
     const tutorial = tutorialLink(pages, tutorial_id, topic.id, topicLink);
-    const lesson = lesson_id !== tutorial_id ? tutorialLink(pages, lesson_id, topic.id, topicLink, "(Atlas lesson)") : "";
+    const lesson = lesson_id !== tutorial_id ? tutorialLink(pages, lesson_id, topic.id, topicLink, "(Atlas topic)") : "";
     const topics = full ? `<td data-label="${esc(columns[2])}">${uses.join(" · ")}</td>` : "";
     return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a>${lesson}${tutorial}</th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
   }).join("");

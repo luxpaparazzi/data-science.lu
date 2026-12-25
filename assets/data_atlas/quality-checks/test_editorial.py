@@ -31,6 +31,22 @@ class EditorialTests(unittest.TestCase):
         self.candidate['name'] += ' '
         verify_review(set(changes(self.before, self.after)), None)
 
+    def test_summary_requires_review(self):
+        self.e['change_summary'][0] += ' extra'
+        with self.assertRaises(ValueError):
+            verify_review(set(changes(self.before, self.after)), None)
+
+    def test_unrelated_metadata_keeps_history(self):
+        self.candidate['seo']['description'] += ' revised'
+        self.candidate['related'] = []
+        self.assertEqual(list(changes(self.before, self.after)), [])
+
+    def test_unsubstantiated_sitemap_date(self):
+        self.e['sitemap_lastmod_on'] = '2026-12-25'
+        self.e['last_major_update_on'] = '2026-12-24'
+        with self.assertRaisesRegex(ValueError, 'sitemap date'):
+            validate_record(self.candidate, self.after, self.today)
+
     def test_future_date(self):
         self.e['last_major_update_on'] = '9999-12-31'
         with self.assertRaises(ValueError):
@@ -43,7 +59,7 @@ class EditorialTests(unittest.TestCase):
 
     def test_all_dates_agree_but_no_approval(self):
         stamp = '2026-12-23' if self.e['last_major_update_on'] != '2026-12-23' else '2026-12-22'
-        self.e.update(last_major_update_on=stamp, date_label='Updated', change_type='updated')
+        self.e.update(sitemap_lastmod_on=stamp, last_major_update_on=stamp, date_label='Updated', change_type='updated')
         self.candidate['open_graph']['modified_time'] = stamp
         self.candidate['seo']['json_ld']['@graph'][-1]['dateModified'] = stamp
         validate_record(self.candidate, self.after, self.today)

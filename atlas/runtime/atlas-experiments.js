@@ -81,7 +81,7 @@ export function seriesMarkup(topic) {
   const reference = table ? `<div class="atlasWorkflow"><table><caption>${esc(table.title)}</caption><thead><tr>${
     table.columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")
   }</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell, index) =>
-    index ? `<td>${esc(cell)}</td>` : `<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    index ? `<td data-label="${esc(table.columns[index])}">${esc(cell)}</td>` : `<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const path = topic.ar_explorer;
   const sample = topic.id === "autocorrelation_pacf" && table;
   if (!path && !sample) return reference;

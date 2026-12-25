@@ -9,3 +9,8 @@ Add the canonical URL, title, description, Open Graph image and alt text, large-
 Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for Luxembourg Population and `demo_pages[].sharing.platforms` for additional demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
 
 Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
+
+
+## Publication history and IndexNow
+
+Follow the v245 rules in the Atlas AGENTS.md and website-changes/README.md. Only a genuinely new demo, materially changed results, methods or new analytical functionality justify an announcement. Rebuilding reports or notebooks, switching equivalent implementations, styling and technical fixes alone keep existing dates and produce zero notifications. Check canonical additions, moves and removals separately.

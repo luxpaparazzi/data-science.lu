@@ -789,8 +789,7 @@ window.atlasOffline = {
           ],
           "blog_status": "updated",
           "blog_excerpt": "Follow a question from the claim and data collection to a test and an interpretation. Separate prediction from evidence that an action works.",
-          "date_label": "Updated",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "Updated"
         },
         "blog_category": "Data Science",
         "method_links": [
@@ -4551,8 +4550,7 @@ window.atlasOffline = {
             ],
             "blog_status": "updated",
             "blog_excerpt": "Data mining uses algorithms to search many records for patterns. You choose the data and the type of pattern to look for. The search reveals which relationships, groups or exceptions stand out.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-24"
+            "date_label": "Updated"
           },
           "blog_category": "Data Science",
           "pinterest": {
@@ -8933,8 +8931,7 @@ window.atlasOffline = {
           ],
           "blog_status": "updated",
           "blog_excerpt": "Prepare reliable data, agree on measures and build shared reports. See how BI supports exploration, monitoring and automated reporting.",
-          "date_label": "Updated",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "Updated"
         },
         "blog_category": "Business Intelligence",
         "method_links": [
@@ -13655,8 +13652,7 @@ window.atlasOffline = {
             ],
             "blog_status": "updated",
             "blog_excerpt": "The new example distinguishes a dashboard filter from a data refresh.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-24"
+            "date_label": "Updated"
           },
           "blog_category": "Business Intelligence",
           "pinterest": {
@@ -15454,8 +15450,7 @@ window.atlasOffline = {
           ],
           "blog_status": "updated",
           "blog_excerpt": "Data analysis examines evidence to answer questions. Business analytics applies these methods to choices about costs, risks and expected benefits.",
-          "date_label": "Updated",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "Updated"
         },
         "blog_category": "Data Analysis & Business Analytics",
         "method_links": [
@@ -19843,8 +19838,7 @@ window.atlasOffline = {
             ],
             "blog_status": "updated",
             "blog_excerpt": "Decision analysis compares possible actions against a common baseline. A business case records expected outcomes and the assumptions behind them.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-24"
+            "date_label": "Updated"
           },
           "blog_category": "Data Analysis & Business Analytics",
           "pinterest": {
@@ -22077,8 +22071,7 @@ window.atlasOffline = {
           ],
           "blog_status": "updated",
           "blog_excerpt": "The new exercise distinguishes a repeated delivery from a corrected record.",
-          "date_label": "Updated",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "Updated"
         },
         "blog_category": "Data Engineering",
         "method_links": [
@@ -40331,8 +40324,7 @@ window.atlasOffline = {
             ],
             "blog_status": "updated",
             "blog_excerpt": "Data cleaning identifies unreliable records and corrects confirmed errors while retaining the evidence for each change.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-25"
+            "date_label": "Updated"
           },
           "blog_category": "Data Sources, Preparation & Exploration",
           "readings": [
@@ -41083,8 +41075,7 @@ window.atlasOffline = {
             ],
             "blog_status": "updated",
             "blog_excerpt": "Feature engineering transforms raw information into variables that a model can use to make predictions.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-25"
+            "date_label": "Updated"
           },
           "blog_category": "Data Sources, Preparation & Exploration",
           "pinterest": {
@@ -44953,8 +44944,7 @@ window.atlasOffline = {
           ],
           "blog_status": "new",
           "blog_excerpt": "A data model describes what each record represents and how records relate. It lets us decide which records can be combined, what a count means and which values belong in a total.",
-          "date_label": "New",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "New"
         },
         "blog_category": "Data Modelling",
         "tools": {
@@ -51135,8 +51125,7 @@ window.atlasOffline = {
           ],
           "blog_status": "excluded",
           "blog_exclusion_reason": "navigation_index",
-          "date_label": "New",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "New"
         },
         "blog_category": "Statistics",
         "pinterest": {
@@ -53696,8 +53685,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "For the 17 observations, the whiskers stop at 0 and 14. The fences at −5 and 19 are thresholds for checking unusual values.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Statistics",
               "pinterest": {
@@ -54825,8 +54813,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "new",
                 "blog_excerpt": "The median absolute deviation measures the typical distance from the median.",
-                "date_label": "New",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "New"
               },
               "blog_category": "Statistics",
               "pinterest": {
@@ -55422,8 +55409,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Statistics",
               "pinterest": {
@@ -57913,8 +57899,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "new",
                 "blog_excerpt": "Turn two coin tosses into a count of heads, then use the possible values and their probabilities to calculate expectation and variance.",
-                "date_label": "New",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "New"
               },
               "blog_category": "Statistics",
               "youtube": [
@@ -69686,8 +69671,7 @@ window.atlasOffline = {
               ],
               "blog_status": "excluded",
               "blog_exclusion_reason": "navigation_index",
-              "date_label": "New",
-              "sitemap_lastmod_on": "2026-12-25"
+              "date_label": "New"
             },
             "blog_category": "Statistics",
             "pinterest": {
@@ -77141,8 +77125,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "An axis maps values to positions. Its scale determines whether equal distances represent equal differences or equal ratios.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Data Visualization",
               "pinterest": {
@@ -79884,8 +79867,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "An interval expresses uncertainty about a specified target. An estimate of a mean and a prediction of one new value have different sources of variation.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Data Visualization",
               "pinterest": {
@@ -85302,8 +85284,7 @@ window.atlasOffline = {
           ],
           "blog_status": "updated",
           "blog_excerpt": "Discover how machine learning fits into artificial intelligence and how systems use rules, labelled examples, unlabelled observations or feedback.",
-          "date_label": "Updated",
-          "sitemap_lastmod_on": "2026-12-25"
+          "date_label": "Updated"
         },
         "blog_category": "Machine Learning",
         "method_links": [
@@ -90189,8 +90170,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "The new example shows how to fill a missing value without using test data.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -92892,8 +92872,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "A decision tree learns a set of branching rules. An ensemble combines multiple trees to reduce unstable predictions or correct systematic errors.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -94147,8 +94126,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "A metric turns predictions and observed outcomes into a number. The choice determines which errors count. A rate with a zero denominator is undefined.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -107526,8 +107504,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "new",
                 "blog_excerpt": "A recurrent neural network carries information from one step to the next. It combines each new input with a summary of earlier inputs, so their order matters.",
-                "date_label": "New",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "New"
               },
               "blog_category": "Machine Learning",
               "pinterest": {
@@ -132757,8 +132734,7 @@ window.atlasOffline = {
                 ],
                 "blog_status": "updated",
                 "blog_excerpt": "statsmodels is a Python library for fitting statistical models and inspecting coefficients, confidence intervals, residuals and model assumptions.",
-                "date_label": "Updated",
-                "sitemap_lastmod_on": "2026-12-25"
+                "date_label": "Updated"
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -156429,7 +156405,9 @@ window.atlasOffline = {
       "Exclude link-led indexes, reading lists and directories without an independent graphic. Decide from the main infographic regardless of social or Pinterest design.",
       "Filter editorial.blog_status before search, counts, sorting and pagination. Preserve historical dates and change_type.",
       "Show the category, an editorial label, the recorded date, a linked title and one sentence on the learning benefit. Keep tags and images off cards.",
-      "New and Updated describe editorial history. A split remains eligible as updated. Keep inferred record dates distinct from confirmed public publication dates."
+      "New and Updated describe editorial history. A split requires substantive new teaching value for an update announcement. Keep inferred record dates distinct from confirmed public publication dates.",
+      "Preserve creation dates and summaries across moves and rebuilds. Require a demonstrated learning gain or materially changed result for a major update.",
+      "Keep one entry per eligible topic. Editing, design, references, navigation, equivalent code and metadata repairs alone never create announcements or IndexNow notifications."
     ],
     "card": {
       "fields": [

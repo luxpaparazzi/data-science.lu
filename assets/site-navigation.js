@@ -57,6 +57,7 @@
   const atlasLabels = {
     data_disciplines: ["Data Disciplines", "Disciplines des données", "Datendisziplinen"],
     data_analytics_introduction: ["Data Analytics", "Data analytics", "Data Analytics"],
+    data_sources_preparation_exploration: ["Data Sources, Preparation & Exploration", "Sources, préparation et exploration des données", "Datenquellen, Aufbereitung und Exploration"],
     exploratory_data_analysis: ["Exploratory Data Analysis & Preparation", "Analyse exploratoire et préparation des données", "Explorative Datenanalyse und -aufbereitung"],
     analysis_overview: ["Data Analysis & Business Analytics", "Analyse de données / business analytics", "Datenanalyse / Business Analytics"],
     bi_overview: ["Business Intelligence", "Business intelligence", "Business Intelligence"],

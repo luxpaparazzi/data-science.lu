@@ -248,6 +248,12 @@ object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}
 .atlasWorkflow caption{text-align:left;font-weight:650}
 .atlasWorkflow th,.atlasWorkflow td{padding:.55rem;border-bottom:1px solid #cedfe7;text-align:left;vertical-align:top}
 .atlasWorkflow thead{background:#dcebf3}
+@media(max-width:599px){
+  .atlasWorkflow{overflow-x:visible}
+  .atlasWorkflow table,.atlasWorkflow tbody,.atlasWorkflow tr,.atlasWorkflow th,.atlasWorkflow td{display:block;width:100%;min-width:0}
+  .atlasWorkflow thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .atlasWorkflow td::before{content:attr(data-label) " · ";font-weight:650}
+}
 .spots a{border:0}
 .spots a:hover{background:#2b7c851f;outline:1px solid #347d83}
 .spots a:focus-visible{background:#fff8;outline:3px solid #003b59;outline-offset:-3px}
@@ -261,6 +267,7 @@ object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}
 #content .subject{background:#153952;color:white;padding:1rem var(--atlas-heading-padding);border-radius:.65rem;margin:0 auto .6rem;border-left:var(--atlas-heading-border) solid #23b6ad;line-height:1.35}
 #content .intro>p,#content .intro>h2,#content .intro>ol{margin-inline:calc(var(--atlas-heading-padding) + var(--atlas-heading-border))}
 #content .subject h1{font:650 clamp(1.18rem,2.4vw,1.65rem)/1.25 system-ui,sans-serif;margin:0;color:white;display:inline}
+#content .subject .atlas-date{display:inline-block;margin-inline-start:1rem;vertical-align:baseline}
 #content .subject p{margin:.35rem 0 0;color:#e1eff5;font-size:.98rem;line-height:1.45}
 #content .subject a{color:inherit;text-decoration:underline}
 #content .more>summary{cursor:pointer}

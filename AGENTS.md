@@ -25,6 +25,9 @@
 - Render visible infographic and Further Reading titles from `heading.title`, independently of SEO metadata. Below 600px, stack formula and tool-table records with labels derived from their catalogue columns while preserving desktop tables.
 - Keep the atlas chapters in catalogue order. Data Analytics is an editorial umbrella for Data Analysis / Business Analytics, Business Intelligence and Data Science; Data Engineering supports them. These are useful relationships, not universal job boundaries.
 - Group the sidebar's discipline chapters by catalogue navigation group beneath Data Disciplines; Tools is a separate peer at the same level.
+- Give each topic one sidebar home. Data Analytics is a direct chapter link; use the catalogue's section groups and clickable `heading_target` without a duplicate child, and do not add related-topic shortcuts to the sidebar.
+- Time Series has 18 canonical pages in five sections. Keep its contextual Data Visualization link in chapter content rather than duplicating it in the sidebar, and preserve query strings and fragments when redirecting catalogue aliases. Render its reference table and independent interactive plots alongside the static graphics.
+- Use chapter, section, topic and example in visitor-facing Atlas text; retain schema keys and external course titles unchanged.
 - Keep Publishing after Git in Tools, followed by its Further Reading, the Tools formula recap and the tool directory. Render the overview's catalogue-provided clinic report, explorer and benchmark links.
 - Group examples for display by the catalogue's project membership and `demo_role`, preserving original indices and IDs. Show the Luxembourg lifecycle as an eight-stage tabbed worked project; group its example links by lesson in first-appearance order while retaining the original Previous, Next and Restart sequence.
 - Publish `assets/data_atlas/Demo-Luxembourg-Population/` unchanged except for the generated copy's canonical and sharing URLs, which must use `/demos/luxembourg-population/`, and omit the obsolete `vendor/duckdb-mvp.wasm` and `source/reshape.sql`; retain the packed engine, manifest, client, worker, licences and Parquet extension. Embed its entry point once and use its own source, sandboxed Run and paired-document controls. Load DuckDB only after selecting "Load DuckDB SQL" or the benchmark's explicit "Run locally".
@@ -86,7 +89,11 @@
 
 ### Verified Windows PowerShell commands
 
-After one go-ahead, complete the requested work and checks autonomously. Use the consolidated validation routine rather than separate build and test commands, and use built-in project file tools for ordinary reads and edits. Avoid repeated approval requests for the same work; report genuine blockers instead. Do not use Git except where requested or required by the validation routine.
+After one go-ahead, complete the requested work and checks autonomously. The user's time matters: minimize approval prompts throughout the task, not just during validation.
+
+- Use built-in file, search and edit tools for repository inspection and changes. Do not launch PowerShell, Node, Python or Git merely to read, search, summarize or manipulate project files when those tools can do the job.
+- Run the consolidated validation routine once for the integrated changes instead of issuing separate build, test and Git commands. Do not retry equivalent commands or repeatedly ask for substantially the same permission. Do not use Git except where requested or required by the validation routine.
+- Do not bypass approval controls. If a necessary operation still requires approval, ask only for that operation; if permission is unavailable or declined, explain the blocker rather than repeatedly prompting.
 Tell the user clearly when the integrated preview is stable and ready for manual testing, even if automated checks are still running. Put lines of asterisks above and below the readiness message so it is hard to miss. Do not announce readiness while a render is replacing the preview or before integration is complete.
 
 For a complete build and the main automated checks, run this single command from the repository root:

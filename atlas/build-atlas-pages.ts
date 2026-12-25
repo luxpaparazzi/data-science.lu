@@ -86,7 +86,6 @@ const navigation = {
       landing: group.landing, name: group.name, include_landing_in_list: group.include_landing_in_list,
     })) ?? [],
   })),
-  shortcuts: catalog.shortcuts ?? [],
   pages: renderer.pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
     gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string; menu_title?: string }[] }) => ({
     id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
@@ -97,13 +96,15 @@ type SearchTopic = {
   id: string; name: string; c?: { name: string }; g?: { name: string }; reading?: unknown; readings?: unknown;
   courses?: unknown; videos?: unknown; wiki?: unknown; books?: unknown; youtube?: unknown; datacamp?: unknown;
   linkedin_learning?: unknown; gap?: unknown; intro?: unknown; explanation?: unknown; seo?: unknown;
-  notes?: unknown; study_topics?: unknown; menu_title?: unknown;
+  notes?: unknown; study_topics?: unknown; menu_title?: unknown; heading?: unknown; search_aliases?: unknown;
+  purposes?: unknown; workflow_example?: unknown; reference_table?: unknown;
 };
 const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, JSON.stringify([
   page.name, page.id === catalog.tool_directory.subject ? catalog.tool_catalogue : null, toolItems(catalog, page),
   page.reading, page.readings, page.courses, page.videos, page.wiki, page.books, page.youtube, page.datacamp,
   page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
-  page.notes, page.study_topics, page.menu_title,
+  page.notes, page.study_topics, page.menu_title, page.heading, page.search_aliases, page.purposes,
+  page.workflow_example, page.reference_table,
 ]).toLowerCase()]));
 const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));
 const technologies = exampleTechnologies(catalog.sections, renderer.pages);

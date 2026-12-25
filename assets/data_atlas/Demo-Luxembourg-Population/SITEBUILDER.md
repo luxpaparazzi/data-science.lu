@@ -156,3 +156,8 @@ Deploy both demo entry pages with their matching Demo-Luxembourg-Population fold
 Use each destination’s own fields from share.platforms for Atlas topics and sharing.platforms for demos and studies. The small demoSharing blocks are generated copies. Preserve line breaks. Append the supplied hashtags once, adding # to each bare tag. For Facebook, offer Copy caption using facebook.caption and facebook.hashtags alongside URL sharing. For Reddit, use reddit.title and offer Copy post using reddit.body and reddit.hashtags. Keep the v220 technical headings. Use /demos/luxembourg-population/ for the BI canonical and share URL.
 
 For the public study, omit the entire standalone header.mast when the site menu supplies branding. Keep #showSource inside main .title beside the comparison date. Do not wrap it in a separate toolbar or reserve an empty row above the study. Deploy the updated HTML and study.css together.
+
+
+## Publication history and IndexNow
+
+Follow the v245 rules in the Atlas AGENTS.md and website-changes/README.md. Only a genuinely new demo, materially changed results, methods or new analytical functionality justify an announcement. Rebuilding reports or notebooks, switching equivalent implementations, styling and technical fixes alone keep existing dates and produce zero notifications. Check canonical additions, moves and removals separately.

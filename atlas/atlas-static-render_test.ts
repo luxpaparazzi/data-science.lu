@@ -159,7 +159,7 @@ Deno.test("population placements and project files resolve to their public desti
   }
 });
 
-Deno.test("Atlas v241 renders the time-series chapter, project tabs and independent citations", async () => {
+Deno.test("Atlas v243 renders the time-series chapter, project tabs and independent citations", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
@@ -167,7 +167,11 @@ Deno.test("Atlas v241 renders the time-series chapter, project tabs and independ
   const forecasting = renderer.render("time_series_forecasting");
   const map = renderer.render("data_disciplines");
   const project = renderer.render("data_analytics_lifecycle");
-  if (!overview.includes('/data-atlas/series_fundamentals/') ||
+  if (renderer.pages.length !== 210 ||
+      !overview.includes('id="series_fundamentals"') ||
+      !overview.includes('/data-atlas/time_series_visualization/') ||
+      !overview.includes('Contributions by discipline') ||
+      !overview.includes('<th scope="col">Discipline</th>') ||
       !forecasting.includes('id="rolling_origin_validation"') ||
       !forecasting.includes('<summary>Claims / Citations</summary>') ||
       forecasting.includes('class="openClaims"') ||
@@ -178,6 +182,15 @@ Deno.test("Atlas v241 renders the time-series chapter, project tabs and independ
       map.includes('class="connections"') ||
       !map.includes('The analytical workflow') ||
       !catalog.workflow_map.stage_definitions.every((stage: { label: string }) => map.includes(stage.label.replaceAll("&", "&amp;")))) {
-    throw new Error("Missing Atlas v241 chapter, study content, project tabs, citations or workflow");
+    throw new Error("Missing Atlas v243 chapter, study content, project tabs, citations or workflow");
+  }
+  const dependence = renderer.render("temporal_dependence");
+  const acf = renderer.render("autocorrelation_pacf");
+  if (!dependence.includes('data-series-plot="path"') ||
+      !acf.includes('data-series-plot="acf"') ||
+      !acf.includes("Population patterns for stationary models") ||
+      !renderer.render("data_sources_preparation_exploration").includes('/data-atlas/planning_data_collection/') ||
+      !renderer.render("group_comparisons_reverse").includes('data-atlas-topic="group_comparisons_reverse"')) {
+    throw new Error("Missing v243 topics, reference table or interactive controls");
   }
 });

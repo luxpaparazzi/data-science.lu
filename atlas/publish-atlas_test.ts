@@ -336,6 +336,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         if (!html.includes(`url=/data-atlas/${target}/`) || !html.includes('name="robots" content="noindex,follow"')) {
           throw new Error(`Missing alias redirect: ${path}`);
         }
+        const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+        if (!script) throw new Error(`Missing alias URL-state redirect: ${path}`);
+        const location = { search: "?source=bookmark", hash: "#example", destination: "",
+          replace(value: string) { this.destination = value; } };
+        new Function("location", script)(location);
+        if (location.destination !== `/data-atlas/${target}/?source=bookmark#example`) {
+          throw new Error(`Alias must retain query and fragment: ${path}`);
+        }
       }
     }
     const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")

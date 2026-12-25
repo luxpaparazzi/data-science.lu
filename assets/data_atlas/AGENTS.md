@@ -2,7 +2,7 @@
 
 This is the single instruction file for Atlas content, diagrams, examples, the reader, site integration and releases. Keep new instructions here. Update a superseded rule in place.
 
-## v245 · Content change management, publication history and IndexNow
+## v246 · Content change management, publication history and IndexNow
 
 These rules govern Atlas content, studies, demos, releases and site integration. They supersede older release-specific guidance. A release number, a new file or a changed hash does not establish a meaningful change. Ask what readers can learn, do or conclude now that they could not before. Preserve history when evidence is uncertain.
 
@@ -22,13 +22,33 @@ These rules govern Atlas content, studies, demos, releases and site integration.
 4. After successful production deployment and a public version check, send only genuinely new, meaningfully revised, removed and moved URLs. Report unexpected mass changes by cause and affected URL before submission. Hold unexplained batches for review. Never mask them with temporary hash exceptions. Advance state after successful processing, preserve failures for retry, and confirm an identical rebuild queues zero URLs. Keep Google Search Console and the XML sitemap intact.
 5. For every release, report new, substantively revised, maintenance-only, moved and deleted items, dates and evidence, blog consequences and eligible URLs. Inspect semantic outcomes as well as tests. Maintain these rules in AGENTS.md and sitebuilder guidance. Do not edit the live website, repository or workflows without explicit permission.
 
-## v244 · Reference quality and prepared posts
+## v246 · Navigation and a single Data Science workflow
 
-Use the full v244 package as the baseline for v245. Keep the matching catalogue, reader, print edition, demos and assets together. Rebuild search, breadcrumbs, menus, feeds, heads, social cards and the sitemap from infographics.json.
+This release builds on v245. Publish the matching catalogue, reader, print edition, demos and assets together. Rebuild search, breadcrumbs, menus, feeds, heads, social cards and the sitemap from infographics.json.
 
-- Use the supplied short question in the prepared post and in its platform preview. Name the main subject and give a concrete reason to open the page. A good example is “How do you read a boxplot? What do the box, line and whiskers mean?” Avoid worked answers, formulas, generic invitations, unrelated examples and copied metadata. Keep descriptions of the image in the alt text.
-- For Atlas pages take the body from `share.platforms[network]`. Use `sharing.platforms[network]` for the two population demos and the study. Read the channel’s caption, text, body or description. Use the record’s short text as a fallback. Preserve the platform title, tag, media and selected English hashtags. Include the link once where supported. Keep the Pinterest description in sync. Rebuild the sharing data in the host, previews and caches. Test copy and prefill on the Boxplot page, a Further Reading page and both demos. Never post automatically.
-- Keep the 210 canonical addresses and the existing 158 Further Reading anchors. Show the six forecasting links on the Chapter 11 opening. Respect their group label and reuse their Chapter 4 anchors. Refresh both orientations and the four link areas for Choosing a specialised chart. Use the reader’s search aliases and spelling normalisation. Test Boxplot, box plot, OLS and Data Analytics Lifecycle. Hide empty resource links.
+- Apply the same menu hierarchy in the hosted templates and offline reader. Use the v246 atlas-reader.js and atlas-reader.css as the reference. Give Data Disciplines, Shared methods and Tools and reference one shared level-one heading style. Keep Data Disciplines as the only clickable category, aligned at the left edge with the other headings. Show selection only on the current link.
+- Give Data Analytics the same font, colour, weight, padding, hover, focus and selected styling as the other chapter links. Reserve the same 16 px space before its label, with no disclosure arrow or empty submenu. Preserve its direct URL. Remove the old disciplineHome and singleChapter overrides in the host. Refresh the navigation template and stylesheet caches. Check desktop, narrow screens, keyboard navigation and search.
+- Keep existing editorial dates. Rebuild the index, feed and sitemap from the current canonical catalogue. Do not mark unrelated pages as edited. A menu style correction does not change a topic’s editorial date. In print keep the return link on page 31 labelled “Return to the workflow” and include the Temporal visualisation link from page 290 to 209.
+
+- Use one entry, The Data Science Workflow (data_analytics_lifecycle), under Data Science. Redirect analytical_disciplines_together to it using page_aliases, including old fragment links. Preserve URL parameters. Remove its old standalone route from the menu, search results, blog and sitemap. Replace stale publication files with the supplied alias page or a permanent redirect.
+- Give the merged page the subtitle “Roles in a Data Science Project”. Keep Data Mining under Data Science with its link from Methods used here on Data Analysis & Business Analytics. Leave the Data Disciplines classification unchanged.
+- Use workflow_rows for the accessible four-column text table. Use the revised nine-row workflow graphic with its landscape and portrait link areas. Render supporting_case as a collapsed hospital example with its diagram, links, explanation and optional workflow_example stage table. Keep the Luxembourg worked_example and the eight-stage project on the same page. Include both Python examples and retain the original exercise IDs. Update both the hosted renderer and the offline assets together. Verify the merged page from both addresses and both screen orientations.
+- A merger of existing material does not reset publication dates. The previous post has been retired with its page. Use the single workflow caption from the revised catalogue. Do not resubmit all topics because of a menu or share-text change.
+
+### Compact sharing in atlas-share.js
+
+
+1. Keep the original grid with one button per service and **Copy link**. One click opens the chosen service. Keep existing PNG and SVG downloads and native sharing where available.
+2. Keep **Sharing details** collapsed. Provide one optional **Caption** and one optional **Hashtags** field for the current page. Both can be edited or cleared. Keep the public link and existing image previews below. No destination selector, repeated prepared-post preview, separate network editors, platform counters or permanent help paragraph.
+3. Remove the extra full-post, copy-and-open, Reddit title, body and text-post actions, duplicate image action and per-network copy controls. Remove their event listeners and obsolete labels in English, French and German. Only **Copy link** writes the URL to the clipboard. If permission is denied, select that URL for manual copying. Opening a service must work with clipboard access denied.
+
+Apply the full instructions in website-changes/README.md. Keep one shared draft in the host. Refresh every applicable action from the same caption and tags. Test the outgoing values for edits and cleared fields. No live changes follow from this documentation.
+
+### Prepared captions and release checks
+
+- Use the supplied short question as the initial shared caption. Name the main subject and give a concrete reason to open the page. A good example is “How do you read a boxplot? What do the box, line and whiskers mean?” Avoid worked answers, formulas, generic invitations, unrelated examples and copied metadata. Keep descriptions of the image in the alt text.
+- Use one shared caption from `share.text` or `sharing.text` and the corresponding `preferred_hashtags`. Preserve the destination metadata for formatting, preview media, title and tag options. Keep site-generated copies and caches in sync. Test Copy link and one-click sharing on the Boxplot topic, a Further Reading page and both demos. Never post automatically.
+- Keep 209 canonical addresses and all 158 Further Reading anchors. The former roles URL is now an alias. Show the six forecasting links on the Chapter 11 opening. Respect their group label and reuse their Chapter 4 anchors. Refresh both orientations and the four link areas for Choosing a specialised chart. Use the reader’s search aliases and spelling normalisation. Test Boxplot, box plot, OLS and Data Analytics Lifecycle. Hide empty resource links.
 - Use the revised code and original outputs together. Refresh the example cache, BI and workflow notebook previews and print download. Confirm seven groups for the SQL filter of eight or more municipalities and both current and prior YTD values. A test with one missing municipality-year must flag the gap.
 - Before a release, compare claims, diagrams, example code, output, headings and linked references within and across chapters. Keep a single definition where possible and link to it. State the denominator, time window and direction of a difference consistently. Give each example a purpose specific to its topic.
 
@@ -38,7 +58,7 @@ Use the full v244 package as the baseline for v245. Keep the matching catalogue,
 - Chapter 06 uses lesson_groups for sources, preparation and exploration. Use heading_target to make the EDA heading its own link without a duplicate child. Keep open_data_sdmx at its original URL. The Data Science Workflow retains data_analytics_lifecycle. Chapters 07, 08 and 09 are Data Modelling, Statistics and Data Visualization. Refresh search, menus, breadcrumb labels and static caches together.
 - Restore 21 Dec 2026 for data_mining and decision_analysis_business_cases and 23 Dec for bi_stack. Claims, links, presentation and moves alone do not change the reader date. Align the sitemap with the verified teaching history.
 - The Atlas supports teaching as a reference book. Use chapter, section, topic and example in public copy. Use Application in tool comparisons. Keep external course titles and internal schema keys such as lesson_groups, lessons and share_lesson intact. Check text in navigation, layouts, accessibility labels, embeds, metadata, notebooks, downloads and print.
-- Follow the 12 chapters in catalogue order. Expect 210 canonical pages and 190 blog cards. Render Chapter 11 from landing_page and infographics, grouped by lesson_groups. Its 18 pages include the opening. Use five section headings with direct links. Use context_links for time_series_visualization within the chapter text only. Its menu home is Data Visualization (09). Keep discipline contributions separate from chapter navigation. Render purposes with Discipline and Contribution here. Keep reference_table and the two interactive plots with their static equivalents.
+- Follow the 12 chapters in catalogue order. Expect 209 canonical pages and 189 blog cards. Render Chapter 11 from landing_page and infographics, grouped by lesson_groups. Its 18 pages include the opening. Use five section headings with direct links. Use context_links for time_series_visualization within the chapter text only. Its menu home is Data Visualization (09). Keep discipline contributions separate from chapter navigation. Render purposes with Discipline and Contribution here. Keep reference_table and the two interactive plots with their static equivalents.
 - Resolve page_aliases before the first render. Use permanent host redirects where supported. For a static host copy each metadata/aliases/ID.html to /data-atlas/ID/index.html. Preserve search and fragment values. Exclude aliases from the index, feed and sitemap. Test the six v241 paths below and the existing aliases.
   - series_fundamentals → time_series_analysis
   - series_statistics → temporal_dependence
@@ -51,7 +71,7 @@ Use the full v244 package as the baseline for v245. Keep the matching catalogue,
 
 ## Navigation, evidence and shared work
 
-1. Make Data Disciplines the clickable category heading. Omit the duplicate child. Use the chapter order in the catalogue. The two shared topics now belong under Data Science. Keep their IDs and URLs. Keep the eight Luxembourg steps and 36 exercises on the lifecycle page. Present this as a worked project. Use the existing stage tabs and retain direct example links.
+1. Make Data Disciplines the clickable category heading. Omit the duplicate child. Use the chapter order in the catalogue. The combined workflow belongs under Data Science. Keep its original workflow ID and the roles redirect. Keep the eight Luxembourg steps and 36 exercises on the lifecycle page. Present this as a worked project. Use the existing stage tabs and retain direct example links.
 2. Show lead paragraphs before the illustration. Follow the explanation with any study_topics, keeping their fragment IDs. Place study_links where related reading is needed. Use the compact Workflow control to show the nine activities with the current topic’s stages highlighted. Keep the table caption above its header, including on mobile.
 3. Replace all hotspot coordinates with the supplied per-layout sets. Remove default dotted lines from image links. Use a subtle box on hover and a high-contrast keyboard focus outline. Keep the diagram text list accessible. Do not generate links for the systems or steward headings. Only the specific databases label links to database_overview in those two rows.
 4. Related uses only curated related IDs. Exclude destinations already offered in the image, example, methods, next step or visible navigation. Never build Related from map_links or JSON-LD. The opening map has no Related strip.
@@ -579,7 +599,7 @@ The print edition uses the same infographics.json as the reader. These rules app
 
 Before editing, use the most recent complete Atlas package and compare its catalogue with the proposed release. Preserve the Data Science Workflow overview and the ordered applied_project links across all eight Luxembourg population stages. Check the Open Data and SDMX topics, import examples, local source copies, official URLs and return links after rebuilding. Preserve the grouped External resources and Further Reading improvements, learning links on individual topics, local tool lists, direct Tutorial destinations and final alphabetical directory. Reconcile catalogue counts from the records. Update the landscape and vertical portrait art, download, social and Pinterest previews, image maps, reader and print output together. Test both offline HTML entry points, mobile widths, navigation and each new asset.
 
-Return the complete ZIP with the print edition and sitebuilder instructions inside. Supply a separate one-page change report by default. Summarise the actual differences from the previous release, what readers can check, test results and limitations. Omit full topic reproductions and long appendices unless requested. Keep a single root AGENTS.md.
+Return the complete ZIP with the print edition and sitebuilder instructions inside. Supply a concise before-and-after review organised by chapter. Cover each change, including examples, references, navigation and diagrams. Group repeated exports with the source change. For large changes, provide a searchable comparison for the full wording and every prepared post. Include test results and limitations. Keep a single root AGENTS.md.
 
 ## Tools recommendations
 
@@ -686,7 +706,7 @@ For every release, render both orientations in a browser and compare visible dia
 
 Audit the full catalogue on every build, including root pages, chapter and subject introductions, group landings, topics, Go Further and the tools directory. Apply these rules to new and existing records. Treat missing metadata, broken inheritance and stale preview images as release defects.
 
-1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Keep the branding tags available in the catalogue. Use only the selected destination’s share.platforms fields when composing a post. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
+1. Begin every share.hashtags array with DataScienceLU and TheDataAtlas, once each, in that order. Store bare names. Keep the branding tags available in the catalogue. Use the shared draft for the caption. Apply destination constraints internally. Preserve the full tag list for discovery only. Merge all chapter.hashtags and group.hashtags into every descendant, including supplementary pages. Keep these shared lists specific to the discipline. A tool shown only on an overview stays local to that overview. Include every useful subject, method, application and directly relevant technology tag without a quota. Deduplicate ignoring case. Include DataScience for related subjects and avoid automatically attaching it to Data Engineering.
 2. Maintain a distinct, descriptive search title, page-specific summary, natural keyword phrases, heading, language, canonical HTTPS URL, robots policy and internal links. Give each Go Further page a recognisable topic. Keep keyword phrases separate from hashtags. Never invent publication dates, ratings, authors, credentials or social handles. Use verified authorship and actual publication and modification dates when available. Derive counts from the catalogue.
 3. Render a complete head in the initial HTML. Keep the canonical, share URL, og:url, sitemap and JSON-LD URLs identical. Include Open Graph title, description, type, site, locale, article section and tags, absolute image URL, MIME type, dimensions and descriptive alt text. Supply matching large-image X/Twitter metadata. Use accurate WebPage, Article, LearningResource, ImageObject and BreadcrumbList structured data consistent with visible content. Expose a real heading, visible text, accessible image descriptions and crawlable links. Include canonical pages in the sitemap. Avoid duplicate theme metadata, fragment-only URLs and client-only replacements.
 4. Use share_lesson in infographics.json for both social formats. Every topic, including Further Reading, needs a self-contained takeaway. Reflect the full main graphic using as many clear distinctions as the subject needs. Fulfil every promise in the headline. Use a compact original logo. Omit links, calls to visit, navigation labels and cropped panels. Keep text legible in both formats. Check actual text bounds, maths, contrast, whitespace and readability at feed scale. Keep full diagrams available separately.
@@ -772,7 +792,7 @@ function atlasPages(atlas) {
     ...(c.groups
       ? [...c.groups.flatMap(g => [g.landing_page, ...g.infographics, g.further].filter(Boolean)), c.other_tools || c.further]
       : [...c.infographics, c.further])
-  ])];
+  ])].filter(Boolean);
 }
 ```
 
@@ -826,47 +846,16 @@ Use `seo.keywords` for search, topic filters and article tags. They are phrases,
 
 Use each record’s `open_graph.image_path` for both Open Graph and Twitter cards. All page previews ship in `png/` at 1200 × 630 pixels. For example, `png/data_analytics_introduction_social.png` is the preview and `png/data_analytics_introduction.png` remains the download. Deploy the entire directory alongside the catalogue. Resolve the supplied path against the public catalogue URL and serve the file over HTTPS without cookies. The 18 text-only pages have their own title cards. Keep download buttons tied to `png_path` and `share_path`.
 
-### 4. Prefill an editable post where supported
+### 4. Preserve direct sharing
 
-`share.text` is the caption without a URL. The values in `share.hashtags` omit the hash symbol. Use share.platforms[network] for caption, text, hashtags, title, tag, body and media where present. Keep the full catalogue tag list out of generated posts. Pass raw values to URLSearchParams, which encodes them. The canonical URL, the link handed to each platform and og:url must match.
-
-```js
-function shareOptions(page, origin) {
-  const url = pageURL(page, origin);
-  const platforms = page.share.platforms;
-  const compose = p => [p.text || p.caption || p.body, (p.hashtags || []).map(h => "#" + h).join(" ")].filter(Boolean).join("\n\n");
-  const text = compose(platforms.linkedin);
-  const post = text + "\n\n" + url;
-  const link = (base, values) => base + "?" + new URLSearchParams(values);
-  return {
-    text, post, url,
-    facebookCaption: compose(platforms.facebook),
-    redditTitle: platforms.reddit.title,
-    redditBody: compose(platforms.reddit),
-    linkedin: link("https://www.linkedin.com/sharing/share-offsite/", {url}),
-    facebook: link("https://www.facebook.com/sharer/sharer.php", {u: url}),
-    telegram: link("https://t.me/share/url", {url, text: platforms.telegram.text}),
-    x: link("https://twitter.com/intent/tweet", {url, text: compose(platforms.x)}),
-    bluesky: link("https://bsky.app/intent/compose", {text: compose(platforms.bluesky) + "\n\n" + url}),
-    whatsapp: link("https://wa.me/", {text: platforms.whatsapp.text + "\n\n" + url}),
-    native: {...platforms.native, url}
-  };
-}
-```
-
-- **LinkedIn and Facebook** — show a separate **Copy caption** button beside the share action. Use `options.facebookCaption` for Facebook and `options.text` for LinkedIn. Copy only on an explicit click. After success tell readers they can paste it into the composer. Pass only the URL to the share button. Open Graph controls the preview suggestion. It does not insert the caption in the author's text box.
-- **Reddit** — use the destination title and provide a Copy post action for the Reddit body and tags. Keep the link separate.
-- **Telegram and X** — send text and URL separately. Do not pass an additional hashtag parameter.
-- **Bluesky and WhatsApp** — pass the combined post in the text field. Test each intent on the target devices before enabling it.
-- **Native share** — call `navigator.share(options.native)` directly from a click if supported. The receiving app may omit fields. Treat cancellation as a normal exit.
-- **Fallback** — always allow **Copy full post** using `options.post`. If the clipboard is unavailable, show the selected text in a read-only textarea. Use HTTPS, show feedback only on success and use normal links with `rel="noopener noreferrer"` for new tabs. Do not load social SDKs on page load.
+Follow the v246 shared menu rules above in the host’s atlas-share.js. Use share.text for the initial Atlas caption and sharing.text for demos and studies. The common draft controls the outgoing text. Keep platforms data internal. Match the destination's supported fields. Use URLSearchParams to encode raw text once. Keep the public link separate if the destination accepts it separately. Preserve the correct Pinterest media and native share payload. Show the editable caption and English tags only once in the collapsed details. Do not duplicate the preview as a row of copy actions.
 
 ### 5. Acceptance checks
 
-1. Confirm 135 distinct current IDs and routes. Verify all corresponding HTML outputs, canonical URLs, titles, descriptions, article tags and image files. Test the raw response with scripts disabled.
-2. Share Data Analytics and Linear Regression from the same long page after scrolling. Confirm different URLs, images and captions. Check a Tools introduction and a Go further record as well.
-3. Test captions containing an ampersand, apostrophes, accented text and hashtags. Confirm each hashtag and URL appears once in the intended composer. Test denied clipboard access and a cancelled native share.
-4. After deployment, inspect both public URLs with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). Reinspect after changes because previews can be cached. Verify the actual crop and the ability to paste the caption. Platforms decide which fields to display.
+1. Confirm 209 distinct canonical Atlas IDs and routes in v246. Test the retired address separately. Verify all corresponding HTML outputs, canonical URLs, titles, descriptions, article tags and image files. Test the raw response with scripts disabled.
+2. Share Data Analytics and Linear Regression from the same long page after scrolling. Confirm different URLs, images and captions. Check a Tools introduction and a Further Reading record as well.
+3. Test captions containing an ampersand, apostrophes, accented text and hashtags. Check the URL once and each supported hashtag once in the outgoing request. Test denied clipboard access and a cancelled native share.
+4. After deployment, inspect both public URLs with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/). Reinspect after changes because previews can be cached. Verify the actual crop, title and destination. Platforms decide which fields to display.
 5. Preserve existing file paths, offline navigation and version-free routes. Never silently fall back to a shared Atlas URL when a topic route is missing. Keep the old navigation link until that route passes checks.
 
 ### Reference documentation
@@ -879,7 +868,7 @@ The supplied metadata/heads/<id>.html files are head fragments for the existing 
 
 ## Data Analytics navigation
 
-Render the Data Analytics introduction as a single page. A chapter can omit further and formula_summary. Guard both before rendering. Use the chapter order and topic paths in infographics.json. Publish the new topic and redirect /data-atlas/data-analytics-further/ to /data-atlas/data-analysis-further/. Resolve the matching fragment through page_aliases. Keep the existing public URLs for the two relocated topics. Resolve old SVG paths through redirects. Publish the updated metadata and sitemap with the artwork.
+Render the Data Analytics introduction as a single page. A chapter can omit further and formula_summary. Guard both before rendering. Use the chapter order and topic paths in infographics.json. Keep the existing topic and redirect /data-atlas/data-analytics-further/ to /data-atlas/data-analysis-further/. Resolve the matching fragment through page_aliases. Keep the existing public URLs for the two relocated topics. Resolve old SVG paths through redirects. Publish the updated metadata and sitemap with the artwork.
 
 ## Reader and pagebuilder integration · v232
 
@@ -1007,7 +996,7 @@ Keep displayed code and executable code together. Rebuild generated views, test 
 
 Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `applied_project.demo_page.sharing.platforms` for BI, `demo_pages[].sharing.platforms` for DS/ML and `study_pages[].sharing.platforms` for public articles. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
 
-Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
+Pass `platforms` through the standard Share menu. Start with sharing.text and sharing.preferred_hashtags. Supply one optional caption and one optional hashtag field in collapsed Details. Omit the platform selector and per-platform editors. Apply shared changes and deliberate clearing to every supported destination. Keep the platform metadata internal. Use one Threads topic and the portrait for Pinterest. Keep one direct action per platform. Copy link stays URL-only. Avoid supplementary copy, paste, post-type or attachment buttons. Do not change the clipboard when opening a platform. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.
 
 ## Editorial and code checks for every release
 

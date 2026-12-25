@@ -83,9 +83,9 @@ pre .vg { color: #F8F8F2 } /* Name.Variable.Global */
 pre .vi { color: #F8F8F2 } /* Name.Variable.Instance */
 pre .vm { color: #F8F8F2 } /* Name.Variable.Magic */
 pre .il { color: #AE81FF } /* Literal.Number.Integer.Long */#content{position:relative;overflow-anchor:none;padding-bottom:0}section{padding-bottom:18px;margin-bottom:20px}section:last-child{min-height:100%;margin-bottom:0}object.atlas{height:auto}.connections{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.connections a{padding:4px 10px;background:#dcefea;border-radius:6px;font-size:13px;font-weight:600}.spots a{border-bottom:0}.spots a:hover,.spots a:focus-visible{background:#ffbc432b;outline:2px solid #e89721}pre{margin:5px 0 15px;tab-size:4}.codehead{align-items:center;gap:10px}#crumb{white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#crumb a{flex:none}aside{overscroll-behavior:contain}.bar{margin-top:3px}aside b{font-size:18px}#tree{padding-top:8px}article{min-height:0}header{min-width:0}main{grid-template-rows:minmax(0,1fr)}@media(max-width:750px){.bar{font-size:12px;gap:4px}}nav>details>summary{display:flex;align-items:center;padding:0}
-nav>details>summary::before{content:"▸";width:16px;text-align:center}
+nav>details>summary::before{content:"▸";flex:0 0 16px;text-align:center}
 nav>details[open]>summary::before{content:"▾"}
-nav>details>summary a,nav>a{margin:0;flex:1;font-weight:650;padding:6px;border-radius:4px}
+nav>details>summary a,nav>.singleChapter>a,nav>a{margin:0;flex:1;min-width:0;font-weight:650;padding:6px;border-radius:4px}
 nav>a{padding-left:22px}nav details>a{margin-left:20px}nav details details{margin-left:18px}
 nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #crumb{display:block;white-space:nowrap;overflow:auto;scrollbar-width:none}
@@ -660,7 +660,11 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .claimRow.claimChoice {padding:.4rem .8rem;background:#edf8f6;border-left:3px solid #08786d;color:#17364a}
 #content .claimRow .sourceNote {font-size:.8em;overflow-wrap:anywhere}
 
-#tree .disciplineHome a{display:block;color:#115e63;font-size:1.04em;font-weight:750;padding:.46rem .6rem;border-radius:7px;background:#e2f2ef;margin-bottom:.3rem}
+/* Peer category headings. Only the first has a landing page. */
+#tree>.navCategory{margin:0;padding:.8rem 0 .25rem;color:#234965;font-size:inherit;font-weight:700;line-height:inherit}
+#tree>.navCategory:first-child{padding-top:.25rem}
+#tree>.navCategory>a{margin:0;padding:0;color:inherit;font:inherit;border-radius:4px}
+#tree>.navCategory>a[aria-current="page"]{background:#dcf4f0}
 #content .spots a{border:0!important;box-shadow:none;text-decoration:none;background:transparent;transition:background .12s}
 #content .spots a:hover{background:#08786d0f;outline:1px solid #08786d75;outline-offset:-1px}
 #content .spots a:focus-visible{outline:2px solid #006c82;outline-offset:-2px;background:#1a75b319}
@@ -720,6 +724,14 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
  #content .technicalDetail{margin:.65rem 0}
 }
 
-#tree .singleChapter>a {display:block;margin-left:16px;font-weight:650;color:#234965;padding:.4rem .55rem;border-radius:6px}
-#tree .singleChapter>a[aria-current="page"]{color:#005c60;background:#e1f3ef;box-shadow:inset 3px 0 #08786d}
-#tree .singleChapter>a:hover{background:#edf7f6}
+/* Match the chapter label column without implying expandable content. */
+#tree>.singleChapter{display:flex;align-items:center}
+#tree>.singleChapter::before{content:"";flex:0 0 16px}
+
+#content .hospitalWorkflow>.topic-explanation, #content .hospitalWorkflow>.mapText{margin:.65rem .85rem}
+#content .hospitalWorkflow>.caseFigure{margin:.65rem auto;width:100%;min-width:0}
+#content .rolesTable table{table-layout:fixed;width:100%}
+#content .rolesTable thead th:first-child{width:20%}
+#content .rolesTable thead th:nth-child(2){width:32%}
+#content .rolesTable thead th:nth-child(3){width:23%}
+#content .rolesTable thead th:nth-child(4){width:25%}

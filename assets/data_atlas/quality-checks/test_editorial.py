@@ -18,6 +18,7 @@ class EditorialTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         data = json.loads((ROOT / 'infographics.json').read_text(encoding='utf-8'))
+        cls.data = data
         cls.page = data['root_pages'][0]
         cls.today = datetime.now(ZoneInfo('Europe/Luxembourg')).date()
 
@@ -26,6 +27,47 @@ class EditorialTests(unittest.TestCase):
         self.after = copy.deepcopy(self.before)
         self.candidate = self.after[self.page['id']]
         self.e = self.candidate['editorial']
+
+    def test_merged_publications(self):
+        def pages(node):
+            if isinstance(node, list):
+                for child in node:
+                    yield from pages(child)
+            elif isinstance(node, dict):
+                if 'editorial' in node:
+                    yield node
+                else:
+                    for child in node.values():
+                        yield from pages(child)
+
+        active = {p['id']: p for p in pages([self.data['chapters'], self.data['root_pages']])}
+        archived = self.data['retired_publications']
+        for old, entry in archived.items():
+            dest = entry['merged_into']
+            self.assertNotIn(old, active)
+            self.assertIn(dest, active)
+            self.assertEqual(self.data['page_aliases'][old], dest)
+            self.assertTrue(entry['history']['created_on'])
+            self.assertTrue(entry['history']['change_summary'])
+            file = ROOT / 'metadata' / 'aliases' / (old + '.html')
+            text = file.read_text(encoding='utf-8')
+            self.assertIn(active[dest]['seo']['canonical_url'], text)
+            self.assertIn('location.search+location.hash', text)
+            for section in ['heads', 'introductions']:
+                self.assertFalse((ROOT / 'metadata' / section / (old + '.html')).exists())
+
+    def test_workflow_accessible_links(self):
+        target = self.data['page_aliases']['analytical_disciplines_together']
+        page, = [p for p in self.data['chapters'][0]['infographics'] if p['id'] == target]
+        rows = page['workflow_rows']
+        self.assertEqual(len(rows), len(self.data['workflow_map']['stage_definitions']))
+        self.assertEqual([r['target'] for r in rows], page['map_links'])
+        self.assertEqual(len(page['workflow_example']), len(rows))
+        self.assertTrue(page['supporting_case']['path'])
+        self.assertTrue(page['worked_example']['path'])
+        for layout, image in zip((page, page['portrait']), page['seo']['json_ld']['@graph'][0]['hasPart']):
+            self.assertEqual([a['target'] for a in layout['hotspots']], page['map_links'])
+            self.assertEqual((layout['width'], layout['height']), (image['width'], image['height']))
 
     def test_equivalent_edit(self):
         self.candidate['name'] += ' '

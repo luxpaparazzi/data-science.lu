@@ -57,11 +57,11 @@ function searchTerms(value){
 }
 function tree(){let q=searchTerms($('search').value.trim());let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
+ if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
  return q==='ols'?/\bols\b|ordinary least squares/.test(indexed.get(v)):indexed.get(v).includes(q)
 };const hits=q?[...subjects.values()].filter(t=>q==='ols'?/\bols\b|ordinary least squares/.test(searchTerms(t.title)):searchTerms(t.title).includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
 const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
-$('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[0],'Data Disciplines')+'</div>':'')+catalog.chapters.map((c,i)=>{
+$('tree').innerHTML=hits+(match(all[0])?'<div class="navCategory disciplineHome" role="heading" aria-level="1">'+item(all[0],'Data Disciplines')+'</div>':'')+catalog.chapters.map((c,i)=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&match(v));
  if(!shown.length)return '';
@@ -74,7 +74,7 @@ $('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):groupedMenu(children,item,q);
  if(!c.groups&&!c.infographics.length&&!c.further&&!c.other_tools)
    return '<div class="singleChapter">'+item(first,c.name)+'</div>';
- return (i>0&&!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
+ return (i>0&&!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div class="navCategory" role="heading" aria-level="1">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
 }).join('')}
 function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
 const loadArt = new IntersectionObserver(items=>{
@@ -608,7 +608,7 @@ function readingPath(v){
   for(const id of catalog.orientation)present.add(id)
  }
  for(const key of v.group_links||[])for(const id of lessonGroups.get(key)?.lessons||[])present.add(id);
- for(const fig of [v,v.worked_example])for(const dest of fig?.map_links||[])present.add(dest);
+ for(const fig of [v,v.worked_example,v.supporting_case])for(const dest of fig?.map_links||[])present.add(dest);
  const related=v.related?.filter(id=>!present.has(id)&&id!==n?.target)||[];
  const expression=n?'<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>':'';
  return expression+(related.length?'<div class="connections"><span class="minorLabel">Related</span>'+related.map(id=>targetLink(id)).join('')+'</div>':'')
@@ -655,13 +655,24 @@ function workflows(v){
  let html='';
  if(v.purposes?.length)html+=workflowTable(v.id==='time_series_analysis'?'Contributions by discipline':'Four purposes of analytics',v.id==='time_series_analysis'?['Discipline','Contribution']:['Purpose','What it helps you do'],v.purposes.map(r=>[topicLink(r.target,r.label),asText(r.text)]),'purposes');
  if(full&&defs.length){
-  const table=workflowTable('The analytical workflow',['Stage','Activity','Contributors'],defs.map((d,i)=>[topicLink(d.target,(i+1)+'. '+d.label),asText(d.activity),asText(d.contributors)]),'workflowText');
+  const table=v.workflow_rows?.length
+    ?workflowTable(v.heading.subtitles[0],['Activity','Method','Typical contributors','Result'],
+      v.workflow_rows.map((r,i)=>[topicLink(r.target,(i+1)+'. '+r.label),asText(r.method),asText(r.contributors),asText(r.result)]),'workflowText rolesTable')
+    :workflowTable('The analytical workflow',['Stage','Activity','Contributors'],defs.map((d,i)=>[topicLink(d.target,(i+1)+'. '+d.label),asText(d.activity),asText(d.contributors)]),'workflowText');
   html+='<details class="mapText"><summary>Workflow in text</summary>'+table+'</details>';
  }
- if(v.workflow_example?.length)html+=workflowTable('A hospital example',['Stage','Contributors','What the team produces'],v.workflow_example.map((r,i)=>{
+ if(v.workflow_example?.length){
+  const c=v.supporting_case;
+  const report=workflowTable('Hospital returns by workflow stage',['Stage','Contributors','What the team produces'],v.workflow_example.map((r,i)=>{
   const stage=typeof r.stage==='number'?defs[r.stage-1]?.label:r.stage;
   return [topicLink(r.target,stage||defs[i]?.label),asText(r.contributors),asText(r.deliverable)]
  }),'hospitalCase');
+  if(c){
+   html+='<details class="fold hospitalWorkflow"><summary>Example · '+esc(c.name)+'</summary>'+
+    '<figure class="caseFigure">'+art(edition(c))+'</figure>'+mapLabel(c)+explanation(c)+
+    '<details class="mapText"><summary>Responsibilities and results at each stage</summary>'+report+'</details></details>';
+  }else html+=report;
+ }
  return html;
 }
 function mainArt(v){
@@ -1160,6 +1171,7 @@ function rotateLayout(){
   const v=all[i],e=v.worked_example;
   if(v.portrait)p.querySelector('.conceptFigure').innerHTML=mainArt(v);
   if(e?.path&&e.portrait)p.querySelector('.exampleFigure').innerHTML=art(edition(e));
+  if(v.supporting_case?.portrait)p.querySelector('.caseFigure').innerHTML=art(edition(v.supporting_case));
  });reflowMaps();watchArt();bindAreas();
  downloads(current);
  }

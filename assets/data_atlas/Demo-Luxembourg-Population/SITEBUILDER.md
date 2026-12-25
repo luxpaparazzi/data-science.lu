@@ -153,11 +153,11 @@ Deploy both demo entry pages with their matching Demo-Luxembourg-Population fold
 
 ### v221 · Sharing metadata
 
-Use each destination’s own fields from share.platforms for Atlas topics and sharing.platforms for demos and studies. The small demoSharing blocks are generated copies. Preserve line breaks. Append the supplied hashtags once, adding # to each bare tag. For Facebook, offer Copy caption using facebook.caption and facebook.hashtags alongside URL sharing. For Reddit, use reddit.title and offer Copy post using reddit.body and reddit.hashtags. Keep the v220 technical headings. Use /demos/luxembourg-population/ for the BI canonical and share URL.
+Use share.text for Atlas topics and sharing.text for demos and studies, with preferred_hashtags. Pass the caption and tags through the host adapter. Keep one optional caption and one optional hashtag field in collapsed Details. Remove the platform selector, per-platform editors and duplicate previews. Rebuild every applicable outgoing message on edit or clearing. The small demoSharing blocks are generated copies. Preserve line breaks. Append the supplied hashtags once, adding # to each bare tag. Use direct URL sharing for LinkedIn and Facebook. Send Reddit the title and public link in a single action. Preserve the original platform grid and Copy link. Keep extra copy, text-post and attachment controls out of the panel. Match the shared menu rules in website-changes/README.md. Keep the v220 technical headings. Use /demos/luxembourg-population/ for the BI canonical and share URL.
 
 For the public study, omit the entire standalone header.mast when the site menu supplies branding. Keep #showSource inside main .title beside the comparison date. Do not wrap it in a separate toolbar or reserve an empty row above the study. Deploy the updated HTML and study.css together.
 
 
 ## Publication history and IndexNow
 
-Follow the v245 rules in the Atlas AGENTS.md and website-changes/README.md. Only a genuinely new demo, materially changed results, methods or new analytical functionality justify an announcement. Rebuilding reports or notebooks, switching equivalent implementations, styling and technical fixes alone keep existing dates and produce zero notifications. Check canonical additions, moves and removals separately.
+Follow the v246 rules in the Atlas AGENTS.md and website-changes/README.md. Only a genuinely new demo, materially changed results, methods or new analytical functionality justify an announcement. Rebuilding reports or notebooks, switching equivalent implementations, styling and technical fixes alone keep existing dates and produce zero notifications. Check canonical additions, moves and removals separately.

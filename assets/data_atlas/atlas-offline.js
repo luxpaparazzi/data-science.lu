@@ -492,9 +492,8 @@ window.atlasOffline = {
                   }
                 ],
                 "relatedLink": [
-                  "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-                  "https://www.data-science.lu/data-atlas/data_analytics_introduction/",
                   "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
+                  "https://www.data-science.lu/data-atlas/data_analytics_introduction/",
                   "https://www.data-science.lu/data-atlas/exploratory_data_analysis/",
                   "https://www.data-science.lu/data-atlas/scientific_investigation/",
                   "https://www.data-science.lu/data-atlas/data_mining/",
@@ -860,7 +859,7 @@ window.atlasOffline = {
           "settings": "#analyse"
         },
         "next_step": {
-          "target": "analytical_disciplines_together",
+          "target": "data_analytics_lifecycle",
           "purpose": "See who contributes to a study and how the work fits together."
         },
         "diagram_terms": "data science engineering reliable sources integration modelling tools formulate scientific question and objectives explore prepare exploratory analysis feature investigate statistics machine learning simulation optimisation choose combine methods evaluate validate interpret the findings communicate results visualisation assess revisit evidence changes analytics business intelligence publishing inputs what received curated integrated observations features domain context questions constraints knowledge prior assumptions how work performed statistical quantify uncertainty inference testing estimation learn patterns simulate systems prediction visualization charts diagnostic plots added value contributed problem define success criteria design investigation select construct when useful check limitations real-world usefulness outputs delivered models derived integrate reusable needed recommendations for decisions metrics monitor outcomes comparison related disciplines integrates transforms delivers provides consistent dashboards reports quantifies relationships variability learns from make predictions combines develop validated solutions interprets recommends actions would support claim against new cases estimate effect compare with group that represents have happened without change mining subject computing answer testable method fit you intend",
@@ -1000,868 +999,6 @@ window.atlasOffline = {
       "infographics": [
         {
           "order": 1,
-          "id": "analytical_disciplines_together",
-          "name": "How Analytical Disciplines Work Together",
-          "path": "data-analytics-graphs/analytical_disciplines_together.svg",
-          "also_in": [],
-          "datacamp": null,
-          "linkedin_learning": [],
-          "examples": [
-            {
-              "id": "lu-analytical-disciplines-together-1",
-              "title": "Reconcile the headline before presenting it",
-              "language": "Python",
-              "code": "# Check the coverage before calculating the top three places’ share.\nassert len(places) == 100\nnational_gain = places.gain.sum()\ntop_three_gain = places.gain.nlargest(3).sum()\n\n# Divide by the net change, including municipalities that lost residents.\nshare = 100 * top_three_gain / national_gain\nprint(\"National gain:\", int(national_gain))\nprint(\"Share of gain in top three:\", round(share, 1))",
-              "highlighted": "<span class=\"c1\"># Check the coverage before calculating the top three places’ share.</span>\n<span class=\"k\">assert</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">places</span><span class=\"p\">)</span> <span class=\"o\">==</span> <span class=\"mi\">100</span>\n<span class=\"n\">national_gain</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n<span class=\"n\">top_three_gain</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">nlargest</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n\n<span class=\"c1\"># Divide by the net change, including municipalities that lost residents.</span>\n<span class=\"n\">share</span> <span class=\"o\">=</span> <span class=\"mi\">100</span> <span class=\"o\">*</span> <span class=\"n\">top_three_gain</span> <span class=\"o\">/</span> <span class=\"n\">national_gain</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"National gain:\"</span><span class=\"p\">,</span> <span class=\"nb\">int</span><span class=\"p\">(</span><span class=\"n\">national_gain</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Share of gain in top three:\"</span><span class=\"p\">,</span> <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">share</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">))</span>",
-              "guide": "What share of the national increase came from the three largest gains? Include municipal losses in the national denominator for 2025–2026.",
-              "interpretation": "The three largest gains account for about 30% of national growth. Check capacity before recommending action.",
-              "section": "python",
-              "demo_role": "walkthrough",
-              "demo_name": "Luxembourg Population",
-              "docs": [
-                {
-                  "name": "read_csv (pandas)",
-                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
-                },
-                {
-                  "name": "DataFrame.groupby (pandas)",
-                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html"
-                },
-                {
-                  "name": "DataFrame.nlargest (pandas)",
-                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html"
-                },
-                {
-                  "name": "DataFrame.sort_values (pandas)",
-                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html"
-                }
-              ],
-              "output_labels": [
-                "National gain",
-                "Share of gain in top three"
-              ],
-              "setup": "import pandas as pd\n\n# Prepared from STATEC DF_X021. Preserve leading zeros in the area codes.\ndf = pd.read_csv(\n    \"sample_data/population_annual.csv\", dtype={\"code\": \"string\"}\n)\n# Sort within each municipality before comparing years.\ndf = df.sort_values([\"code\", \"year\"])\n# Compare each place with its own previous observation.\ndf[\"prior\"] = df.groupby(\"code\").residents.shift()\ndf[\"gain\"] = df.residents - df.prior\n# Keep the full history until the prior values are available.\nplaces = df.loc[df.year == 2026].copy()",
-              "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">pandas</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">pd</span>\n\n<span class=\"c1\"># Prepared from STATEC DF_X021. Preserve leading zeros in the area codes.</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">pd</span><span class=\"o\">.</span><span class=\"n\">read_csv</span><span class=\"p\">(</span>\n    <span class=\"s2\">\"sample_data/population_annual.csv\"</span><span class=\"p\">,</span> <span class=\"n\">dtype</span><span class=\"o\">=</span><span class=\"p\">{</span><span class=\"s2\">\"code\"</span><span class=\"p\">:</span> <span class=\"s2\">\"string\"</span><span class=\"p\">}</span>\n<span class=\"p\">)</span>\n<span class=\"c1\"># Sort within each municipality before comparing years.</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">sort_values</span><span class=\"p\">([</span><span class=\"s2\">\"code\"</span><span class=\"p\">,</span> <span class=\"s2\">\"year\"</span><span class=\"p\">])</span>\n<span class=\"c1\"># Compare each place with its own previous observation.</span>\n<span class=\"n\">df</span><span class=\"p\">[</span><span class=\"s2\">\"prior\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">groupby</span><span class=\"p\">(</span><span class=\"s2\">\"code\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">residents</span><span class=\"o\">.</span><span class=\"n\">shift</span><span class=\"p\">()</span>\n<span class=\"n\">df</span><span class=\"p\">[</span><span class=\"s2\">\"gain\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">residents</span> <span class=\"o\">-</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">prior</span>\n<span class=\"c1\"># Keep the full history until the prior values are available.</span>\n<span class=\"n\">places</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">loc</span><span class=\"p\">[</span><span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">year</span> <span class=\"o\">==</span> <span class=\"mi\">2026</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">copy</span><span class=\"p\">()</span>",
-              "required_files": [
-                {
-                  "path": "sample_data/population_annual.csv",
-                  "access": "local"
-                }
-              ],
-              "required_packages": [
-                "pandas"
-              ],
-              "browser_runnable": true,
-              "browser_blockers": [],
-              "browser_reason": null
-            }
-          ],
-          "share_path": "sharable-infographs/data-analytics-graphs/analytical_disciplines_together.svg",
-          "map_links": [
-            "scientific_problem_formulation",
-            "data_engineering_introduction",
-            "data_quality_integration_harmonization",
-            "exploratory_data_analysis",
-            "statistical_modelling_intro",
-            "scientific_evaluation_interpretation",
-            "visual_communication_storytelling",
-            "decision_analysis_business_cases",
-            "pipeline_orchestration_reliability"
-          ],
-          "hotspots": [
-            {
-              "target": "scientific_problem_formulation",
-              "left": 1.375,
-              "top": 18.1074766,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "data_engineering_introduction",
-              "left": 1.375,
-              "top": 27.0898235,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "data_quality_integration_harmonization",
-              "left": 1.375,
-              "top": 36.0721703,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "exploratory_data_analysis",
-              "left": 1.375,
-              "top": 45.0545171,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "statistical_modelling_intro",
-              "left": 1.375,
-              "top": 54.036864,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "scientific_evaluation_interpretation",
-              "left": 1.375,
-              "top": 63.0192108,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "visual_communication_storytelling",
-              "left": 1.375,
-              "top": 72.0015576,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "decision_analysis_business_cases",
-              "left": 1.375,
-              "top": 80.9839045,
-              "width": 97.25,
-              "height": 8.9823468
-            },
-            {
-              "target": "pipeline_orchestration_reliability",
-              "left": 1.375,
-              "top": 89.9662513,
-              "width": 97.25,
-              "height": 8.9823468
-            }
-          ],
-          "width": 1600,
-          "height": 856,
-          "related": [
-            "analysis_overview",
-            "statistics_overview",
-            "ai_ml_hierarchy"
-          ],
-          "png_path": "png/analytical_disciplines_together.png",
-          "portrait": {
-            "path": "portrait/analytical_disciplines_together.svg",
-            "width": 800,
-            "height": 1990,
-            "hotspots": [
-              {
-                "target": "scientific_problem_formulation",
-                "left": 2.75,
-                "top": 6.9346734,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "data_engineering_introduction",
-                "left": 2.75,
-                "top": 17.2752652,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "data_quality_integration_harmonization",
-                "left": 2.75,
-                "top": 27.6158571,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "exploratory_data_analysis",
-                "left": 2.75,
-                "top": 37.9564489,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "statistical_modelling_intro",
-                "left": 2.75,
-                "top": 48.2970408,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "scientific_evaluation_interpretation",
-                "left": 2.75,
-                "top": 58.6376326,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "visual_communication_storytelling",
-                "left": 2.75,
-                "top": 68.9782245,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "decision_analysis_business_cases",
-                "left": 2.75,
-                "top": 79.3188163,
-                "width": 94.5,
-                "height": 9.8380793
-              },
-              {
-                "target": "pipeline_orchestration_reliability",
-                "left": 2.75,
-                "top": 89.6594082,
-                "width": 94.5,
-                "height": 9.8380793
-              }
-            ],
-            "name": "How Analytical Disciplines Work Together",
-            "wide": [],
-            "image_alt": "Nine shared activities connect the people who prepare, analyse and use the same records."
-          },
-          "books": [
-            {
-              "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
-              "section": "11.5.3 Synergien bei BI und DS",
-              "free": false,
-              "pages": "406",
-              "url": "https://www.edv-buchversand.de/download/?file=ha-47937.pdf&mode=download&type=index",
-              "provider": "Hanser · German · contents preview",
-              "authors": "Stefan Papp, Zoltan Toth, Katherine Munro, Wolfgang Weidinger & Danko Nikolić",
-              "book_title": "Handbuch Data Science und KI: Mit Machine Learning und Datenanalyse Wert aus Daten generieren (3. Auflage, 2025)"
-            }
-          ],
-          "youtube": [],
-          "wiki": null,
-          "explanation": {
-            "summary": "The roles can overlap. A dashboard shows what changed, an analysis locates the change and an experiment can test whether a proposed action helps.",
-            "paragraphs": []
-          },
-          "seo": {
-            "title": "How Analytical Disciplines Work Together | The Data Atlas",
-            "description": "A study can involve several disciplines at once. The table shows who contributes at each stage and what the team produces.",
-            "keywords": [
-              "Analytical Disciplines",
-              "analytical workflow",
-              "shared responsibilities"
-            ],
-            "canonical_url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-            "language": "en-GB",
-            "robots": "index, follow, max-image-preview:large",
-            "json_ld": {
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebPage",
-                  "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-                  "url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-                  "name": "How Analytical Disciplines Work Together | The Data Atlas",
-                  "inLanguage": "en-GB",
-                  "breadcrumb": {
-                    "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/#breadcrumbs"
-                  },
-                  "description": "A study can involve several disciplines at once. The table shows who contributes at each stage and what the team produces.",
-                  "primaryImageOfPage": {
-                    "@type": "ImageObject",
-                    "url": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_social.png",
-                    "width": 1200,
-                    "height": 630,
-                    "caption": "Nine shared activities connect the people who prepare, analyse and use the same records."
-                  },
-                  "mainEntity": {
-                    "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/#lesson"
-                  },
-                  "hasPart": [
-                    {
-                      "@type": "ImageObject",
-                      "contentUrl": "https://www.data-science.lu/data-atlas/data-analytics-graphs/analytical_disciplines_together.svg",
-                      "name": "How Analytical Disciplines Work Together · Landscape",
-                      "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 856
-                    },
-                    {
-                      "@type": "ImageObject",
-                      "contentUrl": "https://www.data-science.lu/data-atlas/portrait/analytical_disciplines_together.svg",
-                      "name": "How Analytical Disciplines Work Together · Portrait",
-                      "encodingFormat": "image/svg+xml",
-                      "width": 800,
-                      "height": 1990
-                    }
-                  ],
-                  "relatedLink": [
-                    "https://www.data-science.lu/data-atlas/business_question_to_decision/",
-                    "https://www.data-science.lu/data-atlas/experimental_design/",
-                    "https://www.data-science.lu/data-atlas/comparing_proportions/",
-                    "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
-                    "https://www.data-science.lu/data-atlas/bi_overview/",
-                    "https://www.data-science.lu/data-atlas/analysis_overview/",
-                    "https://www.data-science.lu/data-atlas/statistics_overview/",
-                    "https://www.data-science.lu/data-atlas/ai_ml_hierarchy/",
-                    "https://www.data-science.lu/data-atlas/scientific_investigation/",
-                    "https://www.data-science.lu/data-atlas/data_engineering_introduction/",
-                    "https://www.data-science.lu/data-atlas/data_science_introduction/"
-                  ]
-                },
-                {
-                  "@type": "BreadcrumbList",
-                  "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/#breadcrumbs",
-                  "itemListElement": [
-                    {
-                      "@type": "ListItem",
-                      "position": 1,
-                      "name": "The Data Atlas",
-                      "item": "https://www.data-science.lu/data-atlas.html"
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": 2,
-                      "name": "Data Science",
-                      "item": "https://www.data-science.lu/data-atlas/data_science_introduction/"
-                    },
-                    {
-                      "@type": "ListItem",
-                      "position": 3,
-                      "name": "How Analytical Disciplines Work Together",
-                      "item": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/"
-                    }
-                  ]
-                },
-                {
-                  "@type": [
-                    "Article",
-                    "LearningResource"
-                  ],
-                  "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/#lesson",
-                  "headline": "How Analytical Disciplines Work Together",
-                  "description": "A study can involve several disciplines at once. The table shows who contributes at each stage and what the team produces.",
-                  "inLanguage": "en-GB",
-                  "image": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_social.png",
-                  "mainEntityOfPage": {
-                    "@id": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/"
-                  },
-                  "articleSection": "Data Science",
-                  "learningResourceType": "Infographic",
-                  "publisher": {
-                    "@type": "Organization",
-                    "name": "Data-Science.lu",
-                    "url": "https://www.data-science.lu/"
-                  },
-                  "keywords": [
-                    "Analytical Disciplines",
-                    "analytical workflow",
-                    "shared responsibilities"
-                  ],
-                  "author": {
-                    "@type": "Person",
-                    "@id": "https://www.data-science.lu/about.html#person",
-                    "name": "André Pletschette",
-                    "url": "https://www.data-science.lu/about.html"
-                  },
-                  "isAccessibleForFree": true,
-                  "teaches": [
-                    "Analytical Disciplines",
-                    "analytical workflow",
-                    "shared responsibilities",
-                    "Define & plan",
-                    "Collect & store",
-                    "Prepare & check",
-                    "Explore & analyse",
-                    "Model & predict",
-                    "Evaluate & interpret",
-                    "Communicate",
-                    "Decide & act",
-                    "Monitor & improve"
-                  ],
-                  "educationalUse": "Self-study",
-                  "about": [
-                    {
-                      "@type": "Thing",
-                      "name": "Analytical Disciplines"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "analytical workflow"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "shared responsibilities"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Define & plan"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Collect & store"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Prepare & check"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Explore & analyse"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Model & predict"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Evaluate & interpret"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Communicate"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Decide & act"
-                    },
-                    {
-                      "@type": "Thing",
-                      "name": "Monitor & improve"
-                    }
-                  ],
-                  "dateModified": "2026-12-24",
-                  "citation": [
-                    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html",
-                    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                  ]
-                }
-              ]
-            },
-            "primary_topic": "Analytical Disciplines",
-            "h1": "How Analytical Disciplines Work Together"
-          },
-          "open_graph": {
-            "title": "How Analytical Disciplines Work Together",
-            "description": "A study can involve several disciplines at once. The table shows who contributes at each stage and what the team produces.",
-            "type": "article",
-            "site_name": "Data-Science.lu",
-            "locale": "en_GB",
-            "section": "Data Science",
-            "image_path": "png/analytical_disciplines_together_social.png",
-            "image_type": "image/png",
-            "image_width": 1200,
-            "image_height": 630,
-            "image_alt": "Nine shared activities connect the people who prepare, analyse and use the same records.",
-            "image_url": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_social.png",
-            "url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-            "article_tags": [
-              "Analytical Disciplines",
-              "analytical workflow",
-              "shared responsibilities"
-            ],
-            "source_subject": "analytical_disciplines_together",
-            "author": "https://www.data-science.lu/about.html",
-            "modified_time": "2026-12-24"
-          },
-          "share": {
-            "url_path": "/data-atlas/analytical_disciplines_together/",
-            "text": "Who does what when a data science project spans several teams?",
-            "hashtags": [
-              "DataScienceLU",
-              "TheDataAtlas",
-              "DataAnalytics",
-              "BusinessAnalytics",
-              "BusinessIntelligence",
-              "DataAnalysis",
-              "DataScience",
-              "DataEngineering",
-              "PilotStudy",
-              "ExperimentalDesign",
-              "ScientificMethod"
-            ],
-            "url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-            "preferred_hashtags": [
-              "DataAnalytics",
-              "BusinessAnalytics",
-              "BusinessIntelligence",
-              "DataAnalysis"
-            ],
-            "threads_tag": "DataAnalytics",
-            "platforms": {
-              "linkedin": {
-                "caption": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics",
-                  "BusinessIntelligence"
-                ]
-              },
-              "facebook": {
-                "caption": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics",
-                  "BusinessIntelligence"
-                ]
-              },
-              "reddit": {
-                "title": "How Analytical Disciplines Work Together",
-                "body": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics"
-                ]
-              },
-              "x": {
-                "text": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics"
-                ]
-              },
-              "bluesky": {
-                "text": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics"
-                ]
-              },
-              "threads": {
-                "text": "Who does what when a data science project spans several teams?",
-                "tag": "DataAnalytics"
-              },
-              "mastodon": {
-                "text": "Who does what when a data science project spans several teams?",
-                "hashtags": [
-                  "DataAnalytics",
-                  "BusinessAnalytics",
-                  "BusinessIntelligence",
-                  "DataAnalysis"
-                ]
-              },
-              "pinterest": {
-                "title": "How Analytical Disciplines Work Together",
-                "description": "Who does what when a data science project spans several teams?",
-                "media": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_pinterest.png"
-              },
-              "whatsapp": {
-                "text": "Who does what when a data science project spans several teams?"
-              },
-              "telegram": {
-                "text": "Who does what when a data science project spans several teams?"
-              },
-              "email": {
-                "subject": "How Analytical Disciplines Work Together",
-                "body": "Who does what when a data science project spans several teams?"
-              },
-              "native": {
-                "title": "How Analytical Disciplines Work Together",
-                "text": "Who does what when a data science project spans several teams?"
-              }
-            }
-          },
-          "heading": {
-            "title": "How Analytical Disciplines Work Together",
-            "subtitles": [
-              "Nine shared activities, from a question to a decision"
-            ]
-          },
-          "twitter": {
-            "card": "summary_large_image",
-            "title": "How Analytical Disciplines Work Together",
-            "description": "A study can involve several disciplines at once. The table shows who contributes at each stage and what the team produces.",
-            "image": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_social.png",
-            "image_alt": "Nine shared activities connect the people who prepare, analyse and use the same records."
-          },
-          "editorial": {
-            "created_on": "2026-12-21",
-            "creation_basis": "confirmed",
-            "first_seen_release": "v119",
-            "last_major_update_on": "2026-12-24",
-            "change_type": "updated",
-            "change_summary": [
-              "Follow nine shared activities and see how a hospital team turns records into a decision about a follow-up programme.",
-              "A single decision can involve parallel work by several disciplines."
-            ],
-            "blog_status": "updated",
-            "blog_excerpt": "Follow nine shared activities and see how a hospital team turns records into a decision about a follow-up programme.",
-            "date_label": "Updated",
-            "sitemap_lastmod_on": "2026-12-24"
-          },
-          "blog_category": "Data Science",
-          "readings": [
-            {
-              "name": "Design an A/B test — allocation, sample size and interpretation",
-              "url": "https://www.gov.uk/guidance/ab-testing-comparative-studies",
-              "provider": "GOV.UK",
-              "free": true
-            }
-          ],
-          "pinterest": {
-            "image_path": "png/analytical_disciplines_together_pinterest.png",
-            "image_url": "https://www.data-science.lu/data-atlas/png/analytical_disciplines_together_pinterest.png",
-            "image_width": 1000,
-            "image_height": 1500,
-            "image_type": "image/png",
-            "image_alt": "Nine shared activities connect the people who prepare, analyse and use the same records.",
-            "url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-            "title": "How Analytical Disciplines Work Together",
-            "description": "Who does what when a data science project spans several teams?"
-          },
-          "share_lesson": {
-            "title": "How Analytical Disciplines Work Together",
-            "question": "Nine shared activities, from a question to a decision",
-            "steps": [
-              {
-                "label": "Define & plan",
-                "detail": "Data science · BI · Statistics. A study plan with an owner and a measurable outcome."
-              },
-              {
-                "label": "Collect & store",
-                "detail": "Data engineering. A dated snapshot with traceable sources."
-              },
-              {
-                "label": "Prepare & check",
-                "detail": "Data engineering · all analytical fields. Clean records with documented checks and exceptions."
-              },
-              {
-                "label": "Explore & analyse",
-                "detail": "BI · Analysis · Statistics. A breakdown of changes and possible explanations."
-              },
-              {
-                "label": "Model & predict",
-                "detail": "Analysis · Statistics · ML. A prediction or estimate with a stated purpose."
-              },
-              {
-                "label": "Evaluate & interpret",
-                "detail": "Data science · Analysis · Statistics · ML. An assessment of accuracy, uncertainty and limits."
-              },
-              {
-                "label": "Communicate",
-                "detail": "BI · Analysis. A chart, report or explanation for the decision maker."
-              },
-              {
-                "label": "Decide & act",
-                "detail": "Data science · Management · ML. A chosen action, a named owner and a review date."
-              },
-              {
-                "label": "Monitor & improve",
-                "detail": "Data engineering · BI · ML. A review of outcomes and a list of changes to make."
-              }
-            ],
-            "takeaway": "People can contribute at several points or work in parallel.",
-            "source": "data-analytics-graphs/analytical_disciplines_together.svg",
-            "artwork": {
-              "open_graph": "sharing-artwork/analytical_disciplines_together_social.svg",
-              "pinterest": "sharing-artwork/analytical_disciplines_together_pinterest.svg"
-            },
-            "layout": "vector"
-          },
-          "population_examples": true,
-          "next_step": {
-            "target": "data_analytics_lifecycle",
-            "purpose": "Follow the same activities through the Luxembourg population project."
-          },
-          "diagram_terms": "several teams can work at once. the people listed here are typical contributors. they can share a task or return to it later. activity typical contributors result 01   define & plan data science · bi · statistics a study plan with an owner and a measurable outcome. 02   collect & store data engineering a dated snapshot with traceable sources. 03   prepare & check data engineering · all analytical fields clean records with documented checks and exceptions. 04   explore & analyse bi · analysis · statistics a breakdown of changes and possible explanations. 05   model & predict analysis · statistics · ml a prediction or estimate with a stated purpose. 06   evaluate & interpret data science · analysis · statistics · ml an assessment of accuracy, uncertainty and limits. 07   communicate bi · analysis a chart, report or explanation for the decision maker. 08   decide & act data science · management · ml a chosen action, a named owner and a review date. 09   monitor & improve data engineering · bi · ml a review of outcomes and a list of changes to make.",
-          "worked_example": {
-            "name": "Should a hospital fund follow-up calls after discharge?",
-            "explanation": {
-              "summary": "The reporting rate counts eligible discharges. The trial assigns each patient once. Four fewer patients per 100 returned in the group offered a call, but the small trial leaves the direction of the effect uncertain.",
-              "paragraphs": []
-            },
-            "path": "worked-examples/analytical_disciplines_together.svg",
-            "width": 1600.0,
-            "height": 578.0,
-            "hotspots": [
-              {
-                "target": "data_engineering_introduction",
-                "left": 0.75,
-                "top": 14.532872,
-                "width": 32.333333,
-                "height": 7.958478
-              },
-              {
-                "target": "bi_overview",
-                "left": 33.833333,
-                "top": 14.532872,
-                "width": 32.333333,
-                "height": 7.958478
-              },
-              {
-                "target": "diagnostic_analysis_business_drivers",
-                "left": 66.916667,
-                "top": 14.532872,
-                "width": 32.333333,
-                "height": 7.958478
-              },
-              {
-                "target": "comparing_proportions",
-                "left": 0.75,
-                "top": 44.117647,
-                "width": 32.333333,
-                "height": 7.958478
-              },
-              {
-                "target": "decision_analysis_business_cases",
-                "left": 33.833333,
-                "top": 44.117647,
-                "width": 32.333333,
-                "height": 7.958478
-              },
-              {
-                "target": "experimental_design",
-                "left": 66.916667,
-                "top": 44.117647,
-                "width": 32.333333,
-                "height": 7.958478
-              }
-            ],
-            "map_links": [
-              "data_engineering_introduction",
-              "bi_overview",
-              "diagnostic_analysis_business_drivers",
-              "comparing_proportions",
-              "decision_analysis_business_cases",
-              "experimental_design"
-            ],
-            "portrait": {
-              "width": 400.0,
-              "height": 772.0,
-              "hotspots": [
-                {
-                  "target": "data_engineering_introduction",
-                  "left": 1.5,
-                  "top": 11.398964,
-                  "width": 97.0,
-                  "height": 4.274611
-                },
-                {
-                  "target": "bi_overview",
-                  "left": 1.5,
-                  "top": 24.093264,
-                  "width": 97.0,
-                  "height": 4.274611
-                },
-                {
-                  "target": "diagnostic_analysis_business_drivers",
-                  "left": 1.5,
-                  "top": 36.787565,
-                  "width": 97.0,
-                  "height": 4.274611
-                },
-                {
-                  "target": "comparing_proportions",
-                  "left": 1.5,
-                  "top": 49.481865,
-                  "width": 97.0,
-                  "height": 4.274611
-                },
-                {
-                  "target": "decision_analysis_business_cases",
-                  "left": 1.5,
-                  "top": 62.176166,
-                  "width": 97.0,
-                  "height": 4.274611
-                },
-                {
-                  "target": "experimental_design",
-                  "left": 1.5,
-                  "top": 74.870466,
-                  "width": 97.0,
-                  "height": 4.274611
-                }
-              ],
-              "path": "worked-examples/analytical_disciplines_together_portrait.svg",
-              "name": "Should a hospital fund follow-up calls after discharge?"
-            },
-            "diagram_terms": "more patients are returning hospital within days the has 000 test whether follow-up call reduces number returns data engineering link discharge admissions count eligible return monthly ward rates held steady mix science randomly assign 200 two equal groups offer group and track both for analytics costs budget covers 100 offers extending service all would cost management review difference rates evidence strong enough expand who returned offered usual care"
-          },
-          "workflow_stages": [
-            4
-          ],
-          "workflow_example": [
-            {
-              "stage": "Define & plan",
-              "contributors": "Clinical team, BI and statistics",
-              "deliverable": "Agree on one eligible discharge, a 30-day window and a decision rule before the pilot.",
-              "target": "scientific_problem_formulation"
-            },
-            {
-              "stage": "Collect & store",
-              "contributors": "Operations and engineering",
-              "deliverable": "Keep dates and discharge identifiers. Link each discharge to its next admission.",
-              "target": "data_engineering_architecture"
-            },
-            {
-              "stage": "Prepare & check",
-              "contributors": "Engineering, BI and analysis",
-              "deliverable": "Remove duplicate deliveries. Confirm 1,000 eligible discharges in each period.",
-              "target": "data_quality_integration_harmonization"
-            },
-            {
-              "stage": "Explore & analyse",
-              "contributors": "BI, analysis and statistics",
-              "deliverable": "The higher-rate ward gains 200 discharges. At unchanged rates of 15% and 5%, that shift adds 30 returns in one ward and removes 10 in the other.",
-              "target": "diagnostic_analysis_business_drivers"
-            },
-            {
-              "stage": "Model & predict",
-              "contributors": "Statistics, data science and ML",
-              "deliverable": "At the new overall rate of 12%, expect about 24 returns in the next 200 discharges if the mix and ward rates hold.",
-              "target": "ds_machine_learning"
-            },
-            {
-              "stage": "Evaluate & interpret",
-              "contributors": "Statistics and data science",
-              "deliverable": "Validate the forecast on later discharges. Test the effect of calls separately in a randomised pilot.",
-              "target": "experimental_design"
-            },
-            {
-              "stage": "Communicate",
-              "contributors": "BI and analysis",
-              "deliverable": "Show costs and expected returns separately. Flag that the benefit of calls is still unknown.",
-              "target": "visual_communication_storytelling"
-            },
-            {
-              "stage": "Decide & act",
-              "contributors": "Management and clinical team",
-              "deliverable": "Fund 100 call offers at €20 each. Randomly assign 200 patients to equal groups and compare everyone offered a call with everyone assigned to usual care.",
-              "target": "decision_analysis_business_cases"
-            },
-            {
-              "stage": "Monitor & improve",
-              "contributors": "BI, statistics and engineering",
-              "deliverable": "Track delivery and follow-up. For 12 versus 16 returns per 100, assess uncertainty before expanding the programme.",
-              "target": "comparing_proportions"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Shared responsibility",
-              "text": "The same analyst can check records and explain a change. A statistician can plan the comparison while engineers assemble the data. A failed check can send both back to the source.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST · Research Data Framework, 2024",
-                  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Study design",
-              "text": "A random allocation helps make the groups comparable. With a small sample, the observed difference can still be imprecise.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                }
-              ],
-              "inline_count": 0,
-              "placement": "further",
-              "role": "explanation"
-            }
-          ],
-          "image_alt": "Nine shared activities connect the people who prepare, analyse and use the same records.",
-          "lead": [
-            "The workflow map identifies the contributors. This table pairs each activity with a result the next team can check."
-          ]
-        },
-        {
-          "order": 2,
           "id": "data_analytics_lifecycle",
           "name": "The Data Science Workflow",
           "path": "data-analytics-graphs/data_analytics_lifecycle.svg",
@@ -1911,6 +1048,54 @@ window.atlasOffline = {
               "browser_runnable": true,
               "browser_blockers": [],
               "browser_reason": null
+            },
+            {
+              "id": "lu-analytical-disciplines-together-1",
+              "title": "Reconcile the headline before presenting it",
+              "language": "Python",
+              "code": "# Check the coverage before calculating the top three places’ share.\nassert len(places) == 100\nnational_gain = places.gain.sum()\ntop_three_gain = places.gain.nlargest(3).sum()\n\n# Divide by the net change, including municipalities that lost residents.\nshare = 100 * top_three_gain / national_gain\nprint(\"National gain:\", int(national_gain))\nprint(\"Share of gain in top three:\", round(share, 1))",
+              "highlighted": "<span class=\"c1\"># Check the coverage before calculating the top three places’ share.</span>\n<span class=\"k\">assert</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">places</span><span class=\"p\">)</span> <span class=\"o\">==</span> <span class=\"mi\">100</span>\n<span class=\"n\">national_gain</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n<span class=\"n\">top_three_gain</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">nlargest</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n\n<span class=\"c1\"># Divide by the net change, including municipalities that lost residents.</span>\n<span class=\"n\">share</span> <span class=\"o\">=</span> <span class=\"mi\">100</span> <span class=\"o\">*</span> <span class=\"n\">top_three_gain</span> <span class=\"o\">/</span> <span class=\"n\">national_gain</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"National gain:\"</span><span class=\"p\">,</span> <span class=\"nb\">int</span><span class=\"p\">(</span><span class=\"n\">national_gain</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Share of gain in top three:\"</span><span class=\"p\">,</span> <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">share</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">))</span>",
+              "guide": "What share of the national increase came from the three largest gains? Include municipal losses in the national denominator for 2025–2026.",
+              "interpretation": "The three largest gains account for about 30% of national growth. Check capacity before recommending action.",
+              "section": "python",
+              "demo_role": "walkthrough",
+              "demo_name": "Luxembourg Population",
+              "docs": [
+                {
+                  "name": "read_csv (pandas)",
+                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"
+                },
+                {
+                  "name": "DataFrame.groupby (pandas)",
+                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html"
+                },
+                {
+                  "name": "DataFrame.nlargest (pandas)",
+                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.nlargest.html"
+                },
+                {
+                  "name": "DataFrame.sort_values (pandas)",
+                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html"
+                }
+              ],
+              "output_labels": [
+                "National gain",
+                "Share of gain in top three"
+              ],
+              "setup": "import pandas as pd\n\n# Prepared from STATEC DF_X021. Preserve leading zeros in the area codes.\ndf = pd.read_csv(\n    \"sample_data/population_annual.csv\", dtype={\"code\": \"string\"}\n)\n# Sort within each municipality before comparing years.\ndf = df.sort_values([\"code\", \"year\"])\n# Compare each place with its own previous observation.\ndf[\"prior\"] = df.groupby(\"code\").residents.shift()\ndf[\"gain\"] = df.residents - df.prior\n# Keep the full history until the prior values are available.\nplaces = df.loc[df.year == 2026].copy()",
+              "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">pandas</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">pd</span>\n\n<span class=\"c1\"># Prepared from STATEC DF_X021. Preserve leading zeros in the area codes.</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">pd</span><span class=\"o\">.</span><span class=\"n\">read_csv</span><span class=\"p\">(</span>\n    <span class=\"s2\">\"sample_data/population_annual.csv\"</span><span class=\"p\">,</span> <span class=\"n\">dtype</span><span class=\"o\">=</span><span class=\"p\">{</span><span class=\"s2\">\"code\"</span><span class=\"p\">:</span> <span class=\"s2\">\"string\"</span><span class=\"p\">}</span>\n<span class=\"p\">)</span>\n<span class=\"c1\"># Sort within each municipality before comparing years.</span>\n<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">sort_values</span><span class=\"p\">([</span><span class=\"s2\">\"code\"</span><span class=\"p\">,</span> <span class=\"s2\">\"year\"</span><span class=\"p\">])</span>\n<span class=\"c1\"># Compare each place with its own previous observation.</span>\n<span class=\"n\">df</span><span class=\"p\">[</span><span class=\"s2\">\"prior\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">groupby</span><span class=\"p\">(</span><span class=\"s2\">\"code\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">residents</span><span class=\"o\">.</span><span class=\"n\">shift</span><span class=\"p\">()</span>\n<span class=\"n\">df</span><span class=\"p\">[</span><span class=\"s2\">\"gain\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">residents</span> <span class=\"o\">-</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">prior</span>\n<span class=\"c1\"># Keep the full history until the prior values are available.</span>\n<span class=\"n\">places</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">loc</span><span class=\"p\">[</span><span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">year</span> <span class=\"o\">==</span> <span class=\"mi\">2026</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">copy</span><span class=\"p\">()</span>",
+              "required_files": [
+                {
+                  "path": "sample_data/population_annual.csv",
+                  "access": "local"
+                }
+              ],
+              "required_packages": [
+                "pandas"
+              ],
+              "browser_runnable": true,
+              "browser_blockers": [],
+              "browser_reason": null
             }
           ],
           "share_path": "sharable-infographs/data-analytics-graphs/data_analytics_lifecycle.svg",
@@ -1929,163 +1114,176 @@ window.atlasOffline = {
             {
               "target": "scientific_problem_formulation",
               "left": 1.375,
-              "top": 11.7990654,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "top": 16.0215054,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "data_engineering_introduction",
-              "left": 34.0833333,
-              "top": 11.7990654,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 24.1935484,
+              "width": 97.25,
+              "height": 11.2903226
             },
             {
               "target": "data_quality_integration_harmonization",
-              "left": 66.7916667,
-              "top": 11.7990654,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 35.483871,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "exploratory_data_analysis",
               "left": 1.375,
-              "top": 41.1993769,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "top": 43.655914,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "statistical_modelling_intro",
-              "left": 34.0833333,
-              "top": 41.1993769,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 51.827957,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "scientific_evaluation_interpretation",
-              "left": 66.7916667,
-              "top": 41.1993769,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 60.0,
+              "width": 97.25,
+              "height": 11.2903226
             },
             {
               "target": "visual_communication_storytelling",
               "left": 1.375,
-              "top": 70.5996885,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "top": 71.2903226,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "decision_analysis_business_cases",
-              "left": 34.0833333,
-              "top": 70.5996885,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 79.4623656,
+              "width": 97.25,
+              "height": 8.172043
             },
             {
               "target": "pipeline_orchestration_reliability",
-              "left": 66.7916667,
-              "top": 70.5996885,
-              "width": 31.8333333,
-              "height": 27.8816199
+              "left": 1.375,
+              "top": 87.6344086,
+              "width": 97.25,
+              "height": 11.2903226
             }
           ],
           "width": 1600,
-          "height": 856,
+          "height": 930,
           "related": [
             "analysis_overview",
             "time_series_forecasting",
-            "automated_reporting"
+            "automated_reporting",
+            "statistics_overview",
+            "ai_ml_hierarchy"
           ],
           "png_path": "png/data_analytics_lifecycle.png",
           "portrait": {
             "path": "portrait/data_analytics_lifecycle.svg",
             "width": 800,
-            "height": 2090,
+            "height": 2867,
             "hotspots": [
               {
                 "target": "scientific_problem_formulation",
                 "left": 2.75,
-                "top": 6.6028708,
+                "top": 4.8482735,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 11.7195675
               },
               {
                 "target": "data_engineering_introduction",
                 "left": 2.75,
-                "top": 16.9803296,
+                "top": 16.5678409,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 9.3477503
               },
               {
                 "target": "data_quality_integration_harmonization",
                 "left": 2.75,
-                "top": 27.3577884,
+                "top": 25.9155912,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 9.3477503
               },
               {
                 "target": "exploratory_data_analysis",
                 "left": 2.75,
-                "top": 37.7352472,
+                "top": 35.2633415,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 10.5336589
               },
               {
                 "target": "statistical_modelling_intro",
                 "left": 2.75,
-                "top": 48.112706,
+                "top": 45.7970003,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 10.5336589
               },
               {
                 "target": "scientific_evaluation_interpretation",
                 "left": 2.75,
-                "top": 58.4901648,
+                "top": 56.3306592,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 11.7195675
               },
               {
                 "target": "visual_communication_storytelling",
                 "left": 2.75,
-                "top": 68.8676236,
+                "top": 68.0502267,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 9.3477503
               },
               {
                 "target": "decision_analysis_business_cases",
                 "left": 2.75,
-                "top": 79.2450824,
+                "top": 77.397977,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 11.7195675
               },
               {
                 "target": "pipeline_orchestration_reliability",
                 "left": 2.75,
-                "top": 89.6225412,
+                "top": 89.1175445,
                 "width": 94.5,
-                "height": 9.8989899
+                "height": 10.5336589
               }
             ],
             "name": "The Data Science Workflow",
             "wide": [],
-            "image_alt": "Nine activities connect study design, reliable data, analysis, optional prediction, decisions and feedback."
+            "image_alt": "Nine workflow activities, each paired with a method, typical contributors and a result that another team can check."
           },
-          "books": [],
+          "books": [
+            {
+              "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
+              "section": "11.5.3 Synergien bei BI und DS",
+              "free": false,
+              "pages": "406",
+              "url": "https://www.edv-buchversand.de/download/?file=ha-47937.pdf&mode=download&type=index",
+              "provider": "Hanser · German · contents preview",
+              "authors": "Stefan Papp, Zoltan Toth, Katherine Munro, Wolfgang Weidinger & Danko Nikolić",
+              "book_title": "Handbuch Data Science und KI: Mit Machine Learning und Datenanalyse Wert aus Daten generieren (3. Auflage, 2025)"
+            }
+          ],
           "youtube": [],
           "wiki": {
             "name": "Data analysis",
             "url": "https://en.wikipedia.org/wiki/Data_analysis"
           },
           "explanation": {
-            "summary": "If the record definition changes, revisit the joins, totals and comparisons that depend on it.",
+            "summary": "Roles depend on the question. A dashboard can show what changed, an analysis can locate the change and an experiment can test whether an intervention helped.",
             "paragraphs": [
-              "The diagram names activities a project can use more than once. A monthly report can skip prediction. At every step, check who may use the records and keep enough detail to trace each result to its source."
+              "If the definition of a record changes, revisit the joins, totals and comparisons that depend on it. Check who can use the records and keep enough detail to trace each result to its source."
             ]
           },
           "seo": {
             "title": "The Data Science Workflow | The Data Atlas",
-            "description": "This workflow is shared across disciplines. A study may use all nine activities, while a routine report can skip modelling. The Luxembourg project below shows how eight practical steps fit this workflow.",
+            "description": "Compare nine activities in a data science project, who contributes and what each produces. See how they apply to hospital readmissions and Luxembourg population data.",
             "keywords": [
               "The Data Science Workflow",
               "data validation",
@@ -2110,7 +1308,7 @@ window.atlasOffline = {
                   "breadcrumb": {
                     "@id": "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/#breadcrumbs"
                   },
-                  "description": "This workflow is shared across disciplines. A study may use all nine activities, while a routine report can skip modelling. The Luxembourg project below shows how eight practical steps fit this workflow.",
+                  "description": "Compare nine activities in a data science project, who contributes and what each produces. See how they apply to hospital readmissions and Luxembourg population data.",
                   "primaryImageOfPage": {
                     "@type": "ImageObject",
                     "url": "https://www.data-science.lu/data-atlas/png/data_analytics_lifecycle_social.png",
@@ -2128,7 +1326,7 @@ window.atlasOffline = {
                       "name": "The Data Science Workflow · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 856
+                      "height": 930
                     },
                     {
                       "@type": "ImageObject",
@@ -2136,7 +1334,7 @@ window.atlasOffline = {
                       "name": "The Data Science Workflow · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 800,
-                      "height": 2090
+                      "height": 2867
                     }
                   ],
                   "relatedLink": [
@@ -2162,9 +1360,14 @@ window.atlasOffline = {
                     "https://www.data-science.lu/data-atlas/relationships_cardinality/",
                     "https://www.data-science.lu/data-atlas/data_governance_metadata_lineage/",
                     "https://www.data-science.lu/data-atlas/feature_preparation/",
-                    "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
                     "https://www.data-science.lu/data-atlas/trend_time_series_analysis/",
-                    "https://www.data-science.lu/data-atlas/descriptive_statistics/"
+                    "https://www.data-science.lu/data-atlas/descriptive_statistics/",
+                    "https://www.data-science.lu/data-atlas/statistics_overview/",
+                    "https://www.data-science.lu/data-atlas/ai_ml_hierarchy/",
+                    "https://www.data-science.lu/data-atlas/bi_overview/",
+                    "https://www.data-science.lu/data-atlas/diagnostic_analysis_business_drivers/",
+                    "https://www.data-science.lu/data-atlas/comparing_proportions/",
+                    "https://www.data-science.lu/data-atlas/experimental_design/"
                   ]
                 },
                 {
@@ -2198,7 +1401,7 @@ window.atlasOffline = {
                   ],
                   "@id": "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/#lesson",
                   "headline": "The Data Science Workflow",
-                  "description": "This workflow is shared across disciplines. A study may use all nine activities, while a routine report can skip modelling. The Luxembourg project below shows how eight practical steps fit this workflow.",
+                  "description": "Compare nine activities in a data science project, who contributes and what each produces. See how they apply to hospital readmissions and Luxembourg population data.",
                   "inLanguage": "en-GB",
                   "image": "https://www.data-science.lu/data-atlas/png/data_analytics_lifecycle_social.png",
                   "mainEntityOfPage": {
@@ -2327,7 +1530,7 @@ window.atlasOffline = {
           },
           "open_graph": {
             "title": "The Data Science Workflow",
-            "description": "This workflow is shared across disciplines. A study may use all nine activities, while a routine report can skip modelling. The Luxembourg project below shows how eight practical steps fit this workflow.",
+            "description": "Compare nine activities in a data science project, who contributes and what each produces. See how they apply to hospital readmissions and Luxembourg population data.",
             "type": "article",
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
@@ -2336,7 +1539,7 @@ window.atlasOffline = {
             "image_type": "image/png",
             "image_width": 1200,
             "image_height": 630,
-            "image_alt": "Nine activities connect study design, reliable data, analysis, optional prediction, decisions and feedback.",
+            "image_alt": "Nine activities link the work of engineers, analysts, statisticians and decision makers from planning through follow-up.",
             "image_url": "https://www.data-science.lu/data-atlas/png/data_analytics_lifecycle_social.png",
             "url": "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
             "article_tags": [
@@ -2354,7 +1557,7 @@ window.atlasOffline = {
           },
           "share": {
             "url_path": "/data-atlas/data_analytics_lifecycle/",
-            "text": "How does a data science workflow turn raw data into a tested forecast?",
+            "text": "Who does what in a data science workflow, from the first question to the decision?",
             "hashtags": [
               "DataScienceLU",
               "TheDataAtlas",
@@ -2376,7 +1579,7 @@ window.atlasOffline = {
             "threads_tag": "DataAnalytics",
             "platforms": {
               "linkedin": {
-                "caption": "How does a data science workflow turn raw data into a tested forecast?",
+                "caption": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering",
@@ -2384,7 +1587,7 @@ window.atlasOffline = {
                 ]
               },
               "facebook": {
-                "caption": "How does a data science workflow turn raw data into a tested forecast?",
+                "caption": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering",
@@ -2393,32 +1596,32 @@ window.atlasOffline = {
               },
               "reddit": {
                 "title": "The Data Science Workflow",
-                "body": "How does a data science workflow turn raw data into a tested forecast?",
+                "body": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering"
                 ]
               },
               "x": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?",
+                "text": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering"
                 ]
               },
               "bluesky": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?",
+                "text": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering"
                 ]
               },
               "threads": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?",
+                "text": "Who does what in a data science workflow, from the first question to the decision?",
                 "tag": "DataAnalytics"
               },
               "mastodon": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?",
+                "text": "Who does what in a data science workflow, from the first question to the decision?",
                 "hashtags": [
                   "DataAnalytics",
                   "DataEngineering",
@@ -2428,37 +1631,37 @@ window.atlasOffline = {
               },
               "pinterest": {
                 "title": "The Data Science Workflow",
-                "description": "How does a data science workflow turn raw data into a tested forecast?",
+                "description": "Who does what in a data science workflow, from the first question to the decision?",
                 "media": "https://www.data-science.lu/data-atlas/png/data_analytics_lifecycle_pinterest.png"
               },
               "whatsapp": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?"
+                "text": "Who does what in a data science workflow, from the first question to the decision?"
               },
               "telegram": {
-                "text": "How does a data science workflow turn raw data into a tested forecast?"
+                "text": "Who does what in a data science workflow, from the first question to the decision?"
               },
               "email": {
                 "subject": "The Data Science Workflow",
-                "body": "How does a data science workflow turn raw data into a tested forecast?"
+                "body": "Who does what in a data science workflow, from the first question to the decision?"
               },
               "native": {
                 "title": "The Data Science Workflow",
-                "text": "How does a data science workflow turn raw data into a tested forecast?"
+                "text": "Who does what in a data science workflow, from the first question to the decision?"
               }
             }
           },
           "heading": {
             "title": "The Data Science Workflow",
             "subtitles": [
-              "From a defined observation to a result that can be checked and revised"
+              "Roles in a Data Science Project"
             ]
           },
           "twitter": {
             "card": "summary_large_image",
             "title": "The Data Science Workflow",
-            "description": "This workflow is shared across disciplines. A study may use all nine activities, while a routine report can skip modelling. The Luxembourg project below shows how eight practical steps fit this workflow.",
+            "description": "Compare nine activities in a data science project, who contributes and what each produces. See how they apply to hospital readmissions and Luxembourg population data.",
             "image": "https://www.data-science.lu/data-atlas/png/data_analytics_lifecycle_social.png",
-            "image_alt": "Nine activities connect study design, reliable data, analysis, optional prediction, decisions and feedback."
+            "image_alt": "Nine activities link the work of engineers, analysts, statisticians and decision makers from planning through follow-up."
           },
           "editorial": {
             "created_on": "2026-12-22",
@@ -2500,6 +1703,12 @@ window.atlasOffline = {
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/software-engineering/life-cycle-phases-of-data-analytics/",
               "free": true
+            },
+            {
+              "name": "Design an A/B test — allocation, sample size and interpretation",
+              "url": "https://www.gov.uk/guidance/ab-testing-comparative-studies",
+              "provider": "GOV.UK",
+              "free": true
             }
           ],
           "pinterest": {
@@ -2508,10 +1717,10 @@ window.atlasOffline = {
             "image_width": 1000,
             "image_height": 1500,
             "image_type": "image/png",
-            "image_alt": "Nine activities connect study design, reliable data, analysis, optional prediction, decisions and feedback.",
+            "image_alt": "Nine activities link the work of engineers, analysts, statisticians and decision makers from planning through follow-up.",
             "url": "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
             "title": "The Data Science Workflow",
-            "description": "How does a data science workflow turn raw data into a tested forecast?"
+            "description": "Who does what in a data science workflow, from the first question to the decision?"
           },
           "project_files": {
             "title": "Luxembourg Population · From source data to a public study",
@@ -2536,43 +1745,43 @@ window.atlasOffline = {
           },
           "share_lesson": {
             "title": "The Data Science Workflow",
-            "question": "From a defined observation to a result that can be checked and revised",
+            "question": "Roles in a Data Science Project",
             "steps": [
               {
                 "label": "Define & plan",
-                "detail": "Agree what one row means, the population, time window and units. Set a success threshold."
+                "detail": "Analysts and statisticians define what a row means and agree on a measure of success."
               },
               {
                 "label": "Collect & store",
-                "detail": "Check data types and identifiers. Keep source versions and record how often they change."
+                "detail": "Data engineers check identifiers and save a dated copy of each source."
               },
               {
                 "label": "Prepare & check",
-                "detail": "Find missing or duplicate keys. Join the tables and check that the totals still agree."
+                "detail": "Engineers and analysts check for missing keys and reconcile totals after joins."
               },
               {
                 "label": "Explore & analyse",
-                "detail": "Use comparable groups, filters and denominators. Inspect distributions and outliers."
+                "detail": "Analysts compare groups using the same denominator and check for outliers."
               },
               {
                 "label": "Model & predict",
-                "detail": "Fit a method only when needed. Compare it with a simple baseline on unseen records."
+                "detail": "Data scientists compare predictions with a simple baseline on unseen records."
               },
               {
                 "label": "Evaluate & interpret",
-                "detail": "Check assumptions and uncertainty. Separate prediction accuracy from evidence of cause."
+                "detail": "Statisticians check uncertainty and ask whether the evidence supports a causal claim."
               },
               {
                 "label": "Communicate",
-                "detail": "Show what changed, the supporting evidence and the limits of the conclusion."
+                "detail": "BI teams and analysts show what changed and explain the limits of the evidence."
               },
               {
                 "label": "Decide & act",
-                "detail": "Weigh feasible options against cost and risk. Record who decides and what will be checked."
+                "detail": "Decision makers weigh costs and risks, choose an action and set a review date."
               },
               {
                 "label": "Monitor & improve",
-                "detail": "Repeat the checks as new data arrive. Revisit earlier assumptions when results change."
+                "detail": "Engineers and analysts repeat the checks as new data arrive and flag changes."
               }
             ],
             "takeaway": "A failed check can send a team back to earlier work.",
@@ -2588,11 +1797,11 @@ window.atlasOffline = {
             "target": "open_data_sdmx",
             "purpose": "Identify the source dimensions before importing records."
           },
-          "diagram_terms": "use only the activities the task needs. keep a record of sources, permissions and checks throughout. 01   define & plan agree what one row means, the population, time window and units. set a success threshold. 02   collect & store check data types and identifiers. keep source versions and record how often they change. 03   prepare & check find missing or duplicate keys. join the tables and check that the totals still agree. 04   explore & analyse use comparable groups, filters and denominators. inspect distributions and outliers. 05   model & predict fit a method only when needed. compare it with a simple baseline on unseen records. 06   evaluate & interpret check assumptions and uncertainty. separate prediction accuracy from evidence of cause. 07   communicate show what changed, the supporting evidence and the limits of the conclusion. 08   decide & act weigh feasible options against cost and risk. record who decides and what will be checked. 09   monitor & improve repeat the checks as new data arrive. revisit earlier assumptions when results change.",
+          "diagram_terms": "choose the activities your project needs. teams can work in parallel and revisit decisions. document sources, permissions and checks. activity method typical contributors result 01 define & plan define the population, period, units and what each row means. set a success threshold. data science, business intelligence and statistics a study plan with an owner and a measurable outcome. 02 collect & store check data types and identifiers. save source versions and log how often sources change. data engineering a dated snapshot traceable to its sources. 03 prepare & check find missing and duplicate keys. compare totals before and after each join. data engineering and all analytical fields a checked table with a log of tests and exceptions. 04 explore & analyse align groups, filters and denominators. inspect distributions and outliers. business intelligence, data analysis and statistics a breakdown of changes and possible explanations. 05 model & predict for prediction, compare the model with a simple baseline on unseen records. data analysis, statistics and machine learning a prediction or estimate for a stated purpose. 06 evaluate & interpret check assumptions and quantify uncertainty. distinguish predictive accuracy from evidence of causation. data science, data analysis, statistics and machine learning an assessment of accuracy, uncertainty and limits. 07 communicate show what changed, the supporting evidence and the limits of the conclusion. business intelligence and data analysis a chart, report or explanation for the decision maker. 08 decide & act weigh feasible options against cost and risk. agree who decides and what to review. data science, management and machine learning a chosen action, a named owner and a review date. 09 monitor & improve repeat the checks as new data arrive. revisit assumptions when results change. data engineering, business intelligence and machine learning a review of outcomes and a list of changes to make.",
           "worked_example": {
             "name": "Luxembourg population, from source records to forecasts",
             "explanation": {
-              "summary": "The local changes match the published national increase. The eight project steps below show how this particular study implements the broader workflow.",
+              "summary": "The local changes match the published national increase. The Luxembourg project combines several checks, so its eight steps cover the nine activities above.",
               "paragraphs": []
             },
             "path": "worked-examples/data_analytics_lifecycle.svg",
@@ -2732,19 +1941,285 @@ window.atlasOffline = {
               "role": "atlas",
               "inline_count": 0,
               "placement": "further"
+            },
+            {
+              "kind": "Shared responsibility",
+              "text": "The same analyst can check records and explain a change. A statistician can plan the comparison while engineers assemble the data. A failed check can send both back to the source.",
+              "quote": false,
+              "sources": [
+                {
+                  "label": "NIST · Research Data Framework, 2024",
+                  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html"
+                }
+              ],
+              "inline_count": 1,
+              "placement": "inline",
+              "role": "explanation"
+            },
+            {
+              "kind": "Study design",
+              "text": "A random allocation helps make the groups comparable. With a small sample, the observed difference can still be imprecise.",
+              "quote": false,
+              "sources": [
+                {
+                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
+                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
+                }
+              ],
+              "inline_count": 0,
+              "placement": "further",
+              "role": "explanation"
             }
           ],
-          "image_alt": "Nine activities connect study design, reliable data, analysis, optional prediction, decisions and feedback.",
+          "image_alt": "Nine workflow activities, each paired with a method, typical contributors and a result that another team can check.",
           "lead": [
-            "The nine activities describe a shared workflow. The Luxembourg project uses eight practical steps because it combines several checks. Routine reports can skip modelling."
+            "A data science workflow connects a question to a decision and a way to check its effects. The nine activities can overlap or repeat. A routine report may need no predictive model."
           ],
           "search_aliases": [
             "Data Analytics Lifecycle",
-            "Data Science Workflow"
+            "Data Science Workflow",
+            "How Analytical Disciplines Work Together",
+            "Roles in a Data Science Project",
+            "Data science project roles",
+            "hospital readmissions"
+          ],
+          "workflow_example": [
+            {
+              "stage": "Define & plan",
+              "contributors": "Clinical team, BI and statistics",
+              "deliverable": "Agree on one eligible discharge, a 30-day window and a decision rule before the pilot.",
+              "target": "scientific_problem_formulation"
+            },
+            {
+              "stage": "Collect & store",
+              "contributors": "Operations and engineering",
+              "deliverable": "Keep dates and discharge identifiers. Link each discharge to its next admission.",
+              "target": "data_engineering_architecture"
+            },
+            {
+              "stage": "Prepare & check",
+              "contributors": "Engineering, BI and analysis",
+              "deliverable": "Remove duplicate deliveries. Confirm 1,000 eligible discharges in each period.",
+              "target": "data_quality_integration_harmonization"
+            },
+            {
+              "stage": "Explore & analyse",
+              "contributors": "BI, analysis and statistics",
+              "deliverable": "The higher-rate ward gains 200 discharges. At unchanged rates of 15% and 5%, that shift adds 30 returns in one ward and removes 10 in the other.",
+              "target": "diagnostic_analysis_business_drivers"
+            },
+            {
+              "stage": "Model & predict",
+              "contributors": "Statistics, data science and ML",
+              "deliverable": "At the new overall rate of 12%, expect about 24 returns in the next 200 discharges if the mix and ward rates hold.",
+              "target": "ds_machine_learning"
+            },
+            {
+              "stage": "Evaluate & interpret",
+              "contributors": "Statistics and data science",
+              "deliverable": "Validate the forecast on later discharges. Test the effect of calls separately in a randomised pilot.",
+              "target": "experimental_design"
+            },
+            {
+              "stage": "Communicate",
+              "contributors": "BI and analysis",
+              "deliverable": "Show costs and expected returns separately. Flag that the benefit of calls is still unknown.",
+              "target": "visual_communication_storytelling"
+            },
+            {
+              "stage": "Decide & act",
+              "contributors": "Management and clinical team",
+              "deliverable": "Fund 100 call offers at €20 each. Randomly assign 200 patients to equal groups and compare everyone offered a call with everyone assigned to usual care.",
+              "target": "decision_analysis_business_cases"
+            },
+            {
+              "stage": "Monitor & improve",
+              "contributors": "BI, statistics and engineering",
+              "deliverable": "Track delivery and follow-up. For 12 versus 16 returns per 100, assess uncertainty before expanding the programme.",
+              "target": "comparing_proportions"
+            }
+          ],
+          "supporting_case": {
+            "name": "Should a hospital fund follow-up calls after discharge?",
+            "explanation": {
+              "summary": "The reporting rate counts eligible discharges. The trial assigns each patient once. Four fewer patients per 100 returned in the group offered a call, but the small trial leaves the direction of the effect uncertain.",
+              "paragraphs": []
+            },
+            "path": "worked-examples/analytical_disciplines_together.svg",
+            "width": 1600.0,
+            "height": 578.0,
+            "hotspots": [
+              {
+                "target": "data_engineering_introduction",
+                "left": 0.75,
+                "top": 14.532872,
+                "width": 32.333333,
+                "height": 7.958478
+              },
+              {
+                "target": "bi_overview",
+                "left": 33.833333,
+                "top": 14.532872,
+                "width": 32.333333,
+                "height": 7.958478
+              },
+              {
+                "target": "diagnostic_analysis_business_drivers",
+                "left": 66.916667,
+                "top": 14.532872,
+                "width": 32.333333,
+                "height": 7.958478
+              },
+              {
+                "target": "comparing_proportions",
+                "left": 0.75,
+                "top": 44.117647,
+                "width": 32.333333,
+                "height": 7.958478
+              },
+              {
+                "target": "decision_analysis_business_cases",
+                "left": 33.833333,
+                "top": 44.117647,
+                "width": 32.333333,
+                "height": 7.958478
+              },
+              {
+                "target": "experimental_design",
+                "left": 66.916667,
+                "top": 44.117647,
+                "width": 32.333333,
+                "height": 7.958478
+              }
+            ],
+            "map_links": [
+              "data_engineering_introduction",
+              "bi_overview",
+              "diagnostic_analysis_business_drivers",
+              "comparing_proportions",
+              "decision_analysis_business_cases",
+              "experimental_design"
+            ],
+            "portrait": {
+              "width": 400.0,
+              "height": 772.0,
+              "hotspots": [
+                {
+                  "target": "data_engineering_introduction",
+                  "left": 1.5,
+                  "top": 11.398964,
+                  "width": 97.0,
+                  "height": 4.274611
+                },
+                {
+                  "target": "bi_overview",
+                  "left": 1.5,
+                  "top": 24.093264,
+                  "width": 97.0,
+                  "height": 4.274611
+                },
+                {
+                  "target": "diagnostic_analysis_business_drivers",
+                  "left": 1.5,
+                  "top": 36.787565,
+                  "width": 97.0,
+                  "height": 4.274611
+                },
+                {
+                  "target": "comparing_proportions",
+                  "left": 1.5,
+                  "top": 49.481865,
+                  "width": 97.0,
+                  "height": 4.274611
+                },
+                {
+                  "target": "decision_analysis_business_cases",
+                  "left": 1.5,
+                  "top": 62.176166,
+                  "width": 97.0,
+                  "height": 4.274611
+                },
+                {
+                  "target": "experimental_design",
+                  "left": 1.5,
+                  "top": 74.870466,
+                  "width": 97.0,
+                  "height": 4.274611
+                }
+              ],
+              "path": "worked-examples/analytical_disciplines_together_portrait.svg",
+              "name": "Should a hospital fund follow-up calls after discharge?"
+            },
+            "diagram_terms": "more patients are returning hospital within days the has 000 test whether follow-up call reduces number returns data engineering link discharge admissions count eligible return monthly ward rates held steady mix science randomly assign 200 two equal groups offer group and track both for analytics costs budget covers 100 offers extending service all would cost management review difference rates evidence strong enough expand who returned offered usual care"
+          },
+          "workflow_rows": [
+            {
+              "label": "Define & plan",
+              "method": "Define the population, period, units and what each row means. Set a success threshold.",
+              "contributors": "Data science, business intelligence and statistics",
+              "result": "A study plan with an owner and a measurable outcome.",
+              "target": "scientific_problem_formulation"
+            },
+            {
+              "label": "Collect & store",
+              "method": "Check data types and identifiers. Save source versions and log how often sources change.",
+              "contributors": "Data engineering",
+              "result": "A dated snapshot traceable to its sources.",
+              "target": "data_engineering_introduction"
+            },
+            {
+              "label": "Prepare & check",
+              "method": "Find missing and duplicate keys. Compare totals before and after each join.",
+              "contributors": "Data engineering and all analytical fields",
+              "result": "A checked table with a log of tests and exceptions.",
+              "target": "data_quality_integration_harmonization"
+            },
+            {
+              "label": "Explore & analyse",
+              "method": "Align groups, filters and denominators. Inspect distributions and outliers.",
+              "contributors": "Business intelligence, data analysis and statistics",
+              "result": "A breakdown of changes and possible explanations.",
+              "target": "exploratory_data_analysis"
+            },
+            {
+              "label": "Model & predict",
+              "method": "For prediction, compare the model with a simple baseline on unseen records.",
+              "contributors": "Data analysis, statistics and machine learning",
+              "result": "A prediction or estimate for a stated purpose.",
+              "target": "statistical_modelling_intro"
+            },
+            {
+              "label": "Evaluate & interpret",
+              "method": "Check assumptions and quantify uncertainty. Distinguish predictive accuracy from evidence of causation.",
+              "contributors": "Data science, data analysis, statistics and machine learning",
+              "result": "An assessment of accuracy, uncertainty and limits.",
+              "target": "scientific_evaluation_interpretation"
+            },
+            {
+              "label": "Communicate",
+              "method": "Show what changed, the supporting evidence and the limits of the conclusion.",
+              "contributors": "Business intelligence and data analysis",
+              "result": "A chart, report or explanation for the decision maker.",
+              "target": "visual_communication_storytelling"
+            },
+            {
+              "label": "Decide & act",
+              "method": "Weigh feasible options against cost and risk. Agree who decides and what to review.",
+              "contributors": "Data science, management and machine learning",
+              "result": "A chosen action, a named owner and a review date.",
+              "target": "decision_analysis_business_cases"
+            },
+            {
+              "label": "Monitor & improve",
+              "method": "Repeat the checks as new data arrive. Revisit assumptions when results change.",
+              "contributors": "Data engineering, business intelligence and machine learning",
+              "result": "A review of outcomes and a list of changes to make.",
+              "target": "pipeline_orchestration_reliability"
+            }
           ]
         },
         {
-          "order": 3,
+          "order": 2,
           "id": "scientific_problem_formulation",
           "name": "Scientific Problem Formulation",
           "path": "data-science-graphs/scientific_problem_formulation.svg",
@@ -2877,9 +2352,8 @@ window.atlasOffline = {
           "width": 1600.0,
           "height": 570.0,
           "related": [
-            "analytical_disciplines_together",
-            "business_question_to_decision",
-            "data_analytics_lifecycle"
+            "data_analytics_lifecycle",
+            "business_question_to_decision"
           ],
           "png_path": "png/scientific_problem_formulation.png",
           "portrait": {
@@ -2979,9 +2453,8 @@ window.atlasOffline = {
                   "relatedLink": [
                     "https://www.data-science.lu/data-atlas/scientific_investigation/",
                     "https://www.data-science.lu/data-atlas/experimental_design/",
-                    "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
-                    "https://www.data-science.lu/data-atlas/business_question_to_decision/",
-                    "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/"
+                    "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
+                    "https://www.data-science.lu/data-atlas/business_question_to_decision/"
                   ]
                 },
                 {
@@ -3361,7 +2834,7 @@ window.atlasOffline = {
           ]
         },
         {
-          "order": 4,
+          "order": 3,
           "id": "scientific_investigation",
           "name": "Scientific Investigation",
           "path": "data-science-graphs/scientific_investigation.svg",
@@ -4530,7 +4003,7 @@ window.atlasOffline = {
               "height": 15.298507
             }
           ],
-          "order": 5,
+          "order": 4,
           "twitter": {
             "card": "summary_large_image",
             "title": "Data Mining",
@@ -4776,7 +4249,7 @@ window.atlasOffline = {
           ]
         },
         {
-          "order": 6,
+          "order": 5,
           "id": "ds_machine_learning",
           "name": "Machine Learning in Data Science",
           "path": "data-science-graphs/ds_machine_learning.svg",
@@ -5456,7 +4929,7 @@ window.atlasOffline = {
           ]
         },
         {
-          "order": 7,
+          "order": 6,
           "id": "scientific_evaluation_interpretation",
           "name": "Scientific Evaluation and Interpretation",
           "path": "data-science-graphs/scientific_evaluation_interpretation.svg",
@@ -9563,7 +9036,7 @@ window.atlasOffline = {
                     "https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/",
                     "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/",
                     "https://www.data-science.lu/data-atlas/automated_reporting/",
-                    "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
+                    "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
                     "https://www.data-science.lu/data-atlas/time_intelligence/"
                   ]
                 },
@@ -16041,7 +15514,7 @@ window.atlasOffline = {
                   ],
                   "relatedLink": [
                     "https://www.data-science.lu/data-atlas/business_question_to_decision/",
-                    "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
+                    "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
                     "https://www.data-science.lu/data-atlas/bi_overview/",
                     "https://www.data-science.lu/data-atlas/kpis_performance_measurement/",
                     "https://www.data-science.lu/data-atlas/diagnostic_analysis_business_drivers/",
@@ -153252,7 +152725,8 @@ window.atlasOffline = {
     "forecasting_methods": "time_series_forecasting",
     "forecasting_ml": "temporal_features",
     "forecast_evaluation": "temporal_backtesting",
-    "time_series_structure": "time_series_analysis"
+    "time_series_structure": "time_series_analysis",
+    "analytical_disciplines_together": "data_analytics_lifecycle"
   },
   "python_browser_runtime": {
     "engine": "Pyodide",
@@ -157202,7 +156676,6 @@ window.atlasOffline = {
     "stages": {
       "data_disciplines": "scientific_problem_formulation",
       "data_analytics_introduction": "scientific_problem_formulation",
-      "analytical_disciplines_together": "exploratory_data_analysis",
       "data_analytics_lifecycle": "exploratory_data_analysis",
       "open_data_sdmx": "data_engineering_introduction",
       "analysis_overview": "scientific_problem_formulation",
@@ -157579,5 +157052,28 @@ window.atlasOffline = {
       "label": "More Python Plots"
     }
   ],
-  "shortcuts": []
+  "shortcuts": [],
+  "retired_publications": {
+    "analytical_disciplines_together": {
+      "title": "How Analytical Disciplines Work Together",
+      "canonical_url": "https://www.data-science.lu/data-atlas/analytical_disciplines_together/",
+      "merged_into": "data_analytics_lifecycle",
+      "retired_in": "v246",
+      "history": {
+        "created_on": "2026-12-21",
+        "creation_basis": "confirmed",
+        "first_seen_release": "v119",
+        "last_major_update_on": "2026-12-24",
+        "change_type": "updated",
+        "change_summary": [
+          "Follow nine shared activities and see how a hospital team turns records into a decision about a follow-up programme.",
+          "A single decision can involve parallel work by several disciplines."
+        ],
+        "blog_status": "updated",
+        "blog_excerpt": "Follow nine shared activities and see how a hospital team turns records into a decision about a follow-up programme.",
+        "date_label": "Updated",
+        "sitemap_lastmod_on": "2026-12-24"
+      }
+    }
+  }
 };

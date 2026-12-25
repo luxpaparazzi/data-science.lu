@@ -25,11 +25,8 @@
   font: inherit;
 }
 .atlas-share-download { display: inline-flex; align-items: center; text-decoration: none; }
-.atlas-share-popup input, .atlas-share-popup textarea, .atlas-share-popup select { width: 100%; padding: 8px; font: inherit; color: #17364b; background: white; }
-.atlas-share-editor { display: grid; gap: 6px; margin-top: 8px; }
+.atlas-share-popup input, .atlas-share-popup textarea { width: 100%; padding: 8px; font: inherit; color: #17364b; background: white; }
 .atlas-share-details label { display: grid; gap: 2px; margin-top: 6px; }
-.atlas-share-editor fieldset { min-width: 0; margin: 0; padding: 8px; border: 1px solid #ccdbe6; border-radius: 6px; }
-.atlas-share-editor legend { float: none; width: auto; margin: 0; padding: 0 4px; font-size: .95rem; font-weight: 650; }
 .atlas-share-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .atlas-share-social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 8px 0; }
 .atlas-share-popup .bi { margin-right: .4em; }
@@ -47,7 +44,6 @@
 .atlas-share-preview figcaption { margin-top: 4px; color: #526b79; font-size: .85rem; }
 .atlas-share-details { margin-top: 12px; }
 .atlas-share-details summary { cursor: pointer; font-weight: 600; }
-.atlas-share-details h3 { margin: 12px 0 0; font-size: 1rem; }
 .atlas-share-popup [hidden] { display: none; }
 @media (max-width: 360px) {
   .atlas-share-popup { padding: 8px; }

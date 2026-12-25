@@ -36,12 +36,12 @@ const sqlResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-s
 const topics = (production ? renderer.pages : renderer.pages.slice(0, 5)).map((topic: {
   id: string; name: string; path?: string; width?: number; height?: number;
   hotspots?: unknown[]; wide?: unknown[]; portrait?: unknown; png_path?: string; share_path?: string;
-  image_alt?: string; lesson_context?: unknown; diagram_topic?: unknown; worked_example?: unknown;
+  image_alt?: string; lesson_context?: unknown; diagram_topic?: unknown; worked_example?: unknown; supporting_case?: unknown;
   open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
 }) => ({
   id: topic.id, name: topic.name, path: topic.path, width: topic.width, height: topic.height,
   hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path, image_alt: topic.image_alt, lesson_context: topic.lesson_context,
-  diagram_topic: topic.diagram_topic, worked_example: topic.worked_example,
+  diagram_topic: topic.diagram_topic, worked_example: topic.worked_example, supporting_case: topic.supporting_case,
   share_path: topic.share_path, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest,
   share: topic.share, seo: topic.seo, title: topic.seo.title,
 }));
@@ -97,7 +97,7 @@ type SearchTopic = {
   courses?: unknown; videos?: unknown; wiki?: unknown; books?: unknown; youtube?: unknown; datacamp?: unknown;
   linkedin_learning?: unknown; gap?: unknown; intro?: unknown; explanation?: unknown; seo?: unknown;
   notes?: unknown; study_topics?: unknown; menu_title?: unknown; heading?: unknown; search_aliases?: unknown;
-  purposes?: unknown; workflow_example?: unknown; reference_table?: unknown; diagram_terms?: unknown;
+  purposes?: unknown; workflow_example?: unknown; supporting_case?: unknown; workflow_rows?: unknown; reference_table?: unknown; diagram_terms?: unknown;
   worked_example?: unknown; examples?: { title?: string }[];
 };
 const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, normalizeAtlasSearch(JSON.stringify([
@@ -105,7 +105,7 @@ const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [pag
   page.reading, page.readings, page.courses, page.videos, page.wiki, page.books, page.youtube, page.datacamp,
   page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
   page.notes, page.study_topics, page.menu_title, page.heading, page.search_aliases, page.purposes,
-  page.workflow_example, page.reference_table, page.diagram_terms, page.worked_example,
+  page.workflow_example, page.supporting_case, page.workflow_rows, page.reference_table, page.diagram_terms, page.worked_example,
   page.examples?.map((example) => example.title),
 ]))]));
 const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));

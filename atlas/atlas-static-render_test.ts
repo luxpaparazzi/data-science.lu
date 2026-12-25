@@ -159,7 +159,7 @@ Deno.test("population placements and project files resolve to their public desti
   }
 });
 
-Deno.test("Atlas v243 renders the time-series chapter, project tabs and independent citations", async () => {
+Deno.test("Atlas v246 renders the workflow, time-series chapter and independent citations", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
@@ -167,7 +167,7 @@ Deno.test("Atlas v243 renders the time-series chapter, project tabs and independ
   const forecasting = renderer.render("time_series_forecasting");
   const map = renderer.render("data_disciplines");
   const project = renderer.render("data_analytics_lifecycle");
-  if (renderer.pages.length !== 210 ||
+  if (renderer.pages.length !== 209 ||
       !overview.includes('id="series_fundamentals"') ||
       !overview.includes('/data-atlas/time_series_visualization/') ||
       !overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--autocorrelation-and-lag-plots') ||
@@ -180,6 +180,9 @@ Deno.test("Atlas v243 renders the time-series chapter, project tabs and independ
       forecasting.indexOf('<summary>Claims / Citations</summary>') > forecasting.indexOf('data-section="python"') ||
       (project.match(/role="tab" /g) ?? []).length !== 8 ||
       (project.match(/role="tabpanel" /g) ?? []).length !== 8 ||
+      !project.includes('Typical contributors') ||
+      !project.includes('class="fold hospitalWorkflow"') ||
+      !project.includes('worked-examples/analytical_disciplines_together.svg') ||
       map.includes('class="connections"') ||
       !map.includes('The analytical workflow') ||
       !catalog.workflow_map.stage_definitions.every((stage: { label: string }) => map.includes(stage.label.replaceAll("&", "&amp;")))) {

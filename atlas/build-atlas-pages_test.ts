@@ -60,7 +60,7 @@ Deno.test("Atlas titles open branches without collapsing them; arrows toggle the
   }
 });
 
-Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
+Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const renderer = createStaticAtlasRenderer(catalog);
   const navigation = {
@@ -72,13 +72,12 @@ Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
     })),
   };
   const html = renderAtlasNavigation(navigation, "tools-overview", new Set());
-  const root = html.indexOf('<details data-tree-root="data_disciplines"');
+  const root = html.indexOf('data-nav-id="data_disciplines"');
   const tools = html.indexOf('<details data-tree-chapter="tools"');
   const finalDiscipline = html.lastIndexOf('<details data-tree-chapter="machine-learning"');
   if (root < 0 || finalDiscipline < root || tools < finalDiscipline ||
-      !html.slice(finalDiscipline, tools).endsWith("</details></details>") ||
-      !html.includes('class="atlas-tree-group">Data disciplines</div>') ||
-      !html.includes('class="atlas-tree-group">Shared methods</div>')) {
+      !html.includes('class="atlas-tree-group" role="heading" aria-level="1">Shared methods</div>') ||
+      !html.includes('class="atlas-tree-group" role="heading" aria-level="1">Tools and reference</div>')) {
     throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
   }
 });

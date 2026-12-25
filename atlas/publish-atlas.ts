@@ -202,7 +202,7 @@ type Topic = {
   };
   pinterest: { title: string; description: string; image_path: string; image_url: string;
     image_width: number; image_height: number; image_alt: string };
-  share: { url_path: string; url: string; text: string; hashtags: string[]; platforms: Record<string, unknown> & {
+  share: { url_path: string; url: string; text: string; hashtags: string[]; preferred_hashtags: string[]; platforms: Record<string, unknown> & {
     pinterest: { media: string }; linkedin: { caption: string; hashtags: string[] };
   } };
   editorial: Editorial & { blog_status: "new" | "updated" | "excluded" };
@@ -567,10 +567,10 @@ ${metadata}
   await Deno.writeTextFile(`_site${share.url_path}index.html`, html);
   topicCards.push(directoryCard({
     title: og.title, url: shareUrl, previewImage: imageUrl, previewSource: `/data-atlas/${imagePath}`,
-    previewAlt: og.image_alt, caption: share.platforms.linkedin.caption,
+    previewAlt: og.image_alt, caption: share.text,
     downloadSource: topic.png_path ? `/assets/data_atlas/${topic.png_path}` : undefined,
     downloadAlt: `${topic.heading?.title ?? topic.name} infographic`,
-    hashtags: share.platforms.linkedin.hashtags, atlasTopic: true, pinterestImage: pin.image_url,
+    hashtags: share.preferred_hashtags, atlasTopic: true, pinterestImage: pin.image_url,
     pinterestSource: `/data-atlas/${pin.image_path}`, pinterestAlt: pin.image_alt,
     pinterestTitle: pin.title, pinterestDescription: pin.description,
     platforms: share.platforms, filterHashtags: share.hashtags,

@@ -160,6 +160,20 @@ print(json.dumps([[day.strftime("%Y-%m-%d"), value] for day, value in zip(df.dat
   assert.deepEqual(JSON.parse(monthlyPython.stdout[0]), monthlySql.tables[0].values);
 });
 
+test("the catalogue cleaning example flags a missing municipality-year", async () => {
+  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const example = atlasPages(catalogue).flatMap((page) => page.examples || [])
+    .find((item) => item.id === "lu-data-cleaning-2");
+  assert.ok(example);
+  const result = await executePython(loadPyodide(), `import pandas as pd
+df = pd.DataFrame({"code": ["A", "A", "A", "B", "B"],
+                   "year": [2020, 2021, 2023, 2020, 2021],
+                   "gain": [None, 1, 1, None, 1]})
+${example.code}`);
+  assert.equal(result.error, undefined);
+  assert.deepEqual(result.stdout, ["Missing at start: 2", "Missing later: 1"]);
+});
+
 test("default plots are rendered compactly without shrinking their labels", async () => {
   const result = await executePython(loadPyodide(), `import matplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 2)

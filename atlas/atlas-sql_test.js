@@ -39,6 +39,7 @@ test("updated catalogue statistics produce the expected sample results", async (
   const expected = new Map([
     ["Check the prepared series", [[2011, 2026, 100, 1600]]],
     ["Benchmark Contern against the country", [["Contern", 6.15, 4.83]]],
+    ["Month, quarter and previous-year comparison", [[900, 2450, 8350, 8250]]],
   ]);
   let checked = 0;
   for (const page of atlasPages(catalogue)) {
@@ -52,6 +53,14 @@ test("updated catalogue statistics produce the expected sample results", async (
     }
   }
   assert.equal(checked, expected.size);
+  const grouped = atlasPages(catalogue).flatMap((page) => page.examples || [])
+    .find((example) => example.id === "lu-sql-basics-5");
+  assert.ok(grouped);
+  const groupedResult = executeSql(SQL, grouped.setup || "", grouped.code,
+    await readFile(`assets/data_atlas/${grouped.database}`));
+  assert.equal(groupedResult.error, undefined);
+  assert.equal(groupedResult.tables[0].values.length, 7);
+  assert.ok(groupedResult.tables[0].values.every((row) => row[1] >= 8));
 });
 
 test("archived fictional data supports joins, aggregates and history", () => {

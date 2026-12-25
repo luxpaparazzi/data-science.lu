@@ -225,9 +225,16 @@ function lessonContext(v){
   }).join(' · ')+'</div></details>':'';
  let workflow='';
  if(v.purposes?.length)workflow+=table(v.id==='time_series_analysis'?'Contributions by discipline':'Four purposes of analytics',v.id==='time_series_analysis'?['Discipline','Contribution']:['Purpose','What it helps you do'],v.purposes.map(row=>[link(byId.get(row.target),row.label),esc(row.text)]));
- if((v.id==='data_disciplines'||v.id==='data_analytics_lifecycle')&&definitions.length)
-  workflow+=table('The analytical workflow',['Stage','Activity','Contributors'],definitions.map((row,i)=>[link(byId.get(row.target),`${i+1}. ${row.label}`),esc(row.activity),esc(row.contributors)]));
- if(v.workflow_example?.length)workflow+=table('A hospital example',['Stage','Contributors','What the team produces'],v.workflow_example.map((row,i)=>[link(byId.get(row.target),definitions[(row.stage||i+1)-1]?.label||row.stage),esc(row.contributors),esc(row.deliverable)]));
+ if((v.id==='data_disciplines'||v.id==='data_analytics_lifecycle')&&definitions.length){
+  const rows=v.workflow_rows?.length?table(v.heading.subtitles[0],['Activity','Method','Typical contributors','Result'],v.workflow_rows.map((row,i)=>[link(byId.get(row.target),`${i+1}. ${row.label}`),esc(row.method),esc(row.contributors),esc(row.result)])):
+   table('The analytical workflow',['Stage','Activity','Contributors'],definitions.map((row,i)=>[link(byId.get(row.target),`${i+1}. ${row.label}`),esc(row.activity),esc(row.contributors)]));
+  workflow+='<details class="mapText"><summary>Workflow in text</summary>'+rows+'</details>';
+ }
+ if(v.workflow_example?.length){
+  const report=table('Hospital returns by workflow stage',['Stage','Contributors','What the team produces'],v.workflow_example.map((row,i)=>[link(byId.get(row.target),typeof row.stage==='number'?definitions[row.stage-1]?.label:row.stage||definitions[i]?.label),esc(row.contributors),esc(row.deliverable)]));
+  const c=v.supporting_case;
+  workflow+=c?'<details class="fold hospitalWorkflow"><summary>Example · '+esc(c.name)+'</summary><figure class="caseFigure">'+art(edition(c))+'</figure><div class="mapText"><p>Diagram links</p>'+c.map_links.map(id=>link(byId.get(id))).join(' · ')+'</div>'+explanation(c)+'<details class="mapText"><summary>Responsibilities and results at each stage</summary>'+report+'</details></details>':report;
+ }
  if(v.workflow_stages?.length&&definitions.length&&v.id!=='data_disciplines'&&v.id!=='data_analytics_lifecycle')
   workflow+='<details class="mapText workflowControl"><summary>Workflow</summary><ol>'+definitions.map((row,i)=>'<li'+(v.workflow_stages.includes(i+1)?' class="currentStage"':'')+'>'+link(byId.get(row.target===v.id?'data_analytics_lifecycle':row.target),`${i+1}. ${row.label}`)+'</li>').join('')+'</ol></details>';
  return groups+notesFor(v)+mapLinks+workflow;

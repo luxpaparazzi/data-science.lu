@@ -260,6 +260,8 @@ function updateArt(index, section) {
   update(figure, topic);
   const example = section.querySelector(".workedExample > figure.exampleFigure");
   if (example && topic.worked_example?.path) update(example, topic.worked_example);
+  const supportingCase = section.querySelector(".hospitalWorkflow > figure.caseFigure");
+  if (supportingCase && topic.supporting_case?.path) update(supportingCase, topic.supporting_case);
 }
 
 function decorateTopic(index, section) {

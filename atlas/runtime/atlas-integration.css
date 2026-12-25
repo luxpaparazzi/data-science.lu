@@ -24,11 +24,13 @@
         overscroll-behavior: contain; padding: 8px 10px 14px;
         scrollbar-width: thin; scrollbar-color: #b6cccb transparent; }
       #tree > details { margin: 0; }
-      #tree .atlas-tree-group { padding: .8rem .6rem .3rem 1.4rem; color: #526e78; font-size: .77rem;
+      #tree .atlas-tree-group { padding: .8rem .6rem .3rem; color: #526e78; font-size: .77rem;
         font-weight: 750; letter-spacing: .02em; }
+      #tree .atlas-tree-group a { margin: 0; padding: 0; color: inherit; font: inherit; }
+      #tree > a.atlas-direct-chapter { margin-left: 16px; padding: 3px 9px; color: #164e57; font-weight: 700; }
       #tree summary { border-radius: 8px; }
       #tree > details > summary::before, #tree details details > summary::before {
-        flex: 0 0 30px; width: 30px; color: #4f7e7c; font-size: 20px; }
+        flex: 0 0 16px; width: 16px; color: #4f7e7c; font-size: 20px; }
       #tree > a, #tree > details > summary a {
         color: #164e57; font-weight: 700; }
       #tree a { border-radius: 8px; color: #315d68; text-decoration: none; }

@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import initSqlJs from "sql.js";
 import { readFile } from "node:fs/promises";
-import { sqlSetup } from "../archive/atlas-sql-data.js";
-import { sqliteCode } from "../archive/atlas-sql-code.js";
+import { sqlSetup } from "./test-fixtures/atlas-sql-data.js";
+import { sqliteCode } from "./test-fixtures/atlas-sql-code.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 

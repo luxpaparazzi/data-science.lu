@@ -45,6 +45,7 @@
 - On every atlas-related update, inspect the latest supplied atlas catalogue and files for new, changed or removed topics, refresh the published resources and affected site links, and verify paths, targets and rendering. Treat the supplied atlas files as read-only unless explicitly authorized to edit them.
 - Do not rename generated page URLs without a good reason: external sites may link to them. Preserve existing URLs and meaningful fragment links when migrating; `atlas/publish-atlas.ts` publishes redirects to the current atlas where appropriate.
 - Retired example sources are preserved in `archive/`, excluded from Quarto and crawler access. Review useful examples against the current atlas before reuse. Keep runnable examples self-contained, explain their assumptions and distinguish illustrative data from real evidence.
+- Regression tests must not import from the ignored archive; historical test fixtures live in `atlas/test-fixtures/`.
 
 ## Graphics and examples
 

@@ -80,7 +80,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("atlas/runtime/atlas-share.js", "site sharing runtime");
     await write("atlas/runtime/atlas-reader.css", "body { color: red; }");
     await Deno.mkdir(`${root}/_translations`, { recursive: true });
-    for (const name of ["adsense.html", "adsense-placement.html"]) {
+    for (const name of ["adsense.html", "adsense-placement.html", "share-head.html"]) {
       await Deno.copyFile(new URL(`../_translations/${name}`, import.meta.url), `${root}/_translations/${name}`);
     }
     await Deno.copyFile(new URL("./runtime/atlas-tools.js", import.meta.url), `${root}/atlas/runtime/atlas-tools.js`);
@@ -637,6 +637,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     const directory = await Deno.readTextFile(`${root}/_site/sharable-pages.html`);
     if (!directory.includes('name="robots" content="noindex,follow"') ||
+        !directory.includes('name="share:facebook-app-id" content=""') ||
+        (directory.match(/src="\/assets\/atlas-share\.js"/g) ?? []).length !== 1 ||
         !directory.includes("<dt>og:image</dt>") || !directory.includes("<dt>canonical</dt>") ||
         !directory.includes("<dt>JSON-LD</dt>") || !directory.includes("<dt>robots</dt>") ||
         !directory.includes('aria-label="Share" title="Share"><i class="bi bi-share" aria-hidden="true"></i>') ||

@@ -12,6 +12,9 @@ const pinterestConsentAllowed = (doc) => {
 };
 
 const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, idSuffix = "" }) => {
+  const facebookAppId = doc.querySelector('meta[name="share:facebook-app-id"]')?.content.trim() || "";
+  const invalidFacebookAppId = !!facebookAppId && !/^\d+$/.test(facebookAppId);
+  if (invalidFacebookAppId) console.error("The Facebook App ID must contain only digits.");
   const labels = {
     en: {
       share: "Share", shareImage: "Share image and link", shareLink: "Share link",
@@ -20,6 +23,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       loadError: "Could not load the image; use the download link and copy the topic link.",
       copyError: "Could not copy the link. Select and copy it below.",
       shareError: "Sharing failed. Copy the link instead.",
+      facebookConfigError: "Facebook sharing is unavailable: the App ID is invalid.",
       missing: "Could not find this Atlas topic.",
       caption: "Caption", hashtags: "Hashtags",
       preview: "Share image preview",
@@ -40,6 +44,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       loadError: "Impossible de charger l’image ; utilisez le lien de téléchargement et copiez le lien du sujet.",
       copyError: "Impossible de copier le lien. Sélectionnez-le ci-dessous.",
       shareError: "Échec du partage. Copiez le lien.",
+      facebookConfigError: "Partage Facebook indisponible : l’identifiant d’application est incorrect.",
       missing: "Sujet de l’atlas introuvable.",
       caption: "Texte", hashtags: "Hashtags",
       preview: "Aperçu de l’image à partager",
@@ -60,6 +65,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       loadError: "Das Bild konnte nicht geladen werden; nutzen Sie den Download und kopieren Sie den Themenlink.",
       copyError: "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn unten.",
       shareError: "Teilen fehlgeschlagen. Kopieren Sie den Link.",
+      facebookConfigError: "Facebook-Teilen nicht verfügbar: Die App-ID ist ungültig.",
       missing: "Das Atlas-Thema wurde nicht gefunden.",
       caption: "Beitragstext", hashtags: "Hashtags",
       preview: "Vorschau des Bildes zum Teilen",
@@ -183,6 +189,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   let shareData;
   let page;
   let activeButton = button;
+  let captionEdited = false;
+  let tagsEdited = false;
   const parseTags = (value) => {
     const seen = new Set();
     return value.split(/\s+/).map((tag) => tag.replace(/^#+/, "")).filter((tag) => {
@@ -240,15 +248,31 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     const url = page.url;
     link.value = url;
     const tagList = parseTags(tags.value);
-    const message = [caption.value.split(url).join("").trim(), tagList.map((tag) => `#${tag}`).join(" ")].filter(Boolean).join("\n\n");
+    const compose = (value, hashtags) => [
+      value.split(url).join("").trim(),
+      hashtags.map((tag) => `#${tag}`).join(" "),
+    ].filter(Boolean).join("\n\n");
+    const message = compose(caption.value, tagList);
+    const linkedin = page.platforms?.linkedin;
+    const linkedinCaption = captionEdited ? caption.value : linkedin?.caption ?? caption.value;
+    const linkedinTags = tagsEdited || !Array.isArray(linkedin?.hashtags)
+      ? tagList : parseTags(linkedin.hashtags.join(" "));
+    const linkedinMessage = compose(linkedinCaption, linkedinTags);
     const withUrl = (value) => [value, url].filter(Boolean).join("\n\n");
     const bluesky = blueskyPost(message, url);
     const pinMedia = page.pinterestImage || (!page.atlasTopic ? page.previewImage : "") || "";
     const preferredThreadTag = page.threadsTag || page.platforms?.threads?.tag || "";
     const threadTag = tagList.find((tag) => tag.toLocaleLowerCase() === preferredThreadTag.replace(/^#+/, "").toLocaleLowerCase()) || tagList[0];
     const destinations = {
-      LinkedIn: ["https://www.linkedin.com/sharing/share-offsite/", { url }],
-      Facebook: ["https://www.facebook.com/sharer/sharer.php", { u: url }],
+      LinkedIn: ["https://www.linkedin.com/shareArticle", {
+        mini: "true", source: "Data-Science.lu", text: linkedinMessage, url,
+      }],
+      Facebook: facebookAppId
+        ? ["https://www.facebook.com/dialog/feed", {
+          app_id: facebookAppId, display: "page", link: url, hashtag: "#DataScienceLU",
+          redirect_uri: "https://www.data-science.lu/",
+        }]
+        : ["https://www.facebook.com/sharer/sharer.php", { u: url, hashtag: message }],
       Reddit: ["https://www.reddit.com/submit", { type: "LINK", url, title: page.platforms?.reddit?.title || page.title }],
       X: ["https://x.com/intent/tweet", { url, text: message }],
       Bluesky: ["https://bsky.app/intent/compose", { text: bluesky.text }],
@@ -296,6 +320,12 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     const xLength = window.parseShareTweet(withUrl(message)).weightedLength;
     const mastodonLength = [...mastodon].length;
     const warnings = [];
+    if (invalidFacebookAppId) {
+      links.Facebook.removeAttribute("href");
+      links.Facebook.setAttribute("aria-disabled", "true");
+      links.Facebook.title = text.facebookConfigError;
+      warnings.push(text.facebookConfigError);
+    }
     for (const [name, tooLong, warning] of [
       ["X", xLength > 280, text.xTooLong],
       ["Bluesky", bluesky.unavailable, bluesky.reason === "link" ? text.linkTooLong : text.blueskyTooLong],
@@ -314,8 +344,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     if (bluesky.shortened) warnings.push(text.shortened);
     status.textContent = warnings.join(" ");
   };
-  caption.addEventListener("input", updatePlatforms);
-  tags.addEventListener("input", updatePlatforms);
+  caption.addEventListener("input", () => { captionEdited = true; updatePlatforms(); });
+  tags.addEventListener("input", () => { tagsEdited = true; updatePlatforms(); });
   const close = (restoreFocus = false) => {
     if (popup.hidden) return;
     popup.hidden = true;
@@ -352,6 +382,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     linkLabel.firstChild && (linkLabel.firstChild.textContent = page.atlasTopic ? text.topicLink : text.shareLink);
     caption.value = page.caption ?? page.title;
     tags.value = (page.hashtags || []).map((tag) => `#${tag.replace(/^#+/, "")}`).join(" ");
+    captionEdited = false;
+    tagsEdited = false;
     if (page.previewImage) {
       previewLink.href = page.previewSource || page.previewImage;
       previewImage.alt = page.previewAlt || text.preview;

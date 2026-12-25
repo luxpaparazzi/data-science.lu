@@ -352,6 +352,7 @@ const consentSetup = homeHtml.match(
 if (!consentSetup) throw new Error("Missing Quarto cookie consent configuration");
 const adsenseLoader = await Deno.readTextFile("_translations/adsense.html");
 const adsensePlacement = await Deno.readTextFile("_translations/adsense-placement.html");
+const shareHead = await Deno.readTextFile("_translations/share-head.html");
 const consentHead = `<script src="/site_libs/cookie-consent/cookie-consent.js"></script>
 <link rel="stylesheet" href="/site_libs/cookie-consent/cookie-consent.css">
 ${consentSetup}
@@ -534,7 +535,7 @@ for (const topic of topics) {
     ${tag("fediverse:creator", creator, "name")}
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
-    <link rel="stylesheet" href="/assets/atlas-share.css">
+    ${shareHead}
     <link rel="stylesheet" href="/assets/atlas-topic.css">
     ${consentHead}
 ${metadata}
@@ -557,7 +558,6 @@ ${metadata}
       <nav><a href="${destination}">Explore ${escapeHtml(og.title)} in the interactive Data Atlas</a></nav>
     </main>
     <script type="application/json" id="atlas-topic-data">${topicData}</script>
-    <script src="/assets/atlas-share.js" defer></script>
     <script src="/assets/atlas-topic.js" defer></script>
     ${consentFooter}
   </body>
@@ -1005,7 +1005,7 @@ await Deno.writeTextFile("_site/sharable-pages.html", `<!doctype html>
 <link rel="me" href="${profile}"><meta name="fediverse:creator" content="${creator}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site_libs/bootstrap/bootstrap-icons.css">
-<link rel="stylesheet" href="/assets/atlas-share.css"><link rel="stylesheet" href="/assets/atlas-topic.css">
+${shareHead}<link rel="stylesheet" href="/assets/atlas-topic.css">
 <link rel="stylesheet" href="/assets/atlas-share-directory.css">
 ${consentHead}</head>
 <body><header class="atlas-topic-header"><a href="/">Data-Science.lu</a><a href="${atlas}">The Data Atlas</a></header>
@@ -1022,6 +1022,6 @@ ${consentHead}</head>
 <label><input type="checkbox" id="share-image-pinterest" checked> Pinterest</label></fieldset>
 <h2>Site pages</h2><div class="share-directory-list">${siteCards.join("\n")}</div>
 <h2>Atlas topics</h2><div class="share-directory-list">${topicCards.join("\n")}</div></main>
-<script src="/assets/atlas-share.js" defer></script><script src="/assets/atlas-share-directory.js" defer></script>
+<script src="/assets/atlas-share-directory.js" defer></script>
 ${consentFooter}
 </body></html>`);

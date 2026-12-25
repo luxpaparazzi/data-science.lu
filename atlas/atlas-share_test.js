@@ -10,6 +10,7 @@ const topic = {
   id: "data_cleaning",
   share: { url_path: "/data-atlas/data_cleaning/", url, text: "Shared question?",
     preferred_hashtags: ["Data", "BI"], platforms: {
+      linkedin: { caption: "LinkedIn question?", hashtags: ["LinkedIn", "Data"] },
       reddit: { title: "Reddit title" }, email: { subject: "Email subject" },
       threads: { tag: "Data" }, native: { title: "Native title" },
     } },
@@ -65,14 +66,21 @@ test("one shared draft updates every destination and can be cleared", async () =
   assert.equal(ui.actions.children.length, 3);
   assert.equal(ui.caption.value, "Shared question?");
   assert.equal(ui.tags.value, "#Data #BI");
+  assert.equal(new URL(ui.linkedin.href).pathname, "/shareArticle");
+  assert.equal(params(ui.linkedin).get("mini"), "true");
+  assert.equal(params(ui.linkedin).get("source"), "Data-Science.lu");
+  assert.equal(params(ui.linkedin).get("text"), "LinkedIn question?\n\n#LinkedIn #Data");
   assert.equal(params(ui.linkedin).get("url"), url);
   assert.equal(params(ui.facebook).get("u"), url);
+  assert.equal(params(ui.facebook).get("hashtag"), "Shared question?\n\n#Data #BI");
   assert.equal(params(ui.reddit).get("url"), url);
   assert.equal(params(ui.reddit).get("title"), "Reddit title");
   assert.equal(params(ui.reddit).get("text"), null);
   edit(ui.caption, "A & B — Lëtzebuerg?");
   edit(ui.tags, "##BI #Data #bi");
   const message = "A & B — Lëtzebuerg?\n\n#BI #Data";
+  assert.equal(params(ui.linkedin).get("text"), message);
+  assert.equal(params(ui.facebook).get("hashtag"), message);
   assert.equal(params(ui.x).get("text"), message);
   assert.equal(params(ui.x).get("url"), url);
   assert.equal(params(ui.bluesky).get("text"), `${message}\n\n${url}`);
@@ -90,11 +98,55 @@ test("one shared draft updates every destination and can be cleared", async () =
   assert.equal(params(ui.x).get("text").includes(url), false);
   edit(ui.caption, "");
   edit(ui.tags, "");
+  assert.equal(params(ui.linkedin).get("text"), null);
+  assert.equal(params(ui.facebook).get("hashtag"), null);
   assert.equal(params(ui.x).get("text"), null);
   assert.equal(params(ui.bluesky).get("text"), url);
   assert.equal(params(ui.pinterest).get("description"), null);
   assert.equal(params(ui.whatsapp).get("text"), url);
   assert.equal(params(ui.threads).get("tag"), null);
+});
+
+test("LinkedIn uses each edited shared field instead of its platform default", () => {
+  const ui = setup();
+  open(ui);
+  edit(ui.caption, "Edited caption");
+  assert.equal(params(ui.linkedin).get("text"), "Edited caption\n\n#LinkedIn #Data");
+  edit(ui.tags, "#New #new");
+  assert.equal(params(ui.linkedin).get("text"), "Edited caption\n\n#New");
+  ui.share.close();
+  open(ui);
+  assert.equal(params(ui.linkedin).get("text"), "LinkedIn question?\n\n#LinkedIn #Data");
+});
+
+test("Facebook feed sharing requires a configured valid App ID", () => {
+  const fallback = setup();
+  open(fallback);
+  assert.equal(new URL(fallback.facebook.href).pathname, "/sharer/sharer.php");
+  assert.equal(params(fallback.facebook).get("u"), url);
+
+  const metadata = { 'meta[name="share:facebook-app-id"]': { content: " 123456789 " } };
+  const ui = setup({ metadata });
+  ui.window.location = { pathname: "/data-atlas/data_cleaning/", search: "?filter=example", hash: "#details" };
+  open(ui);
+  const facebook = new URL(ui.facebook.href);
+  assert.equal(facebook.pathname, "/dialog/feed");
+  assert.equal(facebook.searchParams.get("app_id"), "123456789");
+  assert.equal(facebook.searchParams.get("display"), "page");
+  assert.equal(facebook.searchParams.get("link"), `${url}?filter=example#details`);
+  assert.equal(facebook.searchParams.get("hashtag"), "#DataScienceLU");
+  assert.equal(facebook.searchParams.get("redirect_uri"), "https://www.data-science.lu/");
+  const old = console.error;
+  console.error = () => {};
+  let invalid;
+  try {
+    invalid = setup({ metadata: { 'meta[name="share:facebook-app-id"]': { content: "not-an-app-id" } } });
+  } finally { console.error = old; }
+  open(invalid);
+  assert.equal(invalid.facebook.href, undefined);
+  assert.equal(invalid.facebook.attributes["aria-disabled"], "true");
+  assert.match(invalid.status.textContent, /App ID is invalid/);
+  assert.equal(params(invalid.linkedin).get("url"), url);
 });
 
 test("copy failure selects the URL and does not disable sharing", async () => {
@@ -219,6 +271,10 @@ test("site sharing uses common metadata and retains report state", () => {
   const share = ui.window.initSiteSharing({ doc: ui.doc, container, language: "en" });
   share.button.callbacks.get("click")();
   const [social, , , details] = container.children[0].children;
+  assert.equal(params(social.children[0]).get("text"), "Demo question?\n\n#Data #BI");
+  assert.equal(params(social.children[1]).get("hashtag"), "Demo question?\n\n#Data #BI");
+  assert.equal(params(social.children[0]).get("url"),
+    "https://www.data-science.lu/demos/luxembourg-population/?lens=density#compare-js");
   assert.equal(params(social.children[3]).get("text"), "Demo question?\n\n#Data #BI");
   assert.equal(details.children[3].children[0].value,
     "https://www.data-science.lu/demos/luxembourg-population/?lens=density#compare-js");

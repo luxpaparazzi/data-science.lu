@@ -593,7 +593,8 @@ for (const [alias, target] of Object.entries(catalog.page_aliases ?? {})) {
   const destination = `${atlas}${target}/`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
     `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${destination}">` +
-    `<meta http-equiv="refresh" content="0;url=${destination}"><title>Moved to the Data Atlas</title>` +
+    `<script>location.replace(${JSON.stringify(destination)}+location.search+location.hash)</script>` +
+    `<noscript><meta http-equiv="refresh" content="0;url=${destination}"></noscript><title>Moved to the Data Atlas</title>` +
     `</head><body><a href="${destination}">Explore the Data Atlas</a></body></html>`;
   await Deno.mkdir(`_site${atlas}${alias}`, { recursive: true });
   await Deno.writeTextFile(`_site${atlas}${alias}/index.html`, html);

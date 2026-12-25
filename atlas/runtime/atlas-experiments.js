@@ -75,3 +75,109 @@ export function initializeExperiments(root, topics) {
     element.addEventListener("input", draw);
   });
 }
+
+export function seriesMarkup(topic) {
+  const table = topic.reference_table;
+  const reference = table ? `<div class="atlasWorkflow"><table><caption>${esc(table.title)}</caption><thead><tr>${
+    table.columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")
+  }</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell, index) =>
+    index ? `<td>${esc(cell)}</td>` : `<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const path = topic.ar_explorer;
+  const sample = topic.id === "autocorrelation_pacf" && table;
+  if (!path && !sample) return reference;
+  const title = path ? "Persistence and random shocks" : "Sample correlations";
+  const description = path
+    ? "Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting."
+    : "Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.";
+  return reference + `<div class="tsLab" data-series-plot="${path ? "path" : "acf"}"${
+    path ? ` data-initial="${esc(path.initial)}" data-horizon="${esc(path.horizon)}"` : ""
+  }><h2>${title}</h2><p>${description}</p><div class="tsInputs">` +
+    `<label>Coefficient φ <input type="range" min="${path ? "-1" : "-0.95"}" max="${path ? "1" : "0.95"}" step="0.05" value="${path ? esc(path.coefficient) : "0.8"}"></label>` +
+    (path
+      ? `<label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="${esc(path.sigma)}"></label>`
+      : '<label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label>') +
+    '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>';
+}
+
+export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 20) {
+  let seed = 714;
+  const uniform = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
+  const shock = () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
+  let drawing = "", description;
+  if (kind === "path") {
+    const means = [initial], path = [initial];
+    for (let h = 1; h <= horizon; h++) {
+      means.push(means[h - 1] * coefficient);
+      path.push(path[h - 1] * coefficient + amount * shock());
+    }
+    const bound = Math.max(10, Math.ceil(Math.max(...path.map(Math.abs), ...means.map(Math.abs)) / 5) * 5);
+    const x = (step) => 56 + 620 * step / horizon;
+    const points = (values) => values.map((value, i) => `${x(i)},${133 - 97 * value / bound}`).join(" ");
+    drawing = '<path d="M56 36V230 M56 133H676" stroke="#7191a6"/>';
+    for (const value of [-bound, 0, bound]) drawing += `<text x="46" text-anchor="end" y="${139 - 97 * value / bound}">${value}</text>`;
+    for (let step = 0; step <= horizon; step += 5) drawing += `<text x="${x(step)}" y="252" text-anchor="middle">${step}</text>`;
+    if (amount) drawing += `<polyline stroke="#ad4926" stroke-width="3" fill="none" points="${points(path)}"/>`;
+    drawing += `<polyline stroke="#155984" stroke-width="4" fill="none" points="${points(means)}"/><text x="56" y="21" fill="#155984">Conditional mean</text><text x="420" y="21" fill="#ad4926">${amount ? "Simulated path" : "No random shocks"}</text><text x="365" y="275" text-anchor="middle">Horizon in steps</text>`;
+    description = `φ = ${coefficient.toFixed(2)} · SD = ${amount.toFixed(2)} · At step ${horizon} the mean is ${means[horizon].toFixed(2)} and this path reaches ${path[horizon].toFixed(2)}.`;
+  } else if (kind === "acf") {
+    const values = [];
+    let value = 0;
+    for (let i = 0; i < amount + 200; i++) {
+      value = coefficient * value + shock();
+      if (i >= 200) values.push(value);
+    }
+    const mean = values.reduce((sum, item) => sum + item, 0) / amount;
+    const centered = values.map((item) => item - mean);
+    const sum = centered.reduce((total, item) => total + item * item, 0);
+    const acf = [1], pacf = [1];
+    let coefficients = [], variance = 1;
+    for (let lag = 1; lag <= 12; lag++) {
+      let cross = 0;
+      for (let i = lag; i < amount; i++) cross += centered[i] * centered[i - lag];
+      acf.push(cross / sum);
+      const last = (acf[lag] - coefficients.reduce((total, item, j) => total + item * acf[lag - 1 - j], 0)) / variance;
+      pacf.push(last);
+      coefficients = coefficients.map((item, j) => item - last * coefficients[lag - 2 - j]).concat(last);
+      variance *= 1 - last * last;
+    }
+    const limit = 1.96 / Math.sqrt(amount);
+    [acf, pacf].forEach((values, index) => {
+      const left = 44 + index * 350, color = index ? "#007569" : "#215b91";
+      drawing += `<text x="${left}" y="24" fill="${color}">${index ? "PACF" : "ACF"}</text>`;
+      for (const level of [-1, -limit, 0, limit, 1]) {
+        const y = 137 - level * 96;
+        const dashed = Math.abs(level) === limit;
+        drawing += `<path d="M${left} ${y}h300" stroke="${dashed ? "#ad4926" : "#91abba"}"${dashed ? ' stroke-dasharray="6 3"' : ""}/>`;
+        if (Number.isInteger(level)) drawing += `<text x="${left - 6}" y="${y + 6}" text-anchor="end">${level}</text>`;
+      }
+      for (let lag = 1; lag <= 12; lag++) {
+        const x = left + 25 * lag - 13, y = 137 - 96 * values[lag];
+        drawing += `<path d="M${x} 137V${y}" stroke="${color}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="${color}"/><text text-anchor="middle" x="${x}" y="254">${lag}</text>`;
+      }
+    });
+    drawing += '<text x="360" y="276" text-anchor="middle">Lag</text>';
+    description = `φ = ${coefficient.toFixed(2)} · n = ${amount} · White-noise limits ±${limit.toFixed(3)} · Lag 2 ACF ${acf[2].toFixed(3)} · Lag 2 PACF ${pacf[2].toFixed(3)}.`;
+  } else {
+    throw new Error(`Unknown time-series plot ${kind}`);
+  }
+  return { description, svg: `<svg role="img" aria-label="${esc(description)}" viewBox="0 0 720 284" font-size="17" fill="#12354c">${drawing}</svg>` };
+}
+
+export function initializeSeriesLabs(root) {
+  root.querySelectorAll(".tsLab").forEach((element) => {
+    const [coefficient, amount] = element.querySelectorAll("input");
+    const draw = () => {
+      const result = seriesResult(element.dataset.seriesPlot, Number(coefficient.value), Number(amount.value),
+        Number(element.dataset.initial || 10), Number(element.dataset.horizon || 20));
+      element.querySelector(".tsPlot").innerHTML = result.svg;
+      element.querySelector("output").textContent = result.description;
+    };
+    element.addEventListener("input", draw);
+    element.querySelector("button").addEventListener("click", () => {
+      coefficient.value = coefficient.defaultValue;
+      amount.value = amount.defaultValue;
+      draw();
+    });
+    draw();
+  });
+}

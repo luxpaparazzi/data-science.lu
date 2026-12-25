@@ -28,7 +28,7 @@ function groupedMenu(rows,item,query){
   const chosen=g.lessons.includes(current?.id)||g.further_topics?.includes(location.hash.slice(1));
   return '<details class="lessonGroup"'+(chosen||query||expanded?' open':'')+'><summary>'+(heading?item(heading,g.name):esc(g.name))+'</summary>'+
     lessons.filter(l=>l!==heading).map(l=>item(l,l.menu_title||l.name)).join('')+
-    (jumps?'<div class="studyGroup"><strong>Further study</strong>'+jumps+'</div>':'')+'</details>';
+    (jumps?'<div class="studyGroup"><strong>Further Reading</strong>'+jumps+'</div>':'')+'</details>';
  }).join('');
 }
 function groupIntro(v){
@@ -48,15 +48,18 @@ function followUp(v){
 function studyReferences(v){
  if(!v.study_links?.length)return '';
  const g=seriesByLesson.get(studyById.get(v.study_links[0])?.lesson.id)||lessonGroups.get('time_series_analysis');
- return '<div class="studyPointers"><strong>'+esc(g?.name||'Further study')+'</strong> '+v.study_links.map(id=>studyLink(id)).join(' · ')+'</div>';
+ return '<div class="studyPointers"><strong>'+esc(g?.name||'Further Reading')+'</strong> '+v.study_links.map(id=>studyLink(id)).join(' · ')+'</div>';
 }
 
 let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;const indexed=new WeakMap();
-function tree(){let q=$('search').value.toLowerCase().trim();let match=v=>{
+function searchTerms(value){
+ return value.toLowerCase().replace(/(visual|general|standard|optim|normal|harmon|special|categor|random|organ|summar|recogn|author|regular|priorit|material)is(ation|ations|e|es|ed|ing)\b/g,'$1iz$2').replace(/\bbox[ -]?plots?\b/g,'boxplot').replace(/\bmodelling\b/g,'modeling').replace(/\bneighbour/g,'neighbor').replace(/\bcolour/g,'color')
+}
+function tree(){let q=searchTerms($('search').value.trim());let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,JSON.stringify([v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')]).toLowerCase());
- return indexed.get(v).includes(q)
-};const hits=q?[...subjects.values()].filter(t=>t.title.toLowerCase().includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
+ if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
+ return q==='ols'?/\bols\b|ordinary least squares/.test(indexed.get(v)):indexed.get(v).includes(q)
+};const hits=q?[...subjects.values()].filter(t=>q==='ols'?/\bols\b|ordinary least squares/.test(searchTerms(t.title)):searchTerms(t.title).includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
 const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
 $('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[0],'Data Disciplines')+'</div>':'')+catalog.chapters.map((c,i)=>{
  const first=all.find(v=>v.id===c.landing);
@@ -160,7 +163,7 @@ function resources(v,small=false){
  };
  const cells=[
  ['Videos',videos.filter(r=>r.free!==false).map(r=>link(r,r.provider)),videos.filter(r=>r.free===false).map(r=>link(r,r.provider))],
- ['Readings',[...readings.filter(r=>r.free!==false).map(readingLink),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(readingLink),...books(false)]],
+ ['Readings',[...readings.filter(r=>r.free!==false).map(readingLink),...books(true),...(v.wiki?.name&&v.wiki?.url?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(readingLink),...books(false)]],
  ['Courses',courses.filter(r=>r.free===true).map(courseLink),courses.filter(r=>r.free!==true).map(courseLink)]
  ].filter(([,free,paid])=>free.length||paid.length);
  if(!cells.length)return '';

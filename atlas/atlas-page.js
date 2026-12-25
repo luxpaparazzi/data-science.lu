@@ -2,7 +2,7 @@ import { createAtlasArt } from "/assets/atlas-art.js";
 import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
 import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
-import { initializeExperiments } from "/assets/atlas-experiments.js";
+import { initializeExperiments, initializeSeriesLabs } from "/assets/atlas-experiments.js";
 import { enableProjectTabs } from "/assets/atlas-project-tabs.js";
 
 const sharedData = /*ATLAS_SHARED_DATA*/ null;
@@ -282,6 +282,7 @@ function decorateTopic(index, section) {
   headingTopics.set(button, index);
   share.addTrigger(button);
   heading.insertAdjacentElement("afterend", button);
+  initializeSeriesLabs(section);
   initializeTopic(index, section);
 }
 

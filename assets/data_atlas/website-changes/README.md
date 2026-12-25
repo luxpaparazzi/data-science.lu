@@ -1,6 +1,14 @@
-## v243 · Data Analytics and Shared Methods
+## v244 · Reference quality and prepared posts
 
-Use the full v242 package as the baseline. Publish the matching v243 catalogue, reader, print edition, demos and assets together. Rebuild search, breadcrumbs, menus, feeds, heads, social cards and the sitemap from infographics.json.
+Use the full v243 package as the baseline. Publish the matching v244 catalogue, reader, print edition, demos and assets together. Rebuild search, breadcrumbs, menus, feeds, heads, social cards and the sitemap from infographics.json.
+
+- Use the supplied short question in the prepared post and in its platform preview. Name the main subject and give a concrete reason to open the page. A good example is “How do you read a boxplot? What do the box, line and whiskers mean?” Avoid worked answers, formulas, generic invitations, unrelated examples and copied metadata. Keep descriptions of the image in the alt text.
+- For Atlas pages take the body from `share.platforms[network]`. Use `sharing.platforms[network]` for the two population demos and the study. Read the channel’s caption, text, body or description. Use the record’s short text as a fallback. Preserve the platform title, tag, media and selected English hashtags. Include the link once where supported. Keep the Pinterest description in sync. Rebuild the sharing data in the host, previews and caches. Test copy and prefill on the Boxplot page, a Further Reading page and both demos. Never post automatically.
+- Keep the 210 canonical addresses and the existing 158 Further Reading anchors. Show the six forecasting links on the Chapter 11 opening. Respect their group label and reuse their Chapter 4 anchors. Refresh both orientations and the four link areas for Choosing a specialised chart. Use the reader’s search aliases and spelling normalisation. Test Boxplot, box plot, OLS and Data Analytics Lifecycle. Hide empty resource links.
+- Use the revised code and original outputs together. Refresh the example cache, BI and workflow notebook previews and print download. Confirm seven groups for the SQL filter of eight or more municipalities and both current and prior YTD values. A test with one missing municipality-year must flag the gap.
+- Before a release, compare claims, diagrams, example code, output, headings and linked references within and across chapters. Keep a single definition where possible and link to it. State the denominator, time window and direction of a difference consistently. Give each example a purpose specific to its topic.
+
+## Continuing catalogue and reader rules
 
 - Give each topic one menu home. Remove sidebar Related topics and Related lessons in every language and layout. Data Analytics is a direct chapter link with no disclosure. Use the independent five-box maps, introductory copy and the integrated hospital example. Retire the separate analytics example strip. Keep Claims / Citations closed before external resources.
 - Chapter 06 uses lesson_groups for sources, preparation and exploration. Use heading_target to make the EDA heading its own link without a duplicate child. Keep open_data_sdmx at its original URL. The Data Science Workflow retains data_analytics_lifecycle. Chapters 07, 08 and 09 are Data Modelling, Statistics and Data Visualization. Refresh search, menus, breadcrumb labels and static caches together.
@@ -36,7 +44,7 @@ Use the full v242 package as the baseline. Publish the matching v243 catalogue, 
 4. The Luxembourg study keeps its current routes and results. The BI and DS/ML workflows link to the new topics. Copy both host and standalone demo pages. Keep the existing five methods, relative asset locations, notebook state, and the 36 project links. The eight applied steps now show how they relate to the general workflow.
 5. Verify the 13-row recap, disclosure order, previous links and downloads. Follow the regenerated print index.
 
-# Website integration retained in v243
+# Website integration retained in v244
 
 ## Example outputs inherited from v235
 

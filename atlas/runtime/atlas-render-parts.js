@@ -212,8 +212,8 @@ function lessonContext(v){
  const groups=(v.group_links||[]).map(id=>{
   const group=lessonGroups.get(id);
   if(!group)throw new Error(`Unknown lesson group ${id}`);
-  return '<section id="'+esc(id)+'" tabindex="-1"><h2>'+esc(group.name)+'</h2><ol>'+group.lessons.map(id=>{
-   const page=byId.get(id);if(!page)throw new Error(`Unknown lesson ${id}`);return '<li>'+link(page,page.menu_title||page.name)+'</li>';
+  return '<section id="'+esc(id)+'" tabindex="-1"><h2>'+esc(group.name)+'</h2><ol>'+[...group.lessons,...(group.context_links||[])].map(id=>{
+   const page=byId.get(id);if(!page)throw new Error(`Unknown topic ${id}`);return '<li>'+link(page,page.menu_title||page.name)+'</li>';
   }).join('')+'</ol></section>';
  }).join('');
  const definitions=catalog.workflow_map?.stage_definitions||[];
@@ -223,7 +223,7 @@ function lessonContext(v){
    const page=byId.get(id);if(!page)throw new Error(`Unknown diagram target ${id}`);return link(page);
   }).join(' · ')+'</div></details>':'';
  let workflow='';
- if(v.purposes?.length)workflow+=table('Four purposes of analytics',['Purpose','What it helps you do'],v.purposes.map(row=>[link(byId.get(row.target),row.label),esc(row.text)]));
+ if(v.purposes?.length)workflow+=table(v.id==='time_series_analysis'?'Contributions by discipline':'Four purposes of analytics',v.id==='time_series_analysis'?['Discipline','Contribution']:['Purpose','What it helps you do'],v.purposes.map(row=>[link(byId.get(row.target),row.label),esc(row.text)]));
  if((v.id==='data_disciplines'||v.id==='data_analytics_lifecycle')&&definitions.length)
   workflow+=table('The analytical workflow',['Stage','Activity','Contributors'],definitions.map((row,i)=>[link(byId.get(row.target),`${i+1}. ${row.label}`),esc(row.activity),esc(row.contributors)]));
  if(v.workflow_example?.length)workflow+=table('A hospital example',['Stage','Contributors','What the team produces'],v.workflow_example.map((row,i)=>[link(byId.get(row.target),definitions[(row.stage||i+1)-1]?.label||row.stage),esc(row.contributors),esc(row.deliverable)]));

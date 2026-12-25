@@ -4,7 +4,7 @@ import { createAtlasArt } from "./runtime/atlas-art.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { toolTable } from "./runtime/atlas-tools.js";
-import { experimentMarkup } from "./runtime/atlas-experiments.js";
+import { experimentMarkup, seriesMarkup } from "./runtime/atlas-experiments.js";
 import { benchmarkMarkup } from "./runtime/atlas-benchmark.js";
 
 const escape = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -32,7 +32,7 @@ export function createStaticAtlasRenderer(catalog) {
   const { art } = createAtlasArt({ catalog, byId, topicUrl: artTopicUrl, eager: true });
   const renderer = createAtlasRenderParts({
     catalog, all: pages, wanted: new Set(), link, exampleLink, formatted, toolTable, art,
-    edition: topic => topic, experimentMarkup, benchmarkMarkup,
+    edition: topic => topic, experimentMarkup: topic => experimentMarkup(topic) + seriesMarkup(topic), benchmarkMarkup,
   });
   return {
     pages,

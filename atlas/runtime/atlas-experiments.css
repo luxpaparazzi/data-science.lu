@@ -5,4 +5,12 @@
 .atlas-experiment-controls select, .atlas-experiment-controls input { font: inherit; max-width: 100%; }
 .atlas-experiment-result svg { display: block; width: 100%; max-width: 760px; height: auto; margin: auto; }
 .atlas-experiment-result p { margin: .4rem 0 0; }
+.tsLab { background: white; border: 1px solid #c0d8e1; border-radius: .6rem; padding: 1rem; margin: .75rem 0; }
+.tsLab h2 { font-size: 1.1rem; margin: 0; }
+.tsInputs { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.tsInputs label { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; font-weight: 600; }
+.tsInputs input { accent-color: #08756d; max-width: 100%; }
+.tsLab output { display: block; color: #154767; font-weight: 600; }
+.tsPlot { overflow-x: auto; }
+.tsLab svg { display: block; width: 100%; min-width: 31rem; max-width: 52rem; margin: .5rem auto; }
 @media print { .atlas-experiment { display: none; } }

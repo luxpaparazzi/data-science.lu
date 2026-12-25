@@ -123,6 +123,23 @@ def check_blog(page, catalog):
     print(f"Checked {len(rendered)} blog cards at {page.viewport_size['width']} px")
 
 
+def check_overviews(page, catalog):
+    links = page.locator('#content .atlasToolLink').evaluate_all(
+        """ls => ls.map(a=>[a.hash.slice(1),a.textContent,!!(document.getElementById(a.hash.slice(1)) || document.querySelector('[data-subject="'+a.hash.slice(1)+'"]'))])"""
+    )
+    expected = {(tool[field],label) for tool in catalog['tool_catalogue'].values()
+                for field,label in [('overview_id','Overview and resources'),('lesson_id','Full topic')] if field in tool}
+    require(all(found for _,_,found in links), 'Missing internal tool destination')
+    require({(target,label) for target,label,_ in links} == expected, 'Tool link labels or destinations')
+    require(page.locator('.furtherCitations').count() == 0, 'Duplicate citation panel')
+    cards = page.locator('.nextstudy article:has(> .productAccess)')
+    print('Overview count', cards.count())
+    require(cards.count() == sum(t.get("kind")=="tool_overview" for c in catalog['chapters']
+            for g in [c] + c.get('groups',[]) for t in (g.get('further') or {}).get('gap',{}).get('topics',[])), 'Product summaries')
+    require(cards.locator('.nextTool').count()==0, 'Self recommendation')
+    print(f'Checked {len(links)} internal links and {cards.count()} product summaries')
+
+
 def main():
     catalog = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
     expected = count_examples(catalog)
@@ -137,6 +154,7 @@ def main():
             check_blog(page, catalog)
             check_examples(page, expected)
             check_dates(page, catalog)
+            check_overviews(page, catalog)
             for folder in (DEMO, DEMO / "ds"):
                 check_notebook(page, folder)
             require(not errors, str(errors))

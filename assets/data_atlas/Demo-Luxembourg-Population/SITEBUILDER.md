@@ -1,3 +1,7 @@
+# v250 · DuckDB and browser benchmark
+
+Follow [the current sitebuilder instructions](../SITEBUILDER.md). Keep the existing demo runtime and saved measurements. Publish the revised benchmark page, script and stylesheet together. The main DuckDB lesson uses a separate database instance for editable SQL. Load each runtime only when requested. Preserve deployment-based publication review and the existing demo dates.
+
 # Sitebuilder · v242 release
 
 Replace the BI analyse.ipynb and analyse.html together for the updated Atlas labels. Keep project IDs, computations, outputs and dashboard state intact.
@@ -161,3 +165,7 @@ For the public study, omit the entire standalone header.mast when the site menu 
 ## Publication history and IndexNow
 
 Follow the v246 rules in the Atlas AGENTS.md and website-changes/README.md. Only a genuinely new demo, materially changed results, methods or new analytical functionality justify an announcement. Rebuilding reports or notebooks, switching equivalent implementations, styling and technical fixes alone keep existing dates and produce zero notifications. Check canonical additions, moves and removals separately.
+
+## Numerical presentation in comparisons
+
+Show comparable decimal measures with a consistent number of decimal places across charts, tables, labels and explanatory text. For DuckDB timings always use exactly two decimal places in milliseconds, including trailing zeros. Keep counts and years as integers. Format at display time only. Preserve raw measurements, downloaded data, executable code, source precision, calculations and thresholds. Formatting alone changes no publication date, blog entry or IndexNow eligibility.

@@ -27,6 +27,7 @@ function installSnippetEditors(reader, pages) {
       block.hidden = true;
       block.after(editor);
     }
+    if (box.closest('.du-unit')) box.querySelectorAll('textarea').forEach(field=>highlightDuckDraft(field,source.language));
     box.querySelector('.editSnippet').hidden = true;
     box.querySelector('.resetSnippet').hidden = false;
     notify(box, 'Edits stay on this page. Copy includes Setup when present.');
@@ -34,7 +35,7 @@ function installSnippetEditors(reader, pages) {
   }
 
   function reset(box) {
-    box.querySelectorAll('textarea').forEach(editor => editor.remove());
+    box.querySelectorAll('textarea').forEach(editor => { editor.stopMirror?.(); editor.remove(); });
     box.querySelectorAll('pre').forEach(block => { block.hidden = false; });
     const setup = box.querySelector('details.inputs');
     if (setup) setup.open = false;

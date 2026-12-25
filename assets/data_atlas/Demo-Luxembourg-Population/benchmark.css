@@ -229,3 +229,12 @@ i.db {
 .bar i {
   width: calc((100% - 68px) * var(--share));
 }
+.sessionWrap {overflow-x:auto;margin:1.2rem 0}
+#session {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#session caption{text-align:left;font-weight:bold;margin-bottom:.6rem}
+#session td,#session th{text-align:right;padding:.65rem;background:#edf3f7;border:2px solid white;white-space:nowrap}
+#session th{background:#dcebf2}
+#session tr:nth-child(3) td{background:#efe8fa;color:#573980}
+#session :is(td,th):first-child{text-align:left;font-weight:600}
+#query{background:#10344d;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+#query .keyword{color:#86e5e0} #query .number{color:#ffdc89}

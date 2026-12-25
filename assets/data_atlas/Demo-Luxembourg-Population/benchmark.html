@@ -2,33 +2,32 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JavaScript or DuckDB? · Data Atlas</title>
+  <title>DuckDB-Wasm and JavaScript performance · Data Atlas</title>
   <link rel="stylesheet" href="benchmark.css" />
   <header>
     <div>
       <small>DATA-SCIENCE.LU &nbsp; / &nbsp; BROWSER LAB</small>
-      <h1>When does DuckDB beat JavaScript?</h1>
+      <h1>DuckDB-Wasm and JavaScript performance</h1>
       <p>
-        Change the question, then compare the cost of one click with the cost of a whole
-        session.
+        Compare browser query latency, data preparation and total session time for the same workload.
       </p>
     </div>
   </header>
   <main>
     <section id="runner" hidden>
-      <h2>Measure this device</h2>
+      <h2>Local benchmark</h2>
       <p>
         The saved measurements are below. Running a test loads the bundled SQL engine and
         checks every answer against JavaScript. Large runs can take minutes and several
-        hundred MB. Start small on phones.
+        hundred MB. The quick test limits the data volume on phones.
       </p>
       <div class="controls">
         <label>
           Test
           <select id="test">
             <option value="small">Quick · up to 100,000 rows</option>
-            <option value="day">Daily drill · up to 5 million</option>
-            <option value="large">Daily drill · up to 12 million</option>
+            <option value="day">Time range · up to 5 million</option>
+            <option value="large">Time range · up to 12 million</option>
             <option value="grouped">Grouped metrics · up to 3 million</option>
           </select>
         </label>
@@ -41,17 +40,17 @@
     <section>
       <div class="controls">
         <label>
-          Business question
+          Workload
           <select id="kind">
-            <option value="day">One day of service requests</option>
-            <option value="sum">Total service time by area</option>
-            <option value="distinct">Distinct users by area</option>
-            <option value="p90">90th percentile by area</option>
+            <option value="day">Time range aggregation</option>
+            <option value="sum">Grouped sum</option>
+            <option value="distinct">Grouped distinct count</option>
+            <option value="p90">Grouped 90th percentile</option>
             <option value="population">Population by canton · STATEC</option>
           </select>
         </label>
         <label>
-          Number of records
+          Record count
           <select id="size"></select>
         </label>
       </div>
@@ -66,8 +65,10 @@
       <div id="takeaway"></div>
     </section>
     <section>
-      <h2>How many interactions pay for setup?</h2>
+      <h2>Startup, preparation and repeated query costs</h2>
       <p id="costdesc"></p>
+      <p><b>Estimated session time</b> = included startup + included preparation + interactions × median request time.</p>
+      <p>Startup measures the demo’s complete initialisation on a local server. JavaScript starts a worker and loads population JSON. DuckDB-Wasm also starts a worker, instantiates WebAssembly, loads the Parquet extension and prepares population tables. This is not a measurement of native DuckDB.</p>
       <div class="controls">
         <label>
           JavaScript method
@@ -90,6 +91,7 @@
           <input type="number" id="n" min="1" max="1000000" value="50" />
         </label>
       </div>
+      <div class="sessionWrap"><table id="session"><caption>Estimated totals using the selected setup costs</caption></table></div>
       <div class="cards" id="cards"></div>
       <div id="balance"></div>
       <small>
@@ -99,12 +101,12 @@
       </small>
     </section>
     <details open>
-      <summary>What does this query do?</summary>
+      <summary>SQL statement and execution method</summary>
       <pre id="query"></pre>
       <p id="methodnote"></p>
     </details>
     <details>
-      <summary>Data, timing protocol and limitations</summary>
+      <summary>Query workload and measurement protocol</summary>
       <p>
         The real population test sums one annual column for 100 municipalities across 12
         cantons. The dataset has 1,600 annual observations. JavaScript uses 100 wide JSON
@@ -135,7 +137,7 @@
       </p>
       <p>
         The saved results use headless Chromium 158 on Linux, AMD EPYC 9V74, single-worker
-        DuckDB-Wasm MVP. Cold startup includes local transfer, decoding, worker setup and
+        DuckDB-Wasm MVP. The saved cold startup includes local transfer, decoding, worker setup and
         population loading. Synthetic preparation includes generating each dataset in its
         own engine. Internet latency, cached launches, concurrent requests, joins and memory
         pressure may change the result.

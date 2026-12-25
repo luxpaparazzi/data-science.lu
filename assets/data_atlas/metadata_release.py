@@ -216,15 +216,12 @@ def grouped_citations(row):
   return ' '.join('<small class="sourceNote">[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</small>' for s in ns)
  def subject(j,label):
   return '<a href="'+esc(byid[j]['seo']['canonical_url'])+'">'+esc(label)+'</a>'
- inline=[];further=[]
+ inline=[]
  for note in row.get('notes',[]):
   text=esc(note['text'])
   if note.get('quote'):text='<em>“'+text+'”</em>'
-  title=esc(note['kind'])
-  tags=note['sources'];count=0 if note['placement']=='further' else note['inline_count']
-  if count:
-   inline.append('<div class="shortEvidence"><p>'+text+' '+sources(tags[:count])+'</p></div>')
-  further.append('<section class="claimRow '+('claimChoice' if note.get('role')=='atlas' else '')+'"><h3>'+title+'</h3><p>'+text+' '+sources(tags)+'</p></section>')
+  prefix='<strong>Example</strong> · ' if note.get('role')=='example' else ''
+  inline.append('<div class="shortEvidence"><p>'+prefix+text+' '+sources(note['sources'])+'</p></div>')
  if row['id']=='data_disciplines':
   inline.append('<details><summary>Workflow in text</summary><ol>'+''.join('<li>'+subject(x['target'],x['label'])+' · '+esc(x['activity'])+' ('+esc(x['contributors'])+')</li>'for x in D['workflow_map']['stage_definitions'])+'</ol></details>')
  if row['id']=='time_series_analysis':
@@ -241,7 +238,6 @@ def grouped_citations(row):
  for key in row.get('study_links',[]):
   owner,t=next((v,t)for v,_ in pages for t in v.get('study_topics',[])if t['id']==key)
   inline.append('<p><a href="'+esc(owner['seo']['canonical_url']+'#'+key)+'">'+esc(t['title'])+'</a></p>')
- if further:inline.append('<details id="claims-'+esc(row['id'])+'" class="furtherCitations"><summary>Claims / Citations</summary>'+''.join(further)+'</details>')
  return ''.join(s+'\n' for s in inline)
 
 intro_dir=out/'introductions'

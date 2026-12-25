@@ -301,7 +301,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .nextstudy article p.toolPurpose{margin:12px 14px;font-weight:600}.nextTool .accessInfo{display:block;color:#465c70;margin:4px 0;font-size:.88em} 
 #content .toolLinks{display:block;line-height:1.35}
 #content .toolLinks .toolHint{display:inline;margin:0;color:#3b5f6b}
-#content .toolLinks a.tutorialLink{display:inline;font-size:inherit;font-weight:400;color:#38636c;text-decoration:underline;text-underline-offset:.14em}
+#content .toolLinks a.atlasToolLink{display:inline-block;line-height:1.45;font-size:inherit;font-weight:400;color:#38636c;text-decoration:underline;text-underline-offset:.14em}
 #content .studyLinks{padding:.75rem 1rem;margin:.75rem 0;line-height:1.65;background:#eef6fa;border-radius:.4rem;overflow-wrap:anywhere}
 #content .studyLinks b{margin-right:.5rem}
 #content .toolFilters input{width:100%;flex:1 0 100%;min-width:0;max-width:100%;padding:.55rem;border:1px solid #9bb9c2;border-radius:5px;font:inherit}
@@ -735,3 +735,6 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .rolesTable thead th:nth-child(2){width:32%}
 #content .rolesTable thead th:nth-child(3){width:23%}
 #content .rolesTable thead th:nth-child(4){width:25%}
+
+#content .shortEvidence p+p{margin-top:.55rem}
+#content .toolHint{font-size:.82em;font-weight:400}

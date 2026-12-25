@@ -15,16 +15,15 @@ const names = {
   seek: 'JavaScript binary search',
   db: 'DuckDB-Wasm',
 };
-const questions = {
-  day: 'A reader selects one day in a year of time-ordered events. How many requests arrived and how long did they take in total?',
-  sum: 'After a month filter, how many seconds of work did each area receive?',
-  distinct:
-    'How many different people used the service in each area during the selected period?',
-  p90: 'Within each area, how long did 90% of requests take or less?',
-  population: 'For one selected year, how many people lived in each of the 12 cantons?',
+const workloads = {
+  day: 'Filter one day of time-ordered records. Return the number of records and the total duration.',
+  sum: 'Filter by month and sum duration for each area.',
+  distinct: 'Filter by month and count unique user IDs per area.',
+  p90: 'Compute the discrete 90th percentile of duration for each area after filtering.',
+  population: 'Aggregate one year of municipal population data into 12 canton totals.'
 };
 const label = (n) => (n >= 1e6 ? n / 1e6 + 'M' : n / 1000 + 'k');
-const ms = (x) => x.toFixed(x < 1 ? 2 : 1) + ' ms',
+const ms = (x) => x.toFixed(2) + ' ms',
   fmt = (x) => x.toLocaleString('en-US');
 let rows, chosen;
 function chooseKind() {
@@ -37,7 +36,7 @@ function chooseKind() {
   $('size').replaceChildren();
   for (const row of rows) $('size').add(new Option(fmt(row.n), row.n));
   $('size').value = (rows.find((r) => r.n === 5000000) || rows.at(-1)).n;
-  $('question').textContent = questions[kind];
+  $('question').textContent = workloads[kind];
   $('method').disabled = kind !== 'day';
   $('method').value = 'js';
   render();
@@ -47,7 +46,7 @@ function render() {
   const r = chosen,
     day = r.kind === 'day',
     keys = day ? ['js', 'db', 'seek'] : ['js', 'db'];
-  $('sample').textContent = r.label;
+  $('sample').textContent = (data === window.benchmarkData ? 'Saved measurements · ' : '') + r.label;
   $('keys').replaceChildren(...keys.map((k) => element('span', swatch(k), names[k])));
   let top = 0;
   for (const row of rows) {
@@ -84,7 +83,7 @@ function render() {
     ms(r[fast]) +
     '. ' +
     (day
-      ? 'The timestamp order gives JavaScript a shortcut if you implement it.'
+      ? 'Binary search can restrict the scan to the selected interval because timestamps are sorted.'
       : 'This is a fixed calculation with a dedicated JavaScript implementation.');
   $('costdesc').textContent =
     'Startup was ' +
@@ -99,7 +98,14 @@ function render() {
         ' and ' +
         ms(r.dbPrep) +
         ', respectively.');
-  $('query').textContent = r.sql;
+  const query = $('query');
+  query.replaceChildren();
+  for (const token of r.sql.split(/(\b(?:select|sum|from|where|count|as|and|group|by|order|distinct|quantile_disc|double|integer|\d+(?:\.\d+)?)\b)/gi)) {
+    const span = element('span', token);
+    if (/^\d/.test(token)) span.className='number';
+    else if (/^[A-Za-z_]+$/.test(token)) span.className='keyword';
+    query.append(span);
+  }
   $('methodnote').textContent = day
     ? 'The SQL engine receives a date range. In JavaScript, the binary-search code is valid only because the time column is sorted.'
     : r.kind === 'population'
@@ -119,15 +125,30 @@ function calculate() {
     saving = r[k] - r.db;
   const threshold =
     saving > 0 ? Math.max(1, Math.floor((fixed('db') - fixed('js')) / saving) + 1) : null;
+  const table = $('session');
+  while (table.rows.length) table.deleteRow(0);
+  const title = table.insertRow();
+  for (const label of ['Method','Startup','Preparation','Per request',fmt(n)+' interactions']) {
+    title.append(element('th',label));
+  }
+  for (const key of r.kind === 'day' ? ['js','db','seek'] : ['js','db']) {
+    const source = key === 'seek' ? 'js' : key;
+    const row = table.insertRow();
+    const boot = setup === 'none' ? 0 : r[source+'Boot'];
+    const prep = setup === 'all' ? r[source+'Prep'] : 0;
+    for (const value of [names[key],ms(boot),ms(prep),ms(r[key]),ms(fixed(source)+n*r[key])]) {
+      row.insertCell().textContent=value;
+    }
+  }
   const totals = [
-    ['JavaScript total', ms(js)],
-    ['DuckDB total', ms(db)],
-    ['DuckDB first wins', threshold ? fmt(threshold) + ' calls' : 'No crossover'],
+    [names[k]+' total', ms(js)],
+    ['DuckDB-Wasm total', ms(db)],
+    ['First lower SQL total', threshold ? fmt(threshold) + ' calls' : 'No crossover'],
   ];
   $('cards').replaceChildren(
     ...totals.map(([key, value]) => element('div', key, ' ', element('b', value))),
   );
-  $('balance').textContent =
+  $('balance').textContent = js === db ? 'Equal estimated totals at this interaction count.' :
     (js <= db ? 'JavaScript' : 'DuckDB') +
     ' saves ' +
     ms(Math.abs(js - db)) +

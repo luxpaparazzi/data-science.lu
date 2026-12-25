@@ -97,7 +97,7 @@ export async function createOrphanState(remote, content, token) {
 }
 
 async function saveState(manifest, sha, createState) {
-  const raw = `${JSON.stringify({ version: manifest.version, pages: manifest.pages }, null, 2)}\n`;
+  const raw = `${JSON.stringify({ version: manifest.version, pages: manifest.pages, reconciled_v234: true }, null, 2)}\n`;
   const content = Buffer.from(raw).toString("base64");
   if (sha) {
     await github("PUT", `/contents/${STATE_FILE}`, {
@@ -125,7 +125,7 @@ async function waitForDeployment(expected) {
   throw new Error("The deployed build is not publicly visible; refusing to submit");
 }
 
-export async function run(site, createState = createOrphanState) {
+export async function run(site, createState = createOrphanState, compare = audit) {
   if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY ||
       !process.env.GITHUB_RUN_ID || !process.env.GITHUB_RUN_ATTEMPT) {
     throw new Error("IndexNow submission must run in GitHub Actions with repository credentials");
@@ -139,9 +139,14 @@ export async function run(site, createState = createOrphanState) {
   const current = await buildManifest(site);
   await waitForDeployment(marker);
   const previous = await loadState();
-  const diff = await audit(previous.manifest, current);
+  const diff = await compare(previous.manifest, current);
   if (!diff.urls.length) {
-    console.log("Submitted: 0; manifest remains unchanged.");
+    if (diff.reconciled.length || (previous.manifest && previous.manifest.reconciled_v234 !== true)) {
+      await saveState(current, previous.sha, createState);
+      console.log("Submitted: 0; reconciled manifest saved.");
+    } else {
+      console.log("Submitted: 0; manifest remains unchanged.");
+    }
     return;
   }
   await submit(diff.urls);
@@ -150,16 +155,20 @@ export async function run(site, createState = createOrphanState) {
 }
 
 export async function audit(previous, current) {
-  const reconciliation = JSON.parse(await readFile(RECONCILIATION, "utf8"));
-  if (reconciliation.version !== 1 || !reconciliation.pages || typeof reconciliation.pages !== "object" ||
-      Array.isArray(reconciliation.pages)) throw new Error("Invalid IndexNow reconciliation");
-  for (const [url, pair] of Object.entries(reconciliation.pages)) {
-    const parsed = new URL(url);
-    if (parsed.origin !== ORIGIN || parsed.search || parsed.hash ||
-        !pair || !/^[a-f0-9]{64}$/.test(pair.previous) || !/^[a-f0-9]{64}$/.test(pair.current) ||
-        pair.previous === pair.current) throw new Error(`Invalid IndexNow reconciliation entry: ${url}`);
+  let pairs = {};
+  if (previous?.reconciled_v234 !== true) {
+    const reconciliation = JSON.parse(await readFile(RECONCILIATION, "utf8"));
+    if (reconciliation.version !== 1 || !reconciliation.pages || typeof reconciliation.pages !== "object" ||
+        Array.isArray(reconciliation.pages)) throw new Error("Invalid IndexNow reconciliation");
+    for (const [url, pair] of Object.entries(reconciliation.pages)) {
+      const parsed = new URL(url);
+      if (parsed.origin !== ORIGIN || parsed.search || parsed.hash ||
+          !pair || !/^[a-f0-9]{64}$/.test(pair.previous) || !/^[a-f0-9]{64}$/.test(pair.current) ||
+          pair.previous === pair.current) throw new Error(`Invalid IndexNow reconciliation entry: ${url}`);
+    }
+    pairs = reconciliation.pages;
   }
-  const diff = changes(previous, current, reconciliation.pages);
+  const diff = changes(previous, current, pairs);
   const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length - diff.reconciled.length;
   console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; reconciled: ${diff.reconciled.length}; candidates: ${diff.urls.length}`);
   for (const url of diff.added) console.log(`NEW ${url}`);

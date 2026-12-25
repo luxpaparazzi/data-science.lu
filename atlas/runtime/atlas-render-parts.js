@@ -2,6 +2,8 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const byId=new Map(all.map(v=>[v.id,v]));
  const furtherById=new Map(all.flatMap(page=>(page.gap?.topics||[]).map(topic=>[topic.id,{page,topic}])));
+ const studyById=new Map(all.flatMap(page=>(page.study_topics||[]).map(topic=>[topic.id,{page,topic}])));
+ const lessonGroups=new Map((catalog.chapters||[]).flatMap(chapter=>(chapter.lesson_groups||[]).map(group=>[group.id,group])));
  const project=catalog.applied_project;
  const steps=(project?.stages||[]).flatMap((stage,n)=>stage.examples.map(row=>{
   const page=byId.get(row.subject),example=page?.examples?.find(e=>e.id===row.example);
@@ -15,15 +17,22 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  function projectBlock(v){
   if(!project)return '';
   if(v.id===project.overview){
-   return '<div class="journey"><h2>Follow the '+esc(project.title)+' project</h2><p>Follow the stages or open any example in its lesson.</p><p><a download href="'+esc(sampleUrl(project.file))+'">Download the local CSV</a> · <a href="'+esc(project.source_url)+'" target="_blank" rel="noopener noreferrer">Official STATEC download</a></p><div class="projectGrid">'+project.stages.map((stage,i)=>{
+   const tabs=project.stages.map((stage,i)=>'<button type="button" role="tab" id="project-tab-'+i+'" aria-controls="project-stage-'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-project-stage="'+i+'">'+esc((i+1)+'. '+stage.title)+'</button>').join('');
+   const panels=project.stages.map((stage,i)=>{
     const stageSteps=steps.filter(step=>step.stage===i+1);
     const subjectOrder=[];
     for(const step of stageSteps)if(!subjectOrder.includes(step.subject))subjectOrder.push(step.subject);
-    return '<div><h3>'+(i+1)+' · '+esc(stage.title)+'</h3>'+subjectOrder.map(subject=>{
+    const workflow=(stage.workflow_stages||[]).map(n=>{
+     const row=catalog.workflow_map?.stage_definitions?.[n-1];
+     if(!row)throw new Error(`Unknown project workflow stage ${n}`);
+     return link(byId.get(row.target),`${n}. ${row.label}`);
+    }).join(' · ');
+    return '<section role="tabpanel" tabindex="0" id="project-stage-'+i+'" aria-labelledby="project-tab-'+i+'"'+(i?' hidden':'')+'><h3>'+(i+1)+' · '+esc(stage.title)+'</h3>'+(workflow?'<p><strong>Workflow:</strong> '+workflow+'</p>':'')+subjectOrder.map(subject=>{
      const page=byId.get(subject);
      return '<div class="projectSubject"><h4>'+link(page,page.name)+'</h4><ul>'+stageSteps.filter(step=>step.subject===subject).map(step=>'<li>'+stepLink(step)+'</li>').join('')+'</ul></div>';
-    }).join('')+'</div>';
-   }).join('')+'</div></div>';
+    }).join('')+'</section>';
+   }).join('');
+   return '<div class="journey stageProject"><h2>Worked project · '+esc(project.title)+'</h2><p>Follow the stages or open any example in its lesson.</p><div class="stageTabs" role="tablist" aria-label="Project stages">'+tabs+'</div>'+panels+'<details><summary>Data and downloads</summary><p><a download href="'+esc(sampleUrl(project.file))+'">Download the local CSV</a> · <a href="'+esc(project.source_url)+'" target="_blank" rel="noopener noreferrer">Official STATEC download</a></p></details></div>';
   }
   const rows=steps.filter(step=>step.subject===v.id);
   const placements=[v.population_demo,...(v.population_demo_links||[])].filter(Boolean);
@@ -46,15 +55,18 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  }
 function resources(v,small=false){
  const link=(r,source='',label=r.name)=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+'</li>';
+ const author=r=>Array.isArray(r.authors)?r.authors.join(', '):r.authors||r.author||r.instructor;
+ const readingName=r=>author(r)&&r.book_title?[author(r),r.book_title,r.name].filter(Boolean).join(' · '):r.name;
  const books=free=>{
   const groups=new Map();
   for(const b of v.books||[]){
    if(Boolean(b.free)!==free)continue;
-   if(!groups.has(b.title))groups.set(b.title,{b,sections:[]});
-   groups.get(b.title).sections.push('§ '+esc(b.section)+' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages))
+   const key=b.title+(b.url||'');
+   if(!groups.has(key))groups.set(key,{b,sections:[]});
+   groups.get(key).sections.push(esc(b.section)+(b.pages?' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages):''))
   }
   return [...groups.values()].map(({b,sections})=>{
-   const title=esc(b.title);
+   const title=esc(author(b)&&b.book_title?author(b)+' · '+b.book_title:author(b)&&!b.title.includes(author(b))?author(b)+' · '+b.title:b.title);
    const name=b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>':title;
    return '<li><cite>'+name+'</cite>'+(b.provider?' <span>('+esc(b.provider)+')</span>':'')+'<br>'+sections.join('<br>')+'</li>'
   })
@@ -63,7 +75,7 @@ function resources(v,small=false){
  const videos=[...(v.youtube||[]).map(r=>({...r,provider:'YouTube',free:true})),...(v.videos||[])];
  const legacyCourses=[v.datacamp,...(v.linkedin_learning||[])].filter(Boolean).map(r=>({...r,provider:r.url.includes('linkedin.com')?'LinkedIn Learning':'DataCamp',free:false}));
  const courses=[...(v.courses||[]),...legacyCourses];
- const courseLink=r=>link(r,r.provider,[r.course,r.name].filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).join(' · '));
+ const courseLink=r=>link(r,r.provider,[author(r),r.course,r.name].filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).join(' · '));
  const toolLinks=new Map();
  const addToolLink=(url,name,provider='')=>{
   if(!url)return;
@@ -102,7 +114,7 @@ function resources(v,small=false){
  const toolResources=[...toolLinks.values()].map(r=>link(r,[...r.providers].join(' · '),[...r.names].join(' · ')));
  const cells=[
  ['Videos',videos.filter(r=>r.free!==false).map(r=>link(r,r.provider)),videos.filter(r=>r.free===false).map(r=>link(r,r.provider))],
- ['Readings',[...readings.filter(r=>r.free!==false).map(r=>link(r,r.provider)),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(r=>link(r,r.provider)),...books(false)]],
+ ['Readings',[...readings.filter(r=>r.free!==false).map(r=>link(r,r.provider,readingName(r))),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(r=>link(r,r.provider,readingName(r))),...books(false)]],
  ['Courses',courses.filter(r=>r.free===true).map(courseLink),courses.filter(r=>r.free!==true).map(courseLink)],
  ['Tool references',[],[],toolResources]
  ].filter(([,free,paid,tool])=>free.length||paid.length||tool?.length);
@@ -175,12 +187,58 @@ function explanation(v){
  const context=v.lesson_context?.embedded_in_svg?v.lesson_context:null;
  const embedded=new Set(context?[context.technical_objective,context.business_question,context.example_data].filter(Boolean):[]);
  const summary=embedded.has(x.summary)?'':'<p class="concept-summary">'+esc(x.summary)+'</p>';
- const paragraphs=x.paragraphs.filter(p=>!embedded.has(p)).map(p=>'<p>'+esc(p)+'</p>').join('');
+ const paragraphs=(x.paragraphs||[]).filter(p=>!embedded.has(p)).map(p=>'<p>'+esc(p)+'</p>').join('');
  return summary||paragraphs?'<div class="topic-explanation">'+summary+paragraphs+'</div>':'';
+}
+function notesFor(v,allNotes=false){
+ const notes=v.notes||[];
+ if(!notes.length)return '';
+ const picked=allNotes?notes:notes.filter(note=>note.placement==='inline').slice(0,2);
+ if(!picked.length&&!allNotes)return '';
+ const rows=picked.map(note=>{
+  const sources=(allNotes?note.sources:note.sources.slice(0,1)).map(source=>'<small> [<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.label)+'</a>]</small>').join('');
+  const text=note.quote?'<em>“'+esc(note.text)+'”</em>':esc(note.text);
+  return '<div class="claimRow'+(note.role==='atlas'?' claimChoice':'')+'"><h3>'+esc(note.kind)+'</h3><p>'+text+sources+'</p></div>';
+ }).join('');
+ return allNotes?'<details class="fold furtherCitations"><summary>Claims / Citations</summary><div class="atlasNotes">'+rows+'</div></details>':
+  '<div class="atlasNotes">'+rows+'</div>';
+}
+function studyLink(id,short=false){
+ const entry=studyById.get(id)||furtherById.get(id);
+ if(!entry)throw new Error(`Unknown study topic ${id}`);
+ return link(entry.page,(short&&entry.topic.menu_title)||entry.topic.title,id);
+}
+function lessonContext(v){
+ const groups=(v.group_links||[]).map(id=>{
+  const group=lessonGroups.get(id);
+  if(!group)throw new Error(`Unknown lesson group ${id}`);
+  return '<section id="'+esc(id)+'" tabindex="-1"><h2>'+esc(group.name)+'</h2><ol>'+group.lessons.map(id=>{
+   const page=byId.get(id);if(!page)throw new Error(`Unknown lesson ${id}`);return '<li>'+link(page,page.menu_title||page.name)+'</li>';
+  }).join('')+'</ol></section>';
+ }).join('');
+ const definitions=catalog.workflow_map?.stage_definitions||[];
+ const table=(title,head,rows)=>'<div class="atlasWorkflow"><table><caption>'+esc(title)+'</caption><thead><tr>'+head.map(text=>'<th scope="col">'+esc(text)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((cell,i)=>i?'<td>'+cell+'</td>':'<th scope="row">'+cell+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const mapLinks=v.id===catalog.workflow_map?.source&&v.hotspots?.length?
+  '<details class="mapText"><summary>Diagram links</summary><div>'+[...new Set(v.hotspots.map(h=>h.target))].map(id=>{
+   const page=byId.get(id);if(!page)throw new Error(`Unknown diagram target ${id}`);return link(page);
+  }).join(' · ')+'</div></details>':'';
+ let workflow='';
+ if(v.purposes?.length)workflow+=table('Four purposes of analytics',['Purpose','What it helps you do'],v.purposes.map(row=>[link(byId.get(row.target),row.label),esc(row.text)]));
+ if((v.id==='data_disciplines'||v.id==='data_analytics_lifecycle')&&definitions.length)
+  workflow+=table('The analytical workflow',['Stage','Activity','Contributors'],definitions.map((row,i)=>[link(byId.get(row.target),`${i+1}. ${row.label}`),esc(row.activity),esc(row.contributors)]));
+ if(v.workflow_example?.length)workflow+=table('A hospital example',['Stage','Contributors','What the team produces'],v.workflow_example.map((row,i)=>[link(byId.get(row.target),definitions[(row.stage||i+1)-1]?.label||row.stage),esc(row.contributors),esc(row.deliverable)]));
+ if(v.workflow_stages?.length&&definitions.length&&v.id!=='data_disciplines'&&v.id!=='data_analytics_lifecycle')
+  workflow+='<details class="mapText workflowControl"><summary>Workflow</summary><ol>'+definitions.map((row,i)=>'<li'+(v.workflow_stages.includes(i+1)?' class="currentStage"':'')+'>'+link(byId.get(row.target===v.id?'data_analytics_lifecycle':row.target),`${i+1}. ${row.label}`)+'</li>').join('')+'</ol></details>';
+ return groups+notesFor(v)+mapLinks+workflow;
+}
+function followUp(v){
+ const cards=(v.study_topics||[]).map(topic=>'<article class="studyCard" id="'+esc(topic.id)+'" tabindex="-1"><h3>'+esc(topic.title)+'</h3><p>'+esc(topic.body)+'</p>'+(topic.readings||[]).map(reading=>'<small> [<a href="'+esc(reading.url)+'" target="_blank" rel="noopener noreferrer">'+esc([reading.authors,reading.book_title,reading.name].filter(Boolean).join(' · ')||[reading.provider,reading.name].filter(Boolean).join(' · '))+'</a>]</small>').join('')+'</article>').join('');
+ const links=(v.study_links||[]).map(id=>studyLink(id)).join(' · ');
+ return (cards?'<section class="followUp"><h2>Further study</h2>'+cards+'</section>':'')+(links?'<p class="studyLinks"><b>Further study:</b> '+links+'</p>':'');
 }
 function references(v,direct=false){
  const body=resources(v,true).replace('<h3>External resources</h3>','');
- return direct?body:fold(catalog.sections.find(s=>s.id==='resources').label,body,'External resources')
+ return direct?body:body?fold(catalog.sections.find(s=>s.id==='resources').label,body,'External resources'):''
 }
 function toolSection(v){
  return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
@@ -257,6 +315,22 @@ function topicLinks(ids,label){
  });
  return '<div class="studyLinks"><b>'+esc(label)+':</b> '+links.join(' · ')+'</div>';
 }
+function lessonPaths(v){
+ const methods=(v.method_links||[]).map(item=>{
+  const page=byId.get(item.target);
+  if(!page)throw new Error(`Unknown method ${item.target} in ${v.id}`);
+  return '<div>'+link(page)+(item.application?' · '+esc(item.application):'')+'</div>';
+ }).join('');
+ const next=v.next_step;
+ let nextLink='';
+ if(next){
+  const fragment=studyById.get(next.target)||furtherById.get(next.target);
+  const page=fragment?.page||byId.get(next.target);
+  if(!page)throw new Error(`Unknown next step ${next.target} in ${v.id}`);
+  nextLink='<div class="studyLinks"><b>Next:</b> '+link(page,next.label||fragment?.topic.title||page.name,fragment?next.target:undefined)+(next.purpose?' · '+esc(next.purpose):'')+'</div>';
+ }
+ return (methods?'<div class="studyLinks"><b>Methods used here:</b> '+methods+'</div>':'')+nextLink;
+}
 function furtherCards(v){
  const groups=v.gap.group_order||[];
  for(const t of v.gap.topics)if(groups.length&&!groups.includes(t.group))throw new Error(`Unknown Further Reading group ${t.group} in ${v.id}`);
@@ -267,25 +341,33 @@ function furtherCards(v){
    const lesson=byId.get(t.lesson_id);
    if(!lesson)throw new Error(`Unknown Further Reading lesson ${t.lesson_id} in ${v.id}`);
    const applications=(t.applications||[]).map(a=>'<div><h4>'+esc(a.industry)+'</h4><p>'+esc(a.description)+'</p></div>').join('');
-   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${applications?'<div class="industryPair">'+applications+'</div>':''}${references(t,true)}${toolSection(t)}${topicLinks(t.related_topics,'Related subjects')}<div class="studyLinks"><b>Lesson:</b> ${link(lesson)}${(t.related_lessons||[]).map(id=>{const related=byId.get(id);if(!related)throw new Error('Unknown related lesson '+id);return ' · '+link(related)}).join('')}</div></article>`;
+   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${notesFor(t)}${applications?'<div class="industryPair">'+applications+'</div>':''}${notesFor(t,true)}${references(t,true)}${toolSection(t)}${topicLinks(t.related_topics,'Related subjects')}<div class="studyLinks"><b>Lesson:</b> ${link(lesson)}${(t.related_lessons||[]).map(id=>{const related=byId.get(id);if(!related)throw new Error('Unknown related lesson '+id);return ' · '+link(related)}).join('')}</div></article>`;
   }).join('');
  }).join('');
 }
 function renderTopic(v,i){
  let className='',html;
+ const lead=v.lead?.length?'<div class="lessonLead">'+v.lead.map(text=>'<p>'+esc(text)+'</p>').join('')+'</div>':'';
+ const example=v.worked_example?.path?'<div class="workedExample"><h2>Example · '+esc(v.worked_example.name)+'</h2><figure class="exampleFigure">'+art(edition(v.worked_example))+'</figure>'+explanation(v.worked_example)+notesFor(v.worked_example)+'</div>':'';
  if(v.intro){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
-  html=headline(v)+(v.path?`<figure>${art(edition(v))}</figure>`+explanation(v):'')+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+projectBlock(v)+projectFiles(v)+publishingDemo(v)+architecture(v)+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+explanation(v):'')+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+example+projectBlock(v)+projectFiles(v)+publishingDemo(v)+architecture(v)+`<p>${esc(v.intro)}</p>`+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`)+lessonPaths(v);
   if(v.c.other_tools&&!v.g)html+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
-  html+=toolSection(v)+references(v);
+  html+=notesFor(v,true)+toolSection(v)+references(v);
  }else if(v.gap){
   className='further';
   const cards=v.id===catalog.tool_directory.subject?'':furtherCards(v);
-  html=v.id===catalog.tool_directory.subject?headline(v)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+cards+'</div></details>';
+  html=v.id===catalog.tool_directory.subject?headline(v)+lessonContext(v)+notesFor(v,true)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+lessonContext(v)+cards+followUp(v)+notesFor(v,true)+references(v)+'</div></details>';
  }else{
-  html=headline(v)+`<figure>${art(edition(v))}</figure>
- ${v.related.length?'<div class="connections"><span class="minorLabel">related:</span>'+v.related.map(id=>link(byId.get(id))).join('')+'</div>':''}`+explanation(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+examples(v,i)+references(v);
+  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+example+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+examples(v,i)+references(v);
+  const used=new Set([...(v.hotspots||[]).map(spot=>spot.target),...(v.worked_example?.hotspots||[]).map(spot=>spot.target),...(v.method_links||[]).map(item=>item.target),v.next_step?.target]);
+  const related=v.id===catalog.workflow_map?.source?[]:(v.related||[]).filter(id=>{
+   const page=byId.get(id);if(!page)throw new Error(`Unknown related Atlas topic ${id}`);
+   const href=link(page).match(/ href="([^"]+)"/)?.[1];
+   return !used.has(id)&&href&&!html.includes('href="'+href+'"');
+  });
+  if(related.length)html+='<div class="connections"><span class="minorLabel">Related:</span>'+related.map(id=>link(byId.get(id))).join('')+'</div>';
  }
  if(!v.intro&&v.c?.formula_summary?.after_subject===v.id)html+=recap(v.c);
  return {className,html};

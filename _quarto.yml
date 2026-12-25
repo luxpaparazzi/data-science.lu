@@ -61,14 +61,14 @@ website:
         menu:
           - href: /data-atlas/data_disciplines/
             text: Data Disciplines
-          - href: /data-atlas/data_analytics_introduction/
-            text: Data Analytics
-          - href: /data-atlas/analysis_overview/
-            text: Data Analysis & Business Analytics
-          - href: /data-atlas/bi_overview/
-            text: Business Intelligence
           - href: /data-atlas/data_science_introduction/
             text: Data Science
+          - href: /data-atlas/data_analytics_introduction/
+            text: Data Analytics
+          - href: /data-atlas/bi_overview/
+            text: Business Intelligence
+          - href: /data-atlas/analysis_overview/
+            text: Data Analysis & Business Analytics
           - href: /data-atlas/data_engineering_introduction/
             text: Data Engineering
           - href: /data-atlas/exploratory_data_analysis/
@@ -81,6 +81,8 @@ website:
             text: Data Modelling
           - href: /data-atlas/ai_ml_hierarchy/
             text: Machine Learning
+          - href: /data-atlas/time_series_analysis/
+            text: Time Series Analysis & Forecasting
           - href: /atlas-topics.html
             text: All Atlas topics
       - text: Tools

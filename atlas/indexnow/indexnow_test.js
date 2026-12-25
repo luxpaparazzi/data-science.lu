@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { buildManifest, changes, ORIGIN } from "./manifest.js";
-import { createOrphanState, localPreview, submit, run } from "./submit.js";
+import { audit, createOrphanState, localPreview, submit, run } from "./submit.js";
 import { acceptedFromLog, reportLastDeployment } from "./last-deployment.js";
 
 const git = promisify(execFile);
@@ -126,10 +126,19 @@ test("reconciliation skips only exact approved fingerprint transitions", () => {
   const diff = changes(previous, current, reviewed);
   assert.deepEqual(diff.reconciled, [url]);
   assert.deepEqual(diff.urls, [added]);
-  assert.throws(() => changes(previous, { ...current, pages: { [url]: "c".repeat(64) } }, reviewed),
-    /reconciliation no longer matches/);
+  assert.deepEqual(changes(previous, { ...current, pages: { [url]: "c".repeat(64) } }, reviewed).modified, [url]);
   assert.deepEqual(changes({ version: 1, pages: { [url]: "c".repeat(64) } }, current, reviewed).modified, [url]);
   assert.deepEqual(changes(current, current, reviewed).urls, []);
+});
+
+test("processed reconciliation is never reapplied to a later change", async (t) => {
+  t.mock.method(console, "log", () => {});
+  const rules = JSON.parse(await readFile(new URL("./reconciliation.json", import.meta.url), "utf8"));
+  const [url, pair] = Object.entries(rules.pages)[0];
+  const previous = { version: 1, pages: { [url]: pair.previous } };
+  const current = { version: 1, pages: { [url]: pair.current } };
+  assert.deepEqual((await audit(previous, current)).reconciled, [url]);
+  assert.deepEqual((await audit({ ...previous, reconciled_v234: true }, current)).modified, [url]);
 });
 
 test("ignores cosmetic markup and generated timestamps, but detects related data and infographic changes", async (t) => {
@@ -325,7 +334,11 @@ test("mock submissions persist only on success and skip unchanged deployments", 
     }
     if (url.endsWith("/git/ref/heads/indexnow-state")) return saved ? Response.json({ object: { sha: "state" } }) : new Response("", { status: 404 });
     if (url.includes("/contents/manifest.json?")) return Response.json({ sha: "blob", encoding: "base64", content: saved });
-    if (url.endsWith("/contents/manifest.json") && method === "PUT") { writes++; return Response.json({}); }
+    if (url.endsWith("/contents/manifest.json") && method === "PUT") {
+      saved = JSON.parse(options.body).content;
+      writes++;
+      return Response.json({});
+    }
     throw new Error(`Unexpected request: ${method} ${url}`);
   };
   const createState = async (_remote, content) => { saved = Buffer.from(content).toString("base64"); writes++; };
@@ -339,4 +352,20 @@ test("mock submissions persist only on success and skip unchanged deployments", 
   fail = true;
   await assert.rejects(run(f.root, createState), /IndexNow HTTP 400/);
   assert.equal(writes, 1);
+  const original = JSON.parse(Buffer.from(saved, "base64").toString("utf8"));
+  assert.equal(original.reconciled_v234, true);
+
+  const legacy = { version: original.version, pages: original.pages };
+  saved = Buffer.from(JSON.stringify(legacy)).toString("base64");
+  const updated = await buildManifest(f.root);
+  const url = `${ORIGIN}/lesson/`;
+  const approved = { [url]: { previous: legacy.pages[url], current: updated.pages[url] } };
+  fail = false;
+  await run(f.root, createState, (previous, current) => changes(previous, current, approved));
+  assert.equal(submitted, 2);
+  assert.equal(writes, 2);
+  assert.equal(JSON.parse(Buffer.from(saved, "base64").toString("utf8")).reconciled_v234, true);
+  await run(f.root, createState);
+  assert.equal(submitted, 2);
+  assert.equal(writes, 2);
 });

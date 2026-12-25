@@ -9,7 +9,9 @@ title: "À propos de l'auteur"
 ::: {.about-hero-text}
 ## André Pletschette
 
-Ingénieur de données, praticien de la BI et apprenant tout au long de la vie, attaché à transformer les données en décisions éclairées.
+Ingénieur de données et praticien de la business intelligence basé au Luxembourg, je m'intéresse particulièrement à la science des données et à l'apprentissage automatique.
+
+J'aime comprendre comment les choses fonctionnent, expérimenter différentes technologies et partager ce que j'apprends au fil du temps.
 
 <p class="about-follow">
   <span>Suivez-moi sur</span>
@@ -23,36 +25,69 @@ Ingénieur de données, praticien de la BI et apprenant tout au long de la vie, 
 ::: {.about-section}
 ### Mon parcours
 
-J'ai obtenu en 2006 un diplôme en informatique à la Hochschule Kaiserslautern, en Allemagne. Depuis, j'ai travaillé dans différents domaines informatiques, en mettant particulièrement l'accent sur les données et les systèmes d'information.
+En 2006, j'ai obtenu un diplôme allemand de type Diplom en informatique à la Hochschule Kaiserslautern, en Allemagne. Depuis, j'ai travaillé dans différents domaines de l'informatique, en me concentrant de plus en plus sur les données et les systèmes d'information.
 
-Entre 2024 et 2025, j'ai obtenu un master en informatique à l'UTBM, avec une spécialisation en science des données, cloud computing et sécurité.
+Après près de vingt ans d'expérience professionnelle, j'ai décidé de reprendre mes études universitaires. Entre 2024 et 2025, j'ai obtenu un master en informatique à l'Université de Technologie de Belfort-Montbéliard (UTBM), en France, avec une spécialisation en science des données, cloud computing et sécurité.
 
-Associée à des formations régulières sur LinkedIn Learning, cette expérience m'a permis de renforcer mes bases pratiques et académiques. J'aime apprendre en continu, partager des connaissances pratiques et utiliser des outils open source pour construire des solutions de données robustes et efficaces.
+Je continue à approfondir mes connaissances grâce à des formations professionnelles, des cours en ligne, des ouvrages techniques et des expérimentations pratiques, avec un intérêt particulier pour les technologies open source.
 :::
 
 ::: {.about-section}
 ### Mon activité
 
-Depuis 2024, je travaille pour Losch Group, un importateur automobile au Luxembourg, où je conçois et maintiens des pipelines de données et des solutions de business intelligence pour plusieurs départements.
+Depuis 2024, je travaille pour Losch Group, un importateur et distributeur automobile majeur au Luxembourg, où je conçois et maintiens des pipelines de données et des solutions de business intelligence pour plusieurs départements.
 
-Ce site est un projet personnel sans lien avec mon travail chez Losch. J'y documente des expériences, des enseignements et des idées issus de mes projets de données.
+Mon travail couvre différentes étapes du cycle de vie des données, de leur intégration et transformation à leur modélisation, analyse et visualisation.
+
+Data-Science.lu est un projet personnel indépendant, sans lien avec mes activités professionnelles chez Losch Group. Les points de vue et opinions exprimés ici sont les miens.
 :::
 
 ::: {.about-section}
-### Mon avis sur l'intelligence artificielle (IA)
+### À propos de ce site
 
-L'intelligence artificielle peut transformer de nombreux aspects de nos vies, des processus métier aux expériences personnelles. Il est toutefois essentiel de considérer les systèmes d'IA comme des outils susceptibles de se tromper, qui nécessitent une conception, des tests et une surveillance soigneux. Je défends la transparence, la responsabilité et le contrôle humain dans leur développement et leur déploiement.
+Data-Science.lu est né de mon propre parcours d'apprentissage. Je souhaitais réunir des concepts théoriques, des fondements mathématiques et des mises en pratique dans un format accessible et visuellement attrayant.
 
-Ne supposez jamais qu'une affirmation est correcte simplement parce qu'un système d'IA l'a produite. Vérifiez les résultats et évaluez leur pertinence et leur exactitude !
+Le **Data Atlas** constitue une base de connaissances en évolution, tandis que les **études** et les **démos** permettent d'explorer des jeux de données réels et d'expérimenter différentes approches analytiques et technologies.
 
-Pour ce site, j'utilise des outils d'IA pour m'aider à créer et modifier du contenu, que je vérifie toujours. J'ai notamment utilisé GitHub Copilot pour accélérer le développement et ChatGPT pour réfléchir et rédiger. Le logo a été généré avec l'outil de génération d'images de ChatGPT.
+Le site est également une expérience technique. L'un de mes objectifs est d'explorer jusqu'où l'analyse interactive des données peut être menée directement dans le navigateur, sans serveur d'application dédié.
+
+<details class="about-technologies">
+<summary><strong>Comment le site est construit</strong></summary>
+
+- **ChatGPT** m'aide à élaborer les concepts, les contenus pédagogiques, les infographies, les exemples de code et les revues techniques.
+- **GitHub Copilot** soutient le développement et la maintenance du site dans Visual Studio Code.
+- **Quarto, HTML, CSS et JavaScript** constituent la base de la publication et de l'interactivité.
+- **Python et SQL** servent à la préparation et à l'analyse des données ainsi qu'aux exemples pédagogiques.
+- **JupyterLite, Pyodide et DuckDB-Wasm** permettent d'utiliser des notebooks interactifs et d'effectuer des calculs analytiques directement dans le navigateur.
+- **Apache Parquet** permet de stocker et de distribuer efficacement les jeux de données analytiques.
+- **GitHub, GitHub Actions et GitHub Pages** assurent le contrôle de version, l'automatisation et l'hébergement.
+
+Le logo du projet a également été généré avec ChatGPT.
+
+</details>
+:::
+
+::: {.about-section}
+### Mon point de vue sur l'intelligence artificielle
+
+Je pense que l'intelligence artificielle et les grands modèles de langage (LLM) offrent des possibilités considérables pour l'apprentissage, le développement logiciel et la résolution de problèmes. J'utilise largement ces technologies dans le cadre de ce projet.
+
+L'IA peut toutefois produire des explications convaincantes, des informations incorrectes et du code qui semble fonctionner mais contient des erreurs fondamentales.
+
+Ma règle personnelle est simple.
+
+> **Ne supposez jamais qu'une affirmation est correcte simplement parce qu'un système d'IA le dit.**
+
+L'esprit critique, la vérification et le jugement humain restent essentiels. Je relis et vérifie les contenus publiés ici au mieux de mes capacités. Des erreurs peuvent néanmoins se produire, et les corrections et commentaires constructifs sont toujours les bienvenus.
 :::
 
 ::: {.about-section .about-highlight}
 ### Au-delà de la technologie
 
-Je joue également de la trompette à la Groussbus-Waler Musek. Depuis 2025, je préside son conseil d'administration et contribue à son site web construit avec Drupal.
+En dehors du monde des données et de la technologie, la musique occupe une place importante dans ma vie.
 
-[Visiter le site de la Groussbus-Waler Musek](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
+Je joue de la trompette à la Groussbus-Waler Musek (GWM). Depuis 2025, je préside également son conseil d'administration et contribue à la présence numérique de l'association en maintenant son site web basé sur Drupal.
+
+[Groussbus-Waler Musek (GWM)](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
 :::
 :::

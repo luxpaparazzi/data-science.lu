@@ -23,29 +23,56 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     const url = prototypeIds.has(page.id) ? `/__atlas-prototype/${page.id}/` : `/data-atlas/${page.id}/`;
     return `<a href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
   };
+  const fragment = (id) => {
+    const owner = all.find((page) => page.fragments?.some((entry) => entry.id === id));
+    const entry = owner?.fragments.find((value) => value.id === id);
+    if (!entry) throw new Error(`Missing study topic: ${id}`);
+    const url = prototypeIds.has(owner.id) ? `/__atlas-prototype/${owner.id}/` : `/data-atlas/${owner.id}/`;
+    return `<a data-atlas-example href="${escape(url)}#${escape(encodeURIComponent(id))}">${escape(entry.menu_title || entry.title)}</a>`;
+  };
   const active = all.find((page) => page.id === activeId);
   const chapterMarkup = (chapter) => {
     const first = all.find((page) => page.id === chapter.landing);
     if (!first) throw new Error(`Missing chapter landing: ${chapter.id}`);
     const shown = all.filter((page) => page.chapter === chapter.id &&
       (!query || index[page.id]?.includes(query)));
-    if (!shown.length) return "";
+    const shortcuts = (data.shortcuts || []).filter((entry) => entry.chapter === chapter.id)
+      .map((entry) => all.find((page) => page.id === entry.target))
+      .filter((page) => page && page.chapter !== chapter.id && (!query || index[page.id]?.includes(query)));
+    if (!shown.length && !shortcuts.length) return "";
     const children = shown.filter((page) => page !== first);
+    const grouped = (rows) => {
+      const done = new Set();
+      return rows.map((page) => {
+        const group = (chapter.lesson_groups || []).find((entry) => entry.lessons.includes(page.id));
+        if (!group) return item(page);
+        if (done.has(group.id)) return "";
+        done.add(group.id);
+        const lessons = group.lessons.map((id) => rows.find((entry) => entry.id === id)).filter(Boolean);
+        const fragments = [...new Set([...lessons.flatMap((entry) => entry.fragments?.map((value) => value.id) || []),
+          ...(group.further_topics || [])])];
+        const open = isOpen("groups", group.id, group.lessons.includes(activeId));
+        return `<details data-tree-group="${escape(group.id)}"${open ? " open" : ""}><summary>${escape(group.name)}</summary>${
+          lessons.map((entry) => item(entry, entry.menu_title || entry.name)).join("")
+        }${fragments.length ? `<div class="studyGroup"><strong>Further study</strong>${fragments.map(fragment).join("")}</div>` : ""}</details>`;
+      }).join("");
+    };
     const body = chapter.show_groups
       ? chapter.groups.map((group) => {
         const rows = children.filter((page) => page.group === group.landing);
         if (!rows.length) return "";
         const landing = all.find((page) => page.id === group.landing);
         if (!landing) throw new Error(`Missing group landing: ${group.landing}`);
-        if (all.filter((page) => page.group === group.landing).length === 1) return item(landing);
+        if (all.filter((page) => page.group === group.landing).length === 1) return item(landing, group.name);
         const open = isOpen("groups", group.landing, active?.group === group.landing);
         return `<details data-tree-group="${escape(group.landing)}"${open ? " open" : ""}><summary>${item(landing, group.name)}</summary>${
           rows.filter((page) => group.include_landing_in_list || page.id !== group.landing).map((page) => item(page)).join("")
         }</details>`;
       }).join("") + children.filter((page) => page.gap && !page.group).map((page) => item(page)).join("")
-      : children.map((page) => item(page)).join("");
+      : grouped(children);
     const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
-    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary>${item(first, chapter.name)}</summary>${body}</details>`;
+    const related = shortcuts.length ? `<div class="shortcuts"><strong>Related lessons</strong>${shortcuts.map((page) => item(page)).join("")}</div>` : "";
+    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary>${item(first, chapter.name)}</summary>${body}${related}</details>`;
   };
   const disciplines = data.chapters.filter((chapter) => chapter.id !== "tools");
   let previousGroup;

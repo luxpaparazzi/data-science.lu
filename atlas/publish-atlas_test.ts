@@ -509,7 +509,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         throw new Error(`Topic missing or duplicated in sitemap: ${topic.id}`);
       }
       const entry = sitemap.match(new RegExp(`<url><loc>https://www\\.data-science\\.lu${topic.share.url_path}</loc>(.*?)</url>`))?.[1];
-      const modified = topic.editorial.last_major_update_on ?? undefined;
+      const modified = topic.editorial.sitemap_lastmod_on === undefined
+        ? topic.editorial.last_major_update_on ?? undefined : topic.editorial.sitemap_lastmod_on ?? undefined;
       if (entry !== (modified ? `<lastmod>${modified}</lastmod>` : "")) {
         throw new Error(`Incorrect sitemap modification date for ${topic.id}`);
       }

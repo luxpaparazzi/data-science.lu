@@ -71,7 +71,7 @@ Deno.test("tool tutorials resolve to their routed Further Reading subjects", () 
   const rendered = createStaticAtlasRenderer({
     ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
   }).render("publishing-overview");
-  if (!rendered.includes(tutorial)) {
+  if (!rendered.includes(tutorial.replace(' href=', ' data-atlas-example href='))) {
     throw new Error("Static Atlas pages must resolve tutorials to their canonical parent route and fragment");
   }
 });

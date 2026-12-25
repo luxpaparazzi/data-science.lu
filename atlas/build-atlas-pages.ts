@@ -36,10 +36,12 @@ const sqlResults = JSON.parse(await Deno.readTextFile(new URL("./runtime/atlas-s
 const topics = (production ? renderer.pages : renderer.pages.slice(0, 5)).map((topic: {
   id: string; name: string; path?: string; width?: number; height?: number;
   hotspots?: unknown[]; wide?: unknown[]; portrait?: unknown; png_path?: string; share_path?: string;
-  lesson_context?: unknown; open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
+  image_alt?: string; lesson_context?: unknown; diagram_topic?: unknown; worked_example?: unknown;
+  open_graph: unknown; twitter: unknown; pinterest: unknown; share: unknown; seo: { title: string };
 }) => ({
   id: topic.id, name: topic.name, path: topic.path, width: topic.width, height: topic.height,
-  hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path, lesson_context: topic.lesson_context,
+  hotspots: topic.hotspots, wide: topic.wide, portrait: topic.portrait, png_path: topic.png_path, image_alt: topic.image_alt, lesson_context: topic.lesson_context,
+  diagram_topic: topic.diagram_topic, worked_example: topic.worked_example,
   share_path: topic.share_path, open_graph: topic.open_graph, twitter: topic.twitter, pinterest: topic.pinterest,
   share: topic.share, seo: topic.seo, title: topic.seo.title,
 }));
@@ -76,41 +78,61 @@ const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<",
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const navigation = {
   chapters: catalog.chapters.map((chapter: { id: string; name: string; landing: string; navigation_group?: string; show_groups?: boolean;
+    lesson_groups?: { id: string; name: string; lessons: string[]; further_topics?: string[] }[];
     groups?: { landing: string; name: string; include_landing_in_list?: boolean }[] }) => ({
     id: chapter.id, name: chapter.name, landing: chapter.landing, navigation_group: chapter.navigation_group, show_groups: chapter.show_groups,
+    lesson_groups: chapter.lesson_groups ?? [],
     groups: chapter.groups?.map((group) => ({
       landing: group.landing, name: group.name, include_landing_in_list: group.include_landing_in_list,
     })) ?? [],
   })),
-  pages: renderer.pages.map((page: { id: string; name: string; c?: { id: string }; g?: { landing: string }; gap?: object }) => ({
-    id: page.id, name: page.name, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+  shortcuts: catalog.shortcuts ?? [],
+  pages: renderer.pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
+    gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string; menu_title?: string }[] }) => ({
+    id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+    fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
   })),
 };
 type SearchTopic = {
   id: string; name: string; c?: { name: string }; g?: { name: string }; reading?: unknown; readings?: unknown;
   courses?: unknown; videos?: unknown; wiki?: unknown; books?: unknown; youtube?: unknown; datacamp?: unknown;
   linkedin_learning?: unknown; gap?: unknown; intro?: unknown; explanation?: unknown; seo?: unknown;
+  notes?: unknown; study_topics?: unknown; menu_title?: unknown;
 };
 const search = Object.fromEntries(renderer.pages.map((page: SearchTopic) => [page.id, JSON.stringify([
   page.name, page.id === catalog.tool_directory.subject ? catalog.tool_catalogue : null, toolItems(catalog, page),
   page.reading, page.readings, page.courses, page.videos, page.wiki, page.books, page.youtube, page.datacamp,
   page.linkedin_learning, page.c?.name, page.g?.name, page.gap, page.intro, page.explanation, page.seo,
+  page.notes, page.study_topics, page.menu_title,
 ]).toLowerCase()]));
 const prototypeIds = new Set(production ? [] : topics.map((topic: { id: string }) => topic.id));
 const technologies = exampleTechnologies(catalog.sections, renderer.pages);
 const displayOptions = [...new Set([...technologies, "Tools", "External resources"])];
 await Deno.mkdir(new URL("data/", root), { recursive: true });
 const pageSource = await Deno.readTextFile(new URL("./atlas-page.js", import.meta.url));
+const versionSources = await Promise.all([
+  "./atlas-navigation.js", "./runtime/atlas-pageviews.js", "./runtime/atlas-art.js",
+  "./runtime/atlas-tools.js", "./runtime/atlas-experiments.js", "./runtime/atlas-project-tabs.js",
+  "./runtime/atlas-examples.js", "./runtime/atlas-page.css",
+].map((file) => Deno.readTextFile(new URL(file, import.meta.url))));
+const versionBytes = new TextEncoder().encode(JSON.stringify([
+  source, deltas, pythonResults, sqlResults, pageSource, versionSources,
+  readerCss, toolsCss, experimentsCss, benchmarkCss, integrationCss,
+]));
+const versionDigest = await crypto.subtle.digest("SHA-256", versionBytes);
+const assetVersion = [...new Uint8Array(versionDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, 16);
 const dataMarker = "/*ATLAS_SHARED_DATA*/ null";
 if (!pageSource.includes(dataMarker)) throw new Error("Missing Atlas shared data marker");
 const sharedData = {
-  config: { assetBase, topicBase, aliases: catalog.page_aliases ?? {} },
+  config: { assetBase, topicBase, assetVersion, aliases: catalog.page_aliases ?? {} },
   topics: topics.map(({ id, name }) => ({ id, name })),
   navigation,
   names,
 };
 await Deno.writeTextFile(new URL("atlas-page.js", root),
-  pageSource.replace(dataMarker, () => JSON.stringify(sharedData)));
+  pageSource.replace(dataMarker, () => JSON.stringify(sharedData))
+    .replace(/from (["'])(\/assets\/atlas-[^"']+\.js|\.\/atlas-(?:navigation|pageviews)\.js)\1/g,
+      (_match, quote, file) => `from ${quote}${file}?v=${assetVersion}${quote}`));
 await Deno.copyFile(new URL("./atlas-navigation.js", import.meta.url), new URL("atlas-navigation.js", root));
 await Deno.copyFile(new URL("./runtime/atlas-pageviews.js", import.meta.url), new URL("atlas-pageviews.js", root));
 await Deno.writeTextFile(new URL("search.json", root), JSON.stringify(search));
@@ -147,8 +169,9 @@ ${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/assets/atlas-share.css">`;
   const html = `<!doctype html>
 <html lang="${production ? "en-GB" : "en"}"><head>${head}
-<link rel="stylesheet" href="${assetBase}atlas-page-reader.css">
-<link rel="stylesheet" href="/assets/atlas-page.css">
+${topic.id === "analysis_overview" ? `<script>if(location.hash==="#time_series_analysis")location.replace("${topicBase}time_series_analysis/"+location.search);</script>` : ""}
+<link rel="stylesheet" href="${assetBase}atlas-page-reader.css?v=${assetVersion}">
+<link rel="stylesheet" href="/assets/atlas-page.css?v=${assetVersion}">
 </head><body class="nav-fixed data-atlas-page quarto-light">
 ${sitePaths(siteHeader)}
 ${production ? '<div id="quarto-search-results"></div>' : '<div class="prototype-notice">Internal Atlas prototype — incomplete, not for publication</div>'}
@@ -182,9 +205,9 @@ ${localized}
 ${sitePaths(siteNavigation)}
 ${production ? "" : '<script>document.querySelector("#quarto-header .language-selector").hidden = false;</script>'}
 ${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
-<script src="/assets/atlas-examples.js" defer></script>
+<script src="/assets/atlas-examples.js?v=${assetVersion}" defer></script>
 ${production ? '<div class="cookie-consent-footer" hidden><a href="#" id="open_preferences_center">Cookie Preferences</a></div><script type="text/plain" cookie-consent="targeting" src="/assets/adsense-placement.js"></script>' : ""}
-<script type="module" src="${assetBase}atlas-page.js"></script></body></html>`;
+<script type="module" src="${assetBase}atlas-page.js?v=${assetVersion}"></script></body></html>`;
   const page = production ? new URL(`data-atlas/${topic.id}/index.html`, siteRoot) :
     new URL(`${topic.id}/index.html`, root);
   await Deno.mkdir(new URL(".", page), { recursive: true });

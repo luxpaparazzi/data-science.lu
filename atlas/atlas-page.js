@@ -3,6 +3,7 @@ import { atlasBreadcrumb, renderAtlasNavigation } from "./atlas-navigation.js";
 import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
 import { initializeExperiments } from "/assets/atlas-experiments.js";
+import { enableProjectTabs } from "/assets/atlas-project-tabs.js";
 
 const sharedData = /*ATLAS_SHARED_DATA*/ null;
 if (!sharedData) throw new Error("Missing built Atlas navigation data");
@@ -51,10 +52,11 @@ const recordPageview = createAtlasPageviews({
 const exampleData = new Map();
 const addExamples = window.createAtlasExamplesController(document);
 enableToolFilters(content);
+enableProjectTabs(content);
 
 function getTopicData(index) {
   if (!topicRequests.has(index)) {
-    const request = fetch(`${config.assetBase}data/${topics[index].id}.json`).then(async (response) => {
+    const request = fetch(`${config.assetBase}data/${topics[index].id}.json?v=${config.assetVersion}`).then(async (response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (data.topic?.id !== topics[index].id || typeof data.metadata !== "string" || typeof data.fragment !== "string" ||
@@ -94,9 +96,13 @@ let searchIndex;
 let searchRequest;
 let searching = false;
 const byId = new Map(Object.entries(names).map(([id, name]) => [id, { name }]));
+const fragmentOwners = new Map(navigation.pages.flatMap((page) =>
+  (page.fragments || []).map((fragment) => [fragment.id, page.id])));
 const { art } = createAtlasArt({
   catalog: { url: new URL("/assets/data_atlas/infographics.json", location.href).href },
-  byId, topicUrl: (id) => `https://www.data-science.lu/data-atlas/${id}/`, eager: true,
+  byId, topicUrl: (id) => fragmentOwners.has(id)
+    ? `https://www.data-science.lu/data-atlas/${fragmentOwners.get(id)}/#${encodeURIComponent(id)}`
+    : `https://www.data-science.lu/data-atlas/${id}/`, eager: true,
 });
 const viewer = document.querySelector(".atlas-view");
 const readerFontSize = document.createElement("span");
@@ -195,7 +201,7 @@ searchInput.addEventListener("input", async () => {
   try {
     if (!searchRequest) {
       searchStatus.textContent = "Loading search…";
-      searchRequest = fetch(`${config.assetBase}search.json`).then((response) => {
+      searchRequest = fetch(`${config.assetBase}search.json?v=${config.assetVersion}`).then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       });
@@ -244,9 +250,16 @@ function updateArt(index, section) {
   if (!topic.path) return;
   const figure = section.querySelector(":scope > figure");
   if (!figure) throw new Error(`Missing prototype graphic for ${topic.id}`);
-  const edition = portraitLayout && topic.portrait ? { ...topic.portrait, name: topic.name, lesson_context: topic.lesson_context } : topic;
-  figure.style.aspectRatio = edition.wide?.length ? "" : `${edition.width} / ${edition.height}`;
-  figure.innerHTML = art(edition);
+  const update = (node, graphic) => {
+    const edition = portraitLayout && graphic.portrait ? { ...graphic.portrait, name: graphic.name,
+      image_alt: graphic.portrait.image_alt || graphic.image_alt, lesson_context: graphic.lesson_context,
+      diagram_topic: graphic.diagram_topic } : graphic;
+    node.style.aspectRatio = edition.wide?.length ? "" : `${edition.width} / ${edition.height}`;
+    node.innerHTML = art(edition);
+  };
+  update(figure, topic);
+  const example = section.querySelector(".workedExample > figure.exampleFigure");
+  if (example && topic.worked_example?.path) update(example, topic.worked_example);
 }
 
 function decorateTopic(index, section) {
@@ -487,7 +500,7 @@ async function go(index, push, offset = 0, hash = "") {
     const button = index < first ? before : after;
     button.hidden = false;
     button.textContent = `Could not load ${topics[index].name}. Retry`;
-    retryNavigation = { button, index, push, offset };
+    retryNavigation = { button, index, push, offset, hash };
   } finally {
     if (request === navigationId) {
       navigating = false;
@@ -511,8 +524,8 @@ observer.observe(after);
 for (const [button, direction] of [[before, -1], [after, 1]]) {
   button.addEventListener("click", () => {
     if (retryNavigation?.button === button) {
-      const { index, push, offset } = retryNavigation;
-      go(index, push, offset);
+      const { index, push, offset, hash } = retryNavigation;
+      go(index, push, offset, hash);
     } else load(direction).catch(() => {});
   });
 }

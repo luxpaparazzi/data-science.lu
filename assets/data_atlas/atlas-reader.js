@@ -1,24 +1,76 @@
 loadAtlas((catalog, all) => {
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const seriesByLesson=new Map(),studyById=new Map(),lessonGroups=new Map();
+for(const chapter of catalog.chapters){
+ for(const group of chapter.lesson_groups||[]){
+  lessonGroups.set(group.id,group);
+  for(const id of group.lessons)seriesByLesson.set(id,group);
+ }
+}
+for(const v of all){
+ for(const t of v.study_topics||[])studyById.set(t.id,{lesson:v,topic:t});
+}
+function studyLink(id,short=false){
+ const t=studyById.get(id)?.topic||subjects.get(id);
+ return t?'<a class="studyJump" href="#'+esc(id)+'">'+esc((short&&t.menu_title)||t.title)+'</a>':'';
+}
+function groupedMenu(rows,item,query){
+ const rendered=new Set();
+ return rows.map(v=>{
+  const g=seriesByLesson.get(v.id);
+  if(!g)return item(v);
+  if(rendered.has(g.id))return '';
+  rendered.add(g.id);
+  const lessons=rows.filter(l=>seriesByLesson.get(l.id)===g);
+  const topics=[...lessons.flatMap(l=>(l.study_topics||[]).map(t=>t.id)),...(g.further_topics||[])];
+  const jumps=[...new Set(topics)].map(id=>studyLink(id,true)).join('');
+  const chosen=g.lessons.includes(current?.id)||g.further_topics?.includes(location.hash.slice(1));
+  return '<details class="lessonGroup"'+(chosen||query||expanded?' open':'')+'><summary>'+esc(g.name)+'</summary>'+
+    lessons.map(l=>item(l,l.menu_title||l.name)).join('')+
+    (jumps?'<div class="studyGroup"><strong>Further study</strong>'+jumps+'</div>':'')+'</details>';
+ }).join('');
+}
+function groupIntro(v){
+ return (v.group_links||[]).map(id=>{
+  const g=lessonGroups.get(id);
+  return '<div class="seriesStart" data-lesson-group-id="'+esc(id)+'"><h2>'+esc(g.name)+'</h2><ol>'+
+    g.lessons.map(id=>{const p=byId.get(id);return '<li>'+link(p,p.menu_title||p.name)+'</li>'}).join('')+'</ol></div>';
+ }).join('');
+}
+function followUp(v){
+ if(!v.study_topics?.length)return '';
+ return '<div class="followUp">'+v.study_topics.map(t=>{
+   const cited=(t.readings||[]).map(r=>'<small>[<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(readingTitle(r)||[r.provider,r.name].filter(Boolean).join(' · '))+'</a>]</small>').join(' ');
+   return '<article class="studyCard" id="'+esc(t.id)+'" tabindex="-1"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p><div>'+cited+'</div></article>';
+ }).join('')+'</div>';
+}
+function studyReferences(v){
+ if(!v.study_links?.length)return '';
+ const g=seriesByLesson.get(studyById.get(v.study_links[0])?.lesson.id)||lessonGroups.get('time_series_analysis');
+ return '<div class="studyPointers"><strong>'+esc(g?.name||'Further study')+'</strong> '+v.study_links.map(id=>studyLink(id)).join(' · ')+'</div>';
+}
+
 let current,expanded=false,last=0;const link=(v,label)=>`<a href="#${v.id}">${esc(label??v.name)}</a>`;const indexed=new WeakMap();
 function tree(){let q=$('search').value.toLowerCase().trim();let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,JSON.stringify([v.name,v.heading,v.diagram_terms,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')]).toLowerCase());
+ if(!indexed.has(v))indexed.set(v,JSON.stringify([v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')]).toLowerCase());
  return indexed.get(v).includes(q)
 };const hits=q?[...subjects.values()].filter(t=>t.title.toLowerCase().includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
 const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
-$('tree').innerHTML=hits+(match(all[0])?item(all[0]):'')+catalog.chapters.map((c,i)=>{
+$('tree').innerHTML=hits+(match(all[0])?'<div class="disciplineHome">'+item(all[0],'Data Disciplines')+'</div>':'')+catalog.chapters.map((c,i)=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&match(v));
- if(!shown.length)return '';
+ const secondary=(catalog.shortcuts||[]).filter(s=>s.chapter===c.id).map(s=>byId.get(s.target)).filter(t=>t&&t.c!==c&&match(t));
+ const shortcuts=secondary.length?'<div class="shortcuts"><strong>Related lessons</strong>'+secondary.map(t=>'<a href="#'+esc(t.id)+'">'+esc(t.name)+'<small>'+esc(t.c?.name||'The Data Atlas')+'</small></a>').join('')+'</div>':'';
+ if(!shown.length&&!shortcuts)return '';
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
  if(!g.infographics.length&&!g.further)return rows.map(v=>item(v)).join("");
  if(g.include_landing_in_list)return rows.length?`<details class="mlGroup" ${expanded||q||current?.g===g?'open':''}><summary>${esc(g.name)}</summary>${rows.map(v=>item(v)).join('')}</details>`:'';
  return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
- }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
- return (!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
+ }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):groupedMenu(children,item,q);
+ return (i>0&&!q&&c.navigation_group!==catalog.chapters[i-1]?.navigation_group?'<div style="font-weight:bold;color:#234965;padding:.8rem 0 .25rem">'+esc(c.navigation_group)+'</div>':'')+`<details ${expanded||q||current?.c===c?'open':''}><summary>${item(first,c.name)}</summary>${body}${shortcuts}</details>`
 }).join('')}
 function external(name,url,provider){return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a> (${esc(provider)})</li>`}
 const loadArt = new IntersectionObserver(items=>{
@@ -40,7 +92,7 @@ function wantPortrait(){
 }
 let usePortrait=wantPortrait();
 pane.dataset.layout=usePortrait?'portrait':'original';
-const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,diagram_topic:v.diagram_topic}:v;
+const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,image_alt:v.portrait.image_alt||v.image_alt,diagram_topic:v.diagram_topic}:v;
 function art(v){
  if(!v.wide?.length)return flatArt(v)
  function slice(start,end,w=0){
@@ -54,7 +106,7 @@ function art(v){
  for(const [y,h,w] of v.wide){html+=slice(last,y)+slice(y,y+h,w);last=y+h}
  return html+slice(last,v.height)
 }
-function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${v.path}" tabindex="-1" role="img" aria-label="${esc(v.name||v.path.split("/").pop())}"></object><div class="spots">${(v.hotspots||[]).map(h=>`<a data-rect="${h.left} ${h.top} ${h.width} ${h.height}" href="#${v.diagram_topic?.[h.target]||h.target}" title="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" aria-label="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
+function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${v.path}" tabindex="-1" role="img" aria-label="${esc(v.image_alt||v.name||v.path.split("/").pop())}"></object><div class="spots">${(v.hotspots||[]).map(h=>`<a data-rect="${h.left} ${h.top} ${h.width} ${h.height}" href="#${v.diagram_topic?.[h.target]||h.target}" title="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" aria-label="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
 function downloads(v){
  
 
@@ -70,8 +122,19 @@ function downloads(v){
 function locationTag(v){
  return v.environment?'<small class="where '+v.environment+'">'+(v.environment==='local'?'Local':'Cloud')+'</small>':''
 }
+const authorText=r=>Array.isArray(r.authors)?r.authors.join(', '):r.authors||r.author||r.instructor;
+function readingTitle(r){
+ const author=authorText(r);
+ if(!author||!r.book_title)return '';
+ const title=author+' · '+r.book_title;
+ return title+(r.name&&!title.includes(r.name)?' · '+r.name:'')
+}
 function resources(v,small=false){
  const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+'</li>';
+ const readingLink=r=>{
+  const label=readingTitle(r);
+  return label?link(r,'',label):link(r,r.provider)
+ };
  const books=free=>{
   const groups=new Map();
   for(const b of v.books||[]){
@@ -80,7 +143,8 @@ function resources(v,small=false){
    groups.get(b.title + (b.url || "")).sections.push(esc(b.section)+(b.pages ? ' · '+(/[–-]/.test(b.pages)?'pp. ':'p. ')+esc(b.pages) : ''))
   }
   return [...groups.values()].map(({b,sections})=>{
-   const title=esc(b.title);
+   const author=authorText(b);
+   const title=esc(author&&b.book_title?author+' · '+b.book_title:author&&!b.title.includes(author)?author+' · '+b.title:b.title);
    const name=b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>':title;
    return '<li><cite>'+name+'</cite>'+(b.provider?' <span>('+esc(b.provider)+')</span>':'')+'<br>'+sections.join('<br>')+'</li>'
   })
@@ -89,10 +153,13 @@ function resources(v,small=false){
  const videos=[...(v.youtube||[]).map(r=>({...r,provider:r.channel?r.channel+' · YouTube':'YouTube',free:true})),...(v.videos||[])];
  const legacyCourses=[v.datacamp,...(v.linkedin_learning||[])].filter(Boolean).map(r=>({...r,provider:r.url.includes('linkedin.com')?'LinkedIn Learning':'DataCamp',free:false}));
  const courses=[...(v.courses||[]),...legacyCourses];
- const courseLink=r=>link(r,r.provider,[r.course,r.name].filter(Boolean).filter((s,i,a)=>a.indexOf(s)===i).join(' · '));
+ const courseLink=r=>{
+  const lesson=r.course&&r.name?.endsWith(' · '+r.course)?r.name.slice(0,-r.course.length-3):r.name;
+  return link(r,r.provider,[...new Set([authorText(r),r.course,lesson].filter(Boolean))].join(' · '))
+ };
  const cells=[
  ['Videos',videos.filter(r=>r.free!==false).map(r=>link(r,r.provider)),videos.filter(r=>r.free===false).map(r=>link(r,r.provider))],
- ['Readings',[...readings.filter(r=>r.free!==false).map(r=>link(r,r.provider)),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(r=>link(r,r.provider)),...books(false)]],
+ ['Readings',[...readings.filter(r=>r.free!==false).map(readingLink),...books(true),...(v.wiki?[link(v.wiki,'Wikipedia')]:[])],[...readings.filter(r=>r.free===false).map(readingLink),...books(false)]],
  ['Courses',courses.filter(r=>r.free===true).map(courseLink),courses.filter(r=>r.free!==true).map(courseLink)]
  ].filter(([,free,paid])=>free.length||paid.length);
  if(!cells.length)return '';
@@ -154,7 +221,13 @@ function stageLessons(stage,index){
   const examples=rows.map(row=>'<li>'+exampleLink(row,row.title.replace(/^Luxembourg population project · /i,''))+'</li>').join('');
   return '<div class="projectLesson"><h4>'+link(rows[0].page)+'</h4><ul>'+examples+'</ul></div>';
  });
- return '<section class="projectStage" role="tabpanel" tabindex="0" aria-labelledby="stageTab'+index+'" id="stagePanel'+index+'"'+(index?' hidden':'')+'>'+lessons.join('')+'</section>';
+ // Keep the eight project panels and 36 exercises in their original order.
+ const matches=(stage.workflow_stages||[]).map(number=>{
+  const entry=catalog.workflow_map.stage_definitions[number-1];
+  return entry?targetLink(entry.target,number+'. '+entry.label):''
+ }).filter(Boolean);
+ const related=matches.length?'<p class="projectWorkflow"><strong>Workflow</strong> · '+matches.join(' · ')+'</p>':'';
+ return '<section class="projectStage" role="tabpanel" tabindex="0" aria-labelledby="stageTab'+index+'" id="stagePanel'+index+'"'+(index?' hidden':'')+'>'+related+lessons.join('')+'</section>';
 }
 function projectBlock(v){
  if(v.id===project.overview){
@@ -360,7 +433,7 @@ function recap(c){
 const appliedMethods=v=>v.id==='analysis_overview'||v.id==='bi_overview';
 function pathways(v){
  const section=(title,rows)=>'<div class="methodList"><strong>'+title+'</strong>'+rows.map(r=>'<div>'+r+'</div>').join('')+'</div>';
- if(v.id===all[0].id)return section('Start with the five introductions',catalog.orientation.map((id,i)=>(i+1)+') '+link(byId.get(id))));
+ if(v.id===all[0].id)return '';
  if(v.method_links)return section('Methods used here',v.method_links.map(m=>link(byId.get(m.target))+(m.application?' &nbsp; '+esc(m.application):'')));
  return '';
 }
@@ -431,7 +504,7 @@ function toolResources(v,full=false){
  for(const item of (full?Object.keys(catalog.tool_catalogue).map(tool_id=>({tool_id})):v.tools?.items||[])){
   const tool=catalog.tool_catalogue[item.tool_id];
   if(item.feature_url && item.feature_url!==tool.url)add((item.feature_name||tool.name)+' · Feature documentation',item.feature_url);
-  if(full)for(const r of tool.readings||[])add(tool.name+' · '+r.name,r.url);
+  if(full)for(const r of tool.readings||[])add(tool.name+' · '+(readingTitle(r)||r.name),r.url);
   if(full)add(tool.name+' · Reference',tool.reference_url)
  }
  return links.length?'<h4>Tool references</h4><ul>'+links.join('')+'</ul>':''
@@ -468,7 +541,7 @@ function toolTable(v,full){
   return '<tr data-provider="'+esc(t.provider||'')+'" data-licence="'+esc(t.group)+'" data-section="'+esc(chapters.join(' '))+'"><th scope="row">'+nameCell(t)+'</th><td>'+esc(t.introduction)+(full?more:'<div class="toolExample">'+esc(task)+'</div>')+note+'</td>'+(full?'<td>'+uses.filter(a=>a.id!==t.tutorial_id).map(a=>link(a)).join(' · ')+'</td>':'')+'<td><b class="licenceTag">'+esc(t.group)+'</b><small>'+esc(t.licence)+'</small></td></tr>'
  }).join('')+'</tbody></table><p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p></div>'
 }
-function directory(v){return toolTable(v,true)+fold('External resources',toolResources(v,true),'External resources')}
+function directory(v){return toolTable(v,true)+fold('External resources',toolResources(v,true),'External resources')+notesFor(v,true)}
 function toolSection(v){return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(v,false),'Tools'):''}
 function filterTools(e){
  const bar=e.target.closest('.toolFilters');
@@ -494,7 +567,7 @@ function topicTools(t){
  return fold(catalog.sections.find(s=>s.id==='tools').label,(t.tools?.intro?'<p class="toolPurpose">'+esc(t.tools.intro)+'</p>':'')+rows,'Tools')
 }
 function references(v,topic=false){
- return fold(catalog.sections.find(s=>s.id==='resources').label,resources(v,true).replace('<h3>External resources</h3>','')+toolResources(v),'External resources')
+ return fold(catalog.sections.find(s=>s.id==='resources').label,resources(v,true).replace('<h3>External resources</h3>','')+toolResources(v),'External resources')+notesFor(v,true)
 }
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
@@ -509,27 +582,95 @@ $('choices').onchange=e=>{
 const topicOwner=new Map(all.flatMap(a=>(a.gap?.topics||[]).map(t=>[t.id,a])));
 const toolRoutes=v=>new Set((v.tools?.items||[]).map(x=>catalog.tool_catalogue[x.tool_id]?.tutorial_id));
 function targetLink(id,label){
- const p=byId.get(id)||subjects.get(id);
+ const p=byId.get(id)||subjects.get(id)||studyById.get(id)?.topic;
  return p?link(p,label||p.title||p.name):''
 }
 function readingPath(v){
- const n=v.next_step;if(!n)return '';
+ const n=v.next_step;
  const present=new Set((v.method_links||[]).map(m=>m.target));
- const related=v.related?.filter(id=>!present.has(id))||[];
- const expression='<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>';
+ if(v.id===flow.source){
+  // The text list under the opening diagram already exposes the map destinations.
+  for(const z of v.hotspots||[])present.add(v.diagram_topic?.[z.target]||z.target);
+  for(const g of flow.groups||[])for(const id of g.targets)present.add(id);
+  for(const id of catalog.orientation)present.add(id)
+ }
+ for(const key of v.group_links||[])for(const id of lessonGroups.get(key)?.lessons||[])present.add(id);
+ const related=v.related?.filter(id=>!present.has(id)&&id!==n?.target)||[];
+ const expression=n?'<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>':'';
  return expression+(related.length?'<div class="connections"><span class="minorLabel">Related</span>'+related.map(id=>targetLink(id)).join('')+'</div>':'')
 }
 function mapLabel(v){
  const dest=[...new Set((v.hotspots||[]).map(q=>v.diagram_topic?.[q.target]||q.target))];
  if(!dest.length)return '';
- if(v.id===catalog.workflow_map.source){
-   const groups=catalog.workflow_map.groups;
+ if(v.id===catalog.workflow_map.source&&catalog.workflow_map.groups?.length){
+   const seenTargets=new Set();const groups=catalog.workflow_map.groups.map(g=>({...g,targets:g.targets.filter(id=>listedHere(id))})).filter(g=>g.targets.length);function listedHere(id){if(!dest.includes(id)||seenTargets.has(id))return false;seenTargets.add(id);return true}
+   const listed=new Set(groups.flatMap(g=>g.targets));
+   const extras=dest.filter(id=>!listed.has(id));
+   if(extras.length)groups.push({name:'Other diagram links',targets:extras});
    return '<details class="mapText"><summary>Diagram links by stage</summary><div class="groupLinks">'+groups.map(g=>'<div><strong>'+esc(g.name)+'</strong>'+g.targets.map(id=>targetLink(id)).join('')+'</div>').join('')+'</div></details>'
  }
  return '<details class="mapText"><summary>Diagram links ('+dest.length+')</summary><div>'+dest.map(id=>targetLink(id)).join('')+'</div></details>'
 }
+function topicLink(id,label){return targetLink(id,label)||esc(label)}
+function sourceLabels(refs){
+ return refs.map(s=>'<small class="sourceNote">[<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>]</small>').join(' ');
+}
+function notesFor(v,extra=false) {
+ const allNotes=v.notes||[];
+ if(!allNotes.length)return '';
+ const picked=extra?allNotes:allNotes.filter(n=>n.placement==='inline').slice(0,2);
+ const rows=picked.map(n=>{
+  const heading=extra?'<h2>'+esc(n.kind)+'</h2>':'';
+  const statement=n.quote?'<em>“'+esc(n.text)+'”</em>':esc(n.text);
+  const links=sourceLabels(extra?n.sources:n.sources.slice(0,1));
+  return '<div class="claimRow '+(n.role==='atlas'?'claimChoice':'')+'">'+heading+'<p>'+statement+(links?' '+links:'')+'</p></div>';
+ });
+ if(!extra)return '<div class="atlasNotes shortEvidence">'+rows.join('')+'</div>';
+ return '<details class="fold furtherCitations"><summary>Claims / Citations</summary><div class="atlasNotes">'+rows.join('')+'</div></details>';
+}
+const asText=value=>esc(Array.isArray(value)?value.join(' · '):value);
+function workflowTable(name,columns,rows,key){
+ if(!rows.length)return '';
+ const columnsHTML=columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('');
+ const cells=rows.map(row=>'<tr><th scope="row">'+row[0]+'</th>'+row.slice(1).map((text,j)=>'<td><span aria-hidden="true">'+esc(columns[j+1])+' · </span>'+text+'</td>').join('')+'</tr>').join('');
+ return '<div class="atlasWorkflow '+key+'"><table><caption>'+esc(name)+'</caption><thead><tr>'+columnsHTML+'</tr></thead><tbody>'+cells+'</tbody></table></div>'
+}
+function workflows(v){
+ const defs=catalog.workflow_map?.stage_definitions||[];
+ const full=v.id==='data_disciplines'||v.id==='data_analytics_lifecycle';
+ let html='';
+ if(v.purposes?.length)html+=workflowTable('Four purposes of analytics',['Purpose','What it helps you do'],v.purposes.map(r=>[topicLink(r.target,r.label),asText(r.text)]),'purposes');
+ if(full&&defs.length){
+  const table=workflowTable('The analytical workflow',['Stage','Activity','Contributors'],defs.map((d,i)=>[topicLink(d.target,(i+1)+'. '+d.label),asText(d.activity),asText(d.contributors)]),'workflowText');
+  html+='<details class="mapText"><summary>Workflow in text</summary>'+table+'</details>';
+ }
+ if(v.workflow_example?.length)html+=workflowTable('A hospital example',['Stage','Contributors','What the team produces'],v.workflow_example.map((r,i)=>{
+  const stage=typeof r.stage==='number'?defs[r.stage-1]?.label:r.stage;
+  return [topicLink(r.target,stage||defs[i]?.label),asText(r.contributors),asText(r.deliverable)]
+ }),'hospitalCase');
+ return html;
+}
+function mainArt(v){
+ const graphic=art(edition(v));
+ if(v.id!==flow.source)return graphic;
+ return '<div class="mapControls"><button type="button" class="mapZoom" aria-controls="discipline-map" aria-pressed="false">Enlarge diagram</button><span class="mapHint" hidden>Scroll across to see the full diagram.</span></div><div class="panMap" id="discipline-map" tabindex="0" role="region" aria-label="Data disciplines and analytical workflow"><div>'+graphic+'</div></div>';
+}
+pane.addEventListener('click',event=>{
+ const button=event.target.closest('.mapZoom');if(!button)return;
+ const map=button.closest('.opening').querySelector('.panMap');
+ const active=map.classList.toggle('zoomed');
+ button.setAttribute('aria-pressed',String(active));button.textContent=active?'Fit to width':'Enlarge diagram';
+ button.nextElementSibling.hidden=!active;
+ if(!active)map.scrollLeft=0;
+});
+function introDetail(v){
+ const unique=new Set([v.intro,v.explanation?.summary,...(v.explanation?.paragraphs||[])].filter(Boolean));
+ unique.delete(v.intro);
+ return unique.size?'<div class="topic-explanation">'+[...unique].map(s=>'<p>'+esc(s)+'</p>').join('')+'</div>':''
+}
+function lessonContext(v){return groupIntro(v)+followUp(v)+notesFor(v)+workflows(v)}
 function afterGraphic(v){
- return mapLabel(v)+explanation(v);
+ return mapLabel(v)+explanation(v)+lessonContext(v);
 }
 function continueHere(v){
  const x=v.gap.continue;if(!x)return '';
@@ -558,50 +699,35 @@ function jumpTo(element,top=true){
  element.focus({preventScroll:true});
  if(top)element.scrollIntoView({block:'start'})
 }
-// The map is the top of the original Data Science figure. Crop it at its native
-// coordinates so downloads, the reader and the chapter navigator stay aligned.
+// Both the overview and the compact navigator use the same nine stage definitions.
 let followFlow=null;
 const smallReader=matchMedia('(max-width:760px)');
 let phoneFlow=smallReader.matches;
-const flow=catalog.workflow_map, flowSource=byId.get(flow.source);
-function flowCoords(){
- const shape=flow.layouts[usePortrait?'portrait':'landscape'], master=edition(flowSource);
- return {shape,master,ratio:master.height/shape.crop}
-}
-function frameStyle(q){return 'left:'+q.left+'%;top:'+q.top+'%;width:'+q.width+'%;height:'+q.height+'%'}
+const flow=catalog.workflow_map,stages=flow.stage_definitions;
+const focusStage=v=>stages.find(s=>s.target===v.id)||stages.find(s=>s.target===flow.stages?.[v.id])||stages[(v.workflow_stages?.[0]||0)-1];
 function mountFlow(i,open){
- const page=pages[i],v=all[i],src=v.id===flow.source,slot=page.querySelector('.flowWindow');
- const {shape,master,ratio}=flowCoords();
- if(src){
-   const f=page.querySelector('figure');
-   f.querySelector('.flowHere')?.remove();
-   f.insertAdjacentHTML('beforeend','<span aria-label="Current stage, Data Science" role="img" class="flowHere" style="'+frameStyle(shape.overview)+'"></span>');
-   for(const a of f.querySelectorAll('.spots a'))if(Number(a.dataset.rect.split(' ')[1])*ratio<100)a.dataset.flow='1';
-   return
+ const page=pages[i],v=all[i],slot=page.querySelector('.flowWindow');
+ if(v.id===flow.source){
+  for(const a of page.querySelectorAll('.conceptFigure .spots a'))if(stages.some(s=>s.target===a.hash.slice(1)))a.dataset.flow='1';
+  return
  }
  if(!slot)return;
- const btn=page.querySelector('.flowToggle'),id=flow.stages[v.id];
+ const btn=page.querySelector('.flowToggle'),primary=focusStage(v);
  slot.hidden=!open;btn.setAttribute('aria-expanded',String(open));
- if(!open){const prev=slot.querySelector('.spots');if(prev)areaObserver.unobserve(prev);slot.replaceChildren();return}
- if(slot.dataset.file===master.path&&slot.children.length)return;
- slot.dataset.file=master.path;
- slot.style.aspectRatio=master.width+' / '+shape.crop;
- const scale=q=>({...q,top:q.top*ratio,height:q.height*ratio});
- const parts=[shape.overview,...master.hotspots.filter(q=>q.top*ratio<100)].map(scale);
- const links=parts.map(q=>{
-   const name=esc(byId.get(q.target).name),current=q.target===id;
-   const pos='data-rect="'+[q.left,q.top,q.width,q.height].join(' ')+'" style="'+frameStyle(q)+'"';
-   if(q.target===v.id)return '<span role="img" class="flowHere" aria-label="Current stage, '+name+'" '+pos+'></span>';
-   return '<a data-flow="1" href="#'+q.target+'" title="'+name+'" aria-label="'+name+'" '+(current?'class="flowHere" aria-current="step" ':'')+pos+'></a>'
+ if(!open){slot.replaceChildren();return}
+ if(slot.children.length)return;
+ const cells=stages.map((s,k)=>{
+  const label='<strong>'+(k+1)+'. '+esc(s.label)+'</strong><span>'+asText(s.activity)+'</span>';
+  const selected=(v.workflow_stages?.includes(k+1)||(!v.workflow_stages?.length&&primary===s))?' data-relevant="true"':'';
+  if(s.target===v.id)return '<span class="stageCell"'+selected+'>'+label+'</span>';
+  return '<a data-flow="1" class="stageCell" href="#'+esc(s.target)+'"'+selected+'>'+label+'</a>'
  }).join('');
- const old=slot.querySelector('.spots');if(old)areaObserver.unobserve(old);
- slot.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+esc(master.path)+'"><div class="spots">'+links+'</div>';
- const spots=slot.querySelector('.spots');areaObserver.observe(spots);resizeHotspots(spots)
+ slot.innerHTML='<div class="stageGrid">'+cells+'</div><p class="stageCaption">'+(v.workflow_stages?.length?'Highlighted stages apply to this lesson. ':'')+'<a data-flow="1" href="#'+esc(flow.source)+'">Data Disciplines in action</a> · Stages can repeat or overlap.</p>'
 }
 function installFlow(){
  all.forEach((v,i)=>{
   const pg=pages[i];
-  if(v.id===flow.source){mountFlow(i,true);return}
+  if(v.id===flow.source||v.id==='data_analytics_lifecycle'){mountFlow(i,true);return}
   let row=pg.querySelector('.quickAccess');
   if(!row){
    row=document.createElement('div');row.className='quickAccess';
@@ -609,12 +735,13 @@ function installFlow(){
    if(gap)gap.prepend(row);else if(f)f.before(row);else pg.querySelector('.subject').after(row)
   }
   const b=document.createElement('button');b.type='button';b.className='flowToggle';
-  const label=flow.labels[flow.stages[v.id]];
-  b.textContent='Workflow';b.title='Show the workflow with '+label+' highlighted';b.setAttribute('aria-label','Workflow map, current stage '+label);
-  const slot=document.createElement('nav');slot.id='flow-'+i;slot.className='flowWindow';slot.setAttribute('aria-label','Workflow, current stage '+label);
+  const label=focusStage(v)?.label;
+  const aria=v.workflow_stages?.length?'Workflow · '+v.workflow_stages.map(n=>stages[n-1].label).join(', '):'Analytical workflow';
+  b.textContent='Workflow';b.title=aria;b.setAttribute('aria-label',aria);
+  const slot=document.createElement('nav');slot.id='flow-'+i;slot.className='flowWindow';slot.setAttribute('aria-label',aria);
   b.setAttribute('aria-controls',slot.id);row.prepend(b);row.after(slot);
   b.onclick=()=>{followFlow=slot.hidden;mountFlow(i,followFlow)};
-  mountFlow(i,!phoneFlow&&flow.expanded.includes(v.id));
+  mountFlow(i,!phoneFlow&&flow.expanded?.includes(v.id));
   const diagram=v.worked_example?.figure_sections?v.worked_example:v;
   if(diagram.figure_sections){
    const select=document.createElement('select');select.setAttribute('aria-label',diagram===v?'Jump within the diagram':'Jump within the example diagram');
@@ -647,7 +774,7 @@ function quickAccess(){
   if(v.reading_hint&&v.id!=='tools-overview')page.querySelector('.subject')?.insertAdjacentHTML('afterend','<div class="readingHint">'+esc(v.reading_hint)+'</div>');
   if(fig&&v.path){
    const parts=[['Links','.mapText'],['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Next','.nextStep']];
-   const actions=parts.filter(([name])=>(name!=='Example'||v.id!==project.overview)&&(name!=='Links'||(v.id!==flow.source&&(v.hotspots||[]).length>3))).map(([name,selector])=>[name,page.querySelector(selector)]).filter(x=>x[1]);
+   const actions=parts.filter(([name])=>(name!=='Example'||v.id!==project.overview)&&(name!=='Links'||((v.hotspots||[]).length>3))).map(([name,selector])=>[name,page.querySelector(selector)]).filter(x=>x[1]);
    if(actions.length){
     const row=document.createElement('div');row.className='quickAccess';
     actions.forEach(([label,target])=>{
@@ -674,6 +801,9 @@ function quickAccess(){
  }
 }
 function resizeHotspots(box){
+ // The opening map has many adjacent labels. Preserve its authored percentage rectangles.
+ // The diagram also has a text link list and an enlarged view for touch users.
+ if(box.closest('figure.opening'))return;
  const width=box.clientWidth,height=box.clientHeight;
  if(!width||!height)return;
  const rects=Array.from(box.children,a=>{
@@ -729,7 +859,7 @@ function lessonExample(v,i,exercise=''){
  const headed=['analysis_overview','data_analysis_introduction','comparative_analysis_benchmarking'].includes(v.id);
  const options=applied?'projectExample':headed?'artHeading':'';
  const illustration=e?.path?'<figure class="exampleFigure">'+art(edition(e))+'</figure>':'';
- const note=e?explanation(e):'';
+ const note=e?explanation(e)+notesFor(e):'';
  const detail=illustration?'<div class="exampleDetail">'+illustration+'<div class="exampleNotes">'+mapLabel(e)+note+'</div></div>':note;
  const widgets=v.chart_data||v.clinic_actions||v.model_check?'<div class="exampleChecks"></div>':'';
  return worked((applied?projectPanel:'')+detail+widgets+exercise+
@@ -746,7 +876,7 @@ for(const [i,v] of all.entries()){
    '<h2 class="exampleTitle">'+esc(v.project_title||'Example')+'</h2><div class="toolcards">'+topics.map(x=>'<div class="guide"><h2>'+link(x)+'</h2>'+esc(x.exercise)+'</div>').join('')+'</div>';
   const list=v.g?'<h2>Topics</h2><ol>'+topics.map(x=>'<li>'+link(x)+'</li>').join('')+'</ol>':
    '<div class="branches">'+topics.map(x=>link(x)).join('')+'</div>';
-  page.innerHTML=headline(v)+(v.path?'<figure class="conceptFigure">'+art(edition(v))+'</figure>':'')+mapLabel(v)+'<p class="introCopy">'+esc(v.intro)+'</p>'+comparison(v)+list+lessonExample(v,i,task)+readingPath(v)+extensions(v);
+  page.innerHTML=headline(v)+(v.path?'<figure class="conceptFigure">'+art(edition(v))+'</figure>':'')+mapLabel(v)+'<p class="introCopy">'+esc(v.intro)+'</p>'+introDetail(v)+lessonContext(v)+comparison(v)+list+lessonExample(v,i,task)+studyReferences(v)+readingPath(v)+extensions(v);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   page.innerHTML+=toolSection(v)+references(v);pane.append(page);continue
  }
@@ -757,15 +887,15 @@ for(const [i,v] of all.entries()){
   const items=g.topics.filter(t=>!label||t.group===label);
   if(!items.length)return '';
   const heading=label?`<h2 class="studyGroup" data-group="${esc(label)}">${esc(label)}<span>${items.length}</span></h2>`:'';
-  return heading+items.map(t=>`<article${t.id?' id="'+esc(t.id)+'"':''}><h3>${esc(t.title)}</h3><div class="studyLinks"><b>From</b> ${link(byId.get(t.lesson_id))}${(t.related_lessons||[]).map(id=>' · '+targetLink(id)).join('')}</div><p>${esc(t.body)}</p>${topicExample(t)}${t.tools?.items?.length?topicTools(t):''}${references(t,true)}${topicLinks(t.related_topics,'Related subjects')}</article>`).join('')
+  return heading+items.map(t=>`<article${t.id?' id="'+esc(t.id)+'"':''}><h3>${esc(t.title)}</h3><div class="studyLinks"><b>From</b> ${link(byId.get(t.lesson_id))}${(t.related_lessons||[]).map(id=>' · '+targetLink(id)).join('')}</div><p>${esc(t.body)}</p>${notesFor(t)}${topicExample(t)}${t.tools?.items?.length?topicTools(t):''}${references(t,true)}${topicLinks(t.related_topics,'Related subjects')}</article>`).join('')
  }).join('');
  const title=esc(v.heading.title);
- page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+continueHere(v)+cards+'</div></details>';
+ page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+notesFor(v)+continueHere(v)+cards+studyReferences(v)+notesFor(v,true)+'</div></details>';
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page);continue
  }
- page.innerHTML=headline(v)+'<figure class="conceptFigure">'+art(edition(v))+'</figure>'+
-  afterGraphic(v)+lessonExample(v,i)+(appliedMethods(v)?'':pathways(v))+readingPath(v)+toolSection(v)+extensions(v)+references(v);
+ page.innerHTML=headline(v)+(v.lead?'<div class="lessonLead">'+v.lead.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'')+'<figure class="conceptFigure'+(v.id===flow.source?' opening':'')+'">'+mainArt(v)+'</figure>'+
+  afterGraphic(v)+lessonExample(v,i)+(appliedMethods(v)?'':pathways(v))+studyReferences(v)+readingPath(v)+toolSection(v)+extensions(v)+references(v);
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
  pane.append(page)
 }
@@ -788,6 +918,18 @@ for (const [index, lesson] of all.entries()) {
   pages[index].querySelector('.subject h1').after(line);
 }
 
+// The evidence panel is independent of the code and resource preferences.
+for(const page of pages){
+ const claims=page.querySelector(':scope > .furtherCitations');
+ const first=page.querySelector(':scope > details.fold');
+ if(claims&&first&&claims!==first)first.before(claims);
+ const related=page.querySelector(':scope > .connections');
+ if(related){
+  const used=new Set([...page.querySelectorAll('a[href^="#"]')].filter(a=>!related.contains(a)).map(a=>a.hash));
+  for(const a of related.querySelectorAll('a'))if(used.has(a.hash))a.remove();
+  if(!related.querySelector('a'))related.remove();
+ }
+}
 quickAccess();installFlow();bindAreas();
 
 function addAtlasExercises(){
@@ -860,7 +1002,7 @@ function active(i){
  let v=all[i];if(v===current)return;current=v;
  document.title=v.seo?.title||v.name+' · The Data Atlas';
  document.querySelector('meta[name="description"]').setAttribute('content',v.seo?.description||v.intro||'Explore '+v.name+' in the Data Atlas.');
- $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
+ $('crumb').innerHTML=v.c?[link(byId.get(v.c.landing),v.c.name),...(seriesByLesson.has(v.id)?['<span>'+esc(seriesByLesson.get(v.id).name)+'</span>']:[]),...(v.g?[link(all.find(x=>x.g===v.g),v.g.name)]:[]),...(v.id===v.c.landing||(v.id===v.g?.landing&&!v.g?.include_landing_in_list)?[]:[link(v)])].join(' / '):link(v);
  downloads(v);
  $('position').textContent=(i+1)+' / '+all.length;
 
@@ -874,7 +1016,17 @@ function go(i,push=true){
  if(push&&location.hash!=='#'+v.id)history.pushState(null,'','#'+v.id);
  $('panel').classList.remove('show');active(i);pane.scrollTop=pages[i].offsetTop;jumpTo(pages[i].querySelector('h1'),false)
 }
+function openStudy(id,push){
+ const study=studyById.get(id),card=document.getElementById(id);
+ if(!study||!card)return false;
+ if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ go(all.indexOf(study.lesson),false);
+ reveal(card);card.focus({preventScroll:true});
+ pane.scrollTop+=card.getBoundingClientRect().top-pane.getBoundingClientRect().top-48;
+ rememberPosition();return true
+}
 function route(){const step=location.hash.slice(1);
+ if(openStudy(step,false))return;
  const topic=document.getElementById(step);
  if(topic?.matches('.nextstudy article')){
   const index=all.findIndex(v=>v.gap?.topics?.some(t=>t.id===step));
@@ -884,6 +1036,7 @@ if(stepMap.has(step))return showStep(step,false);const alias=catalog.page_aliase
 history.scrollRestoration='manual';
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ if(studyById.has(a.hash.slice(1))){e.preventDefault();openStudy(a.hash.slice(1),true);return}
  if(subjects.has(a.hash.slice(1))){e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route();return}
  if(stepMap.has(a.hash.slice(1))){e.preventDefault();showStep(a.hash.slice(1),true);return}
  const i=all.findIndex(v=>v.id===a.hash.slice(1));if(i>=0){e.preventDefault();go(i);if(current.c)tree()}
@@ -892,7 +1045,7 @@ let viewWidth=pane.clientWidth,lastPosition=null;
 function rememberPosition(){
  if(!current)return;
  const page=pages[all.indexOf(current)],top=pane.getBoundingClientRect().top;
- const target=[...page.querySelectorAll('.conceptFigure,.exampleFigure,.workedExample>.exampleLabel,.stageProject,.exampleCode,.stepNav,.nextStep,.directory,.topic-explanation,.nextstudy article,.snippet')].filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=top+10).at(-1)||page;
+ const target=[...page.querySelectorAll('.conceptFigure,.exampleFigure,.workedExample>.exampleLabel,.stageProject,.exampleCode,.stepNav,.nextStep,.directory,.topic-explanation,.nextstudy article,.snippet,.atlasNotes,.atlasWorkflow,.followUp,.studyCard,.furtherCitations')].filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=top+10).at(-1)||page;
  lastPosition={page,target,relative:top-target.getBoundingClientRect().top,oldSize:target.offsetHeight};
 }
 pane.onscroll=()=>{
@@ -910,6 +1063,7 @@ function vertical(d,step){
  pane.scrollBy(0,d*step)
 }
 document.addEventListener('keydown',e=>{
+ if(e.target.closest('.panMap.zoomed')&&['ArrowLeft','ArrowRight'].includes(e.key))return;
  if(e.key==='Escape'&&$('panel').classList.contains('show')){e.preventDefault();$('panel').classList.remove('show');$('menu').focus();return}
  if(e.target.closest('input,textarea,select,summary,button,[contenteditable]')||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.key==='Escape')$('panel').classList.remove('show');
@@ -921,7 +1075,7 @@ function rotateLayout(){
  pane.dataset.layout=usePortrait?'portrait':'original';
  pages.forEach((p,i)=>{
   const v=all[i],e=v.worked_example;
-  if(v.portrait)p.querySelector('.conceptFigure').innerHTML=art(edition(v));
+  if(v.portrait)p.querySelector('.conceptFigure').innerHTML=mainArt(v);
   if(e?.path&&e.portrait)p.querySelector('.exampleFigure').innerHTML=art(edition(e));
  });reflowMaps();watchArt();bindAreas();
  downloads(current);
@@ -935,7 +1089,7 @@ function syncLayout(){
  if(smallReader.matches!==phoneFlow){
   phoneFlow=smallReader.matches;
   // Default to the concept on a phone. Keep deliberate choices and map-to-map navigation.
-  if(followFlow===null)all.forEach((v,i)=>{if(v.id!==flow.source&&flow.expanded.includes(v.id))mountFlow(i,!phoneFlow)});
+  if(followFlow===null)all.forEach((v,i)=>{if(v.id!==flow.source&&flow.expanded?.includes(v.id))mountFlow(i,!phoneFlow)});
  }
  if(next!==usePortrait){usePortrait=next;rotateLayout()}
  const height=target.offsetHeight;

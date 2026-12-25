@@ -11,7 +11,7 @@ export function acceptedFromLog(log) {
     if (candidate) candidates.push(candidate[1]);
     const accepted = line.match(/^(\S+) IndexNow accepted (\d+) URLs \(HTTP (200|202)/);
     if (accepted) batches.push({ time: accepted[1], count: Number(accepted[2]), status: Number(accepted[3]) });
-    if (/^\S+ Submitted: 0; manifest remains unchanged\.$/.test(line)) noChanges = true;
+    if (/^\S+ Submitted: 0; (?:manifest remains unchanged|reconciled manifest saved)\.$/.test(line)) noChanges = true;
   }
   candidates.sort();
   const count = batches.reduce((total, batch) => total + batch.count, 0);
@@ -62,7 +62,7 @@ export async function reportLastDeployment(fetcher = fetch, token = process.env.
   const result = acceptedFromLog(await response.text());
   if (!result.batches.length) {
     console.log(result.noChanges
-      ? "No URLs were submitted: the deployment had no changes."
+      ? "No URLs were submitted: changes were absent or reconciled."
       : "No URLs are confirmed as accepted in the job log; inspect the job for errors or an unknown outcome.");
     return;
   }

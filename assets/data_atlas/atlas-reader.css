@@ -82,7 +82,7 @@ pre .vc { color: #F8F8F2 } /* Name.Variable.Class */
 pre .vg { color: #F8F8F2 } /* Name.Variable.Global */
 pre .vi { color: #F8F8F2 } /* Name.Variable.Instance */
 pre .vm { color: #F8F8F2 } /* Name.Variable.Magic */
-pre .il { color: #AE81FF } /* Literal.Number.Integer.Long */#content{position:relative;overflow-anchor:none;padding-bottom:0}section{padding-bottom:18px;margin-bottom:20px}section:last-child{min-height:100%;margin-bottom:0}object.atlas{height:auto}.connections{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.connections a{padding:4px 10px;background:#dcefea;border-radius:6px;font-size:13px;font-weight:600}.spots a{border-bottom:1px dotted #078c90}.spots a:hover,.spots a:focus-visible{background:#ffbc432b;outline:2px solid #e89721}pre{margin:5px 0 15px;tab-size:4}.codehead{align-items:center;gap:10px}#crumb{white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#crumb a{flex:none}aside{overscroll-behavior:contain}.bar{margin-top:3px}aside b{font-size:18px}#tree{padding-top:8px}article{min-height:0}header{min-width:0}main{grid-template-rows:minmax(0,1fr)}@media(max-width:750px){.bar{font-size:12px;gap:4px}}nav>details>summary{display:flex;align-items:center;padding:0}
+pre .il { color: #AE81FF } /* Literal.Number.Integer.Long */#content{position:relative;overflow-anchor:none;padding-bottom:0}section{padding-bottom:18px;margin-bottom:20px}section:last-child{min-height:100%;margin-bottom:0}object.atlas{height:auto}.connections{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.connections a{padding:4px 10px;background:#dcefea;border-radius:6px;font-size:13px;font-weight:600}.spots a{border-bottom:0}.spots a:hover,.spots a:focus-visible{background:#ffbc432b;outline:2px solid #e89721}pre{margin:5px 0 15px;tab-size:4}.codehead{align-items:center;gap:10px}#crumb{white-space:nowrap;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}#crumb a{flex:none}aside{overscroll-behavior:contain}.bar{margin-top:3px}aside b{font-size:18px}#tree{padding-top:8px}article{min-height:0}header{min-width:0}main{grid-template-rows:minmax(0,1fr)}@media(max-width:750px){.bar{font-size:12px;gap:4px}}nav>details>summary{display:flex;align-items:center;padding:0}
 nav>details>summary::before{content:"▸";width:16px;text-align:center}
 nav>details[open]>summary::before{content:"▾"}
 nav>details>summary a,nav>a{margin:0;flex:1;font-weight:650;padding:6px;border-radius:4px}
@@ -563,3 +563,126 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 
 #content .exampleCode .savedText{margin:0 .65rem;background:#eef5f7;color:#12384b;font:13px/1.5 monospace;padding:.7rem;overflow:auto}
 #content .codehead a.exampleInput{color:#d1f6ef;background:#18384b;padding:3px 6px;border-radius:4px}
+
+#content .atlasNotes{margin:.75rem 0 1.2rem;padding:.1rem .15rem .1rem 1rem;border-left:3px solid #148582;max-width:60rem}
+#content .atlasNotes h2{color:#145c63;line-height:1.35;font-size:.95rem;margin:.9rem 0 .23rem}
+#content .atlasNotes h2:first-child{margin-top:0}
+#content .atlasNotes p{font-size:.98rem;line-height:1.58;margin:.15rem 0 .65rem;overflow-wrap:anywhere;max-width:unset}
+#content .atlasNotes p:last-child{margin-bottom:0}
+#content .atlasNotes em{font-style:italic}
+#content small.sourceNote{font-size:.79rem;line-height:1.45;color:#466173;font-weight:400;font-style:normal}
+#content .sourceNote a,#content .relatedStages a,#content .atlasWorkflow a{color:#00656c;text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+#content .sourceNote a:hover,#content .atlasWorkflow a:hover,#content .relatedStages a:hover{color:#163d67}
+#content .relatedStages{font-size:.9rem;line-height:1.6;margin:1.1rem .15rem .8rem;overflow-wrap:anywhere}
+#content .relatedStages a{display:inline-block}
+#content .atlasWorkflow{margin:1rem 0 1.4rem}
+#content .atlasWorkflow table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;overflow-wrap:anywhere;line-height:1.46;font-size:.94rem;color:#17364b}
+.atlasWorkflow th,.atlasWorkflow td{padding:.62rem .75rem;vertical-align:top;border-bottom:1px solid #d5e4ec}
+.atlasWorkflow tr>:first-child{width:26%}
+.atlasWorkflow thead{background:#153952;color:#fff}
+.atlasWorkflow tbody tr{background:white}
+.atlasWorkflow tbody tr:nth-child(even){background:#edf5f7}
+.atlasWorkflow tbody th{font-weight:600}
+.atlasWorkflow td span{display:none}
+.atlasWorkflow caption{font-size:1.16rem;font-weight:650;line-height:1.4;text-align:left;color:#153952;padding:.2rem 0 .6rem}
+#tree .shortcuts{border-top:1px solid #d4e4e6;padding:.5rem 0 .5rem .3rem;margin:.25rem 0 .55rem .95rem}
+#tree .shortcuts strong{font-size:.8rem;color:#41596b;padding-left:.5rem}
+#tree .shortcuts a{margin:0;padding:.3rem .5rem}
+#tree .shortcuts small{display:block;color:#486575;line-height:1.3}
+#content[data-layout=portrait] figure.opening{max-width:100%}
+#content figure.opening>.panMap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.panMap>div{position:relative;width:100%}
+#content .mapHint{margin:.4rem .1rem;font-size:.84rem;color:#476174}
+@container(max-width:38rem){
+ .atlasWorkflow caption{display:block;width:100%}
+ .atlasWorkflow table,.atlasWorkflow tbody,.atlasWorkflow tr,.atlasWorkflow td,.atlasWorkflow th{display:block;width:auto!important}
+ .atlasWorkflow thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ .atlasWorkflow tr{border-bottom:1px solid #bfd8e1;padding:.55rem .7rem}
+ .atlasWorkflow td,.atlasWorkflow th{border:0;padding:.15rem 0}
+ .atlasWorkflow td span{display:inline;color:#35546a;font-size:.82rem;font-weight:600}
+}
+
+#tree .lessonGroup{margin:.35rem 0 .45rem .9rem;border-left:2px solid #9fcfca}
+#tree .lessonGroup>summary{padding:.37rem .3rem .37rem .2rem;color:#005c60;font-weight:650;cursor:pointer}
+#tree .lessonGroup[open]>summary{background:#edf7f6}
+#tree .lessonGroup>a,#tree .studyGroup>a{display:block;margin-left:.72rem;padding:.39rem .54rem;line-height:1.35}
+#tree .studyGroup{margin:.18rem 0 .1rem;padding:.35rem 0 .18rem;border-top:1px solid #d5e4e6}
+#tree .studyGroup strong{display:block;margin:0 0 .1rem 1.26rem;color:#476679;font-size:.81rem}
+#tree .studyGroup a{font-size:.87rem;font-weight:450}
+#content .seriesStart,#content .followUp{margin:1rem 0;padding:.85rem 1rem;border:1px solid #c5dcdf;border-radius:.6rem;background:white}
+#content .seriesStart h2,#content .followUp h2{margin:0 0 .45rem;color:#28566d;font-weight:650;font-size:.89rem}
+#content .seriesStart ol{display:flex;flex-wrap:wrap;gap:.45rem 2.2rem;margin:.5rem 0 0;padding-left:1.1rem}
+#content .studyCard h3{margin:.16rem 0;font-size:1.1rem;color:#113e57;line-height:1.4}
+#content .studyCard p{margin:.4rem 0;max-width:78ch;font-size:1rem;line-height:1.55}
+#content .studyCard small{font-size:.8rem;color:#405c6a;overflow-wrap:anywhere;line-height:1.6}
+#content .studyCard a,#content .studyPointers a,#content .seriesStart a{text-decoration:underline;text-underline-offset:.14rem}
+#content .studyCard:focus{outline:2px solid #007d76;outline-offset:6px;border-radius:4px}
+#content .studyPointers{margin:.9rem 0 1.1rem;line-height:1.65;overflow-wrap:anywhere}
+#content .studyPointers strong{color:#244961;margin-right:.6rem}
+
+#content .flowWindow .stageGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;padding:.38rem}
+#content .flowWindow .stageCell{color:#193d54;display:block;padding:.42rem .58rem;background:#ebf4f6;border:1px solid #cce2e5;border-radius:.32rem;line-height:1.35;overflow-wrap:anywhere}
+#content .flowWindow .stageCell:hover{background:#d7eeed}
+#content .flowWindow .stageCell strong{display:block;color:#07605c;font-size:.92rem}
+#content .flowWindow .stageCell span{font-size:.82rem}
+#content .flowWindow .stageCell[data-relevant=true]{background:#fff2d6;border-color:#a76513}
+#content .flowWindow .stageCell[data-relevant=true] strong{color:#764805}
+#content .stageCaption{font-size:.87rem;margin:.13rem .5rem .5rem}
+#content .stageCaption a{font-weight:550;text-decoration:underline}
+#content .followUp .studyCard{display:block;min-width:0;max-width:100%;height:auto;overflow:visible}
+#content .followUp .studyCard+.studyCard{margin-top:1rem}
+#content .furtherCitations .moreOn{margin:.5rem 0;font-size:.87rem;overflow-wrap:anywhere}
+#content .furtherCitations .atlasNotes{padding:.32rem .87rem .65rem}
+#content .furtherCitations .atlasNotes h2{font-size:.94rem}
+#content .furtherCitations .atlasNotes p{font-size:.93rem}
+#content .atlasWorkflow table{max-width:100%}
+#content[data-layout=portrait] .flowWindow .stageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container(max-width:39rem){
+ #content .flowWindow .stageGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#content figure.opening .mapControls{display:flex;gap:.45rem;align-items:center;margin-bottom:.3rem}
+#content .mapZoom{min-height:32px;font-size:.83rem;color:#045f61;background:white;border-color:#abcfc9}
+#content .panMap.zoomed>div{min-width:100rem}
+#content[data-layout=portrait] .panMap.zoomed>div{min-width:64rem}
+#content .panMap .spots a{border-bottom:0}
+#content .panMap:focus-visible{outline:2px solid #006966;outline-offset:-2px}
+
+#content .mapText>.atlasWorkflow{display:block;margin:.5rem 0}
+#content .mapText>.atlasWorkflow a{display:inline;min-height:0;border:0;padding:0;background:none}
+
+#content .stageProject .projectWorkflow{grid-column:1/-1;margin:.2rem .1rem .25rem;font-size:.88rem;line-height:1.55;overflow-wrap:anywhere}
+#content .projectWorkflow a{text-decoration:underline;text-underline-offset:.15em}
+
+#content .claimRow+.claimRow {margin-top:.8rem}
+#content .furtherCitations {scroll-margin-top:6rem}
+#content .furtherCitations .claimRow+.claimRow {border-top:1px solid #d1e0e5;padding-top:.45rem}
+#content .claimRow.claimChoice {padding:.4rem .8rem;background:#edf8f6;border-left:3px solid #08786d;color:#17364a}
+#content .claimRow .sourceNote {font-size:.8em;overflow-wrap:anywhere}
+
+#tree .disciplineHome a{display:block;color:#115e63;font-size:1.04em;font-weight:750;padding:.46rem .6rem;border-radius:7px;background:#e2f2ef;margin-bottom:.3rem}
+#content .spots a{border:0!important;box-shadow:none;text-decoration:none;background:transparent;transition:background .12s}
+#content .spots a:hover{background:#08786d0f;outline:1px solid #08786d75;outline-offset:-1px}
+#content .spots a:focus-visible{outline:2px solid #006c82;outline-offset:-2px;background:#1a75b319}
+#content .subject h1{margin-right:.6rem}
+#content .subject .atlas-date{margin:0 .4rem .1rem 0;font-weight:400;line-height:1.6;opacity:.92}
+#content .lessonLead{padding:.8rem 1rem;margin:.75rem 0;background:#f2f8fb;border-radius:8px;color:#23455b;line-height:1.48}
+#content .lessonLead p{margin:0;max-width:95ch}
+#content .lessonLead p+p{margin-top:.4em}
+#content .lessonLead p:first-child{color:#143951;font-weight:600}
+#content .atlasNotes.shortEvidence,#content .furtherCitations>.atlasNotes{border:0;box-shadow:none;background:transparent;padding:0;margin:.55rem 0}
+#content .atlasNotes.shortEvidence{border-left:3px solid #42a395;padding:.18rem .85rem}
+#content .shortEvidence .claimRow+.claimRow{margin-top:.32rem}
+#content .shortEvidence .claimRow p{font-size:.92rem;line-height:1.42;margin:0;color:#294a60}
+#content .furtherCitations>.atlasNotes{padding:0 .9rem}
+#content .furtherCitations .claimRow{display:grid;grid-template-columns:minmax(8rem,20%) 1fr;gap:1rem;padding:.54rem .2rem;margin:0;align-items:baseline}
+#content .furtherCitations .claimRow :is(h2,p){margin:0;line-height:1.44}
+#content .furtherCitations .claimRow h2{color:#126666;font-size:.88rem}
+#content .furtherCitations .claimChoice{border-radius:5px;padding:.65rem}
+#content .furtherCitations summary{background:#e5f4f0;color:#105b5e}
+#content .atlasWorkflow table caption{caption-side:top!important;text-align:left;color:#16405b;padding:.5rem 0}
+#content .followUp{padding:.65rem 1rem;border:none;border-left:3px solid #4880aa;background:#f3f8fc}
+#content .followUp .studyCard h3{margin:0;color:#174e77}
+#content .followUp .studyCard p{margin:.25rem 0}
+#content .stageCell[data-relevant=true]{background:#e2f5ef;box-shadow:inset 0 0 0 1px #389485}
+@media(max-width:700px){#content .furtherCitations .claimRow{display:block}#content .furtherCitations .claimRow h2{margin-bottom:.25rem}}

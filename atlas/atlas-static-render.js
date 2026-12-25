@@ -13,6 +13,8 @@ const escape = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll(
 export function createStaticAtlasRenderer(catalog) {
   const pages = contextualAtlasPages(catalog);
   const byId = new Map(pages.map(page => [page.id, page]));
+  const fragmentOwners = new Map(pages.flatMap(page =>
+    [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])].map(fragment => [fragment.id, page])));
   if (byId.size !== pages.length) throw new Error("Duplicate Atlas topic IDs");
   const topicUrl = id => {
     const topic = byId.get(id);
@@ -22,10 +24,12 @@ export function createStaticAtlasRenderer(catalog) {
     return topic.share.url_path;
   };
   const link = (topic, label, fragment, className) =>
-    `<a${className ? ` class="${escape(className)}"` : ""} href="${escape(topicUrl(topic.id) + (fragment ? `#${fragment}` : ""))}">${escape(label ?? topic.name)}</a>`;
+    `<a${className ? ` class="${escape(className)}"` : ""}${fragment ? " data-atlas-example" : ""} href="${escape(topicUrl(topic.id) + (fragment ? `#${encodeURIComponent(fragment)}` : ""))}">${escape(label ?? topic.name)}</a>`;
   const exampleLink = (topic, id, label) =>
     `<a data-atlas-example href="${escape(topicUrl(topic.id))}#${escape(encodeURIComponent(id))}">${escape(label)}</a>`;
-  const { art } = createAtlasArt({ catalog, byId, topicUrl, eager: true });
+  const artTopicUrl = id => fragmentOwners.has(id)
+    ? `${topicUrl(fragmentOwners.get(id).id)}#${encodeURIComponent(id)}` : topicUrl(id);
+  const { art } = createAtlasArt({ catalog, byId, topicUrl: artTopicUrl, eager: true });
   const renderer = createAtlasRenderParts({
     catalog, all: pages, wanted: new Set(), link, exampleLink, formatted, toolTable, art,
     edition: topic => topic, experimentMarkup, benchmarkMarkup,

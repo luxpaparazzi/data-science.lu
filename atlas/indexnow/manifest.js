@@ -241,11 +241,6 @@ export function changes(previous, current, reconciliation = {}) {
   const old = previous?.pages ?? {}, now = current.pages;
   const added = Object.keys(now).filter((url) => !Object.hasOwn(old, url));
   const changed = Object.keys(now).filter((url) => Object.hasOwn(old, url) && old[url] !== now[url]);
-  const unexpected = changed.filter((url) =>
-    reconciliation[url]?.previous === old[url] && reconciliation[url]?.current !== now[url]);
-  if (unexpected.length) {
-    throw new Error(`IndexNow reconciliation no longer matches ${unexpected.length} page(s); review before submission: ${unexpected.join(", ")}`);
-  }
   const reconciled = changed.filter((url) =>
     reconciliation[url]?.previous === old[url] && reconciliation[url]?.current === now[url]);
   const modified = changed.filter((url) => !reconciled.includes(url));

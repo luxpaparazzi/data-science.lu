@@ -1,4 +1,8 @@
-# Sitebuilder · v235 release
+# Sitebuilder · v240 release
+
+Chapter 11 links to the current DS/ML forecast results with ?topic=forecast#present. Preserve both demo routes and all five methods. These ten reports and the 36 shared project links are unchanged from v239. Refresh the Atlas routes and examples as described in ../website-changes/README.md. No notebook data migration is needed.
+
+## Earlier notebook integration
 
 ## Notebook and chart updates
 

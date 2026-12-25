@@ -68,6 +68,7 @@
     statistics_overview: ["Statistics", "Statistiques", "Statistik"],
     descriptive_statistics: ["Statistics", "Statistiques", "Statistik"],
     ai_ml_hierarchy: ["Machine Learning", "Machine learning", "Machine Learning"],
+    time_series_analysis: ["Time Series Analysis & Forecasting", "Analyse et prévision des séries temporelles", "Zeitreihenanalyse und -prognose"],
     data_visualization_principles: ["Data Visualization", "Visualisation des données", "Datenvisualisierung"],
     relational_data_modelling: ["Data Modelling", "Modélisation des données", "Datenmodellierung"],
     data_engineering_introduction: ["Data Engineering", "Data engineering", "Data Engineering"],

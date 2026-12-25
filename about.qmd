@@ -10,7 +10,9 @@ title: "About the author"
 ::: {.about-hero-text}
 ## André Pletschette
 
-Data engineer, BI practitioner, and lifelong learner focused on turning data into clear decisions.
+Data engineer and business intelligence practitioner based in Luxembourg, with a particular interest in data science and machine learning.
+
+I enjoy understanding how things work, experimenting with different technologies and sharing what I learn along the way.
 
 <p class="about-follow">
   <span>Follow me on</span>
@@ -24,12 +26,11 @@ Data engineer, BI practitioner, and lifelong learner focused on turning data int
 ::: {.about-section}
 ### My journey
 
-I graduated in 2006 with a diploma degree in Computer Science from the University of Applied Sciences Kaiserslautern, Germany. Since then, I have worked across different IT domains with a strong focus on data and information systems.
+In 2006, I graduated with a German Diplom in Computer Science from the University of Applied Sciences Kaiserslautern, Germany. Since then, I have worked across different areas of IT, with an increasing focus on data and information systems.
 
-Between 2024 and 2025, I completed a Master's degree in Computer Science at UTBM, with focus areas in data science, cloud computing and security.
+After nearly two decades of professional experience, I decided to return to university. Between 2024 and 2025, I completed a Master's degree in Computer Science at the Université de Technologie de Belfort-Montbéliard (UTBM), France, focusing on data science, cloud computing and security.
 
-Combined with regular training on LinkedIn Learning, this helped me strengthen both practical and academic foundations in modern data work.
-I enjoy learning continuously, sharing practical knowledge, and using open source tools to build robust and efficient data solutions.
+I continue to expand my knowledge through professional training, online courses, technical literature and hands-on experimentation, with a particular interest in open-source technologies.
 :::
 
 ::: {.about-section}
@@ -37,26 +38,57 @@ I enjoy learning continuously, sharing practical knowledge, and using open sourc
 
 Since 2024, I have been working for Losch Group, a leading automotive importer and distributor in Luxembourg, where I design and maintain data pipelines and business intelligence solutions for multiple departments.
 
-This website is a personal project and is not related to my work at Losch. It is a space where I document experiments, lessons learned, and ideas from my data projects.
+My work covers different stages of the data lifecycle, from data integration and transformation to modelling, analysis and visualisation.
+
+Data-Science.lu is an independent personal project, unrelated to my professional activities at Losch Group. The views and opinions expressed here are my own.
 :::
 
+::: {.about-section}
+### About this website
+
+Data-Science.lu grew out of my own learning journey. I wanted to bring together theoretical concepts, mathematical foundations and practical implementations in an accessible and visually engaging format.
+
+The **Data Atlas** serves as a growing knowledge base, while **Studies** and **Demos** provide opportunities to explore real-world datasets and experiment with different analytical approaches and technologies.
+
+The website itself is also a technical experiment. One of my objectives is to explore how far interactive data analysis can be taken directly in the browser, without a dedicated application server.
+
+<details class="about-technologies">
+<summary><strong>How it is built</strong></summary>
+
+- **ChatGPT** assists with conceptual development, educational content, infographics, sample code and technical reviews.
+- **GitHub Copilot** supports the development and maintenance of the website within Visual Studio Code.
+- **Quarto, HTML, CSS and JavaScript** provide the foundation for publishing and interactivity.
+- **Python and SQL** are used for data preparation, analysis and educational examples.
+- **JupyterLite, Pyodide and DuckDB-Wasm** enable interactive notebooks and analytical computations directly in the browser.
+- **Apache Parquet** provides efficient storage and distribution of analytical datasets.
+- **GitHub, GitHub Actions and GitHub Pages** handle version control, automation and hosting.
+
+The project's logo was also generated using ChatGPT.
+
+</details>
+
+:::
 
 ::: {.about-section}
-### My opinion on modern artificial intelligence trends and large language models (LLMs)
+### My perspective on artificial intelligence
 
-I believe that artificial intelligence has the potential to transform many aspects of our lives, from business processes to personal experiences. However, it is crucial to approach AI systems as error-prone tools that require careful design, testing, and monitoring to ensure they are used responsibly and ethically. I advocate for transparency, accountability, and human oversight in AI development and deployment.
+I believe artificial intelligence and large language models (LLMs) offer considerable opportunities for learning, software development and problem-solving. I make extensive use of these technologies throughout this project.
 
-As a rule of thumb, you shall never assume anything is correct because an AI system said so. Always verify the output and use your judgment to assess its relevance and accuracy!
+However, AI can produce convincing explanations, incorrect information and seemingly functional code containing fundamental errors.
 
-For this site, I use AI tools to assist with content generation and editing, but I always review and verify the output to ensure accuracy and relevance.
+My personal rule of thumb is simple.
 
-I used tools such as GitHub Copilot for accelerated coding, and ChatGPT for brainstorming and drafting content. The Logo of this site has been generated with ChatGPT's image generation capabilities.
+> **Never assume something is correct simply because an AI system says it is.**
+
+Critical thinking, verification and human judgement remain essential. I review and verify the material published here to the best of my ability. Mistakes can still occur, and corrections and constructive feedback are always welcome.
 :::
 
 ::: {.about-section .about-highlight}
 ### Beyond technology
 
-I am also active in music as a trumpet player with Groussbus-Waler Musek. Since 2025, I have served as president of the board and support the association's website built with Drupal.
+Outside the world of data and technology, music is an important part of my life.
+
+I play the trumpet with Groussbus-Waler Musek (GWM). Since 2025, I have also served as president of its board and contribute to the association's digital presence by maintaining its Drupal-based website.
 
 [Groussbus-Waler Musek (GWM)](https://www.gwm.lu/){target="_blank" rel="noopener noreferrer"}
 :::

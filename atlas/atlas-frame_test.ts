@@ -508,8 +508,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       render.explanation({}) !== "" ||
       !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
       render.matchesTopic(topic, "not present") ||
-      !reader.includes("+explanation(v)+(benchmarkMarkup?.") ||
-      !reader.includes("+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+toolSection(v)+topicLinks(v.further_links")) {
+      !reader.includes("+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.") ||
+      !reader.includes("+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
@@ -802,6 +802,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const toolTable = () => '<table>directory</table>';
     const toolSection = () => '<details class="fold">Tools</details>';
     const topicLinks = () => "";
+    const notesFor = () => "", lessonContext = () => "", followUp = () => "";
     const stepMap = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
@@ -974,7 +975,7 @@ Deno.test("Further Reading groups retain catalogue order and lesson links", asyn
     const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const link = page => '<a href="#' + page.id + '">' + esc(page.name) + '</a>';
     const references = (topic, direct) => direct && topic.readings?.length ? '<div class="resources"></div>' : '';
-    const toolSection = () => '', topicLinks = () => '';
+    const toolSection = () => '', topicLinks = () => '', notesFor = () => '';
     ${source}
     return furtherCards;
   `)(byId) as (page: { gap: { group_order: string[]; topics: { id: string; title: string; body: string; lesson_id: string; group: string }[] } }) => string;

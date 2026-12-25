@@ -61,8 +61,16 @@ try {
       console.log(`\n${check.name}`);
       try {
         const result = await new Deno.Command(check.command, {
-          args: check.args, stdout: "inherit", stderr: "inherit",
+          args: check.args, stdout: check.command === "git" ? "piped" : "inherit", stderr: "inherit",
         }).output();
+        if (check.command === "git") {
+          const lines = new TextDecoder().decode(result.stdout).trimEnd().split(/\r?\n/).filter(Boolean);
+          for (const line of lines.slice(0, 20)) {
+            const safe = line.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "?");
+            console.log(safe.length > 300 ? `${safe.slice(0, 300)}... [line truncated]` : safe);
+          }
+          if (lines.length > 20) console.log(`[${lines.length - 20} additional lines omitted]`);
+        }
         if (!result.success) console.error(`${check.name} failed (${result.code}); review the output above.`);
       } catch (error) {
         console.error(`${check.name} could not run: ${error}`);

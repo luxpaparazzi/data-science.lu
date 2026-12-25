@@ -59,7 +59,11 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
       await Deno.stat(`assets/data_atlas/${path}`);
     }
     for (const hotspot of topic.hotspots ?? []) {
-      if (!html.includes(`href="/data-atlas/${hotspot.target}/"`)) {
+      const target = topic.diagram_topic?.[hotspot.target];
+      const owner = target && renderer.pages.find((page: { id: string; study_topics?: { id: string }[]; gap?: { topics?: { id: string }[] } }) =>
+        [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])].some((item) => item.id === target));
+      const href = owner ? `/data-atlas/${owner.id}/#${target}` : `/data-atlas/${hotspot.target}/`;
+      if (!html.includes(`href="${href}"`)) {
         throw new Error(`Missing graphic link from ${topic.id} to ${hotspot.target}`);
       }
     }
@@ -152,5 +156,28 @@ Deno.test("population placements and project files resolve to their public desti
     if (!overview.includes(`href="${page.public_path.replace(/\/?$/, "/")}"`)) {
       throw new Error(`Missing project destination ${page.id}`);
     }
+  }
+});
+
+Deno.test("Atlas v241 renders the time-series chapter, project tabs and independent citations", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const overview = renderer.render("time_series_analysis");
+  const forecasting = renderer.render("time_series_forecasting");
+  const map = renderer.render("data_disciplines");
+  const project = renderer.render("data_analytics_lifecycle");
+  if (!overview.includes('/data-atlas/series_fundamentals/') ||
+      !forecasting.includes('id="rolling_origin_validation"') ||
+      !forecasting.includes('<summary>Claims / Citations</summary>') ||
+      forecasting.includes('class="openClaims"') ||
+      !forecasting.includes('worked-examples/time_series_forecasting.svg') ||
+      forecasting.indexOf('<summary>Claims / Citations</summary>') > forecasting.indexOf('data-section="python"') ||
+      (project.match(/role="tab" /g) ?? []).length !== 8 ||
+      (project.match(/role="tabpanel" /g) ?? []).length !== 8 ||
+      map.includes('class="connections"') ||
+      !map.includes('The analytical workflow') ||
+      !catalog.workflow_map.stage_definitions.every((stage: { label: string }) => map.includes(stage.label.replaceAll("&", "&amp;")))) {
+    throw new Error("Missing Atlas v241 chapter, study content, project tabs, citations or workflow");
   }
 });

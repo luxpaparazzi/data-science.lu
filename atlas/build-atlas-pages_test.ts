@@ -58,8 +58,10 @@ Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
   const renderer = createStaticAtlasRenderer(catalog);
   const navigation = {
     chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
-    pages: renderer.pages.map((page: { id: string; name: string; c?: { id: string }; g?: { landing: string }; gap?: object }) => ({
+    pages: renderer.pages.map((page: { id: string; name: string; c?: { id: string }; g?: { landing: string };
+      gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string }[] }) => ({
       id: page.id, name: page.name, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+      fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
     })),
   };
   const html = renderAtlasNavigation(navigation, "tools-overview", new Set());
@@ -71,6 +73,27 @@ Deno.test("Data Disciplines and Tools are separate sidebar roots", async () => {
       !html.includes('class="atlas-tree-group">Data disciplines</div>') ||
       !html.includes('class="atlas-tree-group">Shared methods</div>')) {
     throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
+  }
+});
+
+Deno.test("Atlas navigation groups the time-series chapter and retains related shortcuts", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const renderer = createStaticAtlasRenderer(catalog);
+  const navigation = {
+    chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
+    shortcuts: catalog.shortcuts,
+    pages: renderer.pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
+      gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string }[] }) => ({
+      id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+      fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
+    })),
+  };
+  const html = renderAtlasNavigation(navigation, "time_series_forecasting", new Set());
+  if (!html.includes('data-tree-chapter="time-series" open') ||
+      !html.includes('data-tree-group="forecasting_methods" open') ||
+      !html.includes('/data-atlas/time_series_forecasting/') ||
+      !html.includes('class="shortcuts"')) {
+    throw new Error("Missing the time-series chapter, group, lesson or related shortcuts");
   }
 });
 
@@ -207,7 +230,7 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     const integrationCss = (await Deno.readTextFile("atlas/runtime/atlas-integration.css"))
       .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
     if (!readerCss.includes(integrationCss) || !firstHtml.includes("data-atlas-page quarto-light") ||
-        !firstHtml.includes('href="/assets/atlas-page.css"')) {
+        !firstHtml.includes('href="/assets/atlas-page.css?v=')) {
       throw new Error("The prototype must use the existing Atlas layout without Quarto's margin-grid placement");
     }
     if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display:</span>') ||
@@ -224,6 +247,10 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     const shared = JSON.parse(sharedJson);
     const nav = shared.navigation;
     if (shared.topics.length !== topics.length || shared.config.topicBase !== "/__atlas-prototype/" ||
+        !/^[a-f0-9]{16}$/.test(shared.config.assetVersion) ||
+        !firstHtml.includes(`atlas-page.js?v=${shared.config.assetVersion}`) ||
+        !firstHtml.includes(`atlas-page-reader.css?v=${shared.config.assetVersion}`) ||
+        !sharedScript.includes(`atlas-art.js?v=${shared.config.assetVersion}`) ||
         !firstHtml.includes('<script src="/assets/site-navigation.js"></script>') ||
         /id="(?:prototype-topics|prototype-names|prototype-navigation|atlas-page-config)"/.test(firstHtml)) {
       throw new Error("Shared Atlas data and navigation must be loaded from cacheable scripts");
@@ -248,7 +275,8 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     const matches = renderAtlasNavigation(nav, topics[0].id, new Set(topics.map((topic: { id: string }) => topic.id)),
       "experimental design", search);
     if (!matches.includes('data-nav-id="experimental_design"') ||
-        matches.includes('data-nav-id="business_question_to_decision"')) {
+        (!search.business_question_to_decision.includes("experimental design") &&
+          matches.includes('data-nav-id="business_question_to_decision"'))) {
       throw new Error("Catalogue search did not filter the navigation");
     }
     const python = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-example-results.json"));

@@ -210,6 +210,35 @@ for page,_ in pages:
  assert all(isinstance(line,str) and line.strip() and not re.search(r'[\r\n<>]|https?://',line) for line in lines),k
 print(len(pages),'editorial records verified')
 
+
+def grouped_citations(row):
+ def sources(ns):
+  return ' '.join('<small class="sourceNote">[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</small>' for s in ns)
+ def subject(j,label):
+  return '<a href="'+esc(byid[j]['seo']['canonical_url'])+'">'+esc(label)+'</a>'
+ inline=[];further=[]
+ for note in row.get('notes',[]):
+  text=esc(note['text'])
+  if note.get('quote'):text='<em>“'+text+'”</em>'
+  title=esc(note['kind'])
+  tags=note['sources'];count=0 if note['placement']=='further' else note['inline_count']
+  if count:
+   inline.append('<div class="shortEvidence"><p>'+text+' '+sources(tags[:count])+'</p></div>')
+  further.append('<section class="claimRow '+('claimChoice' if note.get('role')=='atlas' else '')+'"><h3>'+title+'</h3><p>'+text+' '+sources(tags)+'</p></section>')
+ if row['id']=='data_disciplines':
+  inline.append('<details><summary>Workflow in text</summary><ol>'+''.join('<li>'+subject(x['target'],x['label'])+' · '+esc(x['activity'])+' ('+esc(x['contributors'])+')</li>'for x in D['workflow_map']['stage_definitions'])+'</ol></details>')
+ for key in row.get('group_links',[]):
+  g=next(g for c in D['chapters'] for g in c.get('lesson_groups',[]) if g['id']==key)
+  inline.append('<section id="'+esc(key)+'"><h2>'+esc(g['name'])+'</h2><ol>'+''.join('<li>'+subject(t,byid[t]['menu_title'])+'</li>'for t in g['lessons'])+'</ol></section>')
+ for t in row.get('study_topics',[]):
+  refs=[dict(label=r['provider']+' · '+r['name'],url=r['url'])for r in t['readings']]
+  inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+' '+sources(refs)+'</p></section>')
+ for key in row.get('study_links',[]):
+  owner,t=next((v,t)for v,_ in pages for t in v.get('study_topics',[])if t['id']==key)
+  inline.append('<p><a href="'+esc(owner['seo']['canonical_url']+'#'+key)+'">'+esc(t['title'])+'</a></p>')
+ if further:inline.append('<details id="claims-'+esc(row['id'])+'" class="furtherCitations"><summary>Claims / Citations</summary>'+''.join(further)+'</details>')
+ return ''.join(s+'\n' for s in inline)
+
 intro_dir=out/'introductions'
 intro_dir.mkdir(exist_ok=True)
 for record,_ in pages:
@@ -219,6 +248,8 @@ for record,_ in pages:
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
  assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
  intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n<p>'+esc(seo['description'])+'</p>\n'
+ for text in record.get('lead',[])[1:]:intro+='<p>'+esc(text)+'</p>\n'
+ intro+=grouped_citations(record)
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')
 
 check_outputs(root, byid)

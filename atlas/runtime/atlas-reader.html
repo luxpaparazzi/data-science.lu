@@ -5,6 +5,7 @@ const {toolItems,toolTable,enableToolFilters}=await import('./atlas-tools.js');
 const {experimentMarkup,initializeExperiments}=await import('./atlas-experiments.js');
 const {benchmarkMarkup}=await import('./atlas-benchmark.js');
 const {createAtlasRenderParts}=await import('./atlas-render-parts.js');
+const {enableProjectTabs}=await import('./atlas-project-tabs.js');
 const {createAtlasArt}=await import('./atlas-art.js');
 const {formatted}=await import('./atlas-code-format.js');
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -12,7 +13,7 @@ let current,expanded=false,last=0,searching=false;
 const navigationState={roots:new Map(),chapters:new Map(),groups:new Map()},searchState={roots:new Map(),chapters:new Map(),groups:new Map()};
 const treeState=()=>$('search').value?searchState:navigationState,link=(v,label,fragment,className)=>`<a${className?` class="${esc(className)}"`:''} href="#${esc(fragment||v.id)}">${esc(label??v.name)}</a>`;
 function matchesTopic(v,q){
- return JSON.stringify([v.name,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(catalog,v),v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
+ return JSON.stringify([v.name,v.menu_title,v.notes,v.study_topics,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(catalog,v),v.reading,v.readings,v.courses,v.videos,v.wiki,v.books,v.youtube,v.datacamp,v.linkedin_learning,v.c?.name,v.g?.name,v.gap,v.intro,v.explanation,v.seo]).toLowerCase().includes(q);
 }
 function tree(){let q=$('search').value.toLowerCase();
 if(!!q!==searching){searchState.roots.clear();searchState.chapters.clear();searchState.groups.clear();searching=!!q}
@@ -70,7 +71,7 @@ function wantPortrait(){
 }
 let usePortrait=wantPortrait();
 pane.dataset.layout=usePortrait?'portrait':'original';
-const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,lesson_context:v.lesson_context}:v;
+const edition=v=>usePortrait&&v.portrait?{...v.portrait,name:v.name,lesson_context:v.lesson_context,diagram_topic:v.diagram_topic}:v;
 const {art,spots}=createAtlasArt({catalog,byId});
 function updateArt(figure,v){
  if(v.wide?.length||figure.querySelector('.atlas-panel')){figure.innerHTML=art(v);return}
@@ -102,6 +103,7 @@ try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>set
 $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(t==='External resources'?'aria-label="External sources" ':'')+(wanted.has(t)?'checked':'')+'> '+esc(t==='External resources'?'Ext.Sources':t)+'</label>').join('');
 const exampleLink=(v,id,label)=>`<a data-atlas-example href="#${encodeURIComponent(id)}">${esc(label)}</a>`;
 const {renderTopic}=createAtlasRenderParts({catalog,all,wanted,link,exampleLink,formatted,toolTable,art,edition,experimentMarkup,benchmarkMarkup});
+enableProjectTabs(pane);
 $('choices').onchange=e=>{
  const tech=settings[Number(e.target.value)];
  if(!tech)return;

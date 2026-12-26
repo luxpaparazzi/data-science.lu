@@ -77,7 +77,8 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
   const finalDiscipline = html.lastIndexOf('<details data-tree-chapter="machine-learning"');
   if (root < 0 || finalDiscipline < root || tools < finalDiscipline ||
       !html.includes('class="atlas-tree-group" role="heading" aria-level="1">Shared methods</div>') ||
-      !html.includes('class="atlas-tree-group" role="heading" aria-level="1">Tools and reference</div>')) {
+      !html.includes('data-nav-id="tools-overview"') ||
+      html.includes('Tools and reference')) {
     throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
   }
 });

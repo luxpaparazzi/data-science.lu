@@ -12,7 +12,7 @@
       .atlas-sidebar-header h1 { flex: 1; min-width: 0; margin: 0; color: white;
         font-size: 1.17rem; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
       #prefs { position: relative; display: block;
-        margin: 10px 10px 4px; padding: 6px 7px 6px; gap: 4px;
+        margin: 8px 8px 3px; padding: 4px 5px 4px; gap: 4px;
         background: #edf6f4; border: 1px solid #d4e8e4; border-radius: 14px;
         box-shadow: 0 2px 8px #1a5a4b0a; }
       #prefs > .atlas-display-label { position: absolute; left: -7px; top: 50%;
@@ -21,10 +21,10 @@
         font-size: 8px; font-weight: 850; line-height: 1;
         letter-spacing: .12em; text-transform: uppercase; color: #557078;
         box-shadow: 0 0 0 1px #d4e8e4; border-radius: 4px; }
-      #choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
-        margin-left: 22px; min-width: 0; width: calc(100% - 22px); }
+      #choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px;
+        margin-left: 10px; min-width: 0; width: calc(100% - 10px); }
       #choices label { display: flex; align-items: center; justify-content: flex-start;
-        gap: 5px; min-width: 0; min-height: 34px; padding: 5px 6px;
+        gap: 4px; min-width: 0; min-height: 31px; padding: 3px 5px;
         background: white; border: 1px solid #d1e2df; border-radius: 8px;
         color: #31545e; font-size: 12px; line-height: 1.08; cursor: pointer; }
       #choices label:last-child { font-size: 11px; }
@@ -34,37 +34,58 @@
       #choices label:focus-within { outline: 2px solid #16877e; outline-offset: 2px; }
       #choices input { flex: 0 0 14px; width: 14px; height: 14px; margin: 0; accent-color: #14766f; }
       #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
-        overscroll-behavior: contain; padding: 6px 8px 18px;
+        overscroll-behavior: contain; padding: 0 8px 8px;
         scrollbar-width: thin; scrollbar-color: #b6cccb transparent; }
       #tree > details { margin: 0; }
       #tree .atlas-tree-group { margin: 10px 4px 4px; padding: 8px 8px 5px; color: #557078;
         font-size: .69rem; font-weight: 800; letter-spacing: .075em; text-transform: uppercase;
         border-top: 1px solid #dfeae8; }
-      #tree .atlas-tree-root { margin: 2px 0 8px; padding: 0; border: 0; text-transform: none; }
-      #tree .atlas-tree-root a { display: block; margin: 0; padding: 7px 8px 7px 12px;
-        border-left: 2px solid #16877e; border-radius: 6px;
-        background: transparent; color: #164e57; font-size: 13px; line-height: 1.25;
-        font-weight: 800; letter-spacing: 0; }
-      #tree .atlas-tree-root a:hover { background: #edf7f4; text-decoration: none; }
-      #tree .atlas-tree-group a { margin: 0; padding: 0; color: inherit; font: inherit; }
+      #tree .atlas-tree-group a { display: block; margin: 0; padding: 0;
+        color: #557078; font-size: .69rem; font-weight: 800;
+        letter-spacing: .075em; text-transform: uppercase; text-decoration: none; }
+      #tree .atlas-tree-group a:hover { color: #164e57; text-decoration: none; }
       #tree > a.atlas-direct-chapter { margin: 2px 0; padding: 8px 9px 8px 24px; color: #164e57;
         font-size: 14px; font-weight: 750; }
-      #tree summary { border-radius: 8px; min-height: 38px; }
-      #tree > details > summary::before, #tree details details > summary::before {
-        flex: 0 0 16px; width: 16px; color: #5d8d89; font-size: 16px; }
+      #tree summary { display: flex; align-items: center; position: relative; border-radius: 8px; min-height: 34px; padding: 0; list-style: none; }
+      #tree summary::-webkit-details-marker { display: none; }
+      #tree summary::marker { display: none; }
+      #tree summary::before {
+        content: "▸"; flex: 0 0 16px; width: 16px; text-align: center;
+        color: #5d8d89; font-size: 16px; }
+      #tree details[open] > summary::before { content: "▾"; }
       #tree > a, #tree > details > summary a {
-        color: #164e57; font-size: 14px; font-weight: 750; line-height: 1.28; }
+        color: #164e57; font-size: 14px; font-weight: 750; line-height: 1.28;
+        text-decoration: none; }
       #tree a { border-radius: 8px; color: #315d68; text-decoration: none; }
-      #tree > a, #tree summary a { padding: 8px 7px; }
-      #tree > a, #tree > details > summary a { padding-block: 7px; }
+      #tree > a, #tree summary a { padding: 6px 7px; }
+      #tree > a, #tree > details > summary a { padding-block: 5px; }
       @media (pointer: coarse) {
         #tree > a, #tree > details > summary a { padding-block: 7px; }
       }
-      #tree details > a { margin-left: 22px; padding: 6px 9px; }
-      #tree details details { margin: 2px 0 4px 11px; padding-left: 5px;
-        border-left: 1px solid #cfe4df; }
+      #tree > details > a[data-nav-level="2"] { margin-left: 0; padding: 5px 7px 5px 39px;
+        background: transparent; box-shadow: none; font-weight: 600; color: #245c65; }
+      #tree details[data-tree-chapter="tools"] > a[data-nav-level="2"] {
+        margin-left: 0; padding: 5px 7px 5px 39px;
+        background: transparent; box-shadow: none; color: #245c65; }
+      #tree a[data-nav-level="3"] { margin-left: 0; padding: 5px 7px 5px 55px;
+        background: transparent; box-shadow: none; }
+      #tree details[data-tree-chapter="tools"] > summary {
+        min-height: 0; height: 0; padding: 0; margin: 0; border: 0; overflow: hidden; }
+      #tree details[data-tree-chapter="tools"] > summary::before,
+      #tree details[data-tree-chapter="tools"] > summary > * { display: none; }
+      #tree details details { margin: 0; padding-left: 0;
+        border-left: 0; }
+      #tree details details > summary[data-nav-level="2"] { padding-left: 16px; }
+      #tree details details > summary { color: #245c65; font-weight: 600; }
+      #tree details details > summary:not(:has(a)) { gap: 7px; }
+      #tree details details > a[data-nav-level="3"] { margin-left: 0; padding: 5px 7px 5px 55px;
+        background: transparent; box-shadow: none; }
       #tree details details > summary a { color: #245c65; font-weight: 600; }
+      #tree summary a[data-nav-level="2"] { padding-left: 7px; }
+      #tree summary a[data-nav-level="3"] { padding-left: 39px; }
       #tree summary:hover, #tree a:hover { background: #eaf5f2; }
+      #tree > details > summary a[aria-current="page"] {
+        background: transparent; box-shadow: none; color: #164e57; font-weight: 800; }
       #tree a[aria-current="page"] { color: #07535a; background: linear-gradient(90deg, #d0eee5, #e8f7f2);
         box-shadow: inset 3px 0 #16877e; font-weight: 700; }
       #tree a:focus-visible, #tree summary:focus-visible { outline: 2px solid #16877e; outline-offset: -2px; }

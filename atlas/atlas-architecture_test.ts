@@ -152,8 +152,8 @@ Deno.test("architecture colour summaries precede diagrams and publishing demo fi
       title: "Luxembourg population demos",
       text: "Open each direct demo.",
       files: [
-        { name: "Population demo", path: "Demo-Luxembourg-Population/index.html" },
-        { name: "Map", path: "Demo-Luxembourg-Population/explore.html" },
+        { name: "Population demo", path: "sample_data/population-demo.html" },
+        { name: "Map", path: "sample_data/population-map.html" },
       ],
     },
   };
@@ -169,8 +169,8 @@ Deno.test("architecture colour summaries precede diagrams and publishing demo fi
   if (summary < 0 || figure < 0 || summary > figure) {
     throw new Error("The catalogue colour explanation must appear above the architecture diagram");
   }
-  if (!html.includes("https://example.test/assets/data_atlas/Demo-Luxembourg-Population/index.html") ||
-      !html.includes("https://example.test/assets/data_atlas/Demo-Luxembourg-Population/explore.html")) {
+  if (!html.includes("https://example.test/assets/data_atlas/sample_data/population-demo.html") ||
+      !html.includes("https://example.test/assets/data_atlas/sample_data/population-map.html")) {
     throw new Error("publishing_demo files are not direct catalogue asset links");
   }
 });

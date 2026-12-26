@@ -61,6 +61,8 @@ website:
         menu:
           - href: /data-atlas/data_disciplines/
             text: Data Disciplines
+          - href: /data-atlas/data_fundamentals/
+            text: Data Fundamentals
           - href: /data-atlas/data_science_introduction/
             text: Data Science
           - href: /data-atlas/data_analytics_introduction/

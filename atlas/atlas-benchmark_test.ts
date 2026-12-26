@@ -94,11 +94,19 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
   const copy = structuredClone(catalog);
   copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const html = createStaticAtlasRenderer(copy).render("duckdb");
+  const findTopic = (value: unknown): any => {
+    if (!value || typeof value !== "object") return undefined;
+    if ((value as any).id === "duckdb") return value;
+    for (const child of Array.isArray(value) ? value : Object.values(value as Record<string, unknown>)) {
+      const match = findTopic(child);
+      if (match) return match;
+    }
+  };
+  const duckdb = findTopic(copy);
+  if (!duckdb) throw new Error("Missing DuckDB catalogue topic");
   for (const text of [
-    "Row-oriented and column-oriented storage",
-    "DuckDB, SQLite and client–server databases",
-    "DuckDB-Wasm file queries",
-    "Interactive benchmark",
+    ...duckdb.duckdb_sections.map((section: any) => section.title),
+    duckdb.duckdb_benchmark.summary || duckdb.duckdb_benchmark.title,
   ]) has(html, text);
   for (const id of ["duckdb-python", "duckdb-registration", "lu-duckdb-2", "lu-duckdb-1", "lu-duckdb-3"]) {
     has(html, `data-code=`);

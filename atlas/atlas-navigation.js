@@ -30,16 +30,16 @@ export function atlasBreadcrumb(data, id) {
 export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", index = {}, state = {}) {
   const all = data.pages;
   const isOpen = (kind, id, active) => state[kind]?.has(id) ? state[kind].get(id) : Boolean(query) || active;
-  const item = (page, label = page.name, className = "") => {
+  const item = (page, label = page.name, className = "", level = 2) => {
     const url = prototypeIds.has(page.id) ? `/__atlas-prototype/${page.id}/` : `/data-atlas/${page.id}/`;
-    return `<a${className ? ` class="${className}"` : ""} href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
+    return `<a${className ? ` class="${className}"` : ""} data-nav-level="${level}" href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
   };
   const fragment = (id) => {
     const owner = all.find((page) => page.fragments?.some((entry) => entry.id === id));
     const entry = owner?.fragments.find((value) => value.id === id);
     if (!entry) throw new Error(`Missing study topic: ${id}`);
     const url = prototypeIds.has(owner.id) ? `/__atlas-prototype/${owner.id}/` : `/data-atlas/${owner.id}/`;
-    return `<a data-atlas-example href="${escape(url)}#${escape(encodeURIComponent(id))}">${escape(entry.menu_title || entry.title)}</a>`;
+    return `<a data-nav-level="3" data-atlas-example href="${escape(url)}#${escape(encodeURIComponent(id))}">${escape(entry.menu_title || entry.title)}</a>`;
   };
   const active = all.find((page) => page.id === activeId);
   const chapterMarkup = (chapter) => {
@@ -49,12 +49,12 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
       (!query || (query === "ols" ? /\bols\b|ordinary least squares/.test(index[page.id] || "") : index[page.id]?.includes(query))));
     if (!shown.length) return "";
     const children = shown.filter((page) => page !== first);
-    if (!all.some((page) => page.chapter === chapter.id && page !== first)) return item(first, chapter.name, "atlas-direct-chapter");
+    if (!all.some((page) => page.chapter === chapter.id && page !== first)) return item(first, chapter.name, "atlas-direct-chapter", 1);
     const grouped = (rows) => {
       const done = new Set();
       return rows.map((page) => {
         const group = (chapter.lesson_groups || []).find((entry) => entry.lessons.includes(page.id));
-        if (!group) return item(page);
+        if (!group) return item(page, page.name, "", 2);
         if (done.has(group.id)) return "";
         done.add(group.id);
         const lessons = group.lessons.map((id) => rows.find((entry) => entry.id === id)).filter(Boolean);
@@ -62,8 +62,8 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         const fragments = [...new Set([...lessons.flatMap((entry) => entry.fragments?.map((value) => value.id) || []),
           ...(group.further_topics || [])])];
         const open = isOpen("groups", group.id, group.lessons.includes(activeId));
-        return `<details data-tree-group="${escape(group.id)}"${open ? " open" : ""}><summary>${heading ? item(heading, group.name) : escape(group.name)}</summary>${
-          lessons.filter((entry) => entry !== heading).map((entry) => item(entry, entry.menu_title || entry.name)).join("")
+        return `<details data-tree-group="${escape(group.id)}"${open ? " open" : ""}><summary data-nav-level="2">${heading ? item(heading, group.name, "", 2) : escape(group.name)}</summary>${
+          lessons.filter((entry) => entry !== heading).map((entry) => item(entry, entry.menu_title || entry.name, "", 3)).join("")
         }${fragments.length ? `<div class="studyGroup"><strong>Further study</strong>${fragments.map(fragment).join("")}</div>` : ""}</details>`;
       }).join("");
     };
@@ -73,26 +73,36 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         if (!rows.length) return "";
         const landing = all.find((page) => page.id === group.landing);
         if (!landing) throw new Error(`Missing group landing: ${group.landing}`);
-        if (all.filter((page) => page.group === group.landing).length === 1) return item(landing, group.name);
+        if (all.filter((page) => page.group === group.landing).length === 1) return item(landing, group.name, "", 2);
         const open = isOpen("groups", group.landing, active?.group === group.landing);
-        return `<details data-tree-group="${escape(group.landing)}"${open ? " open" : ""}><summary>${item(landing, group.name)}</summary>${
-          rows.filter((page) => group.include_landing_in_list || page.id !== group.landing).map((page) => item(page)).join("")
+        return `<details data-tree-group="${escape(group.landing)}"${open ? " open" : ""}><summary data-nav-level="2">${item(landing, group.name, "", 2)}</summary>${
+          rows.filter((page) => group.include_landing_in_list || page.id !== group.landing).map((page) => item(page, page.name, "", 3)).join("")
         }</details>`;
-      }).join("") + children.filter((page) => page.gap && !page.group).map((page) => item(page)).join("")
+      }).join("") + children.filter((page) => page.gap && !page.group).map((page) => item(page, page.name, "", 2)).join("")
       : grouped(children);
     const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
-    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary>${item(first, chapter.name)}</summary>${body}</details>`;
+    if (chapter.id === "tools") {
+      return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1" aria-label="${escape(chapter.name)}"><span class="atlas-tools-expander" aria-hidden="true"></span></summary>${body}</details>`;
+    }
+    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${item(first, chapter.name, "", 1)}</summary>${body}</details>`;
   };
   let previousGroup;
   const branches = data.chapters.map((chapter) => {
     const body = chapterMarkup(chapter);
     if (!body) return "";
     const group = chapter.navigation_group;
-    const heading = group && group !== previousGroup && group.toLowerCase() !== "data disciplines"
-      ? `<div class="atlas-tree-group" role="heading" aria-level="1">${escape(group)}</div>` : "";
+    let heading = "";
+    if (group && group !== previousGroup &&
+      group.toLowerCase() !== "data disciplines") {
+      const first = data.chapters.find((entry) => entry.navigation_group === group)?.landing;
+      const label = group.toLowerCase() === "tools and reference" ? "Tools" : group;
+      heading = first
+        ? `<div class="atlas-tree-group" role="heading" aria-level="1"><a data-nav-level="1" href="/data-atlas/${escape(first)}/">${escape(label)}</a></div>`
+        : `<div class="atlas-tree-group" role="heading" aria-level="1">${escape(label)}</div>`;
+    }
     previousGroup = group;
     return heading + body;
   }).join("");
   const root = all[0];
-  return `<div class="atlas-tree-group atlas-tree-root" role="heading" aria-level="1">${item(root, "Data Disciplines")}</div>` + branches;
+  return `<div class="atlas-tree-group" role="heading" aria-level="1">${item(root, root.name, "", 1)}</div>` + branches;
 }

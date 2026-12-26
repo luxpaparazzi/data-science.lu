@@ -6,6 +6,7 @@
 
 - **Never use Git, shell indirection, session logs, generated copies or guessed paths to read project files.** Open and edit workspace files directly with the workspace file tools.
 - **Never use session logs or transport logs to investigate ordinary project behavior.** Read the actual source, catalogue, test, CSS or script in the workspace.
+- Before executing jobs which could require permission state what you want to do and why it could require specific permissions.
 - **For every Atlas update, render first with the verified full Quarto workflow, wait for it to complete, then reload the shared Atlas preview.** Reload means regenerate and republish the Atlas preview, not merely call a browser reload on an unchanged tab.
 - **Do not stop at a browser reload, metadata check or partial render.** Verify the changed catalogue content in the generated files and in the live page after the render finishes.
 - Git and shell commands are for git status, diffs and explicitly needed build/test commands only; they are not file-reading tools.

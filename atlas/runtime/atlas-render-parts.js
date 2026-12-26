@@ -340,8 +340,7 @@ function projectFiles(v){
 }
 function publishingAssetUrl(path, allowedFiles=[]){
  if([project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].some(page=>page?.demo_path===path))return assetUrl(path);
- const assetRoots=all.map(page=>page.duckdb_benchmark?.path).filter(Boolean).map(asset=>asset.slice(0,asset.lastIndexOf('/')));
- const allowed=path.startsWith('sample_data/')||assetRoots.some(root=>root&&path.startsWith(root+'/'));
+ const allowed=path.startsWith('sample_data/');
  if(!allowed||!/^[/A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*$/.test(path)||path.split('/').some(part=>!part||part==='.'||part==='..'))
   throw new Error('Invalid catalogue sample path: '+path);
  return path.startsWith('sample_data/')?'/'+path:'/assets/data_atlas/'+path;

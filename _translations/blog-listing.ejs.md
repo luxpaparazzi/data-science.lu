@@ -13,6 +13,11 @@
     <div class="listing-description">
       <% if (item.description) { %><p><%= item.description %></p><% } %>
     </div>
+    <% if (item['atlas-hashtags'] && item['atlas-hashtags'].length) { %>
+    <div class="blog-hashtags" aria-label="Hashtags">
+      <% for (const hashtag of item['atlas-hashtags']) { %><a href="#hashtag=<%= encodeURIComponent(hashtag) %>" data-blog-filter="hashtag" data-value="<%= hashtag %>">#<%= hashtag %></a><% } %>
+    </div>
+    <% } %>
   </div>
   <% if (item['atlas-image']) { %>
   <a class="blog-image" href="<%= item.path %>"><img src="<%= item['atlas-image'] %>" alt="<%= item['atlas-image-alt'] || '' %>" loading="lazy" width="1000" height="1500"></a>

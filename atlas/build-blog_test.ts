@@ -31,6 +31,15 @@ Deno.test("catalogue traversal keeps grouped topics before chapter follow-ups", 
   }
 });
 
+Deno.test("blog cards render catalogue hashtags as filters", async () => {
+  const template = await Deno.readTextFile("_translations/blog-listing.ejs.md");
+  if (!template.includes('class="blog-hashtags"') ||
+      !template.includes('data-blog-filter="hashtag"') ||
+      !template.includes("item['atlas-hashtags']")) {
+    throw new Error("The blog listing must render and filter catalogue hashtags");
+  }
+});
+
 Deno.test("Atlas blog entries use selected statuses and editorial excerpts", async () => {
   const root = await Deno.makeTempDir();
   const write = async (path: string, value: string) => {

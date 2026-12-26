@@ -89,6 +89,32 @@ Deno.test("benchmark preserves the separate measurements, notes, methodology and
   }
 });
 
+Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplicate generic list", () => {
+  const copy = structuredClone(catalog);
+  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const html = createStaticAtlasRenderer(copy).render("duckdb");
+  for (const text of [
+    "Row-oriented and column-oriented storage",
+    "DuckDB, SQLite and client–server databases",
+    "DuckDB-Wasm file queries",
+    "DuckDB-Wasm and JavaScript performance",
+  ]) has(html, text);
+  for (const id of ["duckdb-python", "duckdb-registration", "lu-duckdb-2", "lu-duckdb-1", "lu-duckdb-3"]) {
+    has(html, `data-code=`);
+    has(html, id === "duckdb-python" ? "DuckDB SQL and Pandas groupby" :
+      id === "duckdb-registration" ? "Register the annual CSV in DuckDB-Wasm" :
+      id === "lu-duckdb-2" ? "CSV queries · Filtering and grouped aggregation" :
+      id === "lu-duckdb-1" ? "Parquet queries · Column selection and ranking" :
+      "CSV and Parquet validation with a full outer join");
+  }
+  has(html, '<details class="du-frame">');
+  has(html, 'href="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
+  has(html, 'src="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
+  if ((html.match(/<details class="fold"[^>]*data-section="sql"/g) ?? []).length !== 0) {
+    throw new Error("The DuckDB page must not append a duplicate generic SQL example list");
+  }
+});
+
 Deno.test("catalogue text and attributes are escaped", () => {
   const demo = topic("publishing-overview").publishing_demo;
   const html = renderDemo({

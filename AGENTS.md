@@ -92,6 +92,27 @@
 
 ### Verified Windows PowerShell commands
 
+#### Change workflow audit
+
+- Reuse the existing catalogue, renderer, styles and example controller before introducing any topic-specific or platform-specific implementation.
+- Do not rebuild, translate or restate supplied Atlas content in a second renderer. If catalogue fields appear inconsistent or insufficient, inspect `assets/data_atlas/infographics.json`, its supplied `SITEBUILDER.md` and `AGENTS.md`, and the existing offline reader first.
+- Ask for clarification instead of guessing when the supplied instructions conflict, omit a required behavior, or do not match the existing host renderer. Do not create a custom data model or special alignment as a workaround.
+- Run the normal Quarto render once and allow all configured pre- and post-render scripts to finish. Do not delete `_site`, stop or restart the existing preview server, copy generated files manually or add a second publisher.
+- Verify the actual browser page, including desktop and narrow layouts, standard code-box controls, contrast, saved and live results, navigation and direct links. Do not infer UI correctness from static HTML or tests alone.
+- If a full render fails, fix the standard build or environment prerequisite only; do not bypass the failing post-render script or replace it with a manual process.
+
+Atlas and site updates have one source of truth: `assets/data_atlas/infographics.json` and the supplied Atlas assets and instructions. Do not maintain a second hand-written catalogue, duplicate page renderer or manual post-render translation. The Quarto post-render scripts publish the direct Atlas pages, search data, assets and redirects automatically.
+
+For every integrated Atlas or site change, use this process:
+
+1. Edit only the site-owned source or host integration file identified by the task; preserve supplied Atlas files unchanged.
+2. Run `quarto render --no-execute` once. Wait for its post-render scripts to finish; do not add, stop or restart a preview server merely because a normal render is running.
+3. Refresh the existing preview at `http://127.0.0.1:18765/`; do not start another server or clear `_site` for ordinary content updates.
+4. Run focused tests for the changed host surface, then the consolidated validation command once if the change affects the integrated site.
+5. Complete the task only after confirming the existing preview remains listening and returns HTTP 200 for the homepage and the changed direct page. A completed Quarto render must never be reported as preview-ready until this check passes.
+
+Never use a second publisher, stop the preview process, delete `_site`, or manually copy generated pages to make a render appear. Generated `_site` content must appear only through the normal Quarto pre-/post-render pipeline.
+
 After one go-ahead, complete the requested work and checks autonomously. The user's time matters: minimize approval prompts throughout the task, not just during validation.
 
 - Use built-in file, search and edit tools for repository inspection and changes. Do not launch PowerShell, Node, Python or Git merely to read, search, summarize or manipulate project files when those tools can do the job.

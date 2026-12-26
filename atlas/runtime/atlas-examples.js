@@ -8,6 +8,8 @@
   let active;
   let sqlWorker;
   let activeSql;
+  let duckLab;
+  let activeDuck;
   let highlighter;
   let highlightingFailed = false;
   let plotlyReady;
@@ -426,7 +428,189 @@
         fullscreen.title = label;
       });
 
-      if (language === "Python") {
+      if (language === "SQL" && example.dialect === "DuckDB" && example.runner === "duckdb-wasm") {
+        const title = header.querySelector("b").textContent.replace(/ · DuckDB$/, "");
+        const original = code.textContent;
+        code.textContent = original;
+        const pre = code.parentElement;
+        pre.className = "atlas-editor-highlight";
+        pre.setAttribute("aria-hidden", "true");
+        const wrapper = doc.createElement("div");
+        wrapper.className = "atlas-editor-wrapper";
+        const editor = doc.createElement("textarea");
+        editor.className = "atlas-code-editor";
+        editor.value = original;
+        editor.setAttribute("aria-label", `Editable DuckDB SQL: ${title}`);
+        editor.setAttribute("spellcheck", "false");
+        pre.replaceWith(wrapper);
+        wrapper.append(pre, editor);
+        installLineNumbers(snippet, wrapper, editor, pre);
+        codeSizeObserver.observe(wrapper);
+        const entry = { id: editors.length, revision: 0, editor, code, wrapper, language: "sql" };
+        editors.push(entry);
+        highlight(entry);
+        const live = doc.createElement("div");
+        live.className = "liveDuck";
+        live.setAttribute("aria-live", "polite");
+        const status = doc.createElement("p");
+        status.className = "snippetStatus";
+        status.setAttribute("role", "status");
+        status.hidden = true;
+        const run = doc.createElement("button");
+        run.type = "button";
+        run.className = "runDuck";
+        run.textContent = "Run SQL";
+        run.dataset.demo = example.duckdb_demo;
+        const reset = doc.createElement("button");
+        reset.type = "button";
+        reset.className = "atlas-reset-example";
+        reset.textContent = "Reset example";
+        reset.hidden = true;
+        header.insertBefore(run, fullscreen);
+        header.insertBefore(reset, run);
+        snippet.append(live, status);
+        const showRows = (rows) => {
+          live.replaceChildren();
+          if (!rows.length) {
+            const empty = doc.createElement("p");
+            empty.textContent = "No rows returned.";
+            live.append(empty);
+            return;
+          }
+          const table = doc.createElement("table");
+          const head = doc.createElement("thead");
+          const headRow = doc.createElement("tr");
+          for (const key of Object.keys(rows[0])) {
+            const th = doc.createElement("th");
+            th.scope = "col";
+            th.textContent = key;
+            headRow.append(th);
+          }
+          head.append(headRow);
+          table.append(head);
+          const body = doc.createElement("tbody");
+          for (const row of rows.slice(0, 100)) {
+            const tr = doc.createElement("tr");
+            for (const key of Object.keys(row)) {
+              const td = doc.createElement("td");
+              td.textContent = row[key] === null ? "NULL" : String(row[key]);
+              tr.append(td);
+            }
+            body.append(tr);
+          }
+          table.append(body);
+          live.append(table);
+          if (rows.length > 100) {
+            const notice = doc.createElement("p");
+            notice.textContent = "Showing the first 100 rows.";
+            live.append(notice);
+          }
+        };
+        const clearResult = () => {
+          live.replaceChildren();
+          status.hidden = true;
+        };
+        editor.addEventListener("input", () => {
+          highlight(entry);
+          clearResult();
+          status.hidden = false;
+          status.textContent = "Edited SQL · Run SQL to refresh the result.";
+          reset.hidden = editor.value === original;
+        });
+        reset.addEventListener("click", () => {
+          editor.value = original;
+          editor.scrollTop = editor.scrollLeft = 0;
+          reset.hidden = true;
+          clearResult();
+          highlight(entry);
+          editor.focus({ preventScroll: true });
+          status.hidden = false;
+          status.textContent = "Original SQL restored.";
+        });
+        copy.addEventListener("click", async (event) => {
+          event.stopPropagation();
+          try {
+            await navigator.clipboard.writeText(editor.value);
+            copy.textContent = "Copied";
+          } catch (error) {
+            console.error("Could not copy edited DuckDB SQL", error);
+            editor.focus();
+            editor.select();
+            copy.textContent = "Selected";
+          }
+          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+        });
+        run.addEventListener("click", async () => {
+          if (activeDuck) {
+            status.hidden = false;
+            status.textContent = "Another DuckDB example is running.";
+            return;
+          }
+          if (location.protocol === "file:") {
+            status.hidden = false;
+            status.textContent = "The saved result is available offline. Use the HTTP reader to execute SQL.";
+            return;
+          }
+          if (!editor.value.trim()) {
+            status.hidden = false;
+            status.textContent = "Enter a SQL query.";
+            return;
+          }
+          activeDuck = true;
+          run.disabled = true;
+          clearResult();
+          status.hidden = false;
+          status.textContent = duckLab ? "Running SQL…" : "Loading DuckDB-Wasm and Parquet support…";
+          try {
+            if (!duckLab) {
+              const origin = doc.defaultView.location.origin;
+              const vendor = new URL("/assets/data_atlas/Demo-Luxembourg-Population/vendor/", origin);
+              const demo = new URL("/assets/data_atlas/Demo-Luxembourg-Population/", origin);
+              const [{ engineURL }, duck, helper] = await Promise.all([
+                import(new URL("load-engine.js", demo).href),
+                import(new URL("duckdb.js", vendor).href),
+                import(new URL("/assets/data_atlas/duckdb/atlas-files.mjs", origin).href),
+              ]);
+              let engine;
+              engine = await engineURL((progress) => {
+                status.textContent = progress.phase + (progress.done ? ` (${progress.done}/${progress.size})` : "");
+              });
+              const worker = new Worker(new URL("duckdb-browser-mvp.worker.js", vendor));
+              const db = new duck.AsyncDuckDB(new duck.VoidLogger(), worker);
+              try {
+                await db.instantiate(engine.url);
+                const con = await db.connect();
+                const repo = new URL("extensions", vendor).href.replaceAll("'", "''");
+                await con.query("SET custom_extension_repository='" + repo + "'");
+                await con.query("LOAD parquet");
+                const runSql = helper.createRunner(db, con,
+                  new URL("/assets/data_atlas/", origin));
+                duckLab = {
+                  run: runSql,
+                  stop: () => { try { con.close(); } catch {} worker.terminate(); },
+                };
+              } catch (error) {
+                worker.terminate();
+                throw error;
+              } finally {
+                URL.revokeObjectURL(engine.url);
+              }
+            }
+            const rows = await duckLab.run(example.duckdb_demo, editor.value);
+            live.replaceChildren();
+            showRows(rows);
+            status.textContent = "Query complete.";
+          } catch (error) {
+            if (duckLab) { try { duckLab.stop(); } catch {} }
+            duckLab = undefined;
+            status.textContent = `Query failed. ${error.message || error} · Edit or reset the SQL and retry.`;
+          } finally {
+            activeDuck = false;
+            run.disabled = false;
+          }
+        });
+        panel.append(output);
+      } else if (language === "Python") {
         const runnable = snippet.dataset.browserRunnable === "true" && !externalRuntime;
         const title = example.title;
         const topic = snippet.closest("#content > section")?.getAttribute("aria-label");

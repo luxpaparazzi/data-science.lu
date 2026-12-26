@@ -72,6 +72,7 @@ const readerCss = (await Deno.readTextFile(new URL("./runtime/atlas-reader.css",
 const toolsCss = await Deno.readTextFile(new URL("./runtime/atlas-tools.css", import.meta.url));
 const experimentsCss = await Deno.readTextFile(new URL("./runtime/atlas-experiments.css", import.meta.url));
 const benchmarkCss = await Deno.readTextFile(new URL("./runtime/atlas-benchmark.css", import.meta.url));
+const duckCss = await Deno.readTextFile(new URL("../assets/data_atlas/duckdb/reader.css", import.meta.url));
 const integrationCss = (await Deno.readTextFile(new URL("./runtime/atlas-integration.css", import.meta.url)))
   .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -120,7 +121,7 @@ const versionSources = await Promise.all([
 ].map((file) => Deno.readTextFile(new URL(file, import.meta.url))));
 const versionBytes = new TextEncoder().encode(JSON.stringify([
   source, deltas, pythonResults, sqlResults, pageSource, versionSources,
-  readerCss, toolsCss, experimentsCss, benchmarkCss, integrationCss,
+  readerCss, toolsCss, experimentsCss, benchmarkCss, duckCss, integrationCss,
 ]));
 const versionDigest = await crypto.subtle.digest("SHA-256", versionBytes);
 const assetVersion = [...new Uint8Array(versionDigest)].map((byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, 16);
@@ -140,7 +141,7 @@ await Deno.copyFile(new URL("./atlas-navigation.js", import.meta.url), new URL("
 await Deno.copyFile(new URL("./runtime/atlas-pageviews.js", import.meta.url), new URL("atlas-pageviews.js", root));
 await Deno.writeTextFile(new URL("search.json", root), JSON.stringify(search));
 await Deno.writeTextFile(new URL("atlas-page-reader.css", root),
-  `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${readerCss}\n${integrationCss}\n}\n`);
+  `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${duckCss}\n${readerCss}\n${integrationCss}\n}\n`);
 for (const [index, topic] of topics.entries()) {
   const examples = renderer.pages[index].examples ?? [];
   const results = (source: Record<string, unknown>) => Object.fromEntries(examples

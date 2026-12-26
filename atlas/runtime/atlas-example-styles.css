@@ -72,7 +72,8 @@
       .atlas-sample-setup summary:hover, .atlas-sample-setup summary:focus-visible {
         background: #365266; color: white; }
       .atlas-setup-popup { position: fixed; z-index: 100; width: min(34rem, calc(100vw - 20px));
-        border: 2px solid #e6c344; border-radius: 5px; box-shadow: 0 5px 16px #0005; background: #272822; }
+        border: 2px solid #e6c344; border-radius: 5px; box-shadow: 0 5px 16px #0005;
+        background: #12354c; color: #f4f9ff; }
       .atlas-editor-wrapper { position: relative; min-width: 0; align-self: start; background: #272822; }
       #content .snippet pre.atlas-editor-highlight, .atlas-code-editor {
         margin: 0; padding: 9px; border: 0; border-radius: 0;

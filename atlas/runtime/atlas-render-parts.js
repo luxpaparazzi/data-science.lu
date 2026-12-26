@@ -149,20 +149,45 @@ function fold(label,body,tech=''){
  const title=esc(label);
  return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+(wanted.has(tech)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
-function examples(v,i){
- if(!v.examples?.length)return '';
- const snippet=({e,k})=>{
+function sanitizeDuckBody(body){
+ if(!body)return '';
+ return String(body)
+  .replace(/<\/?(?:script|iframe|object|embed)\b[^>]*>/gi,'')
+  .replace(/\s(?:on[a-z]+|style)\s*=\s*(["']).*?\1/gi,'')
+  .replace(/(?:href|src)\s*=\s*(["'])javascript:[\s\S]*?\1/gi,'');
+}
+function duckChapter(v,i){
+ const benchmark=v.duckdb_benchmark;
+ const body=(v.duckdb_sections||[]).map(part=>{
+  const partBody=sanitizeDuckBody(part.body);
+  return `<div class="du-unit"><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${examplesForIds(v,i,part.example_ids)}</div>`;
+ }).join('');
+ const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><a class="btn" target="_blank" rel="noopener" href="/assets/data_atlas/${esc(benchmark.path)}">Open interactive benchmark</a><details class="du-frame"><summary>Benchmark controls and saved results</summary><iframe loading="lazy" title="${esc(benchmark.title)}" src="/assets/data_atlas/${esc(benchmark.path)}"></iframe></details></div>`:'';
+ return `<div class="du-chapter">${body}${bench}</div>`;
+}
+function exampleSnippet(v,i,e,k){
   if(e.saved_plot&&!/^sample_data\/population_plots\/[a-zA-Z0-9_-]+\.svg$/.test(e.saved_plot))
    throw new Error(`Invalid saved plot path for ${v.id}: ${e.saved_plot}`);
   const saved=e.saved_plot?'<div class="savedOutput"><img loading="lazy" src="'+esc(sampleUrl(e.saved_plot))+'" alt="'+esc(e.title)+'"></div>':
-   e.saved_text?'<div class="savedOutput"><pre>'+esc(e.saved_text)+'</pre></div>':'';
+   e.saved_text?'<div class="savedOutput"><pre>'+esc(e.saved_text)+'</pre></div>':
+   e.saved_rows?.length?'<div class="savedOutput"><b>Saved result</b><table><thead><tr>'+Object.keys(e.saved_rows[0]).map(key=>'<th scope="col">'+esc(key)+'</th>').join('')+'</tr></thead><tbody>'+e.saved_rows.map(row=>'<tr>'+Object.keys(row).map(key=>'<td>'+esc(row[key])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
   return `${projectNav(v,e)}<div class="snippet"${e.id&&!stepMap.has(v.id+'\0'+e.id)?` id="${esc(e.id)}"`:''}${e.language==='Python'?` data-browser-runnable="${e.browser_runnable===true}"${e.browser_reason?` data-browser-reason="${esc(e.browser_reason)}"`:''}`:''}><div class="codehead"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.guide?'<p class="exampleGuide">'+esc(e.guide)+'</p>':''}${e.setup?.trim()?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre>${saved}</div>${e.interpretation?'<p class="interpretation"><b>Interpretation:</b> '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="dialect-note">'+esc(e.dialect_note)+'</p>':''}${documentation(e)}`;
- };
+}
+function examplesForIds(v,i,ids){
+ if(!ids?.length)return '';
+ return ids.map(id=>{
+  const k=v.examples?.findIndex(e=>e.id===id);
+  if(k<0)throw new Error(`Missing example ${id} in ${v.id}`);
+  return exampleSnippet(v,i,v.examples[k],k);
+ }).join('');
+}
+function examples(v,i){
+ if(!v.examples?.length)return '';
  let contextShown=false;
  return globalThis.groupAtlasExamples(catalog,v).map(({section,project:inProject,label,technology,list})=>{
   const context=!inProject&&!contextShown&&list.some(({e})=>e.demo_role==='additional')
    ?(contextShown=true,'<p>'+esc(v.additional_context||'These examples use other inputs.')+'</p>'):'';
-  return '<details class="fold" data-section="'+esc(section)+'" data-tech="'+esc(technology)+'"'+(wanted.has(technology)?' open':'')+'><summary>'+esc(label)+'</summary>'+context+list.map(snippet).join('')+'</details>';
+  return '<details class="fold" data-section="'+esc(section)+'" data-tech="'+esc(technology)+'"'+(wanted.has(technology)?' open':'')+'><summary>'+esc(label)+'</summary>'+context+list.map(({e,k})=>exampleSnippet(v,i,e,k)).join('')+'</details>';
  }).join('');
 }
 function headline(v,tag='div'){
@@ -368,7 +393,9 @@ function renderTopic(v,i){
   const cards=v.id===catalog.tool_directory.subject?'':furtherCards(v);
   html=v.id===catalog.tool_directory.subject?headline(v)+lessonContext(v)+notesFor(v,true)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+lessonContext(v)+cards+followUp(v)+notesFor(v,true)+references(v)+'</div></details>';
  }else{
-  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+example+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+examples(v,i)+references(v);
+  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'');
+  if(v.duckdb_sections) html+=duckChapter(v,i)+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
+  else html+=example+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+examples(v,i)+references(v);
   const used=new Set([...(v.hotspots||[]).map(spot=>spot.target),...(v.worked_example?.hotspots||[]).map(spot=>spot.target),...(v.method_links||[]).map(item=>item.target),v.next_step?.target]);
   const related=v.id===catalog.workflow_map?.source?[]:(v.related||[]).filter(id=>{
    const page=byId.get(id);if(!page)throw new Error(`Unknown related Atlas topic ${id}`);

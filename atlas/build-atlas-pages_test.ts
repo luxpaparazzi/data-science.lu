@@ -60,6 +60,41 @@ Deno.test("Atlas titles open branches without collapsing them; arrows toggle the
   }
 });
 
+Deno.test("Tools stays open when rendering and collapsing the tree", async () => {
+  const data = {
+    chapters: [{ id: "tools", name: "Tools", landing: "tools-overview", show_groups: true,
+      navigation_group: "Tools and reference", groups: [{ name: "Python", landing: "python-overview" }] }],
+    pages: [
+      { id: "tools-overview", name: "Tools", chapter: "tools" },
+      { id: "python-overview", name: "Python", chapter: "tools", group: "python-overview" },
+    ],
+  };
+  for (const [query, state] of [
+    ["", {}],
+    ["", { chapters: new Map([["tools", false]]) }],
+    ["python", { chapters: new Map([["tools", false]]) }],
+  ] as const) {
+    const html = renderAtlasNavigation(data, "unrelated", new Set(), query, { "python-overview": "python" }, state);
+    if (!html.includes('<details data-tree-chapter="tools" open>')) {
+      throw new Error("Tools must remain open regardless of topic, saved state or search");
+    }
+  }
+
+  const source = await Deno.readTextFile("atlas/atlas-page.js");
+  const body = source.match(/document\.querySelector\("#toggle"\)\.addEventListener\("click", \(\) => \{([\s\S]*?)\n\}\);/)?.[1];
+  if (!body) throw new Error("Missing Atlas expand/collapse handler");
+  const tools = { dataset: { treeChapter: "tools" }, open: true };
+  const group = { dataset: { treeGroup: "python-overview" }, open: true };
+  const tree = { querySelectorAll: () => [tools, group] };
+  const state = { roots: new Map(), chapters: new Map(), groups: new Map() };
+  const collapse = new Function("tree", "searchInput", "searchState", "navigationState",
+    `let expanded = true; return () => {${body}\n};`)(tree, { value: "" }, state, state);
+  collapse();
+  if (!tools.open || group.open || state.groups.get("python-overview") !== false) {
+    throw new Error("Collapse all must retain the Tools root while closing its groups");
+  }
+});
+
 Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const renderer = createStaticAtlasRenderer(catalog);
@@ -76,7 +111,7 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
   const tools = html.indexOf('<details data-tree-chapter="tools"');
   const finalDiscipline = html.lastIndexOf('<details data-tree-chapter="machine-learning"');
   if (root < 0 || finalDiscipline < root || tools < finalDiscipline ||
-      !html.includes('class="atlas-tree-group" role="heading" aria-level="1">Shared methods</div>') ||
+      !html.includes('>Shared methods</a></div>') ||
       !html.includes('data-nav-id="tools-overview"') ||
       html.includes('Tools and reference')) {
     throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
@@ -103,7 +138,7 @@ Deno.test("Atlas navigation gives v243 topics one home and groups the chapters",
       !html.includes('data-nav-id="data_analytics_introduction"') ||
       (html.match(/data-nav-id="exploratory_data_analysis"/g) ?? []).length !== 1 ||
       (html.match(/data-nav-id="time_series_visualization"/g) ?? []).length !== 1 ||
-      !html.includes('<summary><a href="/data-atlas/exploratory_data_analysis/"')) {
+      !html.includes('href="/data-atlas/exploratory_data_analysis/" data-nav-id="exploratory_data_analysis"')) {
     throw new Error("Incorrect v243 chapter navigation, topic placement or section heading");
   }
   const breadcrumb = atlasBreadcrumb(navigation, "time_series_forecasting");

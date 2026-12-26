@@ -80,10 +80,10 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         }</details>`;
       }).join("") + children.filter((page) => page.gap && !page.group).map((page) => item(page, page.name, "", 2)).join("")
       : grouped(children);
-    const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
     if (chapter.id === "tools") {
-      return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1" aria-label="${escape(chapter.name)}"><span class="atlas-tools-expander" aria-hidden="true"></span></summary>${body}</details>`;
+      return `<details data-tree-chapter="${escape(chapter.id)}" open><summary data-nav-level="1" aria-label="${escape(chapter.name)}"><span class="atlas-tools-expander" aria-hidden="true"></span></summary>${body}</details>`;
     }
+    const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
     return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${item(first, chapter.name, "", 1)}</summary>${body}</details>`;
   };
   let previousGroup;
@@ -94,10 +94,10 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     let heading = "";
     if (group && group !== previousGroup &&
       group.toLowerCase() !== "data disciplines") {
-      const first = data.chapters.find((entry) => entry.navigation_group === group)?.landing;
+      const first = all.find((page) => page.id === data.chapters.find((entry) => entry.navigation_group === group)?.landing);
       const label = group.toLowerCase() === "tools and reference" ? "Tools" : group;
       heading = first
-        ? `<div class="atlas-tree-group" role="heading" aria-level="1"><a data-nav-level="1" href="/data-atlas/${escape(first)}/">${escape(label)}</a></div>`
+        ? `<div class="atlas-tree-group" role="heading" aria-level="1">${item(first, label, "", 1)}</div>`
         : `<div class="atlas-tree-group" role="heading" aria-level="1">${escape(label)}</div>`;
     }
     previousGroup = group;

@@ -713,6 +713,7 @@ document.querySelector("#toggle").addEventListener("click", () => {
   expanded = !expanded;
   const state = searchInput.value.trim() ? searchState : navigationState;
   tree.querySelectorAll("details[data-tree-root], details[data-tree-chapter], details[data-tree-group]").forEach((details) => {
+    if (details.dataset.treeChapter === "tools") return;
     details.open = expanded;
     const chapter = details.dataset.treeChapter;
     const root = details.dataset.treeRoot;

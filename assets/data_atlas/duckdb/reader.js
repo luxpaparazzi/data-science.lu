@@ -11,7 +11,7 @@ function duckResult(rows, label) {
     const tr=table.insertRow();
     for(const key of keys){
       const cell=document.createElement(i?'td':'th');
-      cell.textContent=i?String(row[key]??'NULL'):key;
+      cell.textContent=i?(key==='average_age' && typeof row[key]==='number'?row[key].toFixed(2):String(row[key]??'NULL')):key;
       tr.append(cell);
     }
   }
@@ -23,7 +23,7 @@ function installDuckLab(root){
   if(!root)return;
   let lab, busy=false;
   const buttons=[...root.querySelectorAll('.runDuck')];
-  const clear=box=>box.querySelector('.liveDuck').replaceChildren();
+  const clear=box=>{box.querySelector('.liveDuck').replaceChildren();box.querySelector(':scope > .interpretation')?.remove();};
   root.addEventListener('input',event=>{
     const box=event.target.closest('.snippet');
     if(!box?.querySelector('.runDuck'))return;
@@ -53,8 +53,13 @@ function installDuckLab(root){
     status.textContent=lab?'Running SQL…':'Loading DuckDB-Wasm and Parquet support…';
     try{
       lab??=await (await import('./standalone.mjs')).start();
-      const rows=await lab.run(event.target.dataset.demo,sql);
+      const setup=box.querySelector('.inputs textarea')?.value??box.querySelector('.inputs pre code')?.textContent??'';
+      const rows=await lab.run(event.target.dataset.demo,sql,setup);
       box.querySelector('.liveDuck').append(duckResult(rows,'Browser result'));
+      if(!field){
+        const note=box.nextElementSibling.querySelector('.interpretation');
+        if(note)box.querySelector('.snippetStatus').before(note.cloneNode(true));
+      }
       status.textContent='Query complete.';
     }catch(error){
       lab?.stop(); lab=null;

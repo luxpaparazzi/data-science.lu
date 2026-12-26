@@ -1,4 +1,50 @@
-# v250 · DuckDB and browser benchmark
+## v253 · Inline benchmarks and related links
+
+Apply this to both the generated HTML and the client renderer. The reference implementation is in atlas-reader.js and atlas-reader.css. Adapt the selectors to the hosted article container. Deploy both benchmark viewers with their matching CSS, JavaScript and companion assets.
+
+- Give each benchmark one closed native details element with class atlasBenchmark, a data-viewer path and a keyboard-accessible summary. Remove the separate launch button and repeated heading. Keep the comparison, methods and limitations visible.
+- In DuckDB, resolve duckdb_benchmark.path under /assets/data_atlas/ and use id duckdb-benchmark. The summary reads “Interactive benchmark — DuckDB-Wasm vs JavaScript”.
+- In Parquet and Dashboard Performance, use benchmark.viewer and id clinic-performance. In the seven related entries use benchmark_link.viewer. Use the same viewer in the publishing overview. Resolve these paths to /sample_data/clinic_benchmark.html. The summary reads “Interactive benchmark — Three million simulated visits”. Keep the methodology link and CSV downloads. Link to the DuckDB comparison in its lesson when referring to the population test.
+- On first expansion only, create a titled iframe with embed=atlas in its query string. Retain the frame on collapse. Fit the frame to its content with ResizeObserver and provide a scrollable fallback. Use the saved results immediately. Only Run locally starts the SQL runtime. Preserve Reset / stop and keep the standalone viewer available to existing demo URLs.
+- Route #duckdb-benchmark and #clinic-performance to the owning lesson, expand ancestors and the target, then scroll to the summary. Handle initial navigation and later fragment changes. These are also the print links on pages 359 and 379.
+- Use ordinary descriptive links for navigation, source files and downloads. Show each destination once per context. Preserve different report modes and settings. Reserve buttons for actions. Keep visible keyboard focus.
+- Run quality-checks/verify-v253.py with Python Playwright and CHROMIUM set to Chromium. Repeat on the hosted build at 390 and 1380 px. Check all ten panels, deep links, saved results, reopening, the quick run and reset. Run the website contract tests in the sitebuilder project.
+
+### Release audit against v252
+
+All 210 catalogue entries are unchanged. No new or substantively changed lessons, measurements or conclusions. No publication date, blog, sitemap lastmod, structured date or IndexNow updates arise from this work. Preserve pending changes since the last successful production deployment. Earlier release decisions below refer only to their named baselines.
+
+## Retained v252 integration requirements
+
+Apply these rules to all Atlas routes and translated wrappers. The catalogue remains authoritative. Deploy its matching static fragments, reader, styles, demo files and runtime adapter together.
+
+### Contextual workflows
+
+Remove the lesson Workflow disclosure and its repeated nine-stage list from the desktop and mobile templates. Keep the nine-stage map on Data Disciplines and The Data Science Workflow, including their accessible text and existing links. Keep the separate eight-step applied project and dashboard guide intact.
+
+For each contextual_workflow entry, resolve its one-based stage against workflow_map.stage_definitions. Use the stage label and target, followed by application as plain text. Link to the canonical target except on the target itself. Show the rows once below the concept explanation and before examples. Put Further Reading rows inside the collection, above the articles. Stack label and text on phones. Do not generate a second list from workflow_stages, expanded or the old navigator. Hydrate static content in place.
+
+### Bidirectional implementation links
+
+Use implementation_guides.bi and .ds in infographics.json. The matching demo.js and demo.css drive both Luxembourg Population pages. Rebuild the atlasGuides constant from this field if the source changes. The five fragments are #analyse, #present, #compare-js, #compare-parquet and #explore. Place documentation links in #tip after the How it works explanation at initial load and every method or SQL status change. Allow wrapping. Keep links available before and after DuckDB activation. The DuckDB link opens /data-atlas/duckdb/. Preserve current filters by opening linked material in a new tab.
+
+After the workflow rows, resolve each implementation_links page_id to its public_path plus settings for the hosted site. Use demo_path plus settings inside the ZIP. Keep both demo variants clearly labelled and deduplicate only exact page and settings matches. Preserve exercise-specific URLs. Test all 32 pairs across both directions and all ten method views, including a direct load, method switch and SQL activation. Do not start a worker when following a theory link.
+
+### Quiet dates and title focus
+
+Use only the sitemap date. Resolve editorial.sitemap_lastmod_on when present, otherwise editorial.last_major_update_on. If absent or null, omit the complete date element and separator. Show Last updated: DD.MM.YYYY once in the reader, topic header and blog card. Keep the time element's datetime, XML and structured dates in ISO format. Preserve the catalogue's internal creation, provenance, status and chronological sorting. Never use a build date or infer a missing update date from creation. Do not surface archive, split or publication labels.
+
+Use regular 0.75rem text with adequate contrast, right aligned on the title row where it fits and below on mobile. Keep heading focus for assistive technology. Suppress the inset outline only on static route headings with tabindex=-1. Preserve visible focus on all controls, links and expandable summaries. Remove stale injected headings when hydrating. Compare the 140 visible dates and 70 omissions with the 210 canonical sitemap records.
+
+### Publication review
+
+Against v251, DuckDB is the only major update. Preserve creation on 25.12.2026 and use 26.12.2026 for the new browser query and explanation. Keep a single updated blog entry. No new or removed canonical pages. The contextual links summarise existing methods. Navigation, styling, date formatting, generated files and documentation alone have no publication effect. Keep the full sitemap and existing Google Search Console integration.
+
+Compare page-level teaching fields against the last successful production deployment on indexnow-state. Preserve pending changes and migrate the prior baseline before changing field selection. Review new substantive exercises and results. Exclude generated markers, context navigation, link targets, style and labels. Do not hash the catalogue or a complete lesson. Hold unexpected mass changes for diagnosis. Submit only qualifying URLs after successful deployment. This ZIP does not deploy or notify search engines.
+
+# v252 · DuckDB and browser benchmark
+
+Show Tools → DuckDB immediately after SQL. Nest DuckDB-Wasm as an anchor in the existing lesson. The new patient SQL demo is the only substantive change relative to v251.
 
 Follow [the current sitebuilder instructions](../SITEBUILDER.md). Keep the existing demo runtime and saved measurements. Publish the revised benchmark page, script and stylesheet together. The main DuckDB lesson uses a separate database instance for editable SQL. Load each runtime only when requested. Preserve deployment-based publication review and the existing demo dates.
 

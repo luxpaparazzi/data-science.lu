@@ -18,7 +18,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   const labels = {
     en: {
       share: "Share", shareImage: "Share image and link", shareLink: "Share link",
-      copy: "Copy link", copied: "Link copied.", png: "Open PNG", svg: "Open SVG",
+      copy: "Copy link", copied: "Link copied.", png: "PNG", svg: "SVG",
       preparing: "Preparing image…",
       loadError: "Could not load the image; use the download link and copy the topic link.",
       copyError: "Could not copy the link. Select and copy it below.",
@@ -39,7 +39,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     },
     fr: {
       share: "Partager", shareImage: "Partager l’image et le lien", shareLink: "Partager le lien",
-      copy: "Copier le lien", copied: "Lien copié.", png: "Ouvrir le PNG", svg: "Ouvrir le SVG",
+      copy: "Copier le lien", copied: "Lien copié.", png: "PNG", svg: "SVG",
       preparing: "Préparation de l’image…",
       loadError: "Impossible de charger l’image ; utilisez le lien de téléchargement et copiez le lien du sujet.",
       copyError: "Impossible de copier le lien. Sélectionnez-le ci-dessous.",
@@ -60,7 +60,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     },
     de: {
       share: "Teilen", shareImage: "Bild und Link teilen", shareLink: "Link teilen",
-      copy: "Link kopieren", copied: "Link kopiert.", png: "PNG öffnen", svg: "SVG öffnen",
+      copy: "Link kopieren", copied: "Link kopiert.", png: "PNG", svg: "SVG",
       preparing: "Bild wird vorbereitet…",
       loadError: "Das Bild konnte nicht geladen werden; nutzen Sie den Download und kopieren Sie den Themenlink.",
       copyError: "Der Link konnte nicht kopiert werden. Markieren und kopieren Sie ihn unten.",

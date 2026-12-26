@@ -33,7 +33,13 @@ const renderDemo = (demo: unknown) => {
   return renderer.render("publishing-overview");
 };
 
-Deno.test("publishing demo and every related topic link to the lesson and standalone applications", async () => {
+function checkInlineViewer(html: string, path: string) {
+  has(html, `data-viewer="/${path}"`);
+  has(html, "<summary>Interactive benchmark — Three million simulated visits</summary>");
+  if (html.includes(`href="/${path}"`)) throw new Error("Duplicate benchmark launch link");
+}
+
+Deno.test("publishing demo and related topics embed the clinic viewer and preserve other links", async () => {
   const demo = topic("publishing-overview").publishing_demo;
   const html = renderDemo(demo);
   for (const group of demo.groups) {
@@ -46,7 +52,8 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
       .find((item) => item.demo_path === file.path);
     const published = page ? page.public_path.replace(/\/?$/, "/") :
       file.path.startsWith("sample_data/") ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
-    has(html, `href="${published}">${esc(file.name)}</a>`);
+    if (file.path === "sample_data/clinic_benchmark.html") checkInlineViewer(html, file.path);
+    else has(html, `href="${published}">${esc(file.name)}</a>`);
     if (!(await Deno.stat(`assets/data_atlas/${file.path}`)).isFile) throw new Error(`Missing ${file.path}`);
   }
   has(html, `/data-atlas/${demo.benchmark}/`);
@@ -54,7 +61,7 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
     has(output, link(item.benchmark_link.target, item.benchmark_link.label));
-    has(output, `href="/${item.benchmark_link.viewer}"`);
+    checkInlineViewer(output, item.benchmark_link.viewer);
     if (!(await Deno.stat(`assets/data_atlas/${item.benchmark_link.viewer}`)).isFile) throw new Error("Missing benchmark viewer");
   }
   if (benchmarkMarkup({}, link) !== "") throw new Error("Unexpected empty topic output");
@@ -67,7 +74,7 @@ Deno.test("benchmark preserves the separate measurements, notes, methodology and
     has(html, esc(text));
   }
   has(html, `<p>${b.rows} rows · ${b.runs} rounds</p>`);
-  has(html, 'href="/sample_data/clinic_benchmark.html" target="_blank" rel="noopener noreferrer"');
+  checkInlineViewer(html, b.viewer);
   has(html, 'href="/sample_data/clinic_browser_results.csv" download');
   has(html, 'href="/sample_data/clinic_benchmark_results.csv" download');
   for (const path of [b.viewer, b.browser_file, b.server_file]) {

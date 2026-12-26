@@ -30,7 +30,7 @@ export function benchmarkMarkup(topic, topicLink) {
   const sections = [];
   const related = topic.benchmark_link;
   if (related) {
-    sections.push(`<div class="atlas-benchmark-related">${sampleLink("Demo-Luxembourg-Population/benchmark.html", "Compare JavaScript and SQL on population data and synthetic samples", false, true)} <span aria-hidden="true">·</span> ${topicLink(related.target, related.label)} <span aria-hidden="true">·</span> ${sampleLink(related.viewer, "Simulated waiting-time results")}</div>`);
+    sections.push(`<div class="atlas-benchmark-related">${topicLink(related.target, related.label)} · <details class="atlasBenchmark" data-viewer="/${related.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></div>`);
   }
   const b = topic.benchmark;
   if (b) {
@@ -39,8 +39,7 @@ export function benchmarkMarkup(topic, topicLink) {
       sampleLink(b.browser_file, "Browser CSV", true),
       sampleLink(b.server_file, "Query CSV", true),
     ].join("");
-    sections.push(`<p>${sampleLink("Demo-Luxembourg-Population/benchmark.html", "Compare JavaScript and SQL on population data and synthetic samples", false, true)}</p>` +
-      `<details class="extraExamples"><summary>${esc(b.title)}</summary><section class="atlas-benchmark"><p>${esc(b.intro)}</p>` +
+    sections.push(`<section class="atlas-benchmark"><p>${esc(b.intro)}</p>` +
       `<div class="atlas-benchmark-links">${links}</div>` +
       `<h3>Browser · median milliseconds</h3><p>Without result cache / <b>with result cache</b></p>` +
       table(b.columns, b.browser_rows, "Browser time without and with result cache, in milliseconds", true) +
@@ -51,7 +50,7 @@ export function benchmarkMarkup(topic, topicLink) {
       `<details><summary>Test method, cache and limitations</summary>` +
       `<p>${esc(b.rows)} rows · ${esc(b.runs)} rounds</p>` +
       [b.method, b.cache, b.version, b.limits].map((text) => `<p>${esc(text)}</p>`).join("") +
-      `</details></section></details>`);
+      `</details><details class="atlasBenchmark" id="clinic-performance" data-viewer="/${b.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></section>`);
   }
   return sections.join("");
 }

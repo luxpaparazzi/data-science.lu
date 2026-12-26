@@ -1,7 +1,9 @@
 <h1>Backtesting and temporal validation</h1>
-<small class="atlas-date">First recorded <time datetime="2026-12-25">2026-12-25</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>Backtesting recreates forecasts at earlier dates. The training window defines which observations each forecast can use.</p>
 <div class="shortEvidence"><p>An expanding window keeps the earliest training date fixed. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://otexts.com/fpp3/tscv.html">Rob J. Hyndman &amp; George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series cross-validation</a>]</small></p></div>
 <div class="shortEvidence"><p>A gap can exclude rows at the end of each training set. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">scikit-learn · TimeSeriesSplit</a>]</small></p></div>
 <div class="shortEvidence"><p>A rolling origin moves the training cutoff forward. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://otexts.com/fpp3/tscv.html">Rob J. Hyndman &amp; George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series cross-validation</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Split observations chronologically at each forecast origin.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Score successive forecast windows without using future data.</dd></dl></section>
+<div class="methodDest"><strong>Luxembourg Population demos</strong> <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/#analyse">Luxembourg Population (DS/ML) · Jupyter Notebook</a></div>
 <p><a href="https://www.data-science.lu/data-atlas/time_series_forecasting/#rolling_origin_validation">Rolling-origin evaluation and time-aware cross-validation</a></p>

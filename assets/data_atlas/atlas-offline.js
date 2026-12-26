@@ -874,14 +874,7 @@ window.atlasOffline = {
         },
         "workflow_stages": [
           1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
+          6
         ],
         "notes": [
           {
@@ -940,6 +933,16 @@ window.atlasOffline = {
             "role": "source",
             "inline_count": 1,
             "placement": "inline"
+          }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Define the outcome and the population the study will describe."
+          },
+          {
+            "stage": 6,
+            "application": "Compare the findings with the original hypothesis and report uncertainty."
           }
         ]
       },
@@ -2767,8 +2770,17 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             1,
-            6,
-            8
+            2
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Turn the research question into a measurable outcome and a comparison."
+            },
+            {
+              "stage": 2,
+              "application": "Record which observations would support or challenge the hypothesis."
+            }
           ]
         },
         {
@@ -3344,7 +3356,6 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             1,
-            4,
             6
           ],
           "notes": [
@@ -3365,6 +3376,16 @@ window.atlasOffline = {
               "inline_count": 2,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "State a testable hypothesis before choosing a method."
+            },
+            {
+              "stage": 6,
+              "application": "Compare the evidence with competing explanations."
             }
           ]
         },
@@ -4145,6 +4166,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline"
             }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Find items or events that repeatedly occur together."
+            },
+            {
+              "stage": 6,
+              "application": "Check whether the pattern also appears in an independent sample."
+            }
           ]
         },
         {
@@ -4779,9 +4810,9 @@ window.atlasOffline = {
             "diagram_terms": "inputs for each municipality use the previous population count and growth rate training outcomes through 2024 learn how these two relate chance decline validation rank municipalities their predicted risk 2025 check where actual declines appear ranking"
           },
           "workflow_stages": [
+            1,
             5,
-            6,
-            9
+            6
           ],
           "notes": [
             {
@@ -4824,6 +4855,20 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "source"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Define what the model must predict and when."
+            },
+            {
+              "stage": 5,
+              "application": "Fit a model using only information available at prediction time."
+            },
+            {
+              "stage": 6,
+              "application": "Compare its errors with a simple baseline."
             }
           ]
         },
@@ -5539,9 +5584,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             6,
-            7,
-            8,
-            9
+            7
           ],
           "notes": [
             {
@@ -5567,6 +5610,16 @@ window.atlasOffline = {
             {
               "target": "temporal_backtesting",
               "application": "Recreate the information available at each forecast date."
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 6,
+              "application": "Separate the size of the observed effect from the uncertainty around it."
+            },
+            {
+              "stage": 7,
+              "application": "Report the limitations that affect how readers can use the result."
             }
           ]
         }
@@ -5608,29 +5661,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Use paired crosstabs and Cohen’s kappa to examine categorical agreement beyond chance.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "pd",
-                    "application": "Cross-tabulate a proxy and the observed outcome on a validation sample. Compare disagreement by group before relying on the proxy.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "r",
-                    "application": "Use table and prop.table to compare agreement separately within each group.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Check whether a measurable proxy tracks the outcome of interest."
-              },
               "wiki": {
                 "name": "Proxy (statistics)",
                 "url": "https://en.wikipedia.org/wiki/Proxy_(statistics)"
@@ -5639,7 +5669,12 @@ window.atlasOffline = {
               "id": "data-science-further--proxy-variables-and-surrogate-outcomes",
               "lesson_id": "scientific_problem_formulation",
               "kind": "concept",
-              "worked_example": "In the follow-up pilot, join bookings and attended appointments by patient and date. Use pandas.crosstab on booking and attendance flags. A booked visit without attendance shows exactly where the proxy fails."
+              "worked_example": "In the follow-up pilot, join bookings and attended appointments by patient and date. Use pandas.crosstab on booking and attendance flags. A booked visit without attendance shows exactly where the proxy fails.",
+              "directory_tool_ids": [
+                "ibm",
+                "pd",
+                "r"
+              ]
             },
             {
               "title": "Network centrality",
@@ -5661,6 +5696,20 @@ window.atlasOffline = {
                   "name": "Identify the genes connecting groups in a biological network",
                   "provider": "NetworkX",
                   "url": "https://networkx.org/documentation/stable/auto_examples/algorithms/plot_betweenness_centrality.html",
+                  "free": true,
+                  "environment": "local"
+                },
+                {
+                  "name": "Calculate degree, closeness and betweenness with centrality",
+                  "provider": "MATLAB Online",
+                  "url": "https://www.mathworks.com/help/matlab/ref/graph.centrality.html",
+                  "free": true,
+                  "environment": "cloud"
+                },
+                {
+                  "name": "Compare centrality measures for directed and undirected graphs",
+                  "provider": "NetworkX",
+                  "url": "https://networkx.org/documentation/stable/reference/algorithms/centrality.html",
                   "free": true,
                   "environment": "local"
                 }
@@ -5695,41 +5744,6 @@ window.atlasOffline = {
                   "course": "Mathematica 14 Essential Training"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "gephi",
-                    "application": "Calculate betweenness and size the nodes by score to inspect potential bridges visually.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-visualization-further--gephi"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Measure how rankings change when you count direct connections or measure how often a node connects others on shortest paths.",
-                    "feature_name": "MATLAB Online · centrality",
-                    "feature_url": "https://www.mathworks.com/help/matlab/ref/graph.centrality.html",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "neo",
-                    "application": "Run Graph Data Science centrality algorithms on a projection of an existing graph database.",
-                    "environment": "local",
-                    "access": "Open source Community Edition",
-                    "overview_id": "data-modelling-further--neo"
-                  },
-                  {
-                    "tool_id": "networkx",
-                    "application": "NetworkX computes degree and betweenness centrality. Compare nodes with many neighbours to those connecting separate groups.",
-                    "feature_name": "NetworkX",
-                    "feature_url": "https://networkx.org/documentation/stable/reference/algorithms/centrality.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Identify important positions in a network."
-              },
               "wiki": {
                 "name": "Centrality",
                 "url": "https://en.wikipedia.org/wiki/Centrality"
@@ -5738,11 +5752,17 @@ window.atlasOffline = {
               "id": "data-science-further--network-centrality",
               "lesson_id": "data_mining",
               "kind": "concept",
-              "related_topics": [
-                "data-visualization-further--network-diagrams",
-                "data-modelling-further--graph-data-modelling"
+              "worked_example": "Change the unit from a discharge to a ward and draw one edge per transfer. A ward with few neighbours can still connect two units. Use NetworkX to calculate centrality and Gephi to inspect the paths.",
+              "directory_tool_ids": [
+                "gephi",
+                "matlab",
+                "neo",
+                "networkx"
               ],
-              "worked_example": "Change the unit from a discharge to a ward and draw one edge per transfer. A ward with few neighbours can still connect two units. Use NetworkX to calculate centrality and Gephi to inspect the paths."
+              "context_link": {
+                "target": "data-visualization-further--network-diagrams",
+                "label": "Compare a network layout with its centrality scores"
+              }
             },
             {
               "title": "Propensity score matching",
@@ -5782,35 +5802,15 @@ window.atlasOffline = {
                   "url": "https://www.datacamp.com/tutorial/propensity-score",
                   "provider": "DataCamp",
                   "free": true
+                },
+                {
+                  "name": "Estimate treatment effects with propensity score matching",
+                  "provider": "Stata",
+                  "url": "https://www.stata.com/manuals/causalteffects.pdf",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "matchit-r",
-                    "application": "Compare nearest-neighbour and exact matching rules and inspect balance before estimating effects.",
-                    "feature_name": "MatchIt (R)",
-                    "feature_url": "https://kosukeimai.github.io/MatchIt/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Estimate propensity scores with LogisticRegression and find nearby scores with NearestNeighbors. Check covariate balance after matching.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use teffects psmatch for an effect estimate with matching-specific standard errors.",
-                    "feature_name": "Stata",
-                    "feature_url": "https://www.stata.com/manuals/causalteffects.pdf",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Match observations with similar estimated treatment probabilities."
-              },
               "wiki": {
                 "name": "Propensity score matching",
                 "url": "https://en.wikipedia.org/wiki/Propensity_score_matching"
@@ -5848,7 +5848,12 @@ window.atlasOffline = {
               "id": "data-science-further--propensity-score-matching",
               "lesson_id": "scientific_investigation",
               "kind": "method",
-              "worked_example": "In observational data, estimate each patient’s probability of receiving a call from information available at discharge, including prior admission. Match called patients with comparable uncalled patients and check that prior admissions are balanced. Unrecorded family support could still influence both contact and readmission."
+              "worked_example": "In observational data, estimate each patient’s probability of receiving a call from information available at discharge, including prior admission. Match called patients with comparable uncalled patients and check that prior admissions are balanced. Unrecorded family support could still influence both contact and readmission.",
+              "directory_tool_ids": [
+                "matchit-r",
+                "sk",
+                "stata"
+              ]
             },
             {
               "title": "Difference-in-differences",
@@ -5882,35 +5887,15 @@ window.atlasOffline = {
                   "url": "https://www.stata.com/features/overview/difference-in-differences-DID-DDD/",
                   "free": true,
                   "environment": "local"
+                },
+                {
+                  "name": "Fit a difference-in-differences model with didregress",
+                  "provider": "Stata",
+                  "url": "https://www.stata.com/manuals/causaldidregress.pdf",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "did-r",
-                    "application": "Estimate effects by cohort and period when treatment begins at different dates.",
-                    "feature_name": "did (R)",
-                    "feature_url": "https://bcallaway11.github.io/did/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use didregress for repeated cross-sections and inspect pre-treatment trends.",
-                    "feature_name": "Stata",
-                    "feature_url": "https://www.stata.com/manuals/causaldidregress.pdf",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Fit a regression with a group-by-period interaction. Its coefficient estimates the difference in changes under the parallel trends assumption.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare changes over time between exposed and comparison groups."
-              },
               "wiki": {
                 "name": "Difference in differences",
                 "url": "https://en.wikipedia.org/wiki/Difference_in_differences"
@@ -5948,7 +5933,12 @@ window.atlasOffline = {
               "id": "data-science-further--difference-in-differences",
               "lesson_id": "scientific_investigation",
               "kind": "method",
-              "worked_example": "Readmissions fall from 16% to 12% in a pilot ward and from 15% to 14% elsewhere. The estimate is −4 − (−1) = −3 percentage points. Check earlier periods for evidence against parallel trends."
+              "worked_example": "Readmissions fall from 16% to 12% in a pilot ward and from 15% to 14% elsewhere. The estimate is −4 − (−1) = −3 percentage points. Check earlier periods for evidence against parallel trends.",
+              "directory_tool_ids": [
+                "did-r",
+                "stata",
+                "statsmodels"
+              ]
             },
             {
               "title": "Static and behavioural analysis across domains",
@@ -5981,17 +5971,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pd",
-                    "application": "Join static file characteristics with behaviour summaries from an existing labelled dataset and compare the patterns by class.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare existing file attributes and recorded behaviour across labelled samples."
-              },
               "wiki": {
                 "name": "Malware analysis",
                 "url": "https://en.wikipedia.org/wiki/Malware_analysis"
@@ -6000,7 +5979,10 @@ window.atlasOffline = {
               "id": "data-science-further--static-and-behavioural-analysis",
               "lesson_id": "data_mining",
               "kind": "method",
-              "worked_example": "The discharge file records the number of earlier admissions. A comparison with the spacing of earlier stays would also need linked admission dates. Treat this as a design question. The software readings illustrate a separate application to files and recorded behaviour."
+              "worked_example": "The discharge file records the number of earlier admissions. A comparison with the spacing of earlier stays would also need linked admission dates. Treat this as a design question. The software readings illustrate a separate application to files and recorded behaviour.",
+              "directory_tool_ids": [
+                "pd"
+              ]
             },
             {
               "title": "Anomaly detection",
@@ -6052,35 +6034,15 @@ window.atlasOffline = {
                   "url": "https://docs.snowflake.com/en/user-guide/ml-functions/anomaly-detection",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Create an anomaly detector and inspect its predictions in SQL",
+                  "provider": "Snowflake",
+                  "url": "https://docs.snowflake.com/en/sql-reference/classes/anomaly_detection",
+                  "free": true,
+                  "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "orange",
-                    "application": "Use the Outliers widget to compare detection methods and inspect flagged rows visually.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-science-further--orange"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "IsolationForest ranks unusual observations. Check how changing the alert threshold affects false alarms on labelled records.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "snow",
-                    "application": "Train a time-series detector inside Snowflake to identify unusual values against expected ranges.",
-                    "feature_name": "Snowflake ML",
-                    "feature_url": "https://docs.snowflake.com/en/sql-reference/classes/anomaly_detection",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "sql-further--snow"
-                  }
-                ],
-                "intro": "Flag unusual observations for review."
-              },
               "wiki": {
                 "name": "Anomaly detection",
                 "url": "https://en.wikipedia.org/wiki/Anomaly_detection"
@@ -6105,7 +6067,12 @@ window.atlasOffline = {
               "id": "data-science-further--anomaly-detection",
               "lesson_id": "data_mining",
               "kind": "method",
-              "worked_example": "Compare a ward’s return rate with its earlier rates. Before excluding a spike, inspect group size, changes in patient mix and duplicate admissions. A genuine change may be the most important observation."
+              "worked_example": "Compare a ward’s return rate with its earlier rates. Before excluding a spike, inspect group size, changes in patient mix and duplicate admissions. A genuine change may be the most important observation.",
+              "directory_tool_ids": [
+                "orange",
+                "sk",
+                "snow"
+              ]
             },
             {
               "title": "Monte Carlo simulation",
@@ -6169,36 +6136,6 @@ window.atlasOffline = {
                   "course": "Advanced and Specialized Statistics with Stata"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "excel",
-                    "application": "Build a visible worksheet model with RAND and inverse distribution functions. Save the sampled values when results must be reproducible.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "np",
-                    "application": "Use Generator to draw many sets of uncertain inputs. The fraction of runs where demand exceeds capacity estimates the probability of a shortage.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sci",
-                    "application": "Use scipy.stats to fit distributions to observed inputs and draw simulated values from those distributions.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "wolfram",
-                    "application": "Use RandomVariate with symbolic distributions and compare simulated summaries with analytical results.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Estimate possible outcomes from uncertain inputs."
-              },
               "books": [
                 {
                   "title": "Sutton & Barto · Reinforcement Learning: An Introduction (2nd ed.)",
@@ -6228,7 +6165,13 @@ window.atlasOffline = {
               "id": "data-science-further--monte-carlo-simulation",
               "lesson_id": "scientific_evaluation_interpretation",
               "kind": "method",
-              "worked_example": "For each of 10,000 simulated pilots, draw independent return counts for groups of 100 using probabilities 0.16 and 0.12. Subtract the counts and record how often the offer group has fewer returns. These probabilities are assumptions. For staffing, draw the number needing calls among 200 patients at probability 0.45 and count the fraction of runs above 100. That fraction estimates the risk of exceeding capacity."
+              "worked_example": "For each of 10,000 simulated pilots, draw independent return counts for groups of 100 using probabilities 0.16 and 0.12. Subtract the counts and record how often the offer group has fewer returns. These probabilities are assumptions. For staffing, draw the number needing calls among 200 patients at probability 0.45 and count the fraction of runs above 100. That fraction estimates the risk of exceeding capacity.",
+              "directory_tool_ids": [
+                "excel",
+                "np",
+                "sci",
+                "wolfram"
+              ]
             },
             {
               "title": "Linear programming",
@@ -6293,46 +6236,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "gurobi",
-                    "application": "Use infeasibility analysis to identify conflicting constraints in a large model.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "excel",
-                    "application": "Choose Simplex LP in Solver when the objective and constraints are already worksheet formulas.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "or-tools",
-                    "feature_name": "OR-Tools",
-                    "feature_url": "https://developers.google.com/optimization/lp/lp_example",
-                    "application": "Create named variables and constraints with the GLOP solver when you want to inspect each limit separately.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pulp",
-                    "application": "Express constraints as named algebraic expressions and switch between compatible solver backends.",
-                    "feature_name": "PuLP",
-                    "feature_url": "https://coin-or.github.io/pulp/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sci",
-                    "application": "Pass costs, resource limits and decision bounds to optimize.linprog. The solution reports the allocation, minimum cost and unused capacity.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Optimise a linear objective under resource limits."
-              },
               "books": [
                 {
                   "title": "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
@@ -6375,10 +6278,18 @@ window.atlasOffline = {
               "id": "data-science-further--linear-programming",
               "lesson_id": "decision_analysis_business_cases",
               "kind": "method",
-              "related_topics": [
-                "data-science-further--business"
+              "worked_example": "Let x and y count calls assigned to two wards and maximise expected completed contacts, 0.8x + 0.6y. Limit staff time to x + y ≤ 100 calls. Bound each count by the eligible people in that ward. Here the coefficients are assumed contact probabilities.",
+              "directory_tool_ids": [
+                "gurobi",
+                "excel",
+                "or-tools",
+                "pulp",
+                "sci"
               ],
-              "worked_example": "Let x and y count calls assigned to two wards and maximise expected completed contacts, 0.8x + 0.6y. Limit staff time to x + y ≤ 100 calls. Bound each count by the eligible people in that ward. Here the coefficients are assumed contact probabilities."
+              "context_link": {
+                "target": "data-science-further--business",
+                "label": "Apply constraints to a shift schedule"
+              }
             },
             {
               "title": "Permutation feature importance",
@@ -6416,31 +6327,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dalex",
-                    "application": "Use model_parts to compare changes in loss across several fitted models.",
-                    "feature_name": "DALEX",
-                    "feature_url": "https://dalex.drwhy.ai/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Use permutationImportance on supported models to compare predictors in an existing MATLAB workflow. Check toolbox availability.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Use permutation_importance on held-out data to measure how much the score falls when a feature is shuffled.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Measure how predictions depend on each feature."
-              },
               "books": [
                 {
                   "title": "Molnar · Interpretable Machine Learning",
@@ -6472,11 +6358,12 @@ window.atlasOffline = {
               "id": "data-science-further--permutation-feature-importance",
               "lesson_id": "ds_machine_learning",
               "kind": "method",
-              "related_topics": [
-                "machine-learning-further--individual-conditional-expectation-ice-plots",
-                "machine-learning-further--shapley-values-and-shap"
-              ],
-              "worked_example": "Shuffle prior admission across held-out records. If mean squared error rises from 0.08 to 0.10, the increase is 0.02. Report the average change and its spread across shuffles."
+              "worked_example": "Shuffle prior admission across held-out records. If mean squared error rises from 0.08 to 0.10, the increase is 0.02. Report the average change and its spread across shuffles.",
+              "directory_tool_ids": [
+                "dalex",
+                "matlab",
+                "sk"
+              ]
             },
             {
               "id": "data-science-further--knime",
@@ -6498,17 +6385,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "knime",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A visual editor for building data workflows from connected steps.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Build your first workflow with KNIME Analytics Platform",
@@ -6528,7 +6404,19 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "data_mining",
               "kind": "tool_overview",
-              "practice_prompt": "Read the discharge table with CSV Reader and use GroupBy on prior admission. Sum the binary return flag and count discharges. In Math Formula divide the sum by the count. Check 48/200 = 24% and 72/800 = 9% before adding another split."
+              "practice_prompt": "Read the discharge table with CSV Reader and use GroupBy on prior admission. Sum the binary return flag and count discharges. In Math Formula divide the sum by the count. Check 48/200 = 24% and 72/800 = 9% before adding another split.",
+              "product": {
+                "tool_id": "knime",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "knime"
+              ],
+              "practice_link": {
+                "target": "data_mining",
+                "phrase": "discharge table"
+              }
             },
             {
               "id": "data-science-further--orange",
@@ -6550,21 +6438,22 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "orange",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A visual environment for exploring data and comparing ML models.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "group": "Tools and technologies",
               "lesson_id": "data_mining",
               "kind": "tool_overview",
-              "practice_prompt": "In Orange, restrict the discharge table to the 800 discharge records without a prior admission. Use Test & Score with the same five folds for a prior-probability baseline and a one-split tree using age. Compare mean squared error on return probabilities, also called the binary Brier score. Export the out-of-fold probabilities if needed. Matching the diagram exactly requires the same fold assignments and cutoff rules."
+              "practice_prompt": "In Orange, restrict the discharge table to the 800 discharge records without a prior admission. Use Test & Score with the same five folds for a prior-probability baseline and a one-split tree using age. Compare mean squared error on return probabilities, also called the binary Brier score. Export the out-of-fold probabilities if needed. Matching the diagram exactly requires the same fold assignments and cutoff rules.",
+              "product": {
+                "tool_id": "orange",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "orange"
+              ],
+              "practice_link": {
+                "target": "data_mining",
+                "phrase": "800 discharge records"
+              }
             },
             {
               "id": "data-science-further--papermill",
@@ -6573,16 +6462,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Papermill executes a parameterised Jupyter notebook and saves the completed notebook with its outputs. Running each parameter set in a fresh session makes comparisons reproducible.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "papermill",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Pass a follow-up window to a notebook and inspect the injected values in the executed copy."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Tag parameters and understand when dependent values are calculated",
@@ -6599,7 +6478,16 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "In a Jupyter notebook, tag a cell as parameters and let Papermill set follow-up days. Run the primary 30-day comparison and a 14-day sensitivity check in fresh sessions. Save pilot_30d.ipynb and pilot_14d.ipynb with the input release, eligibility rules and software versions. Confirm counts before sharing results."
+              "practice_prompt": "In a Jupyter notebook, tag a cell as parameters and let Papermill set follow-up days. Run the primary 30-day comparison and a 14-day sensitivity check in fresh sessions. Save pilot_30d.ipynb and pilot_14d.ipynb with the input release, eligibility rules and software versions. Confirm counts before sharing results.",
+              "product": {
+                "tool_id": "papermill",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Pass a follow-up window to a notebook and inspect the injected values in the executed copy."
+              },
+              "directory_tool_ids": [
+                "papermill"
+              ]
             },
             {
               "id": "data-science-further--business",
@@ -6630,24 +6518,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "or-tools",
-                    "feature_name": "OR-Tools",
-                    "feature_url": "https://developers.google.com/optimization/scheduling",
-                    "application": "Represent shifts as assignment decisions and enforce coverage and rest rules with a constraint solver.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ]
-              },
               "lesson_id": "decision_analysis_business_cases",
               "kind": "application",
-              "related_topics": [
-                "data-science-further--linear-programming"
+              "worked_example": "If one staffed shift permits 20 calls, five shifts provide at most 100. Assign staff subject to available hours and minimum coverage. Use the linear programming example to compare schedules by expected completed contacts, then vary staff availability.",
+              "directory_tool_ids": [
+                "or-tools"
               ],
-              "worked_example": "If one staffed shift permits 20 calls, five shifts provide at most 100. Assign staff subject to available hours and minimum coverage. Use the linear programming example to compare schedules by expected completed contacts, then vary staff availability."
+              "context_link": {
+                "target": "data-science-further--linear-programming",
+                "label": "Review decision variables and linear constraints"
+              }
             }
           ],
           "group_order": [
@@ -6959,7 +6839,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "A high readmission risk identifies patients likely to return. To learn whether calls help, compare outcomes under different follow-up policies."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Check whether a proxy measures the intended outcome."
+          },
+          {
+            "stage": 6,
+            "application": "Examine differences between matched groups before interpreting effects."
+          }
+        ],
+        "workflow_stages": [
+          1,
+          6
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -7656,9 +7550,6 @@ window.atlasOffline = {
         "workflow_stages": [
           1,
           4,
-          5,
-          6,
-          7,
           8
         ],
         "notes": [
@@ -7740,6 +7631,20 @@ window.atlasOffline = {
         "lead": [
           "Data analytics uses data to find patterns, explain what they mean and guide decisions. In the Atlas, data science also covers designing a study and checking its conclusions.",
           "Data analysis examines the evidence. Business intelligence can make the same measures available in reports and dashboards."
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Define the comparison a decision requires."
+          },
+          {
+            "stage": 4,
+            "application": "Break an overall result down by time and group."
+          },
+          {
+            "stage": 8,
+            "application": "Use the evidence to compare the available actions."
+          }
         ]
       },
       "infographics": [],
@@ -8431,10 +8336,9 @@ window.atlasOffline = {
           "diagram_terms": "define count order once when payment clears give that definition every report compare use the date periods change would move some orders different month share regional manager access relevant test same with wider role"
         },
         "workflow_stages": [
-          3,
-          4,
+          1,
           7,
-          9
+          8
         ],
         "notes": [
           {
@@ -8519,7 +8423,21 @@ window.atlasOffline = {
             "role": "source"
           }
         ],
-        "image_alt": "From prepared records to shared measures, dashboards and scheduled reports"
+        "image_alt": "From prepared records to shared measures, dashboards and scheduled reports",
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Agree on the meaning of each business measure."
+          },
+          {
+            "stage": 7,
+            "application": "Present current values alongside targets and reporting periods."
+          },
+          {
+            "stage": 8,
+            "application": "Identify which deviations require a decision."
+          }
+        ]
       },
       "infographics": [
         {
@@ -9205,7 +9123,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             1,
-            9
+            3
           ],
           "notes": [
             {
@@ -9221,6 +9139,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Specify the numerator, denominator and inclusion rules for each metric."
+            },
+            {
+              "stage": 3,
+              "application": "Reconcile the same metric across reports using identical filters."
             }
           ]
         },
@@ -10016,7 +9944,17 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             1,
-            9
+            8
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Set a target, a measurement interval and a responsible owner."
+            },
+            {
+              "stage": 8,
+              "application": "Compare the KPI with its target and agree when to intervene."
+            }
           ]
         },
         {
@@ -10786,8 +10724,8 @@ window.atlasOffline = {
             "diagram_terms": "technical objective connect summary indicator the underlying records keep filters and measure definitions consistent reader drills down drill-down check reconcile selected branch with its paid orders filter dashboard north verify count revenue against payment for same month summarises performance detailed report shows behind monitor studio passes price per pass 900 capacity use available places 125 target what needs attention december missed open totals sum revenues 300 south 600 both select inspect sales detail view should contain each flags shortfall figures narrows"
           },
           "workflow_stages": [
-            7,
-            9
+            4,
+            7
           ],
           "notes": [
             {
@@ -10813,6 +10751,16 @@ window.atlasOffline = {
             {
               "target": "exploratory_data_analysis",
               "application": "Investigate unusual distributions behind a dashboard total."
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Filter a dashboard to identify the groups behind a change."
+            },
+            {
+              "stage": 7,
+              "application": "Pair the headline number with a trend and a comparison period."
             }
           ]
         },
@@ -11493,7 +11441,17 @@ window.atlasOffline = {
             "page_id": "luxembourg_population",
             "label": "Inspect the published indicators",
             "settings": "#present"
-          }
+          },
+          "contextual_workflow": [
+            {
+              "stage": 7,
+              "application": "Deliver the report after the scheduled data refresh."
+            },
+            {
+              "stage": 9,
+              "application": "Check the latest reporting date and alert the owner if delivery fails."
+            }
+          ]
         },
         {
           "order": 5,
@@ -12104,7 +12062,18 @@ window.atlasOffline = {
             "diagram_terms": "owner the report can inspect all branches and approve changes shared measures regional manager view north branch including its underlying records where permitted access test clear filter export rows should still see only authorised"
           },
           "workflow_stages": [
+            1,
             9
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Identify who can view each level of detail."
+            },
+            {
+              "stage": 9,
+              "application": "Review permissions when teams or responsibilities change."
+            }
           ]
         },
         {
@@ -12964,10 +12933,8 @@ window.atlasOffline = {
             "diagram_terms": "browser year filter select 2026 population dashboard the chart requests one bar per canton apache superset saved dataset passes that defines grouping and measure group postgresql database query reads matching rows from view returns total for each where updated redraws bars selecting another repeats request against same data load runs separately changing queries stored does not import new file statec"
           },
           "workflow_stages": [
-            3,
-            4,
-            7,
-            9
+            2,
+            7
           ],
           "notes": [
             {
@@ -12987,6 +12954,16 @@ window.atlasOffline = {
               "inline_count": 2,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 2,
+              "application": "Trace the source records through the warehouse to the semantic model."
+            },
+            {
+              "stage": 7,
+              "application": "Connect the dashboard to the approved measures."
             }
           ]
         }
@@ -13047,58 +13024,18 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "superset",
-                    "application": "Create reusable metrics on a shared SQL dataset and give authors permission to build charts.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "business-intelligence-further--superset"
-                  },
-                  {
-                    "tool_id": "looker",
-                    "application": "Inspect a shared field definition before building a view and check which changes affect other reports.",
-                    "environment": "cloud",
-                    "access": "Proprietary · platform and user pricing"
-                  },
-                  {
-                    "tool_id": "metabase",
-                    "application": "Run Metabase locally and create a shared model so report authors can explore a dataset without rebuilding its joins.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "business-intelligence-further--metabase"
-                  },
-                  {
-                    "tool_id": "pbi",
-                    "application": "Publish a certified semantic model and grant Build permission so report authors can reuse approved measures.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--pbi"
-                  },
-                  {
-                    "tool_id": "qlik",
-                    "application": "Inspect a shared field definition before building a view and check which changes affect other reports.",
-                    "environment": "cloud",
-                    "access": "Proprietary"
-                  },
-                  {
-                    "tool_id": "tableau",
-                    "application": "Publish a governed data source for workbook authors and mark trusted sources as certified on Server or Cloud.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--tableau"
-                  }
-                ],
-                "intro": "Publish shared datasets while letting teams explore them independently."
-              },
               "group": "Concepts",
               "id": "business-intelligence-further--managed-self-service-bi",
               "lesson_id": "bi_governance_security",
               "kind": "concept",
               "worked_example": "Let two authors build separate reports from the same model. Each should obtain 90 paid passes, 125 spaces and 72% capacity use.",
-              "related_lessons": [
-                "automated_reporting"
+              "directory_tool_ids": [
+                "superset",
+                "looker",
+                "metabase",
+                "pbi",
+                "qlik",
+                "tableau"
               ]
             },
             {
@@ -13158,37 +13095,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "duck",
-                    "application": "Use GROUP BY CUBE to calculate subtotals by category, month and their combinations in one query. This demonstrates cube aggregation without deploying an OLAP server.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "sql-further--duck"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "application": "Aggregate a large warehouse table with GROUP BY ROLLUP when totals follow a hierarchy.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  },
-                  {
-                    "tool_id": "ms",
-                    "application": "SQL Server Analysis Services Multidimensional organises measures into cubes and lets readers drill down through hierarchies such as year, quarter and month.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Use GROUPING SETS to request only the combinations needed by a report.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Calculate totals across several dimensions and levels of detail."
-              },
               "wiki": {
                 "name": "OLAP cube",
                 "url": "https://en.wikipedia.org/wiki/OLAP_cube"
@@ -13197,7 +13103,13 @@ window.atlasOffline = {
               "id": "business-intelligence-further--olap-cubes-and-multidimensional-analysis",
               "lesson_id": "oltp_vs_olap",
               "kind": "concept",
-              "worked_example": "Drill from annual sales to individual months, then slice by branch and December. Combine North and South by dividing 90 passes by 125 places. The ratio is 72%. A simple average of the two percentages gives 70%."
+              "worked_example": "Drill from annual sales to individual months, then slice by branch and December. Combine North and South by dividing 90 passes by 125 places. The ratio is 72%. A simple average of the two percentages gives 70%.",
+              "directory_tool_ids": [
+                "duck",
+                "bq",
+                "ms",
+                "pg"
+              ]
             },
             {
               "title": "Embedded analytics",
@@ -13250,41 +13162,6 @@ window.atlasOffline = {
                   "url": "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/service-embed-report-spo"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "superset",
-                    "application": "Embed a dashboard with the SDK and issue guest tokens from the host application.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "business-intelligence-further--superset"
-                  },
-                  {
-                    "tool_id": "metabase",
-                    "application": "Run Metabase on your computer and use a signed guest embed to display one dashboard inside a local web application.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "business-intelligence-further--metabase"
-                  },
-                  {
-                    "tool_id": "pbi",
-                    "application": "Power BI Embedded displays a report inside an application. Embed tokens control which report and data each viewer can access.",
-                    "feature_name": "Power BI Embedded",
-                    "feature_url": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "business-intelligence-further--pbi"
-                  },
-                  {
-                    "tool_id": "tableau",
-                    "application": "Use the Embedding API to synchronise filters between the host application and a published view.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--tableau"
-                  }
-                ],
-                "intro": "Display an interactive report inside another application."
-              },
               "wiki": {
                 "name": "Embedded analytics",
                 "url": "https://en.wikipedia.org/wiki/Embedded_analytics"
@@ -13310,8 +13187,11 @@ window.atlasOffline = {
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "concept",
               "worked_example": "In a booking system, pass December to the report. Check whether a saved view survives sign-out and sign-in. A North-only manager should see 30 passes even after opening the direct link. The service must enforce the row restriction independently of the visible filter.",
-              "related_lessons": [
-                "automated_reporting"
+              "directory_tool_ids": [
+                "superset",
+                "metabase",
+                "pbi",
+                "tableau"
               ]
             },
             {
@@ -13367,34 +13247,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "calc",
-                    "application": "Set print ranges and repeat heading rows on each page for a worksheet-based report.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-analysis-further--calc"
-                  },
-                  {
-                    "tool_id": "power-bi-report-builder",
-                    "application": "Use Power BI Report Builder to set page breaks, repeat column headings and export a long report to PDF.",
-                    "feature_name": "Power BI Report Builder",
-                    "feature_url": "https://learn.microsoft.com/en-us/power-bi/paginated-reports/report-builder-power-bi",
-                    "environment": "local",
-                    "access": "Free desktop app"
-                  },
-                  {
-                    "tool_id": "reportlab",
-                    "application": "Set repeatRows on a ReportLab table to repeat headings when a report spans several PDF pages.",
-                    "environment": "local",
-                    "feature_name": "ReportLab",
-                    "feature_url": "https://docs.reportlab.com/reportlab/userguide/ch7_tables/",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Produce a multi-page report with predictable page breaks and repeated headings."
-              },
               "courses": [
                 {
                   "name": "Setting up paginated reports · Power BI for Finance",
@@ -13418,8 +13270,10 @@ window.atlasOffline = {
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "method",
               "worked_example": "Print a list long enough to cross a page break. Repeat column names on page two and check that the final total includes each branch once.",
-              "related_lessons": [
-                "automated_reporting"
+              "directory_tool_ids": [
+                "calc",
+                "power-bi-report-builder",
+                "reportlab"
               ]
             },
             {
@@ -13500,43 +13354,6 @@ window.atlasOffline = {
                   "course": "Advanced Microsoft Fabric Implementation and Governance"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dbt",
-                    "application": "Run dbt build against a separate DuckDB test database to check reporting models before release. Publishing the dashboard is a separate step.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-modelling-further--dbt"
-                  },
-                  {
-                    "tool_id": "github-actions",
-                    "application": "Run the same validation checks on a versioned report definition before promoting it.",
-                    "environment": "cloud",
-                    "access": "Free and paid plans"
-                  },
-                  {
-                    "tool_id": "gitlabci",
-                    "application": "Run tests on SQL and model changes in a merge request and gate the deployment stage on their results.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "jenkins",
-                    "application": "Run the same validation checks on a versioned report definition before promoting it.",
-                    "environment": "local",
-                    "access": "MIT"
-                  },
-                  {
-                    "tool_id": "fabric",
-                    "application": "Deployment pipelines compare items across development, test and production stages before publishing a change.",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "data-engineering-further--fabric"
-                  }
-                ],
-                "intro": "Check reporting changes before releasing them to readers."
-              },
               "wiki": {
                 "name": "Continuous delivery",
                 "url": "https://en.wikipedia.org/wiki/Continuous_delivery"
@@ -13545,13 +13362,18 @@ window.atlasOffline = {
               "id": "business-intelligence-further--bi-deployment-pipelines",
               "lesson_id": "bi_stack",
               "kind": "method",
-              "related_topics": [
-                "git-further--continuous-integration-ci"
-              ],
               "worked_example": "Before promoting a build, check North at 60%, South at 80% and both at 72%. Block the release if the combined measure is 70%.",
-              "related_lessons": [
-                "automated_reporting"
-              ]
+              "directory_tool_ids": [
+                "dbt",
+                "github-actions",
+                "gitlabci",
+                "jenkins",
+                "fabric"
+              ],
+              "context_link": {
+                "target": "git-further--continuous-integration-ci",
+                "label": "Run automated checks before deployment"
+              }
             },
             {
               "id": "business-intelligence-further--metabase",
@@ -13573,24 +13395,22 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "metabase",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A reporting tool with a visual query builder and dashboard filters.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
-              "related_lessons": [
-                "automated_reporting"
+              "practice_prompt": "Save the paid-sales query with a month filter. Selecting December should return €900 before any branch selection.",
+              "product": {
+                "tool_id": "metabase",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "metabase"
               ],
-              "practice_prompt": "Save the paid-sales query with a month filter. Selecting December should return €900 before any branch selection."
+              "practice_link": {
+                "target": "reports_dashboards_analytical_exploration",
+                "phrase": "paid-sales query"
+              }
             },
             {
               "id": "business-intelligence-further--superset",
@@ -13612,24 +13432,22 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "superset",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Explore SQL datasets and assemble charts into interactive dashboards.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
               "practice_prompt": "Use the two branches from the KPI example. North sold 30 passes for 50 places and South sold 60 for 75. Define capacity use as SUM(passes) / SUM(places) and format it as a percentage. Show it in a chart and a table. Filter to North to check 60%. Clear the filter to check 90 / 125 = 72% in both views.",
-              "related_lessons": [
-                "kpis_performance_measurement"
-              ]
+              "product": {
+                "tool_id": "superset",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "superset"
+              ],
+              "practice_link": {
+                "target": "kpis_performance_measurement",
+                "phrase": "KPI example"
+              }
             },
             {
               "id": "business-intelligence-further--pbi",
@@ -13650,17 +13468,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pbi",
-                    "access": "Free desktop application · Windows",
-                    "environment": "local",
-                    "application": "A reporting platform for building interactive reports over shared data models.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Get started building with Power BI",
@@ -13692,11 +13499,19 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "bi_stack",
               "kind": "tool_overview",
-              "related_lessons": [
-                "automated_reporting",
-                "kpis_performance_measurement"
+              "practice_prompt": "Compare DIVIDE(SUM(Sales[Passes]), SUM(Capacity[Places])) with the average of the displayed percentages. Verify the total with both branches selected.",
+              "product": {
+                "tool_id": "pbi",
+                "environment": "local",
+                "access": "Free desktop application · Windows"
+              },
+              "directory_tool_ids": [
+                "pbi"
               ],
-              "practice_prompt": "Compare DIVIDE(SUM(Sales[Passes]), SUM(Capacity[Places])) with the average of the displayed percentages. Verify the total with both branches selected."
+              "practice_link": {
+                "target": "kpis_performance_measurement",
+                "phrase": "both branches"
+              }
             },
             {
               "id": "business-intelligence-further--tableau",
@@ -13717,17 +13532,6 @@ window.atlasOffline = {
                   "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "tableau",
-                    "access": "Public edition or licensed desktop",
-                    "environment": "local",
-                    "application": "A visual analytics platform for exploring relationships and building interactive dashboards.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Introduction to Tableau",
@@ -13753,11 +13557,19 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
-              "related_lessons": [
-                "automated_reporting",
-                "kpis_performance_measurement"
+              "practice_prompt": "Use the Superstore tutorial to build a dashboard from a sales view. Then try the Atlas branch data. Select North and check 60%. Clear the selection and confirm the combined view returns to 72%.",
+              "product": {
+                "tool_id": "tableau",
+                "environment": "local",
+                "access": "Public edition or licensed desktop"
+              },
+              "directory_tool_ids": [
+                "tableau"
               ],
-              "practice_prompt": "Use the Superstore tutorial to build a dashboard from a sales view. Then try the Atlas branch data. Select North and check 60%. Clear the selection and confirm the combined view returns to 72%."
+              "practice_link": {
+                "target": "kpis_performance_measurement",
+                "phrase": "Atlas branch data"
+              }
             },
             {
               "id": "business-intelligence-further--rill",
@@ -13766,16 +13578,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Rill Developer runs analytical projects locally. Its metrics view defines reusable measures over a model. Aggregate both inputs to a common grain before joining them to avoid duplicating totals. Hosted sharing is a separate deployment choice.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "rill",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Inspect a metrics view and its dashboard definitions in a local project."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Install Rill Developer and open a project",
@@ -13800,9 +13602,19 @@ window.atlasOffline = {
                 }
               ],
               "practice_prompt": "Use branch and month as shared keys. Sum paid passes and places separately, then divide the two totals. Compare the studio with a single branch. For December expect 90 passes, 125 places and a ratio of 0.72.",
-              "related_lessons": [
-                "kpis_performance_measurement"
-              ]
+              "product": {
+                "tool_id": "rill",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Inspect a metrics view and its dashboard definitions in a local project."
+              },
+              "directory_tool_ids": [
+                "rill"
+              ],
+              "practice_link": {
+                "target": "kpis_performance_measurement",
+                "phrase": "90 passes, 125 places"
+              }
             },
             {
               "id": "business-intelligence-further--business",
@@ -13833,20 +13645,12 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pbi",
-                    "access": "Free and paid options",
-                    "environment": "local",
-                    "application": "Filter both measures by the same period and organisational unit before comparing results.",
-                    "overview_id": "business-intelligence-further--pbi"
-                  }
-                ]
-              },
               "lesson_id": "kpis_performance_measurement",
               "kind": "application",
-              "worked_example": "Place 90 passes beside 125 available places and a 95-pass target. The five-pass gap and 35 unused places answer different operational questions."
+              "worked_example": "Place 90 passes beside 125 available places and a 95-pass target. The five-pass gap and 35 unused places answer different operational questions.",
+              "directory_tool_ids": [
+                "pbi"
+              ]
             }
           ],
           "group_order": [
@@ -14162,6 +13966,20 @@ window.atlasOffline = {
         },
         "study_links": [
           "comparable_partial_months"
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Define which measures report authors can reuse."
+          },
+          {
+            "stage": 7,
+            "application": "Embed an approved view while preserving its access rules."
+          }
+        ],
+        "workflow_stages": [
+          1,
+          7
         ]
       },
       "formula_summary": {
@@ -14945,11 +14763,7 @@ window.atlasOffline = {
           "diagram_terms": "example monthly passes fitness studio from 100 decline renewal trial per pass sales fell identify which buyers account for the drop measure gap 000 900 december revenue compared with same month last year compare product count one paid buyer each exclude free trials define success before extra contributes needs seven renewals make profit locate change returning first-time stayed accounted entire choose benchmark use annual and 950 target assess performance against plan check trend rose november several years seasonal rise split group contributed test response would leave after cost separate price volume held selling ten fewer accounts loss options estimate email calls deduct option its contribution totals offer subtract this that changes add randomly assign eligible control rates explore distribution chart"
         },
         "workflow_stages": [
-          1,
           4,
-          5,
-          6,
-          7,
           8
         ],
         "notes": [
@@ -15006,7 +14820,17 @@ window.atlasOffline = {
             "placement": "inline"
           }
         ],
-        "image_alt": "How data analysis answers questions in research and business"
+        "image_alt": "How data analysis answers questions in research and business",
+        "contextual_workflow": [
+          {
+            "stage": 4,
+            "application": "Quantify the difference between actual and expected performance."
+          },
+          {
+            "stage": 8,
+            "application": "Compare the cost and likely benefit of each response."
+          }
+        ]
       },
       "infographics": [
         {
@@ -15636,7 +15460,18 @@ window.atlasOffline = {
             "diagram_terms": "example monthly passes fitness studio december revenue fell 100 ten fewer buyers returned first-time purchases and the price per pass were unchanged compare paid buyer group one each returning total last year this 000 900 reconcile groups change current prior relative overlap unexplained signed revenue business intelligence align periods prices units before comparing two totals data analysis analytics effects locate among science estimate renewal risk test offer control measure its split accounts for fall investigate why attempts payment failures schedules"
           },
           "workflow_stages": [
-            4
+            4,
+            7
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Decompose the overall variance into contributions from individual drivers."
+            },
+            {
+              "stage": 7,
+              "application": "Show which contributions offset one another."
+            }
           ]
         },
         {
@@ -16335,7 +16170,6 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             1,
-            6,
             8
           ],
           "notes": [
@@ -16352,6 +16186,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Decide which criteria determine success and how each will be measured."
+            },
+            {
+              "stage": 8,
+              "application": "Score the alternatives against those criteria."
             }
           ]
         },
@@ -16993,8 +16837,18 @@ window.atlasOffline = {
             "diagram_terms": "example monthly passes fitness studio one result three benchmarks keep december revenue fixed 900 change only the reference used measure gap compare with each benchmark last 000 100 target 950 november 800 express percentage relative index 112 annual fell compared same month year earlier against plan reached another would have met rose from even though name finished above below and comparison determines whether represents growth shortfall year-on-year decline"
           },
           "workflow_stages": [
-            4,
-            6
+            3,
+            4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Align units, reporting periods and populations before comparing results."
+            },
+            {
+              "stage": 4,
+              "application": "Calculate the gap relative to a comparable benchmark."
+            }
           ]
         },
         {
@@ -17753,8 +17607,18 @@ window.atlasOffline = {
             "diagram_terms": "technical objective use segments locate change total cohorts compare groups the same time since their first purchase example context should studio focus attracting buyers keeping them december fell from 100 first-time purchases held shortfall came returning segment counts and cohort retention split last year this buyer which changed they include anyone who bought before track active starting start month sep oct nov dec has not happened yet renewed one after joining starters account for entire gap november also less often than october"
           },
           "workflow_stages": [
-            4,
-            6
+            3,
+            4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Assign each record to a cohort using the same starting event."
+            },
+            {
+              "stage": 4,
+              "application": "Compare cohorts at the same time since entry."
+            }
           ]
         },
         {
@@ -18403,6 +18267,16 @@ window.atlasOffline = {
               "inline_count": 2,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Break the change down by potential drivers."
+            },
+            {
+              "stage": 6,
+              "application": "Check whether group composition explains the apparent relationship."
             }
           ]
         },
@@ -19054,7 +18928,7 @@ window.atlasOffline = {
             "diagram_terms": "technical objective compare alternatives subtracting costs from expected additional contribution check how sensitive the ranking forecast example context should studio email former buyers call them has calls cost more than they must generate enough extra renewals justify difference comparing pilot and returns estimate value each benefit sales per pass net budget adds after variable action only count for assume ten usual next month assumption test two ways rank pilots return investment 100 zero its roi undefined what add nine would tie while costing twice much leads estimates one fewer sale erase that lead assumptions first"
           },
           "workflow_stages": [
-            6,
+            1,
             8
           ],
           "notes": [
@@ -19089,6 +18963,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Identify the alternatives, constraints and time horizon."
+            },
+            {
+              "stage": 8,
+              "application": "Test whether the preferred option changes under different assumptions."
             }
           ]
         }
@@ -19150,31 +19034,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "forecast-r",
-                    "application": "Compare autocorrelation and partial autocorrelation side by side to identify candidate lag structures.",
-                    "feature_name": "Forecast (R)",
-                    "feature_url": "https://pkg.robjhyndman.com/forecast/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use corrgram to inspect correlations and a portmanteau test at several lag lengths.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "The plot_acf function shows correlations at successive lags with confidence bands. Peaks at regular intervals suggest seasonality.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Measure how observations relate across time lags."
-              },
               "wiki": {
                 "name": "Autocorrelation",
                 "url": "https://en.wikipedia.org/wiki/Autocorrelation"
@@ -19202,8 +19061,10 @@ window.atlasOffline = {
               "lesson_id": "autocorrelation_pacf",
               "kind": "concept",
               "worked_example": "After spotting a weekly attendance pattern, a seven-day lag plot shows whether busy days tend to follow busy days a week later. Compare sales one month apart and twelve months apart. Two complete years provide only twelve year-on-year pairs, so treat an apparent annual pattern cautiously.",
-              "related_lessons": [
-                "time_series_forecasting"
+              "directory_tool_ids": [
+                "forecast-r",
+                "stata",
+                "statsmodels"
               ]
             },
             {
@@ -19265,41 +19126,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "fable-r",
-                    "application": "Fit the same forecasting formula to grouped time series and retain a forecast distribution for each group.",
-                    "feature_name": "fable (R)",
-                    "feature_url": "https://fable.tidyverts.org/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "excel",
-                    "application": "Use FORECAST.ETS and FORECAST.ETS.CONFINT to show an estimate and its interval on a worksheet.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "snow",
-                    "application": "Generate forecasts and prediction bounds in SQL for series already stored in Snowflake.",
-                    "feature_name": "Snowflake ML",
-                    "feature_url": "https://docs.snowflake.com/en/user-guide/ml-functions/forecasting",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "sql-further--snow"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Use get_forecast and summary_frame to report a forecast alongside its lower and upper prediction limits.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare future estimates and the uncertainty around them."
-              },
               "wiki": {
                 "name": "Prediction interval",
                 "url": "https://en.wikipedia.org/wiki/Prediction_interval"
@@ -19316,15 +19142,17 @@ window.atlasOffline = {
               "id": "data-analysis-further--time-series-forecasting-and-prediction-intervals",
               "lesson_id": "prediction_intervals",
               "kind": "concept",
-              "related_topics": [
-                "data-analysis-further--business"
-              ],
               "worked_example": "When staffing depends on demand, save the prediction interval before scheduling. Hold back December, forecast it from earlier observations and check where €900 falls in the interval. One successful interval cannot establish long-run coverage.",
-              "related_lessons": [
-                "trend_time_series_analysis",
-                "training_validation_testing",
-                "time_series_forecasting"
-              ]
+              "directory_tool_ids": [
+                "fable-r",
+                "excel",
+                "snow",
+                "statsmodels"
+              ],
+              "context_link": {
+                "target": "data-analysis-further--business",
+                "label": "Use the interval to plan capacity"
+              }
             },
             {
               "title": "Autoregressive integrated moving average (ARIMA)",
@@ -19384,40 +19212,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "forecast-r",
-                    "application": "Use auto.arima to compare candidate orders by an information criterion before checking residuals.",
-                    "feature_name": "Forecast (R)",
-                    "feature_url": "https://pkg.robjhyndman.com/forecast/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "feature_name": "BigQuery ML",
-                    "feature_url": "https://docs.cloud.google.com/bigquery/docs/arima-single-time-series-forecasting-tutorial",
-                    "application": "Use ARIMA_PLUS when the observations are already in BigQuery and you want to fit a forecast from SQL. Its automated model selection can give different results from a manually specified ARIMA model.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Specify AR and MA lags explicitly with arima and inspect estimates in a saved analysis script.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Fit ARIMA models with different orders and check whether their residuals still show autocorrelation.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Fit an ARIMA model and check how its errors behave."
-              },
               "wiki": {
                 "name": "Autoregressive integrated moving average",
                 "url": "https://en.wikipedia.org/wiki/Autoregressive_integrated_moving_average"
@@ -19451,10 +19245,11 @@ window.atlasOffline = {
               "lesson_id": "arima_models",
               "kind": "method",
               "worked_example": "Subtract the preceding month to inspect differences first. Use a longer series and compare ARIMA with last year’s value on exactly the same held-out dates.",
-              "related_lessons": [
-                "trend_time_series_analysis",
-                "training_validation_testing",
-                "time_series_forecasting"
+              "directory_tool_ids": [
+                "forecast-r",
+                "bq",
+                "stata",
+                "statsmodels"
               ]
             },
             {
@@ -19491,24 +19286,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "sheets",
-                    "application": "Collect independent estimates in separate protected ranges, then compare their median and spread before discussing adjustments.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "calc",
-                    "application": "Combine forecasts from separate worksheets and use MEDIAN to summarise independent estimates. Keep the individual estimates to show disagreement.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-analysis-further--calc"
-                  }
-                ],
-                "intro": "Collect independent forecasts and compare how much the estimates differ."
-              },
               "wiki": {
                 "name": "Delphi method",
                 "url": "https://en.wikipedia.org/wiki/Delphi_method"
@@ -19538,9 +19315,9 @@ window.atlasOffline = {
               "lesson_id": "time_series_forecasting",
               "kind": "method",
               "worked_example": "For a new studio branch, independent forecasts can reveal which assumptions drive disagreement about demand. A closure removes two trading days. Record the adjustment separately from the original forecast, then compare both errors after the month closes.",
-              "related_lessons": [
-                "trend_time_series_analysis",
-                "training_validation_testing"
+              "directory_tool_ids": [
+                "sheets",
+                "calc"
               ]
             },
             {
@@ -19590,35 +19367,14 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "fable-r",
-                    "application": "Use reconcile with bottom_up or min_trace on grouped time series in a tidy workflow.",
-                    "feature_name": "fable (R)",
-                    "feature_url": "https://fable.tidyverts.org/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "hierarchicalforecast",
-                    "application": "HierarchicalForecast reconciles forecasts across levels. Compare bottom-up and MinTrace estimates against regional totals.",
-                    "feature_name": "HierarchicalForecast",
-                    "feature_url": "https://nixtlaverse.nixtla.io/hierarchicalforecast/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Make forecasts consistent across a hierarchy of totals and subtotals."
-              },
               "group": "Time Series Analysis & Forecasting",
               "id": "data-analysis-further--hierarchical-forecasting-and-reconciliation",
               "lesson_id": "time_series_forecasting",
               "kind": "method",
               "worked_example": "North predicts 35 passes and South 60, while the studio predicts 100. The gap is five. A simple bottom-up forecast keeps the branch values and sets the total to 95.",
-              "related_lessons": [
-                "trend_time_series_analysis",
-                "training_validation_testing"
+              "directory_tool_ids": [
+                "fable-r",
+                "hierarchicalforecast"
               ]
             },
             {
@@ -19660,34 +19416,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "clvtools-r",
-                    "application": "Fit repeat-purchase models that account for customer characteristics and changes over time.",
-                    "feature_name": "CLVTools (R)",
-                    "feature_url": "https://www.clvtools.com/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "excel",
-                    "application": "Build a discounted cash-flow table for a contractual business with explicit renewal and margin assumptions.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "pymc-marketing",
-                    "application": "The customer lifetime value models in PyMC-Marketing estimate future purchases from repeat transactions and show uncertainty around customer value.",
-                    "feature_name": "PyMC-Marketing",
-                    "feature_url": "https://www.pymc-marketing.io/en/stable/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Estimate future customer value from transaction history."
-              },
               "wiki": {
                 "name": "Customer lifetime value",
                 "url": "https://en.wikipedia.org/wiki/Customer_lifetime_value"
@@ -19712,7 +19440,12 @@ window.atlasOffline = {
               "id": "data-analysis-further--customer-lifetime-value-estimation",
               "lesson_id": "segmentation_cohort_analysis",
               "kind": "method",
-              "worked_example": "Follow the September starters and calculate their observed contribution first. Label any renewals beyond the last observed month as forecasts and discount future margins separately."
+              "worked_example": "Follow the September starters and calculate their observed contribution first. Label any renewals beyond the last observed month as forecasts and discount future margins separately.",
+              "directory_tool_ids": [
+                "clvtools-r",
+                "excel",
+                "pymc-marketing"
+              ]
             },
             {
               "title": "Influence diagrams",
@@ -19751,6 +19484,13 @@ window.atlasOffline = {
                   "url": "https://openmarkov.org/docs/tutorial/tutorial.html",
                   "free": true,
                   "environment": "local"
+                },
+                {
+                  "name": "Represent decisions and utilities in a decision graph",
+                  "provider": "Bayes Server",
+                  "url": "https://www.bayesserver.com/docs9/introduction/decision-graphs/",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
               "courses": [
@@ -19761,33 +19501,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "bayesserver",
-                    "application": "Use decision and utility nodes in a model that can be integrated into an application.",
-                    "feature_name": "Bayes Server",
-                    "feature_url": "https://www.bayesserver.com/docs9/introduction/decision-graphs/",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "openmarkov",
-                    "application": "Draw an influence diagram in a desktop editor and inspect the decision policy without writing code.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pyagrum",
-                    "application": "Use pyAgrum’s InfluenceDiagram to distinguish decision, chance and utility nodes and calculate expected utility for each choice.",
-                    "feature_name": "pyAgrum",
-                    "feature_url": "https://pyagrum.readthedocs.io/en/latest/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Represent choices, uncertain outcomes and payoffs in one model."
-              },
               "wiki": {
                 "name": "Influence diagram",
                 "url": "https://en.wikipedia.org/wiki/Influence_diagram"
@@ -19796,7 +19509,12 @@ window.atlasOffline = {
               "id": "data-analysis-further--influence-diagrams",
               "lesson_id": "decision_analysis_business_cases",
               "kind": "method",
-              "worked_example": "In a business case for an extra class, it shows which decisions must be made before attendance is known and how demand affects profit. For the renewal pilot, draw the chosen method leading to contact cost and uncertain extra sales. Both feed net benefit. The offer is chosen before the sales are observed."
+              "worked_example": "In a business case for an extra class, it shows which decisions must be made before attendance is known and how demand affects profit. For the renewal pilot, draw the chosen method leading to contact cost and uncertain extra sales. Both feed net benefit. The offer is chosen before the sales are observed.",
+              "directory_tool_ids": [
+                "bayesserver",
+                "openmarkov",
+                "pyagrum"
+              ]
             },
             {
               "title": "Sensitivity analysis",
@@ -19829,31 +19547,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "calc",
-                    "application": "Use Multiple Operations to recalculate one formula across a grid of values for two inputs.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-analysis-further--calc"
-                  },
-                  {
-                    "tool_id": "excel",
-                    "application": "A two-variable What-If Data Table shows how the result changes across combinations of two inputs.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "np",
-                    "application": "Evaluate a grid of input values in arrays when the analysis must run again for many datasets.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare how assumptions affect the same outcome."
-              },
               "wiki": {
                 "name": "Sensitivity analysis",
                 "url": "https://en.wikipedia.org/wiki/Sensitivity_analysis"
@@ -19888,23 +19581,17 @@ window.atlasOffline = {
               "id": "data-analysis-further--sensitivity-analysis",
               "lesson_id": "decision_analysis_business_cases",
               "kind": "method",
-              "worked_example": "A studio can vary attendance and staffing costs to see where an extra class stops being profitable. Keep email fixed at €15 net. Calls earn €5 per extra sale and cost €30. At ten, nine and eight extra sales, the net results are €20, €15 and €10. The tie occurs at nine."
+              "worked_example": "A studio can vary attendance and staffing costs to see where an extra class stops being profitable. Keep email fixed at €15 net. Calls earn €5 per extra sale and cost €30. At ten, nine and eight extra sales, the net results are €20, €15 and €10. The tie occurs at nine.",
+              "directory_tool_ids": [
+                "calc",
+                "excel",
+                "np"
+              ]
             },
             {
               "id": "data-analysis-further--calc",
               "title": "LibreOffice Calc",
               "body": "LibreOffice Calc is an open-source spreadsheet. A pivot table summarises records by category. Goal Seek works backwards from the desired result of a formula to the input that would produce it.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "calc",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "An open-source desktop spreadsheet for offline analysis, pivot tables and charts.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "books": [
                 {
                   "title": "LibreOffice Calc Guide 26.2",
@@ -19928,7 +19615,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "data_analysis_introduction",
               "kind": "tool_overview",
-              "practice_prompt": "Use a pivot table to compare revenue by service and Goal Seek to find the sales volume required for a target. To compare reference values, put €900 in A1, €1,000 in B1 and €950 in C1. The formulas =A1-B1 and =A1-C1 give −€100 and −€50. Label each reference."
+              "practice_prompt": "Use a pivot table to compare revenue by service and Goal Seek to find the sales volume required for a target. To compare reference values, put €900 in A1, €1,000 in B1 and €950 in C1. The formulas =A1-B1 and =A1-C1 give −€100 and −€50. Label each reference.",
+              "product": {
+                "tool_id": "calc",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "calc"
+              ]
             },
             {
               "id": "data-analysis-further--excel",
@@ -19950,17 +19645,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "excel",
-                    "access": "Desktop licence required",
-                    "environment": "local",
-                    "application": "A spreadsheet for analysing tabular data with formulas, PivotTables and charts.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Learning Excel What-If Analysis",
@@ -19980,7 +19664,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "data_analysis_introduction",
               "kind": "tool_overview",
-              "practice_prompt": "Use a one-variable data table for eight to ten extra sales. Check the formula =5*A2-30 against the €15 email result and locate the tie at nine."
+              "practice_prompt": "Use a one-variable data table for eight to ten extra sales. Check the formula =5*A2-30 against the €15 email result and locate the tie at nine.",
+              "product": {
+                "tool_id": "excel",
+                "environment": "local",
+                "access": "Desktop licence required"
+              },
+              "directory_tool_ids": [
+                "excel"
+              ]
             },
             {
               "id": "data-analysis-further--business",
@@ -20011,26 +19703,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "statsmodels",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Compare forecasts with actual demand at the same planning horizon."
-                  }
-                ]
-              },
               "lesson_id": "time_series_forecasting",
               "kind": "application",
-              "related_topics": [
-                "data-analysis-further--time-series-forecasting-and-prediction-intervals"
-              ],
               "worked_example": "If staffing must be set seven days ahead, save the forecast then. Compare predicted attendance with available places while there is still time to add a session.",
-              "related_lessons": [
-                "trend_time_series_analysis",
-                "training_validation_testing"
-              ]
+              "directory_tool_ids": [
+                "statsmodels"
+              ],
+              "context_link": {
+                "target": "data-analysis-further--time-series-forecasting-and-prediction-intervals",
+                "label": "Check uncertainty around the demand forecast"
+              }
             }
           ],
           "group_order": [
@@ -20348,6 +20030,20 @@ window.atlasOffline = {
         "study_links": [
           "time_series_regression",
           "rolling_origin_validation"
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 4,
+            "application": "Inspect lag plots for dependence between observations."
+          },
+          {
+            "stage": 6,
+            "application": "Compare actual outcomes with forecast intervals."
+          }
+        ],
+        "workflow_stages": [
+          4,
+          6
         ]
       },
       "formula_summary": {
@@ -21305,6 +21001,20 @@ window.atlasOffline = {
             "placement": "inline",
             "role": "source"
           }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 2,
+            "application": "Ingest source records and retain the original identifiers."
+          },
+          {
+            "stage": 3,
+            "application": "Validate types and keys before publishing tables."
+          },
+          {
+            "stage": 9,
+            "application": "Track late deliveries and failed processing steps."
+          }
         ]
       },
       "further": {
@@ -21365,33 +21075,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "bricks",
-                    "feature_name": "Databricks pipeline expectations",
-                    "feature_url": "https://docs.databricks.com/aws/en/ldp/expectations",
-                    "application": "Choose whether a pipeline should record, drop or reject rows that fail a quality rule. These checks complement the schema contract.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "data-engineering-further--bricks"
-                  },
-                  {
-                    "tool_id": "dbt",
-                    "application": "Model contracts check column names and data types at build time. Add tests for uniqueness and missing values.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-modelling-further--dbt"
-                  },
-                  {
-                    "tool_id": "ometa",
-                    "application": "Keep schema expectations and quality tests beside dataset ownership in a shared catalogue.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Detect changes that could break downstream datasets."
-              },
               "wiki": {
                 "name": "Data contract",
                 "url": "https://en.wikipedia.org/wiki/Data_contract"
@@ -21410,11 +21093,12 @@ window.atlasOffline = {
               "id": "data-engineering-further--data-contracts",
               "lesson_id": "data_governance_metadata_lineage",
               "kind": "concept",
-              "related_topics": [
-                "data-engineering-further--fabric",
-                "data-engineering-further--cloud-cost-management-finops"
-              ],
-              "worked_example": "Require one eligible row per discharge ID. The 1,002-row input fails because two stays appear twice. Remove exact copies, quarantine conflicting records and retest. Expect 1,000 unique stays and 120 return flags before publishing."
+              "worked_example": "Require one eligible row per discharge ID. The 1,002-row input fails because two stays appear twice. Remove exact copies, quarantine conflicting records and retest. Expect 1,000 unique stays and 120 return flags before publishing.",
+              "directory_tool_ids": [
+                "bricks",
+                "dbt",
+                "ometa"
+              ]
             },
             {
               "title": "Data mesh architecture",
@@ -21454,32 +21138,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "bricks",
-                    "feature_name": "Databricks Unity Catalog",
-                    "feature_url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/get-started",
-                    "application": "Give domain teams access to shared tables and track lineage across workspaces. The teams still decide who owns each data product.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "data-engineering-further--bricks"
-                  },
-                  {
-                    "tool_id": "purview",
-                    "application": "Publish data products in governance domains with owners and access policies in a Microsoft environment.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "ometa",
-                    "application": "Organise datasets into domains and data products so consumers can find the team responsible for each product.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Make domain-owned data products discoverable and govern their access."
-              },
               "books": [
                 {
                   "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
@@ -21516,7 +21174,12 @@ window.atlasOffline = {
               "id": "data-engineering-further--data-mesh-architecture",
               "lesson_id": "modern_data_stacks",
               "kind": "concept",
-              "worked_example": "Admissions publishes the discharge events. Reporting consumes the checked flags. If two raw records disagree, Admissions resolves the underlying event before Reporting recalculates the metric."
+              "worked_example": "Admissions publishes the discharge events. Reporting consumes the checked flags. If two raw records disagree, Admissions resolves the underlying event before Reporting recalculates the metric.",
+              "directory_tool_ids": [
+                "bricks",
+                "purview",
+                "ometa"
+              ]
             },
             {
               "title": "Event time, processing time and watermarks",
@@ -21578,47 +21241,21 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "flink",
-                    "application": "Watermark strategies let event-time windows accommodate out-of-order arrivals. Track late events separately to measure the effect of the delay limit.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "spark",
-                    "application": "Test withWatermark on a local stream and compare the results with different lateness thresholds.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-engineering-further--spark"
-                  },
-                  {
-                    "tool_id": "bricks",
-                    "feature_name": "Databricks Structured Streaming",
-                    "feature_url": "https://docs.databricks.com/aws/en/structured-streaming/watermarks",
-                    "application": "Set an event-time threshold on a managed streaming job to limit retained state. Check which late records still reach the output.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "data-engineering-further--bricks"
-                  },
-                  {
-                    "tool_id": "flow",
-                    "application": "Use Apache Beam windowing and triggers on Dataflow when a managed job must emit early and late results.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Handle events that arrive after their expected time window."
-              },
               "group": "Concepts",
               "id": "data-engineering-further--event-time-processing-time-and-watermarks",
               "lesson_id": "batch_streaming_incremental_processing",
               "kind": "concept",
-              "related_topics": [
-                "data-engineering-further--business"
+              "worked_example": "A 09:00 discharge arrives at 09:12. A report built at 09:10 omits it. A committed source offset lets the next load pick it up. If the watermark has passed 09:00, check the late-event rule and either revise the closed window or record the correction for review.",
+              "directory_tool_ids": [
+                "flink",
+                "spark",
+                "bricks",
+                "flow"
               ],
-              "worked_example": "A 09:00 discharge arrives at 09:12. A report built at 09:10 omits it. A committed source offset lets the next load pick it up. If the watermark has passed 09:00, check the late-event rule and either revise the closed window or record the correction for review."
+              "context_link": {
+                "target": "data-engineering-further--business",
+                "label": "See how late events affect a live stream"
+              }
             },
             {
               "title": "Disaster recovery and recovery objectives",
@@ -21679,37 +21316,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "amazon-rds-for-postgresql",
-                    "feature_name": "Amazon RDS for PostgreSQL",
-                    "feature_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
-                    "application": "Restore to a new instance at a chosen time and compare the recovered records with the original. Include reconnection time in your recovery estimate.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "ms",
-                    "application": "Restore a full backup and transaction logs with STOPAT when the recovery model supports point-in-time recovery.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "mysql",
-                    "application": "Restore a backup and replay binary logs up to the point before the unwanted change.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Base backups and archived write-ahead logs support point-in-time recovery. A timed restore shows whether recovery targets are realistic.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Recover a database and measure how much time and data are lost."
-              },
               "books": [
                 {
                   "title": "M. van Steen & A. S. Tanenbaum · Distributed Systems, 4th edition",
@@ -21739,7 +21345,13 @@ window.atlasOffline = {
               "id": "data-engineering-further--disaster-recovery-and-recovery-objectives",
               "lesson_id": "pipeline_orchestration_reliability",
               "kind": "concept",
-              "worked_example": "The service fails at 10:00. The last recoverable copy is from 09:50 and reporting resumes at 10:40. A 15-minute data-loss target is met. A 30-minute recovery-time target is missed by ten minutes."
+              "worked_example": "The service fails at 10:00. The last recoverable copy is from 09:50 and reporting resumes at 10:40. A 15-minute data-loss target is met. A 30-minute recovery-time target is missed by ten minutes.",
+              "directory_tool_ids": [
+                "amazon-rds-for-postgresql",
+                "ms",
+                "mysql",
+                "pg"
+              ]
             },
             {
               "title": "Differential privacy",
@@ -21771,6 +21383,20 @@ window.atlasOffline = {
                   "url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/differential-privacy.html",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Configure the privacy budget in AWS Clean Rooms",
+                  "provider": "AWS Clean Rooms",
+                  "url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/dp-settings.html",
+                  "free": true,
+                  "environment": "cloud"
+                },
+                {
+                  "name": "Use differentially private aggregate functions in GoogleSQL",
+                  "provider": "Google BigQuery",
+                  "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions",
+                  "free": true,
+                  "environment": "cloud"
                 }
               ],
               "courses": [
@@ -21795,44 +21421,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "awsprivacy",
-                    "application": "Set a differential privacy policy for permitted queries across collaborating organisations.",
-                    "feature_name": "AWS Clean Rooms",
-                    "feature_url": "https://docs.aws.amazon.com/clean-rooms/latest/userguide/dp-settings.html",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "application": "Run differentially private aggregations in SQL using privacy units and a specified budget.",
-                    "feature_name": "BigQuery",
-                    "feature_url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate-dp-functions",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  },
-                  {
-                    "tool_id": "opendp",
-                    "application": "Construct a measurement from explicit bounds and inspect its privacy guarantee before releasing a statistic.",
-                    "feature_name": "OpenDP",
-                    "feature_url": "https://docs.opendp.org/en/stable/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pipelinedp",
-                    "application": "PipelineDP limits individual contributions and allocates a privacy budget across differentially private aggregations.",
-                    "feature_name": "PipelineDP",
-                    "feature_url": "https://pipelinedp.io/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Publish aggregates while limiting the contribution of any one individual."
-              },
               "wiki": {
                 "name": "Differential privacy",
                 "url": "https://en.wikipedia.org/wiki/Differential_privacy"
@@ -21841,7 +21429,13 @@ window.atlasOffline = {
               "id": "data-engineering-further--differential-privacy",
               "lesson_id": "data_governance_metadata_lineage",
               "kind": "concept",
-              "worked_example": "One patient may have several stays. A person-level analysis must account for the combined effect of all those stays. Treating every stay as an independent protected unit would give a different guarantee."
+              "worked_example": "One patient may have several stays. A person-level analysis must account for the combined effect of all those stays. Treating every stay as an independent protected unit would give a different guarantee.",
+              "directory_tool_ids": [
+                "awsprivacy",
+                "bq",
+                "opendp",
+                "pipelinedp"
+              ]
             },
             {
               "title": "Cloud cost management (FinOps)",
@@ -21901,38 +21495,15 @@ window.atlasOffline = {
                   "url": "https://duckdb.org/docs/stable/data/csv/overview.html",
                   "free": true,
                   "environment": "local"
+                },
+                {
+                  "name": "Export billing records to BigQuery for cost analysis",
+                  "provider": "Google BigQuery",
+                  "url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery?hl=en",
+                  "free": true,
+                  "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "athena",
-                    "application": "Query AWS cost and usage exports in S3 to break charges down by service and account.",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "data-engineering-further--athena"
-                  },
-                  {
-                    "tool_id": "bricks",
-                    "feature_name": "Databricks billing tables",
-                    "feature_url": "https://docs.databricks.com/aws/en/admin/system-tables/billing",
-                    "application": "Group usage by workspace or job to locate expensive workloads. Use pricing data to convert usage units into costs.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "data-engineering-further--bricks"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "application": "Join Cloud Billing exports to project labels and compare spending per workload across billing periods.",
-                    "feature_name": "Cloud Billing export to BigQuery",
-                    "feature_url": "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery?hl=en",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  }
-                ],
-                "intro": "Compare the cost of running data workloads."
-              },
               "courses": [
                 {
                   "name": "AWS Security and Cost Management Concepts · Monitoring costs",
@@ -21953,12 +21524,11 @@ window.atlasOffline = {
               "id": "data-engineering-further--cloud-cost-management-finops",
               "lesson_id": "modern_data_stacks",
               "kind": "concept",
-              "related_topics": [
-                "data-engineering-further--fabric"
-              ],
               "worked_example": "Suppose both implementations return 120 of 1,000. At €0.40 per run, 24 hourly refreshes cost €9.60 per day. Four six-hourly runs cost €1.60. A two-hour freshness requirement rules out that cheaper schedule. Check run duration and data arrival delays as well.",
-              "related_lessons": [
-                "automated_reporting"
+              "directory_tool_ids": [
+                "athena",
+                "bricks",
+                "bq"
               ]
             },
             {
@@ -22027,48 +21597,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "azsearch",
-                    "application": "Use a managed search index for hybrid queries over documents already hosted in Azure.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "bricks",
-                    "feature_name": "Databricks AI Search",
-                    "feature_url": "https://docs.databricks.com/aws/en/vector-search/create-vector-search",
-                    "application": "Use a managed endpoint when several applications need to query the same index and its contents must stay in sync with a Delta table.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "data-engineering-further--bricks"
-                  },
-                  {
-                    "tool_id": "elastic",
-                    "application": "Combine vector similarity with text matching and metadata filters in one search service.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "faiss",
-                    "application": "Build an in-memory index and compare approximate results with an exact search on the same vectors.",
-                    "feature_name": "Faiss",
-                    "feature_url": "https://faiss.ai/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pgvector",
-                    "application": "The pgvector extension supports exact search and approximate HNSW indexes. Compare query time and recall on the same vectors.",
-                    "feature_name": "pgvector",
-                    "feature_url": "https://github.com/pgvector/pgvector",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Find nearby vectors and compare speed with retrieval quality."
-              },
               "wiki": {
                 "name": "Nearest neighbor search",
                 "url": "https://en.wikipedia.org/wiki/Nearest_neighbor_search"
@@ -22095,9 +21623,17 @@ window.atlasOffline = {
               "id": "data-engineering-further--vector-search-and-approximate-nearest-neighbours",
               "lesson_id": "nosql",
               "kind": "method",
-              "related_topics": [
-                "machine-learning-further--retrieval-augmented-generation-rag"
-              ]
+              "directory_tool_ids": [
+                "azsearch",
+                "bricks",
+                "elastic",
+                "faiss",
+                "pgvector"
+              ],
+              "context_link": {
+                "target": "machine-learning-further--retrieval-augmented-generation-rag",
+                "label": "Use retrieved passages to ground an answer"
+              }
             },
             {
               "title": "Database replication",
@@ -22146,37 +21682,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "amazon-rds-for-postgresql",
-                    "feature_name": "Amazon RDS for PostgreSQL",
-                    "feature_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.html",
-                    "application": "Create a managed read replica to offload reporting queries. Monitor lag before using the replica for a time-sensitive report.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "ms",
-                    "application": "Use Always On availability groups for replicated SQL Server databases. Readable secondary replicas depend on edition and configuration.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "mysql",
-                    "application": "Use binary log replication to maintain a read replica and inspect its lag.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Streaming replication sends changes to a standby. Compare write and replay positions to monitor replication lag.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Keep a second copy of a database up to date."
-              },
               "books": [
                 {
                   "title": "M. van Steen & A. S. Tanenbaum · Distributed Systems, 4th edition",
@@ -22215,7 +21720,13 @@ window.atlasOffline = {
               "id": "data-engineering-further--database-replication",
               "lesson_id": "cap_theorem",
               "kind": "method",
-              "worked_example": "Clinic A confirms S7. With the link up, B might briefly show the slot as free while the update travels. With the link down, B cannot rely on prompt delivery. Specify which clinic can confirm a new booking during that interruption."
+              "worked_example": "Clinic A confirms S7. With the link up, B might briefly show the slot as free while the update travels. With the link down, B cannot rely on prompt delivery. Specify which clinic can confirm a new booking during that interruption.",
+              "directory_tool_ids": [
+                "amazon-rds-for-postgresql",
+                "ms",
+                "mysql",
+                "pg"
+              ]
             },
             {
               "id": "data-engineering-further--bricks",
@@ -22251,17 +21762,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "bricks",
-                    "access": "Free Edition · Usage limits apply",
-                    "environment": "cloud",
-                    "application": "A managed platform for data pipelines and notebooks.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Introduction to Databricks",
@@ -22281,7 +21781,19 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "big_data",
               "kind": "tool_overview",
-              "practice_prompt": "Schedule the ward grouping from your notebook. Confirm that the scheduled output and local calculation both give A = 55 and B = 65 returns."
+              "practice_prompt": "Schedule the ward grouping from your notebook. Confirm that the scheduled output and local calculation both give A = 55 and B = 65 returns.",
+              "product": {
+                "tool_id": "bricks",
+                "environment": "cloud",
+                "access": "Free Edition · Usage limits apply"
+              },
+              "directory_tool_ids": [
+                "bricks"
+              ],
+              "practice_link": {
+                "target": "distributed_data_processing",
+                "phrase": "ward grouping"
+              }
             },
             {
               "id": "data-engineering-further--spark",
@@ -22303,17 +21815,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "spark",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A distributed processing engine with a Python API.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Introduction to PySpark",
@@ -22333,7 +21834,19 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "distributed_data_processing",
               "kind": "tool_overview",
-              "practice_prompt": "Group the discharges by ward and sum their return flags. Run explain() and locate the exchange between partial and final totals. Check 55 and 65. MLlib can reuse the distributed table for a later modelling task."
+              "practice_prompt": "Group the discharges by ward and sum their return flags. Run explain() and locate the exchange between partial and final totals. Check 55 and 65. MLlib can reuse the distributed table for a later modelling task.",
+              "product": {
+                "tool_id": "spark",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "spark"
+              ],
+              "practice_link": {
+                "target": "distributed_data_processing",
+                "phrase": "55 and 65"
+              }
             },
             {
               "id": "data-engineering-further--airflow",
@@ -22362,17 +21875,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "airflow",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A workflow scheduler that tracks tasks, dependencies and retries.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Creating your first DAG · Learning Apache Airflow (2023)",
@@ -22392,7 +21894,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "pipeline_orchestration_reliability",
               "kind": "tool_overview",
-              "practice_prompt": "Withhold the ward file for a local test. Check that the ward read fails, the independent stay read completes and publication stays blocked. Restore the file and rerun only the affected tasks."
+              "practice_prompt": "Withhold the ward file for a local test. Check that the ward read fails, the independent stay read completes and publication stays blocked. Restore the file and rerun only the affected tasks.",
+              "product": {
+                "tool_id": "airflow",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "airflow"
+              ]
             },
             {
               "id": "data-engineering-further--fabric",
@@ -22421,17 +21931,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "fabric",
-                    "access": "Eligible trial or paid capacity",
-                    "environment": "cloud",
-                    "application": "OneLake is the shared data lake. Fabric Warehouse supports SQL development and Fabric Lakehouse combines files and tables.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Learning Microsoft Fabric",
@@ -22451,15 +21950,20 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "bi_stack",
               "kind": "tool_overview",
-              "related_topics": [
-                "data-engineering-further--data-contracts",
-                "data-engineering-further--cloud-cost-management-finops"
-              ],
               "worked_lesson": "modern_data_stacks",
-              "related_lessons": [
-                "automated_reporting"
+              "practice_prompt": "Rebuild the measure from Modern Data Stacks. Expect 1,000 eligible stays, 120 returns and a 12% rate. Filter to Ward A and check 11%.",
+              "product": {
+                "tool_id": "fabric",
+                "environment": "cloud",
+                "access": "Eligible trial or paid capacity"
+              },
+              "directory_tool_ids": [
+                "fabric"
               ],
-              "practice_prompt": "Rebuild the measure from Modern Data Stacks. Expect 1,000 eligible stays, 120 returns and a 12% rate. Filter to Ward A and check 11%."
+              "practice_link": {
+                "target": "modern_data_stacks",
+                "phrase": "Modern Data Stacks"
+              }
             },
             {
               "id": "data-engineering-further--athena",
@@ -22487,17 +21991,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "athena",
-                    "access": "Billable AWS queries",
-                    "environment": "cloud",
-                    "application": "Query S3 files with SQL without loading a separate warehouse.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Learning Amazon Athena",
@@ -22512,7 +22005,15 @@ window.atlasOffline = {
               "lesson_id": "analytical_architecture_performance",
               "kind": "tool_overview",
               "worked_lesson": "data_structures_storage_formats",
-              "practice_prompt": "Compare a projection of ward and return flag with all columns on the same Parquet files. Record bytes scanned for each uncached run. Explain the difference using the column layout."
+              "practice_prompt": "Compare a projection of ward and return flag with all columns on the same Parquet files. Record bytes scanned for each uncached run. Explain the difference using the column layout.",
+              "product": {
+                "tool_id": "athena",
+                "environment": "cloud",
+                "access": "Billable AWS queries"
+              },
+              "directory_tool_ids": [
+                "athena"
+              ]
             },
             {
               "id": "data-engineering-further--valkey",
@@ -22521,16 +22022,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Valkey is an in-memory data store that can cache repeated query results. A key can expire after a specified interval. An absent key means the result must be recomputed, whereas a cached zero is a valid result.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "valkey",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Inspect the lifetime of a cached count and verify that a missing key differs from a stored zero."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Practise storing and retrieving values with the local command line",
@@ -22547,7 +22038,16 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "On a private local instance, set a short expiry on the synthetic key ward-A:2026-01:v3:returns. Read it before and after expiry. Use a new version key for a corrected release."
+              "practice_prompt": "On a private local instance, set a short expiry on the synthetic key ward-A:2026-01:v3:returns. Read it before and after expiry. Use a new version key for a corrected release.",
+              "product": {
+                "tool_id": "valkey",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Inspect the lifetime of a cached count and verify that a missing key differs from a stored zero."
+              },
+              "directory_tool_ids": [
+                "valkey"
+              ]
             },
             {
               "id": "data-engineering-further--business",
@@ -22578,22 +22078,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "flink",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Group events by an identifier and update a running result as new messages arrive."
-                  }
-                ]
-              },
               "lesson_id": "batch_streaming_incremental_processing",
               "kind": "application",
-              "related_topics": [
-                "data-engineering-further--event-time-processing-time-and-watermarks"
+              "worked_example": "A missed monitor reading is actionable five seconds after it is due. Specify the timer and correction rule for this deadline, then compare the deadlines in the two applications.",
+              "directory_tool_ids": [
+                "flink"
               ],
-              "worked_example": "A missed monitor reading is actionable five seconds after it is due. Specify the timer and correction rule for this deadline, then compare the deadlines in the two applications."
+              "context_link": {
+                "target": "data-engineering-further--event-time-processing-time-and-watermarks",
+                "label": "Check how watermarks handle late events"
+              }
             }
           ],
           "group_order": [
@@ -22931,7 +22425,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "A timeline marks an event on Monday at 23:55, the midnight cutoff and arrival on Tuesday at 00:05. Reconcile Monday’s count once using the event identifier."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 2,
+            "application": "Specify expected fields and delivery times in a data contract."
+          },
+          {
+            "stage": 9,
+            "application": "Detect missing fields and late events at ingestion."
+          }
+        ],
+        "workflow_stages": [
+          2,
+          9
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -23494,7 +23002,18 @@ window.atlasOffline = {
               "diagram_terms": "write record admissions system needs save one corrected discharge promptly read summary weekly ward report few fields from many records column-based layout can reduce the data verify compare each result with same source snapshot before timing two queries"
             },
             "workflow_stages": [
+              1,
               2
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Identify which queries must be fast and how often the data changes."
+              },
+              {
+                "stage": 2,
+                "application": "Choose storage that supports those access patterns."
+              }
             ]
           },
           "infographics": [
@@ -24179,8 +23698,17 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 2,
-                3,
                 9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Trace how source data moves through storage and processing layers."
+                },
+                {
+                  "stage": 9,
+                  "application": "Locate the point where a failed load should be retried."
+                }
               ]
             },
             {
@@ -24735,7 +24263,18 @@ window.atlasOffline = {
                 "diagram_terms": "ward has recorded discharges march clerk saves one more the report counts each discharge once and groups records date oltp save record new refresh copy change receives row olap count increases from quarter 120 jan feb mar"
               },
               "workflow_stages": [
-                2
+                2,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Record individual transactions in the operational system."
+                },
+                {
+                  "stage": 4,
+                  "application": "Aggregate historical transactions in an analytical system."
+                }
               ]
             },
             {
@@ -25356,7 +24895,33 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "data structures structured tables with defined columns and types discharge ward stay length semi-structured nested records optional fields json visit list events unstructured content without fixed tabular schema free-text notes scanned letters common exchange storage formats format representation typical use important characteristic csv delimited text rows simple native structure objects arrays apis documents human-readable xml tagged hierarchy document system attributes namespaces schemas parquet binary column-oriented file analytical scans lakes column pruning compression typed avro row-oriented event record schema-based serialization days 101 102 read complete efficiently highlight shows one its field only the required transactional database manages simultaneous edits enforces rules correct while other staff update stores values for efficient return flag across all stays sql can query both engine reads files itself cannot manage concurrent transactions"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Choose a record or column format based on how the data will be read."
+                },
+                {
+                  "stage": 4,
+                  "application": "Compare the work needed for a single lookup and a column total."
+                }
+              ],
+              "workflow_stages": [
+                2,
+                4
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "JS + JSON",
+                  "settings": "#compare-js"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "JS + JSON",
+                  "settings": "#compare-js"
+                }
+              ]
             },
             {
               "order": 4,
@@ -25925,6 +25490,47 @@ window.atlasOffline = {
                   "placement": "inline",
                   "role": "explanation"
                 }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Write annual counts to Parquet with one row per municipality."
+                },
+                {
+                  "stage": 3,
+                  "application": "Keep codes as text to preserve the leading zero in 0101."
+                },
+                {
+                  "stage": 4,
+                  "application": "Read code and y2026 to compare municipalities without reading earlier years."
+                }
+              ],
+              "workflow_stages": [
+                2,
+                3,
+                4
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                },
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                }
               ]
             },
             {
@@ -26492,7 +26098,21 @@ window.atlasOffline = {
                   "name": "Two workloads in the same company of 2,000 employees"
                 },
                 "diagram_terms": "workload data and deadline what check monthly reporting one record per employee gives 000 rows year the report due next morning warehouse finishes batch time its existing design may sufficient device monitoring devices send reading second that billion readings day alerts are five seconds measure delay during bursts daily misses alert even stores every"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Estimate data volume, arrival rate and variety of formats."
+                },
+                {
+                  "stage": 2,
+                  "application": "Partition large inputs so workers can process them independently."
+                }
+              ],
+              "workflow_stages": [
+                1,
+                2
+              ]
             }
           ],
           "hashtags": [
@@ -27013,7 +26633,17 @@ window.atlasOffline = {
             },
             "workflow_stages": [
               2,
-              3
+              4
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Choose a database suited to updates, lookups or scans."
+              },
+              {
+                "stage": 4,
+                "application": "Compare how the same aggregation reads rows and columns."
+              }
             ]
           },
           "infographics": [
@@ -27505,7 +27135,21 @@ window.atlasOffline = {
                   "name": "Five questions about stays and clinics"
                 },
                 "diagram_terms": "relational tables which clinic handled each stay join the stays current directory using identifier key value what was final summary for use fetch saved text document happened during retrieve one record with its list events wide-column ended this week group rows and month sorted discharge time graph how are two clinics connected follow referrals through intermediate"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "List the key, document or graph lookups the application needs."
+                },
+                {
+                  "stage": 2,
+                  "application": "Store related values together to support those lookups."
+                }
+              ],
+              "workflow_stages": [
+                1,
+                2
+              ]
             },
             {
               "id": "cap_theorem",
@@ -27962,7 +27606,21 @@ window.atlasOffline = {
                   "name": "A booking confirmed while the network is down"
                 },
                 "diagram_terms": "both clinics see free the two copies slot agree network link fails clinic confirms booked reads its copy local record still says timing matters confirmed booking before asked reply would stale waiting for confirmation protects this read but may receive answer during split"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Specify whether a request may return stale data during a network partition."
+                },
+                {
+                  "stage": 8,
+                  "application": "Decide which operations must wait for consistency."
+                }
+              ],
+              "workflow_stages": [
+                1,
+                8
+              ]
             },
             {
               "id": "newsql",
@@ -28472,7 +28130,21 @@ window.atlasOffline = {
                   "name": "Reserving a room and a clinician for the same appointment"
                 },
                 "diagram_terms": "clinic stores one row per resource and time booking must reserve both room shard clinician are free confirm the reserved already booked cancel request still prior kept"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Distribute relational records across nodes while preserving transactions."
+                },
+                {
+                  "stage": 9,
+                  "application": "Measure transaction latency and retry rates under load."
+                }
+              ],
+              "workflow_stages": [
+                2,
+                9
+              ]
             },
             {
               "order": 4,
@@ -29163,7 +28835,18 @@ window.atlasOffline = {
                 "diagram_terms": "warehouse update the existing discharge reporting table its identifier still holds one row for that stay lake keep original file and replacement tell report which read may count both versions lakehouse replace new version corrected retain earlier audit"
               },
               "workflow_stages": [
-                2
+                2,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Retain source files and organise curated tables for reuse."
+                },
+                {
+                  "stage": 4,
+                  "application": "Query a consistent table version when comparing results."
+                }
               ]
             }
           ],
@@ -29736,8 +29419,17 @@ window.atlasOffline = {
             },
             "workflow_stages": [
               2,
-              3,
               9
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Divide incoming records into batches or event streams."
+              },
+              {
+                "stage": 9,
+                "application": "Track which partitions have completed successfully."
+              }
             ]
           },
           "infographics": [
@@ -30533,8 +30225,7 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 2,
-                3,
-                9
+                3
               ],
               "notes": [
                 {
@@ -30550,6 +30241,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Extract records and identify where transformations will run."
+                },
+                {
+                  "stage": 3,
+                  "application": "Verify row counts before and after the load."
                 }
               ]
             },
@@ -31223,6 +30924,16 @@ window.atlasOffline = {
               "workflow_stages": [
                 2,
                 3
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Request the dataset and its dimension codes from the SDMX service."
+                },
+                {
+                  "stage": 3,
+                  "application": "Match codes to their labels and validate the period and unit."
+                }
               ]
             },
             {
@@ -31901,6 +31612,20 @@ window.atlasOffline = {
                   "target": "time_series_preparation",
                   "application": "Align timestamps and identify missing periods before aggregation."
                 }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Capture only records that arrived or changed since the last load."
+                },
+                {
+                  "stage": 9,
+                  "application": "Check for late arrivals before advancing the processing watermark."
+                }
+              ],
+              "workflow_stages": [
+                2,
+                9
               ]
             },
             {
@@ -32513,7 +32238,26 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "each worker counts returns locally the shuffle sends for same ward one reducer partition local aggregation partitioning split data workers can process independent subsets parallel execution run tasks concurrently performance depends resources and workload skew network exchange uneven partitions dominate processing cost"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Partition records across workers using a suitable key."
+                },
+                {
+                  "stage": 4,
+                  "application": "Combine partial aggregates into a single result."
+                },
+                {
+                  "stage": 9,
+                  "application": "Inspect unusually slow partitions for skew."
+                }
+              ],
+              "workflow_stages": [
+                2,
+                4,
+                9
+              ]
             },
             {
               "order": 5,
@@ -33220,7 +32964,7 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective specify dependencies validation checks and safe retries that rerunning failed step produces the same result release check connection fails during import retry read ward has match stop publication until its source corrected directed acyclic graph dag for readmission report stays discharge events wards reference list validate verify keys dates transform count returns publish commit one only after transformation succeed failure handling without corrupting data detect record error task backoff transient errors recover resume from checkpoint reconcile output before publishing operational reliability idempotency repeat logical run duplicate records unintended side effects observability track status row counts freshness latency rates alerting ownership notify responsible team document recovery steps escalation keep last verified visible then replace pass"
               },
               "workflow_stages": [
-                3,
+                1,
                 9
               ],
               "notes": [
@@ -33241,6 +32985,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define task dependencies and the expected completion time."
+                },
+                {
+                  "stage": 9,
+                  "application": "Retry failed tasks safely and verify that the output is complete."
                 }
               ]
             }
@@ -33769,9 +33523,18 @@ window.atlasOffline = {
               ]
             },
             "workflow_stages": [
-              2,
-              3,
+              1,
               9
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Assign responsibility for the published data and define freshness requirements."
+              },
+              {
+                "stage": 9,
+                "application": "Review refresh delays and query latency against those requirements."
+              }
             ]
           },
           "infographics": [
@@ -34379,7 +34142,6 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 2,
-                3,
                 9
               ],
               "notes": [
@@ -34396,6 +34158,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Record the source, owner and processing steps for each dataset."
+                },
+                {
+                  "stage": 9,
+                  "application": "Use lineage to find reports affected by a source change."
                 }
               ]
             },
@@ -35054,7 +34826,18 @@ window.atlasOffline = {
                 "diagram_terms": "compare three ways serve the same report import cached source data loaded into analytical engine system discharge table stays read last refresh direct query semantic layer sends queries ward filter group hybrid some other reach history recent choose reporting period live connection can still imported model check its date characteristic freshness depends cache mixed latency often low workload mainly during user both size limited capacity retains selective caching performance levers design reduce unnecessary columns high cardinality and expensive relationships execution push filters aggregations appropriate inspect plans balance concurrency memory duration"
               },
               "workflow_stages": [
+                1,
                 9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Specify how stale a displayed result may be."
+                },
+                {
+                  "stage": 9,
+                  "application": "Compare query latency with the age of the cached data."
+                }
               ]
             },
             {
@@ -36136,7 +35919,18 @@ window.atlasOffline = {
                 "diagram_terms": "ingest 002 rows both routes start with the same discharge file check its version before processing transform 000 stays remove two exact duplicates remaining include 120 returns within days report divide eligible reporting tools repeat filter"
               },
               "workflow_stages": [
+                2,
                 9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Connect ingestion, storage and transformation services."
+                },
+                {
+                  "stage": 9,
+                  "application": "Trace a delayed dashboard update back to the responsible service."
+                }
               ]
             }
           ],
@@ -36622,6 +36416,25 @@ window.atlasOffline = {
         "image_alt": "Start with what one record represents. That choice determines which sources can be combined and which totals make sense. A patient can visit more than once. Counting visits and counting patients answer different questions.",
         "lead": [
           "Start with what one record represents. That choice determines which sources can be combined and which totals make sense."
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 2,
+            "application": "Record the source and observation unit of each extract."
+          },
+          {
+            "stage": 3,
+            "application": "Resolve missing keys and incompatible units."
+          },
+          {
+            "stage": 4,
+            "application": "Check the distribution after cleaning."
+          }
+        ],
+        "workflow_stages": [
+          2,
+          3,
+          4
         ]
       },
       "infographics": [
@@ -37366,9 +37179,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             2,
-            3,
-            4,
-            7
+            3
           ],
           "notes": [
             {
@@ -37392,6 +37203,16 @@ window.atlasOffline = {
           ],
           "lead": [
             "Before comparing two populations, check that the figures cover the same dates, boundaries and units. Open data lets you inspect those definitions and repeat the comparison."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 2,
+              "application": "Select an official series using its dataset and dimension codes."
+            },
+            {
+              "stage": 3,
+              "application": "Check units, geographic coverage and revisions before joining series."
+            }
           ]
         },
         {
@@ -37880,6 +37701,20 @@ window.atlasOffline = {
           "image_alt": "A clinic wants to measure waiting times. Decide who counts, when the clock starts and how to record visits that end early. Pilot the form before using it across the clinic.",
           "lead": [
             "A clinic wants to measure waiting times. Decide who counts, when the clock starts and how to record visits that end early."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Define the target population and sampling frame."
+            },
+            {
+              "stage": 2,
+              "application": "Record observations using consistent definitions and collection times."
+            }
+          ],
+          "workflow_stages": [
+            1,
+            2
           ]
         },
         {
@@ -38606,6 +38441,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Harmonise keys and units, then check for unmatched and duplicate records."
+            },
+            {
+              "stage": 9,
+              "application": "Monitor whether the rate of rejected records changes after each load."
             }
           ]
         },
@@ -39482,6 +39327,16 @@ window.atlasOffline = {
           "workflow_stages": [
             3,
             4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Identify invalid values and document each correction."
+            },
+            {
+              "stage": 4,
+              "application": "Compare distributions before and after cleaning."
+            }
           ]
         },
         {
@@ -40207,7 +40062,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             3,
-            5
+            6
           ],
           "notes": [
             {
@@ -40233,6 +40088,16 @@ window.atlasOffline = {
             {
               "target": "temporal_features",
               "application": "Build lagged inputs without using future observations."
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Derive predictors from information available at the prediction date."
+            },
+            {
+              "stage": 6,
+              "application": "Measure whether those features improve validation performance."
             }
           ]
         },
@@ -41117,6 +40982,16 @@ window.atlasOffline = {
               "placement": "inline",
               "role": "explanation"
             }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Fit imputation, scaling and encoding rules on the training data."
+            },
+            {
+              "stage": 5,
+              "application": "Apply the fitted transformations unchanged to new records."
+            }
           ]
         },
         {
@@ -41953,8 +41828,8 @@ window.atlasOffline = {
             }
           },
           "workflow_stages": [
-            3,
-            4
+            4,
+            5
           ],
           "method_links": [
             {
@@ -42001,6 +41876,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "source"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Inspect distributions and relationships to identify unusual observations."
+            },
+            {
+              "stage": 5,
+              "application": "Use the observed shape to choose a candidate model."
             }
           ]
         },
@@ -42494,6 +42379,20 @@ window.atlasOffline = {
           "search_aliases": [
             "Simpson’s paradox",
             "Simpson's paradox"
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Compare the pooled result with the result within each group."
+            },
+            {
+              "stage": 6,
+              "application": "Check how group sizes affect the direction of the comparison."
+            }
+          ],
+          "workflow_stages": [
+            4,
+            6
           ]
         }
       ],
@@ -42534,24 +42433,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pd",
-                    "application": "Merge the original cohort with respondents using the merge indicator. Compare response rates by group to identify who is missing.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "query",
-                    "application": "Use a left anti join in the merge dialog to inspect excluded records before loading the report.",
-                    "environment": "local",
-                    "access": "Free and paid options",
-                    "overview_id": "data-preparation-further--query"
-                  }
-                ],
-                "intro": "Check which observations disappear before analysis."
-              },
               "wiki": {
                 "name": "Survivorship bias",
                 "url": "https://en.wikipedia.org/wiki/Survivorship_bias"
@@ -42570,7 +42451,11 @@ window.atlasOffline = {
               "id": "data-preparation-further--survivorship-and-self-selection-bias",
               "lesson_id": "exploratory_data_analysis",
               "kind": "concept",
-              "worked_example": "A register that retains only current patients excludes those who left before the survey. Voluntary responses can add another bias when people with very long waits respond more often. Compare eligible, contacted and responding counts. A survey of current subscribers has the same blind spot for cancellations."
+              "worked_example": "A register that retains only current patients excludes those who left before the survey. Voluntary responses can add another bias when people with very long waits respond more often. Compare eligible, contacted and responding counts. A survey of current subscribers has the same blind spot for cancellations.",
+              "directory_tool_ids": [
+                "pd",
+                "query"
+              ]
             },
             {
               "title": "Missing data mechanisms",
@@ -42606,33 +42491,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Compare missing-value patterns and group summaries in the Missing Values module.",
-                    "feature_name": "SPSS Missing Value Analysis",
-                    "feature_url": "https://www.ibm.com/docs/en/spss-statistics/31.0.0?topic=values-missing-value-analysis",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "missingno",
-                    "application": "Inspect a missingness matrix to see which fields tend to disappear together.",
-                    "feature_name": "missingno",
-                    "feature_url": "https://github.com/ResidentMario/missingno",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pd",
-                    "application": "Create missingness indicators with isna and compare their rates across observed groups. This can reveal patterns but cannot establish the mechanism alone.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Investigate patterns of missing observations."
-              },
               "wiki": {
                 "name": "Missing data",
                 "url": "https://en.wikipedia.org/wiki/Missing_data"
@@ -42652,10 +42510,16 @@ window.atlasOffline = {
               "id": "data-preparation-further--missing-data-mechanisms",
               "lesson_id": "data_cleaning",
               "kind": "concept",
-              "related_topics": [
-                "data-preparation-further--multiple-imputation"
+              "worked_example": "Consider the missing weight for F. A random equipment failure could affect any visit. A scale with a weight limit could fail more often for heavier patients. Inspect device logs before deciding how to handle the gap.",
+              "directory_tool_ids": [
+                "ibm",
+                "missingno",
+                "pd"
               ],
-              "worked_example": "Consider the missing weight for F. A random equipment failure could affect any visit. A scale with a weight limit could fail more often for heavier patients. Inspect device logs before deciding how to handle the gap."
+              "context_link": {
+                "target": "data-preparation-further--multiple-imputation",
+                "label": "Compare estimates across imputed datasets"
+              }
             },
             {
               "title": "Probabilistic record linkage",
@@ -42687,27 +42551,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "python-record-linkage-toolkit",
-                    "application": "Build candidate pairs and compare fields explicitly on a small dataset before choosing a classifier.",
-                    "feature_name": "Python Record Linkage Toolkit",
-                    "feature_url": "https://recordlinkage.readthedocs.io/en/latest/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "splink",
-                    "application": "Splink estimates match probabilities from several fields and can give more weight to agreement on rare values.",
-                    "feature_name": "Splink",
-                    "feature_url": "https://moj-analytical-services.github.io/splink/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Link records when a reliable common identifier is missing."
-              },
               "wiki": {
                 "name": "Record linkage",
                 "url": "https://en.wikipedia.org/wiki/Record_linkage"
@@ -42724,10 +42567,15 @@ window.atlasOffline = {
               "id": "data-preparation-further--probabilistic-record-linkage",
               "lesson_id": "data_quality_integration_harmonization",
               "kind": "method",
-              "related_topics": [
-                "data-preparation-further--business"
+              "worked_example": "If S12 loses its visit ID, P2 alone leaves two candidates, B and F. Compare the reading time with each admission window and check the ward. Keep the match unresolved if neither candidate is convincing.",
+              "directory_tool_ids": [
+                "python-record-linkage-toolkit",
+                "splink"
               ],
-              "worked_example": "If S12 loses its visit ID, P2 alone leaves two candidates, B and F. Compare the reading time with each admission window and check the ward. Keep the match unresolved if neither candidate is convincing."
+              "context_link": {
+                "target": "data-preparation-further--business",
+                "label": "Check linkage coverage after matching"
+              }
             },
             {
               "title": "Multiple imputation",
@@ -42774,33 +42622,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Create imputed datasets through a dialog and inspect pooled estimates in supported procedures.",
-                    "feature_name": "SPSS Multiple Imputation",
-                    "feature_url": "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=reference-multiple-imputation",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "mice-r",
-                    "application": "Choose imputation methods by variable type and pool fitted models with pool.",
-                    "feature_name": "mice (R)",
-                    "feature_url": "https://amices.org/mice/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "MICE fits the same analysis to several imputed datasets and pools the estimates and their uncertainty.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Combine analyses across multiple plausible completions of missing values."
-              },
               "wiki": {
                 "name": "Imputation (statistics)",
                 "url": "https://en.wikipedia.org/wiki/Imputation_(statistics)"
@@ -42817,10 +42638,16 @@ window.atlasOffline = {
               "id": "data-preparation-further--multiple-imputation",
               "lesson_id": "data_cleaning",
               "kind": "method",
-              "related_topics": [
-                "data-preparation-further--missing-data-mechanisms"
+              "worked_example": "A single 70 kg replacement supplies a model input for F. For inference, draw several plausible replacements from a fitted imputation model, repeat the analysis and pool the estimates with their uncertainty.",
+              "directory_tool_ids": [
+                "ibm",
+                "mice-r",
+                "statsmodels"
               ],
-              "worked_example": "A single 70 kg replacement supplies a model input for F. For inference, draw several plausible replacements from a fitted imputation model, repeat the analysis and pool the estimates with their uncertainty."
+              "context_link": {
+                "target": "data-preparation-further--missing-data-mechanisms",
+                "label": "Check the assumptions behind the missing values"
+              }
             },
             {
               "title": "Feature selection with mutual information",
@@ -42859,31 +42686,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "matlab",
-                    "application": "Rank predictors by mutual information with the class while penalising redundancy between predictors. Requires Statistics and Machine Learning Toolbox.",
-                    "feature_name": "MATLAB Online · fscmrmr",
-                    "feature_url": "https://www.mathworks.com/help/stats/fscmrmr.html",
-                    "environment": "cloud",
-                    "access": "Commercial toolbox"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Use mutual_info_classif or mutual_info_regression to rank features by their dependence on the target within the training data.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sci",
-                    "application": "Use a contingency table and relative entropy to compute discrete mutual information from observed and expected frequencies.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Rank predictors by information shared with the target."
-              },
               "wiki": {
                 "name": "Mutual information",
                 "url": "https://en.wikipedia.org/wiki/Mutual_information"
@@ -42892,7 +42694,12 @@ window.atlasOffline = {
               "id": "data-preparation-further--feature-selection-with-mutual-information",
               "lesson_id": "feature_engineering",
               "kind": "method",
-              "worked_example": "Risk may rise for both unusually short and unusually long stays. The linear correlation with length of stay can then be small even when that feature is informative."
+              "worked_example": "Risk may rise for both unusually short and unusually long stays. The linear correlation with length of stay can then be small even when that feature is informative.",
+              "directory_tool_ids": [
+                "matlab",
+                "sk",
+                "sci"
+              ]
             },
             {
               "title": "Target encoding and cross-fitting",
@@ -42931,31 +42738,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mllib",
-                    "application": "Use Spark TargetEncoder in a distributed pipeline and construct out-of-fold encodings explicitly for training rows.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "category-encoders",
-                    "application": "Wrap TargetEncoder in NestedCVWrapper to create out-of-fold training values.",
-                    "feature_name": "category_encoders",
-                    "feature_url": "https://contrib.scikit-learn.org/category_encoders/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "TargetEncoder.fit_transform uses cross-fitting so each training row is encoded using targets from other folds.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Encode categories using target statistics while controlling leakage."
-              },
               "courses": [
                 {
                   "name": "Winning a Kaggle Competition in Python · Target encoding and cross-validation",
@@ -42968,7 +42750,12 @@ window.atlasOffline = {
               "id": "data-preparation-further--target-encoding-and-cross-fitting",
               "lesson_id": "feature_preparation",
               "kind": "method",
-              "worked_example": "Suppose F arrives from an unseen ward. Give it the overall training return rate. For a known ward with one return among four visits in the other training folds, the out-of-fold encoded rate is 1 ÷ 4 = 0.25. Follow the same split discipline as in ML Pipelines and Data Leakage."
+              "worked_example": "Suppose F arrives from an unseen ward. Give it the overall training return rate. For a known ward with one return among four visits in the other training folds, the out-of-fold encoded rate is 1 ÷ 4 = 0.25. Follow the same split discipline as in ML Pipelines and Data Leakage.",
+              "directory_tool_ids": [
+                "mllib",
+                "category-encoders",
+                "sk"
+              ]
             },
             {
               "id": "data-preparation-further--refine",
@@ -42997,21 +42784,18 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "refine",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A tool for exploring inconsistent values and reviewing proposed corrections.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "group": "Tools and technologies",
               "lesson_id": "data_cleaning",
               "kind": "tool_overview",
-              "practice_prompt": "Use a text facet on the ward column. Compare “South” with “South ” and verify that the trailing space is the only difference before merging. OpenRefine can suggest other clusters for review. Check that the visit count stays at six."
+              "practice_prompt": "Use a text facet on the ward column. Compare “South” with “South ” and verify that the trailing space is the only difference before merging. OpenRefine can suggest other clusters for review. Check that the visit count stays at six.",
+              "product": {
+                "tool_id": "refine",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "refine"
+              ]
             },
             {
               "id": "data-preparation-further--query",
@@ -43033,17 +42817,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "query",
-                    "access": "Included in Power BI Desktop and Excel",
-                    "environment": "local",
-                    "application": "A visual editor for repeatable data preparation in Excel and Power BI.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Excel: Power Query (Get & Transform)",
@@ -43063,7 +42836,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "data_cleaning",
               "kind": "tool_overview",
-              "practice_prompt": "Combine monthly visit extracts from a folder. On the sample file, set visit IDs to text and standardise the weight units. Power Query applies those steps to each extract. Refresh with another month and check the row count before removing duplicates."
+              "practice_prompt": "Combine monthly visit extracts from a folder. On the sample file, set visit IDs to text and standardise the weight units. Power Query applies those steps to each extract. Refresh with another month and check the row count before removing duplicates.",
+              "product": {
+                "tool_id": "query",
+                "environment": "local",
+                "access": "Included in Power BI Desktop and Excel"
+              },
+              "directory_tool_ids": [
+                "query"
+              ]
             },
             {
               "id": "data-preparation-further--business",
@@ -43094,24 +42875,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "python-record-linkage-toolkit",
-                    "application": "Generate candidate pairs, compare fields and inspect uncertain matches before merging records.",
-                    "feature_name": "Python Record Linkage Toolkit",
-                    "feature_url": "https://recordlinkage.readthedocs.io/en/latest/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ]
-              },
               "lesson_id": "data_quality_integration_harmonization",
               "kind": "application",
-              "related_topics": [
-                "data-preparation-further--probabilistic-record-linkage"
+              "worked_example": "P2 has two visits. Joining one scale reading to both doubles its coverage. Compare matched and unmatched visit IDs by month and inspect uncertain pairs separately. The same check helps detect duplicate people or omitted households when linking a census to a register.",
+              "directory_tool_ids": [
+                "python-record-linkage-toolkit"
               ],
-              "worked_example": "P2 has two visits. Joining one scale reading to both doubles its coverage. Compare matched and unmatched visit IDs by month and inspect uncertain pairs separately. The same check helps detect duplicate people or omitted households when linking a census to a register."
+              "context_link": {
+                "target": "data-preparation-further--probabilistic-record-linkage",
+                "label": "Review how candidate pairs are scored"
+              }
             }
           ],
           "group_order": [
@@ -43421,7 +43194,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "A survey of current subscribers misses people who cancelled. Better matching can remove duplicates but cannot recover the missing group."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 2,
+            "application": "Identify which people were missing from the sampling frame."
+          },
+          {
+            "stage": 3,
+            "application": "Assess how missing values or uncertain record matches affect the sample."
+          }
+        ],
+        "workflow_stages": [
+          2,
+          3
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -44055,7 +43842,7 @@ window.atlasOffline = {
           "diagram_terms": "customer one can place several orders the key links those person order belongs its date and delivery charge describe whole line each identifies product quantity lines refer same"
         },
         "workflow_stages": [
-          2,
+          1,
           3
         ],
         "notes": [
@@ -44076,6 +43863,16 @@ window.atlasOffline = {
             "inline_count": 2,
             "placement": "inline",
             "role": "explanation"
+          }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Define what a single record represents."
+          },
+          {
+            "stage": 3,
+            "application": "Link records with stable keys and verify the resulting row count."
           }
         ]
       },
@@ -44719,6 +44516,16 @@ window.atlasOffline = {
           "workflow_stages": [
             2,
             3
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 2,
+              "application": "Store each entity under a unique primary key."
+            },
+            {
+              "stage": 3,
+              "application": "Test foreign keys for missing parent records."
+            }
           ]
         },
         {
@@ -45343,8 +45150,18 @@ window.atlasOffline = {
             "diagram_terms": "technical objective determine how many matches each key can produce compare row counts before and after join detect duplication example context why did the order count rise adding product details one contain several lines counting joined rows orders overstates sales activity matching one-to-many has customer 101 102 line 103 joining gives four distinct ids recover three many-to-many relationships bridge stores per offer eligible monitor spring 300 loyalty keyboard 100 700 actual remain 400 both offers include monitors once allocate its value across cardinality possible filter direction determines which visible repeat sale even when every valid"
           },
           "workflow_stages": [
-            2,
-            3
+            3,
+            4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Check uniqueness on the one side of each relationship."
+            },
+            {
+              "stage": 4,
+              "application": "Compare totals before and after the join to detect duplication."
+            }
           ]
         },
         {
@@ -46025,7 +45842,8 @@ window.atlasOffline = {
             "diagram_terms": "technical objective declare what one fact row represents link dimensions and define measures that remain meaningful under filters measure check filter the model monitor both clients spreadsheet dashboard must each show three units 300 revenue sales order line table date key month product name customer version region price cost dimension can match many lines identifies applied sale semantic unit 101 100 200 102 total same serves different reports use this definition report for two grain means matching rows summarises them"
           },
           "workflow_stages": [
-            3
+            3,
+            4
           ],
           "notes": [
             {
@@ -46041,6 +45859,16 @@ window.atlasOffline = {
               "inline_count": 1,
               "placement": "inline",
               "role": "explanation"
+            }
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Separate measurable events from descriptive dimensions."
+            },
+            {
+              "stage": 4,
+              "application": "Use shared dimensions to filter the same measure across reports."
             }
           ]
         },
@@ -46713,7 +46541,18 @@ window.atlasOffline = {
             "diagram_terms": "profit margin total revenue filter lines all products 400 130 monitors 300 keyboards 100 january 200 why the monitor account for averaging two product margins gives and weights them equally dividing sales"
           },
           "workflow_stages": [
-            3
+            1,
+            4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Define which filters a measure should respect."
+            },
+            {
+              "stage": 4,
+              "application": "Recalculate the measure by dimension and verify the grand total."
+            }
           ]
         },
         {
@@ -47626,7 +47465,18 @@ window.atlasOffline = {
             "diagram_terms": "three aggregation rules add amounts 250 150 400 january and february sales the same rule applies residents disjoint areas one date use geographic level time check join select balance units stock ends with for period closing match dates recalculate ratio 130 margin total profit population growth divide gain starting apply filter luxembourg gained 986 national 681 973 compare 2025 2026 balances instead adding them"
           },
           "workflow_stages": [
-            3
+            1,
+            4
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Establish which dimensions allow a measure to be summed."
+            },
+            {
+              "stage": 4,
+              "application": "Recompute ratios from their components at each aggregation level."
+            }
           ]
         },
         {
@@ -48347,7 +48197,18 @@ window.atlasOffline = {
             "diagram_terms": "technical objective choose when overwrite value and retain dated version match each event the correct period example context which region should receive credit for earlier sales customer moved from north south february updating address can reassign historical reports same have several versions history keep moves feb type original stays record replaces every report add has its own key validity dates previous current sale valid date until before order 101 250 102 100 spent 350 across two regions 103 belongs who use follow person time under that applied"
           },
           "workflow_stages": [
+            2,
             3
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 2,
+              "application": "Store effective dates for successive versions of a record."
+            },
+            {
+              "stage": 3,
+              "application": "Match each event to the version valid on its event date."
+            }
           ]
         }
       ],
@@ -48406,23 +48267,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ms",
-                    "application": "Enforce a validated candidate key with a UNIQUE constraint and explicit nullability rules.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Group rows by the proposed determinant and count distinct dependent values. Multiple values expose violations in the observed data.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Check whether a column combination can identify records."
-              },
               "wiki": {
                 "name": "Functional dependency",
                 "url": "https://en.wikipedia.org/wiki/Functional_dependency"
@@ -48442,7 +48286,11 @@ window.atlasOffline = {
               "id": "data-modelling-further--functional-dependencies-and-candidate-keys",
               "lesson_id": "relational_data_modelling",
               "kind": "concept",
-              "worked_example": "Order 101 has two lines. The order number alone cannot determine a product, but (101, 1) identifies the monitor line and (101, 2) the keyboard line. Try removing either field from the pair. Neither field identifies all lines alone, so the pair is a candidate key."
+              "worked_example": "Order 101 has two lines. The order number alone cannot determine a product, but (101, 1) identifies the monitor line and (101, 2) the keyboard line. Try removing either field from the pair. Neither field identifies all lines alone, so the pair is a candidate key.",
+              "directory_tool_ids": [
+                "ms",
+                "pg"
+              ]
             },
             {
               "title": "Conformed dimensions",
@@ -48483,31 +48331,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dbt",
-                    "application": "Reference one shared dimension from several fact models. Relationship tests check that all fact keys exist in that dimension.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-modelling-further--dbt"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Enforce foreign keys from multiple fact tables to one dimension maintained centrally.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pbi",
-                    "application": "Reuse a shared dimension to filter several facts and test whether the same slicer reaches each measure.",
-                    "environment": "local",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--pbi"
-                  }
-                ],
-                "intro": "Use the same dimension definitions across several fact tables."
-              },
               "books": [
                 {
                   "title": "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
@@ -48527,7 +48350,12 @@ window.atlasOffline = {
               "id": "data-modelling-further--conformed-dimensions",
               "lesson_id": "dimensional_semantic_data_modelling",
               "kind": "concept",
-              "worked_example": "Filter to January and Monitor. The shop sold two monitors for €200 and had 12 monitors in closing stock. Sum sales through January. Select only the final inventory snapshot."
+              "worked_example": "Filter to January and Monitor. The shop sold two monitors for €200 and had 12 monitors in closing stock. Sum sales through January. Select only the final inventory snapshot.",
+              "directory_tool_ids": [
+                "dbt",
+                "pg",
+                "pbi"
+              ]
             },
             {
               "title": "Factless fact tables",
@@ -48567,23 +48395,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ms",
-                    "application": "Enforce a unique combination of event keys and use COUNT to measure occurrences without an amount column.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Use foreign keys and a uniqueness constraint to validate each occurrence during ingestion.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Record that an event occurred even when there is no numeric amount."
-              },
               "books": [
                 {
                   "title": "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
@@ -48604,7 +48415,11 @@ window.atlasOffline = {
               "id": "data-modelling-further--factless-fact-tables",
               "lesson_id": "dimensional_semantic_data_modelling",
               "kind": "concept",
-              "worked_example": "Store Monitor–Spring, Monitor–Loyalty and Keyboard–Loyalty as three eligible pairs. Counting these rows gives three memberships, with no revenue column and no claim that a sale used an offer."
+              "worked_example": "Store Monitor–Spring, Monitor–Loyalty and Keyboard–Loyalty as three eligible pairs. Counting these rows gives three memberships, with no revenue column and no claim that a sale used an offer.",
+              "directory_tool_ids": [
+                "ms",
+                "pg"
+              ]
             },
             {
               "title": "Accumulating snapshot fact tables",
@@ -48652,30 +48467,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dbt",
-                    "application": "Update a single row per process with an incremental model keyed by process ID. Milestone timestamps then support duration measures.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-modelling-further--dbt"
-                  },
-                  {
-                    "tool_id": "ms",
-                    "application": "Update milestone columns in a transaction and query elapsed times with DATEDIFF.",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Use ON CONFLICT DO UPDATE to fill a milestone when a new event arrives.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Track several milestones in one row per process."
-              },
               "books": [
                 {
                   "title": "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
@@ -48696,7 +48487,12 @@ window.atlasOffline = {
               "id": "data-modelling-further--accumulating-snapshot-fact-tables",
               "lesson_id": "dimensional_semantic_data_modelling",
               "kind": "concept",
-              "worked_example": "When order 101 is placed on 15 January, create the row and leave shipment blank. Suppose it ships on 18 January. Update the same row. The three-day interval is now known and the order count stays one."
+              "worked_example": "When order 101 is placed on 15 January, create the row and leave shipment blank. Suppose it ships on 18 January. Update the same row. The three-day interval is now known and the order count stays one.",
+              "directory_tool_ids": [
+                "dbt",
+                "ms",
+                "pg"
+              ]
             },
             {
               "title": "Many-to-many relationships and bridge tables",
@@ -48743,24 +48539,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pg",
-                    "application": "Use a composite primary key and two foreign keys to store each valid association once. Compare counts of links with counts of distinct entities.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pbi",
-                    "application": "Model associations in a bridge table and check filter direction by comparing distinct entity counts at group and total levels.",
-                    "environment": "local",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--pbi"
-                  }
-                ],
-                "intro": "Represent associations without duplicating the underlying entities."
-              },
               "books": [
                 {
                   "title": "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
@@ -48798,7 +48576,11 @@ window.atlasOffline = {
               "id": "data-modelling-further--many-to-many-relationships-and-bridge-tables",
               "lesson_id": "relationships_cardinality",
               "kind": "method",
-              "worked_example": "Use the shop example in Relationships and Cardinality to check the bridge. Test each product and offer pair for duplicates, then compare the allocated amounts with the original sales total."
+              "worked_example": "Use the shop example in Relationships and Cardinality to check the bridge. Test each product and offer pair for duplicates, then compare the allocated amounts with the original sales total.",
+              "directory_tool_ids": [
+                "pg",
+                "pbi"
+              ]
             },
             {
               "title": "Graph data modelling",
@@ -48844,6 +48626,13 @@ window.atlasOffline = {
                   "url": "https://docs.aws.amazon.com/neptune/latest/userguide/notebooks-visualization.html",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Match graph paths with the SQL Server MATCH predicate",
+                  "provider": "Microsoft SQL Server (MSSQL)",
+                  "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
               "courses": [
@@ -48862,40 +48651,6 @@ window.atlasOffline = {
                   "course": "Advanced NoSQL for Data Science"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "neptune",
-                    "application": "Query a managed graph when multiple applications share a connected dataset.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "ms",
-                    "application": "Use node and edge tables with MATCH alongside existing relational tables.",
-                    "feature_name": "SQL Server Graph",
-                    "feature_url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph",
-                    "environment": "local",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "neo",
-                    "application": "Use Cypher patterns to follow several hops without writing a join for each step.",
-                    "environment": "local",
-                    "access": "Open source Community Edition",
-                    "overview_id": "data-modelling-further--neo"
-                  },
-                  {
-                    "tool_id": "networkx",
-                    "application": "A NetworkX MultiDiGraph represents several directed relationships between two nodes, each with its own type and properties.",
-                    "feature_name": "NetworkX",
-                    "feature_url": "https://networkx.org/documentation/stable/reference/classes/multidigraph.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Store and query relationships as part of the data model."
-              },
               "wiki": {
                 "name": "Graph database",
                 "url": "https://en.wikipedia.org/wiki/Graph_database"
@@ -48904,11 +48659,6 @@ window.atlasOffline = {
               "id": "data-modelling-further--graph-data-modelling",
               "lesson_id": "relationships_cardinality",
               "kind": "method",
-              "related_topics": [
-                "data-modelling-further--business",
-                "data-science-further--network-centrality",
-                "data-modelling-further--neo"
-              ],
               "mini_plot": {
                 "title": "Monitor and Keyboard both qualify for Loyalty. Only Monitor qualifies for Spring.",
                 "marks": [
@@ -49001,7 +48751,17 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "Model monitors, keyboards and the two offers as nodes. Draw an eligibility edge for each bridge row. A two-hop walk from Monitor via Loyalty reaches Keyboard. To get the same answer from the bridge table, join it to itself on offer ID and exclude identical products."
+              "worked_example": "Model monitors, keyboards and the two offers as nodes. Draw an eligibility edge for each bridge row. A two-hop walk from Monitor via Loyalty reaches Keyboard. To get the same answer from the bridge table, join it to itself on offer ID and exclude identical products.",
+              "directory_tool_ids": [
+                "neptune",
+                "ms",
+                "neo",
+                "networkx"
+              ],
+              "context_link": {
+                "target": "data-modelling-further--business",
+                "label": "Trace a path through connected records"
+              }
             },
             {
               "id": "data-modelling-further--dbt",
@@ -49023,17 +48783,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dbt",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Build and test transformations in the target SQL engine through an adapter.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Build your first dbt project · Data Engineering with dbt",
@@ -49053,23 +48802,20 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "dimensional_semantic_data_modelling",
               "kind": "tool_overview",
-              "practice_prompt": "Run a uniqueness check on order_id and line_no. Group by both and keep groups with COUNT(*) greater than one. A passing model returns no rows. Put that query in a dbt data test. Use the Jaffle Shop tutorial to trace a similar test through the model dependencies. DuckDB supports the local route."
+              "practice_prompt": "Run a uniqueness check on order_id and line_no. Group by both and keep groups with COUNT(*) greater than one. A passing model returns no rows. Put that query in a dbt data test. Use the Jaffle Shop tutorial to trace a similar test through the model dependencies. DuckDB supports the local route.",
+              "product": {
+                "tool_id": "dbt",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "dbt"
+              ]
             },
             {
               "id": "data-modelling-further--neo",
               "title": "Neo4j",
               "body": "Neo4j stores entities as nodes and relationships as connections that a query can follow. The training database lets you compare a graph model with the joins you would use in a relational database. GraphAcademy requires registration for hands-on work.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "neo",
-                    "access": "Free training account",
-                    "environment": "cloud",
-                    "application": "Store connected entities and query paths using Cypher.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Neo4j Fundamentals · Explore nodes, relationships and properties",
@@ -49103,10 +48849,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "nosql",
               "kind": "tool_overview",
-              "related_topics": [
-                "data-modelling-further--graph-data-modelling"
-              ],
-              "practice_prompt": "For a graph containing the shop example, look for a common offer with MATCH (p:Product {name:\"Monitor\"})-[:ELIGIBLE]->(o:Offer)<-[:ELIGIBLE]-(q:Product) WHERE p <> q RETURN o.name, q.name. Expect Loyalty and Keyboard."
+              "practice_prompt": "For a graph containing the shop example, look for a common offer with MATCH (p:Product {name:\"Monitor\"})-[:ELIGIBLE]->(o:Offer)<-[:ELIGIBLE]-(q:Product) WHERE p <> q RETURN o.name, q.name. Expect Loyalty and Keyboard.",
+              "product": {
+                "tool_id": "neo",
+                "environment": "cloud",
+                "access": "Free training account"
+              },
+              "directory_tool_ids": [
+                "neo"
+              ]
             },
             {
               "id": "data-modelling-further--cube",
@@ -49115,16 +48866,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Cube Core provides a semantic layer that defines measures and dimensions centrally. Inspect generated queries to check how each filter and grouping affects the result before adding pre-aggregations.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "cube",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Compare a query sent to the source with a query that can reuse grouped totals."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Run Cube Core and query a first model",
@@ -49142,7 +48883,16 @@ window.atlasOffline = {
                 }
               ],
               "worked_lesson": "report_migration",
-              "practice_prompt": "Run Cube Core locally with Docker and connect a practice database. Define revenue at order-line grain. Inspect the result with and without a product dimension before adding a pre-aggregation. Check the underlying query when a total changes unexpectedly. The unfiltered result must be €400. The Monitor filter must return €300. Preserve product, date, and access rules when moving the measure to another reporting client."
+              "practice_prompt": "Run Cube Core locally with Docker and connect a practice database. Define revenue at order-line grain. Inspect the result with and without a product dimension before adding a pre-aggregation. Check the underlying query when a total changes unexpectedly. The unfiltered result must be €400. The Monitor filter must return €300. Preserve product, date, and access rules when moving the measure to another reporting client.",
+              "product": {
+                "tool_id": "cube",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Compare a query sent to the source with a query that can reuse grouped totals."
+              },
+              "directory_tool_ids": [
+                "cube"
+              ]
             },
             {
               "id": "data-modelling-further--business",
@@ -49173,23 +48923,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "neo",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Model entities as nodes and name each relationship so that a path has a clear business meaning.",
-                    "overview_id": "data-modelling-further--neo"
-                  }
-                ]
-              },
               "lesson_id": "relationships_cardinality",
               "kind": "application",
-              "related_topics": [
-                "data-modelling-further--graph-data-modelling"
+              "worked_example": "Trace a finished monitor to its assembly batch and then to a panel lot. If the lot is affected, traverse in reverse to locate every finished unit using it.",
+              "directory_tool_ids": [
+                "neo"
               ],
-              "worked_example": "Trace a finished monitor to its assembly batch and then to a panel lot. If the lot is affected, traverse in reverse to locate every finished unit using it."
+              "context_link": {
+                "target": "data-modelling-further--graph-data-modelling",
+                "label": "Review nodes, edges and paths"
+              }
             }
           ],
           "group_order": [
@@ -49500,7 +49243,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "An order with two salespeople appears twice after a join. Use a bridge with explicit allocation weights to avoid doubling revenue."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 3,
+            "application": "Check candidate keys for uniqueness and align shared dimensions."
+          },
+          {
+            "stage": 4,
+            "application": "Count events in a factless table without inventing a numeric measure."
+          }
+        ],
+        "workflow_stages": [
+          3,
+          4
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -50151,6 +49908,20 @@ window.atlasOffline = {
             "placement": "inline",
             "role": "source"
           }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Define the population quantity to estimate."
+          },
+          {
+            "stage": 4,
+            "application": "Summarise the observed sample."
+          },
+          {
+            "stage": 6,
+            "application": "Quantify uncertainty when drawing conclusions about the population."
+          }
         ]
       },
       "further": {
@@ -50203,39 +49974,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "calc",
-                    "application": "Compare COMBIN and PERMUT for the same number of selections.",
-                    "environment": "local",
-                    "access": "MPL 2.0",
-                    "overview_id": "data-analysis-further--calc"
-                  },
-                  {
-                    "tool_id": "excel",
-                    "application": "Compare COMBIN and PERMUT with input cells for the population and selection size.",
-                    "environment": "local",
-                    "access": "Commercial desktop app",
-                    "overview_id": "data-analysis-further--excel"
-                  },
-                  {
-                    "tool_id": "python",
-                    "application": "Use math.comb for selections and math.perm for ordered arrangements. Compare counts when the same items can appear in different orders.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sympy",
-                    "application": "Evaluate binomial coefficients symbolically when the number of items is itself a variable.",
-                    "feature_name": "SymPy",
-                    "feature_url": "https://docs.sympy.org/latest/",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Count possible selections and arrangements."
-              },
               "wiki": {
                 "name": "Combinatorics",
                 "url": "https://en.wikipedia.org/wiki/Combinatorics"
@@ -50243,7 +49981,13 @@ window.atlasOffline = {
               "group": "Concepts",
               "id": "stat-further--combinatorics-and-counting-rules",
               "lesson_id": "probability_fundamentals",
-              "kind": "concept"
+              "kind": "concept",
+              "directory_tool_ids": [
+                "calc",
+                "excel",
+                "python",
+                "sympy"
+              ]
             },
             {
               "title": "Integration and probability density",
@@ -50298,31 +50042,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "sci",
-                    "application": "Use integrate.quad to calculate the area under a density between two limits and inspect the numerical error estimate.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sympy",
-                    "application": "Integrate a symbolic density exactly where a closed form exists.",
-                    "feature_name": "SymPy",
-                    "feature_url": "https://docs.sympy.org/latest/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "wolfram",
-                    "application": "Compare symbolic Integrate with numerical NIntegrate for the same bounds.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Find the probability contained between two limits."
-              },
               "wiki": {
                 "name": "Probability density function",
                 "url": "https://en.wikipedia.org/wiki/Probability_density_function"
@@ -50330,7 +50049,12 @@ window.atlasOffline = {
               "group": "Concepts",
               "id": "stat-further--integration-and-probability-density",
               "lesson_id": "probability_distribution_functions",
-              "kind": "concept"
+              "kind": "concept",
+              "directory_tool_ids": [
+                "sci",
+                "sympy",
+                "wolfram"
+              ]
             },
             {
               "title": "Matrices and linear transformations",
@@ -50379,29 +50103,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "octave",
-                    "application": "Multiply a matrix by a set of coordinates and plot the transformed points locally.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Explore changes to the transformation interactively in a live script.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "np",
-                    "application": "Apply a matrix to coordinate vectors with the @ operator. Compare the transformed basis vectors to see how the axes move.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Apply a linear transformation and inspect its geometry."
-              },
               "books": [
                 {
                   "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
@@ -50449,7 +50150,12 @@ window.atlasOffline = {
               "group": "Concepts",
               "id": "stat-further--matrices-and-linear-transformations",
               "lesson_id": "statistical_modelling_intro",
-              "kind": "concept"
+              "kind": "concept",
+              "directory_tool_ids": [
+                "octave",
+                "matlab",
+                "np"
+              ]
             },
             {
               "title": "Maximum likelihood estimation",
@@ -50492,41 +50198,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "r",
-                    "application": "Use stats4::mle when the likelihood is custom and you want a likelihood profile.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sas",
-                    "application": "Fit a likelihood-based regression and check convergence before interpreting the coefficients.",
-                    "environment": "local",
-                    "access": "Proprietary · paid licence"
-                  },
-                  {
-                    "tool_id": "sci",
-                    "application": "Fit a distribution with stats.norm.fit and compare summed log densities for alternative parameter values.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use ml to fit a user-defined likelihood and report parameter uncertainty.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Fit a likelihood-based regression and check convergence before interpreting the coefficients.",
-                    "environment": "local",
-                    "access": "BSD-3-Clause"
-                  }
-                ],
-                "intro": "Fit a probability model by maximising likelihood."
-              },
               "books": [
                 {
                   "title": "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
@@ -50564,7 +50235,14 @@ window.atlasOffline = {
               "group": "Methods",
               "id": "stat-further--maximum-likelihood-estimation",
               "lesson_id": "regression_inference",
-              "kind": "method"
+              "kind": "method",
+              "directory_tool_ids": [
+                "r",
+                "sas",
+                "sci",
+                "stata",
+                "statsmodels"
+              ]
             },
             {
               "title": "Bayesian inference for proportions",
@@ -50593,36 +50271,6 @@ window.atlasOffline = {
                   "book_title": "Think Bayes: Bayesian Statistics in Python (2nd ed.)"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "jasp",
-                    "application": "Inspect prior and posterior distributions visually using a Bayesian binomial test.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "stat-further--jasp"
-                  },
-                  {
-                    "tool_id": "r",
-                    "application": "Compute posterior quantiles directly with qbeta for a beta prior and binomial data.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sci",
-                    "application": "Use stats.beta to calculate posterior intervals after adding successes and failures to the parameters of a beta prior.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use bayesmh when the model includes several related unknown parameters.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Update beliefs about a proportion after observing successes and failures."
-              },
               "books": [
                 {
                   "title": "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
@@ -50662,7 +50310,13 @@ window.atlasOffline = {
               "id": "stat-further--bayesian-inference-for-proportions",
               "lesson_id": "bayes_theorem",
               "kind": "method",
-              "worked_example": "Here the target is the overall chance of a positive test. Start with a uniform Beta(1, 1) prior. With 135 positive and 865 negative results among 1,000 independent tests at a common rate, the posterior is Beta(136, 866). Its mean is 136 ÷ 1,002 ≈ 13.6%. The earlier Bayes example estimated a different quantity, the chance of disease given a positive result."
+              "worked_example": "Here the target is the overall chance of a positive test. Start with a uniform Beta(1, 1) prior. With 135 positive and 865 negative results among 1,000 independent tests at a common rate, the posterior is Beta(136, 866). Its mean is 136 ÷ 1,002 ≈ 13.6%. The earlier Bayes example estimated a different quantity, the chance of disease given a positive result.",
+              "directory_tool_ids": [
+                "jasp",
+                "r",
+                "sci",
+                "stata"
+              ]
             },
             {
               "title": "Multiple comparisons and post-hoc tests",
@@ -50699,48 +50353,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Choose Tukey or Games–Howell in the one-way ANOVA dialog according to the variance assumptions.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "jamovi",
-                    "application": "Select post-hoc comparisons in the ANOVA interface and inspect adjusted pairwise results.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "stat-further--jamovi"
-                  },
-                  {
-                    "tool_id": "r",
-                    "application": "Use p.adjust to compare Holm and false discovery rate corrections on the same p-values.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sas",
-                    "application": "Compare adjusted and unadjusted pairwise contrasts for the same family of tests.",
-                    "environment": "local",
-                    "access": "Proprietary · paid licence"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Compare adjusted and unadjusted pairwise contrasts for the same family of tests.",
-                    "environment": "local",
-                    "access": "Paid desktop licence"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Use multipletests to adjust a set of p-values or pairwise_tukeyhsd for pairwise comparisons after ANOVA.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare several groups while accounting for repeated tests."
-              },
               "wiki": {
                 "name": "Multiple comparisons problem",
                 "url": "https://en.wikipedia.org/wiki/Multiple_comparisons_problem"
@@ -50760,7 +50372,15 @@ window.atlasOffline = {
               "id": "stat-further--multiple-comparisons-and-post-hoc-tests",
               "lesson_id": "statistical_test_selection",
               "kind": "method",
-              "worked_example": "Three treatments allow three pairwise comparisons, A–B, A–C and B–C. Tukey’s procedure controls family-wise error for comparisons of means under its assumptions. The overall p ≈ 0.096 by itself supplies no reason to begin testing every pair."
+              "worked_example": "Three treatments allow three pairwise comparisons, A–B, A–C and B–C. Tukey’s procedure controls family-wise error for comparisons of means under its assumptions. The overall p ≈ 0.096 by itself supplies no reason to begin testing every pair.",
+              "directory_tool_ids": [
+                "ibm",
+                "jamovi",
+                "r",
+                "sas",
+                "stata",
+                "statsmodels"
+              ]
             },
             {
               "title": "Poisson regression",
@@ -50816,41 +50436,6 @@ window.atlasOffline = {
                   "course": "Advanced and Specialized Statistics with Stata"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Fit a Poisson model to counts and use a log exposure offset when exposures differ.",
-                    "environment": "local",
-                    "access": "Paid licence"
-                  },
-                  {
-                    "tool_id": "r",
-                    "application": "Fit glm with a Poisson family and a log-exposure offset in the formula.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sas",
-                    "application": "Fit a Poisson model to counts and use a log exposure offset when exposures differ.",
-                    "environment": "local",
-                    "access": "Proprietary · paid licence"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use poisson with exposure and request incidence-rate ratios for interpretation.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "statsmodels",
-                    "application": "Fit a Poisson GLM with exposure to compare event rates across groups observed for different lengths of time.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Model event counts or rates over different exposure periods."
-              },
               "wiki": {
                 "name": "Poisson regression",
                 "url": "https://en.wikipedia.org/wiki/Poisson_regression"
@@ -50858,7 +50443,14 @@ window.atlasOffline = {
               "group": "Methods",
               "id": "stat-further--poisson-regression",
               "lesson_id": "multiple_linear_regression",
-              "kind": "method"
+              "kind": "method",
+              "directory_tool_ids": [
+                "ibm",
+                "r",
+                "sas",
+                "stata",
+                "statsmodels"
+              ]
             },
             {
               "title": "Survival analysis and censoring",
@@ -50897,6 +50489,13 @@ window.atlasOffline = {
                   "url": "https://lifelines.readthedocs.io/en/latest/Survival%20Regression.html",
                   "free": true,
                   "environment": "local"
+                },
+                {
+                  "name": "Fit a Kaplan–Meier curve with durations and event indicators",
+                  "provider": "lifelines",
+                  "url": "https://lifelines.readthedocs.io/en/latest/fitters/univariate/KaplanMeierFitter.html",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
               "courses": [
@@ -50915,39 +50514,6 @@ window.atlasOffline = {
                   "course": "Advanced and Specialized Statistics with Stata"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "ibm",
-                    "application": "Use the Kaplan–Meier dialog to compare survival curves across groups.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "lifelines",
-                    "application": "The lifelines KaplanMeierFitter uses event indicators to retain censored observations in the risk set until their last follow-up.",
-                    "feature_name": "lifelines",
-                    "feature_url": "https://lifelines.readthedocs.io/en/latest/fitters/univariate/KaplanMeierFitter.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "scikit-survival",
-                    "application": "Compare survival predictions across models using concordance or time-dependent scores.",
-                    "feature_name": "scikit-survival",
-                    "feature_url": "https://scikit-survival.readthedocs.io/en/stable/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Declare follow-up with stset and fit a proportional hazards model with stcox.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Analyse time to an event when follow-up is incomplete."
-              },
               "wiki": {
                 "name": "Survival analysis",
                 "url": "https://en.wikipedia.org/wiki/Survival_analysis"
@@ -50956,10 +50522,17 @@ window.atlasOffline = {
               "id": "stat-further--survival-analysis-and-censoring",
               "lesson_id": "statistical_modelling_intro",
               "kind": "method",
-              "related_topics": [
-                "stat-further--business"
+              "worked_example": "In the recovery study, a patient still waiting at day 10 contributes ten event-free days. Use this information alongside observed recoveries to estimate the probability of remaining unrecovered over time.",
+              "directory_tool_ids": [
+                "ibm",
+                "lifelines",
+                "scikit-survival",
+                "stata"
               ],
-              "worked_example": "In the recovery study, a patient still waiting at day 10 contributes ten event-free days. Use this information alongside observed recoveries to estimate the probability of remaining unrecovered over time."
+              "context_link": {
+                "target": "stat-further--business",
+                "label": "Apply censoring to follow-up records"
+              }
             },
             {
               "title": "Elastic net regression",
@@ -51012,35 +50585,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mllib",
-                    "application": "Fit a distributed linear regression with elasticNetParam and regParam in Spark.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "r",
-                    "application": "Use glmnet to inspect a regularisation path and compare mixing parameters across the same validation folds.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "ElasticNetCV selects the penalty strength and the balance between L1 and L2 penalties using cross-validation.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "stata",
-                    "application": "Use elasticnet for cross-validated variable selection in a statistical workflow.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Combine L1 and L2 penalties in a regression model."
-              },
               "wiki": {
                 "name": "Elastic net regularization",
                 "url": "https://en.wikipedia.org/wiki/Elastic_net_regularization"
@@ -51048,23 +50592,18 @@ window.atlasOffline = {
               "group": "Methods",
               "id": "stat-further--elastic-net-regression",
               "lesson_id": "multiple_linear_regression",
-              "kind": "method"
+              "kind": "method",
+              "directory_tool_ids": [
+                "mllib",
+                "r",
+                "sk",
+                "stata"
+              ]
             },
             {
               "id": "stat-further--jamovi",
               "title": "jamovi",
               "body": "Enter Y = 4, 2, 8, 5, 10, 7 in a continuous column. Open Exploration and select Descriptives. Check that jamovi gives mean 6 and sample SD √(42 ÷ 5) ≈ 2.90. Replace one value and inspect the linked output.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "jamovi",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A spreadsheet-style statistics application with linked results tables.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "books": [
                 {
                   "title": "Navarro & Foxcroft · Learning Statistics with jamovi",
@@ -51087,7 +50626,15 @@ window.atlasOffline = {
               ],
               "group": "Tools and technologies",
               "lesson_id": "descriptive_statistics",
-              "kind": "tool_overview"
+              "kind": "tool_overview",
+              "product": {
+                "tool_id": "jamovi",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "jamovi"
+              ]
             },
             {
               "id": "stat-further--jasp",
@@ -51102,17 +50649,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "jasp",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A statistical application with both classical and Bayesian analyses.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "books": [
                 {
                   "title": "Goss-Sampson · Statistical Analysis in JASP 0.19.3",
@@ -51137,7 +50673,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "comparing_two_means",
               "kind": "tool_overview",
-              "practice_prompt": "Enter recovery days 4, 6, 8, 10 for A and 5, 8, 9, 13 for B. Assign a nominal group column and a scale outcome. For independent participants, choose Welch’s independent-samples t-test in JASP and check the two-sided p-value of about 0.438."
+              "practice_prompt": "Enter recovery days 4, 6, 8, 10 for A and 5, 8, 9, 13 for B. Assign a nominal group column and a scale outcome. For independent participants, choose Welch’s independent-samples t-test in JASP and check the two-sided p-value of about 0.438.",
+              "product": {
+                "tool_id": "jasp",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "jasp"
+              ]
             },
             {
               "id": "stat-further--business",
@@ -51168,24 +50712,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "lifelines",
-                    "application": "Fit a Kaplan–Meier curve from a duration and an indicator of whether the event occurred.",
-                    "feature_name": "lifelines",
-                    "feature_url": "https://lifelines.readthedocs.io/en/latest/fitters/univariate/KaplanMeierFitter.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ]
-              },
               "lesson_id": "statistical_modelling_intro",
               "kind": "application",
-              "related_topics": [
-                "stat-further--survival-analysis-and-censoring"
+              "worked_example": "Start follow-up on 1 March. One patient recovers on 8 March, giving duration 7 days and event indicator 1. Another remains unrecovered at last contact on 11 March, giving duration 10 and indicator 0. Keep both records for survival analysis. Define the event and end of follow-up before making the comparison.",
+              "directory_tool_ids": [
+                "lifelines"
               ],
-              "worked_example": "Start follow-up on 1 March. One patient recovers on 8 March, giving duration 7 days and event indicator 1. Another remains unrecovered at last contact on 11 March, giving duration 10 and indicator 0. Keep both records for survival analysis. Define the event and end of follow-up before making the comparison."
+              "context_link": {
+                "target": "stat-further--survival-analysis-and-censoring",
+                "label": "Check which observations are right-censored"
+              }
             }
           ],
           "group_order": [
@@ -51536,7 +51072,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "If every null hypothesis is true and tests are independent at 5% each, the chance of at least one false positive rises from 5% for one test to about 64% for 20."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 5,
+            "application": "Translate possible outcomes into a probability model."
+          },
+          {
+            "stage": 6,
+            "application": "Check that the probabilities over all possible outcomes sum to one."
+          }
+        ],
+        "workflow_stages": [
+          5,
+          6
+        ]
       },
       "groups": [
         {
@@ -52000,7 +51550,18 @@ window.atlasOffline = {
             },
             "diagram_terms": "sample set observations drawn from population ordered values size means add the mean σyᵢ median for even sum middle pair are and range maximum minimum endpoints six locates centre eight units apart descriptive statistics position dispersion find spread one variable check whether extreme change summary distribution shape skewness kurtosis what can reveal beyond its standardisation outliers robust how much unusual observation move covariance correlation compare pairs identify direction strength linear relationship summarise tells you where tend lie far they",
             "workflow_stages": [
-              4
+              4,
+              7
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 4,
+                "application": "Compare central values, spread and distribution shape."
+              },
+              {
+                "stage": 7,
+                "application": "Report summaries in the original measurement units."
+              }
             ]
           },
           "infographics": [
@@ -52608,7 +52169,8 @@ window.atlasOffline = {
               },
               "diagram_terms": "descriptive statistics position dispersion sorted observations purple median green mode occurs times spread anatomy plot lower fence upper whisker potential outliers observed extremes span values interquartile range outlier calculate fences rule dashed lines usually drawn place whiskers extend smallest largest inside mark every observation beyond marked whisker-to-fence gaps contain data central tendency sample mean ninth ordered value most frequent quantiles percentiles equal probability intervals quartiles quintiles deciles around variance standard deviation population ddof squared units original uses estimate delta degrees freedom divide describe given random numpy defaults pandas estimating degree deviations zero linear interpolation within themselves covariance correlation even size middle pair order roles stays full vary freely unrounded both calculations",
               "workflow_stages": [
-                4
+                4,
+                7
               ],
               "notes": [
                 {
@@ -52631,6 +52193,16 @@ window.atlasOffline = {
                 "box plot",
                 "quartiles",
                 "whiskers"
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Compare the mean and median alongside the range and quartiles."
+                },
+                {
+                  "stage": 7,
+                  "application": "Pair a measure of location with a suitable measure of spread."
+                }
               ]
             },
             {
@@ -53164,7 +52736,18 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
-                4
+                4,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Inspect asymmetry and extreme values in a histogram."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check whether a few observations dominate the shape statistics."
+                }
               ]
             },
             {
@@ -53736,7 +53319,18 @@ window.atlasOffline = {
               },
               "diagram_terms": "sample mean variance standard deviation original units much unusual observation move summary standardise value above z-score measures distance deviations change median replace moves stays also inflates hide flag review upper fence absolute interpretation changing stay fixed investigate flagged excluding",
               "workflow_stages": [
+                3,
                 4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Standardise values using a consistent centre and scale."
+                },
+                {
+                  "stage": 4,
+                  "application": "Compare conventional scores with median-based scores for extreme values."
+                }
               ]
             },
             {
@@ -54328,7 +53922,18 @@ window.atlasOffline = {
               },
               "diagram_terms": "sample mean cross-product deviations pair contributes product covariance values above tend occur below positive higher tends zero linear tendency curve possible negative lower both means point cross-products contribution deviation value minus pairs degrees freedom sign gives direction units affect size variance measures spread vary together opposite signs give pearson correlation divides standard remove squared divide take square root original cancel convert metres centimetres grow factor stays perfect downward trend closer stronger relationship read matrix time order off-diagonal cell compares variables diagonal entries variances self-correlations outliers change substantially alone cannot cause",
               "workflow_stages": [
-                4
+                4,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Plot paired observations before calculating covariance and correlation."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check whether outliers or a curved relationship distort the coefficient."
+                }
               ]
             }
           ],
@@ -54804,7 +54409,21 @@ window.atlasOffline = {
               "target": "probability_fundamentals",
               "purpose": "Count outcomes and their overlap."
             },
-            "diagram_terms": "probability measures likely event independent tosses fair coin give four equally outcomes possible means heads tails pair exactly head satisfy pairs qualify favourable count total assume outcome both fundamentals without counting possibility twice joint marginal conditional belongs denominator already know something bayes theorem positive result change condition random variables expected value turn numerical prediction repeated trials distribution functions distinguish point probabilities densities cumulative quantiles distributions choose matching assumptions process produced data statistical reference tells unusual test statistic under null hypothesis"
+            "diagram_terms": "probability measures likely event independent tosses fair coin give four equally outcomes possible means heads tails pair exactly head satisfy pairs qualify favourable count total assume outcome both fundamentals without counting possibility twice joint marginal conditional belongs denominator already know something bayes theorem positive result change condition random variables expected value turn numerical prediction repeated trials distribution functions distinguish point probabilities densities cumulative quantiles distributions choose matching assumptions process produced data statistical reference tells unusual test statistic under null hypothesis",
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Define possible outcomes and the event of interest."
+              },
+              {
+                "stage": 5,
+                "application": "Assign probabilities with a distribution suited to those outcomes."
+              }
+            ],
+            "workflow_stages": [
+              1,
+              5
+            ]
           },
           "infographics": [
             {
@@ -55264,7 +54883,21 @@ window.atlasOffline = {
                 "target": "conditional_probability",
                 "purpose": "Find the denominator after conditioning on an event."
               },
-              "diagram_terms": "how count outcomes without counting the same possibility twice list toss favourable total fair coin independently means heads and tails four are equally likely use complement yes least one head only has contrast tail both qualify combine events neither includes once first second their intersection subtract because counts include interpretation satisfies union independent can overlap event set possible two happen together they share when you ask whether either happens"
+              "diagram_terms": "how count outcomes without counting the same possibility twice list toss favourable total fair coin independently means heads and tails four are equally likely use complement yes least one head only has contrast tail both qualify combine events neither includes once first second their intersection subtract because counts include interpretation satisfies union independent can overlap event set possible two happen together they share when you ask whether either happens",
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Identify the sample space and the events being combined."
+                },
+                {
+                  "stage": 4,
+                  "application": "Count overlapping outcomes once when estimating a union."
+                }
+              ],
+              "workflow_stages": [
+                1,
+                4
+              ]
             },
             {
               "id": "conditional_probability",
@@ -55854,7 +55487,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "which total belongs the denominator when already know something count both events group positive negative 100 855 900 135 865 000 with fictional screening study denotes condition and result joint event requires read margins marginal probability uses entire row column occurs cases restrict results without among have reversing question gives interpretation same people appear calculations restricting positives changes"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Sum joint counts to obtain the marginal totals."
+                },
+                {
+                  "stage": 6,
+                  "application": "Use only the conditioning group in the denominator of a conditional rate."
+                }
+              ],
+              "workflow_stages": [
+                4,
+                6
+              ]
             },
             {
               "id": "bayes_theorem",
@@ -56361,7 +56008,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "this illustration means having the condition and positive test each population people with those without out 000 100 900 450 495 350 585 who tested prior"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Combine the prior probability with the likelihood of the evidence."
+                },
+                {
+                  "stage": 6,
+                  "application": "Interpret the posterior in light of the original base rate."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                6
+              ]
             },
             {
               "id": "random_variables",
@@ -56834,7 +56495,21 @@ window.atlasOffline = {
                 "target": "probability_distribution_functions",
                 "purpose": "Compare a point mass with an accumulated probability."
               },
-              "diagram_terms": "turn random outcomes numerical prediction repeated trials define variable heads counted outcome number toss fair coin twice independently denotes count particular gives observed value weight head expected probability-weighted average describes long-run mean across repetitions measure spread heads² population standard deviation interpretation half two-toss either zero"
+              "diagram_terms": "turn random outcomes numerical prediction repeated trials define variable heads counted outcome number toss fair coin twice independently denotes count particular gives observed value weight head expected probability-weighted average describes long-run mean across repetitions measure spread heads² population standard deviation interpretation half two-toss either zero",
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Weight each possible value by its probability."
+                },
+                {
+                  "stage": 8,
+                  "application": "Compare the expected values and risks of different choices."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                8
+              ]
             },
             {
               "order": 5,
@@ -57476,7 +57151,21 @@ window.atlasOffline = {
                 "target": "probability_distributions",
                 "purpose": "Match a distribution to the kind of observation."
               },
-              "diagram_terms": "probability distribution functions discrete binomial mass function exact outcome input output cumulative probabilities bars survival percent point quantile find reaching continuous standard normal density height interval area integral integrate left right boundary enclosing relationships curve value trials success mean deviation horizontal axis number successes deviations uses shown rounded independent fair tosses heads toss exactly five versus most smallest cutoff"
+              "diagram_terms": "probability distribution functions discrete binomial mass function exact outcome input output cumulative probabilities bars survival percent point quantile find reaching continuous standard normal density height interval area integral integrate left right boundary enclosing relationships curve value trials success mean deviation horizontal axis number successes deviations uses shown rounded independent fair tosses heads toss exactly five versus most smallest cutoff",
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Use a mass function for discrete outcomes or a density for continuous values."
+                },
+                {
+                  "stage": 6,
+                  "application": "Read interval probabilities from differences in cumulative probability."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                6
+              ]
             },
             {
               "order": 6,
@@ -58150,7 +57839,21 @@ window.atlasOffline = {
                     "For roughly symmetric measurements, check that a normal model assigns negligible probability to impossible values."
                   ]
                 }
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Inspect the range and shape of the observations."
+                },
+                {
+                  "stage": 5,
+                  "application": "Select a distribution compatible with counts, waiting times or measurements."
+                }
+              ],
+              "workflow_stages": [
+                4,
+                5
+              ]
             },
             {
               "id": "statistical_reference_distributions",
@@ -58655,7 +58358,21 @@ window.atlasOffline = {
                 "target": "inference_intro",
                 "purpose": "Trace how a sample becomes an estimate."
               },
-              "diagram_terms": "one-sample test degrees freedom sample size mean standard deviation chi-square independence rows columns observed count expected one-way analysis variance groups observations total distribution tells unusual statistic under null hypothesis normal student blue orange independent estimating gives known tails heavier upper above counts adequate tail within values divide squares large evidence against equal population means interpretation example splits examples"
+              "diagram_terms": "one-sample test degrees freedom sample size mean standard deviation chi-square independence rows columns observed count expected one-way analysis variance groups observations total distribution tells unusual statistic under null hypothesis normal student blue orange independent estimating gives known tails heavier upper above counts adequate tail within values divide squares large evidence against equal population means interpretation example splits examples",
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Identify the reference distribution for the test statistic."
+                },
+                {
+                  "stage": 6,
+                  "application": "Locate the observed statistic in that distribution to assess tail probability."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                6
+              ]
             }
           ],
           "hashtags": [
@@ -59101,7 +58818,18 @@ window.atlasOffline = {
               "diagram_terms": "clinic wants the mean wait across all visits this month assume randomly selects 100 independent from much larger set and sampling distribution approximately normal quantity calculation sample total 800 minutes spread waits standard deviation error minute approximate confidence interval estimated for estimates individual patients can less longer"
             },
             "workflow_stages": [
+              2,
               6
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Select a sample that represents the population of interest."
+              },
+              {
+                "stage": 6,
+                "application": "Estimate sampling uncertainty before generalising the result."
+              }
             ]
           },
           "infographics": [
@@ -59767,7 +59495,8 @@ window.atlasOffline = {
                 "diagram_terms": "select patients and record one waiting time per patient the register contains eligible method how are chosen simple random draw distinct ids from all without replacement systematic step start selects stratified four each three age groups weight group means their population shares cluster choose equally sized clinics include that clinic"
               },
               "workflow_stages": [
-                1
+                1,
+                2
               ],
               "notes": [
                 {
@@ -59783,6 +59512,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Identify groups that need representation in the sample."
+                },
+                {
+                  "stage": 2,
+                  "application": "Draw observations using the selected sampling design."
                 }
               ]
             },
@@ -60483,7 +60222,18 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective use repeated samples the same size estimate how much sample mean varies its standard deviation error precision precise reported average wait clinic sees only visits another could give different even service has not changed population across variance σxᵢ counts waits one individual minutes density suppose follow exponential distribution most are short with long tail right parameters stay fixed min 100 min² draw independent four sampling each gives curve shows theoretical over all possible expected observed can differ from divide square root for and central limit theorem panels show against scales dashed line marks quadrupling halves spread stays clt concerns shape identically distributed finite positive standardised approaches normal grows observations statistic known unknown eight new squared deviations 168 estimated review proportion true fraction successes binary trial success probability number trials multiply failure probabilities take place both terms 049 percentage points this measures proportions measured notation symbol names sigma value long-run random x-bar p-hat hat"
               },
               "workflow_stages": [
+                2,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Record the sample size and selection procedure."
+                },
+                {
+                  "stage": 6,
+                  "application": "Use the standard error to describe variation across repeated samples."
+                }
               ]
             },
             {
@@ -61051,7 +60801,18 @@ window.atlasOffline = {
                 "diagram_terms": "population mean and spread standard deviation var error the sample for independent waits uncertainty falls grows why does averaging help even when individual observations are strongly skewed minutes min exponential waiting times assume from same short common long right tail includes occasional large values law numbers 100 150 200 averaged far running average follow one growing its converges new observation can still move farther away central limit theorem units normal across repeated samples standardised approaches distribution identically distributed data with finite variance interpretation means have"
               },
               "workflow_stages": [
+                4,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Track the sample mean as the sample size grows."
+                },
+                {
+                  "stage": 6,
+                  "application": "Distinguish convergence of the mean from the shape of its sampling distribution."
+                }
               ]
             },
             {
@@ -61687,7 +61448,18 @@ window.atlasOffline = {
                 "diagram_terms": "sample mean wait σxᵢ standard deviation estimated error minutes bootstrapping and confidence intervals one two approaches estimating uncertainty waits independent population unknown point estimate sum observations size example analytical approach bootstrap the level critical value about 100 from repeated samples contain actual assumptions hold percent function ppf cumulative probability degrees freedom for one-sample interval ppfₜ 975 365 central input margin symmetric exact normal approximate other settings known use instead resampling with replacement draw original allowing repeats resample repeat 000 times calculate per distribution means boot percentile lower quantile upper uses empirical 5th percentiles may unreliable small biased compare same numerical scale what does sampling fixed vary take many each will statistical any either inside outside higher gives wider illustration simulated notation symbol names x-bar random alpha minus number resamples se-hat eight min yes excludes why can they disagree different methods only method"
               },
               "workflow_stages": [
+                5,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Resample observations with replacement and recompute the statistic."
+                },
+                {
+                  "stage": 6,
+                  "application": "Use the bootstrap distribution to construct a confidence interval."
+                }
               ]
             }
           ],
@@ -62324,7 +62096,18 @@ window.atlasOffline = {
               "diagram_terms": "how choose comparison design study and interpret the evidence 200 visitors assign 100 each booking page observe difference percentage points decide gain large enough compare interval with target statistical test selection match question outcome type suitable hypothesis testing one-sample mean observed proposed population power effect size what matters likely detect experimental use control groups randomisation replication isolate treatment comparing two means are these different people measurements person proportions does share completing appointment differ between independent chi-square tests outcomes follow counts would expect version were one-way analysis variance anova recovery times across three treatments non-parametric ranks can ordered when mean-based unsuitable from assignment decision redesigned increase completion justify rollout"
             },
             "workflow_stages": [
-              1
+              1,
+              6
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Specify the hypothesis and primary outcome before collecting observations."
+              },
+              {
+                "stage": 6,
+                "application": "Compare the observed effect with the null model."
+              }
             ]
           },
           "infographics": [
@@ -63012,6 +62795,7 @@ window.atlasOffline = {
                 "diagram_terms": "sample mean wait σxᵢ standard deviation estimated error minutes hypothesis testing one-sample state the question and choose decision threshold different from null population equals alternative differs waits significance level chosen risk rejecting true standardize difference not confuse z-score test statistic individual observation distance measured deviations calculate errors hypothesized spread means across repeated samples appropriate reference distribution z-test known size normal requires normality adequate approximation t-test student t-distribution degrees freedom example 732 309 p-value probability result least extreme assuming cumulative function cdf value left-tail survival right-tail before looking data graphs use same observed positive t-statistic left-tailed left 9729 right-tailed right 0271 two-tailed planned 2sf twice 0542 make statistical two equivalent routes for two-sided compare with reject fail failing does prove critical percent point ppf 975 365 when otherwise confidence interval includes conclusion using matching procedure notation assumptions zero x-bar sigma alpha independent observations exact inference imply practical importance eight assumes min lies inside"
               },
               "workflow_stages": [
+                1,
                 6
               ],
               "notes": [
@@ -63028,6 +62812,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Specify the reference mean and direction of the alternative."
+                },
+                {
+                  "stage": 6,
+                  "application": "Express the difference from the reference in standard errors."
                 }
               ]
             },
@@ -63656,7 +63450,8 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
-                1
+                1,
+                2
               ],
               "notes": [
                 {
@@ -63672,6 +63467,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Set the smallest effect worth detecting and the desired power."
+                },
+                {
+                  "stage": 2,
+                  "application": "Plan a sample size large enough to detect that effect."
                 }
               ]
             },
@@ -64382,7 +64187,7 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 1,
-                6
+                2
               ],
               "notes": [
                 {
@@ -64412,6 +64217,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "source"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Choose the experimental unit, treatment and control."
+                },
+                {
+                  "stage": 2,
+                  "application": "Record random assignment and outcomes for each unit."
                 }
               ]
             },
@@ -64879,7 +64694,18 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
+                1,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Determine whether the observations are paired or independent."
+                },
+                {
+                  "stage": 6,
+                  "application": "Report the estimated difference in means and its confidence interval."
+                }
               ]
             },
             {
@@ -65352,7 +65178,18 @@ window.atlasOffline = {
                 "diagram_terms": "sample proportion completions visitors calculate one rate for each group relative lift use the reference pooled under equal rates successes size counts distinct does share completing appointment booking differ between two independent groups count 100 contains different outcome binary visitor only once measure difference more per increase percentage points these denominators test proportions tails beyond 124 se₀ pool 105 200 525 with adequate expected two-sided normal approximation gives 0337 interpretation going from adds original that"
               },
               "workflow_stages": [
+                3,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Check the event counts and denominators for both groups."
+                },
+                {
+                  "stage": 6,
+                  "application": "Estimate the difference in proportions and its uncertainty."
+                }
               ]
             },
             {
@@ -65831,7 +65668,18 @@ window.atlasOffline = {
                 "diagram_terms": "expected count under independence row total column overall compare with the observed each cell degrees freedom rows columns exclude totals when counting and booking outcomes follow counts would expect outcome version were independent observe yes 100 105 200 assumes distinct visitors are page versions means completion test compares two categorical variables calculate keep margins fixed has gives same rate both add discrepancies 071 184 511 observations large 0337 this uncorrected statistic equals squared pooled interpretation p-value two-sided z-test rates show which group higher"
               },
               "workflow_stages": [
+                4,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Arrange observed categorical counts in a contingency table."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare observed and expected counts under the null hypothesis."
+                }
               ]
             },
             {
@@ -66369,7 +66217,18 @@ window.atlasOffline = {
                 "diagram_terms": "sample mean group σxᵢⱼ the grand uses all observations sums squares for groups between within xᵢⱼ ratio two divisors are degrees freedom recovery times differ across three independent treatments compare assumes means days twelve patients receive one treatment each can chance even under separate sources total sum 113 squared distances from patient their own upper tail beyond 078 096 with and people evidence insufficient conclude that population interpretation leaves difference uncertain result does not establish equal"
               },
               "workflow_stages": [
+                4,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Examine group means and within-group variation."
+                },
+                {
+                  "stage": 6,
+                  "application": "Use the F statistic to assess whether the means differ beyond sampling variation."
+                }
               ]
             },
             {
@@ -66891,7 +66750,18 @@ window.atlasOffline = {
                 "diagram_terms": "average rank for tie sum tied positions number two observations and share group ranks assigned how can compare ordered outcomes when mean-based analysis unsuitable pooled days smallest value the pool recovery times from independent groups ties take their retain order discard size gaps mann whitney compares distributions using with small samples use appropriate permutation procedure match design test matched pairs signed-rank kruskal wallis paired difference absolute differences wilcoxon assumes symmetric location interpretation values receive each giving p-value 5714"
               },
               "workflow_stages": [
+                3,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Rank observations and account for ties."
+                },
+                {
+                  "stage": 6,
+                  "application": "Interpret the rank comparison in light of group distribution shapes."
+                }
               ]
             },
             {
@@ -67423,7 +67293,22 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 1,
-                6
+                6,
+                8
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Choose the primary metric and stopping rule before randomisation."
+                },
+                {
+                  "stage": 6,
+                  "application": "Estimate the effect and uncertainty for the two variants."
+                },
+                {
+                  "stage": 8,
+                  "application": "Compare the effect with the rollout threshold."
+                }
               ]
             },
             {
@@ -68136,7 +68021,18 @@ window.atlasOffline = {
                 "diagram_terms": "study how the design changes calculation one sample compare average eight waiting times with seven minutes one-sample t-test uses spread when population unknown two groups different patients visit clinics welch compares their mean while allowing unequal variances visits record long each patient waits calculate change for person paired zero small assumes approximately normal values differences check influential outliers"
               },
               "workflow_stages": [
+                1,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Identify the outcome type, comparison groups and dependence structure."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check the assumptions of the selected statistical test."
+                }
               ]
             }
           ],
@@ -68643,6 +68539,16 @@ window.atlasOffline = {
                 "inline_count": 2,
                 "placement": "inline",
                 "role": "explanation"
+              }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 5,
+                "application": "Specify the relationship between the response and predictors."
+              },
+              {
+                "stage": 6,
+                "application": "Examine residuals to assess whether the fitted relationship is adequate."
               }
             ]
           },
@@ -69271,6 +69177,7 @@ window.atlasOffline = {
               },
               "diagram_terms": "sample variance covariance standard deviations measures spread variable original units regression line correlation describes linear relationship estimates given find slope restore intercept write passes through means fitted value read compare observed values point residual lies above least squares fits minimizing estimate observations much help always predicting mean three lines flat steep interpolation uses within beyond range extrapolation assumes trend continues",
               "workflow_stages": [
+                4,
                 5,
                 6
               ],
@@ -69299,6 +69206,20 @@ window.atlasOffline = {
               "search_aliases": [
                 "OLS",
                 "ordinary least squares"
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Plot X against Y to check whether a straight line is plausible."
+                },
+                {
+                  "stage": 5,
+                  "application": "Fit the line to all six observations. At X = 3.00, the fitted value is 5.49."
+                },
+                {
+                  "stage": 6,
+                  "application": "Inspect all six residuals for curvature or a change in spread."
+                }
               ]
             },
             {
@@ -69816,6 +69737,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Specify a linear model and the assumptions about its errors."
+                },
+                {
+                  "stage": 6,
+                  "application": "Interpret the slope interval after checking those assumptions."
                 }
               ]
             },
@@ -70444,7 +70375,7 @@ window.atlasOffline = {
               },
               "diagram_terms": "sample mean σyᵢ fitted value the slope and intercept come from line residual compare its square with squared deviation baseline how much does regression reduce total error without predict for every point variation use 029 remaining purple gaps show errors each gap before adding positive negative cannot cancel share original removed using 441 simple least squares 664 explained unexplained across these six points cuts individual predictions can get worse increases check residuals against values random scatter clear pattern curvature nonlinear trend fan shape spread grows fit illustrative patterns above horizontally vertically well-fitted leaves systematic measures data assess prediction new cases evaluate separate test observed minus curve suggests that straight misses part relationship",
               "workflow_stages": [
-                5,
+                4,
                 6
               ],
               "notes": [
@@ -70465,6 +70396,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Plot residuals against fitted values to reveal systematic patterns."
+                },
+                {
+                  "stage": 6,
+                  "application": "Investigate influential observations before relying on the fit statistic."
                 }
               ]
             },
@@ -71097,6 +71038,16 @@ window.atlasOffline = {
               "search_aliases": [
                 "OLS",
                 "ordinary least squares"
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Fit several predictors jointly to estimate their conditional associations."
+                },
+                {
+                  "stage": 6,
+                  "application": "Interpret each coefficient holding the other included predictors fixed."
+                }
               ]
             }
           ],
@@ -72242,7 +72193,6 @@ window.atlasOffline = {
         },
         "workflow_stages": [
           4,
-          6,
           7
         ],
         "notes": [
@@ -72263,6 +72213,16 @@ window.atlasOffline = {
             "inline_count": 2,
             "placement": "inline",
             "role": "explanation"
+          }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 4,
+            "application": "Identify the comparison or pattern a reader needs to see."
+          },
+          {
+            "stage": 7,
+            "application": "Select a chart whose visual encoding supports that comparison."
           }
         ]
       },
@@ -72324,32 +72284,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "arcgis",
-                    "application": "Use Project to create a new dataset in the chosen coordinate system and specify the geographic transformation.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "geo",
-                    "application": "Reproject a collection of geometries with to_crs and repeat the same measurement in several systems.",
-                    "feature_name": "GeoPandas",
-                    "feature_url": "https://geopandas.org/en/stable/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "qgis",
-                    "application": "Switch the project coordinate reference system and compare area or distance estimates against a suitable local projection.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-visualization-further--qgis"
-                  }
-                ],
-                "intro": "Compare how a projection changes shape, area or distance."
-              },
               "wiki": {
                 "name": "Map projection",
                 "url": "https://en.wikipedia.org/wiki/Map_projection"
@@ -72378,9 +72312,6 @@ window.atlasOffline = {
               "id": "data-visualization-further--map-projections-and-distortion",
               "lesson_id": "geographical_visualization",
               "kind": "concept",
-              "related_topics": [
-                "data-visualization-further--business"
-              ],
               "mini_plot": {
                 "title": "Luxembourg municipality, same longitude scale. Mercator preserves local angles. Cylindrical equal-area preserves relative area.",
                 "marks": [
@@ -72414,7 +72345,12 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "Both views show the same simplified Luxembourg municipality boundary on a spherical Earth using the same horizontal scale. Compare the north–south stretching before using the map to compare district sizes."
+              "worked_example": "Both views show the same simplified Luxembourg municipality boundary on a spherical Earth using the same horizontal scale. Compare the north–south stretching before using the map to compare district sizes.",
+              "directory_tool_ids": [
+                "arcgis",
+                "geo",
+                "qgis"
+              ]
             },
             {
               "title": "Violin plots",
@@ -72455,37 +72391,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "gg",
-                    "application": "Layer geom_violin with a narrow box plot for a publication figure.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Compare group densities directly from table variables in a MATLAB analysis.",
-                    "feature_name": "MATLAB Online · violinplot",
-                    "feature_url": "https://www.mathworks.com/help/matlab/ref/violinplot.html",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "plotly",
-                    "application": "Show individual observations and inspect values interactively within a violin.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sns",
-                    "application": "Use violinplot with inner quartiles and vary the smoothing bandwidth to check whether apparent peaks persist.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare the shape and spread of several distributions."
-              },
               "wiki": {
                 "name": "Violin plot",
                 "url": "https://en.wikipedia.org/wiki/Violin_plot"
@@ -72638,7 +72543,13 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "The eight April waits at Clinic A range from 20 to 36 minutes. The confidence interval for the mean covers 23.1–32.9 minutes. Eight points are too few to trust apparent peaks in a smoothed curve. Inspect the raw values as well."
+              "worked_example": "The eight April waits at Clinic A range from 20 to 36 minutes. The confidence interval for the mean covers 23.1–32.9 minutes. Eight points are too few to trust apparent peaks in a smoothed curve. Inspect the raw values as well.",
+              "directory_tool_ids": [
+                "gg",
+                "matlab",
+                "plotly",
+                "sns"
+              ]
             },
             {
               "title": "Contour plots",
@@ -72681,29 +72592,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "matlab",
-                    "application": "Use contourf with specified levels on an existing numerical grid.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "mpl",
-                    "application": "Use contour for equal-value lines and contourf for filled ranges. Fixed levels make surfaces comparable across panels.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "plotly",
-                    "application": "Inspect contour values interactively and adjust the displayed colour range.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Trace equal values on a two-dimensional surface."
-              },
               "wiki": {
                 "name": "Contour line",
                 "url": "https://en.wikipedia.org/wiki/Contour_line"
@@ -72939,7 +72827,12 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "On this illustrative grid each step right adds ten minutes, each step up adds five. The highlighted diagonal joins all interpolated positions with a 20-minute wait."
+              "worked_example": "On this illustrative grid each step right adds ten minutes, each step up adds five. The highlighted diagonal joins all interpolated positions with a 20-minute wait.",
+              "directory_tool_ids": [
+                "matlab",
+                "mpl",
+                "plotly"
+              ]
             },
             {
               "title": "Treemaps",
@@ -72978,37 +72871,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "d3",
-                    "application": "Control the tiling algorithm and labels in a custom interactive hierarchy.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "plotly",
-                    "application": "Use express.treemap with a hierarchy path, a size measure and a separate colour measure to compare nested groups.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pbi",
-                    "application": "Add a treemap connected to report filters for drilling into a category.",
-                    "environment": "local",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--pbi"
-                  },
-                  {
-                    "tool_id": "tableau",
-                    "application": "Map a measure to area and another to colour, then filter the view by category.",
-                    "environment": "local",
-                    "access": "Free and paid options",
-                    "overview_id": "business-intelligence-further--tableau"
-                  }
-                ],
-                "intro": "Compare nested categories by area."
-              },
               "wiki": {
                 "name": "Treemapping",
                 "url": "https://en.wikipedia.org/wiki/Treemapping"
@@ -73227,7 +73089,13 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "The four clinics account for 200 visits. Each strip contains five equal months because the count for a given clinic stays constant. Clinic B occupies 80/200 of the full rectangle."
+              "worked_example": "The four clinics account for 200 visits. Each strip contains five equal months because the count for a given clinic stays constant. Clinic B occupies 80/200 of the full rectangle.",
+              "directory_tool_ids": [
+                "d3",
+                "plotly",
+                "pbi",
+                "tableau"
+              ]
             },
             {
               "title": "Parallel coordinates",
@@ -73253,29 +73121,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "d3",
-                    "application": "Build custom axis ordering and brushing when publishing a web graphic.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Use parallelcoords to separate groups by line colour in a numerical analysis. Requires Statistics and Machine Learning Toolbox.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "plotly",
-                    "application": "Use parallel_coordinates to brush a range on one axis and see which combinations remain on the other axes.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Inspect several numerical dimensions for each record."
-              },
               "wiki": {
                 "name": "Parallel coordinates",
                 "url": "https://en.wikipedia.org/wiki/Parallel_coordinates"
@@ -73430,7 +73275,12 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "Follow clinic B from 80 visits to 4,000 district residents and a mean wait of 30 minutes. Check the scale at each crossing."
+              "worked_example": "Follow clinic B from 80 visits to 4,000 district residents and a mean wait of 30 minutes. Check the scale at each crossing.",
+              "directory_tool_ids": [
+                "d3",
+                "matlab",
+                "plotly"
+              ]
             },
             {
               "title": "Sankey diagrams",
@@ -73462,29 +73312,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "flourish",
-                    "application": "Upload a source, destination and value table to produce a hosted interactive diagram without writing code.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "mpl",
-                    "application": "Use matplotlib.sankey for a static diagram with explicit flow magnitudes.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "plotly",
-                    "application": "A Sankey trace maps source, target and value to links. Compare incoming and outgoing totals at each intermediate node.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Display flows between successive stages."
-              },
               "wiki": {
                 "name": "Sankey diagram",
                 "url": "https://en.wikipedia.org/wiki/Sankey_diagram"
@@ -73550,7 +73377,12 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "In this example the 1,000 eligible discharges split into 120 with a return within 30 days and 880 without one. The two outgoing widths add up to the incoming width."
+              "worked_example": "In this example the 1,000 eligible discharges split into 120 with a return within 30 days and 880 without one. The two outgoing widths add up to the incoming width.",
+              "directory_tool_ids": [
+                "flourish",
+                "mpl",
+                "plotly"
+              ]
             },
             {
               "title": "Network diagrams",
@@ -73593,6 +73425,13 @@ window.atlasOffline = {
                   "url": "https://www.mathworks.com/help/matlab/ref/graph.plot.html",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Choose a graph layout and draw nodes, edges and labels",
+                  "provider": "NetworkX",
+                  "url": "https://networkx.org/documentation/stable/reference/drawing.html",
+                  "free": true,
+                  "environment": "local"
                 }
               ],
               "courses": [
@@ -73603,40 +73442,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "d3",
-                    "application": "Build a browser-based force simulation with selectable nodes and custom tooltips.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "gephi",
-                    "application": "Explore large graphs interactively with a force-directed layout and export a static figure.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-visualization-further--gephi"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Change the layout of a graph object and highlight a path without rebuilding the network.",
-                    "feature_name": "MATLAB Online · GraphPlot",
-                    "feature_url": "https://www.mathworks.com/help/matlab/ref/graph.plot.html",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "networkx",
-                    "application": "NetworkX stores nodes and edges. A spring layout helps reveal connected groups, while node colour can show group membership.",
-                    "feature_name": "NetworkX",
-                    "feature_url": "https://networkx.org/documentation/stable/reference/drawing.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Show connections and the structure of a network."
-              },
               "wiki": {
                 "name": "Graph drawing",
                 "url": "https://en.wikipedia.org/wiki/Graph_drawing"
@@ -73645,10 +73450,6 @@ window.atlasOffline = {
               "id": "data-visualization-further--network-diagrams",
               "lesson_id": "multivariate_visualization",
               "kind": "method",
-              "related_topics": [
-                "data-science-further--network-centrality",
-                "data-visualization-further--gephi"
-              ],
               "mini_plot": {
                 "title": "Ward transfers. A and B exchange eight patients, B and C three. B has two neighbours.",
                 "marks": [
@@ -73735,7 +73536,17 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "worked_example": "A node represents a ward. An edge joins two wards that exchanged patients, and the weight counts transfers in either direction. A–B records eight transfers, B–C records three. Ward B has two neighbours."
+              "worked_example": "A node represents a ward. An edge joins two wards that exchanged patients, and the weight counts transfers in either direction. A–B records eight transfers, B–C records three. Ward B has two neighbours.",
+              "directory_tool_ids": [
+                "d3",
+                "gephi",
+                "matlab",
+                "networkx"
+              ],
+              "context_link": {
+                "target": "data-science-further--network-centrality",
+                "label": "Measure how nodes connect the network"
+              }
             },
             {
               "id": "data-visualization-further--qgis",
@@ -73757,17 +73568,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "qgis",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A desktop application for joining, analysing and mapping geographic data.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Learning QGIS",
@@ -73781,7 +73581,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "geographical_visualization",
               "kind": "tool_overview",
-              "practice_prompt": "Join on district ID and count unmatched shapes in both directions. Check that B leads on visits (80) while C leads on visits per 1,000 residents (60)."
+              "practice_prompt": "Join on district ID and count unmatched shapes in both directions. Check that B leads on visits (80) while C leads on visits per 1,000 residents (60).",
+              "product": {
+                "tool_id": "qgis",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "qgis"
+              ]
             },
             {
               "id": "data-visualization-further--gephi",
@@ -73805,22 +73613,16 @@ window.atlasOffline = {
                   "book_title": "Gephi Manual"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "gephi",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Explore network layouts and centrality measures in a desktop application.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "group": "Tools and technologies",
               "lesson_id": "multivariate_visualization",
               "kind": "tool_overview",
-              "related_topics": [
-                "data-visualization-further--network-diagrams"
+              "product": {
+                "tool_id": "gephi",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "gephi"
               ]
             },
             {
@@ -73862,16 +73664,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "streamlit",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Run a Python script locally and cache data so a filter change can reuse it."
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Build a simple dashboard in Streamlit with sample data",
@@ -73901,7 +73693,20 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "dashboard_apps",
               "kind": "tool_overview",
-              "practice_prompt": "Start with the clinic table. Filter to B and April, then check 16 visits and a mean wait of 38 minutes. Next try the New York pickup tutorial and have the time selector redraw its map."
+              "practice_prompt": "Start with the clinic table. Filter to B and April, then check 16 visits and a mean wait of 38 minutes. Next try the New York pickup tutorial and have the time selector redraw its map.",
+              "product": {
+                "tool_id": "streamlit",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Run a Python script locally and cache data so a filter change can reuse it."
+              },
+              "directory_tool_ids": [
+                "streamlit"
+              ],
+              "practice_link": {
+                "target": "dashboard_apps",
+                "phrase": "clinic table"
+              }
             },
             {
               "id": "data-visualization-further--dash",
@@ -73930,16 +73735,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dash",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Use one callback to update a chart and summary from the same selection."
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Interactive Dashboards with Plotly and Dash",
@@ -73967,7 +73762,20 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "dashboard_apps",
               "kind": "tool_overview",
-              "practice_prompt": "In Update two dashboard values with one Dash callback, choose B in April and expect 16 visits and 38 minutes. Test an empty selection and distinguish no observed wait from zero minutes. Reset to 200 visits and a mean of 26.5 minutes."
+              "practice_prompt": "In Update two dashboard values with one Dash callback, choose B in April and expect 16 visits and 38 minutes. Test an empty selection and distinguish no observed wait from zero minutes. Reset to 200 visits and a mean of 26.5 minutes.",
+              "product": {
+                "tool_id": "dash",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Use one callback to update a chart and summary from the same selection."
+              },
+              "directory_tool_ids": [
+                "dash"
+              ],
+              "practice_link": {
+                "target": "dashboard_apps",
+                "phrase": "Update two dashboard values with one Dash callback"
+              }
             },
             {
               "id": "data-visualization-further--panel",
@@ -73976,16 +73784,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Panel links Python functions and visualisations to interactive controls. An HTML export can store a finite set of states, but each additional control may multiply the number of combinations. Keep large or restricted queries on an authorised server.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "panel",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Compare a live Python binding with an export containing a finite set of results."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Connect a widget to a Python function with pn.bind",
@@ -74002,7 +73800,16 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "Use a selector to supply a clinic to a Python function. Run locally, then embed the available options and test the saved page offline. Four clinics give four single-clinic selections. A five-month selector increases this to 4 × 5 = 20 combinations before reset states."
+              "practice_prompt": "Use a selector to supply a clinic to a Python function. Run locally, then embed the available options and test the saved page offline. Four clinics give four single-clinic selections. A five-month selector increases this to 4 × 5 = 20 combinations before reset states.",
+              "product": {
+                "tool_id": "panel",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Compare a live Python binding with an export containing a finite set of results."
+              },
+              "directory_tool_ids": [
+                "panel"
+              ]
             },
             {
               "id": "data-visualization-further--observable-framework",
@@ -74011,16 +73818,6 @@ window.atlasOffline = {
               "kind": "tool_overview",
               "group": "Tools and technologies",
               "body": "Observable Framework builds data applications as static sites. A data loader prepares inputs at build time. Browser controls can filter delivered data after publication, while corrected source data require a fresh build.",
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "observable-framework",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Run a local dashboard, change its input and compare the rebuilt site with the previous release."
-                  }
-                ]
-              },
               "readings": [
                 {
                   "name": "Build the weather dashboard step by step",
@@ -74037,7 +73834,16 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "With Node.js installed, build the local example and inspect its output. Supply approved monthly totals. Annotate the increase from 26.5 minutes in March to 34.5 in April. Display the build date. Try changing the selected clinic, then correct a source record and rebuild."
+              "practice_prompt": "With Node.js installed, build the local example and inspect its output. Supply approved monthly totals. Annotate the increase from 26.5 minutes in March to 34.5 in April. Display the build date. Try changing the selected clinic, then correct a source record and rebuild.",
+              "product": {
+                "tool_id": "observable-framework",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Run a local dashboard, change its input and compare the rebuilt site with the previous release."
+              },
+              "directory_tool_ids": [
+                "observable-framework"
+              ]
             },
             {
               "id": "data-visualization-further--business",
@@ -74068,23 +73874,12 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "qgis",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Use a spatial join to group features by district or a spatial buffer to find nearby features.",
-                    "overview_id": "data-visualization-further--qgis"
-                  }
-                ]
-              },
               "lesson_id": "geographical_visualization",
               "kind": "application",
-              "related_topics": [
-                "data-visualization-further--map-projections-and-distortion"
-              ],
-              "worked_example": "High visits per resident can reflect repeated use of a nearby service. To measure travel access, combine origins, service locations, journey times and a coverage threshold."
+              "worked_example": "High visits per resident can reflect repeated use of a nearby service. To measure travel access, combine origins, service locations, journey times and a coverage threshold.",
+              "directory_tool_ids": [
+                "qgis"
+              ]
             }
           ],
           "group_order": [
@@ -74400,7 +74195,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "To compare clinics, map travel time, use a violin plot for the spread of waits and a flow diagram for referrals between sites."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 4,
+            "application": "Compare the shape of distributions before choosing a violin plot."
+          },
+          {
+            "stage": 7,
+            "application": "Choose a projection that preserves the geographic property being compared."
+          }
+        ],
+        "workflow_stages": [
+          4,
+          7
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -74896,7 +74705,21 @@ window.atlasOffline = {
                   "Position and length show the size of a difference. Axis limits shape its apparent size. Colour and labels help readers distinguish clinics. Check that the comparison remains fair when the chart is printed in grey."
                 ]
               }
-            }
+            },
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Identify viewing conditions and accessibility requirements."
+              },
+              {
+                "stage": 7,
+                "application": "Check that labels and symbols remain distinguishable without colour."
+              }
+            ],
+            "workflow_stages": [
+              1,
+              7
+            ]
           },
           "infographics": [
             {
@@ -75519,7 +75342,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "one measure three visual encodings position and length mean wait minutes january may both scales start zero clinics differ only two area circle radius clinic the same are harder see use for broad impression common axis when exact difference matters make small differences easier judge reserve shape hue identifying groups"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Identify whether the comparison concerns quantities or categories."
+                },
+                {
+                  "stage": 7,
+                  "application": "Map quantities to position or length and categories to distinct symbols."
+                }
+              ],
+              "workflow_stages": [
+                4,
+                7
+              ]
             },
             {
               "order": 2,
@@ -76029,7 +75866,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "different scales answer questions linear and logarithmic axes illustrative population doubling each tick equal distances represent additions 500 000 ratios value doubles the log axis spans same distance zero has position categories elapsed time clinics are order can show rank mean wait minutes january may positions preserve gaps between dates jan feb part message units use scale only for positive values"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Check the range of values and the importance of relative differences."
+                },
+                {
+                  "stage": 7,
+                  "application": "Label units and make any logarithmic scale explicit."
+                }
+              ],
+              "workflow_stages": [
+                4,
+                7
+              ]
             },
             {
               "order": 3,
@@ -76589,7 +76440,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "colour shape and direct labels choose palette for the measure sequential longer waits get darker diverging minutes from min target categorical different clinics make chart readable grey monthly mean wait jan feb mar apr may circles identify squares each line ends with its clinic label readers can both series without separate key keep visible colours disappear should still able"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 7,
+                  "application": "Combine colour with labels or patterns to distinguish groups."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check legibility in greyscale and at the final display size."
+                }
+              ],
+              "workflow_stages": [
+                7,
+                6
+              ]
             },
             {
               "order": 4,
@@ -77137,7 +77002,21 @@ window.atlasOffline = {
                   "wide": []
                 },
                 "diagram_terms": "two ways comparison can mislead cropped bar exaggerates the gap mean wait minutes january may axis zero baseline above starting makes its look three times long hide unequal groups clinic visits total min 800 400 750 350 per visit 300 200 and have equal weight although has twice many check denominator first changes picture second change answer"
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Inspect the baseline, denominator and selected dates for distortion."
+                },
+                {
+                  "stage": 7,
+                  "application": "Redraw the comparison with consistent scales and visible units."
+                }
+              ],
+              "workflow_stages": [
+                6,
+                7
+              ]
             }
           ],
           "hashtags": [
@@ -77653,7 +77532,18 @@ window.atlasOffline = {
               "diagram_terms": "add variable for each clinic plot visit count against average waiting time colour can distinguish types uncertainty show interval mean that small sample does not look precise large one location use district map when readers need see where the visits originate"
             },
             "workflow_stages": [
+              1,
               7
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Define the relationship the chart must reveal."
+              },
+              {
+                "stage": 7,
+                "application": "Choose a display suited to geography, time or multiple variables."
+              }
             ]
           },
           "infographics": [
@@ -78223,7 +78113,18 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective encode several variables single view check which comparisons remain clear when colour and size carry additional information encoding key one bubble represents clinic position shows visits mean wait area how many people live the district comparing measures once combine minutes january may per residents 500 000 split trend into small multiples monthly each orange point marks april use shared scale across panels rise appears all four clinics even though their usual waits differ"
               },
               "workflow_stages": [
+                4,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Examine pairwise patterns before adding further variables."
+                },
+                {
+                  "stage": 7,
+                  "application": "Use panels or colour to separate groups without hiding observations."
+                }
               ]
             },
             {
@@ -78780,7 +78681,18 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective choose interval for the quantity being estimated uncertainty about mean differs from variation among individual observations wait one new eight visits can help estimate average also varies around that estimates and predictions clinic april confidence minutes grey dots are sample similar more improve its precision predict prediction visit wider includes natural differences between label level target precise still allow wide range waits"
               },
               "workflow_stages": [
-                6
+                6,
+                7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Determine what the bounds of each interval represent."
+                },
+                {
+                  "stage": 7,
+                  "application": "Label the estimate, interval type and coverage level."
+                }
               ]
             },
             {
@@ -79436,7 +79348,18 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective choose spatial measure before drawing the map use rates compare relative and counts show total workload measures which district changes rank visits with per 000 residents small can have high rate few clinic residence january may choropleth colour shows schematic regions not real proportional symbols count circle area represents number point locations each dot one visit 200 simulated 1000 4000 500 2500 selection shade districts for totals dots"
               },
               "workflow_stages": [
+                3,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Match geographic codes to the correct boundary version."
+                },
+                {
+                  "stage": 7,
+                  "application": "Map a rate or density when differences in population or area affect the comparison."
+                }
               ]
             },
             {
@@ -79605,7 +79528,8 @@ window.atlasOffline = {
                 "layout": "vector"
               },
               "workflow_stages": [
-                4
+                3,
+                7
               ],
               "tools": {
                 "intro": "",
@@ -79936,6 +79860,16 @@ window.atlasOffline = {
               "menu_title": "Temporal visualisation",
               "lead": [
                 "Plot observations in time order to see change. Align cycles to compare seasons, or pair lagged values to inspect dependence."
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Align observations to a consistent time interval."
+                },
+                {
+                  "stage": 7,
+                  "application": "Show gaps in observation separately from zero values."
+                }
               ]
             }
           ],
@@ -80395,7 +80329,18 @@ window.atlasOffline = {
               }
             },
             "workflow_stages": [
+              4,
               7
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 4,
+                "application": "Identify which filters readers need to investigate a pattern."
+              },
+              {
+                "stage": 7,
+                "application": "Give each interaction a visible effect and a clear way to reset."
+              }
             ]
           },
           "infographics": [
@@ -81199,7 +81144,18 @@ window.atlasOffline = {
                 "diagram_terms": "prepare group visits clinic keep the visit count alongside average waiting time draw matplotlib places names and their means labelled axes state unit publish quarto runs code resulting figure its explanation report"
               },
               "workflow_stages": [
+                1,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Identify the target device and required interactions."
+                },
+                {
+                  "stage": 7,
+                  "application": "Select a rendering library that supports the intended chart and output format."
+                }
               ]
             },
             {
@@ -81971,7 +81927,18 @@ window.atlasOffline = {
                 "diagram_terms": "highlighting and filtering have different effects highlight clinic mean wait minutes january may all clinics 200 visits min the selected bar stands out remain overall filter only calculation total 400 chart summary use reset restores four their compare with its peers recalculate result for that alone always show active scope"
               },
               "workflow_stages": [
-                4
+                4,
+                7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Use linked selections to inspect the same group in several views."
+                },
+                {
+                  "stage": 7,
+                  "application": "Display the active selection so the filtered totals are interpretable."
+                }
               ]
             },
             {
@@ -82752,7 +82719,18 @@ window.atlasOffline = {
                 "diagram_terms": "one selection drives the whole dashboard share across views clinic january may visits min mean all clinics jan feb mar apr monthly wait minutes count and trend use all-clinic stays fixed for comparison test states selected 300 200 400 april 608 matches reset records zero are different with there means someone was seen immediately every linked view keep any benchmark clearly labelled provide way"
               },
               "workflow_stages": [
+                1,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define the decisions and drill-down paths the dashboard supports."
+                },
+                {
+                  "stage": 7,
+                  "application": "Keep charts and totals synchronised as filters change."
+                }
               ]
             },
             {
@@ -83387,6 +83365,7 @@ window.atlasOffline = {
                 "diagram_terms": "from trend specific finding show the full series mean wait minutes all four clinics jan feb mar apr may one point per month visits each clinic total explain change april march longer fell chart shows when waits increased check staffing and appointment records before attributing rise cause"
               },
               "workflow_stages": [
+                6,
                 7
               ],
               "notes": [
@@ -83407,6 +83386,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Verify that the evidence supports the proposed conclusion."
+                },
+                {
+                  "stage": 7,
+                  "application": "Pair the main finding with the chart and qualification it needs."
                 }
               ]
             }
@@ -84154,6 +84143,7 @@ window.atlasOffline = {
         },
         "diagram_terms": "artificial intelligence systems that reason plan perceive generate machine learning learns patterns strategies from data experience how models learn supervised examples with known targets regression predict numerical value classification category unsupervised finds structure without target labels clustering discover similar groups dimensionality reduction represent fewer variables reinforcement through actions and rewards agent environment sequential decision-making maximize reward example control robot other paradigms include self-supervised derived semi-supervised labelled unlabelled deep uses multi-layer neural networks can under any the above network architectures convolutional cnns spatial images recurrent rnns information transformers attention-based architecture modern generative genai creates new content large language llms are typically based multimodal process multiple types such text audio input tokens model output image also use non-deep-learning methods not all approaches rule-based expert symbolic reasoning search planning necessarily training evaluation",
         "workflow_stages": [
+          1,
           5,
           6
         ],
@@ -84203,6 +84193,20 @@ window.atlasOffline = {
             "placement": "inline",
             "role": "source"
           }
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Specify the task and the cost of mistakes."
+          },
+          {
+            "stage": 5,
+            "application": "Train a model on representative examples."
+          },
+          {
+            "stage": 6,
+            "application": "Test it on cases excluded from training."
+          }
         ]
       },
       "further": {
@@ -84248,30 +84252,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "keras",
-                    "application": "Use sigmoid outputs and binary cross-entropy to train a multi-output text classifier.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "pytorch",
-                    "application": "Use one logit per label with BCEWithLogitsLoss and tune thresholds on held-out data.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "machine-learning-further--pytorch"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "MultiLabelBinarizer encodes label sets. OneVsRestClassifier can then assign more than one label to each observation.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Assign more than one label to each example."
-              },
               "wiki": {
                 "name": "Multi-label classification",
                 "url": "https://en.wikipedia.org/wiki/Multi-label_classification"
@@ -84290,7 +84270,12 @@ window.atlasOffline = {
               "id": "machine-learning-further--multilabel-classification",
               "lesson_id": "testing_intent_classification",
               "kind": "concept",
-              "worked_example": "“Is train 101 late and which platform does it use?” requests delay and platform. Predicting delay alone recovers one of two true labels. Compare this with the single-label intent test, in which every question had one expected answer."
+              "worked_example": "“Is train 101 late and which platform does it use?” requests delay and platform. Predicting delay alone recovers one of two true labels. Compare this with the single-label intent test, in which every question had one expected answer.",
+              "directory_tool_ids": [
+                "keras",
+                "pytorch",
+                "sk"
+              ]
             },
             {
               "title": "Model fairness and group error rates",
@@ -84408,33 +84393,6 @@ window.atlasOffline = {
                   "course": "Introduction to Auditing AI Systems"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dalex",
-                    "application": "Compare fairness diagnostics across several fitted classifiers using a common explainer workflow.",
-                    "feature_name": "DALEX",
-                    "feature_url": "https://dalex.drwhy.ai/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "fairlearn",
-                    "application": "Use MetricFrame to report group metrics, differences and ratios together.",
-                    "feature_name": "Fairlearn",
-                    "feature_url": "https://fairlearn.org/main/user_guide/assessment/index.html",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Calculate a confusion matrix for each group at the same threshold. Compare false positive and false negative rates separately.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare model errors across groups at a common threshold."
-              },
               "books": [
                 {
                   "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
@@ -84455,7 +84413,12 @@ window.atlasOffline = {
               "id": "machine-learning-further--model-fairness-and-group-error-rates",
               "lesson_id": "model_evaluation",
               "kind": "concept",
-              "worked_example": "If a model finds 18 of 20 actual returns in one group and 6 of 10 in another, recall is 90% and 60%. Report both counts. In the bilingual model example, 90/100 and 30/50 describe accuracy across all requests. To measure recall for an intent, first count the requests that truly have that intent."
+              "worked_example": "If a model finds 18 of 20 actual returns in one group and 6 of 10 in another, recall is 90% and 60%. Report both counts. In the bilingual model example, 90/100 and 30/50 describe accuracy across all requests. To measure recall for an intent, first count the requests that truly have that intent.",
+              "directory_tool_ids": [
+                "dalex",
+                "fairlearn",
+                "sk"
+              ]
             },
             {
               "title": "Class weighting and resampling",
@@ -84513,31 +84476,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "cat",
-                    "application": "Apply class weights during boosted-tree training without duplicating rows.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "imbalanced-learn",
-                    "feature_name": "imbalanced-learn",
-                    "feature_url": "https://imbalanced-learn.org/stable/",
-                    "application": "Use a pipeline to resample only the training portion of each fold. Compare the resulting recall and precision with class weighting.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Compare class_weight settings using per-class recall and precision. Keep the validation set at its original class proportions.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Improve learning for infrequent classes and evaluate false alarms."
-              },
               "wiki": {
                 "name": "Oversampling and undersampling in data analysis",
                 "url": "https://en.wikipedia.org/wiki/Oversampling_and_undersampling_in_data_analysis"
@@ -84554,7 +84492,12 @@ window.atlasOffline = {
               "id": "machine-learning-further--class-weighting-and-resampling",
               "lesson_id": "model_evaluation",
               "kind": "method",
-              "worked_example": "As another comparison, keep the fitted model and lower the cutoff from 0.80 to 0.50. In the ten-case example this adds one detected return and one false alarm."
+              "worked_example": "As another comparison, keep the fitted model and lower the cutoff from 0.80 to 0.50. In the ten-case example this adds one detected return and one false alarm.",
+              "directory_tool_ids": [
+                "cat",
+                "imbalanced-learn",
+                "sk"
+              ]
             },
             {
               "title": "Support vector machines (SVMs)",
@@ -84620,30 +84563,6 @@ window.atlasOffline = {
                   "free": false
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "matlab",
-                    "application": "Use fitcsvm for a binary classifier and inspect the support vectors. Requires Statistics and Machine Learning Toolbox.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "orange",
-                    "application": "Use the SVM widget with Test and Score to compare kernels without code.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-science-further--orange"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Use SVC to compare linear and radial basis kernels. Inspect support vectors and tune C within cross-validation.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Fit a separating boundary and examine classification errors."
-              },
               "books": [
                 {
                   "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
@@ -84683,7 +84602,12 @@ window.atlasOffline = {
               "id": "machine-learning-further--support-vector-machines-svms",
               "lesson_id": "supervised_overview",
               "kind": "method",
-              "worked_example": "Reuse patients A–G from the two-feature neighbour plot. Fit a linear SVC with C = 1 to those seven scaled points, excluding the new case. In A–G order the points are (2,3), (3,4.2), (4,3.9), (1,1), (5,1.5), (5.5,4.8) and (1,4.8). Mark the support vectors A, B, C, D and E. They determine the fitted boundary. Kernels allow a curved boundary."
+              "worked_example": "Reuse patients A–G from the two-feature neighbour plot. Fit a linear SVC with C = 1 to those seven scaled points, excluding the new case. In A–G order the points are (2,3), (3,4.2), (4,3.9), (1,1), (5,1.5), (5.5,4.8) and (1,4.8). Mark the support vectors A, B, C, D and E. They determine the fitted boundary. Kernels allow a curved boundary.",
+              "directory_tool_ids": [
+                "matlab",
+                "orange",
+                "sk"
+              ]
             },
             {
               "title": "Naive Bayes classification",
@@ -84741,38 +84665,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mllib",
-                    "application": "Train a distributed multinomial model on nonnegative word counts.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Choose a distribution for each predictor when modelling continuous and categorical measurements together. Requires Statistics and Machine Learning Toolbox.",
-                    "feature_name": "MATLAB Online · fitcnb",
-                    "feature_url": "https://www.mathworks.com/help/stats/fitcnb.html",
-                    "environment": "cloud",
-                    "access": "Commercial toolbox"
-                  },
-                  {
-                    "tool_id": "orange",
-                    "application": "Connect Naive Bayes to a nomogram to inspect how categories influence a prediction.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "data-science-further--orange"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "Use MultinomialNB for term counts and GaussianNB for continuous measurements. Compare the impact of their distribution assumptions.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Classify records from class frequencies and conditional probabilities."
-              },
               "wiki": {
                 "name": "Naive Bayes classifier",
                 "url": "https://en.wikipedia.org/wiki/Naive_Bayes_classifier"
@@ -84802,7 +84694,13 @@ window.atlasOffline = {
               "id": "machine-learning-further--naive-bayes-classification",
               "lesson_id": "natural_language_processing",
               "kind": "method",
-              "worked_example": "Count “late” and “platform” in each training message. Fit a multinomial classifier with smoothing. Compare its predictions with logistic regression on the same 60 unseen train questions, using the same vocabulary and training examples."
+              "worked_example": "Count “late” and “platform” in each training message. Fit a multinomial classifier with smoothing. Compare its predictions with logistic regression on the same 60 unseen train questions, using the same vocabulary and training examples.",
+              "directory_tool_ids": [
+                "mllib",
+                "matlab",
+                "orange",
+                "sk"
+              ]
             },
             {
               "title": "Gaussian mixture models",
@@ -84842,29 +84740,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mllib",
-                    "application": "Fit GaussianMixture over data partitions and retain component probabilities.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Fit alternative covariance structures using fitgmdist and compare information criteria. Requires Statistics and Machine Learning Toolbox.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "GaussianMixture returns probabilities for each component. Compare BIC values across candidate numbers of components.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Estimate overlapping groups and uncertainty in membership."
-              },
               "books": [
                 {
                   "title": "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
@@ -84894,7 +84769,12 @@ window.atlasOffline = {
               "id": "machine-learning-further--gaussian-mixture-models",
               "lesson_id": "clustering",
               "kind": "method",
-              "worked_example": "A patient near the boundary might receive probabilities of 0.55 and 0.45 for the two components. A hard assignment would hide how close this case was. Compare it with a patient assigned 0.99 and 0.01."
+              "worked_example": "A patient near the boundary might receive probabilities of 0.55 and 0.45 for the two components. A hard assignment would hide how close this case was. Compare it with a patient assigned 0.99 and 0.01.",
+              "directory_tool_ids": [
+                "mllib",
+                "matlab",
+                "sk"
+              ]
             },
             {
               "title": "Backpropagation and the chain rule",
@@ -84943,30 +84823,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pytorch",
-                    "application": "Call backward on a scalar loss and inspect each parameter’s gradient to see how the error propagates through the network.",
-                    "environment": "local",
-                    "access": "Open source",
-                    "overview_id": "machine-learning-further--pytorch"
-                  },
-                  {
-                    "tool_id": "tensorflow",
-                    "application": "Use GradientTape to record operations and differentiate a loss with respect to the model weights.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "wolfram",
-                    "application": "Use symbolic differentiation to check the chain rule on a small, explicit expression.",
-                    "environment": "local",
-                    "access": "Commercial"
-                  }
-                ],
-                "intro": "Compute gradients through a sequence of operations."
-              },
               "courses": [
                 {
                   "name": "Training neural networks with backpropagation",
@@ -85008,7 +84864,12 @@ window.atlasOffline = {
               "group": "Methods",
               "id": "machine-learning-further--backpropagation-and-the-chain-rule",
               "lesson_id": "neural_networks",
-              "kind": "method"
+              "kind": "method",
+              "directory_tool_ids": [
+                "pytorch",
+                "tensorflow",
+                "wolfram"
+              ]
             },
             {
               "title": "Individual conditional expectation (ICE) plots",
@@ -85051,39 +84912,16 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "dalex",
-                    "application": "Generate individual profiles for selected observations and compare them with the average response.",
-                    "feature_name": "DALEX",
-                    "feature_url": "https://dalex.drwhy.ai/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "matlab",
-                    "application": "Enable individual curves in plotPartialDependence for supported models in Statistics and Machine Learning Toolbox.",
-                    "environment": "cloud",
-                    "access": "Free and paid options"
-                  },
-                  {
-                    "tool_id": "sk",
-                    "application": "PartialDependenceDisplay.from_estimator with kind=\"individual\" draws a separate response curve for each observation.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Compare how one feature changes predictions for individual records."
-              },
               "group": "Methods",
               "id": "machine-learning-further--individual-conditional-expectation-ice-plots",
               "lesson_id": "generalization_optimization",
               "kind": "method",
-              "related_topics": [
-                "data-science-further--permutation-feature-importance"
-              ],
-              "worked_example": "Hold other values fixed for two patients, one with a prior admission and one without. Vary length of stay from two to eight days and compare the slopes. A two-day stay with a procedure recorded on day five is impossible, so exclude impossible combinations."
+              "worked_example": "Hold other values fixed for two patients, one with a prior admission and one without. Vary length of stay from two to eight days and compare the slopes. A two-day stay with a procedure recorded on day five is impossible, so exclude impossible combinations.",
+              "directory_tool_ids": [
+                "dalex",
+                "matlab",
+                "sk"
+              ]
             },
             {
               "title": "Shapley values and SHAP",
@@ -85135,43 +84973,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "captum",
-                    "application": "Sample feature orderings with ShapleyValueSampling for a PyTorch model. Choose a baseline that represents the intended comparison.",
-                    "feature_name": "Captum",
-                    "feature_url": "https://captum.ai/",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "application": "Request row-level feature attributions for supported BigQuery models using ML.EXPLAIN_PREDICT.",
-                    "feature_name": "BigQuery ML",
-                    "feature_url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-predict",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  },
-                  {
-                    "tool_id": "shap",
-                    "application": "Use a waterfall plot for one prediction and a beeswarm plot to compare contributions across a dataset.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "snow",
-                    "application": "Explain supported models already registered in Snowflake and compare contributions across records.",
-                    "feature_name": "Snowflake ML",
-                    "feature_url": "https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/model-explainability",
-                    "environment": "cloud",
-                    "access": "Commercial",
-                    "overview_id": "sql-further--snow"
-                  }
-                ],
-                "intro": "Attribute a model prediction to its inputs."
-              },
               "wiki": {
                 "name": "Shapley value",
                 "url": "https://en.wikipedia.org/wiki/Shapley_value"
@@ -85204,10 +85005,13 @@ window.atlasOffline = {
               "id": "machine-learning-further--shapley-values-and-shap",
               "lesson_id": "generalization_optimization",
               "kind": "method",
-              "related_topics": [
-                "data-science-further--permutation-feature-importance"
-              ],
-              "worked_example": "On a probability scale, a baseline of 0.12 plus 0.09 for prior admission and −0.02 for a shorter stay gives 0.19. Compare that sum with the model output."
+              "worked_example": "On a probability scale, a baseline of 0.12 plus 0.09 for prior admission and −0.02 for a shorter stay gives 0.19. Compare that sum with the model output.",
+              "directory_tool_ids": [
+                "captum",
+                "bq",
+                "shap",
+                "snow"
+              ]
             },
             {
               "title": "Recommender systems",
@@ -85308,32 +85112,6 @@ window.atlasOffline = {
                   "course": "Recommendation Systems: A Practical Hands-On Introduction"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mllib",
-                    "application": "Use alternating least squares with explicit ratings or implicit interaction counts.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "bq",
-                    "application": "Train a matrix factorisation model in SQL on supported BigQuery editions.",
-                    "environment": "cloud",
-                    "access": "Free and paid options",
-                    "overview_id": "sql-further--bq"
-                  },
-                  {
-                    "tool_id": "tensorflow-recommenders",
-                    "application": "TensorFlow Recommenders trains separate user and item representations and evaluates how often relevant items appear in the top results.",
-                    "feature_name": "TensorFlow Recommenders",
-                    "feature_url": "https://www.tensorflow.org/recommenders",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Rank items for individual users."
-              },
               "wiki": {
                 "name": "Recommender system",
                 "url": "https://en.wikipedia.org/wiki/Recommender_system"
@@ -85342,10 +85120,16 @@ window.atlasOffline = {
               "id": "machine-learning-further--recommender-systems",
               "lesson_id": "decision_trees_ensemble",
               "kind": "method",
-              "related_topics": [
-                "machine-learning-further--business"
+              "worked_example": "Retrieve a shortlist of films, then use a tree trained on viewing histories to score each candidate’s probability of completion. Ranking scores of 0.78, 0.66 and 0.42 puts the first film at the top. Test the ranking on later impressions. A film the viewer never saw provides no direct evidence of rejection.",
+              "directory_tool_ids": [
+                "mllib",
+                "bq",
+                "tensorflow-recommenders"
               ],
-              "worked_example": "Retrieve a shortlist of films, then use a tree trained on viewing histories to score each candidate’s probability of completion. Ranking scores of 0.78, 0.66 and 0.42 puts the first film at the top. Test the ranking on later impressions. A film the viewer never saw provides no direct evidence of rejection."
+              "context_link": {
+                "target": "machine-learning-further--business",
+                "label": "Evaluate a personalised ranking"
+              }
             },
             {
               "title": "Retrieval-augmented generation (RAG)",
@@ -85413,35 +85197,6 @@ window.atlasOffline = {
                   "environment": "cloud"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "bedrock",
-                    "application": "Connect a managed knowledge base to a generation model when documents already live in AWS.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "azsearch",
-                    "application": "Combine keyword and vector retrieval for an application that uses Azure-hosted documents.",
-                    "environment": "cloud",
-                    "access": "Commercial"
-                  },
-                  {
-                    "tool_id": "hf_transformers",
-                    "application": "A RAG retriever selects passages from an index for generation. Inspect the returned documents alongside the generated answer.",
-                    "environment": "local",
-                    "access": "Open source"
-                  },
-                  {
-                    "tool_id": "ollama",
-                    "application": "Embed the documents and the question locally, retrieve matching passages and supply them to the model. Download the models first and check their memory requirements.",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ],
-                "intro": "Retrieve supporting passages before generating an answer."
-              },
               "wiki": {
                 "name": "Retrieval-augmented generation",
                 "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
@@ -85466,10 +85221,17 @@ window.atlasOffline = {
               "id": "machine-learning-further--retrieval-augmented-generation-rag",
               "lesson_id": "large_language_models",
               "kind": "method",
-              "related_topics": [
-                "data-engineering-further--vector-search-and-approximate-nearest-neighbours"
+              "worked_example": "Look up train 101 by its exact key in a structured timetable. For a refund question, retrieve relevant passages from the current policy and pass them to the model. Check the reply against the dated records. Vector search can help find passages that use different wording.",
+              "directory_tool_ids": [
+                "bedrock",
+                "azsearch",
+                "hf_transformers",
+                "ollama"
               ],
-              "worked_example": "Look up train 101 by its exact key in a structured timetable. For a refund question, retrieve relevant passages from the current policy and pass them to the model. Check the reply against the dated records. Vector search can help find passages that use different wording."
+              "context_link": {
+                "target": "data-engineering-further--vector-search-and-approximate-nearest-neighbours",
+                "label": "Check retrieval quality with recall at k"
+              }
             },
             {
               "id": "machine-learning-further--pytorch",
@@ -85491,17 +85253,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "pytorch",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "A deep learning framework for building and training neural networks with Python.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Getting started with PyTorch · Deep Learning and Computer Vision: Object Detection with PyTorch",
@@ -85521,7 +85272,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "deep_learning",
               "kind": "tool_overview",
-              "practice_prompt": "In the clothing tutorial, take one batch of images and class labels. Compute class scores, cross-entropy loss and gradients. Update the weights and then measure accuracy on held-out images without updating the model. Separate training loss from evaluation accuracy."
+              "practice_prompt": "In the clothing tutorial, take one batch of images and class labels. Compute class scores, cross-entropy loss and gradients. Update the weights and then measure accuracy on held-out images without updating the model. Separate training loss from evaluation accuracy.",
+              "product": {
+                "tool_id": "pytorch",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "pytorch"
+              ]
             },
             {
               "id": "machine-learning-further--mlflow",
@@ -85543,17 +85302,6 @@ window.atlasOffline = {
                   "environment": "local"
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "mlflow",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Log experiments, compare metrics and manage model versions.",
-                    "summary_in_body": true
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Introducing MLflow · Full-Stack Deep Learning with Python (2024)",
@@ -85573,7 +85321,15 @@ window.atlasOffline = {
               "group": "Tools and technologies",
               "lesson_id": "mlops_lifecycle",
               "kind": "tool_overview",
-              "practice_prompt": "Record two runs in MLflow using the same split and error costs. Log missed returns, false alarms, cost and latency alongside the model file. Run A has 8 misses, 20 false alarms, 100 minutes and 160 ms. Run B has 7 misses, 20 false alarms, 90 minutes and 240 ms. With a 200 ms limit, keep A if all other release checks pass. Log the reason B was held back."
+              "practice_prompt": "Record two runs in MLflow using the same split and error costs. Log missed returns, false alarms, cost and latency alongside the model file. Run A has 8 misses, 20 false alarms, 100 minutes and 160 ms. Run B has 7 misses, 20 false alarms, 90 minutes and 240 ms. With a 200 ms limit, keep A if all other release checks pass. Log the reason B was held back.",
+              "product": {
+                "tool_id": "mlflow",
+                "environment": "local",
+                "access": "Open source"
+              },
+              "directory_tool_ids": [
+                "mlflow"
+              ]
             },
             {
               "id": "machine-learning-further--gradio",
@@ -85607,16 +85363,6 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "gradio",
-                    "access": "Open source",
-                    "environment": "local",
-                    "application": "Choose input and output components that match the model’s prediction function."
-                  }
-                ]
-              },
               "courses": [
                 {
                   "name": "Build AI Applications with Gradio",
@@ -85629,7 +85375,16 @@ window.atlasOffline = {
               ],
               "group": "Tools and technologies",
               "lesson_id": "generative_ai",
-              "kind": "tool_overview"
+              "kind": "tool_overview",
+              "product": {
+                "tool_id": "gradio",
+                "environment": "local",
+                "access": "Open source",
+                "application": "Choose input and output components that match the model’s prediction function."
+              },
+              "directory_tool_ids": [
+                "gradio"
+              ]
             },
             {
               "id": "machine-learning-further--business",
@@ -85660,24 +85415,16 @@ window.atlasOffline = {
                   "free": true
                 }
               ],
-              "tools": {
-                "items": [
-                  {
-                    "tool_id": "tensorflow-recommenders",
-                    "application": "Train a retrieval model on past interactions and evaluate whether it retrieves held-out items.",
-                    "feature_name": "TensorFlow Recommenders",
-                    "feature_url": "https://www.tensorflow.org/recommenders",
-                    "environment": "local",
-                    "access": "Open source"
-                  }
-                ]
-              },
               "lesson_id": "decision_trees_ensemble",
               "kind": "application",
-              "related_topics": [
-                "machine-learning-further--recommender-systems"
+              "worked_example": "Choose a label such as a click or completion after an item was shown. Use a fitted tree to score candidate items and order them by estimated probability. Evaluate the top positions on later impressions. Changing the label changes which ranking serves the reader.",
+              "directory_tool_ids": [
+                "tensorflow-recommenders"
               ],
-              "worked_example": "Choose a label such as a click or completion after an item was shown. Use a fitted tree to score candidate items and order them by estimated probability. Evaluate the top positions on later impressions. Changing the label changes which ranking serves the reader."
+              "context_link": {
+                "target": "machine-learning-further--recommender-systems",
+                "label": "Review how a recommender selects candidates"
+              }
             }
           ],
           "group_order": [
@@ -86040,6 +85787,20 @@ window.atlasOffline = {
         },
         "study_links": [
           "rolling_origin_validation"
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 5,
+            "application": "Define whether each case can have several labels."
+          },
+          {
+            "stage": 6,
+            "application": "Compare classification errors by group and by label."
+          }
+        ],
+        "workflow_stages": [
+          5,
+          6
         ]
       },
       "formula_summary": {
@@ -86810,6 +86571,20 @@ window.atlasOffline = {
                 "placement": "inline",
                 "role": "explanation"
               }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 3,
+                "application": "Separate training records from evaluation records."
+              },
+              {
+                "stage": 5,
+                "application": "Fit the model on the training partition."
+              },
+              {
+                "stage": 6,
+                "application": "Compare candidate models on the validation partition."
+              }
             ]
           },
           "infographics": [
@@ -87484,6 +87259,7 @@ window.atlasOffline = {
                 "diagram_terms": "learning from observations algorithm model and settings regression with three records observation feature age years target mmhg 120 132 138 input features observed values procedure that learns data learned function parameters this example hyperparameters chosen before fitting rate training cycle learn reducing prediction error predict calculate loss optimize initial 110 130 140 systolic orange gaps errors mse mean squared actual predicted 115 125 135 lower means closer fit argmin over fitted repeat using iterative inference use known targets the minimizes objective apply new without refitting 134 beyond supervised unsupervised has predefined optimizes objectives such cluster compactness reconstruction"
               },
               "workflow_stages": [
+                1,
                 3,
                 5
               ],
@@ -87491,6 +87267,20 @@ window.atlasOffline = {
                 {
                   "target": "temporal_features",
                   "application": "Match predictors to the forecast origin."
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define the target and the point at which a prediction is made."
+                },
+                {
+                  "stage": 3,
+                  "application": "Exclude features that reveal the future outcome."
+                },
+                {
+                  "stage": 5,
+                  "application": "Fit the model to the remaining predictors."
                 }
               ]
             },
@@ -88321,7 +88111,6 @@ window.atlasOffline = {
                 "rolling_origin_validation"
               ],
               "workflow_stages": [
-                3,
                 5,
                 6
               ],
@@ -88345,6 +88134,16 @@ window.atlasOffline = {
                 {
                   "target": "temporal_backtesting",
                   "application": "Test on later observations in chronological order."
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Train candidates and tune them on validation results."
+                },
+                {
+                  "stage": 6,
+                  "application": "Reserve the test set for the final estimate of generalisation."
                 }
               ]
             },
@@ -89011,7 +88810,6 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 3,
-                5,
                 6
               ],
               "notes": [
@@ -89028,6 +88826,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Place imputation and scaling inside the fitted pipeline."
+                },
+                {
+                  "stage": 6,
+                  "application": "Refit preprocessing within each fold to avoid leakage."
                 }
               ]
             }
@@ -89550,6 +89358,7 @@ window.atlasOffline = {
               "diagram_terms": "classification predict whether patient returns within days the target has two categories regression number stay numerical value evaluation for check which cases are missed report typical prediction error"
             },
             "workflow_stages": [
+              2,
               5
             ],
             "notes": [
@@ -89568,6 +89377,16 @@ window.atlasOffline = {
                 "inline_count": 1,
                 "placement": "inline",
                 "role": "explanation"
+              }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Collect examples with known outcomes."
+              },
+              {
+                "stage": 5,
+                "application": "Learn a mapping from features to labels or numeric targets."
               }
             ]
           },
@@ -90232,7 +90051,18 @@ window.atlasOffline = {
                 "diagram_terms": "this illustrative model the length hospital stay days event return within uses exp linear score chance label 119 500 731"
               },
               "workflow_stages": [
-                5
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Estimate class probabilities from the fitted log odds."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare predicted probabilities with observed event rates."
+                }
               ]
             },
             {
@@ -90906,7 +90736,18 @@ window.atlasOffline = {
                 "diagram_terms": "distance measures quantify how far apart two observations are each observation point feature space smaller distances indicate greater proximity under the chosen metric euclidean square root sum squared differences manhattan absolute k-nearest neighbors knn predict from nearby training 30-day return scaled features three closest past patients vote new readmitted not dashed circle third neighbor rank patient yes majority predicted class regression average target values what affects prediction choice small sensitive noise large smoother predictions select using validation scaling large-scale can dominate fit data apply unchanged and may differently appropriate supervised method stores labeled examples uses time rather than fitting coefficients"
               },
               "workflow_stages": [
+                3,
                 5
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Scale numeric features so their units do not dominate distance."
+                },
+                {
+                  "stage": 5,
+                  "application": "Find the nearest training examples for each new observation."
+                }
               ]
             },
             {
@@ -91727,7 +91568,8 @@ window.atlasOffline = {
                 "diagram_terms": "decision tree recursively split observations into more homogeneous groups predict 30-day return using age and prior admissions for patients yes tie how selected gini impurity pₖ² sum squared class proportions before 500 after 278 weighted reduction 222 choose candidate with high repeat until stopping criteria are met fixed tie-breaking rule assumed leaf probabilities regression trees usually mean bagging random forest parallel train independently bootstrap samples also features each majority vote boosting sequential improvement build models one another improve the ensemble gradient fits new loss gradients initial model correct errors combine contributions example prediction final compare approaches single interpretable rules can overfit grown too deep control depth size many randomized voting averaging reduces variance compared count feature sampling additive capture complex relationships learning rate generally not require scaling select complexity validation data assess performance unseen xgboost regularisation helps becomes lightgbm leaf-wise growth splits largest gain first catboost ordered statistics help encode categorical while limiting target leakage"
               },
               "workflow_stages": [
-                5
+                5,
+                6
               ],
               "notes": [
                 {
@@ -91743,6 +91585,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "source"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Split records using feature thresholds and combine multiple trees."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare the ensemble with a single tree on unseen records."
                 }
               ]
             }
@@ -92194,9 +92046,8 @@ window.atlasOffline = {
               }
             },
             "workflow_stages": [
-              6,
-              8,
-              9
+              1,
+              6
             ],
             "notes": [
               {
@@ -92216,6 +92067,16 @@ window.atlasOffline = {
                 "inline_count": 2,
                 "placement": "inline",
                 "role": "explanation"
+              }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Choose a performance measure that reflects the cost of errors."
+              },
+              {
+                "stage": 6,
+                "application": "Compare validation scores under identical splits."
               }
             ]
           },
@@ -92990,8 +92851,7 @@ window.atlasOffline = {
               },
               "workflow_stages": [
                 6,
-                8,
-                9
+                8
               ],
               "notes": [
                 {
@@ -93011,6 +92871,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Break prediction errors down by class and compare with a baseline."
+                },
+                {
+                  "stage": 8,
+                  "application": "Decide whether the observed error rates meet the operating requirements."
                 }
               ]
             },
@@ -93752,6 +93622,16 @@ window.atlasOffline = {
                   "placement": "inline",
                   "role": "explanation"
                 }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Compare true and false positive rates across thresholds."
+                },
+                {
+                  "stage": 8,
+                  "application": "Select a cutoff that reflects the relative costs of missed cases and false alarms."
+                }
               ]
             },
             {
@@ -94426,9 +94306,8 @@ window.atlasOffline = {
               },
               "diagram_terms": "generalization perform well unseen observations axes regression curve changes complexity increases underfitting outcome simple capture relationship typically high training validation error appropriate captures underlying overfitting fits noise signal often higher model schematic best point complex select lowest regularization discourage excessive penalized loss prediction penalty lasso strength absolute coefficient values least shrinkage selection operator zero coefficients ridge squared shrinks toward generally retains features single value candidate minimizes learn much cause hyperparameter tuning settings data choose degree tree depth train validate parameters compare scores refit development final test evaluate once untouched learned fitting hyperparameters selected through goal minimum search grid versus randomized parameter predefined combinations systematic expensive sampled control budget useful large spaces score every cross-validation",
               "workflow_stages": [
-                6,
-                8,
-                9
+                5,
+                6
               ],
               "notes": [
                 {
@@ -94448,6 +94327,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Adjust model complexity using validation results."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare training and validation errors for signs of overfitting."
                 }
               ]
             }
@@ -94926,6 +94815,16 @@ window.atlasOffline = {
             "workflow_stages": [
               4,
               5
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 4,
+                "application": "Inspect structure in unlabelled observations."
+              },
+              {
+                "stage": 5,
+                "application": "Group similar records or reduce the number of dimensions."
+              }
             ]
           },
           "infographics": [
@@ -95637,8 +95536,8 @@ window.atlasOffline = {
                 "diagram_terms": "k-means clustering discover groups without predefined labels group eight patients using two scaled measurements each centre represents one initialize assign centroid nearest initial update reassign move centroids means repeat until stable assignments unchanged convergence inertia within-cluster sum squares squared distances from observation its assigned seeks minimize example final clusters point units away both axes lower tighter but increasing cannot increase the optimal not quality score alone elbow method choosing number choose where further reductions become much smaller compare solution with tree cut agglomerative starts individual observations and merges closest here single linkage first learn hierarchical build select cutting scale features appropriate cluster meaning requires interpretation distance between pair complete farthest choice changes shape resulting known categories cross-tabulation after counts total most belongs category were used fit ids are arbitrary cross-tab helps interpret agreement does itself establish vector quantisation can compress colours replacing pixel palette dbscan connect dense regions flag isolated points noise merge stages chosen"
               },
               "workflow_stages": [
-                4,
-                5
+                3,
+                6
               ],
               "notes": [
                 {
@@ -95654,6 +95553,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Scale features before calculating distances."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check whether the groups remain stable when the sample changes."
                 }
               ]
             },
@@ -96613,7 +96522,18 @@ window.atlasOffline = {
               },
               "diagram_terms": "set the neighbourhood minimum samples two groups and one noise point nine observations lie number line with min_samples counts itself neighbours within core border only points are nearby but touches there connect dense regions group dbscan links attaches their gap from closes merge when density varies hdbscan many levels nested persistent selected clusters builds hierarchy across selects its cluster size controls how small may k-means comparison hierarchical clustering density-based finds linking crowded neighbourhoods radius defines who count",
               "workflow_stages": [
-                4
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Identify dense neighbourhoods and mark isolated points as noise."
+                },
+                {
+                  "stage": 6,
+                  "application": "Examine how the clusters change with the neighbourhood radius."
+                }
               ]
             },
             {
@@ -97232,7 +97152,18 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
-                4
+                5,
+                7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Merge observations according to the chosen linkage rule."
+                },
+                {
+                  "stage": 7,
+                  "application": "Use a dendrogram to show where groups join."
+                }
               ]
             },
             {
@@ -97974,7 +97905,18 @@ window.atlasOffline = {
                 "diagram_terms": "compact representation many features replace with fewer informative variables simplify analysis visualization model inputs pca principal component finds orthogonal directions maximum variance does not use target two-feature rotate the axes and keep first original pc1 pc2 centered feature components reduced scores one coordinate per observation discard variation along linear combinations 707 score sum their weights example explained information retained ratio total retain practical considerations center scale when units differ fit training data only then reuse learned transformation high guarantee predictive relevance creates new selection retains ones clinical reduce five measurements two coordinates explore patient profiles using correlated different standardize each before sbp dbp weight waist bmi 110 118 125 136 142 150 160 101 170 108 pc3 pc4 pc5 dimensions can plotted directly used instead systolic diastolic blood pressure mmhg synthetic symptom counts non-negative matrix factorisation nmf decompose into observations patients recorded patterns signed additive kernel measures similarity implicit space that capture curved"
               },
               "workflow_stages": [
-                4
+                3,
+                5
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Prepare scaled inputs for PCA or non-negative inputs for NMF."
+                },
+                {
+                  "stage": 5,
+                  "application": "Represent the original features with a smaller set of components."
+                }
               ]
             },
             {
@@ -102875,7 +102817,18 @@ window.atlasOffline = {
                 "diagram_terms": "pca linear baseline setosa versicolor virginica project four standardized iris measurements onto two axes maximum variance each mark one flower colour shows known species t-sne perplexity matches local similarities influences the effective neighbourhood size gaps between distant groups can misleading umap neighbours builds weighted neighbour graph larger gives broader relationships more influence here min_dist check before interpreting same flowers different maps features standardize coordinates compare across settings colours are added after fitting inspect original and repeat with island alone does not establish cluster nmf clustering"
               },
               "workflow_stages": [
-                4
+                4,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Inspect local neighbourhoods in a low-dimensional projection."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check whether the apparent groups persist across parameter settings."
+                }
               ]
             }
           ],
@@ -103485,7 +103438,9 @@ window.atlasOffline = {
               "diagram_terms": "robot can take route from the depot same destination loses one point for each second travel both legs count equally total time first leg elapsed seconds trial return what learns try trip takes still unknown with fixed times choose next"
             },
             "workflow_stages": [
-              5
+              1,
+              5,
+              6
             ],
             "notes": [
               {
@@ -103503,6 +103458,20 @@ window.atlasOffline = {
                 "inline_count": 1,
                 "placement": "inline",
                 "role": "explanation"
+              }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Define the available actions and reward signal."
+              },
+              {
+                "stage": 5,
+                "application": "Update the policy using rewards from interaction."
+              },
+              {
+                "stage": 6,
+                "application": "Evaluate cumulative reward over separate episodes."
               }
             ]
           },
@@ -103959,7 +103928,21 @@ window.atlasOffline = {
               "target": "neural_networks",
               "purpose": "Calculate one weighted activation."
             },
-            "diagram_terms": "layers for images and sequences combine inputs neuron combines weighted applies activation stacking builds richer representations neural networks deep learning recognise local patterns image map convolution the same filter many positions later signals into larger computer vision cnns carry context forward state recurrent network updates hidden each observation arrives earlier steps influence outputs all three designs learn weights from examples their connections determine how they share information across features locations time learns transform useful can detect edge sequence model use words interpret next one"
+            "diagram_terms": "layers for images and sequences combine inputs neuron combines weighted applies activation stacking builds richer representations neural networks deep learning recognise local patterns image map convolution the same filter many positions later signals into larger computer vision cnns carry context forward state recurrent network updates hidden each observation arrives earlier steps influence outputs all three designs learn weights from examples their connections determine how they share information across features locations time learns transform useful can detect edge sequence model use words interpret next one",
+            "contextual_workflow": [
+              {
+                "stage": 3,
+                "application": "Arrange examples into compatible input tensors."
+              },
+              {
+                "stage": 5,
+                "application": "Train successive layers to learn representations."
+              }
+            ],
+            "workflow_stages": [
+              3,
+              5
+            ]
           },
           "infographics": [
             {
@@ -104582,6 +104565,20 @@ window.atlasOffline = {
                   "placement": "inline",
                   "role": "source"
                 }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Adjust weights using gradients of the loss."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare training and validation loss across epochs."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                6
               ]
             },
             {
@@ -105134,7 +105131,21 @@ window.atlasOffline = {
                 "target": "computer_vision_cnn",
                 "purpose": "See how shared filters detect local image features."
               },
-              "diagram_terms": "start with pixels dark bright task detect dark-to-bright vertical edge the values change between columns and small filter can this local transition slide across feature map multiply matching entries sum two rows each contribute relu keeps combine nearby responses mean second four weights window gives output now sees area input train evaluate sigmoid 731 label loss 313 binary cross-entropy for backpropagate through both layers check performance images held out from training neural networks model evaluation deep network dnn has multiple hidden cnn learn spatial patterns shared filters sequence models rnn carries state one step next lstms grus use gates control what persists learning trains several together early layer brightness later edges into shapes objects"
+              "diagram_terms": "start with pixels dark bright task detect dark-to-bright vertical edge the values change between columns and small filter can this local transition slide across feature map multiply matching entries sum two rows each contribute relu keeps combine nearby responses mean second four weights window gives output now sees area input train evaluate sigmoid 731 label loss 313 binary cross-entropy for backpropagate through both layers check performance images held out from training neural networks model evaluation deep network dnn has multiple hidden cnn learn spatial patterns shared filters sequence models rnn carries state one step next lstms grus use gates control what persists learning trains several together early layer brightness later edges into shapes objects",
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Learn representations across multiple hidden layers."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check whether extra depth improves validation results."
+                }
+              ],
+              "workflow_stages": [
+                5,
+                6
+              ]
             },
             {
               "id": "computer_vision_cnn",
@@ -105769,7 +105780,21 @@ window.atlasOffline = {
                 "hotspots": [],
                 "diagram_terms": "one filter position with weights and covers adjacent pixel values zero bias its response step the right next pair same calculation gives first has strong increase brightness none changing border for input stride output add padding each side becomes",
                 "map_links": []
-              }
+              },
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Resize images consistently and keep related images in the same split."
+                },
+                {
+                  "stage": 5,
+                  "application": "Learn local image patterns with convolution filters."
+                }
+              ],
+              "workflow_stages": [
+                3,
+                5
+              ]
             },
             {
               "id": "recurrent_neural_networks",
@@ -106305,7 +106330,21 @@ window.atlasOffline = {
                 "target": "transformers",
                 "purpose": "Compare a recurrent state with attention across positions."
               },
-              "diagram_terms": "read order simple state update previous new recurrent neural network rnn updates its hidden using the current input and reuses same weights each step follow start zero with inputs weight first signal fades this example uses linear why gradients vanish 125 three repeated factors leave original sensitivity longer paths can make learning distant dependencies difficult gates attention how information travels lstm gru transformer across positions has separate cell reset transformers use connect directly time series carries from one next combines summary earlier their matters"
+              "diagram_terms": "read order simple state update previous new recurrent neural network rnn updates its hidden using the current input and reuses same weights each step follow start zero with inputs weight first signal fades this example uses linear why gradients vanish 125 three repeated factors leave original sensitivity longer paths can make learning distant dependencies difficult gates attention how information travels lstm gru transformer across positions has separate cell reset transformers use connect directly time series carries from one next combines summary earlier their matters",
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Preserve the order of observations within each sequence."
+                },
+                {
+                  "stage": 5,
+                  "application": "Pass hidden state between successive inputs."
+                }
+              ],
+              "workflow_stages": [
+                3,
+                5
+              ]
             }
           ],
           "hashtags": [
@@ -106802,7 +106841,18 @@ window.atlasOffline = {
             },
             "diagram_terms": "generating text with language model represent tokens vectors split sentence into and encode them numerically token can word part processing use context the train arrives attention lets each draw other uses that score possible next transformers llms generate prompt response select add repeat check generated before relying generative conversational hugging face ecosystem word-level example could continue late full scores real delay assistant needs current timetable data compare intent classifiers learns patterns create new images sound builds sequence which words parts",
             "workflow_stages": [
-              5
+              1,
+              6
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Specify what the generated response must contain."
+              },
+              {
+                "stage": 6,
+                "application": "Check generated claims against the source material."
+              }
             ]
           },
           "infographics": [
@@ -107387,7 +107437,18 @@ window.atlasOffline = {
               },
               "diagram_terms": "separate the tokens token trains lemma train word class noun split arrived late into stemming trims forms lemmatization uses vocabulary and context find dictionary count words full doc two documents are bag counts occurrences but loses order weight distinctive terms tf-idf document 693 with raw unsmoothed idf appears both receives zero one gets represent contexts coach railway carriage team sports instructor embeddings encode vectors transformer can give different transformers llms natural language processing helps software work human identify request names dates generate reply how much does task need",
               "workflow_stages": [
+                3,
                 5
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Tokenise text while preserving distinctions relevant to the task."
+                },
+                {
+                  "stage": 5,
+                  "application": "Convert tokens into features for classification or generation."
+                }
               ]
             },
             {
@@ -108262,6 +108323,7 @@ window.atlasOffline = {
                 "diagram_terms": "encoder only distilbert train 101 late each word gets list numbers vector that reflects the full question output for token decoder qwen delay sees itself and earlier tokens reply follows scores next est-il retard translation step can consult all vectors translated extract number its role platform tag position trained two taggers same examples without copies assigns label using tagger use later start both questions gives answer generate after asked qwen2 5-0 5b-instruct return digits followed varied prompt were enough with none even dropped digit clues keep original infer end but must reproduce correctly inside one attention head eight sample compare score query key length other turn into weights weight exp softmax share total combine values value give 2797 1029 559 deep learning large language models llms"
               },
               "workflow_stages": [
+                3,
                 5
               ],
               "notes": [
@@ -108278,6 +108340,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "source"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Convert text into tokens and encode their positions."
+                },
+                {
+                  "stage": 5,
+                  "application": "Use attention to combine information across token positions."
                 }
               ]
             },
@@ -109072,7 +109144,18 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
-                5
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Generate successive tokens from the preceding context."
+                },
+                {
+                  "stage": 6,
+                  "application": "Check the answer for factual errors and unsupported claims."
+                }
               ]
             },
             {
@@ -109657,7 +109740,8 @@ window.atlasOffline = {
               },
               "diagram_terms": "specify the output prompt train dusk text image audio one idea can guide different kinds models description illustration and soundscape need representations checks generate autoregressive generation arrives language model samples token time each new changes context used choose next verify any factual claims noise refinement sample diffusion schematic stages trained estimates how remove guides repeated updates check denoising step noisy value clean observed estimated this real samplers use many values changing levels against brief llms transformers generative learns patterns from training data uses them produce extend sequence refine into picture",
               "workflow_stages": [
-                5
+                1,
+                6
               ],
               "notes": [
                 {
@@ -109673,6 +109757,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define the format and constraints of the requested output."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare multiple outputs against the same quality criteria."
                 }
               ]
             },
@@ -110362,7 +110456,18 @@ window.atlasOffline = {
                 "diagram_terms": "train 101 late the goal check delay number were missing assistant would ask for eight minutes timetable shows scheduled and expected keeps next turn which platform refers checks replies leaves from four ways recognise request fixed rules match word fill reply template classical logistic regression learns words predict labelled messages deep learning transformer such rasa diet can classify extract details without generative llm interpret question context draft result"
               },
               "workflow_stages": [
-                5
+                1,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define which requests the assistant should handle or escalate."
+                },
+                {
+                  "stage": 6,
+                  "application": "Test multi-turn conversations for missing context and incorrect actions."
+                }
               ]
             },
             {
@@ -111091,7 +111196,18 @@ window.atlasOffline = {
                 "diagram_terms": "one question three ways predict the intent platform empty train overdue expected label delay test with examples diet word counts rasa classifier here gets familiar words training vocabulary but missing incorrect distilbert encoder pretrained transformer uses context both sides turn into list numbers called embedding correct qwen generative llm prompt reads and labelled its generates answer token time without are language models learning from other texts can help connect late even when only appeared accuracy labels all questions arrows show answers then logistic regression trained read them tested separate method qwen2 5-0 5b-instruct corrected errors introduced that raised"
               },
               "workflow_stages": [
+                2,
                 6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Reserve labelled utterances that were absent from training."
+                },
+                {
+                  "stage": 6,
+                  "application": "Use the confusion matrix to identify frequently confused intents."
+                }
               ]
             },
             {
@@ -111807,7 +111923,23 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
-                5
+                1,
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Check the model card for task coverage and licence terms."
+                },
+                {
+                  "stage": 5,
+                  "application": "Load the matching tokenizer and model checkpoint."
+                },
+                {
+                  "stage": 6,
+                  "application": "Evaluate the checkpoint on representative inputs."
+                }
               ]
             }
           ],
@@ -112275,6 +112407,7 @@ window.atlasOffline = {
               }
             },
             "workflow_stages": [
+              7,
               9
             ],
             "notes": [
@@ -112295,6 +112428,16 @@ window.atlasOffline = {
                 "inline_count": 2,
                 "placement": "inline",
                 "role": "explanation"
+              }
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 7,
+                "application": "Deliver predictions through a batch job or service."
+              },
+              {
+                "stage": 9,
+                "application": "Track model versions and changes in input distributions."
               }
             ]
           },
@@ -113053,7 +113196,8 @@ window.atlasOffline = {
                 "diagram_terms": "split 000 discharges use 600 for training 200 validation and the final test save scale stays have mean days standard deviation both values score 8-day stay standardised illustrative scoring rule gives apply cutoff exceeds service flags record review"
               },
               "workflow_stages": [
-                9
+                1,
+                5
               ],
               "notes": [
                 {
@@ -113069,6 +113213,16 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Determine training, inference and latency requirements."
+                },
+                {
+                  "stage": 5,
+                  "application": "Select a training framework and record the software environment."
                 }
               ]
             },
@@ -113832,8 +113986,7 @@ window.atlasOffline = {
                 ]
               },
               "workflow_stages": [
-                6,
-                8,
+                5,
                 9
               ],
               "notes": [
@@ -113854,6 +114007,16 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Record the training data, code and model version."
+                },
+                {
+                  "stage": 9,
+                  "application": "Monitor production quality and define when to retrain."
                 }
               ]
             }
@@ -114068,8 +114231,7 @@ window.atlasOffline = {
           "layout": "vector"
         },
         "workflow_stages": [
-          4,
-          5,
+          1,
           6
         ],
         "next_step": {
@@ -114447,6 +114609,16 @@ window.atlasOffline = {
           "data-analysis-further--judgmental-forecasting",
           "data-analysis-further--hierarchical-forecasting-and-reconciliation",
           "data-analysis-further--business"
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Specify the forecast horizon and observation frequency."
+          },
+          {
+            "stage": 6,
+            "application": "Compare forecasts on later periods with a simple baseline."
+          }
         ]
       },
       "formula_summary": {
@@ -115394,8 +115566,8 @@ window.atlasOffline = {
             }
           ],
           "workflow_stages": [
-            4,
-            7
+            3,
+            4
           ],
           "notes": [
             {
@@ -115419,7 +115591,17 @@ window.atlasOffline = {
           "lead": [
             "Time intelligence applies a calendar window to a measure. Choose its cutoff, its aggregation rule and a comparable reference period."
           ],
-          "image_alt": "Which months contribute?. T marks included months. *The YTD window also includes January to July, outside the display. Calendar boundaries at 30 November. For a calendar year, the quarter resets in October. A rolling window moves both boundaries."
+          "image_alt": "Which months contribute?. T marks included months. *The YTD window also includes January to July, outside the display. Calendar boundaries at 30 November. For a calendar year, the quarter resets in October. A rolling window moves both boundaries.",
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Align each date to its month, quarter and year."
+            },
+            {
+              "stage": 4,
+              "application": "Compare cumulative values over equivalent elapsed periods."
+            }
+          ]
         },
         {
           "order": 3,
@@ -116227,7 +116409,8 @@ window.atlasOffline = {
             }
           ],
           "workflow_stages": [
-            4
+            4,
+            5
           ],
           "notes": [
             {
@@ -116262,7 +116445,17 @@ window.atlasOffline = {
           "lead": [
             "A trend captures sustained movement. Seasonality repeats at a known frequency. Cycles can vary in duration."
           ],
-          "image_alt": "Illustrative pattern across 18 periods. The recurring pattern spans six observations. The underlying level rises by two units every six periods. Three comparisons of the same sales series. A December increase versus November can coincide with a fall versus last December and a gain for the year."
+          "image_alt": "Illustrative pattern across 18 periods. The recurring pattern spans six observations. The underlying level rises by two units every six periods. Three comparisons of the same sales series. A December increase versus November can coincide with a fall versus last December and a gain for the year.",
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Separate recurring seasonal movements from longer-term changes."
+            },
+            {
+              "stage": 5,
+              "application": "Include recurring patterns in the forecast specification."
+            }
+          ]
         },
         {
           "id": "time_series_preparation",
@@ -116436,6 +116629,7 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
+            3,
             4
           ],
           "tools": {
@@ -116758,6 +116952,16 @@ window.atlasOffline = {
           "menu_title": "Time series preparation",
           "lead": [
             "Resampling puts observations on a new time grid. The correct aggregation depends on whether a value represents a flow, a rate or a level."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Sort timestamps, remove duplicates and identify missing periods."
+            },
+            {
+              "stage": 4,
+              "application": "Inspect gaps before deciding how to fill them."
+            }
           ]
         },
         {
@@ -117286,6 +117490,16 @@ window.atlasOffline = {
           },
           "lead": [
             "In an AR(1) process, the previous value carries forward with weight φ. With a zero intercept and mean-zero innovations, the expected path from 10 is 10 × φʰ at horizon h."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Compare values at successive time lags."
+            },
+            {
+              "stage": 5,
+              "application": "Account for dependence when modelling observations over time."
+            }
           ]
         },
         {
@@ -117472,7 +117686,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             4,
-            5
+            3
           ],
           "tools": {
             "intro": "",
@@ -117798,6 +118012,16 @@ window.atlasOffline = {
           "menu_title": "Stationarity and differencing",
           "lead": [
             "Weak stationarity requires a stable mean and variance, with covariance determined by lag. Differencing can remove a changing level."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Inspect whether level and variability change over time."
+            },
+            {
+              "stage": 3,
+              "application": "Difference adjacent values when modelling changes instead of levels."
+            }
           ]
         },
         {
@@ -118326,6 +118550,16 @@ window.atlasOffline = {
           "menu_title": "Autocorrelation and partial autocorrelation",
           "lead": [
             "The ACF measures correlation at each lag. The PACF removes the linear contribution of the intervening lags."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Inspect correlations at successive lags."
+            },
+            {
+              "stage": 5,
+              "application": "Use the lag patterns to suggest candidate autoregressive or moving-average terms."
+            }
           ]
         },
         {
@@ -118500,7 +118734,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             4,
-            5
+            6
           ],
           "tools": {
             "intro": "",
@@ -118827,6 +119061,16 @@ window.atlasOffline = {
           "menu_title": "Time series decomposition",
           "lead": [
             "Decomposition separates a time series into trend-cycle, seasonal variation and a remainder. Both panels below use the same 24 months."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Separate trend, seasonal movement and remainder."
+            },
+            {
+              "stage": 6,
+              "application": "Inspect the remainder for patterns the decomposition missed."
+            }
           ]
         },
         {
@@ -119460,9 +119704,8 @@ window.atlasOffline = {
             }
           ],
           "workflow_stages": [
-            5,
-            6,
-            9
+            1,
+            5
           ],
           "notes": [
             {
@@ -119519,6 +119762,16 @@ window.atlasOffline = {
           ],
           "lead": [
             "A forecast origin fixes the information available. The horizon counts steps from that origin to the predicted observation."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 1,
+              "application": "Define the information available at each forecast origin."
+            },
+            {
+              "stage": 5,
+              "application": "Produce a naïve or seasonal naïve forecast for comparison."
+            }
           ]
         },
         {
@@ -119994,6 +120247,16 @@ window.atlasOffline = {
           "menu_title": "Moving averages and exponential smoothing",
           "lead": [
             "A simple moving average gives equal weight to each value in its window. Exponential smoothing favours recent observations."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 5,
+              "application": "Smooth past observations with a window or declining weights."
+            },
+            {
+              "stage": 6,
+              "application": "Compare the response to a recent level change."
+            }
           ]
         },
         {
@@ -120498,6 +120761,16 @@ window.atlasOffline = {
           "menu_title": "Autoregressive models and ARIMA",
           "lead": [
             "ARIMA uses lagged observations and innovations after differencing. Its three orders control which operations the model performs."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 5,
+              "application": "Fit autoregressive and moving-average terms after any required differencing."
+            },
+            {
+              "stage": 6,
+              "application": "Check the residuals for remaining serial correlation."
+            }
           ]
         },
         {
@@ -120663,8 +120936,8 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
-            5,
-            6
+            6,
+            7
           ],
           "tools": {
             "intro": "",
@@ -120992,6 +121265,16 @@ window.atlasOffline = {
           "menu_title": "Forecast distributions and prediction intervals",
           "lead": [
             "A prediction interval describes the range of a future observation at a specified coverage level. Its width depends on the forecast horizon and the model."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 6,
+              "application": "Measure how often observations fall within forecast intervals."
+            },
+            {
+              "stage": 7,
+              "application": "Show uncertainty bands alongside the point forecast."
+            }
           ]
         },
         {
@@ -121158,7 +121441,8 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
-            5
+            3,
+            6
           ],
           "tools": {
             "intro": "",
@@ -121482,6 +121766,16 @@ window.atlasOffline = {
           "menu_title": "Time series feature engineering",
           "lead": [
             "For rows indexed by target date, shift observations by the forecast horizon before computing a rolling statistic. Account for reporting delays."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Construct lagged and rolling features using past observations only."
+            },
+            {
+              "stage": 6,
+              "application": "Verify that each feature was available at its forecast origin."
+            }
           ]
         },
         {
@@ -121649,7 +121943,8 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
-            5
+            5,
+            6
           ],
           "tools": {
             "intro": "",
@@ -121972,6 +122267,16 @@ window.atlasOffline = {
           "menu_title": "Machine learning forecasting",
           "lead": [
             "A multi-step forecast can feed predictions into later steps, estimate a model per horizon or predict all horizons jointly."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 5,
+              "application": "Train a predictor on lagged values and known calendar features."
+            },
+            {
+              "stage": 6,
+              "application": "Test on later dates using the required forecast horizon."
+            }
           ]
         },
         {
@@ -122153,6 +122458,7 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
+            3,
             5
           ],
           "tools": {
@@ -122473,6 +122779,16 @@ window.atlasOffline = {
           "menu_title": "Deep learning for sequential data",
           "lead": [
             "Sequence models transform ordered windows into predictions. The input length, horizon and stride determine how many training windows are available."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Build input sequences that end before their targets."
+            },
+            {
+              "stage": 5,
+              "application": "Train a sequence model and compare it with a simpler forecast."
+            }
           ]
         },
         {
@@ -122673,8 +122989,8 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
-            6,
-            9
+            3,
+            6
           ],
           "tools": {
             "intro": "",
@@ -122997,6 +123313,23 @@ window.atlasOffline = {
           "menu_title": "Backtesting and temporal validation",
           "lead": [
             "Backtesting recreates forecasts at earlier dates. The training window defines which observations each forecast can use."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 3,
+              "application": "Split observations chronologically at each forecast origin."
+            },
+            {
+              "stage": 6,
+              "application": "Score successive forecast windows without using future data."
+            }
+          ],
+          "implementation_links": [
+            {
+              "page_id": "luxembourg_population_ds_ml",
+              "label": "Jupyter Notebook",
+              "settings": "#analyse"
+            }
           ]
         },
         {
@@ -123164,7 +123497,7 @@ window.atlasOffline = {
           },
           "workflow_stages": [
             6,
-            9
+            8
           ],
           "tools": {
             "intro": "",
@@ -123495,6 +123828,16 @@ window.atlasOffline = {
           "menu_title": "Forecast accuracy and benchmarking",
           "lead": [
             "A signed error is actual minus forecast. Compare methods on the same target dates, horizons and scale."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 6,
+              "application": "Compare model errors over the same dates and forecast horizons."
+            },
+            {
+              "stage": 8,
+              "application": "Select a model using the error measure relevant to the decision."
+            }
           ]
         },
         {
@@ -123681,7 +124024,7 @@ window.atlasOffline = {
             "layout": "vector"
           },
           "workflow_stages": [
-            6,
+            4,
             9
           ],
           "tools": {
@@ -124008,6 +124351,16 @@ window.atlasOffline = {
           "menu_title": "Anomaly detection and structural breaks",
           "lead": [
             "An anomaly is unexpected under a reference model. A structural break changes the level, trend, variance or seasonal pattern over a sustained period."
+          ],
+          "contextual_workflow": [
+            {
+              "stage": 4,
+              "application": "Distinguish isolated spikes from persistent level changes."
+            },
+            {
+              "stage": 9,
+              "application": "Track repeated deviations to detect a possible structural break."
+            }
           ]
         }
       ]
@@ -124840,7 +125193,18 @@ window.atlasOffline = {
                 "diagram_terms": "question python operation what survives which rows belong together keep code text use year the key for each observation same municipality can appear many years its retains leading zero changed nationally index 2026 changes after checking missing duplicate codes all 100 contribute sum set change values could drop repeated amounts places meet threshold filter least 000 residents and sort names differdange esch-sur-alzette luxembourg"
               },
               "workflow_stages": [
-                7
+                3,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Convert input strings to the types needed for calculation."
+                },
+                {
+                  "stage": 4,
+                  "application": "Use loops and functions to summarise a collection of values."
+                }
               ]
             },
             {
@@ -125579,7 +125943,18 @@ window.atlasOffline = {
                 "diagram_terms": "task approach result find one municipality read the records until code matches return none search ends without match lookup distinguishes absent place from recorded population zero rank annual gain pass annual_gain sorted key function names first three luxembourg differdange and sanem have largest gains compare snapshots keep each year with its subtract previous national total current divide increase 681 973 690 959 986 residents baseline would make rate undefined"
               },
               "workflow_stages": [
-                7
+                3,
+                9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Encapsulate repeated transformations in reusable functions."
+                },
+                {
+                  "stage": 9,
+                  "application": "Handle invalid inputs and test edge cases."
+                }
               ]
             },
             {
@@ -126289,7 +126664,18 @@ window.atlasOffline = {
                 "diagram_terms": "numpy stores values arrays with common data type array operations apply calculations across many once work along the time axis pivot index code columns year residents to_numpy print dimensions shape last annual gain diff sum rows are municipalities and years taking differences removes one column select boolean mask places dtype above median size must have matching shapes transpose place-by-year matrix reconstruction array_equal ravel reshape 100 transposition exchanges axes reshaping rearranges specified order broadcast baseline initial indices final round aligns each municipality its own first observation"
               },
               "workflow_stages": [
-                3
+                3,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Check array shapes and numeric types before combining them."
+                },
+                {
+                  "stage": 4,
+                  "application": "Calculate summaries along the intended array axis."
+                }
               ]
             },
             {
@@ -127106,7 +127492,25 @@ window.atlasOffline = {
                 "diagram_terms": "pandas dataframe organises data into named columns and indexed rows select filter draw sample balanced canton places groupby random_state print selected municipality head one place per gives equal representation not resident inspect records shape contern loc code 0302 year residents tail the area together identify observation calculate group totals within-group ranks rank growth method min ascending false leaders restart each values share compare cluster systematic samples cantons drop_duplicates isin sort_values iloc sizes len selecting entire differs from taking every tenth ordered list cleaning relationships cardinality sampling methods bootstrapping confidence intervals"
               },
               "workflow_stages": [
-                3
+                2,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Draw a reproducible sample of DataFrame rows."
+                },
+                {
+                  "stage": 4,
+                  "application": "Compare the sample distribution with the full table."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "Jupyter Notebook",
+                  "settings": "#analyse"
+                }
               ]
             },
             {
@@ -127889,7 +128293,18 @@ window.atlasOffline = {
                 "diagram_terms": "pandas can split table into groups apply calculation within each group and combine the results reshape verify long series wide pivot index code columns year values residents reset_index melt id_vars value_name print shapes shape 100 matrix becomes 600 rows carrying value validate many-to-one merge dim canton drop_duplicates joined many_to_one after linking len must have unique lookup row concatenate align two years for 2025 2026 snapshot loc counts set_index append rename concat axis change difference int sum alignment compares same across transform without losing detail total places groupby shares head round every municipality keeps its own receives corresponding denominator relationships cardinality"
               },
               "workflow_stages": [
-                3
+                3,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Validate join keys and reshape tables to the required observation unit."
+                },
+                {
+                  "stage": 4,
+                  "application": "Aggregate the resulting DataFrame by group."
+                }
               ]
             },
             {
@@ -128794,12 +129209,23 @@ window.atlasOffline = {
                 "diagram_terms": "web api lets program request data from service check the response before converting its records into table inspect saved sdmx raw read_csv sample_data luxembourg_population csv dtype canton string print dataflows dataflow unique source rows len includes several geographic levels official endpoint scheduling update decode json snapshot import with open demo-luxembourg-population encoding utf-8 file load total for place y2026 population 2026 browser consumes same named fields this cleaning pandas sampling"
               },
               "workflow_stages": [
-                2
+                2,
+                3
               ],
               "method_links": [
                 {
                   "target": "import_sdmx",
                   "application": "Keep series keys, units and status flags when importing official statistics."
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Request each page of an API response and record the retrieval date."
+                },
+                {
+                  "stage": 3,
+                  "application": "Flatten nested results and check for duplicated identifiers."
                 }
               ]
             },
@@ -129689,7 +130115,18 @@ window.atlasOffline = {
                 "diagram_terms": "matplotlib gives you control over axes and marks seaborn builds map table columns visual properties draw labelled trend with totals groupby year residents sum fig plt subplots figsize plot index 1000 marker set xlabel ylabel thousands title luxembourg january show the identifies reference date axis units compare growth distributions import sns boxplot data 2023 color a4d5ce municipal boxes describe middle half rates for each annual starting size scatterplot places prior 2025 every point represents one municipality annotate correlation matrix heatmap gain corr annot true vmin vmax cmap brbg common limits preserve meaning colour across cells simple linear regression covariance"
               },
               "workflow_stages": [
+                4,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 4,
+                  "application": "Plot distributions and relationships by group."
+                },
+                {
+                  "stage": 7,
+                  "application": "Label axes and export the figure at its intended display size."
+                }
               ]
             },
             {
@@ -130585,7 +131022,18 @@ window.atlasOffline = {
                 "diagram_terms": "scipy provides numerical algorithms for tasks such optimisation and statistical testing works with numpy arrays measure the linear association result stats pearsonr places prior gain print pearson correlation round statistic coefficient summarises across 100 municipalities compute interval sample growth random_state replace true loc mean scale sem this model-based teaching describes uncertainty calculate binomial tail least three declines ten draws binom calculation assumes independent replacement compare ranks spearman spearmanr capture monotonic reduce sensitivity extreme magnitudes probability distributions hypothesis one-sample bootstrapping confidence intervals test selection"
               },
               "workflow_stages": [
-                5
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Select a probability distribution or statistical procedure from SciPy."
+                },
+                {
+                  "stage": 6,
+                  "application": "Interpret the returned statistic and probability under its assumptions."
+                }
               ]
             },
             {
@@ -131434,7 +131882,18 @@ window.atlasOffline = {
                 "diagram_terms": "statsmodels fits statistical models and reports estimates uncertainty diagnostics for assessing model assumptions fit with intercept import api add_constant places prior ols gain print coefficients params round inspect residuals before using the fitted slope explain growth check regression plt scatter fittedvalues resid axhline color grey xlabel ylabel residual residents show changes spread interpreting coefficient intervals read categorical controls formula smf canton data adjusted squared rsquared_adj indicators allow intercepts vary this descriptive comparison does not imply causation around cov_type hc3 robust interval conf_int loc tolist adjusts standard errors unequal variance geographic dependence can still matter simple linear logistic power effect size"
               },
               "workflow_stages": [
-                5
+                5,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 5,
+                  "application": "Fit a statistical model using a formula and a DataFrame."
+                },
+                {
+                  "stage": 6,
+                  "application": "Inspect parameter estimates, confidence intervals and residuals."
+                }
               ]
             },
             {
@@ -132420,7 +132879,25 @@ window.atlasOffline = {
                 "diagram_terms": "scikit-learn gives models common interface fit model training data and evaluate its predictions unseen cases score fixed pipeline the final year from sklearn metrics import balanced_accuracy_score labels predict test features print balanced accuracy round declined was fitted earlier observations each class equal weight unsupervised transformer preprocessing standardscaler decomposition pca matrix pivot index code columns values growth dropna axis fit_transform projection dimensions shape two components retain one row per municipality validate without looking ahead linear_model linearregression mean_absolute_error for 2023 2024 2025 past history future pred validation mae fold includes whole years keep 2026 out tuning cluster five municipal kmeans n_clusters n_init random_state fit_predict scaled sizes series value_counts sort_index three groups are illustrative choice check stability before assigning names them evaluation performance feature preparation transformation pipelines leakage testing generalization optimization clustering dimensionality reduction nmf simple linear regression decision trees ensemble learning"
               },
               "workflow_stages": [
-                5
+                3,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Assemble preprocessing and estimation in a single pipeline."
+                },
+                {
+                  "stage": 6,
+                  "application": "Compare validation scores with the same folds for each candidate."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "Jupyter Notebook",
+                  "settings": "#analyse"
+                }
               ]
             },
             {
@@ -133117,7 +133594,18 @@ window.atlasOffline = {
                 "diagram_terms": "project source modules tests build distribution wheel archive upload package index install with pip from code installable library can installed locally before built published organize keep reusable and configuration separate patient_tools pyproject toml readme license src __init__ summary test_summary module python file organizes under importable name define the metadata use declare requirements dependencies build-system requires setuptools build-backend build_meta patient-tools version requires-python numpy optional-dependencies dev pytest flake8 tox runtime extras include development tools older projects may setup write expose functions place key ones import def mean_days values return mean stay length len raise valueerror empty sample float relative imports refer within document inputs outputs errors create environment run commands directory venv macos linux bin activate windows powershell instead scripts ps1 editable links into edits are reflected without reinstalling test check quality example then checks test_mean assert test_empty raises for testing configured environments optionally distribute twine dist optional publish testpypi --repository only your own reviewed unique first never commit credentials"
               },
               "workflow_stages": [
-                7
+                7,
+                9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 7,
+                  "application": "Package reusable functions with documented dependencies."
+                },
+                {
+                  "stage": 9,
+                  "application": "Run tests against a clean installation before releasing a version."
+                }
               ]
             }
           ],
@@ -133675,8 +134163,43 @@ window.atlasOffline = {
             "workflow_stages": [
               2,
               3,
-              4,
-              7
+              4
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Read source records into Python objects."
+              },
+              {
+                "stage": 3,
+                "application": "Transform the records into a consistent table."
+              },
+              {
+                "stage": 4,
+                "application": "Summarise the table in a reproducible script."
+              }
+            ],
+            "implementation_links": [
+              {
+                "page_id": "luxembourg_population",
+                "label": "Jupyter Notebook",
+                "settings": "#analyse"
+              },
+              {
+                "page_id": "luxembourg_population",
+                "label": "Quarto + Python",
+                "settings": "#present"
+              },
+              {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Jupyter Notebook",
+                "settings": "#analyse"
+              },
+              {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "Quarto + Python",
+                "settings": "#present"
+              }
             ]
           },
           "further": {
@@ -133746,33 +134269,6 @@ window.atlasOffline = {
                       "course": "Complete Guide to Parallel and Concurrent Programming in Python"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "dask",
-                        "application": "Build a dependency graph with delayed tasks and inspect scheduling in the dashboard.",
-                        "feature_name": "Dask",
-                        "feature_url": "https://docs.dask.org/en/stable/",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "python",
-                        "application": "Use concurrent.futures to compare thread pools for waiting on I/O with process pools for CPU-intensive Python work.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "ray",
-                        "application": "Schedule remote functions on local workers and extend the same task pattern to a cluster.",
-                        "feature_name": "Ray",
-                        "feature_url": "https://docs.ray.io/en/latest/",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Execute independent tasks concurrently and collect results."
-                  },
                   "wiki": {
                     "name": "Concurrent computing",
                     "url": "https://en.wikipedia.org/wiki/Concurrent_computing"
@@ -133780,7 +134276,12 @@ window.atlasOffline = {
                   "group": "Concepts",
                   "id": "python-further--concurrency-and-parallelism-in-python",
                   "lesson_id": "python_advanced",
-                  "kind": "concept"
+                  "kind": "concept",
+                  "directory_tool_ids": [
+                    "dask",
+                    "python",
+                    "ray"
+                  ]
                 },
                 {
                   "title": "Regular expressions",
@@ -133837,29 +134338,6 @@ window.atlasOffline = {
                       "course": "Learning Regular Expressions"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "pg",
-                        "application": "Run regular expressions in SQL when the text already lives in a database.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "python",
-                        "application": "Use re.finditer to inspect match positions and named groups. Use fullmatch when a field must satisfy the entire pattern.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "vsc",
-                        "application": "Preview matches and replacements across project files before applying a change.",
-                        "environment": "local",
-                        "access": "Free editor"
-                      }
-                    ],
-                    "intro": "Extract and validate text against a pattern."
-                  },
                   "wiki": {
                     "name": "Regular expression",
                     "url": "https://en.wikipedia.org/wiki/Regular_expression"
@@ -133867,7 +134345,12 @@ window.atlasOffline = {
                   "group": "Methods",
                   "id": "python-further--regular-expressions",
                   "lesson_id": "python_basics",
-                  "kind": "method"
+                  "kind": "method",
+                  "directory_tool_ids": [
+                    "pg",
+                    "python",
+                    "vsc"
+                  ]
                 },
                 {
                   "title": "Hierarchical indexing in pandas",
@@ -133916,17 +134399,6 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "pd",
-                        "application": "MultiIndex represents nested row keys. Select one level with xs or reshape it into columns with unstack.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Organise and reshape data keyed by several fields."
-                  },
                   "courses": [
                     {
                       "name": "Reshaping Data with pandas · Working with multiple index levels",
@@ -133947,7 +134419,10 @@ window.atlasOffline = {
                   "id": "python-further--hierarchical-indexing-in-pandas",
                   "lesson_id": "pandas_advanced",
                   "kind": "method",
-                  "worked_example": "Set code and year as the index. Compare the 2026 lookup for one code with a Boolean filter using the same two conditions. Both should return a single count."
+                  "worked_example": "Set code and year as the index. Compare the 2026 lookup for one code with a Boolean filter using the same two conditions. Both should return a single count.",
+                  "directory_tool_ids": [
+                    "pd"
+                  ]
                 },
                 {
                   "title": "Out-of-core processing",
@@ -134008,47 +134483,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "spark",
-                        "application": "Inspect partition sizes and compare shuffle costs before and after filtering.",
-                        "environment": "local",
-                        "access": "Apache-2.0",
-                        "overview_id": "data-engineering-further--spark"
-                      },
-                      {
-                        "tool_id": "dask",
-                        "application": "Partition a DataFrame and schedule work across cores or workers.",
-                        "feature_name": "Dask",
-                        "feature_url": "https://docs.dask.org/en/stable/",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "bricks",
-                        "application": "Use managed Spark when several machines need to process a large shared dataset.",
-                        "environment": "cloud",
-                        "access": "Free and paid options",
-                        "overview_id": "data-engineering-further--bricks"
-                      },
-                      {
-                        "tool_id": "duck",
-                        "application": "Query Parquet files directly and aggregate before loading results into Python. Larger operations can spill to disk.",
-                        "environment": "local",
-                        "access": "Open source",
-                        "overview_id": "sql-further--duck"
-                      },
-                      {
-                        "tool_id": "polars",
-                        "application": "Use a lazy scan and streaming execution for supported operations to reduce peak memory.",
-                        "environment": "local",
-                        "access": "Open source",
-                        "overview_id": "python-further--polars"
-                      }
-                    ],
-                    "intro": "Work with files larger than available memory."
-                  },
                   "wiki": {
                     "name": "External memory algorithm",
                     "url": "https://en.wikipedia.org/wiki/External_memory_algorithm"
@@ -134073,7 +134507,14 @@ window.atlasOffline = {
                   "id": "python-further--out-of-core-processing",
                   "lesson_id": "pandas_advanced",
                   "kind": "method",
-                  "worked_example": "Sum the 2026 rows in chunks and confirm 690,959. To recover the overall mean, combine the sums and counts. Unequal chunks give their means different weights."
+                  "worked_example": "Sum the 2026 rows in chunks and confirm 690,959. To recover the overall mean, combine the sums and counts. Unequal chunks give their means different weights.",
+                  "directory_tool_ids": [
+                    "spark",
+                    "dask",
+                    "bricks",
+                    "duck",
+                    "polars"
+                  ]
                 },
                 {
                   "title": "Python type hints and static checking",
@@ -134118,33 +134559,6 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "mypy",
-                        "application": "Annotate function arguments and return values, then run mypy to catch incompatible calls before execution.",
-                        "feature_name": "mypy",
-                        "feature_url": "https://mypy.readthedocs.io/en/stable/",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "jet",
-                        "application": "Inspect type annotations and inferred types during editing in an integrated Python environment.",
-                        "environment": "local",
-                        "access": "Free core, paid features"
-                      },
-                      {
-                        "tool_id": "pyright",
-                        "application": "Use Pyright for editor feedback or command-line checks with configurable strictness.",
-                        "feature_name": "Pyright",
-                        "feature_url": "https://github.com/microsoft/pyright",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Detect incompatible types before running a program."
-                  },
                   "wiki": {
                     "name": "Gradual typing",
                     "url": "https://en.wikipedia.org/wiki/Gradual_typing"
@@ -134153,7 +134567,12 @@ window.atlasOffline = {
                   "id": "python-further--python-type-hints-and-static-checking",
                   "lesson_id": "python_basics",
                   "kind": "method",
-                  "worked_example": "Annotate both arguments of growth as numbers. Try a string such as “100” and compare the checker’s message with the runtime validation for zero."
+                  "worked_example": "Annotate both arguments of growth as numbers. Try a string such as “100” and compare the checker’s message with the runtime validation for zero.",
+                  "directory_tool_ids": [
+                    "mypy",
+                    "jet",
+                    "pyright"
+                  ]
                 },
                 {
                   "title": "Python logging",
@@ -134199,25 +134618,6 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "loguru",
-                        "application": "Configure log rotation and output destinations with a compact logging interface.",
-                        "feature_name": "Loguru",
-                        "feature_url": "https://loguru.readthedocs.io/en/stable/",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "python",
-                        "application": "Configure logging handlers so warnings reach the console while a file retains detailed diagnostic messages.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Collect structured information about program execution."
-                  },
                   "wiki": {
                     "name": "Logging (computing)",
                     "url": "https://en.wikipedia.org/wiki/Logging_(computing)"
@@ -134237,8 +134637,9 @@ window.atlasOffline = {
                   "lesson_id": "python_advanced",
                   "kind": "method",
                   "worked_example": "For a rejected growth calculation, log the municipality code, year and missing baseline. Report the total number skipped separately.",
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "loguru",
+                    "python"
                   ]
                 },
                 {
@@ -134272,31 +134673,6 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "py-spy",
-                        "application": "Sample an existing Python process and view a flame graph without modifying the program.",
-                        "feature_name": "py-spy",
-                        "feature_url": "https://github.com/benfred/py-spy",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "jet",
-                        "application": "Inspect call paths in the integrated profiler when using a PyCharm edition that includes profiling.",
-                        "environment": "local",
-                        "access": "Free core, paid features"
-                      },
-                      {
-                        "tool_id": "python",
-                        "application": "Use cProfile to collect timings and pstats to sort functions by cumulative time and identify expensive call paths.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Identify where a Python program spends time."
-                  },
                   "wiki": {
                     "name": "Profiling (computer programming)",
                     "url": "https://en.wikipedia.org/wiki/Profiling_(computer_programming)"
@@ -134320,7 +134696,12 @@ window.atlasOffline = {
                   "group": "Methods",
                   "id": "python-further--python-performance-profiling",
                   "lesson_id": "python_advanced",
-                  "kind": "method"
+                  "kind": "method",
+                  "directory_tool_ids": [
+                    "py-spy",
+                    "jet",
+                    "python"
+                  ]
                 },
                 {
                   "id": "python-further--polars",
@@ -134342,17 +134723,6 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "polars",
-                        "access": "Open source",
-                        "environment": "local",
-                        "application": "A DataFrame library for filtering, joining and aggregating large datasets.",
-                        "summary_in_body": true
-                      }
-                    ]
-                  },
                   "courses": [
                     {
                       "name": "Lazy execution with Polars · Advanced Python: Top Tools for Data Science and Engineering",
@@ -134372,7 +134742,19 @@ window.atlasOffline = {
                   "group": "Tools and technologies",
                   "lesson_id": "pandas_advanced",
                   "kind": "tool_overview",
-                  "practice_prompt": "Use a lazy scan to select the 2026 rows. Check column types, 100 unique codes and 690,959 residents against pandas before comparing speeds."
+                  "practice_prompt": "Use a lazy scan to select the 2026 rows. Check column types, 100 unique codes and 690,959 residents against pandas before comparing speeds.",
+                  "product": {
+                    "tool_id": "polars",
+                    "environment": "local",
+                    "access": "Open source"
+                  },
+                  "directory_tool_ids": [
+                    "polars"
+                  ],
+                  "practice_link": {
+                    "target": "apache_arrow_pyarrow_parquet",
+                    "phrase": "100 unique codes and 690,959 residents"
+                  }
                 },
                 {
                   "id": "python-further--marimo",
@@ -134408,19 +134790,18 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "marimo",
-                        "access": "Open source",
-                        "environment": "local",
-                        "application": "Run marimo run notebook.py to serve the notebook locally as an app."
-                      }
-                    ]
-                  },
                   "group": "Tools and technologies",
                   "lesson_id": "python-overview",
-                  "kind": "tool_overview"
+                  "kind": "tool_overview",
+                  "product": {
+                    "tool_id": "marimo",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Run marimo run notebook.py to serve the notebook locally as an app."
+                  },
+                  "directory_tool_ids": [
+                    "marimo"
+                  ]
                 },
                 {
                   "id": "publishing-further--fastapi",
@@ -134456,21 +134837,16 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with FastAPI.",
-                    "items": [
-                      {
-                        "tool_id": "fastapi",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Run the first-steps service locally. Only add an embed-token endpoint after verifying sessions and permissions."
-                      }
-                    ]
+                  "practice_prompt": "Build a local endpoint that returns an approved aggregate. Add authentication, then check whether the verified identity may read the requested clinic. Test forbidden and unauthenticated responses separately. Send the same request as an authorised user and without credentials. A rejected request must return no aggregate.",
+                  "product": {
+                    "tool_id": "fastapi",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Run the first-steps service locally. Only add an embed-token endpoint after verifying sessions and permissions."
                   },
-                  "related_topics": [
-                    "publishing-further--keycloak"
-                  ],
-                  "practice_prompt": "Build a local endpoint that returns an approved aggregate. Add authentication, then check whether the verified identity may read the requested clinic. Test forbidden and unauthenticated responses separately. Send the same request as an authorised user and without credentials. A rejected request must return no aggregate."
+                  "directory_tool_ids": [
+                    "fastapi"
+                  ]
                 },
                 {
                   "id": "python-further--business",
@@ -134501,19 +134877,12 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "pd",
-                        "access": "Open source",
-                        "environment": "local",
-                        "application": "Use resample to define the time interval, then choose mean or last to match the question."
-                      }
-                    ]
-                  },
                   "lesson_id": "pandas_sampling",
                   "kind": "application",
-                  "worked_example": "Sum dated payments within each month. For population use a dated snapshot, since adding the same residents across months would count people repeatedly."
+                  "worked_example": "Sum dated payments within each month. For population use a dated snapshot, since adding the same residents across months would count people repeatedly.",
+                  "directory_tool_ids": [
+                    "pd"
+                  ]
                 },
                 {
                   "title": "What the Python interpreter does",
@@ -134929,7 +135298,21 @@ window.atlasOffline = {
               },
               "layout": "vector",
               "example": "Chunk A contains 2 and 4, with sum 6 and count 2. Chunk B contains 12, with sum 12 and count 1. Dividing the combined sum 18 by the count 3 gives a mean of 6."
-            }
+            },
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Retrieve independent inputs concurrently when appropriate."
+              },
+              {
+                "stage": 3,
+                "application": "Use regular expressions to extract structured fields from text."
+              }
+            ],
+            "workflow_stages": [
+              2,
+              3
+            ]
           },
           "hashtags": [
             "Python",
@@ -135835,7 +136218,8 @@ window.atlasOffline = {
                 "diagram_terms": "select query defines the output columns where filters input rows and group forms groups for aggregation fields rename column code municipality residents people from annual year 2026 order desc limit alias changes label displayed result combine conditions sort results between 4000 6000 both date size condition must hold join its name municipalities population 0302 dimension supplies names observations filter after canton count places sum having chooses counting relationships cardinality"
               },
               "workflow_stages": [
-                2
+                3,
+                4
               ],
               "notes": [
                 {
@@ -135851,6 +136235,23 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Filter records with WHERE before grouping them."
+                },
+                {
+                  "stage": 4,
+                  "application": "Calculate a total for each group with GROUP BY."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "Jupyter Notebook",
+                  "settings": "#analyse"
                 }
               ]
             },
@@ -136808,694 +137209,31 @@ window.atlasOffline = {
                 "diagram_terms": "subquery uses one result inside another query window adds each row group compare with the canton average select municipality residents from annual where year 2026 and avg order desc limit correlated changes its comparison calculate running gain sum over rows between unbounded preceding current cumulative_gain code 0302 2022 cumulative change sums differences across years without adding population snapshots return leader per ranked growth row_number partition pos round growth_pct twelve independent rankings give leaders break ties name filter rolling moving avg_gain mean_gain 100 outer filters after calculating"
               },
               "workflow_stages": [
-                2
+                3,
+                4
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Join tables and check that keys preserve the intended row count."
+                },
+                {
+                  "stage": 4,
+                  "application": "Use a window function to compare each record with the preceding one."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                }
               ]
-            },
-            {
-              "order": 3,
-              "id": "duckdb",
-              "name": "DuckDB",
-              "path": "tools-graphs/duckdb.svg",
-              "also_in": [],
-              "linkedin_learning": [],
-              "examples": [
-                {
-                  "id": "duckdb-python",
-                  "title": "DuckDB SQL and Pandas groupby",
-                  "language": "Python",
-                  "code": "result = duckdb.sql(\"\"\"\n    SELECT region, AVG(age) AS average_age\n    FROM patients\n    GROUP BY region\n    ORDER BY region\n\"\"\").df()\n\nreference = patients.groupby(\n    \"region\", as_index=False, dropna=False\n).agg(average_age=(\"age\", \"mean\"))\n\nprint(result)\npd.testing.assert_frame_equal(result, reference)",
-                  "highlighted": "result = duckdb.<span class=\"dfn\">sql</span>(<span class=\"ds\">\"\"\"</span>\n    <span class=\"dk\">SELECT</span> region, <span class=\"dk\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n    <span class=\"dk\">FROM</span> patients\n    <span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n    <span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region\n<span class=\"ds\">\"\"\"</span>).<span class=\"dfn\">df</span>()\n\nreference = patients.<span class=\"dfn\">groupby</span>(\n    <span class=\"ds\">\"</span><span class=\"ds\">region</span><span class=\"ds\">\"</span>, as_index=<span class=\"dk\">False</span>, dropna=<span class=\"dk\">False</span>\n).<span class=\"dfn\">agg</span>(average_age=(<span class=\"ds\">\"</span><span class=\"ds\">age</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">mean</span><span class=\"ds\">\"</span>))\n\n<span class=\"dfn\">print</span>(result)\npd.testing.<span class=\"dfn\">assert_frame_equal</span>(result, reference)",
-                  "section": "python",
-                  "guide": "Run with Python, duckdb and pandas installed. Both calculations use the same four simulated records.",
-                  "interpretation": "North averages 35 years and South 55. The final assertion checks that the two DataFrames agree.",
-                  "browser_runnable": false,
-                  "docs": [],
-                  "output_labels": [],
-                  "setup": "import duckdb\nimport pandas as pd\n\npatients = pd.DataFrame({\n    \"region\": [\"North\", \"South\", \"North\", \"South\"],\n    \"age\": [30, 50, 40, 60]\n})",
-                  "setuphtml": "<span class=\"dk\">import</span> duckdb\n<span class=\"dk\">import</span> pandas <span class=\"dk\">as</span> pd\n\npatients = pd.<span class=\"dfn\">DataFrame</span>({\n    <span class=\"ds\">\"</span><span class=\"ds\">region</span><span class=\"ds\">\"</span>: [<span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>],\n    <span class=\"ds\">\"</span><span class=\"ds\">age</span><span class=\"ds\">\"</span>: [<span class=\"dn\">30</span>, <span class=\"dn\">50</span>, <span class=\"dn\">40</span>, <span class=\"dn\">60</span>]\n})",
-                  "required_packages": [
-                    "duckdb",
-                    "pandas"
-                  ],
-                  "browser_reason": "Use a Python environment with duckdb and pandas installed."
-                },
-                {
-                  "id": "duckdb-registration",
-                  "title": "Register the annual CSV in DuckDB-Wasm",
-                  "language": "JavaScript",
-                  "code": "const path = 'sample_data/population_annual.csv';\nconst url = new URL(path, atlasRoot);\nconst response = await fetch(url);\nif (!response.ok) throw Error('CSV unavailable');\n\nconst bytes = new Uint8Array(await response.arrayBuffer());\nawait db.registerFileBuffer('atlas_annual.csv', bytes);",
-                  "highlighted": "<span class=\"dk\">const</span> path = <span class=\"ds\">'sample_data/population_annual.csv'</span>;\n<span class=\"dk\">const</span> url = new URL(path, atlasRoot);\n<span class=\"dk\">const</span> response = <span class=\"dk\">await</span> <span class=\"dfn\">fetch</span>(url);\n<span class=\"dk\">if</span> (!response.ok) <span class=\"dk\">throw</span> Error(<span class=\"ds\">'CSV unavailable'</span>);\n\n<span class=\"dk\">const</span> bytes = new <span class=\"dfn\">Uint8Array</span>(<span class=\"dk\">await</span> response.<span class=\"dfn\">arrayBuffer</span>());\n<span class=\"dk\">await</span> db.<span class=\"dfn\">registerFileBuffer</span>(<span class=\"ds\">'atlas_annual.csv'</span>, bytes);",
-                  "section": "javascript",
-                  "guide": "The page supplies db and atlasRoot. This excerpt runs inside an async function. The SQL examples perform registration automatically.",
-                  "interpretation": "The SQL filename atlas_annual.csv identifies the downloaded bytes in the virtual file system.",
-                  "browser_runnable": false,
-                  "docs": [],
-                  "output_labels": [],
-                  "browser_reason": "The host supplies the database and asset URL."
-                },
-                {
-                  "id": "lu-duckdb-2",
-                  "title": "CSV queries · Filtering and grouped aggregation",
-                  "language": "SQL",
-                  "code": "SELECT canton, SUM(residents)::INTEGER AS population\nFROM read_csv('atlas_annual.csv')\nWHERE year = 2026\nGROUP BY canton\nORDER BY population DESC, canton\nLIMIT 3;",
-                  "highlighted": "<span class=\"dk\">SELECT</span> canton, <span class=\"dk\">SUM</span>(residents)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> population\n<span class=\"dk\">FROM</span> <span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)\n<span class=\"dk\">WHERE</span> <span class=\"dk\">year</span> = <span class=\"dn\">2026</span>\n<span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> canton\n<span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> population <span class=\"dk\">DESC</span>, canton\n<span class=\"dk\">LIMIT</span> <span class=\"dn\">3</span>;",
-                  "section": "sql",
-                  "guide": "The read_csv function exposes a CSV file as a table. WHERE selects one annual snapshot before GROUP BY and SUM calculate the population of each canton.",
-                  "interpretation": "The result contains the three largest canton totals for 2026. Luxembourg refers to the canton, comprising 11 municipalities. Change the year to 2025. Luxembourg canton then has 210,561 residents.",
-                  "browser_runnable": true,
-                  "docs": [
-                    {
-                      "group": "DuckDB",
-                      "label": "CSV reader",
-                      "name": "CSV",
-                      "url": "https://duckdb.org/docs/stable/data/csv/overview"
-                    }
-                  ],
-                  "output_labels": [],
-                  "dialect": "DuckDB",
-                  "demo_role": "walkthrough",
-                  "demo_name": "Luxembourg Population",
-                  "duckdb_demo": "csv",
-                  "runner": "duckdb-wasm",
-                  "saved_rows": [
-                    {
-                      "canton": "Luxembourg",
-                      "population": 213766
-                    },
-                    {
-                      "canton": "Esch",
-                      "population": 197314
-                    },
-                    {
-                      "canton": "Capellen",
-                      "population": 56562
-                    }
-                  ],
-                  "file_label": "sample_data/population_annual.csv"
-                },
-                {
-                  "id": "lu-duckdb-1",
-                  "title": "Parquet queries · Column selection and ranking",
-                  "language": "SQL",
-                  "code": "SELECT canton, SUM(y2026 - y2025)::INTEGER AS gain\nFROM read_parquet('atlas_population.parquet')\nGROUP BY canton\nORDER BY gain DESC, canton\nLIMIT 3;",
-                  "highlighted": "<span class=\"dk\">SELECT</span> canton, <span class=\"dk\">SUM</span>(y2026 - y2025)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> gain\n<span class=\"dk\">FROM</span> <span class=\"dfn\">read_parquet</span>(<span class=\"ds\">'atlas_population.parquet'</span>)\n<span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> canton\n<span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> gain <span class=\"dk\">DESC</span>, canton\n<span class=\"dk\">LIMIT</span> <span class=\"dn\">3</span>;",
-                  "section": "sql",
-                  "guide": "DuckDB reads the canton and two population columns. SQL calculates the change for each municipality, aggregates by canton and sorts the results by absolute gain.",
-                  "interpretation": "Luxembourg canton gained 3,205 residents. This equals the difference between the two CSV totals on the preceding page. Change DESC to ASC. The smallest gains are Vianden 64, Echternach 174 and Remich 219.",
-                  "browser_runnable": true,
-                  "docs": [
-                    {
-                      "group": "DuckDB",
-                      "label": "Parquet reader",
-                      "name": "Parquet",
-                      "url": "https://duckdb.org/docs/stable/data/parquet/overview"
-                    }
-                  ],
-                  "output_labels": [],
-                  "dialect": "DuckDB",
-                  "demo_role": "walkthrough",
-                  "demo_name": "Luxembourg Population",
-                  "duckdb_demo": "parquet",
-                  "runner": "duckdb-wasm",
-                  "saved_rows": [
-                    {
-                      "canton": "Luxembourg",
-                      "gain": 3205
-                    },
-                    {
-                      "canton": "Esch",
-                      "gain": 2223
-                    },
-                    {
-                      "canton": "Capellen",
-                      "gain": 1049
-                    }
-                  ],
-                  "file_label": "Demo-Luxembourg-Population/data/population.parquet"
-                },
-                {
-                  "id": "lu-duckdb-3",
-                  "title": "CSV and Parquet validation with a full outer join",
-                  "language": "SQL",
-                  "code": "CREATE OR REPLACE TEMP TABLE atlas_year AS\nSELECT code, residents FROM read_csv('atlas_annual.csv')\nWHERE year = 2026;\n\nSELECT COUNT(*)::INTEGER AS rows_checked,\n       COUNT(DISTINCT code)::INTEGER AS places,\n       SUM(CASE WHEN a.residents = p.y2026\n                THEN 0 ELSE 1 END)::INTEGER AS mismatches\nFROM atlas_year a\nFULL JOIN read_parquet('atlas_population.parquet') p USING (code);",
-                  "highlighted": "<span class=\"dk\">CREATE</span> <span class=\"dk\">OR</span> <span class=\"dk\">REPLACE</span> TEMP <span class=\"dk\">TABLE</span> atlas_year <span class=\"dk\">AS</span>\n<span class=\"dk\">SELECT</span> code, residents <span class=\"dk\">FROM</span> <span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)\n<span class=\"dk\">WHERE</span> <span class=\"dk\">year</span> = <span class=\"dn\">2026</span>;\n\n<span class=\"dk\">SELECT</span> <span class=\"dk\">COUNT</span>(*)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> rows_checked,\n       <span class=\"dk\">COUNT</span>(<span class=\"dk\">DISTINCT</span> code)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> places,\n       <span class=\"dk\">SUM</span>(<span class=\"dk\">CASE</span> <span class=\"dk\">WHEN</span> a.residents = p.y2026\n                <span class=\"dk\">THEN</span> <span class=\"dn\">0</span> <span class=\"dk\">ELSE</span> <span class=\"dn\">1</span> <span class=\"dk\">END</span>)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> mismatches\n<span class=\"dk\">FROM</span> atlas_year a\n<span class=\"dk\">FULL</span> <span class=\"dk\">JOIN</span> <span class=\"dfn\">read_parquet</span>(<span class=\"ds\">'atlas_population.parquet'</span>) p <span class=\"dk\">USING</span> (code);",
-                  "section": "sql",
-                  "guide": "A temporary table holds one year from the CSV. A full outer join matches both sources by municipal code and retains records present in only one file.",
-                  "interpretation": "The join returns 100 rows for 100 distinct codes. All paired counts agree. A missing count in either source would register as a mismatch. Change only the CSV filter to 2025. All 100 counts differ. Reset restores the 2026 comparison.",
-                  "browser_runnable": true,
-                  "docs": [
-                    {
-                      "group": "DuckDB",
-                      "label": "Parquet reader",
-                      "name": "Parquet",
-                      "url": "https://duckdb.org/docs/stable/data/parquet/overview"
-                    }
-                  ],
-                  "output_labels": [],
-                  "dialect": "DuckDB",
-                  "demo_role": "walkthrough",
-                  "demo_name": "Luxembourg Population",
-                  "duckdb_demo": "check",
-                  "runner": "duckdb-wasm",
-                  "saved_rows": [
-                    {
-                      "rows_checked": 100,
-                      "places": 100,
-                      "mismatches": 0
-                    }
-                  ],
-                  "file_label": "Both files"
-                }
-              ],
-              "share_path": "sharable-infographs/tools-graphs/duckdb.svg",
-              "map_links": [],
-              "hotspots": [],
-              "width": 1540,
-              "height": 526,
-              "related": [
-                "sql_advanced",
-                "apache_arrow_pyarrow_parquet",
-                "browser_analytics",
-                "parquet_dashboard_performance"
-              ],
-              "png_path": "png/duckdb.png",
-              "portrait": {
-                "path": "portrait/duckdb.svg",
-                "width": 400,
-                "height": 717,
-                "hotspots": [],
-                "name": "DuckDB",
-                "wide": []
-              },
-              "books": [],
-              "youtube": [],
-              "explanation": {
-                "summary": "DuckDB reads files directly and can combine them with existing tables. The database can run in memory or persist tables in a .duckdb file.",
-                "paragraphs": []
-              },
-              "seo": {
-                "title": "DuckDB | The Data Atlas",
-                "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
-                "keywords": [
-                  "DuckDB",
-                  "DuckDB-Wasm",
-                  "Parquet",
-                  "analytical SQL",
-                  "WebAssembly"
-                ],
-                "canonical_url": "https://www.data-science.lu/data-atlas/duckdb/",
-                "language": "en-GB",
-                "robots": "index, follow, max-image-preview:large",
-                "json_ld": {
-                  "@context": "https://schema.org",
-                  "@graph": [
-                    {
-                      "@type": "WebPage",
-                      "@id": "https://www.data-science.lu/data-atlas/duckdb/",
-                      "url": "https://www.data-science.lu/data-atlas/duckdb/",
-                      "name": "DuckDB",
-                      "inLanguage": "en-GB",
-                      "breadcrumb": {
-                        "@id": "https://www.data-science.lu/data-atlas/duckdb/#breadcrumbs"
-                      },
-                      "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
-                      "primaryImageOfPage": {
-                        "@type": "ImageObject",
-                        "url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
-                        "width": 1200,
-                        "height": 630,
-                        "caption": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files."
-                      },
-                      "mainEntity": {
-                        "@id": "https://www.data-science.lu/data-atlas/duckdb/#lesson"
-                      },
-                      "hasPart": [
-                        {
-                          "@type": "ImageObject",
-                          "contentUrl": "https://www.data-science.lu/data-atlas/tools-graphs/duckdb.svg",
-                          "name": "DuckDB · Landscape",
-                          "encodingFormat": "image/svg+xml",
-                          "width": 1540,
-                          "height": 526
-                        },
-                        {
-                          "@type": "ImageObject",
-                          "contentUrl": "https://www.data-science.lu/data-atlas/portrait/duckdb.svg",
-                          "name": "DuckDB · Portrait",
-                          "encodingFormat": "image/svg+xml",
-                          "width": 400,
-                          "height": 717
-                        }
-                      ],
-                      "relatedLink": [
-                        "https://www.data-science.lu/data-atlas/sql_advanced/",
-                        "https://www.data-science.lu/data-atlas/apache_arrow_pyarrow_parquet/",
-                        "https://www.data-science.lu/data-atlas/browser_analytics/",
-                        "https://www.data-science.lu/data-atlas/parquet_dashboard_performance/"
-                      ]
-                    },
-                    {
-                      "@type": "BreadcrumbList",
-                      "@id": "https://www.data-science.lu/data-atlas/duckdb/#breadcrumbs",
-                      "itemListElement": [
-                        {
-                          "@type": "ListItem",
-                          "position": 1,
-                          "name": "The Data Atlas",
-                          "item": "https://www.data-science.lu/data-atlas.html"
-                        },
-                        {
-                          "@type": "ListItem",
-                          "position": 2,
-                          "name": "Tools",
-                          "item": "https://www.data-science.lu/data-atlas/tools-overview/"
-                        },
-                        {
-                          "@type": "ListItem",
-                          "position": 3,
-                          "name": "SQL",
-                          "item": "https://www.data-science.lu/data-atlas/sql-overview/"
-                        },
-                        {
-                          "@type": "ListItem",
-                          "position": 4,
-                          "name": "DuckDB",
-                          "item": "https://www.data-science.lu/data-atlas/duckdb/"
-                        }
-                      ]
-                    },
-                    {
-                      "@type": [
-                        "Article",
-                        "LearningResource"
-                      ],
-                      "@id": "https://www.data-science.lu/data-atlas/duckdb/#lesson",
-                      "headline": "DuckDB",
-                      "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
-                      "inLanguage": "en-GB",
-                      "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
-                      "mainEntityOfPage": {
-                        "@id": "https://www.data-science.lu/data-atlas/duckdb/"
-                      },
-                      "articleSection": "SQL",
-                      "learningResourceType": "Infographic",
-                      "publisher": {
-                        "@type": "Organization",
-                        "name": "Data-Science.lu",
-                        "url": "https://www.data-science.lu/"
-                      },
-                      "keywords": [
-                        "DuckDB",
-                        "DuckDB-Wasm",
-                        "Parquet",
-                        "analytical SQL",
-                        "WebAssembly"
-                      ],
-                      "author": {
-                        "@type": "Person",
-                        "@id": "https://www.data-science.lu/about.html#person",
-                        "name": "André Pletschette",
-                        "url": "https://www.data-science.lu/about.html"
-                      },
-                      "isAccessibleForFree": true,
-                      "teaches": [
-                        "DuckDB",
-                        "DuckDB-Wasm",
-                        "Parquet",
-                        "analytical SQL",
-                        "WebAssembly",
-                        "Column-oriented storage",
-                        "Pandas replacement scans",
-                        "Browser query performance"
-                      ],
-                      "educationalUse": "Self-study",
-                      "about": [
-                        {
-                          "@type": "Thing",
-                          "name": "DuckDB"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "DuckDB-Wasm"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "Parquet"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "analytical SQL"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "WebAssembly"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "Column-oriented storage"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "Pandas replacement scans"
-                        },
-                        {
-                          "@type": "Thing",
-                          "name": "Browser query performance"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                "primary_topic": "DuckDB",
-                "h1": "DuckDB"
-              },
-              "readings": [
-                {
-                  "name": "How DuckDB executes analytical queries",
-                  "provider": "DuckDB",
-                  "url": "https://duckdb.org/why_duckdb",
-                  "free": true
-                },
-                {
-                  "name": "Read selected columns and filter Parquet files",
-                  "provider": "DuckDB",
-                  "url": "https://duckdb.org/docs/stable/data/parquet/overview",
-                  "free": true
-                },
-                {
-                  "name": "Run DuckDB in a browser",
-                  "provider": "DuckDB",
-                  "url": "https://duckdb.org/docs/stable/clients/wasm/overview",
-                  "free": true
-                },
-                {
-                  "name": "Give a browser query access to files",
-                  "provider": "DuckDB",
-                  "url": "https://duckdb.org/docs/stable/clients/wasm/data_ingestion",
-                  "free": true
-                },
-                {
-                  "name": "SQL on Pandas DataFrames",
-                  "provider": "DuckDB",
-                  "url": "https://duckdb.org/docs/stable/guides/python/sql_on_pandas",
-                  "free": true
-                },
-                {
-                  "name": "DataFrame.groupby",
-                  "provider": "pandas",
-                  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
-                  "free": true
-                },
-                {
-                  "name": "Embedded and client–server use cases",
-                  "provider": "SQLite",
-                  "url": "https://www.sqlite.org/whentouse.html",
-                  "free": true
-                }
-              ],
-              "open_graph": {
-                "title": "DuckDB",
-                "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
-                "type": "article",
-                "site_name": "Data-Science.lu",
-                "locale": "en_GB",
-                "section": "SQL",
-                "image_path": "png/duckdb_social.png",
-                "image_type": "image/png",
-                "image_width": 1200,
-                "image_height": 630,
-                "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
-                "image_url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
-                "url": "https://www.data-science.lu/data-atlas/duckdb/",
-                "article_tags": [
-                  "DuckDB",
-                  "DuckDB-Wasm",
-                  "Parquet",
-                  "analytical SQL",
-                  "WebAssembly"
-                ],
-                "source_subject": "duckdb",
-                "author": "https://www.data-science.lu/about.html"
-              },
-              "share": {
-                "url_path": "/data-atlas/duckdb/",
-                "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                "hashtags": [
-                  "DataScienceLU",
-                  "TheDataAtlas",
-                  "DataTools",
-                  "SQL",
-                  "Databases",
-                  "DuckDB",
-                  "Parquet",
-                  "WebAssembly"
-                ],
-                "url": "https://www.data-science.lu/data-atlas/duckdb/",
-                "preferred_hashtags": [
-                  "DuckDB",
-                  "SQL",
-                  "WebAssembly",
-                  "Parquet"
-                ],
-                "threads_tag": "DuckDB",
-                "platforms": {
-                  "linkedin": {
-                    "caption": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL",
-                      "WebAssembly"
-                    ]
-                  },
-                  "facebook": {
-                    "caption": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL",
-                      "WebAssembly"
-                    ]
-                  },
-                  "reddit": {
-                    "title": "DuckDB",
-                    "body": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL"
-                    ]
-                  },
-                  "x": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL"
-                    ]
-                  },
-                  "bluesky": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL"
-                    ]
-                  },
-                  "threads": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "tag": "DuckDB"
-                  },
-                  "mastodon": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "hashtags": [
-                      "DuckDB",
-                      "SQL",
-                      "WebAssembly",
-                      "Parquet"
-                    ]
-                  },
-                  "pinterest": {
-                    "title": "DuckDB",
-                    "description": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                    "media": "https://www.data-science.lu/data-atlas/png/duckdb_pinterest.png"
-                  },
-                  "whatsapp": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
-                  },
-                  "telegram": {
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
-                  },
-                  "email": {
-                    "subject": "DuckDB",
-                    "body": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
-                  },
-                  "native": {
-                    "title": "DuckDB",
-                    "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
-                  }
-                }
-              },
-              "heading": {
-                "title": "DuckDB",
-                "subtitles": [
-                  "Embedded analytical database"
-                ]
-              },
-              "twitter": {
-                "card": "summary_large_image",
-                "title": "DuckDB",
-                "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
-                "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
-                "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files."
-              },
-              "editorial": {
-                "created_on": "2026-12-25",
-                "creation_basis": "confirmed",
-                "first_seen_release": "v248",
-                "last_major_update_on": null,
-                "sitemap_lastmod_on": "2026-12-25",
-                "change_type": "new",
-                "change_summary": [
-                  "Compare embedded and client–server databases, column storage and SQL queries on Pandas DataFrames.",
-                  "Run three DuckDB-Wasm file queries and separate browser startup, preparation and repeated query costs."
-                ],
-                "blog_status": "new",
-                "blog_excerpt": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
-                "date_label": "New"
-              },
-              "blog_category": "Tools",
-              "pinterest": {
-                "image_path": "png/duckdb_pinterest.png",
-                "image_url": "https://www.data-science.lu/data-atlas/png/duckdb_pinterest.png",
-                "image_width": 1000,
-                "image_height": 1500,
-                "image_type": "image/png",
-                "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
-                "url": "https://www.data-science.lu/data-atlas/duckdb/",
-                "title": "DuckDB",
-                "description": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
-              },
-              "tools": {
-                "intro": "Database engines by workload and deployment model",
-                "comparison": [
-                  "How it works",
-                  "When to use it"
-                ],
-                "items": [
-                  {
-                    "tool_id": "duck",
-                    "application": "Embedded analytical SQL engine",
-                    "choose_when": "Explore files or join tables in a local script or notebook.",
-                    "overview_id": "sql-further--duck"
-                  },
-                  {
-                    "tool_id": "duckdb-wasm",
-                    "application": "WebAssembly build of DuckDB",
-                    "choose_when": "Let readers filter a public extract in a browser.",
-                    "overview_id": "publishing-further--duckdb-wasm"
-                  },
-                  {
-                    "tool_id": "sqlite",
-                    "application": "Embedded database with row-oriented storage",
-                    "choose_when": "Store and retrieve individual records in a local application."
-                  },
-                  {
-                    "tool_id": "pg",
-                    "application": "Shared database server",
-                    "choose_when": "Coordinate transactions from many users updating records."
-                  }
-                ]
-              },
-              "further_links": [
-                "sql-further--duck",
-                "publishing-further--duckdb-wasm"
-              ],
-              "share_lesson": {
-                "title": "DuckDB",
-                "question": "Embedded analytical SQL in DuckDB",
-                "steps": [
-                  {
-                    "label": "Read data directly",
-                    "detail": "Combine files, DataFrames and SQL tables."
-                  },
-                  {
-                    "label": "Execute analytical SQL",
-                    "detail": "Plan and process filters, joins and grouped statistics."
-                  },
-                  {
-                    "label": "Return results",
-                    "detail": "Use a result table, a DataFrame or a file."
-                  }
-                ],
-                "takeaway": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
-                "source": "tools-graphs/duckdb.svg",
-                "artwork": {
-                  "open_graph": "sharing-artwork/duckdb_social.svg",
-                  "pinterest": "sharing-artwork/duckdb_pinterest.svg"
-                },
-                "layout": "vector"
-              },
-              "population_examples": true,
-              "population_demo": {
-                "page_id": "luxembourg_population",
-                "label": "Luxembourg Population · SQL and Parquet",
-                "settings": "#explore"
-              },
-              "next_step": {
-                "target": "browser_analytics",
-                "purpose": "Compare browser and server execution models."
-              },
-              "diagram_terms": "DuckDB embedded analytical SQL input data CSV JSON Parquet Pandas query plan execution output Arrow storage",
-              "workflow_stages": [
-                2
-              ],
-              "lead": [
-                "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client."
-              ],
-              "duckdb_sections": [
-                {
-                  "title": "Row-oriented and column-oriented storage",
-                  "body": "<p class=\"desc\">Row stores keep the fields of each record together. Column stores group values from the same field. The diagrams show the same four simulated records in each storage order.</p><div class=\"two du-section\"><div class=\"du-main\"><h2><em>Row-oriented storage · SQLite</em></h2><small>Fields in each row   /   ID · Region · Age · Visits · Year</small><div class=\"line\"><div class=\"du-label\">Row 1</div><span class=\"\">01</span><span class=\"\">North</span><span class=\"\">30</span><span class=\"\">2</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 2</div><span class=\"hit\">02</span><span class=\"hit\">South</span><span class=\"hit\">50</span><span class=\"hit\">1</span><span class=\"hit\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 3</div><span class=\"\">03</span><span class=\"\">North</span><span class=\"\">40</span><span class=\"\">4</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 4</div><span class=\"\">04</span><span class=\"\">South</span><span class=\"\">60</span><span class=\"\">3</span><span class=\"\">2026</span></div><p>An index on ID can locate record 02. Its region, age, visit count and year are stored together.</p></div><div class=\"du-main\"><h2><strong>Column-oriented storage · DuckDB</strong></h2><div class=\"line\"><div class=\"du-label\">ID</div><span class=\"\">01</span><span class=\"\">02</span><span class=\"\">03</span><span class=\"\">04</span></div><div class=\"line\"><div class=\"du-label\">Region</div><span class=\"pick\">North</span><span class=\"pick\">South</span><span class=\"pick\">North</span><span class=\"pick\">South</span></div><div class=\"line\"><div class=\"du-label\">Age</div><span class=\"pick\">30</span><span class=\"pick\">50</span><span class=\"pick\">40</span><span class=\"pick\">60</span></div><div class=\"line\"><div class=\"du-label\">Visits</div><span class=\"\">2</span><span class=\"\">1</span><span class=\"\">4</span><span class=\"\">3</span></div><div class=\"line\"><div class=\"du-label\">Year</div><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span></div><p>Calculating mean age by region needs two columns. DuckDB can skip the other three when it reads Parquet.</p></div></div>\n<div class=\"note\"><b>Storage and execution are distinct.</b> DuckDB processes batches of values using vectorised operations. Native DuckDB can also distribute parts of a query across CPU cores. The benefit varies by workload.</div>"
-                },
-                {
-                  "title": "DuckDB, SQLite and client–server databases",
-                  "body": "<p class=\"desc\">Database selection depends on the operations performed most often and the number of independent users who need to modify the same data.</p><table class=\"cmp\"><tr><th>Characteristic</th><th>SQLite</th><th>DuckDB</th><th>PostgreSQL / SQL Server</th></tr><tr><td>Architecture</td><td>Embedded in a local program</td><td>Embedded in Python, R or a command-line client</td><td>Clients connect to a database service</td></tr><tr><td>Typical workload</td><td>Individual record lookups and small updates</td><td>Large scans, joins and aggregations</td><td>Shared transactions, reporting and analytics</td></tr><tr><td>Data access</td><td>Local tables and indexes</td><td>Tables, files and in-memory data structures</td><td>Centrally managed tables, views and permissions</td></tr><tr><td>Concurrent writes</td><td>One writer at a time per database file</td><td>Concurrent writes within one process, subject to conflicts</td><td>Multiple client sessions with transaction controls</td></tr><tr><td>Example use</td><td>Store records in a desktop application</td><td>Analyse monthly exports in a notebook</td><td>Coordinate bookings across multiple sites</td></tr></table><div class=\"note\"><b>Complementary roles.</b> A team can maintain shared records in PostgreSQL, export an approved subset to Parquet and use DuckDB for local analysis.</div>"
-                },
-                {
-                  "title": "SQL queries on Pandas DataFrames",
-                  "body": "<p class=\"desc\">Pass a SQL statement to <code>duckdb.sql()</code>. Use the DataFrame variable name in the <code>FROM</code> clause and call <code>.df()</code> to execute the query and return a Pandas DataFrame.</p><div class=\"flow du-section\"><div class=\"du-main\"><div class=\"tag\">01  PYTHON INPUT</div><h2><code>patients</code></h2><table class=\"\"><tr><th>region</th><th>age</th></tr><tr><td>North</td><td>30</td></tr><tr><td>South</td><td>50</td></tr><tr><td>North</td><td>40</td></tr><tr><td>South</td><td>60</td></tr></table><p>Four simulated patient records held in memory.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">02  SQL QUERY IN PYTHON</div><pre>result = duckdb.<span class=\"dfn\">sql</span>(<span class=\"ds\">\"\"\"</span>\n    <span class=\"dk\">SELECT</span> region,\n           <span class=\"dk\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n    <span class=\"dk\">FROM</span> patients\n    <span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n    <span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region\n<span class=\"ds\">\"\"\"</span>).<span class=\"dfn\">df</span>()</pre><p><code>GROUP BY</code> forms one group per region. <code>AVG</code> excludes missing ages from the mean.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">03  PANDAS OUTPUT</div><h2><code>result</code></h2><table class=\"\"><tr><th>region</th><th>average_age</th></tr><tr><td>North</td><td>35.00</td></tr><tr><td>South</td><td>55.00</td></tr></table><p>Each output row contains a region and its mean age.</p></div></div>\n<div class=\"note\"><b>Automatic name resolution.</b> If no matching SQL object exists, DuckDB’s Python integration looks for a visible variable named <code>patients</code>. It reads the DataFrame through a <i>replacement scan</i>. Python passes the SQL string unchanged.</div><p class=\"note\"><b>Explicit registration.</b> A matching database table takes precedence over automatic lookup. Use <code>duckdb.register(\"patient_data\", patients)</code> and query <code>FROM patient_data</code> to assign a distinct SQL name.</p>"
-                },
-                {
-                  "title": "DuckDB SQL and Pandas groupby comparison",
-                  "body": "<p class=\"desc\">Both implementations calculate the mean age per region from the same DataFrame. The choice depends on the surrounding analysis and where the input data resides.</p>\n<div class=\"two du-section\"><div class=\"du-main\"><h2>DuckDB SQL</h2><p>SQL is useful when the next operation joins the DataFrame to a Parquet file, or when an existing SQL query already expresses the calculation.</p></div><div class=\"du-main\"><h2>Pandas groupby</h2><p>For a single aggregation on an existing DataFrame, Pandas already provides the required operation. Adding another engine brings little benefit here.</p><p class=\"mini\"><code>dropna=False</code> keeps missing region keys in a group, matching SQL grouping behaviour.</p></div></div><div class=\"note\"><b>Result validation</b>  <code>pd.testing.assert_frame_equal(result, reference)</code> checks the values, labels and data types.</div>",
-                  "example_ids": [
-                    "duckdb-python"
-                  ]
-                },
-                {
-                  "title": "DuckDB-Wasm · SQL execution in the browser",
-                  "body": "<p class=\"desc\">WebAssembly (Wasm) is a portable binary instruction format supported by web browsers. DuckDB-Wasm is DuckDB compiled to this format. It executes SQL on the reader’s device.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">WEB HOST</div><h2>Static files</h2><div class=\"stack\"><div class=\"blue\">HTML and JavaScript</div><div class=\"blue\">DuckDB-Wasm runtime</div><div class=\"blue\">Public data files</div></div><p class=\"mini\">The host transfers the requested files over HTTP.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">BROWSER   /   READER’S DEVICE</div><h2>Query execution and visualisation</h2><div class=\"path\"><span class=\"blue\">JavaScript</span>→<span class=\"green\">DuckDB-Wasm worker</span>→<span class=\"blue\">Result table or chart</span></div><p>JavaScript passes a query to the worker. DuckDB reads the registered data, performs the calculation and returns the result. JavaScript updates the display.</p><p>Changing a filter can rerun the query on data already in the browser. The web host does not need to operate a database service.</p></div></div><div class=\"summary\"><div><b>Deployment</b>Static hosting supports interactive SQL analysis of public datasets.</div><div><b>Resource limits</b>The initial runtime download, browser memory and available CPU time constrain the workload.</div><div><b>Data access</b>Readers can inspect downloaded data. Apply access controls before transferring restricted records.</div></div><p><a href=\"#browser_analytics\">Browser-Based Analytical Applications</a></p>"
-                },
-                {
-                  "title": "Browser file access and SQL file registration",
-                  "body": "<p class=\"desc\">The browser retrieves a data file from the Atlas website. JavaScript registers the downloaded bytes under a filename in DuckDB’s virtual file system. SQL references that filename.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">JAVASCRIPT   /   FILE REGISTRATION</div><p><code>atlasRoot</code> is the website’s Atlas asset directory. <code>db</code> is the ready DuckDB-Wasm instance supplied by the page. The same registration process applies to Parquet.</p></div><div class=\"du-main\"><div class=\"tag\">SQL   /   REGISTERED FILES</div><h2>CSV</h2><pre><span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)</pre><p class=\"tight\">1,600 rows · One record per municipality and year, 2011–2026.</p><h2>Parquet</h2><pre><span class=\"dfn\">read_parquet</span>(\n  <span class=\"ds\">'atlas_population.parquet'</span>\n)</pre><p class=\"tight\">100 rows · One record per municipality with separate annual columns.</p></div></div>\n<div class=\"note\"><b>Transfer and processing.</b> These examples download each small file in full on first use. Reading fewer Parquet columns reduces processing, but the initial download size stays the same.</div>",
-                  "example_ids": [
-                    "duckdb-registration"
-                  ]
-                },
-                {
-                  "title": "DuckDB-Wasm file queries",
-                  "body": "<p>Run SQL loads the required files on first use. These examples use STATEC municipal population counts on 1 January. Saved results remain available before activation. Edit the SQL and run it again to compare outputs.</p>",
-                  "example_ids": [
-                    "lu-duckdb-2",
-                    "lu-duckdb-1",
-                    "lu-duckdb-3"
-                  ]
-                }
-              ],
-              "duckdb_benchmark": {
-                "title": "DuckDB-Wasm and JavaScript performance",
-                "path": "Demo-Luxembourg-Population/benchmark.html",
-                "description": "The benchmark compares filters, grouped statistics and population totals. It separates worker startup, dataset preparation and repeated requests.",
-                "result": "For five million time-ordered records, the saved median was 4.00 ms for DuckDB-Wasm, 5.60 ms for a JavaScript scan and 0.10 ms for binary search. The sorted timestamps allow binary search to skip unrelated records.",
-                "method": "The 50-request estimate includes the full demo startup, including population data loading. The SQL path also instantiates WebAssembly, loads Parquet support and reshapes data. For this range filter, SQL first offsets the full scan’s setup advantage at 1,383 requests. Binary search remains faster in this example. These figures do not measure native DuckDB."
-              }
             }
           ],
           "landing": "sql-overview",
@@ -138049,9 +137787,17 @@ window.atlasOffline = {
             },
             "workflow_stages": [
               2,
-              3,
-              4,
-              7
+              4
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Identify the tables and columns needed for a query."
+              },
+              {
+                "stage": 4,
+                "application": "Summarise selected rows with an aggregate function."
+              }
             ]
           },
           "further": {
@@ -138112,47 +137858,6 @@ window.atlasOffline = {
                       "course": "Hands-On Introduction: SQL"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "mariadb",
-                        "application": "Begin a transaction, update two rows and roll back. Verify the original values in a new query.",
-                        "environment": "local",
-                        "access": "GPL v2"
-                      },
-                      {
-                        "tool_id": "ms",
-                        "application": "Use TRY and CATCH with an explicit transaction to handle a failed multi-step update.",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "mysql",
-                        "application": "Use START TRANSACTION and ROLLBACK with transactional InnoDB tables.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "oracle",
-                        "application": "Begin a transaction, update two rows and roll back. Verify the original values in a new query.",
-                        "environment": "local",
-                        "access": "Proprietary · free with resource limits"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "Group changes with BEGIN and COMMIT. A savepoint lets you undo a failed step without losing earlier changes.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "sqlite",
-                        "application": "Begin a transaction, update two rows and roll back. Verify the original values in a new query.",
-                        "environment": "local",
-                        "access": "Public domain"
-                      }
-                    ],
-                    "intro": "Commit a group of changes together or roll it back."
-                  },
                   "books": [
                     {
                       "title": "Kleppmann · Designing Data-Intensive Applications (1st ed.)",
@@ -138171,7 +137876,12 @@ window.atlasOffline = {
                   "group": "Concepts",
                   "id": "sql-further--sql-transactions-and-rollback",
                   "lesson_id": "sql_basics",
-                  "kind": "concept"
+                  "kind": "concept",
+                  "directory_tool_ids": [
+                    "ms",
+                    "mysql",
+                    "pg"
+                  ]
                 },
                 {
                   "title": "Transaction isolation levels",
@@ -138220,45 +137930,15 @@ window.atlasOffline = {
                       "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql",
                       "free": true,
                       "environment": "local"
+                    },
+                    {
+                      "name": "Compare isolation levels and the read anomalies they allow",
+                      "provider": "Microsoft SQL Server (MSSQL)",
+                      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transaction-isolation-levels?view=sql-server-ver17",
+                      "free": true,
+                      "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "mariadb",
-                        "application": "Run two sessions against one table and check when a committed update becomes visible at each supported isolation level.",
-                        "environment": "local",
-                        "access": "GPL v2"
-                      },
-                      {
-                        "tool_id": "ms",
-                        "application": "Compare lock-based isolation with row versioning on a database configured for that mode.",
-                        "feature_name": "SQL Server isolation levels",
-                        "feature_url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transaction-isolation-levels?view=sql-server-ver17",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "mysql",
-                        "application": "Compare consistent reads and locking reads in InnoDB under repeatable read.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "oracle",
-                        "application": "Run two sessions against one table and check when a committed update becomes visible at each supported isolation level.",
-                        "environment": "local",
-                        "access": "Proprietary · free with resource limits"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "Set the transaction isolation level in two sessions and compare what a repeated query sees after a concurrent commit.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Control which concurrent changes a transaction can observe."
-                  },
                   "books": [
                     {
                       "title": "Kleppmann · Designing Data-Intensive Applications (1st ed.)",
@@ -138302,8 +137982,12 @@ window.atlasOffline = {
                   "id": "sql-further--transaction-isolation-levels",
                   "lesson_id": "sql_advanced",
                   "kind": "concept",
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "mariadb",
+                    "ms",
+                    "mysql",
+                    "oracle",
+                    "pg"
                   ]
                 },
                 {
@@ -138351,43 +138035,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "redshift",
-                        "application": "Refresh a materialized view over recurring joins in an existing Redshift warehouse.",
-                        "feature_name": "Amazon Redshift",
-                        "feature_url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html",
-                        "environment": "cloud",
-                        "access": "Commercial"
-                      },
-                      {
-                        "tool_id": "bricks",
-                        "feature_name": "Databricks SQL",
-                        "feature_url": "https://docs.databricks.com/aws/en/ldp/dbsql/materialized",
-                        "application": "Create a materialized view over lakehouse tables and schedule a refresh when downstream reports need updated results.",
-                        "environment": "cloud",
-                        "access": "Free and paid options",
-                        "overview_id": "data-engineering-further--bricks"
-                      },
-                      {
-                        "tool_id": "bq",
-                        "feature_name": "BigQuery",
-                        "feature_url": "https://docs.cloud.google.com/bigquery/docs/materialized-views-create",
-                        "application": "Precompute repeated aggregations in the warehouse and review the refresh settings against the freshness required by reports.",
-                        "environment": "cloud",
-                        "access": "Free and paid options",
-                        "overview_id": "sql-further--bq"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "Store the result of an expensive query with CREATE MATERIALIZED VIEW and schedule refreshes around the required data freshness.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Reuse precomputed results while controlling their freshness."
-                  },
                   "wiki": {
                     "name": "Materialized view",
                     "url": "https://en.wikipedia.org/wiki/Materialized_view"
@@ -138414,8 +138061,11 @@ window.atlasOffline = {
                   "id": "sql-further--materialized-views",
                   "lesson_id": "sql_advanced",
                   "kind": "concept",
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "redshift",
+                    "bricks",
+                    "bq",
+                    "pg"
                   ]
                 },
                 {
@@ -138480,23 +138130,6 @@ window.atlasOffline = {
                       "course": "Intermediate SQL for Data Scientists"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "ms",
-                        "application": "Use a recursive CTE with MAXRECURSION to limit a hierarchy query during testing.",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "WITH RECURSIVE follows parent-child links. The CYCLE clause detects repeated nodes and prevents looping through a hierarchy.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Follow an unknown number of parent-child relationships."
-                  },
                   "wiki": {
                     "name": "Hierarchical and recursive queries in SQL",
                     "url": "https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL"
@@ -138505,7 +138138,11 @@ window.atlasOffline = {
                   "id": "sql-further--recursive-common-table-expressions-ctes",
                   "lesson_id": "sql_advanced",
                   "kind": "method",
-                  "worked_example": "Start at a municipality and follow parent codes to canton and country. Stop at a missing parent and guard against revisiting the same code."
+                  "worked_example": "Start at a municipality and follow parent codes to canton and country. Stop at a missing parent and guard against revisiting the same code.",
+                  "directory_tool_ids": [
+                    "ms",
+                    "pg"
+                  ]
                 },
                 {
                   "title": "Spatial joins",
@@ -138565,38 +138202,6 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "arcgis",
-                        "application": "Use Spatial Join to choose how attributes are aggregated when several features match.",
-                        "environment": "local",
-                        "access": "Commercial"
-                      },
-                      {
-                        "tool_id": "geo",
-                        "application": "Apply sjoin to repeat a point-in-polygon analysis across files.",
-                        "feature_name": "GeoPandas",
-                        "feature_url": "https://geopandas.org/en/stable/",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "Use PostGIS spatial predicates and an index for repeated joins inside a database.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "qgis",
-                        "application": "Join attributes by location assigns points to polygons. Compare intersects and within for points on a boundary.",
-                        "environment": "local",
-                        "access": "Open source",
-                        "overview_id": "data-visualization-further--qgis"
-                      }
-                    ],
-                    "intro": "Match records by where they lie."
-                  },
                   "wiki": {
                     "name": "Spatial join",
                     "url": "https://en.wikipedia.org/wiki/Spatial_join"
@@ -138621,7 +138226,13 @@ window.atlasOffline = {
                   "id": "sql-further--spatial-joins",
                   "lesson_id": "sql_advanced",
                   "kind": "method",
-                  "worked_example": "Assign addresses to districts by comparing a district code match with point-in-polygon containment. For a point on a shared edge, apply an explicit tie rule and check for double matches. Distance predicates can identify nearby services."
+                  "worked_example": "Assign addresses to districts by comparing a district code match with point-in-polygon containment. For a point on a shared edge, apply an explicit tie rule and check for double matches. Distance predicates can identify nearby services.",
+                  "directory_tool_ids": [
+                    "arcgis",
+                    "geo",
+                    "pg",
+                    "qgis"
+                  ]
                 },
                 {
                   "title": "Full-text search and relevance ranking",
@@ -138666,33 +138277,15 @@ window.atlasOffline = {
                       "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query",
                       "free": true,
                       "environment": "local"
+                    },
+                    {
+                      "name": "Return matching keys and relevance ranks with CONTAINSTABLE",
+                      "provider": "Microsoft SQL Server (MSSQL)",
+                      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql",
+                      "free": true,
+                      "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "elastic",
-                        "application": "Configure language analysers and rank documents across a dedicated search index.",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "ms",
-                        "application": "Join CONTAINSTABLE rankings to relational records already stored in SQL Server.",
-                        "feature_name": "SQL Server full-text search",
-                        "feature_url": "https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "pg",
-                        "application": "Convert documents to tsvector, match a query with @@ and order results by ts_rank.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Retrieve text matches and rank their relevance."
-                  },
                   "wiki": {
                     "name": "Full-text search",
                     "url": "https://en.wikipedia.org/wiki/Full-text_search"
@@ -138701,7 +138294,12 @@ window.atlasOffline = {
                   "id": "sql-further--full-text-search-and-relevance-ranking",
                   "lesson_id": "sql_advanced",
                   "kind": "method",
-                  "worked_example": "Search two descriptions containing the same term. Compare their relevance order with their order by population. Explain which field determines each result."
+                  "worked_example": "Search two descriptions containing the same term. Compare their relevance order with their order by population. Explain which field determines each result.",
+                  "directory_tool_ids": [
+                    "elastic",
+                    "ms",
+                    "pg"
+                  ]
                 },
                 {
                   "id": "sql-further--duck",
@@ -138736,17 +138334,6 @@ window.atlasOffline = {
                       "url": "https://www.datacamp.com/code-along/introduction-to-duckdb-sql"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "duck",
-                        "access": "Open source",
-                        "environment": "local",
-                        "application": "A local SQL engine that can query CSV and Parquet files directly.",
-                        "summary_in_body": true
-                      }
-                    ]
-                  },
                   "courses": [
                     {
                       "name": "DuckDB basics and query structure · Fundamentals of Data Transformation for Data Engineering",
@@ -138760,11 +138347,15 @@ window.atlasOffline = {
                   "group": "Tools and technologies",
                   "lesson_id": "sql_basics",
                   "kind": "tool_overview",
-                  "related_lessons": [
-                    "apache_arrow_pyarrow_parquet",
-                    "duckdb"
-                  ],
-                  "practice_prompt": "Query the municipal CSV directly. Compare the 12 grouped canton totals and their sum with the annual view in SQLite."
+                  "practice_prompt": "Query the municipal CSV directly. Compare the 12 grouped canton totals and their sum with the annual view in SQLite.",
+                  "product": {
+                    "tool_id": "duck",
+                    "environment": "local",
+                    "access": "Open source"
+                  },
+                  "directory_tool_ids": [
+                    "duck"
+                  ]
                 },
                 {
                   "id": "sql-further--bq",
@@ -138786,17 +138377,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "bq",
-                        "access": "Free sandbox with quotas",
-                        "environment": "cloud",
-                        "application": "A managed cloud warehouse for running SQL over large datasets.",
-                        "summary_in_body": true
-                      }
-                    ]
-                  },
                   "courses": [
                     {
                       "name": "Complete Guide to Google BigQuery for Data and ML Engineers",
@@ -138815,7 +138395,15 @@ window.atlasOffline = {
                   ],
                   "group": "Tools and technologies",
                   "lesson_id": "sql_advanced",
-                  "kind": "tool_overview"
+                  "kind": "tool_overview",
+                  "product": {
+                    "tool_id": "bq",
+                    "environment": "cloud",
+                    "access": "Free sandbox with quotas"
+                  },
+                  "directory_tool_ids": [
+                    "bq"
+                  ]
                 },
                 {
                   "id": "sql-further--snow",
@@ -138837,17 +138425,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "snow",
-                        "access": "Trial credits or paid account",
-                        "environment": "cloud",
-                        "application": "A cloud data platform with separate storage and compute for SQL workloads.",
-                        "summary_in_body": true
-                      }
-                    ]
-                  },
                   "courses": [
                     {
                       "name": "Introduction to Snowflake SQL",
@@ -138866,7 +138443,15 @@ window.atlasOffline = {
                   ],
                   "group": "Tools and technologies",
                   "lesson_id": "sql_advanced",
-                  "kind": "tool_overview"
+                  "kind": "tool_overview",
+                  "product": {
+                    "tool_id": "snow",
+                    "environment": "cloud",
+                    "access": "Trial credits or paid account"
+                  },
+                  "directory_tool_ids": [
+                    "snow"
+                  ]
                 },
                 {
                   "id": "sql-further--business",
@@ -138897,20 +138482,12 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "bq",
-                        "access": "Free and paid options",
-                        "environment": "cloud",
-                        "application": "Compare an ordered list of raw rows with a grouped query ordered by an aggregate.",
-                        "overview_id": "sql-further--bq"
-                      }
-                    ]
-                  },
                   "lesson_id": "sql_advanced",
                   "kind": "application",
-                  "worked_example": "Rank gains within a canton, then sum gains by canton and rank again. For 12, 12 and 8, RANK gives 1, 1, 3. DENSE_RANK gives 1, 1, 2."
+                  "worked_example": "Rank gains within a canton, then sum gains by canton and rank again. For 12, 12 and 8, RANK gives 1, 1, 3. DENSE_RANK gives 1, 1, 2.",
+                  "directory_tool_ids": [
+                    "bq"
+                  ]
                 }
               ],
               "group_order": [
@@ -139227,7 +138804,21 @@ window.atlasOffline = {
               },
               "layout": "vector",
               "example": "A transfer debits one account and credits another. Commit both updates together or roll them both back if the second update fails."
-            }
+            },
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Group related changes in a transaction so they can be rolled back together."
+              },
+              {
+                "stage": 9,
+                "application": "Check when a materialised view was last refreshed."
+              }
+            ],
+            "workflow_stages": [
+              2,
+              9
+            ]
           },
           "hashtags": [
             "SQL",
@@ -139236,6 +138827,783 @@ window.atlasOffline = {
         },
         {
           "order": 3,
+          "name": "DuckDB",
+          "landing": "duckdb",
+          "landing_page": {
+            "order": 0,
+            "id": "duckdb",
+            "name": "DuckDB",
+            "path": "tools-graphs/duckdb.svg",
+            "also_in": [],
+            "linkedin_learning": [],
+            "examples": [
+              {
+                "id": "duckdb-python",
+                "title": "DuckDB SQL and Pandas groupby",
+                "language": "Python",
+                "code": "result = duckdb.sql(\"\"\"\n    SELECT region, AVG(age) AS average_age\n    FROM patients\n    GROUP BY region\n    ORDER BY region\n\"\"\").df()\n\nreference = patients.groupby(\n    \"region\", as_index=False, dropna=False\n).agg(average_age=(\"age\", \"mean\"))\n\nprint(result)\npd.testing.assert_frame_equal(result, reference)",
+                "highlighted": "result = duckdb.<span class=\"dfn\">sql</span>(<span class=\"ds\">\"\"\"</span>\n    <span class=\"dk\">SELECT</span> region, <span class=\"dk\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n    <span class=\"dk\">FROM</span> patients\n    <span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n    <span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region\n<span class=\"ds\">\"\"\"</span>).<span class=\"dfn\">df</span>()\n\nreference = patients.<span class=\"dfn\">groupby</span>(\n    <span class=\"ds\">\"</span><span class=\"ds\">region</span><span class=\"ds\">\"</span>, as_index=<span class=\"dk\">False</span>, dropna=<span class=\"dk\">False</span>\n).<span class=\"dfn\">agg</span>(average_age=(<span class=\"ds\">\"</span><span class=\"ds\">age</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">mean</span><span class=\"ds\">\"</span>))\n\n<span class=\"dfn\">print</span>(result)\npd.testing.<span class=\"dfn\">assert_frame_equal</span>(result, reference)",
+                "section": "python",
+                "guide": "Run with Python, duckdb and pandas installed. Both calculations use the same four simulated records.",
+                "interpretation": "North averages 35.00 years and South 55.00 years. The final assertion checks that the two DataFrames agree.",
+                "browser_runnable": false,
+                "docs": [],
+                "output_labels": [],
+                "setup": "import duckdb\nimport pandas as pd\n\npatients = pd.DataFrame({\n    \"region\": [\"North\", \"South\", \"North\", \"South\"],\n    \"age\": [30, 50, 40, 60]\n})",
+                "setuphtml": "<span class=\"dk\">import</span> duckdb\n<span class=\"dk\">import</span> pandas <span class=\"dk\">as</span> pd\n\npatients = pd.<span class=\"dfn\">DataFrame</span>({\n    <span class=\"ds\">\"</span><span class=\"ds\">region</span><span class=\"ds\">\"</span>: [<span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>],\n    <span class=\"ds\">\"</span><span class=\"ds\">age</span><span class=\"ds\">\"</span>: [<span class=\"dn\">30</span>, <span class=\"dn\">50</span>, <span class=\"dn\">40</span>, <span class=\"dn\">60</span>]\n})",
+                "required_packages": [
+                  "duckdb",
+                  "pandas"
+                ],
+                "browser_reason": "Use a Python environment with duckdb and pandas installed."
+              },
+              {
+                "id": "duckdb-registration",
+                "title": "Register the annual CSV in DuckDB-Wasm",
+                "language": "JavaScript",
+                "code": "const path = 'sample_data/population_annual.csv';\nconst url = new URL(path, atlasRoot);\nconst response = await fetch(url);\nif (!response.ok) throw Error('CSV unavailable');\n\nconst bytes = new Uint8Array(await response.arrayBuffer());\nawait db.registerFileBuffer('atlas_annual.csv', bytes);",
+                "highlighted": "<span class=\"dk\">const</span> path = <span class=\"ds\">'sample_data/population_annual.csv'</span>;\n<span class=\"dk\">const</span> url = new URL(path, atlasRoot);\n<span class=\"dk\">const</span> response = <span class=\"dk\">await</span> <span class=\"dfn\">fetch</span>(url);\n<span class=\"dk\">if</span> (!response.ok) <span class=\"dk\">throw</span> Error(<span class=\"ds\">'CSV unavailable'</span>);\n\n<span class=\"dk\">const</span> bytes = new <span class=\"dfn\">Uint8Array</span>(<span class=\"dk\">await</span> response.<span class=\"dfn\">arrayBuffer</span>());\n<span class=\"dk\">await</span> db.<span class=\"dfn\">registerFileBuffer</span>(<span class=\"ds\">'atlas_annual.csv'</span>, bytes);",
+                "section": "javascript",
+                "guide": "The page supplies db and atlasRoot. This excerpt runs inside an async function. The SQL examples perform registration automatically.",
+                "interpretation": "The SQL filename atlas_annual.csv identifies the downloaded bytes in the virtual file system.",
+                "browser_runnable": false,
+                "docs": [],
+                "output_labels": [],
+                "browser_reason": "The host supplies the database and asset URL."
+              },
+              {
+                "id": "lu-duckdb-2",
+                "title": "CSV queries · Filtering and grouped aggregation",
+                "language": "SQL",
+                "code": "SELECT canton, SUM(residents)::INTEGER AS population\nFROM read_csv('atlas_annual.csv')\nWHERE year = 2026\nGROUP BY canton\nORDER BY population DESC, canton\nLIMIT 3;",
+                "highlighted": "<span class=\"dk\">SELECT</span> canton, <span class=\"dk\">SUM</span>(residents)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> population\n<span class=\"dk\">FROM</span> <span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)\n<span class=\"dk\">WHERE</span> <span class=\"dk\">year</span> = <span class=\"dn\">2026</span>\n<span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> canton\n<span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> population <span class=\"dk\">DESC</span>, canton\n<span class=\"dk\">LIMIT</span> <span class=\"dn\">3</span>;",
+                "section": "sql",
+                "guide": "The read_csv function exposes a CSV file as a table. WHERE selects one annual snapshot before GROUP BY and SUM calculate the population of each canton.",
+                "interpretation": "The result contains the three largest canton totals for 2026. Luxembourg refers to the canton, comprising 11 municipalities. Change the year to 2025. Luxembourg canton then has 210,561 residents.",
+                "browser_runnable": true,
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "label": "CSV reader",
+                    "name": "CSV",
+                    "url": "https://duckdb.org/docs/stable/data/csv/overview"
+                  }
+                ],
+                "output_labels": [],
+                "dialect": "DuckDB",
+                "demo_role": "walkthrough",
+                "demo_name": "Luxembourg Population",
+                "duckdb_demo": "csv",
+                "runner": "duckdb-wasm",
+                "saved_rows": [
+                  {
+                    "canton": "Luxembourg",
+                    "population": 213766
+                  },
+                  {
+                    "canton": "Esch",
+                    "population": 197314
+                  },
+                  {
+                    "canton": "Capellen",
+                    "population": 56562
+                  }
+                ],
+                "file_label": "sample_data/population_annual.csv"
+              },
+              {
+                "id": "lu-duckdb-1",
+                "title": "Parquet queries · Column selection and ranking",
+                "language": "SQL",
+                "code": "SELECT canton, SUM(y2026 - y2025)::INTEGER AS gain\nFROM read_parquet('atlas_population.parquet')\nGROUP BY canton\nORDER BY gain DESC, canton\nLIMIT 3;",
+                "highlighted": "<span class=\"dk\">SELECT</span> canton, <span class=\"dk\">SUM</span>(y2026 - y2025)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> gain\n<span class=\"dk\">FROM</span> <span class=\"dfn\">read_parquet</span>(<span class=\"ds\">'atlas_population.parquet'</span>)\n<span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> canton\n<span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> gain <span class=\"dk\">DESC</span>, canton\n<span class=\"dk\">LIMIT</span> <span class=\"dn\">3</span>;",
+                "section": "sql",
+                "guide": "DuckDB reads the canton and two population columns. SQL calculates the change for each municipality, aggregates by canton and sorts the results by absolute gain.",
+                "interpretation": "Luxembourg canton gained 3,205 residents. This equals the difference between the two CSV totals on the preceding page. Change DESC to ASC. The smallest gains are Vianden 64, Echternach 174 and Remich 219.",
+                "browser_runnable": true,
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "label": "Parquet reader",
+                    "name": "Parquet",
+                    "url": "https://duckdb.org/docs/stable/data/parquet/overview"
+                  }
+                ],
+                "output_labels": [],
+                "dialect": "DuckDB",
+                "demo_role": "walkthrough",
+                "demo_name": "Luxembourg Population",
+                "duckdb_demo": "parquet",
+                "runner": "duckdb-wasm",
+                "saved_rows": [
+                  {
+                    "canton": "Luxembourg",
+                    "gain": 3205
+                  },
+                  {
+                    "canton": "Esch",
+                    "gain": 2223
+                  },
+                  {
+                    "canton": "Capellen",
+                    "gain": 1049
+                  }
+                ],
+                "file_label": "Demo-Luxembourg-Population/data/population.parquet"
+              },
+              {
+                "id": "lu-duckdb-3",
+                "title": "CSV and Parquet validation with a full outer join",
+                "language": "SQL",
+                "code": "CREATE OR REPLACE TEMP TABLE atlas_year AS\nSELECT code, residents FROM read_csv('atlas_annual.csv')\nWHERE year = 2026;\n\nSELECT COUNT(*)::INTEGER AS rows_checked,\n       COUNT(DISTINCT code)::INTEGER AS places,\n       SUM(CASE WHEN a.residents = p.y2026\n                THEN 0 ELSE 1 END)::INTEGER AS mismatches\nFROM atlas_year a\nFULL JOIN read_parquet('atlas_population.parquet') p USING (code);",
+                "highlighted": "<span class=\"dk\">CREATE</span> <span class=\"dk\">OR</span> <span class=\"dk\">REPLACE</span> TEMP <span class=\"dk\">TABLE</span> atlas_year <span class=\"dk\">AS</span>\n<span class=\"dk\">SELECT</span> code, residents <span class=\"dk\">FROM</span> <span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)\n<span class=\"dk\">WHERE</span> <span class=\"dk\">year</span> = <span class=\"dn\">2026</span>;\n\n<span class=\"dk\">SELECT</span> <span class=\"dk\">COUNT</span>(*)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> rows_checked,\n       <span class=\"dk\">COUNT</span>(<span class=\"dk\">DISTINCT</span> code)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> places,\n       <span class=\"dk\">SUM</span>(<span class=\"dk\">CASE</span> <span class=\"dk\">WHEN</span> a.residents = p.y2026\n                <span class=\"dk\">THEN</span> <span class=\"dn\">0</span> <span class=\"dk\">ELSE</span> <span class=\"dn\">1</span> <span class=\"dk\">END</span>)::<span class=\"dfn\">INTEGER</span> <span class=\"dk\">AS</span> mismatches\n<span class=\"dk\">FROM</span> atlas_year a\n<span class=\"dk\">FULL</span> <span class=\"dk\">JOIN</span> <span class=\"dfn\">read_parquet</span>(<span class=\"ds\">'atlas_population.parquet'</span>) p <span class=\"dk\">USING</span> (code);",
+                "section": "sql",
+                "guide": "A temporary table holds one year from the CSV. A full outer join matches both sources by municipal code and retains records present in only one file.",
+                "interpretation": "The join returns 100 rows for 100 distinct codes. All paired counts agree. A missing count in either source would register as a mismatch. Change only the CSV filter to 2025. All 100 counts differ. Reset restores the 2026 comparison.",
+                "browser_runnable": true,
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "label": "Parquet reader",
+                    "name": "Parquet",
+                    "url": "https://duckdb.org/docs/stable/data/parquet/overview"
+                  }
+                ],
+                "output_labels": [],
+                "dialect": "DuckDB",
+                "demo_role": "walkthrough",
+                "demo_name": "Luxembourg Population",
+                "duckdb_demo": "check",
+                "runner": "duckdb-wasm",
+                "saved_rows": [
+                  {
+                    "rows_checked": 100,
+                    "places": 100,
+                    "mismatches": 0
+                  }
+                ],
+                "file_label": "Both files"
+              },
+              {
+                "id": "duckdb-patients",
+                "title": "Mean age by region",
+                "language": "SQL",
+                "code": "SELECT region, AVG(age) AS average_age\nFROM patients\nGROUP BY region\nORDER BY region;",
+                "highlighted": "<span class=\"dk\">SELECT</span> region, <span class=\"dfn\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n<span class=\"dk\">FROM</span> patients\n<span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n<span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region;",
+                "setup": "CREATE OR REPLACE TEMP TABLE patients AS\nSELECT * FROM (VALUES\n  ('North', 30), ('South', 50),\n  ('North', 40), ('South', 60)\n) AS records(region, age);",
+                "setuphtml": "<span class=\"dk\">CREATE</span> <span class=\"dk\">OR</span> <span class=\"dk\">REPLACE</span> <span class=\"dk\">TEMP</span> <span class=\"dk\">TABLE</span> patients <span class=\"dk\">AS</span>\n<span class=\"dk\">SELECT</span> * <span class=\"dk\">FROM</span> (<span class=\"dk\">VALUES</span>\n  (<span class=\"ds\">'North'</span>, <span class=\"dn\">30</span>), (<span class=\"ds\">'South'</span>, <span class=\"dn\">50</span>),\n  (<span class=\"ds\">'North'</span>, <span class=\"dn\">40</span>), (<span class=\"ds\">'South'</span>, <span class=\"dn\">60</span>)\n) <span class=\"dk\">AS</span> records(region, age);",
+                "section": "sql",
+                "guide": "Run SQL to calculate the mean age for each region. JavaScript creates the temporary table in Setup before each run. Edit AVG(age) to MAX(age) and rename average_age to maximum_age to compare maxima.",
+                "interpretation": "North averages 35.00 years and South 55.00 years. The oldest ages are 40 and 60 respectively.",
+                "browser_runnable": true,
+                "docs": [],
+                "output_labels": [],
+                "dialect": "DuckDB",
+                "duckdb_demo": "patients",
+                "runner": "duckdb-wasm",
+                "saved_rows": [
+                  {
+                    "region": "North",
+                    "average_age": 35
+                  },
+                  {
+                    "region": "South",
+                    "average_age": 55
+                  }
+                ]
+              }
+            ],
+            "share_path": "sharable-infographs/tools-graphs/duckdb.svg",
+            "map_links": [],
+            "hotspots": [],
+            "width": 1540,
+            "height": 526,
+            "related": [
+              "sql_advanced",
+              "apache_arrow_pyarrow_parquet",
+              "browser_analytics",
+              "parquet_dashboard_performance"
+            ],
+            "png_path": "png/duckdb.png",
+            "portrait": {
+              "path": "portrait/duckdb.svg",
+              "width": 400,
+              "height": 717,
+              "hotspots": [],
+              "name": "DuckDB",
+              "wide": []
+            },
+            "books": [],
+            "youtube": [],
+            "explanation": {
+              "summary": "DuckDB reads files directly and can combine them with existing tables. The database can run in memory or persist tables in a .duckdb file.",
+              "paragraphs": []
+            },
+            "seo": {
+              "title": "DuckDB | The Data Atlas",
+              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "keywords": [
+                "DuckDB",
+                "DuckDB-Wasm",
+                "Parquet",
+                "analytical SQL",
+                "WebAssembly"
+              ],
+              "canonical_url": "https://www.data-science.lu/data-atlas/duckdb/",
+              "language": "en-GB",
+              "robots": "index, follow, max-image-preview:large",
+              "json_ld": {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "@id": "https://www.data-science.lu/data-atlas/duckdb/",
+                    "url": "https://www.data-science.lu/data-atlas/duckdb/",
+                    "name": "DuckDB",
+                    "inLanguage": "en-GB",
+                    "breadcrumb": {
+                      "@id": "https://www.data-science.lu/data-atlas/duckdb/#breadcrumbs"
+                    },
+                    "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+                    "primaryImageOfPage": {
+                      "@type": "ImageObject",
+                      "url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
+                      "width": 1200,
+                      "height": 630,
+                      "caption": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files."
+                    },
+                    "mainEntity": {
+                      "@id": "https://www.data-science.lu/data-atlas/duckdb/#lesson"
+                    },
+                    "hasPart": [
+                      {
+                        "@type": "ImageObject",
+                        "contentUrl": "https://www.data-science.lu/data-atlas/tools-graphs/duckdb.svg",
+                        "name": "DuckDB · Landscape",
+                        "encodingFormat": "image/svg+xml",
+                        "width": 1540,
+                        "height": 526
+                      },
+                      {
+                        "@type": "ImageObject",
+                        "contentUrl": "https://www.data-science.lu/data-atlas/portrait/duckdb.svg",
+                        "name": "DuckDB · Portrait",
+                        "encodingFormat": "image/svg+xml",
+                        "width": 400,
+                        "height": 717
+                      }
+                    ],
+                    "relatedLink": [
+                      "https://www.data-science.lu/data-atlas/sql_advanced/",
+                      "https://www.data-science.lu/data-atlas/apache_arrow_pyarrow_parquet/",
+                      "https://www.data-science.lu/data-atlas/browser_analytics/",
+                      "https://www.data-science.lu/data-atlas/parquet_dashboard_performance/"
+                    ]
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.data-science.lu/data-atlas/duckdb/#breadcrumbs",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "The Data Atlas",
+                        "item": "https://www.data-science.lu/data-atlas.html"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Tools",
+                        "item": "https://www.data-science.lu/data-atlas/tools-overview/"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 3,
+                        "name": "SQL",
+                        "item": "https://www.data-science.lu/data-atlas/sql-overview/"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 4,
+                        "name": "DuckDB",
+                        "item": "https://www.data-science.lu/data-atlas/duckdb/"
+                      }
+                    ]
+                  },
+                  {
+                    "@type": [
+                      "Article",
+                      "LearningResource"
+                    ],
+                    "@id": "https://www.data-science.lu/data-atlas/duckdb/#lesson",
+                    "headline": "DuckDB",
+                    "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+                    "inLanguage": "en-GB",
+                    "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
+                    "mainEntityOfPage": {
+                      "@id": "https://www.data-science.lu/data-atlas/duckdb/"
+                    },
+                    "articleSection": "SQL",
+                    "learningResourceType": "Infographic",
+                    "publisher": {
+                      "@type": "Organization",
+                      "name": "Data-Science.lu",
+                      "url": "https://www.data-science.lu/"
+                    },
+                    "keywords": [
+                      "DuckDB",
+                      "DuckDB-Wasm",
+                      "Parquet",
+                      "analytical SQL",
+                      "WebAssembly"
+                    ],
+                    "author": {
+                      "@type": "Person",
+                      "@id": "https://www.data-science.lu/about.html#person",
+                      "name": "André Pletschette",
+                      "url": "https://www.data-science.lu/about.html"
+                    },
+                    "isAccessibleForFree": true,
+                    "teaches": [
+                      "DuckDB",
+                      "DuckDB-Wasm",
+                      "Parquet",
+                      "analytical SQL",
+                      "WebAssembly",
+                      "Column-oriented storage",
+                      "Pandas replacement scans",
+                      "Browser query performance"
+                    ],
+                    "educationalUse": "Self-study",
+                    "about": [
+                      {
+                        "@type": "Thing",
+                        "name": "DuckDB"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "DuckDB-Wasm"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "Parquet"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "analytical SQL"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "WebAssembly"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "Column-oriented storage"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "Pandas replacement scans"
+                      },
+                      {
+                        "@type": "Thing",
+                        "name": "Browser query performance"
+                      }
+                    ],
+                    "dateModified": "2026-12-26"
+                  }
+                ]
+              },
+              "primary_topic": "DuckDB",
+              "h1": "DuckDB"
+            },
+            "readings": [
+              {
+                "name": "How DuckDB executes analytical queries",
+                "provider": "DuckDB",
+                "url": "https://duckdb.org/why_duckdb",
+                "free": true
+              },
+              {
+                "name": "Read selected columns and filter Parquet files",
+                "provider": "DuckDB",
+                "url": "https://duckdb.org/docs/stable/data/parquet/overview",
+                "free": true
+              },
+              {
+                "name": "Run DuckDB in a browser",
+                "provider": "DuckDB",
+                "url": "https://duckdb.org/docs/stable/clients/wasm/overview",
+                "free": true
+              },
+              {
+                "name": "Give a browser query access to files",
+                "provider": "DuckDB",
+                "url": "https://duckdb.org/docs/stable/clients/wasm/data_ingestion",
+                "free": true
+              },
+              {
+                "name": "SQL on Pandas DataFrames",
+                "provider": "DuckDB",
+                "url": "https://duckdb.org/docs/stable/guides/python/sql_on_pandas",
+                "free": true
+              },
+              {
+                "name": "DataFrame.groupby",
+                "provider": "pandas",
+                "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+                "free": true
+              },
+              {
+                "name": "Embedded and client–server use cases",
+                "provider": "SQLite",
+                "url": "https://www.sqlite.org/whentouse.html",
+                "free": true
+              }
+            ],
+            "open_graph": {
+              "title": "DuckDB",
+              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "type": "article",
+              "site_name": "Data-Science.lu",
+              "locale": "en_GB",
+              "section": "SQL",
+              "image_path": "png/duckdb_social.png",
+              "image_type": "image/png",
+              "image_width": 1200,
+              "image_height": 630,
+              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "image_url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
+              "url": "https://www.data-science.lu/data-atlas/duckdb/",
+              "article_tags": [
+                "DuckDB",
+                "DuckDB-Wasm",
+                "Parquet",
+                "analytical SQL",
+                "WebAssembly"
+              ],
+              "source_subject": "duckdb",
+              "author": "https://www.data-science.lu/about.html",
+              "modified_time": "2026-12-26"
+            },
+            "share": {
+              "url_path": "/data-atlas/duckdb/",
+              "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+              "hashtags": [
+                "DataScienceLU",
+                "TheDataAtlas",
+                "DataTools",
+                "SQL",
+                "Databases",
+                "DuckDB",
+                "Parquet",
+                "WebAssembly"
+              ],
+              "url": "https://www.data-science.lu/data-atlas/duckdb/",
+              "preferred_hashtags": [
+                "DuckDB",
+                "SQL",
+                "WebAssembly",
+                "Parquet"
+              ],
+              "threads_tag": "DuckDB",
+              "platforms": {
+                "linkedin": {
+                  "caption": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL",
+                    "WebAssembly"
+                  ]
+                },
+                "facebook": {
+                  "caption": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL",
+                    "WebAssembly"
+                  ]
+                },
+                "reddit": {
+                  "title": "DuckDB",
+                  "body": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL"
+                  ]
+                },
+                "x": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL"
+                  ]
+                },
+                "bluesky": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL"
+                  ]
+                },
+                "threads": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "tag": "DuckDB"
+                },
+                "mastodon": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "hashtags": [
+                    "DuckDB",
+                    "SQL",
+                    "WebAssembly",
+                    "Parquet"
+                  ]
+                },
+                "pinterest": {
+                  "title": "DuckDB",
+                  "description": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser.",
+                  "media": "https://www.data-science.lu/data-atlas/png/duckdb_pinterest.png"
+                },
+                "whatsapp": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
+                },
+                "telegram": {
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
+                },
+                "email": {
+                  "subject": "DuckDB",
+                  "body": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
+                },
+                "native": {
+                  "title": "DuckDB",
+                  "text": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
+                }
+              }
+            },
+            "heading": {
+              "title": "DuckDB",
+              "subtitles": [
+                "Embedded analytical database"
+              ]
+            },
+            "twitter": {
+              "card": "summary_large_image",
+              "title": "DuckDB",
+              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
+              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files."
+            },
+            "editorial": {
+              "created_on": "2026-12-25",
+              "creation_basis": "confirmed",
+              "first_seen_release": "v248",
+              "last_major_update_on": "2026-12-26",
+              "sitemap_lastmod_on": "2026-12-26",
+              "change_type": "updated",
+              "change_summary": [
+                "Run the regional age query in DuckDB-Wasm and compare its temporary table with a Pandas replacement scan.",
+                "Compare column scans, database workloads and browser session costs using the new diagrams."
+              ],
+              "blog_status": "updated",
+              "blog_excerpt": "Run SQL on four simulated records in the browser and compare the result with Python and Pandas.",
+              "date_label": "Updated"
+            },
+            "blog_category": "Tools",
+            "pinterest": {
+              "image_path": "png/duckdb_pinterest.png",
+              "image_url": "https://www.data-science.lu/data-atlas/png/duckdb_pinterest.png",
+              "image_width": 1000,
+              "image_height": 1500,
+              "image_type": "image/png",
+              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "url": "https://www.data-science.lu/data-atlas/duckdb/",
+              "title": "DuckDB",
+              "description": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
+            },
+            "tools": {
+              "intro": "Database engines by workload and deployment model",
+              "comparison": [
+                "How it works",
+                "When to use it"
+              ],
+              "items": [
+                {
+                  "tool_id": "duck",
+                  "application": "Embedded analytical SQL engine",
+                  "choose_when": "Explore files or join tables in a local script or notebook.",
+                  "overview_id": "sql-further--duck"
+                },
+                {
+                  "tool_id": "duckdb-wasm",
+                  "application": "WebAssembly build of DuckDB",
+                  "choose_when": "Let readers filter a public extract in a browser.",
+                  "overview_id": "publishing-further--duckdb-wasm"
+                },
+                {
+                  "tool_id": "sqlite",
+                  "application": "Embedded database with row-oriented storage",
+                  "choose_when": "Store and retrieve individual records in a local application."
+                },
+                {
+                  "tool_id": "pg",
+                  "application": "Shared database server",
+                  "choose_when": "Coordinate transactions from many users updating records."
+                }
+              ]
+            },
+            "further_links": [
+              "sql-further--duck",
+              "publishing-further--duckdb-wasm"
+            ],
+            "share_lesson": {
+              "title": "DuckDB",
+              "question": "Embedded analytical SQL in DuckDB",
+              "steps": [
+                {
+                  "label": "Read data directly",
+                  "detail": "Combine files, DataFrames and SQL tables."
+                },
+                {
+                  "label": "Execute analytical SQL",
+                  "detail": "Plan and process filters, joins and grouped statistics."
+                },
+                {
+                  "label": "Return results",
+                  "detail": "Use a result table, a DataFrame or a file."
+                }
+              ],
+              "takeaway": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "source": "tools-graphs/duckdb.svg",
+              "artwork": {
+                "open_graph": "sharing-artwork/duckdb_social.svg",
+                "pinterest": "sharing-artwork/duckdb_pinterest.svg"
+              },
+              "layout": "vector"
+            },
+            "population_examples": true,
+            "population_demo": {
+              "page_id": "luxembourg_population",
+              "label": "Luxembourg Population · SQL and Parquet",
+              "settings": "#explore"
+            },
+            "next_step": {
+              "target": "browser_analytics",
+              "purpose": "Compare browser and server execution models."
+            },
+            "diagram_terms": "DuckDB embedded analytical SQL input data CSV JSON Parquet Pandas query plan execution output Arrow storage",
+            "workflow_stages": [
+              2,
+              3,
+              4,
+              7
+            ],
+            "lead": [
+              "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client."
+            ],
+            "duckdb_sections": [
+              {
+                "title": "Row-oriented and column-oriented storage",
+                "body": "<p class=\"desc\">Row stores keep the fields of each record together. Column stores group values from the same field. The diagrams show the same four simulated records in each storage order.</p><div class=\"two du-section\"><div class=\"du-main\"><h2><em>Row-oriented storage · SQLite</em></h2><small>Fields in each row   /   ID · Region · Age · Visits · Year</small><div class=\"line\"><div class=\"du-label\">Row 1</div><span class=\"\">01</span><span class=\"\">North</span><span class=\"\">30</span><span class=\"\">2</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 2</div><span class=\"hit\">02</span><span class=\"hit\">South</span><span class=\"hit\">50</span><span class=\"hit\">1</span><span class=\"hit\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 3</div><span class=\"\">03</span><span class=\"\">North</span><span class=\"\">40</span><span class=\"\">4</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 4</div><span class=\"\">04</span><span class=\"\">South</span><span class=\"\">60</span><span class=\"\">3</span><span class=\"\">2026</span></div><p>An index on ID can locate record 02. Its region, age, visit count and year are stored together.</p></div><div class=\"du-main\"><h2><strong>Column-oriented storage · DuckDB</strong></h2><div class=\"line\"><div class=\"du-label\">ID</div><span class=\"\">01</span><span class=\"\">02</span><span class=\"\">03</span><span class=\"\">04</span></div><div class=\"line\"><div class=\"du-label\">Region</div><span class=\"pick\">North</span><span class=\"pick\">South</span><span class=\"pick\">North</span><span class=\"pick\">South</span></div><div class=\"line\"><div class=\"du-label\">Age</div><span class=\"pick\">30</span><span class=\"pick\">50</span><span class=\"pick\">40</span><span class=\"pick\">60</span></div><div class=\"line\"><div class=\"du-label\">Visits</div><span class=\"\">2</span><span class=\"\">1</span><span class=\"\">4</span><span class=\"\">3</span></div><div class=\"line\"><div class=\"du-label\">Year</div><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span></div><p>Calculating mean age by region needs two columns. DuckDB can skip the other three when it reads Parquet.</p></div></div>\n<div class=\"note\"><b>Storage and execution are distinct.</b> DuckDB processes batches of values using vectorised operations. Native DuckDB can also distribute parts of a query across CPU cores. The benefit varies by workload.</div><div class=\"duSteps\"><div><b>Age column</b>30 · 50 · 40 · 60</div><div><b>Sum and count</b>180 years across 4 records</div><div><b>Average age</b>180 ÷ 4 = 45.00 years</div></div>",
+                "anchor": "duckdb-storage",
+                "menu_title": "Columnar storage"
+              },
+              {
+                "title": "DuckDB, SQLite and client–server databases",
+                "body": "<p class=\"desc\">Database selection depends on the operations performed most often and the number of independent users who need to modify the same data.</p><div class=\"duSteps parallel\"><div><b>SQLite</b>Record a visit in a local database.</div><div><b>DuckDB</b>Analyse a Parquet extract of visits.</div><div><b>PostgreSQL</b>Coordinate updates from several clinics.</div></div><table class=\"cmp\"><tr><th>Characteristic</th><th>SQLite</th><th>DuckDB</th><th>PostgreSQL / SQL Server</th></tr><tr><td>Architecture</td><td>Embedded in a local program</td><td>Embedded in Python, R or a command-line client</td><td>Clients connect to a database service</td></tr><tr><td>Typical workload</td><td>Individual record lookups and small updates</td><td>Large scans, joins and aggregations</td><td>Shared transactions, reporting and analytics</td></tr><tr><td>Data access</td><td>Local tables and indexes</td><td>Tables, files and in-memory data structures</td><td>Centrally managed tables, views and permissions</td></tr><tr><td>Concurrent writes</td><td>One writer at a time per database file</td><td>Concurrent writes within one process, subject to conflicts</td><td>Multiple client sessions with transaction controls</td></tr><tr><td>Example use</td><td>Store records in a desktop application</td><td>Analyse monthly exports in a notebook</td><td>Coordinate bookings across multiple sites</td></tr></table><div class=\"note\"><b>Complementary roles.</b> A team can maintain shared records in PostgreSQL, export an approved subset to Parquet and use DuckDB for local analysis.</div>",
+                "anchor": "duckdb-systems",
+                "menu_title": "Database systems"
+              },
+              {
+                "title": "SQL queries on Pandas DataFrames",
+                "body": "<p class=\"desc\">Pass a SQL statement to <code>duckdb.sql()</code>. Use the DataFrame variable name in the <code>FROM</code> clause and call <code>.df()</code> to execute the query and return a Pandas DataFrame.</p><div class=\"flow du-section\"><div class=\"du-main\"><div class=\"tag\">01  PYTHON INPUT</div><h2><code>patients</code></h2><table class=\"\"><tr><th>region</th><th>age</th></tr><tr><td>North</td><td>30</td></tr><tr><td>South</td><td>50</td></tr><tr><td>North</td><td>40</td></tr><tr><td>South</td><td>60</td></tr></table><p>Four simulated patient records held in memory.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">02  SQL QUERY IN PYTHON</div><pre>result = duckdb.<span class=\"dfn\">sql</span>(<span class=\"ds\">\"\"\"</span>\n    <span class=\"dk\">SELECT</span> region,\n           <span class=\"dk\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n    <span class=\"dk\">FROM</span> patients\n    <span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n    <span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region\n<span class=\"ds\">\"\"\"</span>).<span class=\"dfn\">df</span>()</pre><p><code>GROUP BY</code> forms one group per region. <code>AVG</code> excludes missing ages from the mean.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">03  PANDAS OUTPUT</div><h2><code>result</code></h2><table class=\"\"><tr><th>region</th><th>average_age</th></tr><tr><td>North</td><td>35.00</td></tr><tr><td>South</td><td>55.00</td></tr></table><p>Each output row contains a region and its mean age.</p></div></div>\n<div class=\"note\"><b>Automatic name resolution.</b> If no matching SQL object exists, DuckDB’s Python integration looks for a visible variable named <code>patients</code>. It reads the DataFrame through a <i>replacement scan</i>. Python passes the SQL string unchanged.</div><p class=\"note\"><b>Explicit registration.</b> A matching database table takes precedence over automatic lookup. Use <code>duckdb.register(\"patient_data\", patients)</code> and query <code>FROM patient_data</code> to assign a distinct SQL name.</p>",
+                "anchor": "duckdb-python-pandas",
+                "menu_title": "Python & Pandas"
+              },
+              {
+                "title": "DuckDB SQL and Pandas groupby comparison",
+                "body": "<p class=\"desc\">Both implementations calculate the mean age per region from the same DataFrame. The choice depends on the surrounding analysis and where the input data resides.</p>\n<div class=\"two du-section\"><div class=\"du-main\"><h2>DuckDB SQL</h2><p>SQL is useful when the next operation joins the DataFrame to a Parquet file, or when an existing SQL query already expresses the calculation.</p></div><div class=\"du-main\"><h2>Pandas groupby</h2><p>For a single aggregation on an existing DataFrame, Pandas already provides the required operation. Adding another engine brings little benefit here.</p><p class=\"mini\"><code>dropna=False</code> keeps missing region keys in a group, matching SQL grouping behaviour.</p></div></div><div class=\"note\"><b>Result validation</b>  <code>pd.testing.assert_frame_equal(result, reference)</code> checks the values, labels and data types.</div><p><a href=\"#duckdb-wasm\">Run the same SQL in your browser with DuckDB-Wasm →</a></p>",
+                "example_ids": [
+                  "duckdb-python"
+                ]
+              },
+              {
+                "title": "DuckDB-Wasm · SQL execution in the browser",
+                "body": "<p class=\"desc\">WebAssembly (Wasm) is a portable binary instruction format supported by web browsers. DuckDB-Wasm is DuckDB compiled to this format. It executes SQL on the reader’s device.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">WEB HOST</div><h2>Static files</h2><div class=\"stack\"><div class=\"blue\">HTML and JavaScript</div><div class=\"blue\">DuckDB-Wasm runtime</div><div class=\"blue\">Public data files</div></div><p class=\"mini\">The host transfers the requested files over HTTP.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">BROWSER   /   READER’S DEVICE</div><h2>Query execution and visualisation</h2><div class=\"path\"><span class=\"blue\">JavaScript</span>→<span class=\"green\">DuckDB-Wasm worker</span>→<span class=\"blue\">Result table or chart</span></div><p>JavaScript passes a query to the worker. DuckDB reads the registered data, performs the calculation and returns the result. JavaScript updates the display.</p><p>Changing a filter can rerun the query on data already in the browser. The web host does not need to operate a database service.</p></div></div><div class=\"summary\"><div><b>Deployment</b>Static hosting supports interactive SQL analysis of public datasets.</div><div><b>Resource limits</b>The initial runtime download, browser memory and available CPU time constrain the workload.</div><div><b>Data access</b>Readers can inspect downloaded data. Apply access controls before transferring restricted records.</div></div><p><a href=\"#browser_analytics\">Browser-Based Analytical Applications</a></p><h3>JavaScript and the SQL editor</h3><div class=\"duSteps\"><div><b>JavaScript setup</b>Create a temporary table with the same four rows used in Python.</div><div><b>DuckDB-Wasm</b>Execute the SQL in the editor on that table.</div><div><b>JavaScript output</b>Convert the result to rows and display the regional averages.</div></div><pre class=\"bridge\"><code><span class=\"dk\">await</span> con.query(setup)\n<span class=\"dk\">const</span> result = <span class=\"dk\">await</span> con.query(sql)</code></pre><p>The SQL is the same as in Python. Here, <code>patients</code> names a temporary SQL table. The browser has no Python DataFrame to resolve.</p>",
+                "anchor": "duckdb-wasm",
+                "menu_title": "DuckDB-Wasm",
+                "example_ids": [
+                  "duckdb-patients"
+                ]
+              },
+              {
+                "title": "Browser file access and SQL file registration",
+                "body": "<p class=\"desc\">The browser retrieves a data file from the Atlas website. JavaScript registers the downloaded bytes under a filename in DuckDB’s virtual file system. SQL references that filename.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">JAVASCRIPT   /   FILE REGISTRATION</div><p><code>atlasRoot</code> is the website’s Atlas asset directory. <code>db</code> is the ready DuckDB-Wasm instance supplied by the page. The same registration process applies to Parquet.</p></div><div class=\"du-main\"><div class=\"tag\">SQL   /   REGISTERED FILES</div><h2>CSV</h2><pre><span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)</pre><p class=\"tight\">1,600 rows · One record per municipality and year, 2011–2026.</p><h2>Parquet</h2><pre><span class=\"dfn\">read_parquet</span>(\n  <span class=\"ds\">'atlas_population.parquet'</span>\n)</pre><p class=\"tight\">100 rows · One record per municipality with separate annual columns.</p></div></div>\n<div class=\"note\"><b>Transfer and processing.</b> These examples download each small file in full on first use. Reading fewer Parquet columns reduces processing, but the initial download size stays the same.</div><div class=\"duSteps\"><div><b>Atlas CSV</b>population_annual.csv · 1,600 annual records</div><div><b>Virtual file</b>Register the bytes as atlas_annual.csv.</div><div><b>SQL result</b>Filter to 2026 and group by canton.</div></div>",
+                "example_ids": [
+                  "duckdb-registration"
+                ],
+                "anchor": "duckdb-files",
+                "menu_title": "Atlas files"
+              },
+              {
+                "title": "DuckDB-Wasm file queries",
+                "body": "<p>Run SQL loads the required files on first use. These examples use STATEC municipal population counts on 1 January. Saved results remain available before activation. Edit the SQL and run it again to compare outputs.</p>",
+                "example_ids": [
+                  "lu-duckdb-2",
+                  "lu-duckdb-1",
+                  "lu-duckdb-3"
+                ]
+              },
+              {
+                "anchor": "duckdb-performance",
+                "menu_title": "Performance",
+                "title": "Browser query and session performance",
+                "body": "<p>The benchmark counts requests and sums their duration for one day among five million time-ordered events. The session estimate adds startup and preparation to 50 times the median request time.</p><div class=\"du-section\"><div class=\"du-main\"><h3>Median per request</h3><div class=\"benchLine\"><span>JavaScript scan</span><b>5.60 ms</b></div><div class=\"benchTrack\"><div style=\"width:100.0000%;background:#235c94\"></div></div><div class=\"benchLine\"><span>DuckDB-Wasm</span><b>4.00 ms</b></div><div class=\"benchTrack\"><div style=\"width:71.4286%;background:#76509c\"></div></div><div class=\"benchLine\"><span>JavaScript binary search</span><b>0.10 ms</b></div><div class=\"benchTrack\"><div style=\"width:1.7857%;background:#007569\"></div></div></div><div class=\"du-main\"><h3>Estimated total · 50 requests</h3><div class=\"benchLine\"><span>JavaScript scan</span><b>456.70 ms</b></div><div class=\"benchTrack\"><div style=\"width:17.6393%;background:#235c94\"></div></div><div class=\"benchLine\"><span>DuckDB-Wasm</span><b>2,589.10 ms</b></div><div class=\"benchTrack\"><div style=\"width:100.0000%;background:#76509c\"></div></div><div class=\"benchLine\"><span>JavaScript binary search</span><b>181.70 ms</b></div><div class=\"benchTrack\"><div style=\"width:7.0179%;background:#007569\"></div></div></div></div><p>Saved browser results · Two warm-ups excluded · Three runs of nine requests · Median of run medians. Each chart has its own scale.</p>"
+              }
+            ],
+            "duckdb_benchmark": {
+              "title": "Interactive benchmark",
+              "path": "Demo-Luxembourg-Population/benchmark.html",
+              "description": "The benchmark compares filters, grouped statistics and population totals. It separates worker startup, dataset preparation and repeated requests.",
+              "result": "For five million time-ordered records, the saved median was 4.00 ms for DuckDB-Wasm, 5.60 ms for a JavaScript scan and 0.10 ms for binary search. The sorted timestamps allow binary search to skip unrelated records.",
+              "method": "The 50-request estimate includes the full demo startup, including population data loading. The SQL path also instantiates WebAssembly, loads Parquet support and reshapes data. For this range filter, SQL first offsets the full scan’s setup advantage at 1,383 requests. Binary search remains faster in this example. These figures do not measure native DuckDB."
+            },
+            "contextual_workflow": [
+              {
+                "stage": 2,
+                "application": "Read the Atlas population files directly from CSV and Parquet."
+              },
+              {
+                "stage": 3,
+                "application": "Join both files by municipality code and flag differences in the 2026 counts."
+              },
+              {
+                "stage": 4,
+                "application": "Group municipalities by canton and calculate annual population changes."
+              },
+              {
+                "stage": 7,
+                "application": "Send the 12 canton totals to a JavaScript chart using DuckDB-Wasm."
+              }
+            ],
+            "implementation_links": [
+              {
+                "page_id": "luxembourg_population",
+                "label": "SQL + Parquet (DuckDB-Wasm)",
+                "settings": "#explore"
+              },
+              {
+                "page_id": "luxembourg_population_ds_ml",
+                "label": "SQL + Parquet (DuckDB-Wasm)",
+                "settings": "#explore"
+              }
+            ]
+          },
+          "infographics": [],
+          "hashtags": [
+            "DuckDB"
+          ]
+        },
+        {
+          "order": 4,
           "name": "Git",
           "infographics": [
             {
@@ -139863,7 +140231,21 @@ window.atlasOffline = {
                 "target": "git_intermediate",
                 "purpose": "Integrate an independently reviewed change."
               },
-              "diagram_terms": "working directory edit files git add staging area select changes commit local repository save snapshot where stores status shows each change saves the initialize start version tracking project my_project init main config user name your email you example com history actual remain stage and choose exactly next analysis readme diff --staged initial staged inspect differences with two more commits compare snapshots log --oneline show head compares unstaged edits restore undo command based what want unstage but keep file discard tracked new revert move branch back reset --soft may prefer for shared rewrites ignore generated sensitive create gitignore root venv __pycache__ ipynb_checkpoints env data private pyc secrets before committing ignoring does not erase from existing repeatable daily workflow review small related improve control github one service that hosts remote repositories keeps can contain several while holds only selected"
+              "diagram_terms": "working directory edit files git add staging area select changes commit local repository save snapshot where stores status shows each change saves the initialize start version tracking project my_project init main config user name your email you example com history actual remain stage and choose exactly next analysis readme diff --staged initial staged inspect differences with two more commits compare snapshots log --oneline show head compares unstaged edits restore undo command based what want unstage but keep file discard tracked new revert move branch back reset --soft may prefer for shared rewrites ignore generated sensitive create gitignore root venv __pycache__ ipynb_checkpoints env data private pyc secrets before committing ignoring does not erase from existing repeatable daily workflow review small related improve control github one service that hosts remote repositories keeps can contain several while holds only selected",
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Review the staged differences before committing a change."
+                },
+                {
+                  "stage": 7,
+                  "application": "Share the commit so others can reproduce the analysis."
+                }
+              ],
+              "workflow_stages": [
+                3,
+                7
+              ]
             },
             {
               "order": 2,
@@ -140553,7 +140935,21 @@ window.atlasOffline = {
                 "target": "git-further--git-merge-and-rebase",
                 "purpose": "Trace two histories after integrating the same branch."
               },
-              "diagram_terms": "branches and merge history main feature commit branch create switch develop without modifying the git analysis edit save files add movable reference head usually points current compare integrate completed changes into log --graph --oneline --all diff fast-forward moves pointer divergent requires resolve conflict occurs when cannot combine automatically status conflicted remove markers cancel unfinished --abort conflicts based desired content then stage resolved work with remote repositories start empty folder configured identity init --bare demo clone --allow-empty push origin uses local repository first sets upstream for fetch pull synchronize project --ff-only updates remote-tracking refs fetches integrates sends commits collaborate using share your review before integration plots open request hosting site requests are hosting-platform features not command avoid force-pushing shared further rebase name destination already lies incoming can move that forward diverging histories require"
+              "diagram_terms": "branches and merge history main feature commit branch create switch develop without modifying the git analysis edit save files add movable reference head usually points current compare integrate completed changes into log --graph --oneline --all diff fast-forward moves pointer divergent requires resolve conflict occurs when cannot combine automatically status conflicted remove markers cancel unfinished --abort conflicts based desired content then stage resolved work with remote repositories start empty folder configured identity init --bare demo clone --allow-empty push origin uses local repository first sets upstream for fetch pull synchronize project --ff-only updates remote-tracking refs fetches integrates sends commits collaborate using share your review before integration plots open request hosting site requests are hosting-platform features not command avoid force-pushing shared further rebase name destination already lies incoming can move that forward diverging histories require",
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Resolve competing edits when merging branches."
+                },
+                {
+                  "stage": 9,
+                  "application": "Use commit history to identify when a result changed."
+                }
+              ],
+              "workflow_stages": [
+                3,
+                9
+              ]
             }
           ],
           "landing": "git-overview",
@@ -141010,7 +141406,21 @@ window.atlasOffline = {
               "target": "git_fundamentals",
               "purpose": "Compare the working file with what will enter the commit."
             },
-            "diagram_terms": "records snapshots project full local clone includes history work offline record change commit stage changes belong together snapshot message explaining identifier refer later make parallel switch feature branch gives line name isolation compare main merge review share version push origin sends commits remote repository release chosen memorable others find code behind package explore releases choose need inspect recover earlier combine several contributors"
+            "diagram_terms": "records snapshots project full local clone includes history work offline record change commit stage changes belong together snapshot message explaining identifier refer later make parallel switch feature branch gives line name isolation compare main merge review share version push origin sends commits remote repository release chosen memorable others find code behind package explore releases choose need inspect recover earlier combine several contributors",
+            "contextual_workflow": [
+              {
+                "stage": 7,
+                "application": "Publish a versioned snapshot of the analysis code."
+              },
+              {
+                "stage": 9,
+                "application": "Compare revisions to trace a change in the output."
+              }
+            ],
+            "workflow_stages": [
+              7,
+              9
+            ]
           },
           "further": {
             "id": "git-further",
@@ -141041,31 +141451,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "git",
-                        "application": "Annotated tags record a release name, author and message against a commit. Use git show to inspect the tagged revision.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "github",
-                        "application": "Create a GitHub release from a tag and attach release notes and packaged assets.",
-                        "feature_name": "GitHub",
-                        "feature_url": "https://docs.github.com/en/repositories/releasing-projects-on-github",
-                        "environment": "cloud",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "gitlabci",
-                        "application": "Automate the creation of release assets in a pipeline triggered by a tag.",
-                        "environment": "cloud",
-                        "access": "Free and paid options"
-                      }
-                    ],
-                    "intro": "Identify a released revision and make it available to users."
-                  },
                   "books": [
                     {
                       "title": "Chacon & Straub · Pro Git (2nd ed.)",
@@ -141095,8 +141480,10 @@ window.atlasOffline = {
                   "id": "git-further--git-tags-and-releases",
                   "lesson_id": "git_fundamentals",
                   "kind": "concept",
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "git",
+                    "github",
+                    "gitlabci"
                   ]
                 },
                 {
@@ -141164,39 +141551,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "github-actions",
-                        "application": "A push to a connected GitHub repository can trigger a GitHub Actions workflow that runs tests and reports failures against the commit.",
-                        "feature_name": "GitHub Actions",
-                        "feature_url": "https://docs.github.com/en/actions",
-                        "environment": "cloud",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "gitlabci",
-                        "application": "Define checks in the repository and review their status alongside merge requests.",
-                        "environment": "cloud",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "jenkins",
-                        "application": "Keep build agents and credentials on infrastructure managed by your team.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "woodpecker-ci",
-                        "application": "Run a workflow locally with woodpecker-cli exec and a container runtime before pushing the commit.",
-                        "environment": "local",
-                        "feature_name": "Woodpecker CI",
-                        "feature_url": "https://woodpecker-ci.org/docs/usage/local-execution",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Run repeatable checks on changes to a project."
-                  },
                   "books": [
                     {
                       "title": "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
@@ -141239,11 +141593,17 @@ window.atlasOffline = {
                   "id": "git-further--continuous-integration-ci",
                   "lesson_id": "git_intermediate",
                   "kind": "concept",
-                  "related_topics": [
-                    "git-further--business",
-                    "business-intelligence-further--bi-deployment-pipelines"
+                  "worked_example": "Introduce a duplicate municipal key in a test fixture. Require exactly 100 rows and 100 distinct keys. The duplicate must fail the test whether it replaces a key or adds an extra row.",
+                  "directory_tool_ids": [
+                    "github-actions",
+                    "gitlabci",
+                    "jenkins",
+                    "woodpecker-ci"
                   ],
-                  "worked_example": "Introduce a duplicate municipal key in a test fixture. Require exactly 100 rows and 100 distinct keys. The duplicate must fail the test whether it replaces a key or adds an extra row."
+                  "context_link": {
+                    "target": "git-further--business",
+                    "label": "Run automated checks with GitHub Actions"
+                  }
                 },
                 {
                   "title": "Git merge and rebase",
@@ -141275,42 +141635,6 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "git",
-                        "application": "Use git log --graph to compare a merge commit with the rewritten sequence produced by rebasing a private branch.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "desktop",
-                        "application": "Compare branches and start a merge or rebase in a visual client.",
-                        "environment": "local",
-                        "access": "Open source",
-                        "overview_id": "git-further--desktop"
-                      },
-                      {
-                        "tool_id": "gitkraken",
-                        "application": "Inspect the commit graph and resolve conflicting changes in a desktop workflow.",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "tortoise",
-                        "application": "Inspect the file differences during a merge, then check the resulting parent commits in Git.",
-                        "environment": "local",
-                        "access": "GPLv2"
-                      },
-                      {
-                        "tool_id": "vsc",
-                        "application": "Inspect the file differences during a merge, then check the resulting parent commits in Git.",
-                        "environment": "local",
-                        "access": "Free Microsoft distribution with an open-source code base"
-                      }
-                    ],
-                    "intro": "Integrate changes and inspect the resulting history."
-                  },
                   "books": [
                     {
                       "title": "Chacon & Straub · Pro Git (2nd ed.)",
@@ -141347,7 +141671,14 @@ window.atlasOffline = {
                   "group": "Methods",
                   "id": "git-further--git-merge-and-rebase",
                   "lesson_id": "git_intermediate",
-                  "kind": "method"
+                  "kind": "method",
+                  "directory_tool_ids": [
+                    "git",
+                    "desktop",
+                    "gitkraken",
+                    "tortoise",
+                    "vsc"
+                  ]
                 },
                 {
                   "title": "Binary search through Git history",
@@ -141382,23 +141713,6 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "git",
-                        "application": "Use git bisect run with a repeatable test to identify the first commit that introduced a regression.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "tortoise",
-                        "application": "Mark known good and bad revisions from the Windows shell and test each checkout through the bisect dialog.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Locate a regression by narrowing down the revisions that could have caused it."
-                  },
                   "books": [
                     {
                       "title": "Chacon & Straub · Pro Git (2nd ed.)",
@@ -141434,7 +141748,11 @@ window.atlasOffline = {
                   "id": "git-further--binary-search-through-git-history",
                   "lesson_id": "git_intermediate",
                   "kind": "method",
-                  "worked_example": "Mark a known correct revision and a later one with the wrong total. At each midpoint run the same 690,959-resident check until the first change is isolated."
+                  "worked_example": "Mark a known correct revision and a later one with the wrong total. At each midpoint run the same 690,959-resident check until the first change is isolated.",
+                  "directory_tool_ids": [
+                    "git",
+                    "tortoise"
+                  ]
                 },
                 {
                   "title": "Containerisation with Docker",
@@ -141509,29 +141827,6 @@ window.atlasOffline = {
                       "course": "Docker Essential Training"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "ddesktop",
-                        "application": "Use a graphical dashboard to inspect containers and volumes, especially on Windows or macOS.",
-                        "environment": "local",
-                        "access": "Free and paid options"
-                      },
-                      {
-                        "tool_id": "docker",
-                        "application": "Build an image from a Dockerfile and run it with input data mounted separately so the same environment can process different files.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "podman",
-                        "application": "Run compatible images without a central daemon and use rootless containers on Linux.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Build and run the same application in a container."
-                  },
                   "wiki": {
                     "name": "Docker (software)",
                     "url": "https://en.wikipedia.org/wiki/Docker_(software)"
@@ -141540,9 +141835,15 @@ window.atlasOffline = {
                   "id": "git-further--containerisation-with-docker",
                   "lesson_id": "report_migration",
                   "kind": "technology",
-                  "related_topics": [
-                    "git-further--container-orchestration-with-compose-and-kubernetes"
-                  ]
+                  "directory_tool_ids": [
+                    "ddesktop",
+                    "docker",
+                    "podman"
+                  ],
+                  "context_link": {
+                    "target": "git-further--container-orchestration-with-compose-and-kubernetes",
+                    "label": "Coordinate several containers"
+                  }
                 },
                 {
                   "title": "Container orchestration with Compose and Kubernetes",
@@ -141662,47 +141963,6 @@ window.atlasOffline = {
                       "free": false
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "amazon-eks",
-                        "application": "Deploy the workload on Amazon EKS when its network and permissions are managed in AWS.",
-                        "feature_name": "Amazon EKS",
-                        "feature_url": "https://docs.aws.amazon.com/eks/latest/userguide/sample-deployment.html",
-                        "environment": "cloud",
-                        "access": "Commercial"
-                      },
-                      {
-                        "tool_id": "azure-kubernetes-service",
-                        "feature_name": "Azure Kubernetes Service",
-                        "feature_url": "https://learn.microsoft.com/en-us/azure/aks/learn/quick-kubernetes-deploy-cli",
-                        "application": "Use a managed cluster to run the application across cloud nodes. Account for the resources it provisions and remove them after testing.",
-                        "environment": "cloud",
-                        "access": "Commercial"
-                      },
-                      {
-                        "tool_id": "compose",
-                        "application": "Describe a group of services, networks and volumes in one file and start them together on a single host.",
-                        "environment": "local",
-                        "access": "Open source"
-                      },
-                      {
-                        "tool_id": "google-kubernetes-engine",
-                        "application": "Deploy a workload to Google Kubernetes Engine when it depends on Google Cloud services.",
-                        "feature_name": "Google Kubernetes Engine",
-                        "feature_url": "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster",
-                        "environment": "cloud",
-                        "access": "Commercial"
-                      },
-                      {
-                        "tool_id": "k8s",
-                        "application": "Define replicas in a Deployment and expose them through a Service. Kubernetes replaces failed pods and rolls out updates across a cluster.",
-                        "environment": "local",
-                        "access": "Open source"
-                      }
-                    ],
-                    "intro": "Start related containers and keep services available."
-                  },
                   "wiki": {
                     "name": "Kubernetes",
                     "url": "https://en.wikipedia.org/wiki/Kubernetes"
@@ -141711,11 +141971,12 @@ window.atlasOffline = {
                   "id": "git-further--container-orchestration-with-compose-and-kubernetes",
                   "lesson_id": "report_migration",
                   "kind": "technology",
-                  "related_topics": [
-                    "git-further--containerisation-with-docker"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "amazon-eks",
+                    "azure-kubernetes-service",
+                    "compose",
+                    "google-kubernetes-engine",
+                    "k8s"
                   ]
                 },
                 {
@@ -141738,20 +141999,17 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "desktop",
-                        "access": "Open source",
-                        "environment": "local",
-                        "application": "Review diffs and commit selected lines through a desktop interface.",
-                        "summary_in_body": true
-                      }
-                    ]
-                  },
                   "group": "Tools and technologies",
                   "lesson_id": "git_fundamentals",
-                  "kind": "tool_overview"
+                  "kind": "tool_overview",
+                  "product": {
+                    "tool_id": "desktop",
+                    "environment": "local",
+                    "access": "Open source"
+                  },
+                  "directory_tool_ids": [
+                    "desktop"
+                  ]
                 },
                 {
                   "id": "git-further--business",
@@ -141782,24 +142040,16 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "items": [
-                      {
-                        "tool_id": "github-actions",
-                        "application": "Run checks against a proposed change and link the results to the commit that triggered them.",
-                        "feature_name": "GitHub Actions",
-                        "feature_url": "https://docs.github.com/en/actions",
-                        "environment": "cloud",
-                        "access": "Free and paid options"
-                      }
-                    ]
-                  },
                   "lesson_id": "git_intermediate",
                   "kind": "application",
-                  "related_topics": [
-                    "git-further--continuous-integration-ci"
+                  "worked_example": "Run the same duplicate-key check on the proposed change. Publish the release from a tested tag only after the check passes.",
+                  "directory_tool_ids": [
+                    "github-actions"
                   ],
-                  "worked_example": "Run the same duplicate-key check on the proposed change. Publish the release from a tested tag only after the check passes."
+                  "context_link": {
+                    "target": "git-further--continuous-integration-ci",
+                    "label": "Review what triggers a continuous integration run"
+                  }
                 }
               ],
               "group_order": [
@@ -142131,7 +142381,21 @@ window.atlasOffline = {
               },
               "layout": "vector",
               "example": "A change branches from A, passes review and merges with B into M. The team tests M and tags that commit v1.2 so the release can be identified later."
-            }
+            },
+            "contextual_workflow": [
+              {
+                "stage": 7,
+                "application": "Mark the released revision with a Git tag."
+              },
+              {
+                "stage": 9,
+                "application": "Run automated checks on new commits before merging."
+              }
+            ],
+            "workflow_stages": [
+              7,
+              9
+            ]
           },
           "hashtags": [
             "Git",
@@ -142139,7 +142403,7 @@ window.atlasOffline = {
           ]
         },
         {
-          "order": 4,
+          "order": 5,
           "name": "Data Publishing & CMS Integration",
           "infographics": [
             {
@@ -142729,8 +142993,8 @@ window.atlasOffline = {
               },
               "diagram_terms": "notebook kernel runs code keeps variables memory exported report captures saved results explore jupyter ipynb stores markdown outputs cells running order leave session cannot reproduce python verify restart start clean execute check loads inputs recreates figures leaves private data output review access controls publish nbconvert html export lets readers inspect without installing share environment details well need change calculation compare formats choose exploration explanation script scheduled jobs fixed",
               "workflow_stages": [
-                7,
-                9
+                6,
+                7
               ],
               "notes": [
                 {
@@ -142750,6 +143014,28 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Restart the notebook and execute the cells in order to verify the output."
+                },
+                {
+                  "stage": 7,
+                  "application": "Publish the saved cells alongside the interactive report."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "Jupyter Notebook",
+                  "settings": "#analyse"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "Jupyter Notebook",
+                  "settings": "#analyse"
                 }
               ]
             },
@@ -143307,8 +143593,8 @@ window.atlasOffline = {
               },
               "diagram_terms": "document generator turns code text figures report convert nbconvert notebook html export reviewed jupyter omit input cells readers need findings check output open clean browser missing images source links package quarto offline file result scope inline styles embedded build locally embed-resources true include supported assets test without network chart still calls data service needs local copy organise collection book question methods results linked chapters shared navigation references publish whole tree relative work link keep site stable address chapter deep tells where made shows whether original server",
               "workflow_stages": [
-                7,
-                9
+                3,
+                7
               ],
               "notes": [
                 {
@@ -143328,6 +143614,28 @@ window.atlasOffline = {
                   "inline_count": 2,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 3,
+                  "application": "Prepare the inputs consumed by the Quarto document."
+                },
+                {
+                  "stage": 7,
+                  "application": "Render the code, text and figures into a reproducible HTML report."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "Quarto + Python",
+                  "settings": "#present"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "Quarto + Python",
+                  "settings": "#present"
                 }
               ]
             },
@@ -143865,7 +144173,18 @@ window.atlasOffline = {
               },
               "diagram_terms": "manages pages delegate queries report service publish page file wordpress drupal wagtail django summary generate html publication static host serves finished analysis server runs readers open rebuild replace source changes keep earlier editions embed managed live block loads dashboard reporting stay available permissions embedded check reader access including direct links build separate content data apis javascript filter approved browser current restricted headless supply text application integration plan maintains interfaces checks monitors failures stable address makes move simpler custom interface gives finer control over experience needs maintenance team",
               "workflow_stages": [
+                1,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Identify which pages require a live service."
+                },
+                {
+                  "stage": 7,
+                  "application": "Publish static content or generate pages on demand as required."
+                }
               ]
             },
             {
@@ -144490,6 +144809,28 @@ window.atlasOffline = {
                   "inline_count": 1,
                   "placement": "inline",
                   "role": "explanation"
+                }
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 7,
+                  "application": "Combine precomputed figures with interactive controls."
+                },
+                {
+                  "stage": 9,
+                  "application": "Check that static and live views refer to the same reporting period."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "Quarto + Python",
+                  "settings": "#present"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "Quarto + Python",
+                  "settings": "#present"
                 }
               ]
             },
@@ -145175,7 +145516,55 @@ window.atlasOffline = {
                 }
               },
               "workflow_stages": [
+                2,
+                4,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Transfer only records the reader is authorised to access."
+                },
+                {
+                  "stage": 4,
+                  "application": "Recalculate filtered totals in the browser."
+                },
+                {
+                  "stage": 7,
+                  "application": "Update the linked charts when a selection changes."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "JS + JSON",
+                  "settings": "#compare-js"
+                },
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                },
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "JS + JSON",
+                  "settings": "#compare-js"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "SQL + Parquet (DuckDB-Wasm)",
+                  "settings": "#explore"
+                }
               ]
             },
             {
@@ -146261,7 +146650,30 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective separate transfer decoding and query time compare how much data each format must read answer the same filtered efficiency measure bytes for reader wants only april average clinic reading every visit month can delay first result measuring work behind one filter scan csv json wait jan feb mar apr may row single text file detailed visits usually requires find matching records discard ids parses rows browser queries small load quickly once memory another need network request selected parquet shaded blocks columnar omit column here ranges rule out two groups still checks individual layout skipping depends useful statistics group spans engine have them all indexed sql store clinics months sum total_minutes 608 minutes index help locate set dashboard counts total avoid scanning details serving send approved local filtering server return view million medians without cache 350 lines 483 duckdb sqlite 217"
               },
               "workflow_stages": [
-                7
+                2,
+                6
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 2,
+                  "application": "Store the dashboard extract as columns in Parquet."
+                },
+                {
+                  "stage": 6,
+                  "application": "Measure initial download and decoding separately from later filter operations."
+                }
+              ],
+              "implementation_links": [
+                {
+                  "page_id": "luxembourg_population",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                },
+                {
+                  "page_id": "luxembourg_population_ds_ml",
+                  "label": "JS + Parquet",
+                  "settings": "#compare-parquet"
+                }
               ]
             },
             {
@@ -146902,7 +147314,18 @@ window.atlasOffline = {
                 "diagram_terms": "host application manager opens embedded report the passes requested branch and signed-in identity reporting service checks which branches may access applies selection model verification open original with same account check that figures accessible detail agree"
               },
               "workflow_stages": [
+                1,
                 7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Define which report each audience may access."
+                },
+                {
+                  "stage": 7,
+                  "application": "Embed the authorised view in the surrounding application."
+                }
               ]
             },
             {
@@ -147655,7 +148078,18 @@ window.atlasOffline = {
                 "diagram_terms": "technical objective distinguish identity verification from data access check that the service enforces permissions even when report filters change row-level verify row survive filter changes north manager may clear every visible must still restrict records returns account checking beyond signed session verified portal uses single sign-on its server validates and looks current assignment dashboard issue short-lived for approved keep credentials rows role revenue owner both 900 300 unknown none denied apply policy before calculating measures sees studios this can read only governance deny unrecognised assignments same rule queries exports test boundary selected cleared south requested selection example rejects explicit request cache scope separate cached answers refresh them inside permitted direct link download result with two different accounts"
               },
               "workflow_stages": [
+                1,
                 9
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 1,
+                  "application": "Map user roles to the resources they may access."
+                },
+                {
+                  "stage": 9,
+                  "application": "Review authentication failures and changes in group membership."
+                }
               ]
             },
             {
@@ -148345,7 +148779,18 @@ window.atlasOffline = {
                 "diagram_terms": "report migration moves the presentation calculation engine both keep service wordpress drupal move page from reuse approved url and rebuild component that displays cms architectures update trusted origins sign-in redirects old links working replace platform dax measures sql model slicers filter scope drill-through detail view roles row policies list calculations filters paths power for tableau inventory dashboard actions well embedded each behaviour target system document any missing feature compare versions selection before after all clinics april use one frozen dataset mean wait minutes must agree 200 visits access tests run under role exports test sign-out release small audience first previous available rollback until figures checks refreshes"
               },
               "workflow_stages": [
-                9
+                6,
+                7
+              ],
+              "contextual_workflow": [
+                {
+                  "stage": 6,
+                  "application": "Reconcile report totals and filters with the previous version."
+                },
+                {
+                  "stage": 7,
+                  "application": "Release the validated report and record its version."
+                }
               ]
             }
           ],
@@ -149055,8 +149500,18 @@ window.atlasOffline = {
               "diagram_terms": "published summary clinic publishes approved monthly average link the site opens that dated report new visits appear after next build restricted signed-in manager can request current view for one service checks access and returns only permitted records"
             },
             "workflow_stages": [
-              7,
-              9
+              1,
+              7
+            ],
+            "contextual_workflow": [
+              {
+                "stage": 1,
+                "application": "Choose which calculations must run before publication."
+              },
+              {
+                "stage": 7,
+                "application": "Deliver a notebook, static report or interactive dashboard to the intended audience."
+              }
             ]
           },
           "further": {
@@ -149091,13 +149546,7 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "related_topics": [
-                    "publishing-further--duckdb-wasm"
-                  ],
-                  "worked_example": "Use the browser benchmark to compare a fresh query and a repeated result. Change the data revision and explain why the old key must be retired. For Monday’s visit arriving after Tuesday’s cutoff, show the event date, extraction cutoff and build time together. A rebuild from the same extract still omits the late visit.",
-                  "related_lessons": [
-                    "automated_reporting"
-                  ]
+                  "worked_example": "Use the browser benchmark to compare a fresh query and a repeated result. Change the data revision and explain why the old key must be retired. For Monday’s visit arriving after Tuesday’s cutoff, show the event date, extraction cutoff and build time together. A rebuild from the same extract still omits the late visit."
                 },
                 {
                   "id": "publishing-further--release",
@@ -149133,10 +149582,6 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "related_topics": [
-                    "publishing-further--nbconvert",
-                    "publishing-further--quarto"
-                  ],
                   "worked_example": "Without opening the method notes, ask a reader for the date and denominator of the 72% figure. They should be able to identify all 125 places."
                 },
                 {
@@ -149168,13 +149613,7 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "related_topics": [
-                    "publishing-further--keycloak"
-                  ],
-                  "worked_example": "Use the same December extract and role twice. Verify 90 passes and 72% for the owner and 30 passes and 60% for North. Roll back if the restricted account can retrieve South.",
-                  "related_lessons": [
-                    "automated_reporting"
-                  ]
+                  "worked_example": "Use the same December extract and role twice. Verify 90 passes and 72% for the owner and 30 passes and 60% for North. Roll back if the restricted account can retrieve South."
                 },
                 {
                   "id": "publishing-further--nbconvert",
@@ -149199,19 +149638,14 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with nbconvert.",
-                    "items": [
-                      {
-                        "tool_id": "nbconvert",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Start with the source notebook and inspect the exported file in a clean browser."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "nbconvert",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Start with the source notebook and inspect the exported file in a clean browser."
                   },
-                  "related_topics": [
-                    "publishing-further--quarto"
+                  "directory_tool_ids": [
+                    "nbconvert"
                   ]
                 },
                 {
@@ -149237,19 +149671,14 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Voilà.",
-                    "items": [
-                      {
-                        "tool_id": "voila",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Run the local Voilà example. Add authentication and resource isolation before exposing an application."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "voila",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Run the local Voilà example. Add authentication and resource isolation before exposing an application."
                   },
-                  "related_topics": [
-                    "publishing-further--keycloak"
+                  "directory_tool_ids": [
+                    "voila"
                   ]
                 },
                 {
@@ -149289,24 +149718,16 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Quarto.",
-                    "items": [
-                      {
-                        "tool_id": "quarto",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Use the local CLI for the report. Publishing to GitHub Pages requires an account and a suitable repository."
-                      }
-                    ]
+                  "practice_prompt": "Follow the Jupyter tutorial, render the clinic notebook and copy only the HTML into an empty folder. Then build a dashboard and compare its dependencies with the one-file report. Move the generated site to a clean folder and test a relative chart path. An image pointing to the author’s working folder will fail this check.",
+                  "product": {
+                    "tool_id": "quarto",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Use the local CLI for the report. Publishing to GitHub Pages requires an account and a suitable repository."
                   },
-                  "related_topics": [
-                    "publishing-further--jupyter-book"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
-                  ],
-                  "practice_prompt": "Follow the Jupyter tutorial, render the clinic notebook and copy only the HTML into an empty folder. Then build a dashboard and compare its dependencies with the one-file report. Move the generated site to a clean folder and test a relative chart path. An image pointing to the author’s working folder will fail this check."
+                  "directory_tool_ids": [
+                    "quarto"
+                  ]
                 },
                 {
                   "id": "publishing-further--jupyter-book",
@@ -149330,17 +149751,15 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Jupyter Book.",
-                    "items": [
-                      {
-                        "tool_id": "jupyter-book",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Keep the navigation, bibliography and generated assets together when distributing the site."
-                      }
-                    ]
-                  }
+                  "product": {
+                    "tool_id": "jupyter-book",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Keep the navigation, bibliography and generated assets together when distributing the site."
+                  },
+                  "directory_tool_ids": [
+                    "jupyter-book"
+                  ]
                 },
                 {
                   "id": "publishing-further--wordpress",
@@ -149363,22 +149782,14 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with WordPress.",
-                    "items": [
-                      {
-                        "tool_id": "wordpress",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Use a development site. Give editors a report selector and reserve script changes for the block maintainer."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "wordpress",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Use a development site. Give editors a report selector and reserve script changes for the block maintainer."
                   },
-                  "related_topics": [
-                    "publishing-further--drupal"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "wordpress"
                   ]
                 },
                 {
@@ -149402,22 +149813,14 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Drupal.",
-                    "items": [
-                      {
-                        "tool_id": "drupal",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Move the approved report link from a WordPress page to a Drupal block and verify visibility rules."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "drupal",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Move the approved report link from a WordPress page to a Drupal block and verify visibility rules."
                   },
-                  "related_topics": [
-                    "publishing-further--wagtail"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "drupal"
                   ]
                 },
                 {
@@ -149443,22 +149846,14 @@ window.atlasOffline = {
                       "environment": "local"
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Wagtail.",
-                    "items": [
-                      {
-                        "tool_id": "wagtail",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Build a development site and give editors a choice of approved reports."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "wagtail",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Build a development site and give editors a choice of approved reports."
                   },
-                  "related_topics": [
-                    "publishing-further--strapi"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "wagtail"
                   ]
                 },
                 {
@@ -149482,22 +149877,14 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Strapi.",
-                    "items": [
-                      {
-                        "tool_id": "strapi",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Inspect a published article’s JSON and fetch the authorised report through a separate endpoint."
-                      }
-                    ]
+                  "product": {
+                    "tool_id": "strapi",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Inspect a published article’s JSON and fetch the authorised report through a separate endpoint."
                   },
-                  "related_topics": [
-                    "publishing-further--fastapi"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
+                  "directory_tool_ids": [
+                    "strapi"
                   ]
                 },
                 {
@@ -149515,21 +149902,16 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Read the file and inspect the resulting records.",
-                    "items": [
-                      {
-                        "tool_id": "hyparquet",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Call parquetReadObjects with the Parquet buffer. Inspect the first record and preserve leading zeros in its code."
-                      }
-                    ]
+                  "practice_prompt": "Open Luxembourg Population and select Parquet. Choose Read Parquet to see how the embedded bytes become JavaScript records. Select Contern for 2026 and check 5,006 residents. Repeat in the JSON dashboard. Which lines change when you switch formats? The same growth function returns 6.15% in both. The embedded file is decoded in full once. Filtering to Contern reuses local records without requesting a remote byte range.",
+                  "product": {
+                    "tool_id": "hyparquet",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Call parquetReadObjects with the Parquet buffer. Inspect the first record and preserve leading zeros in its code."
                   },
-                  "related_lessons": [
-                    "apache_arrow_pyarrow_parquet"
-                  ],
-                  "practice_prompt": "Open Luxembourg Population and select Parquet. Choose Read Parquet to see how the embedded bytes become JavaScript records. Select Contern for 2026 and check 5,006 residents. Repeat in the JSON dashboard. Which lines change when you switch formats? The same growth function returns 6.15% in both. The embedded file is decoded in full once. Filtering to Contern reuses local records without requesting a remote byte range."
+                  "directory_tool_ids": [
+                    "hyparquet"
+                  ]
                 },
                 {
                   "id": "publishing-further--duckdb-wasm",
@@ -149566,22 +149948,20 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with DuckDB-Wasm.",
-                    "items": [
-                      {
-                        "tool_id": "duckdb-wasm",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Query the supplied Parquet file and compare the grouped totals with the published reference."
-                      }
-                    ]
+                  "practice_prompt": "Load the SQL engine on request. Check that changing the canton updates the query. Compare the national total with JavaScript and examine how the extra query ranks each canton separately. Check the selected canton against the grouped SQL query. Clearing the filter should restore all 100 municipalities and 690,959 residents.",
+                  "product": {
+                    "tool_id": "duckdb-wasm",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Query the supplied Parquet file and compare the grouped totals with the published reference."
                   },
-                  "related_lessons": [
-                    "apache_arrow_pyarrow_parquet",
-                    "duckdb"
+                  "directory_tool_ids": [
+                    "duckdb-wasm"
                   ],
-                  "practice_prompt": "Load the SQL engine on request. Check that changing the canton updates the query. Compare the national total with JavaScript and examine how the extra query ranks each canton separately. Check the selected canton against the grouped SQL query. Clearing the filter should restore all 100 municipalities and 690,959 residents."
+                  "practice_link": {
+                    "target": "duckdb",
+                    "phrase": "grouped SQL query"
+                  }
                 },
                 {
                   "id": "publishing-further--keycloak",
@@ -149611,24 +149991,16 @@ window.atlasOffline = {
                       "free": true
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Keycloak.",
-                    "items": [
-                      {
-                        "tool_id": "keycloak",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Use the development container for practice only. Configure production security separately."
-                      }
-                    ]
+                  "practice_prompt": "Create a local test realm and two users. Inspect their verified identity claims in a development client. Map the roles to different permitted branches at the report service and test a revoked role. After validating both identities, check the rows the report service returns. Removing the North role must change what the service supplies.",
+                  "product": {
+                    "tool_id": "keycloak",
+                    "environment": "local",
+                    "access": "Open source",
+                    "application": "Use the development container for practice only. Configure production security separately."
                   },
-                  "related_topics": [
-                    "publishing-further--reconcile"
-                  ],
-                  "related_lessons": [
-                    "automated_reporting"
-                  ],
-                  "practice_prompt": "Create a local test realm and two users. Inspect their verified identity claims in a development client. Map the roles to different permitted branches at the report service and test a revoked role. After validating both identities, check the rows the report service returns. Removing the North role must change what the service supplies."
+                  "directory_tool_ids": [
+                    "keycloak"
+                  ]
                 },
                 {
                   "id": "publishing-further--audiences",
@@ -149665,22 +150037,6 @@ window.atlasOffline = {
                       "environment": "cloud"
                     }
                   ],
-                  "tools": {
-                    "intro": "Try this with Apache Superset.",
-                    "items": [
-                      {
-                        "tool_id": "superset",
-                        "environment": "local",
-                        "access": "Open source",
-                        "application": "Compare a public aggregate with a scoped internal dashboard. Check the same definitions under each role.",
-                        "overview_id": "business-intelligence-further--superset"
-                      }
-                    ]
-                  },
-                  "related_topics": [
-                    "publishing-further--release",
-                    "publishing-further--reconcile"
-                  ],
                   "applications": [
                     {
                       "industry": "Healthcare operations",
@@ -149691,7 +150047,14 @@ window.atlasOffline = {
                       "description": "Studio managers compare their own paid passes with local capacity. The owner uses the combined 72% occupancy to decide where to add sessions."
                     }
                   ],
-                  "worked_example": "Publish one occupancy ratio to everyone and a branch breakdown to authorised managers. Inspect the public response to ensure it contains only the approved aggregate."
+                  "worked_example": "Publish one occupancy ratio to everyone and a branch breakdown to authorised managers. Inspect the public response to ensure it contains only the approved aggregate.",
+                  "directory_tool_ids": [
+                    "superset"
+                  ],
+                  "context_link": {
+                    "target": "publishing-further--reconcile",
+                    "label": "Verify access and totals before release"
+                  }
                 }
               ],
               "group_order": [
@@ -150007,7 +150370,21 @@ window.atlasOffline = {
               },
               "layout": "vector",
               "example": "A dashboard refreshed on 7 June includes observations only through 31 May. The latest data are seven days older than the refresh date."
-            }
+            },
+            "contextual_workflow": [
+              {
+                "stage": 6,
+                "application": "Test published filters and totals against the accepted results."
+              },
+              {
+                "stage": 7,
+                "application": "Show the data cut-off beside the report date."
+              }
+            ],
+            "workflow_stages": [
+              6,
+              7
+            ]
           },
           "hashtags": [
             "DataPublishing"
@@ -150538,14 +150915,17 @@ window.atlasOffline = {
         },
         "workflow_stages": [
           1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
+          7
+        ],
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Identify the task before selecting a tool."
+          },
+          {
+            "stage": 7,
+            "application": "Package the code and result so a reader can reproduce the analysis."
+          }
         ]
       },
       "other_tools": {
@@ -150848,7 +151228,21 @@ window.atlasOffline = {
           },
           "layout": "vector",
           "example": "A reproducible report can start with one SQL row per visit, use pandas to calculate waiting times and publish the chart with Quarto."
-        }
+        },
+        "contextual_workflow": [
+          {
+            "stage": 1,
+            "application": "Identify the required capability and licence constraints."
+          },
+          {
+            "stage": 8,
+            "application": "Compare tools by their supported workloads and deployment requirements."
+          }
+        ],
+        "workflow_stages": [
+          1,
+          8
+        ]
       },
       "formula_summary": {
         "title": "Formula recap",
@@ -155356,18 +155750,18 @@ window.atlasOffline = {
       "Licence"
     ]
   },
-  "tool_policy": "Select established platforms central to the subject. Do not list isolated commands, narrow calculators, tutorial sites or sample runtimes as platforms. Leave out a local table when it adds no practical choice. Use tool_catalogue roles to label the illustrated storage or integration roles in both tables. In local tables, paired_with groups two items in one row. Retain each product link, licence and application. Licence filters must match either product. The full directory always lists products independently with separate topic links. When a mainstream product is featured, consider its major practical alternatives, including established open-source options. Show comparable products together with distinct use cases and licences. Keep separate directory entries. Avoid filling a quota or adding unrelated competitors. Distinguish managed engines, interoperability and open-source alternatives by task. Check the relationship against official documentation. Compare alternatives by the task readers want to accomplish. State the common goal first. Include relevant open-source, locally runnable, commercial and managed options. Explain the difference each makes to the work. Label deployment separately from licence and cost. Give readers the information to choose. Never rank products or apply a fixed count per topic, provider, licence or environment. Exclude filler and duplicate links. Use the same task and comparable checks for competing products. Present editions and limitations explicitly. In concept lessons list alternatives without purchase advice. A product tutorial can focus on its named tool. Review each local recommendation against the learning objective, including Go Further and chapter introductions. Keep the named subject of a tutorial, a tool used substantively in a worked example, or a feature that teaches the concept or offers a distinct practical choice. A general ability to run code, query data, edit a workbook, host a file or export results is insufficient. Remove interchangeable suggestions. Omit tools entirely where no useful recommendation remains. Preserve independent readings, tutorial destinations and required packages. Use overview_id for a short introduction and reading list, and lesson_id for a full Atlas lesson. Label practice prompts separately from solved examples. Keep external guides attributed to their publishers.",
+  "tool_policy": "Select established platforms central to the subject. Do not list isolated commands, narrow calculators, tutorial sites or sample runtimes as platforms. Leave out a local table when it adds no practical choice. Use tool_catalogue roles to label the illustrated storage or integration roles in both tables. In local tables, paired_with groups two items in one row. Retain each product link, licence and application. Licence filters must match either product. The full directory always lists products independently with separate topic links. When a mainstream product is featured, consider its major practical alternatives, including established open-source options. Show comparable products together with distinct use cases and licences. Keep separate directory entries. Avoid filling a quota or adding unrelated competitors. Distinguish managed engines, interoperability and open-source alternatives by task. Check the relationship against official documentation. Compare alternatives by the task readers want to accomplish. State the common goal first. Include relevant open-source, locally runnable, commercial and managed options. Explain the difference each makes to the work. Label deployment separately from licence and cost. Give readers the information to choose. Never rank products or apply a fixed count per topic, provider, licence or environment. Exclude filler and duplicate links. Use the same task and comparable checks for competing products. Present editions and limitations explicitly. In concept lessons list alternatives without purchase advice. A product tutorial can focus on its named tool. Review each local recommendation against the learning objective, on main pages and chapter introductions. Keep the named subject of a tutorial, a tool used substantively in a worked example, or a feature that teaches the concept or offers a distinct practical choice. A general ability to run code, query data, edit a workbook, host a file or export results is insufficient. Remove interchangeable suggestions. Omit tools entirely where no useful recommendation remains. Preserve independent readings, tutorial destinations and required packages. Use overview_id for a short introduction and reading list, and lesson_id for a full Atlas lesson. Label practice prompts separately from solved examples. Keep external guides attributed to their publishers. Keep general references in the tool directory only. Further Reading articles have no tool lists. The directory uses directory_tool_ids as an internal cross-index.",
   "go_further_policy": {
     "minimum": 1,
     "maximum": 15,
-    "guidance": "Each Go Further section contains 1 to 15 relevant subjects. This range applies only to subjects. Each subject has three parts in order. 1) Name the technology, concept, method or tool in title. 2) In body, briefly define it and explain how it builds on the chapter. 3) Present External resources with direct links to learning material. Give priority to training for technologies already covered in the chapter. Keep these subjects in Further Reading unless the owner explicitly requests a new lesson. Define the subject before any application. Never use a business case or exercise as the subject. Present External resources immediately after the explanation. Keep the existing tool comparison as an optional disclosure at the bottom of External resources. Name the relevant feature and explain what a reader can accomplish with it. When tools overlap, explain their shared purpose and the practical difference. Prefer Python for programming tutorials. For every core and Further Reading resource list, compare the actual lesson with all sites in external_reference_sites. Include every verified, directly relevant resource that adds depth, including distinct treatments by the same partner. Do not impose a numerical cap on partner resources. Remove duplicate destinations, shallow restatements and irrelevant material. Keep specialist sources. Record inaccessible or inconclusive results separately. Do not infer that a missing link means the provider has no material. Render gap.topics[].tools.items in a compact Tools disclosure inside External resources, below the learning links. Resolve tool_id through tool_catalogue and prefer feature_name and feature_url when provided. Show application as the explanation and omit filters inside topic cards. Preserve headings and free/paid groupings. Check the book editions listed in reference_policy.books and relevant Wikipedia articles alongside every site in external_reference_sites for both core and Go Further lessons. Verify subject, edition, chapter and page before quoting a location. Check Wikipedia redirects, disambiguation and anchors. Link only when the source adds relevant detail. Include locally runnable open-source software alongside relevant commercial alternatives. Place local tutorials before managed alternatives. Include targeted Databricks, AWS, Azure and Google Cloud instructions when they explain a distinct deployment or operating choice. Keep the subject method-led. Label local and cloud options via environment on tools.items and readings. Free means access to the material. Distinguish account and usage costs. Do not mark reference or tool changes as blog updates. Compare alternatives by the task readers want to accomplish. State the common goal first. Include relevant open-source, locally runnable, commercial and managed options. Explain the difference each makes to the work. Label deployment separately from licence and cost. Give readers the information to choose. Never rank products or apply a fixed count per topic, provider, licence or environment. Exclude filler and duplicate links. Further Reading should motivate independent learning outside the Atlas. Start with the tools already introduced for the topic and chapter. Link directly to relevant worked tutorials, guided courses, case studies and book sections. State what readers will learn or build and which tool they will use. Include complementary routes with no quota per provider or tool. Distinguish access to the material from software licences and cloud charges. Skip installation-only pages, generic landing pages and bare command lists. Do not expand the tool catalogue to fill a reading list. Include standalone tool subjects in Further Reading when the chapter already introduces the tool and a reader can try a meaningful workflow. Use the product name as the subject title. Explain the connection to the chapter and link directly to practical learning material, sample data or a guided environment. Describe access requirements, free editions, trials and billable services accurately. A mention in a Tools table or a tutorial under a different subject does not count as a standalone tool subject. Preserve the 1 to 15 subject range including tool subjects. Use the optional topic id for direct navigation from the directory. Group each Further Reading section visibly by Concepts, Methods, Tools and technologies, and Business implementation. Set gap.topics[].group and render the nonempty headings in gap.group_order with one count per group. Keep related topics in teaching order inside each group. The 1 to 15 subject range applies to the whole chapter section. Check LinkedIn Learning and DataCamp for directly relevant lessons, including tool subjects, and never force a match. Keep direct tutorials in readings and subscription lessons in courses. Include Business implementation as the final Further Reading group. Title each subject with a transferable method, explain its purpose in body, then render applications[] in order. Display industry and description for each example, with matching learning materials in readings. Show how the data, action and decision differ across industries. Distinguish documented practice, vendor case studies and examples. Never present an illustrative result as a measured business outcome. Count these subjects within the chapter limit of 15.",
+    "guidance": "Each Go Further section contains 1 to 15 relevant subjects. This range applies only to subjects. Each subject has three parts in order. 1) Name the technology, concept, method or tool in title. 2) In body, briefly define it and explain how it builds on the chapter. 3) Present External resources with direct links to learning material. Give priority to training for technologies already covered in the chapter. Keep these subjects in Further Reading unless the owner explicitly requests a new lesson. Define the subject before any application. Never use a business case or exercise as the subject. Present External resources immediately after the explanation. Omit tool comparisons from Further Reading. Name the relevant feature and explain what a reader can accomplish with it. When tools overlap, explain their shared purpose and the practical difference. Prefer Python for programming tutorials. For every core and Further Reading resource list, compare the actual lesson with all sites in external_reference_sites. Include every verified, directly relevant resource that adds depth, including distinct treatments by the same partner. Do not impose a numerical cap on partner resources. Remove duplicate destinations, shallow restatements and irrelevant material. Keep specialist sources. Record inaccessible or inconclusive results separately. Do not infer that a missing link means the provider has no material. Use only curated article readings. Omit Tools and Tool references from every Further Reading article. Preserve headings and free/paid groupings. Check the book editions listed in reference_policy.books and relevant Wikipedia articles alongside every site in external_reference_sites for both core and Go Further lessons. Verify subject, edition, chapter and page before quoting a location. Check Wikipedia redirects, disambiguation and anchors. Link only when the source adds relevant detail. Include locally runnable open-source software alongside relevant commercial alternatives. Place local tutorials before managed alternatives. Include targeted Databricks, AWS, Azure and Google Cloud instructions when they explain a distinct deployment or operating choice. Keep the subject method-led. Use environment on product and readings for access context. Free means access to the material. Distinguish account and usage costs. Do not mark reference or tool changes as blog updates. Compare alternatives by the task readers want to accomplish. State the common goal first. Include relevant open-source, locally runnable, commercial and managed options. Explain the difference each makes to the work. Label deployment separately from licence and cost. Give readers the information to choose. Never rank products or apply a fixed count per topic, provider, licence or environment. Exclude filler and duplicate links. Further Reading should motivate independent learning outside the Atlas. Start with the tools already introduced for the topic and chapter. Link directly to relevant worked tutorials, guided courses, case studies and book sections. State what readers will learn or build and which tool they will use. Include complementary routes with no quota per provider or tool. Distinguish access to the material from software licences and cloud charges. Skip installation-only pages, generic landing pages and bare command lists. Do not expand the tool catalogue to fill a reading list. Include standalone tool subjects in Further Reading when the chapter already introduces the tool and a reader can try a meaningful workflow. Use the product name as the subject title. Explain the connection to the chapter and link directly to practical learning material, sample data or a guided environment. Describe access requirements, free editions, trials and billable services accurately. A mention in a Tools table or a tutorial under a different subject does not count as a standalone tool subject. Preserve the 1 to 15 subject range including tool subjects. Use the optional topic id for direct navigation from the directory. Group each Further Reading section visibly by Concepts, Methods, Tools and technologies, and Business implementation. Set gap.topics[].group and render the nonempty headings in gap.group_order without counts. Keep related topics in teaching order inside each group. The 1 to 15 subject range applies to the whole chapter section. Check LinkedIn Learning and DataCamp for directly relevant lessons, including tool subjects, and never force a match. Keep direct tutorials in readings and subscription lessons in courses. Include Business implementation as the final Further Reading group. Title each subject with a transferable method, explain its purpose in body, then render applications[] in order. Display industry and description for each example, with matching learning materials in readings. Show how the data, action and decision differ across industries. Distinguish documented practice, vendor case studies and examples. Never present an illustrative result as a measured business outcome. Count these subjects within the chapter limit of 15.",
     "group_order": [
       "Concepts",
       "Methods",
       "Tools and technologies",
       "Business implementation"
     ],
-    "navigation": "Use stable subject IDs for further_links, related_topics and overview_id. Link each subject back to lesson_id. Keep external links separate."
+    "navigation": "Keep lesson_id for ownership only. Use context_link or practice_link with a descriptive label and a verified target when it helps readers perform a specific task. No automatic parent or related lists."
   },
   "learning_path": [
     {
@@ -155471,8 +155865,7 @@ window.atlasOffline = {
     "card": {
       "fields": [
         "blog_category",
-        "editorial.date_label",
-        "date",
+        "sitemap_lastmod",
         "seo.h1",
         "editorial.blog_excerpt"
       ],
@@ -156263,41 +156656,41 @@ window.atlasOffline = {
       "data_analytics_introduction": "scientific_problem_formulation",
       "data_analytics_lifecycle": "exploratory_data_analysis",
       "open_data_sdmx": "data_engineering_introduction",
-      "analysis_overview": "scientific_problem_formulation",
+      "analysis_overview": "exploratory_data_analysis",
       "data_analysis_introduction": "exploratory_data_analysis",
       "business_question_to_decision": "scientific_problem_formulation",
-      "comparative_analysis_benchmarking": "exploratory_data_analysis",
+      "comparative_analysis_benchmarking": "data_quality_integration_harmonization",
       "trend_time_series_analysis": "exploratory_data_analysis",
-      "segmentation_cohort_analysis": "exploratory_data_analysis",
+      "segmentation_cohort_analysis": "data_quality_integration_harmonization",
       "diagnostic_analysis_business_drivers": "exploratory_data_analysis",
-      "decision_analysis_business_cases": "scientific_evaluation_interpretation",
+      "decision_analysis_business_cases": "scientific_problem_formulation",
       "data-analysis-further": "exploratory_data_analysis",
-      "bi_overview": "data_quality_integration_harmonization",
+      "bi_overview": "scientific_problem_formulation",
       "business_intelligence_introduction": "scientific_problem_formulation",
       "kpis_performance_measurement": "scientific_problem_formulation",
-      "time_intelligence": "exploratory_data_analysis",
-      "reports_dashboards_analytical_exploration": "visual_communication_storytelling",
-      "bi_governance_security": "pipeline_orchestration_reliability",
-      "bi_stack": "data_quality_integration_harmonization",
-      "business-intelligence-further": "visual_communication_storytelling",
+      "time_intelligence": "data_quality_integration_harmonization",
+      "reports_dashboards_analytical_exploration": "exploratory_data_analysis",
+      "bi_governance_security": "scientific_problem_formulation",
+      "bi_stack": "data_engineering_introduction",
+      "business-intelligence-further": "scientific_problem_formulation",
       "data_science_introduction": "scientific_problem_formulation",
       "scientific_problem_formulation": "scientific_problem_formulation",
       "scientific_investigation": "scientific_problem_formulation",
       "data_mining": "exploratory_data_analysis",
-      "ds_machine_learning": "statistical_modelling_intro",
+      "ds_machine_learning": "scientific_problem_formulation",
       "scientific_evaluation_interpretation": "scientific_evaluation_interpretation",
       "data-science-further": "scientific_problem_formulation",
       "data_engineering_introduction": "data_engineering_introduction",
       "data-engineering-further": "data_engineering_introduction",
-      "architecture_overview": "data_engineering_introduction",
+      "architecture_overview": "scientific_problem_formulation",
       "data_engineering_architecture": "data_engineering_introduction",
       "oltp_vs_olap": "data_engineering_introduction",
       "data_structures_storage_formats": "data_engineering_introduction",
       "apache_arrow_pyarrow_parquet": "data_engineering_introduction",
-      "big_data": "data_engineering_introduction",
+      "big_data": "scientific_problem_formulation",
       "database_overview": "data_engineering_introduction",
-      "nosql": "data_engineering_introduction",
-      "cap_theorem": "data_engineering_introduction",
+      "nosql": "scientific_problem_formulation",
+      "cap_theorem": "scientific_problem_formulation",
       "newsql": "data_engineering_introduction",
       "warehouses_lakes_lakehouses": "data_engineering_introduction",
       "pipelines_overview": "data_engineering_introduction",
@@ -156305,151 +156698,170 @@ window.atlasOffline = {
       "import_sdmx": "data_engineering_introduction",
       "batch_streaming_incremental_processing": "data_engineering_introduction",
       "distributed_data_processing": "data_engineering_introduction",
-      "pipeline_orchestration_reliability": "data_quality_integration_harmonization",
-      "platform_design_overview": "data_engineering_introduction",
+      "pipeline_orchestration_reliability": "scientific_problem_formulation",
+      "platform_design_overview": "scientific_problem_formulation",
       "data_governance_metadata_lineage": "data_engineering_introduction",
-      "analytical_architecture_performance": "pipeline_orchestration_reliability",
-      "modern_data_stacks": "pipeline_orchestration_reliability",
-      "exploratory_data_analysis": "data_quality_integration_harmonization",
+      "analytical_architecture_performance": "scientific_problem_formulation",
+      "modern_data_stacks": "data_engineering_introduction",
+      "exploratory_data_analysis": "exploratory_data_analysis",
       "data_quality_integration_harmonization": "data_quality_integration_harmonization",
       "data_cleaning": "data_quality_integration_harmonization",
       "feature_engineering": "data_quality_integration_harmonization",
       "feature_preparation": "data_quality_integration_harmonization",
-      "data-preparation-further": "data_quality_integration_harmonization",
+      "data-preparation-further": "data_engineering_introduction",
       "statistics_overview": "scientific_problem_formulation",
-      "stat-further": "scientific_evaluation_interpretation",
+      "stat-further": "statistical_modelling_intro",
       "descriptive_statistics_intro": "exploratory_data_analysis",
       "descriptive_statistics": "exploratory_data_analysis",
       "distribution_shape": "exploratory_data_analysis",
-      "robust_statistics": "exploratory_data_analysis",
+      "robust_statistics": "data_quality_integration_harmonization",
       "covariance_correlation": "exploratory_data_analysis",
-      "probability_intro": "scientific_evaluation_interpretation",
-      "probability_fundamentals": "scientific_evaluation_interpretation",
-      "conditional_probability": "scientific_evaluation_interpretation",
-      "bayes_theorem": "scientific_evaluation_interpretation",
-      "random_variables": "scientific_evaluation_interpretation",
-      "probability_distribution_functions": "scientific_evaluation_interpretation",
-      "probability_distributions": "scientific_evaluation_interpretation",
-      "statistical_reference_distributions": "scientific_evaluation_interpretation",
-      "inference_intro": "scientific_evaluation_interpretation",
+      "probability_intro": "scientific_problem_formulation",
+      "probability_fundamentals": "scientific_problem_formulation",
+      "conditional_probability": "exploratory_data_analysis",
+      "bayes_theorem": "statistical_modelling_intro",
+      "random_variables": "statistical_modelling_intro",
+      "probability_distribution_functions": "statistical_modelling_intro",
+      "probability_distributions": "exploratory_data_analysis",
+      "statistical_reference_distributions": "statistical_modelling_intro",
+      "inference_intro": "data_engineering_introduction",
       "sampling_methods": "scientific_problem_formulation",
-      "sampling_distributions_standard_error": "scientific_evaluation_interpretation",
-      "large_numbers_clt": "scientific_evaluation_interpretation",
-      "bootstrapping_confidence_intervals": "scientific_evaluation_interpretation",
+      "sampling_distributions_standard_error": "data_engineering_introduction",
+      "large_numbers_clt": "exploratory_data_analysis",
+      "bootstrapping_confidence_intervals": "statistical_modelling_intro",
       "testing_intro": "scientific_problem_formulation",
-      "hypothesis_testing": "scientific_evaluation_interpretation",
+      "hypothesis_testing": "scientific_problem_formulation",
       "statistical_power_effect_size": "scientific_problem_formulation",
       "experimental_design": "scientific_problem_formulation",
-      "comparing_two_means": "scientific_evaluation_interpretation",
-      "comparing_proportions": "scientific_evaluation_interpretation",
-      "chi_square_tests": "scientific_evaluation_interpretation",
-      "anova": "scientific_evaluation_interpretation",
-      "nonparametric_tests": "scientific_evaluation_interpretation",
+      "comparing_two_means": "scientific_problem_formulation",
+      "comparing_proportions": "data_quality_integration_harmonization",
+      "chi_square_tests": "exploratory_data_analysis",
+      "anova": "exploratory_data_analysis",
+      "nonparametric_tests": "data_quality_integration_harmonization",
       "ab_testing": "scientific_problem_formulation",
-      "statistical_test_selection": "scientific_evaluation_interpretation",
+      "statistical_test_selection": "scientific_problem_formulation",
       "statistical_modelling_intro": "statistical_modelling_intro",
-      "linear_regression": "statistical_modelling_intro",
+      "linear_regression": "exploratory_data_analysis",
       "regression_inference": "statistical_modelling_intro",
-      "regression_diagnostics": "statistical_modelling_intro",
+      "regression_diagnostics": "exploratory_data_analysis",
       "multiple_linear_regression": "statistical_modelling_intro",
       "data_visualization_principles": "exploratory_data_analysis",
-      "data-visualization-further": "visual_communication_storytelling",
-      "visual_design_overview": "visual_communication_storytelling",
-      "visual_encoding": "visual_communication_storytelling",
-      "scales_axes": "visual_communication_storytelling",
+      "data-visualization-further": "exploratory_data_analysis",
+      "visual_design_overview": "scientific_problem_formulation",
+      "visual_encoding": "exploratory_data_analysis",
+      "scales_axes": "exploratory_data_analysis",
       "colour_accessibility": "visual_communication_storytelling",
-      "misleading_visualizations": "visual_communication_storytelling",
-      "specialised_views_overview": "visual_communication_storytelling",
-      "multivariate_visualization": "visual_communication_storytelling",
+      "misleading_visualizations": "scientific_evaluation_interpretation",
+      "specialised_views_overview": "scientific_problem_formulation",
+      "multivariate_visualization": "exploratory_data_analysis",
       "visualizing_uncertainty": "scientific_evaluation_interpretation",
-      "geographical_visualization": "visual_communication_storytelling",
-      "interactive_views_overview": "visual_communication_storytelling",
-      "visualization_stack": "visual_communication_storytelling",
+      "geographical_visualization": "data_quality_integration_harmonization",
+      "interactive_views_overview": "exploratory_data_analysis",
+      "visualization_stack": "scientific_problem_formulation",
       "interactive_visualization": "exploratory_data_analysis",
-      "dashboard_apps": "visual_communication_storytelling",
-      "visual_communication_storytelling": "visual_communication_storytelling",
-      "data_modelling_overview": "data_engineering_introduction",
+      "dashboard_apps": "scientific_problem_formulation",
+      "visual_communication_storytelling": "scientific_evaluation_interpretation",
+      "data_modelling_overview": "scientific_problem_formulation",
       "relational_data_modelling": "data_engineering_introduction",
-      "relationships_cardinality": "data_engineering_introduction",
+      "relationships_cardinality": "data_quality_integration_harmonization",
       "dimensional_semantic_data_modelling": "data_quality_integration_harmonization",
-      "dimensions_measures_calculation_context": "data_quality_integration_harmonization",
-      "measure_additivity": "data_quality_integration_harmonization",
-      "historical_data_change_management": "data_quality_integration_harmonization",
+      "dimensions_measures_calculation_context": "scientific_problem_formulation",
+      "measure_additivity": "scientific_problem_formulation",
+      "historical_data_change_management": "data_engineering_introduction",
       "data-modelling-further": "data_quality_integration_harmonization",
-      "ai_ml_hierarchy": "statistical_modelling_intro",
+      "ai_ml_hierarchy": "scientific_problem_formulation",
       "machine-learning-further": "statistical_modelling_intro",
       "training_overview": "data_quality_integration_harmonization",
-      "ml_features_training": "data_quality_integration_harmonization",
-      "training_validation_testing": "data_quality_integration_harmonization",
+      "ml_features_training": "scientific_problem_formulation",
+      "training_validation_testing": "statistical_modelling_intro",
       "machine_learning_pipelines_data_leakage": "data_quality_integration_harmonization",
-      "supervised_overview": "statistical_modelling_intro",
+      "supervised_overview": "data_engineering_introduction",
       "logistic_regression": "statistical_modelling_intro",
-      "distance_measures_knn": "statistical_modelling_intro",
+      "distance_measures_knn": "data_quality_integration_harmonization",
       "decision_trees_ensemble": "statistical_modelling_intro",
-      "evaluation_overview": "scientific_evaluation_interpretation",
+      "evaluation_overview": "scientific_problem_formulation",
       "model_evaluation": "scientific_evaluation_interpretation",
       "classification_thresholds_roc": "scientific_evaluation_interpretation",
-      "generalization_optimization": "scientific_evaluation_interpretation",
+      "generalization_optimization": "statistical_modelling_intro",
       "unsupervised_overview": "exploratory_data_analysis",
-      "clustering": "exploratory_data_analysis",
-      "density_based_clustering": "exploratory_data_analysis",
-      "hierarchical_clustering": "exploratory_data_analysis",
-      "dimensionality_reduction": "exploratory_data_analysis",
+      "clustering": "data_quality_integration_harmonization",
+      "density_based_clustering": "statistical_modelling_intro",
+      "hierarchical_clustering": "statistical_modelling_intro",
+      "dimensionality_reduction": "data_quality_integration_harmonization",
       "nonlinear_dimensionality_reduction": "exploratory_data_analysis",
-      "reinforcement_learning": "statistical_modelling_intro",
-      "deep_learning_overview": "statistical_modelling_intro",
+      "reinforcement_learning": "scientific_problem_formulation",
+      "deep_learning_overview": "data_quality_integration_harmonization",
       "neural_networks": "statistical_modelling_intro",
       "deep_learning": "statistical_modelling_intro",
-      "computer_vision_cnn": "statistical_modelling_intro",
-      "recurrent_neural_networks": "statistical_modelling_intro",
-      "generative_overview": "statistical_modelling_intro",
-      "natural_language_processing": "statistical_modelling_intro",
-      "transformers": "statistical_modelling_intro",
+      "computer_vision_cnn": "data_quality_integration_harmonization",
+      "recurrent_neural_networks": "data_quality_integration_harmonization",
+      "generative_overview": "scientific_problem_formulation",
+      "natural_language_processing": "data_quality_integration_harmonization",
+      "transformers": "data_quality_integration_harmonization",
       "large_language_models": "statistical_modelling_intro",
-      "generative_ai": "statistical_modelling_intro",
-      "conversational_ai": "statistical_modelling_intro",
-      "testing_intent_classification": "scientific_evaluation_interpretation",
-      "hugging_face_ecosystem": "statistical_modelling_intro",
-      "ml_systems_overview": "pipeline_orchestration_reliability",
-      "ml_stack": "pipeline_orchestration_reliability",
-      "mlops_lifecycle": "scientific_evaluation_interpretation",
-      "python_basics": "visual_communication_storytelling",
-      "python_advanced": "visual_communication_storytelling",
+      "generative_ai": "scientific_problem_formulation",
+      "conversational_ai": "scientific_problem_formulation",
+      "testing_intent_classification": "data_engineering_introduction",
+      "hugging_face_ecosystem": "scientific_problem_formulation",
+      "ml_systems_overview": "visual_communication_storytelling",
+      "ml_stack": "scientific_problem_formulation",
+      "mlops_lifecycle": "statistical_modelling_intro",
+      "python_basics": "data_quality_integration_harmonization",
+      "python_advanced": "data_quality_integration_harmonization",
       "numpy": "data_quality_integration_harmonization",
-      "pandas_sampling": "data_quality_integration_harmonization",
+      "pandas_sampling": "data_engineering_introduction",
       "pandas_advanced": "data_quality_integration_harmonization",
       "web_api_data_import": "data_engineering_introduction",
-      "matplotlib_seaborn": "visual_communication_storytelling",
+      "matplotlib_seaborn": "exploratory_data_analysis",
       "scipy": "statistical_modelling_intro",
       "statsmodels": "statistical_modelling_intro",
-      "scikit_learn": "statistical_modelling_intro",
+      "scikit_learn": "data_quality_integration_harmonization",
       "python_package_development": "visual_communication_storytelling",
       "python-overview": "data_engineering_introduction",
-      "python-further": "visual_communication_storytelling",
-      "sql_basics": "data_engineering_introduction",
-      "sql_advanced": "data_engineering_introduction",
+      "python-further": "data_engineering_introduction",
+      "sql_basics": "data_quality_integration_harmonization",
+      "sql_advanced": "data_quality_integration_harmonization",
       "sql-overview": "data_engineering_introduction",
-      "sql-further": "visual_communication_storytelling",
-      "git_fundamentals": "pipeline_orchestration_reliability",
-      "git_intermediate": "pipeline_orchestration_reliability",
-      "git-overview": "pipeline_orchestration_reliability",
+      "sql-further": "data_engineering_introduction",
+      "git_fundamentals": "data_quality_integration_harmonization",
+      "git_intermediate": "data_quality_integration_harmonization",
+      "git-overview": "visual_communication_storytelling",
       "git-further": "visual_communication_storytelling",
-      "notebook_publication": "visual_communication_storytelling",
-      "scientific_publishing": "visual_communication_storytelling",
-      "cms_architectures": "visual_communication_storytelling",
+      "notebook_publication": "scientific_evaluation_interpretation",
+      "scientific_publishing": "data_quality_integration_harmonization",
+      "cms_architectures": "scientific_problem_formulation",
       "report_integration": "visual_communication_storytelling",
-      "browser_analytics": "visual_communication_storytelling",
-      "parquet_dashboard_performance": "visual_communication_storytelling",
-      "embedded_bi": "visual_communication_storytelling",
-      "enterprise_integration": "pipeline_orchestration_reliability",
-      "report_migration": "pipeline_orchestration_reliability",
-      "publishing-overview": "visual_communication_storytelling",
-      "publishing-further": "visual_communication_storytelling",
+      "browser_analytics": "data_engineering_introduction",
+      "parquet_dashboard_performance": "data_engineering_introduction",
+      "embedded_bi": "scientific_problem_formulation",
+      "enterprise_integration": "scientific_problem_formulation",
+      "report_migration": "scientific_evaluation_interpretation",
+      "publishing-overview": "scientific_problem_formulation",
+      "publishing-further": "scientific_evaluation_interpretation",
       "tools-overview": "scientific_problem_formulation",
-      "other-tools": "visual_communication_storytelling",
-      "time_series_forecasting": "statistical_modelling_intro",
+      "other-tools": "scientific_problem_formulation",
+      "time_series_forecasting": "scientific_problem_formulation",
       "automated_reporting": "visual_communication_storytelling",
-      "duckdb": "data_engineering_introduction"
+      "duckdb": "data_engineering_introduction",
+      "data_sources_preparation_exploration": "data_engineering_introduction",
+      "planning_data_collection": "scientific_problem_formulation",
+      "group_comparisons_reverse": "exploratory_data_analysis",
+      "time_series_visualization": "data_quality_integration_harmonization",
+      "time_series_analysis": "scientific_problem_formulation",
+      "time_series_preparation": "data_quality_integration_harmonization",
+      "temporal_dependence": "exploratory_data_analysis",
+      "stationarity_differencing": "exploratory_data_analysis",
+      "autocorrelation_pacf": "exploratory_data_analysis",
+      "time_series_decomposition": "exploratory_data_analysis",
+      "exponential_smoothing": "statistical_modelling_intro",
+      "arima_models": "statistical_modelling_intro",
+      "prediction_intervals": "scientific_evaluation_interpretation",
+      "temporal_features": "data_quality_integration_harmonization",
+      "ml_forecasting": "statistical_modelling_intro",
+      "sequence_forecasting": "data_quality_integration_harmonization",
+      "temporal_backtesting": "data_quality_integration_harmonization",
+      "forecast_accuracy": "scientific_evaluation_interpretation",
+      "time_series_anomalies": "exploratory_data_analysis"
     },
     "labels": {
       "scientific_problem_formulation": "Define & plan",
@@ -156604,7 +157016,7 @@ window.atlasOffline = {
         "colour": "#b5e3fb"
       }
     ],
-    "navigator": "stage_grid"
+    "navigator": "contextual"
   },
   "example_groups": [
     {
@@ -156661,5 +157073,166 @@ window.atlasOffline = {
         "sitemap_lastmod_on": "2026-12-24"
       }
     }
+  },
+  "implementation_guides": {
+    "bi": {
+      "analyse": [
+        [
+          "notebook_publication",
+          "Jupyter"
+        ],
+        [
+          "python-overview",
+          "Python"
+        ],
+        [
+          "pandas_sampling",
+          "Pandas"
+        ],
+        [
+          "sql_basics",
+          "SQL"
+        ]
+      ],
+      "present": [
+        [
+          "scientific_publishing",
+          "Quarto"
+        ],
+        [
+          "python-overview",
+          "Python"
+        ],
+        [
+          "report_integration",
+          "HTML reports"
+        ]
+      ],
+      "compare-js": [
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ],
+        [
+          "data_structures_storage_formats",
+          "JSON"
+        ]
+      ],
+      "compare-parquet": [
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ],
+        [
+          "apache_arrow_pyarrow_parquet",
+          "Parquet"
+        ],
+        [
+          "parquet_dashboard_performance",
+          "Performance"
+        ]
+      ],
+      "explore": [
+        [
+          "duckdb",
+          "DuckDB"
+        ],
+        [
+          "sql_advanced",
+          "SQL"
+        ],
+        [
+          "apache_arrow_pyarrow_parquet",
+          "Parquet"
+        ],
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ]
+      ]
+    },
+    "ds": {
+      "analyse": [
+        [
+          "notebook_publication",
+          "Jupyter"
+        ],
+        [
+          "python-overview",
+          "Python"
+        ],
+        [
+          "scikit_learn",
+          "Scikit-learn"
+        ],
+        [
+          "temporal_backtesting",
+          "Backtesting"
+        ]
+      ],
+      "present": [
+        [
+          "scientific_publishing",
+          "Quarto"
+        ],
+        [
+          "python-overview",
+          "Python"
+        ],
+        [
+          "report_integration",
+          "HTML reports"
+        ]
+      ],
+      "compare-js": [
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ],
+        [
+          "data_structures_storage_formats",
+          "JSON"
+        ]
+      ],
+      "compare-parquet": [
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ],
+        [
+          "apache_arrow_pyarrow_parquet",
+          "Parquet"
+        ],
+        [
+          "parquet_dashboard_performance",
+          "Performance"
+        ]
+      ],
+      "explore": [
+        [
+          "duckdb",
+          "DuckDB"
+        ],
+        [
+          "sql_advanced",
+          "SQL"
+        ],
+        [
+          "apache_arrow_pyarrow_parquet",
+          "Parquet"
+        ],
+        [
+          "browser_analytics",
+          "Browser JavaScript"
+        ]
+      ]
+    }
+  },
+  "date_display": {
+    "label": "Last updated:",
+    "format": "DD.MM.YYYY",
+    "source": "sitemap_lastmod_on",
+    "fallback_if_missing": "last_major_update_on",
+    "omit_if_undated": true
   }
 };

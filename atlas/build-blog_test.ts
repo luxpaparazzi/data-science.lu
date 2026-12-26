@@ -57,7 +57,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
     differentStatus.editorial.blog_status = "updated";
     await write("assets/data_atlas/infographics.json", JSON.stringify({
       blog_policy: { include_statuses: ["new", "updated"], card: {
-        fields: ["blog_category", "editorial.date_label", "date", "seo.h1", "editorial.blog_excerpt"],
+        fields: ["blog_category", "sitemap_lastmod", "seo.h1", "editorial.blog_excerpt"],
         max_keywords: 0, max_hashtags: 0, show_image: false, show_status: false,
       } },
       root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],

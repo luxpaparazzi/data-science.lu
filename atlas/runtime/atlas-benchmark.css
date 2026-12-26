@@ -18,6 +18,14 @@
 #content .atlas-benchmark details { padding: .6rem 0; }
 #content .atlas-benchmark summary { cursor: pointer; color: #006964; font-weight: 700; }
 #content .atlas-benchmark-related { margin: 1rem 0; overflow-wrap: anywhere; }
+#content details.atlasBenchmark { display: block; width: 100%; min-width: 0; margin: .85rem 0; padding: 0; border: 1px solid #c3dedb; border-radius: .42rem; background: white; color: #15394f; }
+#content details.atlasBenchmark > summary { display: flex; align-items: center; gap: .7em; list-style: none; padding: .78rem .98rem; cursor: pointer; background: #e4f4f1; color: #075e59; font-size: 1rem; font-weight: 650; line-height: 1.45; border-radius: .36rem; overflow-wrap: anywhere; }
+#content details.atlasBenchmark > summary::-webkit-details-marker { display: none; }
+#content details.atlasBenchmark > summary::before { content: ""; flex: none; width: .44em; height: .44em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+#content details.atlasBenchmark[open] > summary::before { transform: rotate(45deg) translate(-1px,-1px); }
+#content details.atlasBenchmark > summary:hover { background: #d6eeeb; }
+#content details.atlasBenchmark > summary:focus-visible { outline: 2px solid #007069; outline-offset: -3px; }
+#content details.atlasBenchmark iframe { display: block; width: 100%; height: 72vh; border: 0; }
 @media (max-width: 600px) {
   #content .atlas-benchmark-table, #content .atlas-benchmark-table tbody { display: block; width: 100%; }
   #content .atlas-benchmark-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

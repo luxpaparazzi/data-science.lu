@@ -1,4 +1,5 @@
 <h1>ML Pipelines and Data Leakage</h1>
-<small class="atlas-date">Updated <time datetime="2026-12-24">2026-12-24</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
 <p>Follow a prediction from training to testing. Learn how using test records in data preparation or including a future observation can distort an evaluation.</p>
 <div class="shortEvidence"><p>Fit imputation, scaling and feature selection inside each training fold. Apply those fitted steps to its validation fold. Even a transformation that ignores the target can leak information. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn · Common pitfalls</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Place imputation and scaling inside the fitted pipeline.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Refit preprocessing within each fold to avoid leakage.</dd></dl></section>

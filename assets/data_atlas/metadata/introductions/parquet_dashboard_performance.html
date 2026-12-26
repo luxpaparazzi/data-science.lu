@@ -1,3 +1,5 @@
 <h1>Parquet and Dashboard Performance</h1>
-<small class="atlas-date">First recorded <time datetime="2026-12-22">2026-12-22</time></small>
+
 <p>Parquet stores data in column chunks within row groups. Readers can use metadata to avoid reading portions that cannot contribute to a query.</p>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Store the dashboard extract as columns in Parquet.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Measure initial download and decoding separately from later filter operations.</dd></dl></section>
+<div class="methodDest"><strong>Luxembourg Population demos</strong> <a href="https://www.data-science.lu/demos/luxembourg-population/#compare-parquet">Luxembourg Population (BI) · JS + Parquet</a> · <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/#compare-parquet">Luxembourg Population (DS/ML) · JS + Parquet</a></div>

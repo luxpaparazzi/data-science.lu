@@ -102,7 +102,7 @@ def check_outputs(root, current):
             raise ValueError(f'{key} sitemap change requires review')
         head = (folder / 'heads' / (key + '.html')).read_text(encoding='utf-8')
         intro = (folder / 'introductions' / (key + '.html')).read_text(encoding='utf-8')
-        if date_line(e) not in intro:
+        if date_line(e) not in intro or intro.count('class="atlas-date"') != int(bool(urls[page['seo']['canonical_url']])):
             raise ValueError(f'{key} visible date change requires review')
         for field, stamp in [('modified', m), ('published', e.get('published_on'))]:
             prefix = f'property="article:{field}_time"'
@@ -114,11 +114,11 @@ def check_outputs(root, current):
 
 
 def date_line(e):
-    day = e['last_major_update_on'] or e['created_on']
-    label = e['date_label']
-    if label == 'New':
-        label = 'Published' if e.get('published_on') == day else 'First recorded'
-    return f'<small class="atlas-date">{label} <time datetime="{day}">{day}</time></small>'
+    day = e.get('sitemap_lastmod_on', e['last_major_update_on'])
+    if not day:
+        return ''
+    shown = date.fromisoformat(day).strftime('%d.%m.%Y')
+    return f'<small class="atlas-date">Last updated: <time datetime="{day}">{shown}</time></small>'
 
 
 def preflight(root, current, walk):

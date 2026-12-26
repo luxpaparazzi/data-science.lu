@@ -579,3 +579,13 @@ $('clear').onclick = () => {
   $('load').focus();
 };
 setLayer('browser');
+
+// Inline viewers inherit the Atlas heading. Keep standalone pages independent.
+if (window.parent !== window && new URLSearchParams(location.search).get('embed') === 'atlas') {
+  document.documentElement.classList.add('atlasEmbedded');
+  for (const a of document.querySelectorAll('a[href]:not([download])')) {
+    if (a.getAttribute('href').startsWith('#')) continue;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+}

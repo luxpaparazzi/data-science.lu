@@ -21,8 +21,8 @@ export function createRunner(db, con, atlasRoot) {
     await db.registerFileBuffer(name, bytes);
   }
 
-  return async function run(demo, sql) {
-    const dependencies = {csv: ['csv'], parquet: ['parquet'], check: ['csv', 'parquet']};
+  return async function run(demo, sql, setup = '') {
+    const dependencies = {patients: [], csv: ['csv'], parquet: ['parquet'], check: ['csv', 'parquet']};
     if (!Object.hasOwn(dependencies, demo)) throw Error('Unknown example');
     for (const key of dependencies[demo]) {
       if (!pending.has(key)) {
@@ -32,6 +32,10 @@ export function createRunner(db, con, atlasRoot) {
         }));
       }
       await pending.get(key);
+    }
+    if (demo === 'patients') {
+      if (!setup.trim()) throw Error('Provide the patient table in Setup.');
+      await con.query(setup);
     }
     const result = await con.query(sql);
     return result.toArray().map(row => Object.fromEntries(

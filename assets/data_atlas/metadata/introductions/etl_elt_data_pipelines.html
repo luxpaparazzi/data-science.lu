@@ -1,4 +1,5 @@
 <h1>ETL, ELT and Data Pipelines</h1>
-<small class="atlas-date">Updated <time datetime="2026-12-19">2026-12-19</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>Both pipelines extract records from a source and produce data for analysis. ETL transforms records before loading the destination. ELT loads them first and transforms them inside that system.</p>
 <div class="shortEvidence"><p>Transforming before or after loading changes where checks run. Compare keys, row counts and totals after the transformation. Repeating a failed load should give the same result as one successful run. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://aws.amazon.com/what-is/etl/">AWS · ETL</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Extract records and identify where transformations will run.</dd><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Verify row counts before and after the load.</dd></dl></section>

@@ -1461,3 +1461,8 @@ header h1 {
   overflow-wrap: anywhere;
 }
 #tip strong { color: #075d59; margin-right: .65rem; }
+
+#dash #tip:not([hidden]), #tip:not([hidden]){display:block;white-space:normal;height:auto;max-height:none;overflow:visible}
+#tip .techDocs{display:inline-flex;flex-wrap:wrap;gap:.22rem .8rem;max-width:100%;margin-left:1rem;font-weight:600;align-items:baseline}
+#tip .techDocs a{color:#006863;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:980px){#tip .techDocs{display:flex;margin:.35rem 0 0;gap:.4rem .8rem}}

@@ -1,4 +1,6 @@
 <h1>SQL Basics</h1>
-<small class="atlas-date">Updated <time datetime="2026-12-19">2026-12-19</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>Read a query in logical stages to understand why a result contains particular rows. The physical execution plan can use a different order.</p>
 <div class="shortEvidence"><p>COUNT(*) counts every row. COUNT(delivery_date) counts only rows with a recorded delivery date. The difference matters when a report includes orders still in transit. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://sqlite.org/lang_aggfunc.html">SQLite · Aggregate functions</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Filter records with WHERE before grouping them.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Calculate a total for each group with GROUP BY.</dd></dl></section>
+<div class="methodDest"><strong>Luxembourg Population demos</strong> <a href="https://www.data-science.lu/demos/luxembourg-population/#analyse">Luxembourg Population (BI) · Jupyter Notebook</a></div>

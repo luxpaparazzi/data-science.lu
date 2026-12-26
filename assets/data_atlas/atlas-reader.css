@@ -289,11 +289,10 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .where{display:inline-block;font-size:.78rem;color:#006157;background:#ddf4ed;padding:.1rem .35rem;border-radius:.25rem;margin:0 .45rem .15rem 0;font-weight:650}
 #content .where.cloud{background:#e8eefb;color:#324d88}
 #content .cloudNote{margin:.5rem .3rem .8rem;font-size:.9rem;color:#3b5365}
-#content .nextstudy h2.studyGroup{display:flex;align-items:center;justify-content:space-between;background:#e5eff6;color:#153952;font-size:1.16rem;font-weight:700;line-height:1.35;padding:.55rem .9rem;margin:1.5rem .7rem .35rem;border:0;border-left:.3rem solid #28b9ab;border-radius:.42rem;break-after:avoid}
+#content .nextstudy h2.studyGroup{display:block;background:#e1edf6;color:#153952;font-size:25px;font-weight:700;line-height:1.28;padding:.7rem 1rem;margin:2rem .7rem .75rem;border:0;border-left:5px solid #087c79;border-radius:.35rem;break-after:avoid;overflow-wrap:anywhere}
 #content .nextstudy h2.studyGroup:first-child{margin-top:.7rem}
-#content .nextstudy h2.studyGroup span{font-size:.92rem;color:inherit}
-#content .nextstudy h2.studyGroup[data-group="Tools and technologies"]{background:#e7f3f1;color:#075e5a}
-#content .nextstudy h2.studyGroup[data-group="Business implementation"]{background:#f2eff8;color:#503b73;border-color:#b99ce0}
+#content .contextLink a{display:inline-block;max-width:100%;line-height:1.45;color:#006962;text-decoration:underline;text-underline-offset:.15em;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:700px){#content .nextstudy h2.studyGroup{font-size:21px;padding:.65rem .75rem;margin:1.65rem .4rem .6rem}}
 #content .nextstudy .industryPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.8rem;margin:.75rem 0 1rem}
 #content .nextstudy .industryPair>div{background:white;border-top:3px solid #765991;padding:.8rem;border-radius:.32rem;min-width:0}
 #content .nextstudy .industryPair h4{font-size:1rem;color:#523778;margin:0}
@@ -315,8 +314,8 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .benchCard p{font-size:.98rem;line-height:1.5;margin:.65rem 0}
 #content .benchCard .bNote{font-size:.91rem;color:#35546a}
 #content .benchCard .bLinks{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
-#content .benchCard .bLinks a{padding:.52rem .76rem;background:white;border:1px solid #a4cbd0;border-radius:.4rem;font-weight:650;font-size:.95rem;overflow-wrap:anywhere}
-#content .benchCard .bLinks a:first-child{background:#056964;color:white;border-color:#056964}
+
+
 #content .benchTable{width:100%;border-collapse:collapse;font: .98rem/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:white;margin:.6rem 0}
 #content .benchTable th,#content .benchTable td{padding:.45rem .64rem;text-align:right;border-bottom:1px solid #d5e5ea}
 #content .benchTable th:first-child{text-align:left}
@@ -738,3 +737,37 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 
 #content .shortEvidence p+p{margin-top:.55rem}
 #content .toolHint{font-size:.82em;font-weight:400}
+
+#content .contextWorkflow{margin:1.35rem 0 1.65rem;border-top:3px solid #08786d;padding-top:.7rem;line-height:1.48;color:#16394e;container-type:inline-size}
+#content .contextWorkflow h2{margin:0 0 .45rem;font-size:1.2rem;color:#15394f}
+#content .contextWorkflow dl{margin:0}
+#content .contextWorkflow dl>div{display:grid;grid-template-columns: minmax(12rem,23%) minmax(0,1fr);gap:1rem;border-top:1px solid #c5dbe2;padding:.65rem .5rem}
+#content .contextWorkflow dt,#content .contextWorkflow a{font-weight:650;color:#006962}
+#content .contextWorkflow dt a:after{content:' →'}
+#content .contextWorkflow dd{margin:0}
+#content .methodDest{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;background:#eaf5f4;padding:.8rem;border-radius:.45rem}
+#content .methodDest a{text-decoration:underline;text-underline-offset:.18rem}
+@container(max-width:620px){#content .contextWorkflow dl>div{grid-template-columns:1fr;gap:.15rem}#content .methodDest{display:grid}}
+#tree a.wasmChild{padding-left:2.1rem;font-size:.92em}
+/* Keep the date subordinate to the topic title. */
+#content .subject .atlas-date{font:400 .75rem/1.5 system-ui,sans-serif;letter-spacing:normal;color:#bed3de;opacity:1;padding:0;margin:.15rem 0 0;white-space:nowrap}
+#content div.subject:has(>.atlas-date){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1.2rem}
+#content div.subject>.atlas-date{margin-inline-start:auto}
+#content div.subject>p{flex-basis:100%}
+#content summary.subject .atlas-date{margin-inline-start:1rem}
+@media(max-width:680px){#content .subject .atlas-date{display:block;flex-basis:100%;margin-inline-start:0!important}}
+/* A route change focuses the static heading for screen readers. */
+#content .subject h1[tabindex="-1"]:focus,#content .du-unit>h2[tabindex="-1"]:focus{outline:none}
+#content div.subject>p{min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+#content .benchCard .bLinks{gap:.55rem 1.15rem;align-items:baseline}
+#content .benchCard .bLinks>a,#content .relatedBench .studyLinks a{color:#006962;font-weight:600;text-decoration:underline;text-underline-offset:.18rem;padding:.2rem 0;background:none;border:0;overflow-wrap:anywhere}
+#content .benchCard .bLinks>a:hover{color:#12354c}
+#content details.atlasBenchmark{display:block;width:100%;min-width:0;flex:1 0 100%;margin:.85rem 0;padding:0;border:1px solid #c3dedb;border-radius:.42rem;background:white;color:#15394f;font-style:normal}
+#content details.atlasBenchmark>summary{display:flex;align-items:center;gap:.7em;list-style:none;padding:.78rem .98rem;cursor:pointer;background:#e4f4f1;color:#075e59;font-size:1rem;font-weight:650;line-height:1.45;border-radius:.36rem;overflow-wrap:anywhere}
+#content details.atlasBenchmark>summary:hover{background:#d6eeeb}
+#content details.atlasBenchmark>summary:focus-visible{outline:2px solid #007069;outline-offset:-3px}
+#content details.atlasBenchmark iframe{display:block;width:100%;height:72vh;border:0}
+#content details.atlasBenchmark>summary::-webkit-details-marker{display:none}
+#content details.atlasBenchmark>summary::before{content:"";flex:none;width:.44em;height:.44em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#content details.atlasBenchmark[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}

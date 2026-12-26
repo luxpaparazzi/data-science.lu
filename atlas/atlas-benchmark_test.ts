@@ -54,7 +54,7 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
     has(output, link(item.benchmark_link.target, item.benchmark_link.label));
-    has(output, `href="/${item.benchmark_link.viewer}"`);
+    has(output, `data-viewer="/${item.benchmark_link.viewer}"`);
     if (!(await Deno.stat(`assets/data_atlas/${item.benchmark_link.viewer}`)).isFile) throw new Error("Missing benchmark viewer");
   }
   if (benchmarkMarkup({}, link) !== "") throw new Error("Unexpected empty topic output");
@@ -63,11 +63,12 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
 Deno.test("benchmark preserves the separate measurements, notes, methodology and downloads", async () => {
   const b = topic("parquet_dashboard_performance").benchmark;
   const html = benchmarkMarkup({ benchmark: b }, link);
-  for (const text of [b.title, b.intro, b.browser_note, b.query_note, b.takeaway, b.method, b.cache, b.version, b.limits]) {
+  for (const text of [b.intro, b.browser_note, b.query_note, b.takeaway, b.method, b.cache, b.version, b.limits]) {
     has(html, esc(text));
   }
   has(html, `<p>${b.rows} rows · ${b.runs} rounds</p>`);
-  has(html, 'href="/sample_data/clinic_benchmark.html" target="_blank" rel="noopener noreferrer"');
+  has(html, 'id="clinic-performance"');
+  has(html, 'data-viewer="/sample_data/clinic_benchmark.html"');
   has(html, 'href="/sample_data/clinic_browser_results.csv" download');
   has(html, 'href="/sample_data/clinic_benchmark_results.csv" download');
   for (const path of [b.viewer, b.browser_file, b.server_file]) {
@@ -97,7 +98,7 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
     "Row-oriented and column-oriented storage",
     "DuckDB, SQLite and client–server databases",
     "DuckDB-Wasm file queries",
-    "DuckDB-Wasm and JavaScript performance",
+    "Interactive benchmark — DuckDB-Wasm vs JavaScript",
   ]) has(html, text);
   for (const id of ["duckdb-python", "duckdb-registration", "lu-duckdb-2", "lu-duckdb-1", "lu-duckdb-3"]) {
     has(html, `data-code=`);
@@ -107,9 +108,8 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
       id === "lu-duckdb-1" ? "Parquet queries · Column selection and ranking" :
       "CSV and Parquet validation with a full outer join");
   }
-  has(html, '<details class="du-frame">');
-  has(html, 'href="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
-  has(html, 'src="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
+  has(html, 'id="duckdb-benchmark"');
+  has(html, 'data-viewer="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
   if ((html.match(/<details class="fold"[^>]*data-section="sql"/g) ?? []).length !== 0) {
     throw new Error("The DuckDB page must not append a duplicate generic SQL example list");
   }

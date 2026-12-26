@@ -195,7 +195,7 @@ function describeImplementation(mode, title, tip) {
     present: ['scientific_publishing', 'Quarto'],
     'compare-js': ['browser_analytics', 'JS in the browser'],
     'compare-parquet': ['parquet_dashboard_performance', 'Parquet performance'],
-    explore: ['sql_advanced', 'SQL queries'],
+    explore: ['duckdb', 'DuckDB'],
   }[mode];
   // Keep the method visible above the report. The report links separately to its selected measure.
   methodLesson.href = atlasLink(topic[0]);
@@ -224,6 +224,160 @@ function describeImplementation(mode, title, tip) {
       : '');
 }
 
+const atlasGuides = {
+  "bi": {
+    "analyse": [
+      [
+        "notebook_publication",
+        "Jupyter"
+      ],
+      [
+        "python-overview",
+        "Python"
+      ],
+      [
+        "pandas_sampling",
+        "Pandas"
+      ],
+      [
+        "sql_basics",
+        "SQL"
+      ]
+    ],
+    "present": [
+      [
+        "scientific_publishing",
+        "Quarto"
+      ],
+      [
+        "python-overview",
+        "Python"
+      ],
+      [
+        "report_integration",
+        "HTML reports"
+      ]
+    ],
+    "compare-js": [
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ],
+      [
+        "data_structures_storage_formats",
+        "JSON"
+      ]
+    ],
+    "compare-parquet": [
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ],
+      [
+        "apache_arrow_pyarrow_parquet",
+        "Parquet"
+      ],
+      [
+        "parquet_dashboard_performance",
+        "Performance"
+      ]
+    ],
+    "explore": [
+      [
+        "duckdb",
+        "DuckDB"
+      ],
+      [
+        "sql_advanced",
+        "SQL"
+      ],
+      [
+        "apache_arrow_pyarrow_parquet",
+        "Parquet"
+      ],
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ]
+    ]
+  },
+  "ds": {
+    "analyse": [
+      [
+        "notebook_publication",
+        "Jupyter"
+      ],
+      [
+        "python-overview",
+        "Python"
+      ],
+      [
+        "scikit_learn",
+        "Scikit-learn"
+      ],
+      [
+        "temporal_backtesting",
+        "Backtesting"
+      ]
+    ],
+    "present": [
+      [
+        "scientific_publishing",
+        "Quarto"
+      ],
+      [
+        "python-overview",
+        "Python"
+      ],
+      [
+        "report_integration",
+        "HTML reports"
+      ]
+    ],
+    "compare-js": [
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ],
+      [
+        "data_structures_storage_formats",
+        "JSON"
+      ]
+    ],
+    "compare-parquet": [
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ],
+      [
+        "apache_arrow_pyarrow_parquet",
+        "Parquet"
+      ],
+      [
+        "parquet_dashboard_performance",
+        "Performance"
+      ]
+    ],
+    "explore": [
+      [
+        "duckdb",
+        "DuckDB"
+      ],
+      [
+        "sql_advanced",
+        "SQL"
+      ],
+      [
+        "apache_arrow_pyarrow_parquet",
+        "Parquet"
+      ],
+      [
+        "browser_analytics",
+        "Browser JavaScript"
+      ]
+    ]
+  }
+};
 // The SQL tab starts in JS. Only the report can confirm a successful switch.
 function describeCalculation() {
   const note = $('tip');
@@ -242,7 +396,21 @@ function describeCalculation() {
   }
   const label = document.createElement('strong');
   label.textContent = 'How it works';
-  note.replaceChildren(label, document.createTextNode(description));
+  const docs = document.createElement('span');
+  docs.className = 'techDocs';
+  docs.setAttribute('role', 'group');
+  docs.setAttribute('aria-label', 'Data Atlas documentation');
+  docs.append('Data Atlas');
+  for (const [key, title] of atlasGuides[ds ? 'ds' : 'bi'][mode]) {
+    const link = document.createElement('a');
+    link.href = atlasLink(key);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = title;
+    link.title = 'Open ' + title + ' in the Data Atlas';
+    docs.append(link);
+  }
+  note.replaceChildren(label, document.createTextNode(description), docs);
 }
 const topics = window.dsTopics || [
   [

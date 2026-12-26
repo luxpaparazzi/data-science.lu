@@ -17,7 +17,7 @@ type Topic = {
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const policy = catalog.blog_policy;
-if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "editorial.date_label", "date", "seo.h1", "editorial.blog_excerpt"]) ||
+if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.h1", "editorial.blog_excerpt"]) ||
     policy.card.max_keywords !== 0 || policy.card.max_hashtags !== 0 ||
     policy.card.show_image !== false || policy.card.show_status !== false ||
     JSON.stringify(policy.include_statuses) !== JSON.stringify(["new", "updated"])) {
@@ -31,7 +31,9 @@ for (const topic of topics) {
     throw new Error(`Invalid Atlas blog status for ${id}`);
   }
   if (!policy.include_statuses.includes(editorial.blog_status)) continue;
-  const date = editorial?.last_major_update_on ?? editorial?.created_on;
+  const date = editorial?.sitemap_lastmod_on
+    ?? editorial?.last_major_update_on
+    ?? editorial?.created_on;
   const validStrings = (items: unknown) => Array.isArray(items) && items.length > 0 &&
     items.every((value) => typeof value === "string" && value.trim());
   if (!/^[a-z0-9_-]+$/.test(id) || share?.url_path !== `/data-atlas/${id}/` ||

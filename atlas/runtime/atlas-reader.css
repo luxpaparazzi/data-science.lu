@@ -216,6 +216,16 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .topic-explanation{margin:1rem 0 1.15rem;padding:.15rem calc(var(--atlas-heading-padding) + var(--atlas-heading-border)) 0;color:#17364b}
 #content .topic-explanation p{font-size:.98rem;line-height:1.62;margin:.55rem 0;max-width:60rem;overflow-wrap:break-word}
 #content .topic-explanation .concept-summary{font-weight:550}
+.subject{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.2rem 1rem}
+.subject h1{grid-column:1}
+.subject .atlas-date{grid-column:2;grid-row:1;font:.75rem/1.35 system-ui,sans-serif;color:#526b79;text-align:right;white-space:nowrap}
+.subject>p{grid-column:1/-1}
+.contextualWorkflow{margin:.8rem 0 1rem;padding:.65rem .8rem;border:1px solid #c9dfe0;border-radius:.45rem;background:#f1f8f7}
+.contextualWorkflow dl{margin:0;display:grid;gap:.35rem}
+.contextualWorkflow dl>div{display:grid;grid-template-columns:minmax(9rem,18rem) minmax(0,1fr);gap:.8rem}
+.contextualWorkflow dt{font-weight:650;color:#155c64}
+.contextualWorkflow dd{margin:0}
+@media(max-width:600px){.subject{grid-template-columns:1fr}.subject h1,.subject .atlas-date,.subject>p{grid-column:1}.subject .atlas-date{text-align:left}.contextualWorkflow dl>div{grid-template-columns:1fr;gap:.15rem}}
 .atlas-panel-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
 .atlas-panel{position:relative;overflow:hidden;width:100%}
 object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}

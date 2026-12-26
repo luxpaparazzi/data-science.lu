@@ -729,3 +729,10 @@ footer {
 .environment {
   margin-top: 20px
 }
+
+.atlasEmbedded body{display:flow-root;background:white}
+.atlasEmbedded body>header,.atlasEmbedded main>h1{display:none}
+.atlasEmbedded main{max-width:none;padding:clamp(7px,1.3vw,16px);margin:0}
+.atlasEmbedded section{min-width:0;max-width:100%}
+.atlasEmbedded body{overflow-wrap:anywhere}
+@media(max-width:550px){.atlasEmbedded section{padding:10px}.atlasEmbedded body{font-size:14px}}

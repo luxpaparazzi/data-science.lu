@@ -3,3 +3,4 @@ header{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 h1,h2,p{margin:0}h1{font-size:30px;color:#153952}input{font:inherit;border:1px solid #b2c7d2;border-radius:6px;padding:8px 12px;width:min(100%,290px)}
 article{border-bottom:1px solid #cee0e6;padding:20px 0}small{color:#536e79}strong{color:#006963;font-weight:600}
 h2{font-size:21px;margin:3px 0 5px;line-height:1.35}a{color:#153952;text-decoration:none}a:hover,a:focus{color:#006963;text-decoration:underline}
+article small time{font:400 .75rem/1.5 system-ui;color:#526775}

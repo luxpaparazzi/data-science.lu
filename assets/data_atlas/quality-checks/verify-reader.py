@@ -38,12 +38,22 @@ def check_dates(page, catalog):
                 for item in tree.values():
                     yield from records(item)
 
-    expected = {key: item['last_major_update_on'] or item['created_on']
-                for key, item in records(catalog)}
+    from xml.etree import ElementTree
+    lastmods = {node.findtext('{*}loc'): node.findtext('{*}lastmod')
+                for node in ElementTree.parse(ROOT / 'metadata/sitemap-atlas.xml').getroot()}
+    expected = {}
+    for key, item in records(catalog):
+        day = item.get('sitemap_lastmod_on', item['last_major_update_on'])
+        if day:
+            expected[key] = [day, 'Last updated: ' + '.'.join(reversed(day.split('-')))]
+    require(len(expected) == sum(bool(x) for x in lastmods.values()), 'Sitemap date count')
     dates = page.locator('#content .atlas-date time').evaluate_all(
-        'nodes => nodes.map(n => [n.closest("[data-subject]").dataset.subject, n.dateTime])')
+        'nodes => nodes.map(n => [n.closest("[data-subject]").dataset.subject, [n.dateTime,n.parentElement.textContent]])')
     require(len(dates) == len(expected) and dict(dates) == expected, 'Reader date mismatch')
-    print(f"Checked {len(dates)} reader dates")
+    print(f"Checked {len(dates)} reader dates and {len(lastmods)-len(dates)} omissions")
+    require(page.locator('.flowToggle,.flowWindow').count()==0, 'Legacy workflow menu')
+    require(page.locator('.contextWorkflow').count()==208, 'Contextual workflow coverage')
+    require(page.locator('[data-implementation]').count()==32,'Implementation links')
 
 
 def check_examples(page, expected):
@@ -107,15 +117,18 @@ def check_blog(page, catalog):
             continue
         e = record["editorial"]
         if e["blog_status"] in catalog["blog_policy"]["include_statuses"]:
+            visible=e.get("sitemap_lastmod_on",e["last_major_update_on"])
+            display="Last updated: "+".".join(reversed(visible.split("-"))) if visible else None
             expected.append([record["share"]["url"], e["last_major_update_on"] or e["created_on"],
-                             e["date_label"], record["seo"]["h1"], e["blog_excerpt"]])
+                             visible, display, record["seo"]["h1"], e["blog_excerpt"]])
     expected.sort(key=lambda card: card[1], reverse=True)
+    expected = [item[:1]+item[2:] for item in expected]
     page.goto((ROOT / "blog.html").as_uri())
     page.locator("article").first.wait_for()
     rendered = page.locator("article").evaluate_all("""cards => cards.map(card => {
         const link = card.querySelector('a');
         const time = card.querySelector('time');
-        return [link.href, time.dateTime, time.textContent.split(' · ')[0],
+        return [link.href, time?.dateTime ?? null, time?.textContent ?? null,
                 link.textContent, card.querySelector('p').textContent];
     })""")
     require(rendered == expected, "Blog eligibility, order, dates or content changed")

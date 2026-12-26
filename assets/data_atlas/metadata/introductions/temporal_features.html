@@ -1,5 +1,6 @@
 <h1>Time series feature engineering</h1>
-<small class="atlas-date">First recorded <time datetime="2026-12-25">2026-12-25</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>For rows indexed by target date, shift observations by the forecast horizon before computing a rolling statistic. Account for reporting delays.</p>
 <div class="shortEvidence"><p>Lagged predictors must be available at the time of prediction. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html">scikit-learn · Lagged features for time series forecasting</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Construct lagged and rolling features using past observations only.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Verify that each feature was available at its forecast origin.</dd></dl></section>
 <p><a href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/#time_series_regression">Time series regression</a></p>

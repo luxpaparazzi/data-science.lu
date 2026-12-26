@@ -222,6 +222,16 @@ def grouped_citations(row):
   if note.get('quote'):text='<em>“'+text+'”</em>'
   prefix='<strong>Example</strong> · ' if note.get('role')=='example' else ''
   inline.append('<div class="shortEvidence"><p>'+prefix+text+' '+sources(note['sources'])+'</p></div>')
+ if row.get('contextual_workflow'):
+  text=[]
+  for item in row['contextual_workflow']:
+   st=D['workflow_map']['stage_definitions'][item['stage']-1]
+   label=esc(st['label']) if st['target']==row['id'] else subject(st['target'],st['label'])
+   text.append('<dt>'+label+'</dt><dd>'+esc(item['application'])+'</dd>')
+  inline.append('<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl>'+''.join(text)+'</dl></section>')
+ if row.get('implementation_links'):
+  demos={p['id']:p for p in [D['applied_project']['demo_page'],*D['demo_pages']]}
+  inline.append('<div class="methodDest"><strong>Luxembourg Population demos</strong> '+ ' · '.join('<a href="'+esc('https://www.data-science.lu'+demos[x['page_id']]['public_path']+x['settings'])+'">'+esc(demos[x['page_id']]['name']+' · '+x['label'])+'</a>' for x in row['implementation_links'])+'</div>')
  if row['id']=='data_disciplines':
   inline.append('<details><summary>Workflow in text</summary><ol>'+''.join('<li>'+subject(x['target'],x['label'])+' · '+esc(x['activity'])+' ('+esc(x['contributors'])+')</li>'for x in D['workflow_map']['stage_definitions'])+'</ol></details>')
  if row['id']=='time_series_analysis':

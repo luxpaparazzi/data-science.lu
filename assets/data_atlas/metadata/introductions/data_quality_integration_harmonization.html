@@ -1,4 +1,5 @@
 <h1>Data Quality, Integration and Harmonization</h1>
-<small class="atlas-date">Updated <time datetime="2026-12-21">2026-12-21</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
 <p>Integration connects records that belong together. Harmonisation makes their meanings comparable. A join can find the right record and still produce a misleading result if units or definitions differ.</p>
 <div class="shortEvidence"><p>Check columns, units, row meaning, keys and missing or duplicate records. Reconcile counts after each join. Engineers can repeat these tests on every load. Analysts must still check that the resulting population fits the question. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://aws.amazon.com/what-is/data-preparation/">AWS · Data preparation</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt>Prepare &amp; check</dt><dd>Harmonise keys and units, then check for unmatched and duplicate records.</dd><dt><a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">Monitor &amp; improve</a></dt><dd>Monitor whether the rate of rejected records changes after each load.</dd></dl></section>

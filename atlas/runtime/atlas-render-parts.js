@@ -162,7 +162,7 @@ function duckChapter(v,i){
   const partBody=sanitizeDuckBody(part.body);
   return `<div class="du-unit"><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${examplesForIds(v,i,part.example_ids)}</div>`;
  }).join('');
- const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><a class="btn" target="_blank" rel="noopener" href="/assets/data_atlas/${esc(benchmark.path)}">Open interactive benchmark</a><details class="du-frame"><summary>Benchmark controls and saved results</summary><iframe loading="lazy" title="${esc(benchmark.title)}" src="/assets/data_atlas/${esc(benchmark.path)}"></iframe></details></div>`:'';
+ const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><details class="atlasBenchmark" id="duckdb-benchmark" data-viewer="/assets/data_atlas/${esc(benchmark.path)}"><summary>Interactive benchmark — DuckDB-Wasm vs JavaScript</summary></details></div>`:'';
  return `<div class="du-chapter">${body}${bench}</div>`;
 }
 function exampleSnippet(v,i,e,k){
@@ -193,9 +193,10 @@ function examples(v,i){
 function headline(v,tag='div'){
  const h=v.heading;
  const editorial=v.editorial;
- const day=editorial?.last_major_update_on||editorial?.created_on;
- const label=editorial?.date_label==='New'?(editorial.published_on===day?'Published':'First recorded'):editorial?.date_label;
- const date=day&&label?'<small class="atlas-date">'+esc(label)+' <time datetime="'+esc(day)+'">'+esc(day)+'</time></small>':'';
+ const day=Object.hasOwn(editorial||{},'sitemap_lastmod_on')
+  ?editorial.sitemap_lastmod_on
+  :editorial?.last_major_update_on;
+ const date=day?'<small class="atlas-date">Last updated: <time datetime="'+esc(day)+'">'+esc(day.split('-').reverse().join('.'))+'</time></small>':'';
  return '<'+tag+' class="subject"><h1>'+esc(h.title)+'</h1>'+date+h.subtitles.map((line,i)=>{
   let text=esc(line);
   for(const a of h.links||[])if(a.line===i)text=text.replace(esc(a.label),link(byId.get(a.target),a.label));
@@ -260,9 +261,19 @@ function lessonContext(v){
   const c=v.supporting_case;
   workflow+=c?'<details class="fold hospitalWorkflow"><summary>Example · '+esc(c.name)+'</summary><figure class="caseFigure">'+art(edition(c))+'</figure><div class="mapText"><p>Diagram links</p>'+c.map_links.map(id=>link(byId.get(id))).join(' · ')+'</div>'+explanation(c)+'<details class="mapText"><summary>Responsibilities and results at each stage</summary>'+report+'</details></details>':report;
  }
- if(v.workflow_stages?.length&&definitions.length&&v.id!=='data_disciplines'&&v.id!=='data_analytics_lifecycle')
+ if(v.workflow_stages?.length&&definitions.length&&!v.contextual_workflow&&v.id!=='data_disciplines'&&v.id!=='data_analytics_lifecycle')
   workflow+='<details class="mapText workflowControl"><summary>Workflow</summary><ol>'+definitions.map((row,i)=>'<li'+(v.workflow_stages.includes(i+1)?' class="currentStage"':'')+'>'+link(byId.get(row.target===v.id?'data_analytics_lifecycle':row.target),`${i+1}. ${row.label}`)+'</li>').join('')+'</ol></details>';
  return groups+notesFor(v)+mapLinks+workflow;
+}
+function contextualWorkflow(v){
+ if(!v.contextual_workflow?.length)return '';
+ const rows=v.contextual_workflow.map((entry)=>{
+  const stage=catalog.workflow_map?.stage_definitions?.[entry.stage-1];
+  if(!stage)throw new Error(`Unknown contextual workflow stage ${entry.stage} in ${v.id}`);
+  const name=stage.target===v.id?esc(stage.label):link(byId.get(stage.target),stage.label);
+  return `<div><dt>${name}</dt><dd>${esc(entry.application)}</dd></div>`;
+ }).join('');
+ return `<div class="contextualWorkflow"><dl>${rows}</dl></div>`;
 }
 function followUp(v){
  const cards=(v.study_topics||[]).map(topic=>'<article class="studyCard" id="'+esc(topic.id)+'" tabindex="-1"><h3>'+esc(topic.title)+'</h3><p>'+esc(topic.body)+'</p>'+(topic.readings||[]).map(reading=>'<small> [<a href="'+esc(reading.url)+'" target="_blank" rel="noopener noreferrer">'+esc([reading.authors,reading.book_title,reading.name].filter(Boolean).join(' · ')||[reading.provider,reading.name].filter(Boolean).join(' · '))+'</a>]</small>').join('')+'</article>').join('');
@@ -393,7 +404,7 @@ function renderTopic(v,i){
   const cards=v.id===catalog.tool_directory.subject?'':furtherCards(v);
   html=v.id===catalog.tool_directory.subject?headline(v)+lessonContext(v)+notesFor(v,true)+toolTable(catalog,all,v,true,link)+references(v):'<details class="more" data-tech="Go further" open>'+headline(v,'summary')+'<div class="nextstudy">'+lessonContext(v)+cards+followUp(v)+notesFor(v,true)+references(v)+'</div></details>';
  }else{
-  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'');
+  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+explanation(v)+contextualWorkflow(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'');
   if(v.duckdb_sections) html+=duckChapter(v,i)+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
   else html+=example+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+examples(v,i)+references(v);
   const used=new Set([...(v.hotspots||[]).map(spot=>spot.target),...(v.worked_example?.hotspots||[]).map(spot=>spot.target),...(v.method_links||[]).map(item=>item.target),v.next_step?.target]);

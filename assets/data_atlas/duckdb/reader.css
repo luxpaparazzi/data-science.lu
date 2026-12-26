@@ -30,9 +30,6 @@
 .du-unit .du-copy pre{font-size:.86rem}
 #content .du-unit .snippet pre code{background:transparent;color:inherit}
 #content .du-unit .runDuck{background:#007668;color:white}
-.du-unit .du-frame{margin:1rem 0}
-.du-unit .du-frame summary{padding:.7rem;background:#d7f0eb;cursor:pointer}
-.du-unit iframe{width:100%;border:0;height:75vh}
 .du-unit .du-copy .cmp{min-width:700px}
 @container(max-width:890px){.du-unit .du-section,.du-unit .du-section:has(.stack),.du-unit .summary,.du-unit .flow{grid-template-columns:minmax(0,1fr)}.du-unit .arr{transform:rotate(90deg)}}
 @container(max-width:490px){.du-unit .du-main{padding:.55rem}.du-unit .path{flex-direction:column}.du-unit .path span{width:100%}.du-unit .line{font-size:.73rem;gap:.14rem}.du-unit .du-label{width:2.9rem}.du-unit .du-copy pre{font-size:.76rem}.du-unit .du-copy .cmp{min-width:0}.du-unit .cmp tr{display:grid;grid-template-columns:1fr}.du-unit .cmp tr:first-child{display:none}.du-unit .cmp td:first-child{font-weight:bold;background:#10344d;color:white}.du-unit .cmp td:nth-child(2)::before{content:"SQLite · ";font-weight:bold}.du-unit .cmp td:nth-child(3)::before{content:"DuckDB · ";font-weight:bold}.du-unit .cmp td:nth-child(4)::before{content:"PostgreSQL / SQL Server · ";font-weight:bold}}
@@ -48,3 +45,24 @@
 #content .du-unit .snippet textarea.duckDraft::selection{background:#38689499;color:transparent}
 #content .du-unit .snippet pre.draftMirror span{font:inherit}
 @media (forced-colors:active){#content .du-unit .snippet pre.draftMirror{visibility:hidden}#content .du-unit .snippet textarea.duckDraft{color:CanvasText;background:Canvas;caret-color:CanvasText}}
+
+.duSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:.9rem 0}
+.duSteps>div{position:relative;background:#e8f3f6;border-radius:.5rem;padding:1rem}
+.duSteps>div:last-child{background:#dff4ef}
+.duSteps b{display:block;color:#12354c;margin-bottom:.3rem}
+.duSteps:not(.parallel)>div+div:before{content:'→';position:absolute;left:-1.6rem;top:35%;color:#007467;font-size:1.25rem}
+.du-unit .benchLine{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.du-unit .benchTrack{background:#e3edf2;margin:5px 0 15px}
+.du-unit .benchTrack div{height:16px}
+#content .du-unit .bridge code{color:white;background:transparent}
+#content .du-unit .interpretation{display:block;clear:both;grid-column:1/-1;background:#e6f5f2;color:#12354c;padding:1rem;border-left:4px solid #00766e;margin:0}
+#content .du-unit .duckResult td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@container(max-width:700px){.duSteps{grid-template-columns:1fr;gap:1.65rem}.duSteps:not(.parallel)>div+div:before{top:-1.75rem;left:48%;transform:rotate(90deg)}}
+#content .du-unit .codehead .runDuck{background:#00776f;color:white;font-weight:650;padding:.5rem 1rem}
+#content .du-unit .codehead .runDuck:disabled{opacity:.7}
+#content .du-unit .codehead .runDuck:hover{background:#005e58}
+@container(min-width:820px){
+ #content .du-unit .snippet:has([data-demo="patients"]):has(.liveDuck .duckResult){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#12354c}
+ #content .du-unit .snippet:has([data-demo="patients"])>:is(.codehead,.exampleGuide,.inputs,.snippetStatus,.interpretation){grid-column:1/-1}
+ #content .du-unit .snippet:has([data-demo="patients"]) .liveDuck{grid-column:2;background:white;min-width:0}
+}

@@ -1,5 +1,6 @@
 <h1>Deep learning for sequential data</h1>
-<small class="atlas-date">First recorded <time datetime="2026-12-25">2026-12-25</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>Sequence models transform ordered windows into predictions. The input length, horizon and stride determine how many training windows are available.</p>
 <div class="shortEvidence"><p>A typical batch has dimensions B × L × F for batch size, lookback length and feature count. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://www.tensorflow.org/tutorials/structured_data/time_series">TensorFlow · Time series forecasting</a>]</small></p></div>
 <div class="shortEvidence"><p>Attention allows information to pass between positions. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need</a>]</small></p></div>
+<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Build input sequences that end before their targets.</dd><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Train a sequence model and compare it with a simpler forecast.</dd></dl></section>

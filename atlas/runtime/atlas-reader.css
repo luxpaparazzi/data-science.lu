@@ -220,12 +220,15 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .subject h1{grid-column:1}
 .subject .atlas-date{grid-column:2;grid-row:1;font:.75rem/1.35 system-ui,sans-serif;color:#526b79;text-align:right;white-space:nowrap}
 .subject>p{grid-column:1/-1}
-.contextualWorkflow{margin:.8rem 0 1rem;padding:.65rem .8rem;border:1px solid #c9dfe0;border-radius:.45rem;background:#f1f8f7}
-.contextualWorkflow dl{margin:0;display:grid;gap:.35rem}
-.contextualWorkflow dl>div{display:grid;grid-template-columns:minmax(9rem,18rem) minmax(0,1fr);gap:.8rem}
-.contextualWorkflow dt{font-weight:650;color:#155c64}
-.contextualWorkflow dd{margin:0}
-@media(max-width:600px){.subject{grid-template-columns:1fr}.subject h1,.subject .atlas-date,.subject>p{grid-column:1}.subject .atlas-date{text-align:left}.contextualWorkflow dl>div{grid-template-columns:1fr;gap:.15rem}}
+.contextWorkflow{margin:1.35rem 0 1.65rem;border-top:3px solid #08786d;padding-top:.7rem;line-height:1.48;color:#16394e}
+.contextWorkflow h2{margin:0 0 .45rem;font-size:1.2rem;color:#15394f}
+.contextWorkflow dl{margin:0}
+.contextWorkflow dl>div{display:grid;grid-template-columns:minmax(12rem,23%) minmax(0,1fr);gap:1rem;border-top:1px solid #c5dbe2;padding:.65rem .5rem}
+.contextWorkflow dt,.contextWorkflow a{font-weight:650;color:#006962}
+.contextWorkflow dd{margin:0}
+.methodDest{display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;background:#eaf5f4;padding:.8rem;border-radius:.45rem}
+.methodDest a{text-decoration:underline;text-underline-offset:.18rem}
+@media(max-width:600px){.subject{grid-template-columns:1fr}.subject h1,.subject .atlas-date,.subject>p{grid-column:1}.subject .atlas-date{text-align:left}.contextWorkflow dl>div{grid-template-columns:1fr;gap:.15rem}.methodDest{display:grid}}
 .atlas-panel-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain}
 .atlas-panel{position:relative;overflow:hidden;width:100%}
 object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}

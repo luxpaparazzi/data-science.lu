@@ -95,6 +95,7 @@
 #### Change workflow audit
 
 - Reuse the existing catalogue, renderer, styles and example controller before introducing any topic-specific or platform-specific implementation.
+- Never add content-specific branches for names, paragraphs, topics, fragments or benchmark types. Derive headings, links, labels, IDs, demo settings, implementations and benchmark viewers from catalogue fields and generic data structures. A rule must handle every matching catalogue record, not one named example.
 - Do not rebuild, translate or restate supplied Atlas content in a second renderer. If catalogue fields appear inconsistent or insufficient, inspect `assets/data_atlas/infographics.json`, its supplied `SITEBUILDER.md` and `AGENTS.md`, and the existing offline reader first.
 - Ask for clarification instead of guessing when the supplied instructions conflict, omit a required behavior, or do not match the existing host renderer. Do not create a custom data model or special alignment as a workaround.
 - Run the normal Quarto render once and allow all configured pre- and post-render scripts to finish. Do not delete `_site`, stop or restart the existing preview server, copy generated files manually or add a second publisher.
@@ -116,6 +117,7 @@ Never use a second publisher, stop the preview process, delete `_site`, or manua
 After one go-ahead, complete the requested work and checks autonomously. The user's time matters: minimize approval prompts throughout the task, not just during validation.
 
 - Use built-in file, search and edit tools for repository inspection and changes. Do not launch PowerShell, Node, Python or Git merely to read, search, summarize or manipulate project files when those tools can do the job.
+- Access project files directly through workspace paths. Do not use session-state logs, temporary downloads, hidden exports, shell tricks or other indirect access for ordinary repository inspection or editing.
 - Run the consolidated validation routine once for the integrated changes instead of issuing separate build, test and Git commands. Do not retry equivalent commands or repeatedly ask for substantially the same permission. Do not use Git except where requested or required by the validation routine.
 - Do not bypass approval controls. If a necessary operation still requires approval, ask only for that operation; if permission is unavailable or declined, explain the blocker rather than repeatedly prompting.
 Tell the user clearly when the integrated preview is stable and ready for manual testing, even if automated checks are still running. Put lines of asterisks above and below the readiness message so it is hard to miss. Do not announce readiness while a render is replacing the preview or before integration is complete.

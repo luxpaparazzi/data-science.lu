@@ -98,7 +98,7 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
     "Row-oriented and column-oriented storage",
     "DuckDB, SQLite and client–server databases",
     "DuckDB-Wasm file queries",
-    "Interactive benchmark — DuckDB-Wasm vs JavaScript",
+    "Interactive benchmark",
   ]) has(html, text);
   for (const id of ["duckdb-python", "duckdb-registration", "lu-duckdb-2", "lu-duckdb-1", "lu-duckdb-3"]) {
     has(html, `data-code=`);
@@ -108,7 +108,7 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
       id === "lu-duckdb-1" ? "Parquet queries · Column selection and ranking" :
       "CSV and Parquet validation with a full outer join");
   }
-  has(html, 'id="duckdb-benchmark"');
+  has(html, 'id="benchmark"');
   has(html, 'data-viewer="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
   if ((html.match(/<details class="fold"[^>]*data-section="sql"/g) ?? []).length !== 0) {
     throw new Error("The DuckDB page must not append a duplicate generic SQL example list");

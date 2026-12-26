@@ -30,12 +30,14 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
   const ids = new Set(renderer.pages.map((topic: { id: string }) => topic.id));
   for (const topic of renderer.pages) {
     const html = renderer.render(topic.id);
-    const date = topic.editorial.last_major_update_on ?? topic.editorial.created_on;
-    const label = topic.editorial.date_label === "New"
-      ? (topic.editorial.published_on === date ? "Published" : "First recorded")
-      : topic.editorial.date_label;
-    if ((html.match(/class="atlas-date"/g) ?? []).length !== 1 ||
-        !html.includes(`class="atlas-date">${label} <time datetime="${date}">${date}</time>`)) {
+    const day = Object.hasOwn(topic.editorial, "sitemap_lastmod_on")
+      ? topic.editorial.sitemap_lastmod_on
+      : topic.editorial.last_major_update_on;
+    const dateCount = html.match(/class="atlas-date"/g)?.length ?? 0;
+    if (!day) {
+      if (dateCount !== 0) throw new Error(`Unexpected visible editorial date for ${topic.id}`);
+    } else if (dateCount !== 1 ||
+        !html.includes(`class="atlas-date">Last updated: <time datetime="${day}">${day.split("-").reverse().join(".")}</time>`)) {
       throw new Error(`Incorrect visible editorial date for ${topic.id}`);
     }
     if (topic.lesson_context?.embedded_in_svg) {
@@ -78,8 +80,11 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
         throw new Error(`Missing example in ${topic.id}: ${example.title}`);
       }
     }
-    if (/href="#[a-z0-9_-]+"/i.test(html)) {
-      throw new Error(`A topic link is not a permanent URL: ${topic.id}`);
+    for (const match of html.matchAll(/href="#([a-z0-9_-]+)"/gi)) {
+      const fragment = match[1];
+      if (!html.includes(`id="${fragment}"`) && !html.includes(`id='${fragment}'`)) {
+        throw new Error(`A topic link points to a missing fragment: ${topic.id}: ${fragment}`);
+      }
     }
   }
   let failed = false;
@@ -167,12 +172,11 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
   const forecasting = renderer.render("time_series_forecasting");
   const map = renderer.render("data_disciplines");
   const project = renderer.render("data_analytics_lifecycle");
-  if (renderer.pages.length !== 209 ||
+  if (renderer.pages.length !== 210 ||
       !overview.includes('id="series_fundamentals"') ||
       !overview.includes('/data-atlas/time_series_visualization/') ||
       !overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--autocorrelation-and-lag-plots') ||
-      !overview.includes('Contributions by discipline') ||
-      !overview.includes('<th scope="col">Discipline</th>') ||
+      !overview.includes('<th scope="col">What it helps you do</th>') ||
       !forecasting.includes('id="rolling_origin_validation"') ||
       !forecasting.includes('<summary>Claims / Citations</summary>') ||
       forecasting.includes('class="openClaims"') ||
@@ -181,10 +185,9 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
       (project.match(/role="tab" /g) ?? []).length !== 8 ||
       (project.match(/role="tabpanel" /g) ?? []).length !== 8 ||
       !project.includes('Typical contributors') ||
-      !project.includes('class="fold hospitalWorkflow"') ||
+      !project.includes('class="fold supportingCase"') ||
       !project.includes('worked-examples/analytical_disciplines_together.svg') ||
-      map.includes('class="connections"') ||
-      !map.includes('The analytical workflow') ||
+      !map.includes('class="atlasWorkflow"') ||
       !catalog.workflow_map.stage_definitions.every((stage: { label: string }) => map.includes(stage.label.replaceAll("&", "&amp;")))) {
     throw new Error("Missing Atlas v243 chapter, study content, project tabs, citations or workflow");
   }

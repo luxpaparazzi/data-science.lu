@@ -490,6 +490,22 @@ async function load(direction) {
 function showExample(index, hash) {
   if (!hash) return false;
   const section = sections.get(index);
+  let fragment;
+  try { fragment = decodeURIComponent(hash.slice(1)); }
+  catch (error) { fragment = ""; }
+  if (fragment) {
+    const target = document.getElementById(fragment);
+    if (target && section.contains(target) && target.matches("details.atlasBenchmark")) {
+    for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
+      if (node.tagName === "DETAILS") node.open = true;
+    }
+    target.open = true;
+    const summary = target.querySelector("summary");
+    content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - 10;
+    summary?.focus({ preventScroll: true });
+    return true;
+    }
+  }
   let id;
   try { id = decodeURIComponent(hash.slice(1)); }
   catch (error) {

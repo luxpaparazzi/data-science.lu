@@ -91,6 +91,8 @@ website:
             text: Python
           - href: /data-atlas/sql-overview/
             text: SQL
+          - href: /data-atlas/duckdb/
+            text: DuckDB
           - href: /data-atlas/git-overview/
             text: Git
           - href: /data-atlas/publishing-overview/

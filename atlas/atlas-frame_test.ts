@@ -753,10 +753,11 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
 });
 
 Deno.test("example interpretations and Go further resources are rendered directly", async () => {
+  // Every URL in this test is a reserved fixture and must not enter shipped data.
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html") +
     await Deno.readTextFile("atlas/runtime/atlas-render-parts.js") +
     await Deno.readTextFile("atlas/runtime/atlas-code-format.js");
-  const functions = ["resources", "documentation", "fold", "formatted", "examples", "references", "furtherCards", "renderTopic"]
+  const functions = ["resources", "documentation", "fold", "formatted", "exampleSnippet", "examples", "references", "furtherCards", "renderTopic"]
     .map((name) => {
       const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
       if (!source) throw new Error(`Missing reader function ${name}`);

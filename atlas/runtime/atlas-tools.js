@@ -5,7 +5,12 @@ export function toolItems(catalog, topic) {
   return (topic.tools?.items || []).map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
     if (!tool) throw new Error(`Unknown tool ${item.tool_id} in ${topic.id}`);
-    return { ...tool, application: item.application, tutorial_id: item.tutorial_id ?? tool.tutorial_id };
+    return {
+      ...tool,
+      application: item.application,
+      tutorial_id: item.overview_id ?? item.tutorial_id ?? tool.overview_id ?? tool.tutorial_id,
+      lesson_id: item.lesson_id ?? tool.lesson_id,
+    };
   });
 }
 
@@ -27,7 +32,7 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
   const rows = entries.map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
     if (!tool) throw new Error(`Unknown tool ${item.tool_id} in ${topic.id}`);
-    const tutorialId = item.tutorial_id ?? tool.tutorial_id;
+    const tutorialId = item.overview_id ?? item.tutorial_id ?? tool.overview_id ?? tool.tutorial_id;
     const uses = new Map();
     for (const page of pages) {
       if (page.tools?.items.some((entry) => entry.tool_id === item.tool_id)) {

@@ -569,7 +569,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .atlasNotes p{font-size:.98rem;line-height:1.58;margin:.15rem 0 .65rem;overflow-wrap:anywhere;max-width:unset}
 #content .atlasNotes p:last-child{margin-bottom:0}
 #content .atlasNotes em{font-style:italic}
-#content small.sourceNote{font-size:.79rem;line-height:1.45;color:#466173;font-weight:400;font-style:normal}
+#content small.sourceNote{font-size:.79rem;line-height:1.45;color:#466173;font-weight:400;font-style:italic}
 #content .sourceNote a,#content .relatedStages a,#content .atlasWorkflow a{color:#00656c;text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
 #content .sourceNote a:hover,#content .atlasWorkflow a:hover,#content .relatedStages a:hover{color:#163d67}
 #content .relatedStages{font-size:.9rem;line-height:1.6;margin:1.1rem .15rem .8rem;overflow-wrap:anywhere}
@@ -771,3 +771,18 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content details.atlasBenchmark>summary::-webkit-details-marker{display:none}
 #content details.atlasBenchmark>summary::before{content:"";flex:none;width:.44em;height:.44em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
 #content details.atlasBenchmark[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+
+#content .claims>div{padding:1em 1.15em .25em;background:#f6fafb;color:#163849}
+#content .claims>div>strong{font-size:1.08em}
+#content .claims p{margin:.65em 0 1em}
+#content .claims a,#content .inlineEvidence a{overflow-wrap:anywhere}
+#content .topic-explanation .sourceNote{font-weight:400;font-size:.81em}
+
+/* Each credit belongs to the single passage immediately above it. */
+#content .quotation{display:block;margin:.65em 0;overflow-wrap:anywhere}
+#content .quotation .sourceNote{display:block;margin-top:.18em}
+#content .quotation :is(em,small,a){font-style:italic}
+#content .claimsContext{margin-top:.45em}
+#content .claims p{border-left:3px solid #93c7c1;padding-left:.9em}
+#content .studyReadings{margin:.5em 0;padding-inline-start:1.2em;overflow-wrap:anywhere}
+#content .studyReadings li+li{margin-top:.35em}

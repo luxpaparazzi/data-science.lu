@@ -12,6 +12,1002 @@ window.atlasOffline = {
   },
   "chapters": [
     {
+      "order": 0,
+      "id": "data-fundamentals",
+      "name": "Data Fundamentals",
+      "landing": "data_fundamentals",
+      "landing_page": {
+        "seo": {
+          "title": "A beginner’s guide to data | The Data Atlas",
+          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "keywords": [
+            "A beginner’s guide to data"
+          ],
+          "canonical_url": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+          "language": "en-GB",
+          "robots": "index, follow, max-image-preview:large",
+          "json_ld": {
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+                "url": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+                "name": "A beginner’s guide to data",
+                "inLanguage": "en-GB",
+                "breadcrumb": {
+                  "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#breadcrumbs"
+                },
+                "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+                "primaryImageOfPage": {
+                  "@type": "ImageObject",
+                  "url": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
+                  "width": 1200,
+                  "height": 630,
+                  "caption": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest."
+                },
+                "mainEntity": {
+                  "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#lesson"
+                },
+                "hasPart": [
+                  {
+                    "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/data_fundamentals.svg",
+                    "name": "A beginner’s guide to data · Landscape",
+                    "encodingFormat": "image/svg+xml",
+                    "width": 1600,
+                    "height": 354,
+                    "@type": "ImageObject"
+                  },
+                  {
+                    "contentUrl": "https://www.data-science.lu/data-atlas/portrait/data_fundamentals.svg",
+                    "name": "A beginner’s guide to data · Portrait",
+                    "encodingFormat": "image/svg+xml",
+                    "width": 400,
+                    "height": 550,
+                    "@type": "ImageObject"
+                  }
+                ],
+                "relatedLink": [
+                  "https://www.data-science.lu/data-atlas/history_of_data/",
+                  "https://www.data-science.lu/data-atlas/relational_data_modelling/",
+                  "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/",
+                  "https://www.data-science.lu/data-atlas/data_disciplines/",
+                  "https://www.data-science.lu/data-atlas/planning_data_collection/",
+                  "https://www.data-science.lu/data-atlas/data_sources_preparation_exploration/",
+                  "https://www.data-science.lu/data-atlas/database_overview/",
+                  "https://www.data-science.lu/data-atlas/descriptive_statistics_intro/",
+                  "https://www.data-science.lu/data-atlas/sql_basics/"
+                ]
+              },
+              {
+                "@type": "BreadcrumbList",
+                "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#breadcrumbs",
+                "itemListElement": [
+                  {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "The Data Atlas",
+                    "item": "https://www.data-science.lu/data-atlas.html"
+                  },
+                  {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "A beginner’s guide to data",
+                    "item": "https://www.data-science.lu/data-atlas/data_fundamentals/"
+                  }
+                ]
+              },
+              {
+                "@type": [
+                  "Article",
+                  "LearningResource"
+                ],
+                "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#lesson",
+                "headline": "A beginner’s guide to data",
+                "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+                "inLanguage": "en-GB",
+                "image": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
+                "mainEntityOfPage": {
+                  "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/"
+                },
+                "articleSection": "Data Fundamentals",
+                "learningResourceType": "Infographic",
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Data-Science.lu",
+                  "url": "https://www.data-science.lu/"
+                },
+                "keywords": [
+                  "A beginner’s guide to data"
+                ],
+                "author": {
+                  "@type": "Person",
+                  "@id": "https://www.data-science.lu/about.html#person",
+                  "name": "André Pletschette",
+                  "url": "https://www.data-science.lu/about.html"
+                },
+                "isAccessibleForFree": true,
+                "teaches": [
+                  "A beginner’s guide to data",
+                  "23 °C",
+                  "12:00 · 23 °C",
+                  "3 readings",
+                  "Peak at noon"
+                ],
+                "educationalUse": "Self-study",
+                "about": [
+                  {
+                    "@type": "Thing",
+                    "name": "A beginner’s guide to data"
+                  },
+                  {
+                    "@type": "Thing",
+                    "name": "23 °C"
+                  },
+                  {
+                    "@type": "Thing",
+                    "name": "12:00 · 23 °C"
+                  },
+                  {
+                    "@type": "Thing",
+                    "name": "3 readings"
+                  },
+                  {
+                    "@type": "Thing",
+                    "name": "Peak at noon"
+                  }
+                ]
+              }
+            ]
+          },
+          "primary_topic": "A beginner’s guide to data",
+          "h1": "A beginner’s guide to data"
+        },
+        "open_graph": {
+          "title": "A beginner’s guide to data",
+          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "type": "article",
+          "site_name": "Data-Science.lu",
+          "locale": "en_GB",
+          "section": "Data Fundamentals",
+          "image_path": "png/data_fundamentals_social.png",
+          "image_type": "image/png",
+          "image_width": 1200,
+          "image_height": 630,
+          "image_alt": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest.",
+          "image_url": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
+          "url": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+          "article_tags": [
+            "A beginner’s guide to data"
+          ],
+          "source_subject": "data_fundamentals",
+          "author": "https://www.data-science.lu/about.html"
+        },
+        "twitter": {
+          "card": "summary_large_image",
+          "title": "A beginner’s guide to data",
+          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "image": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
+          "image_alt": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest."
+        },
+        "share": {
+          "text": "How can one new row tell you who borrowed a book?",
+          "url": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+          "url_path": "/data-atlas/data_fundamentals/",
+          "hashtags": [
+            "DataScienceLU",
+            "TheDataAtlas",
+            "DataFundamentals",
+            "RelationalData",
+            "DataLiteracy"
+          ],
+          "preferred_hashtags": [
+            "DataLiteracy",
+            "DataFundamentals",
+            "RelationalData"
+          ],
+          "threads_tag": "DataLiteracy",
+          "platforms": {
+            "linkedin": {
+              "caption": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals",
+                "RelationalData"
+              ]
+            },
+            "facebook": {
+              "caption": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals",
+                "RelationalData"
+              ]
+            },
+            "reddit": {
+              "title": "A beginner’s guide to data",
+              "body": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals"
+              ]
+            },
+            "x": {
+              "text": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals"
+              ]
+            },
+            "bluesky": {
+              "text": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals"
+              ]
+            },
+            "threads": {
+              "text": "How can one new row tell you who borrowed a book?",
+              "tag": "DataLiteracy"
+            },
+            "mastodon": {
+              "text": "How can one new row tell you who borrowed a book?",
+              "hashtags": [
+                "DataLiteracy",
+                "DataFundamentals",
+                "RelationalData"
+              ]
+            },
+            "pinterest": {
+              "title": "A beginner’s guide to data",
+              "description": "How can one new row tell you who borrowed a book?",
+              "media": "https://www.data-science.lu/data-atlas/png/data_fundamentals_pinterest.png"
+            },
+            "whatsapp": {
+              "text": "How can one new row tell you who borrowed a book?"
+            },
+            "telegram": {
+              "text": "How can one new row tell you who borrowed a book?"
+            },
+            "email": {
+              "subject": "A beginner’s guide to data",
+              "body": "How can one new row tell you who borrowed a book?"
+            },
+            "native": {
+              "title": "A beginner’s guide to data",
+              "text": "How can one new row tell you who borrowed a book?"
+            }
+          }
+        },
+        "pinterest": {
+          "image_path": "png/data_fundamentals_pinterest.png",
+          "image_url": "https://www.data-science.lu/data-atlas/png/data_fundamentals_pinterest.png",
+          "image_width": 1000,
+          "image_height": 1500,
+          "image_type": "image/png",
+          "image_alt": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest.",
+          "url": "https://www.data-science.lu/data-atlas/data_fundamentals/",
+          "title": "A beginner’s guide to data",
+          "description": "How can one new row tell you who borrowed a book?"
+        },
+        "portrait": {
+          "name": "A beginner’s guide to data",
+          "path": "portrait/data_fundamentals.svg",
+          "wide": [],
+          "width": 400,
+          "height": 550,
+          "hotspots": [
+            {
+              "target": "planning_data_collection",
+              "left": 3.0,
+              "top": 14.545454545454545,
+              "width": 94.0,
+              "height": 19.727272727272727
+            },
+            {
+              "target": "data_sources_preparation_exploration",
+              "left": 3.0,
+              "top": 35.72727272727273,
+              "width": 94.0,
+              "height": 19.727272727272727
+            },
+            {
+              "target": "database_overview",
+              "left": 3.0,
+              "top": 56.90909090909091,
+              "width": 94.0,
+              "height": 19.727272727272727
+            },
+            {
+              "target": "descriptive_statistics_intro",
+              "left": 3.0,
+              "top": 78.0909090909091,
+              "width": 94.0,
+              "height": 19.727272727272727
+            }
+          ]
+        },
+        "share_lesson": {
+          "title": "A beginner’s guide to data",
+          "question": "How can one new row tell you who borrowed a book?",
+          "steps": [
+            {
+              "label": "23 °C",
+              "detail": "A sensor measures the air temperature at noon."
+            },
+            {
+              "label": "12:00 · 23 °C",
+              "detail": "A row pairs the reading with the time it was taken."
+            },
+            {
+              "label": "3 readings",
+              "detail": "One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00."
+            },
+            {
+              "label": "Peak at noon",
+              "detail": "Of these three readings, the highest was 5 °C above the lowest."
+            }
+          ],
+          "takeaway": "Data consists of recorded observations, descriptions or measurements. A number needs context. A unit, time and source are metadata that help us interpret it.",
+          "source": "fundamentals-graphs/data_fundamentals.svg",
+          "artwork": {
+            "open_graph": "sharing-artwork/data_fundamentals_social.svg",
+            "pinterest": "sharing-artwork/data_fundamentals_pinterest.svg"
+          },
+          "layout": "vector"
+        },
+        "id": "data_fundamentals",
+        "name": "A beginner’s guide to data",
+        "order": 1,
+        "path": "fundamentals-graphs/data_fundamentals.svg",
+        "share_path": "sharable-infographs/fundamentals-graphs/data_fundamentals.svg",
+        "png_path": "png/data_fundamentals.png",
+        "examples": [],
+        "also_in": [],
+        "heading": {
+          "title": "A beginner’s guide to data",
+          "subtitles": [
+            "From a single reading to a relational database"
+          ]
+        },
+        "explanation": {
+          "summary": "Data consists of recorded observations, descriptions or measurements. A number needs context. A unit, time and source are metadata that help us interpret it.",
+          "paragraphs": [
+            "A database is an organised collection of data. Software such as SQLite lets you store, update and search it. A relational database connects tables through matching identifiers.",
+            "A table has fixed columns. A JSON document can contain different fields in each record. A photo stores an image and may include metadata such as the date or camera model."
+          ]
+        },
+        "blog_category": "Data Fundamentals",
+        "diagram_terms": "Measure 23 °C Record 12:00 · 23 °C Store 3 readings Compare Peak at noon metadata primary foreign keys missing values library",
+        "map_links": [
+          "planning_data_collection",
+          "data_sources_preparation_exploration",
+          "database_overview",
+          "descriptive_statistics_intro"
+        ],
+        "related": [
+          "history_of_data",
+          "relational_data_modelling",
+          "data_quality_integration_harmonization",
+          "data_disciplines"
+        ],
+        "next_step": {
+          "target": "sql_basics",
+          "purpose": "Use SQL to retrieve records from a table."
+        },
+        "width": 1600,
+        "height": 354,
+        "hotspots": [
+          {
+            "target": "planning_data_collection",
+            "left": 1.875,
+            "top": 24.858757062146893,
+            "width": 23.6875,
+            "height": 66.66666666666667
+          },
+          {
+            "target": "data_sources_preparation_exploration",
+            "left": 26.0625,
+            "top": 24.858757062146893,
+            "width": 23.6875,
+            "height": 66.66666666666667
+          },
+          {
+            "target": "database_overview",
+            "left": 50.25,
+            "top": 24.858757062146893,
+            "width": 23.6875,
+            "height": 66.66666666666667
+          },
+          {
+            "target": "descriptive_statistics_intro",
+            "left": 74.4375,
+            "top": 24.858757062146893,
+            "width": 23.6875,
+            "height": 66.66666666666667
+          }
+        ],
+        "editorial": {
+          "created_on": "2026-12-26",
+          "creation_basis": "confirmed",
+          "first_seen_release": "v259",
+          "last_major_update_on": null,
+          "change_type": "new",
+          "change_summary": [
+            "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+            "How can one new row tell you who borrowed a book?"
+          ],
+          "blog_status": "new",
+          "blog_excerpt": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "date_label": "New",
+          "sitemap_lastmod_on": "2026-12-26"
+        },
+        "explorer": {
+          "kind": "fundamentals",
+          "title": "Explore the records",
+          "values": [
+            [
+              "01",
+              "08:00",
+              18
+            ],
+            [
+              "02",
+              "12:00",
+              23
+            ],
+            [
+              "03",
+              "16:00",
+              21
+            ]
+          ],
+          "readers": [
+            "Emma",
+            "Noah"
+          ],
+          "books": [
+            "Frankenstein",
+            "The Time Machine",
+            "Treasure Island"
+          ],
+          "loans": [
+            0,
+            1
+          ]
+        }
+      },
+      "infographics": [
+        {
+          "seo": {
+            "title": "A brief history of data | The Data Atlas",
+            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "keywords": [
+              "A brief history of data"
+            ],
+            "canonical_url": "https://www.data-science.lu/data-atlas/history_of_data/",
+            "language": "en-GB",
+            "robots": "index, follow, max-image-preview:large",
+            "json_ld": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebPage",
+                  "@id": "https://www.data-science.lu/data-atlas/history_of_data/",
+                  "url": "https://www.data-science.lu/data-atlas/history_of_data/",
+                  "name": "A brief history of data",
+                  "inLanguage": "en-GB",
+                  "breadcrumb": {
+                    "@id": "https://www.data-science.lu/data-atlas/history_of_data/#breadcrumbs"
+                  },
+                  "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+                  "primaryImageOfPage": {
+                    "@type": "ImageObject",
+                    "url": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
+                    "width": 1200,
+                    "height": 630,
+                    "caption": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather."
+                  },
+                  "mainEntity": {
+                    "@id": "https://www.data-science.lu/data-atlas/history_of_data/#lesson"
+                  },
+                  "hasPart": [
+                    {
+                      "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/history_of_data.svg",
+                      "name": "A brief history of data · Landscape",
+                      "encodingFormat": "image/svg+xml",
+                      "width": 1600,
+                      "height": 568,
+                      "@type": "ImageObject"
+                    },
+                    {
+                      "contentUrl": "https://www.data-science.lu/data-atlas/portrait/history_of_data.svg",
+                      "name": "A brief history of data · Portrait",
+                      "encodingFormat": "image/svg+xml",
+                      "width": 400,
+                      "height": 890,
+                      "@type": "ImageObject"
+                    }
+                  ],
+                  "relatedLink": [
+                    "https://www.data-science.lu/data-atlas/data_fundamentals/",
+                    "https://www.data-science.lu/data-atlas/database_overview/",
+                    "https://www.data-science.lu/data-atlas/data_sources_preparation_exploration/",
+                    "https://www.data-science.lu/data-atlas/data_visualization_principles/",
+                    "https://www.data-science.lu/data-atlas/planning_data_collection/",
+                    "https://www.data-science.lu/data-atlas/relational_data_modelling/",
+                    "https://www.data-science.lu/data-atlas/web_api_data_import/",
+                    "https://www.data-science.lu/data-atlas/ds_machine_learning/"
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "@id": "https://www.data-science.lu/data-atlas/history_of_data/#breadcrumbs",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "The Data Atlas",
+                      "item": "https://www.data-science.lu/data-atlas.html"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Data Fundamentals",
+                      "item": "https://www.data-science.lu/data-atlas/data_fundamentals/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "A brief history of data",
+                      "item": "https://www.data-science.lu/data-atlas/history_of_data/"
+                    }
+                  ]
+                },
+                {
+                  "@type": [
+                    "Article",
+                    "LearningResource"
+                  ],
+                  "@id": "https://www.data-science.lu/data-atlas/history_of_data/#lesson",
+                  "headline": "A brief history of data",
+                  "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+                  "inLanguage": "en-GB",
+                  "image": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
+                  "mainEntityOfPage": {
+                    "@id": "https://www.data-science.lu/data-atlas/history_of_data/"
+                  },
+                  "articleSection": "Data Fundamentals",
+                  "learningResourceType": "Infographic",
+                  "publisher": {
+                    "@type": "Organization",
+                    "name": "Data-Science.lu",
+                    "url": "https://www.data-science.lu/"
+                  },
+                  "keywords": [
+                    "A brief history of data"
+                  ],
+                  "author": {
+                    "@type": "Person",
+                    "@id": "https://www.data-science.lu/about.html#person",
+                    "name": "André Pletschette",
+                    "url": "https://www.data-science.lu/about.html"
+                  },
+                  "isAccessibleForFree": true,
+                  "teaches": [
+                    "A brief history of data",
+                    "Clay tablets",
+                    "Statistical charts",
+                    "Punched cards",
+                    "Relational model",
+                    "World Wide Web",
+                    "Machine learning"
+                  ],
+                  "educationalUse": "Self-study",
+                  "about": [
+                    {
+                      "@type": "Thing",
+                      "name": "A brief history of data"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Clay tablets"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Statistical charts"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Punched cards"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Relational model"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "World Wide Web"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Machine learning"
+                    }
+                  ]
+                }
+              ]
+            },
+            "primary_topic": "A brief history of data",
+            "h1": "A brief history of data"
+          },
+          "open_graph": {
+            "title": "A brief history of data",
+            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "type": "article",
+            "site_name": "Data-Science.lu",
+            "locale": "en_GB",
+            "section": "Data Fundamentals",
+            "image_path": "png/history_of_data_social.png",
+            "image_type": "image/png",
+            "image_width": 1200,
+            "image_height": 630,
+            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather.",
+            "image_url": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
+            "url": "https://www.data-science.lu/data-atlas/history_of_data/",
+            "article_tags": [
+              "A brief history of data"
+            ],
+            "source_subject": "history_of_data",
+            "author": "https://www.data-science.lu/about.html"
+          },
+          "twitter": {
+            "card": "summary_large_image",
+            "title": "A brief history of data",
+            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "image": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
+            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather."
+          },
+          "share": {
+            "text": "How did holes in a card help count a population?",
+            "url": "https://www.data-science.lu/data-atlas/history_of_data/",
+            "url_path": "/data-atlas/history_of_data/",
+            "hashtags": [
+              "DataScienceLU",
+              "TheDataAtlas",
+              "DataFundamentals",
+              "DataVisualization",
+              "DataHistory"
+            ],
+            "preferred_hashtags": [
+              "DataHistory",
+              "DataFundamentals",
+              "DataVisualization"
+            ],
+            "threads_tag": "DataHistory",
+            "platforms": {
+              "linkedin": {
+                "caption": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals",
+                  "DataVisualization"
+                ]
+              },
+              "facebook": {
+                "caption": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals",
+                  "DataVisualization"
+                ]
+              },
+              "reddit": {
+                "title": "A brief history of data",
+                "body": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals"
+                ]
+              },
+              "x": {
+                "text": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals"
+                ]
+              },
+              "bluesky": {
+                "text": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals"
+                ]
+              },
+              "threads": {
+                "text": "How did holes in a card help count a population?",
+                "tag": "DataHistory"
+              },
+              "mastodon": {
+                "text": "How did holes in a card help count a population?",
+                "hashtags": [
+                  "DataHistory",
+                  "DataFundamentals",
+                  "DataVisualization"
+                ]
+              },
+              "pinterest": {
+                "title": "A brief history of data",
+                "description": "How did holes in a card help count a population?",
+                "media": "https://www.data-science.lu/data-atlas/png/history_of_data_pinterest.png"
+              },
+              "whatsapp": {
+                "text": "How did holes in a card help count a population?"
+              },
+              "telegram": {
+                "text": "How did holes in a card help count a population?"
+              },
+              "email": {
+                "subject": "A brief history of data",
+                "body": "How did holes in a card help count a population?"
+              },
+              "native": {
+                "title": "A brief history of data",
+                "text": "How did holes in a card help count a population?"
+              }
+            }
+          },
+          "pinterest": {
+            "image_path": "png/history_of_data_pinterest.png",
+            "image_url": "https://www.data-science.lu/data-atlas/png/history_of_data_pinterest.png",
+            "image_width": 1000,
+            "image_height": 1500,
+            "image_type": "image/png",
+            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather.",
+            "url": "https://www.data-science.lu/data-atlas/history_of_data/",
+            "title": "A brief history of data",
+            "description": "How did holes in a card help count a population?"
+          },
+          "portrait": {
+            "name": "A brief history of data",
+            "path": "portrait/history_of_data.svg",
+            "wide": [],
+            "width": 400,
+            "height": 890,
+            "hotspots": [
+              {
+                "target": "data_sources_preparation_exploration",
+                "left": 3.0,
+                "top": 8.98876404494382,
+                "width": 94.0,
+                "height": 14.194756554307117
+              },
+              {
+                "target": "data_visualization_principles",
+                "left": 3.0,
+                "top": 24.08239700374532,
+                "width": 94.0,
+                "height": 14.194756554307117
+              },
+              {
+                "target": "planning_data_collection",
+                "left": 3.0,
+                "top": 39.17602996254682,
+                "width": 94.0,
+                "height": 14.194756554307117
+              },
+              {
+                "target": "relational_data_modelling",
+                "left": 3.0,
+                "top": 54.26966292134831,
+                "width": 94.0,
+                "height": 14.194756554307117
+              },
+              {
+                "target": "web_api_data_import",
+                "left": 3.0,
+                "top": 69.36329588014982,
+                "width": 94.0,
+                "height": 14.194756554307117
+              },
+              {
+                "target": "ds_machine_learning",
+                "left": 3.0,
+                "top": 84.45692883895131,
+                "width": 94.0,
+                "height": 14.194756554307117
+              }
+            ]
+          },
+          "share_lesson": {
+            "title": "A brief history of data",
+            "question": "How did holes in a card help count a population?",
+            "steps": [
+              {
+                "label": "Clay tablets",
+                "detail": "A Mesopotamian tablet records how much barley a field needed."
+              },
+              {
+                "label": "Statistical charts",
+                "detail": "Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas."
+              },
+              {
+                "label": "Punched cards",
+                "detail": "Herman Hollerith’s machines counted US census answers encoded as holes in cards."
+              },
+              {
+                "label": "Relational model",
+                "detail": "Edgar F. Codd described how to work with related tables independently of physical storage."
+              },
+              {
+                "label": "World Wide Web",
+                "detail": "At CERN, Tim Berners-Lee proposed a way to link and share documents across computers."
+              },
+              {
+                "label": "Machine learning",
+                "detail": "Models learn patterns from examples, such as past observations used to forecast the weather."
+              }
+            ],
+            "takeaway": "A clay tablet preserved a calculation. A punched card let a machine count answers. Each new way of recording data changed what people could do with it.",
+            "source": "fundamentals-graphs/history_of_data.svg",
+            "artwork": {
+              "open_graph": "sharing-artwork/history_of_data_social.svg",
+              "pinterest": "sharing-artwork/history_of_data_pinterest.svg"
+            },
+            "layout": "vector"
+          },
+          "id": "history_of_data",
+          "name": "A brief history of data",
+          "order": 1,
+          "path": "fundamentals-graphs/history_of_data.svg",
+          "share_path": "sharable-infographs/fundamentals-graphs/history_of_data.svg",
+          "png_path": "png/history_of_data.png",
+          "examples": [],
+          "also_in": [],
+          "heading": {
+            "title": "A brief history of data",
+            "subtitles": [
+              "Six milestones from clay tablets to machine learning"
+            ]
+          },
+          "explanation": {
+            "summary": "A clay tablet preserved a calculation. A punched card let a machine count answers. Each new way of recording data changed what people could do with it.",
+            "paragraphs": [
+              "The dates mark particular examples, publications and proposals. Charts existed before 1858, and machine learning began decades before today’s applications."
+            ]
+          },
+          "blog_category": "Data Fundamentals",
+          "diagram_terms": "c. 3100 BCE Clay tablets 1858 Statistical charts 1890 Punched cards 1970 Relational model 1989 World Wide Web Today Machine learning Hollerith Codd Nightingale census",
+          "map_links": [
+            "data_sources_preparation_exploration",
+            "data_visualization_principles",
+            "planning_data_collection",
+            "relational_data_modelling",
+            "web_api_data_import",
+            "ds_machine_learning"
+          ],
+          "related": [
+            "data_fundamentals",
+            "database_overview"
+          ],
+          "next_step": {
+            "target": "data_visualization_principles",
+            "purpose": "Explore how a chart makes comparisons visible."
+          },
+          "width": 1600,
+          "height": 568,
+          "hotspots": [
+            {
+              "target": "data_sources_preparation_exploration",
+              "left": 1.875,
+              "top": 15.492957746478874,
+              "width": 31.75,
+              "height": 38.90845070422535
+            },
+            {
+              "target": "data_visualization_principles",
+              "left": 34.125,
+              "top": 15.492957746478874,
+              "width": 31.75,
+              "height": 38.90845070422535
+            },
+            {
+              "target": "planning_data_collection",
+              "left": 66.375,
+              "top": 15.492957746478874,
+              "width": 31.75,
+              "height": 38.90845070422535
+            },
+            {
+              "target": "relational_data_modelling",
+              "left": 1.875,
+              "top": 55.809859154929576,
+              "width": 31.75,
+              "height": 38.90845070422535
+            },
+            {
+              "target": "web_api_data_import",
+              "left": 34.125,
+              "top": 55.809859154929576,
+              "width": 31.75,
+              "height": 38.90845070422535
+            },
+            {
+              "target": "ds_machine_learning",
+              "left": 66.375,
+              "top": 55.809859154929576,
+              "width": 31.75,
+              "height": 38.90845070422535
+            }
+          ],
+          "editorial": {
+            "created_on": "2026-12-26",
+            "creation_basis": "confirmed",
+            "first_seen_release": "v259",
+            "last_major_update_on": null,
+            "change_type": "new",
+            "change_summary": [
+              "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+              "How did holes in a card help count a population?"
+            ],
+            "blog_status": "new",
+            "blog_excerpt": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "date_label": "New",
+            "sitemap_lastmod_on": "2026-12-26"
+          },
+          "readings": [
+            {
+              "name": "Barley tablet",
+              "provider": "University of Chicago",
+              "url": "https://artsandculture.google.com/asset/archaic-administrative-text-amount-of-barley-needed-for-a-given-field-area-unknown/HwG_2h-2PmhIZw",
+              "free": true
+            },
+            {
+              "name": "Nightingale’s diagram",
+              "provider": "Science Learning Hub",
+              "url": "https://www.sciencelearn.org.nz/images/4288-causes-of-mortality-in-the-army-in-the-east",
+              "free": true
+            },
+            {
+              "name": "Hollerith machine",
+              "provider": "US Census Bureau",
+              "url": "https://cdn.www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+              "free": true
+            },
+            {
+              "name": "Codd’s paper",
+              "provider": "IBM Research",
+              "url": "https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks",
+              "free": true
+            },
+            {
+              "name": "The Web",
+              "provider": "CERN",
+              "url": "https://home.cern/science/computing/birth-web/",
+              "free": true
+            }
+          ],
+          "explorer": {
+            "kind": "history",
+            "title": "Match the invention",
+            "controls": [
+              "Clay tablet",
+              "Punched cards",
+              "Web browser"
+            ],
+            "feedback": [
+              "A clay record still needs a human to tally it.",
+              "Correct. Electrical contacts detected the holes and advanced counters.",
+              "The Web came about a century later."
+            ]
+          }
+        }
+      ],
+      "hashtags": [
+        "DataFundamentals"
+      ],
+      "navigation_group": "Data disciplines"
+    },
+    {
       "order": 1,
       "id": "data-science",
       "name": "Data Science",
@@ -432,6 +1428,12 @@ window.atlasOffline = {
             "provider": "GeeksforGeeks",
             "url": "https://www.geeksforgeeks.org/data-science/whats-data-science-pipeline/",
             "free": true
+          },
+          {
+            "name": "The role of the data scientist",
+            "provider": "IBM",
+            "url": "https://www.ibm.com/think/topics/data-science",
+            "free": true
           }
         ],
         "explanation": {
@@ -588,8 +1590,6 @@ window.atlasOffline = {
                 "dateModified": "2026-12-24",
                 "citation": [
                   "https://csrc.nist.gov/glossary/term/data_science",
-                  "https://www.ibm.com/think/topics/data-science",
-                  "https://www.hanser-fachbuch.de/Handbuch-Data-Science-und-KI/978-3-446-48794-9",
                   "https://www.naur.com/comp/c1-2.html",
                   "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2001.tb00477.x"
                 ]
@@ -876,65 +1876,6 @@ window.atlasOffline = {
           1,
           6
         ],
-        "notes": [
-          {
-            "kind": "NIST",
-            "text": "The field that combines domain expertise, programming skills, and knowledge of mathematics and statistics to extract meaningful insights from data.",
-            "quote": true,
-            "sources": [
-              {
-                "label": "NIST · Data science glossary",
-                "url": "https://csrc.nist.gov/glossary/term/data_science"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          },
-          {
-            "kind": "Example",
-            "text": "A change in how a hospital records a return visit can look like a change in patient care. Defining the event and interpreting it belong in the study.",
-            "quote": false,
-            "sources": [],
-            "role": "example",
-            "inline_count": 0,
-            "placement": "inline"
-          },
-          {
-            "kind": "History · Peter Naur, 1974",
-            "text": "Naur used data science for handling data that already existed. He left their meaning to specialists in other fields.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Peter Naur · Concise Survey of Computer Methods (1974) · ch. 1",
-                "url": "https://www.naur.com/comp/c1-2.html",
-                "author": "Peter Naur",
-                "year": 1974,
-                "book": "Concise Survey of Computer Methods"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "History · William Cleveland, 2001",
-            "text": "Cleveland proposed expanding statistics under the name data science to better serve people analysing data.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "William S. Cleveland · Data Science: An Action Plan for Expanding the Technical Areas of the Field of Statistics (2001) · International Statistical Review 69(1)",
-                "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2001.tb00477.x",
-                "author": "William S. Cleveland",
-                "year": 2001,
-                "title": "Data Science: An Action Plan for Expanding the Technical Areas of the Field of Statistics"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 1,
@@ -944,7 +1885,72 @@ window.atlasOffline = {
             "stage": 6,
             "application": "Compare the findings with the original hypothesis and report uncertainty."
           }
-        ]
+        ],
+        "claims_heading": "What has data science meant over time?",
+        "notes": [
+          {
+            "kind": "Quotation",
+            "text": "The field that combines domain expertise, programming skills, and knowledge of mathematics and statistics to extract meaningful insights from data.",
+            "quote": true,
+            "sources": [
+              {
+                "author": "NIST CSRC",
+                "title": "Data Science",
+                "locator": "Glossary · SP 800-218A, citing Intelligent Security Systems",
+                "url": "https://csrc.nist.gov/glossary/term/data_science",
+                "label": "NIST CSRC — Data Science · Glossary · SP 800-218A, citing Intelligent Security Systems"
+              }
+            ],
+            "inline_count": 1,
+            "placement": "claims",
+            "role": "source"
+          },
+          {
+            "kind": "Example",
+            "text": "For example, a hospital that changes how it records return visits may see a change in its figures even if patient care stays the same.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": 1
+          },
+          {
+            "kind": "Quotation",
+            "text": "Data science is the science of dealing with data, once they have been established",
+            "quote": true,
+            "sources": [
+              {
+                "author": "Peter Naur",
+                "title": "Concise Survey of Computer Methods",
+                "locator": "1974 · Chapter 1, Data and Their Applications · excerpt",
+                "url": "https://www.naur.com/comp/c1-2.html",
+                "label": "Peter Naur — Concise Survey of Computer Methods · 1974 · Chapter 1, Data and Their Applications · excerpt"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          },
+          {
+            "kind": "Quotation",
+            "text": "An action plan to enlarge the technical areas of statistics focuses on the data analyst.",
+            "quote": true,
+            "sources": [
+              {
+                "author": "William S. Cleveland",
+                "title": "Data Science: an Action Plan for Expanding the Technical Areas of the Field of Statistics",
+                "locator": "2001 · Abstract",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2001.tb00477.x",
+                "label": "William S. Cleveland — Data Science: an Action Plan for Expanding the Technical Areas of the Field of Statistics · 2001 · Abstract"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          }
+        ],
+        "claims_context": "Who can spot a change in a patient record, and who can tell whether it matters? Compare the modern definition with two earlier views. Look for the roles of the analyst and the subject specialist."
       },
       "infographics": [
         {
@@ -1467,8 +2473,6 @@ window.atlasOffline = {
                   ],
                   "dateModified": "2026-12-24",
                   "citation": [
-                    "https://r4ds.hadley.nz/intro",
-                    "https://www.linkedin.com/learning/data-science-foundations-fundamentals-24591071/the-crisp-dm-framework",
                     "https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/fr/CRISP-DM.pdf#page=12",
                     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html"
                   ]
@@ -1659,6 +2663,12 @@ window.atlasOffline = {
               "url": "https://www.gov.uk/guidance/ab-testing-comparative-studies",
               "provider": "GOV.UK",
               "free": true
+            },
+            {
+              "name": "Randomised designs",
+              "provider": "NIST",
+              "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+              "free": true
             }
           ],
           "pinterest": {
@@ -1832,86 +2842,6 @@ window.atlasOffline = {
               }
             ]
           },
-          "notes": [
-            {
-              "kind": "Iteration",
-              "text": "Go back to the source when a check fails. A change to a field or unit can invalidate the totals, forecasts and reports that depend on it.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Hadley Wickham, Mine Çetinkaya-Rundel & Garrett Grolemund · R for Data Science: Import, Tidy, Transform, Visualize, and Model Data (2nd ed., 2023)",
-                  "url": "https://r4ds.hadley.nz/intro",
-                  "author": "Hadley Wickham, Mine Çetinkaya-Rundel & Garrett Grolemund",
-                  "book": "R for Data Science: Import, Tidy, Transform, Visualize, and Model Data (2nd ed., 2023)"
-                },
-                {
-                  "label": "Barton Poulson · Data Science Foundations: Fundamentals · LinkedIn Learning",
-                  "url": "https://www.linkedin.com/learning/data-science-foundations-fundamentals-24591071/the-crisp-dm-framework",
-                  "author": "Barton Poulson",
-                  "course": "Data Science Foundations: Fundamentals"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "IBM SPSS · CRISP-DM",
-              "text": "CRISP-DM describes six phases of a data mining project, from understanding the business problem to deployment.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "IBM SPSS · CRISP-DM 1.0, phases of a data mining project",
-                  "url": "https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/fr/CRISP-DM.pdf#page=12"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "NIST · Research Data Framework",
-              "text": "The framework follows research data through its life cycle, including preservation or disposal.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST · Research Data Framework, 2024",
-                  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "Shared responsibility",
-              "text": "The same analyst can check records and explain a change. A statistician can plan the comparison while engineers assemble the data. A failed check can send both back to the source.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST · Research Data Framework, 2024",
-                  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Study design",
-              "text": "A random allocation helps make the groups comparable. With a small sample, the observed difference can still be imprecise.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "image_alt": "Nine workflow activities, each paired with a method, typical contributors and a result that another team can check.",
           "lead": [
             "A data science workflow connects a question to a decision and a way to check its effects. The nine activities can overlap or repeat. A routine report may need no predictive model."
@@ -2157,7 +3087,65 @@ window.atlasOffline = {
               "result": "A review of outcomes and a list of changes to make.",
               "target": "pipeline_orchestration_reliability"
             }
-          ]
+          ],
+          "notes": [
+            {
+              "kind": "Iteration",
+              "text": "If a field changes units, check earlier comparisons and forecasts again.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 0
+            },
+            {
+              "kind": "Quotation",
+              "text": "The life cycle of a data mining project consists of six phases, shown in Figure 2.",
+              "quote": true,
+              "sources": [
+                {
+                  "author": "Pete Chapman et al.",
+                  "title": "CRISP-DM 1.0: Step-by-step data mining guide",
+                  "locator": "Part II · PDF p. 12, Figure 2",
+                  "url": "https://public.dhe.ibm.com/software/analytics/spss/documentation/modeler/14.2/fr/CRISP-DM.pdf#page=12",
+                  "label": "Pete Chapman et al. — CRISP-DM 1.0: Step-by-step data mining guide · Part II · PDF p. 12, Figure 2"
+                }
+              ],
+              "role": "source",
+              "inline_count": 1,
+              "placement": "claims"
+            },
+            {
+              "kind": "Quotation",
+              "text": "records management, archiving, and safe disposal",
+              "quote": true,
+              "sources": [
+                {
+                  "author": "Robert J. Hanisch et al.",
+                  "title": "NIST Research Data Framework (RDaF), Version 2.0",
+                  "locator": "SP 1500-18r2 · Preserve/Discard · excerpt",
+                  "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/1500-18/NIST.SP.1500-18r2.html",
+                  "label": "Robert J. Hanisch et al. — NIST Research Data Framework (RDaF), Version 2.0 · SP 1500-18r2 · Preserve/Discard · excerpt"
+                }
+              ],
+              "role": "source",
+              "inline_count": 1,
+              "placement": "claims"
+            },
+            {
+              "kind": "Study design",
+              "text": "A random allocation helps make the groups comparable. With a small sample, the observed difference can still be imprecise.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            }
+          ],
+          "claims_heading": "How do the two frameworks differ?",
+          "claims_context": "Follow a model from the initial question to deployment in CRISP-DM. Then follow the records. After the project ends, which files must you keep, and which can you safely discard? Compare the six project phases with the Preserve/Discard stage of the research data framework."
         },
         {
           "order": 2,
@@ -3030,11 +4018,7 @@ window.atlasOffline = {
                       "name": "Estimate an effect"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
-                    "https://otexts.com/fpp3/accuracy.html"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -3215,6 +4199,18 @@ window.atlasOffline = {
               "url": "https://www.kaggle.com/docs/notebooks",
               "free": true,
               "environment": "cloud"
+            },
+            {
+              "name": "Goals of exploratory data analysis",
+              "provider": "NIST",
+              "url": "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
+              "free": true
+            },
+            {
+              "name": "Evaluating forecast accuracy on a test set",
+              "provider": "Hyndman and Athanasopoulos",
+              "url": "https://otexts.com/fpp3/accuracy.html",
+              "free": true
             }
           ],
           "further_links": [
@@ -3358,26 +4354,6 @@ window.atlasOffline = {
             1,
             6
           ],
-          "notes": [
-            {
-              "kind": "Three aims",
-              "text": "Exploration can reveal an unexpected change and suggest explanations. Forecasts are checked on later observations. To estimate an intervention’s effect, plan a credible comparison. If a pattern inspired the hypothesis, seek fresh evidence to confirm it.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Exploratory Data Analysis",
-                  "url": "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-                },
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Accuracy",
-                  "url": "https://otexts.com/fpp3/accuracy.html"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 1,
@@ -3386,6 +4362,18 @@ window.atlasOffline = {
             {
               "stage": 6,
               "application": "Compare the evidence with competing explanations."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Three aims",
+              "text": "Exploration can suggest a hypothesis. Test a forecast on later observations and evaluate an intervention with a credible comparison.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -3580,6 +4568,18 @@ window.atlasOffline = {
               "name": "Market Basket Analysis in Data Mining",
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/data-science/market-basket-analysis-in-data-mining/",
+              "free": true
+            },
+            {
+              "name": "Association rules, support and confidence",
+              "provider": "Oracle",
+              "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dmcon/association.html",
+              "free": true
+            },
+            {
+              "name": "Calculating support, confidence and lift",
+              "provider": "mlxtend",
+              "url": "https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/",
               "free": true
             }
           ],
@@ -3862,13 +4862,7 @@ window.atlasOffline = {
                   ],
                   "dateModified": "2026-12-21",
                   "citation": [
-                    "https://aws.amazon.com/what-is/data-mining/",
                     "https://www.ibm.com/think/topics/data-mining",
-                    "https://www.knime.com/data-mining-software",
-                    "https://docs.oracle.com/en/database/oracle/oracle-database/19/dmcon/association.html",
-                    "https://en.wikipedia.org/wiki/Data_mining",
-                    "https://www.cambridge.org/core/books/abs/mining-of-massive-datasets/frequent-itemsets/50190AFB81D517FBAC5D3F427C413607",
-                    "https://research.ibm.com/publications/mining-association-rules-between-sets-of-items-in-large-databases",
                     "https://cdn.aaai.org/KDD/1996/KDD96-014.pdf#page=1"
                   ]
                 }
@@ -4067,106 +5061,6 @@ window.atlasOffline = {
             4,
             6
           ],
-          "notes": [
-            {
-              "kind": "Finding patterns",
-              "text": "Counting events that occur together can reveal an association. Clustering learns groups from records. Both are mining methods. Extracting rows from a database alone tells us neither pattern.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "AWS · Data Mining",
-                  "url": "https://aws.amazon.com/what-is/data-mining/"
-                },
-                {
-                  "label": "IBM · Data mining",
-                  "url": "https://www.ibm.com/think/topics/data-mining"
-                },
-                {
-                  "label": "KNIME · Cluster analysis",
-                  "url": "https://www.knime.com/blog/cluster-analysis-what-it-is-and-how-to-apply-it"
-                }
-              ],
-              "inline_count": 3,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Check the denominators",
-              "text": "For the illustrated rule, support is 48 of 1,000 discharges (4.8%). Confidence is 48 of the 200 with a prior admission (24%). The overall return rate is 12%, so lift is 24% divided by 12%, or 2. This association does not establish cause.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Oracle · Association rules",
-                  "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dmcon/association.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "AWS",
-              "text": "Data mining is a computer-assisted technique used in analytics to process and explore large data sets.",
-              "quote": true,
-              "sources": [
-                {
-                  "label": "AWS · Data Mining",
-                  "url": "https://aws.amazon.com/what-is/data-mining/"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "IBM",
-              "text": "Data mining is the use of machine learning and statistical analysis to uncover patterns and other valuable information from large data sets.",
-              "quote": true,
-              "sources": [
-                {
-                  "label": "IBM · Data mining",
-                  "url": "https://www.ibm.com/think/topics/data-mining"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "History · Agrawal and colleagues, 1993",
-              "text": "The authors showed how to find items often bought together.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rakesh Agrawal, Tomasz Imieliński & Arun Swami · Mining Association Rules Between Sets of Items in Large Databases (1993)",
-                  "url": "https://research.ibm.com/publications/mining-association-rules-between-sets-of-items-in-large-databases",
-                  "author": "Rakesh Agrawal, Tomasz Imieliński & Arun Swami",
-                  "year": 1993,
-                  "title": "Mining Association Rules Between Sets of Items in Large Databases"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "History · Fayyad and colleagues, 1996",
-              "text": "They used data mining for the pattern search itself. Preparing data and interpreting patterns belonged to the wider discovery process.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Usama Fayyad, Gregory Piatetsky-Shapiro & Padhraic Smyth · Knowledge Discovery and Data Mining: Towards a Unifying Framework (1996)",
-                  "url": "https://cdn.aaai.org/KDD/1996/KDD96-014.pdf#page=1",
-                  "author": "Usama Fayyad, Gregory Piatetsky-Shapiro & Padhraic Smyth",
-                  "year": 1996,
-                  "title": "Knowledge Discovery and Data Mining: Towards a Unifying Framework"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 4,
@@ -4176,7 +5070,55 @@ window.atlasOffline = {
               "stage": 6,
               "application": "Check whether the pattern also appears in an independent sample."
             }
-          ]
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "text": "In this Atlas example, support is 48 of 1,000 discharges (4.8%). Confidence is 48 of the 200 with a prior admission (24%). The overall return rate is 12%, so lift is 24% divided by 12%, or 2. This association does not establish cause.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            },
+            {
+              "kind": "Quotation",
+              "text": "Data mining is the use of machine learning and statistical analysis to uncover patterns and other valuable information from large data sets.",
+              "quote": true,
+              "sources": [
+                {
+                  "author": "Jim Holdsworth",
+                  "title": "What is data mining?",
+                  "locator": "IBM Think · Opening definition",
+                  "url": "https://www.ibm.com/think/topics/data-mining",
+                  "label": "Jim Holdsworth — What is data mining? · IBM Think · Opening definition"
+                }
+              ],
+              "role": "source",
+              "inline_count": 1,
+              "placement": "claims"
+            },
+            {
+              "kind": "Quotation",
+              "text": "The distinction between the KDD process and the data mining step (within the process) is a central point of this paper.",
+              "quote": true,
+              "sources": [
+                {
+                  "author": "Usama Fayyad, Gregory Piatetsky-Shapiro and Padhraic Smyth",
+                  "title": "Knowledge Discovery and Data Mining: Towards a Unifying Framework",
+                  "locator": "KDD-96 · §1, Introduction",
+                  "url": "https://cdn.aaai.org/KDD/1996/KDD96-014.pdf#page=1",
+                  "label": "Usama Fayyad, Gregory Piatetsky-Shapiro and Padhraic Smyth — Knowledge Discovery and Data Mining: Towards a Unifying Framework · KDD-96 · §1, Introduction"
+                }
+              ],
+              "role": "source",
+              "inline_count": 1,
+              "placement": "claims"
+            }
+          ],
+          "claims_heading": "Where does data mining end?",
+          "claims_context": "Finding a pattern is one step. Deciding which records belong in the search and whether the result means anything takes more work. This wider process is called knowledge discovery in databases (KDD)."
         },
         {
           "order": 5,
@@ -4419,6 +5361,18 @@ window.atlasOffline = {
               "provider": "Google for Developers",
               "url": "https://developers.google.com/machine-learning/managing-ml-projects/feasibility",
               "free": true
+            },
+            {
+              "name": "Evaluating forecast accuracy on a test set",
+              "provider": "Hyndman and Athanasopoulos",
+              "url": "https://otexts.com/fpp3/accuracy.html",
+              "free": true
+            },
+            {
+              "name": "Some Studies in Machine Learning Using the Game of Checkers (1959)",
+              "provider": "Arthur L. Samuel",
+              "url": "https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Samuel%3A1959.pdf#page=2",
+              "free": true
             }
           ],
           "courses": [
@@ -4581,13 +5535,7 @@ window.atlasOffline = {
                       "name": "Check generalisation"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
-                    "https://otexts.com/fpp3/accuracy.html",
-                    "https://www.linkedin.com/learning/machine-learning-with-python-foundations",
-                    "https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Samuel%3A1959.pdf#page=2"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -4814,49 +5762,6 @@ window.atlasOffline = {
             5,
             6
           ],
-          "notes": [
-            {
-              "kind": "When learning helps",
-              "text": "Start with a simple rule such as repeating the last observation. Choose a trained model only if it improves a relevant measure on unseen data enough to justify its cost. Keep the inputs and model version so the comparison can be repeated after release.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Google for Developers · What is machine learning?",
-                  "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
-                },
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Accuracy",
-                  "url": "https://otexts.com/fpp3/accuracy.html"
-                },
-                {
-                  "label": "Frederick Nwanganga · Machine Learning with Python: Foundations · LinkedIn Learning",
-                  "url": "https://www.linkedin.com/learning/machine-learning-with-python-foundations",
-                  "author": "Frederick Nwanganga",
-                  "course": "Machine Learning with Python: Foundations"
-                }
-              ],
-              "inline_count": 3,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "History",
-              "quote": false,
-              "text": "In 1959, Arthur Samuel used the term machine learning in a study of checkers. One method remembered board positions. Another adjusted how much each feature of a position mattered when choosing a move.",
-              "sources": [
-                {
-                  "label": "Arthur L. Samuel · Some Studies in Machine Learning Using the Game of Checkers (1959) · IBM Journal of Research and Development",
-                  "url": "https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Samuel%3A1959.pdf#page=2",
-                  "author": "Arthur L. Samuel",
-                  "year": 1959,
-                  "title": "Some Studies in Machine Learning Using the Game of Checkers"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "source"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 1,
@@ -4869,6 +5774,28 @@ window.atlasOffline = {
             {
               "stage": 6,
               "application": "Compare its errors with a simple baseline."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "When learning helps",
+              "text": "Compare the model with a simple baseline, such as repeating the last observation, on the same held-out cases.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            },
+            {
+              "kind": "History",
+              "quote": false,
+              "text": "In a 1959 checkers experiment, one learning method remembered board positions. Another adjusted how much each feature of a position mattered when choosing a move.",
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -5258,11 +6185,7 @@ window.atlasOffline = {
                       "name": "Assess importance"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
-                    "https://otexts.com/fpp3/tscv.html"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -5586,26 +6509,6 @@ window.atlasOffline = {
             6,
             7
           ],
-          "notes": [
-            {
-              "kind": "Five separate checks",
-              "text": "How often are predictions wrong on new cases? How uncertain is the estimate? Does the comparison support a causal claim? Is the improvement large enough to matter? Which populations or dates are outside the evidence? Report these limits to the decision owner and monitor later outcomes.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                },
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Time series validation",
-                  "url": "https://otexts.com/fpp3/tscv.html"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "method_links": [
             {
               "target": "temporal_backtesting",
@@ -5620,6 +6523,18 @@ window.atlasOffline = {
             {
               "stage": 7,
               "application": "Report the limitations that affect how readers can use the result."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Five separate checks",
+              "text": "Check prediction error, uncertainty and evidence for cause separately. Decide whether the result warrants action and whether it applies to the intended population.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         }
@@ -7253,15 +8168,8 @@ window.atlasOffline = {
                 ],
                 "dateModified": "2026-12-25",
                 "citation": [
-                  "https://en.wikipedia.org/wiki/Analytics",
                   "https://www.ibm.com/think/topics/self-service-analytics",
-                  "https://www.datacamp.com/blog/data-demystified-the-four-types-of-analytics",
-                  "https://www.linkedin.com/learning/measuring-business-performance-2021/the-four-types-of-data-analytics",
-                  "https://en.wikipedia.org/wiki/Data_analysis",
-                  "https://aws.amazon.com/what-is/data-analytics/",
-                  "https://doi.org/10.1080/09332480.2019.1579578",
-                  "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
-                  "https://hbr.org/2006/01/competing-on-analytics"
+                  "https://arxiv.org/abs/1804.10846"
                 ]
               }
             ]
@@ -7511,6 +8419,12 @@ window.atlasOffline = {
             "provider": "GeeksforGeeks",
             "url": "https://www.geeksforgeeks.org/data-analysis/types-of-analytics/",
             "free": true
+          },
+          {
+            "name": "Analytics by type and purpose",
+            "provider": "AWS",
+            "url": "https://aws.amazon.com/what-is/data-analytics/",
+            "free": true
           }
         ],
         "share_lesson": {
@@ -7552,81 +8466,6 @@ window.atlasOffline = {
           4,
           8
         ],
-        "notes": [
-          {
-            "kind": "Wikipedia",
-            "text": "Analytics is the systematic computational analysis of data or statistics.",
-            "quote": true,
-            "sources": [
-              {
-                "label": "Wikipedia · Analytics",
-                "url": "https://en.wikipedia.org/wiki/Analytics"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          },
-          {
-            "kind": "IBM",
-            "text": "IBM distinguishes descriptive, diagnostic, predictive and prescriptive analytics by the questions they address.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IBM · Self-service analytics: four types",
-                "url": "https://www.ibm.com/think/topics/self-service-analytics"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "Hernán, Hsu and Healy",
-            "text": "The authors distinguish description, prediction and causal inference by the evidence each needs.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Miguel A. Hernán, John Hsu & Brian Healy · A Second Chance to Get Causal Inference Right (2019)",
-                "url": "https://doi.org/10.1080/09332480.2019.1579578"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "NIST/SEMATECH",
-            "text": "Randomised designs use chance to assign treatments to experimental units.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
-                "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "History",
-            "quote": false,
-            "text": "In 2006, Thomas Davenport used Amazon and the Boston Red Sox to show how analytics could shape an entire organisation. In both cases, teams used statistical evidence to guide decisions across many activities.",
-            "sources": [
-              {
-                "label": "Thomas H. Davenport · Competing on Analytics (2006) · Harvard Business Review",
-                "url": "https://hbr.org/2006/01/competing-on-analytics",
-                "author": "Thomas H. Davenport",
-                "year": 2006,
-                "title": "Competing on Analytics"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          }
-        ],
         "image_alt": "Four uses of hospital return data. The rate rises from 10% to 12% as the ward mix changes. Projected returns and the number of call offers cannot establish its effect.",
         "lead": [
           "Data analytics uses data to find patterns, explain what they mean and guide decisions. In the Atlas, data science also covers designing a study and checking its conclusions.",
@@ -7645,7 +8484,45 @@ window.atlasOffline = {
             "stage": 8,
             "application": "Use the evidence to compare the available actions."
           }
-        ]
+        ],
+        "claims_heading": "Why do classifications of analytics differ?",
+        "notes": [
+          {
+            "kind": "Quotation",
+            "text": "Descriptive analytics: What happened in the past?",
+            "quote": true,
+            "sources": [
+              {
+                "author": "Ivan Belcic and Cole Stryker",
+                "title": "What is self-service analytics?",
+                "locator": "IBM Think · Types of data analytics",
+                "url": "https://www.ibm.com/think/topics/self-service-analytics",
+                "label": "Ivan Belcic and Cole Stryker — What is self-service analytics? · IBM Think · Types of data analytics"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          },
+          {
+            "kind": "Quotation",
+            "text": "Description, prediction, and counterfactual prediction (which includes causal inference).",
+            "quote": true,
+            "sources": [
+              {
+                "author": "Miguel A. Hernán, John Hsu and Brian Healy",
+                "title": "Data science is science's second chance to get causal inference right: A classification of data science tasks",
+                "locator": "2019 · Author manuscript v6, abstract · excerpt",
+                "url": "https://arxiv.org/abs/1804.10846",
+                "label": "Miguel A. Hernán, John Hsu and Brian Healy — Data science is science's second chance to get causal inference right: A classification of data science tasks · 2019 · Author manuscript v6, abstract · excerpt"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          }
+        ],
+        "claims_context": "What happened? Why? What might happen next? What should we do? These questions group the work by purpose. Another approach groups questions by the evidence needed to answer them. Asking what would have happened without an offer makes the question counterfactual."
       },
       "infographics": [],
       "hashtags": [
@@ -7886,14 +8763,8 @@ window.atlasOffline = {
                 ],
                 "dateModified": "2026-12-24",
                 "citation": [
-                  "https://www.microsoft.com/en-us/microsoft-fabric/resources/data-101/what-is-business-intelligence",
-                  "https://cloud.google.com/learn/what-is-business-intelligence",
-                  "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
                   "https://www.ibm.com/think/topics/business-analytics",
-                  "https://www.tableau.com/analytics/what-is-business-analytics",
-                  "https://aws.amazon.com/what-is/business-analytics/",
-                  "https://www.databricks.com/blog/business-intelligence-vs-analytics",
-                  "https://www.ibm.com/watson/assets/pdfs/ibmrd0204H.pdf#page=1"
+                  "https://aws.amazon.com/what-is/business-analytics/"
                 ]
               }
             ]
@@ -8222,6 +9093,12 @@ window.atlasOffline = {
             "provider": "GeeksforGeeks",
             "url": "https://www.geeksforgeeks.org/power-bi/power-bi-how-to-publish-app/",
             "free": true
+          },
+          {
+            "name": "Comparing business intelligence and analytics",
+            "provider": "Databricks",
+            "url": "https://www.databricks.com/blog/business-intelligence-vs-analytics",
+            "free": true
           }
         ],
         "wiki": {
@@ -8340,89 +9217,6 @@ window.atlasOffline = {
           7,
           8
         ],
-        "notes": [
-          {
-            "kind": "Shared definitions",
-            "text": "BI brings records together and applies consistent measures so people can monitor results and investigate changes. Preparing data and agreeing on definitions make the comparison repeatable.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Microsoft Fabric · What is business intelligence?",
-                "url": "https://www.microsoft.com/en-us/microsoft-fabric/resources/data-101/what-is-business-intelligence"
-              },
-              {
-                "label": "Google Cloud · Business intelligence",
-                "url": "https://cloud.google.com/learn/what-is-business-intelligence"
-              },
-              {
-                "label": "Microsoft Learn · Changing dimensions",
-                "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-              }
-            ],
-            "inline_count": 3,
-            "placement": "inline",
-            "role": "explanation"
-          },
-          {
-            "kind": "IBM",
-            "text": "IBM puts business analytics inside BI. Its wider BI definition includes the infrastructure used to identify and store data.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IBM · Business Analytics",
-                "url": "https://www.ibm.com/think/topics/business-analytics"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "Tableau",
-            "text": "Tableau puts business analytics within BI and includes the collection, storage and analysis of business data in BI.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Tableau · Business Analytics",
-                "url": "https://www.tableau.com/analytics/what-is-business-analytics"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "AWS",
-            "text": "Business analytics has a broader scope than business intelligence.",
-            "quote": true,
-            "sources": [
-              {
-                "label": "AWS · Business Analytics",
-                "url": "https://aws.amazon.com/what-is/business-analytics/"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "History",
-            "quote": false,
-            "text": "In 1958, IBM researcher Hans Peter Luhn described a business intelligence system that would summarise documents and route them to people whose interests matched the subject. The aim was to get useful information to the right person.",
-            "sources": [
-              {
-                "label": "H. P. Luhn · A Business Intelligence System (1958) · IBM Journal of Research and Development",
-                "url": "https://www.ibm.com/watson/assets/pdfs/ibmrd0204H.pdf#page=1",
-                "author": "H. P. Luhn",
-                "year": 1958,
-                "title": "A Business Intelligence System"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          }
-        ],
         "image_alt": "From prepared records to shared measures, dashboards and scheduled reports",
         "contextual_workflow": [
           {
@@ -8437,7 +9231,55 @@ window.atlasOffline = {
             "stage": 8,
             "application": "Identify which deviations require a decision."
           }
-        ]
+        ],
+        "notes": [
+          {
+            "kind": "Shared definitions",
+            "text": "Agree on the meaning of each measure before comparing reports.",
+            "quote": false,
+            "sources": [],
+            "inline_count": 0,
+            "placement": "inline",
+            "role": "explanation",
+            "after": -1
+          },
+          {
+            "kind": "Quotation",
+            "text": "Business analytics (BA) is a subset of business intelligence",
+            "quote": true,
+            "sources": [
+              {
+                "author": "IBM Think",
+                "title": "What is business analytics?",
+                "locator": "Business analytics versus business intelligence · excerpt",
+                "url": "https://www.ibm.com/think/topics/business-analytics",
+                "label": "IBM Think — What is business analytics? · Business analytics versus business intelligence · excerpt"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          },
+          {
+            "kind": "Quotation",
+            "text": "Business analytics has a broader scope than business intelligence.",
+            "quote": true,
+            "sources": [
+              {
+                "author": "Amazon Web Services",
+                "title": "What is Business Analytics?",
+                "locator": "Objectives · BI and business analytics",
+                "url": "https://aws.amazon.com/what-is/business-analytics/",
+                "label": "Amazon Web Services — What is Business Analytics? · Objectives · BI and business analytics"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "claims"
+          }
+        ],
+        "claims_heading": "Which term is broader?",
+        "claims_context": "The two sources reverse the relationship. In the Atlas, BI covers shared measures, reports and dashboards. Business analytics draws on those results to compare possible actions. The work overlaps."
       },
       "infographics": [
         {
@@ -8769,10 +9611,7 @@ window.atlasOffline = {
                       "name": "Filters"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -9003,6 +9842,12 @@ window.atlasOffline = {
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/power-bi/creating-measures-using-dax/",
               "free": true
+            },
+            {
+              "name": "Star schema",
+              "provider": "Microsoft",
+              "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+              "free": true
             }
           ],
           "share_lesson": {
@@ -9125,22 +9970,6 @@ window.atlasOffline = {
             1,
             3
           ],
-          "notes": [
-            {
-              "kind": "One shared measure",
-              "text": "Define what one row represents, which rows qualify and how the measure responds to filters. Reuse that measure in the dashboard and the scheduled report. Compare both for the same dates before release.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Microsoft · Star schema",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 1,
@@ -9149,6 +9978,18 @@ window.atlasOffline = {
             {
               "stage": 3,
               "application": "Reconcile the same metric across reports using identical filters."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "One shared measure",
+              "text": "Specify what one row represents, which rows qualify and how filters affect the measure.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -10340,11 +11181,7 @@ window.atlasOffline = {
                       "name": "Verify the calculation"
                     }
                   ],
-                  "dateModified": "2026-12-22",
-                  "citation": [
-                    "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/end-user-subscribe",
-                    "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                  ]
+                  "dateModified": "2026-12-22"
                 }
               ]
             },
@@ -10727,26 +11564,6 @@ window.atlasOffline = {
             4,
             7
           ],
-          "notes": [
-            {
-              "kind": "Two independent choices",
-              "text": "A scheduled PDF can be static. A person can refresh an interactive dashboard by hand. Interactivity describes what the reader can do. Automation describes what triggers generation or delivery.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Microsoft · Subscriptions",
-                  "url": "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/end-user-subscribe"
-                },
-                {
-                  "label": "Microsoft · Refresh",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "method_links": [
             {
               "target": "exploratory_data_analysis",
@@ -10761,6 +11578,18 @@ window.atlasOffline = {
             {
               "stage": 7,
               "application": "Pair the headline number with a trend and a comparison period."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Two independent choices",
+              "text": "A static PDF can arrive on a schedule, while an interactive dashboard may need a manual refresh.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -11122,12 +11951,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Monitor"
                     }
-                  ],
-                  "citation": [
-                    "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/end-user-subscribe",
-                    "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data",
-                    "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
-                    "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
                   ]
                 }
               ]
@@ -11379,6 +12202,24 @@ window.atlasOffline = {
               "url": "https://learn.microsoft.com/en-gb/power-bi/connect-data/refresh-data/",
               "provider": "Microsoft Learn",
               "free": true
+            },
+            {
+              "name": "Subscriptions",
+              "provider": "Microsoft",
+              "url": "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/end-user-subscribe",
+              "free": true
+            },
+            {
+              "name": "Data refresh",
+              "provider": "Microsoft Learn",
+              "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data",
+              "free": true
+            },
+            {
+              "name": "Best practices",
+              "provider": "Apache Airflow",
+              "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+              "free": true
             }
           ],
           "tools": {
@@ -11398,44 +12239,6 @@ window.atlasOffline = {
             7,
             9
           ],
-          "notes": [
-            {
-              "kind": "Delivery",
-              "text": "A scheduled export captures a snapshot. A subscription delivers it to selected recipients. A dashboard refresh updates the data that authorised viewers can see. A refresh alone sends no report.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Microsoft · Subscriptions",
-                  "url": "https://learn.microsoft.com/en-gb/power-bi/collaborate-share/end-user-subscribe"
-                },
-                {
-                  "label": "Microsoft Learn · Data refresh",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Safe retries",
-              "text": "If a required input is missing, hold the report and alert the owner. Before retrying a delivery, check the last confirmed outcome for that report, period, version and recipient. Keep that record between runs.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Apache Airflow · Best practices",
-                  "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
-                },
-                {
-                  "label": "Microsoft Learn · Row-level security",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "image_alt": "Five checks from a scheduled trigger to confirmed delivery",
           "population_demo": {
             "page_id": "luxembourg_population",
@@ -11450,6 +12253,28 @@ window.atlasOffline = {
             {
               "stage": 9,
               "application": "Check the latest reporting date and alert the owner if delivery fails."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Delivery",
+              "text": "In Power BI, check the last successful data refresh separately from the delivery time. A subscription can send a report before its data has been refreshed.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            },
+            {
+              "kind": "Safe retries",
+              "text": "If a required input is missing, hold the report and alert the owner. Before retrying, check the last confirmed delivery for that period, version and recipient.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 0
             }
           ]
         },
@@ -12570,11 +13395,7 @@ window.atlasOffline = {
                       "name": "Serve the report"
                     }
                   ],
-                  "dateModified": "2026-12-23",
-                  "citation": [
-                    "https://aws.amazon.com/what-is/etl/",
-                    "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                  ]
+                  "dateModified": "2026-12-23"
                 }
               ]
             },
@@ -12936,26 +13757,6 @@ window.atlasOffline = {
             2,
             7
           ],
-          "notes": [
-            {
-              "kind": "Checking a delivery",
-              "text": "Keep four timestamps. The pipeline prepares records. A refresh loads them into the reporting model. Rendering applies the shared measures to produce the report. Delivery confirms when it reached the recipient.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "AWS · ETL",
-                  "url": "https://aws.amazon.com/what-is/etl/"
-                },
-                {
-                  "label": "Microsoft · Refresh",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 2,
@@ -12964,6 +13765,18 @@ window.atlasOffline = {
             {
               "stage": 7,
               "application": "Connect the dashboard to the approved measures."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Checking a delivery",
+              "text": "Compare the times for source preparation, model refresh, report rendering and delivery to locate the delay.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         }
@@ -14253,15 +15066,7 @@ window.atlasOffline = {
                     "name": "Compare actions"
                   }
                 ],
-                "dateModified": "2026-12-24",
-                "citation": [
-                  "https://en.wikipedia.org/wiki/Data_analysis",
-                  "https://www.ibm.com/think/topics/business-analytics",
-                  "https://www.datacamp.com/blog/what-is-data-analysis-expert-guide",
-                  "https://www.datacamp.com/blog/what-is-data-science-the-definitive-guide",
-                  "https://doi.org/10.1214/aoms/1177704711",
-                  "https://imstat.org/2023/09/30/hand-writing-john-tukey-the-first-data-scientist/"
-                ]
+                "dateModified": "2026-12-24"
               }
             ]
           },
@@ -14551,6 +15356,24 @@ window.atlasOffline = {
             "provider": "roadmap.sh",
             "url": "https://roadmap.sh/data-analyst",
             "free": true
+          },
+          {
+            "name": "Business Analytics",
+            "provider": "IBM",
+            "url": "https://www.ibm.com/think/topics/business-analytics",
+            "free": true
+          },
+          {
+            "name": "The Future of Data Analysis (1962) · publication record",
+            "provider": "John W. Tukey",
+            "url": "https://doi.org/10.1214/aoms/1177704711",
+            "free": true
+          },
+          {
+            "name": "An introduction to data analysis",
+            "provider": "DataCamp",
+            "url": "https://www.datacamp.com/blog/what-is-data-analysis-expert-guide",
+            "free": true
           }
         ],
         "books": [
@@ -14766,60 +15589,6 @@ window.atlasOffline = {
           4,
           8
         ],
-        "notes": [
-          {
-            "kind": "Wikipedia",
-            "text": "Data analysis supports work in science, health and other fields as well as business.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Wikipedia · Data analysis",
-                "url": "https://en.wikipedia.org/wiki/Data_analysis"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "IBM",
-            "text": "Business analytics uses data and analytical methods to support business decisions.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IBM · Business Analytics",
-                "url": "https://www.ibm.com/think/topics/business-analytics"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "History · John Tukey, 1962",
-            "text": "In 1962, John Tukey described data analysis as work that starts before the first calculation. It includes planning how to collect the data and interpreting the results.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "John W. Tukey · The Future of Data Analysis (1962) · p. 1",
-                "url": "https://doi.org/10.1214/aoms/1177704711",
-                "author": "John W. Tukey",
-                "year": 1962,
-                "title": "The Future of Data Analysis"
-              },
-              {
-                "label": "David Hand · John Tukey, the first data scientist? (2023) · Institute of Mathematical Statistics · opening passage reprinted",
-                "url": "https://imstat.org/2023/09/30/hand-writing-john-tukey-the-first-data-scientist/",
-                "author": "David Hand",
-                "year": 2023,
-                "title": "John Tukey, the first data scientist?"
-              }
-            ],
-            "role": "source",
-            "inline_count": 2,
-            "placement": "inline"
-          }
-        ],
         "image_alt": "How data analysis answers questions in research and business",
         "contextual_workflow": [
           {
@@ -14829,6 +15598,28 @@ window.atlasOffline = {
           {
             "stage": 8,
             "application": "Compare the cost and likely benefit of each response."
+          }
+        ],
+        "notes": [
+          {
+            "kind": "IBM",
+            "text": "Business analytics applies these methods to a decision, such as which offer to fund.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "In practice",
+            "text": "Study design shapes the analysis. If a survey misses people without internet access, a more precise calculation cannot recover their answers.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
           }
         ]
       },
@@ -15860,10 +16651,7 @@ window.atlasOffline = {
                       "name": "Threshold"
                     }
                   ],
-                  "dateModified": "2026-12-19",
-                  "citation": [
-                    "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                  ]
+                  "dateModified": "2026-12-19"
                 }
               ]
             },
@@ -16172,22 +16960,6 @@ window.atlasOffline = {
             1,
             8
           ],
-          "notes": [
-            {
-              "kind": "Before collecting data",
-              "text": "The study question concerns renewals. The manager must choose which offer to fund. Specify the comparison group and the gain required for approval before looking at results. Counting ordinary renewals as extra sales would bias the decision.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 1,
@@ -16196,6 +16968,18 @@ window.atlasOffline = {
             {
               "stage": 8,
               "application": "Score the alternatives against those criteria."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Before collecting data",
+              "text": "The study question concerns renewals. The manager must choose which offer to fund. Specify the comparison group and the gain required for approval before looking at results. Counting ordinary renewals as extra sales would bias the decision.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -18004,11 +18788,7 @@ window.atlasOffline = {
                       "name": "Check the result"
                     }
                   ],
-                  "dateModified": "2026-12-19",
-                  "citation": [
-                    "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
-                    "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                  ]
+                  "dateModified": "2026-12-19"
                 }
               ]
             },
@@ -18249,26 +19029,6 @@ window.atlasOffline = {
             4,
             6
           ],
-          "notes": [
-            {
-              "kind": "Limits of diagnosis",
-              "text": "A contribution explains how a total changed arithmetically. It cannot establish why customers behaved differently. Compare similar groups and test a proposed intervention before attributing an effect.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                },
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 4,
@@ -18277,6 +19037,18 @@ window.atlasOffline = {
             {
               "stage": 6,
               "application": "Check whether group composition explains the apparent relationship."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Limits of diagnosis",
+              "text": "A contribution identifies how much of a change came from each component. It cannot establish why customers behaved differently.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -18676,12 +19448,7 @@ window.atlasOffline = {
                       "name": "Test sensitivity"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://www.ibm.com/think/topics/prescriptive-analytics",
-                    "https://docs.scipy.org/doc/scipy/tutorial/optimize.html",
-                    "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -18852,6 +19619,24 @@ window.atlasOffline = {
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/product-management/cost-benefit-analysis-in-product-management/",
               "free": true
+            },
+            {
+              "name": "Optimisation and prescriptive analytics",
+              "provider": "IBM",
+              "url": "https://www.ibm.com/think/topics/prescriptive-analytics",
+              "free": true
+            },
+            {
+              "name": "Value of information and research priorities · methods report",
+              "provider": "ISPOR",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7373630/",
+              "free": true
+            },
+            {
+              "name": "Experimental design",
+              "provider": "NIST",
+              "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+              "free": true
             }
           ],
           "further_links": [
@@ -18931,40 +19716,6 @@ window.atlasOffline = {
             1,
             8
           ],
-          "notes": [
-            {
-              "kind": "Prescriptive analytics",
-              "text": "Specify the objective, feasible actions, cost and uncertainty. Optimisation can compare many alternatives. A small decision can be checked by hand.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "IBM · Prescriptive Analytics",
-                  "url": "https://www.ibm.com/think/topics/prescriptive-analytics"
-                },
-                {
-                  "label": "SciPy · Optimisation",
-                  "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Evidence",
-              "text": "Forecast the number of sales under usual conditions. Estimate the additional sales caused by an offer with a suitable comparison. Test how the recommendation changes if that estimate falls.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 1,
@@ -18974,6 +19725,21 @@ window.atlasOffline = {
               "stage": 8,
               "application": "Test whether the preferred option changes under different assumptions."
             }
+          ],
+          "notes": [
+            {
+              "kind": "Evidence",
+              "text": "Compare expected sales without the offer with the additional sales attributable to it. Check whether a different estimate would change the decision.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            }
+          ],
+          "intro_paragraphs": [
+            -1
           ]
         }
       ],
@@ -20480,6 +21246,24 @@ window.atlasOffline = {
             "provider": "roadmap.sh",
             "url": "https://roadmap.sh/data-engineer",
             "free": true
+          },
+          {
+            "name": "Data stewardship",
+            "provider": "IBM",
+            "url": "https://www.ibm.com/think/topics/data-stewardship",
+            "free": true
+          },
+          {
+            "name": "Data Engineering",
+            "provider": "IBM",
+            "url": "https://www.ibm.com/think/topics/data-engineering",
+            "free": true
+          },
+          {
+            "name": "Big Data Interoperability Framework · definitions",
+            "provider": "NIST",
+            "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-1r2.pdf",
+            "free": true
           }
         ],
         "explanation": {
@@ -20641,13 +21425,7 @@ window.atlasOffline = {
                 ],
                 "dateModified": "2026-12-24",
                 "citation": [
-                  "https://www.databricks.com/blog/what-is-data-engineering",
-                  "https://www.ibm.com/think/topics/data-stewardship",
-                  "https://www.ibm.com/think/topics/data-engineering",
-                  "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1500-1r2.pdf",
-                  "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/ch02.html",
-                  "https://www.linkedin.com/learning/hands-on-advanced-python-data-engineering-basics",
-                  "https://ieeexplore.ieee.org/document/7271289/"
+                  "https://www.databricks.com/blog/what-is-data-engineering"
                 ]
               }
             ]
@@ -20910,98 +21688,6 @@ window.atlasOffline = {
           3,
           9
         ],
-        "notes": [
-          {
-            "kind": "Databricks",
-            "text": "Data engineering is the practice of designing, building and maintaining the systems that collect, organize and deliver data for analytics and AI.",
-            "quote": true,
-            "sources": [
-              {
-                "label": "Databricks · What is Data Engineering?",
-                "url": "https://www.databricks.com/blog/what-is-data-engineering"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "IBM · Data stewardship",
-            "text": "Stewards help define data and maintain its quality.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IBM · Data stewardship",
-                "url": "https://www.ibm.com/think/topics/data-stewardship"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "Example",
-            "text": "A database team keeps operational storage available. Engineers make the records reusable. Source owners and stewards explain what the fields mean.",
-            "quote": false,
-            "sources": [],
-            "role": "example",
-            "inline_count": 0,
-            "placement": "inline"
-          },
-          {
-            "kind": "Reis and Housley",
-            "text": "The authors follow data from its source to the people and systems that use it.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Joe Reis & Matt Housley · Fundamentals of Data Engineering: Plan and Build Robust Data Systems (2022)",
-                "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/ch02.html",
-                "author": "Joe Reis & Matt Housley",
-                "book": "Fundamentals of Data Engineering: Plan and Build Robust Data Systems (2022)"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "Feedback",
-            "text": "When a dashboard loses a region or a model stops receiving a feature, trace the missing records back through the pipeline. Document the fix and check all affected outputs.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IBM · Data Engineering",
-                "url": "https://www.ibm.com/think/topics/data-engineering"
-              },
-              {
-                "label": "Joe Marini · Hands-On Advanced Python: Data Engineering Basics · LinkedIn Learning",
-                "url": "https://www.linkedin.com/learning/hands-on-advanced-python-data-engineering-basics",
-                "author": "Joe Marini",
-                "course": "Hands-On Advanced Python: Data Engineering Basics"
-              }
-            ],
-            "inline_count": 2,
-            "placement": "inline",
-            "role": "explanation"
-          },
-          {
-            "kind": "History",
-            "quote": false,
-            "text": "At IEEE’s first International Conference on Data Engineering in 1984, Christoph Eick showed how to turn requirements written in everyday language into a database design.",
-            "sources": [
-              {
-                "label": "Christoph F. Eick · From Natural Language Requirements to Good Data Base Definitions (1984) · IEEE ICDE, pp. 324–331",
-                "url": "https://ieeexplore.ieee.org/document/7271289/",
-                "author": "Christoph F. Eick",
-                "year": 1984,
-                "title": "From Natural Language Requirements to Good Data Base Definitions"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 2,
@@ -21014,6 +21700,56 @@ window.atlasOffline = {
           {
             "stage": 9,
             "application": "Track late deliveries and failed processing steps."
+          }
+        ],
+        "notes": [
+          {
+            "kind": "Quotation",
+            "text": "Data engineering is the practice of designing, building and maintaining the systems that collect, organize and deliver data for analytics and AI.",
+            "quote": true,
+            "sources": [
+              {
+                "author": "Databricks Staff",
+                "title": "What is Data Engineering?",
+                "locator": "Key takeaways · first bullet",
+                "url": "https://www.databricks.com/blog/what-is-data-engineering",
+                "label": "Databricks Staff — What is Data Engineering? · Key takeaways · first bullet"
+              }
+            ],
+            "role": "source",
+            "inline_count": 1,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "IBM · Data stewardship",
+            "text": "Data stewards help define the records and maintain their quality.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "In practice",
+            "text": "In one possible arrangement, source owners explain changes to the records, database teams keep storage available and engineers make the data reusable.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "Feedback",
+            "text": "If a region disappears from a dashboard, trace its records back through the pipeline and check every affected output after the repair.",
+            "quote": false,
+            "sources": [],
+            "inline_count": 0,
+            "placement": "inline",
+            "role": "explanation",
+            "after": 1
           }
         ]
       },
@@ -25176,10 +25912,7 @@ window.atlasOffline = {
                           "name": "column projection"
                         }
                       ],
-                      "datePublished": "2026-12-24",
-                      "citation": [
-                        "https://parquet.apache.org/docs/overview/"
-                      ]
+                      "datePublished": "2026-12-24"
                     }
                   ]
                 },
@@ -25390,6 +26123,18 @@ window.atlasOffline = {
                   "url": "https://duckdb.org/docs/stable/data/parquet/overview",
                   "provider": "DuckDB",
                   "free": true
+                },
+                {
+                  "name": "Column-oriented storage overview",
+                  "provider": "Apache Parquet",
+                  "url": "https://parquet.apache.org/docs/overview/",
+                  "free": true
+                },
+                {
+                  "name": "File layout, row groups and column chunks",
+                  "provider": "Apache Parquet",
+                  "url": "https://parquet.apache.org/docs/file-format/",
+                  "free": true
                 }
               ],
               "pinterest": {
@@ -25475,22 +26220,6 @@ window.atlasOffline = {
                   "settings": "?exercise=13#analyse"
                 }
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "text": "Parquet stores data by column. When only a few fields are needed, a reader can select those columns. Measure the effect with the same rows and filters on both sides.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "Apache Parquet · Format",
-                      "url": "https://parquet.apache.org/docs/overview/"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 2,
@@ -25531,6 +26260,9 @@ window.atlasOffline = {
                   "label": "SQL + Parquet (DuckDB-Wasm)",
                   "settings": "#explore"
                 }
+              ],
+              "intro_paragraphs": [
+                2
               ]
             },
             {
@@ -26140,7 +26872,8 @@ window.atlasOffline = {
             "related": [
               "relational_data_modelling",
               "historical_data_change_management",
-              "data_governance_metadata_lineage"
+              "data_governance_metadata_lineage",
+              "data_fundamentals"
             ],
             "width": 1600.0,
             "height": 786.0,
@@ -26259,7 +26992,8 @@ window.atlasOffline = {
                       "https://www.data-science.lu/data-atlas/relational_data_modelling/",
                       "https://www.data-science.lu/data-atlas/historical_data_change_management/",
                       "https://www.data-science.lu/data-atlas/data_governance_metadata_lineage/",
-                      "https://www.data-science.lu/data-atlas/data_engineering_architecture/"
+                      "https://www.data-science.lu/data-atlas/data_engineering_architecture/",
+                      "https://www.data-science.lu/data-atlas/data_fundamentals/"
                     ]
                   },
                   {
@@ -29879,10 +30613,7 @@ window.atlasOffline = {
                           "name": "What happens after a change?"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://aws.amazon.com/what-is/etl/"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -30227,22 +30958,6 @@ window.atlasOffline = {
                 2,
                 3
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "text": "Transforming before or after loading changes where checks run. Compare keys, row counts and totals after the transformation. Repeating a failed load should give the same result as one successful run.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "AWS · ETL",
-                      "url": "https://aws.amazon.com/what-is/etl/"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 2,
@@ -30251,6 +30966,18 @@ window.atlasOffline = {
                 {
                   "stage": 3,
                   "application": "Verify row counts before and after the load."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "text": "Reconcile keys, row counts and totals after the transformation, wherever it runs.",
+                  "quote": false,
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 0
                 }
               ]
             },
@@ -32636,11 +33363,7 @@ window.atlasOffline = {
                           "name": "Ready to publish"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
-                        "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -32877,6 +33600,12 @@ window.atlasOffline = {
                   "url": "https://docs.databricks.com/aws/en/jobs/create-run-jobs",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Best practices",
+                  "provider": "Apache Airflow",
+                  "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+                  "free": true
                 }
               ],
               "wiki": {
@@ -32967,26 +33696,6 @@ window.atlasOffline = {
                 1,
                 9
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "text": "Check the expected partitions, latest event time and row counts. If a partition is missing, stop dependent reports and training jobs. Alert the owner, restore the missing input and check downstream results before resuming.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "Apache Airflow · Best practices",
-                      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
-                    },
-                    {
-                      "label": "Microsoft · Refresh",
-                      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -32995,6 +33704,18 @@ window.atlasOffline = {
                 {
                   "stage": 9,
                   "application": "Retry failed tasks safely and verify that the output is complete."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "text": "Check the expected partitions, latest event time and row counts. Pause dependent tasks when a partition is missing.",
+                  "quote": false,
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             }
@@ -33829,10 +34550,7 @@ window.atlasOffline = {
                           "name": "Lineage"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://www.ibm.com/think/topics/data-stewardship"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -34036,6 +34754,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/data-science/everything-you-need-to-know-about-data-lineage/",
                   "free": true
+                },
+                {
+                  "name": "Data stewardship",
+                  "provider": "IBM",
+                  "url": "https://www.ibm.com/think/topics/data-stewardship",
+                  "free": true
                 }
               ],
               "further_links": [
@@ -34144,22 +34868,6 @@ window.atlasOffline = {
                 2,
                 9
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "text": "A steward helps resolve ambiguous codes. Engineers record the source and transformations. BI and ML teams record which report or model used each version. Trace a corrected field forward to find the outputs to rebuild.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "IBM · Data stewardship",
-                      "url": "https://www.ibm.com/think/topics/data-stewardship"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 2,
@@ -34168,6 +34876,18 @@ window.atlasOffline = {
                 {
                   "stage": 9,
                   "application": "Use lineage to find reports affected by a source change."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "text": "For an ambiguous code, ask the steward to confirm its meaning and the engineer to trace how it was transformed.",
+                  "quote": false,
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -36200,8 +36920,7 @@ window.atlasOffline = {
                     "@type": "Thing",
                     "name": "exploratory data analysis"
                   }
-                ],
-                "citation": []
+                ]
               }
             ]
           },
@@ -36804,10 +37523,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Time series"
                     }
-                  ],
-                  "citation": [
-                    "https://data.public.lu/en/datasets/api-de-la-base-de-donnees-lustat/",
-                    "https://data.public.lu/fr/pages/fact-sheets/licenses/"
                   ]
                 }
               ]
@@ -37181,26 +37896,6 @@ window.atlasOffline = {
             2,
             3
           ],
-          "notes": [
-            {
-              "kind": "In practice",
-              "quote": false,
-              "text": "Luxembourg’s STATEC offers programmatic access to LUSTAT through SDMX. Check the unit, coverage and release date of the series, then read the dataset’s reuse terms before republishing it.",
-              "sources": [
-                {
-                  "label": "STATEC · LUSTAT API",
-                  "url": "https://data.public.lu/en/datasets/api-de-la-base-de-donnees-lustat/"
-                },
-                {
-                  "label": "Luxembourg Open Data · Licences",
-                  "url": "https://data.public.lu/fr/pages/fact-sheets/licenses/"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "lead": [
             "Before comparing two populations, check that the figures cover the same dates, boundaries and units. Open data lets you inspect those definitions and repeat the comparison."
           ],
@@ -37212,6 +37907,28 @@ window.atlasOffline = {
             {
               "stage": 3,
               "application": "Check units, geographic coverage and revisions before joining series."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "quote": false,
+              "text": "To retrieve Luxembourg series, open the LUSTAT API guide. Before republishing a table, check the licence displayed on that dataset. The licence guide explains the categories.",
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 0,
+              "resource_links": [
+                {
+                  "text": "LUSTAT API guide",
+                  "url": "https://data.public.lu/en/datasets/api-de-la-base-de-donnees-lustat/"
+                },
+                {
+                  "text": "licence guide",
+                  "url": "https://data.public.lu/fr/pages/fact-sheets/licenses/"
+                }
+              ]
             }
           ]
         },
@@ -37476,9 +38193,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "observation unit"
                     }
-                  ],
-                  "citation": [
-                    "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf#page=95"
                   ]
                 }
               ]
@@ -37682,22 +38396,6 @@ window.atlasOffline = {
             "purpose": "Check whether collected records match the agreed rules."
           },
           "diagram_terms": "Design a waiting-time record A pilot tests whether two staff members would capture the same event in the same way. Coverage Who is included? All arrivals Include every walk-in arrival during opening hours. List exclusions before collecting data. Observation What is one row? One visit Give a returning patient a new visit identifier. Keep the patient identifier separate. Measurement When does it start? 09:10 to 09:35 Record arrival and first consultation separately. The wait in this example is 25 minutes. Exception Who left early? No consultation Keep the departure time and a status. Leave the consultation time empty. Pilot the form Compare independent entries for five visits. Resolve differences in definitions before collecting a full month.",
-          "notes": [
-            {
-              "kind": "Statistics Canada · Survey Methods and Practices",
-              "text": "A pilot tests collection procedures before the main survey.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Statistics Canada · Survey Methods and Practices",
-                  "url": "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf#page=95"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            }
-          ],
           "image_alt": "A clinic wants to measure waiting times. Decide who counts, when the clock starts and how to record visits that end early. Pilot the form before using it across the clinic.",
           "lead": [
             "A clinic wants to measure waiting times. Decide who counts, when the clock starts and how to record visits that end early."
@@ -37715,6 +38413,9 @@ window.atlasOffline = {
           "workflow_stages": [
             1,
             2
+          ],
+          "intro_paragraphs": [
+            0
           ]
         },
         {
@@ -38123,10 +38824,7 @@ window.atlasOffline = {
                       "name": "Reconciliation"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://aws.amazon.com/what-is/data-preparation/"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -38427,22 +39125,6 @@ window.atlasOffline = {
             3,
             9
           ],
-          "notes": [
-            {
-              "kind": "In practice",
-              "text": "Check columns, units, row meaning, keys and missing or duplicate records. Reconcile counts after each join. Engineers can repeat these tests on every load. Analysts must still check that the resulting population fits the question.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "AWS · Data preparation",
-                  "url": "https://aws.amazon.com/what-is/data-preparation/"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 3,
@@ -38451,6 +39133,18 @@ window.atlasOffline = {
             {
               "stage": 9,
               "application": "Monitor whether the rate of rejected records changes after each load."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "text": "Reconcile totals after each join and investigate unexpected changes in row counts.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -39591,6 +40285,12 @@ window.atlasOffline = {
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/machine-learning/feature-selection-techniques-in-machine-learning/",
               "free": true
+            },
+            {
+              "name": "Leakage",
+              "provider": "scikit-learn",
+              "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+              "free": true
             }
           ],
           "courses": [
@@ -39768,11 +40468,7 @@ window.atlasOffline = {
                       "name": "Prevent leakage"
                     }
                   ],
-                  "dateModified": "2026-12-21",
-                  "citation": [
-                    "https://aws.amazon.com/what-is/feature-engineering/",
-                    "https://scikit-learn.org/stable/common_pitfalls.html"
-                  ]
+                  "dateModified": "2026-12-21"
                 }
               ]
             },
@@ -40064,26 +40760,6 @@ window.atlasOffline = {
             3,
             6
           ],
-          "notes": [
-            {
-              "kind": "In practice",
-              "text": "A calculated column such as age can support a BI breakdown or become a model input. For prediction, compute it as of the prediction date. Future information must not be used to construct past features.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "AWS · Feature engineering",
-                  "url": "https://aws.amazon.com/what-is/feature-engineering/"
-                },
-                {
-                  "label": "scikit-learn · Leakage",
-                  "url": "https://scikit-learn.org/stable/common_pitfalls.html"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "method_links": [
             {
               "target": "temporal_features",
@@ -40098,6 +40774,18 @@ window.atlasOffline = {
             {
               "stage": 6,
               "application": "Measure whether those features improve validation performance."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "text": "For example, a model needs the person’s age at the prediction date, even if a dashboard shows their age today.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -40490,6 +41178,12 @@ window.atlasOffline = {
               "provider": "Kaggle",
               "url": "https://www.kaggle.com/code/alexisbcook/exercise-scaling-and-normalization",
               "free": true
+            },
+            {
+              "name": "Leakage",
+              "provider": "scikit-learn",
+              "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+              "free": true
             }
           ],
           "courses": [
@@ -40681,11 +41375,7 @@ window.atlasOffline = {
                       "name": "Constant fields"
                     }
                   ],
-                  "dateModified": "2026-12-19",
-                  "citation": [
-                    "https://scikit-learn.org/stable/common_pitfalls.html",
-                    "https://aws.amazon.com/what-is/feature-engineering/"
-                  ]
+                  "dateModified": "2026-12-19"
                 }
               ]
             },
@@ -40963,26 +41653,6 @@ window.atlasOffline = {
             3,
             5
           ],
-          "notes": [
-            {
-              "kind": "In practice",
-              "text": "Split first. Estimate missing-value replacements, scales and category mappings from training records only. Apply those same settings to validation and future records and save them with the model.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "scikit-learn · Leakage",
-                  "url": "https://scikit-learn.org/stable/common_pitfalls.html"
-                },
-                {
-                  "label": "AWS · Feature engineering",
-                  "url": "https://aws.amazon.com/what-is/feature-engineering/"
-                }
-              ],
-              "inline_count": 2,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 3,
@@ -40992,6 +41662,9 @@ window.atlasOffline = {
               "stage": 5,
               "application": "Apply the fitted transformations unchanged to new records."
             }
+          ],
+          "intro_paragraphs": [
+            -1
           ]
         },
         {
@@ -41415,6 +42088,18 @@ window.atlasOffline = {
               "provider": "GeeksforGeeks",
               "url": "https://www.geeksforgeeks.org/data-analysis/univariate-bivariate-and-multivariate-data-and-its-analysis/",
               "free": true
+            },
+            {
+              "name": "John W. Tukey · Exploratory Data Analysis (1977), library record",
+              "provider": "Bibliothèque nationale de France",
+              "url": "https://catalogue.bnf.fr/ark%3A/12148/cb37362350z",
+              "free": true
+            },
+            {
+              "name": "Exploring distributions and relationships",
+              "provider": "IBM",
+              "url": "https://www.ibm.com/think/topics/exploratory-data-analysis",
+              "free": true
             }
           ],
           "explanation": {
@@ -41571,12 +42256,7 @@ window.atlasOffline = {
                       "name": "Time"
                     }
                   ],
-                  "dateModified": "2026-12-19",
-                  "citation": [
-                    "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
-                    "https://www.ibm.com/think/topics/exploratory-data-analysis",
-                    "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-                  ]
+                  "dateModified": "2026-12-19"
                 }
               ]
             },
@@ -41845,39 +42525,6 @@ window.atlasOffline = {
               "application": "Search for recurring combinations after inspecting the distributions."
             }
           ],
-          "notes": [
-            {
-              "kind": "NIST/SEMATECH",
-              "text": "Exploratory analysis uses graphs and summaries to uncover patterns and unusual observations.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Exploratory Data Analysis",
-                  "url": "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            },
-            {
-              "kind": "History",
-              "quote": false,
-              "text": "John Tukey’s 1977 book Exploratory Data Analysis helped establish a way of working that starts with simple plots and summaries. They can reveal a pattern that nobody thought to test.",
-              "sources": [
-                {
-                  "label": "John W. Tukey · Exploratory Data Analysis (1977) · historical account by NIST",
-                  "url": "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
-                  "author": "John W. Tukey",
-                  "year": 1977,
-                  "book": "Exploratory Data Analysis"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "source"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 4,
@@ -41886,6 +42533,18 @@ window.atlasOffline = {
             {
               "stage": 5,
               "application": "Use the observed shape to choose a candidate model."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "quote": false,
+              "text": "A dot plot can reveal two clusters that a single average hides. Check whether they represent different groups or a change in how the data were recorded.",
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 0
             }
           ]
         },
@@ -41998,7 +42657,7 @@ window.atlasOffline = {
           "explanation": {
             "summary": "The overall rate weights each group by its share of patients.",
             "paragraphs": [
-              "For A, 9 + 54 gives 63 recoveries out of 100. For B, 72 + 5 gives 77 out of 100. B treated more mild cases.",
+              "In this Atlas example, clinic A has 9 + 54 = 63 recoveries out of 100. Clinic B has 72 + 5 = 77 out of 100. B treated more mild cases.",
               "Give mild and severe cases equal weight in both clinics. A averages (90% + 60%) ÷ 2 = 75%. B averages (80% + 50%) ÷ 2 = 65%. This describes a common patient mix. Other differences between patients could still matter."
             ]
           },
@@ -42151,9 +42810,7 @@ window.atlasOffline = {
                       "name": "weighted average"
                     }
                   ],
-                  "citation": [
-                    "https://plato.stanford.edu/entries/paradox-simpson/"
-                  ]
+                  "dateModified": "2026-12-26"
                 }
               ]
             },
@@ -42181,7 +42838,8 @@ window.atlasOffline = {
               "weighted average"
             ],
             "source_subject": "group_comparisons_reverse",
-            "author": "https://www.data-science.lu/about.html"
+            "author": "https://www.data-science.lu/about.html",
+            "modified_time": "2026-12-26"
           },
           "share": {
             "url_path": "/data-atlas/group_comparisons_reverse/",
@@ -42292,15 +42950,16 @@ window.atlasOffline = {
             "created_on": "2026-12-25",
             "first_seen_release": "v243",
             "creation_basis": "confirmed",
-            "last_major_update_on": null,
-            "change_type": "new",
+            "last_major_update_on": "2026-12-26",
+            "change_type": "updated",
             "change_summary": [
-              "Clinic A has a higher recovery rate in both groups. Clinic B has the higher overall rate. The difference comes from how many patients each clinic treats in each group.",
-              "The overall rate weights each group by its share of patients."
+              "Change the weights of mild and severe cases to see the clinic ranking reverse.",
+              "Compare observed and equally weighted recovery rates while keeping both groups’ rates fixed."
             ],
-            "blog_status": "new",
-            "blog_excerpt": "Clinic A has a higher recovery rate in both groups. Clinic B has the higher overall rate. The difference comes from how many patients each clinic treats in each group.",
-            "date_label": "New"
+            "blog_status": "updated",
+            "blog_excerpt": "Change the weights of mild and severe cases to see the clinic ranking reverse.",
+            "date_label": "Updated",
+            "sitemap_lastmod_on": "2026-12-26"
           },
           "blog_category": "Data Sources, Preparation & Exploration",
           "pinterest": {
@@ -42356,22 +43015,6 @@ window.atlasOffline = {
             "purpose": "Choose a reference group that fits the comparison."
           },
           "diagram_terms": "When group comparisons reverse Recovery rates at two clinics, using illustrative figures. A treats more severe cases. Mild cases Clinic A leads 90% vs 80% A has 9 recoveries in 10 patients. B has 72 in 90. Severe cases Clinic A leads 60% vs 50% A has 54 recoveries in 90 patients. B has 5 in 10. All patients Clinic B leads 63% vs 77% Combine the recovery counts and divide by all patients at each clinic. Each has 100 patients. Equal group weights Clinic A leads 75% vs 65% Give mild and severe cases equal weight. The comparison now uses the same mix for both clinics. Check the mix A reversal is a reason to examine the groups. Recovery rates alone cannot establish that one clinic provides better care.",
-          "notes": [
-            {
-              "kind": "Stanford Encyclopedia of Philosophy · Simpson’s Paradox",
-              "text": "A comparison can reverse when groups with different weights are combined. The clinic figures here are illustrative.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Stanford Encyclopedia of Philosophy · Simpson’s Paradox",
-                  "url": "https://plato.stanford.edu/entries/paradox-simpson/"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            }
-          ],
           "image_alt": "Clinic A has a higher recovery rate in both groups. Clinic B has the higher overall rate. The difference comes from how many patients each clinic treats in each group. The overall rate weights each group by its share of patients.",
           "lead": [
             "Clinic A has a higher recovery rate in both groups. Clinic B has the higher overall rate. The difference comes from how many patients each clinic treats in each group."
@@ -42393,7 +43036,42 @@ window.atlasOffline = {
           "workflow_stages": [
             4,
             6
-          ]
+          ],
+          "intro_paragraphs": [
+            0
+          ],
+          "explorer": {
+            "kind": "mix",
+            "title": "The effect of case mix",
+            "intro": "Keep the recovery rates within each group fixed. Switch the weights to see which clinic leads overall.",
+            "controls": [
+              "Observed case mix",
+              "Same mix for both clinics"
+            ],
+            "note": "These simulated figures alone cannot establish that one clinic provides better care.",
+            "values": [
+              [
+                [
+                  9,
+                  10
+                ],
+                [
+                  54,
+                  90
+                ]
+              ],
+              [
+                [
+                  72,
+                  90
+                ],
+                [
+                  5,
+                  10
+                ]
+              ]
+            ]
+          }
         }
       ],
       "further": {
@@ -43501,10 +44179,6 @@ window.atlasOffline = {
                     "@type": "Thing",
                     "name": "What should be counted?"
                   }
-                ],
-                "citation": [
-                  "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
-                  "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd11.htm"
                 ]
               }
             ]
@@ -43721,6 +44395,12 @@ window.atlasOffline = {
             "provider": "GeeksforGeeks",
             "url": "https://www.geeksforgeeks.org/dbms/strategies-for-schema-design-in-dbms/",
             "free": true
+          },
+          {
+            "name": "Star schemas",
+            "provider": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+            "free": true
           }
         ],
         "books": [
@@ -43845,26 +44525,6 @@ window.atlasOffline = {
           1,
           3
         ],
-        "notes": [
-          {
-            "kind": "Method",
-            "quote": false,
-            "text": "A data model defines what one row represents, which keys connect tables and how to calculate a measure. A statistical model estimates a relationship. A report can use both when it displays a forecast alongside recorded totals.",
-            "sources": [
-              {
-                "label": "Microsoft Learn · Star schemas",
-                "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-              },
-              {
-                "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Process modelling",
-                "url": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd11.htm"
-              }
-            ],
-            "inline_count": 2,
-            "placement": "inline",
-            "role": "explanation"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 1,
@@ -43873,6 +44533,18 @@ window.atlasOffline = {
           {
             "stage": 3,
             "application": "Link records with stable keys and verify the resulting row count."
+          }
+        ],
+        "notes": [
+          {
+            "kind": "Method",
+            "quote": false,
+            "text": "Define what each row represents and which keys connect the tables.",
+            "sources": [],
+            "inline_count": 0,
+            "placement": "inline",
+            "role": "explanation",
+            "after": -1
           }
         ]
       },
@@ -44035,7 +44707,8 @@ window.atlasOffline = {
           "related": [
             "sql_basics",
             "etl_elt_data_pipelines",
-            "database_overview"
+            "database_overview",
+            "data_fundamentals"
           ],
           "png_path": "png/relational_data_modelling.png",
           "portrait": {
@@ -44153,7 +44826,8 @@ window.atlasOffline = {
                     "https://www.data-science.lu/data-atlas/sql_basics/",
                     "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/",
                     "https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/",
-                    "https://www.data-science.lu/data-atlas/database_overview/"
+                    "https://www.data-science.lu/data-atlas/database_overview/",
+                    "https://www.data-science.lu/data-atlas/data_fundamentals/"
                   ]
                 },
                 {
@@ -45508,10 +46182,7 @@ window.atlasOffline = {
                       "name": "Semantic layer"
                     }
                   ],
-                  "dateModified": "2026-12-19",
-                  "citation": [
-                    "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-                  ]
+                  "dateModified": "2026-12-19"
                 }
               ]
             },
@@ -45535,6 +46206,12 @@ window.atlasOffline = {
               "name": "Connect a semantic layer to data sources and downstream tools",
               "provider": "Cube",
               "url": "https://docs.cube.dev/docs/introduction",
+              "free": true
+            },
+            {
+              "name": "Star schemas",
+              "provider": "Microsoft Learn",
+              "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
               "free": true
             }
           ],
@@ -45845,22 +46522,6 @@ window.atlasOffline = {
             3,
             4
           ],
-          "notes": [
-            {
-              "kind": "Method",
-              "quote": false,
-              "text": "Engineering can supply the same facts and dimensions to several reports. A shared measure in the semantic model then gives each report the same calculation under its own filters.",
-              "sources": [
-                {
-                  "label": "Microsoft Learn · Star schemas",
-                  "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "contextual_workflow": [
             {
               "stage": 3,
@@ -45869,6 +46530,18 @@ window.atlasOffline = {
             {
               "stage": 4,
               "application": "Use shared dimensions to filter the same measure across reports."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Method",
+              "quote": false,
+              "text": "A shared measure in the semantic model lets several reports use the same calculation under equivalent filters.",
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -49514,14 +50187,6 @@ window.atlasOffline = {
                     "@type": "Thing",
                     "name": "Model"
                   }
-                ],
-                "citation": [
-                  "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
-                  "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
-                  "https://www.openintro.org/book/os/",
-                  "https://online.stat.psu.edu/stat200/Lesson02",
-                  "https://online.stat.psu.edu/stat506/Lesson01",
-                  "https://www.cambridge.org/core/books/abs/taming-of-chance/public-amateurs-secret-bureaucrats/6D3F1A71734E5AB38C1120E1524E27BD"
                 ]
               }
             ]
@@ -49801,6 +50466,24 @@ window.atlasOffline = {
             "provider": "GeeksforGeeks",
             "url": "https://www.geeksforgeeks.org/python/statistics-with-python/",
             "free": true
+          },
+          {
+            "name": "Describing data with graphs and numbers",
+            "provider": "Penn State",
+            "url": "https://online.stat.psu.edu/stat200/Lesson02",
+            "free": true
+          },
+          {
+            "name": "Sampling and estimation",
+            "provider": "Penn State",
+            "url": "https://online.stat.psu.edu/stat506/Lesson01",
+            "free": true
+          },
+          {
+            "name": "OpenIntro Statistics · textbook and exercises",
+            "provider": "OpenIntro",
+            "url": "https://www.openintro.org/book/os/",
+            "free": true
           }
         ],
         "wiki": {
@@ -49854,61 +50537,6 @@ window.atlasOffline = {
           4,
           6
         ],
-        "notes": [
-          {
-            "kind": "Scope",
-            "text": "Statistics covers the design of studies, collection and description of data, estimation and conclusions under uncertainty. The map highlights inference and modelling because these are common contributions to data science.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Exploratory Data Analysis",
-                "url": "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-              },
-              {
-                "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-              }
-            ],
-            "inline_count": 2,
-            "placement": "inline",
-            "role": "explanation"
-          },
-          {
-            "kind": "Method",
-            "quote": false,
-            "text": "A dashboard can report the mean wait for every recorded visit. To estimate the mean for a wider population, first plan who can enter the sample and how to measure uncertainty.",
-            "sources": [
-              {
-                "label": "Penn State · Describing data",
-                "url": "https://online.stat.psu.edu/stat200/Lesson02"
-              },
-              {
-                "label": "Penn State · Sampling and estimation",
-                "url": "https://online.stat.psu.edu/stat506/Lesson01"
-              }
-            ],
-            "inline_count": 2,
-            "placement": "inline",
-            "role": "explanation"
-          },
-          {
-            "kind": "History",
-            "quote": false,
-            "text": "In 1798, John Sinclair explained that the German use of statistics concerned the strength of a state. In Scotland he used the term to ask how well people lived and how their lives could improve.",
-            "sources": [
-              {
-                "label": "Ian Hacking · The Taming of Chance (1990) · ch. 3 · Sinclair, 1 January 1798",
-                "url": "https://www.cambridge.org/core/books/abs/taming-of-chance/public-amateurs-secret-bureaucrats/6D3F1A71734E5AB38C1120E1524E27BD",
-                "author": "Ian Hacking",
-                "year": 1990,
-                "book": "The Taming of Chance"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 1,
@@ -49921,6 +50549,18 @@ window.atlasOffline = {
           {
             "stage": 6,
             "application": "Quantify uncertainty when drawing conclusions about the population."
+          }
+        ],
+        "notes": [
+          {
+            "kind": "Method",
+            "quote": false,
+            "text": "A dashboard can report the mean wait for every recorded visit. To estimate the mean for a wider population, first plan who can enter the sample and how to measure uncertainty.",
+            "sources": [],
+            "inline_count": 0,
+            "placement": "inline",
+            "role": "explanation",
+            "after": -1
           }
         ]
       },
@@ -51810,6 +52450,12 @@ window.atlasOffline = {
                   "provider": "Kaggle",
                   "url": "https://www.kaggle.com/code/alexisbcook/distributions",
                   "free": true
+                },
+                {
+                  "name": "Measures of location",
+                  "provider": "NIST",
+                  "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+                  "free": true
                 }
               ],
               "explanation": {
@@ -51958,10 +52604,7 @@ window.atlasOffline = {
                           "name": "Dispersion"
                         }
                       ],
-                      "dateModified": "2026-12-21",
-                      "citation": [
-                        "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
-                      ]
+                      "dateModified": "2026-12-21"
                     }
                   ]
                 },
@@ -52172,22 +52815,6 @@ window.atlasOffline = {
                 4,
                 7
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "A median or mean describes the records used in its calculation. Applying the same figure to people outside those records requires a defensible sampling plan.",
-                  "sources": [
-                    {
-                      "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Location",
-                      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "search_aliases": [
                 "boxplot",
                 "box plot",
@@ -52202,6 +52829,18 @@ window.atlasOffline = {
                 {
                   "stage": 7,
                   "application": "Pair a measure of location with a suitable measure of spread."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "A median describes these records. Extending it to a wider population requires a suitable sample.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 1
                 }
               ]
             },
@@ -59248,10 +59887,7 @@ window.atlasOffline = {
                           "name": "Cluster"
                         }
                       ],
-                      "dateModified": "2026-12-20",
-                      "citation": [
-                        "https://online.stat.psu.edu/stat200/Lesson01"
-                      ]
+                      "dateModified": "2026-12-20"
                     }
                   ]
                 },
@@ -59431,6 +60067,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/data-analysis/what-is-data-sampling/",
                   "free": true
+                },
+                {
+                  "name": "Collecting data and avoiding sampling bias",
+                  "provider": "Penn State",
+                  "url": "https://online.stat.psu.edu/stat200/Lesson01",
+                  "free": true
                 }
               ],
               "share_lesson": {
@@ -59498,22 +60140,6 @@ window.atlasOffline = {
                 1,
                 2
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Random selection from the register gives registered patients a chance of selection. Taking a larger sample from that same list still leaves unregistered patients out.",
-                  "sources": [
-                    {
-                      "label": "Penn State · Sampling bias",
-                      "url": "https://online.stat.psu.edu/stat200/Lesson01"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -59522,6 +60148,18 @@ window.atlasOffline = {
                 {
                   "stage": 2,
                   "application": "Draw observations using the selected sampling design."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Random selection from the register gives registered patients a chance of selection. Taking a larger sample from that same list still leaves unregistered patients out.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -62505,7 +63143,7 @@ window.atlasOffline = {
                       ],
                       "dateModified": "2026-12-20",
                       "citation": [
-                        "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf#page=1"
+                        "https://www.uab.edu/ccts/images/kaizen/r2t/2025/Questions%2011-15_ASA%20Statement%20on%20Pvalues.pdf#page=4"
                       ]
                     }
                   ]
@@ -62798,22 +63436,6 @@ window.atlasOffline = {
                 1,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "A small p-value gives evidence against the assumed model. To decide whether the difference matters, report the difference in minutes and the confidence interval around it.",
-                  "sources": [
-                    {
-                      "label": "American Statistical Association · P-values",
-                      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf#page=1"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -62823,7 +63445,28 @@ window.atlasOffline = {
                   "stage": 6,
                   "application": "Express the difference from the reference in standard errors."
                 }
-              ]
+              ],
+              "claims_heading": "What can a p-value tell us?",
+              "notes": [
+                {
+                  "kind": "Quotation",
+                  "quote": true,
+                  "text": "P-values can indicate how incompatible the data are with a specified statistical model.",
+                  "sources": [
+                    {
+                      "author": "American Statistical Association",
+                      "title": "ASA Statement on Statistical Significance and P-Values",
+                      "locator": "2016 · Principle 1, PDF p. 4",
+                      "url": "https://www.uab.edu/ccts/images/kaizen/r2t/2025/Questions%2011-15_ASA%20Statement%20on%20Pvalues.pdf#page=4",
+                      "label": "American Statistical Association — ASA Statement on Statistical Significance and P-Values · 2016 · Principle 1, PDF p. 4"
+                    }
+                  ],
+                  "inline_count": 1,
+                  "placement": "claims",
+                  "role": "source"
+                }
+              ],
+              "claims_context": "A small p-value can signal a poor fit with the assumed model. How much time would a patient actually save? Compare the estimated difference in minutes and its confidence interval with a change large enough to matter."
             },
             {
               "order": 2,
@@ -63223,10 +63866,7 @@ window.atlasOffline = {
                           "name": "Plan sample size"
                         }
                       ],
-                      "dateModified": "2026-12-23",
-                      "citation": [
-                        "https://online.stat.psu.edu/stat509/Lesson08"
-                      ]
+                      "dateModified": "2026-12-23"
                     }
                   ]
                 },
@@ -63404,6 +64044,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/python/introduction-to-power-analysis-in-python/",
                   "free": true
+                },
+                {
+                  "name": "Sample size and power",
+                  "provider": "Penn State",
+                  "url": "https://online.stat.psu.edu/stat509/Lesson08",
+                  "free": true
                 }
               ],
               "share_lesson": {
@@ -63453,22 +64099,6 @@ window.atlasOffline = {
                 1,
                 2
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "A study planned to detect a five-day improvement may have little chance of detecting a smaller one. Choose the smallest worthwhile change before calculating sample size.",
-                  "sources": [
-                    {
-                      "label": "Penn State · Sample size and power",
-                      "url": "https://online.stat.psu.edu/stat509/Lesson08"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -63477,6 +64107,18 @@ window.atlasOffline = {
                 {
                   "stage": 2,
                   "application": "Plan a sample size large enough to detect that effect."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "A study planned to detect a five-day improvement may have little chance of detecting a smaller one. Choose the smallest worthwhile change before calculating sample size.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -63903,11 +64545,7 @@ window.atlasOffline = {
                           "name": "Outcome measurement"
                         }
                       ],
-                      "dateModified": "2026-12-20",
-                      "citation": [
-                        "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
-                        "https://www.rothamsted.ac.uk/news/surprising-birthplace-modern-data-analysis-celebrates-100-years"
-                      ]
+                      "dateModified": "2026-12-20"
                     }
                   ]
                 },
@@ -64077,6 +64715,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/maths/experimental-design/",
                   "free": true
+                },
+                {
+                  "name": "Randomised block designs",
+                  "provider": "NIST",
+                  "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+                  "free": true
                 }
               ],
               "share_lesson": {
@@ -64189,36 +64833,6 @@ window.atlasOffline = {
                 1,
                 2
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Random assignment reduces systematic differences between groups. When a known factor strongly affects outcomes, group similar participants into blocks and randomise within each block.",
-                  "sources": [
-                    {
-                      "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Randomised designs",
-                      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                },
-                {
-                  "kind": "History",
-                  "quote": false,
-                  "text": "At Rothamsted, Ronald Fisher developed methods for designing experiments using agricultural research. His 1925 book introduced statistical methods to researchers.",
-                  "sources": [
-                    {
-                      "label": "Rothamsted Research · History of experimental design",
-                      "url": "https://www.rothamsted.ac.uk/news/surprising-birthplace-modern-data-analysis-celebrates-100-years"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "source"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -64227,6 +64841,18 @@ window.atlasOffline = {
                 {
                   "stage": 2,
                   "application": "Record random assignment and outcomes for each unit."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "When a known characteristic strongly affects the outcome, consider randomising within groups that share it.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -67616,8 +68242,9 @@ window.atlasOffline = {
               ],
               "youtube": [
                 {
-                  "name": "🧠📊 Statistical Tests Explained: How to Choose the RIGHT Test 🔬 | t-Test, ANOVA, Chi-Square & More 🚀",
-                  "url": "https://www.youtube.com/watch?v=MAuWw8KX_p8"
+                  "name": "Choosing a statistical test · t-test, ANOVA and chi-square",
+                  "url": "https://www.youtube.com/watch?v=MAuWw8KX_p8",
+                  "source_title": "🧠📊 Statistical Tests Explained: How to Choose the RIGHT Test 🔬 | t-Test, ANOVA, Chi-Square & More 🚀"
                 }
               ],
               "readings": [
@@ -68247,12 +68874,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Evaluate"
                       }
-                    ],
-                    "citation": [
-                      "https://www.statlearning.com/",
-                      "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
-                      "https://online.stat.psu.edu/stat501/Lesson02",
-                      "https://scikit-learn.org/stable/modules/cross_validation.html"
                     ]
                   }
                 ]
@@ -68457,6 +69078,18 @@ window.atlasOffline = {
                 "free": true,
                 "authors": "Barbara Illowsky & Susan Dean",
                 "book_title": "Introductory Statistics (2nd ed.)"
+              },
+              {
+                "name": "Regression inference",
+                "provider": "Penn State",
+                "url": "https://online.stat.psu.edu/stat501/Lesson02",
+                "free": true
+              },
+              {
+                "name": "Cross-validation",
+                "provider": "scikit-learn",
+                "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+                "free": true
               }
             ],
             "wiki": {
@@ -68503,44 +69136,6 @@ window.atlasOffline = {
               5,
               6
             ],
-            "notes": [
-              {
-                "kind": "Statistical learning",
-                "text": "Statistical learning and machine learning share methods such as regression and classification.",
-                "quote": false,
-                "sources": [
-                  {
-                    "label": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani & Jonathan Taylor · An Introduction to Statistical Learning with Applications in Python (2023)",
-                    "url": "https://www.statlearning.com/"
-                  },
-                  {
-                    "label": "Google for Developers · What is machine learning?",
-                    "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
-                  }
-                ],
-                "role": "source",
-                "inline_count": 2,
-                "placement": "inline"
-              },
-              {
-                "kind": "Method",
-                "quote": false,
-                "text": "One regression can serve two purposes. To describe a relationship, examine the slope and its uncertainty. To assess prediction, check the errors on observations kept out of fitting.",
-                "sources": [
-                  {
-                    "label": "Penn State · Regression inference",
-                    "url": "https://online.stat.psu.edu/stat501/Lesson02"
-                  },
-                  {
-                    "label": "scikit-learn · Cross-validation",
-                    "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
-                  }
-                ],
-                "inline_count": 2,
-                "placement": "inline",
-                "role": "explanation"
-              }
-            ],
             "contextual_workflow": [
               {
                 "stage": 5,
@@ -68549,6 +69144,18 @@ window.atlasOffline = {
               {
                 "stage": 6,
                 "application": "Examine residuals to assess whether the fitted relationship is adequate."
+              }
+            ],
+            "notes": [
+              {
+                "kind": "Method",
+                "quote": false,
+                "text": "One regression can serve two purposes. To describe a relationship, examine the slope and its uncertainty. To assess prediction, check the errors on observations kept out of fitting.",
+                "sources": [],
+                "inline_count": 0,
+                "placement": "inline",
+                "role": "explanation",
+                "after": -1
               }
             ]
           },
@@ -68795,6 +69402,12 @@ window.atlasOffline = {
                   "provider": "Seeing Theory, Brown University",
                   "url": "https://seeing-theory.brown.edu/regression-analysis/index.html#section1",
                   "free": true
+                },
+                {
+                  "name": "Prediction uncertainty",
+                  "provider": "NIST",
+                  "url": "https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm",
+                  "free": true
                 }
               ],
               "courses": [
@@ -68968,11 +69581,7 @@ window.atlasOffline = {
                           "name": "Simple Linear Regression"
                         }
                       ],
-                      "dateModified": "2026-12-20",
-                      "citation": [
-                        "https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm",
-                        "https://mml-book.github.io/"
-                      ]
+                      "dateModified": "2026-12-20"
                     }
                   ]
                 },
@@ -69181,28 +69790,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "A fitted line can estimate the average response at a given input or predict one new observation. The latter adds uncertainty from the individual observation itself.",
-                  "sources": [
-                    {
-                      "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Prediction uncertainty",
-                      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm"
-                    },
-                    {
-                      "label": "Marc Peter Deisenroth, A. Aldo Faisal & Cheng Soon Ong · Mathematics for Machine Learning (2020), chapter 9",
-                      "url": "https://mml-book.github.io/",
-                      "author": "Marc Peter Deisenroth, A. Aldo Faisal & Cheng Soon Ong",
-                      "book": "Mathematics for Machine Learning (2020), chapter 9"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "search_aliases": [
                 "OLS",
                 "ordinary least squares"
@@ -69219,6 +69806,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Inspect all six residuals for curvature or a change in spread."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "A fitted line can estimate the average response at a given input or predict one new observation. The latter adds uncertainty from the individual observation itself.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 1
                 }
               ]
             },
@@ -69323,6 +69922,18 @@ window.atlasOffline = {
                   "name": "Assumptions of Linear Regression",
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/machine-learning/assumptions-of-linear-regression/",
+                  "free": true
+                },
+                {
+                  "name": "Regression inference",
+                  "provider": "Penn State",
+                  "url": "https://online.stat.psu.edu/stat501/Lesson02",
+                  "free": true
+                },
+                {
+                  "name": "Cross-validation for prediction",
+                  "provider": "scikit-learn",
+                  "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
                   "free": true
                 }
               ],
@@ -69492,10 +70103,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Individual prediction"
                         }
-                      ],
-                      "citation": [
-                        "https://online.stat.psu.edu/stat501/Lesson02",
-                        "https://otexts.com/fpptr/tscv.html"
                       ]
                     }
                   ]
@@ -69719,26 +70326,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "An interval for a slope answers how precisely the relationship is estimated. Forecast accuracy needs a separate comparison between predictions and later observations.",
-                  "sources": [
-                    {
-                      "label": "Penn State · Regression inference",
-                      "url": "https://online.stat.psu.edu/stat501/Lesson02"
-                    },
-                    {
-                      "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Time series validation",
-                      "url": "https://otexts.com/fpptr/tscv.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 5,
@@ -69747,6 +70334,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Interpret the slope interval after checking those assumptions."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "To assess prediction, check errors on held-out observations separately from the precision of the slope.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 2
                 }
               ]
             },
@@ -70087,10 +70686,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Check influence"
                         }
-                      ],
-                      "citation": [
-                        "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm",
-                        "https://scikit-learn.org/stable/modules/cross_validation.html"
                       ]
                     }
                   ]
@@ -70378,26 +70973,6 @@ window.atlasOffline = {
                 4,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "A high R² can coexist with a curved pattern in the residuals. Look for unexplained structure before relying on the fit, then evaluate predictions on fresh cases.",
-                  "sources": [
-                    {
-                      "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Model validation",
-                      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm"
-                    },
-                    {
-                      "label": "scikit-learn · Cross-validation",
-                      "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 4,
@@ -70406,6 +70981,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Investigate influential observations before relying on the fit statistic."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "A high R² can coexist with a curved pattern in the residuals. Look for unexplained structure before relying on the fit, then evaluate predictions on fresh cases.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 2
                 }
               ]
             },
@@ -70559,6 +71146,12 @@ window.atlasOffline = {
                   "name": "Multiple Linear Regression using Python - ML",
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/machine-learning/ml-multiple-linear-regression-using-python/",
+                  "free": true
+                },
+                {
+                  "name": "Multicollinearity",
+                  "provider": "Penn State",
+                  "url": "https://online.stat.psu.edu/stat501/Lesson12",
                   "free": true
                 }
               ],
@@ -70732,9 +71325,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Interaction"
                         }
-                      ],
-                      "citation": [
-                        "https://online.stat.psu.edu/stat501/Lesson12"
                       ]
                     }
                   ]
@@ -71019,22 +71609,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "When two predictors move together, their individual coefficients may be unstable even if the model predicts well. Check whether holding one fixed while changing the other is realistic.",
-                  "sources": [
-                    {
-                      "label": "Penn State · Multicollinearity",
-                      "url": "https://online.stat.psu.edu/stat501/Lesson12"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "search_aliases": [
                 "OLS",
                 "ordinary least squares"
@@ -71048,6 +71622,9 @@ window.atlasOffline = {
                   "stage": 6,
                   "application": "Interpret each coefficient holding the other included predictors fixed."
                 }
+              ],
+              "intro_paragraphs": [
+                0
               ]
             }
           ],
@@ -71645,7 +72222,8 @@ window.atlasOffline = {
         "related": [
           "exploratory_data_analysis",
           "model_evaluation",
-          "scientific_evaluation_interpretation"
+          "scientific_evaluation_interpretation",
+          "history_of_data"
         ],
         "png_path": "png/data_visualization_principles.png",
         "portrait": {
@@ -71851,7 +72429,8 @@ window.atlasOffline = {
                   "https://www.data-science.lu/data-atlas/model_evaluation/",
                   "https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/",
                   "https://www.data-science.lu/data-atlas/visual_communication_storytelling/",
-                  "https://www.data-science.lu/data-atlas/bi_overview/"
+                  "https://www.data-science.lu/data-atlas/bi_overview/",
+                  "https://www.data-science.lu/data-atlas/history_of_data/"
                 ]
               },
               {
@@ -71938,12 +72517,7 @@ window.atlasOffline = {
                     "name": "Explore a relationship"
                   }
                 ],
-                "dateModified": "2026-12-19",
-                "citation": [
-                  "https://www.data-to-viz.com/about.html",
-                  "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
-                  "https://clauswilke.com/dataviz/aesthetic-mapping.html"
-                ]
+                "dateModified": "2026-12-19"
               }
             ]
           },
@@ -72195,26 +72769,6 @@ window.atlasOffline = {
           4,
           7
         ],
-        "notes": [
-          {
-            "kind": "One chart, three uses",
-            "text": "A scatter plot can reveal a pattern during exploration, expose errors in a fitted model or communicate a result. Choose the axes and explanation for the reader’s task.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "From Data to Viz · About",
-                "url": "https://www.data-to-viz.com/about.html"
-              },
-              {
-                "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Exploratory Data Analysis",
-                "url": "https://itl.nist.gov/div898/handbook/eda/section1/eda11.htm"
-              }
-            ],
-            "inline_count": 2,
-            "placement": "inline",
-            "role": "explanation"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 4,
@@ -72223,6 +72777,18 @@ window.atlasOffline = {
           {
             "stage": 7,
             "application": "Select a chart whose visual encoding supports that comparison."
+          }
+        ],
+        "notes": [
+          {
+            "kind": "One chart, three uses",
+            "text": "The same scatter plot can reveal a relationship, expose a model error or explain a finding to a reader.",
+            "quote": false,
+            "sources": [],
+            "inline_count": 0,
+            "placement": "inline",
+            "role": "explanation",
+            "after": -1
           }
         ]
       },
@@ -79456,22 +80022,6 @@ window.atlasOffline = {
                   "saved_text": "Index, base 100: [100.0, 120.0]\nIndex, base 100: [100.0, 120.0]"
                 }
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "text": "Use a continuous date axis for irregular observations.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series graphics",
-                      "url": "https://otexts.com/fpp3/graphics.html"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "readings": [
                 {
                   "name": "Time series graphics",
@@ -79710,9 +80260,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Compare scales deliberately"
                         }
-                      ],
-                      "citation": [
-                        "https://otexts.com/fpp3/graphics.html"
                       ]
                     }
                   ]
@@ -82927,6 +83474,12 @@ window.atlasOffline = {
                   "provider": "Evidence",
                   "url": "https://docs.evidence.dev/publishing",
                   "free": true
+                },
+                {
+                  "name": "Chart annotations",
+                  "provider": "ONS",
+                  "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/annotations",
+                  "free": true
                 }
               ],
               "explanation": {
@@ -83085,11 +83638,7 @@ window.atlasOffline = {
                           "name": "What can we conclude?"
                         }
                       ],
-                      "dateModified": "2026-12-20",
-                      "citation": [
-                        "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
-                        "https://service-manual.ons.gov.uk/data-visualisation/guidance/annotations"
-                      ]
+                      "dateModified": "2026-12-20"
                     }
                   ]
                 },
@@ -83368,26 +83917,6 @@ window.atlasOffline = {
                 6,
                 7
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Separate the observed change from any forecast and proposed action. State the time period, name the evidence behind the claim and show the uncertainty that could change the recommendation.",
-                  "sources": [
-                    {
-                      "label": "UK Government Analysis Function · Communicating uncertainty",
-                      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/"
-                    },
-                    {
-                      "label": "ONS · Chart annotations",
-                      "url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/annotations"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 6,
@@ -83396,6 +83925,18 @@ window.atlasOffline = {
                 {
                   "stage": 7,
                   "application": "Pair the main finding with the chart and qualification it needs."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Label the observed period, the forecast and the proposed action separately.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             }
@@ -83729,6 +84270,24 @@ window.atlasOffline = {
             "provider": "roadmap.sh",
             "url": "https://roadmap.sh/machine-learning",
             "free": true
+          },
+          {
+            "name": "Expert systems",
+            "provider": "IEEE",
+            "url": "https://technav.ieee.org/topic/expert-systems/",
+            "free": true
+          },
+          {
+            "name": "Machine Learning",
+            "provider": "AWS",
+            "url": "https://aws.amazon.com/what-is/machine-learning/",
+            "free": true
+          },
+          {
+            "name": "An Introduction to Statistical Learning · book and labs",
+            "provider": "Statistical Learning",
+            "url": "https://www.statlearning.com/",
+            "free": true
           }
         ],
         "explanation": {
@@ -83886,10 +84445,6 @@ window.atlasOffline = {
                 ],
                 "dateModified": "2026-12-20",
                 "citation": [
-                  "https://technav.ieee.org/topic/expert-systems/",
-                  "https://aws.amazon.com/what-is/machine-learning/",
-                  "https://www.statlearning.com/",
-                  "https://online.stat.psu.edu/stat508/Lesson10.html",
                   "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
                 ]
               }
@@ -84147,53 +84702,6 @@ window.atlasOffline = {
           5,
           6
         ],
-        "notes": [
-          {
-            "kind": "IEEE · Expert systems",
-            "text": "An expert system can reason from human-written rules.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "IEEE · Expert systems",
-                "url": "https://technav.ieee.org/topic/expert-systems/"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "AWS",
-            "text": "Machine learning uses examples to learn patterns.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "AWS · Machine Learning",
-                "url": "https://aws.amazon.com/what-is/machine-learning/"
-              }
-            ],
-            "role": "source",
-            "inline_count": 1,
-            "placement": "inline"
-          },
-          {
-            "kind": "History",
-            "quote": false,
-            "text": "The 1955 proposal for the 1956 Dartmouth summer project used artificial intelligence for a broad research programme. Its authors wanted machines to use language, form concepts, solve problems and improve with experience.",
-            "sources": [
-              {
-                "label": "John McCarthy, Marvin Minsky, Nathaniel Rochester & Claude Shannon · A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)",
-                "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
-                "author": "John McCarthy, Marvin Minsky, Nathaniel Rochester & Claude Shannon",
-                "year": 1955,
-                "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "source"
-          }
-        ],
         "contextual_workflow": [
           {
             "stage": 1,
@@ -84207,7 +84715,48 @@ window.atlasOffline = {
             "stage": 6,
             "application": "Test it on cases excluded from training."
           }
-        ]
+        ],
+        "notes": [
+          {
+            "kind": "IEEE · Expert systems",
+            "text": "An expert system can apply rules written by a person.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "AWS",
+            "text": "A trained model learns patterns from examples.",
+            "quote": false,
+            "sources": [],
+            "role": "explanation",
+            "inline_count": 0,
+            "placement": "inline",
+            "after": -1
+          },
+          {
+            "kind": "Quotation",
+            "quote": true,
+            "text": "An attempt will be made to find how to make machines use language, form abstractions and concepts",
+            "sources": [
+              {
+                "author": "J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon",
+                "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+                "locator": "31 August 1955 · Opening paragraph · excerpt",
+                "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+                "label": "J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon — A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence · 31 August 1955 · Opening paragraph · excerpt"
+              }
+            ],
+            "inline_count": 1,
+            "placement": "claims",
+            "role": "source"
+          }
+        ],
+        "claims_heading": "What did the Dartmouth proposal set out to do?",
+        "claims_context": "Read the 1955 proposal as an agenda for the following summer. Language, abstract reasoning, problem solving and learning from experience were goals. The extract describes one ambition."
       },
       "further": {
         "id": "machine-learning-further",
@@ -86280,10 +86829,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Measure performance"
                       }
-                    ],
-                    "citation": [
-                      "https://www.linkedin.com/learning/applied-machine-learning-foundations-21404006",
-                      "https://scikit-learn.org/stable/common_pitfalls.html"
                     ]
                   }
                 ]
@@ -86479,6 +87024,12 @@ window.atlasOffline = {
                 "provider": "Google ML Crash Course",
                 "url": "https://developers.google.com/machine-learning/crash-course/overfitting",
                 "free": true
+              },
+              {
+                "name": "Data leakage",
+                "provider": "scikit-learn",
+                "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+                "free": true
               }
             ],
             "courses": [
@@ -86550,28 +87101,6 @@ window.atlasOffline = {
               5,
               6
             ],
-            "notes": [
-              {
-                "kind": "From preparation to evaluation",
-                "text": "Exploration, transformation, fitting and evaluation can all belong to one ML application. Estimating preprocessing settings on training data keeps test outcomes out of the fit.",
-                "quote": false,
-                "sources": [
-                  {
-                    "label": "Matt Harrison · Applied Machine Learning: Foundations · LinkedIn Learning",
-                    "url": "https://www.linkedin.com/learning/applied-machine-learning-foundations-21404006",
-                    "author": "Matt Harrison",
-                    "course": "Applied Machine Learning: Foundations"
-                  },
-                  {
-                    "label": "scikit-learn · Data leakage",
-                    "url": "https://scikit-learn.org/stable/common_pitfalls.html"
-                  }
-                ],
-                "inline_count": 2,
-                "placement": "inline",
-                "role": "explanation"
-              }
-            ],
             "contextual_workflow": [
               {
                 "stage": 3,
@@ -86584,6 +87113,18 @@ window.atlasOffline = {
               {
                 "stage": 6,
                 "application": "Compare candidate models on the validation partition."
+              }
+            ],
+            "notes": [
+              {
+                "kind": "From preparation to evaluation",
+                "text": "Fit preprocessing steps on training data before applying them to validation cases.",
+                "quote": false,
+                "sources": [],
+                "inline_count": 0,
+                "placement": "inline",
+                "role": "explanation",
+                "after": -1
               }
             ]
           },
@@ -87618,6 +88159,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/machine-learning/cross-validation-machine-learning/",
                   "free": true
+                },
+                {
+                  "name": "Time series cross-validation",
+                  "provider": "Hyndman and Athanasopoulos",
+                  "url": "https://otexts.com/fpptr/tscv.html",
+                  "free": true
                 }
               ],
               "courses": [
@@ -87796,10 +88343,7 @@ window.atlasOffline = {
                           "name": "Testing"
                         }
                       ],
-                      "dateModified": "2026-12-21",
-                      "citation": [
-                        "https://otexts.com/fpptr/tscv.html"
-                      ]
+                      "dateModified": "2026-12-21"
                     }
                   ]
                 },
@@ -88114,22 +88658,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "When forecasting, use earlier periods for training and later periods for testing. Move the forecast date forward and repeat the comparison at the same prediction horizon.",
-                  "sources": [
-                    {
-                      "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Time series validation",
-                      "url": "https://otexts.com/fpptr/tscv.html"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "method_links": [
                 {
                   "target": "temporal_backtesting",
@@ -88145,6 +88673,9 @@ window.atlasOffline = {
                   "stage": 6,
                   "application": "Reserve the test set for the final estimate of generalisation."
                 }
+              ],
+              "intro_paragraphs": [
+                0
               ]
             },
             {
@@ -88526,10 +89057,7 @@ window.atlasOffline = {
                           "name": "Evaluate"
                         }
                       ],
-                      "dateModified": "2026-12-24",
-                      "citation": [
-                        "https://scikit-learn.org/stable/common_pitfalls.html"
-                      ]
+                      "dateModified": "2026-12-24"
                     }
                   ]
                 },
@@ -88812,22 +89340,6 @@ window.atlasOffline = {
                 3,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Fit imputation, scaling and feature selection inside each training fold. Apply those fitted steps to its validation fold. Even a transformation that ignores the target can leak information.",
-                  "sources": [
-                    {
-                      "label": "scikit-learn · Common pitfalls",
-                      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 3,
@@ -88836,6 +89348,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Refit preprocessing within each fold to avoid leakage."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Fit imputation, scaling and feature selection inside each training fold. Apply those fitted steps to its validation fold. Even a transformation that ignores the target can leak information.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 0
                 }
               ]
             }
@@ -89035,9 +89559,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "How much?"
                       }
-                    ],
-                    "citation": [
-                      "https://www.linkedin.com/learning/machine-learning-and-ai-foundations-classification-modeling"
                     ]
                   }
                 ]
@@ -89360,24 +89881,6 @@ window.atlasOffline = {
             "workflow_stages": [
               2,
               5
-            ],
-            "notes": [
-              {
-                "kind": "Classification",
-                "text": "A class label can be estimated with statistical methods or machine learning. Compare useful alternatives on the same held-out cases.",
-                "quote": false,
-                "sources": [
-                  {
-                    "label": "Keith McCormick · Machine Learning and AI Foundations: Classification Modeling · LinkedIn Learning",
-                    "url": "https://www.linkedin.com/learning/machine-learning-and-ai-foundations-classification-modeling",
-                    "author": "Keith McCormick",
-                    "course": "Machine Learning and AI Foundations: Classification Modeling"
-                  }
-                ],
-                "inline_count": 1,
-                "placement": "inline",
-                "role": "explanation"
-              }
             ],
             "contextual_workflow": [
               {
@@ -91287,7 +91790,7 @@ window.atlasOffline = {
                       ],
                       "dateModified": "2026-12-20",
                       "citation": [
-                        "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=1"
+                        "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=2"
                       ]
                     }
                   ]
@@ -91571,22 +92074,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "History",
-                  "quote": false,
-                  "text": "In 2001, Leo Breiman described random forests, which combine predictions from many trees built with an element of randomness.",
-                  "sources": [
-                    {
-                      "label": "L. Breiman · Random Forests, 2001",
-                      "url": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=1"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "source"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 5,
@@ -91596,7 +92083,28 @@ window.atlasOffline = {
                   "stage": 6,
                   "application": "Compare the ensemble with a single tree on unseen records."
                 }
-              ]
+              ],
+              "claims_heading": "How can several trees choose one class?",
+              "notes": [
+                {
+                  "kind": "Quotation",
+                  "quote": true,
+                  "text": "Significant improvements in classification accuracy have resulted from growing an ensemble of trees and letting them vote for the most popular class.",
+                  "sources": [
+                    {
+                      "author": "Leo Breiman",
+                      "title": "Random Forests",
+                      "locator": "January 2001 · §1.1, p. 2",
+                      "url": "https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf#page=2",
+                      "label": "Leo Breiman — Random Forests · January 2001 · §1.1, p. 2"
+                    }
+                  ],
+                  "inline_count": 1,
+                  "placement": "claims",
+                  "role": "source"
+                }
+              ],
+              "claims_context": "Each tree in a random forest sees a partly different training sample and considers a random selection of features at each split. In a classification vote, the class with the most votes wins. Some implementations average class probabilities instead."
             }
           ],
           "hashtags": [
@@ -91792,10 +92300,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Select and verify"
                       }
-                    ],
-                    "citation": [
-                      "https://docs.aws.amazon.com/machine-learning/latest/dg/evaluating-model-accuracy.html",
-                      "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
                     ]
                   }
                 ]
@@ -91991,6 +92495,12 @@ window.atlasOffline = {
                 "provider": "scikit-learn",
                 "url": "https://scikit-learn.org/stable/model_selection.html",
                 "free": true
+              },
+              {
+                "name": "Experimental design",
+                "provider": "NIST",
+                "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+                "free": true
               }
             ],
             "courses": [
@@ -92049,26 +92559,6 @@ window.atlasOffline = {
               1,
               6
             ],
-            "notes": [
-              {
-                "kind": "Method",
-                "quote": false,
-                "text": "A model can identify people likely to experience an outcome. To find out whether acting on the prediction improves that outcome, use a separate comparison designed to estimate the effect of the action.",
-                "sources": [
-                  {
-                    "label": "AWS · Model accuracy",
-                    "url": "https://docs.aws.amazon.com/machine-learning/latest/dg/evaluating-model-accuracy.html"
-                  },
-                  {
-                    "label": "NIST/SEMATECH · e-Handbook of Statistical Methods · Experimental design",
-                    "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
-                  }
-                ],
-                "inline_count": 2,
-                "placement": "inline",
-                "role": "explanation"
-              }
-            ],
             "contextual_workflow": [
               {
                 "stage": 1,
@@ -92077,6 +92567,18 @@ window.atlasOffline = {
               {
                 "stage": 6,
                 "application": "Compare validation scores under identical splits."
+              }
+            ],
+            "notes": [
+              {
+                "kind": "Method",
+                "quote": false,
+                "text": "Predicting who is at risk and establishing whether an intervention reduces that risk require different evidence.",
+                "sources": [],
+                "inline_count": 0,
+                "placement": "inline",
+                "role": "explanation",
+                "after": -1
               }
             ]
           },
@@ -92565,11 +93067,7 @@ window.atlasOffline = {
                           "name": "Root mean squared error"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
-                        "https://www.mlvisualization.com/about"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -92853,26 +93351,6 @@ window.atlasOffline = {
                 6,
                 8
               ],
-              "notes": [
-                {
-                  "kind": "Different questions",
-                  "text": "An interactive model display can help explain a boundary. To measure how well it generalises, reserve observations for evaluation and report the cost of mistakes at the proposed threshold.",
-                  "quote": false,
-                  "sources": [
-                    {
-                      "label": "Google for Developers · What is machine learning?",
-                      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
-                    },
-                    {
-                      "label": "ML Visualization · About and scope",
-                      "url": "https://www.mlvisualization.com/about"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 6,
@@ -92881,6 +93359,18 @@ window.atlasOffline = {
                 {
                   "stage": 8,
                   "application": "Decide whether the observed error rates meet the operating requirements."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Different questions",
+                  "text": "An interactive display helps explain the decision boundary. Evaluate performance on observations held out from fitting and tuning.",
+                  "quote": false,
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -93365,11 +93855,7 @@ window.atlasOffline = {
                           "name": "Area under the curve"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://scikit-learn.org/stable/modules/classification_threshold.html",
-                        "https://scikit-learn.org/stable/modules/cross_validation.html"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -93603,26 +94089,6 @@ window.atlasOffline = {
                 6,
                 8
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Choose a threshold using validation data and the cost of each type of mistake. Check the resulting number of alerts against available capacity, then evaluate the chosen rule on untouched test data.",
-                  "sources": [
-                    {
-                      "label": "scikit-learn · Decision thresholds",
-                      "url": "https://scikit-learn.org/stable/modules/classification_threshold.html"
-                    },
-                    {
-                      "label": "scikit-learn · Cross-validation",
-                      "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 6,
@@ -93631,6 +94097,18 @@ window.atlasOffline = {
                 {
                   "stage": 8,
                   "application": "Select a cutoff that reflects the relative costs of missed cases and false alarms."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Choose a threshold using validation data and the cost of each type of mistake. Check the resulting number of alerts against available capacity, then evaluate the chosen rule on untouched test data.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 0
                 }
               ]
             },
@@ -94068,11 +94546,7 @@ window.atlasOffline = {
                           "name": "Model Optimization"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://scikit-learn.org/stable/modules/learning_curve.html",
-                        "https://www.ibm.com/think/topics/prescriptive-analytics"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -94309,26 +94783,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Tuning selects model settings that improve a validation score. Choosing an action involves a further decision about benefits, costs and constraints. Keep the final test sample out of both model fitting and tuning.",
-                  "sources": [
-                    {
-                      "label": "scikit-learn · Validation curves",
-                      "url": "https://scikit-learn.org/stable/modules/learning_curve.html"
-                    },
-                    {
-                      "label": "IBM · Prescriptive analytics",
-                      "url": "https://www.ibm.com/think/topics/prescriptive-analytics"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 5,
@@ -94337,6 +94791,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Compare training and validation errors for signs of overfitting."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Tuning selects model settings. Deciding what action to take also depends on the costs of the possible outcomes.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 0
                 }
               ]
             }
@@ -95069,6 +95535,12 @@ window.atlasOffline = {
                   "provider": "Kaggle",
                   "url": "https://www.kaggle.com/code/ryanholbrook/exercise-clustering-with-k-means",
                   "free": true
+                },
+                {
+                  "name": "Clustering",
+                  "provider": "scikit-learn",
+                  "url": "https://scikit-learn.org/stable/modules/clustering.html",
+                  "free": true
                 }
               ],
               "courses": [
@@ -95249,10 +95721,7 @@ window.atlasOffline = {
                           "name": "Hierarchical"
                         }
                       ],
-                      "dateModified": "2026-12-20",
-                      "citation": [
-                        "https://scikit-learn.org/stable/modules/clustering.html"
-                      ]
+                      "dateModified": "2026-12-20"
                     }
                   ]
                 },
@@ -95539,22 +96008,6 @@ window.atlasOffline = {
                 3,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "K-means favours compact groups. Long, curved groups may be split across several centres. Inspect the shape of the data before interpreting the clusters as meaningful segments.",
-                  "sources": [
-                    {
-                      "label": "scikit-learn · Clustering",
-                      "url": "https://scikit-learn.org/stable/modules/clustering.html"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 3,
@@ -95563,6 +96016,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Check whether the groups remain stable when the sample changes."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "K-means favours compact groups. Long, curved groups may be split across several centres. Inspect the shape of the data before interpreting the clusters as meaningful segments.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -103267,9 +103732,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Learning"
                       }
-                    ],
-                    "citation": [
-                      "https://mitpress.mit.edu/9780262039246/reinforcement-learning/"
                     ]
                   }
                 ]
@@ -103442,24 +103904,6 @@ window.atlasOffline = {
               5,
               6
             ],
-            "notes": [
-              {
-                "kind": "Learning a policy",
-                "text": "A policy tells an agent how to choose actions. Training uses rewards over time. Comparing two options against a fixed budget can be prescriptive analytics without any such learning.",
-                "quote": false,
-                "sources": [
-                  {
-                    "label": "Richard S. Sutton & Andrew G. Barto · Reinforcement Learning: An Introduction (2nd ed., 2018)",
-                    "url": "https://mitpress.mit.edu/9780262039246/reinforcement-learning/",
-                    "author": "Richard S. Sutton & Andrew G. Barto",
-                    "book": "Reinforcement Learning: An Introduction (2nd ed., 2018)"
-                  }
-                ],
-                "inline_count": 1,
-                "placement": "inline",
-                "role": "explanation"
-              }
-            ],
             "contextual_workflow": [
               {
                 "stage": 1,
@@ -103472,6 +103916,18 @@ window.atlasOffline = {
               {
                 "stage": 6,
                 "application": "Evaluate cumulative reward over separate episodes."
+              }
+            ],
+            "notes": [
+              {
+                "kind": "Learning a policy",
+                "text": "A policy tells an agent how to choose actions. Training uses rewards over time. Comparing two options against a fixed budget can be prescriptive analytics without any such learning.",
+                "quote": false,
+                "sources": [],
+                "inline_count": 0,
+                "placement": "inline",
+                "role": "explanation",
+                "after": -1
               }
             ]
           },
@@ -104550,22 +105006,6 @@ window.atlasOffline = {
                 "purpose": "Follow an input through several learned representations."
               },
               "diagram_terms": "follow the signals inputs hidden layer output two units one each line carries weight unit combines both and adds its own bias compute activations relu max first scores are keeps positive values replaces all negative with zero turn score into probability sigmoid 731 exp threshold network predicts class learn from error 000 gradient 269 new 027 learning rate for label binary cross-entropy changes softmax several probabilities raise divide sum exponentials add three possible classes logistic regression deep perceptron when weighted plus reaches otherwise uses estimate neural using adjustable weights during training model estimates how affects nudges reduce",
-              "notes": [
-                {
-                  "kind": "History",
-                  "quote": false,
-                  "text": "In 1986, Rumelhart, Hinton and Williams showed how backpropagation could adjust connections so hidden units learned useful features.",
-                  "sources": [
-                    {
-                      "label": "Rumelhart et al. · Nature, 1986",
-                      "url": "https://www.nature.com/articles/323533a0"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "source"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 5,
@@ -104579,7 +105019,28 @@ window.atlasOffline = {
               "workflow_stages": [
                 5,
                 6
-              ]
+              ],
+              "claims_heading": "What can hidden units learn?",
+              "notes": [
+                {
+                  "kind": "Quotation",
+                  "quote": true,
+                  "text": "internal ‘hidden’ units which are not part of the input or output come to represent important features of the task domain",
+                  "sources": [
+                    {
+                      "author": "David E. Rumelhart, Geoffrey E. Hinton and Ronald J. Williams",
+                      "title": "Learning representations by back-propagating errors",
+                      "locator": "Nature, 1986 · Abstract · excerpt",
+                      "url": "https://www.nature.com/articles/323533a0",
+                      "label": "David E. Rumelhart, Geoffrey E. Hinton and Ronald J. Williams — Learning representations by back-propagating errors · Nature, 1986 · Abstract · excerpt"
+                    }
+                  ],
+                  "inline_count": 1,
+                  "placement": "claims",
+                  "role": "source"
+                }
+              ],
+              "claims_context": "Backpropagation tells us how a change in each weight would affect the error. Updating the weights lets hidden units learn features that help with the task."
             },
             {
               "id": "deep_learning",
@@ -108326,22 +108787,6 @@ window.atlasOffline = {
                 3,
                 5
               ],
-              "notes": [
-                {
-                  "kind": "History",
-                  "quote": false,
-                  "text": "In 2017, Vaswani and colleagues introduced the Transformer. They tested attention-based networks on translation between languages.",
-                  "sources": [
-                    {
-                      "label": "Vaswani et al. · Attention Is All You Need, 2017",
-                      "url": "https://research.google/pubs/attention-is-all-you-need/"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "source"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 3,
@@ -108351,7 +108796,28 @@ window.atlasOffline = {
                   "stage": 5,
                   "application": "Use attention to combine information across token positions."
                 }
-              ]
+              ],
+              "claims_heading": "What changed with the Transformer?",
+              "notes": [
+                {
+                  "kind": "Quotation",
+                  "quote": true,
+                  "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+                  "sources": [
+                    {
+                      "author": "Ashish Vaswani et al.",
+                      "title": "Attention Is All You Need",
+                      "locator": "2017 · Abstract",
+                      "url": "https://research.google/pubs/attention-is-all-you-need/",
+                      "label": "Ashish Vaswani et al. — Attention Is All You Need · 2017 · Abstract"
+                    }
+                  ],
+                  "inline_count": 1,
+                  "placement": "claims",
+                  "role": "source"
+                }
+              ],
+              "claims_context": "The team tested the Transformer on translation. To see the architectural change, look at how one word gets information from another without passing it through every intervening position."
             },
             {
               "id": "large_language_models",
@@ -109293,6 +109759,12 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks",
                   "url": "https://www.geeksforgeeks.org/artificial-intelligence/what-are-diffusion-models/",
                   "free": true
+                },
+                {
+                  "name": "Generative AI Profile · confabulation",
+                  "provider": "NIST",
+                  "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10",
+                  "free": true
                 }
               ],
               "map_links": [
@@ -109547,9 +110019,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Diffusion"
                         }
-                      ],
-                      "citation": [
-                        "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10"
                       ]
                     }
                   ]
@@ -109743,22 +110212,6 @@ window.atlasOffline = {
                 1,
                 6
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "When a model writes a report from a table, compare every stated total, period and unit with the table. Accurate wording and numerical accuracy require separate checks.",
-                  "sources": [
-                    {
-                      "label": "NIST · Generative AI Profile",
-                      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf#page=10"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -109767,6 +110220,18 @@ window.atlasOffline = {
                 {
                   "stage": 6,
                   "application": "Compare multiple outputs against the same quality criteria."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "For a generated report, check each total, unit and reporting period against the source table.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -112135,10 +112600,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Monitor the service"
                       }
-                    ],
-                    "citation": [
-                      "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
-                      "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html"
                     ]
                   }
                 ]
@@ -112340,6 +112801,12 @@ window.atlasOffline = {
                 "provider": "roadmap.sh",
                 "url": "https://roadmap.sh/mlops",
                 "free": true
+              },
+              {
+                "name": "Model quality monitoring",
+                "provider": "AWS",
+                "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html",
+                "free": true
               }
             ],
             "courses": [
@@ -112410,26 +112877,6 @@ window.atlasOffline = {
               7,
               9
             ],
-            "notes": [
-              {
-                "kind": "Method",
-                "quote": false,
-                "text": "A change in input patterns is a warning to investigate. To measure an increase in prediction error, link stored predictions to actual outcomes when they become available.",
-                "sources": [
-                  {
-                    "label": "Google Cloud · MLOps pipelines",
-                    "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
-                  },
-                  {
-                    "label": "AWS · Model quality monitoring",
-                    "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html"
-                  }
-                ],
-                "inline_count": 2,
-                "placement": "inline",
-                "role": "explanation"
-              }
-            ],
             "contextual_workflow": [
               {
                 "stage": 7,
@@ -112438,6 +112885,18 @@ window.atlasOffline = {
               {
                 "stage": 9,
                 "application": "Track model versions and changes in input distributions."
+              }
+            ],
+            "notes": [
+              {
+                "kind": "Method",
+                "quote": false,
+                "text": "A change in input patterns is a warning to investigate. To measure an increase in prediction error, link stored predictions to actual outcomes when they become available.",
+                "sources": [],
+                "inline_count": 0,
+                "placement": "inline",
+                "role": "explanation",
+                "after": -1
               }
             ]
           },
@@ -112589,6 +113048,12 @@ window.atlasOffline = {
                   "name": "Dividing datasets",
                   "provider": "Google Developers",
                   "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+                },
+                {
+                  "name": "MLOps pipelines",
+                  "provider": "Google Cloud",
+                  "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+                  "free": true
                 }
               ],
               "map_links": [
@@ -112851,9 +113316,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Decide"
                         }
-                      ],
-                      "citation": [
-                        "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
                       ]
                     }
                   ]
@@ -113199,22 +113661,6 @@ window.atlasOffline = {
                 1,
                 5
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Record the data version, feature transformations and model version used for each release. If a score changes, trace those components before attributing the difference to the model.",
-                  "sources": [
-                    {
-                      "label": "Google Cloud · MLOps pipelines",
-                      "url": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 1,
@@ -113224,6 +113670,9 @@ window.atlasOffline = {
                   "stage": 5,
                   "application": "Select a training framework and record the software environment."
                 }
+              ],
+              "intro_paragraphs": [
+                -1
               ]
             },
             {
@@ -113378,6 +113827,18 @@ window.atlasOffline = {
                   "url": "https://docs.databricks.com/aws/en/mlflow/tracking",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Human oversight",
+                  "provider": "NIST",
+                  "url": "https://airc.nist.gov/airmf-resources/playbook/map/",
+                  "free": true
+                },
+                {
+                  "name": "Model approval",
+                  "provider": "AWS",
+                  "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html",
+                  "free": true
                 }
               ],
               "map_links": [
@@ -113643,10 +114104,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Monitor and recover"
                         }
-                      ],
-                      "citation": [
-                        "https://airc.nist.gov/airmf-resources/playbook/map/",
-                        "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"
                       ]
                     }
                   ]
@@ -113989,26 +114446,6 @@ window.atlasOffline = {
                 5,
                 9
               ],
-              "notes": [
-                {
-                  "kind": "Method",
-                  "quote": false,
-                  "text": "Name who can approve a release, review the effects of model decisions and restore the previous version. Define the monitoring signals that should trigger review or rollback before deployment.",
-                  "sources": [
-                    {
-                      "label": "NIST · Human oversight",
-                      "url": "https://airc.nist.gov/airmf-resources/playbook/map/"
-                    },
-                    {
-                      "label": "AWS · Model approval",
-                      "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 5,
@@ -114017,6 +114454,18 @@ window.atlasOffline = {
                 {
                   "stage": 9,
                   "application": "Monitor production quality and define when to retrain."
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "Method",
+                  "quote": false,
+                  "text": "Identify who can approve or reverse a release and which monitoring signals require a review.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             }
@@ -114139,36 +114588,6 @@ window.atlasOffline = {
             "output_labels": [],
             "demo_role": "additional",
             "saved_text": "Missing month numbers: [2]"
-          }
-        ],
-        "notes": [
-          {
-            "kind": "Method",
-            "text": "Chronological plots can reveal trends, seasonal patterns and unusual observations.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series graphics",
-                "url": "https://otexts.com/fpp3/graphics.html"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "explanation"
-          },
-          {
-            "kind": "Method",
-            "text": "A panel follows units across time.",
-            "quote": false,
-            "sources": [
-              {
-                "label": "Wikipedia · Panel data",
-                "url": "https://en.wikipedia.org/wiki/Panel_data"
-              }
-            ],
-            "inline_count": 1,
-            "placement": "inline",
-            "role": "explanation"
           }
         ],
         "readings": [
@@ -114397,10 +114816,6 @@ window.atlasOffline = {
                     "@type": "Thing",
                     "name": "Forecast Evaluation and Applications"
                   }
-                ],
-                "citation": [
-                  "https://otexts.com/fpp3/graphics.html",
-                  "https://en.wikipedia.org/wiki/Panel_data"
                 ]
               }
             ]
@@ -114619,6 +115034,9 @@ window.atlasOffline = {
             "stage": 6,
             "application": "Compare forecasts on later periods with a simple baseline."
           }
+        ],
+        "intro_paragraphs": [
+          4
         ]
       },
       "formula_summary": {
@@ -115285,11 +115703,7 @@ window.atlasOffline = {
                       "name": "Align the comparison"
                     }
                   ],
-                  "dateModified": "2026-12-25",
-                  "citation": [
-                    "https://learn.microsoft.com/en-us/dax/totalytd-function-dax",
-                    "https://www.sqlbi.com/articles/computing-mtd-qtd-ytd-in-power-bi-for-the-current-period/"
-                  ]
+                  "dateModified": "2026-12-25"
                 }
               ]
             },
@@ -115468,6 +115882,12 @@ window.atlasOffline = {
               "provider": "Microsoft Learn",
               "url": "https://learn.microsoft.com/en-us/dax/datesytd-function-dax",
               "free": true
+            },
+            {
+              "name": "Calculating a year-to-date total in DAX",
+              "provider": "Microsoft Learn",
+              "url": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax",
+              "free": true
             }
           ],
           "wiki": {
@@ -115569,22 +115989,6 @@ window.atlasOffline = {
             3,
             4
           ],
-          "notes": [
-            {
-              "kind": "Period boundaries",
-              "text": "A year-to-date total stops at the selected date. Filling in the remaining months requires a forecast.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Microsoft · Year to date",
-                  "url": "https://learn.microsoft.com/en-us/dax/totalytd-function-dax"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "further_links": [
             "python-further--business"
           ],
@@ -115601,6 +116005,9 @@ window.atlasOffline = {
               "stage": 4,
               "application": "Compare cumulative values over equivalent elapsed periods."
             }
+          ],
+          "intro_paragraphs": [
+            0
           ]
         },
         {
@@ -115944,6 +116351,12 @@ window.atlasOffline = {
               "provider": "Kaggle",
               "url": "https://www.kaggle.com/code/ryanholbrook/exercise-linear-regression-with-time-series",
               "free": true
+            },
+            {
+              "name": "STL · seasonal and trend decomposition using LOESS (1990)",
+              "provider": "Cleveland et al.",
+              "url": "https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/stl-a-seasonal-trend-decomposition-procedure-based-on-loess.pdf#page=1",
+              "free": true
             }
           ],
           "explanation": {
@@ -116099,12 +116512,7 @@ window.atlasOffline = {
                       "name": "Smooth fluctuations"
                     }
                   ],
-                  "dateModified": "2026-12-25",
-                  "citation": [
-                    "https://otexts.com/fpp3/decomposition.html",
-                    "https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/stl-a-seasonal-trend-decomposition-procedure-based-on-loess.pdf#page=1",
-                    "https://otexts.com/fpp3/regression.html"
-                  ]
+                  "dateModified": "2026-12-25"
                 }
               ]
             },
@@ -116412,36 +116820,6 @@ window.atlasOffline = {
             4,
             5
           ],
-          "notes": [
-            {
-              "kind": "Smoothing and forecasting",
-              "text": "A centred average for May can include June. That is fine for describing May after June has ended. A forecast made in May cannot use June’s actual result. Test it on later periods.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · §3.3 Moving averages",
-                  "url": "https://otexts.com/fpp3/decomposition.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "History",
-              "quote": false,
-              "text": "In 1990, Cleveland and colleagues described STL, a way to split a time series into its trend, seasonal pattern and remaining variation.",
-              "sources": [
-                {
-                  "label": "Cleveland et al. · Journal of Official Statistics, 1990",
-                  "url": "https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/stl-a-seasonal-trend-decomposition-procedure-based-on-loess.pdf#page=1"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "source"
-            }
-          ],
           "lead": [
             "A trend captures sustained movement. Seasonality repeats at a known frequency. Cycles can vary in duration."
           ],
@@ -116454,6 +116832,28 @@ window.atlasOffline = {
             {
               "stage": 5,
               "application": "Include recurring patterns in the forecast specification."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Smoothing and forecasting",
+              "text": "A centred average for May can include June. That is fine for describing May after June has ended. A forecast made in May cannot use June’s actual result. Test it on later periods.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 1
+            },
+            {
+              "kind": "In practice",
+              "quote": false,
+              "text": "STL uses local smoothing to separate a series into a trend, a seasonal component and a remainder. Look at the remainder to see which movements the first two components missed.",
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
             }
           ]
         },
@@ -116549,22 +116949,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Time-weighted level: 17.5"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Resampling groups time-indexed observations into a new frequency.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "pandas · Resampling",
-                  "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -116805,10 +117189,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Handle gaps at the forecast origin"
                     }
-                  ],
-                  "citation": [
-                    "https://pandas.pydata.org/docs/user_guide/timeseries.html",
-                    "https://otexts.com/fpp3/missing-outliers.html"
                   ]
                 }
               ]
@@ -117055,36 +117435,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Horizon 1 conditional mean 8.0\nHorizon 2 conditional mean 6.4\nHorizon 3 conditional mean 5.12"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "White noise has no autocorrelation at nonzero lags.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · White noise",
-                  "url": "https://otexts.com/fpp3/wn.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "Differences compare values separated by a chosen lag.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Stationarity",
-                  "url": "https://otexts.com/fpp3/stationarity.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -117337,10 +117687,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Check the noise assumption"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/wn.html",
-                    "https://otexts.com/fpp3/stationarity.html"
                   ]
                 }
               ]
@@ -117500,6 +117846,9 @@ window.atlasOffline = {
               "stage": 5,
               "application": "Account for dependence when modelling observations over time."
             }
+          ],
+          "intro_paragraphs": [
+            2
           ]
         },
         {
@@ -117591,36 +117940,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "First differences: [3, -2, 5]\nForecast level: 108\nForecast level: 111"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Differencing a series can remove changes in its level.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Stationarity",
-                  "url": "https://otexts.com/fpp3/stationarity.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "ADF and KPSS use different null hypotheses.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "statsmodels · Stationarity and detrending",
-                  "url": "https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -117865,10 +118184,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Inspect the transformed series"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/stationarity.html",
-                    "https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html"
                   ]
                 }
               ]
@@ -118022,6 +118337,10 @@ window.atlasOffline = {
               "stage": 3,
               "application": "Difference adjacent values when modelling changes instead of levels."
             }
+          ],
+          "intro_paragraphs": [
+            1,
+            4
           ]
         },
         {
@@ -118114,22 +118433,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Lag 0 correlation 1.0\nLag 1 correlation 0.8\nLag 2 correlation 0.64\nLag 3 correlation 0.512"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Autocorrelations and partial autocorrelations help identify candidate autoregressive and moving-average orders.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Non-seasonal ARIMA models",
-                  "url": "https://otexts.com/fpp3/non-seasonal-arima.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -118370,10 +118673,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Use the shapes as candidate evidence"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/non-seasonal-arima.html",
-                    "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.pacf.html"
                   ]
                 }
               ]
@@ -118560,6 +118859,9 @@ window.atlasOffline = {
               "stage": 5,
               "application": "Use the lag patterns to suggest candidate autoregressive or moving-average terms."
             }
+          ],
+          "intro_paragraphs": [
+            2
           ]
         },
         {
@@ -118652,22 +118954,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Adjusted level: 136\nRemainder: 6\nSeasonal difference: 10"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Use additive components when seasonal amplitude is fairly stable in absolute units.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · STL decomposition",
-                  "url": "https://otexts.com/fpp3/stl.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -118914,10 +119200,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Inspect what remains"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/stl.html",
-                    "https://otexts.com/fpp3/decomposition.html"
                   ]
                 }
               ]
@@ -119362,13 +119644,6 @@ window.atlasOffline = {
                       "name": "Compare"
                     }
                   ],
-                  "citation": [
-                    "https://otexts.com/fpp3/prediction-intervals.html",
-                    "https://otexts.com/fpp3/intro.html",
-                    "https://otexts.com/fpp3/toolbox.html#sec-tscv",
-                    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
-                    "https://otexts.com/fpp3/simple-methods.html"
-                  ],
                   "dateModified": "2026-12-25"
                 }
               ]
@@ -119665,6 +119940,18 @@ window.atlasOffline = {
               "provider": "OTexts",
               "free": true,
               "url": "https://otexts.com/fpp3/simple-methods.html"
+            },
+            {
+              "name": "Prediction intervals",
+              "provider": "Hyndman and Athanasopoulos",
+              "url": "https://otexts.com/fpp3/prediction-intervals.html",
+              "free": true
+            },
+            {
+              "name": "What can be forecast?",
+              "provider": "Hyndman and Athanasopoulos",
+              "url": "https://otexts.com/fpp3/intro.html",
+              "free": true
             }
           ],
           "tools": {
@@ -119685,7 +119972,7 @@ window.atlasOffline = {
               "readings": [
                 {
                   "name": "Time series cross-validation",
-                  "url": "https://otexts.com/fpp3/toolbox.html#sec-tscv",
+                  "url": "https://otexts.com/fpp3/tscv.html",
                   "provider": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021)",
                   "authors": "Rob J. Hyndman & George Athanasopoulos",
                   "book_title": "Forecasting: Principles and Practice (3rd ed., 2021)"
@@ -119706,38 +119993,6 @@ window.atlasOffline = {
           "workflow_stages": [
             1,
             5
-          ],
-          "notes": [
-            {
-              "kind": "Uncertainty",
-              "text": "Mean absolute error summarises past misses in visits. A prediction interval gives a range for a future observation under stated assumptions. An error of zero on two months cannot establish future precision.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021) · Prediction intervals",
-                  "url": "https://otexts.com/fpp3/prediction-intervals.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Hyndman and Athanasopoulos",
-              "text": "The authors distinguish a forecast of likely events from a goal and a plan for reaching it.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed., 2021)",
-                  "url": "https://otexts.com/fpp3/intro.html",
-                  "author": "Rob J. Hyndman & George Athanasopoulos",
-                  "book": "Forecasting: Principles and Practice (3rd ed., 2021)"
-                }
-              ],
-              "role": "source",
-              "inline_count": 1,
-              "placement": "inline"
-            }
           ],
           "image_alt": "Forecasts issued at the end of June. June ends at 150. A naïve forecast repeats 150. Drift adds the average historical change of 10 per month. Held-out results in visits. The same origin applies to both horizons. Seeing July before predicting August would change the comparison.",
           "further_links": [
@@ -119771,6 +120026,28 @@ window.atlasOffline = {
             {
               "stage": 5,
               "application": "Produce a naïve or seasonal naïve forecast for comparison."
+            }
+          ],
+          "notes": [
+            {
+              "kind": "Uncertainty",
+              "text": "Mean absolute error summarises past misses in visits. A prediction interval gives a range for a future observation under stated assumptions. An error of zero on two months cannot establish future precision.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": -1
+            },
+            {
+              "kind": "Hyndman and Athanasopoulos",
+              "text": "A forecast describes what is likely to happen. A target describes what we want to achieve, and a plan sets out how to get there.",
+              "quote": false,
+              "sources": [],
+              "role": "explanation",
+              "inline_count": 0,
+              "placement": "inline",
+              "after": -1
             }
           ]
         },
@@ -120101,9 +120378,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Estimate and compare"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/ets.html"
                   ]
                 }
               ]
@@ -120351,22 +120625,6 @@ window.atlasOffline = {
               "saved_text": "Predicted change: 2.8\nForecast level: 102.8"
             }
           ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Seasonal ARIMA includes seasonal lags.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Hyndman & Athanasopoulos · Seasonal ARIMA",
-                  "url": "https://otexts.com/fpp3/seasonal-arima.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "readings": [
             {
               "name": "ARIMA models",
@@ -120611,10 +120869,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Select and diagnose"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/arima.html",
-                    "https://otexts.com/fpp3/seasonal-arima.html"
                   ]
                 }
               ]
@@ -120864,22 +121118,6 @@ window.atlasOffline = {
               "saved_text": "95% interval: 100.4 139.6\n95% interval: 80.8 159.2"
             }
           ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Prediction intervals express uncertainty about individual future observations.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Prediction intervals",
-                  "url": "https://otexts.com/fpp3/prediction-intervals.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "readings": [
             {
               "name": "Prediction intervals",
@@ -121116,9 +121354,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Evaluate calibration and width"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/prediction-intervals.html"
                   ]
                 }
               ]
@@ -121371,22 +121606,6 @@ window.atlasOffline = {
               "saved_text": "Available window: [130, 140, 150]\nThree-month mean: 140.0"
             }
           ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Lagged predictors must be available at the time of prediction.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "scikit-learn · Lagged features for time series forecasting",
-                  "url": "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "readings": [
             {
               "name": "Lagged features for time series forecasting",
@@ -121617,9 +121836,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Respect availability dates"
                     }
-                  ],
-                  "citation": [
-                    "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html"
                   ]
                 }
               ]
@@ -121776,6 +121992,9 @@ window.atlasOffline = {
               "stage": 6,
               "application": "Verify that each feature was available at its forecast origin."
             }
+          ],
+          "intro_paragraphs": [
+            2
           ]
         },
         {
@@ -121867,22 +122086,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Horizon 1 prediction 90.0\nHorizon 2 prediction 82.0"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Direct forecasting can use a separate model per horizon.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "skforecast · Multi-step time series forecasting",
-                  "url": "https://skforecast.org/latest/user_guides/direct-multi-step-forecasting"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -122117,10 +122320,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Compare model behaviour"
                     }
-                  ],
-                  "citation": [
-                    "https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html",
-                    "https://skforecast.org/latest/user_guides/direct-multi-step-forecasting"
                   ]
                 }
               ]
@@ -122277,6 +122476,9 @@ window.atlasOffline = {
               "stage": 6,
               "application": "Test on later dates using the required forecast horizon."
             }
+          ],
+          "intro_paragraphs": [
+            1
           ]
         },
         {
@@ -122368,36 +122570,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Observations 60 windows 46\nObservations 16 windows 2"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "A typical batch has dimensions B × L × F for batch size, lookback length and feature count.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "TensorFlow · Time series forecasting",
-                  "url": "https://www.tensorflow.org/tutorials/structured_data/time_series"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "Attention allows information to pass between positions.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Vaswani et al. · Attention Is All You Need",
-                  "url": "https://arxiv.org/abs/1706.03762"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -122632,10 +122804,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Prevent look-ahead"
                     }
-                  ],
-                  "citation": [
-                    "https://www.tensorflow.org/tutorials/structured_data/time_series",
-                    "https://arxiv.org/abs/1706.03762"
                   ]
                 }
               ]
@@ -122789,6 +122957,9 @@ window.atlasOffline = {
               "stage": 5,
               "application": "Train a sequence model and compare it with a simpler forecast."
             }
+          ],
+          "intro_paragraphs": [
+            1
           ]
         },
         {
@@ -122883,50 +123054,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "Origin 6 horizon 1 naive error 10\nOrigin 6 horizon 2 naive error 20\nOrigin 7 horizon 1 naive error 10\nOrigin 7 horizon 2 naive error 20"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "An expanding window keeps the earliest training date fixed.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series cross-validation",
-                  "url": "https://otexts.com/fpp3/tscv.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "A gap can exclude rows at the end of each training set.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "scikit-learn · TimeSeriesSplit",
-                  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "A rolling origin moves the training cutoff forward.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Time series cross-validation",
-                  "url": "https://otexts.com/fpp3/tscv.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -123163,10 +123290,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Protect the final test"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/tscv.html",
-                    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
                   ]
                 }
               ]
@@ -123330,6 +123453,9 @@ window.atlasOffline = {
               "label": "Jupyter Notebook",
               "settings": "#analyse"
             }
+          ],
+          "intro_paragraphs": [
+            0
           ]
         },
         {
@@ -123422,22 +123548,6 @@ window.atlasOffline = {
               "output_labels": [],
               "demo_role": "additional",
               "saved_text": "MAE: 4.0 RMSE: 4.47 MASE: 0.8"
-            }
-          ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Mean error reveals bias but positive and negative errors cancel.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Evaluating point forecast accuracy",
-                  "url": "https://otexts.com/fpp3/accuracy.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
             }
           ],
           "readings": [
@@ -123681,9 +123791,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Aggregate deliberately"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/accuracy.html"
                   ]
                 }
               ]
@@ -123931,36 +124038,6 @@ window.atlasOffline = {
               "saved_text": "Forecast SD 4 standardised error 3.0\nForecast SD 12 standardised error 1.0"
             }
           ],
-          "notes": [
-            {
-              "kind": "Method",
-              "text": "Unusual observations may be real events or data errors. Investigate them before replacing values.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "Rob J. Hyndman & George Athanasopoulos · Forecasting: Principles and Practice (3rd ed.) · Missing values and outliers",
-                  "url": "https://otexts.com/fpp3/missing-outliers.html"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            },
-            {
-              "kind": "Method",
-              "text": "Cumulative sums can reveal small sustained shifts.",
-              "quote": false,
-              "sources": [
-                {
-                  "label": "NIST · CUSUM control charts",
-                  "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm"
-                }
-              ],
-              "inline_count": 1,
-              "placement": "inline",
-              "role": "explanation"
-            }
-          ],
           "readings": [
             {
               "name": "Missing values and outliers",
@@ -124201,10 +124278,6 @@ window.atlasOffline = {
                       "@type": "Thing",
                       "name": "Investigate before adjusting"
                     }
-                  ],
-                  "citation": [
-                    "https://otexts.com/fpp3/missing-outliers.html",
-                    "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm"
                   ]
                 }
               ]
@@ -124361,6 +124434,21 @@ window.atlasOffline = {
               "stage": 9,
               "application": "Track repeated deviations to detect a possible structural break."
             }
+          ],
+          "notes": [
+            {
+              "kind": "In practice",
+              "text": "A cumulative sum chart can reveal a small, sustained shift in the process mean.",
+              "quote": false,
+              "sources": [],
+              "inline_count": 0,
+              "placement": "inline",
+              "role": "explanation",
+              "after": 1
+            }
+          ],
+          "intro_paragraphs": [
+            2
           ]
         }
       ]
@@ -124657,7 +124745,8 @@ window.atlasOffline = {
               "related": [
                 "exploratory_data_analysis",
                 "data_analytics_lifecycle",
-                "time_series_forecasting"
+                "time_series_forecasting",
+                "data_structures_storage_formats"
               ],
               "png_path": "png/python_basics.png",
               "portrait": {
@@ -124864,10 +124953,7 @@ window.atlasOffline = {
                           "name": "Tabular work"
                         }
                       ],
-                      "dateModified": "2026-12-24",
-                      "citation": [
-                        "https://docs.python.org/3/tutorial/controlflow.html"
-                      ]
+                      "dateModified": "2026-12-24"
                     }
                   ]
                 },
@@ -125077,6 +125163,12 @@ window.atlasOffline = {
                   "name": "Python lists and indexing",
                   "provider": "Kaggle",
                   "url": "https://www.kaggle.com/code/colinmorris/lists",
+                  "free": true
+                },
+                {
+                  "name": "Control flow, loops and functions",
+                  "provider": "Python",
+                  "url": "https://docs.python.org/3/tutorial/controlflow.html",
                   "free": true
                 }
               ],
@@ -126232,7 +126324,8 @@ window.atlasOffline = {
               "related": [
                 "pandas_advanced",
                 "scipy",
-                "exploratory_data_analysis"
+                "exploratory_data_analysis",
+                "descriptive_statistics"
               ],
               "png_path": "png/numpy.png",
               "portrait": {
@@ -126960,6 +127053,7 @@ window.atlasOffline = {
               "width": 1600,
               "height": 510,
               "related": [
+                "sampling_methods",
                 "exploratory_data_analysis",
                 "apache_arrow_pyarrow_parquet",
                 "data_analytics_lifecycle"
@@ -127016,7 +127110,7 @@ window.atlasOffline = {
                 "url": "https://en.wikipedia.org/wiki/Pandas_(software)#DataFrame"
               },
               "explanation": {
-                "summary": "With one draw per group, a row in a group of size m has inclusion probability 1/m. Equal group counts can give unequal chances to rows.",
+                "summary": "Taking one row from every group gives each group a place in the sample. Rows in small groups have a better chance of being picked.",
                 "paragraphs": []
               },
               "seo": {
@@ -127403,7 +127497,7 @@ window.atlasOffline = {
                 "target": "pandas_advanced",
                 "purpose": "Reshape the observations and verify the keys."
               },
-              "diagram_terms": "pandas dataframe organises columns name and rows index supports filtering grouping random sampling without losing the column labels select records loc mask expression keeps two from where positive sample use random_state draw five replacement fixed seed helps reproduce unchanged data group groupby key call selects one row each non-empty cleaning relationships cardinality methods",
+              "diagram_terms": "use dataframe.loc to select rows by label and sample() draw a random subset. set random_state repeat the draw. 1 records expression df.loc[df['x'] > 0, ['x', 'y']] keeps two columns from where x is positive. 2 sample df.sample(n=5, random_state=42) five without replacement. fixed seed helps reproduce on unchanged data. 3 group call df.groupby('g').sample(n=1, selects one row at each non-empty group. data cleaning → relationships cardinality sampling methods",
               "worked_example": {
                 "name": "Drawing one municipality per canton",
                 "explanation": {
@@ -129147,7 +129241,7 @@ window.atlasOffline = {
                 "target": "matplotlib_seaborn",
                 "purpose": "Choose a plot that tests the imported values."
               },
-              "diagram_terms": "web api defines how program requests resource and the service represents its response client must check both transport data structure send request get use url params query timeout parameters with explicit record endpoint filters status type call raise_for_status catch http errors content before choosing json csv other parser validate records schema keys expected columns identifier types units missing values key uniqueness preserve input snapshot for reproducibility cleaning pandas sampling",
+              "diagram_terms": "use requests.get() in python to fetch data from an api. check the response and its columns before you trust rows. 1 send a request get requests.get(url, params=query, timeout=15) query parameters with explicit timeout. record endpoint filters. 2 status + type call response.raise_for_status() catch http errors. content choosing json, csv or other parser. 3 validate records schema keys expected columns, identifier types, units, missing values key uniqueness. preserve input snapshot for reproducibility. cleaning → pandas & sampling",
               "further_links": [
                 "publishing-further--fastapi"
               ],
@@ -129587,7 +129681,8 @@ window.atlasOffline = {
               "related": [
                 "colour_accessibility",
                 "misleading_visualizations",
-                "visual_communication_storytelling"
+                "visual_communication_storytelling",
+                "visual_encoding"
               ],
               "png_path": "png/matplotlib_seaborn.png",
               "portrait": {
@@ -133094,7 +133189,8 @@ window.atlasOffline = {
                   "section": "shell",
                   "guide": "Start in sample_data/patient_project. Create a virtual environment and install this project in editable mode.",
                   "demo_role": "additional",
-                  "dataset_label": "Patient tools package"
+                  "dataset_label": "Patient tools package",
+                  "task_label": "Set up and build the package"
                 },
                 {
                   "title": "Unit tests — check the mean and reject empty samples",
@@ -133171,7 +133267,8 @@ window.atlasOffline = {
                   "section": "shell",
                   "guide": "From sample_data/patient_project with the environment active, build and check both distributions locally.",
                   "demo_role": "additional",
-                  "dataset_label": "Patient tools package"
+                  "dataset_label": "Patient tools package",
+                  "task_label": "Set up and build the package"
                 }
               ],
               "share_path": "sharable-infographs/tools-graphs/python_package_development.svg",
@@ -134038,7 +134135,8 @@ window.atlasOffline = {
             "related": [
               "exploratory_data_analysis",
               "data_analytics_lifecycle",
-              "time_series_forecasting"
+              "time_series_forecasting",
+              "duckdb"
             ],
             "also_in": [],
             "examples": [],
@@ -135708,7 +135806,9 @@ window.atlasOffline = {
               "related": [
                 "data_structures_storage_formats",
                 "data_modelling_overview",
-                "data_quality_integration_harmonization"
+                "data_quality_integration_harmonization",
+                "relational_data_modelling",
+                "data_fundamentals"
               ],
               "png_path": "png/sql_basics.png",
               "portrait": {
@@ -135810,7 +135910,8 @@ window.atlasOffline = {
                         "https://www.data-science.lu/data-atlas/data_modelling_overview/",
                         "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/",
                         "https://www.data-science.lu/data-atlas/kpis_performance_measurement/",
-                        "https://www.data-science.lu/data-atlas/automated_reporting/"
+                        "https://www.data-science.lu/data-atlas/automated_reporting/",
+                        "https://www.data-science.lu/data-atlas/data_fundamentals/"
                       ]
                     },
                     {
@@ -135913,10 +136014,7 @@ window.atlasOffline = {
                           "name": "ORDER BY and LIMIT"
                         }
                       ],
-                      "dateModified": "2026-12-19",
-                      "citation": [
-                        "https://sqlite.org/lang_aggfunc.html"
-                      ]
+                      "dateModified": "2026-12-19"
                     }
                   ]
                 },
@@ -136108,6 +136206,12 @@ window.atlasOffline = {
                   "provider": "Kaggle",
                   "url": "https://www.kaggle.com/code/alexisbcook/group-by-having-count",
                   "free": true
+                },
+                {
+                  "name": "Aggregate functions",
+                  "provider": "SQLite",
+                  "url": "https://sqlite.org/lang_aggfunc.html",
+                  "free": true
                 }
               ],
               "wiki": {
@@ -136221,22 +136325,6 @@ window.atlasOffline = {
                 3,
                 4
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "quote": false,
-                  "text": "COUNT(*) counts every row. COUNT(delivery_date) counts only rows with a recorded delivery date. The difference matters when a report includes orders still in transit.",
-                  "sources": [
-                    {
-                      "label": "SQLite · Aggregate functions",
-                      "url": "https://sqlite.org/lang_aggfunc.html"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 3,
@@ -136252,6 +136340,18 @@ window.atlasOffline = {
                   "page_id": "luxembourg_population",
                   "label": "Jupyter Notebook",
                   "settings": "#analyse"
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "quote": false,
+                  "text": "COUNT(*) counts every row. COUNT(delivery_date) counts only rows with a recorded delivery date. The difference matters when a report includes orders still in transit.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": -1
                 }
               ]
             },
@@ -136670,7 +136770,8 @@ window.atlasOffline = {
                 "analytical_architecture_performance",
                 "apache_arrow_pyarrow_parquet",
                 "data_modelling_overview",
-                "duckdb"
+                "duckdb",
+                "measure_additivity"
               ],
               "png_path": "png/sql_advanced.png",
               "portrait": {
@@ -138847,7 +138948,14 @@ window.atlasOffline = {
                 "guide": "Run with Python, duckdb and pandas installed. Both calculations use the same four simulated records.",
                 "interpretation": "North averages 35.00 years and South 55.00 years. The final assertion checks that the two DataFrames agree.",
                 "browser_runnable": false,
-                "docs": [],
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "name": "SQL on Pandas DataFrames",
+                    "label": "SQL on Pandas DataFrames",
+                    "url": "https://duckdb.org/docs/stable/guides/python/sql_on_pandas"
+                  }
+                ],
                 "output_labels": [],
                 "setup": "import duckdb\nimport pandas as pd\n\npatients = pd.DataFrame({\n    \"region\": [\"North\", \"South\", \"North\", \"South\"],\n    \"age\": [30, 50, 40, 60]\n})",
                 "setuphtml": "<span class=\"dk\">import</span> duckdb\n<span class=\"dk\">import</span> pandas <span class=\"dk\">as</span> pd\n\npatients = pd.<span class=\"dfn\">DataFrame</span>({\n    <span class=\"ds\">\"</span><span class=\"ds\">region</span><span class=\"ds\">\"</span>: [<span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">North</span><span class=\"ds\">\"</span>, <span class=\"ds\">\"</span><span class=\"ds\">South</span><span class=\"ds\">\"</span>],\n    <span class=\"ds\">\"</span><span class=\"ds\">age</span><span class=\"ds\">\"</span>: [<span class=\"dn\">30</span>, <span class=\"dn\">50</span>, <span class=\"dn\">40</span>, <span class=\"dn\">60</span>]\n})",
@@ -138855,7 +138963,8 @@ window.atlasOffline = {
                   "duckdb",
                   "pandas"
                 ],
-                "browser_reason": "Use a Python environment with duckdb and pandas installed."
+                "browser_reason": "Use a Python environment with duckdb and pandas installed.",
+                "required_files": []
               },
               {
                 "id": "duckdb-registration",
@@ -138867,9 +138976,17 @@ window.atlasOffline = {
                 "guide": "The page supplies db and atlasRoot. This excerpt runs inside an async function. The SQL examples perform registration automatically.",
                 "interpretation": "The SQL filename atlas_annual.csv identifies the downloaded bytes in the virtual file system.",
                 "browser_runnable": false,
-                "docs": [],
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "name": "Give a browser query access to files",
+                    "label": "Give a browser query access to files",
+                    "url": "https://duckdb.org/docs/stable/clients/wasm/data_ingestion"
+                  }
+                ],
                 "output_labels": [],
-                "browser_reason": "The host supplies the database and asset URL."
+                "browser_reason": "The host supplies the database and asset URL.",
+                "task_label": "Register the files"
               },
               {
                 "id": "lu-duckdb-2",
@@ -138996,7 +139113,14 @@ window.atlasOffline = {
                 "guide": "Run SQL to calculate the mean age for each region. JavaScript creates the temporary table in Setup before each run. Edit AVG(age) to MAX(age) and rename average_age to maximum_age to compare maxima.",
                 "interpretation": "North averages 35.00 years and South 55.00 years. The oldest ages are 40 and 60 respectively.",
                 "browser_runnable": true,
-                "docs": [],
+                "docs": [
+                  {
+                    "group": "DuckDB",
+                    "name": "Run DuckDB in a browser",
+                    "label": "Run DuckDB in a browser",
+                    "url": "https://duckdb.org/docs/stable/clients/wasm/overview"
+                  }
+                ],
                 "output_labels": [],
                 "dialect": "DuckDB",
                 "duckdb_demo": "patients",
@@ -139016,8 +139140,8 @@ window.atlasOffline = {
             "share_path": "sharable-infographs/tools-graphs/duckdb.svg",
             "map_links": [],
             "hotspots": [],
-            "width": 1540,
-            "height": 526,
+            "width": 1500,
+            "height": 570,
             "related": [
               "sql_advanced",
               "apache_arrow_pyarrow_parquet",
@@ -139027,21 +139151,23 @@ window.atlasOffline = {
             "png_path": "png/duckdb.png",
             "portrait": {
               "path": "portrait/duckdb.svg",
-              "width": 400,
-              "height": 717,
-              "hotspots": [],
+              "width": 500,
+              "height": 1400,
               "name": "DuckDB",
+              "hotspots": [],
               "wide": []
             },
             "books": [],
             "youtube": [],
             "explanation": {
-              "summary": "DuckDB reads files directly and can combine them with existing tables. The database can run in memory or persist tables in a .duckdb file.",
-              "paragraphs": []
+              "summary": "A file on disk and a DataFrame in memory can share one query. Let DuckDB do the join and bring just the result back to Pandas.",
+              "paragraphs": [
+                "Keep a quick analysis in memory or connect to a .duckdb file to save tables for next time. Querying an external file directly leaves the original in place."
+              ]
             },
             "seo": {
               "title": "DuckDB | The Data Atlas",
-              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "description": "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.",
               "keywords": [
                 "DuckDB",
                 "DuckDB-Wasm",
@@ -139064,7 +139190,7 @@ window.atlasOffline = {
                     "breadcrumb": {
                       "@id": "https://www.data-science.lu/data-atlas/duckdb/#breadcrumbs"
                     },
-                    "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+                    "description": "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.",
                     "primaryImageOfPage": {
                       "@type": "ImageObject",
                       "url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
@@ -139119,12 +139245,6 @@ window.atlasOffline = {
                       {
                         "@type": "ListItem",
                         "position": 3,
-                        "name": "SQL",
-                        "item": "https://www.data-science.lu/data-atlas/sql-overview/"
-                      },
-                      {
-                        "@type": "ListItem",
-                        "position": 4,
                         "name": "DuckDB",
                         "item": "https://www.data-science.lu/data-atlas/duckdb/"
                       }
@@ -139137,13 +139257,13 @@ window.atlasOffline = {
                     ],
                     "@id": "https://www.data-science.lu/data-atlas/duckdb/#lesson",
                     "headline": "DuckDB",
-                    "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+                    "description": "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.",
                     "inLanguage": "en-GB",
                     "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
                     "mainEntityOfPage": {
                       "@id": "https://www.data-science.lu/data-atlas/duckdb/"
                     },
-                    "articleSection": "SQL",
+                    "articleSection": "Tools",
                     "learningResourceType": "Infographic",
                     "publisher": {
                       "@type": "Organization",
@@ -139262,16 +139382,16 @@ window.atlasOffline = {
             ],
             "open_graph": {
               "title": "DuckDB",
-              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "description": "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.",
               "type": "article",
               "site_name": "Data-Science.lu",
               "locale": "en_GB",
-              "section": "SQL",
+              "section": "Tools",
               "image_path": "png/duckdb_social.png",
               "image_type": "image/png",
               "image_width": 1200,
               "image_height": 630,
-              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "image_alt": "DuckDB joins a Parquet file and a Pandas DataFrame by clinic ID to calculate average visit times by region.",
               "image_url": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
               "url": "https://www.data-science.lu/data-atlas/duckdb/",
               "article_tags": [
@@ -139388,9 +139508,9 @@ window.atlasOffline = {
             "twitter": {
               "card": "summary_large_image",
               "title": "DuckDB",
-              "description": "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client.",
+              "description": "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.",
               "image": "https://www.data-science.lu/data-atlas/png/duckdb_social.png",
-              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files."
+              "image_alt": "DuckDB joins a Parquet file and a Pandas DataFrame by clinic ID to calculate average visit times by region."
             },
             "editorial": {
               "created_on": "2026-12-25",
@@ -139400,11 +139520,11 @@ window.atlasOffline = {
               "sitemap_lastmod_on": "2026-12-26",
               "change_type": "updated",
               "change_summary": [
-                "Run the regional age query in DuckDB-Wasm and compare its temporary table with a Pandas replacement scan.",
-                "Compare column scans, database workloads and browser session costs using the new diagrams."
+                "Switch between three SQL queries to see which Parquet columns each one needs.",
+                "Filter to one ward and trace how the regional means change even though the ward is absent from the result."
               ],
               "blog_status": "updated",
-              "blog_excerpt": "Run SQL on four simulated records in the browser and compare the result with Python and Pandas.",
+              "blog_excerpt": "Switch between three SQL queries to see which Parquet columns each one needs.",
               "date_label": "Updated"
             },
             "blog_category": "Tools",
@@ -139414,7 +139534,7 @@ window.atlasOffline = {
               "image_width": 1000,
               "image_height": 1500,
               "image_type": "image/png",
-              "image_alt": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "image_alt": "DuckDB joins a Parquet file and a Pandas DataFrame by clinic ID to calculate average visit times by region.",
               "url": "https://www.data-science.lu/data-atlas/duckdb/",
               "title": "DuckDB",
               "description": "DuckDB for analytical SQL, from local files and Pandas DataFrames to DuckDB-Wasm in the browser."
@@ -139456,22 +139576,22 @@ window.atlasOffline = {
             ],
             "share_lesson": {
               "title": "DuckDB",
-              "question": "Embedded analytical SQL in DuckDB",
+              "question": "DuckDB",
               "steps": [
                 {
-                  "label": "Read data directly",
-                  "detail": "Combine files, DataFrames and SQL tables."
+                  "label": "Two sources",
+                  "detail": "Both sources have a clinic ID. One has visit times. The other has regions."
                 },
                 {
-                  "label": "Execute analytical SQL",
-                  "detail": "Plan and process filters, joins and grouped statistics."
+                  "label": "One embedded engine",
+                  "detail": "DuckDB matches each visit to its clinic and calculates a mean for each region."
                 },
                 {
-                  "label": "Return results",
-                  "detail": "Use a result table, a DataFrame or a file."
+                  "label": "A small result",
+                  "detail": "Return the two averages to Python. The file stays as it was."
                 }
               ],
-              "takeaway": "DuckDB queries files, Pandas DataFrames and tables. Its embedded engine filters, joins and aggregates data, then returns tables or exports files.",
+              "takeaway": "DuckDB runs inside Python. These visit times are simulated.",
               "source": "tools-graphs/duckdb.svg",
               "artwork": {
                 "open_graph": "sharing-artwork/duckdb_social.svg",
@@ -139489,7 +139609,7 @@ window.atlasOffline = {
               "target": "browser_analytics",
               "purpose": "Compare browser and server execution models."
             },
-            "diagram_terms": "DuckDB embedded analytical SQL input data CSV JSON Parquet Pandas query plan execution output Arrow storage",
+            "diagram_terms": "DuckDB SQL embedded engine vectors Python Pandas replacement scan DuckDB-Wasm WebAssembly worker performance CSV Parquet SQLite PostgreSQL",
             "workflow_stages": [
               2,
               3,
@@ -139497,79 +139617,336 @@ window.atlasOffline = {
               7
             ],
             "lead": [
-              "DuckDB is an open-source relational database management system for online analytical processing (OLAP). Its SQL engine runs directly in Python, R or the DuckDB command-line client."
+              "DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server."
             ],
             "duckdb_sections": [
               {
-                "title": "Row-oriented and column-oriented storage",
-                "body": "<p class=\"desc\">Row stores keep the fields of each record together. Column stores group values from the same field. The diagrams show the same four simulated records in each storage order.</p><div class=\"two du-section\"><div class=\"du-main\"><h2><em>Row-oriented storage · SQLite</em></h2><small>Fields in each row   /   ID · Region · Age · Visits · Year</small><div class=\"line\"><div class=\"du-label\">Row 1</div><span class=\"\">01</span><span class=\"\">North</span><span class=\"\">30</span><span class=\"\">2</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 2</div><span class=\"hit\">02</span><span class=\"hit\">South</span><span class=\"hit\">50</span><span class=\"hit\">1</span><span class=\"hit\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 3</div><span class=\"\">03</span><span class=\"\">North</span><span class=\"\">40</span><span class=\"\">4</span><span class=\"\">2026</span></div><div class=\"line\"><div class=\"du-label\">Row 4</div><span class=\"\">04</span><span class=\"\">South</span><span class=\"\">60</span><span class=\"\">3</span><span class=\"\">2026</span></div><p>An index on ID can locate record 02. Its region, age, visit count and year are stored together.</p></div><div class=\"du-main\"><h2><strong>Column-oriented storage · DuckDB</strong></h2><div class=\"line\"><div class=\"du-label\">ID</div><span class=\"\">01</span><span class=\"\">02</span><span class=\"\">03</span><span class=\"\">04</span></div><div class=\"line\"><div class=\"du-label\">Region</div><span class=\"pick\">North</span><span class=\"pick\">South</span><span class=\"pick\">North</span><span class=\"pick\">South</span></div><div class=\"line\"><div class=\"du-label\">Age</div><span class=\"pick\">30</span><span class=\"pick\">50</span><span class=\"pick\">40</span><span class=\"pick\">60</span></div><div class=\"line\"><div class=\"du-label\">Visits</div><span class=\"\">2</span><span class=\"\">1</span><span class=\"\">4</span><span class=\"\">3</span></div><div class=\"line\"><div class=\"du-label\">Year</div><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span><span class=\"\">2026</span></div><p>Calculating mean age by region needs two columns. DuckDB can skip the other three when it reads Parquet.</p></div></div>\n<div class=\"note\"><b>Storage and execution are distinct.</b> DuckDB processes batches of values using vectorised operations. Native DuckDB can also distribute parts of a query across CPU cores. The benefit varies by workload.</div><div class=\"duSteps\"><div><b>Age column</b>30 · 50 · 40 · 60</div><div><b>Sum and count</b>180 years across 4 records</div><div><b>Average age</b>180 ÷ 4 = 45.00 years</div></div>",
+                "title": "DuckDB query execution",
+                "body": "<p>For <code>SELECT region, AVG(age) FROM visits GROUP BY region</code>, DuckDB needs just two columns. A Parquet reader can skip the rest. With a suitable filter, file statistics can even rule out whole row groups.</p><p>DuckDB stores table values by column and processes batches called vectors. It can split work across threads, then combine the partial sums and counts. A small query may use just one thread.</p>",
                 "anchor": "duckdb-storage",
-                "menu_title": "Columnar storage"
+                "menu_title": "Query execution",
+                "graphic": {
+                  "path": "tools-graphs/duckdb-storage.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-storage.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB query execution",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-storage.svg",
+                  "png_path": "png/duckdb-storage.png",
+                  "image_alt": "DuckDB can ask the Parquet reader for just the columns a query uses. The query needs region and age. It can leave ID and ward alone. DuckDB works on batches of values called vectors. Here, N and S stand for North and South. North has ages 30 and 40. South has 50 and 60. AVG returns one mean per region.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-storage_social.svg",
+                    "image_path": "png/duckdb-storage_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-storage_pinterest.svg",
+                    "image_path": "png/duckdb-storage_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "architecture_overview",
+                    "label": "Row and column storage"
+                  },
+                  {
+                    "target": "apache_arrow_pyarrow_parquet",
+                    "label": "Arrow and Parquet"
+                  }
+                ],
+                "explorer": {
+                  "kind": "columns",
+                  "title": "Columns used by a query",
+                  "intro": "Change the SQL and follow the highlighted fields. A column can affect the answer without appearing in the result.",
+                  "controls": [
+                    "Mean age by region",
+                    "Filter to Ward A",
+                    "Count visits by ward"
+                  ],
+                  "note": "JavaScript simulates these three queries on four records. The highlights show required fields, not measured disk reads.",
+                  "values": [
+                    [
+                      1,
+                      "North",
+                      30,
+                      "A"
+                    ],
+                    [
+                      2,
+                      "South",
+                      50,
+                      "B"
+                    ],
+                    [
+                      3,
+                      "North",
+                      40,
+                      "B"
+                    ],
+                    [
+                      4,
+                      "South",
+                      60,
+                      "A"
+                    ]
+                  ]
+                }
               },
               {
-                "title": "DuckDB, SQLite and client–server databases",
-                "body": "<p class=\"desc\">Database selection depends on the operations performed most often and the number of independent users who need to modify the same data.</p><div class=\"duSteps parallel\"><div><b>SQLite</b>Record a visit in a local database.</div><div><b>DuckDB</b>Analyse a Parquet extract of visits.</div><div><b>PostgreSQL</b>Coordinate updates from several clinics.</div></div><table class=\"cmp\"><tr><th>Characteristic</th><th>SQLite</th><th>DuckDB</th><th>PostgreSQL / SQL Server</th></tr><tr><td>Architecture</td><td>Embedded in a local program</td><td>Embedded in Python, R or a command-line client</td><td>Clients connect to a database service</td></tr><tr><td>Typical workload</td><td>Individual record lookups and small updates</td><td>Large scans, joins and aggregations</td><td>Shared transactions, reporting and analytics</td></tr><tr><td>Data access</td><td>Local tables and indexes</td><td>Tables, files and in-memory data structures</td><td>Centrally managed tables, views and permissions</td></tr><tr><td>Concurrent writes</td><td>One writer at a time per database file</td><td>Concurrent writes within one process, subject to conflicts</td><td>Multiple client sessions with transaction controls</td></tr><tr><td>Example use</td><td>Store records in a desktop application</td><td>Analyse monthly exports in a notebook</td><td>Coordinate bookings across multiple sites</td></tr></table><div class=\"note\"><b>Complementary roles.</b> A team can maintain shared records in PostgreSQL, export an approved subset to Parquet and use DuckDB for local analysis.</div>",
+                "title": "DuckDB vs SQLite and PostgreSQL",
+                "body": "<p>One clinic can give all three databases a job. DuckDB calculates mean visit times from a monthly Parquet extract. SQLite finds visit 204 on a local laptop. PostgreSQL keeps the booking calendar in sync while several reception desks make changes.</p>",
                 "anchor": "duckdb-systems",
-                "menu_title": "Database systems"
-              },
-              {
-                "title": "SQL queries on Pandas DataFrames",
-                "body": "<p class=\"desc\">Pass a SQL statement to <code>duckdb.sql()</code>. Use the DataFrame variable name in the <code>FROM</code> clause and call <code>.df()</code> to execute the query and return a Pandas DataFrame.</p><div class=\"flow du-section\"><div class=\"du-main\"><div class=\"tag\">01  PYTHON INPUT</div><h2><code>patients</code></h2><table class=\"\"><tr><th>region</th><th>age</th></tr><tr><td>North</td><td>30</td></tr><tr><td>South</td><td>50</td></tr><tr><td>North</td><td>40</td></tr><tr><td>South</td><td>60</td></tr></table><p>Four simulated patient records held in memory.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">02  SQL QUERY IN PYTHON</div><pre>result = duckdb.<span class=\"dfn\">sql</span>(<span class=\"ds\">\"\"\"</span>\n    <span class=\"dk\">SELECT</span> region,\n           <span class=\"dk\">AVG</span>(age) <span class=\"dk\">AS</span> average_age\n    <span class=\"dk\">FROM</span> patients\n    <span class=\"dk\">GROUP</span> <span class=\"dk\">BY</span> region\n    <span class=\"dk\">ORDER</span> <span class=\"dk\">BY</span> region\n<span class=\"ds\">\"\"\"</span>).<span class=\"dfn\">df</span>()</pre><p><code>GROUP BY</code> forms one group per region. <code>AVG</code> excludes missing ages from the mean.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">03  PANDAS OUTPUT</div><h2><code>result</code></h2><table class=\"\"><tr><th>region</th><th>average_age</th></tr><tr><td>North</td><td>35.00</td></tr><tr><td>South</td><td>55.00</td></tr></table><p>Each output row contains a region and its mean age.</p></div></div>\n<div class=\"note\"><b>Automatic name resolution.</b> If no matching SQL object exists, DuckDB’s Python integration looks for a visible variable named <code>patients</code>. It reads the DataFrame through a <i>replacement scan</i>. Python passes the SQL string unchanged.</div><p class=\"note\"><b>Explicit registration.</b> A matching database table takes precedence over automatic lookup. Use <code>duckdb.register(\"patient_data\", patients)</code> and query <code>FROM patient_data</code> to assign a distinct SQL name.</p>",
-                "anchor": "duckdb-python-pandas",
-                "menu_title": "Python & Pandas"
-              },
-              {
-                "title": "DuckDB SQL and Pandas groupby comparison",
-                "body": "<p class=\"desc\">Both implementations calculate the mean age per region from the same DataFrame. The choice depends on the surrounding analysis and where the input data resides.</p>\n<div class=\"two du-section\"><div class=\"du-main\"><h2>DuckDB SQL</h2><p>SQL is useful when the next operation joins the DataFrame to a Parquet file, or when an existing SQL query already expresses the calculation.</p></div><div class=\"du-main\"><h2>Pandas groupby</h2><p>For a single aggregation on an existing DataFrame, Pandas already provides the required operation. Adding another engine brings little benefit here.</p><p class=\"mini\"><code>dropna=False</code> keeps missing region keys in a group, matching SQL grouping behaviour.</p></div></div><div class=\"note\"><b>Result validation</b>  <code>pd.testing.assert_frame_equal(result, reference)</code> checks the values, labels and data types.</div><p><a href=\"#duckdb-wasm\">Run the same SQL in your browser with DuckDB-Wasm →</a></p>",
-                "example_ids": [
-                  "duckdb-python"
+                "menu_title": "Database comparison",
+                "graphic": {
+                  "path": "tools-graphs/duckdb-systems.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-systems.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB vs SQLite and PostgreSQL",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-systems.svg",
+                  "png_path": "png/duckdb-systems.png",
+                  "image_alt": "DuckDB summarises a month of visits, SQLite retrieves visit 204 and PostgreSQL coordinates bookings across desks.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-systems_social.svg",
+                    "image_path": "png/duckdb-systems_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-systems_pinterest.svg",
+                    "image_path": "png/duckdb-systems_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "database_overview",
+                    "label": "Database systems"
+                  },
+                  {
+                    "target": "oltp_vs_olap",
+                    "label": "OLTP and OLAP"
+                  }
                 ]
               },
               {
-                "title": "DuckDB-Wasm · SQL execution in the browser",
-                "body": "<p class=\"desc\">WebAssembly (Wasm) is a portable binary instruction format supported by web browsers. DuckDB-Wasm is DuckDB compiled to this format. It executes SQL on the reader’s device.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">WEB HOST</div><h2>Static files</h2><div class=\"stack\"><div class=\"blue\">HTML and JavaScript</div><div class=\"blue\">DuckDB-Wasm runtime</div><div class=\"blue\">Public data files</div></div><p class=\"mini\">The host transfers the requested files over HTTP.</p></div><div class=\"arr\">→</div><div class=\"du-main\"><div class=\"tag\">BROWSER   /   READER’S DEVICE</div><h2>Query execution and visualisation</h2><div class=\"path\"><span class=\"blue\">JavaScript</span>→<span class=\"green\">DuckDB-Wasm worker</span>→<span class=\"blue\">Result table or chart</span></div><p>JavaScript passes a query to the worker. DuckDB reads the registered data, performs the calculation and returns the result. JavaScript updates the display.</p><p>Changing a filter can rerun the query on data already in the browser. The web host does not need to operate a database service.</p></div></div><div class=\"summary\"><div><b>Deployment</b>Static hosting supports interactive SQL analysis of public datasets.</div><div><b>Resource limits</b>The initial runtime download, browser memory and available CPU time constrain the workload.</div><div><b>Data access</b>Readers can inspect downloaded data. Apply access controls before transferring restricted records.</div></div><p><a href=\"#browser_analytics\">Browser-Based Analytical Applications</a></p><h3>JavaScript and the SQL editor</h3><div class=\"duSteps\"><div><b>JavaScript setup</b>Create a temporary table with the same four rows used in Python.</div><div><b>DuckDB-Wasm</b>Execute the SQL in the editor on that table.</div><div><b>JavaScript output</b>Convert the result to rows and display the regional averages.</div></div><pre class=\"bridge\"><code><span class=\"dk\">await</span> con.query(setup)\n<span class=\"dk\">const</span> result = <span class=\"dk\">await</span> con.query(sql)</code></pre><p>The SQL is the same as in Python. Here, <code>patients</code> names a temporary SQL table. The browser has no Python DataFrame to resolve.</p>",
+                "title": "SQL queries on Pandas DataFrames",
+                "body": "<p>Pass a SQL statement to <code>duckdb.sql()</code> and use the DataFrame name in <code>FROM</code>. Call <code>.df()</code> to run the query and return a new DataFrame.</p><p>Python hands over the SQL string unchanged. If DuckDB finds no matching SQL table, its Python integration can look for a visible DataFrame called <code>patients</code>. This is a <i>replacement scan</i>. There’s no import step.</p><p>Already have a table called <code>patients</code>? Register a different name with <code>duckdb.register(\"patient_rows\", patients)</code> and use <code>FROM patient_rows</code> on the same connection.</p>",
+                "anchor": "duckdb-python-pandas",
+                "menu_title": "Python & Pandas",
+                "graphic": {
+                  "path": "tools-graphs/duckdb-python-pandas.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-python-pandas.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB with Python and Pandas",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-python-pandas.svg",
+                  "png_path": "png/duckdb-python-pandas.png",
+                  "image_alt": "A DataFrame name can also appear in a DuckDB query. Python holds a DataFrame called patients. Its columns are region and age. If there is no matching table, DuckDB can find the visible DataFrame by name. Calling .df() runs the query. The two regional means come back in a new DataFrame.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-python-pandas_social.svg",
+                    "image_path": "png/duckdb-python-pandas_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-python-pandas_pinterest.svg",
+                    "image_path": "png/duckdb-python-pandas_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "pandas_advanced",
+                    "label": "Pandas operations"
+                  },
+                  {
+                    "target": "sql_basics",
+                    "label": "SQL Basics"
+                  }
+                ]
+              },
+              {
+                "title": "DuckDB SQL and Pandas groupby",
+                "body": "<p>For one average on a DataFrame you already have, Pandas keeps things simple. DuckDB earns its place when the next step joins those rows to a Parquet file or reuses a SQL query.</p><p>Both methods give North 35.00 years and South 55.00 years. In Pandas, <code>dropna=False</code> keeps missing group keys as SQL does. The final assertion checks that the two results agree. Four records show equivalence, not speed.</p>",
+                "example_ids": [
+                  "duckdb-python"
+                ],
+                "concept_links": [
+                  {
+                    "target": "pandas_sampling",
+                    "label": "Pandas selection and sampling"
+                  }
+                ]
+              },
+              {
+                "title": "DuckDB-Wasm in the browser",
+                "body": "<p>DuckDB-Wasm is DuckDB compiled to WebAssembly. A JavaScript client sends SQL to a Web Worker. The worker runs DuckDB and returns an Arrow table that JavaScript can turn into a chart.</p><p>Switch the Luxembourg canton filter from 2025 to 2026. The population goes from 210,561 to 213,766, a gain of 3,205. With both years already available, the browser can calculate the change locally.</p><p>Startup and file downloads take time, and browser memory is limited. Only send data the reader may access. A filter can hide a row on screen, but the bytes have already arrived.</p><p>Try the same four ages below. This time DuckDB reads a temporary SQL table. Change <code>AVG</code> to <code>MAX</code> to find the oldest age in each region.</p>",
                 "anchor": "duckdb-wasm",
                 "menu_title": "DuckDB-Wasm",
                 "example_ids": [
                   "duckdb-patients"
+                ],
+                "graphic": {
+                  "path": "tools-graphs/duckdb-wasm.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-wasm.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB-Wasm in the browser",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-wasm.svg",
+                  "png_path": "png/duckdb-wasm.png",
+                  "image_alt": "DuckDB-Wasm runs in a browser worker. Luxembourg canton gained 3,205 residents between 2025 and 2026.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-wasm_social.svg",
+                    "image_path": "png/duckdb-wasm_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-wasm_pinterest.svg",
+                    "image_path": "png/duckdb-wasm_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "browser_analytics",
+                    "label": "Browser-Based Analytical Applications"
+                  },
+                  {
+                    "target": "apache_arrow_pyarrow_parquet",
+                    "label": "Arrow tables"
+                  }
                 ]
               },
               {
-                "title": "Browser file access and SQL file registration",
-                "body": "<p class=\"desc\">The browser retrieves a data file from the Atlas website. JavaScript registers the downloaded bytes under a filename in DuckDB’s virtual file system. SQL references that filename.</p>\n<div class=\"du-section\"><div class=\"du-main\"><div class=\"tag\">JAVASCRIPT   /   FILE REGISTRATION</div><p><code>atlasRoot</code> is the website’s Atlas asset directory. <code>db</code> is the ready DuckDB-Wasm instance supplied by the page. The same registration process applies to Parquet.</p></div><div class=\"du-main\"><div class=\"tag\">SQL   /   REGISTERED FILES</div><h2>CSV</h2><pre><span class=\"dfn\">read_csv</span>(<span class=\"ds\">'atlas_annual.csv'</span>)</pre><p class=\"tight\">1,600 rows · One record per municipality and year, 2011–2026.</p><h2>Parquet</h2><pre><span class=\"dfn\">read_parquet</span>(\n  <span class=\"ds\">'atlas_population.parquet'</span>\n)</pre><p class=\"tight\">100 rows · One record per municipality with separate annual columns.</p></div></div>\n<div class=\"note\"><b>Transfer and processing.</b> These examples download each small file in full on first use. Reading fewer Parquet columns reduces processing, but the initial download size stays the same.</div><div class=\"duSteps\"><div><b>Atlas CSV</b>population_annual.csv · 1,600 annual records</div><div><b>Virtual file</b>Register the bytes as atlas_annual.csv.</div><div><b>SQL result</b>Filter to 2026 and group by canton.</div></div>",
+                "title": "Querying files with DuckDB-Wasm",
+                "body": "<p>JavaScript can fetch a hosted file or read one the user selects. In the example, <code>registerFileBuffer</code> gives the downloaded bytes a name. SQL can then use <code>read_csv</code>, <code>read_parquet</code> or <code>read_json_auto</code> for the corresponding format.</p><p>Registering a buffer fetches the whole file. For remote Parquet, DuckDB can request selected byte ranges when the host and browser permissions allow it.</p>",
                 "example_ids": [
                   "duckdb-registration"
                 ],
                 "anchor": "duckdb-files",
-                "menu_title": "Atlas files"
+                "menu_title": "File access",
+                "graphic": {
+                  "path": "tools-graphs/duckdb-files.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-files.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB-Wasm file access",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-files.svg",
+                  "png_path": "png/duckdb-files.png",
+                  "image_alt": "JavaScript makes a file available. SQL reads it by its registered name. JavaScript fetches a CSV from a URL. A reader can also choose a local file. Give the bytes a short name in the DuckDB-Wasm file system. Read the rows as a table. Group by canton or join them to a Parquet file.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-files_social.svg",
+                    "image_path": "png/duckdb-files_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-files_pinterest.svg",
+                    "image_path": "png/duckdb-files_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "data_structures_storage_formats",
+                    "label": "File formats"
+                  },
+                  {
+                    "target": "browser_analytics",
+                    "label": "Browser data access"
+                  }
+                ]
               },
               {
-                "title": "DuckDB-Wasm file queries",
-                "body": "<p>Run SQL loads the required files on first use. These examples use STATEC municipal population counts on 1 January. Saved results remain available before activation. Edit the SQL and run it again to compare outputs.</p>",
+                "title": "CSV and Parquet queries",
+                "body": "<p>Both files describe Luxembourg’s population on 1 January. The CSV has one row per municipality and year. The Parquet file puts the years in separate columns. Run SQL registers the files on first use.</p><p>Start with canton totals, then compare the annual change. Luxembourg canton went from 210,561 to 213,766 residents, a gain of 3,205. The last query checks that both files agree for all 100 municipalities. A full outer join keeps missing codes in view.</p>",
                 "example_ids": [
                   "lu-duckdb-2",
                   "lu-duckdb-1",
                   "lu-duckdb-3"
+                ],
+                "concept_links": [
+                  {
+                    "target": "open_data_sdmx",
+                    "label": "Open data and SDMX"
+                  },
+                  {
+                    "target": "data_quality_integration_harmonization",
+                    "label": "Checking data quality"
+                  },
+                  {
+                    "target": "sql_advanced",
+                    "label": "SQL Advanced"
+                  }
                 ]
               },
               {
                 "anchor": "duckdb-performance",
                 "menu_title": "Performance",
-                "title": "Browser query and session performance",
-                "body": "<p>The benchmark counts requests and sums their duration for one day among five million time-ordered events. The session estimate adds startup and preparation to 50 times the median request time.</p><div class=\"du-section\"><div class=\"du-main\"><h3>Median per request</h3><div class=\"benchLine\"><span>JavaScript scan</span><b>5.60 ms</b></div><div class=\"benchTrack\"><div style=\"width:100.0000%;background:#235c94\"></div></div><div class=\"benchLine\"><span>DuckDB-Wasm</span><b>4.00 ms</b></div><div class=\"benchTrack\"><div style=\"width:71.4286%;background:#76509c\"></div></div><div class=\"benchLine\"><span>JavaScript binary search</span><b>0.10 ms</b></div><div class=\"benchTrack\"><div style=\"width:1.7857%;background:#007569\"></div></div></div><div class=\"du-main\"><h3>Estimated total · 50 requests</h3><div class=\"benchLine\"><span>JavaScript scan</span><b>456.70 ms</b></div><div class=\"benchTrack\"><div style=\"width:17.6393%;background:#235c94\"></div></div><div class=\"benchLine\"><span>DuckDB-Wasm</span><b>2,589.10 ms</b></div><div class=\"benchTrack\"><div style=\"width:100.0000%;background:#76509c\"></div></div><div class=\"benchLine\"><span>JavaScript binary search</span><b>181.70 ms</b></div><div class=\"benchTrack\"><div style=\"width:7.0179%;background:#007569\"></div></div></div></div><p>Saved browser results · Two warm-ups excluded · Three runs of nine requests · Median of run medians. Each chart has its own scale.</p>"
+                "title": "DuckDB-Wasm vs JavaScript",
+                "body": "<p>The browser test counts requests and sums their duration for one day among five million time-ordered events. The SQL query saves 1.60 ms against a full scan on each request. Binary search jumps straight to the day’s boundaries because the events are already sorted.</p><p><b>Estimated session time</b> = startup + preparation + number of requests × median query time.</p><div class=\"du-costs\"><table><thead><tr><th>Method</th><th>Startup</th><th>Preparation</th><th>Per request</th><th>50 requests</th></tr></thead><tbody><tr><th scope=\"row\">JavaScript scan</th><td>16.90 ms</td><td>159.80 ms</td><td>5.60 ms</td><td>456.70 ms</td></tr><tr><th scope=\"row\">DuckDB-Wasm</th><td>1,529.00 ms</td><td>860.10 ms</td><td>4.00 ms</td><td>2,589.10 ms</td></tr><tr><th scope=\"row\">JavaScript binary search</th><td>16.90 ms</td><td>159.80 ms</td><td>0.10 ms</td><td>181.70 ms</td></tr></tbody></table></div><p>Two warm-ups were excluded. The saved figure is the median of three run medians, with nine requests per run.</p>",
+                "graphic": {
+                  "path": "tools-graphs/duckdb-performance.svg",
+                  "width": 1500,
+                  "height": 570,
+                  "portrait": {
+                    "path": "portrait/duckdb-performance.svg",
+                    "width": 500,
+                    "height": 1400,
+                    "name": "DuckDB-Wasm vs JavaScript",
+                    "hotspots": [],
+                    "wide": []
+                  },
+                  "share_path": "sharable-infographs/tools-graphs/duckdb-performance.svg",
+                  "png_path": "png/duckdb-performance.png",
+                  "image_alt": "One day of events among five million time-ordered records. All values in milliseconds. Check every timestamp. Setup is quick, but each request scans the full list. SQL saves 1.60 ms per request against the scan. Engine startup and preparation dominate this session. JavaScript can jump to the day’s boundaries because the timestamps are already sorted.",
+                  "social": {
+                    "source": "sharing-artwork/duckdb-performance_social.svg",
+                    "image_path": "png/duckdb-performance_social.png"
+                  },
+                  "pinterest": {
+                    "source": "sharing-artwork/duckdb-performance_pinterest.svg",
+                    "image_path": "png/duckdb-performance_pinterest.png"
+                  }
+                },
+                "concept_links": [
+                  {
+                    "target": "parquet_dashboard_performance",
+                    "label": "Parquet and Dashboard Performance"
+                  }
+                ]
               }
             ],
             "duckdb_benchmark": {
               "title": "Interactive benchmark",
               "path": "Demo-Luxembourg-Population/benchmark.html",
-              "description": "The benchmark compares filters, grouped statistics and population totals. It separates worker startup, dataset preparation and repeated requests.",
-              "result": "For five million time-ordered records, the saved median was 4.00 ms for DuckDB-Wasm, 5.60 ms for a JavaScript scan and 0.10 ms for binary search. The sorted timestamps allow binary search to skip unrelated records.",
-              "method": "The 50-request estimate includes the full demo startup, including population data loading. The SQL path also instantiates WebAssembly, loads Parquet support and reshapes data. For this range filter, SQL first offsets the full scan’s setup advantage at 1,383 requests. Binary search remains faster in this example. These figures do not measure native DuckDB."
+              "description": "The full demo starts by loading population data. The SQL path also starts WebAssembly, loads Parquet support and reshapes data.",
+              "result": "At these timings, SQL first recovers its extra setup cost against a full scan at 1,383 requests. Binary search stays ahead for this particular filter.",
+              "method": "These measurements describe this browser workload. Native DuckDB and other queries can give different results."
             },
             "contextual_workflow": [
               {
                 "stage": 2,
-                "application": "Read the Atlas population files directly from CSV and Parquet."
+                "application": "Read the population data directly from CSV and Parquet."
               },
               {
                 "stage": 3,
@@ -139595,7 +139972,8 @@ window.atlasOffline = {
                 "label": "SQL + Parquet (DuckDB-Wasm)",
                 "settings": "#explore"
               }
-            ]
+            ],
+            "image_alt": "One SQL query can combine a file and a Pandas DataFrame. Both sources have a clinic ID. One has visit times. The other has regions. DuckDB matches each visit to its clinic and calculates a mean for each region. Return the two averages to Python. The file stays as it was."
           },
           "infographics": [],
           "hashtags": [
@@ -139825,7 +140203,9 @@ window.atlasOffline = {
               "hotspots": [],
               "width": 1600.0,
               "height": 1571.0,
-              "related": [],
+              "related": [
+                "git_intermediate"
+              ],
               "png_path": "png/git_fundamentals.png",
               "portrait": {
                 "path": "portrait/git_fundamentals.svg",
@@ -139998,7 +140378,7 @@ window.atlasOffline = {
                           "name": "Commit"
                         }
                       ],
-                      "dateModified": "2026-12-19"
+                      "dateModified": "2026-12-26"
                     }
                   ]
                 },
@@ -140024,7 +140404,7 @@ window.atlasOffline = {
                 ],
                 "source_subject": "git_fundamentals",
                 "author": "https://www.data-science.lu/about.html",
-                "modified_time": "2026-12-19"
+                "modified_time": "2026-12-26"
               },
               "share": {
                 "url_path": "/data-atlas/git_fundamentals/",
@@ -140162,15 +140542,16 @@ window.atlasOffline = {
                 "created_on": "2026-12-17",
                 "creation_basis": "first_recorded",
                 "first_seen_release": "v6",
-                "last_major_update_on": "2026-12-19",
+                "last_major_update_on": "2026-12-26",
                 "change_type": "updated",
                 "change_summary": [
-                  "Git keeps a history of project snapshots. Your files can contain several edits while the staging area holds only the changes you selected for the next commit.",
-                  "Git commits the staged snapshot. If you edit a file after staging it, the later changes stay out of that commit until you stage them too."
+                  "Stage and commit successive edits to see which version Git records.",
+                  "Compare the working file, staging area and latest commit after every action, then reset and try another order."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "Git keeps a history of project snapshots. Your files can contain several edits while the staging area holds only the changes you selected for the next commit.",
-                "date_label": "Updated"
+                "blog_excerpt": "Stage and commit successive edits to see which version Git records.",
+                "date_label": "Updated",
+                "sitemap_lastmod_on": "2026-12-26"
               },
               "blog_category": "Tools",
               "pinterest": {
@@ -140245,7 +140626,23 @@ window.atlasOffline = {
               "workflow_stages": [
                 3,
                 7
-              ]
+              ],
+              "explorer": {
+                "kind": "staging",
+                "title": "The version Git commits",
+                "intro": "The last commit of analysis.py used 2024. You staged 2025, then saved 2026 on disk. Try committing before and after staging the file again.",
+                "controls": [
+                  "Stage current file",
+                  "Commit staged version",
+                  "Reset"
+                ],
+                "note": "This simulation leaves your files and repositories untouched.",
+                "values": [
+                  2024,
+                  2025,
+                  2026
+                ]
+              }
             },
             {
               "order": 2,
@@ -142478,7 +142875,8 @@ window.atlasOffline = {
                       "url": "https://quarto.org/docs/reference/commands/render.html"
                     }
                   ],
-                  "output_labels": []
+                  "output_labels": [],
+                  "task_label": "Render the saved notebook"
                 }
               ],
               "related": [
@@ -142581,6 +142979,12 @@ window.atlasOffline = {
                   "name": "Making notebook files available to the kernel",
                   "provider": "JupyterLite",
                   "url": "https://jupyterlite.readthedocs.io/en/stable/reference/contents.html",
+                  "free": true
+                },
+                {
+                  "name": "Executing notebooks",
+                  "provider": "Jupyter",
+                  "url": "https://nbconvert.readthedocs.io/en/latest/execute_api.html",
                   "free": true
                 }
               ],
@@ -142805,10 +143209,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "safe HTML publication"
                         }
-                      ],
-                      "citation": [
-                        "https://nbconvert.readthedocs.io/en/latest/execute_api.html",
-                        "https://nbconvert.readthedocs.io/en/latest/usage.html"
                       ]
                     }
                   ]
@@ -142996,26 +143396,6 @@ window.atlasOffline = {
                 6,
                 7
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "quote": false,
-                  "text": "An HTML export can show the outputs saved in a notebook. Execute the notebook before export to recalculate them. JupyterLite offers a different experience by letting readers run cells in their browser.",
-                  "sources": [
-                    {
-                      "label": "Jupyter · Executing notebooks",
-                      "url": "https://nbconvert.readthedocs.io/en/latest/execute_api.html"
-                    },
-                    {
-                      "label": "Jupyter · HTML export",
-                      "url": "https://nbconvert.readthedocs.io/en/latest/usage.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 6,
@@ -143037,6 +143417,9 @@ window.atlasOffline = {
                   "label": "Jupyter Notebook",
                   "settings": "#analyse"
                 }
+              ],
+              "intro_paragraphs": [
+                1
               ]
             },
             {
@@ -143063,7 +143446,8 @@ window.atlasOffline = {
                       "url": "https://quarto.org/docs/reference/commands/render.html"
                     }
                   ],
-                  "output_labels": []
+                  "output_labels": [],
+                  "task_label": "Build the HTML report"
                 }
               ],
               "related": [
@@ -143157,6 +143541,12 @@ window.atlasOffline = {
                   "url": "https://quarto.org/docs/publishing/github-pages.html",
                   "free": true,
                   "environment": "cloud"
+                },
+                {
+                  "name": "Managing execution",
+                  "provider": "Quarto",
+                  "url": "https://quarto.org/docs/projects/code-execution.html",
+                  "free": true
                 }
               ],
               "wiki": {
@@ -143400,10 +143790,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Quarto"
                         }
-                      ],
-                      "citation": [
-                        "https://quarto.org/docs/computations/python",
-                        "https://quarto.org/docs/projects/code-execution.html"
                       ]
                     }
                   ]
@@ -143596,26 +143982,6 @@ window.atlasOffline = {
                 3,
                 7
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "quote": false,
-                  "text": "Quarto normally uses the stored results when it renders an .ipynb file. Use --execute to run the cells again. If a project uses caching or freezing, check which results it will reuse before publishing.",
-                  "sources": [
-                    {
-                      "label": "Quarto · Using Python",
-                      "url": "https://quarto.org/docs/computations/python"
-                    },
-                    {
-                      "label": "Quarto · Managing execution",
-                      "url": "https://quarto.org/docs/projects/code-execution.html"
-                    }
-                  ],
-                  "inline_count": 2,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 3,
@@ -143637,6 +144003,18 @@ window.atlasOffline = {
                   "label": "Quarto + Python",
                   "settings": "#present"
                 }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "quote": false,
+                  "text": "Quarto normally uses the stored results when it renders an .ipynb file. Use --execute to run the cells again. If a project uses caching or freezing, check which results it will reuse before publishing.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 0
+                }
               ]
             },
             {
@@ -143650,10 +144028,10 @@ window.atlasOffline = {
                   "id": "lu-cms-architectures-1",
                   "title": "Link the public report from a CMS",
                   "language": "HTML",
-                  "code": "<article>\n  <h2>Where did Luxembourg grow?</h2>\n  <p>Three municipalities accounted for 2,675 of the 8,986 additional residents.</p>\n  <a href=\"Demo-Luxembourg-Population/present.html\">Compare local growth</a>\n</article>",
-                  "highlighted": "<span class=\"p\">&lt;</span><span class=\"nt\">article</span><span class=\"p\">&gt;</span>\n  <span class=\"p\">&lt;</span><span class=\"nt\">h2</span><span class=\"p\">&gt;</span>Where did Luxembourg grow?<span class=\"p\">&lt;/</span><span class=\"nt\">h2</span><span class=\"p\">&gt;</span>\n  <span class=\"p\">&lt;</span><span class=\"nt\">p</span><span class=\"p\">&gt;</span>Three municipalities accounted for 2,675 of the 8,986 additional residents.<span class=\"p\">&lt;/</span><span class=\"nt\">p</span><span class=\"p\">&gt;</span>\n  <span class=\"p\">&lt;</span><span class=\"nt\">a</span> <span class=\"na\">href</span><span class=\"o\">=</span><span class=\"s\">\"Demo-Luxembourg-Population/present.html\"</span><span class=\"p\">&gt;</span>Compare local growth<span class=\"p\">&lt;/</span><span class=\"nt\">a</span><span class=\"p\">&gt;</span>\n<span class=\"p\">&lt;/</span><span class=\"nt\">article</span><span class=\"p\">&gt;</span>",
+                  "code": "<a href=\"Demo-Luxembourg-Population/present.html\">Compare local growth</a>",
+                  "highlighted": "<span class=\"p\">&lt;</span><span class=\"nt\">a</span> <span class=\"na\">href</span><span class=\"o\">=</span><span class=\"s\">\"Demo-Luxembourg-Population/present.html\"</span><span class=\"p\">&gt;</span>Compare local growth<span class=\"p\">&lt;/</span><span class=\"nt\">a</span><span class=\"p\">&gt;</span>",
                   "guide": "Use the Atlas root as the base URL.",
-                  "interpretation": "Readers can understand the headline before opening the full ranking.",
+                  "interpretation": "The link opens the published report in its own page. Use the Atlas root as the base URL.",
                   "section": "html",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -143663,10 +144041,12 @@ window.atlasOffline = {
                       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
                     }
                   ],
-                  "output_labels": []
+                  "output_labels": [],
+                  "task_label": "Link to the report"
                 }
               ],
               "related": [
+                "bi_stack",
                 "automated_reporting",
                 "bi_governance_security",
                 "analytical_architecture_performance"
@@ -144171,7 +144551,7 @@ window.atlasOffline = {
                 "target": "report_integration",
                 "purpose": "Choose when readers should receive new data."
               },
-              "diagram_terms": "manages pages delegate queries report service publish page file wordpress drupal wagtail django summary generate html publication static host serves finished analysis server runs readers open rebuild replace source changes keep earlier editions embed managed live block loads dashboard reporting stay available permissions embedded check reader access including direct links build separate content data apis javascript filter approved browser current restricted headless supply text application integration plan maintains interfaces checks monitors failures stable address makes move simpler custom interface gives finer control over experience needs maintenance team",
+              "diagram_terms": "in wordpress, link a report or embed its live view. publish page file cms wordpress / drupal wagtail django summary generate html before publication. static host serves the finished report. no analysis server runs when readers open it. publication rebuild and replace source changes. keep earlier editions. managed service block loads dashboard from reporting service. that must stay available for queries permissions. embedded bi check reader’s access at service, including direct links. build separate web app content data two apis javascript can filter an approved browser. add api current restricted data. headless supply text. application integration plan who maintains interfaces, checks permissions monitors failures. stable address makes move simpler. custom interface gives finer control over reader experience needs own maintenance team.",
               "workflow_stages": [
                 1,
                 7
@@ -144211,10 +144591,12 @@ window.atlasOffline = {
                       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"
                     }
                   ],
-                  "output_labels": []
+                  "output_labels": [],
+                  "task_label": "Embed the dashboard"
                 }
               ],
               "related": [
+                "analytical_architecture_performance",
                 "automated_reporting",
                 "bi_governance_security",
                 "pipeline_orchestration_reliability"
@@ -144298,6 +144680,12 @@ window.atlasOffline = {
                   "provider": "web.dev",
                   "url": "https://web.dev/articles/embed-best-practices",
                   "free": true
+                },
+                {
+                  "name": "HTTP caching",
+                  "provider": "MDN",
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+                  "free": true
                 }
               ],
               "wiki": {
@@ -144307,7 +144695,7 @@ window.atlasOffline = {
               "heading": {
                 "title": "Integrating Static and Dynamic Reports",
                 "subtitles": [
-                  "What happens when a reader changes a filter?"
+                  "Filtering a saved report and a live dashboard"
                 ]
               },
               "path": "tools-graphs/report_integration.svg",
@@ -144554,9 +144942,6 @@ window.atlasOffline = {
                           "@type": "Thing",
                           "name": "Refresh"
                         }
-                      ],
-                      "citation": [
-                        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
                       ]
                     }
                   ]
@@ -144741,7 +145126,7 @@ window.atlasOffline = {
               },
               "share_lesson": {
                 "title": "Integrating Static and Dynamic Reports",
-                "question": "What happens when a reader changes a filter?",
+                "question": "Filtering a saved report and a live dashboard",
                 "steps": [
                   {
                     "label": "Static file",
@@ -144769,7 +145154,7 @@ window.atlasOffline = {
                 "target": "browser_analytics",
                 "purpose": "Find out which data a filter needs to read again."
               },
-              "diagram_terms": "static report file prepared before publication dynamic can ask service for results while you read both offer filters the difference where records come from when change selection reader selects reporting period local filter open published page contains data downloads saved code browser keeps chosen redraw chart changes using only already device new appear loads newer server query request sends retrieve checks access and queries source reuses answer receives result updates after refreshes runs fresh how website combines show dated summary embed panel that requests label cut-off each view may reuse earlier its cache even has just loaded generating html analytics cached live embedded reports",
+              "diagram_terms": "a year filter looks the same in saved html report and live dashboard. one filters downloaded rows. other can ask service for fresh results. reader selects reporting period static file · local open published page contains data or downloads file. code browser keeps records chosen period. redraw chart changes using only already on device. new appear when loads newer dynamic server query request sends to service. retrieve checks access queries source reuses answer. receives result updates chart. after refreshes runs query. how website combines both show dated summary embed panel that requests updates. label cut-off each view. may reuse an earlier answer from its cache even has just loaded. generating analytics cached embedded reports",
               "worked_example": {
                 "name": "Changing the year on the Luxembourg Population dashboard",
                 "explanation": {
@@ -144795,22 +145180,6 @@ window.atlasOffline = {
                 7,
                 9
               ],
-              "notes": [
-                {
-                  "kind": "In practice",
-                  "quote": false,
-                  "text": "A chart can respond to filters while displaying an older cached file. When the source changes, use a versioned file URL or require the browser to check for a newer copy. Check the source refresh separately.",
-                  "sources": [
-                    {
-                      "label": "MDN · HTTP caching",
-                      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
-                    }
-                  ],
-                  "inline_count": 1,
-                  "placement": "inline",
-                  "role": "explanation"
-                }
-              ],
               "contextual_workflow": [
                 {
                   "stage": 7,
@@ -144831,6 +145200,18 @@ window.atlasOffline = {
                   "page_id": "luxembourg_population_ds_ml",
                   "label": "Quarto + Python",
                   "settings": "#present"
+                }
+              ],
+              "notes": [
+                {
+                  "kind": "In practice",
+                  "quote": false,
+                  "text": "When a published file changes, use a versioned file name or a suitable cache policy so readers receive the new version.",
+                  "sources": [],
+                  "inline_count": 0,
+                  "placement": "inline",
+                  "role": "explanation",
+                  "after": 1
                 }
               ]
             },
@@ -144908,7 +145289,8 @@ window.atlasOffline = {
                       "url": "demos/luxembourg-population/index.html#compare-parquet"
                     }
                   ],
-                  "output_labels": []
+                  "output_labels": [],
+                  "task_label": "Run the analysis in the browser"
                 },
                 {
                   "id": "lu-browser-analytics-3",
@@ -144936,10 +145318,10 @@ window.atlasOffline = {
                 }
               ],
               "related": [
+                "duckdb",
                 "enterprise_integration",
                 "apache_arrow_pyarrow_parquet",
-                "automated_reporting",
-                "duckdb"
+                "automated_reporting"
               ],
               "books": [],
               "youtube": [],
@@ -145504,7 +145886,7 @@ window.atlasOffline = {
                 "target": "parquet_dashboard_performance",
                 "purpose": "Measure the first view and a repeated selection separately."
               },
-              "diagram_terms": "browser analytics runs calculations the reader device using data that can access read records json parse text javascript turn small file into objects filtering array simple but downloading and decoding every record takes time memory compare formats selected columns parquet stores column with compatible server support for range requests query fetch just parts needs measure costs run sql locally duckdb-wasm webassembly lets database engine join aggregate local tables without sending each explore queries choose public fits enforce restrictions before any rows",
+              "diagram_terms": "javascript can filter json, read parquet or ask duckdb-wasm to run sql in the browser. records json.parse(text) turn a small json file into objects. filtering an array is simple, but downloading and decoding every record takes time memory. compare data formats → selected columns stores by column. with compatible reader server support for range requests, query fetch just parts of it needs. measure costs locally webassembly lets database engine join aggregate local tables without sending each server. explore queries choose public that fits on device. enforce access restrictions before any rows.",
               "worked_example": {
                 "name": "Filtering the Luxembourg dashboard on the device",
                 "explanation": {
@@ -145725,7 +146107,8 @@ window.atlasOffline = {
                     }
                   ],
                   "demo_role": "additional",
-                  "dataset_label": "Clinic waiting times"
+                  "dataset_label": "Clinic waiting times",
+                  "task_label": "Run the dashboard and benchmarks"
                 },
                 {
                   "title": "Reproduce the three-million-row benchmark",
@@ -145779,7 +146162,8 @@ window.atlasOffline = {
                     }
                   ],
                   "demo_role": "additional",
-                  "dataset_label": "Clinic waiting times"
+                  "dataset_label": "Clinic waiting times",
+                  "task_label": "Run the dashboard and benchmarks"
                 },
                 {
                   "title": "Time a complete browser interaction",
@@ -145849,7 +146233,8 @@ window.atlasOffline = {
                     }
                   ],
                   "demo_role": "additional",
-                  "dataset_label": "Clinic waiting times"
+                  "dataset_label": "Clinic waiting times",
+                  "task_label": "Run the dashboard and benchmarks"
                 }
               ],
               "related": [
@@ -146540,7 +146925,7 @@ window.atlasOffline = {
                 "target": "embedded_bi",
                 "purpose": "Test the same KPI in a host application."
               },
-              "diagram_terms": "parquet stores data column chunks within row groups readers can use metadata avoid reading portions that cannot contribute query select columns needs only the used its result filters and calculations columnar reader omit unrelated skip proves group satisfy filter compatible layout affects how often this works measure each stage transfer decode hold records fixed compare bytes transferred decoding time rendering with both cold warm caches structures storage formats browser-based analytical applications cached live hybrid queries",
+              "diagram_terms": "the clinic dashboard reads three million simulated visits. selecting just columns it needs gives parquet reader less work. 1 select a query only used by its result, filters and calculations. columnar can omit unrelated columns. 2 skip row groups if metadata proves group cannot satisfy filter, compatible it. data layout affects how often this works. 3 measure each stage transfer + decode hold records fixed. compare bytes transferred, decoding time, time rendering with both cold warm caches. structures storage formats → browser-based analytical applications cached, live hybrid queries",
               "worked_example": {
                 "name": "Measuring a filtered clinic average across formats",
                 "explanation": {
@@ -146711,10 +147096,12 @@ window.atlasOffline = {
                   "browser_reason": "Requires a local shell, a database client, an HTML page or a configured web application.",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
-                  "id": "lu-superset-example"
+                  "id": "lu-superset-example",
+                  "task_label": "Embed the interactive report"
                 }
               ],
               "related": [
+                "bi_governance_security",
                 "automated_reporting",
                 "analytical_architecture_performance",
                 "pipeline_orchestration_reliability"
@@ -147244,7 +147631,7 @@ window.atlasOffline = {
                 "target": "enterprise_integration",
                 "purpose": "Verify the rows returned to two different identities."
               },
-              "diagram_terms": "embedded business intelligence places report inside host application while the reporting platform continues manage its model and interactions request view service sends identifier selected branch selection sets initial check access identity checks which records reader may see calculates using those synchronise selections filter apply intended filters resets multiple totals drill-through against original measure additivity enterprise integration authentication migration deployment",
+              "diagram_terms": "embed a superset dashboard in web page. the host picks starting view. checks which records reader can see. 1 request view service sends report identifier and selected branch to service. selection sets initial 2 check access identity may see calculates using those records. 3 synchronise selections filter apply intended filters embedded resets, multiple selections, totals drill-through against original. measure additivity → enterprise integration authentication migration deployment",
               "worked_example": {
                 "name": "Comparing studio occupancy with and without a filter",
                 "explanation": {
@@ -147433,10 +147820,12 @@ window.atlasOffline = {
                   ],
                   "browser_runnable": false,
                   "browser_reason": "Requires a local shell, a database client, an HTML page or a configured web application.",
-                  "demo_role": "additional"
+                  "demo_role": "additional",
+                  "task_label": "Inspect embedding and caching settings"
                 }
               ],
               "related": [
+                "bi_governance_security",
                 "automated_reporting",
                 "analytical_architecture_performance",
                 "pipeline_orchestration_reliability"
@@ -147997,7 +148386,7 @@ window.atlasOffline = {
                 "target": "report_migration",
                 "purpose": "Test access and totals before switching reports."
               },
-              "diagram_terms": "authentication verifies user identity authorisation determines which reports actions and records that may access verify the session sign-in trusted service validates signed-in retrieves current permissions keep privileged credentials server apply policy rows restrict permitted before calculating measures ensure same governs detailed views exports check every route page api export test direct links cached responses cleared filters under accounts with different deny unassigned embedded business intelligence governance security integrating static dynamic",
+              "diagram_terms": "when a reader opens report, the reporting service checks session and applies permissions tied to that identity. 1 verify sign-in identity trusted validates signed-in retrieves current permissions. keep privileged credentials on server. 2 apply policy rows restrict permitted before calculating measures. ensure same governs detailed views exports. 3 check every route page api export test direct links, cached responses cleared filters under accounts with different deny unassigned access. embedded business intelligence → bi governance security integrating static dynamic reports",
               "worked_example": {
                 "name": "Comparing an owner’s access with a studio manager’s",
                 "explanation": {
@@ -148705,7 +149094,7 @@ window.atlasOffline = {
                 "target": "publishing-further--reconcile",
                 "purpose": "Run acceptance checks on the replacement report."
               },
-              "diagram_terms": "report migration changes the host reporting platform both deployment makes replacement available after its behaviour has been verified inventory inputs rules record calculations filter scope permissions exports and detail paths identify which components must rebuilt reconcile results old new run versions against same snapshot roles selections compare underlying records well displayed totals release safely pilot check routes sign-in flow monitoring keep working rollback path until passes acceptance checks cms web publishing architectures embedded business intelligence enterprise integration authentication",
+              "diagram_terms": "run the same data snapshot through both reports. compare totals, change a filter and check which details each reader can open. 1 inventory behaviour inputs + rules record inputs, calculations, scope, permissions, exports detail paths. identify components must be rebuilt. 2 reconcile results old vs new versions against snapshot, roles selections. underlying records as well displayed totals. 3 release safely pilot routes, sign-in flow monitoring. keep working rollback path until replacement passes acceptance checks. cms web publishing architectures → embedded business intelligence enterprise integration authentication",
               "worked_example": {
                 "name": "Reconciling a migrated report with its source",
                 "explanation": {
@@ -148887,6 +149276,12 @@ window.atlasOffline = {
                 "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-embed-secure",
                 "free": true,
                 "environment": "cloud"
+              },
+              {
+                "name": "Email subscriptions for Power BI reports",
+                "provider": "Microsoft Learn",
+                "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
+                "free": true
               }
             ],
             "wiki": {
@@ -149200,10 +149595,6 @@ window.atlasOffline = {
                         "@type": "Thing",
                         "name": "Control access"
                       }
-                    ],
-                    "citation": [
-                      "https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
-                      "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data"
                     ]
                   }
                 ]
@@ -149478,7 +149869,7 @@ window.atlasOffline = {
               "target": "notebook_publication",
               "purpose": "Check which notebook interactions survive export."
             },
-            "diagram_terms": "publishing turns analysis into report people can open content management system cms organises the page links displays inside site prepare jupyter combine text calculations and charts generate document for offline reading html web notebook publication scientific choose how runs data file show saved result let browser analyse downloaded request new calculation from server architectures static dynamic reports analytics parquet performance control access reader policy decide who which records they may see each service must check permissions before sending restricted embedded business intelligence enterprise authentication migration deployment",
+            "diagram_terms": "jupyter runs the analysis. quarto turns it into a report. cms can link to result or display on page. prepare report combine text, calculations and charts. generate document for offline reading an html page web. notebook publication scientific publishing choose how data file web show saved result, let browser analyse downloaded request new calculation from server. architectures static dynamic reports analytics parquet performance control access reader policy decide who open which records they may see. each service must check permissions before sending restricted data. embedded business intelligence enterprise authentication migration deployment",
             "worked_example": {
               "name": "Two ways to publish clinic waiting times",
               "explanation": {
@@ -150403,7 +150794,7 @@ window.atlasOffline = {
         "project_title": "Luxembourg Population · Four related exercises",
         "seo": {
           "title": "Tools | The Data Atlas",
-          "description": "Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report.",
+          "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
           "keywords": [
             "Tools"
           ],
@@ -150424,7 +150815,7 @@ window.atlasOffline = {
                 "breadcrumb": {
                   "@id": "https://www.data-science.lu/data-atlas/tools-overview/#breadcrumbs"
                 },
-                "description": "Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report.",
+                "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
                 "primaryImageOfPage": {
                   "@type": "ImageObject",
                   "url": "https://www.data-science.lu/data-atlas/png/tools-overview_social.png",
@@ -150488,7 +150879,7 @@ window.atlasOffline = {
                 ],
                 "@id": "https://www.data-science.lu/data-atlas/tools-overview/#lesson",
                 "headline": "Tools",
-                "description": "Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report.",
+                "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
                 "inLanguage": "en-GB",
                 "image": "https://www.data-science.lu/data-atlas/png/tools-overview_social.png",
                 "mainEntityOfPage": {
@@ -150541,19 +150932,14 @@ window.atlasOffline = {
                     "name": "Publishing"
                   }
                 ],
-                "dateModified": "2026-12-22",
-                "citation": [
-                  "https://sqlite.org/lang_select.html",
-                  "https://docs.python.org/3/tutorial/",
-                  "https://docs.knime.com/get-started/what-is-knime"
-                ]
+                "dateModified": "2026-12-22"
               }
             ]
           }
         },
         "open_graph": {
           "title": "Tools",
-          "description": "Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report.",
+          "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
           "type": "article",
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
@@ -150562,7 +150948,7 @@ window.atlasOffline = {
           "image_type": "image/png",
           "image_width": 1200,
           "image_height": 630,
-          "image_alt": "Tools. Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report. SQL. Ask a database for the relevant records. Python. Check, analyse and visualise the data. Git. Record and review changes to the code. Publishing. Share the report with its source and reporting period.",
+          "image_alt": "Python groups rows, SQL retrieves them, DuckDB queries files, Git records revisions and Quarto publishes reports.",
           "image_url": "https://www.data-science.lu/data-atlas/png/tools-overview_social.png",
           "url": "https://www.data-science.lu/data-atlas/tools-overview/",
           "article_tags": [
@@ -150668,7 +151054,7 @@ window.atlasOffline = {
         "heading": {
           "title": "Tools",
           "subtitles": [
-            "From source records to a published report"
+            "From a query to a published report"
           ]
         },
         "tools": {
@@ -150678,6 +151064,12 @@ window.atlasOffline = {
               "tool_id": "git",
               "application": "History of scripts and configuration",
               "choose_when": "Commit a working query before changing its definition. Compare the two revisions to explain the new result."
+            },
+            {
+              "tool_id": "duck",
+              "application": "Run analytical SQL over files.",
+              "choose_when": "Join a local Parquet file to a DataFrame.",
+              "overview_id": "sql-further--duck"
             },
             {
               "tool_id": "nbconvert",
@@ -150715,9 +151107,9 @@ window.atlasOffline = {
         "twitter": {
           "card": "summary_large_image",
           "title": "Tools",
-          "description": "Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report.",
+          "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
           "image": "https://www.data-science.lu/data-atlas/png/tools-overview_social.png",
-          "image_alt": "Tools. Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report. SQL. Ask a database for the relevant records. Python. Check, analyse and visualise the data. Git. Record and review changes to the code. Publishing. Share the report with its source and reporting period."
+          "image_alt": "Python groups rows, SQL retrieves them, DuckDB queries files, Git records revisions and Quarto publishes reports."
         },
         "editorial": {
           "created_on": "2026-12-17",
@@ -150739,43 +151131,50 @@ window.atlasOffline = {
         "png_path": "png/tools-overview.png",
         "portrait": {
           "path": "portrait/tools-overview.svg",
-          "width": 400.0,
-          "height": 1352.0,
+          "width": 500,
+          "height": 1280,
           "hotspots": [
             {
-              "target": "sql-overview",
-              "left": 4.5,
-              "top": 26.158654,
-              "width": 91.0,
-              "height": 2.514793
+              "target": "python-overview",
+              "left": 3.6,
+              "top": 11.25,
+              "width": 92.0,
+              "height": 13.359375
             },
             {
-              "target": "python-overview",
-              "left": 4.5,
-              "top": 47.342825,
-              "width": 91.0,
-              "height": 2.514793
+              "target": "sql-overview",
+              "left": 3.6,
+              "top": 25.78125,
+              "width": 92.0,
+              "height": 13.359375
+            },
+            {
+              "target": "duckdb",
+              "left": 3.6,
+              "top": 40.3125,
+              "width": 92.0,
+              "height": 13.359375
             },
             {
               "target": "git-overview",
-              "left": 4.5,
-              "top": 69.910503,
-              "width": 91.0,
-              "height": 2.514793
+              "left": 3.6,
+              "top": 54.84375,
+              "width": 92.0,
+              "height": 13.359375
             },
             {
               "target": "publishing-overview",
-              "left": 4.5,
-              "top": 92.47818,
-              "width": 91.0,
-              "height": 2.514793
+              "left": 3.6,
+              "top": 69.375,
+              "width": 92.0,
+              "height": 13.359375
             },
             {
               "target": "other-tools",
-              "left": 1.75,
-              "top": 96.91605,
-              "width": 96.5,
-              "height": 2.514793
+              "left": 3.6,
+              "top": 83.90625,
+              "width": 92.0,
+              "height": 13.359375
             }
           ],
           "name": "Tools",
@@ -150793,48 +151192,56 @@ window.atlasOffline = {
             "A Git revision identifies a version of the query and analysis. Keep the matching data snapshot or its version identifier so someone can repeat the calculation."
           ]
         },
-        "width": 1600.0,
-        "height": 802.0,
+        "width": 1500,
+        "height": 730,
         "hotspots": [
           {
-            "target": "sql-overview",
-            "left": 21.6875,
-            "top": 42.587282,
-            "width": 26.78125,
-            "height": 6.109726
+            "target": "python-overview",
+            "left": 1.6666666666666667,
+            "top": 20.273972602739725,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
           },
           {
-            "target": "python-overview",
-            "left": 71.28125,
-            "top": 42.587282,
-            "width": 26.78125,
-            "height": 6.109726
+            "target": "sql-overview",
+            "left": 34.333333333333336,
+            "top": 20.273972602739725,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
+          },
+          {
+            "target": "duckdb",
+            "left": 67.0,
+            "top": 20.273972602739725,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
           },
           {
             "target": "git-overview",
-            "left": 21.6875,
-            "top": 81.739401,
-            "width": 26.78125,
-            "height": 6.109726
+            "left": 1.6666666666666667,
+            "top": 55.342465753424655,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
           },
           {
             "target": "publishing-overview",
-            "left": 71.28125,
-            "top": 81.739401,
-            "width": 26.78125,
-            "height": 6.109726
+            "left": 34.333333333333336,
+            "top": 55.342465753424655,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
           },
           {
             "target": "other-tools",
-            "left": 0.875,
-            "top": 92.088529,
-            "width": 98.25,
-            "height": 6.109726
+            "left": 67.0,
+            "top": 55.342465753424655,
+            "width": 30.666666666666668,
+            "height": 32.19178082191781
           }
         ],
         "map_links": [
-          "sql-overview",
           "python-overview",
+          "sql-overview",
+          "duckdb",
           "git-overview",
           "publishing-overview",
           "other-tools"
@@ -150845,7 +151252,7 @@ window.atlasOffline = {
           "image_width": 1000,
           "image_height": 1500,
           "image_type": "image/png",
-          "image_alt": "Tools. Find the tool that fits a task. Retrieve data with SQL, explore it with Python, review changes with Git and publish a report. SQL. Ask a database for the relevant records. Python. Check, analyse and visualise the data. Git. Record and review changes to the code. Publishing. Share the report with its source and reporting period.",
+          "image_alt": "Python groups rows, SQL retrieves them, DuckDB queries files, Git records revisions and Quarto publishes reports.",
           "url": "https://www.data-science.lu/data-atlas/tools-overview/",
           "title": "Tools",
           "description": "Which analytics tools take you from a database query to a published report?"
@@ -150860,23 +151267,27 @@ window.atlasOffline = {
         ],
         "share_lesson": {
           "title": "Tools",
-          "question": "From source records to a published report",
+          "question": "Five ways to work with data",
           "steps": [
             {
-              "label": "SQL",
-              "detail": "Ask a database for the relevant records."
+              "label": "Python",
+              "detail": "Explore a DataFrame"
             },
             {
-              "label": "Python",
-              "detail": "Check, analyse and visualise the data."
+              "label": "SQL",
+              "detail": "Ask for a set of rows"
+            },
+            {
+              "label": "DuckDB",
+              "detail": "Query a file in place"
             },
             {
               "label": "Git",
-              "detail": "Record and review changes to the code."
+              "detail": "Save a code revision"
             },
             {
               "label": "Publishing",
-              "detail": "Share the report with its source and reporting period."
+              "detail": "Render a report"
             }
           ],
           "takeaway": "A reproducible report needs both the code that produced it and the data that code used.",
@@ -150892,7 +151303,7 @@ window.atlasOffline = {
           "target": "python-overview",
           "purpose": "Start with an analysis you can run again."
         },
-        "diagram_terms": "start with the task you want complete these four areas cover path from original records report that others can check and reproduce table join key retrieve sql asks database for filter rows tables shared keys calculate totals each group compare groups explore python lets repeat analysis code prepare data assumptions plot results review branch merge track changes git revisions files try them current version reviewed work cms summary publish readers turn into document interactive content management system organises pages see publishing integration tool directory",
+        "diagram_terms": "Python SQL DuckDB Git Publishing Tool directory explore data query file share results",
         "worked_example": {
           "name": "From clinic visits to a published waiting-time report",
           "explanation": {
@@ -151761,7 +152172,9 @@ window.atlasOffline = {
       ],
       "width": 1600,
       "height": 1094,
-      "related": [],
+      "related": [
+        "data_fundamentals"
+      ],
       "png_path": "png/data_disciplines.png",
       "portrait": {
         "name": "Data Disciplines in action",
@@ -152259,7 +152672,8 @@ window.atlasOffline = {
                 "https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/",
                 "https://www.data-science.lu/data-atlas/feature_preparation/",
                 "https://www.data-science.lu/data-atlas/database_overview/",
-                "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/"
+                "https://www.data-science.lu/data-atlas/data_analytics_lifecycle/",
+                "https://www.data-science.lu/data-atlas/data_fundamentals/"
               ]
             },
             {
@@ -152407,15 +152821,7 @@ window.atlasOffline = {
                   "name": "Monitor & improve"
                 }
               ],
-              "dateModified": "2026-12-24",
-              "citation": [
-                "https://aws.amazon.com/what-is/data-science/",
-                "https://www.ibm.com/think/topics/data-science-vs-data-analytics",
-                "https://en.wikipedia.org/wiki/Analytics",
-                "https://csrc.nist.gov/glossary/term/data_science",
-                "https://aws.amazon.com/what-is/data-preparation/",
-                "https://www.linkedin.com/learning/learning-data-analytics-1-foundations/understanding-data-and-workflow"
-              ]
+              "dateModified": "2026-12-24"
             }
           ]
         },
@@ -152591,6 +152997,12 @@ window.atlasOffline = {
           "provider": "GeeksforGeeks",
           "url": "https://www.geeksforgeeks.org/data-science/difference-between-data-scientist-data-engineer-data-analyst/",
           "free": true
+        },
+        {
+          "name": "Data science vs data analytics",
+          "provider": "IBM",
+          "url": "https://www.ibm.com/think/topics/data-science-vs-data-analytics",
+          "free": true
         }
       ],
       "share_lesson": {
@@ -152661,37 +153073,10 @@ window.atlasOffline = {
         1
       ],
       "image_alt": "Data science brings together analysis, BI, statistics and machine learning. Engineering supplies curated data. The nine workflow stages connect planning to decisions and monitoring.",
-      "notes": [
-        {
-          "kind": "AWS",
-          "text": "While the terms may be used interchangeably, data analytics is a subset of data science.",
-          "quote": true,
-          "sources": [
-            {
-              "label": "AWS · Data Science, comparisons with related fields",
-              "url": "https://aws.amazon.com/what-is/data-science/"
-            }
-          ],
-          "inline_count": 1,
-          "placement": "inline",
-          "role": "source"
-        },
-        {
-          "kind": "IBM",
-          "text": "Data analytics is a task that resides under the data science umbrella and is done to query, interpret and visualize datasets.",
-          "quote": true,
-          "sources": [
-            {
-              "label": "IBM · Data science vs data analytics",
-              "url": "https://www.ibm.com/think/topics/data-science-vs-data-analytics"
-            }
-          ],
-          "role": "source",
-          "inline_count": 1,
-          "placement": "inline"
-        }
-      ],
-      "menu_title": "Data Disciplines"
+      "menu_title": "Data Disciplines",
+      "intro_paragraphs": [
+        -1
+      ]
     }
   ],
   "page_aliases": {
@@ -155372,7 +155757,9 @@ window.atlasOffline = {
       "roles": [
         "Browser analytics"
       ],
-      "overview_id": "publishing-further--duckdb-wasm"
+      "overview_id": "publishing-further--duckdb-wasm",
+      "lesson_id": "duckdb",
+      "lesson_anchor": "duckdb-wasm"
     },
     "fastapi": {
       "name": "FastAPI",
@@ -156314,7 +156701,8 @@ window.atlasOffline = {
     "encyclopedia": "English Wikipedia",
     "guidance": "Check the named sites, book editions and Wikipedia for direct coverage. Cite verified sections. Prefer locally runnable open-source tools and include managed alternatives when they add a distinct capability. A free tutorial may require paid infrastructure. Include all distinct resources that deepen the subject, without per-source quotas. Check relevant book chapters, Wikipedia articles, partner materials and official tutorials for local and managed alternatives.",
     "placement": "Attach the source to its statement once. Keep distinct historical context and attributed definitions together with their links. Avoid editorial rationale and generic advice.",
-    "credits": "Credit books by author and title. For LinkedIn Learning include the instructor, course and relevant lesson link. Do not infer completion from an appearance in the catalogue."
+    "credits": "Credit books by author and title. For LinkedIn Learning include the instructor, course and relevant lesson link. Do not infer completion from an appearance in the catalogue.",
+    "evidence": "Use a single checked verbatim passage per citation. Italicise the quotation and the adjacent linked credit. Give the author, work and locator. Keep Atlas interpretation, examples, practical links and independent readings separate."
   },
   "demo_pages": [
     {
@@ -157234,5 +157622,12 @@ window.atlasOffline = {
     "source": "sitemap_lastmod_on",
     "fallback_if_missing": "last_major_update_on",
     "omit_if_undated": true
-  }
+  },
+  "display_preferences": [
+    "Python",
+    "SQL",
+    "Git",
+    "Tools",
+    "External resources"
+  ]
 };

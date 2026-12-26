@@ -211,17 +211,45 @@ for page,_ in pages:
 print(len(pages),'editorial records verified')
 
 
-def grouped_citations(row):
- def sources(ns):
-  return ' '.join('<small class="sourceNote">[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</small>' for s in ns)
+def render_evidence(row):
  def subject(j,label):
   return '<a href="'+esc(byid[j]['seo']['canonical_url'])+'">'+esc(label)+'</a>'
  inline=[]
- for note in row.get('notes',[]):
+ def evidence(note):
   text=esc(note['text'])
-  if note.get('quote'):text='<em>“'+text+'”</em>'
-  prefix='<strong>Example</strong> · ' if note.get('role')=='example' else ''
-  inline.append('<div class="shortEvidence"><p>'+prefix+text+' '+sources(note['sources'])+'</p></div>')
+  if not note.get('quote'):
+   for link in note.get('resource_links',[]):
+    word=esc(link['text'])
+    assert text.count(word)==1 and link['url'].startswith('https://'),row['id']
+    text=text.replace(word,'<a class="resourceLink" href="'+esc(link['url'])+'">'+word+'</a>',1)
+   return text
+  s=note['sources'][0]
+  return '<span class="quotation"><em class="verbatim">“'+text+'”</em> <small class="sourceNote"><em>[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</em></small></span>'
+ notes=row.get('notes',[])
+ checked=[]
+ for n in notes:
+  assert n['text'].strip() and n['placement'] in ('inline','claims'),row['id']
+  assert n['inline_count']==len(n['sources'])==int(n['quote']),row['id']
+  assert n['placement']!='claims' or n['quote'],row['id']
+  if n['placement']=='inline':assert -1<=n['after']<len(row['explanation']['paragraphs']),row['id']
+  assert n['role']==('source' if n['quote'] else 'explanation'),row['id']
+  if n['quote']:
+   source=n['sources'][0]
+   assert source['url'].startswith('https://') and not n.get('resource_links'),row['id']
+   assert all(source[k].strip() and source[k] in source['label'] for k in ('author','title','locator')),row['id']
+   checked.append(source['url'])
+ assert checked==[url for g in row['seo']['json_ld']['@graph'] for url in g.get('citation',[])],row['id']
+ assert bool(row.get('claims_heading'))==any(n['placement']=='claims' for n in notes),row['id']
+ selected=row.get('intro_paragraphs',[])
+ if notes or selected:
+  assert all(-1<=idx<len(row['explanation']['paragraphs']) for idx in selected),row['id']
+  ex=row['explanation']
+  for index,body in enumerate([ex['summary']]+ex['paragraphs'],-1):
+   additions=[evidence(n) for n in notes if n['placement']=='inline' and n['after']==index]
+   if additions or index in selected:inline.append('<p>'+' '.join([esc(body),*additions])+'</p>')
+  claims=[n for n in notes if n['placement']=='claims']
+  if claims:
+   inline.append('<details class="fold claims"><summary>Claims / Citations</summary><div><strong>'+esc(row['claims_heading'])+'</strong>'+('<div class="claimsContext">'+esc(row['claims_context'])+'</div>' if row.get('claims_context') else '')+''.join('<p>'+evidence(n)+'</p>' for n in claims)+'</div></details>')
  if row.get('contextual_workflow'):
   text=[]
   for item in row['contextual_workflow']:
@@ -243,8 +271,8 @@ def grouped_citations(row):
   g=next(g for c in D['chapters'] for g in c.get('lesson_groups',[]) if g['id']==key)
   inline.append('<section id="'+esc(key)+'"><h2>'+esc(g['name'])+'</h2><ol>'+''.join('<li>'+subject(t,byid[t].get('menu_title',byid[t]['name']))+'</li>'for t in [*g['lessons'],*g.get('shortcuts',[])])+'</ol></section>')
  for t in row.get('study_topics',[]):
-  refs=[dict(label=r['provider']+' · '+r['name'],url=r['url'])for r in t['readings']]
-  inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+' '+sources(refs)+'</p></section>')
+  links=''.join('<li><a rel="noopener noreferrer" href="'+esc(r['url'])+'">'+esc(r['name'])+'</a> <small>('+esc(r['provider'])+')</small></li>'for r in t['readings'])
+  inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+'</p>'+('<ul class="studyReadings">'+links+'</ul>' if links else '')+'</section>')
  for key in row.get('study_links',[]):
   owner,t=next((v,t)for v,_ in pages for t in v.get('study_topics',[])if t['id']==key)
   inline.append('<p><a href="'+esc(owner['seo']['canonical_url']+'#'+key)+'">'+esc(t['title'])+'</a></p>')
@@ -260,7 +288,7 @@ for record,_ in pages:
  assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
  intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n<p>'+esc(seo['description'])+'</p>\n'
  for text in record.get('lead',[])[1:]:intro+='<p>'+esc(text)+'</p>\n'
- intro+=grouped_citations(record)
+ intro+=render_evidence(record)
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')
 
 check_outputs(root, byid)

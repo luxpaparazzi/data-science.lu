@@ -43,7 +43,7 @@ def local_file(name, label):
     return path
 
 
-def verify_python(example, label):
+def verify_python(example, label, queries):
     setup = example.get("setup", "")
     main = example["code"]
     tree = ast.parse(setup + "\n\n" + main, filename=label)
@@ -52,9 +52,15 @@ def verify_python(example, label):
         for node in ast.walk(ast.parse(main)):
             require(not isinstance(node, (ast.Import, ast.ImportFrom)), label,
                     "Place incidental imports in Setup")
+    # Require a separate matching SQL example for calls demonstrating a Python SQL API.
+    paired = {id(call.args[0]) for call in ast.walk(tree)
+              if isinstance(call, ast.Call) and ast.unparse(call.func) == 'duckdb.sql'
+              and call.args and isinstance(call.args[0], ast.Constant)
+              and isinstance(call.args[0].value, str)
+              and normal_sql(call.args[0].value) in queries}
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            require(not MARKUP.search(node.value) and not QUERY.search(node.value), label,
+            require(not MARKUP.search(node.value) and (not QUERY.search(node.value) or id(node) in paired), label,
                     "Give markup and queries their own files or sections")
         if isinstance(node, ast.Call) and getattr(node.func, "attr", "") == "mannwhitneyu":
             require(len(node.args) >= 2 and ast.dump(node.args[0]) != ast.dump(node.args[1]),
@@ -68,8 +74,11 @@ def verify_python(example, label):
 
 def verify_sql(example, label):
     if example["dialect"] == "DuckDB":
-        for path in re.findall(r"read_parquet\('([^']+)'\)", example["code"]):
-            local_file(path, label)
+        runner = (ROOT / 'duckdb/atlas-files.mjs').read_text(encoding='utf-8')
+        aliases = {name: path for path, name in re.findall(
+            r"\['([^']+)',\s*'([^']+)'\]", runner.split('};', 1)[0])}
+        for path in re.findall(r"read_(?:parquet|csv)\('([^']+)'", example["code"]):
+            local_file(aliases.get(path, path), label)
         return
     require(example["dialect"] == "SQLite", label, "Check SQL runner and dialect")
     database = local_file(example["database"], label)
@@ -85,7 +94,11 @@ def verify_sql(example, label):
         connection.close()
 
 
-def verify(example, label, sections):
+def normal_sql(sql):
+    return ' '.join(sql.strip().rstrip(';').split())
+
+
+def verify(example, label, sections, queries):
     lang = example["language"]
     key = example["section"]
     require(key in sections and LANGUAGES.get(key) == lang, label, "Wrong language section")
@@ -112,7 +125,7 @@ def verify(example, label, sections):
     if key == "plot" and "matplotlib" in example.get("required_packages", []):
         require(example.get("saved_plot"), label, "Missing standalone figure")
     if lang == "Python":
-        verify_python(example, label)
+        verify_python(example, label, queries)
     elif lang == "SQL":
         verify_sql(example, label)
     elif lang == "HTML":
@@ -146,7 +159,10 @@ def main():
             if not isinstance(example, dict) or "language" not in example:
                 continue
             label = f"{page['id']} / {index}"
-            verify(example, label, sections)
+            queries = {normal_sql(other['code']) for other in page['examples']
+                       if isinstance(other, dict) and other.get('section') == 'sql'
+                       and other.get('dialect') == 'DuckDB'}
+            verify(example, label, sections, queries)
             guide = " ".join(example["guide"].lower().split())
             require(guide not in guides, label, "Give the exercise a specific question or goal")
             guides.add(guide)

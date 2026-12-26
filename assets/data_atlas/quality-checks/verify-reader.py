@@ -140,7 +140,7 @@ def check_overviews(page, catalog):
     links = page.locator('#content .atlasToolLink').evaluate_all(
         """ls => ls.map(a=>[a.hash.slice(1),a.textContent,!!(document.getElementById(a.hash.slice(1)) || document.querySelector('[data-subject="'+a.hash.slice(1)+'"]'))])"""
     )
-    expected = {(tool[field],label) for tool in catalog['tool_catalogue'].values()
+    expected = {(tool.get("lesson_anchor",tool[field]) if field=="lesson_id" else tool[field],label) for tool in catalog['tool_catalogue'].values()
                 for field,label in [('overview_id','Overview and resources'),('lesson_id','Full topic')] if field in tool}
     require(all(found for _,_,found in links), 'Missing internal tool destination')
     require({(target,label) for target,label,_ in links} == expected, 'Tool link labels or destinations')

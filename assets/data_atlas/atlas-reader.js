@@ -41,8 +41,8 @@ function groupIntro(v){
 function followUp(v){
  if(!v.study_topics?.length)return '';
  return '<div class="followUp">'+v.study_topics.map(t=>{
-   const cited=(t.readings||[]).map(r=>'<small>[<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(readingTitle(r)||[r.provider,r.name].filter(Boolean).join(' · '))+'</a>]</small>').join(' ');
-   return '<article class="studyCard" id="'+esc(t.id)+'" tabindex="-1"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p><div>'+cited+'</div></article>';
+   const links=(t.readings||[]).map(r=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.name)+'</a> <small>('+esc(r.provider)+')</small></li>').join('');
+   return '<article class="studyCard" id="'+esc(t.id)+'" tabindex="-1"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p>'+(links?'<ul class="studyReadings">'+links+'</ul>':'')+'</article>';
  }).join('')+'</div>';
 }
 function studyReferences(v){
@@ -190,18 +190,15 @@ function documentation(e){
  if(!links.size)return '';
  return '<div class="inlineDocs"><span class="minorLabel">Documentation:</span> '+[...links].map(([url,name])=>'<a '+(url.startsWith('sample_data/')?'download ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a>').join(' · ')+'</div>'
 }
-const techOf = (page, example) =>
-  catalog.sections.find(section => section.id === example.section)?.technology || example.language;
-const technologies=[...new Set(all.flatMap(v=>(v.examples||[]).map(e=>techOf(v,e))))];
-const settings=technologies;
+const settings=catalog.display_preferences;
 const prefKey='dataAtlas.openExamples';
-let wanted=new Set();
-try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||'[]').filter(t=>settings.includes(t)))}catch{}
+let wanted=new Set(catalog.sections.find(s=>s.id==='tools').open_by_default?['Tools']:[]);
+try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||JSON.stringify([...wanted])).filter(t=>settings.includes(t)))}catch{}
 $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
 function fold(label,body,tech=''){
  if(!body)return '';
  const title=esc(label);
- return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+((wanted.has(tech)||(tech==='Tools'&&catalog.sections.find(s=>s.id==='tools').open_by_default))?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
+ return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+((wanted.has(tech))?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
 function formatted(code, markup){
  if(!markup)return esc(code);
@@ -465,7 +462,7 @@ function examples(v,i,ids){
   if(contextual)contextAdded=true;
   const body = context + list.map(snippet).join('');
   const attr='class="fold exampleCode" data-section="'+esc(id)+'" data-demo-role="'+(isProject===null?'mixed':isProject?'walkthrough':'additional')+'"'+(isProject?' data-demo-name="'+esc(project.title)+'"':'');
-  return fold(ids ? ({python:'Python · DuckDB and Pandas',javascript:'JavaScript · File registration',sql:ids?.includes('duckdb-patients')?'SQL · Mean age in the browser':'SQL · Three file queries'})[id] : label,body,technology).replace('class="fold"',attr)
+  return fold(list[0].e.task_label || (ids ? ({python:'Python · DuckDB and Pandas',javascript:'JavaScript · File registration',sql:ids?.includes('duckdb-patients')?'SQL · Mean age in the browser':'SQL · Three file queries'})[id] : label),body,technology).replace('class="fold"',attr)
  }).join('')
 }
 function headline(v){
@@ -492,13 +489,13 @@ function explanation(v){
  const x=v.explanation;
  if(!x)return '';
  const paragraphs=(x.paragraphs||[]).filter(p=>p&&p!==x.summary);
- const lead=x.summary&&!v.lead?.includes(x.summary)?'<p class="concept-summary">'+esc(x.summary)+'</p>':'';
+ const lead=x.summary&&!v.lead?.includes(x.summary)?'<p class="concept-summary">'+esc(x.summary)+inlineEvidence(v,-1)+'</p>':'';
  const split=v.lead&&v.path&&paragraphs.length>=4;
  function paragraph(text,index){
   const prefix=split&&index<3?text.match(/^([^.!?]{2,58})\. /):null;
   return prefix?'<p><strong>'+esc(prefix[1])+'</strong> '+esc(text.slice(prefix[0].length))+'</p>':'<p>'+esc(text)+'</p>'
  }
- const html=paragraphs.map(paragraph);
+ const html=paragraphs.map((t,i)=>paragraph(t,i).slice(0,-4)+inlineEvidence(v,i)+'</p>');
  return '<div class="topic-explanation">'+lead+(split?'<div class="technicalColumns"><div>'+html.slice(0,3).join('')+'</div><div class="technicalDetail">'+html.slice(3).join('')+'</div></div>':html.join(''))+'</div>';
 
 }
@@ -554,7 +551,7 @@ const subjects=new Map(all.flatMap(a=>(a.gap?.topics||[]).map(t=>[t.id,t])));
 function productLink(tool,self){
  const primary='<a class="toolProduct" href="'+esc(tool.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tool.name)+'</a>';
  const related=(id,label,targets)=>id && id!==self && targets.has(id)
-  ? '<br><small class="toolHint"><a class="atlasToolLink" href="#'+esc(id)+'" aria-label="'+esc(tool.name)+' – '+esc(label)+'">'+esc(label)+'</a></small>' : '';
+  ? '<br><small class="toolHint"><a class="atlasToolLink" href="#'+esc(id===tool.lesson_id&&tool.lesson_anchor?tool.lesson_anchor:id)+'" aria-label="'+esc(tool.name)+' – '+esc(label)+'">'+esc(label)+'</a></small>' : '';
  return '<div class="toolLinks">'+primary+related(tool.lesson_id,'Full topic',byId)+related(tool.overview_id,'Overview and resources',subjects)+'</div>'
 }
 function directoryReferences(){
@@ -624,7 +621,7 @@ function productAccess(t){
  if(t.kind!=='tool_overview')return '';
  const item=t.product,tool=catalog.tool_catalogue[item.tool_id];
  const detail=!item.application?'':'<p>'+esc(item.application)+'</p>';
- const main=tool.lesson_id?' · '+targetLink(tool.lesson_id,'Full topic'):'';
+ const main=tool.lesson_anchor?' · <a href="#'+esc(tool.lesson_anchor)+'">Full topic</a>':tool.lesson_id?' · '+targetLink(tool.lesson_id,'Full topic'):'';
  return '<p class="productAccess">'+locationTag(item)+' <a href="'+esc(tool.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tool.name)+' website</a> · '+esc(item.access)+main+'</p>'+detail;
 }
 function contextualLink(ref){
@@ -677,18 +674,30 @@ function mapLabel(v){
  return '<details class="mapText"><summary>Diagram links ('+dest.length+')</summary><div>'+dest.map(id=>targetLink(id)).join('')+'</div></details>'
 }
 function topicLink(id,label){return targetLink(id,label)||esc(label)}
-function sourceLabels(refs){
- return refs.map(s=>'<small class="sourceNote">[<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>]</small>').join(' ');
+function evidence(n){
+ if(!n.quote){
+  let text=esc(n.text);
+  for(const r of n.resource_links||[]){
+   text=text.replace(esc(r.text),()=>'<a class="resourceLink" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.text)+'</a>');
+  }
+  return text;
+ }
+ if(n.sources?.length!==1||!n.text)throw new Error('A quotation needs one verified source.');
+ const s=n.sources[0];
+ return '<span class="quotation"><em class="verbatim">“'+esc(n.text)+'”</em> <small class="sourceNote"><em>[<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>]</em></small></span>';
 }
-function notesFor(v) {
- const rows=(v.notes||[]).map(n=>{
-  const statement=n.quote?'<em>“'+esc(n.text)+'”</em>':esc(n.text);
-  const links=sourceLabels(n.sources);
-  const prefix=n.role==='example'?'<strong>Example</strong> · ':'';
-  return '<p>'+prefix+statement+(links?' '+links:'')+'</p>';
- });
- return rows.length?'<div class="atlasNotes shortEvidence">'+rows.join('')+'</div>':'';
+function inlineEvidence(v,index){
+ return (v.notes||[]).filter(n=>n.placement==='inline'&&n.after===index)
+   .map(n=>' <span class="inlineEvidence">'+evidence(n)+'</span>').join('')
 }
+function notesFor(v){
+ const claims=(v.notes||[]).filter(n=>n.placement==='claims');
+ if(!claims.length)return '';
+ return '<details class="fold claims"><summary>Claims / Citations</summary><div><strong>'+esc(v.claims_heading)+'</strong>'+
+ (v.claims_context?'<div class="claimsContext">'+esc(v.claims_context)+'</div>':'')+
+ claims.map(n=>'<p>'+evidence(n)+'</p>').join('')+'</div></details>'
+}
+
 const asText=value=>esc(Array.isArray(value)?value.join(' · '):value);
 function workflowTable(name,columns,rows,key){
  if(!rows.length)return '';
@@ -809,8 +818,13 @@ function activateSeriesLab(el){
  draw()
 }
 
+function explorer(v){
+ const x=v.explorer;
+ if(!x)return '';
+ return '<atlas-explorer data-kind="'+esc(x.kind)+'" data-config="'+esc(JSON.stringify(x))+'"></atlas-explorer>';
+}
 function afterGraphic(v){
- return mapLabel(v)+seriesDetail(v)+explanation(v)+lessonContext(v);
+ return mapLabel(v)+seriesDetail(v)+explanation(v)+explorer(v)+lessonContext(v);
 }
 function continueHere(v){
  const x=v.gap.continue;if(!x)return '';
@@ -982,7 +996,10 @@ function duckSections(v,i){
  const body=v.duckdb_sections.map(part=>{
    let codes=part.example_ids?examples(v,i,part.example_ids):'';
    if(part.example_ids?.includes('duckdb-patients'))codes=codes.replace('<details ','<details open ');
-   return '<div class="du-unit"><h2'+(part.anchor?' id="'+esc(part.anchor)+'" tabindex="-1"':'')+'>'+esc(part.title)+'</h2><div class="du-copy">'+part.body+'</div>'+codes+'</div>';
+   const g=part.graphic;
+   const picture=g?`<figure class="du-graphic"><picture><source media="(max-width:680px)" srcset="${esc(g.portrait.path)}"><img width="${g.width}" height="${g.height}" loading="lazy" src="${esc(g.path)}" alt="${esc(g.image_alt)}"></picture><figcaption>Download graphic &nbsp; <a href="${esc(g.png_path)}" download>PNG</a> · <a href="${esc(g.share_path)}" download>SVG</a> · <a href="${esc(g.social.image_path)}" download>Social</a> · <a href="${esc(g.pinterest.image_path)}" download>Pinterest</a></figcaption></figure>`:'';
+   const conceptLinks='<div class="du-links">'+part.concept_links.map(l=>targetLink(l.target,l.label)).join(' · ')+'</div>';
+   return '<div class="du-unit"><h2'+(part.anchor?' id="'+esc(part.anchor)+'" tabindex="-1"':'')+'>'+esc(part.title)+'</h2>'+picture+'<div class="du-copy">'+part.body+'</div>'+explorer(part)+conceptLinks+codes+'</div>';
  }).join('');
  return '<div class="du-chapter">'+body+'<div class="du-unit"><p>'+[b.description,b.result,b.method].map(esc).join('</p><p>')+'</p>'+benchmarkPanel(b.path,'Interactive benchmark — DuckDB-Wasm vs JavaScript','duckdb-benchmark')+'</div></div>'+projectBlock(v);
 }

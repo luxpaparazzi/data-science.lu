@@ -1,0 +1,211 @@
+﻿Page ID,Name,URL,Decision,Maintenance fields,Previous readings,Current readings,Previous quoted passages,Current quoted passages,Editorial dates,IndexNow from v257
+data_science_introduction,Data Science,https://www.data-science.lu/data-atlas/data_science_introduction/,Maintenance,"claims_context, notes, readings, seo",2,3,1,3,Unchanged,None
+data_analytics_lifecycle,The Data Science Workflow,https://www.data-science.lu/data-atlas/data_analytics_lifecycle/,Maintenance,"claims_context, notes, readings",5,6,0,2,Unchanged,None
+scientific_problem_formulation,Scientific Problem Formulation,https://www.data-science.lu/data-atlas/scientific_problem_formulation/,Unchanged,,1,1,0,0,Unchanged,None
+scientific_investigation,Scientific Investigation,https://www.data-science.lu/data-atlas/scientific_investigation/,Maintenance,"notes, readings, seo",3,5,0,0,Unchanged,None
+data_mining,Data Mining,https://www.data-science.lu/data-atlas/data_mining/,Maintenance,"claims_context, notes, readings, seo",6,8,0,2,Unchanged,None
+ds_machine_learning,Machine Learning in Data Science,https://www.data-science.lu/data-atlas/ds_machine_learning/,Maintenance,"notes, readings, seo",2,4,0,0,Unchanged,None
+scientific_evaluation_interpretation,Scientific Evaluation and Interpretation,https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/,Unchanged,,2,2,0,0,Unchanged,None
+data-science-further,Further Reading,https://www.data-science.lu/data-atlas/data-science-further/,Unchanged,,0,0,0,0,Unchanged,None
+data_analytics_introduction,Data Analytics,https://www.data-science.lu/data-atlas/data_analytics_introduction/,Maintenance,"claims_context, notes, readings, seo",3,4,0,2,Unchanged,None
+bi_overview,Business Intelligence,https://www.data-science.lu/data-atlas/bi_overview/,Maintenance,"claims_context, notes, readings, seo",2,3,1,2,Unchanged,None
+business_intelligence_introduction,Shared Metric Definitions,https://www.data-science.lu/data-atlas/business_intelligence_introduction/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+kpis_performance_measurement,KPIs and Performance Measurement,https://www.data-science.lu/data-atlas/kpis_performance_measurement/,Unchanged,,1,1,0,0,Unchanged,None
+reports_dashboards_analytical_exploration,"Reports, Dashboards and Analytical Exploration",https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/,Unchanged,,7,7,0,0,Unchanged,None
+automated_reporting,Automated Reporting,https://www.data-science.lu/data-atlas/automated_reporting/,Maintenance,"notes, readings, seo",4,7,0,0,Unchanged,None
+bi_governance_security,BI Governance and Security,https://www.data-science.lu/data-atlas/bi_governance_security/,Unchanged,,10,10,0,0,Unchanged,None
+bi_stack,Business Intelligence Technology Stack,https://www.data-science.lu/data-atlas/bi_stack/,Unchanged,,6,6,0,0,Unchanged,None
+business-intelligence-further,Further Reading,https://www.data-science.lu/data-atlas/business-intelligence-further/,Unchanged,,0,0,0,0,Unchanged,None
+analysis_overview,Data Analysis & Business Analytics,https://www.data-science.lu/data-atlas/analysis_overview/,Maintenance,"notes, readings, seo",2,5,0,0,Unchanged,None
+data_analysis_introduction,Performance Variance Analysis,https://www.data-science.lu/data-atlas/data_analysis_introduction/,Unchanged,,1,1,0,0,Unchanged,None
+business_question_to_decision,Decision Criteria and Measurement,https://www.data-science.lu/data-atlas/business_question_to_decision/,Unchanged,,1,1,0,0,Unchanged,None
+comparative_analysis_benchmarking,Comparative Analysis and Benchmarking,https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/,Unchanged,,1,1,0,0,Unchanged,None
+segmentation_cohort_analysis,Segmentation and Cohort Analysis,https://www.data-science.lu/data-atlas/segmentation_cohort_analysis/,Unchanged,,1,1,0,0,Unchanged,None
+diagnostic_analysis_business_drivers,Diagnostic Analysis and Business Drivers,https://www.data-science.lu/data-atlas/diagnostic_analysis_business_drivers/,Maintenance,"notes, seo",1,1,0,0,Unchanged,None
+decision_analysis_business_cases,Decision Analysis and Business Cases,https://www.data-science.lu/data-atlas/decision_analysis_business_cases/,Maintenance,"intro_paragraphs, notes, readings, seo",1,4,0,0,Unchanged,None
+data-analysis-further,Further Reading,https://www.data-science.lu/data-atlas/data-analysis-further/,Unchanged,,0,0,0,0,Unchanged,None
+data_engineering_introduction,Data Engineering,https://www.data-science.lu/data-atlas/data_engineering_introduction/,Maintenance,"notes, readings, seo",1,4,1,1,Unchanged,None
+data-engineering-further,Further Reading,https://www.data-science.lu/data-atlas/data-engineering-further/,Unchanged,,0,0,0,0,Unchanged,None
+architecture_overview,Architecture and storage formats,https://www.data-science.lu/data-atlas/architecture_overview/,Unchanged,,2,2,0,0,Unchanged,None
+data_engineering_architecture,Data Engineering Architecture,https://www.data-science.lu/data-atlas/data_engineering_architecture/,Unchanged,,1,1,0,0,Unchanged,None
+oltp_vs_olap,OLTP vs. OLAP,https://www.data-science.lu/data-atlas/oltp_vs_olap/,Unchanged,,3,3,0,0,Unchanged,None
+data_structures_storage_formats,Data Structures and Storage Formats,https://www.data-science.lu/data-atlas/data_structures_storage_formats/,Unchanged,,8,8,0,0,Unchanged,None
+apache_arrow_pyarrow_parquet,"Apache Arrow, PyArrow and Parquet",https://www.data-science.lu/data-atlas/apache_arrow_pyarrow_parquet/,Maintenance,"intro_paragraphs, notes, readings, seo",4,6,0,0,Unchanged,None
+big_data,Big Data,https://www.data-science.lu/data-atlas/big_data/,Unchanged,,4,4,0,0,Unchanged,None
+database_overview,Databases and analytical storage,https://www.data-science.lu/data-atlas/database_overview/,Unchanged,,2,2,0,0,Unchanged,None
+nosql,NoSQL,https://www.data-science.lu/data-atlas/nosql/,Unchanged,,3,3,0,0,Unchanged,None
+cap_theorem,CAP Theorem,https://www.data-science.lu/data-atlas/cap_theorem/,Unchanged,,2,2,0,0,Unchanged,None
+newsql,NewSQL,https://www.data-science.lu/data-atlas/newsql/,Unchanged,,2,2,0,0,Unchanged,None
+warehouses_lakes_lakehouses,"Data Warehouses, Data Lakes and Lakehouses",https://www.data-science.lu/data-atlas/warehouses_lakes_lakehouses/,Unchanged,,7,7,0,0,Unchanged,None
+pipelines_overview,Pipelines and distributed processing,https://www.data-science.lu/data-atlas/pipelines_overview/,Unchanged,,2,2,0,0,Unchanged,None
+etl_elt_data_pipelines,"ETL, ELT and Data Pipelines",https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/,Unchanged,,7,7,0,0,Unchanged,None
+import_sdmx,Importing SDMX with Python,https://www.data-science.lu/data-atlas/import_sdmx/,Unchanged,,4,4,0,0,Unchanged,None
+batch_streaming_incremental_processing,"Batch, Streaming and Incremental Processing",https://www.data-science.lu/data-atlas/batch_streaming_incremental_processing/,Unchanged,,2,2,0,0,Unchanged,None
+distributed_data_processing,Distributed Data Processing,https://www.data-science.lu/data-atlas/distributed_data_processing/,Unchanged,,3,3,0,0,Unchanged,None
+pipeline_orchestration_reliability,Pipeline Orchestration and Reliability,https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/,Maintenance,"notes, readings, seo",4,5,0,0,Unchanged,None
+platform_design_overview,"Governance, performance and platform design",https://www.data-science.lu/data-atlas/platform_design_overview/,Unchanged,,2,2,0,0,Unchanged,None
+data_governance_metadata_lineage,"Data Governance, Metadata and Lineage",https://www.data-science.lu/data-atlas/data_governance_metadata_lineage/,Maintenance,"notes, readings, seo",1,2,0,0,Unchanged,None
+analytical_architecture_performance,"Cached, live and hybrid queries",https://www.data-science.lu/data-atlas/analytical_architecture_performance/,Unchanged,,12,12,0,0,Unchanged,None
+modern_data_stacks,Modern Data Stacks,https://www.data-science.lu/data-atlas/modern_data_stacks/,Unchanged,,2,2,0,0,Unchanged,None
+data_sources_preparation_exploration,"Data Sources, Preparation & Exploration",https://www.data-science.lu/data-atlas/data_sources_preparation_exploration/,Maintenance,seo,2,2,0,0,Unchanged,None
+open_data_sdmx,Open Data and SDMX,https://www.data-science.lu/data-atlas/open_data_sdmx/,Maintenance,"notes, seo",14,14,0,0,Unchanged,None
+planning_data_collection,Planning Data Collection,https://www.data-science.lu/data-atlas/planning_data_collection/,Maintenance,"intro_paragraphs, notes, seo",1,1,0,0,Unchanged,None
+data_quality_integration_harmonization,"Data Quality, Integration and Harmonization",https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/,Unchanged,,3,3,0,0,Unchanged,None
+data_cleaning,Data Cleaning,https://www.data-science.lu/data-atlas/data_cleaning/,Unchanged,,7,7,0,0,Unchanged,None
+feature_engineering,Feature Engineering,https://www.data-science.lu/data-atlas/feature_engineering/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+feature_preparation,Feature Preparation and Transformation,https://www.data-science.lu/data-atlas/feature_preparation/,Maintenance,"intro_paragraphs, notes, readings, seo",4,5,0,0,Unchanged,None
+exploratory_data_analysis,Exploratory Data Analysis (EDA),https://www.data-science.lu/data-atlas/exploratory_data_analysis/,Maintenance,"notes, readings, seo",4,6,0,0,Unchanged,None
+group_comparisons_reverse,When Group Comparisons Reverse,https://www.data-science.lu/data-atlas/group_comparisons_reverse/,Maintenance,"explanation, intro_paragraphs, notes, seo",1,1,0,0,Unchanged,None
+data-preparation-further,Further Reading,https://www.data-science.lu/data-atlas/data-preparation-further/,Unchanged,,0,0,0,0,Unchanged,None
+data_modelling_overview,Data Modelling,https://www.data-science.lu/data-atlas/data_modelling_overview/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+relational_data_modelling,Relational Data Modelling,https://www.data-science.lu/data-atlas/relational_data_modelling/,Unchanged,,2,2,0,0,Unchanged,None
+relationships_cardinality,Relationships and Cardinality,https://www.data-science.lu/data-atlas/relationships_cardinality/,Unchanged,,2,2,0,0,Unchanged,None
+dimensional_semantic_data_modelling,Dimensional and Semantic Data Modelling,https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/,Maintenance,"notes, readings, seo",3,4,0,0,Unchanged,None
+dimensions_measures_calculation_context,"Dimensions, Measures and Calculation Context",https://www.data-science.lu/data-atlas/dimensions_measures_calculation_context/,Unchanged,,5,5,0,0,Unchanged,None
+measure_additivity,Measure Additivity,https://www.data-science.lu/data-atlas/measure_additivity/,Unchanged,,3,3,0,0,Unchanged,None
+historical_data_change_management,Historical Data and Change Management,https://www.data-science.lu/data-atlas/historical_data_change_management/,Unchanged,,1,1,0,0,Unchanged,None
+data-modelling-further,Further Reading,https://www.data-science.lu/data-atlas/data-modelling-further/,Unchanged,,0,0,0,0,Unchanged,None
+statistics_overview,Statistics,https://www.data-science.lu/data-atlas/statistics_overview/,Maintenance,"notes, readings, seo",2,5,0,0,Unchanged,None
+stat-further,Further Reading,https://www.data-science.lu/data-atlas/stat-further/,Unchanged,,0,0,0,0,Unchanged,None
+descriptive_statistics_intro,Descriptive Statistics,https://www.data-science.lu/data-atlas/descriptive_statistics_intro/,Unchanged,,2,2,0,0,Unchanged,None
+descriptive_statistics,"Descriptive Statistics, Position and Dispersion",https://www.data-science.lu/data-atlas/descriptive_statistics/,Maintenance,"notes, readings, seo",3,4,0,0,Unchanged,None
+distribution_shape,Distribution Shape — Skewness and Kurtosis,https://www.data-science.lu/data-atlas/distribution_shape/,Unchanged,,3,3,0,0,Unchanged,None
+robust_statistics,"Standardisation, Outliers and Robust Statistics",https://www.data-science.lu/data-atlas/robust_statistics/,Unchanged,,3,3,0,0,Unchanged,None
+covariance_correlation,Covariance and Correlation,https://www.data-science.lu/data-atlas/covariance_correlation/,Unchanged,,3,3,0,0,Unchanged,None
+probability_intro,Probability and Distributions,https://www.data-science.lu/data-atlas/probability_intro/,Unchanged,,1,1,0,0,Unchanged,None
+probability_fundamentals,Probability Fundamentals,https://www.data-science.lu/data-atlas/probability_fundamentals/,Unchanged,,2,2,0,0,Unchanged,None
+conditional_probability,"Joint, Marginal and Conditional Probability",https://www.data-science.lu/data-atlas/conditional_probability/,Unchanged,,2,2,0,0,Unchanged,None
+bayes_theorem,Bayes’ Theorem,https://www.data-science.lu/data-atlas/bayes_theorem/,Unchanged,,1,1,0,0,Unchanged,None
+random_variables,Random Variables and Expected Value,https://www.data-science.lu/data-atlas/random_variables/,Unchanged,,3,3,0,0,Unchanged,None
+probability_distribution_functions,Probability Distribution Functions,https://www.data-science.lu/data-atlas/probability_distribution_functions/,Unchanged,,2,2,0,0,Unchanged,None
+probability_distributions,Probability Distributions,https://www.data-science.lu/data-atlas/probability_distributions/,Unchanged,,2,2,0,0,Unchanged,None
+statistical_reference_distributions,Statistical Reference Distributions,https://www.data-science.lu/data-atlas/statistical_reference_distributions/,Unchanged,,6,6,0,0,Unchanged,None
+inference_intro,Sampling and Statistical Inference,https://www.data-science.lu/data-atlas/inference_intro/,Unchanged,,1,1,0,0,Unchanged,None
+sampling_methods,Sampling Methods,https://www.data-science.lu/data-atlas/sampling_methods/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+sampling_distributions_standard_error,"Population, Sampling Distributions and Standard Error",https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/,Unchanged,,1,1,0,0,Unchanged,None
+large_numbers_clt,Law of Large Numbers and Central Limit Theorem,https://www.data-science.lu/data-atlas/large_numbers_clt/,Unchanged,,2,2,0,0,Unchanged,None
+bootstrapping_confidence_intervals,Bootstrapping and Confidence Intervals,https://www.data-science.lu/data-atlas/bootstrapping_confidence_intervals/,Unchanged,,2,2,0,0,Unchanged,None
+testing_intro,Hypothesis Testing and Experimental Design,https://www.data-science.lu/data-atlas/testing_intro/,Unchanged,,2,2,0,0,Unchanged,None
+hypothesis_testing,Hypothesis Testing — One-Sample Mean,https://www.data-science.lu/data-atlas/hypothesis_testing/,Maintenance,"claims_context, notes, seo",2,2,0,1,Unchanged,None
+statistical_power_effect_size,Statistical Power and Effect Size,https://www.data-science.lu/data-atlas/statistical_power_effect_size/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+experimental_design,Experimental Design,https://www.data-science.lu/data-atlas/experimental_design/,Maintenance,"notes, readings, seo",1,2,0,0,Unchanged,None
+comparing_two_means,Comparing Two Means,https://www.data-science.lu/data-atlas/comparing_two_means/,Unchanged,,3,3,0,0,Unchanged,None
+comparing_proportions,Comparing Proportions,https://www.data-science.lu/data-atlas/comparing_proportions/,Unchanged,,1,1,0,0,Unchanged,None
+chi_square_tests,Chi-Square Tests,https://www.data-science.lu/data-atlas/chi_square_tests/,Unchanged,,3,3,0,0,Unchanged,None
+anova,One-Way Analysis of Variance (ANOVA),https://www.data-science.lu/data-atlas/anova/,Unchanged,,5,5,0,0,Unchanged,None
+nonparametric_tests,Non-Parametric Tests — Comparing Ranks,https://www.data-science.lu/data-atlas/nonparametric_tests/,Unchanged,,5,5,0,0,Unchanged,None
+ab_testing,A/B Testing — From Assignment to Decision,https://www.data-science.lu/data-atlas/ab_testing/,Unchanged,,3,3,0,0,Unchanged,None
+statistical_test_selection,Statistical Test Selection,https://www.data-science.lu/data-atlas/statistical_test_selection/,Unchanged,,2,2,0,0,Unchanged,None
+statistical_modelling_intro,Statistical Modelling,https://www.data-science.lu/data-atlas/statistical_modelling_intro/,Maintenance,"notes, readings, seo",1,3,0,0,Unchanged,None
+linear_regression,Simple Linear Regression,https://www.data-science.lu/data-atlas/linear_regression/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+regression_inference,Regression Inference and Assumptions,https://www.data-science.lu/data-atlas/regression_inference/,Maintenance,"notes, readings, seo",4,6,0,0,Unchanged,None
+regression_diagnostics,Regression Diagnostics and Model Fit,https://www.data-science.lu/data-atlas/regression_diagnostics/,Maintenance,"notes, seo",2,2,0,0,Unchanged,None
+multiple_linear_regression,Multiple Linear Regression,https://www.data-science.lu/data-atlas/multiple_linear_regression/,Maintenance,"intro_paragraphs, notes, readings, seo",2,3,0,0,Unchanged,None
+data_visualization_principles,Data Visualization Principles,https://www.data-science.lu/data-atlas/data_visualization_principles/,Maintenance,seo,2,2,0,0,Unchanged,None
+data-visualization-further,Further Reading,https://www.data-science.lu/data-atlas/data-visualization-further/,Unchanged,,0,0,0,0,Unchanged,None
+visual_design_overview,Visual design and accessibility,https://www.data-science.lu/data-atlas/visual_design_overview/,Unchanged,,3,3,0,0,Unchanged,None
+visual_encoding,Visual Encoding,https://www.data-science.lu/data-atlas/visual_encoding/,Unchanged,,4,4,0,0,Unchanged,None
+scales_axes,Scales and Axes,https://www.data-science.lu/data-atlas/scales_axes/,Unchanged,,3,3,0,0,Unchanged,None
+colour_accessibility,Colour and Accessibility,https://www.data-science.lu/data-atlas/colour_accessibility/,Unchanged,,1,1,0,0,Unchanged,None
+misleading_visualizations,Misleading Visualizations,https://www.data-science.lu/data-atlas/misleading_visualizations/,Unchanged,,4,4,0,0,Unchanged,None
+specialised_views_overview,Choosing a specialised chart,https://www.data-science.lu/data-atlas/specialised_views_overview/,Unchanged,,2,2,0,0,Unchanged,None
+multivariate_visualization,Multivariate Visualization,https://www.data-science.lu/data-atlas/multivariate_visualization/,Unchanged,,5,5,0,0,Unchanged,None
+visualizing_uncertainty,Visualizing Uncertainty,https://www.data-science.lu/data-atlas/visualizing_uncertainty/,Unchanged,,2,2,0,0,Unchanged,None
+geographical_visualization,Geographical Visualization,https://www.data-science.lu/data-atlas/geographical_visualization/,Unchanged,,5,5,0,0,Unchanged,None
+time_series_visualization,Temporal visualisation,https://www.data-science.lu/data-atlas/time_series_visualization/,Unchanged,,1,1,0,0,Unchanged,None
+interactive_views_overview,"Interactive tools, dashboards and storytelling",https://www.data-science.lu/data-atlas/interactive_views_overview/,Unchanged,,3,3,0,0,Unchanged,None
+visualization_stack,Data Visualization Technology Stack,https://www.data-science.lu/data-atlas/visualization_stack/,Unchanged,,5,5,0,0,Unchanged,None
+interactive_visualization,Interactive Visualization,https://www.data-science.lu/data-atlas/interactive_visualization/,Unchanged,,5,5,0,0,Unchanged,None
+dashboard_apps,Interactive Dashboards and Data Applications,https://www.data-science.lu/data-atlas/dashboard_apps/,Unchanged,,7,7,0,0,Unchanged,None
+visual_communication_storytelling,Visual Communication and Storytelling,https://www.data-science.lu/data-atlas/visual_communication_storytelling/,Maintenance,"notes, readings, seo",6,7,0,0,Unchanged,None
+ai_ml_hierarchy,Artificial Intelligence and Machine Learning,https://www.data-science.lu/data-atlas/ai_ml_hierarchy/,Maintenance,"claims_context, notes, readings, seo",1,4,0,1,Unchanged,None
+machine-learning-further,Further Reading,https://www.data-science.lu/data-atlas/machine-learning-further/,Unchanged,,0,0,0,0,Unchanged,None
+training_overview,Training and validation,https://www.data-science.lu/data-atlas/training_overview/,Maintenance,"notes, readings, seo",1,2,0,0,Unchanged,None
+ml_features_training,"Features, Targets and Model Training",https://www.data-science.lu/data-atlas/ml_features_training/,Unchanged,,6,6,0,0,Unchanged,None
+training_validation_testing,"Training, Validation and Testing",https://www.data-science.lu/data-atlas/training_validation_testing/,Maintenance,"intro_paragraphs, notes, readings, seo",3,4,0,0,Unchanged,None
+machine_learning_pipelines_data_leakage,ML Pipelines and Data Leakage,https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/,Maintenance,"notes, seo",5,5,0,0,Unchanged,None
+supervised_overview,Supervised learning,https://www.data-science.lu/data-atlas/supervised_overview/,Unchanged,,3,3,0,0,Unchanged,None
+logistic_regression,Logistic Regression,https://www.data-science.lu/data-atlas/logistic_regression/,Unchanged,,4,4,0,0,Unchanged,None
+distance_measures_knn,Distance Measures and K-Nearest Neighbors,https://www.data-science.lu/data-atlas/distance_measures_knn/,Unchanged,,2,2,0,0,Unchanged,None
+decision_trees_ensemble,Decision Trees and Ensemble Learning,https://www.data-science.lu/data-atlas/decision_trees_ensemble/,Maintenance,"claims_context, claims_heading, notes, seo",10,10,0,1,Unchanged,None
+evaluation_overview,Evaluation and optimisation,https://www.data-science.lu/data-atlas/evaluation_overview/,Maintenance,"notes, readings, seo",1,2,0,0,Unchanged,None
+model_evaluation,Model Evaluation and Performance Metrics,https://www.data-science.lu/data-atlas/model_evaluation/,Unchanged,,4,4,0,0,Unchanged,None
+classification_thresholds_roc,Classification Thresholds and ROC Curves,https://www.data-science.lu/data-atlas/classification_thresholds_roc/,Maintenance,"notes, seo",3,3,0,0,Unchanged,None
+generalization_optimization,Generalization and Model Optimization,https://www.data-science.lu/data-atlas/generalization_optimization/,Unchanged,,7,7,0,0,Unchanged,None
+unsupervised_overview,Unsupervised learning,https://www.data-science.lu/data-atlas/unsupervised_overview/,Unchanged,,2,2,0,0,Unchanged,None
+clustering,Clustering,https://www.data-science.lu/data-atlas/clustering/,Maintenance,"notes, readings, seo",3,4,0,0,Unchanged,None
+density_based_clustering,Density-Based Clustering,https://www.data-science.lu/data-atlas/density_based_clustering/,Unchanged,,5,5,0,0,Unchanged,None
+hierarchical_clustering,Hierarchical Clustering,https://www.data-science.lu/data-atlas/hierarchical_clustering/,Unchanged,,4,4,0,0,Unchanged,None
+dimensionality_reduction,Dimensionality Reduction: PCA and NMF,https://www.data-science.lu/data-atlas/dimensionality_reduction/,Unchanged,,3,3,0,0,Unchanged,None
+nonlinear_dimensionality_reduction,Nonlinear Dimensionality Reduction,https://www.data-science.lu/data-atlas/nonlinear_dimensionality_reduction/,Unchanged,,6,6,0,0,Unchanged,None
+reinforcement_learning,Reinforcement Learning (RL),https://www.data-science.lu/data-atlas/reinforcement_learning/,Maintenance,"notes, seo",10,10,0,0,Unchanged,None
+deep_learning_overview,Neural networks and deep learning,https://www.data-science.lu/data-atlas/deep_learning_overview/,Unchanged,,2,2,0,0,Unchanged,None
+neural_networks,Neural Networks,https://www.data-science.lu/data-atlas/neural_networks/,Maintenance,"claims_context, claims_heading, notes",9,9,0,1,Unchanged,None
+deep_learning,Deep Learning,https://www.data-science.lu/data-atlas/deep_learning/,Unchanged,,5,5,0,0,Unchanged,None
+computer_vision_cnn,Computer Vision and CNNs,https://www.data-science.lu/data-atlas/computer_vision_cnn/,Unchanged,,14,14,0,0,Unchanged,None
+recurrent_neural_networks,Recurrent Neural Networks,https://www.data-science.lu/data-atlas/recurrent_neural_networks/,Unchanged,,7,7,0,0,Unchanged,None
+generative_overview,Large Language Models (LLMs) and generative AI,https://www.data-science.lu/data-atlas/generative_overview/,Unchanged,,2,2,0,0,Unchanged,None
+natural_language_processing,Natural Language Processing (NLP),https://www.data-science.lu/data-atlas/natural_language_processing/,Unchanged,,10,10,0,0,Unchanged,None
+transformers,Transformers,https://www.data-science.lu/data-atlas/transformers/,Maintenance,"claims_context, claims_heading, notes",11,11,0,1,Unchanged,None
+large_language_models,Large Language Models (LLMs),https://www.data-science.lu/data-atlas/large_language_models/,Unchanged,,9,9,0,0,Unchanged,None
+generative_ai,Generative AI,https://www.data-science.lu/data-atlas/generative_ai/,Maintenance,"notes, readings, seo",4,5,0,0,Unchanged,None
+conversational_ai,Conversational AI and Large Language Models (LLMs),https://www.data-science.lu/data-atlas/conversational_ai/,Unchanged,,5,5,0,0,Unchanged,None
+testing_intent_classification,Testing Intent Classification,https://www.data-science.lu/data-atlas/testing_intent_classification/,Unchanged,,7,7,0,0,Unchanged,None
+hugging_face_ecosystem,Pretrained Models and the Hugging Face Ecosystem,https://www.data-science.lu/data-atlas/hugging_face_ecosystem/,Unchanged,,4,4,0,0,Unchanged,None
+ml_systems_overview,ML systems and MLOps,https://www.data-science.lu/data-atlas/ml_systems_overview/,Maintenance,"notes, readings, seo",2,3,0,0,Unchanged,None
+ml_stack,Machine Learning Technology Stack,https://www.data-science.lu/data-atlas/ml_stack/,Maintenance,"intro_paragraphs, notes, readings, seo",3,4,0,0,Unchanged,None
+mlops_lifecycle,MLOps and the Model Lifecycle,https://www.data-science.lu/data-atlas/mlops_lifecycle/,Maintenance,"notes, readings, seo",8,10,0,0,Unchanged,None
+time_series_analysis,Time Series Analysis & Forecasting,https://www.data-science.lu/data-atlas/time_series_analysis/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+time_intelligence,"Time Intelligence: MTD, QTD and YTD",https://www.data-science.lu/data-atlas/time_intelligence/,Maintenance,"intro_paragraphs, notes, readings, seo",2,3,0,0,Unchanged,None
+trend_time_series_analysis,"Trends, seasonality and cycles",https://www.data-science.lu/data-atlas/trend_time_series_analysis/,Maintenance,"notes, readings, seo",9,10,0,0,Unchanged,None
+time_series_preparation,Time series preparation,https://www.data-science.lu/data-atlas/time_series_preparation/,Maintenance,seo,2,2,0,0,Unchanged,None
+temporal_dependence,Stochastic processes and temporal dependence,https://www.data-science.lu/data-atlas/temporal_dependence/,Maintenance,"intro_paragraphs, notes, seo",3,3,0,0,Unchanged,None
+stationarity_differencing,Stationarity and differencing,https://www.data-science.lu/data-atlas/stationarity_differencing/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+autocorrelation_pacf,Autocorrelation and partial autocorrelation,https://www.data-science.lu/data-atlas/autocorrelation_pacf/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+time_series_decomposition,Time series decomposition,https://www.data-science.lu/data-atlas/time_series_decomposition/,Maintenance,seo,2,2,0,0,Unchanged,None
+time_series_forecasting,Forecasting principles and baselines,https://www.data-science.lu/data-atlas/time_series_forecasting/,Maintenance,"notes, readings, seo, study_topics",2,4,0,0,Unchanged,None
+exponential_smoothing,Moving averages and exponential smoothing,https://www.data-science.lu/data-atlas/exponential_smoothing/,Maintenance,seo,1,1,0,0,Unchanged,None
+arima_models,Autoregressive models and ARIMA,https://www.data-science.lu/data-atlas/arima_models/,Maintenance,seo,2,2,0,0,Unchanged,None
+prediction_intervals,Forecast distributions and prediction intervals,https://www.data-science.lu/data-atlas/prediction_intervals/,Unchanged,,1,1,0,0,Unchanged,None
+temporal_features,Time series feature engineering,https://www.data-science.lu/data-atlas/temporal_features/,Maintenance,"intro_paragraphs, notes, seo",1,1,0,0,Unchanged,None
+ml_forecasting,Machine learning forecasting,https://www.data-science.lu/data-atlas/ml_forecasting/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+sequence_forecasting,Deep learning for sequential data,https://www.data-science.lu/data-atlas/sequence_forecasting/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+temporal_backtesting,Backtesting and temporal validation,https://www.data-science.lu/data-atlas/temporal_backtesting/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+forecast_accuracy,Forecast accuracy and benchmarking,https://www.data-science.lu/data-atlas/forecast_accuracy/,Unchanged,,1,1,0,0,Unchanged,None
+time_series_anomalies,Anomaly detection and structural breaks,https://www.data-science.lu/data-atlas/time_series_anomalies/,Maintenance,"intro_paragraphs, notes, seo",2,2,0,0,Unchanged,None
+python_basics,Python Basics,https://www.data-science.lu/data-atlas/python_basics/,Maintenance,"readings, seo",8,9,0,0,Unchanged,None
+python_advanced,Python Advanced,https://www.data-science.lu/data-atlas/python_advanced/,Unchanged,,3,3,0,0,Unchanged,None
+numpy,NumPy,https://www.data-science.lu/data-atlas/numpy/,Unchanged,,1,1,0,0,Unchanged,None
+pandas_sampling,Pandas & Sampling,https://www.data-science.lu/data-atlas/pandas_sampling/,Unchanged,,4,4,0,0,Unchanged,None
+pandas_advanced,Pandas Advanced,https://www.data-science.lu/data-atlas/pandas_advanced/,Unchanged,,3,3,0,0,Unchanged,None
+web_api_data_import,Web & API Data Import,https://www.data-science.lu/data-atlas/web_api_data_import/,Unchanged,,4,4,0,0,Unchanged,None
+matplotlib_seaborn,Matplotlib & Seaborn,https://www.data-science.lu/data-atlas/matplotlib_seaborn/,Unchanged,,4,4,0,0,Unchanged,None
+scipy,SciPy,https://www.data-science.lu/data-atlas/scipy/,Unchanged,,3,3,0,0,Unchanged,None
+statsmodels,Statsmodels,https://www.data-science.lu/data-atlas/statsmodels/,Unchanged,,1,1,0,0,Unchanged,None
+scikit_learn,Scikit-learn,https://www.data-science.lu/data-atlas/scikit_learn/,Unchanged,,2,2,0,0,Unchanged,None
+python_package_development,Python Package Development,https://www.data-science.lu/data-atlas/python_package_development/,Unchanged,,1,1,0,0,Unchanged,None
+python-overview,Python,https://www.data-science.lu/data-atlas/python-overview/,Unchanged,,3,3,0,0,Unchanged,None
+python-further,Further Reading,https://www.data-science.lu/data-atlas/python-further/,Unchanged,,0,0,0,0,Unchanged,None
+sql_basics,SQL Basics,https://www.data-science.lu/data-atlas/sql_basics/,Maintenance,"notes, readings, seo",5,6,0,0,Unchanged,None
+sql_advanced,SQL Advanced,https://www.data-science.lu/data-atlas/sql_advanced/,Unchanged,,10,10,0,0,Unchanged,None
+sql-overview,SQL,https://www.data-science.lu/data-atlas/sql-overview/,Unchanged,,1,1,0,0,Unchanged,None
+sql-further,Further Reading,https://www.data-science.lu/data-atlas/sql-further/,Unchanged,,0,0,0,0,Unchanged,None
+duckdb,DuckDB,https://www.data-science.lu/data-atlas/duckdb/,Unchanged,,7,7,0,0,Unchanged,None
+git_fundamentals,Git Fundamentals,https://www.data-science.lu/data-atlas/git_fundamentals/,Unchanged,,1,1,0,0,Unchanged,None
+git_intermediate,Intermediate Git,https://www.data-science.lu/data-atlas/git_intermediate/,Unchanged,,2,2,0,0,Unchanged,None
+git-overview,Git,https://www.data-science.lu/data-atlas/git-overview/,Unchanged,,1,1,0,0,Unchanged,None
+git-further,Further Reading,https://www.data-science.lu/data-atlas/git-further/,Unchanged,,0,0,0,0,Unchanged,None
+notebook_publication,From Notebook to Web Publication,https://www.data-science.lu/data-atlas/notebook_publication/,Maintenance,"intro_paragraphs, notes, readings, seo",6,7,0,0,Unchanged,None
+scientific_publishing,Scientific Publishing and HTML Generation,https://www.data-science.lu/data-atlas/scientific_publishing/,Maintenance,"notes, readings, seo",5,6,0,0,Unchanged,None
+cms_architectures,CMS and Web Publishing Architectures,https://www.data-science.lu/data-atlas/cms_architectures/,Unchanged,,6,6,0,0,Unchanged,None
+report_integration,Integrating Static and Dynamic Reports,https://www.data-science.lu/data-atlas/report_integration/,Maintenance,"notes, readings, seo",5,6,0,0,Unchanged,None
+browser_analytics,Browser-Based Analytical Applications,https://www.data-science.lu/data-atlas/browser_analytics/,Unchanged,,9,9,0,0,Unchanged,None
+parquet_dashboard_performance,Parquet and Dashboard Performance,https://www.data-science.lu/data-atlas/parquet_dashboard_performance/,Unchanged,,11,11,0,0,Unchanged,None
+embedded_bi,Embedded Business Intelligence,https://www.data-science.lu/data-atlas/embedded_bi/,Unchanged,,5,5,0,0,Unchanged,None
+enterprise_integration,Enterprise Integration and Authentication,https://www.data-science.lu/data-atlas/enterprise_integration/,Unchanged,,7,7,0,0,Unchanged,None
+report_migration,Report Migration and Deployment,https://www.data-science.lu/data-atlas/report_migration/,Unchanged,,5,5,0,0,Unchanged,None
+publishing-overview,Data Publishing & CMS Integration,https://www.data-science.lu/data-atlas/publishing-overview/,Maintenance,"readings, seo",4,5,0,0,Unchanged,None
+publishing-further,Further Reading,https://www.data-science.lu/data-atlas/publishing-further/,Unchanged,,0,0,0,0,Unchanged,None
+tools-overview,Tools,https://www.data-science.lu/data-atlas/tools-overview/,Maintenance,seo,1,1,0,0,Unchanged,None
+other-tools,Tool directory,https://www.data-science.lu/data-atlas/other-tools/,Unchanged,,0,0,0,0,Unchanged,None
+data_disciplines,Data Disciplines,https://www.data-science.lu/data-atlas/data_disciplines/,Maintenance,"intro_paragraphs, notes, readings, seo",1,2,0,0,Unchanged,None

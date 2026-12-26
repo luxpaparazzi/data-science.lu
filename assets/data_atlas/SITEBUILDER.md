@@ -1,8 +1,80 @@
-# Data Atlas v254 · Sitebuilder instructions
+# Data Atlas v259 · Sitebuilder handoff
 
-## v254 · Further Reading and tool references
+The page builder integrates this content into the existing static Quarto site. The package reader and generated fragments provide the reference output. The editorial manual belongs to the Atlas author. Technical integration must preserve the project objectives.
 
-The hosted reader previously added catalogue references to every article and generated a parent link below each card. The packaged reader added a From row and a Tools list. Use the same rules in both readers, the static generator and any cached article templates. The reference implementation is atlas-reader.js and atlas-reader.css. Keep all v253 benchmark behaviour.
+## v259 implementation and release checks
+
+Place Data Fundamentals directly after Data Disciplines and before Data Science. Use the clickable chapter landing for the beginner’s guide and one child for history. Use catalogue order including the first chapter at order 0. Do not generate a third section URL. Keep the title, subtitle and official artwork once per topic. Use the supplied map percentages for the active orientation. Include both topics in search, sequential reading, breadcrumbs, sharing, sitemap and the New feed. Preserve reciprocal links from the overview, databases, relational modelling, SQL basics and visualisation principles.
+
+- /data-atlas/data_fundamentals/ uses explorer.kind fundamentals. Check the noon cell, both readers, the new loan, zero versus missing and Reset.
+- /data-atlas/history_of_data/ uses explorer.kind history. Check all six links, five historical sources, the punched-card answer and Reset.
+
+Render both explorers after the explanation with the same component contract below. Do not restrict the renderer to the previous three kinds. Keep the updated JS and CSS together. Neither page needs a runtime download or a population study link.
+
+1. Deploy infographics.json, derived fragments and the updated viewer, standalone, social and Pinterest assets together. Replace cached files at their existing paths. Preserve the 210 previous canonicals and their anchors. Add the two below for 212 total. Keep the full print edition from v257. Reviews, history and quality checks stay outside public routes.
+2. Load atlas-explorers.js once as an external classic script with defer. Keep atlas-explorers.css beside it. Copy both into the same public asset folder. The component resolves its stylesheet from the script URL and isolates styles in an open shadow root. No package installation, backend, worker, remote data or SQL engine is needed for the three simulations.
+3. For each catalogue explorer, create one atlas-explorer element. Assign data-kind from explorer.kind and data-config using JSON.stringify(explorer) through setAttribute. Escape the whole attribute when templating raw HTML. Never accept configurations from URL input. The packaged atlas-reader.js shows the reference integration. Reuse an existing element when hydrating. Keep the static text and image present for readers without JavaScript.
+
+| Catalogue location | Placement | Check |
+| --- | --- | --- |
+| duckdb → duckdb_sections with anchor duckdb-storage → explorer | After the body and before concept links | Switching queries highlights 2, 3 and 1 fields. The Ward A means are 30.00 and 60.00 years. |
+| group_comparisons_reverse → explorer | After the explanation and before the workflow | Observed 63.00% and 77.00% become 75.00% and 65.00% with equal weights. |
+| git_fundamentals → explorer | After the explanation and before the workflow | Commit immediately saves 2025. Reset, stage and commit saves 2026. |
+
+4. Retain the actual DuckDB-Wasm exercises, implementation links, benchmark and current theme preferences. Use the neutral resource name for the statistical test video and keep source_title verbatim for provenance. Replace the decorative art across every output, including the Tools overview and the nested DuckDB graphic records. Keep labels and figures meaningful at both widths.
+5. Test direct loading, keyboard operation, narrow screens, switching pages and Back. The component must mount once and have no impact on the code editor or preferences. Run python -B quality-checks/verify-v259.py with CHROMIUM set, followed by the standing project checks. Repeat these scenarios in the generated Quarto site.
+
+### Release record
+
+Only data_fundamentals and history_of_data are new on 26.12.2026. Preserve all earlier dates and entries. Treat added navigation links as navigation only. Preview the publication diff before IndexNow submission. Expect two new URLs from this package. Investigate unrelated changes separately and preserve the existing manifest.
+
+For fingerprints, include each reviewed explorer's instructional task and example data, including the nested DuckDB entry. Exclude styling, asset regeneration and equivalent implementation changes. Compare with the last processed production deployment. If the schema changes, migrate the previous baseline first. Only the three educational changes are new candidates from this release. Deduplicate prior submissions and preserve unrelated pending changes. Never submit the entire site for this update.
+
+## Website patch for the shared renderer
+
+The default-branch version of `atlas/runtime/atlas-render-parts.js` examined for the v257 handoff still built cards from all notes, repeated inline notes and added tool references, group counts and Topic backlinks to Further Reading. The catalogue alone cannot correct this. The focused diff in `website-changes/atlas/evidence-and-readings.patch` was checked against Git blob `f065e54059531f6b9435566038a2bf7f983b4068`.
+
+From the website root, use `git apply --check` with that diff first. Apply it only to matching code. If your working tree has moved on, port the relevant changes, preserving intervening work. Keep one implementation in the static and hydrated readers. Load `website-changes/assets/atlas-evidence.css` after the theme, scoped to the Atlas. Confirm real links use the host route and fragment resolver. Keep the eight mini plots once each. If an equivalent renderer is already installed, compare outcomes before merging.
+
+Copy `website-changes/atlas/evidence_test.mjs` to `atlas/` and run `node --test atlas/evidence_test.mjs` against the integrated module and current catalogue. It exercises only the shared rendering routines. The diff leaves unrelated website modules alone. The broader checklist below still applies. Recheck the full site after merging, especially topic links, browser history and the print download.
+
+## Claims and original quotations
+
+- The catalogue decides where the panel helps. Render one initially closed native `details` with the summary **Claims / Citations** only for pages with `notes[].placement` equal to `claims`. Display `claims_heading` and then the separate `claims_context` as ordinary Atlas prose. Keep each quotation in its own paragraph in source order. Never infer a panel from a reference list. Leave terminology in Data Disciplines intact when sources disagree.
+- Each quotation has `quote: true`, verbatim text and exactly one entry in `sources`. Use the escaped text between typographic double quotation marks inside an italic element. On the following line keep the adjacent italic bracketed credit, with the entire escaped `label` linked to the supplied `url`, including its fragment. The label gives author, title and locator. Retain all of it on a phone. Make the brackets, link and quotation italic. Ensure theme styling cannot turn the credit upright. Never truncate names or silently join two passages.
+
+```html
+<span class="quotation">
+  <em class="verbatim">“{escaped text}”</em>
+  <small class="sourceNote"><em>[<a href="{escaped url}">{escaped label}</a>]</em></small>
+</span>
+```
+
+- Place an `inline` note inside the indicated explanation paragraph. The value `after = -1` selects the summary. Other values select the original zero-based paragraph index. Preserve the 21 entries in `intro_paragraphs` as ordinary body text in static introductions, using the same index convention. Reuse an existing paragraph when already present. Unquoted text is Atlas guidance with an empty source list. Never append a bundle of credits to an existing paragraph. Link a `resource_links` target only on its named words, as on Open Data and SDMX. Escape text, labels and URLs. Keep internal flags hidden.
+- Keep ordinary background material in the page’s Readings. Render each study topic reading as its own descriptive list item with a provider after the body. Preserve the study fragment. Keep product links, APIs, method references and courses distinct from quotations. Copy the supplied JSON-LD. Only the URL of each quoted passage belongs in `citation`. Omit that field elsewhere.
+- Reject an incomplete citation in the build. Refer it back for source verification. Never turn a summary into direct speech. Use the same rule for future print material. Test the attribution and destination together.
+
+## Acceptance on the merged website
+
+Check at 390 and 1380 px, keyboard navigation, direct entry, Back, reload, search and hydration. This release has 10 panels with 16 passages, one inline quotation, 63 ordinary inline explanations, two functional links and four separate study readings. These totals describe this release alone. On Business Intelligence the opposing IBM and AWS positions have separate credits. On Data Analytics the authors’ words are separate from the Atlas explanation. On Hypothesis Testing the statement goes to PDF page 4 and the practical question about minutes is outside the quotation. Automated Reporting keeps the refresh example. Temporal visualisation gives date-axis advice once.
+
+Run `python -B quality-checks/verify-v257.py` and `python -B quality-checks/verify-project.py --browser` in the package with Playwright, Pillow, PyMuPDF and CHROMIUM set. Repeat the checks against the actual hosted renderer before release. At the merged website root, run `node --test atlas/population-demo_test.js` with the existing `assets/population-study.js` present. The share-dialog test needs this site file. Also run the static rendering and benchmark tests identified in `website-changes/README.md`. The seven population wrapper tests passed locally when the existing study script was included. Confirm the full site after integration.
+
+## Display preferences
+
+Use the ordered display_preferences list for the sidebar, independently of sections and example languages. Map External resources to the existing hosted resource checkbox. Restore saved choices by name, ignoring retired choices. Default Tools from its section setting only on first use. These are preferences for automatic opening. A closed disclosure must remain accessible. Shell, HTML, HTTP and JavaScript stay available locally. Prefer the first task_label in the group as its summary and retain the actual language inside it. Keep Git under Git even when the code language is Shell. Do not alter section IDs, example indices, editor buffers, runner selection, file registration or share state. Never add a global checkbox solely because a new snippet uses a technology.
+
+## Tools and DuckDB
+
+1. Rebuild the static and hydrated readers from the same infographics.json. Keep the existing Tools routes and all six DuckDB anchors. The Tools overview now has five families plus the directory. Use the new hotspots for each orientation. DuckDB follows SQL. Show Query execution and Database comparison. Indent File access and Performance beneath DuckDB-Wasm.
+2. Render each duckdb_sections heading once. Where graphic exists, immediately render its path, portrait.path at 680 px and below, image_alt and dimensions. Use graphic.png_path and graphic.share_path for the two downloadable files and graphic.social.image_path and graphic.pinterest.image_path for social and Pin downloads. Copy the nested assets too. Keep inline artwork distinct from the titled exports. Resolve package paths under /assets/data_atlas/. Preserve all paths in the offline edition.
+3. Follow the graphic with the body, concept_links and example_ids in order. Resolve each concept_links target to its catalogue route and use label for link text. Avoid separate cards for these links. Support the scoped du-costs table, a horizontal scroll area for the table alone and the single inline benchmark. Use the same template for initial HTML and client navigation. Keep syntax highlighting, existing SQL runners, settings, reset and the two dashboard destinations. Keep Wasm loading under pagebuilder control.
+4. Honour optional tool_catalogue.lesson_anchor after resolving lesson_id. Both the directory and Further Reading must take DuckDB-Wasm to /data-atlas/duckdb/#duckdb-wasm. Leave ordinary DuckDB links at the chapter start. Reload the artwork for the ten other revised lessons and update search and menu caches.
+5. Check every fragment, including direct entry, back navigation and reload. Test desktop and phone layouts, the seven image sets and all four browser SQL exercises. Run quality-checks/verify-v256.py from the package root with Playwright, Pillow and CHROMIUM set. Repeat the checks in the deployed template before publishing. The ZIP tests cover the bundled reader.
+
+## Further Reading and tool references
+
+The hosted reader previously added catalogue references to every article and generated a parent link below each card. The packaged reader added a From row and a Tools list. Use the same rules in both readers, the static generator and any cached article templates. The reference implementation is atlas-reader.js and atlas-reader.css. Keep both inline benchmark viewers.
 
 1. In atlas/runtime/atlas-render-parts.js and its static equivalent, remove the per-topic branch that appends reference_url, tool.readings and feature_url. Only the full tool directory may list general product references. Main topics keep their own Tools sections. Render explicitly selected documentation from readings once, alongside the other readings. Hide empty resource columns. Keep provider names, access information, book chapters and relevant code documentation.
 2. In every Further Reading article, omit the Tools table or disclosure, Tool references, Topic or From row, automatic parent link, related_lessons and related_topics lists. Never infer replacements from the directory. Keep lesson_id for ownership, navigation and validation only. Keep the existing 158 IDs, fragments and direct routes. Opening an article should reveal its External resources. Preserve examples, applications, study links outside these articles and all original readings.
@@ -11,11 +83,7 @@ The hosted reader previously added catalogue references to every article and gen
 5. For each nonempty group in gap.group_order, output a semantic h2.studyGroup containing only the group name. Omit counts entirely, including count spans and pseudo-elements. Keep chapter-specific headings such as Time Series Analysis & Forecasting. Use bold dark blue (#153952) on a pale blue band (#e1edf6) with a 5 px teal left border, 25 px type on desktop and 21 px at 700 px and below. Retain h3 for topic titles. Allow wrapping.
 6. Rebuild static pages and the client reader together. Test direct navigation, reload and Back. Check SQL transactions and rollback, Linear programming, Network centrality, Apache Superset, DuckDB and both benchmark viewers at desktop and mobile widths. Verify the MariaDB FAQ appears only in the directory. Run quality-checks/verify-v254.py with CHROMIUM pointing to Chromium and repeat the same checks against hosted templates before release.
 
-### Publication review for v254
-
-All changes are resource curation, crosslinks, presentation, integration or checks. No new or substantively updated topics, changed calculations, new exercises, moved pages or deleted URLs. Preserve dates, summaries, blog, sitemap and canonical URLs. No IndexNow submission is due from this release. Preserve independent pending production changes. The print edition excludes Further Reading and is unchanged.
-
-## v253 · Inline benchmarks and related links
+## Inline benchmarks and related links
 
 Apply this to both the generated HTML and the client renderer. The reference implementation is in atlas-reader.js and atlas-reader.css. Adapt the selectors to the hosted article container. Deploy both benchmark viewers with their matching CSS, JavaScript and companion assets.
 
@@ -27,11 +95,7 @@ Apply this to both the generated HTML and the client renderer. The reference imp
 - Use ordinary descriptive links for navigation, source files and downloads. Show each destination once per context. Preserve different report modes and settings. Reserve buttons for actions. Keep visible keyboard focus.
 - Run quality-checks/verify-v253.py with Python Playwright and CHROMIUM set to Chromium. Repeat on the hosted build at 390 and 1380 px. Check all ten panels, deep links, saved results, reopening, the quick run and reset. Run the website contract tests in the sitebuilder project.
 
-### Release audit against v252
-
-All 210 catalogue entries are unchanged. No new or substantively changed lessons, measurements or conclusions. No publication date, blog, sitemap lastmod, structured date or IndexNow updates arise from this work. Preserve pending changes since the last successful production deployment. Earlier release decisions below refer only to their named baselines.
-
-## Retained v252 integration requirements
+## Workflows and navigation
 
 Apply these rules to all Atlas routes and translated wrappers. The catalogue remains authoritative. Deploy its matching static fragments, reader, styles, demo files and runtime adapter together.
 
@@ -53,19 +117,13 @@ Use only the sitemap date. Resolve editorial.sitemap_lastmod_on when present, ot
 
 Use regular 0.75rem text with adequate contrast, right aligned on the title row where it fits and below on mobile. Keep heading focus for assistive technology. Suppress the inset outline only on static route headings with tabindex=-1. Preserve visible focus on all controls, links and expandable summaries. Remove stale injected headings when hydrating. Compare the 140 visible dates and 70 omissions with the 210 canonical sitemap records.
 
-### Publication review
-
-Against v251, DuckDB is the only major update. Preserve creation on 25.12.2026 and use 26.12.2026 for the new browser query and explanation. Keep a single updated blog entry. No new or removed canonical pages. The contextual links summarise existing methods. Navigation, styling, date formatting, generated files and documentation alone have no publication effect. Keep the full sitemap and existing Google Search Console integration.
-
-Compare page-level teaching fields against the last successful production deployment on indexnow-state. Preserve pending changes and migrate the prior baseline before changing field selection. Review new substantive exercises and results. Exclude generated markers, context navigation, link targets, style and labels. Do not hash the catalogue or a complete lesson. Hold unexpected mass changes for diagnosis. Submit only qualifying URLs after successful deployment. This ZIP does not deploy or notify search engines.
-
 ## Tools navigation
 
 Use the Tools groups in infographics.json in order. Python, SQL, DuckDB, Git and Data Publishing & CMS Integration are siblings. The Tool directory follows them. DuckDB must be visible with SQL collapsed. Its existing lesson is the group landing_page (landing = duckdb). Render the full lesson even when infographics is empty. Do not skip empty groups with a landing page or repeat DuckDB as a child.
 
-Render anchored duckdb_sections by menu_title, preserving the existing canonical /data-atlas/duckdb/ page. Keep Columnar storage, Database systems, Python & Pandas and DuckDB-Wasm under DuckDB. Indent Atlas files and Performance below DuckDB-Wasm. The anchors in order are duckdb-storage, duckdb-systems, duckdb-python-pandas, duckdb-wasm, duckdb-files and duckdb-performance. Use /data-atlas/duckdb/# plus the anchor on the hosted site and # plus the anchor offline. On click, direct URL, reload or history navigation expand the group and scroll to the requested heading. Do not create additional articles or dates for anchors.
+Render anchored duckdb_sections by menu_title, preserving the existing canonical /data-atlas/duckdb/ page. Keep Query execution, Database comparison, Python & Pandas and DuckDB-Wasm under DuckDB. Indent File access and Performance below DuckDB-Wasm. The anchors in order are duckdb-storage, duckdb-systems, duckdb-python-pandas, duckdb-wasm, duckdb-files and duckdb-performance. Use /data-atlas/duckdb/# plus the anchor on the hosted site and # plus the anchor offline. On click, direct URL, reload or history navigation expand the group and scroll to the requested heading. Do not create additional articles or dates for anchors.
 
-Check the desktop sidebar, mobile menu, Tools overview, breadcrumbs and search. Use Tools → DuckDB and keep /data-atlas/duckdb/ canonical. Keep SQL Basics and SQL Advanced under SQL. Rebuild navigation from the catalogue and invalidate stale menu caches. The PDF index and bookmarks must show DuckDB at SQL's level and DuckDB-Wasm underneath.
+Check the desktop sidebar, mobile menu, Tools overview, breadcrumbs and search. Use Tools → DuckDB and keep /data-atlas/duckdb/ canonical. Keep SQL Basics and SQL Advanced under SQL. Rebuild navigation from the catalogue and invalidate stale menu caches. For the next full print rebuild use the same hierarchy for the PDF index and bookmarks.
 
 
 
@@ -73,9 +131,9 @@ The hosted pagebuilder owns module loading. Use the ZIP reader as a reference an
 
 ## 1. Render the chapter in catalogue order
 
-Use infographics.json as the only editorial source. Render duckdb.heading, lead, concept artwork, explanation and duckdb_sections in source order. The main artwork uses 1540 × 526 and the narrow version 400 × 717. Keep the introduction, diagram and comparison together. Use “Pandas” in this chapter’s visible prose. Keep imports, package names, commands, URLs and identifiers case-sensitive.
+Use infographics.json as the only editorial source. Render duckdb.heading, lead, concept artwork, explanation and duckdb_sections in source order. The main artwork uses 1500 × 570 and the narrow version 500 × 1400. Keep the introduction, diagram and comparison together. Use “Pandas” in this chapter’s visible prose. Keep imports, package names, commands, URLs and identifiers case-sensitive.
 
-Each duckdb_sections entry contains a title, an authored body fragment and optional example_ids. Render the title as a section heading. Sanitize the trusted build-time body fragment with the site's markup allowlist, preserving paragraphs, headings, tables, classes, spans, pre, code, emphasis and internal links. Resolve #browser_analytics through the Atlas route resolver. Resolve #duckdb-wasm to the existing subsection. Keep the two dashboard links in the contextual panel. Preserve the chart bar widths and colours with scoped CSS or safe numeric presentation attributes. Do not execute user HTML. Keep the explanatory tables legible in a narrow container. Use duckdb/reader.css as the scoped style reference and adapt #content to the host container.
+Use each duckdb_sections title, supplied graphic, body fragment, concept links and optional example_ids in that order. Render the title as a section heading. Sanitize the trusted build-time body fragment with the site's markup allowlist, preserving paragraphs, headings, tables, classes, spans, pre, code, emphasis and internal links. Resolve #browser_analytics through the Atlas route resolver. Resolve #duckdb-wasm to the existing subsection. Keep the two dashboard links in the contextual panel. Keep the two benchmark scales in the supplied graphic. Do not execute user HTML. Keep the explanatory tables legible in a narrow container. Use duckdb/reader.css as the scoped style reference and adapt #content to the host container.
 
 For each example_ids list, render the referenced examples directly under its section. Keep each example's original catalogue index and ID. Do not render a second generic example list. Keep the Python and JavaScript sections separate. The SQL IDs appear in this order.
 

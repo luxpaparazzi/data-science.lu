@@ -1,5 +1,5 @@
 <h1>Machine learning forecasting</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>A multi-step forecast can feed predictions into later steps, estimate a model per horizon or predict all horizons jointly.</p>
-<div class="shortEvidence"><p>Direct forecasting can use a separate model per horizon. <small class="sourceNote">[<a rel="noopener noreferrer" href="https://skforecast.org/latest/user_guides/direct-multi-step-forecasting">skforecast · Multi-step time series forecasting</a>]</small></p></div>
+<p>Choose the horizon strategy. Recursive prediction repeatedly applies one fitted one-step model, feeding predictions back as lags. Direct prediction fits a separate mapping for each horizon. A multi-output model predicts a vector of future values in one call.</p>
 <section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Train a predictor on lagged values and known calendar features.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Test on later dates using the required forecast horizon.</dd></dl></section>

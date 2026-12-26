@@ -66,3 +66,15 @@
  #content .du-unit .snippet:has([data-demo="patients"])>:is(.codehead,.exampleGuide,.inputs,.snippetStatus,.interpretation){grid-column:1/-1}
  #content .du-unit .snippet:has([data-demo="patients"]) .liveDuck{grid-column:2;background:white;min-width:0}
 }
+
+.du-unit .du-graphic{margin:.8rem 0 1rem}
+.du-unit .du-graphic img{width:100%;height:auto;display:block;aspect-ratio:1500/570}
+.du-graphic figcaption,.du-links{font-size:.92rem;margin:.5rem 0 .85rem;color:#315266;line-height:1.75}
+.du-graphic figcaption{text-align:right}
+.du-costs{max-width:100%;overflow:auto}
+.du-costs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.du-costs :is(td,th){padding:.55rem .65rem;text-align:right;white-space:nowrap;border-bottom:1px solid #c7dce5}
+.du-costs th:first-child{text-align:left}
+.du-costs thead{background:#deeff5}
+.du-costs tr:nth-child(2){background:#efeafa}
+@media(max-width:680px){.du-unit .du-graphic img{aspect-ratio:500/1400;max-width:500px;margin:auto}}

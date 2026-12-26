@@ -1,3 +1,9 @@
+## v256 · Tools and DuckDB
+
+See the [v258 integration checklist](../SITEBUILDER.md) for the three local teaching interactions. Keep the existing DuckDB-Wasm demo, real SQL runtime and benchmark separate from the simulated column selection. Apply the three editorial decisions only against the verified deployment history.
+
+Follow the [current integration checklist](../SITEBUILDER.md) for all nested artwork, concept links and the DuckDB-Wasm fragment. Preserve the existing browser runner and report routes.
+
 ## v253 · Inline benchmarks and related links
 
 Apply this to both the generated HTML and the client renderer. The reference implementation is in atlas-reader.js and atlas-reader.css. Adapt the selectors to the hosted article container. Deploy both benchmark viewers with their matching CSS, JavaScript and companion assets.

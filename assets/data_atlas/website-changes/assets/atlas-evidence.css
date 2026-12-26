@@ -1,0 +1,15 @@
+/* Include after the website theme in the Atlas bundle. */
+.quotation {display:block;margin:.65em 0;overflow-wrap:anywhere}
+.quotation .sourceNote {display:block;margin-top:.18em;font-size:.81em;line-height:1.45}
+.quotation .verbatim, .quotation .sourceNote, .quotation .sourceNote em,
+.quotation .sourceNote a {font-style:italic}
+.claims .claimsContext {margin-top:.45em}
+.claims > div {padding:1em 1.15em .25em;background:#f6fafb;color:#163849}
+.claims > div > strong {font-size:1.08em}
+.claims p {margin:.65em 0 1em;border-left:3px solid #93c7c1;padding-left:.9em}
+.studyReadings {margin:.5em 0;padding-inline-start:1.2em;overflow-wrap:anywhere}
+.studyReadings li+li {margin-top:.35em}
+.nextstudy .miniPlot {display:block;width:100%;max-width:560px;height:auto}
+.nextstudy h2.studyGroup {display:block;background:#e1edf6;color:#153952;font-size:25px;font-weight:700;line-height:1.28;padding:.7rem 1rem;margin:2rem .7rem .75rem;border:0;border-left:5px solid #087c79;border-radius:.35rem;break-after:avoid;overflow-wrap:anywhere}
+.nextstudy h2.studyGroup:first-child {margin-top:.7rem}
+@media (max-width:700px){.nextstudy h2.studyGroup{font-size:21px}}

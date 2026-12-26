@@ -2,6 +2,15 @@
 
 ## Purpose and structure
 
+### Mandatory file access and reload rule
+
+- **Never use Git, shell indirection, session logs, generated copies or guessed paths to read project files.** Open and edit workspace files directly with the workspace file tools.
+- **Never use session logs or transport logs to investigate ordinary project behavior.** Read the actual source, catalogue, test, CSS or script in the workspace.
+- **For every Atlas update, render first with the verified full Quarto workflow, wait for it to complete, then reload the shared Atlas preview.** Reload means regenerate and republish the Atlas preview, not merely call a browser reload on an unchanged tab.
+- **Do not stop at a browser reload, metadata check or partial render.** Verify the changed catalogue content in the generated files and in the live page after the render finishes.
+- Git and shell commands are for git status, diffs and explicitly needed build/test commands only; they are not file-reading tools.
+-  Always write clean code, which can be easily read by humans, add comments in all your scripts which help understand the workflow and operations done, JS is not alwayss easy to read. Use functions with meaningful names.
+- Do not overfit, make clean adjustements which will work for future content without having to fix again and agains
 - This is a multilingual Quarto educational site about the world of data, from roles and methods to tools and real-world analysis. Write concise, visitor-facing explanations.
 - The Data Atlas is published at `/data-atlas/` and as direct, indexable `/data-atlas/<topic>/` pages generated from `assets/data_atlas/infographics.json`. Site-owned sources, builds and tests live in `atlas/`; post-render publication uses `data-atlas/index.qmd` as the Quarto site shell. Preserve legacy fragments, topic links and browser history. Follow the relevant supplied conventions in `assets/data_atlas/AGENTS.md`.
 - Keep site-authored static styles in CSS files; Atlas reader, integration, example and setup-editor styles live in `atlas/runtime/` and are published alongside the reader. Calculated layout values may remain dynamic.

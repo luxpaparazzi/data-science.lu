@@ -94,5 +94,5 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
     return heading + body;
   }).join("");
   const root = all[0];
-  return `<div class="atlas-tree-group" role="heading" aria-level="1">${item(root)}</div>` + branches;
+  return `<div class="atlas-tree-group atlas-tree-root" role="heading" aria-level="1">${item(root, "Data Disciplines")}</div>` + branches;
 }

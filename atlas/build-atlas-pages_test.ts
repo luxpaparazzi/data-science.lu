@@ -247,11 +247,12 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
         !firstHtml.includes('href="/assets/atlas-page.css?v=')) {
       throw new Error("The prototype must use the existing Atlas layout without Quarto's margin-grid placement");
     }
-    if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display:</span>') ||
+    if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display</span>') ||
         !firstHtml.includes('id="prefs" role="group" aria-labelledby="atlas-display-label"') ||
         !firstHtml.includes('value="Tools"> Tools</label>') ||
-        !firstHtml.includes('value="External resources" aria-label="External sources"> Ext.Sources</label>') ||
+        !firstHtml.includes('value="External resources" aria-label="External sources"> Sources</label>') ||
         firstHtml.includes('value="Publishing"> Publishing</label>') ||
+        !firstHtml.includes('value="JavaScript"> JS</label>') ||
         !firstHtml.includes('value="Shell"> Shell</label>')) {
       throw new Error("The Atlas display controls must use the current section technologies");
     }

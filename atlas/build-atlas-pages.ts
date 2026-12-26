@@ -479,7 +479,7 @@ ${
 <div class="atlas-view">
 <main><aside id="panel"><div class="atlas-sidebar-header"><h1>The Data Atlas</h1>
 <button id="toggle" type="button" aria-label="Expand or collapse all topics" title="Expand or collapse all topics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path></svg></button>
-<button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><div id="prefs" role="group" aria-labelledby="atlas-display-label"><span id="atlas-display-label" class="atlas-display-label">Display:</span>
+<button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><div id="prefs" role="group" aria-labelledby="atlas-display-label"><span id="atlas-display-label" class="atlas-display-label">Display</span>
 <div id="choices">${
       displayOptions.map((option) =>
         `<label><input type="checkbox" value="${escape(option)}"${
@@ -487,7 +487,11 @@ ${
             ? ' aria-label="External sources"'
             : ""
         }> ${
-          escape(option === "External resources" ? "Ext.Sources" : option)
+          escape(option === "External resources"
+            ? "Sources"
+            : option === "JavaScript"
+              ? "JS"
+              : option)
         }</label>`
       ).join("")
     }</div></div>

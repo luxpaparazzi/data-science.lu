@@ -965,13 +965,13 @@ function setupDocuments(download) {
         prev.disabled = i === 0;
         next.disabled = i === result.length - 1;
         next.textContent = 'Next';
-        label.textContent = 'Exercise ' + (i + 1) + ' of ' + result.length;
+        label.textContent = 'Example ' + (i + 1) + ' of ' + result.length;
         $('work').dataset.exercise = i + 1;
         align(result[i], 14);
       }
       const prev = button('Previous', () => step(current - 1));
       prev.disabled = true;
-      const next = button('Start exercise 1', () => step(current + 1));
+      const next = button('First example', () => step(current + 1));
       const label = document.createElement('span');
       label.textContent = 'Introduction';
       bar.append(label);
@@ -980,7 +980,7 @@ function setupDocuments(download) {
         delete $('work').dataset.exercise;
         prev.disabled = true;
         next.disabled = false;
-        next.textContent = 'Start exercise 1';
+        next.textContent = 'First example';
         label.textContent = 'Introduction';
         res.defaultView.scrollTo(0, 0);
       });

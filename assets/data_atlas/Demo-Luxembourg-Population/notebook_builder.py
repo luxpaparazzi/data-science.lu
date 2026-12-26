@@ -1,4 +1,4 @@
-"""Synchronise the shared exercises, execute trusted project cells and export saved views.
+"""Synchronise the shared examples, execute trusted project cells and export saved views.
 
 Run from the demo folder with the same dependencies as the notebooks. The DS/ML
 Python source contains all numbered steps, including the final dashboard.
@@ -63,7 +63,7 @@ def project_examples(catalogue):
 
 
 def synchronise(book, entries):
-    """Keep the original file order and all post-project exercises."""
+    """Keep the original file order and all post-project examples."""
     cells = book.cells
     inputs = [i for i, cell in enumerate(cells) if cell.cell_type == "code"]
     for number, (subject, example) in enumerate(entries, start=1):
@@ -81,7 +81,7 @@ def synchronise(book, entries):
             if supplement and supplement not in explanation:
                 explanation += "\n\n" + supplement
         intro.source = (
-            f'{prefix}{example["title"]}\n\n{explanation}\n\n[Atlas exercise]({url})'
+            f'{prefix}{example["title"]}\n\n{explanation}\n\n[Atlas example]({url})'
         )
         result.source = "**Interpretation** — " + example["interpretation"]
         setup = example["setup"].strip()

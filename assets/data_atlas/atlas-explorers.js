@@ -4,7 +4,7 @@
   const css = new URL('atlas-explorers.css', document.currentScript.src).href;
   const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   function fundamentals(root,c){
-    const history=c.kind==='history';
+
     root.innerHTML='<link rel="stylesheet" href="'+esc(css)+'"><article class="fund"><h3>'+esc(c.title)+'</h3></article>';
     const box=root.querySelector('article');
     const add=(parent,tag,text='',cls='')=>{
@@ -12,7 +12,7 @@
       el.textContent=text;el.className=cls;parent.append(el);return el;
     };
     const resetters=[];
-    function exercise(parent,title,prompt,labels,run,initial=-1){
+    function illustration(parent,title,prompt,labels,run,initial=-1){
       const part=add(parent,'section');
       if(title)add(part,'h4',title);
       add(part,'p',prompt);
@@ -29,16 +29,17 @@
     function grid(parent,title,cols,rows,active){
       const t=add(parent,'table');add(t,'caption',title);
       const head=t.createTHead().insertRow();
-      cols.forEach((name,j)=>{let th=add(head,'th',name,active(-1,j)?'lit':'');th.scope='col'});
+      cols.forEach((name,j)=>{let th=add(head,'th',name,active(-1,j)?'lit':'');th.scope='col';if(['Books','Readers','Loans'].includes(title)&&(j===0||title==='Loans'))add(th,'small',title==='Loans'?'Foreign key':'Primary key',title==='Loans'?'foreign':'primary')});
       const body=t.createTBody();
       rows.forEach((row,i)=>{const tr=body.insertRow();row.forEach((v,j)=>add(tr,'td',v,active(i,j)?'lit':''))});
     }
-    if(history){
-      exercise(box,'','Which tool could automate the tally of millions of census answers in 1890?',c.controls,n=>c.feedback[n]);
-    }else{
+    {
       const pair=add(box,'div','','fundPair');
-      exercise(pair,'What does 37.5 mean?','Pick a unit. The number stays the same.',['°C','km','kg'],n=>['37.5 °C · Air temperature at noon.','37.5 km · Distance cycled today.','37.5 kg · Mass of a parcel.'][n],0);
-      exercise(pair,'Inside a weather table','Highlight part of the table.',['Row','Column','Value','ID'],(n,view)=>{
+      const units=add(pair,'section');
+      add(units,'h4','Value and unit');
+      add(units,'p','The same number can describe different quantities. The unit identifies what was measured.');
+      grid(units,'One value, three meanings',['Value','Meaning'],c.units,()=>false);
+      illustration(pair,'Anatomy of a data table','The selection highlights the corresponding part of the table.',['Row','Column','Value','ID'],(n,view)=>{
         view.replaceChildren();
         grid(view,'Three readings',['ID','Time','Air (°C)'],c.values,(i,j)=>[i===1,j===2,i===1&&j===2,j===0][n]);
         return ['One row records a single observation.','One column holds the same attribute for each observation.','This cell holds the noon reading of 23 °C.','Each reading has a unique identifier.'][n];
@@ -52,16 +53,23 @@
         grid(view,'Books',['ID','Title'],c.books.map((s,i)=>['B'+(i+1),s]),i=>loans[i]===n);
         return c.readers[n]+' has borrowed '+c.books.filter((s,i)=>loans[i]===n).join(' and ')+'.';
       }
-      const library=exercise(box,'Be the librarian','Choose a reader. Trace the matching IDs across the tables, then lend that reader the last book.',c.readers,draw,0);
-      const lend=add(library.part,'button','Lend '+c.books.at(-1));
+      const library=illustration(box,'Relationships between tables','Selected reader and linked loans. Each loan connects one reader to one copy.',c.readers,draw,0);
+      const lend=add(library.part,'button','Add loan · '+c.books.at(-1));
       lend.onclick=()=>{
         if(loans.length>=c.books.length)return;
         loans.push(reader);lend.disabled=true;
-        library.msg.textContent=draw(reader,library.view)+' Only Loans gained a row.';
+        library.msg.textContent=draw(reader,library.view)+' The new transaction adds one record to the Loans table.';
       };
       resetters.unshift(()=>{loans.length=c.loans.length;lend.disabled=false});
       add(library.part,'p','The reader ID is a primary key in Readers. It identifies one person. In Loans it is a foreign key that points back to that person. Each book ID identifies one physical copy.');
-      exercise(box,'Spot the missing reading','The sensor lost power once. Which entry means no measurement was recorded?',['−2 °C','0 °C','Missing'],n=>['Below freezing is a valid temperature.','Zero is a measured temperature.','Correct. Replacing a gap with zero could distort the average.'][n]);
+      illustration(box,'Missing values and zero','A missing reading has no measured value. The denominator depends on how that gap is handled.',['Exclude missing','Replace with zero'],(n,view)=>{
+        const values=c.missing.map(v=>v===null&&n?0:v);
+        const observed=values.filter(v=>v!==null);
+        const sum=observed.reduce((a,b)=>a+b,0);
+        view.replaceChildren();
+        grid(view,'A separate day at the same station',['08:00','12:00','16:00'],[values.map(v=>v===null?'NULL':v+' °C')],(i,j)=>i===0&&j===2);
+        return 'Mean = '+sum+' ÷ '+observed.length+' = '+(sum/observed.length)+' °C. '+(n?'The added zero lowers the mean even though the sensor recorded nothing.':'Only the two measured temperatures contribute.');
+      },0);
     }
     add(box,'button','Reset').onclick=()=>resetters.forEach(fn=>fn());
   }
@@ -117,7 +125,7 @@
       if (this.shadowRoot) return;
       const config = JSON.parse(this.getAttribute('data-config'));
       const root = this.attachShadow({mode:'open'});
-      if(['fundamentals','history'].includes(config.kind))return fundamentals(root,config);
+      if(config.kind==='fundamentals')return fundamentals(root,config);
       const isGit = config.kind === 'staging';
       let staged, head;
       root.innerHTML = '<link rel="stylesheet" href="'+esc(css)+'"><article><h3>'+esc(config.title)+'</h3><p>'+esc(config.intro)+'</p><div class="choices">'+

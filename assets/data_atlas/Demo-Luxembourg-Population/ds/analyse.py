@@ -4,7 +4,7 @@
 #
 # Start with the reconciled municipal series from [Luxembourg Population (BI)](https://www.data-science.lu/demos/luxembourg-population). Use pandas to prepare features and scikit-learn to standardise data, cluster municipalities and train regression and classification models. Evaluate predictions on later years.
 #
-# Run from the ds folder with the rest of the demo in place. Start from the first cell with the supplied BI export. Each later exercise uses the results above. The final cell builds an interactive dashboard from the saved forecasts.
+# Run from the ds folder with the rest of the demo in place. Start from the first cell with the supplied BI export. Each later example uses the results above. The final cell builds an interactive dashboard from the saved forecasts.
 #
 # Each municipality has equal weight. Keep descriptive features from the full series separate from predictors available at each forecast date.
 #

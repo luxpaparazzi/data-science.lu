@@ -32,3 +32,8 @@ small{display:block;color:#465f70;font-size:.9em}
 .fund button+p{margin-top:12px}.fund caption{text-align:left;font-weight:bold}
 .fund table{width:100%;margin:0;overflow-wrap:anywhere}
 @container(max-width:720px){.fundPair,.fundTables{grid-template-columns:1fr}.fundPair{gap:0}}
+
+.fund th small{display:block;font-size:.8em;font-weight:600;background:white;padding:.1em .3em;border-radius:4px;width:fit-content;margin-top:3px}
+.fund .primary{color:#006256}.fund .foreign{color:#644090}
+.fund .fundTables td.lit:first-child{box-shadow:inset 4px 0 #00796e}
+.fund .fundTables table:nth-child(2) td.lit{box-shadow:inset 4px 0 #7754ab}

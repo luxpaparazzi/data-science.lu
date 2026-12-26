@@ -151,7 +151,7 @@ pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */</style>
     <section class="input" aria-label="Python cell 1">
         <details class="setup">
           <summary>Setup · Python</summary>
-          <pre tabindex="0"><code><span class="c1"># Check the local inputs before running the exercises.</span>
+          <pre tabindex="0"><code><span class="c1"># Check the local inputs before running the examples.</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -172,7 +172,7 @@ pandas version: 2.2.3</pre>
 </section>
     <section class="prose"><h3 id="step-01">01 · Define the observation grain and indicators</h3>
 <p>Use one count per municipality and year. Compare the same 100 places on two dates, then reconcile gains and losses.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/business_question_to_decision/#population-business-question-to-decision">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/business_question_to_decision/#population-business-question-to-decision">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 2">
         <details class="setup">
@@ -215,7 +215,7 @@ Municipalities losing residents: 17</pre>
 </section>
     <section class="prose"><h3 id="step-02">02 · Identify the dataset and its coverage</h3>
 <p>Identify the dimensions and published dataflow before selecting any records.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/#population-open-data-sdmx">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/open_data_sdmx/#population-open-data-sdmx">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 3">
         <details class="setup">
@@ -255,7 +255,7 @@ Rows: 6780</pre>
 </section>
     <section class="prose"><h3 id="step-03">03 · Read the national series from SDMX-CSV</h3>
 <p>Use the full local CSV first. Select the same years and national area as the XML comparison.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/import_sdmx/#population-import-sdmx">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/import_sdmx/#population-import-sdmx">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 4">
         <details class="setup">
@@ -297,7 +297,7 @@ FREQ area  year  population OBS_STATUS
 </section>
     <section class="prose"><h3 id="step-04">04 · Flatten the same three observations from XML</h3>
 <p>Optional comparison using a saved GenericData response. Read the shared frequency and area before extracting each year.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/import_sdmx/#population-import-sdmx-xml">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/import_sdmx/#population-import-sdmx-xml">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 5">
         <details class="setup">
@@ -365,7 +365,7 @@ Total growth: 3.20%</pre>
 </section>
     <section class="prose"><h3 id="step-05">05 · Separate geographic levels</h3>
 <p>Classify codes while preserving leading zeros. Inspect unknown values before loading.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/#population-etl-elt-data-pipelines">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/#population-etl-elt-data-pipelines">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 6">
         <details class="setup">
@@ -406,7 +406,7 @@ Name: count, dtype: int64</pre>
 </section>
     <section class="prose"><h3 id="step-06">06 · Reconcile published totals</h3>
 <p>Compare municipal sums with published totals across consecutive annual releases.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/#population-data-quality-integration-harmonization">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/#population-data-quality-integration-harmonization">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 7">
         <details class="setup">
@@ -449,7 +449,7 @@ dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-07">07 · Keep missing counts distinct from zero</h3>
 <p>Retain the missing observation and flag the incomplete year. Do not silently substitute zero.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_cleaning/#population-data-cleaning">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/data_cleaning/#population-data-cleaning">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 8">
         <details class="setup">
@@ -493,7 +493,7 @@ Complete 2010 total available: False</pre>
 </section>
     <section class="prose"><h3 id="step-08">08 · Build a municipal fact table</h3>
 <p>Separate geography and date keys from the measured population.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/#population-dimensional-semantic-data-modelling">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/#population-dimensional-semantic-data-modelling">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 9">
         <details class="setup">
@@ -530,7 +530,7 @@ Duplicate keys: 0</pre>
 </section>
     <section class="prose"><h3 id="step-09">09 · Validate a many-to-one join</h3>
 <p>Check the lookup side of a relationship before trusting a merged total.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/relationships_cardinality/#population-relationships-cardinality">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/relationships_cardinality/#population-relationships-cardinality">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 10">
         <details class="setup">
@@ -566,7 +566,7 @@ National records: 60</pre>
 </section>
     <section class="prose"><h3 id="step-10">10 · Prevent triple counting</h3>
 <p>Check both geography and time before summing population.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/measure_additivity/#population-measure-additivity">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/measure_additivity/#population-measure-additivity">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 11">
         <details class="setup">
@@ -608,7 +608,7 @@ Published total: 690959</pre>
 </section>
     <section class="prose"><h3 id="step-11">11 · Calculate annual population growth</h3>
 <p>This calculation gives a growth measure. To use it as a KPI, first specify an objective, a target and the desired direction.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/kpis_performance_measurement/#population-kpis-performance-measurement">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/kpis_performance_measurement/#population-kpis-performance-measurement">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 12">
         <details class="setup">
@@ -648,7 +648,7 @@ Growth: 1.32%</pre>
 </section>
     <section class="prose"><h3 id="step-12">12 · Compare matching calendar years</h3>
 <p>Match the previous calendar year explicitly when the dates are irregular.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/time_intelligence/#population-time-intelligence">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/time_intelligence/#population-time-intelligence">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 13">
         <details class="setup">
@@ -692,7 +692,7 @@ Name: T, dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-13">13 · Drill down from a KPI to municipalities</h3>
 <p>Apply the report design principles to municipal population data. Find the areas contributing the largest gains to the national indicator.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/#population-reports-dashboards-analytical-exploration">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/#population-reports-dashboards-analytical-exploration">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 14">
         <details class="setup">
@@ -739,7 +739,7 @@ dtype: int64</pre>
 </section>
     <section class="prose"><h3 id="step-14">14 · Separate population level from annual growth</h3>
 <p>Compare a level, a difference and a percentage change.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/#population-trend-time-series-analysis">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/#population-trend-time-series-analysis">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 15">
         <details class="setup">
@@ -789,7 +789,7 @@ year
 </section>
     <section class="prose"><h3 id="step-15">15 · Compare local growth with the national rate</h3>
 <p>Use a common baseline year for both local and national rates.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/#population-comparative-analysis-benchmarking">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/comparative_analysis_benchmarking/#population-comparative-analysis-benchmarking">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 16">
         <details class="setup">
@@ -831,7 +831,7 @@ Areas above national growth: 41</pre>
 </section>
     <section class="prose"><h3 id="step-16">16 · Reconcile gains and losses</h3>
 <p>Break down the national increase into positive and negative contributions.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/diagnostic_analysis_business_drivers/#population-diagnostic-analysis-business-drivers">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/diagnostic_analysis_business_drivers/#population-diagnostic-analysis-business-drivers">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 17">
         <details class="setup">
@@ -871,7 +871,7 @@ Net change: 8986</pre>
 </section>
     <section class="prose"><h3 id="step-17">17 · Distinguish slower growth from decline</h3>
 <p>Use sign and size of annual gains to define distinct groups.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/segmentation_cohort_analysis/#population-segmentation-cohort-analysis">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/segmentation_cohort_analysis/#population-segmentation-cohort-analysis">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 18">
         <details class="setup">
@@ -911,7 +911,7 @@ Lost residents: 17</pre>
 </section>
     <section class="prose"><h3 id="step-18">18 · Plot annual population gains</h3>
 <p>Transfer the same encoding rule to municipalities. Compare positions on a shared scale and keep the units visible.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/visual_encoding/#population-visual-encoding">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/visual_encoding/#population-visual-encoding">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 19">
         <details class="setup">
@@ -959,7 +959,7 @@ Lost residents: 17</pre>
 </section>
     <section class="prose"><h3 id="step-19">19 · Describe municipal population sizes in 2026</h3>
 <p>Compare the mean and median across all 100 municipalities on 1 January 2026. Each municipality has equal weight.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/descriptive_statistics/#population-descriptive-statistics">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/descriptive_statistics/#population-descriptive-statistics">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 20">
         <details class="setup">
@@ -1005,7 +1005,7 @@ Name: 2026, dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-20">20 · Plot the distribution of municipality sizes in 2026</h3>
 <p>Plot the 100 municipal counts for 1 January 2026. Compare the mean and median and calculate the same corrected skewness as in the SciPy example.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/distribution_shape/#population-distribution-shape">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/distribution_shape/#population-distribution-shape">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 21">
         <details class="setup">
@@ -1053,7 +1053,7 @@ Name: 2026, dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-21">21 · Flag unusually large municipalities</h3>
 <p>How many municipalities lie above the upper fence in 2026? Add 1.5 times the interquartile range to the third quartile.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/robust_statistics/#population-robust-statistics">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/robust_statistics/#population-robust-statistics">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 22">
         <details class="setup">
@@ -1093,7 +1093,7 @@ Above fence: 7</pre>
 </section>
     <section class="prose"><h3 id="step-22">22 · Standardise municipality sizes</h3>
 <p>Measure each municipality’s distance from the 2026 mean in standard deviations. Use ddof=0 because the calculation covers all 100 municipalities.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/robust_statistics/#population-robust-statistics-z">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/robust_statistics/#population-robust-statistics-z">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 23">
         <details class="setup">
@@ -1136,7 +1136,7 @@ Name: 2026, dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-23">23 · Compare size with absolute and relative growth</h3>
 <p>Compare two Pearson correlations for the same set of areas.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/covariance_correlation/#population-covariance-correlation">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/covariance_correlation/#population-covariance-correlation">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 24">
         <details class="setup">
@@ -1175,7 +1175,7 @@ Size and relative gain: 0.014</pre>
 </section>
     <section class="prose"><h3 id="step-24">24 · Draw a reproducible municipal sample</h3>
 <p>Draw 20 different municipalities from the 100 observed in 2026. Compare their average population with the mean across all municipalities.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/sampling_methods/#population-sampling-methods">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/sampling_methods/#population-sampling-methods">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 25">
         <details class="setup">
@@ -1214,7 +1214,7 @@ Full mean: 6909.59</pre>
 </section>
     <section class="prose"><h3 id="step-25">25 · Estimate sampling variability</h3>
 <p>Draw 20 distinct municipalities from the 100 recorded on 1 January 2026. Repeat 5,000 times and average the resident counts within each sample.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/#population-sampling-distributions-standard-error">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/#population-sampling-distributions-standard-error">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 26">
         <details class="setup">
@@ -1260,7 +1260,7 @@ Simulated standard error: 2942.89</pre>
 </section>
     <section class="prose"><h3 id="step-26">26 · Compare sampling distributions</h3>
 <p>Take 3,000 samples of five municipalities and 3,000 samples of 40 from the 2026 counts. Draw with replacement so each selection is independent.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/large_numbers_clt/#population-large-numbers-clt">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/large_numbers_clt/#population-large-numbers-clt">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 27">
         <details class="setup">
@@ -1314,7 +1314,7 @@ Sample size and spread: 40 2384.53</pre>
 </section>
     <section class="prose"><h3 id="step-27">27 · Create lagged growth features</h3>
 <p>Compute growth within each area before shifting it in time.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/feature_engineering/#population-feature-engineering">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/feature_engineering/#population-feature-engineering">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 28">
         <details class="setup">
@@ -1357,7 +1357,7 @@ year
 </section>
     <section class="prose"><h3 id="step-28">28 · Inspect one supervised example</h3>
 <p>Build 1,200 municipality-year examples from the complete annual period.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/ml_features_training/#population-ml-features-training">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/ml_features_training/#population-ml-features-training">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 29">
         <details class="setup">
@@ -1410,7 +1410,7 @@ Observed target: 1.11</pre>
 </section>
     <section class="prose"><h3 id="step-29">29 · Chronological split by target year for all municipalities</h3>
 <p>Use three previous annual growth rates for each forecast. Group the 1,200 eligible rows by target year and keep the last three years for the test.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/training_validation_testing/#population-training-validation-testing">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/training_validation_testing/#population-training-validation-testing">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 30">
         <details class="setup">
@@ -1458,7 +1458,7 @@ Test 2024–2026: 300</pre>
 </section>
     <section class="prose"><h3 id="step-30">30 · Check feature dates before forecasting</h3>
 <p>Check the latest input against the previous year. A single three-year forecast made in 2023 could not use these features.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/#population-machine-learning-pipelines-data-leakage">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/#population-machine-learning-pipelines-data-leakage">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 31">
         <details class="setup">
@@ -1508,7 +1508,7 @@ Target excluded: True</pre>
 </section>
     <section class="prose"><h3 id="step-31">31 · Fit a regression on three prior growth rates</h3>
 <p>Use only the initial training window to estimate coefficients.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/multiple_linear_regression/#population-multiple-linear-regression">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/multiple_linear_regression/#population-multiple-linear-regression">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 32">
         <details class="setup">
@@ -1556,7 +1556,7 @@ Intercept: 1.563</pre>
 </section>
     <section class="prose"><h3 id="step-32">32 · Limit the depth of a regression tree</h3>
 <p>Predict annual growth from three lagged rates. Train through 2021 and score the depth-three tree on 2022 and 2023 using mean absolute error.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/decision_trees_ensemble/#population-decision-trees-ensemble">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/decision_trees_ensemble/#population-decision-trees-ensemble">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 33">
         <details class="setup">
@@ -1611,7 +1611,7 @@ Validation MAE: 1.181</pre>
 </section>
     <section class="prose"><h3 id="step-33">33 · Compare forecasts against two simple baselines</h3>
 <p>Use earlier observed rates for each one-year prediction. Refit through 2023 before comparing the fixed methods on 2024–2026.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/model_evaluation/#population-model-evaluation">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/model_evaluation/#population-model-evaluation">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 34">
         <details class="setup">
@@ -1688,7 +1688,7 @@ Tree 1.292</pre>
 </section>
     <section class="prose"><h3 id="step-34">34 · Select areas for a capacity review</h3>
 <p>Compare shortlists by absolute and proportional change.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/decision_analysis_business_cases/#population-decision-analysis-business-cases">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/decision_analysis_business_cases/#population-decision-analysis-business-cases">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 35">
         <details class="setup">
@@ -1738,7 +1738,7 @@ dtype: float64</pre>
 </section>
     <section class="prose"><h3 id="step-35">35 · Check a release before refreshing the dashboard</h3>
 <p>Run coverage and reconciliation checks each time the source snapshot changes.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/#population-pipeline-orchestration-reliability">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/#population-pipeline-orchestration-reliability">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 36">
         <details class="setup">
@@ -1779,7 +1779,7 @@ Validated municipalities: 100</pre>
 </section>
     <section class="prose"><h3 id="step-36">36 · Score the last forecast and prepare the next one</h3>
 <p>Replay a historical estimate, then use the latest three rates to produce the next baseline. Return to the original question.</p>
-<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/mlops_lifecycle/#population-mlops-lifecycle">Atlas exercise</a></p>
+<p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/mlops_lifecycle/#population-mlops-lifecycle">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 37">
         <details class="setup">

@@ -18,7 +18,7 @@
       "landing_page": {
         "seo": {
           "title": "A beginner’s guide to data | The Data Atlas",
-          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "description": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
           "keywords": [
             "A beginner’s guide to data"
           ],
@@ -37,7 +37,7 @@
                 "breadcrumb": {
                   "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#breadcrumbs"
                 },
-                "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+                "description": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
                 "primaryImageOfPage": {
                   "@type": "ImageObject",
                   "url": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
@@ -54,7 +54,7 @@
                     "name": "A beginner’s guide to data · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600,
-                    "height": 354,
+                    "height": 280,
                     "@type": "ImageObject"
                   },
                   {
@@ -62,7 +62,7 @@
                     "name": "A beginner’s guide to data · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400,
-                    "height": 550,
+                    "height": 484,
                     "@type": "ImageObject"
                   }
                 ],
@@ -103,7 +103,7 @@
                 ],
                 "@id": "https://www.data-science.lu/data-atlas/data_fundamentals/#lesson",
                 "headline": "A beginner’s guide to data",
-                "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+                "description": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
                 "inLanguage": "en-GB",
                 "image": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
                 "mainEntityOfPage": {
@@ -164,7 +164,7 @@
         },
         "open_graph": {
           "title": "A beginner’s guide to data",
-          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "description": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
           "type": "article",
           "site_name": "Data-Science.lu",
           "locale": "en_GB",
@@ -185,7 +185,7 @@
         "twitter": {
           "card": "summary_large_image",
           "title": "A beginner’s guide to data",
-          "description": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "description": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
           "image": "https://www.data-science.lu/data-atlas/png/data_fundamentals_social.png",
           "image_alt": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest."
         },
@@ -294,35 +294,35 @@
           "path": "portrait/data_fundamentals.svg",
           "wide": [],
           "width": 400,
-          "height": 550,
+          "height": 484,
           "hotspots": [
             {
               "target": "planning_data_collection",
               "left": 3.0,
-              "top": 14.545454545454545,
+              "top": 2.8925619834710745,
               "width": 94.0,
-              "height": 19.727272727272727
+              "height": 22.417355371900825
             },
             {
               "target": "data_sources_preparation_exploration",
               "left": 3.0,
-              "top": 35.72727272727273,
+              "top": 26.962809917355372,
               "width": 94.0,
-              "height": 19.727272727272727
+              "height": 22.417355371900825
             },
             {
               "target": "database_overview",
               "left": 3.0,
-              "top": 56.90909090909091,
+              "top": 51.03305785123967,
               "width": 94.0,
-              "height": 19.727272727272727
+              "height": 22.417355371900825
             },
             {
               "target": "descriptive_statistics_intro",
               "left": 3.0,
-              "top": 78.0909090909091,
+              "top": 75.10330578512396,
               "width": 94.0,
-              "height": 19.727272727272727
+              "height": 22.417355371900825
             }
           ]
         },
@@ -395,35 +395,35 @@
           "purpose": "Use SQL to retrieve records from a table."
         },
         "width": 1600,
-        "height": 354,
+        "height": 280,
         "hotspots": [
           {
             "target": "planning_data_collection",
             "left": 1.875,
-            "top": 24.858757062146893,
+            "top": 5.0,
             "width": 23.6875,
-            "height": 66.66666666666667
+            "height": 84.28571428571429
           },
           {
             "target": "data_sources_preparation_exploration",
             "left": 26.0625,
-            "top": 24.858757062146893,
+            "top": 5.0,
             "width": 23.6875,
-            "height": 66.66666666666667
+            "height": 84.28571428571429
           },
           {
             "target": "database_overview",
             "left": 50.25,
-            "top": 24.858757062146893,
+            "top": 5.0,
             "width": 23.6875,
-            "height": 66.66666666666667
+            "height": 84.28571428571429
           },
           {
             "target": "descriptive_statistics_intro",
             "left": 74.4375,
-            "top": 24.858757062146893,
+            "top": 5.0,
             "width": 23.6875,
-            "height": 66.66666666666667
+            "height": 84.28571428571429
           }
         ],
         "editorial": {
@@ -433,17 +433,17 @@
           "last_major_update_on": null,
           "change_type": "new",
           "change_summary": [
-            "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
-            "How can one new row tell you who borrowed a book?"
+            "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
+            "Replacing one missing reading with zero changes the mean from 21 °C to 14 °C."
           ],
           "blog_status": "new",
-          "blog_excerpt": "Explore a weather table, spot a missing reading and trace a library loan through three linked tables.",
+          "blog_excerpt": "See how units give a number meaning, how keys connect tables and how replacing a missing value with zero changes a mean.",
           "date_label": "New",
           "sitemap_lastmod_on": "2026-12-26"
         },
         "explorer": {
           "kind": "fundamentals",
-          "title": "Explore the records",
+          "title": "Data in context",
           "values": [
             [
               "01",
@@ -473,6 +473,25 @@
           "loans": [
             0,
             1
+          ],
+          "missing": [
+            18,
+            24,
+            null
+          ],
+          "units": [
+            [
+              "37.5 °C",
+              "Air temperature"
+            ],
+            [
+              "37.5 km",
+              "Distance travelled"
+            ],
+            [
+              "37.5 kg",
+              "Mass of a parcel"
+            ]
           ]
         }
       },
@@ -480,7 +499,7 @@
         {
           "seo": {
             "title": "A brief history of data | The Data Atlas",
-            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "description": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
             "keywords": [
               "A brief history of data"
             ],
@@ -499,13 +518,13 @@
                   "breadcrumb": {
                     "@id": "https://www.data-science.lu/data-atlas/history_of_data/#breadcrumbs"
                   },
-                  "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+                  "description": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
                   "primaryImageOfPage": {
                     "@type": "ImageObject",
                     "url": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
                     "width": 1200,
                     "height": 630,
-                    "caption": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather."
+                    "caption": "History of data. c. 3100 BCE · Clay tablets · Ancient Rome · Census records · 1654 · Probability · 1858 · Statistical charts · 1890 · Punched cards · 1956 · Disk storage · 1970 · Relational model · 1979 · Spreadsheets · 1989 · World Wide Web · 2004 · Distributed processing · 2017 onward · Generative AI"
                   },
                   "mainEntity": {
                     "@id": "https://www.data-science.lu/data-atlas/history_of_data/#lesson"
@@ -516,7 +535,7 @@
                       "name": "A brief history of data · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 568,
+                      "height": 828,
                       "@type": "ImageObject"
                     },
                     {
@@ -524,19 +543,25 @@
                       "name": "A brief history of data · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 890,
+                      "height": 1364,
                       "@type": "ImageObject"
                     }
                   ],
                   "relatedLink": [
                     "https://www.data-science.lu/data-atlas/data_fundamentals/",
                     "https://www.data-science.lu/data-atlas/database_overview/",
+                    "https://www.data-science.lu/data-atlas/ds_machine_learning/",
                     "https://www.data-science.lu/data-atlas/data_sources_preparation_exploration/",
-                    "https://www.data-science.lu/data-atlas/data_visualization_principles/",
                     "https://www.data-science.lu/data-atlas/planning_data_collection/",
+                    "https://www.data-science.lu/data-atlas/probability_fundamentals/",
+                    "https://www.data-science.lu/data-atlas/data_visualization_principles/",
+                    "https://www.data-science.lu/data-atlas/data_engineering_introduction/",
+                    "https://www.data-science.lu/data-atlas/data_structures_storage_formats/",
                     "https://www.data-science.lu/data-atlas/relational_data_modelling/",
+                    "https://www.data-science.lu/data-atlas/data_analysis_introduction/",
                     "https://www.data-science.lu/data-atlas/web_api_data_import/",
-                    "https://www.data-science.lu/data-atlas/ds_machine_learning/"
+                    "https://www.data-science.lu/data-atlas/distributed_data_processing/",
+                    "https://www.data-science.lu/data-atlas/transformers/"
                   ]
                 },
                 {
@@ -570,7 +595,7 @@
                   ],
                   "@id": "https://www.data-science.lu/data-atlas/history_of_data/#lesson",
                   "headline": "A brief history of data",
-                  "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+                  "description": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
                   "inLanguage": "en-GB",
                   "image": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
                   "mainEntityOfPage": {
@@ -596,11 +621,16 @@
                   "teaches": [
                     "A brief history of data",
                     "Clay tablets",
+                    "Census records",
+                    "Probability",
                     "Statistical charts",
                     "Punched cards",
+                    "Disk storage",
                     "Relational model",
+                    "Spreadsheets",
                     "World Wide Web",
-                    "Machine learning"
+                    "Distributed processing",
+                    "Generative AI"
                   ],
                   "educationalUse": "Self-study",
                   "about": [
@@ -614,6 +644,14 @@
                     },
                     {
                       "@type": "Thing",
+                      "name": "Census records"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Probability"
+                    },
+                    {
+                      "@type": "Thing",
                       "name": "Statistical charts"
                     },
                     {
@@ -622,7 +660,15 @@
                     },
                     {
                       "@type": "Thing",
+                      "name": "Disk storage"
+                    },
+                    {
+                      "@type": "Thing",
                       "name": "Relational model"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Spreadsheets"
                     },
                     {
                       "@type": "Thing",
@@ -630,7 +676,11 @@
                     },
                     {
                       "@type": "Thing",
-                      "name": "Machine learning"
+                      "name": "Distributed processing"
+                    },
+                    {
+                      "@type": "Thing",
+                      "name": "Generative AI"
                     }
                   ]
                 }
@@ -641,7 +691,7 @@
           },
           "open_graph": {
             "title": "A brief history of data",
-            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "description": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
             "type": "article",
             "site_name": "Data-Science.lu",
             "locale": "en_GB",
@@ -650,7 +700,7 @@
             "image_type": "image/png",
             "image_width": 1200,
             "image_height": 630,
-            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather.",
+            "image_alt": "History of data. c. 3100 BCE · Clay tablets · Ancient Rome · Census records · 1654 · Probability · 1858 · Statistical charts · 1890 · Punched cards · 1956 · Disk storage · 1970 · Relational model · 1979 · Spreadsheets · 1989 · World Wide Web · 2004 · Distributed processing · 2017 onward · Generative AI",
             "image_url": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
             "url": "https://www.data-science.lu/data-atlas/history_of_data/",
             "article_tags": [
@@ -662,9 +712,9 @@
           "twitter": {
             "card": "summary_large_image",
             "title": "A brief history of data",
-            "description": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "description": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
             "image": "https://www.data-science.lu/data-atlas/png/history_of_data_social.png",
-            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather."
+            "image_alt": "History of data. c. 3100 BCE · Clay tablets · Ancient Rome · Census records · 1654 · Probability · 1858 · Statistical charts · 1890 · Punched cards · 1956 · Disk storage · 1970 · Relational model · 1979 · Spreadsheets · 1989 · World Wide Web · 2004 · Distributed processing · 2017 onward · Generative AI"
           },
           "share": {
             "text": "How did holes in a card help count a population?",
@@ -761,7 +811,7 @@
             "image_width": 1000,
             "image_height": 1500,
             "image_type": "image/png",
-            "image_alt": "A brief history of data. A Mesopotamian tablet records how much barley a field needed. Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas. Herman Hollerith’s machines counted US census answers encoded as holes in cards. Edgar F. Codd described how to work with related tables independently of physical storage. At CERN, Tim Berners-Lee proposed a way to link and share documents across computers. Models learn patterns from examples, such as past observations used to forecast the weather.",
+            "image_alt": "History of data. c. 3100 BCE · Clay tablets · Ancient Rome · Census records · 1654 · Probability · 1858 · Statistical charts · 1890 · Punched cards · 1956 · Disk storage · 1970 · Relational model · 1979 · Spreadsheets · 1989 · World Wide Web · 2004 · Distributed processing · 2017 onward · Generative AI",
             "url": "https://www.data-science.lu/data-atlas/history_of_data/",
             "title": "A brief history of data",
             "description": "How did holes in a card help count a population?"
@@ -771,49 +821,84 @@
             "path": "portrait/history_of_data.svg",
             "wide": [],
             "width": 400,
-            "height": 890,
+            "height": 1364,
             "hotspots": [
               {
                 "target": "data_sources_preparation_exploration",
-                "left": 3.0,
-                "top": 8.98876404494382,
-                "width": 94.0,
-                "height": 14.194756554307117
-              },
-              {
-                "target": "data_visualization_principles",
-                "left": 3.0,
-                "top": 24.08239700374532,
-                "width": 94.0,
-                "height": 14.194756554307117
+                "left": 1.5,
+                "top": 0.4398826979472141,
+                "width": 97.0,
+                "height": 8.611037056784857
               },
               {
                 "target": "planning_data_collection",
-                "left": 3.0,
-                "top": 39.17602996254682,
-                "width": 94.0,
-                "height": 14.194756554307117
+                "left": 1.5,
+                "top": 9.490802452679285,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "probability_fundamentals",
+                "left": 1.5,
+                "top": 18.541722207411357,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "data_visualization_principles",
+                "left": 1.5,
+                "top": 27.592641962143432,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "data_engineering_introduction",
+                "left": 1.5,
+                "top": 36.6435617168755,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "data_structures_storage_formats",
+                "left": 1.5,
+                "top": 45.694481471607574,
+                "width": 97.0,
+                "height": 8.611037056784857
               },
               {
                 "target": "relational_data_modelling",
-                "left": 3.0,
-                "top": 54.26966292134831,
-                "width": 94.0,
-                "height": 14.194756554307117
+                "left": 1.5,
+                "top": 54.745401226339645,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "data_analysis_introduction",
+                "left": 1.5,
+                "top": 63.79632098107171,
+                "width": 97.0,
+                "height": 8.611037056784857
               },
               {
                 "target": "web_api_data_import",
-                "left": 3.0,
-                "top": 69.36329588014982,
-                "width": 94.0,
-                "height": 14.194756554307117
+                "left": 1.5,
+                "top": 72.8472407358038,
+                "width": 97.0,
+                "height": 8.611037056784857
               },
               {
-                "target": "ds_machine_learning",
-                "left": 3.0,
-                "top": 84.45692883895131,
-                "width": 94.0,
-                "height": 14.194756554307117
+                "target": "distributed_data_processing",
+                "left": 1.5,
+                "top": 81.89816049053584,
+                "width": 97.0,
+                "height": 8.611037056784857
+              },
+              {
+                "target": "transformers",
+                "left": 1.5,
+                "top": 90.94908024526794,
+                "width": 97.0,
+                "height": 8.611037056784857
               }
             ]
           },
@@ -822,31 +907,51 @@
             "question": "How did holes in a card help count a population?",
             "steps": [
               {
-                "label": "Clay tablets",
-                "detail": "A Mesopotamian tablet records how much barley a field needed."
+                "label": "c. 3100 BCE · Clay tablets",
+                "detail": "A Mesopotamian record links field area to the amount of barley needed."
               },
               {
-                "label": "Statistical charts",
-                "detail": "Florence Nightingale compared soldiers’ deaths from disease and wounds using coloured areas."
+                "label": "Ancient Rome · Census records",
+                "detail": "Roman citizens declared details such as name and age for the census."
               },
               {
-                "label": "Punched cards",
-                "detail": "Herman Hollerith’s machines counted US census answers encoded as holes in cards."
+                "label": "1654 · Probability",
+                "detail": "Pascal and Fermat studied how to divide the stakes of an unfinished game."
               },
               {
-                "label": "Relational model",
-                "detail": "Edgar F. Codd described how to work with related tables independently of physical storage."
+                "label": "1858 · Statistical charts",
+                "detail": "Nightingale compared deaths from disease and wounds using coloured areas."
               },
               {
-                "label": "World Wide Web",
-                "detail": "At CERN, Tim Berners-Lee proposed a way to link and share documents across computers."
+                "label": "1890 · Punched cards",
+                "detail": "Hollerith’s machines counted US census answers encoded as holes in cards."
               },
               {
-                "label": "Machine learning",
-                "detail": "Models learn patterns from examples, such as past observations used to forecast the weather."
+                "label": "1956 · Disk storage",
+                "detail": "IBM’s RAMAC stored records on disks, allowing direct access to a record."
+              },
+              {
+                "label": "1970 · Relational model",
+                "detail": "Codd proposed a model separating logical tables from physical storage."
+              },
+              {
+                "label": "1979 · Spreadsheets",
+                "detail": "VisiCalc let Apple II users recalculate a table after changing one input."
+              },
+              {
+                "label": "1989 · World Wide Web",
+                "detail": "At CERN, Tim Berners-Lee proposed linking documents across computers."
+              },
+              {
+                "label": "2004 · Distributed processing",
+                "detail": "Google’s MapReduce paper described dividing work among many computers and combining the results."
+              },
+              {
+                "label": "2017 onward · Generative AI",
+                "detail": "The Transformer introduced in 2017 uses attention to model relationships between tokens. It underpins many text generators."
               }
             ],
-            "takeaway": "A clay tablet preserved a calculation. A punched card let a machine count answers. Each new way of recording data changed what people could do with it.",
+            "takeaway": "A record preserves an observation. A punched card also lets a machine count it. A relational database lets people combine records without specifying where each one is stored.",
             "source": "fundamentals-graphs/history_of_data.svg",
             "artwork": {
               "open_graph": "sharing-artwork/history_of_data_social.svg",
@@ -865,77 +970,118 @@
           "heading": {
             "title": "A brief history of data",
             "subtitles": [
-              "Six milestones from clay tablets to machine learning"
+              "From clay tablets to generative AI"
             ]
           },
           "explanation": {
-            "summary": "A clay tablet preserved a calculation. A punched card let a machine count answers. Each new way of recording data changed what people could do with it.",
+            "summary": "A record preserves an observation. A punched card also lets a machine count it. A relational database lets people combine records without specifying where each one is stored.",
             "paragraphs": [
-              "The dates mark particular examples, publications and proposals. Charts existed before 1858, and machine learning began decades before today’s applications."
+              "The dates identify particular records, publications and systems. Nightingale’s chart illustrates an established technique. The Transformer is one development in the longer history of machine learning."
             ]
           },
           "blog_category": "Data Fundamentals",
-          "diagram_terms": "c. 3100 BCE Clay tablets 1858 Statistical charts 1890 Punched cards 1970 Relational model 1989 World Wide Web Today Machine learning Hollerith Codd Nightingale census",
+          "diagram_terms": "c. 3100 BCE Clay tablets A Mesopotamian record links field area to the amount of barley needed. Ancient Rome Census records Roman citizens declared details such as name and age for the census. 1654 Probability Pascal and Fermat studied how to divide the stakes of an unfinished game. 1858 Statistical charts Nightingale compared deaths from disease and wounds using coloured areas. 1890 Punched cards Hollerith’s machines counted US census answers encoded as holes in cards. 1956 Disk storage IBM’s RAMAC stored records on disks, allowing direct access to a record. 1970 Relational model Codd proposed a model separating logical tables from physical storage. 1979 Spreadsheets VisiCalc let Apple II users recalculate a table after changing one input. 1989 World Wide Web At CERN, Tim Berners-Lee proposed linking documents across computers. 2004 Distributed processing Google’s MapReduce paper described dividing work among many computers and combining the results. 2017 onward Generative AI The Transformer introduced in 2017 uses attention to model relationships between tokens. It underpins many text generators.",
           "map_links": [
             "data_sources_preparation_exploration",
-            "data_visualization_principles",
             "planning_data_collection",
+            "probability_fundamentals",
+            "data_visualization_principles",
+            "data_engineering_introduction",
+            "data_structures_storage_formats",
             "relational_data_modelling",
+            "data_analysis_introduction",
             "web_api_data_import",
-            "ds_machine_learning"
+            "distributed_data_processing",
+            "transformers"
           ],
           "related": [
             "data_fundamentals",
-            "database_overview"
+            "database_overview",
+            "ds_machine_learning"
           ],
           "next_step": {
             "target": "data_visualization_principles",
             "purpose": "Explore how a chart makes comparisons visible."
           },
           "width": 1600,
-          "height": 568,
+          "height": 828,
           "hotspots": [
             {
               "target": "data_sources_preparation_exploration",
-              "left": 1.875,
-              "top": 15.492957746478874,
-              "width": 31.75,
-              "height": 38.90845070422535
-            },
-            {
-              "target": "data_visualization_principles",
-              "left": 34.125,
-              "top": 15.492957746478874,
-              "width": 31.75,
-              "height": 38.90845070422535
+              "left": 0.75,
+              "top": 1.4492753623188406,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
             },
             {
               "target": "planning_data_collection",
-              "left": 66.375,
-              "top": 15.492957746478874,
-              "width": 31.75,
-              "height": 38.90845070422535
+              "left": 33.833333333333336,
+              "top": 1.4492753623188406,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "probability_fundamentals",
+              "left": 66.91666666666667,
+              "top": 1.4492753623188406,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "data_visualization_principles",
+              "left": 0.75,
+              "top": 26.08695652173913,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "data_engineering_introduction",
+              "left": 33.833333333333336,
+              "top": 26.08695652173913,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "data_structures_storage_formats",
+              "left": 66.91666666666667,
+              "top": 26.08695652173913,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
             },
             {
               "target": "relational_data_modelling",
-              "left": 1.875,
-              "top": 55.809859154929576,
-              "width": 31.75,
-              "height": 38.90845070422535
+              "left": 0.75,
+              "top": 50.72463768115942,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "data_analysis_introduction",
+              "left": 33.833333333333336,
+              "top": 50.72463768115942,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
             },
             {
               "target": "web_api_data_import",
-              "left": 34.125,
-              "top": 55.809859154929576,
-              "width": 31.75,
-              "height": 38.90845070422535
+              "left": 66.91666666666667,
+              "top": 50.72463768115942,
+              "width": 32.333333333333336,
+              "height": 23.18840579710145
             },
             {
-              "target": "ds_machine_learning",
-              "left": 66.375,
-              "top": 55.809859154929576,
-              "width": 31.75,
-              "height": 38.90845070422535
+              "target": "distributed_data_processing",
+              "left": 0.75,
+              "top": 75.3623188405797,
+              "width": 48.875,
+              "height": 23.18840579710145
+            },
+            {
+              "target": "transformers",
+              "left": 50.375,
+              "top": 75.3623188405797,
+              "width": 48.875,
+              "height": 23.18840579710145
             }
           ],
           "editorial": {
@@ -945,11 +1091,11 @@
             "last_major_update_on": null,
             "change_type": "new",
             "change_summary": [
-              "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
-              "How did holes in a card help count a population?"
+              "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
+              "The timeline links the Roman census, probability, disk storage, spreadsheets and distributed computing to their modern applications."
             ],
             "blog_status": "new",
-            "blog_excerpt": "Trace six moments in data history, from recording grain on clay to learning patterns from weather observations.",
+            "blog_excerpt": "Eleven milestones trace how people recorded observations, counted populations, stored data and built models that generate text.",
             "date_label": "New",
             "sitemap_lastmod_on": "2026-12-26"
           },
@@ -983,22 +1129,44 @@
               "provider": "CERN",
               "url": "https://home.cern/science/computing/birth-web/",
               "free": true
+            },
+            {
+              "name": "Census declarations in Rome",
+              "provider": "Cambridge University Press",
+              "url": "https://www.cambridge.org/core/books/rome-and-the-making-of-a-world-state-150-bce20-ce/city-of-rome-scene-of-politics-and-growing-metropolis/6248904FDF5D1A1D83AB182CF5A3101B",
+              "free": true
+            },
+            {
+              "name": "Pascal and Fermat in 1654",
+              "provider": "MacTutor",
+              "url": "https://mathshistory.st-andrews.ac.uk/Chronology/11/",
+              "free": true
+            },
+            {
+              "name": "IBM RAMAC and magnetic disk storage",
+              "provider": "Computer History Museum",
+              "url": "https://www.computerhistory.org/timeline/1956/",
+              "free": true
+            },
+            {
+              "name": "VisiCalc and personal computers",
+              "provider": "Computer History Museum",
+              "url": "https://www.computerhistory.org/revolution/personal-computers/17",
+              "free": true
+            },
+            {
+              "name": "MapReduce on large clusters",
+              "provider": "Google Research",
+              "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/",
+              "free": true
+            },
+            {
+              "name": "Attention Is All You Need",
+              "provider": "Google Research",
+              "url": "https://research.google/pubs/attention-is-all-you-need/",
+              "free": true
             }
-          ],
-          "explorer": {
-            "kind": "history",
-            "title": "Match the invention",
-            "controls": [
-              "Clay tablet",
-              "Punched cards",
-              "Web browser"
-            ],
-            "feedback": [
-              "A clay record still needs a human to tally it.",
-              "Correct. Electrical contacts detected the holes and advanced counters.",
-              "The Web came about a century later."
-            ]
-          }
+          ]
         }
       ],
       "hashtags": [
@@ -2697,7 +2865,7 @@
                 "path": "studies/luxembourg-population/index.html"
               },
               {
-                "name": "Full Atlas walkthrough · 36 exercises",
+                "name": "Complete analysis · 36 examples",
                 "path": "Demo-Luxembourg-Population/lifecycle/analyse.html"
               }
             ]
@@ -7318,7 +7486,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_mining",
               "kind": "tool_overview",
-              "practice_prompt": "Read the discharge table with CSV Reader and use GroupBy on prior admission. Sum the binary return flag and count discharges. In Math Formula divide the sum by the count. Check 48/200 = 24% and 72/800 = 9% before adding another split.",
+              "practice_prompt": "KNIME groups the discharge table by prior admission. Dividing the sum of the return flag by each group’s discharge count gives 48/200 = 24% and 72/800 = 9%.",
               "product": {
                 "tool_id": "knime",
                 "environment": "local",
@@ -7355,7 +7523,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_mining",
               "kind": "tool_overview",
-              "practice_prompt": "In Orange, restrict the discharge table to the 800 discharge records without a prior admission. Use Test & Score with the same five folds for a prior-probability baseline and a one-split tree using age. Compare mean squared error on return probabilities, also called the binary Brier score. Export the out-of-fold probabilities if needed. Matching the diagram exactly requires the same fold assignments and cutoff rules.",
+              "practice_prompt": "Orange compares a baseline and an age-based tree on the same 800 discharge records without prior admission. Test & Score uses five shared folds. Mean squared error on the predicted return probabilities is the binary Brier score.",
               "product": {
                 "tool_id": "orange",
                 "environment": "local",
@@ -7392,7 +7560,7 @@
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "In a Jupyter notebook, tag a cell as parameters and let Papermill set follow-up days. Run the primary 30-day comparison and a 14-day sensitivity check in fresh sessions. Save pilot_30d.ipynb and pilot_14d.ipynb with the input release, eligibility rules and software versions. Confirm counts before sharing results.",
+              "practice_prompt": "Papermill supplies a follow-up period to a notebook cell tagged parameters. Separate 30-day and 14-day runs show how the observation window affects the results while keeping the input release and eligibility rules fixed.",
               "product": {
                 "tool_id": "papermill",
                 "environment": "local",
@@ -14210,7 +14378,7 @@
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
-              "practice_prompt": "Save the paid-sales query with a month filter. Selecting December should return €900 before any branch selection.",
+              "practice_prompt": "A month filter on the saved paid-sales query gives €900 for December before any branch filter applies.",
               "product": {
                 "tool_id": "metabase",
                 "environment": "local",
@@ -14247,7 +14415,7 @@
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
-              "practice_prompt": "Use the two branches from the KPI example. North sold 30 passes for 50 places and South sold 60 for 75. Define capacity use as SUM(passes) / SUM(places) and format it as a percentage. Show it in a chart and a table. Filter to North to check 60%. Clear the filter to check 90 / 125 = 72% in both views.",
+              "practice_prompt": "In the KPI example, North uses 30 of 50 places and South uses 60 of 75. A Superset metric based on SUM(passes) / SUM(places) gives 60% for North and 72% overall.",
               "product": {
                 "tool_id": "superset",
                 "environment": "local",
@@ -14311,7 +14479,7 @@
               "group": "Tools and technologies",
               "lesson_id": "bi_stack",
               "kind": "tool_overview",
-              "practice_prompt": "Compare DIVIDE(SUM(Sales[Passes]), SUM(Capacity[Places])) with the average of the displayed percentages. Verify the total with both branches selected.",
+              "practice_prompt": "Across both branches, DIVIDE(SUM(Sales[Passes]), SUM(Capacity[Places])) gives 72% when filters reach both tables. Averaging the two percentages gives 70% because it weights the branches equally.",
               "product": {
                 "tool_id": "pbi",
                 "environment": "local",
@@ -14369,7 +14537,7 @@
               "group": "Tools and technologies",
               "lesson_id": "reports_dashboards_analytical_exploration",
               "kind": "tool_overview",
-              "practice_prompt": "Use the Superstore tutorial to build a dashboard from a sales view. Then try the Atlas branch data. Select North and check 60%. Clear the selection and confirm the combined view returns to 72%.",
+              "practice_prompt": "With the Atlas branch data, a Tableau filter changes which rows contribute to the ratio. North alone gives 60%. Across the two branches, 90 passes for 125 places give 72%.",
               "product": {
                 "tool_id": "tableau",
                 "environment": "local",
@@ -14413,7 +14581,7 @@
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "Use branch and month as shared keys. Sum paid passes and places separately, then divide the two totals. Compare the studio with a single branch. For December expect 90 passes, 125 places and a ratio of 0.72.",
+              "practice_prompt": "Rill groups by branch and month. The ratio uses the two sums in the selected group. Across branches, 90 passes, 125 places and a utilisation rate of 72% describe the same total.",
               "product": {
                 "tool_id": "rill",
                 "environment": "local",
@@ -20380,7 +20548,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_analysis_introduction",
               "kind": "tool_overview",
-              "practice_prompt": "Use a pivot table to compare revenue by service and Goal Seek to find the sales volume required for a target. To compare reference values, put €900 in A1, €1,000 in B1 and €950 in C1. The formulas =A1-B1 and =A1-C1 give −€100 and −€50. Label each reference.",
+              "practice_prompt": "Calc can compare one amount with several reference values. Revenue of €900 is €100 below a €1,000 budget and €50 below a €950 forecast. The reference determines the gap.",
               "product": {
                 "tool_id": "calc",
                 "environment": "local",
@@ -20429,7 +20597,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_analysis_introduction",
               "kind": "tool_overview",
-              "practice_prompt": "Use a one-variable data table for eight to ten extra sales. Check the formula =5*A2-30 against the €15 email result and locate the tie at nine.",
+              "practice_prompt": "An Excel data table evaluates =5*A2-30 at several sales volumes. Eight, nine and ten extra sales return €10, €15 and €20. Nine ties the €15 email campaign.",
               "product": {
                 "tool_id": "excel",
                 "environment": "local",
@@ -21610,7 +21778,7 @@
             "Connected production checks to dashboards and models."
           ],
           "blog_status": "updated",
-          "blog_excerpt": "The new exercise distinguishes a repeated delivery from a corrected record.",
+          "blog_excerpt": "The new example distinguishes a repeated delivery from a corrected record.",
           "date_label": "Updated"
         },
         "blog_category": "Data Engineering",
@@ -22516,7 +22684,7 @@
               "group": "Tools and technologies",
               "lesson_id": "big_data",
               "kind": "tool_overview",
-              "practice_prompt": "Schedule the ward grouping from your notebook. Confirm that the scheduled output and local calculation both give A = 55 and B = 65 returns.",
+              "practice_prompt": "A Databricks job schedules the notebook’s ward grouping. With identical inputs, both the job and the local calculation return 55 readmissions for A and 65 for B.",
               "product": {
                 "tool_id": "bricks",
                 "environment": "cloud",
@@ -22569,7 +22737,7 @@
               "group": "Tools and technologies",
               "lesson_id": "distributed_data_processing",
               "kind": "tool_overview",
-              "practice_prompt": "Group the discharges by ward and sum their return flags. Run explain() and locate the exchange between partial and final totals. Check 55 and 65. MLlib can reuse the distributed table for a later modelling task.",
+              "practice_prompt": "Spark aggregates return flags by ward. In a distributed plan an Exchange can bring partial totals for each ward together. The final counts are 55 and 65.",
               "product": {
                 "tool_id": "spark",
                 "environment": "local",
@@ -22629,7 +22797,7 @@
               "group": "Tools and technologies",
               "lesson_id": "pipeline_orchestration_reliability",
               "kind": "tool_overview",
-              "practice_prompt": "Withhold the ward file for a local test. Check that the ward read fails, the independent stay read completes and publication stays blocked. Restore the file and rerun only the affected tasks.",
+              "practice_prompt": "Airflow dependencies determine how a missing ward file affects a run. The independent stay import can finish while the join waits for both inputs to succeed.",
               "product": {
                 "tool_id": "airflow",
                 "environment": "local",
@@ -22686,7 +22854,7 @@
               "lesson_id": "bi_stack",
               "kind": "tool_overview",
               "worked_lesson": "modern_data_stacks",
-              "practice_prompt": "Rebuild the measure from Modern Data Stacks. Expect 1,000 eligible stays, 120 returns and a 12% rate. Filter to Ward A and check 11%.",
+              "practice_prompt": "The Fabric model in Modern Data Stacks counts 120 returns among 1,000 eligible stays. Filtering the report changes both counts before the measure divides them.",
               "product": {
                 "tool_id": "fabric",
                 "environment": "cloud",
@@ -22740,7 +22908,7 @@
               "lesson_id": "analytical_architecture_performance",
               "kind": "tool_overview",
               "worked_lesson": "data_structures_storage_formats",
-              "practice_prompt": "Compare a projection of ward and return flag with all columns on the same Parquet files. Record bytes scanned for each uncached run. Explain the difference using the column layout.",
+              "practice_prompt": "Athena can read the ward and return columns from Parquet without scanning every column. Bytes scanned for the same files show the effect of column selection.",
               "product": {
                 "tool_id": "athena",
                 "environment": "cloud",
@@ -22773,7 +22941,7 @@
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "On a private local instance, set a short expiry on the synthetic key ward-A:2026-01:v3:returns. Read it before and after expiry. Use a new version key for a corrected release.",
+              "practice_prompt": "A Valkey key such as ward-A:2026-01:v3:returns can expire after a short interval. A missing key after expiry means the cached value is unavailable. It says nothing about the number of returns.",
               "product": {
                 "tool_id": "valkey",
                 "environment": "local",
@@ -23112,7 +23280,7 @@
           "last_major_update_on": "2026-12-22",
           "change_type": "updated",
           "change_summary": [
-            "Continues the previous example with a worked exercise.",
+            "Adds implementation details to the previous example.",
             "Compare refresh cost while holding the metric fixed."
           ],
           "blog_status": "excluded",
@@ -25672,7 +25840,7 @@
                   "code": "# Convert the same 100 records into typed Arrow columns.\ntable = pa.Table.from_pandas(frame, preserve_index=False)\nprint(\"Rows and columns:\", table.shape)\n\n# Write all columns. Read only the identifier and the January 2026 count.\npq.write_table(table, buffer, compression=\"snappy\")\nselected = pq.read_table(buffer, columns=[\"code\", \"y2026\"])\ncounts = selected.to_pandas()\n\nassert counts[\"code\"].is_unique and len(counts) == 100\nassert counts.loc[0, \"code\"] == \"0101\"\nprint(\"First two municipalities:\")\nprint(counts.head(2).to_string(index=False))\n\ntotal = counts[\"y2026\"].sum()\nprint(\"Residents:\", f\"{total:,}\")",
                   "highlighted": "<span class=\"c1\"># Convert the same 100 records into typed Arrow columns.</span>\n<span class=\"n\">table</span> <span class=\"o\">=</span> <span class=\"n\">pa</span><span class=\"o\">.</span><span class=\"n\">Table</span><span class=\"o\">.</span><span class=\"n\">from_pandas</span><span class=\"p\">(</span><span class=\"n\">frame</span><span class=\"p\">,</span> <span class=\"n\">preserve_index</span><span class=\"o\">=</span><span class=\"kc\">False</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Rows and columns:\"</span><span class=\"p\">,</span> <span class=\"n\">table</span><span class=\"o\">.</span><span class=\"n\">shape</span><span class=\"p\">)</span>\n\n<span class=\"c1\"># Write all columns. Read only the identifier and the January 2026 count.</span>\n<span class=\"n\">pq</span><span class=\"o\">.</span><span class=\"n\">write_table</span><span class=\"p\">(</span><span class=\"n\">table</span><span class=\"p\">,</span> <span class=\"n\">buffer</span><span class=\"p\">,</span> <span class=\"n\">compression</span><span class=\"o\">=</span><span class=\"s2\">\"snappy\"</span><span class=\"p\">)</span>\n<span class=\"n\">selected</span> <span class=\"o\">=</span> <span class=\"n\">pq</span><span class=\"o\">.</span><span class=\"n\">read_table</span><span class=\"p\">(</span><span class=\"n\">buffer</span><span class=\"p\">,</span> <span class=\"n\">columns</span><span class=\"o\">=</span><span class=\"p\">[</span><span class=\"s2\">\"code\"</span><span class=\"p\">,</span> <span class=\"s2\">\"y2026\"</span><span class=\"p\">])</span>\n<span class=\"n\">counts</span> <span class=\"o\">=</span> <span class=\"n\">selected</span><span class=\"o\">.</span><span class=\"n\">to_pandas</span><span class=\"p\">()</span>\n\n<span class=\"k\">assert</span> <span class=\"n\">counts</span><span class=\"p\">[</span><span class=\"s2\">\"code\"</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_unique</span> <span class=\"ow\">and</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">counts</span><span class=\"p\">)</span> <span class=\"o\">==</span> <span class=\"mi\">100</span>\n<span class=\"k\">assert</span> <span class=\"n\">counts</span><span class=\"o\">.</span><span class=\"n\">loc</span><span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"s2\">\"code\"</span><span class=\"p\">]</span> <span class=\"o\">==</span> <span class=\"s2\">\"0101\"</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"First two municipalities:\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">counts</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">to_string</span><span class=\"p\">(</span><span class=\"n\">index</span><span class=\"o\">=</span><span class=\"kc\">False</span><span class=\"p\">))</span>\n\n<span class=\"n\">total</span> <span class=\"o\">=</span> <span class=\"n\">counts</span><span class=\"p\">[</span><span class=\"s2\">\"y2026\"</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Residents:\"</span><span class=\"p\">,</span> <span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span><span class=\"n\">total</span><span class=\"si\">:</span><span class=\"s2\">,</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>",
                   "guide": "Convert the municipal records to an Arrow table. Write Parquet into a memory buffer and read two columns. Check the four-digit identifier before adding the January 2026 counts.",
-                  "interpretation": "The 100 rows retain their identifiers and total 690,959 residents. BI exercise 22 saves this 19-column table as data/population.parquet. Its six-column municipalities.parquet is a separate briefing.",
+                  "interpretation": "The 100 rows retain their identifiers and total 690,959 residents. BI example 22 saves this 19-column table as data/population.parquet. Its six-column municipalities.parquet is a separate briefing.",
                   "section": "python",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -25711,7 +25879,7 @@
                   "language": "SQL",
                   "code": "-- The file contains one row per municipality.\nSELECT\n    COUNT(*) AS municipalities,\n    SUM(y2026) AS residents\nFROM read_parquet('Demo-Luxembourg-Population/data/population.parquet');",
                   "highlighted": "<span class=\"c1\">-- The file contains one row per municipality.</span>\n<span class=\"k\">SELECT</span>\n<span class=\"w\">    </span><span class=\"k\">COUNT</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"k\">AS</span><span class=\"w\"> </span><span class=\"n\">municipalities</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"k\">SUM</span><span class=\"p\">(</span><span class=\"n\">y2026</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"k\">AS</span><span class=\"w\"> </span><span class=\"n\">residents</span>\n<span class=\"k\">FROM</span><span class=\"w\"> </span><span class=\"n\">read_parquet</span><span class=\"p\">(</span><span class=\"s1\">'Demo-Luxembourg-Population/data/population.parquet'</span><span class=\"p\">);</span>",
-                  "guide": "Run DuckDB from the Atlas root. Read just the January 2026 column from the 19-column Parquet file published by BI exercise 22.",
+                  "guide": "Run DuckDB from the Atlas root. Read just the January 2026 column from the 19-column Parquet file published by BI example 22.",
                   "interpretation": "The exported file contains 100 municipalities and 690,959 residents, matching the PyArrow calculation. DuckDB can skip the other 18 columns.",
                   "section": "sql",
                   "demo_role": "walkthrough",
@@ -43464,7 +43632,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_cleaning",
               "kind": "tool_overview",
-              "practice_prompt": "Use a text facet on the ward column. Compare “South” with “South ” and verify that the trailing space is the only difference before merging. OpenRefine can suggest other clusters for review. Check that the visit count stays at six.",
+              "practice_prompt": "An OpenRefine text facet separates “South” from “South ” because the second value ends in a space. Trimming the space merges the labels while retaining all six visit records.",
               "product": {
                 "tool_id": "refine",
                 "environment": "local",
@@ -43513,7 +43681,7 @@
               "group": "Tools and technologies",
               "lesson_id": "data_cleaning",
               "kind": "tool_overview",
-              "practice_prompt": "Combine monthly visit extracts from a folder. On the sample file, set visit IDs to text and standardise the weight units. Power Query applies those steps to each extract. Refresh with another month and check the row count before removing duplicates.",
+              "practice_prompt": "Power Query applies the sample file’s transformations to each monthly extract. Treating visit IDs as text preserves leading zeros when the files are combined.",
               "product": {
                 "tool_id": "query",
                 "environment": "local",
@@ -49474,7 +49642,7 @@
               "group": "Tools and technologies",
               "lesson_id": "dimensional_semantic_data_modelling",
               "kind": "tool_overview",
-              "practice_prompt": "Run a uniqueness check on order_id and line_no. Group by both and keep groups with COUNT(*) greater than one. A passing model returns no rows. Put that query in a dbt data test. Use the Jaffle Shop tutorial to trace a similar test through the model dependencies. DuckDB supports the local route.",
+              "practice_prompt": "A dbt test groups rows by order_id and line_no. A count above one identifies a repeated order line, even when both columns legitimately repeat on their own.",
               "product": {
                 "tool_id": "dbt",
                 "environment": "local",
@@ -49521,7 +49689,7 @@
               "group": "Tools and technologies",
               "lesson_id": "nosql",
               "kind": "tool_overview",
-              "practice_prompt": "For a graph containing the shop example, look for a common offer with MATCH (p:Product {name:\"Monitor\"})-[:ELIGIBLE]->(o:Offer)<-[:ELIGIBLE]-(q:Product) WHERE p <> q RETURN o.name, q.name. Expect Loyalty and Keyboard.",
+              "practice_prompt": "In Neo4j, Monitor and Keyboard each have an ELIGIBLE relationship to the Loyalty offer. Following both relationships identifies products that share an offer.",
               "product": {
                 "tool_id": "neo",
                 "environment": "cloud",
@@ -49555,7 +49723,7 @@
                 }
               ],
               "worked_lesson": "report_migration",
-              "practice_prompt": "Run Cube Core locally with Docker and connect a practice database. Define revenue at order-line grain. Inspect the result with and without a product dimension before adding a pre-aggregation. Check the underlying query when a total changes unexpectedly. The unfiltered result must be €400. The Monitor filter must return €300. Preserve product, date, and access rules when moving the measure to another reporting client.",
+              "practice_prompt": "Cube defines revenue at order-line level. Summing line amounts once per line avoids repeating an order total for every product.",
               "product": {
                 "tool_id": "cube",
                 "environment": "local",
@@ -51312,7 +51480,7 @@
               "group": "Tools and technologies",
               "lesson_id": "comparing_two_means",
               "kind": "tool_overview",
-              "practice_prompt": "Enter recovery days 4, 6, 8, 10 for A and 5, 8, 9, 13 for B. Assign a nominal group column and a scale outcome. For independent participants, choose Welch’s independent-samples t-test in JASP and check the two-sided p-value of about 0.438.",
+              "practice_prompt": "For independent recovery times of 4, 6, 8 and 10 days versus 5, 8, 9 and 13 days, JASP’s two-sided Welch test gives p ≈ 0.438. Group is nominal and recovery time is numeric.",
               "product": {
                 "tool_id": "jasp",
                 "environment": "local",
@@ -51663,7 +51831,7 @@
           "last_major_update_on": "2026-12-22",
           "change_type": "updated",
           "change_summary": [
-            "Continues the previous example with a worked exercise.",
+            "Extends the previous example with a worked calculation.",
             "Explore shrinkage when predictors are correlated."
           ],
           "blog_status": "excluded",
@@ -60237,7 +60405,7 @@
                   "language": "SQL",
                   "code": "-- Give every municipality the same weight in the mean.\nSELECT\n    COUNT(*) AS places,\n    AVG(residents) AS mean_size\nFROM population\nWHERE year = 2026;",
                   "highlighted": "<span class=\"c1\">-- Give every municipality the same weight in the mean.</span>\n<span class=\"k\">SELECT</span>\n<span class=\"w\">    </span><span class=\"k\">COUNT</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"k\">AS</span><span class=\"w\"> </span><span class=\"n\">places</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"k\">AVG</span><span class=\"p\">(</span><span class=\"n\">residents</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"k\">AS</span><span class=\"w\"> </span><span class=\"n\">mean_size</span>\n<span class=\"k\">FROM</span><span class=\"w\"> </span><span class=\"n\">population</span>\n<span class=\"k\">WHERE</span><span class=\"w\"> </span><span class=\"k\">year</span><span class=\"w\"> </span><span class=\"o\">=</span><span class=\"w\"> </span><span class=\"mi\">2026</span><span class=\"p\">;</span>",
-                  "guide": "What is the reference mean for the sampling exercise? Take one population count per municipality on 1 January 2026.",
+                  "guide": "What is the reference mean for the sampling example? Take one population count per municipality on 1 January 2026.",
                   "interpretation": "The average of the 100 counts is 6,909.59 residents. Each simulated sample mean estimates this value.",
                   "section": "sql",
                   "demo_role": "walkthrough",
@@ -61483,7 +61651,7 @@
                   "code": "# Draw one sample first. Bootstrap from that sample alone.\nsample = places.growth.sample(40, replace=True, random_state=7)\nmeans = []\nfor seed in range(500):\n    draw = sample.sample(40, replace=True, random_state=seed)\n    means.append(draw.mean())\n# The central 95% of resampled means defines the percentile interval.\nprint(\"Percentile interval:\", np.percentile(means, [2.5, 97.5]).round(2))",
                   "highlighted": "<span class=\"c1\"># Draw one sample first. Bootstrap from that sample alone.</span>\n<span class=\"n\">sample</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"o\">.</span><span class=\"n\">sample</span><span class=\"p\">(</span><span class=\"mi\">40</span><span class=\"p\">,</span> <span class=\"n\">replace</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">,</span> <span class=\"n\">random_state</span><span class=\"o\">=</span><span class=\"mi\">7</span><span class=\"p\">)</span>\n<span class=\"n\">means</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n<span class=\"k\">for</span> <span class=\"n\">seed</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">500</span><span class=\"p\">):</span>\n    <span class=\"n\">draw</span> <span class=\"o\">=</span> <span class=\"n\">sample</span><span class=\"o\">.</span><span class=\"n\">sample</span><span class=\"p\">(</span><span class=\"mi\">40</span><span class=\"p\">,</span> <span class=\"n\">replace</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">,</span> <span class=\"n\">random_state</span><span class=\"o\">=</span><span class=\"n\">seed</span><span class=\"p\">)</span>\n    <span class=\"n\">means</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">draw</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">())</span>\n<span class=\"c1\"># The central 95% of resampled means defines the percentile interval.</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Percentile interval:\"</span><span class=\"p\">,</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">percentile</span><span class=\"p\">(</span><span class=\"n\">means</span><span class=\"p\">,</span> <span class=\"p\">[</span><span class=\"mf\">2.5</span><span class=\"p\">,</span> <span class=\"mf\">97.5</span><span class=\"p\">])</span><span class=\"o\">.</span><span class=\"n\">round</span><span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">))</span>",
                   "guide": "Draw 40 municipal growth rates for 2026 with replacement. Resample those 40 observations 500 times and use the central 95% of the means as a percentile interval.",
-                  "interpretation": "This exercise resamples a draw of places. The national population total is already known.",
+                  "interpretation": "This example resamples a draw of places. The national population total is already known.",
                   "section": "python",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -62048,7 +62216,7 @@
                   "paragraphs": [
                     "The sample mean is 11 minutes. The t interval uses an estimated standard error of 1.73 minutes and a critical value of 2.365, giving 6.90 to 15.10 minutes.",
                     "The percentile limits from 10,000 resampled means are 7.75 and 14.25 minutes. Eight observations may represent the tails poorly. The usual t interval has exact coverage for independent normal observations.",
-                    "For reproducibility, record the sample, number of resamples and random seed. The municipal exercise uses a different dataset."
+                    "For reproducibility, record the sample, number of resamples and random seed. The municipal example uses a different dataset."
                   ]
                 },
                 "path": "worked-examples/bootstrapping_confidence_intervals.svg",
@@ -62782,7 +62950,7 @@
                   "code": "# Each draw gives every municipality the same probability.\ndraw = places.growth.sample(50, replace=True, random_state=12)\nresult = stats.ttest_1samp(draw, popmean=0)\n\n# Scientific notation keeps small probabilities visible.\nprint(\"Mean growth (%):\", round(draw.mean(), 2))\nprint(\"Two-sided p-value:\", f\"{result.pvalue:.2e}\")",
                   "highlighted": "<span class=\"c1\"># Each draw gives every municipality the same probability.</span>\n<span class=\"n\">draw</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"o\">.</span><span class=\"n\">sample</span><span class=\"p\">(</span><span class=\"mi\">50</span><span class=\"p\">,</span> <span class=\"n\">replace</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">,</span> <span class=\"n\">random_state</span><span class=\"o\">=</span><span class=\"mi\">12</span><span class=\"p\">)</span>\n<span class=\"n\">result</span> <span class=\"o\">=</span> <span class=\"n\">stats</span><span class=\"o\">.</span><span class=\"n\">ttest_1samp</span><span class=\"p\">(</span><span class=\"n\">draw</span><span class=\"p\">,</span> <span class=\"n\">popmean</span><span class=\"o\">=</span><span class=\"mi\">0</span><span class=\"p\">)</span>\n\n<span class=\"c1\"># Scientific notation keeps small probabilities visible.</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Mean growth (%):\"</span><span class=\"p\">,</span> <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">draw</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">(),</span> <span class=\"mi\">2</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Two-sided p-value:\"</span><span class=\"p\">,</span> <span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span><span class=\"n\">result</span><span class=\"o\">.</span><span class=\"n\">pvalue</span><span class=\"si\">:</span><span class=\"s2\">.2e</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>",
                   "guide": "Does the mean of 50 growth rates drawn with replacement differ from zero? Use a two-sided one-sample t-test on the municipal rates for 2025–2026.",
-                  "interpretation": "The sample mean is 1.26%. Under the test assumptions, a t statistic at least this extreme in either direction has probability about 2.02 × 10⁻⁸ if the mean is zero. This exercise concerns the average municipal rate. National growth uses population weights.",
+                  "interpretation": "The sample mean is 1.26%. Under the test assumptions, a t statistic at least this extreme in either direction has probability about 2.02 × 10⁻⁸ if the mean is zero. This example concerns the average municipal rate. National growth uses population weights.",
                   "section": "python",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -63531,7 +63699,7 @@
                   "language": "Python",
                   "code": "# Express the observed mean in units of sample standard deviation.\nsample = places.growth.sample(40, random_state=42, replace=True)\nprint(\n    \"Difference from zero in SD units:\",\n    round(sample.mean() / sample.std(), 2),\n)",
                   "highlighted": "<span class=\"c1\"># Express the observed mean in units of sample standard deviation.</span>\n<span class=\"n\">sample</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"o\">.</span><span class=\"n\">sample</span><span class=\"p\">(</span><span class=\"mi\">40</span><span class=\"p\">,</span> <span class=\"n\">random_state</span><span class=\"o\">=</span><span class=\"mi\">42</span><span class=\"p\">,</span> <span class=\"n\">replace</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span>\n    <span class=\"s2\">\"Difference from zero in SD units:\"</span><span class=\"p\">,</span>\n    <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">sample</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">()</span> <span class=\"o\">/</span> <span class=\"n\">sample</span><span class=\"o\">.</span><span class=\"n\">std</span><span class=\"p\">(),</span> <span class=\"mi\">2</span><span class=\"p\">),</span>\n<span class=\"p\">)</span>",
-                  "guide": "Separate one-sample exercise. Express municipal growth relative to its standard deviation and compare the design with the planned two-arm trial.",
+                  "guide": "Separate one-sample example. Express municipal growth relative to its standard deviation and compare the design with the planned two-arm trial.",
                   "interpretation": "Express the sample mean relative to its spread. Power also depends on the design and sample size.",
                   "section": "python",
                   "demo_role": "walkthrough",
@@ -64012,11 +64180,11 @@
                 "last_major_update_on": "2026-12-23",
                 "change_type": "updated",
                 "change_summary": [
-                  "A new Python exercise calculates power for a study with 51 participants per group.",
+                  "A new Python example calculates power for a study with 51 participants per group.",
                   "Check whether the planned study can detect a meaningful difference in recovery."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "A new Python exercise calculates power for a study with 51 participants per group.",
+                "blog_excerpt": "A new Python example calculates power for a study with 51 participants per group.",
                 "date_label": "Updated"
               },
               "blog_category": "Statistics",
@@ -64077,7 +64245,7 @@
                 "layout": "vector"
               },
               "population_examples": true,
-              "additional_context": "The recovery trial uses a planned standardised effect and equal groups. The municipal exercise illustrates a separate one-sample comparison.",
+              "additional_context": "The recovery trial uses a planned standardised effect and equal groups. The municipal example illustrates a separate one-sample comparison.",
               "next_step": {
                 "target": "experimental_design",
                 "purpose": "Define how observations are allocated and measured."
@@ -74146,7 +74314,7 @@
               "group": "Tools and technologies",
               "lesson_id": "geographical_visualization",
               "kind": "tool_overview",
-              "practice_prompt": "Join on district ID and count unmatched shapes in both directions. Check that B leads on visits (80) while C leads on visits per 1,000 residents (60).",
+              "practice_prompt": "QGIS joins records to shapes by district ID. District B leads in total visits (80), while C leads in visits per 1,000 residents (60). Unmatched IDs leave gaps on the map.",
               "product": {
                 "tool_id": "qgis",
                 "environment": "local",
@@ -74258,7 +74426,7 @@
               "group": "Tools and technologies",
               "lesson_id": "dashboard_apps",
               "kind": "tool_overview",
-              "practice_prompt": "Start with the clinic table. Filter to B and April, then check 16 visits and a mean wait of 38 minutes. Next try the New York pickup tutorial and have the time selector redraw its map.",
+              "practice_prompt": "Filtering the clinic table to B in April gives 16 visits and a mean wait of 38 minutes. Streamlit reruns the script when a filter changes.",
               "product": {
                 "tool_id": "streamlit",
                 "environment": "local",
@@ -74327,7 +74495,7 @@
               "group": "Tools and technologies",
               "lesson_id": "dashboard_apps",
               "kind": "tool_overview",
-              "practice_prompt": "In Update two dashboard values with one Dash callback, choose B in April and expect 16 visits and 38 minutes. Test an empty selection and distinguish no observed wait from zero minutes. Reset to 200 visits and a mean of 26.5 minutes.",
+              "practice_prompt": "In Update two dashboard values with one Dash callback, the same selection supplies both outputs. Clinic B in April has 16 visits and a mean wait of 38 minutes.",
               "product": {
                 "tool_id": "dash",
                 "environment": "local",
@@ -74365,7 +74533,7 @@
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "Use a selector to supply a clinic to a Python function. Run locally, then embed the available options and test the saved page offline. Four clinics give four single-clinic selections. A five-month selector increases this to 4 × 5 = 20 combinations before reset states.",
+              "practice_prompt": "A Panel selector passes a clinic to a Python function. A static export can reproduce precomputed selections, while new Python calculations require a running process.",
               "product": {
                 "tool_id": "panel",
                 "environment": "local",
@@ -74399,7 +74567,7 @@
                   "environment": "local"
                 }
               ],
-              "practice_prompt": "With Node.js installed, build the local example and inspect its output. Supply approved monthly totals. Annotate the increase from 26.5 minutes in March to 34.5 in April. Display the build date. Try changing the selected clinic, then correct a source record and rebuild.",
+              "practice_prompt": "Observable Framework can aggregate monthly records during the build. Publishing only approved totals keeps individual records out of the browser download.",
               "product": {
                 "tool_id": "observable-framework",
                 "environment": "local",
@@ -78719,8 +78887,8 @@
                   "language": "Python",
                   "code": "# Hold the population mean fixed and vary the sample size.\nsizes = [10, 25, 50, 100]\nse = places.growth.std(ddof=0) / np.sqrt(sizes)\nplt.errorbar(sizes, [places.growth.mean()] * 4, yerr=se, fmt=\"o\", capsize=5)\nplt.xlabel(\"Draws with replacement\")\nplt.ylabel(\"Mean growth ± one SE (points)\")\nplt.tight_layout()\nplt.show()",
                   "highlighted": "<span class=\"c1\"># Hold the population mean fixed and vary the sample size.</span>\n<span class=\"n\">sizes</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">10</span><span class=\"p\">,</span> <span class=\"mi\">25</span><span class=\"p\">,</span> <span class=\"mi\">50</span><span class=\"p\">,</span> <span class=\"mi\">100</span><span class=\"p\">]</span>\n<span class=\"n\">se</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"o\">.</span><span class=\"n\">std</span><span class=\"p\">(</span><span class=\"n\">ddof</span><span class=\"o\">=</span><span class=\"mi\">0</span><span class=\"p\">)</span> <span class=\"o\">/</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">sqrt</span><span class=\"p\">(</span><span class=\"n\">sizes</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">errorbar</span><span class=\"p\">(</span><span class=\"n\">sizes</span><span class=\"p\">,</span> <span class=\"p\">[</span><span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">()]</span> <span class=\"o\">*</span> <span class=\"mi\">4</span><span class=\"p\">,</span> <span class=\"n\">yerr</span><span class=\"o\">=</span><span class=\"n\">se</span><span class=\"p\">,</span> <span class=\"n\">fmt</span><span class=\"o\">=</span><span class=\"s2\">\"o\"</span><span class=\"p\">,</span> <span class=\"n\">capsize</span><span class=\"o\">=</span><span class=\"mi\">5</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">xlabel</span><span class=\"p\">(</span><span class=\"s2\">\"Draws with replacement\"</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">ylabel</span><span class=\"p\">(</span><span class=\"s2\">\"Mean growth ± one SE (points)\"</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">tight_layout</span><span class=\"p\">()</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">show</span><span class=\"p\">()</span>",
-                  "guide": "Separate sampling exercise · The municipal example illustrates sampling variation. It does not predict one new clinic wait.",
-                  "interpretation": "These are sampling errors in a teaching exercise. They are not uncertainty estimates for the official counts.",
+                  "guide": "Separate sampling example · The municipal example illustrates sampling variation. It does not predict one new clinic wait.",
+                  "interpretation": "These are sampling errors in a sampling example. They are not uncertainty estimates for the official counts.",
                   "section": "plot",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -85820,7 +85988,7 @@
               "group": "Tools and technologies",
               "lesson_id": "deep_learning",
               "kind": "tool_overview",
-              "practice_prompt": "In the clothing tutorial, take one batch of images and class labels. Compute class scores, cross-entropy loss and gradients. Update the weights and then measure accuracy on held-out images without updating the model. Separate training loss from evaluation accuracy.",
+              "practice_prompt": "A PyTorch classifier produces a score for each clothing class. Cross-entropy compares those scores with the labels. Backpropagation computes gradients and the optimiser updates the weights.",
               "product": {
                 "tool_id": "pytorch",
                 "environment": "local",
@@ -85869,7 +86037,7 @@
               "group": "Tools and technologies",
               "lesson_id": "mlops_lifecycle",
               "kind": "tool_overview",
-              "practice_prompt": "Record two runs in MLflow using the same split and error costs. Log missed returns, false alarms, cost and latency alongside the model file. Run A has 8 misses, 20 false alarms, 100 minutes and 160 ms. Run B has 7 misses, 20 false alarms, 90 minutes and 240 ms. With a 200 ms limit, keep A if all other release checks pass. Log the reason B was held back.",
+              "practice_prompt": "MLflow records cost and latency for the same evaluation split. Run B reduces review time from 100 to 90 minutes but takes 240 ms per prediction. Only A, at 160 ms, meets the 200 ms limit.",
               "product": {
                 "tool_id": "mlflow",
                 "environment": "local",
@@ -86284,7 +86452,7 @@
           "last_major_update_on": "2026-12-22",
           "change_type": "updated",
           "change_summary": [
-            "Continues the previous example with a worked exercise.",
+            "Adds implementation details to the previous example.",
             "Log both release candidates and compare their errors."
           ],
           "blog_status": "excluded",
@@ -87238,7 +87406,7 @@
                   "language": "Python",
                   "code": "# Compare each observed growth rate with the previous year’s rate.\nwide = df.pivot(index=\"code\", columns=\"year\", values=\"growth\")\nplt.scatter(wide[2025], wide[2026], alpha=0.7)\nplt.xlabel(\"Input · 2025 growth (%)\")\nplt.ylabel(\"Target · 2026 growth (%)\")\nplt.tight_layout()\nplt.show()",
                   "highlighted": "<span class=\"c1\"># Compare each observed growth rate with the previous year’s rate.</span>\n<span class=\"n\">wide</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">pivot</span><span class=\"p\">(</span><span class=\"n\">index</span><span class=\"o\">=</span><span class=\"s2\">\"code\"</span><span class=\"p\">,</span> <span class=\"n\">columns</span><span class=\"o\">=</span><span class=\"s2\">\"year\"</span><span class=\"p\">,</span> <span class=\"n\">values</span><span class=\"o\">=</span><span class=\"s2\">\"growth\"</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">scatter</span><span class=\"p\">(</span><span class=\"n\">wide</span><span class=\"p\">[</span><span class=\"mi\">2025</span><span class=\"p\">],</span> <span class=\"n\">wide</span><span class=\"p\">[</span><span class=\"mi\">2026</span><span class=\"p\">],</span> <span class=\"n\">alpha</span><span class=\"o\">=</span><span class=\"mf\">0.7</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">xlabel</span><span class=\"p\">(</span><span class=\"s2\">\"Input · 2025 growth (%)\"</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">ylabel</span><span class=\"p\">(</span><span class=\"s2\">\"Target · 2026 growth (%)\"</span><span class=\"p\">)</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">tight_layout</span><span class=\"p\">()</span>\n<span class=\"n\">plt</span><span class=\"o\">.</span><span class=\"n\">show</span><span class=\"p\">()</span>",
-                  "guide": "How informative is one prior growth rate? Align the 2025 input and 2026 target for each place. The full forecast exercise uses three prior rates.",
+                  "guide": "How informative is one prior growth rate? Align the 2025 input and 2026 target for each place. The full forecast example uses three prior rates.",
                   "interpretation": "Each point represents one municipality observed at two dates.",
                   "section": "plot",
                   "demo_role": "walkthrough",
@@ -88569,7 +88737,7 @@
                   "paragraphs": [
                     "Use 600 discharges to fit the model and 200 to choose settings. Keep the final 200 out of those decisions. Cross-validation can rotate the validation role within development data.",
                     "The illustrative trial scores show how to choose a model. An 81% test accuracy needs context. If a separate test split contains 12% returns, predicting no return every time scores 88% while missing every return.",
-                    "Keep repeated patients together when testing on new patients. For the municipal exercise, split by target year and keep all municipalities in the same year together."
+                    "Keep repeated patients together when testing on new patients. For the municipal example, split by target year and keep all municipalities in the same year together."
                   ]
                 },
                 "path": "worked-examples/training_validation_testing.svg",
@@ -94140,7 +94308,7 @@
                   "language": "Python",
                   "code": "# Train each depth through 2024 and measure its error on the same 2025 rows.\ndepths = [1, 2, 3, 5, 8]\nerrors = []\nfor depth in depths:\n    tree = DecisionTreeRegressor(max_depth=depth, random_state=42)\n    tree.fit(X, train.growth)\n    predictions = tree.predict(valid[features])\n    errors.append(mean_absolute_error(valid.growth, predictions))\n\n# Compare validation errors before choosing a tree depth.\nresults = []\nfor depth, error in zip(depths, errors):\n    results.append((depth, round(error, 3)))\nprint(\"Depth and MAE:\", results)\n\n# Select with full precision, even if two displayed values look equal.\nbest_index = errors.index(min(errors))\nprint(\"Selected depth:\", depths[best_index])",
                   "highlighted": "<span class=\"c1\"># Train each depth through 2024 and measure its error on the same 2025 rows.</span>\n<span class=\"n\">depths</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">5</span><span class=\"p\">,</span> <span class=\"mi\">8</span><span class=\"p\">]</span>\n<span class=\"n\">errors</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n<span class=\"k\">for</span> <span class=\"n\">depth</span> <span class=\"ow\">in</span> <span class=\"n\">depths</span><span class=\"p\">:</span>\n    <span class=\"n\">tree</span> <span class=\"o\">=</span> <span class=\"n\">DecisionTreeRegressor</span><span class=\"p\">(</span><span class=\"n\">max_depth</span><span class=\"o\">=</span><span class=\"n\">depth</span><span class=\"p\">,</span> <span class=\"n\">random_state</span><span class=\"o\">=</span><span class=\"mi\">42</span><span class=\"p\">)</span>\n    <span class=\"n\">tree</span><span class=\"o\">.</span><span class=\"n\">fit</span><span class=\"p\">(</span><span class=\"n\">X</span><span class=\"p\">,</span> <span class=\"n\">train</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"p\">)</span>\n    <span class=\"n\">predictions</span> <span class=\"o\">=</span> <span class=\"n\">tree</span><span class=\"o\">.</span><span class=\"n\">predict</span><span class=\"p\">(</span><span class=\"n\">valid</span><span class=\"p\">[</span><span class=\"n\">features</span><span class=\"p\">])</span>\n    <span class=\"n\">errors</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">mean_absolute_error</span><span class=\"p\">(</span><span class=\"n\">valid</span><span class=\"o\">.</span><span class=\"n\">growth</span><span class=\"p\">,</span> <span class=\"n\">predictions</span><span class=\"p\">))</span>\n\n<span class=\"c1\"># Compare validation errors before choosing a tree depth.</span>\n<span class=\"n\">results</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n<span class=\"k\">for</span> <span class=\"n\">depth</span><span class=\"p\">,</span> <span class=\"n\">error</span> <span class=\"ow\">in</span> <span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">depths</span><span class=\"p\">,</span> <span class=\"n\">errors</span><span class=\"p\">):</span>\n    <span class=\"n\">results</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">((</span><span class=\"n\">depth</span><span class=\"p\">,</span> <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">error</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">)))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Depth and MAE:\"</span><span class=\"p\">,</span> <span class=\"n\">results</span><span class=\"p\">)</span>\n\n<span class=\"c1\"># Select with full precision, even if two displayed values look equal.</span>\n<span class=\"n\">best_index</span> <span class=\"o\">=</span> <span class=\"n\">errors</span><span class=\"o\">.</span><span class=\"n\">index</span><span class=\"p\">(</span><span class=\"nb\">min</span><span class=\"p\">(</span><span class=\"n\">errors</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Selected depth:\"</span><span class=\"p\">,</span> <span class=\"n\">depths</span><span class=\"p\">[</span><span class=\"n\">best_index</span><span class=\"p\">])</span>",
-                  "guide": "Use starting population and the previous growth rate as a two-feature exercise. Fit through 2024, then choose the tree depth with the smallest 2025 mean absolute error.",
+                  "guide": "Use starting population and the previous growth rate as a two-feature example. Fit through 2024, then choose the tree depth with the smallest 2025 mean absolute error.",
                   "interpretation": "The selected depth minimises validation error. Do not select it by repeatedly checking the final test year.",
                   "section": "python",
                   "demo_role": "walkthrough",
@@ -106215,7 +106383,7 @@
                 },
                 "layout": "vector"
               },
-              "additional_context": "The convolution exercise needs image data.",
+              "additional_context": "The convolution example needs image data.",
               "next_step": {
                 "target": "recurrent_neural_networks",
                 "purpose": "Replace spatial neighbourhoods with ordered observations."
@@ -112227,7 +112395,7 @@
               ],
               "stack_comparison": {
                 "title": "Four uses of a pretrained model",
-                "intro": "Compare the inputs and checks needed for four tasks. The illustrative language accuracy above is separate from the four-request extraction exercise.",
+                "intro": "Compare the inputs and checks needed for four tasks. The illustrative language accuracy above is separate from the four-request extraction example.",
                 "columns": [
                   "Stage",
                   "Text classification",
@@ -112382,7 +112550,7 @@
                   "paragraphs": [
                     "Pair the tokenizer with the correct weights and revision. Check the model card and licence before testing on messages in the languages passengers use.",
                     "Illustrative comparison · English gives 90/100 and French 30/50. Pool the correct answers and requests to get 120/150 = 80%. An unweighted average of the two percentages would give 75%.",
-                    "Separate code exercise · Four extraction prompts gave zero exact matches in the recorded run. Inspect the responses to diagnose the failure. Four requests cannot measure a language gap."
+                    "Separate code example · Four extraction prompts gave zero exact matches in the recorded run. Inspect the responses to diagnose the failure. Four requests cannot measure a language gap."
                   ]
                 }
               },
@@ -125096,11 +125264,11 @@
                 "last_major_update_on": "2026-12-24",
                 "change_type": "updated",
                 "change_summary": [
-                  "The first exercise now catches duplicate municipality codes before a dictionary can overwrite a value.",
+                  "The first example now catches duplicate municipality codes before a dictionary can overwrite a value.",
                   "Check for missing fields and duplicate keys before indexing annual population changes."
                 ],
                 "blog_status": "updated",
-                "blog_excerpt": "The first exercise now catches duplicate municipality codes before a dictionary can overwrite a value.",
+                "blog_excerpt": "The first example now catches duplicate municipality codes before a dictionary can overwrite a value.",
                 "date_label": "Updated"
               },
               "blog_category": "Tools",
@@ -128476,7 +128644,7 @@
                   "setup": "import requests\nfrom urllib.request import urlopen\n\nbase = \"http://www.Data-Science.lu/sample_data/\"",
                   "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">requests</span>\n<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">urllib.request</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">urlopen</span>\n\n<span class=\"n\">base</span> <span class=\"o\">=</span> <span class=\"s2\">\"http://www.Data-Science.lu/sample_data/\"</span>",
                   "section": "python",
-                  "guide": "For a live request, check the response status before parsing. The next exercises use saved inputs so you can also work offline.",
+                  "guide": "For a live request, check the response status before parsing. The next examples use saved inputs so you can also work offline.",
                   "demo_role": "additional",
                   "dataset_label": "Patient data import"
                 },
@@ -131033,7 +131201,7 @@
                   "summary": "The statistical question determines which SciPy result to read.",
                   "paragraphs": [
                     "Pearson correlation measures linear association between prior size and gain. Spearman correlation uses ranks. A difference between them is a reason to inspect the scatter plot for influential places or curvature.",
-                    "The example draws 35 values with replacement. Estimating the mean uses one degree of freedom, leaving 34 for the t interval. This is a sampling exercise because the full municipal table is already available.",
+                    "The example draws 35 values with replacement. Estimating the mean uses one degree of freedom, leaving 34 for the t interval. This is a sampling example because the full municipal table is already available.",
                     "For an integer count, binom.sf(2, 10, p) returns the chance of more than two successes in ten trials, starting at three."
                   ]
                 },
@@ -132816,7 +132984,7 @@
                   "summary": "The classifier uses the prior population and the previous growth rate to predict a decline.",
                   "paragraphs": [
                     "Setup creates features, the declined target and the fitted pipeline. Fit the scaler and logistic regression only on data through 2024. Use 2025 for validation. Score 2026 once the model is fixed.",
-                    "Within cross-validation, fit every learned transformation on each training fold. A clustering or dimensionality-reduction exercise can work without a target and answers a different question."
+                    "Within cross-validation, fit every learned transformation on each training fold. A clustering or dimensionality-reduction example can work without a target and answers a different question."
                   ]
                 },
                 "path": "worked-examples/scikit_learn.svg",
@@ -133063,8 +133231,8 @@
                 {
                   "title": "Create a temporary package layout",
                   "language": "Python",
-                  "code": "# Use a temporary directory so the exercise leaves no project files.\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    module = root / \"src\" / \"patient_tools\"\n    module.mkdir(parents=True)\n    (module / \"__init__.py\").touch()\n    (root / \"tests\").mkdir()\n    print(\n        \"Project paths:\",\n        sorted(str(p.relative_to(root)) for p in root.rglob(\"*\")),\n    )",
-                  "highlighted": "<span class=\"c1\"># Use a temporary directory so the exercise leaves no project files.</span>\n<span class=\"k\">with</span> <span class=\"n\">TemporaryDirectory</span><span class=\"p\">()</span> <span class=\"k\">as</span> <span class=\"n\">folder</span><span class=\"p\">:</span>\n    <span class=\"n\">root</span> <span class=\"o\">=</span> <span class=\"n\">Path</span><span class=\"p\">(</span><span class=\"n\">folder</span><span class=\"p\">)</span>\n    <span class=\"n\">module</span> <span class=\"o\">=</span> <span class=\"n\">root</span> <span class=\"o\">/</span> <span class=\"s2\">\"src\"</span> <span class=\"o\">/</span> <span class=\"s2\">\"patient_tools\"</span>\n    <span class=\"n\">module</span><span class=\"o\">.</span><span class=\"n\">mkdir</span><span class=\"p\">(</span><span class=\"n\">parents</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">)</span>\n    <span class=\"p\">(</span><span class=\"n\">module</span> <span class=\"o\">/</span> <span class=\"s2\">\"__init__.py\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">touch</span><span class=\"p\">()</span>\n    <span class=\"p\">(</span><span class=\"n\">root</span> <span class=\"o\">/</span> <span class=\"s2\">\"tests\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">mkdir</span><span class=\"p\">()</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span>\n        <span class=\"s2\">\"Project paths:\"</span><span class=\"p\">,</span>\n        <span class=\"nb\">sorted</span><span class=\"p\">(</span><span class=\"nb\">str</span><span class=\"p\">(</span><span class=\"n\">p</span><span class=\"o\">.</span><span class=\"n\">relative_to</span><span class=\"p\">(</span><span class=\"n\">root</span><span class=\"p\">))</span> <span class=\"k\">for</span> <span class=\"n\">p</span> <span class=\"ow\">in</span> <span class=\"n\">root</span><span class=\"o\">.</span><span class=\"n\">rglob</span><span class=\"p\">(</span><span class=\"s2\">\"*\"</span><span class=\"p\">)),</span>\n    <span class=\"p\">)</span>",
+                  "code": "# Use a temporary directory so no project files remain.\nwith TemporaryDirectory() as folder:\n    root = Path(folder)\n    module = root / \"src\" / \"patient_tools\"\n    module.mkdir(parents=True)\n    (module / \"__init__.py\").touch()\n    (root / \"tests\").mkdir()\n    print(\n        \"Project paths:\",\n        sorted(str(p.relative_to(root)) for p in root.rglob(\"*\")),\n    )",
+                  "highlighted": "<span class=\"c1\"># Use a temporary directory so no project files remain.</span>\n<span class=\"k\">with</span> <span class=\"n\">TemporaryDirectory</span><span class=\"p\">()</span> <span class=\"k\">as</span> <span class=\"n\">folder</span><span class=\"p\">:</span>\n    <span class=\"n\">root</span> <span class=\"o\">=</span> <span class=\"n\">Path</span><span class=\"p\">(</span><span class=\"n\">folder</span><span class=\"p\">)</span>\n    <span class=\"n\">module</span> <span class=\"o\">=</span> <span class=\"n\">root</span> <span class=\"o\">/</span> <span class=\"s2\">\"src\"</span> <span class=\"o\">/</span> <span class=\"s2\">\"patient_tools\"</span>\n    <span class=\"n\">module</span><span class=\"o\">.</span><span class=\"n\">mkdir</span><span class=\"p\">(</span><span class=\"n\">parents</span><span class=\"o\">=</span><span class=\"kc\">True</span><span class=\"p\">)</span>\n    <span class=\"p\">(</span><span class=\"n\">module</span> <span class=\"o\">/</span> <span class=\"s2\">\"__init__.py\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">touch</span><span class=\"p\">()</span>\n    <span class=\"p\">(</span><span class=\"n\">root</span> <span class=\"o\">/</span> <span class=\"s2\">\"tests\"</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">mkdir</span><span class=\"p\">()</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span>\n        <span class=\"s2\">\"Project paths:\"</span><span class=\"p\">,</span>\n        <span class=\"nb\">sorted</span><span class=\"p\">(</span><span class=\"nb\">str</span><span class=\"p\">(</span><span class=\"n\">p</span><span class=\"o\">.</span><span class=\"n\">relative_to</span><span class=\"p\">(</span><span class=\"n\">root</span><span class=\"p\">))</span> <span class=\"k\">for</span> <span class=\"n\">p</span> <span class=\"ow\">in</span> <span class=\"n\">root</span><span class=\"o\">.</span><span class=\"n\">rglob</span><span class=\"p\">(</span><span class=\"s2\">\"*\"</span><span class=\"p\">)),</span>\n    <span class=\"p\">)</span>",
                   "docs": [
                     {
                       "name": "Path.mkdir (Python)",
@@ -133731,8 +133899,8 @@
               "name": "Python (programming language)",
               "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
             },
-            "exercise_title": "Try it with Luxembourg Population",
-            "exercise": "Load population_annual.csv. Calculate annual changes by code and plot the five largest gains.",
+            "exercise_title": "Luxembourg Population · Implementation",
+            "exercise": "Python calculates year-to-year changes for each municipality code and plots the five largest gains.",
             "readings": [
               {
                 "name": "Python for Data Analysis",
@@ -134839,7 +135007,7 @@
                   "group": "Tools and technologies",
                   "lesson_id": "pandas_advanced",
                   "kind": "tool_overview",
-                  "practice_prompt": "Use a lazy scan to select the 2026 rows. Check column types, 100 unique codes and 690,959 residents against pandas before comparing speeds.",
+                  "practice_prompt": "Polars can apply a year filter during a lazy scan. The 2026 result contains 100 unique codes and 690,959 residents. Collecting the result executes the planned operations.",
                   "product": {
                     "tool_id": "polars",
                     "environment": "local",
@@ -134934,7 +135102,7 @@
                       "free": true
                     }
                   ],
-                  "practice_prompt": "Build a local endpoint that returns an approved aggregate. Add authentication, then check whether the verified identity may read the requested clinic. Test forbidden and unauthenticated responses separately. Send the same request as an authorised user and without credentials. A rejected request must return no aggregate.",
+                  "practice_prompt": "A FastAPI endpoint can return an approved aggregate. Authentication identifies the caller. An authorisation check determines whether that caller may access the requested group.",
                   "product": {
                     "tool_id": "fastapi",
                     "environment": "local",
@@ -135068,11 +135236,11 @@
               ],
               "continue": {
                 "source": "python_package_development",
-                "title": "Test the wheel in a clean environment",
-                "task": "Build the wheel, create a fresh virtual environment and install the file. Change to a directory outside the project. Import the package there and run the same function on one known input.",
-                "answer": "Run python -m build --wheel, then python -m venv verify. With that environment active, install the wheel using python -m pip install followed by its path. From another directory, print the imported module’s __file__. It should point into the new environment. The function should still give the same answer.",
+                "title": "Wheel installation and import paths",
+                "task": "A clean virtual environment isolates the installed wheel. Running the import outside the project prevents the source directory from supplying the module.",
+                "answer": "The imported module’s __file__ path should point into the new environment. The installed function should return the same result for a known input.",
                 "target": "python-further--environments",
-                "purpose": "Verify an installed wheel outside the source directory."
+                "purpose": "A successful import inside the project directory can hide a missing package file."
               }
             },
             "seo": {
@@ -135351,7 +135519,7 @@
               "last_major_update_on": "2026-12-22",
               "change_type": "updated",
               "change_summary": [
-                "Continues the previous example with a worked exercise.",
+                "Adds implementation details to the previous example.",
                 "Verify an installed wheel outside the source directory."
               ],
               "blog_status": "excluded",
@@ -137357,8 +137525,8 @@
               "name": "SQL",
               "url": "https://en.wikipedia.org/wiki/SQL"
             },
-            "exercise_title": "Try it with Luxembourg Population",
-            "exercise": "Select 2026 in the annual view. Check the join on code keeps 100 rows and that the 12 canton totals sum to 690,959.",
+            "exercise_title": "Luxembourg Population · Implementation",
+            "exercise": "SQL groups 100 municipalities into 12 cantons. The 2026 total of 690,959 residents stays the same after the join.",
             "readings": [
               {
                 "name": "SQL Roadmap",
@@ -138447,7 +138615,7 @@
                   "group": "Tools and technologies",
                   "lesson_id": "sql_basics",
                   "kind": "tool_overview",
-                  "practice_prompt": "Query the municipal CSV directly. Compare the 12 grouped canton totals and their sum with the annual view in SQLite.",
+                  "practice_prompt": "DuckDB can group a municipal CSV by canton without an import table. The 12 canton totals provide a comparison with the annual view in SQLite.",
                   "product": {
                     "tool_id": "duck",
                     "environment": "local",
@@ -140933,7 +141101,7 @@
                 "summary": "A fast-forward moves a branch name along the same line of history. A merge commit can combine two diverging histories and records both parent commits.",
                 "paragraphs": [
                   "A merge preserves both branch histories. Rebasing private work replays those changes on a new base and produces new commit IDs. Check the resulting files and run the same tests either way.",
-                  "Review shared changes on the hosting platform. Integrate the branch, run the checks and tag the verified revision. Avoid rewriting history that collaborators already use. For repeatable deployment, the container exercises follow the release checks."
+                  "Review shared changes on the hosting platform. Integrate the branch, run the checks and tag the verified revision. Avoid rewriting history that collaborators already use. For repeatable deployment, the container examples follow the release checks."
                 ]
               },
               "seo": {
@@ -141370,8 +141538,8 @@
               "name": "Git",
               "url": "https://en.wikipedia.org/wiki/Git"
             },
-            "exercise_title": "Try it with Luxembourg Population",
-            "exercise": "Commit a query, change the year on a branch and inspect its difference. When the check passes, tag the exact revision used for the report.",
+            "exercise_title": "Luxembourg Population · Implementation",
+            "exercise": "Git records a change to the query year on a branch. A tag identifies the revision that produced the published totals.",
             "readings": [
               {
                 "name": "Learn Git and GitHub",
@@ -142733,7 +142901,7 @@
               "last_major_update_on": "2026-12-22",
               "change_type": "updated",
               "change_summary": [
-                "Continues the previous example with a worked exercise.",
+                "Adds implementation details to the previous example.",
                 "Trace two histories after integrating the same branch."
               ],
               "blog_status": "excluded",
@@ -147728,7 +147896,7 @@
                   "code": "# Publish canton totals without individual municipal records.\npublic = places.groupby(\"canton\", as_index=False).residents.sum()\nprint(\"Public fields:\", public.columns.tolist())\nprint(\"Rows:\", len(public))",
                   "highlighted": "<span class=\"c1\"># Publish canton totals without individual municipal records.</span>\n<span class=\"n\">public</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">groupby</span><span class=\"p\">(</span><span class=\"s2\">\"canton\"</span><span class=\"p\">,</span> <span class=\"n\">as_index</span><span class=\"o\">=</span><span class=\"kc\">False</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">residents</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Public fields:\"</span><span class=\"p\">,</span> <span class=\"n\">public</span><span class=\"o\">.</span><span class=\"n\">columns</span><span class=\"o\">.</span><span class=\"n\">tolist</span><span class=\"p\">())</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Rows:\"</span><span class=\"p\">,</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">public</span><span class=\"p\">))</span>",
                   "guide": "Publish one population total per canton for 2026. Which columns and how many rows remain after aggregating away municipal detail?",
-                  "interpretation": "This public-data exercise shows how to reduce detail. Restricted data require access checks before transfer.",
+                  "interpretation": "This public-data example shows how to reduce detail. Restricted data require access checks before transfer.",
                   "section": "python",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -149288,8 +149456,8 @@
               "url": "https://en.wikipedia.org/wiki/Content_management_system"
             },
             "intro": "The page and the report can come from different systems. Find out which one supplies the data, how it checks permissions and when it refreshes the result.",
-            "exercise_title": "Try it with Luxembourg Population",
-            "exercise": "Publish the 2026 summary as a Quarto report. Let readers compare areas with JavaScript and Hyparquet. Explain what changes when DuckDB runs the calculations.",
+            "exercise_title": "Luxembourg Population · Implementation",
+            "exercise": "Quarto builds the report. Hyparquet reads the Parquet data in the browser and JavaScript updates the comparison.",
             "heading": {
               "title": "Data Publishing & CMS Integration",
               "subtitles": [
@@ -149745,7 +149913,7 @@
             },
             "publishing_demo": {
               "title": "Publish the Luxembourg Population project",
-              "text": "Follow one public dataset from analysis to five published views. The fictional waiting-time exercise is optional.",
+              "text": "The same dataset feeds five published views. A separate example uses fictional waiting times.",
               "benchmark": "parquet_dashboard_performance",
               "files": [
                 {
@@ -150108,7 +150276,7 @@
                       "environment": "cloud"
                     }
                   ],
-                  "practice_prompt": "Follow the Jupyter tutorial, render the clinic notebook and copy only the HTML into an empty folder. Then build a dashboard and compare its dependencies with the one-file report. Move the generated site to a clean folder and test a relative chart path. An image pointing to the author’s working folder will fail this check.",
+                  "practice_prompt": "Quarto renders a notebook as HTML. A report that references a separate resource folder needs those files alongside the HTML unless the resources are embedded.",
                   "product": {
                     "tool_id": "quarto",
                     "environment": "local",
@@ -150292,7 +150460,7 @@
                       "free": true
                     }
                   ],
-                  "practice_prompt": "Open Luxembourg Population and select Parquet. Choose Read Parquet to see how the embedded bytes become JavaScript records. Select Contern for 2026 and check 5,006 residents. Repeat in the JSON dashboard. Which lines change when you switch formats? The same growth function returns 6.15% in both. The embedded file is decoded in full once. Filtering to Contern reuses local records without requesting a remote byte range.",
+                  "practice_prompt": "Hyparquet decodes Parquet bytes into records in the browser. The population report then groups those records by municipality or canton.",
                   "product": {
                     "tool_id": "hyparquet",
                     "environment": "local",
@@ -150338,7 +150506,7 @@
                       "free": true
                     }
                   ],
-                  "practice_prompt": "Load the SQL engine on request. Check that changing the canton updates the query. Compare the national total with JavaScript and examine how the extra query ranks each canton separately. Check the selected canton against the grouped SQL query. Clearing the filter should restore all 100 municipalities and 690,959 residents.",
+                  "practice_prompt": "DuckDB-Wasm runs a grouped SQL query inside the browser. A canton filter limits the rows before aggregation, so the selected total differs from the national total.",
                   "product": {
                     "tool_id": "duckdb-wasm",
                     "environment": "local",
@@ -150381,7 +150549,7 @@
                       "free": true
                     }
                   ],
-                  "practice_prompt": "Create a local test realm and two users. Inspect their verified identity claims in a development client. Map the roles to different permitted branches at the report service and test a revoked role. After validating both identities, check the rows the report service returns. Removing the North role must change what the service supplies.",
+                  "practice_prompt": "Keycloak supplies verified identity claims to a client. Two authenticated users can have different roles. The application still has to enforce access to each protected resource.",
                   "product": {
                     "tool_id": "keycloak",
                     "environment": "local",
@@ -150724,7 +150892,7 @@
               "last_major_update_on": null,
               "change_type": "new",
               "change_summary": [
-                "Continues the previous example with a worked exercise.",
+                "Adds implementation details to the previous example.",
                 "Run acceptance checks on the replacement report."
               ],
               "blog_status": "excluded",
@@ -150790,7 +150958,7 @@
         "order": 0,
         "books": [],
         "youtube": [],
-        "project_title": "Luxembourg Population · Four related exercises",
+        "project_title": "Luxembourg Population · Four implementations",
         "seo": {
           "title": "Tools | The Data Atlas",
           "description": "Explore Python, SQL, DuckDB, Git and publishing tools. Pick a task, from querying a file to sharing a report.",
@@ -151297,7 +151465,7 @@
           },
           "layout": "vector"
         },
-        "reading_hint": "Each exercise uses the same source data.",
+        "reading_hint": "All four implementations use the same source data.",
         "next_step": {
           "target": "python-overview",
           "purpose": "Start with an analysis you can run again."

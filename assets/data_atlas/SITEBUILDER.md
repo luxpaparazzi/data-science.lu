@@ -1,17 +1,18 @@
-# Data Atlas v259 · Sitebuilder handoff
+# Data Atlas v260 · Sitebuilder handoff
 
 The page builder integrates this content into the existing static Quarto site. The package reader and generated fragments provide the reference output. The editorial manual belongs to the Atlas author. Technical integration must preserve the project objectives.
 
-## v259 implementation and release checks
+## v260 implementation and release checks
 
-Place Data Fundamentals directly after Data Disciplines and before Data Science. Use the clickable chapter landing for the beginner’s guide and one child for history. Use catalogue order including the first chapter at order 0. Do not generate a third section URL. Keep the title, subtitle and official artwork once per topic. Use the supplied map percentages for the active orientation. Include both topics in search, sequential reading, breadcrumbs, sharing, sitemap and the New feed. Preserve reciprocal links from the overview, databases, relational modelling, SQL basics and visualisation principles.
+Preserve all 212 URLs, anchors and chapter order. Data Disciplines remains first. Data Fundamentals still opens the guide and contains the history page. No page was added or retired.
 
-- /data-atlas/data_fundamentals/ uses explorer.kind fundamentals. Check the noon cell, both readers, the new loan, zero versus missing and Reset.
-- /data-atlas/history_of_data/ uses explorer.kind history. Check all six links, five historical sources, the punched-card answer and Reset.
+- Inside the reader use path or portrait.path with the matching hotspots, without adding a logo or second title. Use share_path and png_path only for standalone downloads. Keep the branded social and Pinterest sources and PNGs. Replace the cached assets at the existing paths.
+- data_fundamentals uses the updated fundamentals explorer. Confirm the static units, column and ID selection, primary and foreign keys, one new loan and Reset. The missing-value comparison must show 21 °C and 14 °C. history_of_data has eleven hotspots and no explorer. Remove any hardcoded history quiz.
+- Apply atlas-reader.js rendering changes in Quarto. Merge next_step.target and related into Related concepts. Preserve labels and anchor links. Omit duplicates already present in the topic and hide empty groups. Replace the Next section shortcut with Related when present. Preserve previous and next browsing arrows.
+- Render practice_prompt as Example with the existing practice_link, including the 36 entries in Further Reading. Display the Python wheel explanation directly. Render tool overview exercise fields as implementations. Keep the legacy keys for interoperability and preserve source titles, scientific terms and the Swagger command Try it out.
+- Publish the notebook source and saved views together. Use Example for navigation and preserve the exercise query parameter, data-exercise attributes and deep links. Do not change runtime code or recompute reports for a wording change.
 
-Render both explorers after the explanation with the same component contract below. Do not restrict the renderer to the previous three kinds. Keep the updated JS and CSS together. Neither page needs a runtime download or a population study link.
-
-1. Deploy infographics.json, derived fragments and the updated viewer, standalone, social and Pinterest assets together. Replace cached files at their existing paths. Preserve the 210 previous canonicals and their anchors. Add the two below for 212 total. Keep the full print edition from v257. Reviews, history and quality checks stay outside public routes.
+1. Deploy infographics.json, derived fragments and the updated viewer, standalone, social and Pinterest assets together. Replace cached files at their existing paths. Keep the existing canonical paths. Keep the full print edition from v257. Reviews, history and quality checks stay outside public routes.
 2. Load atlas-explorers.js once as an external classic script with defer. Keep atlas-explorers.css beside it. Copy both into the same public asset folder. The component resolves its stylesheet from the script URL and isolates styles in an open shadow root. No package installation, backend, worker, remote data or SQL engine is needed for the three simulations.
 3. For each catalogue explorer, create one atlas-explorer element. Assign data-kind from explorer.kind and data-config using JSON.stringify(explorer) through setAttribute. Escape the whole attribute when templating raw HTML. Never accept configurations from URL input. The packaged atlas-reader.js shows the reference integration. Reuse an existing element when hydrating. Keep the static text and image present for readers without JavaScript.
 
@@ -21,14 +22,12 @@ Render both explorers after the explanation with the same component contract bel
 | group_comparisons_reverse → explorer | After the explanation and before the workflow | Observed 63.00% and 77.00% become 75.00% and 65.00% with equal weights. |
 | git_fundamentals → explorer | After the explanation and before the workflow | Commit immediately saves 2025. Reset, stage and commit saves 2026. |
 
-4. Retain the actual DuckDB-Wasm exercises, implementation links, benchmark and current theme preferences. Use the neutral resource name for the statistical test video and keep source_title verbatim for provenance. Replace the decorative art across every output, including the Tools overview and the nested DuckDB graphic records. Keep labels and figures meaningful at both widths.
-5. Test direct loading, keyboard operation, narrow screens, switching pages and Back. The component must mount once and have no impact on the code editor or preferences. Run python -B quality-checks/verify-v259.py with CHROMIUM set, followed by the standing project checks. Repeat these scenarios in the generated Quarto site.
+4. Retain the actual DuckDB-Wasm examples, implementation links, benchmark and current theme preferences. Use the neutral resource name for the statistical test video and keep source_title verbatim for provenance. Replace the decorative art across every output, including the Tools overview and the nested DuckDB graphic records. Keep labels and figures meaningful at both widths.
+5. Test direct loading, keyboard operation, narrow screens, switching pages and Back. The component must mount once and have no impact on the code editor or preferences. Run python -B quality-checks/verify-v260.py with CHROMIUM set, followed by the standing project checks. Repeat these scenarios in the generated Quarto site.
 
 ### Release record
 
-Only data_fundamentals and history_of_data are new on 26.12.2026. Preserve all earlier dates and entries. Treat added navigation links as navigation only. Preview the publication diff before IndexNow submission. Expect two new URLs from this package. Investigate unrelated changes separately and preserve the existing manifest.
-
-For fingerprints, include each reviewed explorer's instructional task and example data, including the nested DuckDB entry. Exclude styling, asset regeneration and equivalent implementation changes. Compare with the last processed production deployment. If the schema changes, migrate the previous baseline first. Only the three educational changes are new candidates from this release. Deduplicate prior submissions and preserve unrelated pending changes. Never submit the entire site for this update.
+Against v259 there are zero new URLs. The two Fundamentals pages remain New on their original creation date after substantive same-day changes. Keep prior dates, categories and blog eligibility. Other edits are maintenance. Do not treat template changes, artwork exports, related links or editorial terminology as mass updates. Compare against the last successful production manifest, inspect the candidate URLs before submitting and preserve the baseline. This package makes no submissions.
 
 ## Website patch for the shared renderer
 
@@ -70,7 +69,7 @@ Use the ordered display_preferences list for the sidebar, independently of secti
 2. Render each duckdb_sections heading once. Where graphic exists, immediately render its path, portrait.path at 680 px and below, image_alt and dimensions. Use graphic.png_path and graphic.share_path for the two downloadable files and graphic.social.image_path and graphic.pinterest.image_path for social and Pin downloads. Copy the nested assets too. Keep inline artwork distinct from the titled exports. Resolve package paths under /assets/data_atlas/. Preserve all paths in the offline edition.
 3. Follow the graphic with the body, concept_links and example_ids in order. Resolve each concept_links target to its catalogue route and use label for link text. Avoid separate cards for these links. Support the scoped du-costs table, a horizontal scroll area for the table alone and the single inline benchmark. Use the same template for initial HTML and client navigation. Keep syntax highlighting, existing SQL runners, settings, reset and the two dashboard destinations. Keep Wasm loading under pagebuilder control.
 4. Honour optional tool_catalogue.lesson_anchor after resolving lesson_id. Both the directory and Further Reading must take DuckDB-Wasm to /data-atlas/duckdb/#duckdb-wasm. Leave ordinary DuckDB links at the chapter start. Reload the artwork for the ten other revised lessons and update search and menu caches.
-5. Check every fragment, including direct entry, back navigation and reload. Test desktop and phone layouts, the seven image sets and all four browser SQL exercises. Run quality-checks/verify-v256.py from the package root with Playwright, Pillow and CHROMIUM set. Repeat the checks in the deployed template before publishing. The ZIP tests cover the bundled reader.
+5. Check every fragment, including direct entry, back navigation and reload. Test desktop and phone layouts, the seven image sets and all four browser SQL examples. Run quality-checks/verify-v256.py from the package root with Playwright, Pillow and CHROMIUM set. Repeat the checks in the deployed template before publishing. The ZIP tests cover the bundled reader.
 
 ## Further Reading and tool references
 
@@ -109,7 +108,7 @@ For each contextual_workflow entry, resolve its one-based stage against workflow
 
 Use implementation_guides.bi and .ds in infographics.json. The matching demo.js and demo.css drive both Luxembourg Population pages. Rebuild the atlasGuides constant from this field if the source changes. The five fragments are #analyse, #present, #compare-js, #compare-parquet and #explore. Place documentation links in #tip after the How it works explanation at initial load and every method or SQL status change. Allow wrapping. Keep links available before and after DuckDB activation. The DuckDB link opens /data-atlas/duckdb/. Preserve current filters by opening linked material in a new tab.
 
-After the workflow rows, resolve each implementation_links page_id to its public_path plus settings for the hosted site. Use demo_path plus settings inside the ZIP. Keep both demo variants clearly labelled and deduplicate only exact page and settings matches. Preserve exercise-specific URLs. Test all 32 pairs across both directions and all ten method views, including a direct load, method switch and SQL activation. Do not start a worker when following a theory link.
+After the workflow rows, resolve each implementation_links page_id to its public_path plus settings for the hosted site. Use demo_path plus settings inside the ZIP. Keep both demo variants clearly labelled and deduplicate only exact page and settings matches. Preserve example-specific URLs. Test all 32 pairs across both directions and all ten method views, including a direct load, method switch and SQL activation. Do not start a worker when following a theory link.
 
 ### Quiet dates and title focus
 

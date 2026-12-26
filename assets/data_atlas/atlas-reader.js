@@ -224,7 +224,7 @@ function stageLessons(stage,index){
   const examples=rows.map(row=>'<li>'+exampleLink(row,row.title.replace(/^Luxembourg population project · /i,''))+'</li>').join('');
   return '<div class="projectLesson"><h4>'+link(rows[0].page)+'</h4><ul>'+examples+'</ul></div>';
  });
- // Keep the eight project panels and 36 exercises in their original order.
+ // Keep the eight project panels and 36 examples in their original order.
  const matches=(stage.workflow_stages||[]).map(number=>{
   const entry=catalog.workflow_map.stage_definitions[number-1];
   return entry?targetLink(entry.target,number+'. '+entry.label):''
@@ -658,8 +658,8 @@ function readingPath(v){
  for(const key of v.group_links||[])for(const id of lessonGroups.get(key)?.lessons||[])present.add(id);
  for(const fig of [v,v.worked_example,v.supporting_case])for(const dest of fig?.map_links||[])present.add(dest);
  const related=v.related?.filter(id=>!present.has(id)&&id!==n?.target)||[];
- const expression=n?'<div class="nextStep"><b>Next</b> '+targetLink(n.target,n.label)+'<span>'+esc(n.purpose)+'</span></div>':'';
- return expression+(related.length?'<div class="connections"><span class="minorLabel">Related</span>'+related.map(id=>targetLink(id)).join('')+'</div>':'')
+ const links=[...(n?[targetLink(n.target,n.label)]:[]),...related.map(id=>targetLink(id))];
+ return links.length?'<div class="connections"><span class="minorLabel">Related concepts</span>'+links.join('')+'</div>':'';
 }
 function mapLabel(v){
  const dest=[...new Set((v.hotspots||[]).map(q=>v.diagram_topic?.[q.target]||q.target))];
@@ -828,8 +828,8 @@ function afterGraphic(v){
 }
 function continueHere(v){
  const x=v.gap.continue;if(!x)return '';
- const lead='<div class="bridge"><b>Continue from '+targetLink(x.source)+'</b><h3>'+(x.task?esc(x.title):targetLink(x.target,x.title))+'</h3>';
- const exercise='<p>'+esc(x.purpose)+'</p>'+(x.task?worked('<p>'+esc(x.task)+'</p><details><summary>Check your result</summary><p>'+esc(x.answer)+'</p>'+targetLink(x.target)+'</details>'):'');
+ const lead='<div class="bridge"><b>Related topic · '+targetLink(x.source)+'</b><h3>'+(x.task?esc(x.title):targetLink(x.target,x.title))+'</h3>';
+ const exercise='<p>'+esc(x.purpose)+'</p>'+(x.task?worked('<p>'+esc(x.task)+'</p><p>'+esc(x.answer)+'</p>'+targetLink(x.target)):'');
  const routes=v.gap.starting_points||[];
  return lead+exercise+(x.worked_example?worked('<p>'+esc(x.worked_example)+'</p>'):'')+(routes.length?'<div class="branches">'+routes.map(id=>targetLink(id)).join('')+'</div>':'')+'</div>'
 }
@@ -906,7 +906,7 @@ function quickAccess(){
   if(heading)heading.tabIndex=-1;
   if(v.reading_hint&&v.id!=='tools-overview')page.querySelector('.subject')?.insertAdjacentHTML('afterend','<div class="readingHint">'+esc(v.reading_hint)+'</div>');
   if(fig&&v.path){
-   const parts=[['Links','.mapText'],['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Next','.nextStep']];
+   const parts=[['Links','.mapText'],['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Related',':scope > .connections']];
    const actions=parts.filter(([name])=>(name!=='Example'||v.id!==project.overview)&&(name!=='Links'||((v.hotspots||[]).length>3))).map(([name,selector])=>[name,page.querySelector(selector)]).filter(x=>x[1]);
    if(actions.length){
     const row=document.createElement('div');row.className='quickAccess';
@@ -975,7 +975,7 @@ function comparison(v){
 function worked(body,label='Example',name='',options=''){
  if(!body)return '';
  const title=name?' <span class="exampleTitle">'+esc(name)+'</span>':'';
- const count=options==='projectExample'?'<small>'+project.stages.length+' stages · '+routeItems.length+' exercises</small>':'';
+ const count=options==='projectExample'?'<small>'+project.stages.length+' stages · '+routeItems.length+' examples</small>':'';
  const tag=title?'h2':'div';
  return '<div class="workedExample '+options+'"><'+tag+' class="exampleLabel">'+esc(label)+title+count+'</'+tag+'><div class="exampleBody">'+body+'</div></div>'
 }
@@ -984,7 +984,7 @@ function topicExample(t){
   const ref=t.practice_link, start=ref?t.practice_prompt.indexOf(ref.phrase):-1;
   const body=start<0?esc(t.practice_prompt):esc(t.practice_prompt.slice(0,start))+
    '<span class="contextLink">'+topicLink(ref.target,ref.phrase)+'</span>'+esc(t.practice_prompt.slice(start+ref.phrase.length));
-  return worked('<p>'+body+'</p>','Try it');
+  return worked('<p>'+body+'</p>','Example');
  }
  const intro=t.worked_example?'<p>'+esc(t.worked_example)+'</p>':'';
  const plot=t.mini_plot?'<div class="examplePlot"></div>':'';
@@ -1024,7 +1024,7 @@ for(const [i,v] of all.entries()){
  if(v.intro){
   page.className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
-  const task=v.g?(v.exercise?'<p class="exerciseText">'+(v.worked_example?'<strong>'+(v.id==='publishing-overview'?'Luxembourg Population · ':'Try it · ')+'</strong>':'')+esc(v.exercise)+'</p>':''):
+  const task=v.g?(v.exercise?'<p class="exerciseText">'+(v.worked_example?'<strong>'+(v.id==='publishing-overview'?'Luxembourg Population · ':'Application · ')+'</strong>':'')+esc(v.exercise)+'</p>':''):
    '<h2 class="exampleTitle">'+esc(v.project_title||'Example')+'</h2><div class="toolcards">'+topics.filter(x=>x.exercise).map(x=>'<div class="guide"><h2>'+link(x)+'</h2>'+esc(x.exercise)+'</div>').join('')+'</div>';
   const list=v.g?'<h2>Topics</h2><ol>'+topics.map(x=>'<li>'+link(x)+'</li>').join('')+'</ol>':
    '<div class="branches">'+topics.map(x=>link(x)).join('')+'</div>';
@@ -1072,7 +1072,7 @@ for(const page of pages){
  const related=page.querySelector(':scope > .connections');
  if(related){
   const used=new Set([...page.querySelectorAll('a[href^="#"]')].filter(a=>!related.contains(a)).map(a=>a.hash));
-  for(const a of related.querySelectorAll('a'))if(used.has(a.hash))a.remove();
+  for(const a of related.querySelectorAll('a'))if(used.has(a.hash))a.remove();else used.add(a.hash);
   if(!related.querySelector('a'))related.remove();
  }
 }
@@ -1213,7 +1213,7 @@ let viewWidth=pane.clientWidth,lastPosition=null;
 function rememberPosition(){
  if(!current)return;
  const page=pages[all.indexOf(current)],top=pane.getBoundingClientRect().top;
- const target=[...page.querySelectorAll('.conceptFigure,.exampleFigure,.workedExample>.exampleLabel,.stageProject,.exampleCode,.stepNav,.nextStep,.directory,.topic-explanation,.nextstudy article,.snippet,.atlasNotes,.atlasWorkflow,.followUp,.studyCard,.furtherCitations')].filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=top+10).at(-1)||page;
+ const target=[...page.querySelectorAll('.conceptFigure,.exampleFigure,.workedExample>.exampleLabel,.stageProject,.exampleCode,.stepNav,.connections,.directory,.topic-explanation,.nextstudy article,.snippet,.atlasNotes,.atlasWorkflow,.followUp,.studyCard,.furtherCitations')].filter(el=>el.offsetHeight&&el.getBoundingClientRect().top<=top+10).at(-1)||page;
  lastPosition={page,target,relative:top-target.getBoundingClientRect().top,oldSize:target.offsetHeight};
 }
 pane.onscroll=()=>{

@@ -6,6 +6,10 @@ import { transform } from "esbuild";
 
 export const ORIGIN = "https://www.data-science.lu";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
+const validDate = (value) => typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value) &&
+  Number.isFinite(Date.parse(value)) && Number.isFinite(Date.parse(`${value.slice(0, 10)}T00:00:00Z`)) &&
+  new Date(`${value.slice(0, 10)}T00:00:00Z`).toISOString().slice(0, 10) === value.slice(0, 10);
 const excludedPath = (pathname) => /^\/(?:fr\/|de\/)?(?:experiments\.html|Analysis\/salary_evolution_notebook\.html|Data%20preparations\/(?:salaire_annuel_secteur|european_wages)_notebook\.html)$/i.test(pathname) ||
   pathname === "/sharable-pages.html" || /^\/(?:assets|site_libs|sample_data|jupyterlite)(?:\/|$)/i.test(pathname) ||
   !/(?:\/|\.html?)$/i.test(pathname);
@@ -97,11 +101,13 @@ async function filesIn(directory) {
   return result;
 }
 
-export async function buildManifest(directory) {
+export async function buildManifest(directory, { editorial = false } = {}) {
   const site = path.resolve(directory);
   const sitemap = await readFile(path.join(site, "sitemap.xml"), "utf8");
   const urls = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
   if (!urls.length || new Set(urls).size !== urls.length) throw new Error("Sitemap is empty or contains duplicate URLs");
+  const lastmods = new Map([...sitemap.matchAll(/<url>\s*<loc>\s*([^<]+?)\s*<\/loc>([\s\S]*?)<\/url>/g)]
+    .map((match) => [match[1].replaceAll("&amp;", "&"), match[2].match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/)?.[1] ?? null]));
   const topics = new Map();
   if (urls.some((url) => /^https:\/\/www\.data-science\.lu\/data-atlas\/[^/]+\/$/.test(url))) {
     const catalog = JSON.parse(await readFile(path.join(site, "assets", "data_atlas", "infographics.json"), "utf8"));
@@ -178,6 +184,17 @@ export async function buildManifest(directory) {
       excluded.push(url);
       continue;
     }
+    if (editorial) {
+      const id = parsed.pathname.match(/^\/data-atlas\/([^/]+)\/$/)?.[1];
+      const topic = id ? topics.get(id) : null;
+      if (id && !topic) throw new Error(`Missing Atlas catalogue entry: ${id}`);
+      const date = id ? topic.editorial.last_major_update_on : lastmods.get(url);
+      if (date != null && !validDate(date)) {
+        throw new Error(`Invalid editorial update date: ${url}`);
+      }
+      pages[url] = date ?? null;
+      continue;
+    }
     const dependencies = new Set();
     for (const ref of content.refs) {
       if (!/\.(?:svg|png|jpe?g|webp|csv|json|parquet|sqlite|db|sql|py)(?:[?#]|$)/i.test(ref)) continue;
@@ -230,7 +247,37 @@ export async function buildManifest(directory) {
     for (const file of [...dependencies].sort()) assets.push([path.relative(site, file).replaceAll("\\", "/"), await assetHash(file)]);
     pages[url] = hash(JSON.stringify([content.head, content.parts, catalogueEntry ? stable(catalogueEntry) : null, assets]));
   }
-  return { version: 1, pages, excluded };
+  return { version: editorial ? 2 : 1, pages, excluded };
+}
+
+export async function buildEditorialManifest(directory) {
+  return buildManifest(directory, { editorial: true });
+}
+
+export function editorialChanges(previous, current) {
+  for (const manifest of [previous, current]) {
+    if (!manifest || manifest.version !== 2 || !manifest.pages || Array.isArray(manifest.pages) ||
+        typeof manifest.pages !== "object" || !Object.keys(manifest.pages).length ||
+        Object.values(manifest.pages).some((date) => date !== null && !validDate(date))) {
+      throw new Error("Missing or invalid IndexNow editorial state");
+    }
+    for (const url of Object.keys(manifest.pages)) {
+      const parsed = new URL(url);
+      if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) {
+        throw new Error(`Invalid IndexNow editorial URL: ${url}`);
+      }
+    }
+  }
+  const added = Object.keys(current.pages).filter((url) => !Object.hasOwn(previous.pages, url));
+  const modified = Object.keys(current.pages).filter((url) => {
+    const before = previous.pages[url], after = current.pages[url];
+    return Object.hasOwn(previous.pages, url) && after !== null &&
+      (before === null || Date.parse(after) > Date.parse(before));
+  });
+  const ignored = new Set(current.excluded ?? []);
+  const deleted = Object.keys(previous.pages).filter((url) => !Object.hasOwn(current.pages, url) &&
+    !ignored.has(url) && !excludedPath(new URL(url).pathname));
+  return { added, modified, deleted, urls: [...added, ...modified, ...deleted].sort() };
 }
 
 export function changes(previous, current) {
@@ -249,4 +296,21 @@ export function changes(previous, current) {
     if (parsed.origin !== ORIGIN || parsed.search || parsed.hash) throw new Error(`Invalid manifest URL: ${url}`);
   }
   return { added, modified, deleted, urls: [...added, ...modified, ...deleted].sort() };
+}
+
+export function verifyMigrationBaseline(stored, baseline) {
+  for (const manifest of [stored, baseline]) {
+    if (!manifest || manifest.version !== 1 || !manifest.pages || Array.isArray(manifest.pages) ||
+        typeof manifest.pages !== "object" || Object.keys(manifest.pages).length === 0 ||
+        Object.values(manifest.pages).some((value) => typeof value !== "string" || !/^[a-f0-9]{64}$/.test(value))) {
+      throw new Error("Missing or invalid legacy IndexNow migration baseline");
+    }
+  }
+  const storedUrls = Object.keys(stored.pages);
+  const baselineUrls = Object.keys(baseline.pages);
+  if (storedUrls.length !== baselineUrls.length ||
+      storedUrls.some((url) => !Object.hasOwn(baseline.pages, url) || stored.pages[url] !== baseline.pages[url])) {
+    throw new Error("The deployment artifact does not exactly match the stored IndexNow manifest");
+  }
+  return storedUrls.length;
 }

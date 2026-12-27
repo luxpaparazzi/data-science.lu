@@ -3,16 +3,32 @@ import { pathToFileURL } from "node:url";
 const API = "https://api.github.com/repos/luxpaparazzi/data-science.lu";
 
 export function acceptedFromLog(log) {
+  const lines = log.split(/\r?\n/);
+  const hasSubmittedUrls = lines.some((line) => /^\S+ SUBMIT https:\/\/www\.data-science\.lu\/\S+$/.test(line));
   const candidates = [];
   const batches = [];
   let noChanges = false;
-  for (const line of log.split(/\r?\n/)) {
+  let pending = [];
+  for (const line of lines) {
     const candidate = line.match(/^\S+ (?:NEW|MODIFIED|DELETED) (https:\/\/www\.data-science\.lu\/\S+)$/);
     if (candidate) candidates.push(candidate[1]);
+    const submitted = line.match(/^\S+ SUBMIT (https:\/\/www\.data-science\.lu\/\S+)$/);
+    if (submitted) pending.push(submitted[1]);
     const accepted = line.match(/^(\S+) IndexNow accepted (\d+) URLs \(HTTP (200|202)/);
-    if (accepted) batches.push({ time: accepted[1], count: Number(accepted[2]), status: Number(accepted[3]) });
+    if (accepted) {
+      const batch = { time: accepted[1], count: Number(accepted[2]), status: Number(accepted[3]) };
+      if (hasSubmittedUrls) {
+        if (pending.length !== batch.count || new Set(pending).size !== pending.length) {
+          throw new Error("Cannot match accepted IndexNow batch to the logged submitted URLs");
+        }
+        batch.urls = pending;
+        pending = [];
+      }
+      batches.push(batch);
+    }
     if (/^\S+ Submitted: 0; (?:manifest remains unchanged|reconciled manifest saved)\.$/.test(line)) noChanges = true;
   }
+  if (hasSubmittedUrls) return { noChanges, batches };
   candidates.sort();
   const count = batches.reduce((total, batch) => total + batch.count, 0);
   if (new Set(candidates).size !== candidates.length || count > candidates.length) {

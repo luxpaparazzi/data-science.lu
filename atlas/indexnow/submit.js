@@ -1,18 +1,14 @@
-import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import os from "node:os";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { promisify } from "node:util";
 import { pathToFileURL } from "node:url";
-import { buildManifest, changes, ORIGIN } from "./manifest.js";
+import { parse } from "parse5";
+import { buildEditorialManifest, editorialChanges, ORIGIN } from "./manifest.js";
 
 const KEY = "e3607a8c4981429b12a5b79e01595424";
 const BRANCH = "indexnow-state";
-const STATE_FILE = "manifest.json";
 const API = "https://api.indexnow.org/indexnow";
-const SUBMISSION_HOLD = "IndexNow submission is paused: the existing fingerprints must be migrated against the last successfully processed deployment and the resulting changes reviewed.";
+const MAX_URLS = 50;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const git = promisify(execFile);
 
 export async function request(url, options = {}, fetcher = fetch, wait = sleep) {
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -37,6 +33,7 @@ export async function request(url, options = {}, fetcher = fetch, wait = sleep) 
 export async function submit(urls, fetcher = fetch, wait = sleep) {
   for (let start = 0; start < urls.length; start += 10000) {
     const urlList = urls.slice(start, start + 10000);
+    for (const url of urlList) console.log(`SUBMIT ${url}`);
     const response = await request(API, {
       method: "POST",
       headers: { "content-type": "application/json; charset=utf-8" },
@@ -49,64 +46,37 @@ export async function submit(urls, fetcher = fetch, wait = sleep) {
   }
 }
 
-async function github(method, route, body, allowNotFound = false) {
-  const response = await request(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}${route}`, {
+async function github(method, route, body) {
+  const response = await request(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY || "luxpaparazzi/data-science.lu"}${route}`, {
     method,
     headers: {
-      authorization: `Bearer ${process.env.GH_TOKEN}`,
+      ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
       accept: "application/vnd.github+json",
       "content-type": "application/json",
       "x-github-api-version": "2022-11-28",
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
-  if (allowNotFound && response.status === 404) return null;
   if (!response.ok) throw new Error(`GitHub ${method} ${route}: HTTP ${response.status}: ${(await response.text()).slice(0, 1000)}`);
   return response.json();
 }
 
 async function loadState() {
-  const ref = await github("GET", `/git/ref/heads/${BRANCH}`, undefined, true);
-  if (!ref) return { manifest: null };
-  const file = await github("GET", `/contents/${STATE_FILE}?ref=${BRANCH}`);
+  const ref = await github("GET", `/git/ref/heads/${BRANCH}`);
+  const commit = ref.object?.sha;
+  if (!commit) throw new Error("Missing IndexNow state branch");
+  const file = await github("GET", `/contents/manifest.json?ref=${commit}`);
   if (file.encoding !== "base64" || !file.sha || !file.content) throw new Error("Invalid stored IndexNow manifest response");
-  return { manifest: JSON.parse(Buffer.from(file.content, "base64").toString("utf8")), sha: file.sha };
+  return { manifest: JSON.parse(Buffer.from(file.content, "base64").toString("utf8")), sha: file.sha, commit };
 }
 
-export async function createOrphanState(remote, content, token) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), "indexnow-state-"));
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
-  if (token) {
-    env.GIT_CONFIG_COUNT = "1";
-    env.GIT_CONFIG_KEY_0 = "http.https://github.com/.extraheader";
-    env.GIT_CONFIG_VALUE_0 = `AUTHORIZATION: basic ${Buffer.from(`x-access-token:${token}`).toString("base64")}`;
-  }
-  const runGit = (...args) => git("git", args, { cwd: directory, env });
-  try {
-    await runGit("init", "--quiet", "--initial-branch=bootstrap");
-    await runGit("switch", "--orphan", BRANCH);
-    await writeFile(path.join(directory, STATE_FILE), content);
-    await runGit("add", STATE_FILE);
-    await runGit("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "-c", "commit.gpgsign=false",
-      "commit", "--quiet", "-m", "Initialize IndexNow deployment manifest", "-m", "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>");
-    await runGit("remote", "add", "origin", remote);
-    await runGit("push", "origin", `HEAD:refs/heads/${BRANCH}`);
-  } finally {
-    await rm(directory, { recursive: true, force: true });
-  }
-}
-
-async function saveState(manifest, sha, createState) {
-  const raw = `${JSON.stringify({ version: manifest.version, pages: manifest.pages }, null, 2)}\n`;
-  const content = Buffer.from(raw).toString("base64");
-  if (sha) {
-    await github("PUT", `/contents/${STATE_FILE}`, {
-      message: "Update IndexNow deployment manifest\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
-      branch: BRANCH, sha, content,
-    });
-    return;
-  }
-  await createState(`https://github.com/${process.env.GITHUB_REPOSITORY}.git`, raw, process.env.GH_TOKEN);
+async function saveState(manifest, sha) {
+  const result = await github("PUT", "/contents/manifest.json", {
+    message: "Update IndexNow deployment manifest\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+    branch: BRANCH, sha, content: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`).toString("base64"),
+  });
+  if (!result.content?.sha) throw new Error("GitHub did not return the saved IndexNow state revision");
+  return result.content.sha;
 }
 
 async function waitForDeployment(expected) {
@@ -125,72 +95,121 @@ async function waitForDeployment(expected) {
   throw new Error("The deployed build is not publicly visible; refusing to submit");
 }
 
-export async function run(site, createState = createOrphanState, compare = audit) {
-  if (SUBMISSION_HOLD) throw new Error(SUBMISSION_HOLD);
-  if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY ||
-      !process.env.GITHUB_RUN_ID || !process.env.GITHUB_RUN_ATTEMPT) {
-    throw new Error("IndexNow submission must run in GitHub Actions with repository credentials");
-  }
-  const marker = (await readFile(`${site}/indexnow-deployment.txt`, "utf8")).trim();
-  const markerParts = marker.match(/^([0-9]+)-([0-9]+)$/);
-  if (!markerParts || markerParts[1] !== process.env.GITHUB_RUN_ID ||
-      Number(markerParts[2]) < 1 || Number(markerParts[2]) > Number(process.env.GITHUB_RUN_ATTEMPT)) {
-    throw new Error("Artifact deployment marker mismatch");
-  }
-  const current = await buildManifest(site);
-  await waitForDeployment(marker);
-  const previous = await loadState();
-  const diff = await compare(previous.manifest, current);
-  if (!diff.urls.length) {
-    console.log("Submitted: 0; manifest remains unchanged.");
-    return;
-  }
-  await submit(diff.urls);
-  await saveState(current, previous.sha, createState);
-  console.log(`Submitted: ${diff.urls.length}; manifest saved.`);
+export async function previousEditorialState(state, readBaseline = async () =>
+  JSON.parse(await readFile(new URL("./baseline-v1.json", import.meta.url), "utf8"))) {
+  if (state.manifest?.version === 2) return { manifest: state.manifest, migrate: false };
+  if (state.manifest?.version !== 1) throw new Error("Missing or invalid IndexNow state");
+  const baseline = await readBaseline();
+  if (state.commit !== baseline.stateCommit) throw new Error("IndexNow state changed since the verified migration baseline");
+  if (!/^[0-9]+-[1-9][0-9]*$/.test(baseline.marker ?? "") ||
+      !/^[a-f0-9]{40}$/.test(baseline.sourceCommit ?? "")) throw new Error("Invalid migration provenance");
+  editorialChanges(baseline.manifest, baseline.manifest);
+  return { manifest: { ...baseline.manifest, migration: { marker: baseline.marker, commit: baseline.sourceCommit } }, migrate: true };
 }
 
-export async function audit(previous, current) {
-  console.log("Legacy fingerprint comparison only; these changes are not approved for submission.");
-  const diff = changes(previous, current);
-  const unchanged = Object.keys(current.pages).length - diff.added.length - diff.modified.length;
-  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; deleted: ${diff.deleted.length}; unchanged: ${unchanged}; unreviewed: ${diff.urls.length}`);
+export async function movedDestinations(site, deleted, current) {
+  const targets = new Set();
+  for (const url of deleted) {
+    const pathname = new URL(url).pathname;
+    const filename = path.resolve(site, `.${decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname)}`);
+    if (path.relative(path.resolve(site), filename).startsWith("..")) throw new Error(`Invalid retired URL: ${url}`);
+    let html;
+    try { html = await readFile(filename, "utf8"); }
+    catch (error) {
+      if (error.code === "ENOENT" || error.code === "ENOTDIR") continue;
+      throw error;
+    }
+    const targetsFound = [];
+    const canonicals = [];
+    function inspect(node) {
+      const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+      if (node.tagName === "link" && attrs.rel?.toLowerCase() === "canonical") canonicals.push(new URL(attrs.href, url).href);
+      if (node.tagName === "meta" && attrs["http-equiv"]?.toLowerCase() === "refresh") {
+        const match = (attrs.content ?? "").match(/^\s*\d+(?:\.\d+)?\s*;\s*url\s*=\s*['"]?([^'"]+)['"]?\s*$/i);
+        if (!match) throw new Error(`Invalid redirect: ${url}`);
+        targetsFound.push(new URL(match[1].trim(), url).href);
+      }
+      if (node.tagName === "script") {
+        const script = (node.childNodes ?? []).map((child) => child.value ?? "").join("");
+        const match = script.match(/^(?:\s*window\.)?\s*location\.replace\(\s*["']([^"'\\]+)["']\s*(?:\+\s*location\.search)?\s*(?:\+\s*location\.hash)?\s*\)\s*;?\s*$/);
+        if (attrs.src || (script.trim() && !match)) throw new Error(`Unrecognized retired-page script: ${url}`);
+        if (match) targetsFound.push(new URL(match[1], url).href);
+      }
+      for (const child of node.childNodes ?? []) inspect(child);
+    }
+    inspect(parse(html, { scriptingEnabled: false }));
+    if (!targetsFound.length && canonicals.every((value) => value === url)) continue;
+    if (!targetsFound.length || canonicals.length > 1 || new Set(targetsFound).size !== 1 ||
+        (canonicals.length && canonicals[0] !== targetsFound[0]) || !Object.hasOwn(current.pages, targetsFound[0])) {
+      throw new Error(`Unverified moved-page destination: ${url}`);
+    }
+    targets.add(targetsFound[0]);
+  }
+  return [...targets];
+}
+
+export async function audit(site, previous, current) {
+  const diff = editorialChanges(previous, current);
+  const targets = await movedDestinations(site, diff.deleted, current);
+  diff.urls = [...new Set([...diff.urls, ...targets])].sort();
+  console.log(`New: ${diff.added.length}; modified: ${diff.modified.length}; removed: ${diff.deleted.length}; total including move destinations: ${diff.urls.length}`);
   for (const url of diff.added) console.log(`NEW ${url}`);
   for (const url of diff.modified) console.log(`MODIFIED ${url}`);
   for (const url of diff.deleted) console.log(`DELETED ${url}`);
+  for (const url of targets) console.log(`MOVE DESTINATION ${url}`);
+  const undated = Object.entries(current.pages).filter(([url, date]) => date === null && !url.includes("/data-atlas/")).length;
+  if (undated) console.warn(`${undated} non-Atlas pages have no update date; updates to them cannot be detected by date.`);
   return diff;
 }
 
-async function preview(site) {
-  if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY) {
-    throw new Error("IndexNow preview requires GitHub Actions and repository credentials");
-  }
-  const current = await buildManifest(site);
-  const previous = await loadState();
-  await audit(previous.manifest, current);
+export async function localPreview(site, readState = loadState) {
+  const state = await readState();
+  const previous = await previousEditorialState(state);
+  return audit(site, previous.manifest, await buildEditorialManifest(site));
 }
 
-export async function localPreview(site, readPrevious = async () => {
-  const repository = process.env.GITHUB_REPOSITORY || "luxpaparazzi/data-science.lu";
-  const response = await request(`https://api.github.com/repos/${repository}/contents/${STATE_FILE}?ref=${BRANCH}`, {
-    headers: {
-      accept: "application/vnd.github+json",
-      ...(process.env.GH_TOKEN ? { authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
-    },
-  });
-  if (!response.ok) throw new Error(`Could not read the latest IndexNow state: HTTP ${response.status}`);
-  const file = await response.json();
-  if (file.encoding !== "base64" || !file.content) throw new Error("Invalid latest IndexNow manifest response");
-  return JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
-}) {
-  console.log("IndexNow local preview reads the latest published state without modifying it.");
-  const previous = await readPrevious();
-  const current = await buildManifest(site);
-  return audit(previous, current);
+export async function processChanges(previous, current, diff, send, save) {
+  if (diff.urls.length > MAX_URLS) throw new Error(`IndexNow batch exceeds ${MAX_URLS} URLs; review before submitting`);
+  if (diff.urls.length) await send(diff.urls);
+  const before = Object.keys(previous.pages), after = Object.keys(current.pages);
+  const advanced = before.length !== after.length || before.some((url) => !Object.hasOwn(current.pages, url) ||
+    previous.pages[url] !== current.pages[url]);
+  if (advanced) await save(current);
+  return { count: diff.urls.length, advanced };
+}
+
+export async function run(site) {
+  if (!process.env.GITHUB_ACTIONS || !process.env.GH_TOKEN || !process.env.GITHUB_REPOSITORY ||
+      !process.env.GITHUB_RUN_ID || !process.env.GITHUB_RUN_ATTEMPT || !/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA ?? "")) {
+    throw new Error("IndexNow submission must run in GitHub Actions with repository credentials");
+  }
+  const marker = (await readFile(path.join(site, "indexnow-deployment.txt"), "utf8")).trim();
+  const parts = marker.match(/^([0-9]+)-([1-9][0-9]*)$/);
+  if (!parts || parts[1] !== process.env.GITHUB_RUN_ID || Number(parts[2]) > Number(process.env.GITHUB_RUN_ATTEMPT)) {
+    throw new Error("Artifact deployment marker mismatch");
+  }
+  await waitForDeployment(marker);
+  const state = await loadState();
+  const previous = await previousEditorialState(state);
+  const current = { ...await buildEditorialManifest(site), migration: previous.manifest.migration,
+    deployment: { marker, commit: process.env.GITHUB_SHA } };
+  const diff = await audit(site, previous.manifest, current);
+  if (diff.urls.length > MAX_URLS) throw new Error(`IndexNow batch exceeds ${MAX_URLS} URLs; review before submitting`);
+  let sha = state.sha;
+  if (previous.migrate) {
+    sha = await saveState(previous.manifest, sha);
+    console.log("Migrated the verified baseline without submitting URLs.");
+  }
+  const result = await processChanges(previous.manifest, current, diff,
+    async (urls) => { await waitForDeployment(marker); await submit(urls); },
+    async (manifest) => { await waitForDeployment(marker); sha = await saveState(manifest, sha); });
+  const message = result.count ? "manifest saved" :
+    result.advanced || previous.migrate ? "reconciled manifest saved" : "manifest remains unchanged";
+  console.log(`Submitted: ${result.count}; ${message}.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const action = process.argv[2] === "--preview" ? preview(process.argv[3] ?? "") :
-    process.argv[2] === "--local-preview" ? localPreview(process.argv[3] ?? "") : run(process.argv[2] ?? "");
+  const action = process.argv[2] === "--preview" || process.argv[2] === "--local-preview"
+    ? localPreview(process.argv[3] ?? "") : run(process.argv[2] ?? "");
   action.catch((error) => { console.error(`IndexNow failed: ${error.stack}`); process.exitCode = 1; });
 }

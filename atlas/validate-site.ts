@@ -2,6 +2,30 @@ if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-ex
   throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
 }
 
+function seconds(name: string, fallback: number): number {
+  const value = Deno.env.get(name);
+  if (value === undefined) return fallback;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed <= 0) throw new Error(`${name} must be a positive number of seconds`);
+  return parsed;
+}
+
+type Step = { name: string; command: string; args: string[]; timeout: string; defaultTimeout: number };
+const progressMs = seconds("ATLAS_VALIDATE_PROGRESS_SECONDS", 30) * 1000;
+const stallMs = seconds("ATLAS_VALIDATE_STALL_SECONDS", 120) * 1000;
+
+async function runStep(step: Step, capture = false): Promise<Deno.CommandOutput> {
+  const options = {
+    name: step.name, command: step.command, args: step.args,
+    timeoutMs: seconds(step.timeout, step.defaultTimeout) * 1000, progressMs, stallMs,
+  };
+  return await new Deno.Command("node", {
+    args: ["atlas/validation-process.js", JSON.stringify(options)],
+    stdout: capture ? "piped" : "inherit",
+    stderr: "inherit",
+  }).output();
+}
+
 // Environment diagnostics
 console.log("\n=== Environment checks ===");
 
@@ -11,11 +35,9 @@ async function checkEnvironment(
   args: string[] = []
 ) {
   try {
-    const result = await new Deno.Command(command, {
-      args,
-      stdout: "piped",
-      stderr: "piped",
-    }).output();
+    const result = await runStep({
+      name: label, command, args, timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30,
+    }, true);
 
     const output = new TextDecoder()
       .decode(result.stdout)
@@ -59,10 +81,12 @@ const steps = [
     command: "node",
     args: [
       "--test", "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share-directory_test.js", "atlas/atlas-share_test.js",
-      "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js",
+      "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js", "atlas/validation-process_test.js",
     ],
+    timeout: "ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
-  { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args] },
+  { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args],
+    timeout: "ATLAS_VALIDATE_RENDER_TIMEOUT_SECONDS", defaultTimeout: 3600 },
   {
     name: "Atlas publication tests",
     command: Deno.execPath(),
@@ -75,7 +99,10 @@ const steps = [
       "atlas/build-atlas-pages_test.ts", "atlas/atlas-static-render_test.ts", "atlas/build-blog_test.ts", "atlas/fix-blog-feed_test.ts",
       "atlas/publish-atlas_test.ts", "atlas/validate-seo_test.ts",
     ],
+    timeout: "ATLAS_VALIDATE_PUBLICATION_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
+  { name: "Browser regression tests", command: "node", args: ["--test", "atlas/browser-regression_test.js"],
+    timeout: "ATLAS_VALIDATE_BROWSER_TIMEOUT_SECONDS", defaultTimeout: 900 },
 ];
 
 if (!Deno.env.get("GITHUB_ACTIONS")) {
@@ -85,19 +112,14 @@ if (!Deno.env.get("GITHUB_ACTIONS")) {
 try {
   for (const step of steps) {
     console.log(`\n${step.name}`);
-    const result = await new Deno.Command(step.command, {
-      args: step.args,
-      stdout: "inherit",
-      stderr: "inherit",
-    }).output();
+    const result = await runStep(step);
     if (!result.success) throw new Error(`${step.name} failed (${result.code})`);
     if (step.name === "Quarto render" && !Deno.env.get("GITHUB_ACTIONS")) {
       console.log("\nIndexNow local preview (read-only; no submission)");
-      const audit = await new Deno.Command("node", {
-        args: ["atlas/indexnow/submit.js", "--local-preview", "_site"],
-        stdout: "inherit",
-        stderr: "inherit",
-      }).output();
+      const audit = await runStep({
+        name: "IndexNow local preview", command: "node", args: ["atlas/indexnow/submit.js", "--local-preview", "_site"],
+        timeout: "ATLAS_VALIDATE_AUDIT_TIMEOUT_SECONDS", defaultTimeout: 300,
+      });
       if (!audit.success) console.error("IndexNow preview failed; review the warning before deployment. The site build is unaffected.");
     }
   }
@@ -111,9 +133,9 @@ try {
     ]) {
       console.log(`\n${check.name}`);
       try {
-        const result = await new Deno.Command(check.command, {
-          args: check.args, stdout: check.command === "git" ? "piped" : "inherit", stderr: "inherit",
-        }).output();
+        const result = await runStep({
+          ...check, timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30,
+        }, check.command === "git");
         if (check.command === "git") {
           const lines = new TextDecoder().decode(result.stdout).trimEnd().split(/\r?\n/).filter(Boolean);
           for (const line of lines.slice(0, 20)) {

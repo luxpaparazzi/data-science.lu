@@ -189,7 +189,7 @@ Deno.test("Atlas display preferences update matching disclosures and remain save
   }
 });
 
-Deno.test("direct reader keeps the original viewport and font basis for automatic orientation", async () => {
+Deno.test("direct reader chooses orientation from the viewport and available width", async () => {
   const source = await Deno.readTextFile("atlas/atlas-page.js");
   const start = source.indexOf("function wantsPortrait() {");
   const end = source.indexOf("\nlet portraitLayout", start);
@@ -203,8 +203,9 @@ Deno.test("direct reader keeps the original viewport and font basis for automati
   );
   if (choose([760, 492], [745, 398]) || choose([760, 692], [745, 598]) ||
       !choose([390, 750], [375, 650]) || !choose([700, 400], [685, 300]) ||
-      !choose([1200, 1000], [910, 972]) || choose([760, 492], [0, 0])) {
-    throw new Error("Automatic orientation no longer matches the original reader's viewport and 45rem rule");
+      choose([1200, 1000], [910, 972]) || choose([2680, 1482], [1277, 1443]) ||
+      !choose([700, 1000], [685, 972]) || choose([760, 492], [0, 0])) {
+    throw new Error("Automatic orientation must use the viewport aspect ratio and 45rem pane-width rule");
   }
 });
 

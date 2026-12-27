@@ -1,7 +1,12 @@
-# Quarto project cache and rendered site
+# ============================================================
+# Quarto project cache and rendered website
+# ============================================================
+
 /.quarto/
 /_site/
 /archive/
+
+# Generated translations
 /fr/**/*.ipynb
 /de/**/*.ipynb
 /fr/disciplines-diagram.svg
@@ -12,36 +17,98 @@
 /_translations/blog-de.yml
 /_translations/.orphaned/
 
-# Standalone render of the salary preparation document
+# Temporary Quarto notebooks
+**/*.quarto_ipynb
+
+# ============================================================
+# Standalone salary preparation document
+# ============================================================
+
 /Data preparations/salaire_annuel_secteur.html
 /Data preparations/salaire_annuel_secteur_files/
 
+# ============================================================
 # Python environments and caches
+# ============================================================
+
 /.venv/
-/node_modules/
-/atlas/indexnow/node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# Node.js dependencies and caches
+# ============================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ============================================================
+# Generated Atlas runtime files
+# ============================================================
+
 /atlas/runtime/atlas-example-results.json
 /atlas/runtime/atlas-sql-results.json
 /atlas/runtime/atlas-sample-files.json
 /atlas/runtime/sql-wasm.js
 /atlas/runtime/sql-wasm.wasm
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
+
+# ============================================================
+# Archives and PDF documents
+# ============================================================
+
 *.[zZ][iI][pP]
 *.[pP][dD][fF]
 
-# Local environment variables and OS metadata
+
+# ============================================================
+# Data Atlas release history and private reviews
+# ============================================================
+
+/assets/data_atlas/release-history/*
+
+# Preserve historical fixtures required by verification tests
+!/assets/data_atlas/release-history/v271-links.csv
+!/assets/data_atlas/release-history/v284-links-addendum.csv
+
+# Obsolete instructions and private review documents
+/assets/data_atlas/Data-Atlas-sitebuilder.md
+/assets/Data_Atlas_v*_Full_Comparison.html
+/assets/Data_Atlas_v*_Visual_Review.html
+/assets/Data_Atlas_v*_Link_Audit.html
+/assets/Atlas_Tools_Revised_Preview.html
+/assets/Atlas_Tools_Preview.html
+/assets/Data_Atlas_Compare_v*.html
+
+# ============================================================
+# Browser testing output
+# ============================================================
+
+/playwright-report/
+/test-results/
+/blob-report/
+/coverage/
+
+# ============================================================
+# Local environment variables and credentials
+# ============================================================
+
 .env
 .env.*
 !.env.example
+
+# ============================================================
+# Operating system and editor temporary files
+# ============================================================
+
 .DS_Store
 Thumbs.db
-
-**/*.quarto_ipynb
-
-assets/data_atlas/Data-Atlas-sitebuilder.md
-assets/Data_Atlas_v243_v246_Full_Comparison.html
-
-assets/Atlas_Tools_Revised_Preview.html
-assets/Atlas_Tools_Preview.html
+Desktop.ini
+*.swp
+*.swo
+*~

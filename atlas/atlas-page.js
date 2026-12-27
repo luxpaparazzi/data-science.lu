@@ -113,7 +113,7 @@ readerFontSize.style.fontSize = "medium";
 document.body.append(readerFontSize);
 function wantsPortrait() {
   if (!content.clientWidth || !content.clientHeight) return false;
-  return viewer.clientWidth <= viewer.clientHeight || content.clientWidth <= content.clientHeight ||
+  return viewer.clientWidth <= viewer.clientHeight ||
     content.clientWidth <= 45 * parseFloat(getComputedStyle(readerFontSize).fontSize);
 }
 let portraitLayout = wantsPortrait();

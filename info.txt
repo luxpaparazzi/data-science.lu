@@ -140,15 +140,25 @@ repository root on Windows with:
 
   quarto run atlas\validate-site.ts --no-execute
 
-This runs the Node regression tests, a full render, and then the Atlas
-publication tests. It stops on failure and does not deploy. The same script
-runs in CI without --no-execute. To run only the full render, use:
+This runs the Node regression tests, a full render, the Atlas publication tests,
+and Playwright browser checks against the existing preview at
+http://127.0.0.1:18765/. It stops on failure and does not deploy. The browser suite
+checks the served build, desktop and mobile navigation, actual SVG loading,
+orientation, rapid navigation, a live SQL example and the population demo in
+Chromium and Firefox. Install project dependencies with npm install and the
+browser binaries once with npx playwright install --only-shell chromium firefox. Start the
+existing preview before validation; the validator reports missing prerequisites
+and never installs them. CI uses the same script without --no-execute and starts
+one local preview for its clean runner. Every validation process reports elapsed
+time and no-output warnings; per-step timeouts terminate only that step's
+process tree. AGENTS.md lists the timeout and progress environment variables.
+To run only the full render, use:
 
   quarto render --no-execute
 
 The build requires the project's dependencies, including the JupyterLite
-command. CI installs its own dependencies. These checks do not replace browser
-testing or cover every behavior. Running one standard command may reduce
+command. CI installs its own dependencies. The automated browser checks do not
+cover every example or behavior; retain the additional checks above. Running one standard command may reduce
 repeated approval prompts, but approval decisions remain with the host.
 
 6. Images and small updates

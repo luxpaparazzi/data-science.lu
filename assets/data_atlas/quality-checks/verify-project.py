@@ -131,7 +131,7 @@ def catalogue(data, nodes):
             count += 1
     print(f"{len(examples)} examples by section {dict(sorted(Counter(x['section'] for x in examples).items()))}")
     print(f"{count} project examples resolved on the correct pages across {len(stages)} stages")
-    return set(by_id)
+    return {p["id"] for p in pages if not p.get("public_path")}
 
 
 def artwork(nodes):
@@ -180,6 +180,9 @@ def artwork(nodes):
 
 
 def print_edition():
+    if not (ROOT / "Data_Atlas_Print.pdf").exists():
+        print("Print edition delivered independently; no print check in web package")
+        return
     with fitz.open(local("Data_Atlas_Print.pdf")) as pdf:
         require(len(pdf) > 0, "Empty print edition")
         links = 0
@@ -291,6 +294,12 @@ def population(browser, base):
                        + "?lens=density&focusPlace=0204&focusYear=2026#" + report)
                 pg.goto(url, wait_until="domcontentloaded")
                 frame = pg.frame_locator("#result")
+                if report == "explore":
+                    expect(frame.locator("#density-comparison")).to_be_hidden()
+                    expect(frame.locator("#activate")).to_be_visible()
+                    frame.locator("#activate").click()
+                    expect(frame.locator("#engineNote")).to_contain_text("DuckDB · 1,600 checked", timeout=20000)
+                    databases += 1
                 expect(frame.locator("#city")).to_have_value("0204", timeout=15000)
                 expect(frame.locator("#yr")).to_have_value("2026")
                 expect(frame.locator("#measure")).to_have_value("density")
@@ -300,10 +309,6 @@ def population(browser, base):
                 require(pg.evaluate("document.body.scrollWidth <= innerWidth + 1"),
                         f"Overflow at width {width} in {url}")
                 restored += 1
-                if report == "explore":
-                    frame.locator("#activate").click()
-                    expect(frame.locator("#engineNote")).to_contain_text("DuckDB · 1,600 checked", timeout=20000)
-                    databases += 1
         pg.goto(base + "studies/luxembourg-population/")
         pg.locator("button[data-mode=density]").click()
         expect(pg.locator("#place option")).to_have_count(100)

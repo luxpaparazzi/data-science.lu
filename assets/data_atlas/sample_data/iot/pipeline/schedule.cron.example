@@ -1,0 +1,1 @@
+*/5 * * * * flock -n /srv/ha/job.lock sh /srv/ha/run.sh >>/srv/ha/job.log 2>&1

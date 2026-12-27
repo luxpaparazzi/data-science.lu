@@ -26,7 +26,7 @@ for name in ["js", "parquet"]:
             + (root / "vendor/reader.js").read_text()
             + ";\n"
         )
-    code = (src / ("load-" + name + ".js")).read_text() + "\n" + shared
+    code = (src / ("load-" + name + ".js")).read_text() + "\n" + shared.replace("INPUT_FORMAT", name)
     bundle = (
         '<script type="application/octet-stream" id="snapshot">'
         + snapshot
@@ -38,6 +38,8 @@ for name in ["js", "parquet"]:
     assert "<!-- BUNDLE -->" in template
     (root / ("compare-" + name + ".html")).write_text(
         template.replace("<!-- BUNDLE -->", bundle).replace(
+            "Reading Parquet…", "Reading JSON…" if name == "js" else "Reading Parquet…"
+        ).replace(
             "REPORT_FORMAT",
             {"js": "JavaScript · JSON", "parquet": "Parquet · Hyparquet"}[name],
         )

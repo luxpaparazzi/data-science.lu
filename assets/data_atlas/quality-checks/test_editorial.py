@@ -58,7 +58,7 @@ class EditorialTests(unittest.TestCase):
 
     def test_workflow_accessible_links(self):
         target = self.data['page_aliases']['analytical_disciplines_together']
-        page, = [p for p in self.data['chapters'][0]['infographics'] if p['id'] == target]
+        page, = [p for c in self.data['chapters'] for p in c.get('infographics', []) if p['id'] == target]
         rows = page['workflow_rows']
         self.assertEqual(len(rows), len(self.data['workflow_map']['stage_definitions']))
         self.assertEqual([r['target'] for r in rows], page['map_links'])

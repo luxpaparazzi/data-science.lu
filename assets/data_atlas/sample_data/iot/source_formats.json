@@ -1,0 +1,35 @@
+[
+  {
+    "source": "home_assistant",
+    "payload": {
+      "entity_id": "sensor.grid_power",
+      "state": "420",
+      "attributes": {
+        "unit_of_measurement": "W"
+      },
+      "last_changed": "2026-01-15T06:00:00Z",
+      "last_updated": "2026-01-15T06:00:00Z"
+    }
+  },
+  {
+    "source": "mqtt",
+    "payload": {
+      "topic": "building/grid/power",
+      "payload": {
+        "timestamp": "2026-01-15T06:00:00Z",
+        "power_kw": 0.42
+      }
+    }
+  },
+  {
+    "source": "openhab",
+    "payload": {
+      "response": {
+        "name": "GridPower",
+        "type": "Number:Power",
+        "state": "420 W"
+      },
+      "received_at": "2026-01-15T06:00:02Z"
+    }
+  }
+]

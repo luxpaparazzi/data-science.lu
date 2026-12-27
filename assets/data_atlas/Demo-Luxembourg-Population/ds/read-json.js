@@ -1,6 +1,10 @@
-// Both files are embedded at publication. No fetch is needed offline.
+// Parse each embedded table once. The map reuses the saved predictions.
+function readTable(id) {
+  return JSON.parse(document.getElementById(id).textContent);
+}
+
+const modelTables = [readTable('places'), readTable('backtest')];
+
 function readResults() {
-  const local = JSON.parse(document.getElementById('places').textContent);
-  const predictions = JSON.parse(document.getElementById('backtest').textContent);
-  return [local, predictions];
+  return modelTables;
 }

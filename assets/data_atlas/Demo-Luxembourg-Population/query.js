@@ -50,24 +50,33 @@ export async function connect(update, study = false) {
         "CREATE TABLE wide AS SELECT * FROM read_parquet('population.parquet')",
       );
       // Turn 100 wide records into one row per municipality per year.
-      const selects = [];
-      for (let year = 2011; year <= 2026; year++) {
-        const annualRows = `SELECT code, municipality, canton,
-      ${year} AS yr, y${year} AS residents FROM wide`;
-        selects.push(annualRows);
-      }
-      await con.query('CREATE TABLE observations AS ' + selects.join(' UNION ALL '));
+      await con.query(`CREATE TABLE observations AS
+SELECT code, municipality, canton,
+       substr(year_column, 2)::INTEGER AS yr, residents
+FROM (UNPIVOT wide ON
+      y2011, y2012, y2013, y2014, y2015, y2016, y2017, y2018,
+      y2019, y2020, y2021, y2022, y2023, y2024, y2025, y2026
+      INTO NAME year_column VALUE residents)`);
     }
-    // Each call from calculate.js runs one of the displayed SQL statements.
-    async function query(sql) {
+    // Cache the promise immediately. Simultaneous controls can request the
+    // same report before its first query returns. Failed queries can be retried.
+    const results = new Map();
+    async function execute(sql) {
       const table = await con.query(sql);
-      const records = [];
-      for (const row of table.toArray()) {
-        records.push(row.toJSON());
-      }
-      return records;
+      return table.toArray().map((row) => row.toJSON());
     }
-    return { query, saved: engine.saved };
+    function reportQuery(sql) {
+      if (!results.has(sql)) {
+        const pending = execute(sql).catch((error) => {
+          results.delete(sql);
+          throw error;
+        });
+        results.set(sql, pending);
+      }
+      return results.get(sql);
+    }
+    // Benchmarks replace tables and time repeated requests. Never cache those.
+    return { query: execute, reportQuery, saved: engine.saved, close: () => worker.terminate() };
   } catch (error) {
     worker.terminate();
     throw error;

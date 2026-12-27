@@ -1,0 +1,12 @@
+---
+title: "Luxembourg population by canton"
+format:
+  html:
+    embed-resources: true
+---
+
+{{< include _figures.md >}}
+
+The denominator includes all twelve cantons. The table shows the five largest.
+
+Source — STATEC DF_X021, municipal population on 1 January. Data Atlas v270 extract.

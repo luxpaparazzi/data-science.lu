@@ -3,7 +3,7 @@
 Run python sample_data/clinic_benchmark_web.py from the Atlas root after
 installing duckdb. Allow 2 GB of temporary space. Visit the displayed URL,
 press Run and keep the tab visible until all five rounds are complete.
-Download clinic_browser_results.csv. Stop with Ctrl+C to clean up.
+Expand Measured times by round to inspect the timings. Stop with Ctrl+C to clean up.
 """
 
 from http.server import BaseHTTPRequestHandler, HTTPServer

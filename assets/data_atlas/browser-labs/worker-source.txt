@@ -1,0 +1,27 @@
+function unpackBase64(s){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s);
+ const raw=atob(s), bytes=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+ return bytes;
+}
+const local = new Map();
+self.fetch = async function(resource) {
+  const name = new URL(String(resource)).pathname.split('/').pop();
+  if (!local.has(name)) throw new Error('Missing local asset: '+name);
+  const bytes = unpackBase64(local.get(name));
+  return new Response(bytes,{headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':name.endsWith('json')?'application/json':'application/zip'}});
+};
+self.onmessage = async ({data})=>{
+ try{
+  for(const [name,value] of Object.entries(data.runtime))local.set(name,value);
+  const output=[];
+  const py=await loadPyodide({indexURL:'https://local.invalid/',stdout:s=>output.push(s)});
+  if(data.pkg)await py.loadPackage(data.pkg,{messageCallback:()=>{}});
+  py.FS.mkdir('sample_data');
+  py.FS.writeFile('sample_data/population_annual.csv',data.csv);
+  py.FS.writeFile('population.csv',data.csv);
+  py.globals.set('year',data.year);py.globals.set('area',data.area);
+  const result=await py.runPythonAsync(data.code);
+  postMessage({result:result===undefined?output.join("\n"):String(result)});
+ } catch(e){postMessage({error:String(e)})}
+};

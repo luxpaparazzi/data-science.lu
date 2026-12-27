@@ -1,0 +1,5 @@
+# Illustrative IoT data
+
+All records are invented and anonymous; no connected device, utility or weather service was queried. UTC day 15 January 2026. **power_minute.csv** is a regular one-minute reference trace from 06:00 to 06:20 inclusive. **ha_history.json** is a separate example extract with a deliberately unavailable reading, mixed units and full attributes. **source_formats.json** contains three independent representations, not three unique observations to append. **meter.csv** contains the 25 cumulative meter boundary values; **meter_missing.csv** omits 18:00. **weather.csv** has temperature at the start of each hour; **tariff.csv** contains an invented variable price effective for each hour. The hourly energy calculation assumes no meter reset and exact boundary readings. Price excludes tax and fixed charges.
+
+No private data or access credentials. Local examples use these files by default. For live collection, use an authorised collector on a trusted network; the supplied live scripts are optional templates and never run automatically.

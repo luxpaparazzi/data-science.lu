@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>density-view.html</title>
+  <link rel="stylesheet" href="source.css">
+</head>
+<body>
+ <main class="src">
+  <article>
+   <label>density-view.html</label>
+   <pre><span class="p">&lt;</span><span class="nt">article</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"operation"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"engineNote"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">id</span><span class="o">=</span><span class="s">"measureLesson"</span> <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span> <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span><span class="p">&gt;&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"tools"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+      Municipality
+      <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"city"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+      1 January
+      <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"yr"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>
+      Map and ranking
+      <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"measure"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">label</span> <span class="na">id</span><span class="o">=</span><span class="s">"modelLabel"</span><span class="p">&gt;</span>
+      Forecast method
+      <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"model"</span><span class="p">&gt;&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"k"</span> <span class="na">class</span><span class="o">=</span><span class="s">"stats"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">id</span><span class="o">=</span><span class="s">"mapTitle"</span><span class="p">&gt;&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">svg</span> <span class="na">id</span><span class="o">=</span><span class="s">"shape"</span> <span class="na">viewBox</span><span class="o">=</span><span class="s">"0 0 428 610"</span> <span class="na">role</span><span class="o">=</span><span class="s">"img"</span><span class="p">&gt;&lt;/</span><span class="nt">svg</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"legend"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"mapNote"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"profile"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"focus"</span> <span class="na">aria-live</span><span class="o">=</span><span class="s">"polite"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">id</span><span class="o">=</span><span class="s">"focusName"</span><span class="p">&gt;&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"focusPop"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+          <span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
+          <span class="p">&lt;</span><span class="nt">span</span> <span class="na">id</span><span class="o">=</span><span class="s">"focusArea"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span> <span class="na">id</span><span class="o">=</span><span class="s">"compare"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"trend"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">small</span> <span class="na">id</span><span class="o">=</span><span class="s">"caption"</span><span class="p">&gt;&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"ranking"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"space"</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h3</span> <span class="na">id</span><span class="o">=</span><span class="s">"listTitle"</span><span class="p">&gt;&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"flip"</span><span class="p">&gt;</span>Lowest first<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"rank"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"extra"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>All 100 municipalities · selected year<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"all"</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Annual history · 2011–26<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"history"</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Density calculation and 1,600 validation checks<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      Divide DF_X021 counts by DF_X010 area. Sum areas before calculating canton and country
+      ratios. Combine Grosbous with Wahl and Bous with Waldbredimus. Compare with DF_X020
+      only after calculation. Maximum absolute difference is below 0.000001 residents/km².
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"audit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span>
+      <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/measure_additivity/"</span>
+      <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+      <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+    <span class="p">&gt;</span>
+      Data Atlas · Additivity
+    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Calculation source and data<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"method"</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"source"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span>
+      <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+      <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+      <span class="na">href</span><span class="o">=</span><span class="s">"https://lustat.statec.lu/rest/data/LU1,DF_X010,1.0/.?format=csvfilewithlabels"</span>
+    <span class="p">&gt;</span>
+      Area CSV
+    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    ·
+    <span class="p">&lt;</span><span class="nt">a</span>
+      <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+      <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+      <span class="na">href</span><span class="o">=</span><span class="s">"https://lustat.statec.lu/rest/data/LU1,DF_X020,1.1/A.?format=csvfile"</span>
+    <span class="p">&gt;</span>
+      Validation CSV
+    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">template</span> <span class="na">id</span><span class="o">=</span><span class="s">"trendTemplate"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">svg</span>
+    <span class="na">viewBox</span><span class="o">=</span><span class="s">"0 0 290 106"</span>
+    <span class="na">role</span><span class="o">=</span><span class="s">"img"</span>
+    <span class="na">aria-label</span><span class="o">=</span><span class="s">"Local trend in teal and national comparison in blue"</span>
+  <span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">path</span> <span class="na">stroke</span><span class="o">=</span><span class="s">"#bfd3da"</span><span class="p">&gt;&lt;/</span><span class="nt">path</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">polyline</span>
+      <span class="na">fill</span><span class="o">=</span><span class="s">"none"</span>
+      <span class="na">stroke</span><span class="o">=</span><span class="s">"#447fa6"</span>
+      <span class="na">stroke-width</span><span class="o">=</span><span class="s">"2.6"</span>
+      <span class="na">stroke-dasharray</span><span class="o">=</span><span class="s">"5 3"</span>
+    <span class="p">&gt;&lt;/</span><span class="nt">polyline</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">polyline</span> <span class="na">fill</span><span class="o">=</span><span class="s">"none"</span> <span class="na">stroke</span><span class="o">=</span><span class="s">"#007769"</span> <span class="na">stroke-width</span><span class="o">=</span><span class="s">"2.6"</span><span class="p">&gt;&lt;/</span><span class="nt">polyline</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">g</span> <span class="na">font-size</span><span class="o">=</span><span class="s">"12"</span> <span class="na">fill</span><span class="o">=</span><span class="s">"#466375"</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">text</span> <span class="na">x</span><span class="o">=</span><span class="s">"5"</span> <span class="na">y</span><span class="o">=</span><span class="s">"101"</span><span class="p">&gt;&lt;/</span><span class="nt">text</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">text</span> <span class="na">x</span><span class="o">=</span><span class="s">"251"</span> <span class="na">y</span><span class="o">=</span><span class="s">"101"</span><span class="p">&gt;</span>2026<span class="p">&lt;/</span><span class="nt">text</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">g</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">svg</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">template</span> <span class="na">id</span><span class="o">=</span><span class="s">"forecastTemplate"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"name"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
+    Forecast
+    <span class="p">&lt;</span><span class="nt">strong</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"forecast"</span><span class="p">&gt;&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    · Actual
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"observed"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
+    Actual − forecast
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"error"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    pp
+    <span class="p">&lt;</span><span class="nt">br</span> <span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"projected"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    forecast vs
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"actual"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    actual per km²
+  <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">template</span> <span class="na">id</span><span class="o">=</span><span class="s">"findingsTemplate"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Feature evaluation · Population density<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+    Across 300 forecasts, adding prior density reduced linear regression error from
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"baseMAE"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    to
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"densityMAE"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    percentage points. The three-year average still led at
+    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"averageMAE"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+    . The extra feature increased error in 2024.
+  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Seven growth forecasts and the density test<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;</span><span class="nt">div</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"modelScores"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      Each model uses preceding growth rates. The additional comparison holds the three lags
+      fixed and adds log density from the previous 1 January. Train through 2021 for
+      validation, then through 2023 for testing. Lower mean absolute error (MAE) is better.
+      <span class="p">&lt;</span><span class="nt">a</span>
+        <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+        <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+        <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/model_evaluation/"</span>
+      <span class="p">&gt;</span>
+        Atlas · Model evaluation
+      <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;</span><span class="nt">div</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"linearScores"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      Errors in percentage points (pp) weight each municipality equally. Multiplying the
+      rate error by prior density and dividing by 100 converts it to people per km².
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Density, growth and forecast errors<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      For
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"year"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      , previous density and subsequent growth have Pearson r =
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"pearson"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      and Spearman ρ =
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"spearman"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      . Regressing growth on log₂ density gives
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"slope"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      pp per doubling. These associations do not establish cause.
+      <span class="p">&lt;</span><span class="nt">a</span>
+        <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+        <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+        <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/covariance_correlation/"</span>
+      <span class="p">&gt;</span>
+        Atlas · Correlation
+      <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      Split municipalities once at the 2011 median density. Each half has 50 places. Growth
+      is the mean of individual 2011–26 changes. Declines and errors cover 150 observations
+      per half in 2024–26.
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;</span><span class="nt">div</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"densityHalves"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      The lower half grew faster in percentage terms while the gap in median residents per
+      km² widened. Correlation between prior density and absolute forecast error for
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"model"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      is
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"correlation"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      .
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Density profiles and decline alerts<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"municipality"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      belongs to group
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"group"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      . K-means uses standardised log density in 2023, mean growth and the sample standard
+      deviation of growth over 2012–23. Groups are ordered by median density. The separate
+      growth profiles use the population standard deviation of all 15 observed annual rates.
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"scroll"</span><span class="p">&gt;&lt;</span><span class="nt">div</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"groupScores"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+      Adding previous density to the logistic model changed test AUC from
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"baseAUC"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      to
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"densityAUC"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      and Brier score from
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"baseBrier"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      to
+      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">data-value</span><span class="o">=</span><span class="s">"densityBrier"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+      . Higher AUC and lower Brier are better. Discrimination remains weak. The original 15%
+      alert rule caught 6 of 45 declines with 16 false alarms. Map probabilities use that
+      original model.
+    <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">a</span>
+      <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+      <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+      <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/clustering/"</span>
+    <span class="p">&gt;</span>
+      Atlas · Clustering
+    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+    ·
+    <span class="p">&lt;</span><span class="nt">a</span>
+      <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span>
+      <span class="na">rel</span><span class="o">=</span><span class="s">"noopener"</span>
+      <span class="na">href</span><span class="o">=</span><span class="s">"https://www.data-science.lu/data-atlas/classification_thresholds_roc/"</span>
+    <span class="p">&gt;</span>
+      Alert thresholds
+    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+</pre>
+  </article>
+ </main>
+</body>
+</html>

@@ -1,8 +1,11 @@
 """Generate both code browsers from their real report inputs."""
 
+import ast
 import html
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from string import Template
 
@@ -56,12 +59,19 @@ def render(folder, source):
     lexer = lexers[file.suffix](stripnl=False, ensurenl=False)
     code = highlight(original, lexer, formatter)
     if file.name == "indicators.py":
-        for marker, anchor in [
-            ("# Precompute each year", "rank"),
-            ("# Rates are on", "place"),
-        ]:
-            assert marker in code
-            code = code.replace(marker, f'<span id="{anchor}"></span>' + marker, 1)
+        # Anchor the actual assignments, independent of comments and translation.
+        assignments = {
+            target.id: node.lineno - 1
+            for node in ast.parse(original).body
+            if isinstance(node, ast.Assign)
+            for target in node.targets
+            if isinstance(target, ast.Name)
+        }
+        lines = code.splitlines(keepends=True)
+        for key, anchor in [("reports", "rank"), ("places", "place")]:
+            line = assignments[key]
+            lines[line] = f'<span id="{anchor}"></span>' + lines[line]
+        code = "".join(lines)
     # Any text change introduced by highlighting must fail the build.
     assert html.unescape(re.sub(r"<[^>]+>", "", code)).strip() == original.strip(), source
     result = preview.substitute(
@@ -75,10 +85,10 @@ def render(folder, source):
 files = ["load-js.js", "load-parquet.js", "filter.js", "measure.js", "rank.js"]
 examples = {name: text(src / name) for name in files}
 examples.update(
-    {name: text(root / name) for name in ["calculate.js", "query.js", "local.js"]}
+    {name: text(root / name) for name in ["calculate.js", "query.js"]}
 )
 # These defaults are replaced by the current queries after the report is ready.
-for name in ["rankSQL", "trendSQL", "leadersSQL"]:
+for name in ["rankSQL", "trendSQL", "leadersSQL", "totalsSQL"]:
     sql = re.search(r"const\s+" + name + r"\s*=\s*`([^`]+)`", examples["calculate.js"])[1]
     for key, value in [
         ("group", ""),
@@ -91,16 +101,22 @@ for name in ["rankSQL", "trendSQL", "leadersSQL"]:
     assert "${" not in sql
     examples[name] = sql + ";"
 lesson_bundle(root, examples)
-save(src / "map.js", "window.lessonMap=" + text(root / "data/map.json") + ";")
+# The share-card generator still reads these counts under file://.
 save(src / "rows.js", "window.lessonRows=" + text(root / "data/rows.json") + ";")
 
 ds = root / "ds"
-ds_files = ["read-json.js", "read-parquet.js", "score.js", "profiles.js", "queries.js"]
+ds_files = [
+    "read-json.js", "read-parquet.js", "score.js", "alerts.js",
+    "profiles.js", "residuals.js", "queries.js", "engine.js",
+]
 models = {name: text(ds / name) for name in ds_files}
 models["query.js"] = text(root / "query.js")
 lesson_bundle(ds, models)
 for folder, specific in [
-    (root, ["quarto_metrics.py", "indicators.py", "municipalities.json", "data/rows.json"]),
+    (root, [
+        "quarto_metrics.py", "indicators.py", "municipalities.json", "data/rows.json",
+        "density-view.html", "density-view.css", "density-view.js",
+    ]),
     (ds, ["evaluation.py", "summary.json"]),
 ]:
     for filename in [
@@ -112,4 +128,5 @@ for folder, specific in [
         *specific,
     ]:
         render(folder, filename)
+subprocess.run([sys.executable, "-B", str(root / "build-sections.py")], check=True)
 print("Verified all JavaScript and Quarto file previews.")

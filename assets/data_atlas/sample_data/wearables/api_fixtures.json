@@ -1,0 +1,80 @@
+{
+  "garmin_hrv": {
+    "hrvSummary": {
+      "weeklyAvg": 51,
+      "lastNightAvg": 49
+    }
+  },
+  "polar_exercises": [
+    {
+      "id": "POL-01",
+      "sport": "RUNNING",
+      "start_time": "2026-01-01T09:00:00",
+      "duration": "PT1H",
+      "distance": 10000.0
+    }
+  ],
+  "withings": {
+    "status": 0,
+    "body": {
+      "measuregrps": [
+        {
+          "date": 1796083200,
+          "measures": [
+            {
+              "type": 1,
+              "value": 78450,
+              "unit": -3
+            }
+          ]
+        }
+      ],
+      "more": 0,
+      "offset": 0
+    }
+  },
+  "intervals_wellness": [
+    {
+      "id": "2026-12-01",
+      "weight": 78.45,
+      "restingHR": 54
+    }
+  ],
+  "strava_activity": {
+    "id": 10001,
+    "name": "Synthetic run"
+  },
+  "record_revisions": [
+    {
+      "source": "device",
+      "source_id": "A17",
+      "distance_m": 12000,
+      "revision": 1
+    },
+    {
+      "source": "device",
+      "source_id": "A17",
+      "distance_m": 12100,
+      "revision": 2
+    }
+  ],
+  "outbound": {
+    "external_id": "atlas-demo-001",
+    "start_date_local": "2027-01-03T00:00:00",
+    "name": "Example workout",
+    "steps": [
+      {
+        "minutes": 10,
+        "watts": 150
+      },
+      {
+        "minutes": 5,
+        "watts": 200
+      },
+      {
+        "minutes": 5,
+        "watts": 120
+      }
+    ]
+  }
+}

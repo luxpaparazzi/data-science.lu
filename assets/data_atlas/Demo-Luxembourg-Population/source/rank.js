@@ -1,24 +1,16 @@
 function topTen(stats, mode) {
-  // 1. Keep the relevant places before ranking them.
-  const eligible = [];
-  for (const place of stats) {
-    if (mode === 'loss' && place.change >= 0) continue;
-    if (mode === 'change' && place.change <= 0) continue;
-    eligible.push(place);
-  }
+  const field = mode === 'loss' ? 'change' : mode;
+  const eligible = stats.filter(place => {
+    if (mode === 'loss') return place.change < 0;
+    if (mode === 'change') return place.change > 0;
+    return Number.isFinite(place[field]);
+  });
 
-  // 2. The largest loss is the most negative change.
-  function compareValues(first, second) {
-    // Rank equal values by the four-digit identifier in every view.
-    const field = mode === 'loss' ? 'change' : mode;
-    if (first[field] === second[field]) return first.code.localeCompare(second.code);
-    if (mode === 'loss') {
-      return first.change - second.change;
-    }
-    return second[mode] - first[mode];
-  }
-  eligible.sort(compareValues);
-
-  // 3. Limit the chart only. Totals still use all rows.
+  // Losses start with the most negative change. Break ties by code.
+  const direction = mode === 'loss' ? 1 : -1;
+  eligible.sort((a, b) => {
+    const difference = direction * (a[field] - b[field]);
+    return difference || a.code.localeCompare(b.code);
+  });
   return eligible.slice(0, 10);
 }

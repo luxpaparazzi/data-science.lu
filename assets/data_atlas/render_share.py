@@ -29,6 +29,7 @@ def main():
     args = parser.parse_args()
     catalogue = json.loads((root / 'infographics.json').read_text(encoding='utf-8'))
     pages = {topic['id']: topic for topic in topics(catalogue)}
+    pages.update({p['id']:p for p in catalogue.get('study_pages',[]) if p.get('artwork')})
     unknown = set(args.ids).difference(pages)
     if unknown:
         parser.error('Unknown topics ' + ', '.join(sorted(unknown)))
@@ -39,7 +40,7 @@ def main():
         for key in args.ids or pages:
             topic = pages[key]
             for channel, width, height in [('open_graph',1200,630), ('pinterest',1000,1500)]:
-                source = root / topic['share_lesson']['artwork'][channel]
+                source = root / (topic.get('artwork') or topic['share_lesson']['artwork'])[channel]
                 destination = root / topic[channel]['image_path']
                 page.set_viewport_size(dict(width=width,height=height))
                 svg = source.read_text(encoding='utf-8')

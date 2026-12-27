@@ -1,4 +1,4 @@
-"""Copy only the two notebooks and their runtime inputs to a fresh contents tree."""
+"""Copy the demo notebooks and the Python example with their runtime inputs to a fresh contents tree."""
 
 import argparse
 import json
@@ -55,7 +55,11 @@ def stage(target):
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         copyfile(ROOT / name, dest)
-    print("Staged", len(FILES), "files in", target)
+    tools = target / "tools/population"
+    tools.mkdir(parents=True, exist_ok=True)
+    for name in ("Population.ipynb", "population.csv"):
+        copyfile(ROOT.parent / "browser-labs/population" / name, tools / name)
+    print("Staged", len(FILES)+2, "files in", target)
 
 
 if __name__ == "__main__":

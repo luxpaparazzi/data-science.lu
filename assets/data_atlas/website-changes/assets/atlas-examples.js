@@ -389,6 +389,7 @@
       snippet.querySelector(":scope > .savedOutput")?.remove();
       header.querySelectorAll("a.exampleInput, a.atlas-download").forEach(link => link.remove());
       for (const file of example.required_files || []) {
+        if (example.dialect === "SQLite" && example.database === file.path) continue;
         if (!/^(?:sample_data\/|Demo-Luxembourg-Population\/data\/)(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
           console.error("Invalid example file path", file.path);
           const error = doc.createElement("span");
@@ -638,7 +639,7 @@
           return { editor, wrapper };
         };
         const database = result.database;
-        if (database !== example.database || !/^sample_data\/[a-z0-9_]+\.sqlite$/.test(database)) {
+        if (database !== example.database || !/^sample_data\/(?:[a-z0-9_]+|wearables\/activity_samples)\.sqlite$/.test(database)) {
           output.textContent = "The sample database does not match the pre-rendered example.";
           panel.append(output);
           snippet.append(panel);

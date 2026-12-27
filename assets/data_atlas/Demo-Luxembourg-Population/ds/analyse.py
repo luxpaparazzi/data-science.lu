@@ -107,8 +107,6 @@ print(features.median().round(3).to_string())
 # %% [markdown]
 # ### 05 · Clustering with K-means, Ward and DBSCAN
 # [K-means](https://www.data-science.lu/data-atlas/clustering/) groups places that are close on the three standardised features. Try two to five groups and compare silhouette scores. A value near 1 indicates clear separation. Values near zero suggest overlap.
-#
-# For the three-group solution, average each original feature within a group. Order the groups by the change in growth so that the labels have a consistent meaning.
 # %%
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
@@ -120,8 +118,9 @@ for k in range(2, 6):
     if k == 3:
         chosen = groups
     print(f"{k} groups · silhouette {scores[str(k)]:.3f}")
-
-# Assign names by the mean change in growth within each group.
+# %% [markdown]
+# **Name the three profiles.** Average each original feature within a group. Order the groups by momentum so that the labels have a consistent meaning.
+# %%
 order = features.groupby(chosen).momentum.mean().sort_values().index
 labels = ["Slowing growth", "Steadier growth", "Faster recent growth"]
 names = pd.Series(chosen, index=features.index).map(dict(zip(order, labels)))
@@ -214,21 +213,13 @@ print(data.loc[[(2026, "0302")]].round(3).to_string())
 #
 # Count one row for each eligible municipality and target year. Each model sees only the earlier training block. Predictions for the remaining dates can then be checked against observations.
 # %%
+# Setup
 from sklearn.linear_model import LinearRegression, Ridge, LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.neighbors import KNeighborsRegressor
 
-models = {
-    "linear": LinearRegression(),
-    "tree": DecisionTreeRegressor(max_depth=3, random_state=1),
-    "ridge": make_pipeline(StandardScaler(), Ridge(alpha=100)),
-    "forest": RandomForestRegressor(
-        n_estimators=100, min_samples_leaf=15, random_state=1, n_jobs=1
-    ),
-    "knn": make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=20)),
-}
 titles = {
     "previous": "Previous year",
     "average": "Three-year average",
@@ -237,6 +228,17 @@ titles = {
     "ridge": "Ridge regression",
     "forest": "Random forest",
     "knn": "Nearest neighbours",
+}
+
+# Calculation
+models = {
+    "linear": LinearRegression(),
+    "tree": DecisionTreeRegressor(max_depth=3, random_state=1),
+    "ridge": make_pipeline(StandardScaler(), Ridge(alpha=100)),
+    "forest": RandomForestRegressor(
+        n_estimators=100, min_samples_leaf=15, random_state=1, n_jobs=1
+    ),
+    "knn": make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=20)),
 }
 blocks = []
 for split, cutoff, stop in [("Validation", 2021, 2023), ("Test", 2023, 2026)]:
@@ -265,7 +267,7 @@ backtest = pd.concat(blocks)
 # ### 09 · Regression models and baseline comparison
 # [Mean absolute error](https://www.data-science.lu/data-atlas/model_evaluation/) averages the absolute difference between predicted and observed growth rates. One percentage point counts equally for every municipality. Lower is better. Inspect individual test years as well as the pooled score.
 #
-# Compare validation errors first. The chart shows how the same methods performed on the later test years.
+# Compare validation errors first. Which method has the lowest average error?
 # %%
 from sklearn.metrics import mean_absolute_error
 
@@ -299,6 +301,9 @@ table = pd.DataFrame(
 print("Mean absolute error (percentage points)")
 print(table.set_index("Model").round(3).to_string())
 print("Lowest validation MAE:", table.loc[table.Validation.idxmin(), "Model"])
+# %% [markdown]
+# **Check the later years.** Plot the mean absolute errors on 2024–26. The first two bars show the simple forecasting rules. Shorter bars mean smaller errors.
+# %%
 fig, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
 ax.barh(table.Model, table.Test, color=["#087e82"] * 2 + ["#23568c"] * 5)
 ax.invert_yaxis()
@@ -348,8 +353,6 @@ print(
 #
 # The demo uses three prior rates and validates on 2022–23. The [Atlas logistic regression example](https://www.data-science.lu/data-atlas/logistic_regression/#lu-logistic-regression-1) illustrates a different classifier with a prior count and a single previous rate. Compare scores only for the same inputs and years.
 # %%
-from sklearn.metrics import confusion_matrix, roc_auc_score
-
 threshold = next(
     t
     for t in [0.05, 0.10, 0.15, 0.20, 1.0]
@@ -357,6 +360,11 @@ threshold = next(
 )
 validation_flags = (valid.declineProbability >= threshold).sum()
 print(f"Threshold: {threshold:.0%} · validation flags: {validation_flags} of {len(valid)}")
+# %% [markdown]
+# **Apply the validation threshold to 2024–26.** Count hits, false alarms, misses and correct non-declines. Compare accuracy with the result of never sending a warning.
+# %%
+from sklearn.metrics import confusion_matrix, roc_auc_score
+
 actual = test.observed < 0
 warning = test.declineProbability >= threshold
 tn, fp, fn, tp = map(
@@ -384,25 +392,23 @@ for key in ["precision", "recall", "accuracy", "baseline"]:
 #
 # Across all thresholds, area under the receiver operating characteristic curve (ROC AUC) is close to the chance reference of 0.5. For a randomly chosen pair consisting of a decline and a non-decline, the model gives the decline a higher score about 53% of the time, counting ties at half weight.
 #
-# **Sensitivity analysis** The next comparisons are exploratory. Use identical dates and predictors for supervised methods. Use the final split without further tuning. Fit through 2023 and evaluate on 2024–26. Lower MAE and higher ROC AUC are preferable. Compare groupings using the three features summarising all 15 historical rates, separately from forecasting.
+# **How sensitive are the forecasts to the model?** Keep the same three lags and dates. Fit through 2023 and evaluate on 2024–26 without further tuning.
 #
-# Score elastic net by average absolute error and the alternative classifiers by ROC AUC. Compare the mixture groups with K-means using agreement adjusted for chance. Shuffle one lag within each year and measure the increase in error to see how much the fitted model relies on it.
+# [Elastic net](https://www.data-science.lu/data-atlas/stat-further/#stat-further--elastic-net-regression) shrinks the weights on the lags and can set a weight to zero. Compare its mean absolute error in percentage points with the test errors in example 09. Lower is better.
 # %%
+# Setup
 from sklearn.linear_model import ElasticNet
-from sklearn.svm import SVC
-from sklearn.naive_bayes import GaussianNB
-from sklearn.mixture import GaussianMixture
-from sklearn.inspection import permutation_importance
 
-extra = []
+extra = {}
 
 
 def record(method, metric, result, note):
-    extra.append(dict(method=method, metric=metric, result=result, note=note))
+    extra[method] = dict(method=method, metric=metric, result=result, note=note)
     print(f"{method} · {metric}: {result}")
     print(" ", note)
 
 
+# Calculation
 fit = years <= 2023
 held = years >= 2024
 elastic = make_pipeline(StandardScaler(), ElasticNet(alpha=0.1, l1_ratio=0.5))
@@ -414,6 +420,11 @@ record(
     f"{mae:.3f} pp",
     "Mixes two penalties on the lag weights.",
 )
+# %% [markdown]
+# **Which classifier ranks declines higher?** Compare a [support vector machine](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--support-vector-machines-svms), [naïve Bayes](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--naive-bayes-classification) and [weighted logistic regression](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--class-weighting-and-resampling). ROC AUC uses the order of the scores, so a decision score or a probability will work. Higher is better.
+# %%
+from sklearn.svm import SVC
+from sklearn.naive_bayes import GaussianNB
 
 alternatives = {
     "Support vector machine": (
@@ -438,6 +449,10 @@ for method, (clf, note) in alternatives.items():
     )
     auc = roc_auc_score(y[held] < 0, ranking)
     record(method, "Decline ROC AUC", f"{auc:.3f}", note)
+# %% [markdown]
+# **Do the groups agree?** Fit a [Gaussian mixture](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--gaussian-mixture-models) to the same three standardised features as K-means in example 05. These describe the full history. Compare group membership using the adjusted Rand index (ARI). A score near zero indicates chance agreement.
+# %%
+from sklearn.mixture import GaussianMixture
 
 mixture = GaussianMixture(n_components=3, n_init=10, random_state=42).fit(scaled)
 agreement = adjusted_rand_score(chosen, mixture.predict(scaled))
@@ -448,8 +463,11 @@ record(
     "Assigns each place to its most probable component. "
     "A value of 1 indicates identical partitions.",
 )
+# %% [markdown]
+# **Which lag does the linear forecast rely on?** For [permutation importance](https://www.data-science.lu/data-atlas/data-science-further/#data-science-further--permutation-feature-importance), shuffle one lag among places within each test year. Average the change in absolute error over 20 shuffles and then over the three years. Read the changes in percentage points in lag order, most recent first.
+# %%
+from sklearn.inspection import permutation_importance
 
-# Shuffle one lag at a time within year, preserving the national context.
 importance = []
 for year in [2024, 2025, 2026]:
     use = years == year
@@ -471,9 +489,7 @@ record(
     "Larger increases suggest greater reliance on that lag.",
 )
 # %% [markdown]
-# The Atlas explains [elastic net](https://www.data-science.lu/data-atlas/stat-further/#stat-further--elastic-net-regression), [support vector machines](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--support-vector-machines-svms), [naïve Bayes](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--naive-bayes-classification) and [class weighting](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--class-weighting-and-resampling). For the last two checks see [Gaussian mixtures](https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--gaussian-mixture-models) and [permutation importance](https://www.data-science.lu/data-atlas/data-science-further/#data-science-further--permutation-feature-importance).
-#
-# These comparisons show how conclusions depend on assumptions. Searching for the strongest result after reviewing the test data would require a new, untouched evaluation period. The adjusted Rand index (ARI) measures grouping agreement, while the forecast errors and decline scores answer different questions.
+# These comparisons are exploratory. Choosing a model after seeing the test results would require a new, untouched evaluation period.
 #
 # ### 11 · Residual analysis by municipality
 # Use linear regression as a transparent reference for each municipality. Subtract predicted growth from observed growth. A positive residual means actual growth exceeded the forecast. Compare the three-year average and the longer-term profile for context.
@@ -517,10 +533,9 @@ print(
     f"{detail.at['0302', 'nextAverage']:.2f}%",
 )
 # %% [markdown]
-# **Check a place, year or threshold.** Open a table below to look up all 100 profiles and 300 test forecasts. For any one of the seven forecasts the signed error equals the actual growth rate minus the forecast. Compare thresholds on the same test rows. A dash in precision means no warnings were issued.
-#
-# At each threshold count warnings followed by an actual decline, false alarms, missed declines and correct non-declines. Divide correct warnings by all warnings for precision and by all declines for recall.
+# **Look up a municipality.** Match its growth profile and 2026 decline probability to its 2027 scenario. The two principal component columns locate it on the chart in example 06.
 # %%
+# Setup
 from IPython.display import HTML, display
 import sys
 
@@ -535,39 +550,29 @@ def show_table(title, frame):
     display(HTML(table_view(title, table)))
 
 
+# Calculation
 profiles_view = detail.reset_index().sort_values("municipality")
 profiles_view["Decline (%)"] = 100 * profiles_view.declineProbability
-profiles_view = profiles_view.rename(
-    columns={
-        "nextAverage": "2027 (%)",
-        "mean": "Mean (%)",
-        "volatility": "SD (pp)",
-        "momentum": "Shift (pp)",
-        "gain": "Gain",
-        "population": "Residents",
-        "municipality": "Municipality",
-        "cluster": "Profile",
-    }
-)
+profile_columns = {
+    "municipality": "Municipality",
+    "cluster": "Profile",
+    "mean": "Mean (%)",
+    "volatility": "SD (pp)",
+    "momentum": "Shift (pp)",
+    "population": "Residents",
+    "gain": "Gain",
+    "Decline (%)": "Decline (%)",
+    "nextAverage": "2027 (%)",
+    "pc1": "pc1",
+    "pc2": "pc2",
+}
 show_table(
     "2026 profiles, decline probabilities and the 2027 scenario",
-    profiles_view[
-        [
-            "Municipality",
-            "Profile",
-            "Mean (%)",
-            "SD (pp)",
-            "Shift (pp)",
-            "Residents",
-            "Gain",
-            "Decline (%)",
-            "2027 (%)",
-            "pc1",
-            "pc2",
-        ]
-    ],
+    profiles_view[list(profile_columns)].rename(columns=profile_columns),
 )
-
+# %% [markdown]
+# **Check a forecast.** Match each of the 300 test rows to its municipality. Subtract any of the seven forecasts from observed growth to get its signed error in percentage points.
+# %%
 lookup = test.reset_index().join(places.municipality, on="code")
 lookup = lookup.sort_values(["municipality", "year"])
 lookup["Decline (%)"] = 100 * lookup.declineProbability
@@ -577,7 +582,9 @@ show_table(
         columns=titles
     ),
 )
-
+# %% [markdown]
+# **Change the warning threshold.** At each threshold, count hits, false alarms, misses and correct non-declines on the same 300 rows. For precision, divide hits by warnings. For recall, divide hits by actual declines. A dash means no warnings were issued.
+# %%
 sensitivity = []
 for pct in range(5, 91, 5):
     warn = test.declineProbability >= pct / 100
@@ -600,9 +607,6 @@ show_table("Decline warnings at different thresholds", pd.DataFrame(sensitivity)
 #
 # In JupyterLite we use JSON to keep memory available for scikit-learn. A desktop run also writes and checks Parquet files. [Apache Arrow, PyArrow and Parquet](https://www.data-science.lu/data-atlas/apache_arrow_pyarrow_parquet/) explains how the same columns move between Python and other readers.
 # %%
-import sys
-from io import BytesIO
-
 summary = dict(
     models=results,
     clusters=profiles.reset_index().to_dict("records"),
@@ -615,11 +619,20 @@ summary = dict(
     clusteringComparison=comparison,
     errorP90=error_p90,
     sizeErrors=size_errors,
-    sensitivity=extra,
+    sensitivity=list(extra.values()),
 )
 Path("summary.json").write_text(
     json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8"
 )
+saved_summary = json.loads(Path("summary.json").read_text(encoding="utf-8"))
+assert saved_summary == summary
+print("summary.json · forecast methods:", len(saved_summary["models"]))
+# %% [markdown]
+# **Check the exported rows.** Read each file back. Verify the values in JSON and compare both the values and the column types in Parquet. JupyterLite stops after the JSON check.
+# %%
+import sys
+from io import BytesIO
+
 for filename, frame in [("places", detail), ("backtest", backtest)]:
     output = frame.reset_index()
     if "year" in output:
@@ -661,18 +674,20 @@ if sys.platform == "emscripten":
 #
 # Density is the number of residents divided by land area in km². Match the 2018 DF_X010 areas to current boundaries by combining Grosbous with Wahl and Bous with Waldbredimus. Divide each January count by the corresponding area. Check the largest absolute gap against the independent DF_X020 series across 100 municipalities and 16 years. A difference below one millionth agrees within the source precision.
 # %%
+# Setup
 from pathlib import Path
 import sys, json
 
-sys.path.insert(0, str(Path("../.").resolve()))
+sys.path.insert(0, str(Path("..").resolve()))
 from density import reconcile
 
-panel, km2, actual, check = reconcile(Path("../data"))
+# Calculation
+panel, km2, densities, check = reconcile(Path("../data"))
 print(
     "Checked",
-    len(actual),
+    len(densities),
     "densities. Maximum absolute difference",
-    f"{max(abs(d-check[k]) for k,d in actual.items()):.2e}",
+    f"{max(abs(d-check[k]) for k,d in densities.items()):.2e}",
 )
 # %% [markdown]
 # ### 15 · Express forecast errors in residents per km²
@@ -684,10 +699,11 @@ methods = json.loads(Path("summary.json").read_text())["models"]
 for method in methods:
     errors = []
     for r in test_rows:
-        c, y = r["code"], r["year"]
-        if y >= 2024:
-            estimate = actual[c, y - 1] * (1 + r[method["key"]] / 100)
-            errors.append(abs(actual[c, y] - estimate))
+        code, target_year = r["code"], r["year"]
+        if target_year >= 2024:
+            prior = densities[code, target_year - 1]
+            estimate = prior * (1 + r[method["key"]] / 100)
+            errors.append(abs(densities[code, target_year] - estimate))
     assert len(errors) == 300
     print(method["label"], round(sum(errors) / len(errors), 3), "residents/km²")
 # %% [markdown]
@@ -709,16 +725,16 @@ def indicators(code):
         "residents": residents,
         "gain": gain,
         "growth": 100 * gain / prior,
-        "density": actual[code, year],
-        "density_change": actual[code, year] - actual[code, year - 1],
+        "density": densities[code, year],
+        "density_change": densities[code, year] - densities[code, year - 1],
     }
 
 
-comparison = pd.DataFrame.from_dict(
+indicators_by_place = pd.DataFrame.from_dict(
     {code: indicators(code) for code in km2}, orient="index"
 )
-comparison["municipality"] = [
-    by_code[code]["municipality"] for code in comparison.index
+indicators_by_place["municipality"] = [
+    by_code[code]["municipality"] for code in indicators_by_place.index
 ]
 print("Selected municipality:", by_code[city]["municipality"], year)
 for metric, unit in [
@@ -728,19 +744,21 @@ for metric, unit in [
     ("density", "people/km²"),
     ("density_change", "people/km²"),
 ]:
-    leaders = comparison.nlargest(7, metric).municipality
-    print(metric, round(comparison.at[city, metric], 2), unit)
+    leaders = indicators_by_place.nlargest(7, metric).municipality
+    print(metric, round(indicators_by_place.at[city, metric], 2), unit)
     print("Highest:", ", ".join(leaders))
 print("Five highest densities")
-print(comparison.nlargest(5, "density").round(2).to_string())
+print(indicators_by_place.nlargest(5, "density").round(2).to_string())
 # %% [markdown]
 # ### 17 · Does starting density predict growth?
 #
 # For each test year, relate the previous density to the next growth rate. Pearson r measures linear association and the rank correlation compares order. The slope estimates the change in growth, in percentage points, per doubling of density. Split places by 2011 density into two groups of 50 and compare growth through 2026 and the number of annual declines during 2024–26.
 # %%
+# Setup
 sys.path.insert(0, str(Path(".").resolve()))
 from density_analysis import analyse
 
+# Calculation
 report = analyse(Path("."))
 
 print(pd.DataFrame(report["years"]).T.round(3))
@@ -766,7 +784,7 @@ print(pd.DataFrame(report["errors"]).T.round(3))
 # %% [markdown]
 # ### 20 · Read the municipal maps
 #
-# Rank the municipalities by density and divide the ranks into five bands. Darker areas have higher values. The colours show relative position, so adjacent bands can differ by very little. The dashboard below uses labelled cutoffs instead of quintiles. The second map ranks the absolute gap in percentage points between observed growth and the three-year average forecast. Each map has its own scale.
+# Rank the municipalities by density and divide the ranks into five bands. Darker areas have higher values. The colours show relative position, so adjacent bands can differ by very little. The dashboard below uses labelled cutoffs instead of quintiles. The first map shows density and the second shows forecast error. Each map has its own scale.
 # %%
 from IPython.display import SVG, display
 from notebook_views import map_view
@@ -775,22 +793,24 @@ geometry = json.loads(Path("../data/map.json").read_text(encoding="utf-8"))["pat
 
 
 def municipal_map(metric, label):
-    values = comparison[metric]
+    values = indicators_by_place[metric]
     ranks = values.rank(pct=True)
     heading = f"{label} · {year} · darker = higher quintile"
-    return map_view(geometry, comparison.municipality, values, ranks, heading)
+    return map_view(geometry, indicators_by_place.municipality, values, ranks, heading)
 
 
 display(SVG(municipal_map("density", "Density")))
 
-# Compare the three-year average with observed growth for this test year.
+# %% [markdown]
+# **Where did the three-year average miss by most?** Subtract the forecast from observed growth, take the absolute value and rank the gaps for the selected year.
+# %%
 miss = {
     row["code"]: abs(row["observed"] - row["average"])
     for row in test_rows
     if row["year"] == year
 }
-comparison["miss"] = pd.Series(miss).reindex(comparison.index)
-assert comparison["miss"].notna().all()
+indicators_by_place["miss"] = pd.Series(miss).reindex(indicators_by_place.index)
+assert indicators_by_place["miss"].notna().all()
 display(SVG(municipal_map("miss", "Error (pp)")))
 # %% [markdown]
 # ### 21 · Explore the results in the dashboard
@@ -802,7 +822,7 @@ from notebook_dashboard import build_dashboard, show_dashboard
 graphic = build_dashboard(
     panel,
     km2,
-    actual,
+    densities,
     check,
     geometry,
     forecasts=test_rows,

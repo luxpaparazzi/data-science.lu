@@ -1,0 +1,31 @@
+{
+  "days": 365,
+  "seconds_per_run": 3600,
+  "interval_s": 1,
+  "rows": 1314000,
+  "numeric_payload_bytes": 52560000,
+  "bytes_per_row": 40,
+  "sizes_bytes": {
+    "CSV": 75178856,
+    "CSV (gzip)": 21241717,
+    "JSON Lines": 245836355,
+    "Parquet (Zstandard)": 7808688,
+    "SQLite (indexed)": 95428608
+  },
+  "schema": {
+    "timestamp_s": "int64",
+    "activity_id": "int32",
+    "heart_rate_bpm": "int16",
+    "cadence_spm": "int16",
+    "speed_m_s": "float32",
+    "altitude_m": "float32",
+    "latitude_deg": "float64",
+    "longitude_deg": "float64"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.1",
+    "sqlite": "3.55.0"
+  }
+}

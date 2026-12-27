@@ -1,4 +1,4 @@
-// The standalone reader supports editing and copying without executing visitor code.
+// Explicitly enabled examples use a fresh, time-limited browser worker.
 // Each example owns its draft. The catalogue remains the original source.
 function installSnippetEditors(reader, pages) {
   function notify(box, message) {
@@ -22,7 +22,7 @@ function installSnippetEditors(reader, pages) {
         box.nextElementSibling.hidden = true;
         const output = box.querySelector('.savedOutput');
         if (output) output.hidden = true;
-        notify(box, 'Edited locally. Copy to run the example in its own environment.');
+        stopLocal(box);notify(box, source.local_worker?'Edited locally. Run to update the result.':'Edited locally. Copy to run the example in its own environment.');
       });
       block.hidden = true;
       block.after(editor);
@@ -34,7 +34,13 @@ function installSnippetEditors(reader, pages) {
     box.querySelector(':scope > textarea').focus({preventScroll: true});
   }
 
+  function stopLocal(box){
+    box.cancelRun?.();
+    const run=box.querySelector('.runLocal');
+    if(run){run.disabled=false;box.querySelector('.localResult').textContent=''}
+  }
   function reset(box) {
+    stopLocal(box);
     box.querySelectorAll('textarea').forEach(editor => { editor.stopMirror?.(); editor.remove(); });
     box.querySelectorAll('pre').forEach(block => { block.hidden = false; });
     const setup = box.querySelector('details.inputs');
@@ -75,6 +81,19 @@ function installSnippetEditors(reader, pages) {
     const box = header.closest('.snippet');
     const example = pages[header.dataset.page]?.examples?.[header.dataset.code];
     if (!example || !box) return;
+    if(button.matches('.runLocal')&&example.browser_runnable&&example.local_worker){
+      const setup=box.querySelector('.inputs textarea')?.value??example.setup;
+      const code=box.querySelector(':scope > textarea')?.value??example.code;
+      stopLocal(box);button.disabled=true;
+      box.nextElementSibling.hidden=true;
+      box.querySelector('.resetSnippet').hidden=false;
+      notify(box,'Starting Python locally…');
+      atlasPython(box,{pkg:example.local_worker,code:setup+'\n'+code,year:2026,area:'All'},({result,error})=>{
+        button.disabled=false;
+        notify(box,error?'Check the Python code.':'Local Python result');
+        box.querySelector('.localResult').textContent=String(error||result).slice(0,5000);
+      });
+    }
     if (button.matches('.editSnippet')) startEditing(box, example);
     if (button.matches('.resetSnippet')) reset(box);
     if (button.matches('.copySnippet')) copy(box, example);

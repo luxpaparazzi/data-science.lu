@@ -86,6 +86,10 @@ for k in ['tp','fp','tn','fn']:
 for page in ('present','compare-js','compare-parquet','explore'):
     code=read(ds/(page+'.html'))
     for key,expected in [('summary',summary),('places',profiles),('backtest',records)]:
+        if page=='explore' and key in ('places','backtest'):
+            assert 'id="'+key+'"' not in code
+            assert pd.read_parquet(ds/(key+'.parquet')).to_dict('records')==expected
+            continue
         embedded=re.search('<script[^>]+id="'+key+'">([^<]+)</script>',code)[1]
         if page=='compare-parquet' and key!='summary':
             found=pd.read_parquet(io.BytesIO(base64.b64decode(embedded))).to_dict('records')
@@ -122,8 +126,14 @@ for folder in [here,ds]:
         for p in payload['rows']:
             c=p['code']
             assert p['area']==areas[c]
+            if mode=='explore':
+                assert all('y'+str(y) not in p and p['check'][y-2011]==reference[c,y] for y in years)
+                continue
             assert all(p['y'+str(y)]/p['area']==actual[c,y] and p['check'][y-2011]==reference[c,y] for y in years)
-        if folder==ds:
+        if folder==ds and mode=='explore':
+            assert all(not values for values in payload['predictions'].values())
+            assert all(not values for values in payload['risk'].values())
+        elif folder==ds:
             for r in records:
                 if r['year']>=2024:
                     assert all(payload['predictions'][str(r['year'])][r['code']][m['key']]==r[m['key']] for m in summary['models'])
@@ -147,6 +157,9 @@ for folder in [here,ds]:
             assert all(p['d']==[actual[p['code'],y] for y in years] for p in payload['rows'])
         if folder==ds:
             assert payload['analysis']==analysis
+            if mode=='explore':
+                assert 'declineProbability' in payload['sql']
+                continue
             assert all(payload['risk'][str(r['year'])][r['code']]==r['declineProbability'] for r in records if r['year']>=2024)
 for model in summary['models']:
     key=model['key']
@@ -200,7 +213,7 @@ for folder in [here, ds]:
         folder / "source" / (name + ".html") for name in [
             "present.js", "present.css", "present.qmd", "publish.py",
             *(["evaluation.py", "summary.json"] if folder == ds else
-              ["quarto_metrics.py", "indicators.py", "municipalities.json", "rows.json"])
+              ["quarto_metrics.py", "indicators.py", "municipalities.json", "rows.json", "density-view.js", "density-view.css"])
         ]
     ]:
         original = folder / preview.stem
@@ -226,7 +239,7 @@ for folder in [here, ds]:
             assert read(ds / "present.js").strip() in document
         if folder == here and mode == "present":
             assert read(here / "present.js").strip() in document
-assert count == 30
+assert count == 35, count
 print("Verified", count, "file previews and shared dashboard assets.")
 check_all()
 

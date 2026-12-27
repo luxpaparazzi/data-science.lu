@@ -86,7 +86,7 @@ def challenge_checks(folder):
     for name, line, expected in [
         ("explore.js", "await window.checkDensitySQL(run);", "density validation call"),
         (
-            "ds/present.js",
+            "ds/engine.js",
             "await window.checkDensitySQL(db.query);",
             "density validation call",
         ),

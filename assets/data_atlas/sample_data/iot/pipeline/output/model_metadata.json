@@ -1,0 +1,21 @@
+{
+  "feature_columns": [
+    "lag_1",
+    "lag_24",
+    "temp_lag_1",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "target": "import_kwh",
+  "training_end": "2026-02-12T00:00:00.000000+00:00",
+  "calibration_end": "2026-02-19T00:00:00.000000+00:00",
+  "threshold_kwh": 0.19543662604357878,
+  "sklearn_version": "1.8.0",
+  "model_version": "a36aeb9b94fb",
+  "model_mae_kwh": 0.11161909720156984,
+  "baseline_mae_kwh": 0.12184523809525179,
+  "n_train": 643,
+  "n_calibration": 168,
+  "n_test": 168,
+  "n_flags": 9
+}

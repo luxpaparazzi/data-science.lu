@@ -20,5 +20,8 @@ format:
 # The panel combines panel.html, present.css and present.js for offline use.
 from publish import panel
 
+# Preserve the complete HTML fragment when Quarto processes Markdown.
+print("~~~{=html}")
 print(panel())
+print("~~~")
 ```

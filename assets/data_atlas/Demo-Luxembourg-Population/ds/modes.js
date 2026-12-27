@@ -10,7 +10,7 @@ window.dsModes = {
     [0, 1, 2, 3, 4, 8],
   ],
   present: [
-    'Publishing reproducible model evaluations with Quarto',
+    'Evaluate forecasts in Python and publish with Quarto',
     'Python scores forecasts and evaluates every alert threshold before publication. Quarto embeds the results. JS selects and displays them.',
     'present.html',
     'present.qmd',
@@ -24,7 +24,7 @@ window.dsModes = {
     'compare-js.html',
     null,
     null,
-    ['read-json.js', 'score.js', 'profiles.js'],
+    ['read-json.js', 'score.js', 'alerts.js', 'profiles.js', 'residuals.js'],
     [1, 3, 4, 5, 6],
   ],
   'compare-parquet': [
@@ -33,16 +33,16 @@ window.dsModes = {
     'compare-parquet.html',
     null,
     null,
-    ['read-parquet.js', 'score.js', 'profiles.js'],
+    ['read-parquet.js', 'score.js', 'alerts.js', 'profiles.js', 'residuals.js'],
     [7, 2, 3, 4, 6],
   ],
   explore: [
-    'Compare forecast scores in JS and SQL',
-    'JS preview · Load DuckDB-Wasm to score saved forecasts with SQL.',
+    'Evaluate forecasts with DuckDB SQL',
+    'DuckDB queries saved predictions in Parquet. Python trained the models before publication.',
     'explore.html',
     null,
     null,
-    ['query.js', 'queries.js', 'scoreSQL', 'errorSQL', 'classSQL', 'profileSQL'],
+    ['scoreSQL', 'errorSQL', 'classSQL', 'profileSQL', 'query.js', 'queries.js', 'engine.js'],
     [10, 2, 3, 4, 5, 6],
   ],
 };
@@ -114,15 +114,27 @@ window.dsExamples = {
   ],
   'score.js': [
     'Score forecasts',
-    'Recalculate mean absolute error and the four alert outcomes for the selected settings.',
+    'Average the absolute errors for the selected model and period. The unit is percentage points.',
+  ],
+  'alerts.js': [
+    'Decline alerts',
+    'Apply the cutoff to all 300 test cases in 2024–26, regardless of the period selected for scoring.',
+  ],
+  'residuals.js': [
+    'Local errors',
+    'Subtract predicted growth from observed growth. Positive values mean the forecast was too low.',
   ],
   'profiles.js': [
     'Describe groups',
-    'Average features within each fitted profile and rank signed residuals.',
+    'Average the features within each fitted profile.',
   ],
   'query.js': [
     'SQL connection',
     'JS loads profiles, forecasts and density data into DuckDB-Wasm. Training stays in Python.',
+  ],
+  'engine.js': [
+    'Run the report',
+    'This adapter sends the selected SQL to DuckDB and passes its rows to the report.',
   ],
   'queries.js': [
     'SQL definitions',

@@ -41,8 +41,8 @@ function groupIntro(v){
 function followUp(v){
  if(!v.study_topics?.length)return '';
  return '<div class="followUp">'+v.study_topics.map(t=>{
-   const links=(t.readings||[]).map(r=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+esc(r.name)+'</a> <small>('+esc(r.provider)+')</small></li>').join('');
-   return '<article class="studyCard" id="'+esc(t.id)+'" tabindex="-1"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p>'+(links?'<ul class="studyReadings">'+links+'</ul>':'')+'</article>';
+   const links=references(t);
+   return '<article class="studyCard" id="'+esc(t.id)+'" tabindex="-1"><h3>'+esc(t.title)+'</h3><p>'+esc(t.body)+'</p>'+links+'</article>';
  }).join('')+'</div>';
 }
 function studyReferences(v){
@@ -57,7 +57,7 @@ function searchTerms(value){
 }
 function tree(){let q=searchTerms($('search').value.trim());let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.duckdb_sections?.map(t=>t.title),v.contextual_workflow?.map(t=>t.application),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
+ if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.implementation_sections?.map(t=>t.title),v.duckdb_sections?.map(t=>t.title),v.contextual_workflow?.map(t=>t.application),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
  return q==='ols'?/\bols\b|ordinary least squares/.test(indexed.get(v)):indexed.get(v).includes(q)
 };const hits=q?[...subjects.values()].filter(t=>q==='ols'?/\bols\b|ordinary least squares/.test(searchTerms(t.title)):searchTerms(t.title).includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Further Reading</small>'+esc(t.title)+'</a>').join(''):'';
 const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
@@ -68,11 +68,11 @@ $('tree').innerHTML=hits+(match(all[0])?'<div class="navCategory disciplineHome"
  const children=shown.filter(v=>v!==first);
  const body=c.show_groups?c.groups.map(g=>{
  const rows=children.filter(v=>v.g===g);
- const sections=g.landing_page?.duckdb_sections?.filter(t=>t.anchor);
+ const sections=(g.landing_page?.duckdb_sections||g.landing_page?.implementation_sections?.filter(t=>t.menu_title))?.filter(t=>t.anchor);
  if(sections?.length)return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(rows[0],g.name)}</summary>${sections.map(t=>`<a class="${['duckdb-files','duckdb-performance'].includes(t.anchor)?'wasmChild':'duckPart'}" href="#${esc(t.anchor)}">${esc(t.menu_title)}</a>`).join('')}</details>`:'';
  if(!g.infographics.length&&!g.further)return rows.map(v=>item(v)).join("");
  if(g.include_landing_in_list)return rows.length?`<details class="mlGroup" ${expanded||q||current?.g===g?'open':''}><summary>${esc(g.name)}</summary>${rows.map(v=>item(v)).join('')}</details>`:'';
- return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v)).join('')}</details>`:''
+ return rows.length?`<details ${expanded||q||current?.g===g?'open':''}><summary>${item(all.find(v=>v.id===g.landing),g.name)}</summary>${rows.filter(v=>v.id!==g.landing).map(v=>item(v,v.menu_title||v.name)).join('')}</details>`:''
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):groupedMenu(children,item,q);
  if(!c.groups&&!c.infographics.length&&!c.further&&!c.other_tools)
    return '<div class="singleChapter">'+item(first,c.name)+'</div>';
@@ -114,16 +114,15 @@ function art(v){
 }
 function flatArt(v){return `<object class="atlas" style="aspect-ratio:${v.width} / ${v.height}" type="image/svg+xml" data-file="${v.path}" tabindex="-1" role="img" aria-label="${esc(v.image_alt||v.name||v.path.split("/").pop())}"></object><div class="spots">${(v.hotspots||[]).map(h=>`<a data-rect="${h.left} ${h.top} ${h.width} ${h.height}" href="#${v.diagram_topic?.[h.target]||h.target}" title="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" aria-label="${esc(subjects.get(v.diagram_topic?.[h.target]||h.target)?.title||byId.get(h.target)?.name||h.target)}" style="left:${h.left}%;top:${h.top}%;width:${h.width}%;height:${h.height}%"></a>`).join('')}</div>`}
 function downloads(v){
- 
-
- $('png').hidden=$('save').hidden=!v.path;
- if(!v.path){
-  for(const id of ['save','png']) {$(id).removeAttribute('href');$(id).removeAttribute('download')}
-  return
+ for(const id of ['save','png']){
+  $(id)?.removeAttribute('id');
+  const link=pages[all.indexOf(v)]?.querySelector('[data-art-file="'+id+'"]');
+  if(link)link.id=id;
  }
- for(const [id,path] of [['png',v.png_path],['save',v.share_path]]){
-  $(id).title="Download landscape "+(id==="png"?"PNG":"SVG");$(id).href=path;$(id).download=path.split('/').pop()
- }
+}
+function imageFiles(v){
+ if(!v.share_path||!v.png_path)return '';
+ return '<small class="artLinks">Infographic · <a data-art-file="save" href="'+esc(v.share_path)+'">SVG</a> · <a data-art-file="png" href="'+esc(v.png_path)+'">PNG</a></small>';
 }
 function locationTag(v){
  return v.environment?'<small class="where '+v.environment+'">'+(v.environment==='local'?'Local':'Cloud')+'</small>':''
@@ -136,7 +135,8 @@ function readingTitle(r){
  return title+(r.name&&!title.includes(r.name)?' · '+r.name:'')
 }
 function resources(v,small=false){
- const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+'</li>';
+ const benefit=r=>r.reason?'<small class="resourceBenefit">'+esc(r.reason)+'</small>':'';
+ const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+benefit(r)+'</li>';
  const readingLink=r=>{
   const label=readingTitle(r);
   return label?link(r,'',label):link(r,r.provider)
@@ -152,7 +152,7 @@ function resources(v,small=false){
    const author=authorText(b);
    const title=esc(author&&b.book_title?author+' · '+b.book_title:author&&!b.title.includes(author)?author+' · '+b.title:b.title);
    const name=b.url?'<a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>':title;
-   return '<li><cite>'+name+'</cite>'+(b.provider?' <span>('+esc(b.provider)+')</span>':'')+'<br>'+sections.join('<br>')+'</li>'
+   return '<li><cite>'+name+'</cite>'+(b.provider?' <span>('+esc(b.provider)+')</span>':'')+'<br>'+sections.join('<br>')+benefit(b)+'</li>'
   })
  };
  const readings=[...(v.reading?[v.reading]:[]),...(v.readings||[])];
@@ -193,7 +193,7 @@ function documentation(e){
 const settings=catalog.display_preferences;
 const prefKey='dataAtlas.openExamples';
 let wanted=new Set(catalog.sections.find(s=>s.id==='tools').open_by_default?['Tools']:[]);
-try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||JSON.stringify([...wanted])).filter(t=>settings.includes(t)))}catch{}
+try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||JSON.stringify([...wanted])).filter(t=>settings.includes(t)&&t!=='External resources'))}catch{}
 $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
 function fold(label,body,tech=''){
  if(!body)return '';
@@ -402,7 +402,7 @@ function benchBlock(v){
  if(!b)return '';
  const table=(rows,label)=>'<table class="benchTable" aria-label="'+esc(label)+'"><thead><tr>'+b.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map((cell,j)=>{const a=cell.split(' / ');return '<td data-label="'+esc(b.columns[j+1])+'"><span class="bValue">'+esc(a[0])+(a[1]?' / <b>'+esc(a[1])+'</b>':'')+'</span></td>'}).join('')+'</tr>').join('')+'</tbody></table>';
  return '<p>Start with the <a href="#duckdb-performance">DuckDB-Wasm and JavaScript benchmark</a> to compare JavaScript and SQL. Try the larger simulated samples to see how the cost changes with scale.</p><div class="benchCard"><h2>'+esc(b.title)+'</h2><p>'+esc(b.intro)+'</p>'+
- showClinic()+rowLinks(action(b.browser_file,'Download browser timings (CSV)',true),action(b.server_file,'Download query timings (CSV)',true))+
+ showClinic()+'<details class="topicFiles"><summary>Benchmark method and measurements</summary><p>Use the original measurements to inspect individual runs. Browser and server results cover different execution environments.</p>'+action(b.browser_file,'Browser timings (CSV)',true)+' · '+action(b.server_file,'Server query timings (CSV)',true)+'</details>'+
  '<h3>Browser response · median milliseconds</h3><picture><source media="(max-width:760px)" srcset="'+esc(b.charts.portrait)+'"><img style="display:block;width:100%" src="'+esc(b.charts.browser)+'" alt="Uncached first view, CSV 350 ms, Parquet 66.7 ms. Cached answers take about 33 ms."></picture><details><summary>Exact browser timings</summary>'+table(b.browser_rows,'Time in milliseconds without / with cache')+'</details><h3>Stored size · decimal MB</h3><img style="width:100%;max-width:650px" src="'+esc(b.charts.storage)+'" alt="JSON Lines 172.85 MB, SQLite 105.12 MB, CSV 43.85 MB, sorted Parquet 9.35 MB, unsorted Parquet 8.21 MB, DuckDB 6.57 MB.">'+'<p class="bNote">'+esc(b.browser_note)+'</p><h3>Query and JSON encoding · median milliseconds</h3><p>Without result cache</p>'+table(b.query_rows,'Server query time without result cache, in milliseconds')+'<p class="bNote">'+esc(b.query_note)+'</p><aside>'+esc(b.takeaway)+'</aside><details><summary>Test method, cache and limitations</summary>'+[b.method,b.cache,b.version,b.limits].map(x=>'<p>'+esc(x)+'</p>').join('')+'</details></div>'
 }
 function examples(v,i,ids){
@@ -416,35 +416,35 @@ function examples(v,i,ids){
  const snippet = ({e, k}) => {
   const language = esc(e.dialect || e.language);
   const allowRun = e.language === 'Python'
-   ? ' data-browser-runnable="' + String(e.browser_runnable === true) + '"' +
+   ? ' data-browser-runnable="' + String(e.browser_runnable === true) + '" data-browser-blockers="'+esc(JSON.stringify(e.browser_blockers||[]))+'"' +
      (e.browser_reason ? ' data-browser-reason="' + esc(e.browser_reason) + '"' : '')
    : '';
-  const setup = e.setup?.trim()
-   ? '<details class="inputs"><summary>Setup · included when copied</summary>' +
-     '<pre><code>' + formatted(e.setup, e.setuphtml) + '</code></pre></details>'
+  const paths=[...new Set((e.required_files||[]).map(f=>f.path))];
+  const files=paths.length?'<div class="inputNames">Input files · '+paths.map(path=>'<code>'+esc(path.split('/').pop())+'</code>').join(', ')+' · See the topic’s example files or benchmark measurements.</div>':'';
+  const setup=e.setup?.trim()||files
+   ? '<details class="inputs"><summary>Setup'+(e.setup?.trim()?' · included when copied':'')+'</summary>'+files+
+     (e.setup?.trim()?'<pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre>':'')+'</details>'
    : '';
   // The standalone reader has no Python worker. Its saved figure is the entire output.
   const plot = e.saved_plot
     ? `<div class="savedOutput"><img loading="lazy" src="${esc(e.saved_plot)}" alt="${esc(e.title)}"></div>`
     : '';
-  const files = (e.required_files || []).map(({path}) =>
-    `<a class="exampleInput" download href="${esc(path)}">Download ${esc(path.split('/').pop())}</a>`
-  ).join('');
   return `${projectNav(e)}
    <div class="snippet${plot ? ' withFigure' : ''}"${allowRun}>
     <div class="codehead" data-page="${i}" data-code="${k}">
      <b>${esc(e.title)} · ${language}</b>
-     ${files}
      ${e.duckdb_demo?'<button type="button" class="runDuck" data-demo="'+esc(e.duckdb_demo)+'">Run SQL</button>':''}
+     ${e.local_worker&&e.browser_runnable?'<button type="button" class="runLocal">Run Python</button>':''}
      <button type="button" class="editSnippet">Edit</button>
      <button type="button" class="resetSnippet" hidden>Reset example</button>
      <button type="button" class="copySnippet">Copy</button>
     </div>
-    <p class="exampleGuide">${esc(e.guide)}</p>
+    <p class="exampleGuide">${esc(e.guide)}</p>${e.id==="api-weather-live"?'<p class="exampleGuide"><b>Local execution only.</b> '+esc(e.browser_reason)+'</p>':""}
     ${setup}<pre><code>${formatted(e.code, e.highlighted)}</code></pre>
     ${plot}
     ${e.duckdb_demo?'<div class="liveDuck" aria-live="polite"></div>':''}
     <div class="snippetStatus" role="status" hidden></div>
+    ${e.local_worker?'<output style="white-space:pre-wrap;display:block;overflow-wrap:anywhere" class="localResult"></output>':''}
    </div>
    <div class="originalResult">
     ${e.saved_rows?duckResult(e.saved_rows,'Saved result').outerHTML:''}
@@ -501,19 +501,17 @@ function explanation(v){
 }
 function stackTable(v){
  const m=v.stack_comparison;if(!m)return '';
- const picker=(l,i)=>'<label>'+l+' <select>'+m.columns.slice(1).map((a,j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+esc(a)+'</option>').join('')+'</select></label>';
- return '<div class="stackTable"><h2>'+esc(m.title)+'</h2><p>'+esc(m.intro)+'</p><p class="stackControls">'+picker('Compare',0)+' '+picker('with',1)+' <button type="button">Show all four</button></p><div tabindex="0" class="stackWrap"><table><thead><tr>'+m.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+m.groups.map(g=>'<tr class="group"><th colspan="5">'+link(byId.get(g.target),g.title)+'</th></tr>'+g.rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th>'+r.slice(1).map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')).join('')+'</tbody></table></div><ul>'+m.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
+ const columns=m.columns.slice(1);
+ const body=m.groups.map(group=>{
+  const rows=group.rows.map(row=>{
+   const cells=row.slice(1).map((value,index)=>'<td><span class="stackName" aria-hidden="true">'+esc(columns[index])+'</span><span>'+esc(value)+'</span></td>');
+   return '<tr><th scope="row">'+esc(row[0])+'</th>'+cells.join('')+'</tr>';
+  });
+  return '<tbody><tr class="group"><th scope="rowgroup" colspan="'+m.columns.length+'">'+link(byId.get(group.target),group.title)+'</th></tr>'+rows.join('')+'</tbody>';
+ }).join('');
+ const intro=m.intro.replace(/^Read down .*?\./,'Follow a stack through the stages or compare the alternatives at each stage.').replace(/ Compare a row to see where/,' Check where');
+ return '<div class="stackTable"><h2>'+esc(m.title)+'</h2><p>'+esc(intro)+'</p><div class="stackWrap"><table><thead><tr>'+m.columns.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead>'+body+'</table></div><ul>'+m.notes.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>'
 }
-function pairStacks(el,all,changed){
- const [a,b]=el.querySelectorAll('select');
- if(a.value===b.value){const other=changed===a?b:a;other.selectedIndex=(changed.selectedIndex+1)%4}
- el.classList.toggle('comparing',!all);
- el.querySelector('button').textContent=all?'Compare selected':'Show all four';
- el.querySelectorAll('tr:not(.group)').forEach(r=>[...r.cells].forEach((c,i)=>c.hidden=!all&&i>0&&i!==+a.value&&i!==+b.value));
- el.querySelectorAll('.group th').forEach(t=>t.colSpan=all?5:3);
-}
-pane.addEventListener('change',e=>{if(e.target.matches('.stackControls select'))pairStacks(e.target.closest('.stackTable'),false,e.target)});
-pane.addEventListener('click',e=>{if(e.target.matches('.stackControls button')){const t=e.target.closest('.stackTable');pairStacks(t,t.classList.contains('comparing'))}});
 
 function experiment(v){
  const e=v.experiment;if(!e)return '';
@@ -635,7 +633,7 @@ $('choices').onchange=e=>{
  if(!tech)return;
  const page=pages[all.indexOf(current)],offset=page?pane.scrollTop-page.offsetTop:0;
  if(e.target.checked)wanted.add(tech);else wanted.delete(tech);
- try{localStorage.setItem(prefKey,JSON.stringify([...wanted]))}catch{}
+ try{localStorage.setItem(prefKey,JSON.stringify([...wanted].filter(t=>t!=='External resources')))}catch{}
  pane.querySelectorAll('details[data-tech]').forEach(node=>{if(node.dataset.tech===tech){node.open=e.target.checked;if(node.open)reveal(node)}});
  if(page)pane.scrollTop=page.offsetTop+Math.min(offset,page.offsetHeight-1);
 };
@@ -660,18 +658,6 @@ function readingPath(v){
  const related=v.related?.filter(id=>!present.has(id)&&id!==n?.target)||[];
  const links=[...(n?[targetLink(n.target,n.label)]:[]),...related.map(id=>targetLink(id))];
  return links.length?'<div class="connections"><span class="minorLabel">Related concepts</span>'+links.join('')+'</div>':'';
-}
-function mapLabel(v){
- const dest=[...new Set((v.hotspots||[]).map(q=>v.diagram_topic?.[q.target]||q.target))];
- if(!dest.length)return '';
- if(v.id===catalog.workflow_map.source&&catalog.workflow_map.groups?.length){
-   const seenTargets=new Set();const groups=catalog.workflow_map.groups.map(g=>({...g,targets:g.targets.filter(id=>listedHere(id))})).filter(g=>g.targets.length);function listedHere(id){if(!dest.includes(id)||seenTargets.has(id))return false;seenTargets.add(id);return true}
-   const listed=new Set(groups.flatMap(g=>g.targets));
-   const extras=dest.filter(id=>!listed.has(id));
-   if(extras.length)groups.push({name:'Other diagram links',targets:extras});
-   return '<details class="mapText"><summary>Diagram links by stage</summary><div class="groupLinks">'+groups.map(g=>'<div><strong>'+esc(g.name)+'</strong>'+g.targets.map(id=>targetLink(id)).join('')+'</div>').join('')+'</div></details>'
- }
- return '<details class="mapText"><summary>Diagram links ('+dest.length+')</summary><div>'+dest.map(id=>targetLink(id)).join('')+'</div></details>'
 }
 function topicLink(id,label){return targetLink(id,label)||esc(label)}
 function evidence(n){
@@ -725,7 +711,7 @@ function workflows(v){
  }),'hospitalCase');
   if(c){
    html+='<details class="fold hospitalWorkflow"><summary>Example · '+esc(c.name)+'</summary>'+
-    '<figure class="caseFigure">'+art(edition(c))+'</figure>'+mapLabel(c)+explanation(c)+
+    '<figure class="caseFigure">'+art(edition(c))+'</figure>'+explanation(c)+
     '<details class="mapText"><summary>Responsibilities and results at each stage</summary>'+report+'</details></details>';
   }else html+=report;
  }
@@ -824,7 +810,7 @@ function explorer(v){
  return '<atlas-explorer data-kind="'+esc(x.kind)+'" data-config="'+esc(JSON.stringify(x))+'"></atlas-explorer>';
 }
 function afterGraphic(v){
- return mapLabel(v)+seriesDetail(v)+explanation(v)+explorer(v)+lessonContext(v);
+ return seriesDetail(v)+explanation(v)+explorer(v)+lessonContext(v);
 }
 function continueHere(v){
  const x=v.gap.continue;if(!x)return '';
@@ -867,7 +853,7 @@ function contextualWorkflow(v){
    return '<a data-implementation="'+esc(x.settings.slice(1))+'" href="'+esc(page.demo_path+x.settings)+'" target="_blank" rel="noopener">'+esc(page.name.replace('Luxembourg Population ','').replace(/[()]/g,''))+' · '+esc(x.label)+' ↗</a>';
  }).join('');
  const heading=({duckdb:'DuckDB',linear_regression:'Regression',apache_arrow_pyarrow_parquet:'Parquet'})[v.id];
- return '<div class="contextWorkflow"><h2>'+(heading?heading+' in the analytical workflow':'In the analytical workflow')+'</h2><dl>'+rows+'</dl>'+(demos?'<div class="methodDest"><strong>Luxembourg Population demos</strong>'+demos+'</div>':'')+'</div>';
+ return '<div class="contextWorkflow"><h2>'+(heading?heading+' in the analytical workflow':'In the analytical workflow')+'</h2><dl>'+rows+'</dl>'+(demos?'<div class="methodDest"><strong>'+(v.implementation_links.some(x=>x.page_id==='self_service_bi_demo')?'Interactive demos':'Luxembourg Population demos')+'</strong>'+demos+'</div>':'')+'</div>';
 }
 function installFlow(){
  all.forEach((v,i)=>{
@@ -906,7 +892,7 @@ function quickAccess(){
   if(heading)heading.tabIndex=-1;
   if(v.reading_hint&&v.id!=='tools-overview')page.querySelector('.subject')?.insertAdjacentHTML('afterend','<div class="readingHint">'+esc(v.reading_hint)+'</div>');
   if(fig&&v.path){
-   const parts=[['Links','.mapText'],['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Related',':scope > .connections']];
+   const parts=[['Explanation',':scope > .topic-explanation, :scope > .introCopy'],['Example',':scope > .workedExample'],['Project','.journey .projectGrid'],['Code','.exampleCode'],['Related',':scope > .connections']];
    const actions=parts.filter(([name])=>(name!=='Example'||v.id!==project.overview)&&(name!=='Links'||((v.hotspots||[]).length>3))).map(([name,selector])=>[name,page.querySelector(selector)]).filter(x=>x[1]);
    if(actions.length){
     const row=document.createElement('div');row.className='quickAccess';
@@ -979,6 +965,12 @@ function worked(body,label='Example',name='',options=''){
  const tag=title?'h2':'div';
  return '<div class="workedExample '+options+'"><'+tag+' class="exampleLabel">'+esc(label)+title+count+'</'+tag+'><div class="exampleBody">'+body+'</div></div>'
 }
+function furtherDetails(t){
+ const example=topicExample(t),access=productAccess(t);
+ if(!example&&!access)return '';
+ const label=example?(access?'Example and access':'Example'):'Access';
+ return '<details class="studyExample"><summary>'+label+'</summary>'+access+example+'</details>';
+}
 function topicExample(t){
  if(t.practice_prompt){
   const ref=t.practice_link, start=ref?t.practice_prompt.indexOf(ref.phrase):-1;
@@ -1003,7 +995,61 @@ function duckSections(v,i){
  }).join('');
  return '<div class="du-chapter">'+body+'<div class="du-unit"><p>'+[b.description,b.result,b.method].map(esc).join('</p><p>')+'</p>'+benchmarkPanel(b.path,'Interactive benchmark — DuckDB-Wasm vs JavaScript','duckdb-benchmark')+'</div></div>'+projectBlock(v);
 }
-function lessonExample(v,i,exercise=''){
+function installApiComparison(){
+const tasks=[...document.querySelectorAll('[data-subject="integrating_sensor_data"] .haChapter table')].find(t=>t.rows[0]?.cells[1]?.textContent.trim()==='Home Assistant operation');
+if(tasks){
+ tasks.classList.add('sensorTasks');
+ for(const row of [...tasks.rows].slice(1))for(const cell of [...row.cells].slice(1)){
+  const label=document.createElement('strong');
+  label.className='taskLabel';label.setAttribute('aria-hidden','true');
+  label.textContent=tasks.rows[0].cells[cell.cellIndex].textContent;
+  cell.prepend(label)
+ }
+}
+const panel=document.querySelector('#apiCompare');
+if(!panel)return;
+const select=panel.querySelector('select');
+const overview=document.createElement('div');
+overview.className='methodOverview';
+overview.innerHTML=[
+ ['REST polling','The client requests a snapshot.','An update between requests can disappear. Read history to recover it.'],
+ ['WebSocket','An open connection carries events.','After reconnecting, check the gap against retained history.'],
+ ['MQTT','A broker forwards messages to subscribers.','A retained value gives the latest state. This clean session has no backlog.'],
+ ['Webhook','The provider sends an HTTP request.','Here a failed request is retried at 08:05. Use event time and remove duplicates.']
+].map(([title,trigger,gap])=>'<div><strong>'+title+'</strong><span>'+trigger+'</span><span>'+gap+'</span></div>').join('');
+panel.querySelector('h3').after(overview);
+const lost=panel.querySelector('input');
+const historyButton=panel.querySelector('.recover');
+const systems={
+ rest:['Client asks for the latest state at 06:00 and 08:00.','GET → server → latest state','Polling misses the short ON state even when the network is healthy.'],
+ events:['A client subscribes once. The service sends changes while connected.','Service → connected client','An event sent during the outage may be lost. Reconnect, then check retained history.'],
+ topics:['A device publishes to a broker. The subscriber uses a clean session without queued messages.','Publisher → broker → subscriber','A new subscription can receive a retained latest value. That alone cannot restore the missed transition.'],
+ webhook:['A provider POSTs to a registered URL. This simulated provider retries failed deliveries once at 08:05.','Provider → HTTP receiver → inbox','A retry may arrive late. Sort by event time after deduplicating by delivery ID.']
+};
+function renderComparison(recover=false){
+ const key=select.value, missed=key==='rest'||lost.checked;
+ const [intro,direction,reason]=systems[key];
+ panel.querySelector("picture source").srcset="tools-graphs/web-api/"+key+"_narrow.svg";
+ panel.querySelector("picture img").src="tools-graphs/web-api/"+key+"_wide.svg";
+ panel.querySelector("picture img").alt=direction;
+ const late=key==='webhook'&&lost.checked;
+ historyButton.hidden=late||!missed||recover;
+ panel.querySelector('.mode').textContent=direction;
+ panel.querySelector('.what').textContent=intro;
+ panel.querySelector('.middle').textContent=late?'ON · late at 08:05':!missed?'ON':recover?'ON · recovered':'Missed';
+ panel.querySelector('.middle').className='middle'+(missed&&!late&&!recover?' warn':'');
+ panel.querySelector('.why').textContent=recover?'An independent history endpoint returned the 07:00 update. The two existing records were left unchanged.':(!missed?'All three updates arrived. Enable the outage to compare recovery.':reason);
+}
+select.onchange=lost.onchange=()=>renderComparison();
+historyButton.onclick=()=>renderComparison(true);
+panel.querySelector('.reset').onclick=()=>{select.value='rest';lost.checked=false;renderComparison()};
+renderComparison();
+
+}
+function implementations(v,i){
+ return (v.implementation_sections||[]).map(s=>'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+s.body+(s.comparison||'')+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+(s.example_ids?.length?examples(v,i,s.example_ids):'')+'</div>').join('');
+}
+function lessonExample(v,i,exercise='',ids){
  if(v.duckdb_sections)return duckSections(v,i);
  const e=v.worked_example;
  const applied=v.id===project.overview,projectPanel=projectBlock(v);
@@ -1012,12 +1058,12 @@ function lessonExample(v,i,exercise=''){
  const options=applied?'projectExample':headed?'artHeading':'';
  const illustration=e?.path?'<figure class="exampleFigure">'+art(edition(e))+'</figure>':'';
  const note=e?explanation(e)+notesFor(e):'';
- const detail=illustration?'<div class="exampleDetail">'+illustration+'<div class="exampleNotes">'+mapLabel(e)+note+'</div></div>':note;
+ const detail=illustration?'<div class="exampleDetail">'+illustration+'<div class="exampleNotes">'+note+'</div></div>':note;
  const widgets=v.chart_data||v.clinic_actions||v.model_check?'<div class="exampleChecks"></div>':'';
  return worked((applied?projectPanel:'')+detail+widgets+exercise+
   (v.id==='tools-overview'&&v.reading_hint?'<p>'+esc(v.reading_hint)+'</p>':'')+
   architectureBlock(v)+benchBlock(v)+(applied?'':projectPanel)+
-  experiment(v)+stackTable(v)+(appliedMethods(v)?pathways(v):''),'Example',e?.name,options)+examples(v,i)
+  experiment(v)+stackTable(v)+(appliedMethods(v)?pathways(v):''),'Example',e?.name,options)+examples(v,i,ids)
 }
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
@@ -1028,7 +1074,7 @@ for(const [i,v] of all.entries()){
    '<h2 class="exampleTitle">'+esc(v.project_title||'Example')+'</h2><div class="toolcards">'+topics.filter(x=>x.exercise).map(x=>'<div class="guide"><h2>'+link(x)+'</h2>'+esc(x.exercise)+'</div>').join('')+'</div>';
   const list=v.g?'<h2>Topics</h2><ol>'+topics.map(x=>'<li>'+link(x)+'</li>').join('')+'</ol>':
    '<div class="branches">'+topics.map(x=>link(x)).join('')+'</div>';
-  page.innerHTML=headline(v)+(v.path?'<figure class="conceptFigure">'+art(edition(v))+'</figure>':'')+mapLabel(v)+'<p class="introCopy">'+esc(v.intro)+'</p>'+introDetail(v)+lessonContext(v)+comparison(v)+list+lessonExample(v,i,task)+studyReferences(v)+readingPath(v)+extensions(v);
+  page.innerHTML=headline(v)+(v.path?'<figure class="conceptFigure">'+art(edition(v))+'</figure>':'')+'<p class="introCopy">'+esc(v.intro)+'</p>'+introDetail(v)+lessonContext(v)+comparison(v)+list+implementations(v,i)+lessonExample(v,i,task)+studyReferences(v)+readingPath(v)+extensions(v);
   if(v.c.other_tools&&!v.g)page.innerHTML+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   page.innerHTML+=toolSection(v)+references(v);pane.append(page);continue
  }
@@ -1039,18 +1085,49 @@ for(const [i,v] of all.entries()){
   const items=g.topics.filter(t=>!label||t.group===label);
   if(!items.length)return '';
   const heading=label?`<h2 class="studyGroup" data-group="${esc(label)}">${esc(label)}</h2>`:'';
-  return heading+items.map(t=>`<article id="${esc(t.id)}"><h3>${esc(t.title)}</h3><p>${esc(t.body)}${contextualLink(t.context_link)}</p>${notesFor(t)}${productAccess(t)}${topicExample(t)}${references(t)}</article>`).join('')
+  return heading+items.map(t=>`<article id="${esc(t.id)}"><h3>${esc(t.title)}</h3><p>${esc(t.body)}${contextualLink(t.context_link)}</p>${notesFor(t)}${furtherDetails(t)}${references(t)}</article>`).join('')
  }).join('');
  const title=esc(v.heading.title);
- page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+notesFor(v)+continueHere(v)+cards+studyReferences(v)+'</div></details>';
+ const index=g.topics.length?'<nav class="studyIndex" aria-label="Subjects in this collection">'+g.topics.map(t=>'<a href="#'+esc(t.id)+'">'+esc(t.title)+'</a>').join('')+'</nav>':'';
+ page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):'<details class="more"><summary class="subject"><h1>'+title+'</h1></summary><div class="nextstudy">'+notesFor(v)+index+continueHere(v)+cards+studyReferences(v)+'</div></details>';
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
+ page.insertAdjacentHTML('beforeend',imageFiles(v));
  pane.append(page);continue
  }
  page.innerHTML=headline(v)+(v.lead?'<div class="lessonLead">'+v.lead.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>':'')+'<figure class="conceptFigure'+(v.id===flow.source?' opening':'')+'">'+mainArt(v)+'</figure>'+
-  afterGraphic(v)+lessonExample(v,i)+(appliedMethods(v)?'':pathways(v))+studyReferences(v)+readingPath(v)+toolSection(v)+extensions(v)+references(v);
+  afterGraphic(v)+(v.tools_before_implementations?toolSection(v):'')+implementations(v,i)+lessonExample(v,i,'',v.implementation_sections?.some(s=>s.example_ids)?(v.examples||[]).filter(e=>!v.implementation_sections.some(s=>s.example_ids?.includes(e.id))).map(e=>e.id):undefined)+(appliedMethods(v)?'':pathways(v))+studyReferences(v)+readingPath(v)+(v.tools_before_implementations?'':toolSection(v))+extensions(v)+references(v);
  if(v.c?.formula_summary?.after_subject===v.id)page.innerHTML+=recap(v.c);
+ page.insertAdjacentHTML('beforeend',imageFiles(v));
  pane.append(page)
 }
+
+// Keep resource links out of the action toolbar. Deduplicate within each topic.
+pages.forEach((page,index)=>{
+ const inputs=new Set();
+ for(const h of page.querySelectorAll('.codehead[data-page][data-code]')){
+  for(const file of all[+h.dataset.page].examples[+h.dataset.code].required_files||[])inputs.add(file.path);
+ }
+ function resources(label,rows){
+  if(!rows.length)return;
+  const box=document.createElement('details');
+  box.className='topicFiles';
+  box.innerHTML='<summary>'+label+'</summary>'+rows.join('');
+  const anchor=page.querySelector(':scope > .artLinks');
+  if(anchor)anchor.before(box);else page.append(box);
+ }
+ for(const link of page.querySelectorAll('.topicFiles a[download]'))inputs.delete(link.getAttribute('href'));
+ resources('Example files · '+inputs.size,[...inputs].map(path=>'<div><a download href="'+esc(path)+'">'+esc(path)+'</a></div>'));
+ const art=[];
+ for(const caption of page.querySelectorAll('figcaption')){
+  const links=[...caption.querySelectorAll('a[download]')];
+  if(!links.length)continue;
+  const figure=caption.closest('figure');
+  const label=figure?.closest('.du-unit,.implementationUnit')?.querySelector('h2')?.textContent||'Illustration';
+  art.push('<div><b>'+esc(label)+'</b> · '+links.map(a=>a.outerHTML).join(' · ')+'</div>');
+  caption.remove();
+ }
+ resources('Artwork files',art);
+});
 
 // Use the same event as the static introduction. An archive date alone
 // cannot establish when a lesson first became publicly available.
@@ -1118,11 +1195,8 @@ function addAtlasExercises(){
    const d=option(v.model_check.title),copy=el('p','',v.model_check.body+' ');
    copy.insertAdjacentHTML('beforeend',link(byId.get(v.model_check.target)));d.append(copy);intro.append(d)
   }
-  if(v.stack_comparison?.toggle){
-   const s=p.querySelector('.stackTable');if(s){const d=option(v.stack_comparison.toggle);s.before(d);d.append(s)}
-  }
   if(v.benchmark_link){
-   const block=p.querySelector('.relatedBench'),ref=p.querySelector('.exerciseOption>.stackTable')?.parentElement;
+   const block=p.querySelector('.relatedBench'),ref=p.querySelector('.stackTable');
    if(block&&ref)ref.after(block);
   }
   for(const t of v.gap?.topics||[]){
@@ -1137,10 +1211,11 @@ function addAtlasExercises(){
  }
 }
 addAtlasExercises();
+installApiComparison();
 installSnippetEditors(pane, all);
 installDuckLab(pane.querySelector('[data-subject="duckdb"]'));
 pane.querySelectorAll('[data-lab]').forEach(el=>{drawLab(el);el.addEventListener('input',()=>drawLab(el))});
-pane.querySelectorAll('.stackTable').forEach(t=>pairStacks(t,innerWidth>850));watchArt();
+watchArt();
 function active(i){
  let v=all[i];if(v===current)return;current=v;
  document.title=v.seo?.title||v.name+' · The Data Atlas';
@@ -1178,6 +1253,22 @@ function openBenchmark(id,push){
  pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top-10;
  rememberPosition();
 }
+const apiOwners=new Map();
+for(const owner of all){
+ for(const section of owner.implementation_sections||[]){
+  if(section.anchor)apiOwners.set(section.anchor,owner);
+  for(const anchor of section.subanchors||[])apiOwners.set(anchor,owner);
+ }
+}
+function openApiSection(id,push){
+ const heading=document.getElementById(id);
+ if(!heading)return;
+ if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ go(all.indexOf(apiOwners.get(id)),false);
+ heading.focus({preventScroll:true});
+ pane.scrollTop+=heading.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
+ rememberPosition()
+}
 const duckAnchors=new Set(byId.get('duckdb').duckdb_sections.map(t=>t.anchor).filter(Boolean));
 function openDuckSection(id,push){
  const heading=$(id);
@@ -1189,23 +1280,37 @@ function openDuckSection(id,push){
  pane.scrollTop+=heading.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
  rememberPosition()
 }
-function route(){const step=location.hash.slice(1);
+// A late layout change above a fragment must not replace its history entry.
+let readingAnchor='';
+function releaseReadingAnchor(){readingAnchor=''}
+for(const event of ['wheel','touchmove'])pane.addEventListener(event,releaseReadingAnchor,{passive:true});
+pane.addEventListener('pointerdown',e=>{if(e.target===pane)releaseReadingAnchor()});
+document.addEventListener('keydown',e=>{if(['Tab','PageUp','PageDown','ArrowUp','ArrowDown','Home','End',' '].includes(e.key))releaseReadingAnchor()});
+function route(){let step=location.hash.slice(1);
+ readingAnchor='';
+ const replacement=catalog.further_aliases?.[step];
+ if(typeof replacement==='string'){step=replacement;history.replaceState(null,'','#'+step)}
  if(benchmarkOwners.has(step))return openBenchmark(step,false);
+ if(apiOwners.has(step))return openApiSection(step,false);
  if(duckAnchors.has(step))return openDuckSection(step,false);
  if(openStudy(step,false))return;
  const topic=document.getElementById(step);
  if(topic?.matches('.nextstudy article')){
   const index=all.findIndex(v=>v.gap?.topics?.some(t=>t.id===step));
-  if(index>=0){go(index,false);const fold=topic.querySelector('details[data-tech="External resources"]');if(fold)fold.open=true;jumpTo(topic);tree();return}
+  if(index>=0){
+   readingAnchor=step;
+   go(index,false);jumpTo(topic);tree();rememberPosition();return
+  }
  }
 if(stepMap.has(step))return showStep(step,false);const alias=catalog.page_aliases?.[location.hash.slice(1)];if(alias)history.replaceState(null,'','#'+alias);go(Math.max(0,all.findIndex(v=>v.id===location.hash.slice(1))),false)}
 history.scrollRestoration='manual';
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
  if(benchmarkOwners.has(a.hash.slice(1))){e.preventDefault();openBenchmark(a.hash.slice(1),true);return}
+ if(apiOwners.has(a.hash.slice(1))){e.preventDefault();openApiSection(a.hash.slice(1),true);return}
  if(duckAnchors.has(a.hash.slice(1))){e.preventDefault();openDuckSection(a.hash.slice(1),true);return}
  if(studyById.has(a.hash.slice(1))){e.preventDefault();openStudy(a.hash.slice(1),true);return}
- if(subjects.has(a.hash.slice(1))){e.preventDefault();if(location.hash!==a.hash)location.hash=a.hash;else route();return}
+ if(subjects.has(a.hash.slice(1))){e.preventDefault();if(location.hash!==a.hash)history.pushState(null,"",a.hash);route();return}
  if(stepMap.has(a.hash.slice(1))){e.preventDefault();showStep(a.hash.slice(1),true);return}
  const i=all.findIndex(v=>v.id===a.hash.slice(1));if(i>=0){e.preventDefault();go(i);if(current.c)tree()}
 });
@@ -1220,7 +1325,13 @@ pane.onscroll=()=>{
  if(viewWidth!==pane.clientWidth){syncLayout();return}
  const y=pane.scrollTop+Math.min(24,pane.clientHeight*.1);
  let i=pages.length-1;while(i>0&&pages[i].offsetTop>y)i--;
- if(all[i]!==current){active(i);history.replaceState(null,'','#'+current.id)}
+ if(all[i]!==current){
+  if(readingAnchor&&location.hash==='#'+readingAnchor&&topicOwner.get(readingAnchor)===current){
+   const anchor=$(readingAnchor);
+   if(anchor&&anchor.offsetHeight){anchor.scrollIntoView({block:'start'});return}
+  }
+  active(i);history.replaceState(null,'','#'+current.id)
+ }
  rememberPosition();
 };
 function move(d){go((all.indexOf(current)+d+all.length)%all.length)}
@@ -1244,6 +1355,11 @@ function rotateLayout(){
  pages.forEach((p,i)=>{
   const v=all[i],e=v.worked_example;
   if(v.portrait)p.querySelector('.conceptFigure').innerHTML=mainArt(v);
+  for(const section of v.implementation_sections||[]){
+   if(!section.anchor||!section.graphic?.portrait)continue;
+   const graphic=document.getElementById(section.anchor)?.parentElement.querySelector('.conceptFigure');
+   if(graphic)graphic.innerHTML=art(edition(section.graphic));
+  }
   if(e?.path&&e.portrait)p.querySelector('.exampleFigure').innerHTML=art(edition(e));
   if(v.supporting_case?.portrait)p.querySelector('.caseFigure').innerHTML=art(edition(v.supporting_case));
  });watchArt();bindAreas();
@@ -1264,6 +1380,23 @@ function syncLayout(){
 $('layout').onchange=syncLayout;
 window.addEventListener('resize',syncLayout);
 if(window.ResizeObserver)new ResizeObserver(syncLayout).observe(pane);
-onhashchange=route;onpopstate=route;route();rememberPosition();
+onhashchange=route;
+onpopstate=route;
+
+// An explorer above a deep link can grow when its local stylesheet loads.
+// Measure the destination after layout settles, without replaying a user move.
+function waitForStyle(link){
+ return new Promise(resolve=>{
+  link.addEventListener('load',resolve,{once:true});
+  link.addEventListener('error',resolve,{once:true});
+ });
+}
+const pendingStyles=location.hash ? [...pane.querySelectorAll('atlas-explorer')]
+ .map(el=>el.shadowRoot?.querySelector('link[rel=stylesheet]'))
+ .filter(link=>link&&!link.sheet) : [];
+Promise.all(pendingStyles.map(waitForStyle)).then(()=>{
+ if(!current)route();
+ rememberPosition();
+});
 
 });

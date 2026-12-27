@@ -13,7 +13,8 @@ def text(name):
 
 def panel(mode, inputs, summary, tables=None):
     layout = Template(text("../source/report.html"))
-    markup = text("panel.html").replace('id="lab"', f'id="lab" data-mode="{mode}"')
+    engine = text("source/engine-control.html") if mode == "sql" else ""
+    markup = Template(text("panel.html")).substitute(mode=mode, engine=engine)
     parts = []
     payload_tag = Template(text("../source/payload.html"))
     data = [("summary", summary), ("geometry", json.loads(text("../data/map.json")))]
@@ -21,7 +22,16 @@ def panel(mode, inputs, summary, tables=None):
         if tables is None:
             raise ValueError("The Quarto report requires Python results")
         data.append(("published", tables))
-    data.extend(zip(["places", "backtest"], inputs))
+    if mode == "sql":
+        # Populate the shared place selector without a second prediction file.
+        directory = [
+            {"code": row["code"], "municipality": row["municipality"]}
+            for row in inputs[0]
+        ]
+        data.append(("directory", directory))
+        parts.append('<script src="../fixed-queries.js"></script>')
+    else:
+        data.extend(zip(["places", "backtest"], inputs))
     for key, value in data:
         if mode == "parquet" and key in ("places", "backtest"):
             payload = base64.b64encode((root / (key + ".parquet")).read_bytes()).decode()
@@ -33,9 +43,12 @@ def panel(mode, inputs, summary, tables=None):
             mime = "application/json"
         parts.append(payload_tag.substitute(mime=mime, key=key, payload=payload))
     reader = "read-parquet.js" if mode == "parquet" else "read-json.js"
-    scripts = [reader] if mode == "present" else [reader, "score.js", "profiles.js"]
     if mode == "sql":
-        scripts.append("queries.js")
+        scripts = ["queries.js", "engine.js"]
+    elif mode == "present":
+        scripts = [reader]
+    else:
+        scripts = [reader, "score.js", "alerts.js", "profiles.js", "residuals.js"]
     scripts.append("present.js")
     code = "\n".join(text(name) for name in scripts)
     if mode == "parquet":
@@ -67,19 +80,16 @@ if __name__ == "__main__":
         )
     # Portable publisher for environments without a Quarto CLI. The exact
     # output: asis cell emits the entire report, including charts and style.
-    cell = re.search(r"```\{python\}\n(.*?)```", text("present.qmd"), re.S)[1]
+    cells = re.findall(r"```\{python\}\n(.*?)```", text("present.qmd"), re.S)
+    assert len(cells) == 1, "The publication needs exactly one Python cell"
     result = io.StringIO()
     with contextlib.redirect_stdout(result):
-        exec(compile(cell, "present.qmd", "exec"), {})
-    (root / "present.html").write_text(page(result.getvalue()), encoding="utf-8")
-    src = root / "source"
-    src.mkdir(exist_ok=True)
-    (src / "inputs.js").write_text(
-        "window.dsInputs = "
-        + json.dumps(dict(places=inputs[0], cases=inputs[1]), ensure_ascii=False)
-        + ";",
-        encoding="utf-8",
-    )
+        exec(compile(cells[0], "present.qmd", "exec"), {})
+    # The portable HTML writer receives the same raw fragment as Pandoc.
+    lines = result.getvalue().splitlines(keepends=True)
+    assert lines[0].strip() == "~~~{=html}" and lines[-1].strip() == "~~~"
+    fragment = "".join(lines[1:-1])
+    (root / "present.html").write_text(page(fragment), encoding="utf-8")
     # Use one preview builder for both teaching workflows.
     import subprocess, sys
 

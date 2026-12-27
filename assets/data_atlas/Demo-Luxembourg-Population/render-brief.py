@@ -30,7 +30,11 @@ result = io.StringIO()
 with contextlib.redirect_stdout(result):
     exec(compile(cells[0], "present.qmd", "exec"), {})
 template = Template(Path("source/page.html").read_text(encoding="utf-8"))
-page = template.substitute(title="Luxembourg Population (BI)", content=result.getvalue())
+# The portable HTML writer receives the same raw fragment as Pandoc.
+lines = result.getvalue().splitlines(keepends=True)
+assert lines[0].strip() == "~~~{=html}" and lines[-1].strip() == "~~~"
+fragment = "".join(lines[1:-1])
+page = template.substitute(title="Luxembourg Population (BI)", content=fragment)
 Path("present.html").write_text(page, encoding="utf-8")
 if not args.skip_previews:
     subprocess.run([sys.executable, "-B", "build-source.py"], check=True)

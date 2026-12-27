@@ -786,3 +786,225 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .claims p{border-left:3px solid #93c7c1;padding-left:.9em}
 #content .studyReadings{margin:.5em 0;padding-inline-start:1.2em;overflow-wrap:anywhere}
 #content .studyReadings li+li{margin-top:.35em}
+
+#content .implementationUnit{clear:both;min-width:0;width:100%;margin:1rem 0;overflow-wrap:anywhere}
+#content .implementationUnit table{width:100%;display:block;overflow-x:auto;border-collapse:collapse;font-size:.95em}
+#content .implementationUnit td,#content .implementationUnit th{padding:.62rem;text-align:left;border-bottom:1px solid #c8dbe2;vertical-align:top;min-width:8rem}
+#content .implementationUnit th{background:#dcebf1}
+#content .implementationUnit tr:nth-child(even){background:#eff6fa}
+#content .implementationUnit aside{border-left:4px solid #007568;padding:.8rem;background:#edf8f6}
+#content .implementationUnit .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:.8rem}
+#content .implementationUnit .flow>div{background:#edf5f9;padding:1rem;border-top:4px solid #23608c}
+#content .implementationUnit .flow>div:nth-child(2){background:#edf8f6;border-color:#007568}
+#content .implementationUnit .flow>div:last-child{background:#f3f1fa;border-color:#70599b}
+#content .implementationUnit .flow>* >*{display:block;margin:.4rem 0}
+#content .implementationUnit .flow strong{color:#00685e}
+#content .implementationUnit pre{overflow-x:auto;max-width:100%;padding:1rem;background:#edf5f9;color:#163b50} #content .implementationUnit summary{cursor:pointer;font-weight:600}
+
+/* Computing & data disciplines */
+.cpAtlas{container-type:inline-size;color:#153451;font:1rem/1.45 Lato,Arial,sans-serif}
+.cpAtlas *{box-sizing:border-box}
+.cpAtlas .cp0{--tone:#006e60;--wash:#e1f8f0}
+.cpAtlas .cp1{--tone:#006788;--wash:#ddf3fc}
+.cpAtlas .cp2{--tone:#244fa3;--wash:#e6eeff}
+.cpAtlas .cpDefs,.cpAtlas .cpProject,.cpAtlas .cpCases{display:grid;gap:1rem}
+.cpAtlas .cpRole{padding:1rem;background:var(--wash);border-radius:1rem}
+.cpAtlas .cpRole strong{color:var(--tone);font-size:1.04em}
+.cpAtlas .cpRole b{display:block;font-weight:600}
+.cpAtlas .cpRole span,.cpAtlas .cpTile span{display:block;margin-top:.32rem}
+.cpAtlas .cpProject{align-items:center}
+.cpAtlas .cpProject .cpRole+.cpRole{margin-top:.7rem}
+.cpAtlas .cpScreen,.cpAtlas .cpNote{background:#153451;border-radius:1rem;color:white;padding:.65rem}
+.cpAtlas .cpBar{padding:.35rem .45rem .85rem;font-weight:bold;color:#a6f1dc}
+.cpAtlas .cpTile{color:#153451;background:white;border-radius:.6rem;padding:.8rem;margin-top:.35rem}
+.cpAtlas .cpTile b{color:#006e60}
+.cpAtlas .cpNote{padding:1rem 1.3rem;margin-top:1rem}
+.cpAtlas .cpNote b{display:block;color:#a6f1dc;margin-bottom:.3rem}
+.cpAtlas .cpCase{margin:0;padding:0;border:1px solid #d5e0ec;border-radius:1rem;background:#f6f9fc;overflow:hidden}
+.cpAtlas .cpHead{background:#def6ed;padding:1rem;min-height:6rem}
+.cpAtlas .cpCase:nth-child(2) .cpHead{background:#dbf3fb}
+.cpAtlas .cpCase:nth-child(3) .cpHead{background:#e7edff}
+.cpAtlas .cpCase:nth-child(4) .cpHead{background:#ffeaeb}
+.cpAtlas .cpHead svg{float:right;width:20%;max-width:5rem;height:auto}
+.cpAtlas .cpHead small{text-transform:uppercase;letter-spacing:.035em;font-weight:700;font-size:.76em}
+.cpAtlas .cpHead h3{margin:.3rem 0 0;color:#153451;font:bold 1.28em/1.2 Lato,Arial,sans-serif}
+.cpAtlas .cpCase .cpRole{background:transparent;padding:.85rem 0;margin:0 1rem;border-radius:0;font-size:.96em}
+.cpAtlas .cpCase .cpRole+.cpRole{border-top:1px solid #d4dfeb}
+.cpAtlas .cpTry{background:#edf5fa;padding:.85rem 1rem;border-radius:.75rem;margin-top:1rem}
+.cpAtlas .cpTry summary{cursor:pointer;font-weight:700;color:#153451}
+@container (min-width:44rem){
+.cpAtlas .cpDefs{grid-template-columns:repeat(3,1fr)}
+.cpAtlas .cpCases{grid-template-columns:repeat(2,1fr)}
+.cpAtlas .cpProject{grid-template-columns:36% 1fr;gap:2rem}
+.cpAtlas .cpProject .cpRole{position:relative}
+.cpAtlas .cpProject .cpRole:before{content:'';position:absolute;left:-2rem;top:50%;width:2rem;border-top:2px solid var(--tone)}
+.cpAtlas .cpProject .cpRole:after{content:'';position:absolute;left:-1.3rem;top:calc(50% - .25rem);width:.6rem;height:.6rem;background:var(--tone);border-radius:50%}
+.cpAtlas .cpProject b:not(.cpTile b){display:inline;margin-left:.85rem}
+}
+@container (min-width:57rem){
+.cpAtlas .cpCase .cpRole{display:grid;grid-template-columns:9rem 1fr;gap:.45rem}
+.cpAtlas .cpCase span{margin:0}
+.cpAtlas .cpCase strong{font-size:.98em}
+}
+
+/* Home Assistant chapter. Keep static local scripts distinct from the example editor. */
+#content .haChapter .haTable{overflow-x:auto;margin:1em 0}
+#content .haChapter table{display:table;margin:0}
+#content .haChapter th{background:#153952;color:#fff}
+#content .haChapter .numeric tr:last-child{background:#e2f5ee;font-weight:650}
+#content .haChapter .numeric :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+#content .haChapter .haCode{border-radius:9px;overflow:hidden;background:#102e46;margin:1em 0}
+#content .haChapter .cap{background:#1c425c;color:#c1f3fc;font-weight:650;padding:.75em 1em}
+#content .haChapter .haCode pre,#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit .snippet pre{background:#102e46;color:#f5faff;margin:0;white-space:pre;line-height:1.55;tab-size:4;overflow:auto}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.k,.kn,.kd,.kc,.ow,.kr){color:#ff95ce;font-weight:bold}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.nb,.nf,.fm,.nc,.nd){color:#77efff;font-weight:bold}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.s,.s1,.s2,.se,.sd,.sa,.si,.sb,.dl){color:#ffda8b}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.mi,.mf,.m,.il,.mh,.mo){color:#98f7ae}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.p,.o){color:#c3d6ea}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.na,.nn,.nv){color:#cdb3ff}
+#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit pre :is(.c1,.ch,.cm){color:#b6cadd;font-style:italic}
+#content .haChapter .result{background:#dcf4ed;color:#085850;border-left:4px solid #08786d}
+#content .haChapter blockquote{margin:1rem 0;padding:1rem;border-left:4px solid #cc8c29;background:#fff3dc}
+#content .haChapter .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1em}
+#content .haChapter .split>div{background:#e1f4ef;border-radius:10px;padding:1em}
+#content .haChapter .split>div+div{background:#eeeafa}
+#content .haChapter .split strong{display:block;font-size:1.35em;margin:.4em 0}
+#content .haChapter .bar{display:flex;align-items:center;font-size:.95em;gap:1%;margin:.6em 0}
+#content .haChapter .bar b{width:26%}
+#content .haChapter .bar span{height:1.3em;background:#1367a1;border-radius:2px}
+#content .haChapter .measure52_0{width:52%}
+#content .haChapter .measure43_4{width:43.4%}
+#content .haChapter .measure11_8{width:11.8%}
+#content .haChapter .bar strong{width:20%;font-variant-numeric:tabular-nums}
+#content .haChapter figure{margin:.75rem 0}
+#content .haChapter figure img{width:100%;height:auto}
+#content .haChapter aside{margin:1em 0;font-size:.95em}
+@media(max-width:680px){
+ #content .haChapter .haCode pre,#content :is([data-subject=integrating_sensor_data],[data-subject=web_api_data_import]) .implementationUnit .snippet pre{font-size:.84rem;white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem}
+ #content .haChapter .bar{font-size:.8rem}
+}
+
+/* Web APIs: the offline comparison changes local display state only. */
+#content #apiCompare {background:#e8f2f7;border:1px solid #c7dce6;border-radius:12px;padding:1rem;margin-top:1rem}
+#content #apiCompare :is(button,select){padding:.55rem .8rem;font:inherit;border:1px solid #126b74;border-radius:6px;color:#114059;background:white;margin:.25rem;max-width:100%}
+#content #apiCompare button{color:white;background:#066c68;cursor:pointer}
+#content #apiCompare button.reset{color:#1d4663;background:white}
+#content #apiCompare .middle{color:#006956;font-weight:bold}
+#content #apiCompare .warn{color:#9e3f17}
+#content #apiCompare .mode{font-weight:bold}
+#content #apiCompare img{width:100%;height:auto}
+#content #apiCompare details{margin:1rem 0}
+#content #apiCompare summary{padding:.5rem}
+#content .apiArt figcaption{font-size:.92em;margin:.4rem auto 1rem}
+#content .apiArt a{padding:.2em}
+#content .apiChapter table{display:block;max-width:100%;overflow-x:auto}
+#content .apiChapter th{background:#153952;color:#fff}
+#content .apiChapter .haTable table{display:table}
+#content .implementationUnit h2[id]{scroll-margin-top:1rem}
+#content .implementationUnit .haChapter aside{display:block;position:static;inset:auto;width:auto;height:auto;max-width:none;overflow:visible;color:inherit}
+
+#content .haChapter .haCode pre,#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre{background:#102e46;color:#f5faff;margin:0;white-space:pre;line-height:1.55;tab-size:4;overflow:auto}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.k,.kn,.kd,.kc,.ow,.kr){color:#ff95ce;font-weight:bold}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.nb,.nf,.fm,.nc,.nd){color:#77efff;font-weight:bold}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.s,.s1,.s2,.se,.sd,.sa,.si,.sb,.dl){color:#ffda8b}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.mi,.mf,.m,.il,.mh,.mo){color:#98f7ae}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.p,.o){color:#c3d6ea}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.na,.nn,.nv){color:#cdb3ff}
+#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre :is(.c1,.ch,.cm){color:#b6cadd;font-style:italic}
+#content .implementationUnit .snippet pre code,#content .implementationUnit .snippet pre code .n{color:#f5faff;background:transparent}
+#content .implementationUnit .localResult:not(:empty){background:#e5f5f1;color:#10384a;padding:14px 18px;font:15px/1.5 monospace}
+#content .implementationUnit .snippetStatus:not([hidden]){background:#11354b;color:white;padding:10px 16px}
+#content .implementationUnit details>pre{padding:14px 16px}
+#content .implementationUnit pre[hidden]{display:none}
+@media(max-width:680px){#content :is([data-subject=polars],[data-subject=pandas_sampling],[data-subject=scientific_publishing]) .implementationUnit pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font-size:.84rem}}
+#content .implementationUnit .haChapter :is(th,td){word-break:normal;overflow-wrap:normal;hyphens:none;white-space:normal}
+#content .implementationUnit .haChapter table{table-layout:auto}
+#content .implementationUnit .haChapter .haTable{overflow-x:auto}
+#content .implementationUnit .haChapter code:not(pre code){font-style:italic}
+#content .implementationUnit .haChapter .haCode pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Further Reading. Keep definitions available independently of examples and sources. */
+#content .nextstudy .studyIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.3rem 1rem;margin:1rem .7rem 1.25rem}
+#content .studyIndex a{font-size:.92rem;line-height:1.35;color:#09696b;text-decoration:underline;text-underline-offset:.18em;padding:.22rem 0;overflow-wrap:anywhere}
+#content .nextstudy article>p:first-of-type{max-width:76ch;line-height:1.5;margin:.4rem 0 .65rem}
+#content .nextstudy article>p .contextLink{display:block;margin:.25rem 0;font-size:.92rem}
+#content .nextstudy .studyExample{margin:.35rem 0}
+#content .nextstudy .studyExample>summary{color:#155769;font-size:.96rem;font-weight:600;cursor:pointer;padding:.33rem 0}
+#content .nextstudy .studyExample .exampleLabel{display:none}
+#content .nextstudy .studyExample .workedExample{margin-top:.1rem}
+#content .nextstudy .resourceBenefit{display:block;color:#304e61;font-size:.92rem;line-height:1.4;margin:.25rem 0 .6rem}
+#content .nextstudy .studyExample .exampleBody{overflow-wrap:anywhere}
+#content .nextstudy article:focus-visible{outline:2px solid #09757b;outline-offset:2px}
+/* Wearables: row labels remain visible on narrow screens. */
+#content .implementationUnit .wearMatrix{max-width:100%;overflow:auto;margin:1.15rem 0 1.3rem;isolation:isolate}
+#content .implementationUnit .wearMatrix table{display:table;width:100%;font-size:.93em;border-collapse:separate;border-spacing:0}
+#content .implementationUnit .wearMatrix :is(th,td){min-width:4rem;padding:.68em .47em;vertical-align:middle;overflow-wrap:normal;word-break:normal;white-space:normal;line-height:1.3}
+#content .implementationUnit .wearMatrix thead th{background:#123d53;color:#fff}
+#content .implementationUnit .wearMatrix tr>:first-child{min-width:7rem;max-width:11rem;position:sticky;left:0;box-shadow:1px 0 #c6dce1}
+#content .implementationUnit .wearMatrix tbody th{background:#e8f4f6}
+#content .implementationUnit .wearMatrix code{white-space:normal;overflow-wrap:anywhere;display:inline;font-size:.95em;color:inherit;background:transparent;padding:0}
+#content .implementationUnit .wearMatrix tbody td:has(.wearTag){text-align:center}
+#content .implementationUnit .wearMatrix thead tr:has(th:nth-child(8)) th:not(:first-child){text-align:center}
+#content .wearTag{display:inline-block;font-size:.93em;font-weight:650;min-width:3.2em;line-height:1.75;border-radius:.32em;padding:0 .28em}
+#content .wearTag.direct{background:#ccf0e5;color:#005b52}
+#content .wearTag.file{background:#d7eafb;color:#144f82}
+#content .wearTag.partial{background:#fff0d6;color:#843c00}
+#content .wearCode pre{font-size:.92em;white-space:pre;line-height:1.54}
+#content .wearCode pre code{background:transparent;color:#14384e}
+#content .wearCode pre :is(.k,.kn,.ow,.kc){color:#703681;font-weight:bold}
+#content .wearCode pre :is(.s,.s1,.s2,.si,.sa,.sb){color:#006950}
+#content .wearCode pre :is(.nf,.nb,.nn,.mi,.mf){color:#145c94}
+#content .wearMemory{display:grid;grid-template-columns:7em 1fr 6em;gap:.45em;align-items:center;margin:.6em 0}
+#content .wearMemory meter{width:100%;min-width:0;height:1.4em}
+#content .wearMemory b{text-align:right}
+@media(max-width:600px){#content .wearMemory{font-size:.84em}#content .implementationUnit .wearMatrix :is(th,td){font-size:.93em}#content .implementationUnit .wearMatrix tr>:first-child{min-width:6.5rem}}
+
+#content .implementationUnit .wearMatrix[aria-label="Activity list endpoints"] :is(td:nth-child(3),th:nth-child(3)){min-width:17rem}
+#content .implementationUnit .wearMatrix[aria-label="Activity list endpoints"] td:last-child{min-width:7rem}
+#content .implementationUnit .wearMatrix[aria-label="Garmin measurements by date"] td{min-width:17rem}
+
+.toolContent{line-height:1.55}.toolContent .toolSub{margin:1.4em 0 .45em}.toolContent .atlasNotebook{background:#fff;border:1px solid #c9dade;border-radius:8px;overflow:hidden;padding:0 16px 14px}.atlasNotebook .nbHeading{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;background:#e6f4f3;margin:0 -16px 16px;padding:12px 16px}
+.toolContent .nbLine{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:baseline}.toolContent .nbLine>span{color:#37689a;font:14px monospace}.toolContent .nbLine pre{margin:0;background:#f1f7fa;color:#15394a;border:1px solid #dfe6ea;padding:11px;overflow:auto;white-space:pre;font:14px/1.5 monospace}.toolContent .nbLine .stdout{background:white;border:0}.toolContent .nbLine :is(.k,.kn,.kc){font-weight:bold;color:#006e5c}.toolContent .nbLine :is(.s2,.sa){color:#993e17}.toolContent .nbLine :is(.mi,.nb){color:#634496}
+.toolContent .toolScroll{overflow:auto;max-width:100%}.toolContent .toolCompare{min-width:560px;border-collapse:collapse;width:100%}.toolContent .toolCompare :is(th,td){text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid #c9dade}.toolContent .toolCompare th{background:#e8f2f4;color:#15394a}
+@media(max-width:670px){.toolContent .nbLine{display:block}.toolContent .nbLine pre{font-size:13px}}
+
+#content .artLinks{display:block;color:#546976;font-size:.84rem;margin:14px 0 4px}#content .artLinks a{font-size:inherit;background:transparent;color:#046d67;padding:0;border:0;text-decoration:underline}
+#content .implementationUnit :is(h2,h3,p)[tabindex="-1"]:focus{outline:none;text-decoration:underline;text-decoration-color:#62bbb0;text-underline-offset:.18em}
+
+/* Keep the original syntax theme on all code and Setup surfaces. */
+#content .snippet .inputNames{padding:.5rem 1rem;color:inherit;overflow-wrap:anywhere}
+#content .snippet .inputNames code{color:inherit;background:transparent}
+#content .cpAtlas :is(.cpNote,.cpScreen){background:#f0f6fa;color:#163748}
+#content .cpAtlas :is(.cpNote b,.cpBar){color:#00695e}
+#content .cpAtlas :is(.cpNote,.cpTile,.cpBar){padding-inline:1rem}
+#content .topicFiles{margin:1rem 0;background:#f2f8f8;border:1px solid #d3e6e5;padding:.6rem .9rem;border-radius:6px;overflow-wrap:anywhere}
+#content .topicFiles summary{color:#185760;font-weight:650;cursor:pointer}
+#content .topicFiles div{padding:.35rem 0}
+#content .topicFiles a{color:#00685d;text-decoration:underline;background:none;border:0;padding:0}
+#content .stackTable{container-type:inline-size;font-style:normal;text-align:left}
+#content .stackTable .stackWrap table{width:100%;border-collapse:collapse;table-layout:fixed}
+#content .stackTable .stackWrap :is(th,td){text-align:left;vertical-align:top;background:white;color:#193e51;border-bottom:1px solid #cfdee3;padding:.6rem;overflow-wrap:anywhere}
+#content .stackTable .stackWrap :is(thead th,tr.group th){background:#e7f2f4;color:#165265}
+.stackName,.taskLabel{display:none}
+#content .implementationUnit .haChapter table.sensorTasks{table-layout:fixed;width:100%;min-width:0}
+#content .implementationUnit .haChapter table.sensorTasks :is(td,th,code){overflow-wrap:anywhere;text-align:left;white-space:normal;vertical-align:top}
+#content .haChapter{container-type:inline-size;min-width:0}
+@container(max-width:850px){
+ #content .stackTable .stackWrap :is(table,tbody,tr,th){display:block;width:100%;box-sizing:border-box;min-width:0}
+ #content .stackTable .stackWrap thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ #content .stackTable .stackWrap tr:not(.group) th{background:#f0f7f8}
+ #content .stackTable .stackWrap td{display:grid;grid-template-columns: minmax(0,39%) minmax(0,1fr);gap:10px}
+ #content .stackTable .stackName{display:block;color:#126557;font-weight:600}
+}
+@container(max-width:600px){
+ #content .implementationUnit .haChapter table.sensorTasks :is(tbody,tr,td,th),#content .implementationUnit .haChapter table.sensorTasks{display:block;width:100%;min-width:0;box-sizing:border-box}
+ #content .haChapter table.sensorTasks tr:first-child:has(th){position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+ #content .haChapter .sensorTasks td:first-child{background:#e2f2ef;font-weight:700}
+ #content .haChapter .sensorTasks .taskLabel{display:block;color:#10584e}
+}
+.methodOverview{display:grid;gap:6px;margin:12px 0 16px;font-size:.96em;text-align:left}
+.methodOverview>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.7fr);padding:10px 12px;gap:12px;align-items:start;background:#eef5f9;border-left:4px solid #3676a0;color:#15394a;overflow-wrap:anywhere}
+.methodOverview>div:nth-child(even){background:#e6f4f1;border-color:#00756a}
+@container(max-width:620px){.methodOverview>div{grid-template-columns:1fr;gap:4px}}
+
+#content a[download]{background:transparent!important;color:#00675e!important;border:0!important;box-shadow:none!important;text-decoration:underline;padding:0!important}

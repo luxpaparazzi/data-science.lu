@@ -1,67 +1,37 @@
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 body {
   margin: 0;
   color: #15364b;
   background: #f2f6f8;
-  font:
-    16px/1.48 system-ui,
-    sans-serif;
+  font: 16px/1.48 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
 }
 header {
   background: #102f44;
   color: white;
-  border-bottom: 4px solid #21b7a9;
+  border: 0;
 }
-.wrap,
-main {
-  max-width: 1780px;
-  padding: 17px clamp(12px, 2.7vw, 46px);
-  margin: auto;
-}
-h1,
-h2,
-p {
-  margin: 0;
-}
-h1 {
-  font-size: clamp(24px, 2.1vw, 34px);
-  letter-spacing: -0.7px;
-}
-h2 {
-  font-size: 21px;
-}
-.line,
-nav,
-#steps,
-.tools {
+.wrap, main { margin: auto; padding: 6px clamp(8px, 1.3vw, 26px); }
+h1, h2, p { margin: 0; }
+h2 { font-size: 21px; }
+.line, .tools {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-.line {
-  justify-content: space-between;
-}
-header p {
-  color: #e2eef2;
-  margin: 5px 0 15px;
-}
-a {
-  color: #006964;
-  text-underline-offset: 3px;
-}
-header a {
-  color: #98eee3;
-  font-weight: 600;
-}
+.line { justify-content: space-between; }
+a { color: #006964; text-underline-offset: 3px; }
+header a { color: #98eee3; font-weight: 600; }
+
+/* Method navigation */
 nav {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 0 0 6px;
+  align-items: center;
 }
-nav a,
-button {
+nav a, button {
   font: 600 14px/1.4 system-ui;
   cursor: pointer;
   text-decoration: none;
@@ -78,67 +48,48 @@ nav a {
   color: #e5f5f7;
   border: 1px solid #426176;
   background: #1e4259;
+  padding: 5px 10px;
+  justify-content: center;
 }
 nav span {
   opacity: 0.79;
   font-size: 12px;
   letter-spacing: 1px;
 }
-nav a[aria-current],
 nav a:hover {
   background: #c1f3eb;
   color: #094b4a;
   border-color: #c1f3eb;
 }
-button[aria-pressed='true'],
-button:hover {
+button[aria-pressed='true'], button:hover {
   background: #006c68;
   color: white;
   border-color: #006c68;
 }
-:focus-visible {
-  outline: 3px solid #e89a35;
-  outline-offset: 3px;
-}
-#tip {
-  margin: 4px 0 14px;
-  max-width: 110ch;
-  color: #375469;
-}
+:focus-visible { outline: 3px solid #e89a35; outline-offset: 3px; }
 .tools {
   gap: 16px;
   font-size: 14px;
   font-weight: 600;
 }
-[hidden] {
-  display: none !important;
-}
-section,
-aside {
+[hidden] { display: none !important; }
+
+/* Source and result panels */
+section, aside {
   min-width: 0;
   background: white;
   overflow: hidden;
   border: 1px solid #cfdee4;
   border-radius: 10px;
 }
-aside {
-  display: flex;
-  flex-direction: column;
-  max-height: max(715px, 82vh);
-}
+aside { display: flex; flex-direction: column; }
 #steps {
-  padding: 14px 14px 10px;
-  gap: 6px;
+  display: grid;
+  gap: 7px;
+  padding: 9px;
+  align-items: center;
 }
-#steps button {
-  font-size: 13px;
-  padding: 7px 10px;
-}
-#about {
-  padding: 0 15px 12px;
-  color: #416074;
-  font-size: 14px;
-}
+#about { color: #416074; }
 #bar {
   padding: 9px 14px;
   background: #e6f2f3;
@@ -153,116 +104,27 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   flex: 1;
-  font:
-    14px/1.6 ui-monospace,
-    monospace;
+  font: 14px/1.6 ui-monospace, monospace;
   color: #173b56;
   tab-size: 2;
 }
-.comment {
-  color: #076956;
-}
-.keyword {
-  color: #634090;
-  font-weight: 600;
-}
+.comment { color: #047460; }
+.keyword { color: #634090; font-weight: 600; }
 iframe {
   width: 100%;
   display: block;
   border: 0;
-  height: max(715px, 82vh);
-}
-.single iframe {
-  height: max(785px, 85vh);
-}
-#learn {
-  margin: 16px 0 4px;
-  padding: 18px 22px;
-}
-#learn h2 {
-  font-size: 18px;
-}
-#learn ul {
-  padding-left: 20px;
-  margin: 6px 0;
-}
-#learn li {
-  margin: 6px 0;
-}
-#learn a {
-  font-weight: 600;
-}
-@media (max-width: 980px) {
-  #work {
-    display: flex;
-    flex-direction: column;
-  }
-  aside {
-    max-height: none;
-  }
-  pre {
-    max-height: 300px;
-  }
-  .tools {
-    gap: 12px;
-  }
-  nav {
-    display: flex;
-  }
-  nav a {
-    flex: auto;
-    justify-content: center;
-    padding: 8px;
-  }
-  #tip {
-    font-size: 15px;
-  }
-  iframe,
-  .single iframe {
-    height: 80vh;
-  }
-  #learn {
-    padding: 14px;
-  }
-}
-@media (max-width: 520px) {
-  header p {
-    font-size: 14px;
-  }
-  nav a {
-    font-size: 13px;
-    gap: 5px;
-  }
-  h2 {
-    font-size: 19px;
-  }
-  #steps {
-    padding: 10px;
-    gap: 5px;
-  }
-  .tools {
-    font-size: 13px;
-  }
-  .wrap,
-  main {
-    padding: 12px;
-  }
-  #steps button {
-    padding: 6px 8px;
-  }
-  pre {
-    font-size: 13px;
-  }
 }
 
-#scale {
-  padding: 18px 22px;
-  margin-top: 16px;
-}
-#scale > p {
-  max-width: 112ch;
-  margin: 6px 0 14px;
-}
+/* Further reading and scale comparison */
+#learn { margin: 16px 0 4px; padding: 18px 22px; }
+#learn h2 { font-size: 18px; }
+#learn ul { padding-left: 20px; margin: 6px 0; }
+#learn li { margin: 6px 0; }
+#learn a { font-weight: 600; }
+#scale { padding: 12px 16px; margin-top: 14px; background: white; }
+#scale summary { font-weight: 600; cursor: pointer; color: #075d59; }
+#scale > p { max-width: 112ch; margin: 6px 0 14px; }
 #scale ul {
   padding: 0;
   list-style: none;
@@ -276,13 +138,8 @@ iframe {
   gap: 18px;
   font-size: 15px;
 }
-#scale .current {
-  background: #e5f6f2;
-  box-shadow: inset 4px 0 #08776f;
-}
-#scale b {
-  color: #065f5c;
-}
+#scale .current { background: #e5f6f2; box-shadow: inset 4px 0 #08776f; }
+#scale b { color: #065f5c; }
 #scale .head {
   font-weight: 650;
   color: white;
@@ -295,35 +152,6 @@ iframe {
   color: #38556b;
   max-width: 116ch;
 }
-#steps .running::before {
-  content: '● ';
-  color: #00836f;
-}
-#steps .running[aria-pressed='true']::before,
-#steps .running:hover::before {
-  color: #aff7dc;
-}
-@media (max-width: 860px) {
-  #scale {
-    padding: 14px;
-  }
-  #scale li {
-    grid-template-columns: 1fr;
-    gap: 4px;
-  }
-  #scale .head {
-    display: none;
-  }
-  #scale li span:last-child:before {
-    content: 'At larger scale  ';
-    font-weight: bold;
-  }
-}
-#steps {
-  display: grid;
-  gap: 7px;
-  padding: 12px;
-}
 #steps > div {
   display: flex;
   flex-wrap: wrap;
@@ -335,28 +163,17 @@ iframe {
   color: #486475;
   font-size: 12px;
 }
-#steps button,
-#bar button {
-  font: 600 12px/1.45 system-ui;
-  padding: 6px 8px;
-}
-#steps .running::before {
-  content: none;
-}
-#bar .tools {
-  gap: 9px;
-  font-size: 13px;
-}
+#steps button, #bar button { font: 600 12px/1.45 system-ui; padding: 6px 8px; }
+#bar .tools { font-size: 13px; min-width: 0; }
+
+/* Editable JavaScript examples */
 #run {
   color: #fff;
   background: #006862;
   border-color: #006862;
   padding-inline: 16px !important;
 }
-#run:disabled {
-  opacity: 0.55;
-  cursor: wait;
-}
+#run:disabled { opacity: 0.55; cursor: wait; }
 #out {
   background: #f0f8f5;
   white-space: pre;
@@ -367,25 +184,16 @@ iframe {
   font: 13px/1.45 monospace;
   border-bottom: 1px solid #aacdc7;
 }
-#editor {
-  position: relative;
-  min-height: 180px;
-  flex: 1;
-}
-#edit,
-#paint,
-#code {
-  font:
-    13px/1.55 ui-monospace,
-    monospace;
+#editor { position: relative; }
+#edit, #paint, #code {
+  font: 13px/1.55 ui-monospace, monospace;
   font-variant-ligatures: none;
   tab-size: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   letter-spacing: 0;
 }
-#edit,
-#paint {
+#edit, #paint {
   margin: 0;
   position: absolute;
   inset: 0;
@@ -404,47 +212,19 @@ iframe {
   caret-color: #122f45;
   background: transparent;
 }
-#edit::selection {
-  background: #78bcef66;
-}
-#edit:focus-visible {
-  outline-offset: -2px;
-}
-/* The textarea owns scrolling. The highlighted copy follows it silently. */
+#edit::selection { background: #78bcef66; }
+#edit:focus-visible { outline-offset: -2px; }
+
+/* The textarea owns scrolling. The highlighted copy follows it. */
 #paint.mirror {
   overflow: hidden;
   scrollbar-gutter: stable;
   pointer-events: none;
 }
-#code .keyword {
-  color: #6e2daf;
-  font-weight: 400;
-}
-.string {
-  color: #a0390c;
-}
-.numeric {
-  color: #005484;
-}
-.method {
-  color: #085cb0;
-}
-.comment {
-  color: #047460;
-}
-@media (max-width: 980px) {
-  #editor {
-    flex: none;
-    height: 330px;
-  }
-}
-@media (forced-colors: active) {
-  #edit {
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-    background: Canvas;
-  }
-}
+#code .keyword { color: #6e2daf; font-weight: 400; }
+.string { color: #a0390c; }
+.numeric { color: #005484; }
+.method { color: #085cb0; }
 #steps .purpose {
   display: block;
   font: 400 11px/1.4 system-ui;
@@ -453,223 +233,96 @@ iframe {
 #steps > div:has(.purpose) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
 }
-#steps > div:has(.purpose) small {
-  grid-column: 1/-1;
-}
+#steps > div:has(.purpose) small { grid-column: 1/-1; }
 #steps button:has(.purpose) {
   padding: 5px 2px;
   overflow-wrap: anywhere;
   align-self: stretch;
 }
 .paneTitle {
-  padding: 9px 16px;
   color: #114761;
   font-weight: 650;
-  font-size: 14px;
   background: #dcebf3;
+  padding: 4px 10px;
+  font-size: 13px;
 }
-#rightTools {
-  background: #e5f4f0;
-  color: #126761;
-}
+#rightTools { background: #e5f4f0; color: #126761; }
 #match {
-  gap: 8px;
-  margin: 0 0 12px;
   flex-wrap: wrap;
-}
-#match button {
-  padding: 5px 10px;
-  font-size: 13px;
-}
-#match span {
-  font-weight: 500;
-}
-#match button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-@media (max-width: 980px) {
-  #both {
-    display: none;
-  }
-  #work.single iframe {
-    height: 78vh;
-  }
-}
-
-.wrap,
-main {
-  max-width: none;
-  padding: 6px clamp(8px, 1.3vw, 26px);
-}
-header {
-  border: 0;
-}
-header h1 {
-  font-size: 20px;
-  letter-spacing: -0.3px;
-}
-header .line {
-  gap: 7px 18px;
-  font-size: 13px;
-}
-#match {
   margin: 0;
   gap: 6px;
 }
 #match button {
   padding: 4px 8px;
   font-size: 13px;
-}
-#match button {
   background: #23485d;
   border-color: #487187;
   color: white;
 }
-#match button:hover {
-  background: #006c68;
-}
-nav {
-  gap: 5px;
-  margin: 0 0 6px;
-}
-nav a {
-  padding: 5px 10px;
-  justify-content: center;
-}
+#match span { font-weight: 500; }
+#match button:disabled { opacity: 0.5; cursor: default; }
+header h1 { letter-spacing: -0.3px; font-size: 18px; }
+#match button:hover { background: #006c68; }
 nav a[aria-current] {
   background: #00756e;
   color: white;
   border-color: #00756e;
 }
-.paneTitle,
-#downloads,
-#reading {
+.paneTitle, #downloads, #reading {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
-.paneTitle {
-  padding: 4px 10px;
-  min-height: 39px;
-  font-size: 13px;
-}
-.paneTitle > span {
-  margin-right: auto;
-}
-#reading {
-  gap: 4px;
-}
-#dash #tip {
-  margin: 0;
-  max-width: none;
-  font-size: 14px;
-  flex: 1;
-}
+.paneTitle > span { margin-right: auto; }
+#reading { gap: 4px; }
 #dash {
   justify-content: flex-start;
   margin-bottom: 5px;
+  min-height: 36px;
 }
-#dash h2 {
-  font-size: 16px;
-}
-@media (max-width: 980px) {
-  #work iframe {
-    height: max(370px, calc(100dvh - 200px));
-  }
-  #work aside {
-    height: auto;
-  }
-  #match span {
-    font-size: 12px;
-  }
-  #dash #tip {
-    flex-basis: 100%;
-  }
-  .paneTitle > span {
-    display: none;
-  }
-  .paneTitle {
-    justify-content: space-between;
-  }
-  #downloads {
-    font-size: 12px;
-  }
-  nav a {
-    padding: 5px;
-    gap: 3px;
-    font-size: 13px;
-  }
-  header h1 {
-    font-size: 17px;
-  }
-  nav span {
-    display: none;
-  }
-}
+#dash h2 { font-size: 16px; }
 
+/* Keep the notebook full width. Only the Quarto view needs both panes. */
 #work {
   display: grid;
   grid-template-columns: minmax(350px, 32%) 32px minmax(0, 1fr);
   align-items: stretch;
-  --pane: max(570px, calc(100dvh - 154px));
+  height: var(--pane);
+  grid-template-rows: minmax(0, 1fr);
+  --pane: max(395px, calc(100dvh - 120px));
 }
-#work.report {
-  grid-template-columns: minmax(0, 44fr) 32px minmax(0, 56fr);
-}
-#work[data-view='result'] {
-  grid-template-columns: 32px minmax(0, 1fr);
-}
-#work[data-view='code'] {
-  grid-template-columns: minmax(0, 1fr) 32px;
-}
-#work[data-view='notebook'] {
-  grid-template-columns: minmax(0, 1fr);
-}
+#work.report { grid-template-columns: minmax(0, 44fr) 32px minmax(0, 56fr); }
+#work[data-view='result'] { grid-template-columns: 32px minmax(0, 1fr); }
+#work[data-view='code'] { grid-template-columns: minmax(0, 1fr) 32px; }
+#work[data-view='notebook'] { grid-template-columns: minmax(0, 1fr); }
 #work > section {
   display: flex;
   flex-direction: column;
   min-height: var(--pane);
-}
-#work iframe {
-  flex: 1;
-  min-height: 0;
-  height: auto;
+  height: 100%;
+  overflow: hidden;
 }
 #work #codePanel {
-  height: auto;
   min-height: var(--pane);
-  max-height: none;
-  overflow: visible;
-}
-#codePanel > * {
-  flex-shrink: 0;
-}
-#codePanel #editor {
-  flex: 1 1 auto;
-  min-height: 160px;
-  overflow: hidden;
-  border-radius: 0 0 10px 10px;
-}
-#codePanel #about {
-  font-size: 13px;
-  padding: 0 12px 8px;
-}
-#codePanel #steps {
-  padding: 9px;
-}
-#codePanel #out {
+  height: 100%;
   overflow: auto;
 }
+#codePanel > * { flex-shrink: 0; }
+#codePanel #editor {
+  flex: 1 1 auto;
+  overflow: hidden;
+  border-radius: 0 0 10px 10px;
+  min-height: 145px;
+}
+#codePanel #about { font-size: 13px; padding: 0 12px 8px; }
 #divider {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding-top: 10px;
+  padding-top: 5px;
   background: linear-gradient(#c0d5da, #c0d5da) center/1px 100% no-repeat;
 }
 #divider button {
@@ -678,114 +331,22 @@ nav a[aria-current] {
   padding: 0;
   font: 600 19px/1 system-ui;
 }
-#downloads {
-  margin-left: auto;
-}
-#work[data-view='notebook'] .paneTitle > span {
-  display: block;
-}
-@media (max-width: 980px) {
-  #work {
-    --pane: max(420px, calc(100dvh - 215px));
-  }
-  #work #editor {
-    height: auto;
-  }
-  #work #codePanel {
-    min-width: 0;
-  }
-  #work #steps > div:has(.purpose) {
-    grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
-  }
-  #dash {
-    justify-content: flex-start;
-    gap: 4px 8px;
-  }
-  #dash #tip {
-    font-size: 13px;
-    order: 3;
-  }
-  #dash h2 {
-    font-size: 15px;
-  }
-  #divider {
-    padding-top: 4px;
-  }
-}
-
-/* Reserve the same workspace across all five tabs. Grow the header if text wraps. */
+#downloads { margin-left: auto; }
+#work[data-view='notebook'] .paneTitle > span { display: block; }
 header .wrap > .line {
-  min-height: 34px;
-}
-#dash {
-  min-height: 44px;
-}
-#work {
-  height: var(--pane);
-  grid-template-rows: minmax(0, 1fr);
-}
-#work #codePanel {
-  height: 100%;
-  overflow: auto;
-}
-#work > section {
-  height: 100%;
-  overflow: hidden;
+  min-height: 31px;
+  gap: 4px 10px;
+  font-size: 13px;
 }
 #work > section > iframe {
   min-height: 0;
   flex: 1 1 0;
+  height: auto;
 }
-#work .paneTitle {
-  flex-shrink: 0;
-}
-#work #editor {
-  min-height: 160px;
-}
-#work #out {
-  max-height: min(162px, 20dvh);
-}
-@media (min-width: 981px) and (max-width: 1450px) {
-  header .wrap > .line {
-    min-height: 76px;
-    align-content: center;
-  }
-  #dash {
-    min-height: 54px;
-  }
-}
-@media (max-width: 980px) {
-  header .wrap > .line {
-    min-height: 116px;
-    align-content: center;
-  }
-  #dash {
-    min-height: 92px;
-    align-content: center;
-  }
-}
-@media (max-width: 600px) {
-  header .wrap > .line {
-    min-height: 132px;
-  }
-  #match {
-    gap: 4px;
-    font-size: 12px;
-  }
-  #match button {
-    padding: 4px 6px;
-    font-size: 12px;
-  }
-  #work {
-    --pane: max(430px, calc(100dvh - 327px));
-  }
-}
-@media (min-width: 981px) and (max-width: 1450px) {
-  #work {
-    --pane: max(570px, calc(100dvh - 198px));
-  }
-}
+#work .paneTitle { flex-shrink: 0; min-height: 28px; }
+#work #out { max-height: min(162px, 20dvh); }
 
+/* Share controls */
 #shareDemo {
   display: inline-flex;
   align-items: center;
@@ -796,9 +357,7 @@ header .wrap > .line {
   border-color: #006c68;
   padding: 6px 12px;
 }
-#shareDemo:hover {
-  background: #10465c;
-}
+#shareDemo:hover { background: #10465c; }
 #shareBox {
   width: min(440px, 92vw);
   color: #14374c;
@@ -807,13 +366,8 @@ header .wrap > .line {
   padding: 20px;
   box-shadow: 0 12px 56px #09283a40;
 }
-#shareBox::backdrop {
-  background: #0b283d75;
-}
-#shareBox p {
-  font-size: 14px;
-  margin: 9px 0;
-}
+#shareBox::backdrop { background: #0b283d75; }
+#shareBox p { font-size: 14px; margin: 9px 0; }
 #shareURL {
   width: 100%;
   padding: 10px;
@@ -821,10 +375,7 @@ header .wrap > .line {
   border-radius: 5px;
   margin: 6px 0 16px;
 }
-#copyLink {
-  background: #006c68;
-  color: white;
-}
+#copyLink { background: #006c68; color: white; }
 #sourceFiles {
   display: flex;
   flex-wrap: wrap;
@@ -835,78 +386,9 @@ header .wrap > .line {
   font-weight: 500;
   padding: 4px 7px;
 }
-#sourceFiles button[aria-pressed='true'] {
-  background: #006c68;
-  color: white;
-}
-@media (max-width: 980px) {
-  #dash #tip {
-    order: 4;
-  }
-  #dash #downloads {
-    order: 3;
-  }
-  #dash #downloads a {
-    font-size: 12px;
-  }
-  #sourceFiles button {
-    font-size: 12px;
-  }
-}
+#sourceFiles button[aria-pressed='true'] { background: #006c68; color: white; }
 
-/* Let the code scroll inside the panel, including after Run reveals its output. */
-#work #editor {
-  min-height: 145px;
-}
-@media (max-width: 980px) {
-  #work #steps {
-    gap: 4px;
-    padding: 6px;
-  }
-  #work #steps small,
-  #work #steps .purpose {
-    display: none;
-  }
-  #work #steps button {
-    padding: 5px 4px;
-  }
-  #work #out {
-    max-height: clamp(72px, 13dvh, 118px);
-  }
-  #work #editor {
-    min-height: 120px;
-  }
-}
-@media (min-width: 981px) {
-  #work #editor {
-    min-height: 310px;
-  }
-}
-@media (min-width: 981px) and (max-height: 900px) {
-  #work #steps {
-    gap: 3px;
-    padding: 5px;
-  }
-  #work #steps .purpose,
-  #work #steps small {
-    display: none;
-  }
-  #work #steps button {
-    padding: 4px;
-  }
-  #work #about {
-    line-height: 1.3;
-    padding-bottom: 5px;
-  }
-  #work #out {
-    max-height: 78px;
-  }
-}
-
-/* Common navigation and method guide for both technical workflows. */
-header .wrap > .line {
-  min-height: 40px;
-}
+/* Workflow, source links and documentation */
 .cross {
   display: flex;
   gap: 7px 16px;
@@ -914,13 +396,8 @@ header .wrap > .line {
   align-items: center;
   margin-left: auto;
 }
-.cross a {
-  text-decoration: none;
-  font-size: 13px;
-}
-.cross a:hover {
-  text-decoration: underline;
-}
+.cross a { text-decoration: none; font-size: 13px; }
+.cross a:hover { text-decoration: underline; }
 .workflow {
   margin: 2px 0 5px;
   padding: 0 12px;
@@ -939,201 +416,200 @@ header .wrap > .line {
   gap: 3px 12px;
   cursor: pointer;
 }
-.workflow summary span {
-  font-weight: 600;
-}
-.workflow summary b {
-  font-size: 13px;
-  color: #005d5a;
-}
-.workflow summary b::after {
-  content: ' +';
-}
-.workflow[open] summary b::after {
-  content: ' −';
-}
+.workflow summary span { font-weight: 600; }
+.workflow summary b { font-size: 13px; color: #005d5a; }
+.workflow summary b::after { content: ' +'; }
+.workflow[open] summary b::after { content: ' −'; }
 .stageList {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 15px;
   margin: 12px 0;
 }
-.stageList > div {
-  border-top: 1px solid #b5cdcd;
-}
+.stageList > div { border-top: 1px solid #b5cdcd; }
 .stageList h3 {
   margin: 8px 0 4px;
   color: #113e56;
   font-size: 15px;
 }
-.workflow p {
-  color: #2c5362;
-  margin: 4px 0 6px;
+.workflow p { color: #2c5362; margin: 4px 0 6px; }
+.workflow .atlasLinks { font-size: 13px; }
+.workflow .step { font-weight: 650; }
+#match:empty { display: none; }
+#methodBar { display: none; }
+#implementation h3 { display: none; }
+#implementation dl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px 12px;
+  margin: 6px 0 9px;
 }
-.workflow .atlasLinks {
+#implementation dl div {
+  border-top: 1px solid #b5cdcd;
+  padding-top: 4px;
+  overflow-wrap: anywhere;
+}
+#implementation dt { font-size: 12px; color: #365668; }
+#implementation dd {
   font-size: 13px;
-}
-.workflow .step {
   font-weight: 650;
+  margin: 0;
 }
-#match:empty {
-  display: none;
+button, nav a, #methodPicker, #match button {
+  font-family: 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
 }
-#work {
-  --pane: max(515px, calc(100dvh - 211px));
+header .wrap { padding-block: 3px; }
+#atlasMethod {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-size: 13px;
+  text-underline-offset: 3px;
 }
-#dash {
-  min-height: 36px;
+#rightTools:not(:has(button, select, a)) { display: none; }
+#work #sourceFiles button { min-height: 26px; }
+#implementation p { margin: 4px 0; }
+#bar, #bar .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
 }
-@media (max-width: 980px) {
-  header .wrap > .line {
-    min-height: unset;
-    padding: 3px 0;
-  }
-  .cross {
-    margin-left: 0;
-  }
-  #dash {
-    min-height: unset;
-  }
-  #work {
-    --pane: max(450px, calc(100dvh - 258px));
-  }
-  #dash #tip {
-    font-size: 13px;
-    flex-basis: 100%;
-  }
-  #work .paneTitle {
-    padding: 5px;
-  }
-  #scale li span:last-child:before {
-    content: none;
-  }
+#bar .tools button { min-height: 32px; }
+#steps button.edited::after {
+  content: ' •';
+  color: #b24a12;
+  font-size: 16px;
+  line-height: 1;
 }
-@media (max-width: 600px) {
-  #work {
-    --pane: max(440px, calc(100dvh - 311px));
-  }
-  .cross a,
-  .workflow summary span {
-    font-size: 13px;
-  }
-  .workflow {
-    padding: 0 9px;
-  }
-  #dash h2 {
-    flex: 1;
-  }
-  #dash #downloads {
-    margin-right: auto;
-    margin-left: 0;
-  }
-  #dash #tip {
-    font-size: 12px;
-  }
-  #shareDemo {
-    font-size: 13px;
-  }
-  #work #steps button {
-    font-size: 12px;
-  }
+#steps button.edited[aria-pressed='true']::after { color: #ffd68f; }
+#tip:not([hidden]) {
+  margin: 3px 4px 6px;
+  color: #23465a;
+  font-size: 14px;
+  line-height: 1.35;
+  padding: .38rem .7rem;
+  background: #eaf5f4;
+  border-left: 3px solid #087770;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+  display: block;
+}
+#tip strong { color: #075d59; margin-right: .65rem; }
+#tip .techDocs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .22rem .8rem;
+  max-width: 100%;
+  margin-left: 1rem;
+  font-weight: 600;
+  align-items: baseline;
+}
+#tip .techDocs a {
+  color: #006863;
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
-@media (max-width: 600px) {
-  .cross {
-    gap: 4px 12px;
-  }
-  .cross a {
-    font-size: 12px;
-  }
-  .workflow summary {
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 600px) {
-  .workflow:not([open]) summary span,
-  #dash #tip {
-    display: none;
-  }
-  .workflow summary {
-    min-height: 35px;
-  }
-  .cross {
-    gap: 4px 10px;
-  }
-  .cross a {
-    font-size: 12px;
-  }
-  #work {
-    --pane: max(490px, calc(100dvh - 235px));
-  }
-  #shareURL {
-    font-size: 16px;
-  }
-  nav a {
-    min-height: 37px;
-    display: grid;
-    place-items: center;
-  }
-}
-
-/* Let the report take the larger share. Keep both single-pane states intact. */
 @media (min-width: 981px) {
+  #work #editor { min-height: 310px; }
   #work[data-view='both'] {
     grid-template-columns: clamp(300px, 27%, 440px) 32px minmax(0, 1fr);
   }
   #work.report[data-view='both'] {
     grid-template-columns: clamp(290px, 25%, 420px) 32px minmax(0, 1fr);
   }
-  #work[data-view='both'] #steps button {
-    overflow-wrap: anywhere;
-    min-width: 0;
+  #work[data-view='both'] #steps button { overflow-wrap: anywhere; min-width: 0; }
+  #work[data-view='both'] #sourceFiles { min-width: 0; }
+  #work[data-view='both'] #sourceFiles button { font-size: 12px; padding: 4px 6px; }
+  main { padding: 4px 10px; }
+  .workflow:not([open]) {
+    float: right;
+    margin: 0 0 0 8px;
+    padding: 0 10px;
   }
-  #work[data-view='both'] #sourceFiles {
-    min-width: 0;
+  .workflow:not([open]) summary { min-height: 30px; padding: 3px 0; }
+  .workflow:not([open]) summary span { display: none; }
+  #dash {
+    min-height: 32px;
+    margin: 0 0 4px;
+    flex-wrap: nowrap;
   }
-  #work[data-view='both'] #sourceFiles button {
-    font-size: 12px;
+  #dash h2 { font-size: 15px; line-height: 1.25; }
+  #shareDemo { padding: 4px 10px; min-height: 31px; }
+  nav {
+    margin-bottom: 4px;
+    clear: both;
+    grid-template-columns: 0.94fr 0.9fr 1fr 1.1fr 1.5fr;
+  }
+  nav a {
     padding: 4px 6px;
+    min-height: 30px;
+    gap: 6px;
   }
+  #work .paneTitle { gap: 4px; }
+  #work .paneTitle > #sourceLabel { display: none; }
+  #work[data-view='notebook'] { --pane: max(395px, calc(100dvh - 146px)); }
+  #work:not([data-view='notebook']) { --pane: max(395px, calc(100dvh - 201px)); }
 }
-#methodBar {
-  display: none;
+
+@media (min-width: 981px) and (max-width: 1450px) {
+  header .wrap > .line { align-content: center; }
 }
+
+@media (min-width: 981px) and (max-height: 900px) {
+  #work #steps { gap: 3px; padding: 5px; }
+  #work #steps .purpose, #work #steps small { display: none; }
+  #work #steps button { padding: 4px; }
+  #work #about { line-height: 1.3; padding-bottom: 5px; }
+  #work #out { max-height: 78px; }
+}
+
 @media (max-width: 980px) {
-  header .wrap {
-    padding-block: 5px;
+  #work { --pane: max(350px, calc(100dvh - 94px)); }
+  .tools { gap: 12px; }
+  #learn { padding: 14px; }
+  #match span { font-size: 12px; }
+  .paneTitle > span { display: none; }
+  .paneTitle { justify-content: space-between; }
+  #downloads { font-size: 12px; }
+  header h1 { font-size: clamp(14px, 3.8vw, 17px); }
+  #work #steps > div:has(.purpose) {
+    grid-template-columns: repeat(auto-fit, minmax(min(88px, 100%), 1fr));
   }
-  header h1 {
-    font-size: clamp(15px, 4.2vw, 18px);
+  #dash { gap: 4px 8px; align-content: center; }
+  #dash h2 { font-size: 15px; }
+  header .wrap > .line {
+    align-content: center;
+    padding: 0;
+    gap: 2px 6px;
   }
-  nav,
-  #dash h2,
-  #dash #tip,
-  #methodBar .workflow summary span {
-    display: none;
-  }
+  #dash #downloads { order: 3; margin-bottom: 5px; }
+  #dash #downloads a { font-size: 12px; }
+  #sourceFiles button { font-size: 12px; }
+  #work #steps { gap: 4px; padding: 6px; }
+  #work #steps small, #work #steps .purpose { display: none; }
+  #work #steps button { padding: 5px 4px; }
+  #work #out { max-height: clamp(72px, 13dvh, 118px); }
+  .cross { margin-left: 0; }
+  #work .paneTitle { padding: 5px; }
+  nav, #dash h2, #methodBar .workflow summary span { display: none; }
   #methodBar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 6px;
-    align-items: start;
-    margin-bottom: 5px;
-  }
-  #methodPicker,
-  #methodBar summary,
-  #methodBar #shareDemo {
-    min-height: 42px;
+    gap: 4px;
+    margin-bottom: 4px;
+    align-items: center;
   }
   #methodPicker {
     width: 100%;
-    font: 600 16px system-ui;
     background: #143d52;
     color: white;
     border: 1px solid #143d52;
     border-radius: 6px;
-    padding: 0 6px;
+    font: 600 16px/1.2 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+    height: 40px;
+    padding: 2px 5px;
   }
   #methodBar #shareDemo {
     grid-column: 3;
@@ -1148,321 +624,80 @@ header .wrap > .line {
     padding: 0 9px;
     border: none;
   }
-  #methodBar .workflow[open] {
-    grid-column: 1/-1;
-    grid-row: 2;
-  }
-  #methodBar .workflow summary {
-    justify-content: center;
-  }
-  #methodBar .workflow[open] summary {
-    justify-content: flex-start;
-  }
-  #methodBar .cross {
-    justify-content: flex-start;
-    gap: 5px 12px;
-  }
+  #methodBar .workflow[open] { grid-column: 1/-1; grid-row: 2; }
+  #methodBar .workflow summary { justify-content: center; }
+  #methodBar .workflow[open] summary { justify-content: flex-start; }
+  #methodBar .cross { justify-content: flex-start; gap: 5px 12px; }
   #methodBar .cross a {
     color: #005d5a;
     font-size: 13px;
     padding: 5px 0;
   }
-  #methodBar #match {
-    margin: 5px 0;
-    gap: 4px;
+  #methodBar #match { margin: 5px 0; gap: 4px; }
+  #methodBar #match button { min-height: 36px; }
+  #dash:not(:has(#downloads:not([hidden]))) { display: none; }
+  #work #rightTools:has(button, select, a) { min-height: 40px; }
+  #implementation h3 { display: block; margin: 6px 0; }
+  #implementation dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #atlasMethod { font-size: 12px; }
+  #methodBar #shareDemo, #methodBar summary, #methodPicker { min-height: 38px; }
+  main { padding: 4px; }
+  #work[data-view='notebook'] { --pane: max(350px, calc(100dvh - 100px)); }
+  #tip:not([hidden]) { font-size: 13px; }
+  #work:not([data-view='notebook']) { --pane: max(350px, calc(100dvh - 208px)); }
+  #tip .techDocs {
+    display: flex;
+    margin: .35rem 0 0;
+    gap: .4rem .8rem;
   }
-  #methodBar #match button {
-    min-height: 36px;
-  }
-  #dash:not(:has(#downloads:not([hidden]))) {
-    display: none;
-  }
-  #dash #downloads {
-    margin-bottom: 5px;
-  }
-  #work {
-    --pane: max(420px, calc(100dvh - 106px));
-  }
-  #work[data-view='result'] #rightTools:not(:has(button, select, a)) {
-    display: none;
-  }
-  #work #rightTools:has(button, select, a) {
-    min-height: 40px;
-    height: auto;
-  }
-}
-@media (max-width: 365px) {
-  #methodBar {
-    gap: 4px;
-  }
-  #methodBar #shareDemo {
-    padding-inline: 7px;
-  }
-  #methodBar #shareDemo svg {
-    display: none;
-  }
+  #work #editor { min-height: 120px; }
 }
 
-/* Keep implementation metadata inside the existing collapsible guide. */
-#implementation h3,
-#implementation p {
-  display: none;
+@media (max-width: 860px) {
+  #scale { padding: 14px; }
+  #scale li { grid-template-columns: 1fr; gap: 4px; }
+  #scale .head { display: none; }
 }
-#implementation dl {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px 12px;
-  margin: 6px 0 9px;
+
+@media (max-width: 600px) {
+  #match { gap: 4px; font-size: 12px; }
+  #match button { padding: 4px 6px; font-size: 12px; }
+  .workflow summary span { font-size: 13px; }
+  .workflow { padding: 0 9px; }
+  #dash #downloads { margin-right: auto; margin-left: 0; }
+  #shareDemo { font-size: 13px; }
+  #work #steps button { font-size: 12px; }
+  .cross { gap: 4px 10px; }
+  .cross a { font-size: 12px; }
+  .workflow summary { font-size: 12px; min-height: 35px; }
+  .workflow:not([open]) summary span { display: none; }
+  #shareURL { font-size: 16px; }
 }
-#implementation dl div {
-  border-top: 1px solid #b5cdcd;
-  padding-top: 4px;
-  overflow-wrap: anywhere;
-}
-#implementation dt {
-  font-size: 12px;
-  color: #365668;
-}
-#implementation dd {
-  font-size: 13px;
-  font-weight: 650;
-  margin: 0;
-}
-@media (max-width: 980px) {
-  #implementation h3,
-  #implementation p {
-    display: block;
-    margin: 6px 0;
-  }
-  #implementation dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+
 @media (max-width: 540px) {
-  #implementation dl {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  #implementation dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #bar { padding: 6px 8px; }
+  #bar .tools { gap: 4px; }
+  #bar .tools button, #bar .tools a { font-size: 12px; padding: 5px; }
+  #bar .tools #run { padding-inline: 9px !important; }
 }
 
-/* The method guide holds the technical description. Reserve the pane for results. */
-body,
-button,
-nav a,
-#methodPicker,
-#match button {
-  font-family: 'Segoe UI', 'Liberation Sans', Arial, sans-serif;
+@media (max-width: 520px) {
+  h2 { font-size: 19px; }
+  .tools { font-size: 13px; }
 }
-header .wrap {
-  padding-block: 3px;
-}
-header .wrap > .line {
-  min-height: 31px;
-  gap: 4px 10px;
-}
-header h1 {
-  font-size: 18px;
-}
-#atlasMethod {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  font-size: 13px;
-  text-underline-offset: 3px;
-}
-#rightTools:not(:has(button, select, a)) {
-  display: none;
-}
-#work .paneTitle {
-  min-height: 28px;
-  padding-block: 4px;
-}
-#work #sourceFiles button {
-  min-height: 26px;
-}
-#work #divider {
-  padding-top: 5px;
-}
-#implementation p {
-  display: block;
-  margin: 4px 0;
-}
-#dash #tip {
-  display: none;
-}
-@media (min-width: 981px) {
-  main {
-    padding: 4px 10px;
-  }
-  .workflow:not([open]) {
-    float: right;
-    margin: 0 0 0 8px;
-    padding: 0 10px;
-  }
-  .workflow:not([open]) summary {
-    min-height: 30px;
-    padding: 3px 0;
-  }
-  .workflow:not([open]) summary span {
-    display: none;
-  }
-  #dash {
-    min-height: 32px;
-    margin: 0 0 4px;
-    flex-wrap: nowrap;
-  }
-  #dash h2 {
-    font-size: 15px;
-    line-height: 1.25;
-  }
-  #shareDemo {
-    padding: 4px 10px;
-    min-height: 31px;
-  }
-  nav {
-    margin-bottom: 4px;
-    clear: both;
-  }
-  nav a {
-    padding: 4px 6px;
-    min-height: 30px;
-  }
-  #work {
-    --pane: max(395px, calc(100dvh - 120px));
-  }
-  #work .paneTitle {
-    gap: 4px;
-  }
-  #work .paneTitle > #sourceLabel {
-    display: none;
-  }
-}
-@media (max-width: 980px) {
-  header h1 {
-    font-size: clamp(14px, 3.8vw, 17px);
-  }
-  header .wrap > .line {
-    padding: 0;
-    gap: 2px 6px;
-  }
-  #atlasMethod {
-    font-size: 12px;
-  }
-  #methodPicker {
-    font:
-      600 16px/1.2 'Segoe UI',
-      'Liberation Sans',
-      Arial,
-      sans-serif;
-    height: 40px;
-    padding: 2px 5px;
-  }
-  #methodBar #shareDemo,
-  #methodBar summary,
-  #methodPicker {
-    min-height: 38px;
-  }
-  #methodBar {
-    gap: 4px;
-    margin-bottom: 4px;
-    align-items: center;
-  }
-  main {
-    padding: 4px;
-  }
-  #work {
-    --pane: max(350px, calc(100dvh - 94px));
-  }
-  #work[data-view='notebook'] {
-    --pane: max(350px, calc(100dvh - 100px));
-  }
-}
+
 @media (max-width: 365px) {
-  header h1 {
-    font-size: 13.5px;
-  }
-  #methodPicker {
-    font-size: 15px;
-  }
+  #methodBar #shareDemo { padding-inline: 7px; }
+  #methodBar #shareDemo svg { display: none; }
+  header h1 { font-size: 13.5px; }
+  #methodPicker { font-size: 15px; }
 }
 
-/* Name the scope of each action and keep edited files visible. */
-#bar,
-#bar .tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-}
-#bar .tools {
-  min-width: 0;
-}
-#bar .tools button {
-  min-height: 32px;
-}
-#steps button.edited::after {
-  content: ' •';
-  color: #b24a12;
-  font-size: 16px;
-  line-height: 1;
-}
-#steps button.edited[aria-pressed='true']::after {
-  color: #ffd68f;
-}
-@media (max-width: 540px) {
-  #bar {
-    padding: 6px 8px;
-  }
-  #bar .tools {
-    gap: 4px;
-  }
-  #bar .tools button,
-  #bar .tools a {
-    font-size: 12px;
-    padding: 5px;
-  }
-  #bar .tools #run {
-    padding-inline: 9px !important;
+@media (forced-colors: active) {
+  #edit {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    background: Canvas;
   }
 }
-
-/* The format and the active calculation stay visible when the guide is closed. */
-#tip:not([hidden]) {
-  margin: 3px 4px 6px;
-  max-width: none;
-  color: #23465a;
-  font-size: 14px;
-  line-height: 1.35;
-}
-@media (min-width: 981px) {
-  nav {
-    grid-template-columns: 0.94fr 0.9fr 1fr 1.1fr 1.5fr;
-  }
-  nav a {
-    gap: 6px;
-  }
-  #tip:not([hidden]) + #work {
-    --pane: max(395px, calc(100dvh - 146px));
-  }
-}
-@media (max-width: 980px) {
-  #tip:not([hidden]) {
-    font-size: 13px;
-  }
-  #tip:not([hidden]) + #work {
-    --pane: max(350px, calc(100dvh - 139px));
-  }
-}
-
-#tip:not([hidden]) {
-  padding: .38rem .7rem;
-  background: #eaf5f4;
-  border-left: 3px solid #087770;
-  border-radius: 3px;
-  overflow-wrap: anywhere;
-}
-#tip strong { color: #075d59; margin-right: .65rem; }
-
-#dash #tip:not([hidden]), #tip:not([hidden]){display:block;white-space:normal;height:auto;max-height:none;overflow:visible}
-#tip .techDocs{display:inline-flex;flex-wrap:wrap;gap:.22rem .8rem;max-width:100%;margin-left:1rem;font-weight:600;align-items:baseline}
-#tip .techDocs a{color:#006863;text-decoration:underline;text-underline-offset:.18em}
-@media(max-width:980px){#tip .techDocs{display:flex;margin:.35rem 0 0;gap:.4rem .8rem}}

@@ -14,6 +14,7 @@ function sign(value) {
   return '';
 }
 function pct(value) {
+  if (!Number.isFinite(value)) return 'Unavailable';
   return sign(value) + value.toFixed(2) + '%';
 }
 function delta(value) {
@@ -75,8 +76,12 @@ function draw(code = $('place').value) {
     '',
     '#' + new URLSearchParams({ year: y, canton: c, place: code, rank: mode, sort, dir }),
   );
-  if (parent !== window && location.protocol === 'file:')
-    parent.postMessage({ type: 'offline-filters', params: location.hash.slice(1) }, '*');
+  if (parent !== window) {
+    const settings = { year: y, canton: c, place: code, rank: mode };
+    parent.postMessage({ type: 'bi-settings', settings }, targetOrigin);
+    if (location.protocol === 'file:')
+      parent.postMessage({ type: 'offline-filters', params: location.hash.slice(1) }, '*');
+  }
 
   const path = $('path');
   path.replaceChildren();
@@ -297,7 +302,7 @@ $('csv').onclick = () => {
   for (const row of visible) {
     const values = [];
     for (const key of Object.keys(cols)) {
-      if (key === 'growth') values.push(row.growth.toFixed(4));
+      if (key === 'growth') values.push(row.growth?.toFixed(4) ?? 'Unavailable');
       else values.push(row[key]);
     }
     lines.push(values.join(','));
@@ -319,6 +324,7 @@ $('reset').onclick = () => {
   history.replaceState(null, '', '#');
   restore();
 };
+const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
 async function start() {
   // The selected loader supplies exactly the same shape of data.
   data = await readSnapshot();
@@ -326,6 +332,11 @@ async function start() {
   if (data.length !== 100 || total(data, 2026) !== 690959)
     throw Error('Unexpected release');
   data.sort((a, b) => a.municipality.localeCompare(b.municipality));
+  if (parent !== window)
+    parent.postMessage(
+      { type: 'editor-data', format: 'INPUT_FORMAT', inputs: { data } },
+      targetOrigin,
+    );
   // 2011 supplies the baseline for the first change in 2012.
   const reportingYears = [];
   for (let year = 2026; year >= 2012; year--) reportingYears.push([String(year), year]);

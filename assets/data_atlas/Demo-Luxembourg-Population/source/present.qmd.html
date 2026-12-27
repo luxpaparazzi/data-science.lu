@@ -32,8 +32,11 @@ format:
 <span class="gh"># The panel combines panel.html, present.css and present.js for offline use.</span>
 from publish import panel
 
+<span class="gh"># Preserve the complete HTML fragment when Quarto processes Markdown.</span>
+print("~~~{=html}")
 print(panel())
-<span class="sb">```</span>
+print("~~~")
+```
 </pre>
   </article>
  </main>

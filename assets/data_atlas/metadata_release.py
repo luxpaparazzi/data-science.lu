@@ -259,7 +259,7 @@ def render_evidence(row):
   inline.append('<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl>'+''.join(text)+'</dl></section>')
  if row.get('implementation_links'):
   demos={p['id']:p for p in [D['applied_project']['demo_page'],*D['demo_pages']]}
-  inline.append('<div class="methodDest"><strong>Luxembourg Population demos</strong> '+ ' · '.join('<a href="'+esc('https://www.data-science.lu'+demos[x['page_id']]['public_path']+x['settings'])+'">'+esc(demos[x['page_id']]['name']+' · '+x['label'])+'</a>' for x in row['implementation_links'])+'</div>')
+  inline.append('<div class="methodDest"><strong>'+('Interactive demos' if any(x['page_id']=='self_service_bi_demo' for x in row['implementation_links']) else 'Luxembourg Population demos')+'</strong> '+ ' · '.join('<a href="'+esc('https://www.data-science.lu'+demos[x['page_id']]['public_path']+x['settings'])+'">'+esc(demos[x['page_id']]['name']+' · '+x['label'])+'</a>' for x in row['implementation_links'])+'</div>')
  if row['id']=='data_disciplines':
   inline.append('<details><summary>Workflow in text</summary><ol>'+''.join('<li>'+subject(x['target'],x['label'])+' · '+esc(x['activity'])+' ('+esc(x['contributors'])+')</li>'for x in D['workflow_map']['stage_definitions'])+'</ol></details>')
  if row['id']=='time_series_analysis':

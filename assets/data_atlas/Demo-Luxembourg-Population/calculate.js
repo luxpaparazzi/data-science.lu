@@ -1,64 +1,49 @@
-// The report loads local.js before this script so localResult also works offline.
-
-// Update the same dashboard whichever engine is active.
-async function calculate(run, peers, code, year, k, region, low) {
-  const queries = buildQueries(code, year, k, region, low);
-  let ranked, trend, winners;
-
-  if (run) {
-    // DuckDB reads Parquet. Submit the three reports together.
-    const ranking = run(queries.rankSQL);
-    const history = run(queries.trendSQL);
-    const leaders = run(queries.leadersSQL);
-    [ranked, trend, winners] = await Promise.all([ranking, history, leaders]);
-  } else {
-    // JavaScript reads JSON. The canton leaders require SQL.
-    [ranked, trend] = localResult(peers, code, year, k, low);
-  }
-
-  // Keep the SQL available for inspection in both modes.
-  return Object.assign({ ranked, trend, winners }, queries);
-}
-
+// SQL produces the report rows. The display selects and formats those rows.
 function buildQueries(code, year, k, region, low) {
-  // Rank neighbours together, even when the trend covers one place.
-  let group = '';
-  if (region) {
-    const canton = region.replaceAll("'", "''");
-    group = " WHERE canton = '" + canton + "'";
-  }
-  let filter = group;
-  if (code) filter = " WHERE code = '" + code + "'";
+  if (!['gain', 'rate', 'pop'].includes(k) ||
+      !Number.isInteger(year) || year < 2012 || year > 2026 ||
+      (code && !/^\d{4}$/.test(code))) throw Error('Invalid report selection');
 
-  let direction = 'DESC';
-  if (low) direction = 'ASC';
-  const rankSQL = `-- 1. Keep all years for each municipality.
+  // A local history should still rank the place against its whole canton.
+  const group = region ? " WHERE canton = '" + region.replaceAll("'", "''") + "'" : '';
+  const scope = code ? " WHERE code = '" + code + "'" : group;
+  const filter = scope ? ' FILTER (' + scope.trim() + ')' : '';
+  const direction = low ? 'ASC' : 'DESC';
+
+  const rankSQL = `-- Pair the January counts before filtering to one year.
 WITH years AS (
   SELECT code, municipality, canton, yr, residents AS pop,
-         -- 2. Match each row to its previous year.
          lag(residents) OVER (
            PARTITION BY code ORDER BY yr
          ) AS prior_pop
   FROM observations${group}
 )
--- 3. Calculate the change and its percentage.
 SELECT code, municipality, canton, pop, prior_pop,
        pop - prior_pop AS gain,
        100.0 * (pop - prior_pop) / prior_pop AS rate
 FROM years
--- Filter only after finding the previous year.
 WHERE yr = ${year}
--- 4. Rank peers using the selected measure.
 ORDER BY ${k} ${direction}, code`;
-  const trendSQL = `-- 1. Keep the chosen place, canton or country.
-SELECT yr, sum(residents)::INTEGER AS pop
-FROM observations${filter}
--- 2. Sum residents for each reference date.
-GROUP BY yr
--- 3. Put the earliest year first for the chart.
+
+  const trendSQL = `-- Sum first, then compare this scope with the previous January.
+WITH totals AS (
+  SELECT yr, sum(residents)${filter}::INTEGER AS pop,
+         sum(residents)::INTEGER AS national
+  FROM observations
+  GROUP BY yr
+), years AS (
+  SELECT *, lag(pop) OVER (ORDER BY yr) AS prior_pop,
+         lag(national) OVER (ORDER BY yr) AS prior_national
+  FROM totals
+)
+SELECT yr, pop, prior_pop, pop - prior_pop AS gain,
+       100.0 * (pop - prior_pop) / prior_pop AS rate,
+       100.0 * pop / national AS share,
+       100.0 * (national - prior_national) / prior_national AS national_rate
+FROM years
 ORDER BY yr`;
-  // This comparison deliberately includes every canton.
-  const leadersSQL = `-- 1. Pair the same place across two dates.
+
+  const leadersSQL = `-- Find one winner per canton, regardless of the local filters.
 WITH changes AS (
   SELECT a.canton, a.municipality, a.code,
          a.residents AS pop,
@@ -70,14 +55,30 @@ WITH changes AS (
     ON a.code = b.code AND b.yr = a.yr - 1
   WHERE a.yr = ${year}
 )
--- 2. Start a fresh ranking in each canton.
 SELECT canton, municipality, code, ${k} AS score
 FROM changes
 QUALIFY row_number() OVER (
   PARTITION BY canton
   ORDER BY ${k} DESC, municipality, code
 ) = 1
--- 3. Return only the 12 winners.
 ORDER BY canton`;
-  return { rankSQL, trendSQL, leadersSQL };
+
+  const totalsSQL = `-- Summarise every year for the whole comparison group.
+WITH changes AS (
+  SELECT yr, residents - lag(residents) OVER (
+           PARTITION BY code ORDER BY yr
+         ) AS gain
+  FROM observations${group}
+)
+SELECT yr,
+       count(*) FILTER (WHERE gain > 0)::INTEGER AS gained,
+       count(*) FILTER (WHERE gain < 0)::INTEGER AS declined,
+       count(*) FILTER (WHERE gain = 0)::INTEGER AS unchanged,
+       sum(greatest(gain, 0))::INTEGER AS added,
+       sum(greatest(-gain, 0))::INTEGER AS lost,
+       sum(gain)::INTEGER AS net
+FROM changes
+WHERE gain IS NOT NULL
+GROUP BY yr ORDER BY yr`;
+  return { rankSQL, trendSQL, leadersSQL, totalsSQL };
 }

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src blob:; style-src 'self'; base-uri 'none'; form-action 'none'"><title>calculation · Data Atlas</title><link rel="stylesheet" href="lab.css"><body><div class="controls"><label>Year <select id="year2"></select></label><label>Area <select id="area"><option value="">All cantons</option></select></label></div><details><summary>Setup · municipal counts</summary>Each function receives a list of integers from the selected rows of <a href="../sample_data/population_annual.csv" download>population_annual.csv</a>. The runner calls total(rows) inside a fresh worker. MicroPython runs locally with WebAssembly. Use a package-compatible environment such as Pyodide for Pandas or NumPy.</details><div class="cols"><div><h3>JavaScript</h3><details><summary>Highlighted original</summary><pre><span class="kd">function</span><span class="w"> </span><span class="nx">total</span><span class="p">(</span><span class="nx">rows</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">residents</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">rows</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">count</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">residents</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">count</span><span class="p">;</span>
+<span class="p">}</span></pre></details><textarea spellcheck="false" aria-label="JavaScript" rows="8" id="js">function total(rows) {
+  let count = 0;
+  for (const residents of rows) {
+    count += residents;
+  }
+  return count;
+}</textarea><button data-copy="js">Copy</button><output class="metric" id="jout"></output></div><div><h3>Python · MicroPython</h3><details><summary>Highlighted original</summary><pre><span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">rows</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">residents</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">+=</span> <span class="n">residents</span>
+    <span class="k">return</span> <span class="n">count</span></pre></details><textarea spellcheck="false" aria-label="Python · MicroPython" rows="8" id="py">def total(rows):
+    count = 0
+    for residents in rows:
+        count += residents
+    return count</textarea><button data-copy="py">Copy</button><output class="metric" id="pout"></output></div></div><div class="controls"><button id="go">Run both languages</button><button id="reset">Reset example</button></div><aside id="status" role="status">Ready to run</aside><p>STATEC DF_X021 · 1 January 2026 · All cantons should give 690,959 residents. Capellen should give 56,562.</p><p class="fine"><a href="notices.html" target="_blank" rel="noopener">Library licences</a></p><script src="calculation.js"></script><script src="runner.js"></script></body></html>

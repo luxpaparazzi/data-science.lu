@@ -1,8 +1,57 @@
+## v283 · Reader graphics and navigation
+
+Use the current catalogue and both reader layouts from this package. Follow SITEBUILDER.md for the two navigation labels. Keep existing routes, publication dates and downloadable artwork.
+
+## v276 · Wearables & Fitness Data
+
+Use the [v276 integration instructions](../SITEBUILDER.md) for the existing route, revised artwork, Garmin walkthrough, synthetic fixtures and six in-page explorers. Keep other providers’ code in the closing “Cloud API code by platform” disclosure. Omit code downloads and live requests. Earlier Wearables instructions are superseded.
+
+## v275 · Computing artwork
+
+Use the v275 handoff in root SITEBUILDER.md for the two display layouts, image maps, branded exports and corrected sharing metadata.
+
+## v273 · Further Reading
+
+Use the current catalogue and the reader as the reference for static HTML and client navigation. Earlier release notes below are historical. The 13 collections now hold 170 subjects. There are no additional public pages.
+
+1. For each collection render a compact linked index in topic order, then the practical bridge and the populated groups. Use each article ID for its fragment. Display the title and short body at all widths. Keep the optional context link visible. Put examples, tool access and product links in a separate closed disclosure. Keep any diagrams and industry comparisons with the example.
+2. Use native closed details for External resources, including the three anchored time-series sections and the directory. Below each annotated link or book section display escaped `reason` once. Preserve media columns, source titles, access labels and providers. Never force references open on a direct link, search, tool link, reload, Back or Forward. Open the owning collection and focus the article. Keep explicit bulk expansion available for the current session only. Ignore stored legacy open-resources preferences.
+3. Resolve the seven `further_aliases` before scroll restoration. Map each old fragment to its destination ID. For a main page use its canonical path, for another article use the owning collection path and fragment. Replace the old history entry. Retain the old collection URLs and the independent tool routes. Regenerate topic search, reverse links, overview references and the Time Series group links from the catalogue.
+4. Only the 12 collections with new learning outcomes receive 26.12.2026 revision dates. Publishing and the remaining navigation, reference and display changes are maintenance. All reading lists remain excluded from the blog. Keep prior IndexNow state and the normal semantic comparison. Do not send a bulk submission or reset hashes.
+5. Check the rebuilt site at 390 and 1380 px. Use quality-checks/verify-v273.py for the package, including retired bookmarks, keyboard toggling and Back. Test stat-further--glm, data-analysis-further--dynamic-regression and the old SQL and Python tool links. The former v254 auto-expansion expectation is superseded.
+
+## v272 · Web API and sensor examples
+
+Follow the v272 section of [SITEBUILDER.md](../SITEBUILDER.md) for updated downloads, flags and table layout.
+
+## v271 · Python and publishing
+
+Follow the current [sitebuilder checklist](../SITEBUILDER.md). Render implementation_sections on the Python introduction, preserve existing addresses, and add Polars after Pandas Advanced. Check the browser flags, delayed runtime loading, report download and direct link to #python-pyodide before deployment.
+
+## v270 · Web APIs and Home Assistant
+
+Use the v270 handoff in SITEBUILDER.md for both existing routes, fragment navigation, artwork, downloads and browser execution flags.
+
+## v267 · Computer Science & data
+
+Follow the v267 handoff in root SITEBUILDER.md for one new chapter, its scoped CSS, three content sections and sharing assets.
+
+## v266 · Sensor integration
+No new web routes or host-source patches. Follow the v266 section at the top of root SITEBUILDER.md for catalogue, renderer, explorer, downloadable bundle and acceptance checks. No live API actions or deployment were performed.
+
 # Host integration notes
 
-See the [v258 integration checklist](../SITEBUILDER.md) for the three local teaching interactions. Keep the existing DuckDB-Wasm demo, real SQL runtime and benchmark separate from the simulated column selection. Apply the three editorial decisions only against the verified deployment history.
+## v264
 
-Start with the [current sitebuilder handoff](../SITEBUILDER.md). It governs quotations, navigation, display preferences, Further Reading, tools, artwork and benchmarks. This folder contains host patches and complementary integration checks. Keep its files distinct from the public Atlas content tree. Preserve the existing host modules that are absent from this patch.
+Follow [SITEBUILDER.md](../SITEBUILDER.md) for Wearables & Fitness Data and Bidirectional Data Integration, the workload calculator, local source fixtures and catalogue-only crosslinks. Two new Atlas canonical articles (217 metadata records); no other editorial dates change. Run the package checks and browser tests with the specific sample files. The print edition is unchanged, and no production deployment or IndexNow submissions were made.
+
+## v263
+
+Follow [SITEBUILDER.md](../SITEBUILDER.md) for two new Atlas topics and the separately routed Smart Building Analytics study. This package contains the local reference reader, study, fixture files and artwork; no changes have been made to production, its repository, deployment or notifications. Historical counts below remain unchanged.
+
+## v262
+
+Follow [SITEBUILDER.md](../SITEBUILDER.md) for all 213 routes, the new Tools chapter, SQL Basics and the lazy browser examples. Copy browser-labs, sample_data, the matching reader assets and updated demo wrapper script together. Refresh both orientations of the Tools overview and the two social formats. Preserve the existing DuckDB integration and History navigation. Earlier release counts below are historical.
 
 ## Content change management, publication history and IndexNow
 
@@ -79,7 +128,7 @@ Update `atlas/atlas-share_test.js` to assert the visible controls and the outgoi
 
 - Use the supplied short question as the initial shared caption. Name the main subject and give a concrete reason to open the page. A good example is “How do you read a boxplot? What do the box, line and whiskers mean?” Avoid worked answers, formulas, generic invitations, unrelated examples and copied metadata. Keep descriptions of the image in the alt text.
 - Use one shared caption from `share.text` or `sharing.text` and the corresponding `preferred_hashtags`. Preserve the destination metadata for formatting, preview media, title and tag options. Keep site-generated copies and caches in sync. Test Copy link and one-click sharing on the Boxplot topic, a Further Reading page and both demos. Never post automatically.
-- Keep 210 canonical addresses and all 158 Further Reading anchors. The former roles URL is now an alias. Show the six forecasting links on the Chapter 11 opening. Respect their group label and reuse their Chapter 4 anchors. Refresh both orientations and the four link areas for Choosing a specialised chart. Use the reader’s search aliases and spelling normalisation. Test Boxplot, box plot, OLS and Data Analytics Lifecycle. Hide empty resource links.
+- Keep 212 canonical addresses and all 158 Further Reading anchors. The former roles URL is now an alias. Show the six forecasting links on the the Time Series chapter opening. Respect their group label and reuse their existing anchors. Refresh both orientations and the four link areas for Choosing a specialised chart. Use the reader’s search aliases and spelling normalisation. Test Boxplot, box plot, OLS and Data Analytics Lifecycle. Hide empty resource links.
 - Use the revised code and original outputs together. Refresh the example cache, BI and workflow notebook previews and print download. Confirm seven groups for the SQL filter of eight or more municipalities and both current and prior YTD values. A test with one missing municipality-year must flag the gap.
 - Before a release, compare claims, diagrams, example code, output, headings and linked references within and across chapters. Keep a single definition where possible and link to it. State the denominator, time window and direction of a difference consistently. Give each example a purpose specific to its topic.
 
@@ -88,7 +137,7 @@ Update `atlas/atlas-share_test.js` to assert the visible controls and the outgoi
 - Give each topic one menu home. Remove sidebar Related topics and Related lessons in every language and layout. Data Analytics is a direct chapter link with no disclosure. Use the independent five-box maps, introductory copy and the integrated hospital example. Retire the separate analytics example strip. Show each source once beside its statement.
 - Chapter 06 uses lesson_groups for sources, preparation and exploration. Use heading_target to make the EDA heading its own link without a duplicate child. Keep open_data_sdmx at its original URL. The Data Science Workflow retains data_analytics_lifecycle. Chapters 07, 08 and 09 are Data Modelling, Statistics and Data Visualization. Refresh search, menus, breadcrumb labels and static caches together.
 - The Atlas supports teaching as a reference book. Use chapter, section, topic and example in public copy. Use Application in tool comparisons. Keep external course titles and internal schema keys such as lesson_groups, lessons and share_lesson intact. Check text in navigation, layouts, accessibility labels, embeds, metadata, notebooks, downloads and print.
-- Follow the 12 chapters in catalogue order. Expect 210 canonical pages and 190 blog cards. Render Chapter 11 from landing_page and infographics, grouped by lesson_groups. Its 18 pages include the opening. Use five section headings with direct links. Use context_links for time_series_visualization within the chapter text only. Its menu home is Data Visualization (09). Keep discipline contributions separate from chapter navigation. Render purposes with Discipline and Contribution here. Keep reference_table and the two interactive plots with their static equivalents.
+- Follow the 14 chapters in catalogue order. Expect 212 canonical pages and 192 blog cards. Render the Time Series chapter from landing_page and infographics, grouped by lesson_groups. Its 18 pages include the opening. Use five section headings with direct links. Use context_links for time_series_visualization within the chapter text only. Its menu home is Data Visualization. Keep discipline contributions separate from chapter navigation. Render purposes with Discipline and Contribution here. Keep reference_table and the two interactive plots with their static equivalents.
 - Resolve page_aliases before the first render. Use permanent host redirects where supported. For a static host copy each metadata/aliases/ID.html to /data-atlas/ID/index.html. Preserve search and fragment values. Exclude aliases from the index, feed and sitemap. Test the six v241 paths below and the existing aliases.
   - series_fundamentals → time_series_analysis
   - series_statistics → temporal_dependence
@@ -108,11 +157,11 @@ Update `atlas/atlas-share_test.js` to assert the visible controls and the outgoi
 5. Use the quotation renderer specified in the current handoff for both initial and hydrated pages. Keep Atlas context outside the quotation and preserve the original linked credit.
 6. Verify both orientations, keyboard navigation, the Luxembourg project tabs, legacy time-series links and the menu order in the catalogue. Keep the updated date separated from the title. Invalidate cached metadata and old reader assets together when publishing.
 
-## Chapter 11 and existing host integration
+## the Time Series chapter and existing host integration
 
-1. The old Analysis submenu is now a chapter. Publish the entire package together, including time-series-graphs, portrait, worked-examples, sharable-infographs, png, sharing-artwork and metadata. Traverse all 12 chapters by order. Chapter 11 has id time-series, a landing page time_series_analysis, five navigation groups and 17 further articles. Keep Tools last. Preserve further_links.
+1. The old Analysis submenu is now a chapter. Publish the entire package together, including time-series-graphs, portrait, worked-examples, sharable-infographs, png, sharing-artwork and metadata. Traverse all 14 chapters by order. the Time Series chapter has id time-series, a landing page time_series_analysis, five navigation groups and 17 further articles. Keep Tools last. Preserve further_links.
    - Remove the old time_series_analysis → time_intelligence alias. Route the former /data-atlas/analysis_overview/#time_series_analysis fragment to /data-atlas/time_series_analysis/ in the client before first render. A server cannot see the fragment. Preserve the three existing routes time_intelligence, trend_time_series_analysis and time_series_forecasting as well as comparable_partial_months, time_series_regression and rolling_origin_validation.
-   - Rebuild all 210 canonical catalogue routes. Remove sidebar shortcuts. Use the supplied percentage hotspots for each orientation. Apply the SVG viewBox once. Keep the untrimmed download art. The original June forecast now follows its technical explanation as a worked example. Render formula_summary after time_series_anomalies, including its 13 rows and linked subjects.
+   - Rebuild all 212 canonical catalogue routes. Remove sidebar shortcuts. Use the supplied percentage hotspots for each orientation. Apply the SVG viewBox once. Keep the untrimmed download art. The original June forecast now follows its technical explanation as a worked example. Render formula_summary after time_series_anomalies, including its 13 rows and linked subjects.
 2. Use infographics.json schema 46 and the packaged atlas-reader.js and atlas-reader.css as the implementation reference. The opening map has distinct landscape and portrait hit areas. Show the supplied art, the nine workflow activities and the text links. Preserve the existing download paths and use separate social and Pinterest exports. Rebuild site search, related links, canonical heads and the sitemap together.
 3. Keep each topic in one place. Resolve context_links, lesson_groups, further_topics and study_links by ID. Include the three study_topics fragments on their owning topic. A link to Further Reading should open its disclosure and focus the existing card. Show credit fields on books and LinkedIn courses.
 4. The Luxembourg study keeps its current routes and results. The BI and DS/ML workflows link to the new topics. Copy both host and standalone demo pages. Keep the existing five methods, relative asset locations, notebook state, and the 36 project links. The eight applied steps now show how they relate to the general workflow.
@@ -137,7 +186,7 @@ Update `atlas/atlas-share_test.js` to assert the visible controls and the outgoi
 
 Python computes BI indicators and rankings, DS/ML scores, residuals, cluster summaries and all 18 alert thresholds, plus the maps in both reports. JS selects, formats and draws saved results. New options require a Python rebuild. Keep both QMD sources, indicators.py, ds/evaluation.py, quarto_metrics.py, the publishers and the shared dashboard in sync. From Demo-Luxembourg-Population run `python -B publish-density.py` and `python -B verify-rebuild.py --check-shipped` for source changes. The supplied HTML is ready to serve.
 
-Keep the How it works explanation visible before code at desktop and phone widths for every method. Preserve the JS preview label until DuckDB-Wasm starts. Publish both wrappers and all 30 source previews with the regenerated reports. Invalidate cached report and wrapper assets together. Test the DS/ML Quarto slider at 15% for 6 true positives and 16 false positives. Check the BI map against the same year and municipality in JS + JSON.
+Keep the method explanation in the outer demo page. Show saved rows for 05 before activation. Publish all 35 source previews with the regenerated reports and refresh the browser cache. Verify the DS/ML 15% threshold and the BI map for a matching year and municipality.
 
 Use this checklist together with [the demo and JupyterLite checklist](../Demo-Luxembourg-Population/SITEBUILDER.md). The standalone Atlas opens directly from the ZIP’s root `index.html`. The website has a separate static renderer, workers, cache and notebook distribution. Rebuild all of them from the same release.
 
@@ -190,7 +239,7 @@ For BI and DS/ML, check `?focusPlace=0204#compare-js` and the five fragments `#c
 Build both the hosted and offline reader from infographics.json. The hosted renderer also needs the following changes. Replace any hard-coded invitation to check a tutorial. Remove obsolete fallback labels in every language and rebuild the static pages. Preserve canonical paths and article IDs.
 
 - The product name opens the official site. Render overview_id as “Overview and resources” linking to the Further Reading article. Render a product’s lesson_id as “Full topic” linking to its main page. Use the same rule for all tables, pairs, cards and the directory. Include the product in the accessible name. Suppress self-links and duplicate targets. An article’s lesson_id remains its parent topic. Resolve only valid destinations. For DuckDB expose both its full SQL topic and the short reading entry.
-- Use kind tool_overview for product summaries. Present practice_prompt under “Try it”. Keep a prompt distinct from a worked solution. Supply or link the necessary inputs and identify where a result comes from. Provide the publisher’s name on external guides. Reserve an Atlas tutorial for an actual guided sequence with prerequisites, actions and a verifiable result on the destination page.
-- On direct links, clicks and reloads, expand the owning section and the requested article’s External resources. Target that disclosure by identity, independent of display order. Scroll to the article heading. Test Apache Superset, Metabase, DuckDB and paired tools on narrow and wide screens.
+- Use kind tool_overview for product summaries. Present practice_prompt under “Example”. Keep a prompt distinct from a worked solution. Supply or link the necessary inputs and identify where a result comes from. Provide the publisher’s name on external guides. Reserve an Atlas tutorial for an actual guided sequence with prerequisites, actions and a verifiable result on the destination page.
+- On direct links, clicks and reloads, expand only the owning section. Keep External resources closed. Target that disclosure by identity, independent of display order. Scroll to the article heading. Test Apache Superset, Metabase, DuckDB and paired tools on narrow and wide screens.
 - Render every explanation and quotation once. Follow the current sitebuilder handoff for the complete citation contract.
 - Review wording and link maintenance separately from educational changes. Preserve editorial dates and summaries for maintenance. No blog announcement or IndexNow submission follows solely from label changes, crosslinks, restored inputs from an existing example, source placement or reader behaviour. Evaluate new teaching material separately.

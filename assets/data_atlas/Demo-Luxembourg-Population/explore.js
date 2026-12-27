@@ -1,5 +1,10 @@
-// Use classic scripts for local files. The optional SQL worker still loads over HTTP(S).
+// Only a requested activation imports DuckDB. Local files keep their saved result.
 async function initialisePopulationMap() {
+  // The publisher appends the common map directory after the report scripts.
+  if (document.readyState === 'loading')
+    await new Promise((resolve) =>
+      document.addEventListener('DOMContentLoaded', resolve, { once: true }),
+    );
   function element(tag, ...content) {
     const node = document.createElement(tag);
     node.append(...content);
@@ -15,13 +20,16 @@ async function initialisePopulationMap() {
   const labels = { gain: 'Net change', rate: 'Growth rate', pop: 'Residents' };
   let currentSQL,
     run,
-    shape,
-    places,
     view = 'overview',
     low = false,
     zoom = false,
     seq = 0,
     exportRows;
+  const directory = JSON.parse($('density-data').textContent);
+  const shape = { paths: directory.paths, width: directory.mapWidth };
+  const places = directory.rows.map(({ code, canton, municipality }) => ({
+    code, canton, municipality,
+  }));
   function options(id, rows, selected) {
     const el = $(id);
     el.replaceChildren();
@@ -60,17 +68,15 @@ async function initialisePopulationMap() {
       year = +$('year').value,
       k = $('metric').value;
     // The canton defines the peers used for ranking.
-    const peers = [];
     const towns = [['', 'All municipalities']];
     for (const place of places) {
       if (region && place.canton !== region) continue;
-      peers.push(place);
       towns.push([place.code, place.municipality]);
     }
     options('town', towns, code);
     code = $('town').value;
     const name = code
-      ? peers.find((r) => r.code === code).municipality
+      ? places.find((r) => r.code === code).municipality
       : region
         ? 'Canton of ' + region
         : 'Luxembourg';
@@ -88,18 +94,22 @@ async function initialisePopulationMap() {
           zoom: zoom ? 1 : 0,
         }),
     );
-    const { ranked, trend, winners, rankSQL, trendSQL, leadersSQL } = await calculate(
-      run,
-      peers,
-      code,
-      year,
-      k,
-      region,
-      low,
-    );
+    // A cross-canton choice updates the canton and town in the same event.
+    // Wait for the final selection before sending any SQL to the worker.
+    await Promise.resolve();
     if (request !== seq) return;
-    currentSQL = { rankSQL, trendSQL, leadersSQL };
-    // Keep the lesson in sync with the SQL used by this report.
+    currentSQL = buildQueries(code, year, k, region, low);
+    const { rankSQL, trendSQL, leadersSQL, totalsSQL } = currentSQL;
+    let results;
+    if (run) {
+      results = await Promise.all([
+        run(rankSQL), run(trendSQL), run(leadersSQL), run(totalsSQL),
+      ]);
+      if (request !== seq) return;
+      const [ranked, trend, winners, totals] = results;
+      if (!ranked.length || trend.length !== 16 || winners.length !== 12 || totals.length !== 15)
+        throw Error('Unexpected shape of the population results.');
+    }
     if (parent !== window) {
       if (offline)
         parent.postMessage(
@@ -109,9 +119,7 @@ async function initialisePopulationMap() {
       parent.postMessage(
         {
           type: 'atlas-queries',
-          rankSQL,
-          trendSQL,
-          leadersSQL,
+          ...currentSQL,
           active: !!run,
           code,
           year,
@@ -122,107 +130,78 @@ async function initialisePopulationMap() {
         offline ? '*' : location.origin,
       );
     }
-    $('sql').textContent = [rankSQL, trendSQL, leadersSQL].join(';\n\n') + ';';
-    $('winners').hidden = !winners;
-    if (winners) {
-      $('winnerTitle').textContent = 'Canton leaders · ' + labels[k] + ' · ' + year;
-      $('winnerRows').replaceChildren();
-      for (const r of winners) {
-        const tr = document.createElement('tr');
-        const button = document.createElement('button');
-        button.dataset.id = r.code;
-        button.textContent = r.municipality;
-        for (const value of [r.canton, button, show(r.score, k)]) {
-          const cell = document.createElement('td');
-          cell.append(value);
-          tr.append(cell);
-        }
-        $('winnerRows').append(tr);
-      }
-    }
-    const position = year - 2011,
-      pop = trend[position].pop,
-      prior = trend[position - 1].pop,
-      gain = pop - prior;
-    const rate = (gain * 100) / prior;
-    // The baseline has no previous year, so detail starts at index 1.
-    const historyRows = [];
-    for (let i = 1; i < trend.length; i++) {
-      const yearRow = Object.assign({}, trend[i]);
-      yearRow.prior_pop = trend[i - 1].pop;
-      yearRow.gain = yearRow.pop - yearRow.prior_pop;
-      yearRow.rate = (100 * yearRow.gain) / yearRow.prior_pop;
-      historyRows.push(yearRow);
-    }
-    const selected = [];
-    let gained = 0,
-      declined = 0,
-      added = 0,
-      lost = 0;
-    let rank = 0;
-    for (const place of ranked) {
-      if (place.gain > 0) {
-        gained++;
-        added += place.gain;
-      }
-      if (place.gain < 0) {
-        declined++;
-        lost -= place.gain;
-      }
-      if (!code || place.code === code) selected.push(place);
-      if (place.code === code) rank = ranked.indexOf(place) + 1;
-    }
+    if (!run) return;
+    const [ranked, trend, winners, totals] = results;
+    $('sql').textContent = Object.values(currentSQL).join(';\n\n') + ';';
+    const selection = { code, name, year, region, k };
+    const selected = code ? ranked.filter((row) => row.code === code) : ranked;
+    const annual = trend.find((row) => row.yr === year);
+    const peers = totals.find((row) => row.yr === year);
+    $('report').hidden = false;
+    renderHeadlines(selection, annual, peers, ranked);
+    renderTitles(selection);
+    renderLeaders(winners, k, year);
+    renderMap(selection, ranked);
+    renderRanking(ranked, code, k);
+    renderTrend(trend, year);
+    renderTable(selected, trend, year, name);
+    $('status').hidden = true;
+    $('firstView').hidden = true;
+    $('viewOptions').hidden = false;
+  }
 
-    function totals(title, value, note, tone = '') {
+  function renderLeaders(winners, k, year) {
+    $('winners').hidden = false;
+    $('winnerTitle').textContent = 'Canton leaders · ' + labels[k] + ' · ' + year;
+    const rows = winners.map((place) => {
+      const button = element('button', place.municipality);
+      button.dataset.id = place.code;
+      return element(
+        'tr',
+        element('td', place.canton),
+        element('td', button),
+        element('td', show(place.score, k)),
+      );
+    });
+    $('winnerRows').replaceChildren(...rows);
+  }
+
+  function renderHeadlines({ code, region, k, name, year }, annual, peers, ranked) {
+    const { pop, prior_pop: prior, gain, rate, share, national_rate } = annual;
+    const { gained, declined, unchanged, added, lost, net } = peers;
+    const rank = ranked.findIndex((place) => place.code === code) + 1;
+    function card(title, value, note, tone = '') {
       const number = element('b', value);
       number.className = tone;
       return element('article', title, number, note);
     }
     const color = gain < 0 ? 'neg' : 'pos';
     $('kpi').replaceChildren(
-      totals('Residents', fmt(pop), '1 January ' + year),
-      totals('Net change', signed(gain), 'Since ' + (year - 1), color),
-      totals('Annual growth', percent(rate), 'From ' + fmt(prior), color),
+      card('Residents', fmt(pop), '1 January ' + year),
+      card('Net change', signed(gain), 'Since ' + (year - 1), color),
+      card('Annual growth', percent(rate), 'From ' + fmt(prior), color),
       code
-        ? totals(
+        ? card(
             'Canton rank',
             rank + ' / ' + ranked.length,
             (low ? 'Lowest ' : 'Highest ') + labels[k].toLowerCase(),
           )
-        : totals('Gained residents', gained + ' / ' + ranked.length, 'Municipalities'),
+        : card('Gained residents', gained + ' / ' + ranked.length, 'Municipalities'),
     );
-    const unchanged = ranked.length - gained - declined;
-    const national = places.reduce((sum, r) => sum + r['y' + year], 0);
-    const previous = places.reduce((sum, r) => sum + r['y' + (year - 1)], 0);
-    const comparisonScope = region ? 'Canton of ' + region : 'Luxembourg';
+    const scope = region ? 'Canton of ' + region : 'Luxembourg';
+    const noun = gained === 1 ? 'municipality' : 'municipalities';
+    const national = region
+      ? ` ${name} accounts for ${share.toFixed(2)}% of residents nationwide. ` +
+        `National growth was ${percent(national_rate)}.`
+      : '';
     $('summary').textContent =
-      comparisonScope +
-      ' · ' +
-      gained +
-      (gained === 1
-        ? ' municipality gained residents, '
-        : ' municipalities gained residents, ') +
-      declined +
-      ' lost residents and ' +
-      unchanged +
-      (unchanged === 1 ? ' was' : ' were') +
-      ' unchanged. ' +
-      'Gains of ' +
-      fmt(added) +
-      ' and losses of ' +
-      fmt(lost) +
-      ' give a net change of ' +
-      signed(added - lost) +
-      '.' +
-      (region
-        ? ' ' +
-          name +
-          ' accounts for ' +
-          ((pop * 100) / national).toFixed(2) +
-          '% of residents nationwide. National growth was ' +
-          percent((100 * (national - previous)) / previous) +
-          '.'
-        : '');
+      `${scope} · ${gained} ${noun} gained residents, ${declined} lost residents and ` +
+      `${unchanged} ${unchanged === 1 ? 'was' : 'were'} unchanged. ` +
+      `Gains of ${fmt(added)} and losses of ${fmt(lost)} give a net change of ` +
+      `${signed(net)}.${national}`;
+  }
+
+  function renderTitles({ name, year, code, k, region }) {
     $('scope').textContent = name + ' · ' + year;
     $('panels').className = 'grid ' + view;
     for (const b of $('tabs').children) b.classList.toggle('on', b.value === view);
@@ -247,9 +226,9 @@ async function initialisePopulationMap() {
           : 'Largest gains'
         : (low ? 'Lowest ' : 'Highest ') + labels[k].toLowerCase();
     $('rankTitle').textContent = rankName + ' · ' + (region || 'national');
-    $('maptitle').textContent = labels[k] + ' · ' + year;
-    const dict = new Map();
-    for (const place of ranked) dict.set(place.code, place);
+  }
+
+  function mapScale(k) {
     const bins =
       k === 'rate'
         ? [-1, 0, 1, 2, 4]
@@ -275,6 +254,14 @@ async function initialisePopulationMap() {
       return element('span', marker, label);
     });
     $('legend').replaceChildren(...legend);
+    return fill;
+  }
+
+  function renderMap({ code, year, k, region }, ranked) {
+    const fill = mapScale(k);
+    $('maptitle').textContent = labels[k] + ' · ' + year;
+    const dict = new Map();
+    for (const place of ranked) dict.set(place.code, place);
     const tip = (r) =>
       r.municipality + ' · ' + show(r[k], k) + ' · ' + fmt(r.pop) + ' residents';
     const base = code ? tip(dict.get(code)) : 'Select a municipality to update the report.';
@@ -340,6 +327,9 @@ async function initialisePopulationMap() {
         [left, topEdge, right - left, bottom - topEdge].join(' '),
       );
     }
+  }
+
+  function renderRanking(ranked, code, k) {
     // Keep the full set for the map and totals. Restrict only the bar chart.
     const leaders = ranked
       .filter((r) => k !== 'gain' || (low ? r.gain < 0 : r.gain > 0))
@@ -366,6 +356,9 @@ async function initialisePopulationMap() {
       return button;
     });
     $('bars').replaceChildren(...buttons);
+  }
+
+  function renderTrend(trend, year) {
     let top = 0;
     for (const yearRow of trend) top = Math.max(top, yearRow.pop);
     $('caption').textContent = 'Choose a year to compare it with the previous January.';
@@ -385,6 +378,9 @@ async function initialisePopulationMap() {
       return button;
     });
     $('trend').replaceChildren(...historyButtons);
+  }
+
+  function renderTable(selected, trend, year, name) {
     const detail = view === 'detail';
     $('tableTitle').textContent = detail
       ? 'Year-by-year comparison · ' + name
@@ -403,7 +399,7 @@ async function initialisePopulationMap() {
     $('head').replaceChildren(
       element('tr', ...headers.map((title) => element('th', title))),
     );
-    const list = detail ? historyRows.reverse() : selected;
+    const list = detail ? trend.slice(1).reverse() : selected;
     const records = list.map((row) => {
       const button = element('button', detail ? row.yr : row.municipality);
       if (detail) button.dataset.year = row.yr;
@@ -431,10 +427,8 @@ async function initialisePopulationMap() {
         row.rate.toFixed(4),
       ]);
     }
-    $('status').hidden = true;
-    $('firstView').hidden = true;
-    $('report').hidden = false;
   }
+
   $('winners').ontoggle = () => {
     if (run && $('winners').open && parent !== window)
       parent.postMessage({ type: 'atlas-leaders' }, location.origin);
@@ -509,179 +503,75 @@ async function initialisePopulationMap() {
     $('message').textContent = phase;
   }
 
-  // Keep the verified connection available for comparisons during this visit.
-  let readyQuery;
-  async function switchMode(useSQL) {
-    const b = $('activate');
-    run = useSQL ? readyQuery : null;
-    await window.checkDensitySQL(run);
-    await draw($('town').value);
-    $('activeMode').textContent = useSQL ? 'DuckDB SQL mode' : 'JS mode';
-    $('hint').textContent = 'Both engines are ready. Switching keeps your selection.';
-    $('reason').textContent = useSQL
-      ? 'SQL now calculates the rankings and trends from Parquet. JS draws the charts. Open Canton leaders below to compare all 12 cantons.'
-      : 'JS now calculates the figures from JSON. The SQL preview follows your filters.';
+  const button = $('activate');
+  if (offline || typeof DecompressionStream !== 'function') {
+    button.hidden = true;
     $('costNote').hidden = true;
-    $('winnerLink').hidden = !useSQL;
-    $('message').textContent = 'The two datasets match across all 1,600 observations.';
-    $('sqlHeading').textContent = useSQL
-      ? 'Active SQL and measure definitions'
-      : 'Equivalent SQL and measure definitions';
-    b.textContent = useSQL ? 'Switch to JS' : 'Switch to DuckDB SQL';
-    b.disabled = false;
+    $('hint').textContent = offline
+      ? 'Open this page over HTTP or HTTPS to run SQL.'
+      : 'Running SQL requires a browser that can decompress gzip streams.';
   }
-  const loadLabel = 'Load DuckDB SQL · 9.18 MB engine';
-  if (offline) {
-    $('activate').hidden = true;
-    $('activeMode').textContent = 'Offline · JS';
-    $('hint').textContent = 'The map, rankings and filters use the saved population data.';
-    $('reason').textContent =
-      'DuckDB SQL requires HTTP or HTTPS for the browser worker. The SQL below is a preview.';
-    $('costNote').hidden = true;
-  } else if (typeof DecompressionStream !== 'function') {
-    $('activate').hidden = true;
-    $('costNote').textContent =
-      'This browser cannot unpack DuckDB. The JS map and its filters remain available.';
-    $('reason').textContent =
-      'Use a browser with gzip stream support to run the SQL examples.';
-  }
-  $('activate').textContent = loadLabel;
-  $('activate').onclick = async () => {
-    const b = $('activate');
-    b.disabled = true;
-    b.textContent = 'Starting SQL…';
+
+  // The parent and the report button share one in-flight activation.
+  let activation;
+  async function activate() {
+    if (button.hidden) throw Error($('hint').textContent);
+    button.disabled = true;
+    button.textContent = 'Starting SQL…';
+    let db;
     try {
-      if (readyQuery) {
-        await switchMode(!run);
-        return;
-      }
       update({ phase: 'Loading the SQL client' });
-      // Only this explicit action imports the database client.
       const { connect } = await import('./query.js');
-      const db = await connect(update);
-      const check = await db.query(
-        'SELECT code, yr, residents FROM observations ORDER BY code, yr',
-      );
-      const match = new Map(places.map((r) => [r.code, r]));
-      if (
-        check.length !== 1600 ||
-        check.some((r) => match.get(r.code)?.['y' + r.yr] !== r.residents)
-      )
-        throw Error('Snapshots differ');
-      // draw() passes this function to calculate.js instead of using local.js.
-      readyQuery = db.query;
-      await switchMode(true);
-      $('meter').hidden = true;
-    } catch (e) {
-      console.warn(e);
+      db = await connect(update);
+      run = db.reportQuery;
+      await window.checkDensitySQL(run);
+      await draw($('town').value);
+      $('activeMode').textContent = 'DuckDB SQL active';
+      $('hint').textContent = 'The report uses local Parquet files.';
+      $('costNote').hidden = true;
+      $('winnerLink').hidden = false;
+      $('message').textContent = '';
+      button.hidden = true;
+      return run;
+    } catch (error) {
+      db?.close();
+      $('density-comparison').hidden = true;
+      $('report').hidden = true;
       run = null;
-      readyQuery = null;
-      refresh();
-      b.disabled = false;
-      b.textContent = 'Retry SQL';
+      activation = null;
+      button.disabled = false;
+      button.textContent = 'Retry SQL';
+      $('message').textContent = 'SQL could not start. The saved result is still available.';
+      throw error;
+    } finally {
       $('meter').hidden = true;
-      $('message').textContent =
-        'SQL could not start. All filters still work in JS mode.';
     }
-  };
-  try {
-    if (offline) {
-      // file:// cannot fetch JSON in most browsers. Use the same records as classic scripts.
-      await Promise.all(
-        ['map', 'rows'].map(
-          (name) =>
-            new Promise((resolve, reject) => {
-              const file = document.createElement('script');
-              file.src = 'source/' + name + '.js';
-              file.onload = resolve;
-              file.onerror = reject;
-              document.head.append(file);
-            }),
-        ),
-      );
-      shape = window.lessonMap;
-      places = window.lessonRows;
-    } else {
-      const requests = await Promise.all(
-        ['map', 'rows'].map((name) => fetch('./data/' + name + '.json')),
-      );
-      if (requests.some((r) => !r.ok)) throw Error('Missing data');
-      const sizes = requests.map((r) => Number(r.headers.get('content-length')));
-      const known = requests.every(
-        (r, i) => sizes[i] > 0 && !r.headers.get('content-encoding'),
-      );
-      let totalBytes = 0;
-      for (const size of sizes) totalBytes += size;
-      const bar = document.createElement('progress'),
-        label = document.createElement('div');
-      bar.setAttribute('aria-label', 'Map and data download');
-      bar.style.width = '100%';
-      $('status').replaceChildren(label, bar);
-      const start = performance.now();
-      let received = 0;
-      function showTransfer() {
-        label.textContent =
-          'Loading map and observations · ' + Math.round(received / 1000) + ' KB';
-        if (!known) return;
-        bar.max = totalBytes;
-        bar.value = received;
-        const elapsed = (performance.now() - start) / 1000;
-        if (received && elapsed > 0.5 && received < totalBytes) {
-          label.textContent +=
-            ' · about ' +
-            Math.ceil((elapsed * (totalBytes - received)) / received) +
-            ' s left';
-        }
-      }
-      showTransfer();
-      [shape, places] = await Promise.all(
-        requests.map(async (response) => {
-          const reader = response.body.getReader(),
-            chunks = [];
-          while (true) {
-            const part = await reader.read();
-            if (part.done) break;
-            chunks.push(part.value);
-            received += part.value.byteLength;
-            showTransfer();
-          }
-          return JSON.parse(await new Blob(chunks).text());
-        }),
-      );
-    }
-    places.sort((a, b) => a.municipality.localeCompare(b.municipality));
-    if (places.length !== 100 || places.some((r) => !shape.paths[r.code]))
-      throw Error('Map and observations differ');
-    options(
-      'year',
-      Array.from({ length: 15 }, (_, i) => [String(2026 - i), 2026 - i]),
-    );
-    const names = new Set();
-    for (const place of places) names.add(place.canton);
-    const choices = [['', 'All cantons']];
-    for (const canton of Array.from(names).sort()) choices.push([canton, canton]);
-    options('region', choices);
-    window.onhashchange = () => reset(location.hash.slice(1));
-    window.onhashchange();
-  } catch (e) {
-    console.error(e);
-
-    const link = element('a', 'open the lighter report');
-    link.href = 'compare-parquet.html';
-    $('status').replaceChildren(
-      'Unable to load the map data. Check the static files or ',
-      link,
-      '.',
-    );
   }
+  window.activateSQL = () => (activation ??= activate());
+  $('activate').onclick = () => window.activateSQL().catch(console.warn);
 
-  // Run only the dashboard's own filter-bound SQL. The parent supplies a name,
-  // never a statement. Reuse the verified connection without changing the map.
-  window.runLesson = async (name) => {
-    if (!run) throw Error('Load DuckDB SQL on the map first.');
-    const index = ['rankSQL', 'trendSQL', 'leadersSQL'].indexOf(name);
-    if (index < 0) throw Error('Choose a live query.');
-    return run(currentSQL[name]);
+  // The parent supplies a fixed key. It never supplies executable SQL.
+  window.runDemoPair = async (key) => {
+    const pairs = window.demoQueries.bi;
+    if (typeof key !== 'string' || !Object.hasOwn(pairs, key)) throw Error('Unknown example.');
+    if (!run) throw Error('Load DuckDB first.');
+    return run(pairs[key]);
   };
+  window.runLesson = async (key) => {
+    if (!run) throw Error('Load DuckDB first.');
+    if (typeof key !== 'string' || !Object.hasOwn(currentSQL, key)) throw Error('Unknown query.');
+    return run(currentSQL[key]);
+  };
+
+  places.sort((a, b) => a.municipality.localeCompare(b.municipality));
+  if (places.length !== 100 || places.some((r) => !shape.paths[r.code]))
+    throw Error('Map and directory differ');
+  options('year', Array.from({ length: 15 }, (_, i) => [String(2026 - i), 2026 - i]));
+  const names = new Set(places.map((place) => place.canton));
+  const choices = [['', 'All cantons']];
+  for (const canton of Array.from(names).sort()) choices.push([canton, canton]);
+  options('region', choices);
+  window.onhashchange = () => reset(location.hash.slice(1));
+  window.onhashchange();
 }
 initialisePopulationMap();

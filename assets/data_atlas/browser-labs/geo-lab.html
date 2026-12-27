@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Geospatial Python</title><link rel="stylesheet" href="tool-labs.css"><body><figure><div class="diagram"><div class="between"><span class="tag">Municipal boundaries &nbsp; / &nbsp; Luxembourg</span><select id="place" aria-label="Municipality"></select></div>
+<div class="map"><svg viewBox="0 0 429 610" id="country" aria-label="Map of Luxembourg municipalities"></svg><div>
+<strong id="mname"></strong><svg id="zoom" aria-label="Original and simplified outline"></svg>
+<div class="row" id="tol"><button>Original</button><button>50 m</button><button>200 m</button><button>500 m</button></div>
+<div id="stats"></div></div></div>
+<p>Choose a municipality on the map or in the list. The dashed blue line follows the original boundary. The teal outline uses the selected simplification tolerance.</p>
+</div><figcaption>ACT municipal boundaries · Geometry calculated in Luxembourg 1930 / Gauss (EPSG:2169). The area is a geometric estimate. Official density calculations use the published surface data.</figcaption></figure>
+<h2>Projection and simplification in Python</h2>
+<p>The map above uses outlines precomputed with the same browser libraries. Select a place and tolerance, then copy those settings into the editor to reproduce the area calculation from the original GeoJSON. This replaces any edits in the cell.</p>
+<button id="sync">Use map settings in Python</button><div id="c2"></div><div class="note">Simplifying neighbouring municipalities separately can introduce gaps or overlaps. Keep the original boundaries for analysis. For a shared border layer, simplify the coverage as a whole or retain the original paths, as the population demo does.</div>
+<div id="bgeo"></div>
+<p class="small"><a target="_blank" rel="noopener" href="lab-licences.txt">Software licences</a></p><script src="geo-inputs.js"></script><script src="lab-loader.js"></script><script src="tool-tests.js"></script><script src="geo-lab.js"></script></body></html>

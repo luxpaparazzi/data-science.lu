@@ -62,9 +62,9 @@
     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> City, </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">names</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> added </span><span class="si">{</span><span class="n">added</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> residents, "</span>
     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">added</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">country_gain</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of national growth."</span>
 <span class="p">)</span>
-<span class="c1"><span id="rank"></span># Precompute each year's peer ranking at national and canton level.</span>
+<span class="c1"># Precompute each year's peer ranking at national and canton level.</span>
 <span class="c1"># Codes break ties consistently with the order in the annual extract.</span>
-<span class="n">reports</span> <span class="o">=</span> <span class="p">{}</span>
+<span id="rank"></span><span class="n">reports</span> <span class="o">=</span> <span class="p">{}</span>
 <span class="k">for</span> <span class="n">scope</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="n">counts</span> <span class="o">=</span> <span class="n">totals</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
     <span class="n">reports</span><span class="p">[</span><span class="n">scope</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"history"</span><span class="p">:</span> <span class="n">counts</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">:</span> <span class="p">{}}</span>
@@ -95,8 +95,8 @@
             <span class="s2">"share"</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">/</span> <span class="n">country</span><span class="p">[</span><span class="n">i</span><span class="p">],</span>
             <span class="s2">"rankings"</span><span class="p">:</span> <span class="n">rankings</span><span class="p">,</span>
         <span class="p">}</span>
-<span class="c1"><span id="place"></span># Rates are on the same scale. Subtract them to obtain percentage points.</span>
-<span class="n">places</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="c1"># Rates are on the same scale. Subtract them to obtain percentage points.</span>
+<span id="place"></span><span class="n">places</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
     <span class="n">values</span> <span class="o">=</span> <span class="n">history</span><span class="p">[</span><span class="n">r</span><span class="p">[</span><span class="s2">"code"</span><span class="p">]]</span>
     <span class="n">annual</span> <span class="o">=</span> <span class="p">{}</span>

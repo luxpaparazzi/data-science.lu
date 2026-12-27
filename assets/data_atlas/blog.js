@@ -1,6 +1,7 @@
 loadAtlas((catalog,pages)=>{
  const date=t=>t.editorial.last_major_update_on||t.editorial.created_on;
- const posts=pages.filter(t=>catalog.blog_policy.include_statuses.includes(t.editorial.blog_status)).sort((a,b)=>date(b).localeCompare(date(a)));
+ const studies=(catalog.study_pages||[]).filter(t=>t.editorial).map(t=>({...t,share:{url:t.seo.canonical_url,hashtags:t.sharing.hashtags}}));
+ const posts=[...pages,...studies].filter(t=>catalog.blog_policy.include_statuses.includes(t.editorial.blog_status)).sort((a,b)=>date(b).localeCompare(date(a)));
  const input=document.querySelector('input'),main=document.querySelector('main');
  function draw(){
   main.replaceChildren();

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Pyodide · population</title><link rel="stylesheet" href="lab.css"><body><div class="controls"><label>Year <select id="year"></select></label><label>Area <select id="area"></select></label></div><div class="cols"><div><h3>Python · editable code</h3><textarea rows="12" wrap="off" id="code" spellcheck="false" aria-label="Python code">import csv
+from collections import Counter
+
+counts = Counter()
+with open(&quot;population.csv&quot;, encoding=&quot;utf-8&quot;) as source:
+    for row in csv.DictReader(source):
+        if int(row[&quot;year&quot;]) == year:
+            counts[row[&quot;canton&quot;]] += int(row[&quot;residents&quot;])
+
+sum(counts.values()) if area == &quot;All&quot; else counts[area]
+</textarea></div><div><h3>Saved count</h3><output id="expected" class="metric"></output><h3>Python result</h3><output id="value" class="metric"></output><aside id="state" role="status"></aside></div></div><div class="controls"><button id="run">Run Python</button><button id="copy">Copy</button><button id="reset">Reset example</button></div><p>Choose Capellen in 2026. Run the code, then replace the last line with <code>len(counts)</code>. The dictionary contains all twelve cantons, even when the page displays just one.</p><details><summary>Setup and data</summary>The controls provide year and area. The worker stages <a download href="../sample_data/population_annual.csv">the annual CSV</a> as population.csv. First run loads the packaged Pyodide runtime (about 18 MB before HTTP compression). No external Python packages are needed. STATEC DF_X021.</details><script src="annual.js"></script><script src="launch.js"></script><script src="population.js"></script><p><a href="python-licenses.txt">Python runtime and package licences</a></p></body></html>

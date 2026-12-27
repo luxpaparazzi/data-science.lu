@@ -1,0 +1,31 @@
+[
+  [
+    {
+      "entity_id": "sensor.grid_power",
+      "state": "0.62",
+      "attributes": {
+        "unit_of_measurement": "kW"
+      },
+      "last_updated": "2026-01-15T06:05:00Z",
+      "last_changed": "2026-01-15T06:05:00Z"
+    },
+    {
+      "entity_id": "sensor.grid_power",
+      "state": "unavailable",
+      "attributes": {
+        "unit_of_measurement": "W"
+      },
+      "last_updated": "2026-01-15T06:10:00Z",
+      "last_changed": "2026-01-15T06:10:00Z"
+    },
+    {
+      "entity_id": "sensor.grid_power",
+      "state": "800",
+      "attributes": {
+        "unit_of_measurement": "W"
+      },
+      "last_updated": "2026-01-15T06:15:00Z",
+      "last_changed": "2026-01-15T06:15:00Z"
+    }
+  ]
+]

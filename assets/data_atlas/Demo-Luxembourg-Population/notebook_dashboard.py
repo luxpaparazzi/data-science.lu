@@ -58,7 +58,7 @@ def build_dashboard(
             risk=risk,
             scores={m["key"]: m["test"] for m in methods},
         )
-        data["python"] += "\n" + (base / "ds/density_analysis.py").read_text(
+        data["analysisSource"] = (base / "ds/density_analysis.py").read_text(
             encoding="utf-8"
         )
     # Embed the independent sources only when exporting the portable result.

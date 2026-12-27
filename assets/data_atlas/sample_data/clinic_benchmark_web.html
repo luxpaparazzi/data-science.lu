@@ -6,9 +6,11 @@
 <p>Keep this tab visible. The test compares six sources for five rounds.
 Each request updates a table and bars, then waits for two animation frames.
 The first view starts after this page loads. Only synthetic visits are used.</p>
-<button id="run">Run the benchmark</button> <a hidden id="save">Download CSV</a>
+<button id="run">Run the benchmark</button>
 <p id="status" role="status">Ready. Run in one tab only.</p>
 <progress id="progress" max="180" value="0"></progress>
+<details id="timings" hidden><summary>Measured times by round</summary>
+<div style="overflow:auto"><table><thead><tr><th>Source</th><th>Action</th><th>Round</th><th>Uncached (ms)</th><th>Cached (ms)</th></tr></thead><tbody id="results"></tbody></table></div></details>
 <h2 id="heading">Clinic waits</h2><table id="chart"></table>
 <p><small>The server reuses the result on a cache hit. The browser always sends a request.
 This measures local delivery and a rendering proxy, excluding sign-in, wide-area latency

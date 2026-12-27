@@ -46,9 +46,11 @@ def publish_all(rows, areas, measurements, reference):
         }
         risk[year] = {r["code"]: r["declineProbability"] for r in cases}
 
+    geometry = load("data/map.json")
     shared = dict(
         rows=rows,
-        paths=load("data/map.json")["paths"],
+        paths=geometry["paths"],
+        mapWidth=geometry["width"],
         viewHTML=text("density-view.html"),
         viewCSS=text("density-view.css"),
         frameCSS=text("dashboard-frame.css"),
@@ -89,7 +91,7 @@ def render(page, shared, measurements, forecasts):
     if mode == "present":
         payload["python"] = text("density.py").split("if __name__")[0]
         if ds:
-            payload["python"] += "\n" + text("ds/density_analysis.py")
+            payload["analysisSource"] = text("ds/density_analysis.py")
         payload["rows"] = [
             dict(r, d=[measurements[r["code"], year] for year in years]) for r in rows
         ]
@@ -100,6 +102,15 @@ def render(page, shared, measurements, forecasts):
         payload["sql"] = (folder / "source/density.sql").read_text(encoding="utf-8")
     if ds:
         payload.update(forecasts)
+    if mode == "explore":
+        # DuckDB supplies observations and forecasts. Keep only the map lookup.
+        payload["rows"] = [
+            {k: row[k] for k in ("code", "municipality", "canton", "area", "check")}
+            for row in rows
+        ]
+        if ds:
+            for field in ("risk", "predictions"):
+                payload[field] = {year: {} for year in range(2024, 2027)}
     if mode == "present":
         payload["published"] = map_results(payload)
         payload["mapSource"] = text("quarto_metrics.py")

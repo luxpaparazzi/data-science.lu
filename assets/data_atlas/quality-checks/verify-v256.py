@@ -30,7 +30,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('#duckdb-systems')
   assert p.locator('#duckdb-systems').inner_text()==s[1]['title']
   assert p.locator('a.atlasToolLink[href="#duckdb-wasm"]').count()
-  assert p.locator('.du-graphic a[download]').count()==24
+  assert p.locator('[data-subject=duckdb] .topicFiles a[download]').count()==24
   for x in s:
    h=p.locator('#'+x['anchor'])
    h.evaluate('e=>location.hash=e.id')
@@ -46,6 +46,6 @@ with sync_playwright() as pw:
     p.screenshot(path=os.path.join(os.environ['ATLAS_SHOTS'],x['anchor']+str(w)+'.png'))
   assert p.locator('.du-links a').count()==sum(len(x['concept_links']) for x in t['duckdb']['duckdb_sections'])
   assert not errors,errors
-  print(w,'all 6 graphics, 24 downloads, contextual references and Wasm links passed')
+  print(w,'all 6 graphics, 24 grouped artwork files, contextual references and Wasm links passed')
   p.close()
  br.close()

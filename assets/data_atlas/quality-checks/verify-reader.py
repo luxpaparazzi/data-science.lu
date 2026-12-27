@@ -42,7 +42,7 @@ def check_dates(page, catalog):
     lastmods = {node.findtext('{*}loc'): node.findtext('{*}lastmod')
                 for node in ElementTree.parse(ROOT / 'metadata/sitemap-atlas.xml').getroot()}
     expected = {}
-    for key, item in records(catalog):
+    for key, item in records([catalog["root_pages"], catalog["chapters"]]):
         day = item.get('sitemap_lastmod_on', item['last_major_update_on'])
         if day:
             expected[key] = [day, 'Last updated: ' + '.'.join(reversed(day.split('-')))]
@@ -52,8 +52,16 @@ def check_dates(page, catalog):
     require(len(dates) == len(expected) and dict(dates) == expected, 'Reader date mismatch')
     print(f"Checked {len(dates)} reader dates and {len(lastmods)-len(dates)} omissions")
     require(page.locator('.flowToggle,.flowWindow').count()==0, 'Legacy workflow menu')
-    require(page.locator('.contextWorkflow').count()==208, 'Contextual workflow coverage')
-    require(page.locator('[data-implementation]').count()==32,'Implementation links')
+    def count_context(tree):
+        if isinstance(tree, list):
+            return sum(map(count_context, tree))
+        if isinstance(tree, dict):
+            if 'editorial' in tree:
+                return int(bool(tree.get('contextual_workflow')))
+            return sum(map(count_context, tree.values()))
+        return 0
+    require(page.locator('.contextWorkflow').count()==count_context(catalog), 'Contextual workflow coverage')
+    require(page.locator('[data-implementation]').count()==41,'Implementation links')
 
 
 def check_examples(page, expected):
@@ -111,6 +119,7 @@ def check_blog(page, catalog):
         if not chapter.get("groups"):
             ordered.extend(chapter["infographics"])
         ordered.append(chapter.get("other_tools") or chapter.get("further"))
+    ordered.extend({**t, "share":{"url":t["seo"]["canonical_url"]}} for t in catalog.get("study_pages",[]) if t.get("editorial"))
     expected = []
     for record in ordered:
         if not record or "editorial" not in record:
@@ -145,7 +154,7 @@ def check_overviews(page, catalog):
     require(all(found for _,_,found in links), 'Missing internal tool destination')
     require({(target,label) for target,label,_ in links} == expected, 'Tool link labels or destinations')
     require(page.locator('.furtherCitations').count() == 0, 'Duplicate citation panel')
-    cards = page.locator('.nextstudy article:has(> .productAccess)')
+    cards = page.locator('.nextstudy article:has(.productAccess)')
     print('Overview count', cards.count())
     require(cards.count() == sum(t.get("kind")=="tool_overview" for c in catalog['chapters']
             for g in [c] + c.get('groups',[]) for t in (g.get('further') or {}).get('gap',{}).get('topics',[])), 'Product summaries')

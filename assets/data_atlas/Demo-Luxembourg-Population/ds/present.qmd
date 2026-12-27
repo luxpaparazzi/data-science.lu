@@ -19,5 +19,8 @@ execute:
 from evaluation import profiles, predictions, results, report_tables
 from publish import panel
 
+# Preserve the complete HTML fragment when Quarto processes Markdown.
+print("~~~{=html}")
 print(panel("present", [profiles, predictions], results, report_tables()))
+print("~~~")
 ```

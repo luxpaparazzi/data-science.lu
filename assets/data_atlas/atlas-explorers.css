@@ -37,3 +37,53 @@ small{display:block;color:#465f70;font-size:.9em}
 .fund .primary{color:#006256}.fund .foreign{color:#644090}
 .fund .fundTables td.lit:first-child{box-shadow:inset 4px 0 #00796e}
 .fund .fundTables table:nth-child(2) td.lit{box-shadow:inset 4px 0 #7754ab}
+.iotChart{display:block;width:min(100%,650px);height:auto;margin:auto;color:#15394e;font:10px system-ui}
+.iotChart text{fill:currentColor}
+.iotLegend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.9em;color:#435c6a}
+.iotLegend span:last-child{color:#006d64}
+.iotPayload{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.iotPayload pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9rem/1.45 Consolas,monospace;padding:12px;background:#eef5f8;border-radius:4px;margin:0}
+.iotPayload>div{min-width:0}
+@container(max-width:680px){.iotPayload{grid-template-columns:1fr}}
+
+.wearableChoices{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}.wearableChoices label{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem}.wearableChoices select{font:inherit;color:inherit;background:var(--bg,#fff);border:1px solid #9aafb9;border-radius:4px;padding:.4rem;max-width:100%}
+
+.sensorInputs label{display:flex;flex-direction:column;gap:.3rem;flex:1 1 11rem;min-width:0;font-size:.92em}.sensorInputs input{font:inherit;width:100%;border:1px solid #789ba6;border-radius:4px;padding:.5rem;color:inherit;background:white}.sensorInputs button{align-self:end}
+
+/* Training data controls remain usable inside narrow readers. */
+.wearLab label,.wearableChoices label{min-width:0;max-width:100%;font-weight:600}
+.wearLab select,.wearableChoices select{display:block;max-width:100%;min-height:44px;background:white;color:#143850;font:inherit;border:1px solid #568193;border-radius:6px;padding:.4rem}
+.wearLab .choices,.wearableChoices{align-items:flex-end}
+.wearLab pre{background:#edf5fa;color:#143850;white-space:pre;overflow:auto;padding:14px;line-height:1.55;font:14px/1.55 monospace}
+.wearLab :is(.k,.kn,.kc,.kd,.ow){color:#713987;font-weight:bold}
+.wearLab :is(.s,.s1,.s2,.sa,.si,.sh,.sb){color:#006950}
+.wearLab :is(.nf,.nb,.nn,.mi,.mf,.kt){color:#125d9b}
+.wearLab :is(.c,.c1){color:#526774}
+.wearLinks{display:flex;flex-wrap:wrap;gap:.5em 1.3em;margin:.9em 0;overflow-wrap:anywhere}
+.wearLinks a{color:#00685e;font-weight:bold}
+.wearBar{display:grid;grid-template-columns: minmax(7em,27%) 1fr 6em;gap:8px;align-items:center;margin:.9em 0}
+.wearBar strong{text-align:right}
+.wearBar .track{height:16px;background:#edf3f7}
+.wearBar i{display:block;height:100%}
+@container(max-width:440px){.wearBar{grid-template-columns:1fr 6em}.wearBar .track{grid-row:2;grid-column:1/-1}.wearLab pre{font-size:13px}.wearLab article{padding:10px}}
+.wearableChoices + [role=status]{margin-bottom:1em}
+.wearableChoices ~ .display{display:block}
+.wearableChoices ~ .display p{margin-top:.65em}
+.wearableChoices ~ .display button:disabled{opacity:.65;cursor:default}
+.wearFold summary{cursor:pointer;color:#004b5c;font-weight:700;background:#e6f4f1;padding:1em;border-left:4px solid #00776d}
+.wearLab .choices{flex-wrap:wrap}
+.wearLab .wearBar{grid-template-columns:minmax(7em,27%) 1fr 7em}
+.wearLab .wearBar strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wearLab :is(input,select,button,summary){max-inline-size:100%}
+.wearLab input[type=range]{display:block;width:18em;accent-color:#00695e}
+.wearLab .wearTrace svg{display:block;width:100%;margin-top:1em;font-size:16px;fill:#173852}
+.wearResult{font-size:1.15em;color:#00595a;font-weight:700}
+.wearLab pre{max-height:34em;max-width:100%;box-sizing:border-box}
+@container(max-width:480px){.wearLab .wearBar{grid-template-columns:1fr 7em}.wearBar .track{grid-row:2;grid-column:1/-1}.wearLab .choices>*{min-width:0;max-width:100%}.wearLab .wearTrace svg{font-size:21px}}
+
+.wearLab .wearPath{display:block;color:#115677;margin-top:1.2em;overflow-wrap:anywhere;white-space:normal}
+.wearLab .wearPath+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.methodOverview{display:grid;gap:6px;margin:12px 0 16px;font-size:.96em;text-align:left}
+.methodOverview>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.7fr);padding:10px 12px;gap:12px;align-items:start;background:#eef5f9;border-left:4px solid #3676a0;color:#15394a;overflow-wrap:anywhere}
+.methodOverview>div:nth-child(even){background:#e6f4f1;border-color:#00756a}
+@container(max-width:620px){.methodOverview>div{grid-template-columns:1fr;gap:4px}}

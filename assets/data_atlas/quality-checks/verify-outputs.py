@@ -35,16 +35,20 @@ def check(page, base, entries, cached):
     page.add_script_tag(url=base + "/website-changes/assets/atlas-examples.js")
     page.evaluate("""({entries, cached}) => {
       const root = document.querySelector("main");
-      const results = {};
+      const results = {}, sqlResults = {};
       entries.forEach((entry, k) => {
         const section = document.createElement("section");
         section.setAttribute("aria-label", "Fixture");
         section.innerHTML = '<div class="snippet"><div class="codehead"><b></b><button class="copycode">Copy</button></div><pre><code></code></pre></div>';
         section.firstChild.dataset.browserRunnable = String(entry.browser_runnable);
-        section.querySelector("b").textContent = entry.title + " · Python";
+        section.querySelector("b").textContent = entry.title + " · " + (entry.dialect || entry.language);
         section.querySelector("button").dataset.code = k;
         section.querySelector("code").textContent = entry.code;
         root.append(section);
+        if (entry.dialect==="SQLite") {
+          sqlResults["Fixture\\0"+entry.title]={source:entry.code, code:entry.code,
+            database:entry.database,tables:entry.testTables};
+        }
         if (cached) results["Fixture\\0" + entry.title] = {
           source: entry.code, setup: entry.setup, displayed: entry.code,
           stdout: entry.saved_text ? [entry.saved_text] : [], stderr: [],
@@ -52,7 +56,7 @@ def check(page, base, entries, cached):
         };
       });
       const controller = window.createAtlasExamplesController(document);
-      const init = () => controller(root, copy => entries[copy.dataset.code], {results}, {});
+      const init = () => controller(root, copy => entries[copy.dataset.code], {results}, {results:{examples:sqlResults}});
       init();
       init();
     }""", {"entries": entries, "cached": cached})
@@ -66,7 +70,10 @@ def check(page, base, entries, cached):
             images.length !== Number(Boolean(entry.saved_plot)) ||
             box.querySelectorAll("a[download]").length !== entry.required_files.length ||
             box.querySelector('a[href*="population_plots"]')) throw Error(entry.title);
-        if (entry.saved_text && panel.textContent.trimEnd() !== entry.saved_text) throw Error(entry.title);
+        if (entry.dialect==="SQLite") {
+          const values=[...panel.querySelectorAll('tbody tr')].map(tr=>[...tr.cells].map(td=>Number(td.textContent)));
+          if(JSON.stringify(values)!==JSON.stringify(entry.testTables[0].values)) throw Error(entry.title);
+        } else if (entry.saved_text && panel.textContent.trimEnd() !== entry.saved_text) throw Error(entry.title);
         for (const image of images) await image.decode();
         const editor = box.querySelector(".atlas-code-editor");
         if (!editor.readOnly) {
@@ -105,6 +112,15 @@ def check_labels(page):
 
 if __name__ == "__main__":
     entries = list(examples(json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))))
+    import sqlite3
+    for entry in entries:
+        if entry.get("dialect")=="SQLite":
+            db=sqlite3.connect((ROOT/entry["database"]).as_uri()+"?mode=ro",uri=True)
+            result=db.execute(entry["code"])
+            rows=result.fetchall()
+            assert rows==[(0,3.4,5,6),(30,3.4,6,6)]
+            entry["testTables"]=[dict(columns=[col[0] for col in result.description],values=rows)]
+            db.close()
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=ROOT))
     Thread(target=server.serve_forever, daemon=True).start()
     try:

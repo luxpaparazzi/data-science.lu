@@ -9,8 +9,6 @@ const params = new URLSearchParams(location.hash.slice(1));
 let places,
   cases,
   byCode,
-  db,
-  statements,
   ticket = 0;
 let topic = ['forecast', 'size', 'groups', 'risk'].includes(params.get('topic'))
   ? params.get('topic')
@@ -126,7 +124,7 @@ function list(rows, value, format) {
 }
 
 function forecast(p, scores, ranked, year) {
-  if (!published) scores.sort((a, b) => a.mae - b.mae);
+  if (!published && method !== 'sql') scores.sort((a, b) => a.mae - b.mae);
   const label = (k) => summary.models.find((m) => m.key === k).label;
   el('sample').textContent = scores[0].n + ' forecasts · MAE';
   const ranking = scores.map((result) => {
@@ -180,12 +178,12 @@ function forecast(p, scores, ranked, year) {
 function risk(p, c, limit) {
   const { tp, fp, tn, fn } = c;
   const metric = (key, part, total) => {
-    const value = published ? c[key] : total ? (100 * part) / total : null;
+    const value = key in c ? c[key] : total ? (100 * part) / total : null;
     return value == null ? '—' : value.toFixed(1) + '%';
   };
   const flagged = published ? c.flags[p.code] : p.declineProbability >= limit;
-  const nAlerts = published ? c.alerts : tp + fp;
-  const declines = published ? c.declines : tp + fn;
+  const nAlerts = c.alerts ?? tp + fp;
+  const declines = c.declines ?? tp + fn;
   el('cut').textContent = Math.round(limit * 100) + '%';
   for (const [id, value] of Object.entries({ tp, fp, tn, fn })) el(id).textContent = value;
   el('metrics').replaceChildren(
@@ -193,7 +191,7 @@ function risk(p, c, limit) {
     cell('Recall', metric('recall', tp, declines)),
     cell(
       'Accuracy',
-      metric('accuracy', published ? null : tp + tn, published ? null : tp + tn + fp + fn),
+      metric('accuracy', tp + tn, tp + tn + fp + fn),
     ),
   );
   el('auc').textContent =
@@ -330,6 +328,11 @@ async function draw() {
       { type: 'ds-settings', settings: Object.fromEntries(filters) },
       location.protocol === 'file:' ? '*' : location.origin,
     );
+  let results;
+  if (method === 'sql') {
+    results = await sqlResults(model, period, cutoff);
+    if (mine !== ticket || !results) return;
+  }
   el('cluster').replaceChildren(dot(p), p.cluster);
   for (const btn of document.querySelectorAll('.sections button')) {
     btn.setAttribute('aria-pressed', String(btn.value === topic));
@@ -342,85 +345,47 @@ async function draw() {
   el('atlas').textContent = 'Atlas · ' + link[1] + ' ↗';
   if (published) {
     // All choices were evaluated by Python before this document was published.
-    const threshold = el('cutoff').value;
-    forecast(p, published.scores[period], published.errors[year][model], year);
-    risk(p, published.alerts[threshold], cutoff);
-    groups(p, published.groups);
-    size(p);
-    return;
+    results = {
+      scores: published.scores[period],
+      ranked: published.errors[year][model],
+      alerts: published.alerts[el('cutoff').value],
+      clusters: published.groups,
+    };
   }
-  let scores = summary.models.map((m) => ({
-    method: m.key,
-    mae: score(cases, m.key, period),
-    n: period === 'test' ? 300 : 100,
-  }));
-  let ranked = residuals(cases, model, year),
-    alerts = classify(cases, cutoff),
-    clusters = profiles(places);
-  if (method === 'sql') {
-    statements = queries(model, period, cutoff);
-    if (db) {
-      try {
-        const result = await Promise.all(Object.values(statements).map(db.query));
-        if (mine !== ticket) return;
-        const [s, r, [a], c] = result;
-        const close = (x, y) => Math.abs(x - y) < 1e-8;
-        if (
-          s.length !== 7 ||
-          r.length !== 100 ||
-          c.length !== 3 ||
-          !s.every((row) =>
-            close(row.mae, scores.find((x) => x.method === row.method).mae),
-          ) ||
-          !r.every((row) =>
-            close(row.residual, ranked.find((x) => x.code === row.code).residual),
-          ) ||
-          !Object.keys(alerts).every((k) => alerts[k] === a[k]) ||
-          !c.every((row) =>
-            ['count', 'mean', 'volatility', 'momentum'].every((k) =>
-              close(row[k], clusters.find((x) => x.label === row.label)[k]),
-            ),
-          )
-        )
-          throw Error('SQL differs from the JS check.');
-        scores = s;
-        ranked = r;
-        alerts = a;
-        clusters = c;
-        el('message').textContent =
-          'DuckDB active · Four SQL results agree with the JS checks.';
-      } catch (e) {
-        if (mine !== ticket) return;
-        db = null;
-        el('activate').hidden = false;
-        el('activate').disabled = false;
-        el('message').textContent = 'JS results retained. ' + e.message;
-      }
-    }
-    if (parent !== window)
-      parent.postMessage(
-        { type: 'ds-queries', active: !!db, statements },
-        location.protocol === 'file:' ? '*' : location.origin,
-      );
+  if (method === 'js' || method === 'parquet') {
+    results = {
+      scores: summary.models.map((m) => ({
+        method: m.key,
+        mae: score(cases, m.key, period),
+        n: period === 'test' ? 300 : 100,
+      })),
+      ranked: residuals(cases, model, year),
+      alerts: classify(cases, cutoff),
+      clusters: profiles(places),
+    };
   }
-  forecast(p, scores, ranked, year);
-  risk(p, alerts, cutoff);
-  groups(p, clusters);
+  forecast(p, results.scores, results.ranked, year);
+  risk(p, results.alerts, cutoff);
+  groups(p, results.clusters);
   size(p);
 }
-window.runLesson = (key) => db.query(statements[key]);
+
 async function start() {
-  [places, cases] = await readResults();
-  for (const r of cases) r.year = Number(r.year);
-  if (
-    places.length !== 100 ||
-    cases.length !== 500 ||
-    (published
-      ? !published.scores.test.length
-      : !summary.models.every((m) => Math.abs(score(cases, m.key, 'test') - m.test) < 1e-8))
-  )
-    throw Error('Unexpected prediction file. Rebuild the DS publication.');
+  if (method === 'sql') {
+    places = read('directory');
+    attachSQL();
+  } else {
+    [places, cases] = await readResults();
+    for (const r of cases) r.year = Number(r.year);
+    if (places.length !== 100 || cases.length !== 500)
+      throw Error('Unexpected prediction file. Rebuild the DS publication.');
+  }
   places.sort((a, b) => a.municipality.localeCompare(b.municipality));
+  if (parent !== window && ['js', 'parquet'].includes(method))
+    parent.postMessage(
+      { type: 'editor-data', format: method, inputs: { places, cases } },
+      location.protocol === 'file:' ? '*' : location.origin,
+    );
   byCode = new Map(places.map((p) => [p.code, p]));
   for (const p of places) el('place').add(new Option(p.municipality, p.code));
   el('place').value = byCode.has(params.get('place')) ? params.get('place') : '0302';
@@ -435,6 +400,26 @@ async function start() {
     present: 'Quarto · Python',
   }[method];
 
+  if (method !== 'sql') prepareReport();
+
+  for (const id of ['period', 'axis', 'place', 'cutoff'])
+    el(id).oninput = () => draw().catch(reportError);
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-code],[data-key],.sections button');
+    if (!item) return;
+    if (item.dataset.code) {
+      el('place').value = item.dataset.code;
+      if (item.closest('#all')) el('place').scrollIntoView();
+    } else if (item.dataset.key) model = item.dataset.key;
+    else topic = item.value;
+    draw().catch(reportError);
+  });
+  await draw();
+  el('status').hidden = true;
+  el('ready').hidden = method === 'sql';
+}
+
+function prepareReport() {
   const localRows = places.map((place) => {
     const button = node('button', place.municipality);
     button.dataset.code = place.code;
@@ -453,6 +438,7 @@ async function start() {
     ),
   );
   const map = el('profileMap');
+  map.replaceChildren();
   map.setAttribute('viewBox', '0 0 ' + shapes.width + ' 609');
   for (const place of places) {
     const region = drawGraphic('path', {
@@ -474,47 +460,5 @@ async function start() {
     return tableRow(method.label, ...errors.map((value) => value.toFixed(3)));
   });
   el('history').replaceChildren(...history);
-
-  for (const id of ['period', 'axis', 'place', 'cutoff'])
-    el(id).oninput = () => draw().catch(reportError);
-  document.addEventListener('click', (e) => {
-    const item = e.target.closest('[data-code],[data-key],.sections button');
-    if (!item) return;
-    if (item.dataset.code) {
-      el('place').value = item.dataset.code;
-      if (item.closest('#all')) el('place').scrollIntoView();
-    } else if (item.dataset.key) model = item.dataset.key;
-    else topic = item.value;
-    draw().catch(reportError);
-  });
-  if (method === 'sql') {
-    el('engine').hidden = false;
-    if (location.protocol === 'file:') {
-      el('activate').disabled = true;
-      el('message').textContent =
-        'Offline JS results · SQL needs static HTTP or HTTPS hosting.';
-    }
-    el('activate').onclick = async () => {
-      el('activate').disabled = true;
-      try {
-        const { connect } = await import('../query.js');
-        db = await connect((info) => {
-          el('message').textContent =
-            info.phase +
-            (info.size ? ' · ' + Math.round((100 * info.done) / info.size) + '%' : '');
-        }, true);
-        await window.checkDensitySQL(db.query);
-        el('activate').hidden = true;
-        await draw();
-      } catch (e) {
-        db = null;
-        el('message').textContent = 'Could not start SQL. JS is still active. ' + e.message;
-        el('activate').disabled = false;
-      }
-    };
-  }
-  await draw();
-  el('status').hidden = true;
-  el('ready').hidden = false;
 }
 start().catch(reportError);

@@ -1,4 +1,4 @@
-"""Test the four technical interactions on file and local HTTP readers."""
+"""Test the existing four technical interactions on file and local HTTP readers."""
 import os, threading, json
 from pathlib import Path
 from functools import partial
@@ -14,7 +14,7 @@ def run(browser,base,width):
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(base+'#duckdb-storage')
  p.wait_for_selector('atlas-explorer article',state='attached')
- assert p.locator('atlas-explorer').count()==4
+ assert p.locator('atlas-explorer').count()==7
  for key,kind in [('duckdb-storage','columns'),('group_comparisons_reverse','mix'),('git_fundamentals','staging'),('data_fundamentals','fundamentals')]:
   p.evaluate('k=>location.hash=k',key)
   el=p.locator('atlas-explorer[data-kind='+kind+']')
@@ -60,7 +60,7 @@ def run(browser,base,width):
    capture(2);pick(2);check('year = 2024')
   assert el.evaluate('e=>e.shadowRoot.querySelector("article").scrollWidth<=e.clientWidth+1')
  assert not p.locator('atlas-explorer[data-kind=history],.nextStep').count()
- assert p.locator('section[data-subject]').count()==212
+ assert p.locator('section[data-subject]').count()==len(list((root/'metadata'/'introductions').glob('*.html')))
  assert p.locator('.connections').count()>100
  for k in ['history_of_data','data_fundamentals']:
   p.evaluate('k=>location.hash=k',k)

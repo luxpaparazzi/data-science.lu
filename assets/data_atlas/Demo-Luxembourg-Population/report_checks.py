@@ -73,7 +73,7 @@ def inspect_scripts(path, source):
 
 def check_sources():
     # A single SQL request handles all 1,600 facts at activation.
-    for name in ("explore.js", "ds/present.js"):
+    for name in ("explore.js", "ds/engine.js"):
         file = ROOT / name
         once(read(file), r"\bcheckDensitySQL\s*\(", file, "density validation call")
         once(read(file), r"\bawait\s+connect\s*\(", file, "DuckDB connection")
@@ -90,12 +90,11 @@ def check_sources():
             folder,
             "municipal facts input",
         )
-    once(
-        read(ROOT / "explore.js"),
-        r"(?i)SELECT code, yr, residents FROM observations ORDER BY code, yr",
-        "explore.js",
-        "BI population snapshot comparison",
-    )
+    for name in ("explore.js", "ds/engine.js"):
+        contents = read(ROOT / name)
+        once(contents, r"window\.runDemoPair\s*=", name, "fixed query entry point")
+        once(contents, r"window\.activateSQL\s*=", name, "activation entry point")
+    require(not (ROOT / "local.js").exists(), ROOT, "retired BI preview")
     for source, pattern in [
         ("explore.js", r"(?m)^initialisePopulationMap\(\);"),
         ("present.js", r"(?m)^initialiseReport\(\);"),
@@ -135,13 +134,22 @@ def check_report(path, source):
     once(merged, r"\bawait\s+query\s*\(sql\)", path, "density query")
     once(merged, r"\battachShadow\s*\(", path, "dashboard root")
     once(merged, r"""type:\s*['"]comparison-ready['"]""", path, "ready signal")
-    # BI uses the external explore.js handler. DS/ML embeds one guarded call
-    # in its four shared controllers. Neither saved notebook activates DuckDB.
+    # BI uses an external controller. Only the DS/ML SQL report embeds activation.
     activation = r"\bcheckDensitySQL\s*\("
-    if ds and mode != "analyse":
+    if ds and mode == "explore":
         once(merged, activation, path, "guarded SQL validation")
+        for file in ("engine.js", "queries.js"):
+            require(merged.count(read(folder / file).strip()) == 1, path, file)
+        require(not re.search(r"function (score|profiles|residuals|classify)\(", merged),
+                path, "unexpected DS JavaScript calculations")
     else:
         require(not re.search(activation, merged), path, "unexpected inline SQL activation")
+    if ds and mode == "explore":
+        require(scripts.files.count("../fixed-queries.js") == 1, path, "SQL registry")
+        require('id="backtest"' not in source, path, "duplicate DS forecasts")
+        require('id="places"' not in source, path, "duplicate DS place data")
+    elif ds:
+        require('id="activate"' not in source, path, "unexpected activation button")
     if mode == "analyse":
         require(source.count('id="notebook-dashboard"') == 1, path, "dashboard mount")
         return
@@ -161,7 +169,8 @@ def check_report(path, source):
                 "shared Parquet decoder",
             )
     elif mode == "explore":
-        for name in ("local.js", "calculate.js", "explore.js"):
+        require("local.js" not in scripts.files, path, "unexpected JS preview")
+        for name in ("fixed-queries.js", "calculate.js", "explore.js"):
             require(scripts.files.count(name) == 1, path, f"expected exactly one {name}")
     elif mode == "present":
         once(merged, r"(?m)^initialiseReport\(\);", path, "BI report startup")

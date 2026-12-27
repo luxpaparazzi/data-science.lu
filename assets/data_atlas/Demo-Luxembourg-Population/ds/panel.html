@@ -1,15 +1,9 @@
-<main id="lab">
+<main id="lab" data-mode="$mode">
   <div class="eyebrow">
     <span>LU &nbsp; / &nbsp; 100 municipalities</span>
     <span id="method"></span>
   </div>
-  <div hidden id="engine">
-    <button id="activate">Load DuckDB SQL</button>
-    <span id="message" role="status">
-      JS preview · Load the SQL engine (9.18 MB plus supporting files) to check and
-      run four queries.
-    </span>
-  </div>
+$engine
   <p id="status" role="status">Reading the saved model outputs…</p>
   <div id="ready" hidden>
     <div class="pick">
@@ -17,6 +11,10 @@
       <select id="place"></select>
       <span id="cluster"></span>
     </div>
+    <p>
+      The map shows one year. The model comparison can pool three test years.
+      Classification always uses all 300 test forecasts.
+    </p>
     <div class="sections" role="group" aria-label="Analyses">
       <button value="forecast">Model errors</button>
       <button value="groups">Clustering</button>

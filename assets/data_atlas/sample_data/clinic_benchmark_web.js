@@ -41,7 +41,7 @@ async function measure(value, action, mode) {
 }
 $('run').onclick = async () => {
   $('run').disabled = true;
-  const lines = ['source,action,run,no_cache_ms,cached_ms'];
+  const timings = [];
   const reference = new Map();
   try {
     const response = await fetch('/order.json');
@@ -57,14 +57,14 @@ $('run').onclick = async () => {
         if (a !== b || (reference.has(action) && reference.get(action) !== a))
           throw Error('The sources returned different rows.');
         reference.set(action, a);
-        lines.push([name, action, run, miss, hit].join(','));
+        timings.push([name, action, run, Number(miss).toFixed(2), Number(hit).toFixed(2)]);
       }
     }
-    $('save').href = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], {
-      type: 'text/csv'
-    }));
-    $('save').download = 'clinic_browser_results.csv';
-    $('save').hidden = false;
+    for (const values of timings) {
+      const row = $('results').insertRow();
+      for (const value of values) row.insertCell().textContent = value;
+    }
+    $('timings').hidden = false;
     $('status').textContent = 'Complete. All 180 responses agree with their reference results.';
   } catch (e) {
     $('status').textContent = e.message;

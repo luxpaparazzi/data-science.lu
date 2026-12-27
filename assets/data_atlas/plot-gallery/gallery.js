@@ -150,8 +150,15 @@ window.mountAtlasPlotGallery=function mountAtlasPlotGallery(host,pages,options={
 function cleanup(){
  if(window.Plotly&&$('#liveplot')?.data)Plotly.purge($('#liveplot'))
 }
-async function showPlot(x,turn){
+async function showPlot(x,turn,allowed=false){
  const dest=$('#visual');
+ if(!allowed&&(x.key==='clustering-grid'||(x.lib==='Plotly'&&!window.atlasPlotData))){
+  const preview=document.createElement('img'),btn=document.createElement('button');
+  preview.src=x.img;preview.alt=x.title;preview.style.cssText='max-width:100%;display:block;margin:auto';
+  btn.textContent=x.key==='clustering-grid'?'Load full figure (3.20 MB)':'Load full demo (1.25 MB)';
+  btn.onclick=async()=>{if(serial!==turn)return;btn.disabled=true;try{await showPlot(x,turn,true)}catch(e){if(serial===turn){btn.disabled=false;dest.replaceChildren(preview,btn,' Unable to load. Retry.')}}};
+  dest.replaceChildren(preview,btn);return;
+ }
  if(x.lib!=='Plotly'){
    const resolved=options.figure?await options.figure(x):asset(x.path);
    if(turn!==serial)return;

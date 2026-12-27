@@ -111,6 +111,8 @@ for (const name of ["chromium", "firefox"]) {
           "/data-atlas/data_fundamentals/");
         const ids = await page.locator("#tree a[data-nav-id]").evaluateAll((links) => links.map((link) => link.dataset.navId));
         assert.equal(new Set(ids).size, ids.length, "each topic must have one sidebar entry");
+        const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+        assert.deepEqual(ids, catalog.reading_order, "sidebar order must match the complete catalogue reading order");
         const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
           "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
         assert.ok(expected.every((id, i) => ids.includes(id) && (!i || ids.indexOf(expected[i - 1]) < ids.indexOf(id))),
@@ -147,6 +149,7 @@ for (const name of ["chromium", "firefox"]) {
         return { position: getComputedStyle(element).position, top: element.getBoundingClientRect().top,
           paneTop: pane.getBoundingClientRect().top + parseFloat(getComputedStyle(pane).paddingTop) };
       });
+
       assert.equal(pinned.position, "sticky");
       assert.ok(Math.abs(pinned.top - pinned.paneTop) < 2, "title must stay at the top of the reading pane");
       assert.ok(await heading.locator(".atlas-heading-share").isVisible(), "the pinned title keeps its sharing control");
@@ -170,6 +173,34 @@ for (const name of ["chromium", "firefox"]) {
     });
   });
 
+  test(`${name}: a pinned heading gives way when the next heading appears`, async () => {
+    await withPage(name, { width: 1600, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/data_disciplines/");
+      const current = page.locator('[data-atlas-topic="data_disciplines"]');
+      const next = page.locator('[data-atlas-topic="computing_disciplines"]');
+      if (!await next.count()) await page.locator("#load-after").click();
+      await next.waitFor({ state: "attached" });
+      await page.locator("#content").evaluate((pane) => {
+        const section = pane.querySelector('[data-atlas-topic="data_disciplines"]');
+        pane.scrollTop = section.offsetTop + 200;
+      });
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-atlas-topic="data_disciplines"] .subject')).position === "sticky");
+      await page.locator("#content").evaluate((pane) => {
+        const next = pane.querySelector('[data-atlas-topic="computing_disciplines"]');
+        pane.scrollTop = next.offsetTop - pane.clientHeight * 0.65;
+      });
+      await page.waitForFunction(() => {
+        const pane = document.querySelector("#content").getBoundingClientRect();
+        const first = document.querySelector('[data-atlas-topic="data_disciplines"] .subject');
+        const next = document.querySelector('[data-atlas-topic="computing_disciplines"] .subject');
+        const box = next.getBoundingClientRect();
+        return box.top < pane.bottom && box.bottom > pane.top &&
+          getComputedStyle(first).position !== "sticky" && box.top > pane.top;
+      });
+      assert.equal(await current.locator(".subject").evaluate((heading) => getComputedStyle(heading).position), "relative");
+    });
+  });
+
   test(`${name}: edited SQL executes and Reset restores the example`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
       await open(page, "/data-atlas/sql_basics/");
@@ -177,6 +208,15 @@ for (const name of ["chromium", "firefox"]) {
       await snippet.locator("xpath=ancestor::details[1]/summary").click();
       const editor = snippet.locator("textarea.atlas-code-editor");
       const original = await editor.inputValue();
+      const separator = snippet.getByRole("separator", { name: "Resize code and results" });
+      await separator.focus();
+      const before = await separator.getAttribute("aria-valuenow");
+      await separator.press("ArrowRight");
+      assert.notEqual(await separator.getAttribute("aria-valuenow"), before);
+      await snippet.getByRole("button", { name: "Hide results" }).click();
+      assert.ok(await snippet.locator(".atlas-example-output").isHidden());
+      await snippet.getByRole("button", { name: "Show both" }).click();
+      assert.ok(await snippet.locator(".atlas-example-output").isVisible());
       await editor.fill("SELECT 7 AS browser_regression;");
       await snippet.getByRole("button", { name: "Run", exact: true }).click();
       await snippet.locator(".atlas-example-output td").first().waitFor({ state: "visible", timeout: 30000 });
@@ -184,6 +224,24 @@ for (const name of ["chromium", "firefox"]) {
       assert.match(await snippet.locator(".atlas-example-output").innerText(), /\b7\b/);
       await snippet.getByRole("button", { name: "Reset example" }).click();
       assert.equal(await editor.inputValue(), original);
+    });
+
+  });
+
+  test(`${name}: direct panel links require confirmation before loading`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      const requests = [];
+      page.on("request", (request) => requests.push(request.url()));
+      await open(page, "/data-atlas/python-overview/#python-pyodide");
+      const panel = page.locator('details.atlasBenchmark[data-viewer$="/pyodide.html"]');
+      await panel.locator("summary").click();
+      const gate = panel.getByRole("button", { name: "Load full demo (18.53 MB)" });
+      await gate.waitFor({ state: "visible" });
+      assert.equal(await panel.locator("iframe").count(), 0);
+      assert.ok(!requests.some((url) => new URL(url).pathname.endsWith("/pyodide.html")));
+      await gate.click();
+      await panel.locator("iframe").waitFor({ state: "visible" });
+      assert.ok(requests.some((url) => new URL(url).pathname.endsWith("/pyodide.html")));
     });
   });
 

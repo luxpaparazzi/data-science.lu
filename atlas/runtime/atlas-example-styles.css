@@ -1,5 +1,7 @@
       .snippet { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible;
         border: 1px solid #d5e2e8; }
+      .snippet.atlasSplit { display: block; }
+      .snippet.atlasSplit .atlas-example-output { max-height: none; height: auto; }
       .snippet .codehead { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start;
         border-radius: 9px 9px 0 0; }
       .snippet > .exampleGuide, .snippet > .inputs { grid-column: 1 / -1; }

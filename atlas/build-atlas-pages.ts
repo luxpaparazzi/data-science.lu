@@ -368,8 +368,9 @@ export async function buildAtlasPages(output: string, production = false) {
       topicBase,
       assetVersion,
       aliases: catalog.page_aliases ?? {},
+      browserLoadPolicy: catalog.browser_load_policy,
     },
-    topics: topics.map(({ id, name }) => ({ id, name })),
+    topics: topics.map(({ id, name }: { id: string; name: string }) => ({ id, name })),
     navigation,
     names,
   };
@@ -543,6 +544,7 @@ ${
 ${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
 <link rel="stylesheet" href="/assets/atlas-implementation.css">
 <script src="/assets/data_atlas/atlas-explorers.js" defer></script>
+<script src="/assets/data_atlas/split-view.js" defer></script>
 <script src="/assets/atlas-examples.js?v=${assetVersion}" defer></script>
 ${
       production

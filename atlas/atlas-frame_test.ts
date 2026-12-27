@@ -567,7 +567,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       render.matchesTopic(topic, "not present") ||
       !reader.includes("const intro=explanation(v)+(example?'':context)") ||
       !reader.includes("+intro+followUp(v)+lessonContext(v)+(benchmarkMarkup?.") ||
-      !reader.includes("+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
+      !reader.includes("projectBlock(v)+projectFiles(v)") ||
+      !reader.includes("+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
@@ -737,16 +738,16 @@ Deno.test("website Tools menu preserves its existing links", async () => {
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - (?:text|href):)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
   const links = [...tools.matchAll(/href: \/data-atlas\/([^/\s]+)\/\s+text: ([^\r\n]+)/g)]
-    .map((match) => ({ id: match[1], name: match[2] }));
+    .map((match) => ({ id: match[1], name: match[2].startsWith('"') ? JSON.parse(match[2]) : match[2] }));
   const expected = [
     { id: "python-overview", name: "Python" },
     { id: "sql-overview", name: "SQL" },
     { id: "duckdb", name: "DuckDB" },
-    { id: "javascript_visualisation", name: "JavaScript for Data Visualisation" },
-    { id: "self_service_bi", name: "Self-Service BI" },
+    { id: "javascript_visualisation", name: "JS for Visualisation" },
+    { id: "self_service_bi", name: "Visual Data Exploration Tools" },
     { id: "git-overview", name: "Git" },
-    { id: "publishing-overview", name: "Data Publishing & CMS Integration" },
-    { id: "other-tools", name: "Tool Directory" },
+    { id: "publishing-overview", name: "Web Publishing" },
+    { id: "other-tools", name: "Tool directory" },
   ];
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
@@ -856,6 +857,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
         { id: "resources", label: "External resources", technology: null },
       ],
     };
+    const project = catalog.applied_project;
     const all = [{ id: "topic", tools: { items: [
       { tool_id: "alpha", feature_name: "Export guide", feature_url: "https://example.com/shared-feature" },
       { tool_id: "beta", feature_name: "Embedding guide", feature_url: "https://example.com/shared-feature" },
@@ -864,6 +866,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const link = (topic, label) => '<a href="#' + topic.id + '">' + (label || topic.name) + '</a>';
     const headline = () => '<h1>Tool directory</h1>';
     const demoContext = () => "";
+    const projectFiles = () => "";
     const explanation = () => "";
     const toolTable = () => '<table>directory</table>';
     const toolSection = () => '<details class="fold">Tools</details>';

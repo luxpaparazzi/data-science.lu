@@ -1,12 +1,15 @@
 const esc = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
-export function installBenchmarks(section) {
+export function installBenchmarks(section, policy) {
   section.querySelectorAll("details.atlasBenchmark").forEach((details) => {
     if (details.dataset.benchmarkInstalled) return;
     details.dataset.benchmarkInstalled = "true";
-    details.addEventListener("toggle", () => {
-      if (!details.open || details.querySelector("iframe")) return;
+    const viewer = details.dataset.viewer;
+    if (!viewer) throw new Error("Missing Atlas panel URL");
+    const size = policy?.panel_mb?.[new URL(viewer, location.origin).pathname.split("/").pop()];
+    const load = () => {
+      if (details.querySelector("iframe")) return;
       const viewer = details.dataset.viewer;
       if (!viewer) throw new Error("Missing Atlas panel URL");
       const url = new URL(viewer, location.origin);
@@ -15,6 +18,7 @@ export function installBenchmarks(section) {
       const frame = document.createElement("iframe");
       frame.title = details.querySelector("summary")?.textContent || "Interactive benchmark";
       frame.loading = "eager";
+      frame.allowFullscreen = true;
       frame.src = url.href;
       details.append(frame);
       frame.addEventListener("load", () => {
@@ -34,7 +38,19 @@ export function installBenchmarks(section) {
           console.warn("Could not fit benchmark frame", error);
         }
       });
-    });
+    };
+    if (size !== undefined && size >= policy.threshold_mb) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `Load full demo (${size} MB)`;
+      button.addEventListener("click", () => {
+        load();
+        button.remove();
+      });
+      details.append(button);
+    } else {
+      details.addEventListener("toggle", () => { if (details.open) load(); });
+    }
   });
 }
 

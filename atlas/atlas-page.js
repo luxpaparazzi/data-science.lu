@@ -39,6 +39,24 @@ let positionTimer;
 const pending = new Map();
 const topicRequests = new Map();
 const sections = new Map([[initial, content.querySelector("section")]]);
+let headingUpdateFrame;
+const headingResizeObserver = new ResizeObserver(() => scheduleHeadingUpdate());
+function scheduleHeadingUpdate() {
+  if (headingUpdateFrame) return;
+  headingUpdateFrame = requestAnimationFrame(() => {
+    headingUpdateFrame = undefined;
+    const pane = content.getBoundingClientRect();
+    const headings = [...content.querySelectorAll(":scope > section[data-atlas-topic]")].map((section) => ({
+      section, heading: section.querySelector(".subject"), top: section.getBoundingClientRect().top,
+    })).filter((entry) => entry.heading);
+    const visible = headings.filter(({ top, heading }) =>
+      top < pane.bottom && top + heading.getBoundingClientRect().height > pane.top);
+    for (const { heading } of headings) {
+      heading.classList.toggle("atlas-heading-unpinned", visible.some((entry) => entry.heading !== heading));
+    }
+    updateScrollPadding();
+  });
+}
 let readingPosition;
 function rememberPosition(index, offset) {
   const section = sections.get(index);
@@ -268,6 +286,8 @@ function updateArt(index, section) {
 }
 
 function decorateTopic(index, section) {
+  headingResizeObserver.observe(section);
+  scheduleHeadingUpdate();
   updateArt(index, section);
   if (section.querySelector("atlas-tool-block") && !document.querySelector('script[data-atlas-tool-blocks]')) {
     const script = document.createElement("script");
@@ -300,7 +320,7 @@ function decorateTopic(index, section) {
   else heading.append(button);
   initializeSeriesLabs(section);
   initializeTopic(index, section);
-  installBenchmarks(section);
+  installBenchmarks(section, config.browserLoadPolicy);
   initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), undefined,
     new URLSearchParams(location.search).get("plot"));
 }
@@ -602,6 +622,7 @@ document.addEventListener("click", (event) => {
   go(index, true, 0, url.hash);
 });
 content.addEventListener("scroll", () => {
+  scheduleHeadingUpdate();
   if (navigating) return;
   const reference = content.scrollTop + Math.min(24, content.clientHeight * 0.1);
   let index = first;
@@ -770,7 +791,7 @@ window.addEventListener("resize", () => {
 });
 new ResizeObserver(() => {
   rotateLayout();
-  updateScrollPadding();
+  scheduleHeadingUpdate();
 }).observe(content);
 refreshBoundaries();
 content.scrollTop = sections.get(initial).offsetTop;

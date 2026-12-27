@@ -1,6 +1,7 @@
 <h1>Feature Engineering</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
-<p>An earlier event recorded after the cutoff would still leak information into the prediction. For example, a model needs the person’s age at the prediction date, even if a dashboard shows their age today.</p>
+<p>An earlier event recorded after the cutoff would still leak information into the prediction.</p>
+<p>For example, a model needs the person’s age at the prediction date, even if a dashboard shows their age today.</p>
 <p>Text rules can turn a name into a categorical feature. Count matches for each rule separately, then inspect records that match several rules. In first-match classification the order decides their label. Keep unmatched records visible so gaps in the rules can be checked.</p>
 <p>For a <a href="https://www.data-science.lu/data-atlas/temporal_features/">lagged feature</a>, check when the earlier value first became available, even if its observation date is in the past.</p>
 <div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/"><b>ML Pipelines and Data Leakage<span aria-hidden="true"> →</span></b>Would this feature have been available at prediction time?</a><a href="https://www.data-science.lu/data-atlas/feature_preparation/"><b>Feature Preparation and Transformation<span aria-hidden="true"> →</span></b>How should you encode or scale the new feature?</a></div>

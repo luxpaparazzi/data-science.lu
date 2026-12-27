@@ -12,16 +12,15 @@ function catalogPages(catalog, contextual) {
         : (chapter.infographics || []).map((topic) => page(topic, chapter))),
       ...[chapter.other_tools || chapter.further].filter(Boolean).map((topic) => page(topic, chapter)),
     ].filter(Boolean);
-  if (!contextual) return [...catalog.root_pages, ...catalog.chapters.flatMap(chapterPages)];
-  const rootGroup = catalog.root_pages[0]?.name;
-  const rootIndex = catalog.chapters.findIndex((chapter) => chapter.navigation_group === rootGroup);
-  return [
-    ...(rootIndex < 0 ? catalog.root_pages : []),
-    ...catalog.chapters.flatMap((chapter, index) => [
-      ...(index === rootIndex ? catalog.root_pages : []),
-      ...chapterPages(chapter),
-    ]),
-  ];
+  const pages = [...catalog.root_pages, ...catalog.chapters.flatMap(chapterPages)];
+  if (!catalog.reading_order) return pages;
+  const byId = new Map(pages.map((topic) => [topic.id, topic]));
+  if (byId.size !== pages.length || catalog.reading_order.length !== pages.length ||
+      new Set(catalog.reading_order).size !== pages.length ||
+      catalog.reading_order.some((id) => !byId.has(id))) {
+    throw new Error("Atlas reading_order must contain every catalogue page exactly once");
+  }
+  return catalog.reading_order.map((id) => byId.get(id));
 }
 
 export function atlasPages(catalog) {

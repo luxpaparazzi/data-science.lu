@@ -4,4 +4,5 @@
 <p>The measurement type determines the aggregation. A temperature is a level, power is a rate, energy may be a cumulative counter, a window sensor reports a state and an alarm records an event.</p>
 <p>Power (kW) is not energy (kWh): integrate power over time or subtract a monotonic energy counter at interval boundaries. For <a href="https://www.data-science.lu/data-atlas/time_series_preparation/">irregularly sampled levels</a>, a duration-weighted average requires a convention between readings. State durations need event boundaries; count distinct events rather than repeated messages.</p>
 <p>Sampling can be periodic, event-triggered or change-triggered. No <a href="https://www.data-science.lu/data-atlas/integrating_sensor_data/">state change</a> does not necessarily mean a missing reading. Define the expected cadence and keep source time, unit, sensor identifier, quality and metadata. Keep household time profiles private unless disclosure risk has been assessed.</p>
+<p>A power reading describes an instant. Estimating energy requires the duration each reading represents. The building readings below are simulated.</p>
 

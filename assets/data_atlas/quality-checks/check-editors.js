@@ -16,7 +16,7 @@ async () => {
     const setup = box.querySelector('.inputs pre code')?.textContent.trimEnd();
     const original = [setup, source].filter(Boolean).join('\n\n');
     expect(!box.querySelector('.inputs')?.open, 'Setup starts open');
-    const figure = box.querySelector('.savedOutput');
+    const figure = box.parentElement.querySelector(".resultPane").querySelector('.savedOutput');
     expect(!box.querySelector('a[href*="population_plots/"]'), 'Plot download');
     expect(!figure || figure.querySelectorAll('img').length === 1, 'Duplicate figure');
     button('edit').click();
@@ -29,7 +29,7 @@ async () => {
       field.value = field === code ? 'changed code' : 'changed setup';
       field.dispatchEvent(new Event('input'));
     }
-    const result = box.nextElementSibling;
+    const result = box.parentElement.querySelector(".resultPane").querySelector('.originalResult');
     expect(!figure || figure.hidden, 'Stale chart after editing');
     expect(!result.querySelector('img, a[download]'), 'Second result after code');
     expect(result.matches('.originalResult') && result.hidden, 'Stale result visible');

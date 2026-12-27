@@ -250,6 +250,7 @@ customElements.define('atlas-tool-block',class extends HTMLElement{
   if(h.startsWith('demos/'))a.href='/'+h.replace('index.html','');
   if(/^#[a-z_0-9]+$/.test(h)&&!document.getElementById(h.slice(1)))a.href='/data-atlas/'+h.slice(1)+'/';
  }
+ if(k!=='plot')window.atlasSplit?.scan(root);
  if(k==='bi'){clearTimeout(timer);timer=setTimeout(explore,0)}
  else if(k==='plot'){
   const demo=root.querySelector('.innerdemo'),gate=document.createElement('div');
@@ -257,7 +258,7 @@ customElements.define('atlas-tool-block',class extends HTMLElement{
   const btn=document.createElement('button');btn.type='button';btn.className='primary';
   btn.textContent='Load full demo (1.50 MB)';
   gate.append(btn,'  Load Plotly.js and the local data to edit the chart and select points.');demo.before(gate);demo.hidden=true;
-  btn.onclick=()=>{btn.disabled=true;gate.remove();demo.hidden=false;lazy.observe(this)};
+  btn.onclick=()=>{btn.disabled=true;gate.remove();demo.hidden=false;window.atlasSplit?.scan(root);lazy.observe(this)};
  }else if(['d3','chart'].includes(k))lazy.observe(this);
  else charts(root,k)
  })}

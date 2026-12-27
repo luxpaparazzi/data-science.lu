@@ -81,32 +81,32 @@ website:
       - text: Tools
         menu:
           - href: /data-atlas/python-overview/
-            text: Python
+            text: "Python"
           - href: /data-atlas/sql-overview/
-            text: SQL
+            text: "SQL"
           - href: /data-atlas/duckdb/
-            text: DuckDB
+            text: "DuckDB"
           - href: /data-atlas/javascript_visualisation/
-            text: JavaScript for Data Visualisation
+            text: "JS for Visualisation"
           - href: /data-atlas/self_service_bi/
-            text: Self-Service BI
+            text: "Visual Data Exploration Tools"
           - href: /data-atlas/git-overview/
-            text: Git
+            text: "Git"
           - href: /data-atlas/publishing-overview/
-            text: Data Publishing & CMS Integration
+            text: "Web Publishing"
           - href: /data-atlas/other-tools/
-            text: Tool Directory
+            text: "Tool directory"
       # BEGIN ATLAS DIRECTORIES
       - text: Demos
         menu:
           - href: demos/index.qmd
             text: All demos
           - href: "/demos/luxembourg-population/"
-            text: "Interactive Dashboards & Reporting"
+            text: "BI Dashboard Publishing"
           - href: "/demos/luxembourg-population-ds-ml/"
-            text: "Machine Learning & Forecasting"
+            text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
-            text: "Self-Service BI & Visual Exploration"
+            text: "Self-Service BI Tools"
           - href: experiments.qmd
             text: Testing
       - text: Studies

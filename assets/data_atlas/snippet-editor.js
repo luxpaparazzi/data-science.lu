@@ -19,8 +19,8 @@ function installSnippetEditors(reader, pages) {
       editor.setAttribute('aria-label', (isSetup ? 'Setup for ' : 'Code for ') + title);
       editor.rows = Math.min(20, editor.value.split('\n').length + 1);
       editor.addEventListener('input', () => {
-        box.nextElementSibling.hidden = true;
-        const output = box.querySelector('.savedOutput');
+        box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden = true;
+        const output = box.parentElement.querySelector(".resultPane").querySelector('.savedOutput');
         if (output) output.hidden = true;
         stopLocal(box);notify(box, source.local_worker?'Edited locally. Run to update the result.':'Edited locally. Copy to run the example in its own environment.');
       });
@@ -37,7 +37,7 @@ function installSnippetEditors(reader, pages) {
   function stopLocal(box){
     box.cancelRun?.();
     const run=box.querySelector('.runLocal');
-    if(run){run.disabled=false;box.querySelector('.localResult').textContent=''}
+    if(run){run.disabled=false;box.parentElement.querySelector(".resultPane").querySelector('.localResult').textContent=''}
   }
   function reset(box) {
     stopLocal(box);
@@ -45,8 +45,8 @@ function installSnippetEditors(reader, pages) {
     box.querySelectorAll('pre').forEach(block => { block.hidden = false; });
     const setup = box.querySelector('details.inputs');
     if (setup) setup.open = false;
-    box.nextElementSibling.hidden = false;
-    const output = box.querySelector('.savedOutput');
+    box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden = false;
+    const output = box.parentElement.querySelector(".resultPane").querySelector('.savedOutput');
     if (output) output.hidden = false;
     box.querySelector('.resetSnippet').hidden = true;
     const edit = box.querySelector('.editSnippet');
@@ -85,13 +85,13 @@ function installSnippetEditors(reader, pages) {
       const setup=box.querySelector('.inputs textarea')?.value??example.setup;
       const code=box.querySelector(':scope > textarea')?.value??example.code;
       stopLocal(box);button.disabled=true;
-      box.nextElementSibling.hidden=true;
+      box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden=true;
       box.querySelector('.resetSnippet').hidden=false;
       notify(box,'Starting Python locally…');
       atlasPython(box,{pkg:example.local_worker,code:setup+'\n'+code,year:2026,area:'All'},({result,error})=>{
         button.disabled=false;
         notify(box,error?'Check the Python code.':'Local Python result');
-        box.querySelector('.localResult').textContent=String(error||result).slice(0,5000);
+        box.parentElement.querySelector(".resultPane").querySelector('.localResult').textContent=String(error||result).slice(0,5000);
       });
     }
     if (button.matches('.editSnippet')) startEditing(box, example);

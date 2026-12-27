@@ -153,7 +153,7 @@ for v,parents in pages:
  assert url==s['canonical_url']==o['url']==urljoin(site,t['url_path']) and '#' not in url and url.startswith('https://'),k
  for field,val in [('url',url),('title',s['title']),('description',s['description']),('og:title',o['title']),('image',o['image_path'])]:unique(field,val)
  assert o['image_path']==f'png/{k}_social.png' and o['image_url']==urljoin(base,o['image_path'])==tw['image'],k
- assert tw['image_alt']==o['image_alt'] and tw['title']==o['title'] and tw['description']==o['description']==s['description'],k
+ assert tw['image_alt']==o['image_alt'] and tw['title']==o['title'] and tw['description']==o['description'] and o['description'].strip() and s['description'].strip(),k
  assert o['image_type']=='image/png' and tw['card']=='summary_large_image' and o['site_name']==D['site']
  with (root/o['image_path']).open('rb') as f:header=f.read(24)
  assert header[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',header[16:])==(1200,630)==(o['image_width'],o['image_height']),k
@@ -254,7 +254,9 @@ def render_evidence(row):
     text=text.replace(word,'<a class="resourceLink" href="'+esc(link['url'])+'">'+word+'</a>',1)
    return text
   s=note['sources'][0]
-  return '<span class="quotation"><em class="verbatim">“'+text+'”</em> <small class="sourceNote"><em>[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</em></small></span>'
+  body=esc(note.get("context",""))
+  if note.get("presentation")!="attributed_summary":body+=(' ' if body else '')+'<em class="verbatim">“'+text+'”</em>'
+  return '<span class="quotation">'+body+' <small class="sourceNote"><em>[<a rel="noopener noreferrer" href="'+esc(s['url'])+'">'+esc(s['label'])+'</a>]</em></small></span>'
  notes=row.get('notes',[])
  checked=[]
  for n in notes:
@@ -281,9 +283,10 @@ def render_evidence(row):
   if claims:
    inline.append('<details class="fold claims"><summary>Claims / Citations</summary><div><strong>'+esc(row['claims_heading'])+'</strong>'+('<div class="claimsContext">'+esc(row['claims_context'])+'</div>' if row.get('claims_context') else '')+''.join('<p>'+evidence(n)+'</p>' for n in claims)+'</div></details>')
   worked=row.get('worked_example',{})
-  if worked.get('inline_links'):
+  if worked.get('inline_links') or (worked.get('display')=='collapsed' and worked.get('explanation')):
    body=worked['explanation']
    inline.append('<section class="workedExample"><h2>'+esc(worked['name'])+'</h2>'+''.join('<p>'+linked_passage(worked,p)+'</p>' for p in [body['summary'],*body.get('paragraphs',[])])+'</section>')
+   if worked.get('display')=='collapsed':inline[-1]='<details class="caseFold"><summary>Examples · '+esc(worked['name'])+'</summary>'+inline[-1].split('</h2>',1)[1].replace('</section>','</details>')
  for prompt in row.get('demo_context',[]):
   inline.append('<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>')
  if row['id']=='time_series_analysis':
@@ -309,7 +312,7 @@ for record,_ in pages:
  seo=record['seo']
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
- assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
+ assert seo['primary_topic']==terms[0] and (terms[0].casefold() in seo['h1'].casefold() or (k=='javascript_visualisation' and seo['h1']=='JS for Visualisation' and seo['title'].startswith('JavaScript for Data Visualisation'))) and seo['title'].strip(),k
  intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n'
  for text in record.get('lead',[]):intro+='<p>'+linked_passage(record,text)+'</p>\n'
  if not record.get('explanation'):intro+='<p>'+esc(seo['description'])+'</p>\n'

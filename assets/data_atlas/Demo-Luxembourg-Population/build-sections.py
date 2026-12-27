@@ -177,7 +177,7 @@ def sections(ds):
   </div>
   <div id="runPairs" hidden>
     <span id="pairStatus" role="status"></span>
-    <button id="pairButton" type="button">Load DuckDB and run SQL · 9.18 MB</button>
+    <button id="pairButton" type="button">Load full demo ({'13.56' if ds else '13.51'} MB) · Run SQL</button>
   </div>
 </div>
 <div id="pairs" hidden>

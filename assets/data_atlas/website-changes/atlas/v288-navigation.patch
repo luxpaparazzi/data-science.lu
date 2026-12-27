@@ -25,11 +25,11 @@
 +          - href: demos/index.qmd
 +            text: All demos
 +          - href: "/demos/luxembourg-population/"
-+            text: "Interactive Dashboards & Reporting"
++            text: "BI Dashboard Publishing"
 +          - href: "/demos/luxembourg-population-ds-ml/"
-+            text: "Machine Learning & Forecasting"
++            text: "ML Forecasting & Validation"
 +          - href: "/demos/self-service-bi/"
-+            text: "Self-Service BI & Visual Exploration"
++            text: "Self-Service BI Tools"
            - href: experiments.qmd
              text: Testing
        - text: Studies

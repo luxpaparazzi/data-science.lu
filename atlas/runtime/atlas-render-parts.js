@@ -213,10 +213,13 @@ function implementationSections(v,i){
   const graphic=section.graphic?`<figure class="conceptFigure">${art(edition(section.graphic))}</figure>`:'';
   const explorer=section.explorer?`<atlas-explorer data-kind="${esc(section.explorer.kind)}" data-config="${esc(JSON.stringify(section.explorer))}"></atlas-explorer>`:'';
   const body=sanitizeDuckBody(section.body);
-  return `<div class="implementationUnit"><h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
+  const content=`<h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
    (section.panel?panel(section.panel,section.label||section.title):'')+
    (section.additional_panels||[]).map(item=>panel(item.path,item.label)).join('')+
-   examplesForIds(v,i,section.example_ids)+'</div>';
+   examplesForIds(v,i,section.example_ids);
+  return section.collapsed
+   ?`<details class="fold implementationUnit"><summary>Examples · ${esc(section.title)}</summary>${content}</details>`
+   :`<div class="implementationUnit">${content}</div>`;
  }).join('');
 }
 function duckChapter(v,i){
@@ -346,9 +349,13 @@ function notesFor(v,allNotes=false,after){
   note.placement==='inline'&&(after===undefined||note.after===after));
  if(!picked.length)return '';
  const rows=picked.map(note=>{
+  if(note.quote&&(note.sources?.length!==1||!note.text))throw new Error('A quotation needs one verified source.');
   const sources=(note.sources||[]).map(source=>'<small> [<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source.label)+'</a>]</small>').join('');
-  const text=note.quote?'<em>“'+esc(note.text)+'”</em>':esc(note.text);
-  return '<div class="claimRow'+(note.role==='atlas'?' claimChoice':'')+'"><h3>'+esc(note.kind)+'</h3><p>'+text+sources+'</p></div>';
+  let text=note.quote
+   ?(note.context?esc(note.context)+' ':'')+(note.presentation==='attributed_summary'?'':'<em class="verbatim">“'+esc(note.text)+'”</em>')
+   :esc(note.text);
+  for(const resource of note.resource_links||[])text=text.replace(esc(resource.text),()=>'<a href="'+esc(resource.url)+'" target="_blank" rel="noopener noreferrer">'+esc(resource.text)+'</a>');
+  return '<div class="claimRow'+(note.role==='atlas'?' claimChoice':'')+(note.highlight?' caution':'')+'"><p>'+text+sources+'</p></div>';
  }).join('');
  return allNotes?'<details class="fold furtherCitations"><summary>Claims / Citations</summary><div class="atlasNotes">'+rows+'</div></details>':
   '<div class="atlasNotes">'+rows+'</div>';
@@ -475,11 +482,23 @@ function furtherCards(v){
  return (groups.length?groups:['']).map(group=>{
   const items=v.gap.topics.filter(t=>!group||t.group===group);
   if(!items.length)return '';
-  return (group?'<h2 class="studyGroup">'+esc(group)+' <span>'+items.length+'</span></h2>':'')+items.map(t=>{
+  return (group?'<h2 class="studyGroup">'+esc(group)+'</h2>':'')+items.map(t=>{
    const lesson=byId.get(t.lesson_id);
    if(!lesson)throw new Error(`Unknown Further Reading lesson ${t.lesson_id} in ${v.id}`);
    const applications=(t.applications||[]).map(a=>'<div><h4>'+esc(a.industry)+'</h4><p>'+esc(a.description)+'</p></div>').join('');
-   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${t.context_link?'<p class="contextLink">'+targetLink(t.context_link.target,t.context_link.label)+'</p>':''}${exampleLinks(t)}${notesFor(t)}${applications?'<div class="industryPair">'+applications+'</div>':''}${notesFor(t,true)}${references(t,true)}${topicLinks(t.related_topics,'Related subjects')}</article>`;
+   const context=t.context_link;
+   const position=context?.inline?t.body.lastIndexOf(context.label):-1;
+   if(context?.inline&&position<0)throw new Error(`Missing inline context label in ${t.id}`);
+   const body=position<0?esc(t.body):esc(t.body.slice(0,position))+targetLink(context.target,context.label)+esc(t.body.slice(position+context.label.length));
+   let practice=esc(t.practice_prompt||'');
+   if(t.practice_link){
+    const position=(t.practice_prompt||'').indexOf(t.practice_link.phrase);
+    if(position<0)throw new Error(`Missing practice link phrase in ${t.id}`);
+    practice=esc(t.practice_prompt.slice(0,position))+targetLink(t.practice_link.target,t.practice_link.phrase)+esc(t.practice_prompt.slice(position+t.practice_link.phrase.length));
+   }
+   const examples=(t.worked_example?'<p>'+esc(t.worked_example)+'</p>':'')+(practice?'<p>'+practice+'</p>':'')+exampleLinks(t)+(applications?'<div class="industryPair">'+applications+'</div>':'');
+   const external=references(t,true);
+   return `<article id="${esc(t.id)}" tabindex="-1"><h3>${esc(t.title)}</h3><p>${body}</p>${context&&!context.inline?'<p class="contextLink">'+targetLink(context.target,context.label)+'</p>':''}${notesFor(t)}${examples?'<details class="fold extraExamples"><summary>Examples</summary>'+examples+'</details>':''}${notesFor(t,true)}${external?'<details class="fold"><summary>External resources</summary>'+external+'</details>':''}${topicLinks(t.related_topics,'Related subjects')}</article>`;
   }).join('');
  }).join('');
 }
@@ -488,7 +507,13 @@ function renderTopic(v,i){
  const lead=v.lead?.length?'<div class="lessonLead">'+v.lead.map(text=>'<p>'+linkedProse(v,text)+'</p>').join('')+'</div>':'';
  const worked=v.worked_example;
  const figure=worked?.path?'<figure class="exampleFigure">'+art(edition(worked))+'</figure>':'';
- const example=worked&&(figure||worked.explanation)?'<div class="workedExample"><h2>Example · '+esc(worked.name)+'</h2>'+figure+explanation(worked)+'</div>':'';
+ const applied=v.id===project?.overview;
+ const projectContent=applied?projectBlock(v)+projectFiles(v):'';
+ const caseBody=figure+(worked?explanation(worked):'')+projectContent;
+ const example=caseBody?(worked?.display==='collapsed'||applied
+  ?'<details class="fold workedExample"><summary>Examples · '+esc(worked?.name||project.title)+'</summary>'+caseBody+'</details>'
+  :'<div class="workedExample"><h2>Example · '+esc(worked.name)+'</h2>'+caseBody+'</div>'):'';
+ const files=applied?'':projectFiles(v);
  const context=demoContext(v);
  const intro=explanation(v)+(example?'':context);
  const practice=example+(example?context:'');
@@ -496,7 +521,7 @@ function renderTopic(v,i){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
   const distinct=v.path&&[v.explanation?.summary,...(v.explanation?.paragraphs||[])].includes(v.intro)?'':'<p>'+esc(v.intro)+'</p>';
-  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:'')+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i)+practice+projectBlock(v)+projectFiles(v)+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:'')+followUp(v)+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i)+practice+files+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)html+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   html+=notesFor(v,true)+toolSection(v)+references(v);
  }else if(v.gap){
@@ -508,8 +533,8 @@ function renderTopic(v,i){
   if(v.tools_before_implementations)html+=toolSection(v);
   html+=implementationSections(v,i);
   const sectionExamples=new Set((v.implementation_sections||[]).flatMap(section=>section.example_ids||[]));
-  if(v.duckdb_sections) html+=practice+duckChapter(v,i)+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
-  else html+=practice+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+notesFor(v,true)+(v.tools_before_implementations?'':toolSection(v))+topicLinks(v.further_links,'Further Reading')+examples(v,i,sectionExamples)+references(v);
+  if(v.duckdb_sections) html+=practice+duckChapter(v,i)+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
+  else html+=practice+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)+(v.tools_before_implementations?'':toolSection(v))+topicLinks(v.further_links,'Further Reading')+examples(v,i,sectionExamples)+references(v);
  }
  if(!v.intro&&v.c?.formula_summary?.after_subject===v.id)html+=recap(v.c);
  return {className,html};

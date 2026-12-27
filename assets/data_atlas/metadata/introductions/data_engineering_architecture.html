@@ -3,3 +3,4 @@
 <p><a href="https://www.data-science.lu/data-atlas/data_governance_metadata_lineage/">Follow a record by its identifier</a> until the first unexpected change. A missing row may be an error, a deliberate exclusion or part of a total.</p>
 <p>When several records become a single total, check which group received the record and how much it contributed. Comparing row counts across that step would misidentify normal aggregation as data loss.</p>
 
+<details class="caseFold"><summary>Examples · Does a corrected admission date reach the report?</summary><p>The report counts discharges followed by a hospital return within 30 days. A correction moves a patient’s only return from day 31 to day 29.</p><p>Find the corrected admission in the source and in the extract. Match it to the discharge again and save the new return flag. Refresh the ward report. The number of returns should rise by one, while the number of eligible discharges stays the same.</p></details>

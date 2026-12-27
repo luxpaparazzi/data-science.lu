@@ -1,4 +1,4 @@
-import { updateSiteAtlasMenu } from "./site-atlas-menu.js";
+import { updateSiteAtlasMenu, updateSiteToolsMenu } from "./site-atlas-menu.js";
 
 if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
   throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
@@ -87,6 +87,9 @@ const steps = [
     ],
     timeout: "ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
+  { name: "Generate Atlas directories", command: "node",
+    args: ["assets/data_atlas/website-changes/atlas/build-directories.mjs"],
+    timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
   { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args],
     timeout: "ATLAS_VALIDATE_RENDER_TIMEOUT_SECONDS", defaultTimeout: 3600 },
   {
@@ -117,7 +120,7 @@ try {
     if (step.name === "Quarto render") {
       const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
       const config = await Deno.readTextFile("_quarto.yml");
-      const updated = updateSiteAtlasMenu(config, catalog.site_atlas_menu);
+      const updated = updateSiteToolsMenu(updateSiteAtlasMenu(config, catalog.site_atlas_menu), catalog.chapters);
       if (updated !== config) await Deno.writeTextFile("_quarto.yml", updated);
     }
     const result = await runStep(step);

@@ -45,6 +45,9 @@ Ready for manual testing
 ## Integration and source ownership
 
 - The Data Atlas is published at `/data-atlas/` and as direct, indexable `/data-atlas/<topic>/` pages generated from `assets/data_atlas/infographics.json`. Site-owned sources, builds and tests live in `atlas/`. Post-render publication uses `data-atlas/index.qmd` as the Quarto site shell. Preserve legacy fragments, topic links and browser history.
+- Follow the catalogue's `reading_order` for the sidebar and continuous scrolling, with every page represented once. Derive short Tools and Demo labels from catalogue fields without replacing descriptive SEO titles.
+- On wide screens, pin a topic heading only while no other topic heading is visible; let it scroll away when the next heading appears.
+- Use the supplied shared split controls for code and result panes, including read-only examples. Require an explicit size-labelled load action for downloads covered by `browser_load_policy`, including direct links.
 
 - Reuse the existing catalogue, renderer, styles and example controller before introducing any topic-specific or platform-specific implementation.
 
@@ -227,7 +230,7 @@ Ready for manual testing
 
 ## Command reference for diagnosis only
 
-Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs.
+Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
 At the end it checks Git status and staged/unstaged whitespace, then reports the latest main-branch GitHub deployment and confirmed IndexNow submissions.
 

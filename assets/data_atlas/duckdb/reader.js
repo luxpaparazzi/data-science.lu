@@ -23,7 +23,7 @@ function installDuckLab(root){
   if(!root)return;
   let lab, busy=false;
   const buttons=[...root.querySelectorAll('.runDuck')];
-  const clear=box=>{box.querySelector('.liveDuck').replaceChildren();box.querySelector(':scope > .interpretation')?.remove();};
+  const clear=box=>{box.parentElement.querySelector(".resultPane").querySelector('.liveDuck').replaceChildren();box.querySelector(':scope > .interpretation')?.remove();};
   root.addEventListener('input',event=>{
     const box=event.target.closest('.snippet');
     if(!box?.querySelector('.runDuck'))return;
@@ -46,7 +46,7 @@ function installDuckLab(root){
     if(!sql.trim()){status.textContent='Enter a SQL query.';return;}
     busy=true;
     clear(box);
-    box.nextElementSibling.hidden=true;
+    box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden=true;
     for(const b of buttons)b.disabled=true;
     const controls=box.querySelectorAll('.editSnippet,.resetSnippet,textarea');
     for(const c of controls)c.disabled=true;
@@ -55,9 +55,9 @@ function installDuckLab(root){
       lab??=await (await import('./standalone.mjs')).start();
       const setup=box.querySelector('.inputs textarea')?.value??box.querySelector('.inputs pre code')?.textContent??'';
       const rows=await lab.run(event.target.dataset.demo,sql,setup);
-      box.querySelector('.liveDuck').append(duckResult(rows,'Browser result'));
+      box.parentElement.querySelector(".resultPane").querySelector('.liveDuck').append(duckResult(rows,'Browser result'));
       if(!field){
-        const note=box.nextElementSibling.querySelector('.interpretation');
+        const note=box.parentElement.querySelector(".resultPane").querySelector('.interpretation');
         if(note)box.querySelector('.snippetStatus').before(note.cloneNode(true));
       }
       status.textContent='Query complete.';

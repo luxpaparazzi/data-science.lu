@@ -129,6 +129,7 @@
           <div class="cross"><a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Data Atlas</a><a data-route="/demos/luxembourg-population-ds-ml/" href="../demos/luxembourg-population-ds-ml/index.html" target="_top">DS/ML workflow →</a><a data-route="/studies/luxembourg-population/" href="../studies/luxembourg-population/index.html" target="_top">Read the public study</a></div>
           <div id="match" class="tools" hidden></div></div></div></header>
     <main>
+      <p class="dataset-context" style="margin:4px 0 8px">Compare five ways to publish the same dashboard using the <strong>Luxembourg Population</strong> dataset from STATEC.</p>
       <details class="workflow"><summary><span>Data validation, KPI calculation and reporting</span><b>Workflow &amp; Data Atlas</b></summary>
         <p>Import STATEC records, reconcile municipal totals and calculate growth and density. Compare the same indicators across five reporting methods. <a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Full lifecycle</a></p>
         <div id="implementation"></div>
@@ -176,7 +177,7 @@
   </div>
   <div id="runPairs" hidden>
     <span id="pairStatus" role="status"></span>
-    <button id="pairButton" type="button">Load DuckDB and run SQL · 9.18 MB</button>
+    <button id="pairButton" type="button">Load full demo (13.51 MB) · Run SQL</button>
   </div>
 </div>
 <div id="pairs" hidden>
@@ -438,6 +439,6 @@ console.log(measure(esch, 2026));</code></pre><details><summary>Inputs and sourc
     </dialog>
     <script src="links.js"></script>
     <script src="source/lessons.js"></script>
-    <script src="demo.js"></script>
+    <script src="../split-view.js"></script><script src="demo.js"></script>
   </body>
 </html>

@@ -8,6 +8,9 @@ Deno.test("Atlas reading order follows the navigation groups without duplicate t
   const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
     "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
   if (new Set(ids).size !== ids.length) throw new Error("Duplicate Atlas topics in reading order");
+  if (JSON.stringify(ids) !== JSON.stringify(catalog.reading_order)) {
+    throw new Error("Atlas pages must follow the catalogue reading_order");
+  }
   if (!expected.every((id, index) => ids.includes(id) && (!index || ids.indexOf(expected[index - 1]) < ids.indexOf(id)))) {
     throw new Error("Atlas chapters are not in the required reading order");
   }
@@ -257,7 +260,7 @@ Deno.test("v286 gallery and v284 examples retain catalogue navigation", async ()
   }
   const plots = renderer.pages.flatMap((page: { examples?: { section: string; id: string; example_anchor?: string }[] }) =>
     (page.examples ?? []).filter((entry) => entry.section === "plot"));
-  if (plots.length !== 75 || new Set(plots.map((entry) => entry.example_anchor)).size !== 75) {
+  if (plots.length !== 75 || new Set(plots.map((entry: { example_anchor?: string }) => entry.example_anchor)).size !== 75) {
     throw new Error("The catalogue must provide 75 unique plot example anchors");
   }
 });

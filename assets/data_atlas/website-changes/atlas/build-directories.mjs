@@ -15,7 +15,7 @@ for(const [group,items] of Object.entries(groups)){
   seen.add(d.public_path);
   const href=local?'../'+d.demo_path:d.public_path;
   const src=(local?'../':'/assets/data_atlas/')+d.open_graph.image_path;
-  return '<a href="'+esc(href)+'"><img loading="lazy" src="'+esc(src)+'" alt=""><h2>'+esc(d.name)+'</h2><p>'+esc(d.directory_description||d.seo.description)+'</p>'+(d.dataset_note?'<small>'+esc(d.dataset_note)+'</small>':'')+'</a>';
+  return '<a href="'+esc(href)+'"><img loading="lazy" src="'+esc(src)+'" alt=""><h2>'+esc(d.menu_title || d.name)+'</h2><p>'+esc(d.directory_description||d.seo.description)+'</p>'+(d.dataset_note?'<small>'+esc(d.dataset_note)+'</small>':'')+'</a>';
  }).join('\n');
  if(!html)throw Error('Empty '+title);
  const body='<style>'+css+'</style>\n<div class="atlas-cards">'+html+'</div>';
@@ -24,7 +24,7 @@ for(const [group,items] of Object.entries(groups)){
  if(local)writeFileSync(group+'/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | Data-Science.lu</title><style>body{margin:4vw auto;max-width:1220px;padding:0 4vw;background:#f4f8fa;color:#14364b;font:17px/1.45 system-ui}nav a{margin-right:1em;color:#006e66}h1{font-size:2.4em}</style><nav><a href="../index.html">Data Atlas</a><a href="../demos/index.html">Demos</a><a href="../studies/index.html">Studies</a></nav><main><h1>'+title+'</h1>'+body+'</main></html>');
  else writeFileSync(base+group+'/index.qmd','---\ntitle: '+title+'\npage-layout: full\n---\n\n```{=html}\n'+body+'\n```\n');
  menu+='      - text: '+title+'\n        menu:\n          - href: '+group+'/index.qmd\n            text: All '+group+'\n';
- for(const d of items)menu+='          - href: '+JSON.stringify(d.public_path)+'\n            text: '+JSON.stringify(d.name)+'\n';
+ for(const d of items)menu+='          - href: '+JSON.stringify(d.public_path)+'\n            text: '+JSON.stringify(d.menu_title || d.name)+'\n';
  if(group==='demos')menu+='          - href: experiments.qmd\n            text: Testing\n';
 }
 if(!local){

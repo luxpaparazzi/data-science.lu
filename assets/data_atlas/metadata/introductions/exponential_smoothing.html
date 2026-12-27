@@ -7,4 +7,5 @@
 <p>Estimate and compare. Fit smoothing parameters and initial states on the training data. ETS specifies error, trend and seasonal components in a state-space model. Compare forecasts with a <a href="https://www.data-science.lu/data-atlas/time_series_forecasting/">seasonal naïve benchmark</a> at the required horizon.</p>
 <p>ℓₜ = ℓₜ₋₁ + α(yₜ − ℓₜ₋₁). Starting at 100 with an observation of 120, α = 0.2 updates the level to 104. With α = 0.8 it reaches 116. If the next observation is 100, both levels return to 103.2.</p>
 <p>A larger α reacts faster in both directions. A smoother fitted curve can still yield worse forecasts after a persistent change.</p>
+<p>For a sudden surge in orders, a responsive setting may reduce underestimation if the surge persists. Compare errors following isolated spikes and sustained changes separately.</p>
 

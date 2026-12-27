@@ -30,7 +30,10 @@ async function loadAtlas(render) {
         : c.infographics.map(v=>({...v,c}))),
       {...(c.other_tools||c.further),c}
     ])];
-    render(catalog, pages.filter(v=>v.id && (!v.gap || v.id===catalog.tool_directory.subject || v.gap.topics.length)));
+    const records=new Map(pages.filter(p=>p.id).map(p=>[p.id,p]));
+    const ordered=catalog.reading_order.map(id=>records.get(id));
+    if(ordered.includes(undefined)||new Set(ordered).size!==ordered.length)throw Error('Invalid reading order');
+    render(catalog,ordered);
   } catch (error) {
     console.error(error);
     const warning = document.createElement('p');

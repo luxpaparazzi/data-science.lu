@@ -308,6 +308,9 @@ def population(browser, base):
                 url = (base + f"demos/luxembourg-population{suffix}/"
                        + "?lens=density&focusPlace=0204&focusYear=2026#" + report)
                 pg.goto(url, wait_until="domcontentloaded")
+                if pg.locator(".reportGate").count():
+                    require(not pg.locator("#result").get_attribute("src"), "Report started without consent")
+                    pg.locator(".reportGate").click()
                 frame = pg.frame_locator("#result")
                 if report == "explore":
                     expect(frame.locator("#density-comparison")).to_be_hidden()
@@ -366,7 +369,7 @@ if __name__ == "__main__":
             require(landing.count('href="../'+item['demo_path']+'"')==1, 'Missing or duplicate entry '+item['id'])
     for page in nodes:
         for ref in page.get('inline_links', []):
-            require(ref['target'] in page_ids and ref['target']!=page.get('id'), 'Broken prose link '+ref['target'])
+            require(ref['target'] in page_ids and (ref['target']!=page.get('id') or ref.get('anchor') in {s['anchor'] for s in page.get('implementation_sections',[]) if s.get('anchor')}), 'Broken prose link '+ref['target'])
     artwork(nodes)
     samples()
     print_edition()

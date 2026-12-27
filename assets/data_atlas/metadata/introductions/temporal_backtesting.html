@@ -7,6 +7,7 @@
 <p>Protect the final test. Use rolling validation to choose features, models and hyperparameters. Refit the selected procedure on eligible development data. <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">Keep test outcomes out of selection</a>. Split all entities by target date together.</p>
 <p>Origin   →   targets at h = 1, 2 · June   →   July, August · July   →   August, September. August has two forecasts. The June forecast measures two-step performance. The July forecast measures one-step performance. Store both with their respective origins.</p>
 <p>When origins overlap, errors can share target observations. Counting each as independent evidence can understate uncertainty in model comparisons.</p>
+<p>The population study fits through 2023 for its final test. Each year from 2024 to 2026 receives updated observed lags. These are three rounds of one-year forecasts.</p>
 
 <p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=8#analyse">Trace the successive forecast years in the Luxembourg population notebook</a> to see which observations become available at each step.</p>
 <p><a href="https://www.data-science.lu/data-atlas/time_series_forecasting/#rolling_origin_validation">Rolling-origin evaluation and time-aware cross-validation</a></p>

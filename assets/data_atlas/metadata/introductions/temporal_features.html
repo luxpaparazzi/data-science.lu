@@ -7,5 +7,6 @@
 <p>Respect availability dates. Separate future-known variables such as weekday from variables observed later. Join historical revisions using publication timestamps. Fit scaling, imputation and feature selection <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/">inside each training fold</a>.</p>
 <p>Target-indexed mean for horizon h · xₜ = (yₜ₋ₕ + yₜ₋ₕ₋₁ + yₜ₋ₕ₋₂) / 3. For an August target issued in June, h = 2. April, May and June values of 130, 140 and 150 yield a feature of 140. A one-period shift would include July.</p>
 <p>Run a cutoff test. Replace every observation released after June with missing values and recompute the August inputs. They should remain identical.</p>
+<p>For a staffing plan prepared two months ahead, a published holiday schedule can be used. Actual absence counts for the target month would leak future information.</p>
 
 <p><a href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/#time_series_regression">Time series regression</a></p>

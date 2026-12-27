@@ -957,6 +957,44 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 // Fixed examples live in the wrapper. Selecting a view never rebuilds the report.
+const loadedReports=new Set();
+const workPane=$('work'),divider=$('divider');
+const dragBar=document.createElement('div');
+dragBar.className='sizeHandle';dragBar.tabIndex=0;
+dragBar.setAttribute('role','separator');dragBar.setAttribute('aria-label','Resize source and report');
+dragBar.setAttribute('aria-valuemin','15');dragBar.setAttribute('aria-valuemax','85');
+divider.insertBefore(dragBar,$('rightArrow'));
+let position=50;
+function setSplit(amount){
+ position=Math.max(15,Math.min(85,Math.round(amount)));
+ workPane.style.setProperty('--first',position+'fr');
+ workPane.style.setProperty('--second',(100-position)+'fr');
+ dragBar.setAttribute('aria-valuenow',position);
+}
+setSplit(50);
+dragBar.onpointerdown=e=>{if(e.button===0)dragBar.setPointerCapture(e.pointerId)};
+dragBar.onpointermove=e=>{
+ if(!dragBar.hasPointerCapture(e.pointerId))return;
+ const rect=workPane.getBoundingClientRect();
+ setSplit(100*(compact.matches?(e.clientY-rect.top)/rect.height:(e.clientX-rect.left)/rect.width));
+};
+dragBar.onkeydown=e=>{
+ const step={ArrowLeft:-3,ArrowUp:-3,ArrowRight:3,ArrowDown:3}[e.key];
+ if(step){e.preventDefault();e.stopPropagation();setSplit(position+step)}
+};
+dragBar.ondblclick=()=>setSplit(50);
+const expand=document.createElement('button');expand.type='button';
+expand.textContent='⛶';expand.setAttribute('aria-label','Full screen');expand.title='Full screen';
+divider.append(expand);
+function restorePane(){workPane.removeAttribute('data-max');expand.title='Full screen';expand.setAttribute('aria-label',expand.title)}
+expand.onclick=async()=>{
+ if(document.fullscreenElement===workPane){await document.exitFullscreen();return}
+ if(workPane.hasAttribute('data-max')){restorePane();return}
+ workPane.setAttribute('data-max','');expand.title='Exit full screen';expand.setAttribute('aria-label',expand.title);
+ try{await workPane.requestFullscreen()}catch{}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)restorePane()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&workPane.hasAttribute('data-max')){if(document.fullscreenElement===workPane)document.exitFullscreen().catch(restorePane);else restorePane()}});
 let showExamples = true;
 let sectionGeneration = 0;
 const originalSQL = document.querySelector('[data-examples=explore]').innerHTML;
@@ -972,9 +1010,10 @@ function startSection(previous) {
   for (const block of $('pairs').children) block.hidden = !block.dataset.examples.split(' ').includes(mode);
   if (mode !== 'explore') return;
   document.querySelector('[data-examples=explore]').innerHTML = originalSQL;
+  window.atlasSplit?.scan($('pairs'));
   $('pairButton').hidden = offline;
   $('pairButton').disabled = false;
-  $('pairButton').textContent = 'Load DuckDB and run SQL · 9.18 MB';
+  $('pairButton').textContent = 'Load full demo ('+(ds?'13.56':'13.51')+' MB) · Run SQL';
   $('pairStatus').textContent = offline ? 'Saved results only' : '';
 }
 function displaySection(view) {
@@ -984,6 +1023,8 @@ function displaySection(view) {
   $('work').hidden = !notebook && showExamples;
   $('runPairs').hidden = !showExamples || mode !== 'explore';
   $('sourceView').textContent = mode === 'present' ? 'Source files' : mode === 'explore' ? 'Report SQL' : 'Code editor';
+  const gate=document.querySelector('.reportGate');
+  if(gate)gate.hidden=showExamples&&!notebook;
   const chosen = showExamples ? 'examplesView' : view === 'result' ? 'reportView' : 'sourceView';
   for (const id of ['examplesView', 'reportView', 'sourceView'])
     $(id).setAttribute('aria-pressed', String(chosen === id));
@@ -1050,13 +1091,13 @@ function layout() {
   const report = mode === 'present';
   const view = notebook
     ? 'notebook'
-    : compact.matches && preferred !== 'code'
+    : compact.matches && !preferred
       ? 'result'
       : preferred || 'result';
   $('work').dataset.view = view;
   displaySection(view);
   $('work').className = report ? 'report' : '';
-  $('divider').hidden = notebook;
+  $('divider').hidden = notebook;dragBar.hidden=view!=='both';dragBar.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');
   $('codePanel').hidden = notebook || report || view === 'result';
   $('documentPanel').hidden = !report || view === 'result';
   $('renderPanel').hidden = view === 'code';
@@ -1075,12 +1116,12 @@ function layout() {
   }
   arrow(
     left,
-    view === 'both' || compact.matches ? 'result' : 'both',
+    view === 'both' ? 'result' : 'both',
     view === 'both' ? 'Hide code' : 'Show result',
   );
   arrow(
     right,
-    view === 'both' || compact.matches ? 'code' : 'both',
+    view === 'both' ? 'code' : 'both',
     view === 'both' ? 'Hide result' : 'Show code',
   );
 }
@@ -1480,12 +1521,21 @@ function display() {
   // Local files cannot inspect the frame. Use its numbered heading as the anchor.
   // Comparison filters still arrive separately via comparison-init.
   const lastStep = ds ? 21 : 27;
-  if (offline && mode === 'analyse' && Number.isInteger(step) && step > 0 && step <= lastStep) {
-    $('work').dataset.exercise = step;
-    $('result').src = route + '#step-' + String(step).padStart(2, '0');
-  } else {
-    $('result').src = route + (filters.size ? '#' + filters : '');
-  }
+  const frame=$('result'),panel=$('renderPanel');
+  const url=offline&&mode==='analyse'&&Number.isInteger(step)&&step>0&&step<=lastStep
+    ?route+'#step-'+String(step).padStart(2,'0'):route+(filters.size?'#'+filters:'');
+  if(url.includes('#step-'))$('work').dataset.exercise=step;
+  const sizes=ds?{present:'2.15',analyse:'1.73','compare-js':'1.10','compare-parquet':'1.08'}:{present:'1.56',analyse:'1.29'};
+  document.querySelector('.reportGate')?.remove();
+  frame.hidden=false;
+  if(sizes[mode]&&!loadedReports.has(mode)){
+    frame.removeAttribute('src');frame.hidden=true;
+    const button=document.createElement('button');
+    button.className='reportGate';button.textContent='Load full demo ('+sizes[mode]+' MB)';
+    button.onclick=()=>{loadedReports.add(mode);button.remove();frame.hidden=false;frame.src=url};
+    button.hidden=showExamples&&mode!=='analyse';
+    $('work').before(button);
+  }else frame.src=url;
 }
 // Changing the code example never reloads the report or clears the filters.
 window.addEventListener('message', (e) => {

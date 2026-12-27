@@ -402,6 +402,16 @@
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       const panel = doc.createElement("div");
       panel.className = "atlas-example-output";
+      const attachOutput = () => {
+        const split = doc.defaultView?.atlasSplit;
+        if (!split) throw new Error("Atlas split-view controls are unavailable");
+        const body = doc.createElement("div");
+        const left = doc.createElement("div");
+        while (header.nextElementSibling) left.append(header.nextElementSibling);
+        body.append(left, panel);
+        snippet.append(body);
+        split.attach(body, left, panel, snippet);
+      };
       const output = doc.createElement("div");
       output.setAttribute("role", "status");
       output.setAttribute("aria-live", "polite");
@@ -468,7 +478,7 @@
         reset.hidden = true;
         header.insertBefore(run, fullscreen);
         header.insertBefore(reset, run);
-        snippet.append(live, status);
+        panel.append(live, status);
         const showRows = (rows) => {
           live.replaceChildren();
           if (!rows.length) {
@@ -775,7 +785,7 @@
             ? `SQLite examples could not be loaded: ${sql.error}`
             : "Pre-rendered SQLite output is unavailable or out of date.";
           panel.append(output);
-          snippet.append(panel);
+          attachOutput();
           return;
         }
 
@@ -804,7 +814,7 @@
         if (database !== example.database || !/^sample_data\/[a-z0-9_]+\.sqlite$/.test(database)) {
           output.textContent = "The sample database does not match the pre-rendered example.";
           panel.append(output);
-          snippet.append(panel);
+          attachOutput();
           return;
         }
         snippet.querySelector(":scope > details.inputs")?.remove();
@@ -953,7 +963,7 @@
         }
         panel.append(output);
       }
-      snippet.append(panel);
+      attachOutput();
     });
   };
   window.createAtlasExamplesController = createController;

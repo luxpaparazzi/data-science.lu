@@ -1,7 +1,9 @@
 <h1>Automated Reporting</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
-<p>Automated reporting uses a schedule or an event to generate or send a report. A person defines the measure, who may receive it and what to do if a run fails. In Power BI, check the last successful data refresh separately from the delivery time. A subscription can send a report before its data has been refreshed.</p>
-<p>A static PDF can arrive automatically each morning. An <a href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/">interactive dashboard</a> can require a manual refresh. The format and the automation are separate choices. If a required input is missing, hold the report and alert the owner. Before retrying, check the last confirmed delivery for that period, version and recipient.</p>
+<p>Automated reporting uses a schedule or an event to generate or send a report. A person defines the measure, who may receive it and what to do if a run fails.</p>
+<p>In Power BI, check the last successful data refresh separately from the delivery time. A subscription can send a report before its data has been refreshed. If a required input is missing, hold the report and alert the owner. Before retrying, check the last confirmed delivery for that period, version and recipient.</p>
+<p>A static PDF can arrive automatically each morning. An <a href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/">interactive dashboard</a> can require a manual refresh. The format and the automation are separate choices.</p>
 <p>If the <a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">scheduled refresh</a> fails, alert the report owner before sending figures that may be out of date.</p>
 
+<details class="caseFold"><summary>Examples · Daily clinic visit report</summary><p>The run identifier combines the report name and date. Repeating the same successful run in one session skips generation. The example uses a temporary log, so restarting the program clears it.</p></details>
 <p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population/?view=result#present">Check the dates on the Luxembourg population indicators</a> to decide which figures would need refreshing when a new year arrives.</p>

@@ -7,4 +7,5 @@
 <p>Compare model behaviour. A linear model can extend a fitted slope beyond the observed range. A standard <a href="https://www.data-science.lu/data-atlas/decision_trees_ensemble/">regression tree</a> with mean-valued leaves predicts within its training target range. Modelling changes instead of levels can alter that constraint.</p>
 <p>Recursive   ŷₜ₊₂ = f(ŷₜ₊₁, yₜ, …) · Direct   ŷₜ₊₂ = f₂(yₜ, yₜ₋₁, …). If a recursive one-step model is f(x) = 0.8x + 10, starting from 100 gives 90 and then 82. Supplying the actual next value of 95 instead gives 86, a revised forecast.</p>
 <p>When comparing methods, keep the <a href="https://www.data-science.lu/data-atlas/temporal_backtesting/">same origins and horizons</a>. A two-step recursive forecast cannot use the observed first-step outcome.</p>
+<p>For the Luxembourg study, several municipalities supply training rows for a shared growth model. Testing future years measures performance for those municipalities. New municipalities require a different test.</p>
 

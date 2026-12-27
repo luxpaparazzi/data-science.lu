@@ -3,3 +3,4 @@
 <p>A pipeline specifies what must happen for fresh data to reach users. <a href="https://www.data-science.lu/data-atlas/distributed_data_processing/">Distributed processing</a> describes how several workers can share one demanding step. A small pipeline can run on a single machine.</p>
 <p>Whether records arrive in <a href="https://www.data-science.lu/data-atlas/batch_streaming_incremental_processing/">batches or streams</a>, keep track of completed work so a <a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">failed step</a> can be retried safely.</p>
 
+<details class="caseFold"><summary>Examples · A nightly update that can run twice safely</summary><p>Rerun the same input after a failure. The table should contain the same identifiers and totals as one successful run.</p></details>

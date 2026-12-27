@@ -7,4 +7,5 @@
 <p>Evaluate calibration and width. Count how often observed values fall inside the interval over repeated forecasts. Report coverage and average width by horizon. Excessive width can give high coverage with little practical precision.</p>
 <p>Approximate 95% normal interval · μₕ ± 1.96 σₕ. A forecast mean of 120 with standard deviation 10 gives [100.4, 139.6]. With standard deviation 20 the interval widens to [80.8, 159.2] around the same mean.</p>
 <p>The normal approximation can produce impossible negative counts. Use a suitable count distribution or simulated quantiles when the boundary matters.</p>
+<p>A capacity planner may use the 95th percentile as a one-sided target. The upper endpoint of a central 95% interval is the 97.5th percentile and implies a different service level.</p>
 

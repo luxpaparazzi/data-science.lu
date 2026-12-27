@@ -43,9 +43,10 @@ The deployment workflow currently uses "quarto render" without that option.
 ------------------------------------
 Before rendering:
 
-* atlas\validate-site.ts refreshes the Data Atlas dropdown from the catalogue
-  before Quarto reads its configuration. The existing directory generator
-  updates the Demos and Studies menus and overview pages during pre-render.
+* atlas\validate-site.ts runs the supplied directory generator and refreshes
+  the Data Atlas and Tools dropdown labels from the catalogue before Quarto
+  reads its configuration. The directory generator updates Demos and Studies
+  menus and overview pages.
 * _translations\build-notebooks.ts prepares localization information and
   generated notebook translations, using English when translations are absent.
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
@@ -154,8 +155,9 @@ orientation, rapid navigation, a live SQL example and the population demo in
 Chromium and Firefox. Install project dependencies with npm install and the
 browser binaries once with npx playwright install --only-shell chromium firefox. Start the
 existing preview before validation; the validator reports missing prerequisites
-and never installs them. CI uses the same script without --no-execute and starts
-one local preview for its clean runner. Every validation process reports elapsed
+and never installs them. CI renders the locally validated site without repeating
+the full regression or browser suites; it retains the IndexNow safety checks.
+Every validation process reports elapsed
 time and no-output warnings; per-step timeouts terminate only that step's
 process tree. AGENTS.md lists the timeout and progress environment variables.
 To run only the full render, use:

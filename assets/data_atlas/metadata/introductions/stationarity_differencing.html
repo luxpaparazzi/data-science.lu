@@ -7,4 +7,5 @@
 <p>Inspect the transformed series. Review the <a href="https://www.data-science.lu/data-atlas/time_series_visualization/">time plot</a> and <a href="https://www.data-science.lu/data-atlas/autocorrelation_pacf/">ACF</a> after each transformation. Unnecessary differencing can introduce strong negative correlation at lag 1. Reconstruct forecasts on the original scale before comparing errors.</p>
 <p>Δyₜ = yₜ − yₜ₋₁ · Δₘyₜ = yₜ − yₜ₋ₘ. For levels 100, 103, 101 and 106, first differences are 3, −2 and 5. If the next two predicted changes are 2 and 3, the reconstructed levels are 108 and 111.</p>
 <p>The ADF test starts from a unit-root null. KPSS starts from a level- or trend-stationarity null. Specify the deterministic terms and treat inconclusive results cautiously.</p>
+<p>A steadily rising customer count may need a model for net additions. The forecast must be accumulated back into customer counts before it enters a capacity plan.</p>
 

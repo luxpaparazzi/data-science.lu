@@ -1,6 +1,8 @@
 <h1>Diagnostic Analysis and Business Drivers</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>Changing the order assigns the joint change differently. Both calculations can reconcile to the same total. State your convention and investigate the causes separately. A contribution identifies how much of a change came from each component. It cannot establish why customers behaved differently.</p>
+<p>For a total A × B, the subscripts 0 and 1 mark the initial and final values. Changing both factors creates an interaction that belongs in the total exactly once. Changing the order assigns the joint change differently. Both calculations can reconcile to the same total. State your convention and investigate the causes separately.</p>
+<p>A contribution identifies how much of a change came from each component. It cannot establish why customers behaved differently.</p>
 <p>The part shared by the factors is (A₁ − A₀) × (B₁ − B₀). Changing B second includes this part in B’s contribution. Changing A second includes it in A’s.</p>
 <p>Check whether the <a href="https://www.data-science.lu/data-atlas/group_comparisons_reverse/">mix of groups</a> changed before attributing an overall shift to changes within each group.</p>
 
+<details class="caseFold"><summary>Examples · Separating price, volume and customer mix</summary><p>Ten fewer passes at the old price explain the entire €100 fall in this case.</p><p>Try a new price of €11. The volume effect stays at (90 − 100) × €10 = −€100. The price effect becomes 90 × (€11 − €10) = +€90. The combined change is −€10, taking sales to €990.</p><p>Using the old price for volume and the new quantity for price counts the interaction once. To investigate lost renewals, match payment failures to renewal attempts.</p></details>

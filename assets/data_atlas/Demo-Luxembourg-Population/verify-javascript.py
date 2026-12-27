@@ -104,6 +104,8 @@ def isolation(page, ds, mode):
     alternate = "js" if mode == "parquet" else "parquet"
     for method, expected in [(alternate, original), (mode, edited)]:
         page.evaluate("m => { location.hash = '#compare-' + m; }", method)
+        if ds and method == alternate:
+            page.locator(".reportGate").click()
         expect(page.locator("#result")).to_have_attribute(
             "src", re.compile(r"compare-" + method + r"\.html")
         )
@@ -159,6 +161,9 @@ def check(page, base, ds, mode):
     demo = "luxembourg-population" + ("-ds-ml" if ds else "")
     params = "view=code&place=0204&year=2026&period=2026&cutoff=15&model=average"
     page.goto(f"{base}/demos/{demo}/index.html?{params}#compare-{mode}")
+    if ds:
+        assert not page.locator("#result").get_attribute("src")
+        page.locator(".reportGate").click()
     files = {}
     for key, values in (DS if ds else BI).items():
         output = run(page, key)

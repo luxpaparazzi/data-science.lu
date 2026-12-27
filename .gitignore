@@ -65,6 +65,11 @@ yarn-error.log*
 *.[zZ][iI][pP]
 *.[pP][dD][fF]
 
+# Small public downloads linked directly in infographics.json
+!/assets/data_atlas/sample_data/quarto/examples.zip
+!/assets/data_atlas/sample_data/web_api_examples.zip
+!/assets/data_atlas/sample_data/iot/sensor_pipeline_examples.zip
+
 
 # ============================================================
 # Data Atlas release history and private reviews
@@ -73,8 +78,9 @@ yarn-error.log*
 /assets/data_atlas/release-history/*
 
 # Preserve historical fixtures required by verification tests
-!/assets/data_atlas/release-history/v271-links.csv
-!/assets/data_atlas/release-history/v284-links-addendum.csv
+!/assets/data_atlas/release-history/v*-links.csv
+!/assets/data_atlas/release-history/v*-links-addendum.csv
+!/assets/data_atlas/release-history/v*-links-addendum.csv
 
 # Obsolete instructions and private review documents
 /assets/data_atlas/Data-Atlas-sitebuilder.md
@@ -112,3 +118,31 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Standalone Atlas handoffs, reviews and local extraction folders
+/data_atlas_v[0-9]*/
+/assets/data_atlas_v[0-9]*/
+/assets/data_atlas/data_atlas_v[0-9]*/
+[Dd]ata_[Aa]tlas_v[0-9]*.html
+Atlas_v[0-9]*.html
+Data_Atlas_*Preview*.html
+Data_Atlas_Compare_v*.html
+AGENTS_v[0-9]*.md
+SITEBUILDER_v[0-9]*.md
+/assets/data_atlas/verify-v[0-9]*.py
+
+# Local test and editor output
+.playwright-mcp/
+.playwright-cli/
+.nox/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.orig
+*.rej
+*.bak
+*.tmp
+*.log
+.vscode/*.local.json
+.envrc.local

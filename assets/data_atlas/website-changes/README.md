@@ -1,6 +1,12 @@
+## v293 · Current integration
+
+Follow the root SITEBUILDER.md. Use the catalogue reading order, short navigation titles and generated demo directory. Merge the shared split controls, download prompts and optional example disclosures. Compare the host with the extracted reader on desktop and phone. Preserve the latest host fixes and avoid applying archived navigation patches over current work.
+
+## Historical implementation notes
+
 ## v291 · Tools and navigation
 
-The Data Atlas dropdown has eight direct links. Each heading opens its first page. Keep Data Disciplines as the default Atlas page and label its sidebar entry Overview.
+The Data Atlas dropdown has eight direct links. Each heading opens its first page. Open Data Fundamentals first and keep Overview inside Data Disciplines.
 
 Keep the general JavaScript chapter and add `javascript_chart_libraries` beside it. Preserve the three independent editors, comparison, Python and BI sections. Visual Data Exploration Tools keeps the `self_service_bi` route and opens the existing demo with its tool and dataset settings.
 
@@ -44,9 +50,9 @@ Use the v275 handoff in root SITEBUILDER.md for the two display layouts, image m
 
 ## v273 · Further Reading
 
-Use the current catalogue and the reader as the reference for static HTML and client navigation. Earlier release notes below are historical. The 13 collections now hold 170 subjects. There are no additional public pages.
+Use the current catalogue and the reader as the reference for static HTML and client navigation. Earlier release notes below are historical. The 13 collections hold 171 subjects. There are no additional public pages.
 
-1. For each collection render a compact linked index in topic order, then the practical bridge and the populated groups. Use each article ID for its fragment. Display the title and short body at all widths. Keep the optional context link visible. Put examples, tool access and product links in a separate closed disclosure. Keep any diagrams and industry comparisons with the example.
+1. Render the populated groups without a duplicate index. Use each article ID for its fragment. Display the title and short body at all widths. Keep the optional context link visible. Put examples, tool access and product links in a separate closed disclosure. Keep any diagrams and industry comparisons with the example.
 2. Use native closed details for External resources, including the three anchored time-series sections and the directory. Below each annotated link or book section display escaped `reason` once. Preserve media columns, source titles, access labels and providers. Never force references open on a direct link, search, tool link, reload, Back or Forward. Open the owning collection and focus the article. Keep explicit bulk expansion available for the current session only. Ignore stored legacy open-resources preferences.
 3. Resolve the seven `further_aliases` before scroll restoration. Map each old fragment to its destination ID. For a main page use its canonical path, for another article use the owning collection path and fragment. Replace the old history entry. Retain the old collection URLs and the independent tool routes. Regenerate topic search, reverse links, overview references and the Time Series group links from the catalogue.
 4. Only the 12 collections with new learning outcomes receive 26.12.2026 revision dates. Publishing and the remaining navigation, reference and display changes are maintenance. All reading lists remain excluded from the blog. Keep prior IndexNow state and the normal semantic comparison. Do not send a bulk submission or reset hashes.

@@ -1,4 +1,5 @@
 <h1>Non-Parametric Tests — Comparing Ranks</h1>
 
-<p>Ranks replace measurements with positions in a sorted list. The correct comparison depends on whether the groups are independent or the observations come in pairs.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Rank observations and account for ties.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Interpret the rank comparison in light of group distribution shapes.</dd></dl></section>
+<p>Rank tests still make assumptions. A difference in ranks can reflect a change in <a href="https://www.data-science.lu/data-atlas/distribution_shape/">distribution shape</a>. A simple median interpretation needs further conditions.</p>
+<p>For independent groups, a permutation test can compare the observed ranks with ranks obtained by reassigning labels under an exchangeable null model. Preserve the pairs when observations are matched.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/statistical_test_selection/"><b>Statistical Test Selection<span aria-hidden="true"> →</span></b>Which rank test fits paired observations, and which fits independent groups?</a></div>

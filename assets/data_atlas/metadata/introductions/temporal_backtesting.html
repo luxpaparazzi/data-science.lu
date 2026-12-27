@@ -1,7 +1,12 @@
 <h1>Backtesting and temporal validation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>Backtesting recreates forecasts at earlier dates. The training window defines which observations each forecast can use.</p>
+<p>Backtesting simulates forecasts from historical origins. A fold should reproduce the training window, data releases, model refitting schedule and horizon used in deployment.</p>
 <p>Define the training window. An expanding window keeps the earliest training date fixed. A sliding window retains a fixed history length. A gap can exclude observations whose labels would have arrived too late. For multi-step targets, check the last target date of every training row.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Split observations chronologically at each forecast origin.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Score successive forecast windows without using future data.</dd></dl></section>
-<div class="methodDest"><strong>Interactive demos</strong> <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/#analyse">Machine Learning &amp; Forecasting · Jupyter Notebook</a></div>
+<p>Separate updates from refitting. Moving the origin can update the observed <a href="https://www.data-science.lu/data-atlas/temporal_features/">lag features</a> while keeping model parameters fixed. Refitting estimates new parameters. Evaluate these policies separately when deployment cost or stability matters.</p>
+<p>Protect the final test. Use rolling validation to choose features, models and hyperparameters. Refit the selected procedure on eligible development data. <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">Keep test outcomes out of selection</a>. Split all entities by target date together.</p>
+<p>Origin   →   targets at h = 1, 2 · June   →   July, August · July   →   August, September. August has two forecasts. The June forecast measures two-step performance. The July forecast measures one-step performance. Store both with their respective origins.</p>
+<p>When origins overlap, errors can share target observations. Counting each as independent evidence can understate uncertainty in model comparisons.</p>
+
+<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=8#analyse">Trace the successive forecast years in the Luxembourg population notebook</a> to see which observations become available at each step.</p>
 <p><a href="https://www.data-science.lu/data-atlas/time_series_forecasting/#rolling_origin_validation">Rolling-origin evaluation and time-aware cross-validation</a></p>

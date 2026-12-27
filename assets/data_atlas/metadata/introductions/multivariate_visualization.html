@@ -1,4 +1,7 @@
 <h1>Multivariate Visualization</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>A multivariate chart shows multiple attributes of the same observations through coordinated marks or panels.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Examine pairwise patterns before adding further variables.</dd><dt><a href="https://www.data-science.lu/data-atlas/visual_communication_storytelling/">Communicate</a></dt><dd>Use panels or colour to separate groups without hiding observations.</dd></dl></section>
+<p>Start with the two variables readers need to compare most. If group colours overlap, give each group a separate panel and keep the same axes so differences remain visible.</p>
+<p>Facets repeat a chart across subsets. Use <a href="https://www.data-science.lu/data-atlas/scales_axes/">common scales</a> to compare groups. In a scatter plot, coincident points hide records. A pair grid compares selected variable pairs and can show a distribution on its diagonal.</p>
+<p>For a heatmap of counts, give the units. For shares, name the denominator and keep the <a href="https://www.data-science.lu/data-atlas/colour_accessibility/">colour scale</a> fixed across panels. Normalising each row separately lets groups of different sizes be compared.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/visual_encoding/"><b>Visual Encoding<span aria-hidden="true"> →</span></b>Which variables belong on the axes, and which can use colour or size?</a></div>
+<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=groups#compare-parquet">Explore the growth profiles of Luxembourg municipalities</a> and see how a two-dimensional view summarises several measures.</p>

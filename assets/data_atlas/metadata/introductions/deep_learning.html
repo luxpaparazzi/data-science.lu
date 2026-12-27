@@ -1,4 +1,7 @@
 <h1>Deep Learning</h1>
 
-<p>Deep learning trains several layers together. An early layer can detect a change in brightness. Later layers can combine edges into shapes and shapes into objects.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Learn representations across multiple hidden layers.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Check whether extra depth improves validation results.</dd></dl></section>
+<p>With more layers, a later unit can combine several earlier detections and respond to a larger part of an image. The network learns which combinations help it predict the target.</p>
+<p>The four columns of pixels switch from dark to bright at one boundary. Slide the first <a href="https://www.data-science.lu/data-atlas/computer_vision_cnn/">filter across the image</a> to see where it responds.</p>
+<p>A second filter reads those responses. Its output depends on a larger region of the original image, even with a small filter.</p>
+<p>For label 1, the predicted probability 0.731 gives a cross-entropy loss of −ln(0.731) ≈ 0.313. Backpropagation passes the error through the output layer to the filters. An optimiser uses these <a href="https://www.data-science.lu/data-atlas/generalization_optimization/">gradients</a> to update the trainable weights.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/neural_networks/"><b>Neural Networks<span aria-hidden="true"> →</span></b>How do weights and activation functions transform the inputs?</a><a href="https://www.data-science.lu/data-atlas/model_evaluation/"><b>Model evaluation<span aria-hidden="true"> →</span></b>Does the extra depth improve performance on unseen data?</a></div>

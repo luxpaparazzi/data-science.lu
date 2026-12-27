@@ -1,4 +1,9 @@
 <h1>Probability Distribution Functions</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
-<p>Compare probability mass, density, cumulative probability, survival and quantile functions for discrete and continuous variables.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Use a mass function for discrete outcomes or a density for continuous values.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Read interval probabilities from differences in cumulative probability.</dd></dl></section>
+<p>The cumulative distribution function (CDF) gives the probability of a value at or below a cutoff. The survival function gives the probability above it. For a discrete variable, the probability mass function gives the probability of one exact value.</p>
+<p>Write F(x) for the probability that X is at or below x. For two cutoffs a &lt; b, the probability that X is above a and at or below b is F(b) − F(a).</p>
+<p>Let X count the heads in ten independent tosses of a fair coin. The probability mass function gives P(X = 5) ≈ 24.61%. The cumulative distribution function adds all counts through five, giving 62.30%. The survival function gives the remaining 37.70% above five.</p>
+<p>The inverse CDF reverses the question. To cover at least 60% of outcomes, the smallest cutoff is five because four covers only 37.70%.</p>
+<p>For continuous measurements, probability is the area under the density curve between two values. The height of the curve at one value is a density.</p>
+<p>For the standard normal curve, about 84.13% of the area lies to the left of z = 1. Entering 0.8413 into the inverse CDF returns approximately one standard deviation above the mean. The same operation on a <a href="https://www.data-science.lu/data-atlas/statistical_reference_distributions/">t distribution</a> supplies a <a href="https://www.data-science.lu/data-atlas/bootstrapping_confidence_intervals/">confidence interval</a>’s critical value.</p>
+

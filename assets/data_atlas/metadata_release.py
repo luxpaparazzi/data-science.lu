@@ -211,6 +211,36 @@ for page,_ in pages:
 print(len(pages),'editorial records verified')
 
 
+demo_paths={p['id']:p['public_path'] for p in [D['applied_project']['demo_page'],*D['demo_pages']]}
+def article_url(ref):
+ return byid[ref['target']]['seo']['canonical_url']+('#'+ref['anchor'] if ref.get('anchor') else '')
+
+def linked_passage(row,body):
+ sections=[*row.get('lead',[]),row.get('explanation',{}).get('summary',''),*row.get('explanation',{}).get('paragraphs',[])]
+ spans=[]
+ for ref in row.get('inline_links',[]):
+  text=ref['text']
+  if next(p for p in sections if text in p)==body:
+   spans.append((body.index(text),text,article_url(ref)))
+ for ref in row.get('links',[]):
+  text=ref['text']
+  spans.append((body.index(text),text,'https://www.data-science.lu'+demo_paths[ref['page_id']]+ref['settings']))
+ pos=0
+ out=''
+ for idx,text,url in sorted(spans):
+  assert idx>=pos,body
+  out+=esc(body[pos:idx])+'<a href="'+esc(url)+'">'+esc(text)+'</a>'
+  pos=idx+len(text)
+ return out+esc(body[pos:])
+
+def choices(row):
+ if not row.get('diagram_choices'):return ''
+ out='<div class="diagramChoices">'
+ for a in row['diagram_choices']:
+  task='<strong>'+esc(a['task'])+'</strong>' if a.get('task') else ''
+  out+='<a href="'+esc(article_url(a))+'"><b>'+esc(a['label'])+'<span aria-hidden="true"> →</span></b>'+task+esc(a['question'])+'</a>'
+ return out+'</div>'
+
 def render_evidence(row):
  def subject(j,label):
   return '<a href="'+esc(byid[j]['seo']['canonical_url'])+'">'+esc(label)+'</a>'
@@ -240,26 +270,22 @@ def render_evidence(row):
    checked.append(source['url'])
  assert checked==[url for g in row['seo']['json_ld']['@graph'] for url in g.get('citation',[])],row['id']
  assert bool(row.get('claims_heading'))==any(n['placement']=='claims' for n in notes),row['id']
- selected=row.get('intro_paragraphs',[])
- if notes or selected:
-  assert all(-1<=idx<len(row['explanation']['paragraphs']) for idx in selected),row['id']
+ if row.get('explanation'):
   ex=row['explanation']
-  for index,body in enumerate([ex['summary']]+ex['paragraphs'],-1):
+  for index,body in enumerate([ex['summary']]+ex.get('paragraphs',[]),-1):
    additions=[evidence(n) for n in notes if n['placement']=='inline' and n['after']==index]
-   if additions or index in selected:inline.append('<p>'+' '.join([esc(body),*additions])+'</p>')
+   if body and body not in row.get('lead',[]):inline.append('<p>'+' '.join([linked_passage(row,body),*additions])+'</p>')
+   if row.get('choices_after')==index:inline.append(choices(row))
+  if 'choices_after' not in row:inline.append(choices(row))
   claims=[n for n in notes if n['placement']=='claims']
   if claims:
    inline.append('<details class="fold claims"><summary>Claims / Citations</summary><div><strong>'+esc(row['claims_heading'])+'</strong>'+('<div class="claimsContext">'+esc(row['claims_context'])+'</div>' if row.get('claims_context') else '')+''.join('<p>'+evidence(n)+'</p>' for n in claims)+'</div></details>')
- if row.get('contextual_workflow'):
-  text=[]
-  for item in row['contextual_workflow']:
-   st=D['workflow_map']['stage_definitions'][item['stage']-1]
-   label=esc(st['label']) if st['target']==row['id'] else subject(st['target'],st['label'])
-   text.append('<dt>'+label+'</dt><dd>'+esc(item['application'])+'</dd>')
-  inline.append('<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl>'+''.join(text)+'</dl></section>')
- if row.get('implementation_links'):
-  demos={p['id']:p for p in [D['applied_project']['demo_page'],*D['demo_pages']]}
-  inline.append('<div class="methodDest"><strong>'+'Interactive demos'+'</strong> '+ ' · '.join('<a href="'+esc('https://www.data-science.lu'+demos[x['page_id']]['public_path']+x['settings'])+'">'+esc(demos[x['page_id']]['name']+' · '+x['label'])+'</a>' for x in row['implementation_links'])+'</div>')
+  worked=row.get('worked_example',{})
+  if worked.get('inline_links'):
+   body=worked['explanation']
+   inline.append('<section class="workedExample"><h2>'+esc(worked['name'])+'</h2>'+''.join('<p>'+linked_passage(worked,p)+'</p>' for p in [body['summary'],*body.get('paragraphs',[])])+'</section>')
+ for prompt in row.get('demo_context',[]):
+  inline.append('<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>')
  if row['id']=='time_series_analysis':
   inline.append('<section><h2>Contributions by discipline</h2><dl>'+''.join('<dt>'+subject(x['target'],x['label'])+'</dt><dd>'+esc(x['text'])+'</dd>' for x in row['purposes'])+'</dl></section>')
  if row.get('reference_table'):
@@ -284,8 +310,9 @@ for record,_ in pages:
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
  assert seo['primary_topic']==terms[0] and terms[0].casefold() in seo['h1'].casefold() and seo['title'].strip(),k
- intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n<p>'+esc(seo['description'])+'</p>\n'
- for text in record.get('lead',[])[1:]:intro+='<p>'+esc(text)+'</p>\n'
+ intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n'
+ for text in record.get('lead',[]):intro+='<p>'+linked_passage(record,text)+'</p>\n'
+ if not record.get('explanation'):intro+='<p>'+esc(seo['description'])+'</p>\n'
  intro+=render_evidence(record)
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')
 

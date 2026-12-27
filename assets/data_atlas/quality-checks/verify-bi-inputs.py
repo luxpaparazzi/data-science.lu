@@ -53,7 +53,7 @@ add(shop,'Product revenue and margin',f,'sample_data/shop_sales_fact.csv + shop_
 f=pd.read_csv(s/'wearables/sessions.csv');f['Month']=f.date.str[:7]
 add(sport,'Running distance by month',f,s/'wearables/sessions.csv','Month','distance_km','Month extracted from session date.')
 def group(p):
- n=str(p).lower()
+ n=src(p).lower()
  if 'wearables' in n:return sport
  if 'iot' in n or 'weather' in n or 'mqtt' in n:return home
  if 'benchmark' in n or 'browser_results' in n:return perf
@@ -61,7 +61,14 @@ def group(p):
  if any(k in n for k in ['shop','sales','studio']):return shop
  if any(k in n for k in ['population','density','quarto','rows.json','geojson']):return pop
  return other
+# The full walkthrough has its own export with wider integer storage.
+# Verify every value and keep the original dataset URL indices unchanged.
+canonical=l/'municipalities.parquet'
+walkthrough=l/'lifecycle/municipalities.parquet'
+pd.testing.assert_frame_equal(pd.read_parquet(canonical),pd.read_parquet(walkthrough),
+                              check_dtype=False,check_exact=True)
 for path in sorted([*s.rglob('*.csv'),*s.rglob('*.parquet'),*l.rglob('*.csv'),*l.rglob('*.parquet'),root/'browser-labs/population/population.csv']):
+ if path==walkthrough:continue
  f=pd.read_parquet(path) if path.suffix=='.parquet' else pd.read_csv(path,dtype={'code':str,'CANTON':str,'LAU2':str},keep_default_na=False,na_values=[''])
  title={'data':'Patient stays' if 'web_api' not in str(path) else 'Meter reading','luxembourg_population':'STATEC · historical observations','DF_X010':'STATEC · territorial divisions','DF_X020':'STATEC · population density','facts':'Density · source facts','validation':'Density · validation','medians':'Wearable storage medians','population':'Population · wide table','recording':'Running · per-sample readings','power_minute':'Power · minute readings','source':'Source records','meter_missing':'Meter · missing reading','ml_discharges':'Readmissions · simulated'}.get(path.stem,label(path.stem))
  if path.name=='population_annual.csv':continue

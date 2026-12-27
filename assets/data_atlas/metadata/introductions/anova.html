@@ -1,4 +1,5 @@
 <h1>One-Way Analysis of Variance (ANOVA)</h1>
 
-<p>One-way analysis of variance tests whether all population means are equal across the groups defined by one factor.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Examine group means and within-group variation.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Use the F statistic to assess whether the means differ beyond sampling variation.</dd></dl></section>
+<p>Classical ANOVA assumes independent observations, normal errors and equal variances. To identify which means differ, follow up with comparisons that account for multiple testing.</p>
+<p>For the classical F test, the numerator uses k − 1 degrees of freedom and the denominator uses n − k. The within-group mean square must be positive for the ratio to be defined.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/statistical_reference_distributions/"><b>Statistical Reference Distributions<span aria-hidden="true"> →</span></b>Why compare variation between groups with variation within groups using an F distribution?</a></div>

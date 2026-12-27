@@ -1127,7 +1127,7 @@ function setupDocuments(download) {
   const bar = $('match');
   bar.replaceChildren();
   let ready = notebook ? 1 : 0;
-  function loaded() {
+  async function loaded() {
     if (++ready !== 2 || (!notebook && !left.contentDocument) || !right.contentDocument)
       return;
     const src = left.contentDocument,
@@ -1150,7 +1150,12 @@ function setupDocuments(download) {
       const link = res.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'notebook.css';
-      res.head.append(link);
+      // Cell padding changes the position of every later exercise.
+      await new Promise((done) => {
+        link.onload = link.onerror = done;
+        res.head.append(link);
+      });
+      if (mode !== 'analyse' || right.contentDocument !== res) return;
     }
     function pair(a, b) {
       align(a);
@@ -1472,9 +1477,15 @@ function display() {
   const filters = new URLSearchParams(initial);
   for (const key of ['exercise', 'section', 'session', 'file']) filters.delete(key);
   const step = Number(initial.get('exercise'));
-  if (offline && mode === 'analyse' && Number.isInteger(step) && step > 0)
-    filters.set('exercise', step);
-  $('result').src = route + (filters.size ? '#' + filters : '');
+  // Local files cannot inspect the frame. Use its numbered heading as the anchor.
+  // Comparison filters still arrive separately via comparison-init.
+  const lastStep = ds ? 21 : 27;
+  if (offline && mode === 'analyse' && Number.isInteger(step) && step > 0 && step <= lastStep) {
+    $('work').dataset.exercise = step;
+    $('result').src = route + '#step-' + String(step).padStart(2, '0');
+  } else {
+    $('result').src = route + (filters.size ? '#' + filters : '');
+  }
 }
 // Changing the code example never reloads the report or clears the filters.
 window.addEventListener('message', (e) => {

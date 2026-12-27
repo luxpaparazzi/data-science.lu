@@ -1,4 +1,6 @@
 <h1>CAP Theorem</h1>
 
-<p>Read the CAP triangle and see why a network split can force a choice between a current answer and a successful response at every working node.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/scientific_problem_formulation/">Define &amp; plan</a></dt><dd>Specify whether a request may return stale data during a network partition.</dd><dt><a href="https://www.data-science.lu/data-atlas/decision_analysis_business_cases/">Decide &amp; act</a></dt><dd>Decide which operations must wait for consistency.</dd></dl></section>
+<p>When the network works, consistency and availability can coexist. During a split, a server cannot tell whether the other side has accepted a change it has yet to see.</p>
+<p>The trade-off concerns the guarantee made for an operation. A system can keep some requests available while delaying others that require a current result.</p>
+<p>For a <a href="https://www.data-science.lu/data-atlas/newsql/">transaction across several servers</a>, check what the system does when it cannot reach enough of them to confirm a write.</p>
+

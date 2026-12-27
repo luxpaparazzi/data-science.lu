@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Self-Service BI &amp; Visual Exploration | Data-Science.lu</title>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Self-Service BI &amp; Visual Exploration | Data-Science.lu</title>
 <meta property="og:url" content="https://www.data-science.lu/demos/self-service-bi/">
 <meta property="og:title" content="Self-Service BI &amp; Visual Exploration">
 <meta property="og:type" content="website">
@@ -11,31 +11,51 @@
 <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/self_service_bi_demo_social.png">
 <meta name="twitter:image:alt" content="Graphic Walker compares categories with bars, Perspective expands grouped rows and Huey cross-tabulates two dimensions.">
 <link rel="canonical" href="https://www.data-science.lu/demos/self-service-bi/"><meta name="description" content="Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser."><meta name="demo-caption" content="Build a chart, inspect a grouped grid and create a pivot table in three browser editors."><meta name="demo-hashtags" content="#SelfServiceBI #GraphicWalker #Perspective #Huey"><link rel="stylesheet" href="demo.css">
-<header><b>DATA-SCIENCE.LU</b><h1>Self-Service BI &amp; Visual Exploration</h1><div class="nav"><button onclick="rows()">View data</button><button onclick="browse(true)">Test results</button><button onclick="show('help')">About</button></div></header>
-<div class="toolbar"><button class="source" onclick="browse(false)"><span>Dataset</span><strong id="name">Preparing tables…</strong><span id="size"></span> ▾</button>
-<div class="tabs"><button data-k="g" aria-pressed="true">Graphic Walker</button><button data-k="p" aria-pressed="false">Perspective</button><button data-k="h" aria-pressed="false">Huey</button></div>
-<button onclick="openData(index,true)">Clear layout</button><button onclick="openData(index)">Reset</button><button onclick="document.body.classList.add('focus')" title="Expand workspace">Expand ↗</button></div>
-<div class="guide"><span><a id="topic" style="color:#00695e;font-weight:650"></a> &nbsp;·&nbsp; <span id="hint"></span></span><b id="state" role="status">Opening…</b></div>
-<main id="stage"><button id="back" onclick="document.body.classList.remove('focus')">Return to controls</button><div id="box"></div><div id="wait">Opening the local workspace…</div></main>
-<footer><a href="../../index.html#self_service_bi" id="overview">Self-Service BI</a> · <a id="theory" href="../../index.html#reports_dashboards_analytical_exploration">Dashboard design</a> · <a id="browser" href="../../index.html#browser_analytics">Browser analytics</a> · <a id="duck" href="../../index.html#duckdb">DuckDB</a> · <a id="js" href="../../index.html#javascript_visualisation">JavaScript visualisation</a><br><span id="meta"></span>Switching tools or tables resets your layout. <button onclick="show('help')">Methods and licences</button></footer>
-<dialog id="library"><div class="top"><div class="row"><h2 id="heading">Choose a dataset</h2><button onclick="this.closest('dialog').close()">Close</button></div>
-<div class="row"><input type="search" placeholder="Search title, field or source…" id="search" aria-label="Search data"><select id="chooser" aria-label="Subject"><option value="">All subjects</option></select></div>
-<div id="how"></div><div class="row" id="quick"></div><small id="found"></small></div><div class="body" id="listing"></div></dialog>
-<dialog id="records"><div class="top row"><h2 id="tblTitle"></h2><button onclick="this.closest('dialog').close()">Close</button></div><div class="body"><div id="summary"></div><p id="notes"></p><div id="grid" class="scroll"></div><p class="muted" id="rowlimit"></p></div></dialog>
-<dialog id="help"><div class="top row"><h2>About this demo</h2><button onclick="this.closest('dialog').close()">Close</button></div><div class="body">
-<p>Open the dataset picker and choose a table. Try <b>Population · 2026</b> first. Its 100 municipality records sum to 690,959 residents across 12 cantons. The “Opening check” compares each initial group with an independent Python calculation. It stays fixed as you edit the view.</p>
+</head>
+<body class="bi-offline">
+<main id="atlas-bi-demo">
+<nav class="site" aria-label="Main navigation">
+<a class="brand" href="../../index.html"><img src="../../data-science-lu-horizontal.svg" alt="Data-Science.lu"></a>
+<a href="../../index.html">Data Atlas</a><a href="../index.html" aria-current="true">Demos</a><a href="../../studies/index.html">Studies</a>
+</nav>
+<header><div class="intro"><h1>Self-Service BI &amp; Visual Exploration</h1>
+<p>Compare a chart, an expandable grid and a pivot table using the same data in your browser.</p></div>
+<div class="bi-nav"><button type="button" data-bi-action="help">About this demo</button></div></header>
+<section class="selector" aria-label="Compare editors">
+<div class="tabs" role="group" aria-label="Choose a tool">
+<button type="button" data-k="g" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 3v25h25M10 22v-8m7 8V5m7 17V10"/></svg><span><b>Graphic Walker</b><small>Build a chart</small></span></button>
+<button type="button" data-k="p" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 12h26M3 20h26m-16-8v15"/></svg><span><b>Perspective</b><small>Expand a group</small></span></button>
+<button type="button" data-k="h" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 4h23v23H4ZM4 12h23M12 4v23m5-9h5m-2.5-2.5v5"/></svg><span><b>Huey</b><small>Pivot with DuckDB</small></span></button>
+</div>
+<div class="toolbar">
+<button type="button" class="source" data-bi-action="pick" aria-haspopup="dialog"><span>Table</span><strong id="name">Preparing tables…</strong><span id="size"></span><b id="choose">Change table ▾</b></button>
+<button type="button" data-bi-action="rows">View data</button><button type="button" data-bi-action="clear">Clear layout</button><button type="button" data-bi-action="reset">Reset</button><button type="button" data-bi-action="expand" aria-controls="stage" aria-expanded="false" title="Expand the editor">Expand</button>
+</div>
+<div id="origin" role="status" hidden></div>
+<div class="guide"><span><a id="topic" href="../../index.html#bi-graphic-walker">Graphic Walker · JavaScript</a> &nbsp;·&nbsp; <span id="hint"></span></span><b id="state" role="status">Opening…</b></div></section>
+<small class="smallnote">Scroll sideways inside the editor to see all fields and results.</small>
+<section id="stage" aria-label="Interactive editor" tabindex="0"><div class="fulltonly"><strong id="activeEditor"></strong><button type="button" id="back" data-bi-action="back">Return to controls</button></div><div id="box"></div><div id="wait">Opening editor…</div></section>
+<footer><span id="meta"></span><button type="button" data-bi-action="checks">Engine checks</button><button type="button" data-bi-action="help">Methods and licences</button></footer>
+<dialog id="library" aria-labelledby="heading"><div class="top"><div class="bi-row"><h2 id="heading">Choose a table</h2><button type="button" data-bi-action="close">Close</button></div>
+<div class="bi-row"><input type="search" placeholder="Search title, field or source…" id="biSearch" aria-label="Search data"><select id="chooser" aria-label="Subject"><option value="">All subjects</option></select></div>
+<div id="how"></div><div class="bi-row" id="quick"></div><small id="found" role="status"></small></div><div class="body" id="listing"></div></dialog>
+<dialog id="records" aria-labelledby="tblTitle"><div class="top bi-row"><h2 id="tblTitle"></h2><button type="button" data-bi-action="close">Close</button></div><div class="body"><div id="summary"></div><p id="notes"></p><div id="grid" class="scroll"></div><p class="muted" id="rowlimit"></p></div></dialog>
+<dialog id="help" aria-labelledby="biHelpHeading"><div class="top bi-row"><h2 id="biHelpHeading">About this demo</h2><button type="button" data-bi-action="close">Close</button></div><div class="body">
+<p>Each editor starts with the same table and calculation. Switch tools to compare layouts, or select <b>Change table</b> to explore another dataset. Try <b>Population · 2026</b> first. Its 100 municipality records sum to 690,959 residents across 12 cantons. The “Opening check” compares each initial group with an independent Python calculation. It stays fixed as you edit the view.</p>
 <h3>Three ways to explore</h3>
-<p><b>Graphic Walker 0.6.0</b> · Drag a field from the left to the X or Y axis. Try municipality instead of canton, or change the chart type. The Data tab shows individual records.</p>
+<p>The <a data-guide="self_service_bi" href="../../index.html#self_service_bi">Visual Data Exploration Tools guide</a> explains when to use a chart, grid or pivot table. Compare how easily you can rank categories, inspect a subtotal and check exact figures. These choices also matter in <a data-guide="reports_dashboards_analytical_exploration" href="../../index.html#reports_dashboards_analytical_exploration">dashboard design</a>.</p>
+<p><b>Graphic Walker 0.6.0</b> · Drag a field from the left to the X or Y axis. Try municipality instead of canton, or change the chart type. The Data tab shows individual records. For more chart options, explore <a data-guide="javascript_chart_libraries" href="../../index.html#javascript_chart_libraries">D3.js, Chart.js and Plotly.js</a>.</p>
 <p><b>Perspective 5.13.1</b> · Use the configuration panel to group, split and filter records. Change the grid to a chart using the visualisation menu. This demo uses the local single-threaded WebAssembly engine.</p>
-<p><b>Huey 1.2.000</b> · Add attributes to Rows or Columns. Expand a numeric attribute for aggregations and place one in Cells. Huey queries a temporary DuckDB-Wasm table named <code>atlas</code>. Reset rebuilds it.</p>
+<p><b>Huey 1.2.000</b> · Add attributes to Rows or Columns. Expand a numeric attribute for aggregations and place one in Cells. The Datasources tab lists the 140 Atlas tables. The demo reads a shared bundle of prepared data. Only the selected table is registered by name in <a data-guide="duckdb" href="../../index.html#duckdb">DuckDB</a> through DuckDB-Wasm. Selecting a different table opens a fresh pivot.</p>
 <h3>Scope and data preparation</h3>
-<p>140 selectable tables come from the Atlas data files, including derived views and small exercise fixtures. Equivalent sources can share a table. The editors receive the same prepared records. This tests browser analytics, not the native import of each file type. Identifiers and dates are generally text. Boolean flags are text categories. Column names use underscores, with a suffix for case collisions.</p>
+<p>140 selectable tables come from the Atlas data files, including derived views and small exercise fixtures. Equivalent sources can share a table. The editors receive the same prepared records. The demo compares how the editors analyse prepared tables. It does not test their native file importers. Identifiers and dates are generally text. Boolean flags are text categories. Column names use underscores, with a suffix for case collisions.</p>
 <p><b>Records</b> is a helper column of ones for counting rows. <b>Row_band</b> groups rows by their original position where there is no convenient category. Its labels are row numbers. It has no statistical meaning. When examining annual population, compare individual years to avoid double counting people.</p>
-<p>Coverage includes CSV, Parquet, nonempty SQLite tables, JSON and JSONL examples, XML, TCX, boundary attributes and compact projections of three model files. Polygon coordinates, full model arrays, the empty clean_visits table, generated stress-test rows, design assets, reports and configuration files are outside the comparison. A benchmark table contains measurements rather than all simulated events.</p>
+<p>Coverage includes CSV, Parquet, nonempty SQLite tables, JSON and JSONL examples, XML, TCX, boundary attributes and compact projections of three model files. Polygon coordinates, full model arrays, the empty clean_visits table, generated stress-test rows, design assets, reports and configuration files are outside the comparison. Benchmark tables contain timing measurements. Their labels indicate which tests used fictional inputs.</p>
 <h3>Running locally</h3>
-<p>The selected editor loads from the local assets folder. Keep the extracted folder together. Use a recent desktop Chromium browser. On narrow screens scroll horizontally in the workspace. The file does not require a web server. External documentation, tile maps, cloud features and external data connections are outside the offline workspace. The browser may retain application preferences. Refresh or switch tools to discard the current report.</p>
+<p>Choose Load full demo to start the selected editor. The table list and shared sample data are available before you load it. Its calculations run locally in your browser. Learn how <a data-guide="browser_analytics" href="../../index.html#browser_analytics">browser-based analytics</a> uses local files and workers. A desktop browser gives you the most space. On smaller screens, scroll sideways inside the editor. External documentation and services require a connection. A shared URL restores the tool and table. Changes to the layout last until you reset, reload or switch tools.</p>
 <p><a target="_blank" rel="noopener" href="https://github.com/Kanaries/graphic-walker">Graphic Walker</a> · <a target="_blank" rel="noopener" href="https://perspective-dev.github.io/guide/">Perspective</a> · <a target="_blank" rel="noopener" href="https://github.com/rpbouman/huey">Huey</a></p>
 <details><summary>Software licences and packaging notes</summary><pre id="lic"></pre></details></div></dialog>
+</main>
 <script id="demoSharing" type="application/json">
 {
   "url_path": "/demos/self-service-bi/",
@@ -131,4 +151,6 @@
     }
   }
 }
-    </script><script src="demo.js"></script></html>
+    </script>
+<script src="demo.js"></script>
+</body></html>

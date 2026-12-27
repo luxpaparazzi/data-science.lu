@@ -1,4 +1,7 @@
 <h1>Data Sources, Preparation &amp; Exploration</h1>
 
-<p>Start with what one record represents. That choice determines which sources can be combined and which totals make sense.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Record the source and observation unit of each extract.</dd><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Resolve missing keys and incompatible units.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Check the distribution after cleaning.</dd></dl></section>
+<p>Start with <a href="https://www.data-science.lu/data-atlas/planning_data_collection/">what one record represents</a>. That choice determines which sources can be combined and which totals make sense.</p>
+<p>A patient can visit more than once. Counting visits and counting patients answer different questions.</p>
+<p>Suppose 120 visits involve 100 people. An average of 1.2 visits per person is consistent with both totals. Removing repeated patient identifiers would discard real visits.</p>
+<p>Keep a <a href="https://www.data-science.lu/data-atlas/relational_data_modelling/">visit identifier</a> for counting events and a patient identifier for counting people. Check both totals after <a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">combining files</a>.</p>
+

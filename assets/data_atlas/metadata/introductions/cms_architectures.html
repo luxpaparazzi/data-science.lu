@@ -1,4 +1,6 @@
 <h1>CMS and Web Publishing Architectures</h1>
 
-<p>Choose a CMS for one editor or an enterprise team. Compare a linked file, an approved report block and a separate application fed by APIs.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/scientific_problem_formulation/">Define &amp; plan</a></dt><dd>Identify which pages require a live service.</dd><dt><a href="https://www.data-science.lu/data-atlas/visual_communication_storytelling/">Communicate</a></dt><dd>Publish static content or generate pages on demand as required.</dd></dl></section>
+<p>An editor should be able to select a report without writing a database query.</p>
+<p>Store a report ID and a text alternative. Resolve the ID against an approved list in the application. An unknown ID should show a clear fallback without sending an arbitrary request.</p>
+<p>WordPress and Drupal can reuse a block, Wagtail can validate structured fields and Strapi can deliver the ID to a separate frontend. Keep query ownership and <a href="https://www.data-science.lu/data-atlas/bi_governance_security/">access checks</a> with the reporting service.</p>
+

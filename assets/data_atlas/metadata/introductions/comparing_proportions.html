@@ -1,4 +1,5 @@
 <h1>Comparing Proportions</h1>
 
-<p>A proportion is the share of observations with a particular outcome. For two independent groups, compare the shares and then ask how much of the observed gap could arise through sampling.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Check the event counts and denominators for both groups.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Estimate the difference in proportions and its uncertainty.</dd></dl></section>
+<p>Check that both groups use the same outcome definition. Normal approximations need adequate success and failure counts. <a href="https://www.data-science.lu/data-atlas/statistical_test_selection/">Matched outcomes</a> need a paired analysis.</p>
+<p>Let m and n be the group sizes. For the test of equal proportions, use the pooled proportion p and standard error √[p(1 − p)(1/m + 1/n)]. For a large-sample <a href="https://www.data-science.lu/data-atlas/bootstrapping_confidence_intervals/">confidence interval</a>, use √[a(1 − a)/m + b(1 − b)/n] instead.</p>
+

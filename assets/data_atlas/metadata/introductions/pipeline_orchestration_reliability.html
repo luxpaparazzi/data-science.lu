@@ -1,5 +1,5 @@
 <h1>Pipeline Orchestration and Reliability</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>Pipeline orchestration coordinates dependent tasks. It decides when each task can start, records what succeeded and prevents incomplete results from replacing the last reliable output.</p>
-<p>Run the same input twice. If the second run duplicates records or changes a verified result, correct the write step before enabling automatic retries. Check the expected partitions, latest event time and row counts. Pause dependent tasks when a partition is missing.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/scientific_problem_formulation/">Define &amp; plan</a></dt><dd>Define task dependencies and the expected completion time.</dd><dt>Monitor &amp; improve</dt><dd>Retry failed tasks safely and verify that the output is complete.</dd></dl></section>
+<p>Run the same input twice. If the second run <a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">duplicates records</a> or changes a verified result, correct the write step before enabling automatic retries. Check the expected partitions, latest event time and row counts. Pause dependent tasks when a partition is missing.</p>
+
+<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population/?exercise=6#analyse">Inspect the reconciliation checks on Luxembourg population data</a> and decide which failures should stop a report refresh.</p>

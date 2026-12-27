@@ -1,4 +1,7 @@
 <h1>Recurrent Neural Networks</h1>
 
-<p>A recurrent neural network carries information from one step to the next. It combines each new input with a summary of earlier inputs, so their order matters.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Preserve the order of observations within each sequence.</dd><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Pass hidden state between successive inputs.</dd></dl></section>
+<p>Two identical observations can produce different predictions if they follow different sequences. The stored state determines which earlier information still influences the result.</p>
+<p>The first input contributes 1, then 0.5, then 0.25 to the forward state. The backward gradient describes how sensitive a later state is to a change in an earlier one. In this linear update both use the same multiplier, 0.5 per step. After three steps the sensitivity is 0.125.</p>
+<p>Real networks learn these updates. Gated units can retain signals for longer, while attention can connect distant positions directly.</p>
+<p>When forecasting, end each <a href="https://www.data-science.lu/data-atlas/sequence_forecasting/">input window</a> at the latest observation available when the forecast is made.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/transformers/"><b>Transformers<span aria-hidden="true"> →</span></b>How does attention connect distant tokens without a recurrent state?</a><a href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/"><b>Trends, seasonality and cycles<span aria-hidden="true"> →</span></b>Which temporal patterns should the model capture?</a></div>

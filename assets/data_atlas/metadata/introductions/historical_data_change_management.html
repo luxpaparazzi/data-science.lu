@@ -1,4 +1,4 @@
 <h1>Historical Data and Change Management</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>When a descriptive attribute changes, a report can use the current value or the value that applied when each event occurred.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Store effective dates for successive versions of a record.</dd><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Match each event to the version valid on its event date.</dd></dl></section>
+<p>Match each sale to the customer version valid on its date. Include the start date and exclude the end date. A blank end date means the version remains open. Check that each sale <a href="https://www.data-science.lu/data-atlas/relationships_cardinality/">matches exactly one version</a> and that the date ranges never overlap.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/"><b>Dimensional and semantic models<span aria-hidden="true"> →</span></b>How can an old transaction keep the category it had at the time?</a></div>

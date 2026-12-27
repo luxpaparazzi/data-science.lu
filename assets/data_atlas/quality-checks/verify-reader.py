@@ -52,16 +52,40 @@ def check_dates(page, catalog):
     require(len(dates) == len(expected) and dict(dates) == expected, 'Reader date mismatch')
     print(f"Checked {len(dates)} reader dates and {len(lastmods)-len(dates)} omissions")
     require(page.locator('.flowToggle,.flowWindow').count()==0, 'Legacy workflow menu')
-    def count_context(tree):
-        if isinstance(tree, list):
-            return sum(map(count_context, tree))
-        if isinstance(tree, dict):
+    require(not page.locator('.contextWorkflow,.projectLinks,.methodList,.connections,.nextStep').count(), 'Detached navigation')
+    require(not page.get_by_role('button',name='Explanation',exact=True,include_hidden=True).count(), 'Explanation shortcut')
+    def topics(tree):
+        if isinstance(tree,list):
+            for item in tree:
+                yield from topics(item)
+        elif isinstance(tree,dict):
             if 'editorial' in tree:
-                return int(bool(tree.get('contextual_workflow')))
-            return sum(map(count_context, tree.values()))
-        return 0
-    require(page.locator('.contextWorkflow').count()==count_context(catalog), 'Contextual workflow coverage')
-    require(page.locator('[data-implementation]').count()==41,'Implementation links')
+                yield tree['id'],tree
+            else:
+                for item in tree.values():
+                    yield from topics(item)
+    expected = []
+    for key, row in topics([catalog["root_pages"], catalog["chapters"]]):
+        for a in row.get('diagram_choices',[]):
+            expected.append([key,a.get('anchor',a['target']),a['question']])
+    actual = page.locator('.diagramChoices a').evaluate_all(
+        'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.hash.slice(1),a.lastChild.textContent])')
+    require(sorted(actual)==sorted(expected) and bool(expected), 'Missing or misplaced diagram choices')
+    demo_paths = {d["id"]: d["demo_path"] for d in [catalog["applied_project"]["demo_page"],*catalog["demo_pages"]]}
+    links, demos = [], []
+    for key, row in topics([catalog["root_pages"], catalog["chapters"]]):
+        for body in (row, row.get("worked_example",{})):
+            for a in body.get("inline_links",[]):
+                links.append([key,a["text"],"#"+a.get("anchor",a["target"])])
+        for prompt in row.get("demo_context",[]):
+            for a in prompt["links"]:
+                demos.append([key,a["text"],demo_paths[a["page_id"]]+a["settings"]])
+    def rendered(selector):
+        return page.locator(selector).evaluate_all(
+            'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.textContent,a.getAttribute("href")])')
+    require(links and sorted(rendered(".topic-explanation p>a,.lessonLead p>a,.introCopy>a"))==sorted(links), "Contextual topic links")
+    require(demos and sorted(rendered(".demoContext a"))==sorted(demos), "Contextual demo links")
+    print(f"Checked {len(links)} inline links, {len(expected)} diagram choices and {len(demos)} demo links")
 
 
 def check_examples(page, expected):

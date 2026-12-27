@@ -1,4 +1,24 @@
-## v287 · Directories and contextual navigation
+## v291 · Tools and navigation
+
+The Data Atlas dropdown has eight direct links. Each heading opens its first page. Keep Data Disciplines as the default Atlas page and label its sidebar entry Overview.
+
+Keep the general JavaScript chapter and add `javascript_chart_libraries` beside it. Preserve the three independent editors, comparison, Python and BI sections. Visual Data Exploration Tools keeps the `self_service_bi` route and opens the existing demo with its tool and dataset settings.
+
+Publish both sets of SVG and PNG exports, social cards and Pinterest images. Use the reviewed catalogue metadata. Keep large packages behind the size-labelled load control. Check Plotly.js and each BI editor on a cold visit. See SITEBUILDER.md for integration.
+
+## v290 · Self-Service BI & Visual Exploration
+
+Use [the integrated page source](demos/self-service-bi/index.qmd) at the existing route. Keep the Quarto header, active Demos navigation, one title and the existing sharing controls. The source mounts the approved editor controls directly and reuses the demo assets from `/assets/data_atlas/demos/self-service-bi/`. Only the individual editors run inside frames. Preserve host-specific improvements when merging.
+
+Replace the v289 demo assets together. Remove the old preview directory and any standalone page copy at the public route. The offline index stays with the package. Follow [SITEBUILDER.md](../SITEBUILDER.md) for links and integrated checks. The directory menus and URLs are unchanged.
+
+## v289 · Integration from v288
+
+Refresh the catalogue, metadata, offline mirror and shared population demo script. Preserve the existing site navigation. Skip the earlier patches if v288 is integrated.
+
+## v288 · Directories and contextual navigation
+
+Select one patch in the current sitebuilder guide for initial HTML and interactive views. Preserve later host work. Ignore earlier guidance that would regenerate detached navigation or generic explanation shortcuts.
 
 Follow [SITEBUILDER.md](../SITEBUILDER.md). The patch is relative to the host repository root. Check it against the current branch before applying. Run the directory generator before rendering Quarto, after placing the catalogue in assets/data_atlas. It refreshes both QMD indexes and only the marked menu block. The local equivalent runs from the ZIP root with `node website-changes/atlas/build-directories.mjs --package`. Preserve the existing testing route and any newer host-only links. The study catalogue is authoritative for publication.
 
@@ -95,7 +115,7 @@ Preserve the following 24 corrections relative to v243. They do not change the r
 - Keep existing editorial dates. Rebuild the index, feed and sitemap from the current canonical catalogue. Do not mark unrelated pages as edited. A menu style correction does not change a topic’s editorial date. In print keep the return link on page 31 labelled “Return to the workflow” and include the Temporal visualisation link from page 290 to 209.
 
 - Use one entry, The Data Science Workflow (data_analytics_lifecycle), under Data Science. Redirect analytical_disciplines_together to it using page_aliases, including old fragment links. Preserve URL parameters. Remove its old standalone route from the menu, search results, blog and sitemap. Replace stale publication files with the supplied alias page or a permanent redirect.
-- Give the merged page the subtitle “Roles in a Data Science Project”. Keep Data Mining under Data Science with its link from Methods used here on Data Analysis & Business Analytics. Leave the Data Disciplines classification unchanged.
+- Give the merged page the subtitle “Roles in a Data Science Project”. Keep Data Mining under Data Science with a contextual link from Data Analysis & Business Analytics. Leave the Data Disciplines classification unchanged.
 - Use workflow_rows for screen-reader descriptions only. Use the revised nine-row workflow graphic with its landscape and portrait link areas. Render supporting_case as a collapsed hospital example with its diagram, links, explanation and optional workflow_example stage table. Keep the Luxembourg worked_example and the eight-stage project on the same page. Include both Python examples and retain the original exercise IDs. Update both the hosted renderer and the offline assets together. Verify the merged page from both addresses and both screen orientations.
 - A merger of existing material does not reset publication dates. The previous post has been retired with its page. Use the single workflow caption from the revised catalogue. Do not resubmit all topics because of a menu or share-text change.
 
@@ -159,9 +179,9 @@ Update `atlas/atlas-share_test.js` to assert the visible controls and the outgoi
 ## Navigation, evidence and shared work
 
 1. Make Data Disciplines the clickable category heading. Omit the duplicate child. Use the chapter order in the catalogue. The combined workflow belongs under Data Science. Keep its original workflow ID and the roles redirect. Keep the eight Luxembourg steps and 36 exercises on the lifecycle page. Present this as a worked project. Use the existing stage tabs and retain direct example links.
-2. Show lead paragraphs before the illustration. Follow the explanation with any study_topics, keeping their fragment IDs. Place study_links where related reading is needed. Render contextual_workflow once, using the current integration rules. Keep the table caption above its header, including on mobile.
+2. Show lead paragraphs before the illustration. Follow the explanation with any study_topics, keeping their fragment IDs. Place study_links where related reading is needed. Omit generated stage rows and use the contextual links supplied with the text. Keep the table caption above its header, including on mobile.
 3. Replace all hotspot coordinates with the supplied per-layout sets. Remove default dotted lines from image links. Use a subtle box on hover and a high-contrast keyboard focus outline. Keep the diagram text list accessible. Do not generate links for the systems or steward headings. Only the specific databases label links to database_overview in those two rows.
-4. Related uses only curated related IDs. Exclude destinations already offered in the image, example, methods, next step or visible navigation. Never build Related from map_links or JSON-LD. The opening map has no Related strip.
+4. Omit Next and Related blocks. Use inline links and question-led diagram choices.
 5. Use the quotation renderer specified in the current handoff for both initial and hydrated pages. Keep Atlas context outside the quotation and preserve the original linked credit.
 6. Verify both orientations, keyboard navigation, the Luxembourg project tabs, legacy time-series links and the menu order in the catalogue. Keep the updated date separated from the title. Invalidate cached metadata and old reader assets together when publishing.
 

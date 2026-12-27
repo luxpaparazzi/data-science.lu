@@ -1,5 +1,10 @@
 <h1>Stochastic processes and temporal dependence</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>In an AR(1) process, the previous value carries forward with weight φ. With a zero intercept and mean-zero innovations, the expected path from 10 is 10 × φʰ at horizon h.</p>
-<p>Check the noise assumption. Weak white noise has zero mean, constant finite variance and zero autocovariance at nonzero lags. Zero correlation does not exclude nonlinear dependence. Inspect both residuals and squared residuals.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Compare values at successive time lags.</dd><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Account for dependence when modelling observations over time.</dd></dl></section>
+<p>A stochastic process is a family of <a href="https://www.data-science.lu/data-atlas/random_variables/">random variables</a> indexed by time. An observed series is one realisation of that process. Dependence describes how knowledge of past values changes the distribution of later values.</p>
+<p>Define the information set. At time t, the information set contains the history and any other data already available. Under squared-error loss the conditional mean of the next value is the optimal point forecast for that information set.</p>
+<p>Separate signal from innovation. An innovation is the difference between the observation and its conditional mean given the past. A fitted model only approximates that mean. Its one-step residuals may still contain predictable structure.</p>
+<p>Check the noise assumption. Weak white noise has zero mean, constant finite variance and zero autocovariance at nonzero lags. Zero <a href="https://www.data-science.lu/data-atlas/covariance_correlation/">correlation</a> does not exclude nonlinear dependence. Inspect both residuals and squared residuals.</p>
+<p>yₜ = 0.8 yₜ₋₁ + εₜ. With zero conditional mean innovations, a current value of 10 implies a next-step expectation of 8. Two steps ahead the expectation is 6.4. The influence of that starting value decays as 0.8 raised to the horizon.</p>
+<p>Shuffling the series preserves the observed distribution of individual values but disrupts <a href="https://www.data-science.lu/data-atlas/autocorrelation_pacf/">lag relationships</a>. A histogram alone cannot diagnose persistence.</p>
+

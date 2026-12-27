@@ -1,4 +1,11 @@
 <h1>Time series preparation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>Resampling puts observations on a new time grid. The correct aggregation depends on whether a value represents a flow, a rate or a level.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Sort timestamps, remove duplicates and identify missing periods.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Inspect gaps before deciding how to fill them.</dd></dl></section>
+<p>Resampling changes the observation grid. Downsampling combines finer observations. Upsampling creates additional time positions whose values may be unknown.</p>
+<p>Reconstruct the expected grid. Define the entity key, time zone and interval boundaries. Sort each entity’s records by time. If two timestamps match, check whether you have <a href="https://www.data-science.lu/data-atlas/data_cleaning/">duplicate records</a> or two distinct events. Match the observations to the <a href="https://www.data-science.lu/data-atlas/time_series_analysis/">expected calendar</a> for each entity. Distinguish an absent record, an explicit zero and a period outside the observation range.</p>
+<p>Specify the aggregation. Use a half-open interval [a, b) to assign each boundary event once. For irregularly sampled levels, a simple row average overweights intervals with frequent measurements. A duration-weighted average requires a convention for values between readings.</p>
+<p>Handle gaps at the forecast origin. Forward filling assumes the last state persists. Linear interpolation requires both endpoints. In <a href="https://www.data-science.lu/data-atlas/temporal_backtesting/">historical testing</a>, recompute each transformation using only values available at that origin.</p>
+<p>Weighted mean = Σ(yᵢ Δtᵢ) / ΣΔtᵢ. Assume a level stays at 10 for one hour and 20 for three hours. The time-weighted mean is (10 × 1 + 20 × 3) / 4 = 17.5. Averaging the two readings gives 15.</p>
+<p>Keep an imputation flag. Compare results with and without filled observations. A run of interpolated points can make a series appear more predictable.</p>
+<p>Interpolation. Dividing the increase from 20 to 30 into three equal hourly changes gives 23.33 and 26.67. Both values use the later endpoint, so neither is a valid real-time observation before noon.</p>
+

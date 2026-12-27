@@ -1,6 +1,11 @@
 <h1>Time series feature engineering</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>For rows indexed by target date, shift observations by the forecast horizon before computing a rolling statistic. Account for reporting delays.</p>
-<p>Respect availability dates. Separate future-known variables such as weekday from variables observed later. Join historical revisions using publication timestamps. Fit scaling, imputation and feature selection inside each training fold.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Construct lagged and rolling features using past observations only.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Verify that each feature was available at its forecast origin.</dd></dl></section>
+<p>A supervised training row pairs predictors available at an origin t with a target at t + h. Features must reproduce what could have been computed when the forecast was issued.</p>
+<p>Choose a row convention. If the row index is the origin, the latest observed value can be yₜ. If the row index is the target, shift the observations by h periods before rolling. Extend the shift for any reporting delay.</p>
+<p>Construct the features. Sort and <a href="https://www.data-science.lu/data-atlas/time_series_preparation/">complete the calendar within each entity</a>. Group before shifting or rolling. Encode periodic features with paired sine and cosine terms when continuity across the cycle boundary matters.</p>
+<p>Respect availability dates. Separate future-known variables such as weekday from variables observed later. Join historical revisions using publication timestamps. Fit scaling, imputation and feature selection <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/">inside each training fold</a>.</p>
+<p>Target-indexed mean for horizon h · xₜ = (yₜ₋ₕ + yₜ₋ₕ₋₁ + yₜ₋ₕ₋₂) / 3. For an August target issued in June, h = 2. April, May and June values of 130, 140 and 150 yield a feature of 140. A one-period shift would include July.</p>
+<p>Run a cutoff test. Replace every observation released after June with missing values and recompute the August inputs. They should remain identical.</p>
+
 <p><a href="https://www.data-science.lu/data-atlas/trend_time_series_analysis/#time_series_regression">Time series regression</a></p>

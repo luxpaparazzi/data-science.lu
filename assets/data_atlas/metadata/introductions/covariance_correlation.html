@@ -1,4 +1,9 @@
 <h1>Covariance and Correlation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
-<p>Follow six paired observations from deviations around each mean to sample covariance and Pearson’s correlation coefficient.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Plot paired observations before calculating covariance and correlation.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Check whether outliers or a curved relationship distort the coefficient.</dd></dl></section>
+<p>Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1.</p>
+<p>At A and B, both values fall below their means. At E and F, both lie above. Each pair contributes a positive product. At C and D, one value is above its mean and the other below, so each product is negative.</p>
+<p>The signed products sum to 18. Estimating the means leaves five freely varying deviations per variable, since each set must sum to zero. Sample covariance is 18 ÷ 5 = 3.6 in X-units times Y-units.</p>
+<p>Divide by the two <a href="https://www.data-science.lu/data-atlas/descriptive_statistics/">sample standard deviations</a> to cancel the units. The resulting r ≈ 0.664 describes a positive linear association. A curved pattern can still have r near zero.</p>
+<p>The matrix adds Z. Its correlation with X is about −0.93. When X rises, Z usually falls. <a href="https://www.data-science.lu/data-atlas/multiple_linear_regression/">A regression containing both predictors</a> then has little independent variation with which to estimate their separate slopes.</p>
+
+<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=size#compare-js">Compare starting population with growth across Luxembourg municipalities</a> and check whether the association changes when growth is measured as a percentage.</p>

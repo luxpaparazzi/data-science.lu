@@ -1,4 +1,11 @@
 <h1>Time series decomposition</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
-<p>Decomposition separates a time series into trend-cycle, seasonal variation and a remainder. Both panels use the same 24 months.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Separate trend, seasonal movement and remainder.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Inspect the remainder for patterns the decomposition missed.</dd></dl></section>
+<p>Decomposition separates a time series into trend-cycle, seasonal variation and a remainder. Both panels below use the same 24 months.</p>
+<p>Decomposition separates an <a href="https://www.data-science.lu/data-atlas/time_series_analysis/">observed series</a> into a trend-cycle, a seasonal component and a remainder. The components are estimates that depend on the chosen method and smoothing settings.</p>
+<p>Choose the scale. Use additive components when seasonal amplitude is fairly stable in absolute units. For positive series with proportional swings, a multiplicative representation can be expressed additively after taking logarithms.</p>
+<p>Estimate the components. Classical decomposition estimates a trend-cycle with a <a href="https://www.data-science.lu/data-atlas/exponential_smoothing/">moving average</a> and averages detrended observations by seasonal phase. STL uses local regressions and can allow the seasonal pattern to evolve. Robust fitting reduces the influence of extreme values.</p>
+<p>Inspect what remains. Subtract the seasonal component for additive seasonal adjustment. The adjusted series still includes the remainder. Check for remaining seasonal peaks and dependence. Refit within each training window to avoid using later observations.</p>
+<p>Additive   yₜ = Tₜ + Sₜ + Rₜ · Multiplicative   yₜ = Tₜ × Sₜ × Rₜ. If y = 160, T = 130 and S = 24, the remainder is 6. The seasonally adjusted level is 136. The trend-cycle alone is 130.</p>
+<p><a href="https://www.data-science.lu/data-atlas/stationarity_differencing/">Seasonal differencing</a> gives another quantity. If the corresponding value last year was 150, the seasonal difference is 10. It measures a change between periods.</p>
+<p>Read the aligned charts at month 1. The trend-cycle is 95, the seasonal effect is 8 and the remainder is 0. Together they reconstruct the observed value of 103.</p>
+

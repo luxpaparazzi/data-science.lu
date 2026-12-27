@@ -1,4 +1,5 @@
 <h1>Pipelines and distributed processing</h1>
 
-<p>Follow records from a source to a checked output. See when splitting a step across workers helps and how a failed run can resume safely.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Divide incoming records into batches or event streams.</dd><dt><a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">Monitor &amp; improve</a></dt><dd>Track which partitions have completed successfully.</dd></dl></section>
+<p>A pipeline specifies what must happen for fresh data to reach users. <a href="https://www.data-science.lu/data-atlas/distributed_data_processing/">Distributed processing</a> describes how several workers can share one demanding step. A small pipeline can run on a single machine.</p>
+<p>Whether records arrive in <a href="https://www.data-science.lu/data-atlas/batch_streaming_incremental_processing/">batches or streams</a>, keep track of completed work so a <a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">failed step</a> can be retried safely.</p>
+

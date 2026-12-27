@@ -1,5 +1,9 @@
 <h1>Simple Linear Regression</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
-<p>Calculate a regression line from six paired values. Read the slope and intercept, predict a response and measure its residual.</p>
+<p><a href="https://www.data-science.lu/data-atlas/covariance_correlation/">Correlation</a> summarises linear association. Regression predicts Y in its own units at a specified X.</p>
+<p>For points A–F, divide the sample covariance by the variance of X. The slope is 3.6 ÷ 3.5 ≈ 1.029. The fitted line passes through the means (3.5, 6), giving an intercept of 2.4.</p>
 <p>At X = 4.5, the line predicts Y ≈ 7.03. An increase of one X unit corresponds to about 1.03 more fitted Y units. The intercept refers to X = 0, outside the observed range. A fitted line can estimate the average response at a given input or predict one new observation. The latter adds uncertainty from the individual observation itself.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Plot X against Y to check whether a straight line is plausible.</dd><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Fit the line to all six observations. At X = 3.00, the fitted value is 5.49.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Inspect all six residuals for curvature or a change in spread.</dd></dl></section>
+<p>Least squares chooses the line with the smallest sum of squared vertical gaps. The steeper and flatter lines in the graphic both leave more squared error.</p>
+<p>At X = 3, the fitted value is about 5.49. Subtract each fitted value from its observation and plot all six <a href="https://www.data-science.lu/data-atlas/regression_diagnostics/">residuals</a> to check for curvature or a change in spread.</p>
+
+<p class="demoContext">In the Luxembourg population demo, <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=forecast#present">compare the linear model with a simple baseline</a> on years after training.</p>

@@ -1,5 +1,6 @@
 <h1>Advanced SQL</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>SQL combines intermediate results in one statement. The choice depends on whether the calculation filters rows, defines a reusable step or adds detail.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Join tables and check that keys preserve the intended row count.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Use a window function to compare each record with the preceding one.</dd></dl></section>
-<div class="methodDest"><strong>Interactive demos</strong> <a href="https://www.data-science.lu/demos/luxembourg-population/#explore">Interactive Dashboards &amp; Reporting · SQL + Parquet (DuckDB-Wasm)</a> · <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/#explore">Machine Learning &amp; Forecasting · SQL + Parquet (DuckDB-Wasm)</a></div>
+<p>Check the output grain. Grouping collapses rows. A window preserves the rows it receives after any earlier grouping or filtering.</p>
+<p>Before calculating a running total, check the <a href="https://www.data-science.lu/data-atlas/relationships_cardinality/">join keys</a>. A second match can duplicate a row and inflate every total that follows it.</p>
+
+<p class="demoContext">Use SQL to <a href="https://www.data-science.lu/demos/luxembourg-population/#explore">compare annual population changes in Luxembourg</a> and <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/#explore">check predicted growth against observed rates</a> for the same municipality.</p>

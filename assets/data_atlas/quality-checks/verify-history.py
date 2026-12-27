@@ -50,7 +50,7 @@ def check_data(baseline):
     require([c["landing"] for c in chapters[:4]] ==
             ["data_fundamentals", KEY, "computing_disciplines", "data_science_introduction"], "Opening chapters")
     require(first["navigation_group"] == history["navigation_group"] ==
-            third["navigation_group"], "History has a different navigation group")
+            "Introduction to the world of Data" and third["navigation_group"] == "Data Disciplines", "Incorrect introduction or disciplines group")
     topic = history["landing_page"]
     require(history["id"] == "history-of-data" and history["name"] == NAME, "Chapter label")
     require(topic["id"] == KEY and topic["name"] == NAME and
@@ -80,6 +80,8 @@ def check_data(baseline):
         audit = list(csv.DictReader(file))
     # The Self-Service BI chapter was added after the original v271 audit.
     with (ROOT / "release-history/v284-links-addendum.csv").open(encoding="utf-8-sig") as file:
+        audit.extend(dict(source=r["source"], v271_target=r["target"], purpose=r["purpose"]) for r in csv.DictReader(file))
+    with (ROOT / "release-history/v291-links-addendum.csv").open(encoding="utf-8-sig") as file:
         audit.extend(dict(source=r["source"], v271_target=r["target"], purpose=r["purpose"]) for r in csv.DictReader(file))
     require(len(recommendations) == len(audit), "Review each stored recommendation")
     require({r["source"] for r in audit} == recommendations.keys(), "Missing link review")
@@ -167,10 +169,10 @@ def check_reader(browser, base, width, height, topic):
     page.locator("#prev").click()
     current("data_fundamentals")
     guide = page.locator('#content section[data-subject="data_fundamentals"]')
-    related = guide.locator(".connections a").evaluate_all("links => links.map(a => a.hash)")
-    require(related and related[0] == "#history_of_data", "History must be the first related concept")
-    require("#sql_basics" not in related and not guide.locator(".nextStep").count(),
-            "SQL shortcut or obsolete Next line on Fundamentals")
+    require(guide.locator('.topic-explanation a[href="#history_of_data"]').count()==1,
+            "History must appear in the explanation of recorded data")
+    require(not guide.locator(".connections,.nextStep,.topic-explanation a[href='#sql_basics']").count(),
+            "SQL shortcut or obsolete navigation on Fundamentals")
     show_menu()
     search.fill(NAME)
     require(page.locator("#tree a").count() == 1, "Search duplicates History or adds a parent")

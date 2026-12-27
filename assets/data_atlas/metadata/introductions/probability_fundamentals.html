@@ -1,4 +1,7 @@
 <h1>Probability Fundamentals</h1>
 
-<p>An event is a set of possible outcomes. If two events can happen together, the outcomes they share count once when you ask whether either event happens.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/scientific_problem_formulation/">Define &amp; plan</a></dt><dd>Identify the sample space and the events being combined.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Count overlapping outcomes once when estimating a union.</dd></dl></section>
+<p>For “A or B”, add both probabilities and subtract the overlap once. The probability of neither event is one minus the probability of their union.</p>
+<p>A contains HH and HT. Its complement contains TH and TT, so P(Aᶜ) = ½. The union A ∪ B means at least one head. Only TT is outside that union, so P((A ∪ B)ᶜ) = ¼.</p>
+<p>The complement gives 1 − ¼ = ¾. The addition rule gives the same answer because HH belongs to both events. Subtract its probability once. Independent events can overlap.</p>
+<p>If B has positive probability and <a href="https://www.data-science.lu/data-atlas/conditional_probability/">knowing that B occurred</a> leaves the probability of A unchanged, the events are independent. Here the chance of heads on the first toss stays at ½ even if you know the second toss was heads.</p>
+

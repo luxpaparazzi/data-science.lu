@@ -1,4 +1,8 @@
 <h1>Density-Based Clustering</h1>
 
-<p>Density-based clustering finds groups by linking crowded neighbourhoods. In DBSCAN, a radius defines who is nearby and a minimum count defines a dense neighbourhood.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Identify dense neighbourhoods and mark isolated points as noise.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Examine how the clusters change with the neighbourhood radius.</dd></dl></section>
+<p>A chain of dense neighbourhoods can follow a curved cluster. Isolated observations can remain unassigned. One radius may miss a sparse group or join two densely packed groups.</p>
+<p>DBSCAN stands for density-based spatial clustering of applications with noise. On the number line, a core point needs three observations within the radius, counting itself. A nearby border point can join without meeting that condition.</p>
+<p>Keep the minimum at three and increase the radius from 1.1 to 4.1. The gap between 3 and 7 closes and two groups become one. The point at 15 remains noise at these settings.</p>
+<p><a href="https://www.data-science.lu/data-atlas/feature_preparation/">Scale the features</a> before choosing a neighbourhood radius so that one variable’s units do not dominate the distances.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/clustering/"><b>Clustering<span aria-hidden="true"> →</span></b>How would a centre-based method partition the same points?</a><a href="https://www.data-science.lu/data-atlas/hierarchical_clustering/"><b>Hierarchical Clustering<span aria-hidden="true"> →</span></b>How do groups change as you vary the distance at which branches merge?</a></div>
+<p class="demoContext">In the Luxembourg population demo, <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=groups#compare-parquet">check how many municipalities DBSCAN left unassigned</a> at the selected settings.</p>

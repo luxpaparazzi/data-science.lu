@@ -1,4 +1,6 @@
 <h1>Advanced Pandas</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>pandas provides separate operations for summarising rows, rearranging values and combining tables. Each operation has a different effect on row identity.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Validate join keys and reshape tables to the required observation unit.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Aggregate the resulting DataFrame by group.</dd></dl></section>
+<p>Compare the key set and values before and after a reshape. Equal row counts alone can conceal <a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">missing or duplicated records</a>.</p>
+<p>Use str.fullmatch to validate an entire value and str.contains to find a pattern within a string. When several patterns match, np.select assigns the first matching label. Count overlaps before choosing a rule order.</p>
+<p>An aggregation produces one value per group. transform repeats the result at each original row, so fillna can <a href="https://www.data-science.lu/data-atlas/data_cleaning/">replace missing values</a> without a separate join.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/relationships_cardinality/"><b>Relationships and Cardinality<span aria-hidden="true"> →</span></b>Why can merging two tables produce more rows than either input?</a></div>

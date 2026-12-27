@@ -1,5 +1,10 @@
 <h1>Machine learning forecasting</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>A multi-step forecast can feed predictions into later steps, estimate a model per horizon or predict all horizons jointly.</p>
+<p>A supervised forecasting model estimates a mapping from <a href="https://www.data-science.lu/data-atlas/temporal_features/">historical and future-known features</a> to an outcome at a specified horizon. The forecast strategy determines how predictions at successive horizons interact.</p>
+<p>Choose the training population. A local model fits each series separately. A global model pools rows across entities. Include relevant entity characteristics and check whether large series dominate the loss. Hold out entire entities when deployment includes unseen ones.</p>
 <p>Choose the horizon strategy. Recursive prediction repeatedly applies one fitted one-step model, feeding predictions back as lags. Direct prediction fits a separate mapping for each horizon. A multi-output model predicts a vector of future values in one call.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Train a predictor on lagged values and known calendar features.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Test on later dates using the required forecast horizon.</dd></dl></section>
+<p>Compare model behaviour. A linear model can extend a fitted slope beyond the observed range. A standard <a href="https://www.data-science.lu/data-atlas/decision_trees_ensemble/">regression tree</a> with mean-valued leaves predicts within its training target range. Modelling changes instead of levels can alter that constraint.</p>
+<p>Recursive   ŷₜ₊₂ = f(ŷₜ₊₁, yₜ, …) · Direct   ŷₜ₊₂ = f₂(yₜ, yₜ₋₁, …). If a recursive one-step model is f(x) = 0.8x + 10, starting from 100 gives 90 and then 82. Supplying the actual next value of 95 instead gives 86, a revised forecast.</p>
+<p>When comparing methods, keep the <a href="https://www.data-science.lu/data-atlas/temporal_backtesting/">same origins and horizons</a>. A two-step recursive forecast cannot use the observed first-step outcome.</p>
+

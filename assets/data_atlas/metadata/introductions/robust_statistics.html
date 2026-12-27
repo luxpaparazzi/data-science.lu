@@ -1,4 +1,8 @@
 <h1>Standardisation, Outliers and Robust Statistics</h1>
 
-<p>Replace one observation and compare the effect on the mean, median and median absolute deviation. Use the IQR to flag unusual values.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Standardise values using a consistent centre and scale.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Compare conventional scores with median-based scores for extreme values.</dd></dl></section>
+<p>The median absolute deviation measures the typical distance from the median.</p>
+<p>The sorted values become 2, 4, 5, 7, 8, 34. Their absolute distances from 6 are 4, 2, 1, 1, 2, 28. Sorting those distances places 2 in both middle positions, so the median absolute deviation is 2.</p>
+<p>The upper fence stays at 13 because this change leaves both <a href="https://www.data-science.lu/data-atlas/descriptive_statistics/">interpolated quartiles</a> unchanged. The new value crosses the fence. Check how it was recorded before deciding whether to exclude it.</p>
+<p>The <a href="https://www.data-science.lu/data-atlas/distribution_shape/">shape calculation</a> divided by the SD of all six values. A sample z-score uses s, with n − 1 in the variance denominator. Check which convention produced a flagged distance.</p>
+
+<p class="demoContext">Which <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=size#compare-js">municipal growth rates fall outside the interquartile fences</a> in Luxembourg? What would you check before deciding whether to exclude either observation?</p>

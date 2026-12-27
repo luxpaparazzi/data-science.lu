@@ -1,4 +1,6 @@
 <h1>Statistical Reference Distributions</h1>
 
-<p>Compare the normal, t, chi-square and F distributions. Identify which tail areas matter for each statistical test.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">Model &amp; predict</a></dt><dd>Identify the reference distribution for the test statistic.</dd><dt><a href="https://www.data-science.lu/data-atlas/scientific_evaluation_interpretation/">Evaluate &amp; interpret</a></dt><dd>Locate the observed statistic in that distribution to assess tail probability.</dd></dl></section>
+<p>Why does one cutoff use the 97.5th percentile and the others use the 95th?</p>
+<p>A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the population SD leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.</p>
+<p>In the two other examples, large discrepancies count against the null. The <a href="https://www.data-science.lu/data-atlas/chi_square_tests/">2 × 2 independence test</a> uses one degree of freedom. <a href="https://www.data-science.lu/data-atlas/anova/">ANOVA</a> with three groups and twelve observations uses two and nine.</p>
+

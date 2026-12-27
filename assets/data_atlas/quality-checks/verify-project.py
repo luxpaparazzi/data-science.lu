@@ -248,12 +248,13 @@ def reader_links(browser, pages):
         for (const section of pages) {
             if (section.querySelector('.connections') || [...section.querySelectorAll('.studyLinks b')].some(b=>b.textContent.trim()==='Next:'))
                 invalid.push(section.dataset.subject);
-            for (const flow of section.querySelectorAll('.contextWorkflow'))
-                if (!flow.querySelector('h2')) invalid.push(section.dataset.subject);
+            if (section.querySelector('.contextWorkflow,.projectLinks,.methodList,.nextStep') ||
+                [...section.querySelectorAll('button')].some(b=>b.textContent.trim()==='Explanation'))
+                invalid.push(section.dataset.subject);
         }
         return invalid;
     }""")
-    require(not missing, f'Unexpected navigation or missing workflow labels {missing}')
+    require(not missing, f'Unexpected detached navigation {missing}')
     require(not pg.get_by_text("Workflow in text", exact=True).count(), "Redundant workflow table")
     require(pg.locator(".workflow-description li").count()==18, "Missing accessible stage descriptions")
     known = set(ids) | set(subjects)

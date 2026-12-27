@@ -1,4 +1,7 @@
 <h1>Polars</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-26">26.12.2026</time></small>
 <p>Polars is a DataFrame library for working with tables. Its lazy API builds a query plan that you can inspect before collecting the result.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_engineering_introduction/">Collect &amp; store</a></dt><dd>Scan the annual CSV and inspect its schema.</dd><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Filter to one year and check the columns in the plan.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Collect the canton totals and compare all twelve with Pandas.</dd></dl></section>
+<p>Start with scan_csv when a file feeds several operations. Polars can move filters and <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">column selection</a> towards the scan. Use an eager DataFrame when you need the intermediate rows immediately.</p>
+<p>The plan below needs year for filtering, canton for grouping and residents for the sum. Reading three fields from a CSV still involves parsing rows. The plan alone cannot tell you how many bytes the operation saves.</p>
+<p>To check whether the optimisation changes the result, compare all twelve canton totals with those from the same calculation in Pandas.</p>
+

@@ -1,4 +1,12 @@
 <h1>Temporal visualisation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-25">25.12.2026</time></small>
 <p>Plot observations in time order to see change. Align cycles to compare seasons, or pair lagged values to inspect dependence.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Align observations to a consistent time interval.</dd><dt><a href="https://www.data-science.lu/data-atlas/visual_communication_storytelling/">Communicate</a></dt><dd>Show gaps in observation separately from zero values.</dd></dl></section>
+<p>A time plot preserves chronology. A seasonal plot aligns observations by position within a cycle. <a href="https://www.data-science.lu/data-atlas/autocorrelation_pacf/">A lag plot</a> pairs observations separated by a fixed number of periods.</p>
+<p>Preserve elapsed time. Use a continuous date axis for irregular observations. Mark gaps instead of connecting unavailable measurements. Display original observations alongside any smoother and identify the window alignment.</p>
+<p>Align repeated cycles. For a seasonal plot, put the month or weekday on the horizontal axis and draw one line per cycle. A seasonal subseries plot instead groups each phase and shows how it evolves through successive cycles.</p>
+<p>Calendar heatmaps. Arrange time periods in a calendar grid. Use the same colour scale across cycles and reserve a distinct mark for missing observations.</p>
+<p>Compare scales deliberately. Index each series to a common base when relative movement matters. Show raw levels when magnitude matters. Mark the forecast origin and keep the <a href="https://www.data-science.lu/data-atlas/prediction_intervals/">forecast interval</a> visually distinct from historical variability.</p>
+<p>Indexₜ = 100 × yₜ / y₀. A series moving from 50 to 60 and another moving from 500 to 600 both reach index 120. The absolute increases are 10 and 100. The base must be nonzero.</p>
+<p>Check whether an unusual starting value changes the apparent ranking. When a seasonal plot shows widening swings, compare the raw series with a <a href="https://www.data-science.lu/data-atlas/scales_axes/">log scale</a> for positive observations.</p>
+<p>A line through monthly means shows the movement of the average. Add a separate view of the individual spread at each month. Keep scales aligned across groups and mark the units and interval definition on each view.</p>
+

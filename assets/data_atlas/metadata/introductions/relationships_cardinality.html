@@ -1,4 +1,6 @@
 <h1>Relationships and Cardinality</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
-<p>Cardinality describes how many records on either side of a relationship may match a record on the other side.</p>
-<section class="contextWorkflow"><h2>In the analytical workflow</h2><dl><dt><a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">Prepare &amp; check</a></dt><dd>Check uniqueness on the one side of each relationship.</dd><dt><a href="https://www.data-science.lu/data-atlas/exploratory_data_analysis/">Explore &amp; analyse</a></dt><dd>Compare totals before and after the join to detect duplication.</dd></dl></section>
+<p>Count distinct identifiers when counting entities. For shared amounts, check that allocation weights sum to one per record.</p>
+<p>Compare totals before and after the join to spot <a href="https://www.data-science.lu/data-atlas/measure_additivity/">double counting</a>.</p>
+<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/relational_data_modelling/"><b>Relational Data Modelling<span aria-hidden="true"> →</span></b>Which constraint guarantees a unique match?</a><a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/"><b>Dimensional and semantic models<span aria-hidden="true"> →</span></b>How do you connect a fact table to its dimensions?</a></div>
+<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population/?exercise=9#analyse">Inspect the area code lookup</a> in the Luxembourg population notebook. Why does the join preserve the number of records?</p>

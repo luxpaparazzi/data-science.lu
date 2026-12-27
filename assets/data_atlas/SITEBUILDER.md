@@ -1,12 +1,37 @@
 # Data Atlas · Sitebuilder
 
-Keep v283 backend-free on [Quarto and GitHub Pages](https://quarto.org/docs/publishing/github-pages.html). This guide overrides historical notes and conflicting reader defaults.
+Keep v287 backend-free on [Quarto and GitHub Pages](https://quarto.org/docs/publishing/github-pages.html). This guide overrides historical notes and conflicting reader defaults.
+
+## v287 · Navigation and editorial changes
+
+- Merge [the host patch](website-changes/atlas/v287-navigation.patch) into the current site. Keep newer host work. Run `node atlas/build-directories.mjs` before Quarto reads its configuration. Link the homepage and menu headings to `/demos/` and `/studies/`. Use the generated menus and overview pages.
+- Use the catalogue titles and stable URLs. Publish all three demos. Preserve the active table’s fictional-data label, including direct links. Only Luxembourg Population remains in Studies. Remove Smart Building from generated listings, feed and sitemap. If previously public, redirect its old URL to `/data-atlas/integrating_sensor_data/`.
+- Check both the scrolling and direct views. Remove the duplicate “Workflow in text” and automatic diagram-link lists. Keep accessible stage descriptions. Show “In the analytical workflow” above topic-specific stage links and render the three Self-Service BI editor sections with their demo links. Preserve existing source code and interactive sections.
+- Use transparent figure wrappers and SVG canvases in both layouts. Preserve white cards, chart areas and export backgrounds. Render `implementation_sections[].title` as a prominent H2, larger than card headings, with clear spacing above the figure. Apply the shared CSS to both readers. Check “Four projects, three disciplines” on desktop and mobile.
+
+## Integrate the Python plot gallery in v286
+
+- Mount the gallery once after the worked example on `/data-atlas/data_visualization_principles/#python-plot-gallery`. Link it from the Data Visualization menu, the page shortcuts and Matplotlib & Seaborn. Keep the existing routes, publication dates and blog entries. This navigation update adds no notification candidates.
+- Use `plot_gallery` for placement and all `section="plot"` examples for the index. The reference uses the template `#atlas-plot-template` from `index.html`, `plot-gallery/gallery.js`, its CSS and thumbnails. Call `mountAtlasPlotGallery(host, pages, {asset, exampleURL: x => x.url + '#' + x.anchor})` with catalogue pages in reader order and an asset resolver for package-relative paths. Only load `plot-gallery/interactive.js` and `browser-labs/plotly-basic.min.js` when needed. Retain the Plotly notice. The standalone review file stays private.
+- Keep **View source code** on every card and list row. Source, Setup, Copy and documentation use the original example. Assign each snippet its unique `example_anchor`. Link back to the gallery with the stable example ID and call `gallery.reveal(id)` on the returned component to focus that plot. Check that the original disclosure opens on direct links and that Back, reload, keyboard focus and mobile navigation work.
+- Check all 75 plots, both animations and the hover plot on the built site.
+
+## Refresh the clustering comparison in v285
+
+Replace the two supplementary `clustering_comparison_*` sharing images, their SVG sources, alt text and `sample_data/clustering_comparison.py` together. Refresh cached copies. Check 18 panels on Social and 30 on Pinterest at `/data-atlas/clustering/#clustering-comparison`. Keep the main page images, linked credit, URLs and dates unchanged. This artwork refresh adds no IndexNow candidate.
+
+## Integration from v284
+
+- Keep existing routes and primary share images. For `example_links` on topics, sections and Further Reading, resolve `subject` to its canonical path and append `#` plus `anchor`. Use `example_anchor` once as the snippet ID. Open its parent code panel, focus the snippet and preserve Back, Forward and reload. Keep Setup and External resources closed. Resolve each example’s `method_links` to topics or Further Reading anchors. A Further Reading `context_link.target` may point to a section such as `clustering-comparison` on Clustering.
+- Render `rule_table` after the example guide with caption and header cells. For `inline_docs`, show the linked documentation under each listing even if a link recurs. Keep local-only instructions visible once. Stage the declared inputs and packages. Check saved plots, Copy, editing, Reset and browser execution on the host.
+- Mount `sampling_design` under Sampling Methods with the bundled explorer scripts and styles. In Clustering, preserve `#clustering-comparison`, its two responsive layouts and the linked scikit-learn credit immediately beneath the figure. Resolve the five supplemental downloads in `body` against the Atlas asset root, including the Python source. Keep the external references and the algorithm key. Serve the full SVG at its own URL for zoom.
+- Verify the new fragments, for example `/data-atlas/pandas_advanced/#code-regex-precedence`, plus both narrow and desktop layouts. Use the private v284 release notes for candidate notification URLs, subject to the deployment check in section 5.
 
 ## 1. Build from `infographics.json` alone
 
 - Follow `ordering` and `placement_policy` through `root_pages`, `chapters`, groups, landing pages (even without children), topics, `formula_summary.after_subject`, Further Reading and the directory. Derive counts, menus, breadcrumbs and search. Keep one home per topic.
 - Render initial HTML and JavaScript navigation identically, without duplication. Resolve `page_aliases`, `further_aliases`, legacy fragments and artwork `redirects` before scrolling. Preserve URLs, queries, anchors, focus and history.
-- Resolve `contextual_workflow` once against `workflow_map.stage_definitions`. Merge `next_step` into `related` without duplicates. Place local Tools before code. Resolve `tool_catalogue` links via `overview_id` and `lesson_id` plus `lesson_anchor`. Keep `directory_tool_ids` internal.
+- Resolve `contextual_workflow` once against `workflow_map.stage_definitions`. Omit Next and Related blocks. Link each `inline_links[].text` once in the lead or explanation to its `target`. Place local Tools before code. Resolve `tool_catalogue` links via `overview_id` and `lesson_id` plus `lesson_anchor`. Keep `directory_tool_ids` internal.
 - Follow `display_preferences`. Keep External resources closed even on deep links. Further Reading uses `gap.group_order`, separate examples and annotated readings without generated tool lists or parent links.
 - Place inline `notes` by `after` (−1 means summary). Only `placement=claims` enters the closed Claims / Citations panel. Preserve verbatim italic quotes and linked bracketed credits.
 
@@ -38,9 +63,9 @@ Hide Run for blocked examples. Preserve `browser_blockers` and show `browser_rea
 - Stage three notebooks with `Demo-Luxembourg-Population/stage-jupyterlite.py` into an empty external folder. [Build JupyterLite](https://jupyterlite.readthedocs.io/en/latest/howto/content/files.html) with `--contents`, then run `website-changes/atlas/install-notebook-recovery.py` on the output. Launch on request, preserving drafts and originals. Avoid global PyArrow preload.
 - Mount one `embed=atlas` frame on first expansion for `#duckdb-benchmark` and `#clinic-performance`. Keep the clinic viewer at `/sample_data/clinic_benchmark.html`. Preserve measured workloads, two-decimal timings and Reset.
 
-- Publish the `demo_pages` entry with id `self_service_bi_demo` in Demos → Self-Service BI. Copy `demos/self-service-bi/` intact to `/demos/self-service-bi/`. Keep its own index, relative assets and licence notices. Load only the chosen editor. Allow local scripts, srcdoc, blob workers and WebAssembly. No CDN or query service is required.
+- Publish the `demo_pages` entry with id `self_service_bi_demo` in Demos → Self-Service BI & Visual Exploration. Copy `demos/self-service-bi/` intact to `/demos/self-service-bi/`. Keep its own index, relative assets and licence notices. Load only the chosen editor. Allow local scripts, srcdoc, blob workers and WebAssembly. No CDN or query service is required.
 - Place Tools → Self-Service BI after JavaScript. Keep the subsection links [Graphic Walker](https://github.com/Kanaries/graphic-walker) (`graphic-walker`), [Perspective](https://perspective-dev.github.io/guide/) (`perspective`) and [Huey](https://github.com/rpbouman/huey) (`huey`). Map each to `/demos/self-service-bi/?tool=<slug>` and back to `/data-atlas/self_service_bi/#bi-<slug>`. Preserve `dataset`, resolve reader links to public paths and label mixed implementation lists “Interactive demos”.
-- Test the published routes and return links, including hard reloads. Check inputs with `quality-checks/verify-bi-inputs.py` (Pandas, NumPy and PyArrow). Run `quality-checks/verify-v282.py` with Playwright Chromium. Check 690,959 residents for 2026, switching editors, changing fields and Reset. Keep table indices stable. The supplied views include projections documented in the picker.
+- Test the published routes and return links, including hard reloads. Check inputs with `quality-checks/verify-bi-inputs.py` (Pandas, NumPy and PyArrow). Check 690,959 residents for 2026, switching editors, changing fields and Reset. Keep table indices stable. The supplied views include projections documented in the picker.
 
 ## 5. Publish and verify
 

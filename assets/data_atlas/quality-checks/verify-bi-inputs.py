@@ -135,6 +135,8 @@ p=root/'demos/self-service-bi/assets/tables.js'
 prepared=json.loads(gzip.decompress(base64.b64decode(p.read_text().split('="',1)[1][:-2])))
 assert len(prepared)==len(datasets)
 for i,(a,b) in enumerate(zip(datasets,prepared)):
+ origin=b.pop('origin')
+ assert origin and (not b['source'].startswith('sample_data/iot/') or 'ictional' in origin)
  checks=b.pop('checks')
  assert checks==[len(a['ref'])]*3
  assert a==b,(i,a['title'],[k for k in a if a[k]!=b[k]])

@@ -41,6 +41,22 @@
     "image_alt": "Data Atlas topics: browse topics by chapter",
     "label": "Atlas topics"
   },
+  "/demos/index.html": {
+    "title": "Demos | Data-Science.lu",
+    "description": "Explore interactive dashboards, machine learning workflows and visual analysis in your browser.",
+    "image": "home-share.png",
+    "image_alt": "Data-Science.lu demos for dashboards, machine learning and visual analysis",
+    "hashtags": ["DataScienceLU", "DataVisualization", "MachineLearning", "BusinessIntelligence"],
+    "label": "Demos"
+  },
+  "/studies/index.html": {
+    "title": "Studies | Data-Science.lu",
+    "description": "Explore findings from Luxembourg population data and related public datasets.",
+    "image": "home-share.png",
+    "image_alt": "Data-Science.lu studies based on public Luxembourg data",
+    "hashtags": ["DataScienceLU", "Luxembourg", "DataAnalysis", "PublicData"],
+    "label": "Studies"
+  },
   "/about.html": {
     "title": "About the author",
     "description": "Meet André Pletschette and explore his perspective on data, technology and learning.",

@@ -107,7 +107,12 @@ pages = [catalogue['applied_project']['demo_page'],*catalogue['demo_pages'],*cat
 for record in pages:
     assert (atlas/record['demo_path']).exists()
     for path in record.get('modes',{}).values():
-        assert (atlas/path).exists()
+        if isinstance(path,dict):
+            assert path['lesson_id'] == 'self_service_bi'
+            assert path['anchor'].startswith('bi-') and path['settings'].startswith('?tool=')
+            assert path['settings'][6:] in record['modes']
+        else:
+            assert (atlas/path).exists()
     source=read(atlas/record['demo_path'])
     assert 'https://www.data-science.lu'+record['public_path']+'"' in source
     assert json.loads(re.search(r'<script id="demoSharing" type="application/json">(.*?)</script>',source,re.S)[1]) == record['sharing']

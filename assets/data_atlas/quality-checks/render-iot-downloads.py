@@ -1,4 +1,4 @@
-"""Re-render the four standalone 2000 px downloads from approved SVGs."""
+"""Re-render the three standalone 2000 px downloads from approved SVGs."""
 import json, os
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -13,8 +13,6 @@ def records(n):
         for v in n:yield from records(v)
 ids={'sensor_iot_data','integrating_sensor_data','tools-overview'}
 paths=[(p['share_path'],p['png_path']) for p in records(C) if p.get('id') in ids and p.get('share_path')]
-a=next(p['artwork'] for p in C['study_pages'] if p['id']=='smart_building_study')
-paths.append((a['download'],a['png']))
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     page=browser.new_page()

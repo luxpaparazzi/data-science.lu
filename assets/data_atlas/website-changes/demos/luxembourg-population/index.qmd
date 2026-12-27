@@ -1,12 +1,12 @@
 ---
-title: "Luxembourg Population - Analytics technology comparison"
+title: "Interactive Dashboards & Reporting"
 description: "Follow Luxembourg population data from public records to an interactive report."
 page-layout: full
 body-classes: population-demo-page
 ---
 
 ::: {.column-screen}
-<iframe class="population-demo-frame" data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html" title="Luxembourg Population demo" loading="lazy" allow="fullscreen"></iframe>
+<iframe class="population-demo-frame" data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html" title="Interactive Dashboards & Reporting" loading="lazy" allow="fullscreen"></iframe>
 :::
 
 <script src="/assets/population-demo.js" defer></script>

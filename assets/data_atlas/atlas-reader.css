@@ -1,4 +1,4 @@
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#17364b;background:#f2f6fa}a{color:#006e76;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button,.btn{border:1px solid #ccdbe6;background:white;color:#17364b;border-radius:5px;padding:4px 9px;cursor:pointer}main{display:grid;grid-template-columns:275px minmax(0,1fr);height:100dvh}aside{overflow:auto;background:white;border-right:1px solid #dce5ed;padding:10px}aside input{width:100%;padding:6px;margin:6px 0}summary{cursor:pointer;font-weight:650;padding:5px}details details{margin-left:10px}nav a{display:block;padding:4px 8px;margin-left:10px}nav a[aria-current]{background:#dcf4f0;font-weight:bold}article{min-width:0;display:flex;flex-direction:column;overflow:hidden}header{flex:none;background:white;border-bottom:1px solid #dce5ed;padding:5px 12px;z-index:5}#crumb{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}.bar{display:flex;align-items:center;gap:8px;margin-top:4px}.bar #save{margin-left:auto}#content{overflow:auto;flex:1;padding:6px 12px 24px;overscroll-behavior:contain}figure{margin:0;background:white;position:relative}object.atlas{width:100%;display:block;pointer-events:none}.spots{position:absolute;inset:0;pointer-events:none}.spots a{position:absolute;pointer-events:auto}.spots a:hover,.spots a:focus-visible{outline:2px solid orange;background:#ffffff25}h2{font-size:18px;margin:18px 0 6px}pre{background:#272822;color:#f8f8f2;padding:12px;overflow:auto;border-radius:6px;font:14px/1.5 monospace}.codehead{display:flex;justify-content:space-between}ul{margin:5px 0;padding-left:22px}#menu{display:none}@media(max-width:750px){main{grid-template-columns:1fr}aside{display:none;position:fixed;inset:0 20% 0 0;z-index:10}aside.show{display:block}#menu{display:inline}#content{padding:4px}}pre { line-height: 125%; }
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#17364b;background:#f2f6fa}a{color:#006e76;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button,.btn{border:1px solid #ccdbe6;background:white;color:#17364b;border-radius:5px;padding:4px 9px;cursor:pointer}main{display:grid;grid-template-columns:275px minmax(0,1fr);height:100dvh}aside{overflow:auto;background:white;border-right:1px solid #dce5ed;padding:10px}aside input{width:100%;padding:6px;margin:6px 0}summary{cursor:pointer;font-weight:650;padding:5px}details details{margin-left:10px}nav a{display:block;padding:4px 8px;margin-left:10px}nav a[aria-current]{background:#dcf4f0;font-weight:bold}article{min-width:0;display:flex;flex-direction:column;overflow:hidden}header{flex:none;background:white;border-bottom:1px solid #dce5ed;padding:5px 12px;z-index:5}#crumb{font-size:12px;display:flex;gap:6px;flex-wrap:wrap}.bar{display:flex;align-items:center;gap:8px;margin-top:4px}.bar #save{margin-left:auto}#content{overflow:auto;flex:1;padding:6px 12px 24px;overscroll-behavior:contain}figure{margin:0;background:transparent;position:relative}object.atlas{width:100%;display:block;pointer-events:none}.spots{position:absolute;inset:0;pointer-events:none}.spots a{position:absolute;pointer-events:auto}.spots a:hover,.spots a:focus-visible{outline:2px solid orange;background:#ffffff25}h2{font-size:18px;margin:18px 0 6px}pre{background:#272822;color:#f8f8f2;padding:12px;overflow:auto;border-radius:6px;font:14px/1.5 monospace}.codehead{display:flex;justify-content:space-between}ul{margin:5px 0;padding-left:22px}#menu{display:none}@media(max-width:750px){main{grid-template-columns:1fr}aside{display:none;position:fixed;inset:0 20% 0 0;z-index:10}aside.show{display:block}#menu{display:inline}#content{padding:4px}}pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
 td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
@@ -1008,3 +1008,55 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 @container(max-width:620px){.methodOverview>div{grid-template-columns:1fr;gap:4px}}
 
 #content a[download]{background:transparent!important;color:#00675e!important;border:0!important;box-shadow:none!important;text-decoration:underline;padding:0!important}
+
+
+/* Contextual links target an existing example without duplicating its code. */
+.codeLinks{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45em 1em;margin:1em 0;line-height:1.55;font-size:.95em}
+.codeLinks a{color:#00695f;text-decoration:underline;text-underline-offset:.18em;overflow-wrap:anywhere}
+.codeLinks a:focus-visible,.snippet[id^="code-"]:focus-visible{outline:3px solid #b95408;outline-offset:3px}
+.ruleTable{overflow-x:auto;margin:.5rem 0 1rem;color:#153a53;background:#fff;border-radius:4px}
+.ruleTable table{border-collapse:collapse;font-size:.95rem;width:100%}
+.ruleTable caption{padding:.6rem .75rem;text-align:left;font-weight:bold}
+.ruleTable td,.ruleTable th{padding:.5rem .75rem;white-space:nowrap;text-align:left;border-top:1px solid #d5e0e6}
+.ruleTable thead th{background:#e8f4f4;color:#165962}
+.inlineMethods{margin:.5rem 0 1.4rem;line-height:1.55;font-size:.93rem}
+.inlineMethods a{color:#15598c}
+.ruleTable table{font-style:normal}
+@media(max-width:620px){
+ .ruleTable table{table-layout:fixed;font-size:.81rem;line-height:1.35}
+ .ruleTable caption{padding:.5rem}
+ .ruleTable td,.ruleTable th{padding:.5rem .18rem;white-space:normal;overflow-wrap:anywhere}
+ .ruleTable th:first-child{width:29%}
+ .ruleTable th:nth-child(3){width:19%}
+ .ruleTable th:last-child{width:21%}
+}
+
+/* The gallery itself keeps its presentation inside a shadow root. */
+.galleryShortcut,.plotBack{font-size:.94rem;margin:.5rem 0 1rem}
+.galleryShortcut a,.plotBack a{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#content .galleryShortcut a{display:inline-block;background:#e1f3ef;border-radius:6px;padding:.65rem .85rem}
+atlas-plot-gallery{display:block;scroll-margin-block-start:8px}
+atlas-plot-gallery:focus-visible{outline:2px solid #00766c;outline-offset:1px}
+
+/* Let the nine example links wrap as phrases alongside the gallery shortcut. */
+#content [data-subject="matplotlib_seaborn"] .codeLinks{display:flex;flex-flow:row wrap;gap:.45rem 1rem}
+#content [data-subject="matplotlib_seaborn"] .codeLinks a{flex:none;padding:0;margin:0;max-width:100%;overflow-wrap:normal}
+#tree .galleryNav{font-weight:600;margin-inline-start:24px;padding-top:5px}
+
+#panel .atlasHubs{display:flex;gap:1.3rem;flex:none;margin:.5rem 0}#panel .atlasHubs a{color:inherit;text-decoration:underline;text-underline-offset:3px}.topic-explanation a,.lessonLead a{color:#00695e;text-decoration:underline;text-underline-offset:3px}
+
+#content .workflow-description{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;margin:-1px!important;padding:0!important;border:0!important}
+
+/* Headings supplied by implementation_sections, outside the illustration. */
+.implementationUnit > h2:first-child,
+#content .implementationUnit > h2:first-child {
+  font-size:clamp(1.35rem,1.08rem + 0.8vw,1.72rem);
+  font-weight:750;
+  color:#12374e;
+  line-height:1.23;
+  margin:1.6em 0 .72em;
+  padding:.08em 0 .08em .55em;
+  border:0;
+  border-left:5px solid #008574;
+  text-wrap:balance;
+}

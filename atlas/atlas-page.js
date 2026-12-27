@@ -4,6 +4,8 @@ import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
 import { initializeExperiments, initializeSeriesLabs } from "/assets/atlas-experiments.js";
 import { enableProjectTabs } from "/assets/atlas-project-tabs.js";
+import { installBenchmarks } from "/assets/atlas-benchmark.js";
+import { initializeAtlasGallery } from "/assets/atlas-gallery.js";
 
 const sharedData = /*ATLAS_SHARED_DATA*/ null;
 if (!sharedData) throw new Error("Missing built Atlas navigation data");
@@ -245,42 +247,6 @@ tree.addEventListener("click", (event) => {
   }
 });
 
-function installBenchmarks(section) {
-  section.querySelectorAll("details.atlasBenchmark").forEach((details) => {
-    if (details.dataset.benchmarkInstalled) return;
-    details.dataset.benchmarkInstalled = "true";
-    details.addEventListener("toggle", () => {
-      if (!details.open || details.querySelector("iframe")) return;
-      const frame = document.createElement("iframe");
-      frame.title = details.querySelector("summary")?.textContent || "Interactive benchmark";
-      frame.loading = "eager";
-      const viewer = details.dataset.viewer;
-      const url = viewer ? new URL(viewer, location.origin) : null;
-      if (!url) return;
-      url.searchParams.set("embed", "atlas");
-      frame.src = url.href;
-      details.append(frame);
-      frame.addEventListener("load", () => {
-        try {
-          const doc = frame.contentDocument;
-          if (!doc?.body) return;
-          const fit = () => {
-            if (details.open && frame.clientWidth && doc.body.offsetHeight) {
-              const height = Math.ceil(doc.body.getBoundingClientRect().height) + 3;
-              if (Math.abs(frame.offsetHeight - height) > 1) frame.style.height = `${height}px`;
-            }
-          };
-          const observer = new ResizeObserver(fit);
-          observer.observe(doc.body);
-          fit();
-        } catch (error) {
-          console.warn("Could not fit benchmark frame", error);
-        }
-      });
-    });
-  });
-}
-
 function updateArt(index, section) {
   const topic = topics[index];
   if (!topic.path) return;
@@ -323,6 +289,8 @@ function decorateTopic(index, section) {
   initializeSeriesLabs(section);
   initializeTopic(index, section);
   installBenchmarks(section);
+  initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), undefined,
+    new URLSearchParams(location.search).get("plot"));
 }
 
 function rotateLayout() {

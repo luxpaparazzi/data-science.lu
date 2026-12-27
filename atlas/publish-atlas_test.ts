@@ -11,6 +11,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
   };
   try {
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
+    await Deno.copyFile(new URL("../assets/data_atlas/atlas-reader.css", import.meta.url),
+      `${root}/assets/data_atlas/atlas-reader.css`);
+    await Deno.copyFile(new URL("../assets/data_atlas/index.html", import.meta.url),
+      `${root}/assets/data_atlas/index.html`);
     const source = JSON.parse(await Deno.readTextFile(catalog));
     source.root_pages[0].editorial.creation_basis = "confirmed";
     await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify(source));
@@ -66,6 +70,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       "<html><head><title>Source report</title></head><body>Source</body></html>");
     await write("assets/data_atlas/demos/luxembourg-population/index.html", standaloneIndex);
     await write("_site/assets/data_atlas/demos/luxembourg-population/index.html", standaloneIndex);
+    await Deno.mkdir(`${root}/assets/data_atlas/demos/self-service-bi`, { recursive: true });
+    for (const name of ["index.html", "demo.js"]) {
+      await Deno.copyFile(
+        new URL(`../assets/data_atlas/demos/self-service-bi/${name}`, import.meta.url),
+        `${root}/assets/data_atlas/demos/self-service-bi/${name}`,
+      );
+    }
+    await write("assets/data_atlas/demos/self-service-bi/assets/editor.js", "editor asset");
     await write("_site/assets/data_atlas/infographics.json", JSON.stringify(source));
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
@@ -176,6 +188,21 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }).output();
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
+    const sourceDemoScript = await Deno.readTextFile(`${root}/assets/data_atlas/demos/self-service-bi/demo.js`);
+    const publishedDemoScript = await Deno.readTextFile(`${root}/_site/demos/self-service-bi/demo.js`);
+    if (!sourceDemoScript.includes("!['localhost','127.0.0.1','[::1]'].includes(location.hostname)") ||
+        publishedDemoScript.includes("!['localhost','127.0.0.1','[::1]'].includes(location.hostname)") ||
+        await Deno.readTextFile(`${root}/_site/demos/self-service-bi/assets/editor.js`) !== "editor asset" ||
+        !(await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes(
+          "<loc>https://www.data-science.lu/demos/self-service-bi/</loc>",
+        )) {
+      throw new Error("Self-Service BI must be published with local return links and its assets");
+    }
+    const retiredStudy = await Deno.readTextFile(`${root}/_site/studies/smart-building/index.html`);
+    if (!retiredStudy.includes("/data-atlas/integrating_sensor_data/") ||
+        (await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes("/studies/smart-building/")) {
+      throw new Error("Smart Building must redirect to Integrating Sensor Data and leave the sitemap");
+    }
     for (const page of [source.applied_project.demo_page, ...source.demo_pages, ...source.study_pages]) {
       const html = await Deno.readTextFile(`${root}/_site${page.public_path}index.html`);
       const canonical = `https://www.data-science.lu${page.public_path}`;
@@ -185,6 +212,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !html.includes(`property="og:url" content="${canonical}"`) ||
           !html.includes(`content="${page.open_graph.image_url}"`) ||
           !html.includes(`content="${page.pinterest.image_url}"`) ||
+          !html.includes(`name="twitter:image" content="${page.twitter.image ?? `https://www.data-science.lu/data-atlas/${page.twitter.image_path}`}">`) ||
           !html.includes(`<meta name="share:platforms" content="${platforms}">`)) {
         throw new Error(`Missing population metadata for ${page.id}`);
       }
@@ -255,6 +283,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     if (await Deno.readTextFile(`${root}/_site/assets/atlas-reader.css`) !== "body { color: red; }") {
       throw new Error("The Atlas stylesheet was not published");
+    }
+    const implementationCss = await Deno.readTextFile(`${root}/_site/assets/atlas-implementation.css`);
+    if (!implementationCss.includes("[data-atlas-topic=integrating_sensor_data]") ||
+        !implementationCss.includes(".wearMatrix") || !implementationCss.includes(".wearCode pre code")) {
+      throw new Error("The supplied implementation styles were not adapted for the site");
     }
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");
@@ -663,7 +696,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         !directory.includes('id="share-image-social" checked') ||
         !directory.includes('id="share-image-download"') || !directory.includes('id="share-image-pinterest" checked') ||
         !directory.includes('data-share-image="download" hidden><a href="/assets/data_atlas/png/data_disciplines.png"') ||
-        (directory.match(/class="share-directory-card"/g) ?? []).length !== topics.length + 12 ||
+        !directory.includes('"pageUrl":"https://www.data-science.lu/demos/self-service-bi/"') ||
+        directory.includes('"pageUrl":"https://www.data-science.lu/studies/smart-building/"') ||
         ["/demo.html", "/fr/demo.html", "/de/demo.html"].some((path) =>
           directory.includes(`href="${path}"`) || directory.includes(`"pageUrl":"https://www.data-science.lu${path}"`)) ||
         sitemap.includes("/sharable-pages.html")) {

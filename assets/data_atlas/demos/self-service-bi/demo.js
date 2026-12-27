@@ -61,13 +61,13 @@ function render(){
  if(($('chooser').value&&d.group!==$('chooser').value)||!([d.title,d.source,d.group,...Object.keys(d.rows[0])].join(' ').toLowerCase().includes(term)))return
  const b=document.createElement('button');b.className=i===index?'current':''
  b.innerHTML='<div><b></b><small></small></div><span></span><span class="pass"></span>'
- b.querySelector('b').textContent=d.title;b.querySelector('small').textContent=report?d.x+' · sum of '+d.y+' · '+Object.keys(d.ref).length+' groups':d.group+' · '+d.source
+ b.querySelector('b').textContent=d.title+' · '+d.origin;b.querySelector('small').textContent=report?d.x+' · sum of '+d.y+' · '+Object.keys(d.ref).length+' groups':d.group+' · '+d.source
  b.children[1].textContent=fmt(d.rows.length)+' rows';b.children[2].textContent=report?d.checks.map(v=>v>0?'✓':'×').join(' / '):'Open →'
  b.onclick=()=>{$('library').close();openData(i)};$('listing').appendChild(b);n++
  });$('found').textContent=n+' of '+tables.length+' tables'
 }
 function rows(){
- const d=tables[index];$('tblTitle').textContent=d.title
+ const d=tables[index];$('tblTitle').textContent=d.title+' · '+d.origin
  $('summary').textContent=d.source
  $('notes').textContent=[d.note,'Opening view · '+d.x+' × sum of '+d.y].join(' ')
  let t=document.createElement('table'),h=t.createTHead().insertRow()
@@ -90,9 +90,9 @@ function openData(i,empty=false){
  try{const u=new URL(location.href);u.searchParams.set('tool',keys[mode]);u.searchParams.set('dataset',i);history.replaceState(null,'',u)}catch{}
  index=i;const d=tables[i];window.active={...d,empty}
  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===mode)))
- $('name').textContent=d.title;$('size').textContent=fmt(d.rows.length)+' rows'
+ $('name').textContent=d.title+' · '+d.origin;$('size').textContent=fmt(d.rows.length)+' rows'
  $('hint').textContent=({g:'Drag fields to the axes or change the chart type.',p:'Group and split fields in the settings panel. Switch the grid to a chart.',h:'Use the attribute list to add fields to Rows, Columns and Cells.'})[mode]+' '+(empty?'Start with the available fields.':'Opening view · '+d.x+' × sum of '+d.y)
- $('meta').textContent=d.note||d.group+' · '+Object.keys(d.rows[0]).length+' fields'
+ $('meta').textContent=d.origin+' · '+(d.note||d.group+' · '+Object.keys(d.rows[0]).length+' fields')
  $('state').textContent='Loading…';$('wait').hidden=false;$('wait').textContent='Opening '+names[mode]+'…'
  clearTimeout(timer);timer=setTimeout(()=>failure('The editor did not start in 45 seconds'),45000);launch(mode,d).catch(e=>failure(e.message))
 }

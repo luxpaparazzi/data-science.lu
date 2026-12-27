@@ -49,6 +49,9 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
       (!query || (query === "ols" ? /\bols\b|ordinary least squares/.test(index[page.id] || "") : index[page.id]?.includes(query))));
     if (!shown.length) return "";
     const children = shown.filter((page) => page !== first);
+    const gallery = first.plot_gallery?.role === "gallery"
+      ? `<a data-atlas-example data-nav-level="2" href="${escape(prototypeIds.has(first.id) ? `/__atlas-prototype/${first.id}/#${first.plot_gallery.anchor}` : `/data-atlas/${first.id}/#${first.plot_gallery.anchor}`)}">${escape(first.plot_gallery.title)}</a>`
+      : "";
     if (!all.some((page) => page.chapter === chapter.id && page !== first)) return item(first, chapter.name, "atlas-direct-chapter", 1);
     const grouped = (rows) => {
       const done = new Set();
@@ -84,7 +87,7 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
       return `<div class="atlas-tools-tree">${body}</div>`;
     }
     const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
-    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${item(first, chapter.name, "", 1)}</summary>${body}</details>`;
+    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${item(first, chapter.name, "", 1)}</summary>${gallery}${body}</details>`;
   };
   let previousGroup;
   const branches = data.chapters.map((chapter) => {

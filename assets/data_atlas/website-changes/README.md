@@ -1,3 +1,15 @@
+## v287 · Directories and contextual navigation
+
+Follow [SITEBUILDER.md](../SITEBUILDER.md). The patch is relative to the host repository root. Check it against the current branch before applying. Run the directory generator before rendering Quarto, after placing the catalogue in assets/data_atlas. It refreshes both QMD indexes and only the marked menu block. The local equivalent runs from the ZIP root with `node website-changes/atlas/build-directories.mjs --package`. Preserve the existing testing route and any newer host-only links. The study catalogue is authoritative for publication.
+
+## v286 · Python plot gallery
+
+Follow the [gallery handoff](../SITEBUILDER.md#integrate-the-python-plot-gallery-in-v286). Keep the gallery inside Data Visualization Principles and use the original code anchors in every chapter. The standalone review is separate from the public build.
+
+## v284 · Sampling, Python examples and clustering
+
+Use the current catalogue, reader and explorer assets together. Follow the [v284 integration notes](../SITEBUILDER.md) for precise example links, browser limits, documentation, the rule table and the supplemental clustering figure. Keep earlier instructions as historical context.
+
 ## v283 · Reader graphics and navigation
 
 Use the current catalogue and both reader layouts from this package. Follow SITEBUILDER.md for the two navigation labels. Keep existing routes, publication dates and downloadable artwork.
@@ -18,7 +30,7 @@ Use the current catalogue and the reader as the reference for static HTML and cl
 2. Use native closed details for External resources, including the three anchored time-series sections and the directory. Below each annotated link or book section display escaped `reason` once. Preserve media columns, source titles, access labels and providers. Never force references open on a direct link, search, tool link, reload, Back or Forward. Open the owning collection and focus the article. Keep explicit bulk expansion available for the current session only. Ignore stored legacy open-resources preferences.
 3. Resolve the seven `further_aliases` before scroll restoration. Map each old fragment to its destination ID. For a main page use its canonical path, for another article use the owning collection path and fragment. Replace the old history entry. Retain the old collection URLs and the independent tool routes. Regenerate topic search, reverse links, overview references and the Time Series group links from the catalogue.
 4. Only the 12 collections with new learning outcomes receive 26.12.2026 revision dates. Publishing and the remaining navigation, reference and display changes are maintenance. All reading lists remain excluded from the blog. Keep prior IndexNow state and the normal semantic comparison. Do not send a bulk submission or reset hashes.
-5. Check the rebuilt site at 390 and 1380 px. Use quality-checks/verify-v273.py for the package, including retired bookmarks, keyboard toggling and Back. Test stat-further--glm, data-analysis-further--dynamic-regression and the old SQL and Python tool links. The former v254 auto-expansion expectation is superseded.
+5. Check the rebuilt site at 390 and 1380 px. Check retired bookmarks, keyboard toggling and Back. Test stat-further--glm, data-analysis-further--dynamic-regression and the old SQL and Python tool links. The former v254 auto-expansion expectation is superseded.
 
 ## v272 · Web API and sensor examples
 
@@ -44,10 +56,6 @@ No new web routes or host-source patches. Follow the v266 section at the top of 
 ## v264
 
 Follow [SITEBUILDER.md](../SITEBUILDER.md) for Wearables & Fitness Data and Bidirectional Data Integration, the workload calculator, local source fixtures and catalogue-only crosslinks. Two new Atlas canonical articles (217 metadata records); no other editorial dates change. Run the package checks and browser tests with the specific sample files. The print edition is unchanged, and no production deployment or IndexNow submissions were made.
-
-## v263
-
-Follow [SITEBUILDER.md](../SITEBUILDER.md) for two new Atlas topics and the separately routed Smart Building Analytics study. This package contains the local reference reader, study, fixture files and artwork; no changes have been made to production, its repository, deployment or notifications. Historical counts below remain unchanged.
 
 ## v262
 
@@ -88,7 +96,7 @@ Preserve the following 24 corrections relative to v243. They do not change the r
 
 - Use one entry, The Data Science Workflow (data_analytics_lifecycle), under Data Science. Redirect analytical_disciplines_together to it using page_aliases, including old fragment links. Preserve URL parameters. Remove its old standalone route from the menu, search results, blog and sitemap. Replace stale publication files with the supplied alias page or a permanent redirect.
 - Give the merged page the subtitle “Roles in a Data Science Project”. Keep Data Mining under Data Science with its link from Methods used here on Data Analysis & Business Analytics. Leave the Data Disciplines classification unchanged.
-- Use workflow_rows for the accessible four-column text table. Use the revised nine-row workflow graphic with its landscape and portrait link areas. Render supporting_case as a collapsed hospital example with its diagram, links, explanation and optional workflow_example stage table. Keep the Luxembourg worked_example and the eight-stage project on the same page. Include both Python examples and retain the original exercise IDs. Update both the hosted renderer and the offline assets together. Verify the merged page from both addresses and both screen orientations.
+- Use workflow_rows for screen-reader descriptions only. Use the revised nine-row workflow graphic with its landscape and portrait link areas. Render supporting_case as a collapsed hospital example with its diagram, links, explanation and optional workflow_example stage table. Keep the Luxembourg worked_example and the eight-stage project on the same page. Include both Python examples and retain the original exercise IDs. Update both the hosted renderer and the offline assets together. Verify the merged page from both addresses and both screen orientations.
 - A merger of existing material does not reset publication dates. The previous post has been retired with its page. Use the single workflow caption from the revised catalogue. Do not resubmit all topics because of a menu or share-text change.
 
 ## Restore simple sharing in the host

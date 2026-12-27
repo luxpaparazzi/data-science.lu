@@ -10,9 +10,9 @@ Follow the project instructions.
 
 4. Investigate and correct the missing Tools section in the Atlas sidebar. Tools must remain visible as a separate top-level entry alongside Data Disciplines, including when Data Disciplines is collapsed.
 
-Check both:
-- atlas/atlas-navigation.js
-- atlas/runtime/atlas-reader.html
+Check atlas/atlas-navigation.js and the delivered website pages. Do not spend
+time inspecting, modifying or testing atlas/runtime/atlas-reader.html; it is
+not part of the delivered website.
 
 Inspect the actual DOM and computed CSS before changing anything. Derive navigation from the catalogue. Preserve the existing website top menu.
 

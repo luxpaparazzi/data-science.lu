@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Luxembourg Population (DS/ML)</title>
+    <title>Machine Learning &amp; Forecasting</title>
     <link rel="canonical" href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/">
     <meta name="description" content="Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.">
     <meta name="keywords" content="Luxembourg population, growth forecasting, clustering, model evaluation">
@@ -10,7 +10,7 @@
     <meta property="og:site_name" content="Data-Science.lu">
     <meta property="og:locale" content="en_GB">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Luxembourg Population (DS/ML)">
+    <meta property="og:title" content="Machine Learning &amp; Forecasting">
     <meta property="og:description" content="Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.">
     <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
@@ -19,18 +19,18 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Luxembourg Population (DS/ML)">
+    <meta name="twitter:title" content="Machine Learning &amp; Forecasting">
     <meta name="twitter:description" content="Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.">
     <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta name="twitter:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
     <meta name="pinterest-image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png">
-    <meta name="demo-caption" content="Can machine learning beat a simple average at forecasting Luxembourg’s population growth?">
+    <meta name="demo-caption" content="Compare seven forecasting methods against held-out data and inspect the errors behind their scores.">
     <meta name="demo-hashtags" content="#MachineLearning #DataScience #Luxembourg">
     <link rel="stylesheet" href="../demo.css">
     <link rel="stylesheet" href="../sections.css">
     <script id="demoSharing" type="application/json">
 {
-  "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+  "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
   "hashtags": [
     "MachineLearning",
     "DataScience",
@@ -46,7 +46,7 @@
   "threads_tag": "MachineLearning",
   "platforms": {
     "linkedin": {
-      "caption": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "caption": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience",
@@ -54,7 +54,7 @@
       ]
     },
     "facebook": {
-      "caption": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "caption": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience",
@@ -63,32 +63,32 @@
     },
     "reddit": {
       "title": "Comparing Luxembourg population forecasts",
-      "body": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "body": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience"
       ]
     },
     "x": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience"
       ]
     },
     "bluesky": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience"
       ]
     },
     "threads": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "tag": "MachineLearning"
     },
     "mastodon": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "hashtags": [
         "MachineLearning",
         "DataScience",
@@ -98,29 +98,29 @@
     },
     "pinterest": {
       "title": "Seven ways to forecast Luxembourg’s population growth",
-      "description": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?",
+      "description": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores.",
       "media": "https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_pinterest.png"
     },
     "whatsapp": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?"
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores."
     },
     "telegram": {
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?"
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores."
     },
     "email": {
       "subject": "Comparing Luxembourg population forecasts",
-      "body": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?"
+      "body": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores."
     },
     "native": {
       "title": "Comparing Luxembourg population forecasts",
-      "text": "Can machine learning beat a simple average at forecasting Luxembourg’s population growth?"
+      "text": "Compare seven forecasting methods against held-out data and inspect the errors behind their scores."
     }
   }
 }
     </script>
   </head>
   <body>
-    <header><div class="wrap"><div class="line"><h1>Luxembourg Population (DS/ML)</h1>
+    <header><div class="wrap"><div class="line"><h1>Machine Learning &amp; Forecasting</h1>
           <div class="cross"><a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Data Atlas</a><a data-route="/demos/luxembourg-population/" href="../../demos/luxembourg-population/index.html" target="_top">← BI workflow</a><a data-route="/studies/luxembourg-population/" href="../../studies/luxembourg-population/index.html" target="_top">Read the public study</a></div>
           <div id="match" class="tools" hidden></div></div></div></header>
     <main>

@@ -16,8 +16,8 @@ The package contains two teaching workflows and a public article. The official s
 
 ## Open the pages
 
-- [Luxembourg Population (BI)](../demos/luxembourg-population/index.html) follows the source through validation, dimensional modelling, KPIs, ranking, drill-down, reporting and publication.
-- [Luxembourg Population (DS/ML)](../demos/luxembourg-population-ds-ml/index.html) starts with the municipal records from BI. Compare growth profiles, unusual changes, one-year forecasts and warnings of population decline.
+- [Interactive Dashboards & Reporting](../demos/luxembourg-population/index.html) follows the source through validation, dimensional modelling, KPIs, ranking, drill-down, reporting and publication.
+- [Machine Learning & Forecasting](../demos/luxembourg-population-ds-ml/index.html) starts with the municipal records from BI. Compare growth profiles, unusual changes, one-year forecasts and warnings of population decline.
 - [Where is Luxembourg growing?](../studies/luxembourg-population/index.html) is the reader-facing study with a map and municipal histories.
 - [Full Atlas walkthrough](lifecycle/analyse.html) preserves all 36 original examples. The two shorter notebooks have their own numbered steps.
 

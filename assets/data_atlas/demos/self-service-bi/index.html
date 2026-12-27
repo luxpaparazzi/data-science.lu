@@ -1,17 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Self-Service BI demo | Data-Science.lu</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Self-Service BI &amp; Visual Exploration | Data-Science.lu</title>
 <meta property="og:url" content="https://www.data-science.lu/demos/self-service-bi/">
-<meta property="og:title" content="Self-Service BI demo">
+<meta property="og:title" content="Self-Service BI &amp; Visual Exploration">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser.">
 <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/self_service_bi_demo_social.png">
-<meta property="og:image:alt" content="Luxembourg and Esch lead the canton ranking. The grid totals 690,959 residents and the pivot splits the figures by year.">
+<meta property="og:image:alt" content="Graphic Walker compares categories with bars, Perspective expands grouped rows and Huey cross-tabulates two dimensions.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Service BI demo">
+<meta name="twitter:title" content="Self-Service BI &amp; Visual Exploration">
 <meta name="twitter:description" content="Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser.">
 <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/self_service_bi_demo_social.png">
-<meta name="twitter:image:alt" content="Luxembourg and Esch lead the canton ranking. The grid totals 690,959 residents and the pivot splits the figures by year.">
-<link rel="canonical" href="https://www.data-science.lu/demos/self-service-bi/"><meta name="description" content="Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser."><meta name="demo-caption" content="How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table."><meta name="demo-hashtags" content="#SelfServiceBI #GraphicWalker #Perspective #Huey"><link rel="stylesheet" href="demo.css">
-<header><b>DATA-SCIENCE.LU</b><h1>Self-Service BI</h1><div class="nav"><button onclick="rows()">View data</button><button onclick="browse(true)">Test results</button><button onclick="show('help')">About</button></div></header>
+<meta name="twitter:image:alt" content="Graphic Walker compares categories with bars, Perspective expands grouped rows and Huey cross-tabulates two dimensions.">
+<link rel="canonical" href="https://www.data-science.lu/demos/self-service-bi/"><meta name="description" content="Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser."><meta name="demo-caption" content="Build a chart, inspect a grouped grid and create a pivot table in three browser editors."><meta name="demo-hashtags" content="#SelfServiceBI #GraphicWalker #Perspective #Huey"><link rel="stylesheet" href="demo.css">
+<header><b>DATA-SCIENCE.LU</b><h1>Self-Service BI &amp; Visual Exploration</h1><div class="nav"><button onclick="rows()">View data</button><button onclick="browse(true)">Test results</button><button onclick="show('help')">About</button></div></header>
 <div class="toolbar"><button class="source" onclick="browse(false)"><span>Dataset</span><strong id="name">Preparing tables…</strong><span id="size"></span> ▾</button>
 <div class="tabs"><button data-k="g" aria-pressed="true">Graphic Walker</button><button data-k="p" aria-pressed="false">Perspective</button><button data-k="h" aria-pressed="false">Huey</button></div>
 <button onclick="openData(index,true)">Clear layout</button><button onclick="openData(index)">Reset</button><button onclick="document.body.classList.add('focus')" title="Expand workspace">Expand ↗</button></div>
@@ -39,7 +39,7 @@
 <script id="demoSharing" type="application/json">
 {
   "url_path": "/demos/self-service-bi/",
-  "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+  "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
   "hashtags": [
     "DataScienceLU",
     "TheDataAtlas",
@@ -60,7 +60,7 @@
   "threads_tag": "GraphicWalker",
   "platforms": {
     "linkedin": {
-      "caption": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "caption": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker",
@@ -68,7 +68,7 @@
       ]
     },
     "facebook": {
-      "caption": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "caption": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker",
@@ -76,33 +76,33 @@
       ]
     },
     "reddit": {
-      "title": "Self-Service BI demo",
-      "body": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "title": "Self-Service BI & Visual Exploration",
+      "body": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker"
       ]
     },
     "x": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker"
       ]
     },
     "bluesky": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker"
       ]
     },
     "threads": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "tag": "GraphicWalker"
     },
     "mastodon": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
         "GraphicWalker",
@@ -111,23 +111,23 @@
       ]
     },
     "pinterest": {
-      "title": "Self-Service BI demo",
-      "description": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table.",
+      "title": "Self-Service BI & Visual Exploration",
+      "description": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "media": "https://www.data-science.lu/data-atlas/png/self_service_bi_demo_pinterest.png"
     },
     "whatsapp": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table."
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     },
     "telegram": {
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table."
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     },
     "email": {
-      "subject": "Self-Service BI demo",
-      "body": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table."
+      "subject": "Self-Service BI & Visual Exploration",
+      "body": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     },
     "native": {
-      "title": "Self-Service BI demo",
-      "text": "How do Graphic Walker, Perspective and Huey compare? Explore the same 100 municipalities in a chart, grid and pivot table."
+      "title": "Self-Service BI & Visual Exploration",
+      "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     }
   }
 }

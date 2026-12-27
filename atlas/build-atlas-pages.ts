@@ -144,10 +144,9 @@ export async function buildAtlasPages(output: string, production = false) {
         '<meta name="quarto:offset" content="../">',
         '<meta name="quarto:offset" content="/">',
       );
-  const baseHead = sitePaths(siteHead).replace(
-    /<link rel="stylesheet" href="\/assets\/(?:atlas-pages\/atlas-(?:prototype|page)-reader|atlas-page)\.css">\s*/g,
-    "",
-  );
+  const baseHead = sitePaths(siteHead)
+    .replace(/<link rel="stylesheet" href="\/assets\/(?:atlas-pages\/atlas-(?:prototype|page)-reader|atlas-page)\.css(?:\?[^"]*)?">\s*/g, "")
+    .replace(/<script>const alias=\([\s\S]*?;if\(alias\)location\.replace\([\s\S]*?\);<\/script>\s*/g, "");
   const sharedHead = baseHead
     .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, "")
     .replace(
@@ -229,6 +228,7 @@ export async function buildAtlasPages(output: string, production = false) {
         g?: { landing: string };
         gap?: { topics?: { id: string; title: string }[] };
         study_topics?: { id: string; title: string; menu_title?: string }[];
+        plot_gallery?: { role: string; anchor: string; title: string };
       },
     ) => ({
       id: page.id,
@@ -238,6 +238,7 @@ export async function buildAtlasPages(output: string, production = false) {
       group: page.g?.landing,
       gap: Boolean(page.gap),
       fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
+      plot_gallery: page.plot_gallery,
     })),
   };
   type SearchTopic = {
@@ -333,6 +334,8 @@ export async function buildAtlasPages(output: string, production = false) {
     "./runtime/atlas-experiments.js",
     "./runtime/atlas-project-tabs.js",
     "./runtime/atlas-examples.js",
+    "./runtime/atlas-gallery.js",
+    "./runtime/atlas-render-parts.js",
     "./runtime/atlas-page.css",
   ].map((file) => Deno.readTextFile(new URL(file, import.meta.url))));
   const versionBytes = new TextEncoder().encode(JSON.stringify([
@@ -536,6 +539,8 @@ ${
         : '<script>document.querySelector("#quarto-header .language-selector").hidden = false;</script>'
     }
 ${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
+<link rel="stylesheet" href="/assets/atlas-implementation.css">
+<script src="/assets/data_atlas/atlas-explorers.js" defer></script>
 <script src="/assets/atlas-examples.js?v=${assetVersion}" defer></script>
 ${
       production

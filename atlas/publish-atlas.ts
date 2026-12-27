@@ -643,6 +643,27 @@ for await (const entry of Deno.readDir("atlas/runtime")) {
   if (!entry.isFile) throw new Error(`Unexpected Atlas runtime entry: ${entry.name}`);
   await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
 }
+const suppliedCss = await Deno.readTextFile("assets/data_atlas/atlas-reader.css");
+const suppliedReaderHtml = await Deno.readTextFile("assets/data_atlas/index.html");
+const galleryTemplate = suppliedReaderHtml.match(/<template id="atlas-plot-template">[\s\S]*?<\/template>/)?.[0];
+if (!galleryTemplate) throw new Error("Missing supplied plot gallery template");
+await Deno.writeTextFile("_site/assets/atlas-plot-template.html", galleryTemplate);
+const implementationStart = suppliedCss.indexOf("#content .implementationUnit{");
+const furtherStart = suppliedCss.indexOf("/* Further Reading.", implementationStart);
+const wearableStart = suppliedCss.indexOf("/* Wearables:", furtherStart);
+if (implementationStart < 0 || furtherStart < 0 || wearableStart < 0) {
+  throw new Error("Missing supplied implementation stylesheet sections");
+}
+const implementationCss = (suppliedCss.slice(implementationStart, furtherStart) +
+  suppliedCss.slice(wearableStart)).replaceAll("[data-subject=", "[data-atlas-topic=");
+await Deno.writeTextFile("_site/assets/atlas-implementation.css", implementationCss +
+  `
+#content .implementationUnit pre:has(code){background:#102e46;color:#f5faff}
+#content .implementationUnit .wearCode pre code{color:#f5faff}
+#content .implementationUnit .wearCode pre :is(.k,.kn,.ow,.kc){color:#ff95ce}
+#content .implementationUnit .wearCode pre :is(.s,.s1,.s2,.si,.sa,.sb){color:#ffda8b}
+#content .implementationUnit .wearCode pre :is(.nf,.nb,.nn,.mi,.mf){color:#77efff}
+`);
 
 async function publishFiles(source: string, target: string) {
   await Deno.mkdir(target, { recursive: true });
@@ -668,6 +689,37 @@ await publishFiles(
   "assets/data_atlas/Demo-Luxembourg-Population",
   "_site/assets/data_atlas/Demo-Luxembourg-Population",
 );
+const selfServiceDemo = (catalog.demo_pages ?? []).find((page: { id: string }) => page.id === "self_service_bi_demo");
+if (!selfServiceDemo || selfServiceDemo.demo_path !== "demos/self-service-bi/index.html" ||
+    selfServiceDemo.public_path !== "/demos/self-service-bi/") {
+  throw new Error("Missing or invalid Self-Service BI demo paths");
+}
+await publishFiles("assets/data_atlas/demos/self-service-bi", `_site${selfServiceDemo.public_path}`);
+const selfServiceHtmlPath = `_site${selfServiceDemo.public_path}index.html`;
+const selfServiceHtml = await Deno.readTextFile(selfServiceHtmlPath);
+if (!/<html\b[^>]*>/i.test(selfServiceHtml) || !/<header\b/i.test(selfServiceHtml) ||
+    /<\/?head\b/i.test(selfServiceHtml)) {
+  throw new Error("Unexpected Self-Service BI document structure");
+}
+await Deno.writeTextFile(selfServiceHtmlPath, selfServiceHtml
+  .replace(/<html\b[^>]*>/i, "$&<head>")
+  .replace(/<header\b/i, "</head><body><header")
+  .replace(/<\/html>/i, "</body></html>"));
+const selfServiceScriptPath = `_site${selfServiceDemo.public_path}demo.js`;
+const selfServiceScript = await Deno.readTextFile(selfServiceScriptPath);
+const localHostExclusion = " && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)";
+if (!selfServiceScript.includes(localHostExclusion)) {
+  throw new Error("Missing Self-Service BI localhost link configuration");
+}
+await Deno.writeTextFile(selfServiceScriptPath, selfServiceScript.replace(localHostExclusion, ""));
+const retiredSmartBuildingDestination = "/data-atlas/integrating_sensor_data/";
+await Deno.mkdir("_site/studies/smart-building", { recursive: true });
+await Deno.writeTextFile("_site/studies/smart-building/index.html",
+  `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+  `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${retiredSmartBuildingDestination}">` +
+  `<meta http-equiv="refresh" content="0;url=${retiredSmartBuildingDestination}">` +
+  `<title>Moved to the Data Atlas</title></head><body>` +
+  `<a href="${retiredSmartBuildingDestination}">Explore Integrating Sensor Data</a></body></html>`);
 async function noindexAssetHtml(directory: string): Promise<void> {
   for await (const entry of Deno.readDir(directory)) {
     const file = `${directory}/${entry.name}`;
@@ -703,11 +755,22 @@ for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
-for (const directory of ["templates", "website-changes", "quality-checks"]) {
+for (const directory of ["templates", "website-changes", "quality-checks", "release-history"]) {
   try {
     await Deno.remove(`_site/assets/data_atlas/${directory}`, { recursive: true });
   } catch (error) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
+  }
+  for (const path of [
+    "AGENTS.md", "SITEBUILDER.md", "editorial_checks.py", "metadata_release.py", "render_share.py",
+    "verify-examples.py", "metadata/gallery.html", "plot-gallery/build_interactive.py",
+    "plot-gallery/build_thumbnails.py",
+  ]) {
+    try {
+      await Deno.remove(`_site/assets/data_atlas/${path}`);
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
   }
 }
 
@@ -797,6 +860,11 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
 });
 if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
+}
+for (const page of [selfServiceDemo]) {
+  if (!sitemap.includes(`<loc>${site}${page.public_path}</loc>`)) {
+    sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${page.public_path}</loc></url>\n</urlset>`);
+  }
 }
 sitemap = sitemap.replace("</urlset>", `${topics.map((topic) => {
   const modified = editorialDates(topic.editorial, topic.id).sitemapModified;
@@ -975,7 +1043,9 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
     tag("og:image:alt", shared.image_alt), tag("twitter:card", "summary_large_image", "name"),
     tag("twitter:title", isPopulation ? populationPage.twitter.title : title, "name"), tag("twitter:description", isPopulation ? populationPage.twitter.description : shared.description, "name"),
-    tag("twitter:image", isPopulation ? `${site}/data-atlas/${populationPage.twitter.image_path}` : imageUrl, "name"),
+    tag("twitter:image", isPopulation
+      ? populationPage.twitter.image ?? `${site}/data-atlas/${populationPage.twitter.image_path}`
+      : imageUrl, "name"),
     tag("twitter:image:alt", isPopulation ? populationPage.twitter.image_alt : shared.image_alt, "name"),
     ...(shared.hashtags ? [tag("share:hashtags", shared.hashtags.join(" "), "name")] : []),
     ...(isPopulation ? [

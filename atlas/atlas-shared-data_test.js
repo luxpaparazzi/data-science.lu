@@ -107,25 +107,17 @@ open("sample_data/data.csv", "w").write("changed")
 test("web import examples run against the browser sample adapter", async () => {
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const examples = atlasPages(catalog).find((page) => page.id === "web_api_data_import").examples;
-  const expected = new Map([
-    ["Inspect the saved SDMX response", "Dataflows:"],
-    ["Decode the JSON snapshot", "Population in 2026: 690959"],
-    ["Identify the dataset and its coverage", "Areas: 113"],
-    ["HTTP requests and status codes", "HTTP status: 200"],
-    ["Parse HTML with BeautifulSoup", "Page title:"],
-    ["Authentication and errors", "Header prepared: True"],
-    ["Cursor pagination — collect API results in a DataFrame", "Collected rows: 6"],
-  ]);
   const ready = loadPyodide();
-  for (const example of examples.filter((entry) => entry.browser_runnable)) {
+  const runnable = examples.filter((entry) => entry.browser_runnable);
+  assert.ok(runnable.length > 0);
+  for (const example of runnable) {
     const files = Object.fromEntries(await Promise.all(example.required_files.map(async ({ path }) =>
       [path.startsWith("sample_data/") ? path.slice("sample_data/".length) : path, await readFile(`assets/data_atlas/${path}`)])));
     const result = await executePython(ready, `${example.setup}\n\n${example.code}`, files,
       example.required_files, example.required_packages);
     assert.equal(result.error, undefined, example.title);
-    if (expected.has(example.title)) {
-      assert.ok(result.stdout.some((line) => line.startsWith(expected.get(example.title))), example.title);
-    }
+    assert.ok(example.saved_text, `Missing expected output: ${example.title}`);
+    assert.equal(result.stdout.join("\n").trim(), example.saved_text.trim(), example.title);
   }
 });
 

@@ -3,6 +3,62 @@ import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
 
+Deno.test("standalone deep links remain aligned through initial layout and respect user input", async () => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
+  const start = reader.indexOf("let alignment;");
+  const end = reader.indexOf("function revealGallery(", start);
+  if (start < 0 || end < 0) throw new Error("Missing standalone deep-link handling");
+
+  const frames: Array<() => void> = [];
+  const timers: Array<() => void> = [];
+  const events = new Map<string, () => void>();
+  const pane = {
+    scrollTop: 0,
+    addEventListener(name: string, handler: () => void) { events.set(name, handler); },
+    getBoundingClientRect() { return { top: 50 }; },
+  };
+  let targetTop = 100;
+  const target = {
+    parentElement: pane,
+    focus() {},
+    getBoundingClientRect() { return { top: targetTop - pane.scrollTop }; },
+  };
+  let resized = () => {};
+  const ResizeObserver = class {
+    constructor(callback: () => void) { resized = callback; }
+    observe() {}
+    disconnect() {}
+  };
+  const run = new Function(
+    "$", "pane", "pages", "active", "location", "history", "window", "ResizeObserver",
+    "requestAnimationFrame", "cancelAnimationFrame", "setTimeout", "clearTimeout",
+    `${reader.slice(start, end)}; return {showExample};`,
+  );
+  const { showExample } = run(
+    (id: string) => id === "example" ? target : { classList: { remove() {} } },
+    pane, [{ contains: (node: object) => node === target }], () => {},
+    { hash: "#example" }, { pushState() {} }, { ResizeObserver }, ResizeObserver,
+    (callback: () => void) => frames.push(callback), () => {},
+    (callback: () => void) => timers.push(callback), () => {},
+  );
+
+  showExample("example", false);
+  if (pane.scrollTop !== 40 || timers.length !== 0) throw new Error("Alignment expired before initial paint");
+  frames.shift()?.();
+  frames.shift()?.();
+  if (Number(timers.length) !== 1) throw new Error("Alignment timeout did not start after initial paint");
+  targetTop = 160;
+  resized();
+  frames.shift()?.();
+  if (Number(pane.scrollTop) !== 100) throw new Error("Layout changes did not realign the deep link");
+
+  showExample("example", false);
+  events.get("wheel")?.();
+  frames.shift()?.();
+  frames.shift()?.();
+  if (Number(timers.length) !== 1) throw new Error("User input did not cancel pending alignment");
+});
+
 Deno.test("integrated atlas keeps topic navigation and browser history in sync", async () => {
   const source = await Deno.readTextFile("data-atlas/index.qmd");
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -485,7 +541,7 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
   }
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html") +
     await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
-  const functions = ["matchesTopic", "explanation"].map((name) => {
+  const functions = ["matchesTopic", "notesFor", "linkedProse", "explanation"].map((name) => {
     const body = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
     if (!body) throw new Error(`Missing reader function ${name}`);
     return body;
@@ -674,17 +730,22 @@ Deno.test("breadcrumbs include a group's landing lesson when it appears in the l
   }
 });
 
-Deno.test("Tools menu links to the atlas group introductions", async () => {
+Deno.test("website Tools menu preserves its existing links", async () => {
   const config = await Deno.readTextFile("_quarto.yml");
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - (?:text|href):)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
   const links = [...tools.matchAll(/href: \/data-atlas\/([^/\s]+)\/\s+text: ([^\r\n]+)/g)]
     .map((match) => ({ id: match[1], name: match[2] }));
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  const groups = catalog.chapters.find((chapter: { name: string }) => chapter.name === "Tools").groups;
-  const expected = groups.map((group: { name: string; landing: string }) => ({
-    id: group.landing, name: group.name,
-  })).concat([{ id: "other-tools", name: "Tool Directory" }]);
+  const expected = [
+    { id: "python-overview", name: "Python" },
+    { id: "sql-overview", name: "SQL" },
+    { id: "duckdb", name: "DuckDB" },
+    { id: "javascript_visualisation", name: "JavaScript for Data Visualisation" },
+    { id: "self_service_bi", name: "Self-Service BI" },
+    { id: "git-overview", name: "Git" },
+    { id: "publishing-overview", name: "Data Publishing & CMS Integration" },
+    { id: "other-tools", name: "Tool Directory" },
+  ];
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
   }
@@ -804,6 +865,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const toolSection = () => '<details class="fold">Tools</details>';
     const topicLinks = () => "";
     const notesFor = () => "", lessonContext = () => "", followUp = () => "";
+    const exampleLinks = () => "", targetLink = () => "", gallerySlot = () => "", galleryOwner = null;
     const stepMap = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
@@ -831,7 +893,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
       (examples.match(/External documentation:/g) || []).length !== 2 ||
       !examples.includes("<b>Interpretation:</b>") ||
       !examples.includes("<b>External documentation:</b>") ||
-      !examples.includes('data-browser-runnable="false" data-browser-reason="Needs &quot;external&quot; runtime"') ||
+      !examples.includes('data-browser-runnable="false"') ||
+      !examples.includes('data-browser-reason="Needs &quot;external&quot; runtime"') ||
       !examples.includes("value = 1") || !examples.includes("print(value)") ||
       (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
       !examples.includes("Query · SQL") || !examples.includes("SQLite SELECT") ||
@@ -880,7 +943,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
       !card.includes('href="https://example.com/shared-feature"') ||
       !card.includes('href="https://example.com/shared-reference"') ||
       !card.includes('href="https://example.com/alpha-guide"') ||
-      !card.includes('<details class="fold">Tools</details>')) {
+      card.includes('<details class="fold">Tools</details>')) {
     throw new Error("Tool feature links, catalogue references and readings must be deduplicated and shown as External resources");
   }
 });
@@ -952,7 +1015,7 @@ Deno.test("Go Further sections start expanded and remain collapsible", async () 
   }
 });
 
-Deno.test("Further Reading groups retain catalogue order and lesson links", async () => {
+Deno.test("Further Reading groups retain catalogue order without generated parent links", async () => {
   const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
   const source = reader.match(/function furtherCards\(v\)\{[\s\S]*?\n\}/)?.[0];
   if (!source) throw new Error("Missing Go Further card renderer");
@@ -976,7 +1039,7 @@ Deno.test("Further Reading groups retain catalogue order and lesson links", asyn
     const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const link = page => '<a href="#' + page.id + '">' + esc(page.name) + '</a>';
     const references = (topic, direct) => direct && topic.readings?.length ? '<div class="resources"></div>' : '';
-    const toolSection = () => '', topicLinks = () => '', notesFor = () => '';
+    const toolSection = () => '', topicLinks = () => '', notesFor = () => '', exampleLinks = () => '', targetLink = () => '';
     ${source}
     return furtherCards;
   `)(byId) as (page: { gap: { group_order: string[]; topics: { id: string; title: string; body: string; lesson_id: string; group: string }[] } }) => string;
@@ -988,7 +1051,7 @@ Deno.test("Further Reading groups retain catalogue order and lesson links", asyn
       for (const task of page.gap.topics.filter((item: { group: string }) => item.group === group)) {
         const title = task.title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
         const next = html.indexOf(`<h3>${title}</h3>`, position + 1);
-        if (next < 0 || !html.includes(`id="${task.id}"`) || !html.includes(`href="#${task.lesson_id}"`) ||
+        if (next < 0 || !html.includes(`id="${task.id}"`) ||
             html.includes("Check your answer") || !html.includes('<div class="resources">')) {
           throw new Error(`Missing or misplaced Further Reading content in ${page.id}`);
         }

@@ -57,7 +57,8 @@ Deno.test("tool tutorials resolve to their routed Further Reading subjects", () 
   const local = toolTable(catalog, pages, topic, false, routedTopicLink);
   const tutorialUrl = "/data-atlas/publishing-further/#publishing-further--quarto";
   const tutorial = `<br><a class="tutorialLink" href="${tutorialUrl}">(check our Tutorial)</a>`;
-  if (!local.includes(`href="https://quarto.org/" target="_blank" rel="noopener noreferrer">Quarto</a>${tutorial}`) ||
+  if (!local.includes('href="https://quarto.org/" target="_blank" rel="noopener noreferrer">Quarto</a>') ||
+      !local.includes(tutorial) || !local.includes('href="/data-atlas/scientific_publishing/"') ||
       local.includes('href="https://quarto.org/docs/websites/"')) {
     throw new Error("Publishing tool tutorials must appear beside their external product links");
   }
@@ -84,12 +85,26 @@ Deno.test("tool tutorials respect overrides, direct pages and the current subjec
   });
   const render = (id: string, tutorialId?: string) =>
     toolTable(catalog, pages, makeTopic(id, tutorialId), false, routedTopicLink);
-  if (render(subject.id).includes('class="tutorialLink"') ||
+  if (render(subject.id).includes('href="/data-atlas/publishing-further/#publishing-further--quarto"') ||
       render("different-subject", "publishing-overview").indexOf(
         '<br><a class="tutorialLink" href="/data-atlas/publishing-overview/">(check our Tutorial)</a>',
       ) < 0 ||
-      render("publishing-overview", "publishing-overview").includes('class="tutorialLink"')) {
+      render("publishing-overview", "publishing-overview").includes('href="/data-atlas/publishing-overview/"')) {
     throw new Error("Tutorial overrides must resolve to another topic and suppress self-links");
+  }
+});
+
+Deno.test("tool lessons retain their catalogue anchor", () => {
+  const topic = {
+    ...pages.find((page: { id: string }) => page.id === "browser_analytics"),
+    tools: { intro: "Tools", items: ["graphic-walker", "perspective", "huey"]
+      .map((tool_id) => ({ tool_id, application: "Explore" })) },
+  };
+  const html = toolTable(catalog, pages, topic, false, routedTopicLink);
+  for (const anchor of ["bi-graphic-walker", "bi-perspective", "bi-huey"]) {
+    if (!html.includes(`href="/data-atlas/self_service_bi/#${anchor}"`)) {
+      throw new Error(`Missing tool lesson anchor ${anchor}`);
+    }
   }
 });
 

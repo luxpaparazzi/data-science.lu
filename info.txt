@@ -60,8 +60,15 @@ After rendering:
   and demo integration resources. It corrects the population demo's directory
   URLs in generated standalone files and both published catalogues without
   changing the supplied source files.
-  The Demo menu links to BI and DS/ML workflows; Studies links to the separate
-  public Luxembourg Population study. Their sharing metadata comes from the
+  It publishes the catalogue demo pages and keeps Luxembourg Population as the
+  only public study. The retired Smart Building route redirects to Integrating
+  Sensor Data; it is excluded from generated listings, feeds and sitemap.
+  It adapts the supplied implementation-section styles for the site's direct
+  pages and standalone reader, including responsive tables and dark code.
+  The catalogue also supplies example deep links, the sampling explorer and
+  the Python plot gallery; the gallery loads interactive chart code on demand.
+  The Demos menu links to BI, DS/ML and Self-Service BI workflows; Studies links
+  to the separate public Luxembourg Population study. Their sharing metadata comes from the
   corresponding catalogue records. New pages fall back to English.
   New menu headings without their own page link to the first menu item; their
   separate dropdown controls remain accessible.

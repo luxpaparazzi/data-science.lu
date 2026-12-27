@@ -1,5 +1,5 @@
 ---
-pagetitle: "Luxembourg Population (BI) | Interactive report generation with Quarto"
+pagetitle: "Interactive Dashboards & Reporting | Interactive report generation with Quarto"
 lang: en-GB
 jupyter: python3
 editor: visual

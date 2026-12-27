@@ -667,20 +667,10 @@
           ? "This example cannot run in the browser. Download the sample files and run it locally."
           : "This example cannot run in the browser. Run it locally.";
         if (!runnable) {
-          run.className = "atlas-run-unavailable";
-          run.setAttribute("aria-disabled", "true");
-          run.setAttribute("aria-label", `Run unavailable: ${unavailableReason}`);
-          run.title = unavailableReason;
-          const control = doc.createElement("span");
-          control.className = "atlas-run-control";
-          const hint = doc.createElement("span");
-          hint.className = "atlas-run-hint";
-          hint.textContent = unavailableReason;
-          hint.id = `atlas-run-hint-${copy.dataset.page}-${copy.dataset.code}`;
-          hint.setAttribute("role", "tooltip");
-          run.setAttribute("aria-describedby", hint.id);
-          control.append(run, hint);
-          header.append(control, cancel);
+          const reason = doc.createElement("p");
+          reason.className = "atlas-run-reason";
+          reason.textContent = unavailableReason;
+          header.insertAdjacentElement("afterend", reason);
         } else {
           header.append(run);
           header.append(cancel);
@@ -705,7 +695,7 @@
             text.textContent = example.saved_text;
             output.replaceChildren(text);
           } else if (!runnable && (!result || result.error)) {
-            output.textContent = unavailableReason;
+            output.replaceChildren();
           } else if (built.error) {
             output.textContent = `Pre-rendered output could not be loaded: ${built.error}`;
           } else if (matches) {
@@ -716,7 +706,6 @@
         }
         if (externalRuntime) {
           snippet.classList.add("atlas-external-runtime");
-          output.textContent = example.browser_reason || "This example requires a local PySpark environment.";
           snippet.append(output);
         } else {
           restoreOriginal();

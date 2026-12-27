@@ -142,7 +142,7 @@ pre code .il { color: #40A070 } /* Literal.Number.Integer.Long */</style>
 <body>
 <main id="quarto-document-content">
     <section class="prose"><h1>Building a reproducible BI pipeline</h1>
-<p><strong>Luxembourg Population (BI) · Annual municipal data, 2011–2026</strong></p>
+<p><strong>Interactive Dashboards &amp; Reporting · Annual municipal data, 2011–2026</strong></p>
 <p>Use Python and SQL to turn official statistics into a validated dataset. Import SDMX-CSV and XML, separate geographic levels and join tables in pandas. Calculate growth and density, plot changes with Matplotlib and verify rankings in SQLite. Export the results for the interactive reports and the DS/ML notebook.</p>
 <p><strong>Run the notebook</strong> — Keep the whole demo folder together, including the data, SQL, notebook views and dashboard files. The final cell builds the dashboard. Restart the kernel and run all cells in order. Each of the first 18 examples includes its own Setup block and calculation. Run the whole cell when revisiting one example. PyArrow is needed for the final export. The saved view includes the results for every year and place.</p>
 <p><a target="_blank" rel="noopener" href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC · LUSTAT, annual population, DF_X021</a> · The saved CSV and teaching XML keep this edition reproducible. The supplier field CANTON includes several geographic levels. Preserve leading zeros.</p>
@@ -15688,7 +15688,7 @@ Residents, net change, up, down, unchanged
 Annual observations: 1600
 Next review: reconcile the new release and recheck boundaries and codes.</pre>
     </section>
-    <section class="prose"><p><strong>Continue with the checked data</strong> — <a target="_blank" rel="noopener" href="../demos/luxembourg-population-ds-ml/index.html">Luxembourg Population (DS/ML)</a> starts with the 100 municipal histories in <code>data/rows.json</code>. Compare growth patterns and test whether earlier years can predict later changes.</p>
+    <section class="prose"><p><strong>Continue with the checked data</strong> — <a target="_blank" rel="noopener" href="../demos/luxembourg-population-ds-ml/index.html">Machine Learning &amp; Forecasting</a> starts with the 100 municipal histories in <code>data/rows.json</code>. Compare growth patterns and test whether earlier years can predict later changes.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/notebook_publication/">Review the notebook before publishing</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/scientific_publishing/">Publish a reproducible report</a></p>
 </section>
     <section class="prose"><h2>From the calculations to the dashboard</h2>

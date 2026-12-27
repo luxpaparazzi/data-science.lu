@@ -61,7 +61,7 @@ def panel(mode, inputs, summary, tables=None):
 
 def page(content):
     document = Template(text("../source/page.html"))
-    return document.substitute(title="Luxembourg Population (DS/ML)", content=content)
+    return document.substitute(title="Machine Learning & Forecasting", content=content)
 
 
 if __name__ == "__main__":

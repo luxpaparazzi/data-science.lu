@@ -494,11 +494,77 @@
     add('Reset',()=>{records.clear();checkpoint='';render();});
     render();
   }
+  function samplingLab(root,c){
+    root.innerHTML='<link rel="stylesheet" href="'+esc(css)+'"><article class="sampling"><h3>'+esc(c.title)+'</h3><p>'+esc(c.intro)+'</p>'+
+      '<div class="choices"><label>Sampling design<select></select></label><button type="button" class="resample">Redraw</button><button type="button" class="restore">Reset</button></div>'+
+      '<p class="rule"></p><div class="comparison"></div><p role="status" aria-atomic="true"></p><small>'+esc(c.note)+'</small></article>';
+    const get=sel=>root.querySelector(sel), select=get('select');
+    for (const design of c.designs) select.add(new Option(design.name,design.id));
+    const groups=[...new Set(c.rows.map(r=>r[1]))].sort();
+    const partition=group=>c.rows.filter(r=>r[1]===group);
+    const byId=new Map(c.rows.map(row=>[row[0], row]));
+    let iteration=0;
+    function draw(d){
+      if(!iteration)return d.first.map(id=>byId.get(id));
+      // Rewind the sequence when switching designs so both cluster stages
+      // start from the same pair of groups for a given repeat.
+      let state=Math.imul(iteration+c.seed,2654435761)>>>0;
+      const random=()=>{
+        state=(Math.imul(1664525,state)+1013904223)>>>0;
+        return state/4294967296;
+      };
+      function sample(input,n,weighted=false){
+        const pool=input.slice(),out=[];
+        while(out.length<n){
+          let pos=Math.floor(random()*pool.length);
+          if(weighted){
+            let t=random()*pool.reduce((a,r)=>a+r[2],0);
+            pos=pool.findIndex(r=>(t-=r[2])<0);
+          }
+          out.push(pool.splice(pos,1)[0]);
+        }
+        return out;
+      }
+      switch(d.id){
+        case 'proportional':return groups.flatMap(g=>sample(partition(g),Math.round(partition(g).length*d.frac)));
+        case 'equal':return groups.flatMap(g=>sample(partition(g),d.n));
+        case 'cluster':return sample(groups,d.k).flatMap(partition);
+        case 'two-stage':return sample(groups,d.k).flatMap(g=>sample(partition(g),d.n));
+        case 'systematic':{
+          const start=Math.floor(random()*d.step);
+          return c.rows.filter((_,i)=>i%d.step===start);
+        }
+        default:return sample(c.rows,d.n,d.id==='weighted');
+      }
+    }
+    function show(){
+      const d=c.designs[select.selectedIndex],drawn=draw(d);
+      get('.rule').textContent=d.rule;
+      function distribution(label,input){
+        const parts=groups.map((g,i)=>{
+          const n=input.filter(r=>r[1]===g).length;
+          const pct=n*100/input.length;
+          return {g,i,n,pct};
+        });
+        return '<h4>'+label+' · '+input.length+' visits</h4><div class="allocation" aria-hidden="true">'+
+          parts.map(p=>'<span class="g'+p.i+'" style="width:'+p.pct+'%">'+(p.pct>7?esc(p.g):'')+'</span>').join('')+
+          '</div><div class="breakdown">'+parts.map(({g,n,pct})=>'<div><b>'+esc(g)+'</b> '+n+' <small>'+Number(pct.toFixed(1))+'%</small></div>').join('')+'</div>';
+      }
+      get('.comparison').innerHTML=distribution('Population',c.rows)+distribution('Sample',drawn);
+      const mean=rows=>(rows.reduce((s,r)=>s+r[2],0)/rows.length).toFixed(2);
+      get('[role=status]').textContent='Draw '+(iteration+1)+' · '+drawn.length+' visits from '+new Set(drawn.map(r=>r[1])).size+' clinics. Mean wait in the sample: '+mean(drawn)+' min. Population mean: '+mean(c.rows)+' min.';
+    }
+    select.onchange=show;
+    get('.resample').onclick=()=>{iteration++;show()};
+    get('.restore').onclick=()=>{iteration=0;select.selectedIndex=0;show()};
+    show();
+  }
   class Explorer extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot) return;
       const config = JSON.parse(this.getAttribute('data-config'));
       const root = this.attachShadow({mode:'open'});
+      if(config.kind==='sampling_design')return samplingLab(root,config);
       if(config.kind==='fundamentals')return fundamentals(root,config);
       if(['wearable_sources','wearable_benchmarks','wearable_storage','wearable_threshold','wearable_garmin'].includes(config.kind))return wearableLab(root,config);
       if(config.kind==='wearable_volume')return wearableVolume(root,config);

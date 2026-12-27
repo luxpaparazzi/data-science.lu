@@ -169,8 +169,8 @@ Replace the existing population item under **Demo** with the two items below, in
 
 | Menu | Label | Public route | File in the package |
 | --- | --- | --- | --- |
-| Demo | Luxembourg Population (BI) | `/demos/luxembourg-population/` | `demos/luxembourg-population/index.html` |
-| Demo | Luxembourg Population (DS/ML) | `/demos/luxembourg-population-ds-ml/` | `demos/luxembourg-population-ds-ml/index.html` |
+| Demo | Interactive Dashboards & Reporting | `/demos/luxembourg-population/` | `demos/luxembourg-population/index.html` |
+| Demo | Machine Learning & Forecasting | `/demos/luxembourg-population-ds-ml/` | `demos/luxembourg-population-ds-ml/index.html` |
 | Studies | Luxembourg Population | `/studies/luxembourg-population/` | `studies/luxembourg-population/index.html` |
 
 1. Keep the existing BI route and its `.html` redirect. Preserve query strings and fragments. The new DS/ML demo starts with the BI data. The public study is an independent JS article. Its only technical links belong in the footer. Leave the tabs, code, notebooks, benchmarks and model controls in Demo.

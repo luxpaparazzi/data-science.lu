@@ -3,6 +3,7 @@ project:
   pre-render:
     - _translations/build-notebooks.ts
     - atlas/build-blog.ts
+    - node assets/data_atlas/website-changes/atlas/build-directories.mjs
     - node atlas/build-atlas-examples.js
     - node atlas/build-atlas-sql.js
   post-render:
@@ -95,24 +96,36 @@ website:
             text: SQL
           - href: /data-atlas/duckdb/
             text: DuckDB
+          - href: /data-atlas/javascript_visualisation/
+            text: JavaScript for Data Visualisation
+          - href: /data-atlas/self_service_bi/
+            text: Self-Service BI
           - href: /data-atlas/git-overview/
             text: Git
           - href: /data-atlas/publishing-overview/
             text: Data Publishing & CMS Integration
           - href: /data-atlas/other-tools/
             text: Tool Directory
-      - text: Demo
+      # BEGIN ATLAS DIRECTORIES
+      - text: Demos
         menu:
-          - href: demos/luxembourg-population/index.qmd
-            text: "Luxembourg Population (BI)"
-          - href: demos/luxembourg-population-ds-ml/index.qmd
-            text: "Luxembourg Population (DS/ML)"
+          - href: demos/index.qmd
+            text: All demos
+          - href: "/demos/luxembourg-population/"
+            text: "Interactive Dashboards & Reporting"
+          - href: "/demos/luxembourg-population-ds-ml/"
+            text: "Machine Learning & Forecasting"
+          - href: "/demos/self-service-bi/"
+            text: "Self-Service BI & Visual Exploration"
           - href: experiments.qmd
             text: Testing
       - text: Studies
         menu:
-          - href: studies/luxembourg-population/index.qmd
-            text: Luxembourg Population
+          - href: studies/index.qmd
+            text: All studies
+          - href: "/studies/luxembourg-population/"
+            text: "Luxembourg Population"
+      # END ATLAS DIRECTORIES
       - href: about.qmd
         text: About the author
       - href: blog.qmd

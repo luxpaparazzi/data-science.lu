@@ -18,15 +18,15 @@
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
-      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demo", studies: "Studies", topics: "All Atlas topics",
+      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demos", studies: "Studies", topics: "All Atlas topics",
       pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Testing", "About the author", "Blog", "Python", "SQL", "Luxembourg Population (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
     fr: {
-      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", demo: "Démo", studies: "Études", topics: "Tous les sujets de l'atlas",
+      world: "L'atlas des données", openMenu: "Ouvrir le menu de l'atlas des données", tools: "Outils", demo: "Démos", studies: "Études", topics: "Tous les sujets de l'atlas",
       pages: ["Accueil", "Disciplines des données", "Statistiques", "Machine learning", "Science des données", "Data engineering", "Business intelligence", "Analyse de données / business analytics", "Data analytics", "Visualisation des données", "Tests", "À propos de l'auteur", "Blog", "Python", "SQL", "Population luxembourgeoise (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
     de: {
-      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", demo: "Demo", studies: "Studien", topics: "Alle Atlas-Themen",
+      world: "Der Datenatlas", openMenu: "Menü des Datenatlas öffnen", tools: "Werkzeuge", demo: "Demos", studies: "Studien", topics: "Alle Atlas-Themen",
       pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
   };
@@ -185,7 +185,7 @@
     toolsDropdown.parentElement.classList.add("tools-nav");
     enableHoverDropdown(toolsDropdown);
   }
-  const demoDropdown = navbar.querySelector("#nav-menu-demo");
+  const demoDropdown = navbar.querySelector("#nav-menu-demos, #nav-menu-demo");
   if (demoDropdown) {
     demoDropdown.parentElement.classList.add("demo-nav");
     const text = demoDropdown.querySelector(".menu-text");
@@ -196,11 +196,11 @@
     demoHome.className = "nav-link demo-home-link";
     demoHome.href = firstItem.href;
     demoHome.textContent = labels[active].demo;
-    demoHome.classList.toggle("active", path === "demos/luxembourg-population/index.html");
-    if (path === "demos/luxembourg-population/index.html") demoHome.setAttribute("aria-current", "page");
+    demoHome.classList.toggle("active", path === "demos/index.html");
+    if (path === "demos/index.html") demoHome.setAttribute("aria-current", "page");
     demoDropdown.before(demoHome);
-    demoDropdown.setAttribute("aria-label", { en: "Open Demo menu", fr: "Ouvrir le menu Démo", de: "Demo-Menü öffnen" }[active]);
-    demoDropdown.classList.toggle("active", path === "experiments.html" || path === "demos/luxembourg-population-ds-ml/index.html");
+    demoDropdown.setAttribute("aria-label", { en: "Open Demos menu", fr: "Ouvrir le menu Démos", de: "Demos-Menü öffnen" }[active]);
+    demoDropdown.classList.toggle("active", path === "experiments.html" || path.startsWith("demos/"));
     enableHoverDropdown(demoDropdown);
   }
   const studiesDropdown = navbar.querySelector("#nav-menu-studies");

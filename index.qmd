@@ -46,6 +46,14 @@ Explore the ideas, examine the code and follow practical investigations.
     <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#tools"></use></svg>
     <span><strong>Tools</strong><span>Explore Python, SQL and Git with practical examples.</span></span>
   </a>
+  <a class="home-card" href="demos/">
+    <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#experiments"></use></svg>
+    <span><strong>Demos</strong><span>Explore dashboards, forecasting and visual analysis in your browser.</span></span>
+  </a>
+  <a class="home-card" href="studies/">
+    <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#analysis"></use></svg>
+    <span><strong>Studies</strong><span>Explore findings from real data and what they mean.</span></span>
+  </a>
   <a class="home-card" href="experiments.html">
     <svg aria-hidden="true"><use href="assets/home-navigation-icons.svg#experiments"></use></svg>
     <span><strong>Experiments</strong><span>Follow practical explorations and ideas for further work.</span></span>

@@ -352,9 +352,11 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
           !html.includes('name="robots" content="noindex,nofollow"') ||
           !html.includes(`rel="canonical" href="https://www.data-science.lu/data-atlas/${topic.id}/"`) ||
           !html.includes('property="og:title"') || !html.includes('type="application/ld+json"') ||
-          /<iframe\b|http-equiv="refresh"|infographics\.json/i.test(html) ||
+          /<iframe\b|http-equiv="refresh"|<script\b[^>]*\bsrc=["'][^"']*infographics\.json/i.test(html) ||
           data.examples.length !== (topic.examples ?? []).length) {
-        throw new Error(`Prototype page is not a direct static topic: ${topic.id}`);
+        throw new Error(`Prototype page is not a direct static topic: ${topic.id}; ` +
+          `fragment=${fragment === renderer.render(topic.id)} embedded=${html.includes(fragment)} ` +
+          `forbidden=${html.match(/<iframe\b|http-equiv="refresh"|<script\b[^>]*\bsrc=["'][^"']*infographics\.json/i)?.[0] ?? "none"}`);
       }
       const keys = new Set<string>((topic.examples ?? []).map((example: { title: string }) => `${topic.name}\0${example.title}`));
       for (const [actual, source] of [[data.python, python], [data.sql, sql]]) {
@@ -400,6 +402,11 @@ Deno.test("production publishes every topic as an indexable direct Atlas page", 
       const renderer = createStaticAtlasRenderer(merged);
       await Deno.mkdir(`${root}/data-atlas`, { recursive: true });
       await Deno.copyFile("_site/data-atlas/index.html", `${root}/data-atlas/index.html`);
+      const previousHome = await Deno.readTextFile(`${root}/data-atlas/index.html`);
+      await Deno.writeTextFile(`${root}/data-atlas/index.html`, previousHome.replace("</head>",
+        '<script>const alias=({} )[decodeURIComponent(location.hash.slice(1))];if(alias)location.replace("/data-atlas/"+alias+"/"+location.search+location.hash);</script>' +
+        '<link rel="stylesheet" href="/assets/atlas-pages/atlas-page-reader.css?v=old">' +
+        '<link rel="stylesheet" href="/assets/atlas-page.css?v=old"></head>'));
       for (const topic of renderer.pages) {
         await Deno.mkdir(`${root}/data-atlas/${topic.id}`, { recursive: true });
         await Deno.copyFile(`_site/data-atlas/${topic.id}/index.html`, `${root}/data-atlas/${topic.id}/index.html`);
@@ -421,6 +428,11 @@ Deno.test("production publishes every topic as an indexable direct Atlas page", 
             /http-equiv="refresh"|name="robots" content="noindex/i.test(html) ||
             data.topic.id !== topic.id || !Array.isArray(data.examples)) {
           throw new Error(`Invalid direct Atlas page: ${topic.id}`);
+        }
+        if ((html.match(/<script>const alias=/g) ?? []).length !== 1 ||
+            (html.match(/href="\/assets\/atlas-pages\/atlas-page-reader\.css\?/g) ?? []).length !== 1 ||
+            (html.match(/href="\/assets\/atlas-page\.css\?/g) ?? []).length !== 1) {
+          throw new Error(`Repeated publication duplicated generated assets: ${topic.id}`);
         }
       }
       const home = await Deno.readTextFile(`${root}/data-atlas/index.html`);

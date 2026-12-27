@@ -174,6 +174,7 @@ dims={'sensor_iot_data':(1600,545,400,810),'integrating_sensor_data':(1600,535,4
 def generate():
  meta={}
  for key,draw in DRAW.items():
+  if key=="smart_building_study":continue  # Retired in v287
   w,h,pw,ph=dims[key];title,alt=titles[key],alts[key];path=PATHS[key]
   a=Art(w,h,title,alt);draw(a,12);save(a,path)
   b=Art(pw,ph,title,alt);draw(b,12,True)

@@ -242,6 +242,20 @@ def reader_links(browser, pages):
         Array.from(document.querySelectorAll('a[href]'), a => a.getAttribute('href'))
     ]""")
     require(len(ids) == len(set(ids)), "Reader has duplicate DOM IDs")
+    missing = pg.evaluate("""() => {
+        const pages = Array.from(document.querySelectorAll('[data-subject]'));
+        const invalid = [];
+        for (const section of pages) {
+            if (section.querySelector('.connections') || [...section.querySelectorAll('.studyLinks b')].some(b=>b.textContent.trim()==='Next:'))
+                invalid.push(section.dataset.subject);
+            for (const flow of section.querySelectorAll('.contextWorkflow'))
+                if (!flow.querySelector('h2')) invalid.push(section.dataset.subject);
+        }
+        return invalid;
+    }""")
+    require(not missing, f'Unexpected navigation or missing workflow labels {missing}')
+    require(not pg.get_by_text("Workflow in text", exact=True).count(), "Redundant workflow table")
+    require(pg.locator(".workflow-description li").count()==18, "Missing accessible stage descriptions")
     known = set(ids) | set(subjects)
     require(not pages - known, f"Missing reader destinations {pages - known}")
     fragments = remote = paths = 0
@@ -345,6 +359,13 @@ if __name__ == "__main__":
     data = json.loads(local("infographics.json").read_text(encoding="utf-8"))
     nodes = list(records(data))
     page_ids = catalogue(data, nodes)
+    for section, items in [('demos',[data['applied_project']['demo_page'],*data['demo_pages']]),('studies',data['study_pages'])]:
+        landing = local(section+'/index.html').read_text(encoding='utf-8')
+        for item in items:
+            require(landing.count('href="../'+item['demo_path']+'"')==1, 'Missing or duplicate entry '+item['id'])
+    for page in nodes:
+        for ref in page.get('inline_links', []):
+            require(ref['target'] in page_ids and ref['target']!=page.get('id'), 'Broken prose link '+ref['target'])
     artwork(nodes)
     samples()
     print_edition()

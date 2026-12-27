@@ -34,7 +34,7 @@ template = Template(Path("source/page.html").read_text(encoding="utf-8"))
 lines = result.getvalue().splitlines(keepends=True)
 assert lines[0].strip() == "~~~{=html}" and lines[-1].strip() == "~~~"
 fragment = "".join(lines[1:-1])
-page = template.substitute(title="Luxembourg Population (BI)", content=fragment)
+page = template.substitute(title="Interactive Dashboards & Reporting", content=fragment)
 Path("present.html").write_text(page, encoding="utf-8")
 if not args.skip_previews:
     subprocess.run([sys.executable, "-B", "build-source.py"], check=True)

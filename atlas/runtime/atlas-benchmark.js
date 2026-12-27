@@ -1,6 +1,43 @@
 const esc = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
+export function installBenchmarks(section) {
+  section.querySelectorAll("details.atlasBenchmark").forEach((details) => {
+    if (details.dataset.benchmarkInstalled) return;
+    details.dataset.benchmarkInstalled = "true";
+    details.addEventListener("toggle", () => {
+      if (!details.open || details.querySelector("iframe")) return;
+      const viewer = details.dataset.viewer;
+      if (!viewer) throw new Error("Missing Atlas panel URL");
+      const url = new URL(viewer, location.origin);
+      if (url.origin !== location.origin) throw new Error(`Invalid Atlas panel origin: ${url.origin}`);
+      url.searchParams.set("embed", "atlas");
+      const frame = document.createElement("iframe");
+      frame.title = details.querySelector("summary")?.textContent || "Interactive benchmark";
+      frame.loading = "eager";
+      frame.src = url.href;
+      details.append(frame);
+      frame.addEventListener("load", () => {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc?.body) return;
+          const fit = () => {
+            if (details.open && frame.clientWidth && doc.body.offsetHeight) {
+              const height = Math.ceil(doc.body.getBoundingClientRect().height) + 3;
+              if (Math.abs(frame.offsetHeight - height) > 1) frame.style.height = `${height}px`;
+            }
+          };
+          const observer = new ResizeObserver(fit);
+          observer.observe(doc.body);
+          fit();
+        } catch (error) {
+          console.warn("Could not fit benchmark frame", error);
+        }
+      });
+    });
+  });
+}
+
 function sampleLink(path, label, download = false, allowDemo = false) {
   const raw = String(path ?? "");
   const sample = /^\/?sample_data\//.test(raw);

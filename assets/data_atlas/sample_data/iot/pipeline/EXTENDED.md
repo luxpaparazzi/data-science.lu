@@ -3,7 +3,7 @@
 The **Integrating Sensor Data** Tools topic uses this bundle to teach a repeatable
 pipeline. All shipped records are synthetic; no default command contacts
 an external provider. The 42-day dataset is distinct from the existing
-one-day Smart Building Analytics tariff example.
+one-day fictional meter and tariff exercise in Integrating Sensor Data.
 
 ## Run locally (Python 3.11+)
 

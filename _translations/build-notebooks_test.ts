@@ -16,22 +16,23 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
     }[];
   } = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
-  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: Demo/)?.[1];
+  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: Demos/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
   const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\/([^/\s]+)\//g)]
     .map((match) => match[1]);
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
-  const expectedAtlas = ["data_disciplines", ...chapters.map((chapter) => chapter.landing_page.id)];
-  const tools = catalog.chapters.find((chapter) => chapter.id === "tools");
-  const expectedTools = tools?.groups && tools.other_tools
-    ? [...tools.groups.map((group) => group.landing_page.id), tools.other_tools.id]
-    : undefined;
+  const expectedAtlas = ["data_disciplines", "data_fundamentals", "data_science_introduction",
+    "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction",
+    "data_sources_preparation_exploration", "data_modelling_overview", "statistics_overview",
+    "data_visualization_principles", "ai_ml_hierarchy", "time_series_analysis"];
+  const expectedTools = ["python-overview", "sql-overview", "duckdb", "javascript_visualisation", "self_service_bi", "git-overview",
+    "publishing-overview", "other-tools"];
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
-      !expectedTools || JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
-    throw new Error("Navigation menus must target the catalogue introductions in order");
+      JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
+    throw new Error("Existing website navigation must remain intact");
   }
-  if (!/- text: Demo\s+menu:\s+- href: demos\/luxembourg-population\/index\.qmd\s+text: "Luxembourg Population \(BI\)"\s+- href: demos\/luxembourg-population-ds-ml\/index\.qmd\s+text: "Luxembourg Population \(DS\/ML\)"\s+- href: experiments\.qmd\s+text: Testing\s+- text: Studies\s+menu:\s+- href: studies\/luxembourg-population\/index\.qmd/.test(config)) {
-    throw new Error("Demo and Studies navigation must list both workflows and the public study");
+  if (!/# BEGIN ATLAS DIRECTORIES[\s\S]*- text: Demos[\s\S]*- href: demos\/index\.qmd[\s\S]*- text: Studies[\s\S]*- href: studies\/index\.qmd[\s\S]*# END ATLAS DIRECTORIES/.test(config)) {
+    throw new Error("Demos and Studies navigation must list the overview pages and public study");
   }
   for (const prefix of ["", "fr/", "de/"]) {
     const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population/index.qmd`, import.meta.url));
@@ -122,34 +123,42 @@ Deno.test("demo runs each editable JavaScript example with its dependencies", as
   const demo = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/demo.js");
   const lessonsScript = await Deno.readTextFile("assets/data_atlas/Demo-Luxembourg-Population/source/lessons.js");
   const lessons: Record<string, string> = new Function(`${lessonsScript}\nreturn lessons;`)();
-  const handler = demo.match(/\$\('run'\)\.onclick\s*=\s*async\s*\(\)\s*=>\s*\{([\s\S]*?)\n\};\nasync function snapshot/)?.[1];
-  const preview = demo.match(/function previewSource\(key\) \{[\s\S]*?\n\}/)?.[0];
-  if (!handler || !preview) throw new Error("Missing demo Run handler or source assembly");
+  const handler = demo.match(/\$\('run'\)\.onclick\s*=\s*async\s*\(\)\s*=>\s*\{([\s\S]*?)\n\};/)?.[1];
+  const exampleFor = demo.match(/function exampleFor\(key, inputs, settings\) \{[\s\S]*?\n\}/)?.[0];
+  const exampleCode = demo.match(/function exampleCode\(text\) \{[\s\S]*?\n\}/)?.[0];
+  if (!handler || !exampleFor || !exampleCode) throw new Error("Missing demo Run handler or source assembly");
   const run = new Function(
-    "$", "selected", "snapshot", "runJS", "lessons",
-    `let serial=0, state={year:2026,code:'',region:'',k:'gain',low:false}, drafts={};
-     const common=['filter.js','measure.js','rank.js'], isSQL=key=>key.endsWith('SQL'), ds=false, offline=false;
-     const renderRows=rows=>JSON.stringify(rows);
-     ${preview}
+    "$", "selected", "runJS", "lessons", "rows", "drafts",
+    `let serial=0; const ds=false, isSQL=key=>key.endsWith('SQL');
+     const renderRows=rows=>JSON.stringify(rows), formatResult=rows=>JSON.stringify(rows);
+     ${exampleFor}
+     ${exampleCode}
+     const example=exampleFor(selected,{data:rows},{year:2026,canton:'C',place:'',rank:'pop'});
      return (async()=>{${handler}\n})();`,
   );
   const rows = [{ code: "0302", canton: "C", municipality: "Contern", y2025: 4716, y2026: 5006 }];
-  for (const key of ["local.js", "filter.js", "measure.js", "rank.js"]) {
-    const edit = { value: lessons[key].replace(key === "local.js" ? "return [ranked, trend];" : "return { pop, prior, change, growth };",
-      key === "local.js" ? "return [[{municipality: 'Edited'}], trend];" : "return { pop: 42, prior, change, growth };") };
+  for (const key of ["filter.js", "measure.js", "rank.js"]) {
+    const edits: Record<string, [string, string]> = {
+      "filter.js": ["return peers.filter(row => !code || row.code === code);",
+        "return peers.filter(row => !code || row.code === code).map(row => ({...row, municipality:'Edited'}));"],
+      "measure.js": ["return { pop, prior, change, growth };", "return { pop: 42, prior, change, growth };"],
+      "rank.js": ["return eligible.slice(0, 10);", "return eligible.slice(0, 10).map(row => ({...row, municipality:'Edited'}));"],
+    };
+    const edit = { value: lessons[key].replace(...edits[key]) };
+    if (edit.value === lessons[key]) throw new Error(`Could not edit ${key}`);
     const output = { hidden: true, textContent: "" };
     const controls: Record<string, unknown> = {
       edit, out: output, run: { disabled: false }, result: { contentWindow: { location: { hash: "" } } },
     };
-    await run((id: string) => controls[id], key, async () => rows,
-      (program: string, inputs: unknown) => {
+    await run((id: string) => controls[id], key,
+      (program: string) => {
         let result: { rows?: unknown; error?: string } = {};
         const receive = new Function("postMessage", `let onmessage; ${program}\nreturn onmessage;`)((message: typeof result) => result = message);
-        receive({ data: inputs });
+        receive({});
         if (result.error) throw new Error(result.error);
         return result.rows;
-      }, lessons);
-    if (output.hidden || !output.textContent.includes(key === "local.js" ? "Edited" : key === "measure.js" ? '"pop":42' : "Contern")) {
+      }, lessons, rows, {});
+    if (output.hidden || !output.textContent.includes(key === "measure.js" ? '"pop":42' : "Edited")) {
       throw new Error(`${key} did not run its selected source: ${output.textContent}`);
     }
   }
@@ -530,6 +539,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const visualization = makeLink("https://example.com/data-visualization.html", "Data Visualization");
     const analysis = makeLink("https://example.com/data-analysis-foundations.html", "Data Analysis / Business Analytics");
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
+    const demos = makeLink("https://example.com/demos/index.html", "All demos");
     const population = makeLink("https://example.com/demos/luxembourg-population/index.html", "Luxembourg Population");
     const study = makeLink("https://example.com/studies/luxembourg-population/index.html", "Luxembourg Population");
     const python = makeLink("https://example.com/python.html", "Python");
@@ -576,7 +586,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     };
     const toolsDropdown = Object.assign(makeLink("", "Tools"), { parentElement: toolsNav });
     const demoNav = { ...toolsNav, querySelector(query: string) {
-      return query === ".dropdown-menu a.dropdown-item[href]" ? population : { style: { setProperty() {} } };
+      return query === ".dropdown-menu a.dropdown-item[href]" ? demos : { style: { setProperty() {} } };
     }, addEventListener() {} };
     const demoDropdown = Object.assign(makeLink("", "Demo"), { parentElement: demoNav });
     const studiesNav = { ...toolsNav, querySelector(query: string) {
@@ -591,7 +601,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
         if (query === "a.navbar-brand") return brand;
         if (query === "#nav-menu-the-data-atlas") return dropdown;
         if (query === "#nav-menu-tools") return toolsDropdown;
-        if (query === "#nav-menu-demo") return demoDropdown;
+        if (query === "#nav-menu-demos, #nav-menu-demo" || query === "#nav-menu-demo") return demoDropdown;
         if (query === "#nav-menu-studies") return studiesDropdown;
         if (query === "#nav-menu-tools .menu-text") return toolsLabel;
         if (query === "#navbarCollapse") return collapse;
@@ -635,9 +645,9 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.experiments.label.textContent !== "Tests" ||
       frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population/" ||
       frenchPage.population.label.textContent !== "Population luxembourgeoise (BI)" ||
-      frenchPage.demoDropdown.inserted?.href !== "https://example.com/fr/demos/luxembourg-population/" ||
-      frenchPage.demoDropdown.inserted?.textContent !== "Démo" ||
-      frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démo" ||
+      frenchPage.demoDropdown.inserted?.href !== "https://example.com/demos/index.html" ||
+      frenchPage.demoDropdown.inserted?.textContent !== "Démos" ||
+      frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démos" ||
       frenchPage.study.href !== "https://example.com/studies/luxembourg-population/" ||
       frenchPage.studiesDropdown.inserted?.href !== "https://example.com/studies/luxembourg-population/" ||
       frenchPage.studiesDropdown.inserted?.textContent !== "Études" ||

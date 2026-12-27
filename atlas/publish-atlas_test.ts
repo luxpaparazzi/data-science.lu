@@ -78,6 +78,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       );
     }
     await write("assets/data_atlas/demos/self-service-bi/assets/editor.js", "editor asset");
+    await write("_site/assets/data_atlas/demos/self-service-bi/assets/editor.js", "editor asset");
+    await Deno.copyFile(
+      new URL("../assets/data_atlas/demos/self-service-bi/demo.js", import.meta.url),
+      `${root}/_site/assets/data_atlas/demos/self-service-bi/demo.js`,
+    );
     await write("_site/assets/data_atlas/infographics.json", JSON.stringify(source));
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
@@ -140,7 +145,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       await write(`_site/${prefix}demos/luxembourg-population/index.html`, `<html lang="${prefix.slice(0, 2) || "en"}"><head><title>Demo</title><link rel="canonical" href="https://www.data-science.lu/${prefix}demos/luxembourg-population/index.html"></head><body></body></html>`);
     }
     for (const page of [...source.demo_pages, ...source.study_pages]) {
-      await write(`_site${page.public_path}index.html`, `<html lang="en"><head><title>Population</title><link rel="canonical" href="https://www.data-science.lu${page.public_path}index.html"></head><body></body></html>`);
+      await write(`_site${page.public_path}index.html`, `<html lang="en"><head><title>Population</title><link rel="canonical" href="https://www.data-science.lu${page.public_path}index.html"></head><body><main>Quarto page</main></body></html>`);
     }
     await write("_site/data-atlas/index.html", '<html><head><link rel="canonical" href="https://www.data-science.lu/data-atlas/index.html"><meta property="og:image" content="old.svg"><meta property="og:type" content="article"></head><body></body></html>');
     await write("_site/atlas-topics.html", '<html><head><title>Topics</title></head><body><!-- atlas-topics:start --><!-- atlas-topics:end --></body></html>');
@@ -166,6 +171,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       <url><loc>https://www.data-science.lu/fr/demos/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/demos/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/demos/luxembourg-population-ds-ml/index.html</loc></url>
+      <url><loc>https://www.data-science.lu/demos/self-service-bi/index.html</loc></url>
       <url><loc>https://www.data-science.lu/studies/luxembourg-population/index.html</loc></url>
       <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
       <url><loc>https://www.data-science.lu/demo.html</loc></url>
@@ -189,14 +195,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
     const sourceDemoScript = await Deno.readTextFile(`${root}/assets/data_atlas/demos/self-service-bi/demo.js`);
-    const publishedDemoScript = await Deno.readTextFile(`${root}/_site/demos/self-service-bi/demo.js`);
-    if (!sourceDemoScript.includes("!['localhost','127.0.0.1','[::1]'].includes(location.hostname)") ||
-        publishedDemoScript.includes("!['localhost','127.0.0.1','[::1]'].includes(location.hostname)") ||
-        await Deno.readTextFile(`${root}/_site/demos/self-service-bi/assets/editor.js`) !== "editor asset" ||
+    const publishedDemoScript = await Deno.readTextFile(`${root}/_site/assets/data_atlas/demos/self-service-bi/demo.js`);
+    if (sourceDemoScript !== publishedDemoScript ||
+        !(await Deno.readTextFile(`${root}/_site/demos/self-service-bi/index.html`)).includes("<main>Quarto page</main>") ||
+        await Deno.readTextFile(`${root}/_site/assets/data_atlas/demos/self-service-bi/assets/editor.js`) !== "editor asset" ||
         !(await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes(
           "<loc>https://www.data-science.lu/demos/self-service-bi/</loc>",
-        )) {
-      throw new Error("Self-Service BI must be published with local return links and its assets");
+        ) || (await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes("/demos/self-service-bi/index.html")) {
+      throw new Error("Self-Service BI must retain its Quarto page and supplied assets");
     }
     const retiredStudy = await Deno.readTextFile(`${root}/_site/studies/smart-building/index.html`);
     if (!retiredStudy.includes("/data-atlas/integrating_sensor_data/") ||

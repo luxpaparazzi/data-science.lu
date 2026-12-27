@@ -104,7 +104,8 @@ const { art } = createAtlasArt({
   catalog: { url: new URL("/assets/data_atlas/infographics.json", location.href).href },
   byId, topicUrl: (id) => fragmentOwners.has(id)
     ? `https://www.data-science.lu/data-atlas/${fragmentOwners.get(id)}/#${encodeURIComponent(id)}`
-    : `https://www.data-science.lu/data-atlas/${id}/`, eager: true,
+    : `https://www.data-science.lu/data-atlas/${id}/`,
+  sectionUrl: (id, fragment) => `/data-atlas/${id}/#${encodeURIComponent(fragment)}`, eager: true,
 });
 const viewer = document.querySelector(".atlas-view");
 const readerFontSize = document.createElement("span");
@@ -253,7 +254,7 @@ function updateArt(index, section) {
   const figure = section.querySelector(":scope > figure");
   if (!figure) throw new Error(`Missing prototype graphic for ${topic.id}`);
   const update = (node, graphic) => {
-    const edition = portraitLayout && graphic.portrait ? { ...graphic.portrait, name: graphic.name,
+    const edition = portraitLayout && graphic.portrait ? { ...graphic.portrait, id: graphic.id, name: graphic.name,
       image_alt: graphic.portrait.image_alt || graphic.image_alt, lesson_context: graphic.lesson_context,
       diagram_topic: graphic.diagram_topic } : graphic;
     node.style.aspectRatio = edition.wide?.length ? "" : `${edition.width} / ${edition.height}`;
@@ -268,6 +269,16 @@ function updateArt(index, section) {
 
 function decorateTopic(index, section) {
   updateArt(index, section);
+  if (section.querySelector("atlas-tool-block") && !document.querySelector('script[data-atlas-tool-blocks]')) {
+    const script = document.createElement("script");
+    script.dataset.atlasToolBlocks = "";
+    script.src = "/assets/data_atlas/browser-labs/atlas-tools.js";
+    script.onerror = () => {
+      console.error("Could not load Atlas interactive tools");
+      section.insertAdjacentHTML("afterbegin", '<p role="alert">Could not load the interactive tools. Reload to try again.</p>');
+    };
+    document.head.append(script);
+  }
   const chapter = navigation.pages[index].chapter;
   const nextChapter = navigation.pages[index + 1]?.chapter;
   if (chapter && nextChapter && chapter !== nextChapter) section.dataset.atlasChapterEnd = "true";
@@ -285,7 +296,8 @@ function decorateTopic(index, section) {
   button.title = label;
   headingTopics.set(button, index);
   share.addTrigger(button);
-  heading.insertAdjacentElement("afterend", button);
+  if (heading.tagName === "SUMMARY") heading.insertAdjacentElement("afterend", button);
+  else heading.append(button);
   initializeSeriesLabs(section);
   initializeTopic(index, section);
   installBenchmarks(section);
@@ -350,6 +362,7 @@ function update(index, offset = 0) {
     siteShare?.close();
   }
   current = index;
+  updateScrollPadding();
   rememberPosition(index, offset);
   recordPageview(`/data-atlas/${topics[index].id}/`, topics[index].title);
   document.querySelector("#position").textContent = `${index + 1} / ${topics.length}`;
@@ -363,6 +376,7 @@ function update(index, offset = 0) {
     link.textContent = item.name;
     crumb.append(link);
   });
+  crumb.scrollLeft = crumb.scrollWidth;
   const path = location.pathname === "/data-atlas/" && index === initial && legacyIndex < 0 ? "/data-atlas/" : paths[index];
   document.title = path === "/data-atlas/" ? rootTitle : topics[index].title;
   if (config.topicBase === "/data-atlas/") {
@@ -374,6 +388,15 @@ function update(index, offset = 0) {
   }
   const hash = path === location.pathname && !(path === "/data-atlas/" && legacyIndex >= 0) ? location.hash : "";
   history.replaceState({ index, offset }, "", path + location.search + hash);
+}
+
+function updateScrollPadding() {
+  const heading = sections.get(current)?.querySelector(".subject");
+  if (heading && getComputedStyle(heading).position === "sticky") {
+    content.style.scrollPaddingTop = `${heading.getBoundingClientRect().height + 10}px`;
+  } else {
+    content.style.removeProperty("scroll-padding-top");
+  }
 }
 
 function savePosition() {
@@ -469,7 +492,9 @@ function showExample(index, hash) {
     }
     target.open = true;
     const summary = target.querySelector("summary");
-    content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - 10;
+    const heading = section.querySelector(".subject");
+    const inset = heading && getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
+    content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - inset - 10;
     summary?.focus({ preventScroll: true });
     return true;
     }
@@ -485,7 +510,9 @@ function showExample(index, hash) {
   for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
     if (node.tagName === "DETAILS") node.open = true;
   }
-  content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - 10;
+  const heading = section.querySelector(".subject");
+  const inset = heading && getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
+  content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - inset - 10;
   target.focus({ preventScroll: true });
   return true;
 }
@@ -735,8 +762,16 @@ document.addEventListener("keydown", (event) => {
     move(event.key === "ArrowRight" ? 1 : -1);
   }
 });
-window.addEventListener("resize", rotateLayout);
-new ResizeObserver(rotateLayout).observe(content);
+window.addEventListener("resize", () => {
+  rotateLayout();
+  updateScrollPadding();
+  const crumb = document.querySelector("#crumb");
+  crumb.scrollLeft = crumb.scrollWidth;
+});
+new ResizeObserver(() => {
+  rotateLayout();
+  updateScrollPadding();
+}).observe(content);
 refreshBoundaries();
 content.scrollTop = sections.get(initial).offsetTop;
 update(initial);

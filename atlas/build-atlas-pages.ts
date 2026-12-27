@@ -77,6 +77,7 @@ export async function buildAtlasPages(output: string, production = false) {
       width?: number;
       height?: number;
       hotspots?: unknown[];
+      section_hotspots?: unknown[];
       wide?: unknown[];
       portrait?: unknown;
       png_path?: string;
@@ -98,6 +99,7 @@ export async function buildAtlasPages(output: string, production = false) {
       width: topic.width,
       height: topic.height,
       hotspots: topic.hotspots,
+      section_hotspots: topic.section_hotspots,
       wide: topic.wide,
       portrait: topic.portrait,
       png_path: topic.png_path,
@@ -480,7 +482,7 @@ ${
         : '<div class="prototype-notice">Internal Atlas prototype — incomplete, not for publication</div>'
     }
 <div class="atlas-view">
-<main><aside id="panel"><div class="atlas-sidebar-header"><h1>The Data Atlas</h1>
+<main><aside id="panel"><div class="atlas-sidebar-header"><h1><a href="${topicBase}${escape(topics[0].id)}/">The Data Atlas</a></h1>
 <button id="toggle" type="button" aria-label="Expand or collapse all topics" title="Expand or collapse all topics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path></svg></button>
 <button type="button" class="atlas-close" aria-label="Close navigation">×</button></div><div id="prefs" role="group" aria-labelledby="atlas-display-label"><span id="atlas-display-label" class="atlas-display-label">Display</span>
 <div id="choices">${
@@ -500,7 +502,7 @@ ${
     }</div></div>
 <nav id="tree" aria-label="Atlas topics">${
       renderAtlasNavigation(navigation, topic.id, prototypeIds)
-    }</nav></aside>
+    }</nav><p><a href="/atlas-topics.html">All Atlas topics</a></p></aside>
 <article><header><button class="prototype-restore" type="button" aria-label="Show navigation" title="Show navigation">
 <img src="/assets/data_atlas/data-science-lu-horizontal.svg" alt=""></button>
 <button id="menu" type="button" aria-controls="panel" aria-expanded="false" aria-label="Atlas topics">☰</button><div id="crumb">${

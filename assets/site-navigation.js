@@ -79,6 +79,10 @@
     "publishing-overview": ["Data Publishing & CMS Integration", "Publication de données et intégration CMS", "Datenpublikation und CMS-Integration"],
     "other-tools": ["Tool Directory", "Répertoire des outils", "Werkzeugverzeichnis"],
   };
+  const atlasMenuLabels = {
+    "Introduction & History": ["Introduction & History", "Introduction et histoire", "Einführung und Geschichte"],
+    "Shared methods": ["Shared methods", "Méthodes communes", "Gemeinsame Methoden"],
+  };
   document.querySelectorAll("a.data-disciplines-overview-link").forEach((link) => {
     link.href = new URL(`${atlasPath}data_disciplines/`, root).href;
   });
@@ -95,8 +99,8 @@
     const atlasRoot = new URL(atlasPath, root).pathname;
     if (target.pathname.startsWith(atlasRoot)) {
       const id = target.pathname.slice(atlasRoot.length).replace(/\/$/, "") || target.hash.slice(1);
-      const translations = atlasLabels[id];
       const text = link.querySelector(".menu-text, .dropdown-text");
+      const translations = atlasMenuLabels[text?.textContent?.trim()] || atlasLabels[id];
       if (translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
       return;
     }
@@ -175,7 +179,15 @@
   if (dropdown) {
     dropdown.parentElement.classList.add("data-world-nav");
     const text = dropdown.querySelector(".menu-text");
-    if (text) text.textContent = labels[active].world;
+    if (text) text.classList.add("visually-hidden");
+    const firstItem = dropdown.parentElement.querySelector(".dropdown-menu a.dropdown-item[href]");
+    if (!firstItem) throw new Error("Atlas menu has no first page");
+    const atlasHome = document.createElement("a");
+    atlasHome.className = "nav-link atlas-home-link";
+    atlasHome.href = firstItem.href;
+    atlasHome.textContent = labels[active].world;
+    atlasHome.classList.toggle("active", path.startsWith(atlasPath));
+    dropdown.before(atlasHome);
     dropdown.setAttribute("aria-label", labels[active].openMenu);
     dropdown.classList.toggle("active", path.startsWith(atlasPath) || pages.slice(1, pages.indexOf("experiments.html")).includes(path));
     enableHoverDropdown(dropdown);

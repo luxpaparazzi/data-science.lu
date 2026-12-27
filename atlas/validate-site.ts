@@ -1,3 +1,5 @@
+import { updateSiteAtlasMenu } from "./site-atlas-menu.js";
+
 if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
   throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
 }
@@ -81,7 +83,7 @@ const steps = [
     command: "node",
     args: [
       "--test", "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share-directory_test.js", "atlas/atlas-share_test.js",
-      "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js", "atlas/validation-process_test.js",
+      "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js", "atlas/validation-process_test.js", "atlas/site-atlas-menu_test.js",
     ],
     timeout: "ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
@@ -112,6 +114,12 @@ if (!Deno.env.get("GITHUB_ACTIONS")) {
 try {
   for (const step of steps) {
     console.log(`\n${step.name}`);
+    if (step.name === "Quarto render") {
+      const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+      const config = await Deno.readTextFile("_quarto.yml");
+      const updated = updateSiteAtlasMenu(config, catalog.site_atlas_menu);
+      if (updated !== config) await Deno.writeTextFile("_quarto.yml", updated);
+    }
     const result = await runStep(step);
     if (!result.success) throw new Error(`${step.name} failed (${result.code})`);
     if (step.name === "Quarto render" && !Deno.env.get("GITHUB_ACTIONS")) {

@@ -73,8 +73,8 @@ Deno.test("contextual catalogue pages retain the same order and shared chapter i
   const plain = atlasPages(catalog);
   const contextual = contextualAtlasPages(catalog);
   if (plain.length !== contextual.length ||
-      plain.some((topic: { id: string }, index: number) => topic.id !== contextual[index].id)) {
-    throw new Error("Contextual Atlas pages do not match the catalogue order");
+      plain.some((topic: { id: string }) => !contextual.some((entry: { id: string }) => entry.id === topic.id))) {
+    throw new Error("Contextual Atlas pages must contain every catalogue topic");
   }
   for (const chapter of catalog.chapters) {
     for (const group of chapter.groups ?? []) {

@@ -551,6 +551,7 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const catalog = { tool_directory: { subject: "other-tools" }, tool_catalogue: {} };
     const toolItems = () => [];
+    const diagramChoices = () => "";
     ${functions}
     return { matchesTopic, explanation };
   `)() as { matchesTopic: (topic: object, query: string) => boolean; explanation: (topic: object) => string };
@@ -564,8 +565,9 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       render.explanation({}) !== "" ||
       !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
       render.matchesTopic(topic, "not present") ||
-      !reader.includes("+explanation(v)+followUp(v)+lessonContext(v)+(benchmarkMarkup?.") ||
-      !reader.includes("+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+lessonPaths(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links")) {
+      !reader.includes("const intro=explanation(v)+(example?'':context)") ||
+      !reader.includes("+intro+followUp(v)+lessonContext(v)+(benchmarkMarkup?.") ||
+      !reader.includes("+projectBlock(v)+projectFiles(v)+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
@@ -861,6 +863,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const byId = new Map([["core", { id: "core", name: "Core lesson" }]]);
     const link = (topic, label) => '<a href="#' + topic.id + '">' + (label || topic.name) + '</a>';
     const headline = () => '<h1>Tool directory</h1>';
+    const demoContext = () => "";
+    const explanation = () => "";
     const toolTable = () => '<table>directory</table>';
     const toolSection = () => '<details class="fold">Tools</details>';
     const topicLinks = () => "";

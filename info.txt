@@ -43,6 +43,9 @@ The deployment workflow currently uses "quarto render" without that option.
 ------------------------------------
 Before rendering:
 
+* atlas\validate-site.ts refreshes the Data Atlas dropdown from the catalogue
+  before Quarto reads its configuration. The existing directory generator
+  updates the Demos and Studies menus and overview pages during pre-render.
 * _translations\build-notebooks.ts prepares localization information and
   generated notebook translations, using English when translations are absent.
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
@@ -70,6 +73,9 @@ After rendering:
   The Demos menu links to BI, DS/ML and Self-Service BI workflows; Studies links
   to the separate public Luxembourg Population study. Their sharing metadata comes from the
   corresponding catalogue records. New pages fall back to English.
+  Self-Service BI uses a Quarto page and the supplied editor assets; the offline
+  demo index never replaces the public route. Chart tools load their packaged
+  controller only on Atlas topics that contain those controls.
   New menu headings without their own page link to the first menu item; their
   separate dropdown controls remain accessible.
 * atlas\build-sharing.ts bundles the website's sharing code. Opening the share

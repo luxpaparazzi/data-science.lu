@@ -694,24 +694,6 @@ if (!selfServiceDemo || selfServiceDemo.demo_path !== "demos/self-service-bi/ind
     selfServiceDemo.public_path !== "/demos/self-service-bi/") {
   throw new Error("Missing or invalid Self-Service BI demo paths");
 }
-await publishFiles("assets/data_atlas/demos/self-service-bi", `_site${selfServiceDemo.public_path}`);
-const selfServiceHtmlPath = `_site${selfServiceDemo.public_path}index.html`;
-const selfServiceHtml = await Deno.readTextFile(selfServiceHtmlPath);
-if (!/<html\b[^>]*>/i.test(selfServiceHtml) || !/<header\b/i.test(selfServiceHtml) ||
-    /<\/?head\b/i.test(selfServiceHtml)) {
-  throw new Error("Unexpected Self-Service BI document structure");
-}
-await Deno.writeTextFile(selfServiceHtmlPath, selfServiceHtml
-  .replace(/<html\b[^>]*>/i, "$&<head>")
-  .replace(/<header\b/i, "</head><body><header")
-  .replace(/<\/html>/i, "</body></html>"));
-const selfServiceScriptPath = `_site${selfServiceDemo.public_path}demo.js`;
-const selfServiceScript = await Deno.readTextFile(selfServiceScriptPath);
-const localHostExclusion = " && !['localhost','127.0.0.1','[::1]'].includes(location.hostname)";
-if (!selfServiceScript.includes(localHostExclusion)) {
-  throw new Error("Missing Self-Service BI localhost link configuration");
-}
-await Deno.writeTextFile(selfServiceScriptPath, selfServiceScript.replace(localHostExclusion, ""));
 const retiredSmartBuildingDestination = "/data-atlas/integrating_sensor_data/";
 await Deno.mkdir("_site/studies/smart-building", { recursive: true });
 await Deno.writeTextFile("_site/studies/smart-building/index.html",
@@ -853,7 +835,8 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
       url.pathname === "/sharable-pages.html" || demos.includes(url.pathname) ||
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
-  if (/^\/(?:fr\/|de\/)?(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(url.pathname)) {
+  const untranslatedPath = url.pathname.replace(/^\/(?:fr|de)\//, "/");
+  if (populationPages.some((page) => `${page.public_path}index.html` === untranslatedPath)) {
     url.pathname = url.pathname.slice(0, -"index.html".length);
   }
   return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");

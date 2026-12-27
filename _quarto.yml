@@ -53,6 +53,8 @@ website:
   open-graph: true
   cookie-consent:
     type: express
+  page-footer:
+    center: "[All Atlas topics](/atlas-topics.html)"
   navbar:
     title: false
     pinned: true
@@ -60,34 +62,22 @@ website:
     left:
       - text: "The data atlas"
         menu:
-          - href: /data-atlas/data_disciplines/
-            text: Data Disciplines
           - href: /data-atlas/data_fundamentals/
-            text: Data Fundamentals
+            text: "Introduction & History"
+          - href: /data-atlas/data_disciplines/
+            text: "Data Disciplines"
           - href: /data-atlas/data_science_introduction/
-            text: Data Science
-          - href: /data-atlas/data_analytics_introduction/
-            text: Data Analytics
+            text: "Data Science"
           - href: /data-atlas/bi_overview/
-            text: Business Intelligence
-          - href: /data-atlas/analysis_overview/
-            text: Data Analysis & Business Analytics
+            text: "Business Intelligence"
           - href: /data-atlas/data_engineering_introduction/
-            text: Data Engineering
-          - href: /data-atlas/data_sources_preparation_exploration/
-            text: Data Sources, Preparation & Exploration
-          - href: /data-atlas/data_modelling_overview/
-            text: Data Modelling
+            text: "Data Engineering"
           - href: /data-atlas/statistics_overview/
-            text: Statistics
-          - href: /data-atlas/data_visualization_principles/
-            text: Data Visualization
+            text: "Statistics"
           - href: /data-atlas/ai_ml_hierarchy/
-            text: Machine Learning
-          - href: /data-atlas/time_series_analysis/
-            text: Time Series Analysis & Forecasting
-          - href: /atlas-topics.html
-            text: All Atlas topics
+            text: "Machine Learning"
+          - href: /data-atlas/data_sources_preparation_exploration/
+            text: "Shared methods"
       - text: Tools
         menu:
           - href: /data-atlas/python-overview/

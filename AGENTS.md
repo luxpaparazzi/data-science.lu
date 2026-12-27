@@ -66,9 +66,10 @@ Ready for manual testing
 
 ## Navigation and presentation
 
-- On other site pages, the Data Atlas and Tools headings both open dropdown menus. The Data Atlas menu links to chapter introductions. Tools contains the top-level Python, SQL, Git and Publishing introductions. Preserve accessible mouse, keyboard and touch navigation and links back to the main site.
+- On other site pages, the Data Atlas heading opens Data Fundamentals and has an independent dropdown toggle linking to chapter introductions. Tools opens a dropdown containing the top-level Python, SQL, Git and Publishing introductions. Preserve accessible mouse, keyboard and touch navigation and links back to the main site.
 
 - Keep the site header pinned while scrolling. On mobile, keep it compact, with navigation wrapping onto additional lines instead of scrolling and search on the right. Atlas swipes navigate topics without intercepting horizontally scrollable graphics or code.
+- On large screens keep each Atlas topic title visible while reading that topic, without obscuring fragment targets. On smaller screens keep the current breadcrumb readable and visible instead.
 
 - Limit landscape Atlas graphics to 68rem and portrait graphics to 28rem, preserving responsive scaling, original SVG aspect ratios and horizontal panels. On wide screens keep the sidebar, centred content and toolbar together within a centred maximum width. Keep full-width header backgrounds. Keep site navigation and language icons in the top bar, and Atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the Atlas toolbar. Its logo restores normal navigation.
 
@@ -84,7 +85,7 @@ Ready for manual testing
 
 - Atlas breadcrumbs start with "Disciplines" except in Tools. The sidebar retains "Data Disciplines".
 
-- Group the sidebar's discipline chapters by catalogue navigation group beneath Data Disciplines. Tools is a separate peer at the same level.
+- Follow catalogue navigation groups in both the sidebar and reading order: Introduction to the world of Data, then Data Disciplines (starting with its Overview), then Shared methods and the remaining groups. Category headings open their first page; show each topic once as a page entry and provide separate disclosure controls only for entries with children.
 
 - Give each topic one sidebar home. Data Analytics is a direct chapter link. Use the catalogue's section groups and clickable `heading_target` without a duplicate child, and do not add related-topic shortcuts to the sidebar.
 

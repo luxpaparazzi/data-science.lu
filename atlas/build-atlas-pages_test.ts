@@ -438,7 +438,7 @@ Deno.test("production publishes every topic as an indexable direct Atlas page", 
       }
       const home = await Deno.readTextFile(`${root}/data-atlas/index.html`);
       if (!home.includes('rel="canonical" href="https://www.data-science.lu/data-atlas/"') ||
-          !home.includes('data-atlas-topic="data_disciplines"') || /<iframe\b|http-equiv="refresh"/i.test(home)) {
+          !home.includes('data-atlas-topic="data_fundamentals"') || /<iframe\b|http-equiv="refresh"/i.test(home)) {
         throw new Error("The Atlas introduction must use the direct reader and retain its canonical URL");
       }
     } finally {

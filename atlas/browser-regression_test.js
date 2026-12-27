@@ -107,6 +107,17 @@ for (const name of ["chromium", "firefox"]) {
           `${label} layout must not overflow the viewport`);
         if (label === "mobile") await page.locator("#menu").click();
         assert.ok(await page.locator("#panel").isVisible());
+        assert.equal(new URL(await page.locator(".atlas-sidebar-header h1 a").getAttribute("href"), origin).pathname,
+          "/data-atlas/data_fundamentals/");
+        const ids = await page.locator("#tree a[data-nav-id]").evaluateAll((links) => links.map((link) => link.dataset.navId));
+        assert.equal(new Set(ids).size, ids.length, "each topic must have one sidebar entry");
+        const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
+          "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
+        assert.ok(expected.every((id, i) => ids.includes(id) && (!i || ids.indexOf(expected[i - 1]) < ids.indexOf(id))),
+          "sidebar chapters must follow the required order");
+        const indent = await page.locator('#tree a[data-nav-id="data_disciplines"], #tree a[data-nav-id="computing_disciplines"]')
+          .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft)));
+        assert.ok(Math.abs(indent[0] - indent[1]) < 1, "Overview must align with the other chapter links");
         await page.locator('#tree a[data-nav-id="python_basics"]').click();
         await page.waitForURL("**/data-atlas/python_basics/**");
         await graphic(page, "python_basics", label === "mobile" ? "portrait" : "original",
@@ -126,6 +137,39 @@ for (const name of ["chromium", "firefox"]) {
     });
   }
 
+  test(`${name}: topic context remains visible while scrolling`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/data_science_introduction/");
+      const heading = page.locator('[data-atlas-topic="data_science_introduction"] > .subject');
+      await page.locator("#content").evaluate((pane) => { pane.scrollTop += 500; });
+      const pinned = await heading.evaluate((element) => {
+        const pane = document.querySelector("#content");
+        return { position: getComputedStyle(element).position, top: element.getBoundingClientRect().top,
+          paneTop: pane.getBoundingClientRect().top + parseFloat(getComputedStyle(pane).paddingTop) };
+      });
+      assert.equal(pinned.position, "sticky");
+      assert.ok(Math.abs(pinned.top - pinned.paneTop) < 2, "title must stay at the top of the reading pane");
+      assert.ok(await heading.locator(".atlas-heading-share").isVisible(), "the pinned title keeps its sharing control");
+
+      await open(page, "/data-atlas/sql_basics/#lu-sql-basics-1");
+      await page.waitForFunction(() => {
+        const title = document.querySelector('[data-atlas-topic="sql_basics"] > .subject');
+        const target = document.querySelector("#lu-sql-basics-1");
+        return title && target && target.getBoundingClientRect().top >= title.getBoundingClientRect().bottom - 1;
+      }, null, { timeout: 10000 });
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await open(page, "/data-atlas/data_science_introduction/");
+      assert.notEqual(await heading.evaluate((element) => getComputedStyle(element).position), "sticky");
+      const crumb = await page.locator("#crumb").evaluate((element) => {
+        const last = element.lastElementChild.getBoundingClientRect();
+        const box = element.getBoundingClientRect();
+        return { font: parseFloat(getComputedStyle(element).fontSize), right: last.right, boxRight: box.right };
+      });
+      assert.ok(crumb.font >= 14 && crumb.right <= crumb.boxRight + 1, "the current breadcrumb must be readable and visible");
+    });
+  });
+
   test(`${name}: edited SQL executes and Reset restores the example`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
       await open(page, "/data-atlas/sql_basics/");
@@ -140,6 +184,42 @@ for (const name of ["chromium", "firefox"]) {
       assert.match(await snippet.locator(".atlas-example-output").innerText(), /\b7\b/);
       await snippet.getByRole("button", { name: "Reset example" }).click();
       assert.equal(await editor.inputValue(), original);
+    });
+  });
+
+  test(`${name}: chart tools and Self-Service BI use the integrated site`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/javascript_chart_libraries/");
+      const requests = [];
+      page.on("request", (request) => requests.push(request.url()));
+      const d3 = page.locator('atlas-tool-block[data-mode="d3"]');
+      await d3.scrollIntoViewIfNeeded();
+      const editor = d3.locator("textarea.editorMain");
+      await editor.waitFor({ state: "visible", timeout: 30000 });
+      await page.waitForFunction(() => document.querySelector('atlas-tool-block[data-mode="d3"]')?.shadowRoot
+        ?.querySelector("textarea.editorMain")?.value.length > 0, null, { timeout: 30000 });
+      assert.ok((await editor.inputValue()).length > 0);
+      await d3.getByRole("button", { name: "Run", exact: true }).click();
+      await d3.locator(".status").getByText("Chart updated.").waitFor({ timeout: 30000 });
+      await d3.getByRole("button", { name: "Reset example" }).click();
+      await d3.locator(".status").getByText("Original code, controls and chart restored.").waitFor({ timeout: 30000 });
+      const plot = page.locator('atlas-tool-block[data-mode="plot"]');
+      await plot.scrollIntoViewIfNeeded();
+      const load = plot.getByRole("button", { name: /Load full demo/ });
+      await load.waitFor();
+      assert.ok(!requests.some((url) => url.includes("/chart-data/plot.js")), "Plotly data must remain opt-in");
+      await load.click();
+      await plot.locator("textarea.editorMain").waitFor({ state: "visible", timeout: 30000 });
+
+      const response = await page.goto(`${origin}/demos/self-service-bi/?tool=huey&dataset=11`, { waitUntil: "domcontentloaded" });
+      assert.equal(response.status(), 200);
+      assert.ok(await page.locator("#quarto-header").isVisible());
+      assert.equal(await page.locator("h1.title").count(), 1);
+      const gate = page.getByRole("button", { name: /Load full demo/ });
+      await gate.waitFor({ state: "visible", timeout: 30000 });
+      assert.match(await gate.innerText(), /MB/);
+      assert.equal(await page.locator("#topic").getAttribute("href"), "/data-atlas/self_service_bi/#bi-huey");
+      assert.ok(page.url().includes("tool=huey") && page.url().includes("dataset=11"));
     });
   });
 }

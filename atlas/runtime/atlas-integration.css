@@ -119,7 +119,7 @@
       .bar #next { order: 6; }
       .bar #position { order: 7; white-space: nowrap; }
       #content > section, #content .more { position: relative; }
-      #content .subject { padding-right: 4.5rem; }
+      #content .subject { position: relative; padding-right: 4.5rem; }
       #content .atlas-heading-share { position: absolute; top: .4rem; right: .5rem; z-index: 1;
         display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
         padding: 0; border: 1px solid #ffffff80; background: transparent; color: white; }
@@ -142,6 +142,13 @@
         aside, aside.show { display: flex; position: static; width: auto; box-shadow: none; }
         #menu, .atlas-close { display: none; }
       }
+      @media screen and (min-width: 1200px) and (min-height: 600px) {
+        #content .subject { position: sticky; top: 0; z-index: 3; }
+      }
+      @media (max-width: 1199px) {
+        #crumb { font-size: 14px; font-weight: 600; }
+        #crumb a:last-child { color: #123d48; font-weight: 800; }
+      }
       #content > section, #content figure { max-width: 68rem; margin-inline: auto; }
       #content[data-layout="portrait"] > section { max-width: 37rem; }
       #content[data-layout="portrait"] section figure { max-width: 28rem; }
@@ -156,3 +163,12 @@
       @media (max-width: 420px) {
         .bar { flex-wrap: wrap; justify-content: flex-end; }
       }
+/* Catalogue-provided diagram questions. */
+.topic-explanation a,.lessonLead a,.demoContext a,.codeLinks a{color:#00695e;text-decoration:underline;text-underline-offset:.18em}
+.diagramChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;margin:1.15rem 0}
+.diagramChoices>a,.topic-explanation .diagramChoices>a{--ink:#086e69;font-size:.95rem;line-height:1.45;text-decoration:none;overflow-wrap:anywhere;display:block;padding:1rem 1.15rem;color:#19394d;background:#fff;border:1px solid #cedee6;border-top:4px solid var(--ink);border-radius:.65rem}
+.diagramChoices>a:nth-child(2n),.topic-explanation .diagramChoices>a:nth-child(2n){--ink:#574592}
+.diagramChoices>a:nth-child(3n),.topic-explanation .diagramChoices>a:nth-child(3n){--ink:#205e8b}
+.diagramChoices>a b{display:block;color:var(--ink);margin-bottom:.42em}
+.diagramChoices>a strong{display:block;margin-bottom:.3em}
+.diagramChoices>a:hover,.diagramChoices>a:focus-visible{text-decoration:underline;outline-color:var(--ink)}

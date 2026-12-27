@@ -1,6 +1,20 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
+
+Deno.test("Atlas reading order follows the navigation groups without duplicate topics", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const ids = contextualAtlasPages(catalog).map((page: { id: string }) => page.id);
+  const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
+    "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
+  if (new Set(ids).size !== ids.length) throw new Error("Duplicate Atlas topics in reading order");
+  if (!expected.every((id, index) => ids.includes(id) && (!index || ids.indexOf(expected[index - 1]) < ids.indexOf(id)))) {
+    throw new Error("Atlas chapters are not in the required reading order");
+  }
+  if (ids[0] !== "data_fundamentals" || ids[1] !== "history_of_data" || ids[2] !== "data_disciplines") {
+    throw new Error("Atlas must start with the introduction followed by the disciplines overview");
+  }
+});
 
 Deno.test("graphic context is available once in both flat and wide layouts", () => {
   const topic = {
@@ -196,7 +210,7 @@ Deno.test("implementation sections retain demo links, examples and explorers", a
     ["bi-perspective", "?tool=perspective"],
     ["bi-huey", "?tool=huey"],
   ]) {
-    if (!bi.includes(`id="${anchor}"`) || !bi.includes(`href="/demos/self-service-bi/${query}"`)) {
+    if (!bi.includes(`id="${anchor}"`) || !bi.includes(`href="/demos/self-service-bi/${query}&amp;dataset=`)) {
       throw new Error(`Missing Self-Service BI section ${anchor}`);
     }
   }

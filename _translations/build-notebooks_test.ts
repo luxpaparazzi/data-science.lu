@@ -8,6 +8,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
     throw new Error("Site navigation must remain pinned while scrolling");
   }
   const catalog: {
+    site_atlas_menu: { targets: string[] }[];
     chapters: {
       id: string;
       landing_page: { id: string };
@@ -21,10 +22,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\/([^/\s]+)\//g)]
     .map((match) => match[1]);
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
-  const expectedAtlas = ["data_disciplines", "data_fundamentals", "data_science_introduction",
-    "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction",
-    "data_sources_preparation_exploration", "data_modelling_overview", "statistics_overview",
-    "data_visualization_principles", "ai_ml_hierarchy", "time_series_analysis"];
+  const expectedAtlas = catalog.site_atlas_menu.map((entry) => entry.targets[0]);
   const expectedTools = ["python-overview", "sql-overview", "duckdb", "javascript_visualisation", "self_service_bi", "git-overview",
     "publishing-overview", "other-tools"];
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
@@ -563,7 +561,11 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const listeners = new Map<string, (event: { pointerType?: string; relatedTarget?: object | null }) => void>();
     const worldNav = {
       classList: { add() {} },
-      querySelector() { return { style: { setProperty() {} } }; },
+      querySelector(query: string) {
+        return query === ".dropdown-menu a.dropdown-item[href]"
+          ? makeLink("https://example.com/data-atlas/data_fundamentals/", "Introduction")
+          : { style: { setProperty() {} } };
+      },
       focused: false,
       hovered: false,
       contains() { return this.focused; },
@@ -656,7 +658,8 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.sql.href !== "https://example.com/sql.html" ||
       frenchPage.toolsLabel.textContent !== "Outils" ||
       frenchPage.brand.attributes.get("aria-label") !== "Accueil" ||
-      frenchPage.dropdown.label.textContent !== "L'atlas des données" ||
+      frenchPage.dropdown.inserted?.textContent !== "L'atlas des données" ||
+      frenchPage.dropdown.inserted?.href !== "https://example.com/data-atlas/data_fundamentals/" ||
       frenchPage.atlasStats.label.textContent !== "Statistiques" ||
       frenchPage.atlasDirectory.label.textContent !== "Répertoire des outils" ||
       frenchPage.atlasDirectory.href !== "https://example.com/data-atlas/other-tools/" ||

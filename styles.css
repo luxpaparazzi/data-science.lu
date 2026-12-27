@@ -1248,6 +1248,7 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 	display: flex;
 }
 
+#quarto-header .navbar .navbar-nav.me-auto > .data-world-nav > .atlas-home-link,
 #quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .demo-home-link,
 #quarto-header .navbar .navbar-nav.me-auto > .studies-nav > .studies-home-link {
 	border-right: 0 !important;
@@ -1256,6 +1257,7 @@ body.home-landing:has(.home-share:hover) #quarto-header .site-share-item #atlas-
 	padding-right: .25rem;
 }
 
+#quarto-header .navbar .navbar-nav.me-auto > .data-world-nav > .dropdown-toggle,
 #quarto-header .navbar .navbar-nav.me-auto > .demo-nav > .dropdown-toggle,
 #quarto-header .navbar .navbar-nav.me-auto > .studies-nav > .dropdown-toggle {
 	align-self: stretch;

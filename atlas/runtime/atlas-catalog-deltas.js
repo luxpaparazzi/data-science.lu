@@ -3,9 +3,7 @@ function catalogPages(catalog, contextual) {
     if (!contextual || !c) return topic;
     return g ? { ...topic, c, g } : { ...topic, c };
   };
-  return [
-    ...catalog.root_pages,
-    ...catalog.chapters.flatMap((chapter) => [
+  const chapterPages = (chapter) => [
       page(chapter.landing_page, chapter),
       ...(chapter.groups
         ? chapter.groups.flatMap((group) =>
@@ -13,7 +11,16 @@ function catalogPages(catalog, contextual) {
             .map((topic) => page(topic, chapter, group)))
         : (chapter.infographics || []).map((topic) => page(topic, chapter))),
       ...[chapter.other_tools || chapter.further].filter(Boolean).map((topic) => page(topic, chapter)),
-    ].filter(Boolean)),
+    ].filter(Boolean);
+  if (!contextual) return [...catalog.root_pages, ...catalog.chapters.flatMap(chapterPages)];
+  const rootGroup = catalog.root_pages[0]?.name;
+  const rootIndex = catalog.chapters.findIndex((chapter) => chapter.navigation_group === rootGroup);
+  return [
+    ...(rootIndex < 0 ? catalog.root_pages : []),
+    ...catalog.chapters.flatMap((chapter, index) => [
+      ...(index === rootIndex ? catalog.root_pages : []),
+      ...chapterPages(chapter),
+    ]),
   ];
 }
 

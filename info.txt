@@ -116,6 +116,9 @@ browser test.
   SEO validation and generated links.
 * Check affected Atlas topics, image paths and variants, chapter navigation,
   older links and redirects, and language versions or English fallbacks.
+  Tools must remain a separate top-level sidebar entry derived from the
+  catalogue, outside the collapsible Data Disciplines branch. It must stay
+  visible when Data Disciplines is collapsed and on mobile.
   Directory URLs must end in a slash, including redirect targets: GitHub Pages
   can otherwise serve a same-named .html file instead of the directory.
 * For demo changes, check the relevant modes, report and source selections,

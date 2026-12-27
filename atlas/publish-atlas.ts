@@ -726,8 +726,10 @@ for (const page of populationPages) {
     }
     const bytes = await Deno.readFile(`assets/data_atlas/${image.image_path}`);
     const dimensions = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const width = image.width ?? image.image_width;
+    const height = image.height ?? image.image_height;
     if (bytes.length < 24 || ![137, 80, 78, 71, 13, 10, 26, 10].every((value, i) => bytes[i] === value) ||
-        dimensions.getUint32(16) !== image.width || dimensions.getUint32(20) !== image.height) {
+        dimensions.getUint32(16) !== width || dimensions.getUint32(20) !== height) {
       throw new Error(`Invalid population sharing image: ${image.image_path}`);
     }
     await Deno.mkdir("_site/data-atlas/png", { recursive: true });

@@ -99,6 +99,10 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 .btn[hidden]{display:none!important}.further{padding:10px 0 24px}.further h1{margin:0;font-size:30px}.further p{line-height:1.55;margin:6px 0 14px}.guidegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}.guide{background:white;border:1px solid #dae4e9;border-radius:12px;padding:18px}.guide h2{margin:0}.guide a{font-weight:650}.guide small{color:#546676}.guide summary{color:#006e76;padding:0}
 #tree details details summary{display:flex;align-items:center;padding:0}#tree details details summary:before{content:"▸";width:16px;text-align:center}#tree details details[open] summary:before{content:"▾"}
 #tree details details summary a{margin:0;flex:1}
+#tree .atlas-tools-tree>details>summary{display:flex;align-items:center;padding:0}
+#tree .atlas-tools-tree>details>summary:before{content:"▸";width:16px;text-align:center}
+#tree .atlas-tools-tree>details[open]>summary:before{content:"▾"}
+#tree .atlas-tools-tree>details>summary a{margin:0;flex:1}
 .intro,.further{padding:18px 0}.intro h1,.further h1{font-size:clamp(23px,3vw,34px);margin:0 0 14px}.intro p,.intro li,.guide{font-size:1rem;line-height:1.55}.intro p{max-width:76ch}.intro li{padding:4px}.toolcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.toolcards h2{margin-bottom:10px}.docs{margin:4px 0 18px;background:white;border-radius:6px;padding:4px 10px}.docs summary{color:#006e76}.docs ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:8px 18px}.docs a{text-decoration:underline}.docs p{max-width:76ch}
 #content>section:last-child{min-height:100%}
 #content .gap{max-width:76ch;margin:auto;font-size:1rem;line-height:1.55}.gap>b{color:#006e76}.gap h1{margin-top:8px;line-height:1.2}.gap h2{margin:18px 0 4px;font-size:1.18rem}.gap .challenge{display:block;position:static;width:auto;height:auto;transform:none;padding:12px 16px;background:#e0f3f1;border:0;border-left:4px solid #007b79}.gap .reading{margin-top:18px}.reading a{font-weight:bold;text-decoration:underline}

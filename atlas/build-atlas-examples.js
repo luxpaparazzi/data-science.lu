@@ -64,6 +64,18 @@ for (const page of pages) {
     const extra = example.site.extra;
     const displayed = example.site.displayed;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
+    if (example.browser_runnable === false) {
+      unavailable++;
+      console.warn(`Atlas example requires another runtime: ${page.name}: ${example.title} (${example.browser_reason || "not available in the browser"})`);
+      results[key] = {
+        source: example.code,
+        displayed,
+        setup,
+        extra,
+        error: example.browser_reason || "This example requires another runtime.",
+      };
+      continue;
+    }
     const result = await run(setup ? `${setup}\n\n${code}` : code, example.required_files, example.required_packages);
     executed++;
     if (result.error) {

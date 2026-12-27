@@ -33,6 +33,9 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
           { title: "DuckDB example", language: "SQL", dialect: "DuckDB SQL", code: "SELECT * FROM read_parquet('sample_data/example.parquet');" },
           { title: "External runtime", language: "Python", code: "import torch", required_files: [],
             required_packages: ["torch"], browser_blockers: ["pytorch_runtime"], browser_reason: "Run locally with torch" },
+          { title: "Blocked browser runtime", language: "Python", code: "import urllib.request", required_files: [],
+            required_packages: [], browser_runnable: false, browser_blockers: ["url_reader"],
+            browser_reason: "Run this request in network-enabled Python" },
         ],
       }],
       chapters: [],
@@ -53,6 +56,9 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
     }
     if (!python["Example topic\0External runtime"]?.error?.includes("Run locally with torch")) {
       throw new Error("Unavailable runtimes must be reported in the example output");
+    }
+    if (!python["Example topic\0Blocked browser runtime"]?.error?.includes("network-enabled Python")) {
+      throw new Error("Catalogue-blocked browser runtimes must not be executed");
     }
     if (sql.examples["Example topic\0DuckDB example"]) {
       throw new Error("DuckDB examples must not be sent to SQLite");

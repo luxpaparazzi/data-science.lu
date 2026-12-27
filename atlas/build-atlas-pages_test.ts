@@ -60,13 +60,15 @@ Deno.test("Atlas titles open branches without collapsing them; arrows toggle the
   }
 });
 
-Deno.test("Tools stays open when rendering and collapsing the tree", async () => {
+Deno.test("Tools keeps its catalogue groups when disciplines are collapsed or searched", async () => {
   const data = {
     chapters: [{ id: "tools", name: "Tools", landing: "tools-overview", show_groups: true,
       navigation_group: "Tools and reference", groups: [{ name: "Python", landing: "python-overview" }] }],
     pages: [
+      { id: "data_disciplines", name: "Data Disciplines" },
       { id: "tools-overview", name: "Tools", chapter: "tools" },
       { id: "python-overview", name: "Python", chapter: "tools", group: "python-overview" },
+      { id: "python_basics", name: "Python Basics", chapter: "tools", group: "python-overview" },
     ],
   };
   for (const [query, state] of [
@@ -74,9 +76,13 @@ Deno.test("Tools stays open when rendering and collapsing the tree", async () =>
     ["", { chapters: new Map([["tools", false]]) }],
     ["python", { chapters: new Map([["tools", false]]) }],
   ] as const) {
-    const html = renderAtlasNavigation(data, "unrelated", new Set(), query, { "python-overview": "python" }, state);
-    if (!html.includes('<details data-tree-chapter="tools" open>')) {
-      throw new Error("Tools must remain open regardless of topic, saved state or search");
+    const html = renderAtlasNavigation(data, "unrelated", new Set(), query,
+      { "python-overview": "python", python_basics: "python" }, state);
+    if (!html.includes('data-nav-id="tools-overview"') ||
+        !html.includes('<div class="atlas-tools-tree">') ||
+        !html.includes('data-tree-group="python-overview"') ||
+        !html.includes('data-nav-id="python_basics"')) {
+      throw new Error("Tools and its matching catalogue groups must remain visible independently of discipline state");
     }
   }
 
@@ -91,7 +97,7 @@ Deno.test("Tools stays open when rendering and collapsing the tree", async () =>
     `let expanded = true; return () => {${body}\n};`)(tree, { value: "" }, state, state);
   collapse();
   if (!tools.open || group.open || state.groups.get("python-overview") !== false) {
-    throw new Error("Collapse all must retain the Tools root while closing its groups");
+    throw new Error("Collapse all must retain the Tools entry while closing its groups");
   }
 });
 
@@ -108,13 +114,19 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
   };
   const html = renderAtlasNavigation(navigation, "tools-overview", new Set());
   const root = html.indexOf('data-nav-id="data_disciplines"');
-  const tools = html.indexOf('<details data-tree-chapter="tools"');
+  const tools = html.indexOf('data-nav-id="tools-overview"');
   const finalDiscipline = html.lastIndexOf('<details data-tree-chapter="machine-learning"');
   if (root < 0 || finalDiscipline < root || tools < finalDiscipline ||
       !html.includes('>Shared methods</a></div>') ||
       !html.includes('data-nav-id="tools-overview"') ||
       html.includes('Tools and reference')) {
     throw new Error("The discipline groups and Tools must be separate, ordered sidebar roots");
+  }
+  const toolsChapter = catalog.chapters.find((chapter: { id: string }) => chapter.id === "tools");
+  for (const group of toolsChapter.groups) {
+    if (!html.includes(`data-nav-id="${group.landing}"`) || !html.includes(`>${group.name}</a>`)) {
+      throw new Error(`Missing Tools group ${group.name}`);
+    }
   }
 });
 

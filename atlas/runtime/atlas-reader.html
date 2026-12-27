@@ -18,7 +18,7 @@ function matchesTopic(v,q){
 function tree(){let q=$('search').value.toLowerCase();
 if(!!q!==searching){searchState.roots.clear();searchState.chapters.clear();searchState.groups.clear();searching=!!q}
 const state=treeState(),isOpen=(map,id,active)=>map.has(id)?map.get(id):expanded||!!q||active;
-const item=(v,label=v.name)=>`<a href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+const item=(v,label=v.name,className='')=>`<a${className?` class="${esc(className)}"`:''} href="#${v.id}" ${v===current?'aria-current="page"':''}>${esc(label)}</a>`;
 const chapterMarkup=c=>{
  const first=all.find(v=>v.id===c.landing);
  const shown=all.filter(v=>v.c===c&&matchesTopic(v,q));
@@ -28,9 +28,10 @@ const chapterMarkup=c=>{
  const rows=children.filter(v=>v.g===g);
  if(!rows.length)return '';
  const landing=all.find(v=>v.id===g.landing);
- if(all.filter(v=>v.g===g).length===1)return item(landing);
- return `<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(landing,g.name)}</summary>${rows.filter(v=>g.include_landing_in_list||v.id!==g.landing).map(v=>item(v)).join('')}</details>`
+ if(all.filter(v=>v.g===g).length===1)return item(landing,g.name);
+ return `<details data-tree-group="${esc(g.landing)}" ${isOpen(state.groups,g.landing,c.id!=='stat'&&current?.g===g)?'open':''}><summary>${item(landing,g.name)}</summary>${rows.filter(v=>g.include_landing_in_list||v.id!==g.landing).map(v=>item(v,v.menu_title||v.name)).join('')}</details>`
  }).join('')+children.filter(v=>v.gap&&!v.g).map(v=>item(v)).join(''):children.map(v=>item(v)).join('');
+ if(c.id==='tools')return `<div class="atlas-tools-tree">${body}</div>`;
  return `<details data-tree-chapter="${esc(c.id)}" ${isOpen(state.chapters,c.id,current?.c===c)?'open':''}><summary>${item(first,c.name)}</summary>${body}</details>`
 };
 let previousGroup;
@@ -40,7 +41,12 @@ const branches=catalog.chapters.filter(c=>c.id!=='tools').map(c=>{
  previousGroup=c.navigation_group;return label+body;
 }).join('');
 const root=all[0],rootOpen=isOpen(state.roots,root.id,!current?.c||current.c.id!=='tools');
-$('tree').innerHTML=(branches?`<details data-tree-root="${esc(root.id)}" ${rootOpen?'open':''}><summary>${item(root)}</summary>${branches}</details>`:item(root))+catalog.chapters.filter(c=>c.id==='tools').map(chapterMarkup).join('')
+const tools=catalog.chapters.filter(c=>c.id==='tools').map(c=>{
+ const first=all.find(v=>v.id===c.landing);
+ const body=chapterMarkup(c);
+ return first&&body?`<div class="atlas-tree-group" role="heading" aria-level="1">${item(first,c.name)}</div>${body}`:'';
+}).join('');
+$('tree').innerHTML=(branches?`<details data-tree-root="${esc(root.id)}" ${rootOpen?'open':''}><summary>${item(root)}</summary>${branches}</details>`:item(root))+tools
 }
 $('tree').addEventListener('click',e=>{
  const summary=e.target.closest('summary'),details=summary?.parentElement;

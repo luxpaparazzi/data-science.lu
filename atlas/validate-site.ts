@@ -2,6 +2,57 @@ if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-ex
   throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
 }
 
+// Environment diagnostics
+console.log("\n=== Environment checks ===");
+
+async function checkEnvironment(
+  label: string,
+  command: string,
+  args: string[] = []
+) {
+  try {
+    const result = await new Deno.Command(command, {
+      args,
+      stdout: "piped",
+      stderr: "piped",
+    }).output();
+
+    const output = new TextDecoder()
+      .decode(result.stdout)
+      .trim();
+
+    if (result.success) {
+      console.log(`[OK] ${label}: ${output}`);
+    } else {
+      console.warn(`[WARNING] ${label}: unavailable`);
+    }
+  } catch {
+    console.warn(`[WARNING] ${label}: not found`);
+  }
+}
+
+// Quarto installation
+await checkEnvironment(
+  "Quarto executable",
+  Deno.build.os === "windows" ? "where.exe" : "which",
+  ["quarto"]
+);
+
+await checkEnvironment("Quarto version", "quarto", ["--version"]);
+await checkEnvironment("Quarto paths", "quarto", ["--paths"]);
+
+// Bundled Deno runtime
+console.log(`[OK] Deno executable: ${Deno.execPath()}`);
+console.log(`[OK] Deno version: ${Deno.version.deno}`);
+
+// Other build dependencies
+await checkEnvironment("Node.js", "node", ["--version"]);
+await checkEnvironment("Python", "python", ["--version"]);
+await checkEnvironment("JupyterLite", "jupyter-lite", ["--version"]);
+await checkEnvironment("Git", "git", ["--version"]);
+
+console.log("=== Environment checks completed ===\n");
+
 const steps = [
   {
     name: "Node regression tests",

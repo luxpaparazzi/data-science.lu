@@ -157,6 +157,51 @@ test("editable examples distinguish syntax before and after editing", async () =
   });
 });
 
+test("browser Python examples execute with their declared packages and files", { timeout: 840000 }, async (t) => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const built = JSON.parse(await readFile("atlas/runtime/atlas-example-results.json", "utf8"));
+  const packages = new Set(["pyarrow", "polars", "seaborn", "statsmodels", "pytest", "xgboost"]);
+  const changedExamples = new Set(["lu-web-api-data-import-1", "lu-pandas-advanced-1"]);
+  const examples = atlasPages(catalog).flatMap((topic) => (topic.examples || []).map((example, index) =>
+    ({ topic, example, index }))).filter(({ example }) =>
+    example.language === "Python" && example.browser_runnable === true &&
+    (changedExamples.has(example.id) || example.required_packages?.some((name) => packages.has(name))));
+  assert.ok(examples.length, "No runnable package examples found in the catalogue");
+  for (const { topic, example, index } of examples) {
+    await t.test(`${topic.id}: ${example.id || example.title}`, async () => {
+      await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+        const anchor = example.example_anchor || example.id;
+        await open(page, `/data-atlas/${topic.id}/${anchor ? `#${encodeURIComponent(anchor)}` : ""}`);
+        const snippet = page.locator(`[data-atlas-topic="${topic.id}"] .snippet`)
+          .filter({ has: page.locator(`.copycode[data-code="${index}"]`) });
+        await snippet.waitFor({ state: "attached" });
+        const ancestors = snippet.locator("xpath=ancestor::details");
+        for (let i = (await ancestors.count()) - 1; i >= 0; i--) {
+          const disclosure = ancestors.nth(i);
+          if (!await disclosure.evaluate((element) => element.open)) await disclosure.locator(":scope > summary").click();
+        }
+        const run = snippet.getByRole("button", { name: "Run", exact: true });
+        await run.click();
+        await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 140000 });
+        const result = built[`${topic.name}\0${example.title}`];
+        assert.ok(result && !result.error, `${topic.id}: ${example.title}: no successful build result`);
+        const output = snippet.locator(".atlas-example-output");
+        const text = await output.innerText();
+        if (result.stdout?.length) assert.ok(text.includes(result.stdout[0]), `${example.title}: expected ${result.stdout[0]}, got ${text}`);
+        if (result.value) assert.ok(text.includes(result.value), `${example.title}: expected ${result.value}, got ${text}`);
+        if (result.figures?.length) {
+          assert.ok(await output.locator("img").first().evaluate((image) => image.complete && image.naturalWidth > 0),
+            `${example.title}: generated plot did not load`);
+        }
+        if (result.interactiveFigures?.length) await output.locator(".atlas-interactive-plot .js-plotly-plot").waitFor();
+        if (!result.stdout?.length && !result.figures?.length && !result.interactiveFigures?.length && !result.value) {
+          assert.ok(text.includes("Completed without text or figure output."), `${example.title}: unexpected output: ${text}`);
+        }
+      });
+    });
+  }
+});
+
 for (const [label, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["mobile", { width: 390, height: 844 }],
@@ -189,9 +234,82 @@ for (const [label, viewport] of [
       assert.equal(await page.locator(`[data-atlas-topic="${id}"] .atlasEnding`).count(), 1);
     });
   });
+
+  test(`all catalogue chapter endings and resources render on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const endings = atlasPages(catalog).filter((entry) => entry.chapter_end);
+      let subjects = 0;
+      for (const ending of endings) {
+        await open(page, `/data-atlas/${ending.id}/`);
+        const recap = page.locator(`[data-atlas-topic="${ending.id}"] .atlasEnding`);
+        const expected = ending.study_topics || ending.gap.topics;
+        assert.equal(await recap.count(), 1);
+        assert.equal(await recap.locator(".recapTopic").count(), expected.length);
+        const resources = recap.locator(".recapTopic > details[data-tech='External resources']");
+        assert.equal(await resources.count(), expected.length);
+        assert.equal(await resources.evaluateAll((items) => items.filter((item) => item.open).length), 0);
+        subjects += expected.length;
+      }
+      assert.equal(endings.length, 14);
+      assert.equal(subjects, 69);
+    });
+  });
 }
 
+test("project stages restore direct examples and browser history", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const pages = atlasPages(catalog);
+    const match = catalog.applied_project.stages.flatMap((stage, index) =>
+      stage.examples.map((step) => ({ index, step }))).find(({ step }) =>
+      pages.find((item) => item.id === step.subject)?.examples?.some((example) =>
+        example.id === step.example && example.visibility === "project-or-direct"));
+    assert.ok(match, "A project-only example is needed for this check");
+    await open(page, `/data-atlas/${catalog.applied_project.overview}/`);
+    const project = page.locator(".stageProject");
+    await project.locator(":scope > summary").click();
+    await project.locator("select[data-project-stage]").selectOption(String(match.index));
+    const panel = project.locator(`#stagePanel${match.index}`);
+    assert.ok(await panel.isVisible());
+    await panel.locator("details > summary").click();
+    await panel.locator(`a[href$="#${match.step.example}"]`).click();
+    await page.waitForURL(`**/data-atlas/${match.step.subject}/#${match.step.example}`);
+    const target = page.locator(`#${match.step.example}`);
+    await target.waitFor({ state: "visible" });
+    assert.equal(await target.locator("xpath=ancestor::div[contains(@class,'directSample')]").count(), 1);
+    await page.goBack();
+    await page.waitForURL(`**/data-atlas/${catalog.applied_project.overview}/#stagePanel${match.index}`);
+    await page.locator(`#stagePanel${match.index}`).waitFor({ state: "visible" });
+    assert.equal(await project.locator("select[data-project-stage]").inputValue(), String(match.index));
+  });
+});
+
 for (const name of ["chromium", "firefox"]) {
+  test(`${name}: catalogue demo labels survive language preferences`, async () => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const labels = [catalog.applied_project.demo_page, ...catalog.demo_pages]
+      .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
+      .map((item) => item.menu_title || item.name);
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      for (const language of ["en", "fr", "de"]) {
+        await withPage(name, viewport, async (page) => {
+          await page.addInitScript((value) => localStorage.setItem("site-language", value), language);
+          const response = await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+          assert.equal(response.status(), 200);
+          const toggle = page.locator(".navbar-toggler");
+          if (await toggle.isVisible()) await toggle.click();
+          const menu = page.locator("#nav-menu-demos");
+          await menu.click();
+          const links = menu.locator("..").locator(".dropdown-menu a.dropdown-item");
+          assert.deepEqual((await links.allTextContents()).map((text) => text.trim()), labels);
+          assert.ok(await links.first().isVisible());
+          assert.equal(new URL(await page.locator(".demo-home-link").getAttribute("href"), origin).pathname, "/demos/");
+        });
+      }
+    }
+  });
+
   test(`${name}: direct topic, automatic orientation and rapid navigation`, async () => {
     await withPage(name, { width: 1600, height: 900 }, async (page) => {
       await open(page, "/data-atlas/python-overview/");
@@ -245,7 +363,19 @@ for (const name of ["chromium", "firefox"]) {
           label === "mobile" ? "/portrait/python_basics.svg" : "/tools-graphs/python_basics.svg");
         const toggle = page.locator(".navbar-toggler");
         if (await toggle.isVisible()) await toggle.click();
+        await page.locator("#nav-menu-the-data-atlas").click();
+        const atlasLinks = page.locator("#nav-menu-the-data-atlas").locator("..").locator(".dropdown-menu a.dropdown-item");
+        assert.deepEqual(await atlasLinks.evaluateAll((links) => links.map((link) =>
+          [link.textContent.trim(), new URL(link.href).pathname])),
+        catalog.site_atlas_menu.map((item) => [item.label, `/data-atlas/${item.targets[0]}/`]));
+        assert.ok(await atlasLinks.first().isVisible(), "Atlas dropdown must be visible");
         await page.locator("#nav-menu-demos").click();
+        const demos = await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item")
+          .evaluateAll((links) => links.map((link) => [link.textContent.trim(), new URL(link.href).pathname]));
+        assert.deepEqual(demos, [catalog.applied_project.demo_page, ...catalog.demo_pages]
+          .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
+          .map((item) => [item.menu_title || item.name, item.public_path]));
+        assert.ok(await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
         await page.locator('nav[aria-label="Site"] a[href*="/demos/luxembourg-population/"]').first().click();
         await page.waitForURL("**/demos/luxembourg-population/**");
         assert.ok(await page.locator('iframe[title="Luxembourg Population demo"]').isVisible());
@@ -254,15 +384,8 @@ for (const name of ["chromium", "firefox"]) {
         await page.locator("#nav-menu-tools").click();
         const tools = await page.locator("#nav-menu-tools").locator("..").locator(".dropdown-menu a.dropdown-item")
           .evaluateAll((links) => links.map((link) => [link.textContent.trim(), new URL(link.href).pathname]));
-        assert.deepEqual(tools, [
-          ["Python", "/data-atlas/python-overview/"],
-          ["Databases", "/data-atlas/sql-overview/"],
-          ["JS for dataviz", "/data-atlas/javascript_visualisation/"],
-          ["Git", "/data-atlas/git-overview/"],
-          ["Web Publishing", "/data-atlas/publishing-overview/"],
-          ["Home Assistant", "/data-atlas/home_assistant/"],
-          ["Tool Directory", "/data-atlas/other-tools/"],
-        ]);
+        assert.deepEqual(tools, catalog.site_tools_menu.map((item) => [item.label, `/data-atlas/${item.target}/`]));
+        assert.ok(await page.locator("#nav-menu-tools").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
         await page.locator('nav[aria-label="Site"] a[href*="/data-atlas/python-overview/"]').first().click();
         await page.waitForURL("**/data-atlas/python-overview/**");
       });
@@ -295,6 +418,20 @@ for (const name of ["chromium", "firefox"]) {
       const pages = atlasPages(catalog);
       for (const source of pages.filter((entry) => entry.section_topic_aliases?.length)) {
         for (const fragment of source.section_topic_aliases) {
+          const route = catalog.supplementary_routes?.[fragment];
+          if (route?.source === source.id) {
+            await page.waitForLoadState("networkidle");
+            await page.goto(`${origin}/data-atlas/${source.id}/?source=bookmark#${fragment}`);
+            await page.waitForURL(`**/data-atlas/${route.destination}/?source=bookmark${route.fragment ? `#${route.fragment}` : ""}`);
+            continue;
+          }
+          const alias = catalog.further_aliases?.[fragment];
+          if (alias) {
+            await page.waitForLoadState("networkidle");
+            await page.goto(`${origin}/data-atlas/${source.id}/?source=bookmark#${fragment}`);
+            await page.waitForURL(`**/data-atlas/${alias}/?source=bookmark`);
+            continue;
+          }
           const owner = pages.find((entry) => entry.study_topics?.some((topic) => topic.id === fragment));
           assert.ok(owner, `Missing owner for ${fragment}`);
           await page.waitForLoadState("networkidle");

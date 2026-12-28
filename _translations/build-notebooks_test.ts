@@ -10,6 +10,8 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const catalog: {
     site_atlas_menu: { targets: string[] }[];
     site_tools_menu: { target: string }[];
+    applied_project: { demo_page: { id: string; public_path: string } };
+    demo_pages: { id: string; public_path: string }[];
     chapters: {
       id: string;
       landing_page: { id: string };
@@ -29,8 +31,14 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
       JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Existing website navigation must remain intact");
   }
-  if (!/# BEGIN ATLAS DIRECTORIES[\s\S]*- text: Demos[\s\S]*- href: demos\/index\.qmd[\s\S]*- text: Studies[\s\S]*- href: studies\/index\.qmd[\s\S]*# END ATLAS DIRECTORIES/.test(config)) {
-    throw new Error("Demos and Studies navigation must list the overview pages and public study");
+  const demoMenu = config.match(/- text: Demos\s+menu:([\s\S]*?)\n\s+- text: Studies/)?.[1];
+  const demos = demoMenu ? [...demoMenu.matchAll(/href:\s*"?([^"\s]+)"?/g)].map((match) => match[1]) : [];
+  const expectedDemos = [catalog.applied_project.demo_page, ...catalog.demo_pages]
+    .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
+    .map((item) => item.public_path);
+  if (JSON.stringify(demos) !== JSON.stringify(expectedDemos) ||
+      !/- text: Studies[\s\S]*- href: studies\/index\.qmd[\s\S]*# END ATLAS DIRECTORIES/.test(config)) {
+    throw new Error("Demos and Studies navigation must follow the catalogue and retain the studies overview");
   }
   for (const prefix of ["", "fr/", "de/"]) {
     const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population/index.qmd`, import.meta.url));
@@ -515,6 +523,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       inserted: null as null | { href: string; textContent: string },
       before(element: { href: string; textContent: string }) { this.inserted = element; },
       contains(target: object) { return target === this; },
+      closest() { return null; },
       focus() { this.focused = true; },
       click: () => {},
       classList: {
@@ -647,7 +656,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.experiments.label.textContent !== "Tests" ||
       frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population/" ||
       frenchPage.population.label.textContent !== "Population luxembourgeoise (BI)" ||
-      frenchPage.demoDropdown.inserted?.href !== "https://example.com/demos/index.html" ||
+      frenchPage.demoDropdown.inserted?.href !== "https://example.com/demos/" ||
       frenchPage.demoDropdown.inserted?.textContent !== "Démos" ||
       frenchPage.demoDropdown.attributes.get("aria-label") !== "Ouvrir le menu Démos" ||
       frenchPage.study.href !== "https://example.com/studies/luxembourg-population/" ||

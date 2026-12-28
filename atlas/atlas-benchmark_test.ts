@@ -51,13 +51,41 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   }
   has(html, `/data-atlas/${demo.benchmark}/`);
   const related = found.filter((item) => item.benchmark_link);
+  const copy = structuredClone(catalog);
+  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(copy);
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
-    has(output, link(item.benchmark_link.target, item.benchmark_link.label));
     has(output, `data-viewer="/${item.benchmark_link.viewer}"`);
+    has(output, esc(item.benchmark_link.summary));
+    if (output.includes("<a ") || output.includes(" · <details")) throw new Error("Redundant related benchmark prompt");
+    if (!item.inline_links.some((entry: { target: string; text: string }) =>
+      entry.target === item.benchmark_link.target && entry.text === item.benchmark_link.label)) {
+      throw new Error("Missing contextual methodology link");
+    }
+    const assembled = renderer.render(item.id);
+    const methodLink = `href="/data-atlas/${item.benchmark_link.target}/">${esc(item.benchmark_link.label)}</a>`;
+    if (assembled.split(methodLink).length !== 2) throw new Error(`Benchmark method must be linked once: ${item.id}`);
     if (!(await Deno.stat(`assets/data_atlas/${item.benchmark_link.viewer}`)).isFile) throw new Error("Missing benchmark viewer");
   }
   if (benchmarkMarkup({}, link) !== "") throw new Error("Unexpected empty topic output");
+});
+
+Deno.test("catalogue benchmark and lab panels use the normal closed disclosure", () => {
+  const copy = structuredClone(catalog);
+  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(copy);
+  const panels = renderer.pages.flatMap((page: { id: string }) =>
+    [...renderer.render(page.id).matchAll(/<details class="fold atlasBenchmark"[^>]*>/g)].map((match) => match[0]));
+  const expected = renderer.pages.reduce((count: number, page: {
+    benchmark?: unknown; benchmark_link?: unknown; duckdb_benchmark?: unknown;
+    implementation_sections?: { panel?: string; additional_panels?: unknown[] }[];
+  }) => count + Number(Boolean(page.benchmark)) + Number(Boolean(page.benchmark_link)) +
+    Number(Boolean(page.duckdb_benchmark)) + (page.implementation_sections ?? [])
+      .reduce((sum, section) => sum + Number(Boolean(section.panel)) + (section.additional_panels?.length ?? 0), 0), 0);
+  if (panels.length !== expected || panels.some((panel: string) => /\sopen(?:[ =>])/.test(panel))) {
+    throw new Error(`Expected ${expected} closed benchmark and lab panels, got ${panels.length}`);
+  }
 });
 
 Deno.test("benchmark preserves the separate measurements, notes, methodology and downloads", async () => {

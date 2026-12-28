@@ -99,16 +99,12 @@ website:
       # BEGIN ATLAS DIRECTORIES
       - text: Demos
         menu:
-          - href: demos/index.qmd
-            text: All demos
           - href: "/demos/luxembourg-population/"
             text: "BI Dashboard Publishing"
           - href: "/demos/luxembourg-population-ds-ml/"
             text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
             text: "Data Exploration Tools"
-          - href: experiments.qmd
-            text: Testing
       - text: Studies
         menu:
           - href: studies/index.qmd

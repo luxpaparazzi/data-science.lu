@@ -60,15 +60,21 @@ def check(file, base, expected):
         wanted = [(text, norm(url)) for text, url in entries]
         if matches != [wanted]:
             raise SystemExit(f'{file}: {name} expected once {wanted}, got {matches}')
-    print(f'{file} · Tools, Demos and Studies OK')
+    print(f'{file} · Data Atlas, Tools, Demos and Studies OK')
 
 if __name__ == '__main__':
     root = Path(sys.argv[1] if len(sys.argv)>1 else '_site')
     data = json.loads(Path('assets/data_atlas/infographics.json').read_text(encoding='utf-8'))
-    demos = [data['applied_project']['demo_page'], *data['demo_pages']]
+    demos = []
+    seen = set()
+    for item in [data['applied_project']['demo_page'], *data['demo_pages']]:
+        if item['id'] not in seen:
+            demos.append(item)
+            seen.add(item['id'])
     expected = {
+        'The data atlas': [(item['label'], '/data-atlas/'+item['targets'][0]) for item in data['site_atlas_menu']],
         'Tools': [(item['label'], '/data-atlas/'+item['target']) for item in data['site_tools_menu']],
-        'Demos': [('All demos','/demos/')] + [(item.get('menu_title') or item['name'], item['public_path']) for item in demos] + [('Testing','/experiments.html')],
+        'Demos': [(item.get('menu_title') or item['name'], item['public_path']) for item in demos],
         'Studies': [('All studies','/studies/')] + [(item.get('menu_title') or item['name'], item['public_path']) for item in data['study_pages']]
     }
     for path in ('index.html','demos/index.html','studies/index.html'):

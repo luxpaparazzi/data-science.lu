@@ -27,8 +27,13 @@ export function createStaticAtlasRenderer(catalog) {
     `<a${className ? ` class="${escape(className)}"` : ""}${fragment ? " data-atlas-example" : ""} href="${escape(topicUrl(topic.id) + (fragment ? `#${encodeURIComponent(fragment)}` : ""))}">${escape(label ?? topic.name)}</a>`;
   const exampleLink = (topic, id, label) =>
     `<a data-atlas-example href="${escape(topicUrl(topic.id))}#${escape(encodeURIComponent(id))}">${escape(label)}</a>`;
-  const artTopicUrl = id => fragmentOwners.has(id)
-    ? `${topicUrl(fragmentOwners.get(id).id)}#${encodeURIComponent(id)}` : topicUrl(id);
+  const artTopicUrl = id => {
+    const route = catalog.supplementary_routes?.[id];
+    if (route) return topicUrl(route.destination) + (route.fragment ? `#${encodeURIComponent(route.fragment)}` : "");
+    if (!byId.has(id) && !fragmentOwners.has(id) && catalog.further_aliases?.[id]) return topicUrl(catalog.further_aliases[id]);
+    return fragmentOwners.has(id)
+      ? `${topicUrl(fragmentOwners.get(id).id)}#${encodeURIComponent(id)}` : topicUrl(id);
+  };
   const presentation = presentationFor(catalog, artTopicUrl);
   const { art } = createAtlasArt({ catalog, byId, topicUrl: artTopicUrl, eager: true });
   const renderer = createAtlasRenderParts({

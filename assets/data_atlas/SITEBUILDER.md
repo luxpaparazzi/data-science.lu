@@ -1,67 +1,41 @@
-# Data Atlas · Sitebuilder
+# Atlas v300 · Website integration supplement
 
-## v299 editorial and navigation rules
+Use the website repository’s root AGENTS.md as the permanent baseline. This supplement covers the Atlas changes only. Work from the read-only assets/data_atlas/ directory. Preserve newer website fixes. If v299 is already integrated, verify its behaviour and apply only missing changes.
 
-Keep one AGENTS.md and one SITEBUILDER.md at the Atlas root. The Atlas owns content, identifiers, examples, references, figures and the standalone preview. The sitebuilder owns the production templates, styling, routing and interactions. Preserve later sitebuilder fixes and merge by behaviour. Never copy a complete older site renderer over the current host.
+## This update
 
-For each chapter ending, first compare the proposed subject with existing explanations, case studies and tools. Keep a distinct extension only if it answers a new technical question. Limit each entry to two to five explanatory sentences and one first reference in a closed External resources disclosure. Explain where to begin. Place product documentation with the actual operation or directory entry. Check prerequisites, language, access and product identity. Do not equate retrieval failure with a dead link. Protect former fragments through supplementary_routes and further_aliases. Never point an old product bookmark at an unrelated new concept.
+1. Read infographics.json and refresh the affected static pages, client data, highlighted snippets, runnable flags and results together. Keep the existing IDs, original indices, anchors, URLs, dates and blog eligibility. Do not repair supplied code or expected results locally. Report the example ID, runtime, expected and actual output together if they disagree.
+2. Check the revised STATEC diagnostics, Pandas pivot and melt, PyArrow, Polars scan, DuckDB Parquet totals and updated saved results. Check newly enabled Python examples through the website worker, including PyArrow, Seaborn, statsmodels and pytest. Preserve the existing package loader, exact file paths, assertion strength and browser load consent. Regenerate stale caches from current sources. The catalogue now uses Pyodide output for the fixed-split XGBoost result.
+3. Use the existing consolidated integration workflow once. Test each new or changed runnable example through the website. Include affected dependants of a shared change. Reuse valid results for unchanged inputs. Retry only the affected scope after a fix. Follow the root manual for progress, manual preview and commit readiness. Leave Git operations to the owner.
 
-Before adding a case, identify the unresolved concept, the minimum input, the operation, the result the reader can check and what that result permits them to conclude. Prefer an inline illustration for one short contrast. Where a tool already demonstrates the point, use its output. Only add an Examples disclosure for a calculation or comparison that needs the space. Preserve Behind Data-Science.lu as visible content. Keep comparisons, uncertainty, denominators and dates explicit. Keep plots before other code in each group. A linked project calculation may remain available directly without repeating it on the chapter page.
+## Navigation and import boundaries
 
-Use one native selector for a mutually exclusive choice with many options. Use compact inline links for one to three code destinations and a closed Python examples list for four or more. Retain every original code anchor. Benchmark panels follow the ordinary closed Examples appearance. Explain the measurement in a sentence and link the method on its relevant words. Avoid a separate prompt, separator or second launch control.
+The sitebuilder owns the main navigation, responsive behaviour, homepage, directory cards and Quarto templates. Use the existing site generator. Catalogue fields site_atlas_menu and site_tools_menu supply Atlas destinations. Preserve unrelated host links. Never overwrite the entire menu or require supplier markers. Use reading_order and tools_navigation for the Atlas sidebar, including Tools. Keep subordinate entries there. Use short menu_title labels with name as fallback. Retain descriptive seo.title values.
 
-## Required host merge for v299
+Combine applied_project.demo_page with demo_pages once by ID for both the Demos menu and overview. Use study_pages for Studies. Verify the following links in the rendered desktop and phone navigation.
 
-1. Merge the assets and regenerate both catalogue consumers, static and dynamic. Preserve local changes. Keep the existing canonical paths, long SEO titles and publication dates. Run the existing directory generator on the Quarto project. Check actual desktop and phone menus after render, including the seven top-level Tools entries and technical Demo names. Do not add a footer link to All Atlas topics.
-2. Use example_placement and the supplied text. Inline examples already appear in explanation paragraphs. Render narrative cases through the shared presenter. Do not reinsert retired illustrations, old product cards or additional example wrappers. Each recap has its own subjects and only one external link per subject. Time Series uses study_topics on the final topic. Use the existing chapter_end rendering rather than a second footer.
-3. In both resolvers map the previous page and fragment via supplementary_routes before looking up a retired subject. Retain fragments for transfers to another recap. Resolve former items without a fragment to the specified core topic. The project-or-direct sample flag preserves code for old URLs, project links and the gallery. Suppress these samples on ordinary visits and unhide the sample and parent group before scrolling or restoring focus. Retain original example indices in runner data and rebuild example outputs. See example-groups.js, atlas-reader.js and website-changes/atlas/presentation.mjs.
-4. Replace the stage tab row with the Stage selector and adjacent previous and next controls. Retain stagePanel0 through stagePanel7, restore the selected stage after a return from one of the 36 examples and preserve browser history. Resolve the nine tool_overview_html fragment links with the host resolver. Keep all four chart tasks, the three libraries per task and the original source URLs.
-5. Merge the changes to the Data Exploration Tools toolbar and the population demos. Preserve tool, dataset, method, analysis, place, year, model, threshold and map state. Keep the SQL loading gate. Retain the three compact SQL views. Keep the two contextual links beneath the JS and Parquet reports. Rebuild generated reports from the corrected template without restoring old controls.
-6. Review website-changes/atlas/v299-benchmark.patch against atlas/runtime/atlas-benchmark.js. Apply the related branch only. In atlas/runtime/atlas-render-parts.js render the method anchor through inline_links once. Merge the related-block assertions from atlas-benchmark_test.ts into the host test. Check the assembled paragraph contains exactly one link to parquet_dashboard_performance. No dangling middle dot. Keep the viewer closed until opened, preserve its size confirmation, IDs and data-viewer, and do not replace the publishing overview link. Give all 17 benchmark and lab summaries the ordinary disclosure appearance. Remove conflicting custom green summary and chevron rules in host styles.
-7. Test a rendered desktop page and phone page for all seven affected chapter contexts. Confirm 14 endings, 69 entries and 69 closed resource blocks. Check Papermill (Jupyter) from the directory, a redirected old bookmark, an imported forecast subject, the project, a plot and both demos. The audit HTML is private and does not belong in the site.
+| Menu | Label | Public route |
+| --- | --- | --- |
+| Demos | BI Dashboard Publishing | /demos/luxembourg-population/ |
+| Demos | ML Forecasting & Validation | /demos/luxembourg-population-ds-ml/ |
+| Demos | Data Exploration Tools | /demos/self-service-bi/ |
+| Studies | Luxembourg Population | /studies/luxembourg-population/ |
 
-Keep menu labels and H1s short. Use the full descriptive `seo.title` in the HTML title, including JavaScript for Data Visualisation and Web Publishing for Data Reports and CMS Integration. For Demos use `menu_title` (fallback `name`) in navigation and directory cards. Regenerate the Quarto menu before rendering. Replace legacy hand-written demo entries. Keep Luxembourg Population under Studies. Use **Examples** for cases and **Project · Luxembourg Population** for the eight-stage project. Write as a reference. Explain what each example shows and keep interaction optional. Preserve technical keys such as `worked_example`, existing `?exercise=` links, original source titles and terms for physical activity.
+Integrate all three demos inside the main website shell with working navigation and return links on localhost and production. Keep the Data Exploration Tools guide in the Atlas. The interactive demo must open from its existing Demos entry. Avoid duplicate headers and share controls.
 
-## Atlas integration
+Apply the root import rules to rendered output too. Use catalogue and metadata inputs, educational assets, data, approved demos, studies, labs, licences and their dependencies. Exclude root reader, blog and comparison files, author scripts, instructions, internal previews, templates/, website-changes/, quality-checks/ and release-history/ from automatic publication. Match root exclusions only at the root. Review demo assets selectively. Trace existing consumers before replacing dependencies. Never bulk-copy the Atlas or install supplied patches. Keep production CSS, JavaScript, components and tests site-owned. Leave the offline reader and supplier QA to the author.
 
-Merge into the current site branch. Retain newer host fixes, including editor behaviour, translations, routing, sharing and process timeouts. The ZIP is the Atlas source plus integration files. The host Quarto project owns the published templates and menus.
+## Existing integration requirements from v299
 
-1. Update `assets/data_atlas/` from this release. Keep this single root guide. Remove obsolete tracked demo and study copies of SITEBUILDER.md after preserving any host additions. Never replay the old patches.
-2. Merge `website-changes/atlas/presentation.mjs` into `atlas/`. Use `presentationFor(catalog, resolveTopic)` in static rendering. Pass your canonical route resolver. Load the same `example-groups.js` in the browser. Use `AtlasPresentation.context(catalog, resolveTopic, item => item.public_path)` for dynamic rendering. Call `ending(record, parentChapter, resourceBody)` once per chapter_end record. Supply the contents of the resource panel including product access, without a second heading or disclosure. Render the Time Series ending after its normal topic. Keep the existing date policy.
-3. Use `narrative(worked_example)` for presentation=narrative. Remove any hardcoded linked role grids. Preserve other illustrations and the project selector. Generate code panels with `code(page, (example, index, group) => renderSnippet(example, index, group))` in the static template. Use `groupAtlasExamples` in the interactive template. Keep .claims, .exampleCode and data-tech attributes on details.fold. Apply `AtlasPresentation.orderPanels(pageElement,catalog)` per topic after inserting content.
-4. Merge `website-changes/assets/atlas-presentation.css` after existing styles in both readers, adapting #content to the reader root. Load split-view.js in the reader before installing the examples controller. Merge the compact toolbar, risk selector and explorer footer changes from `website-changes/assets/atlas-examples.js`. Remove download creation in the static generator too. Keep one split toolbar per editor. For risk_groups, attach `AtlasPresentation.installGroups(header,example)` after the saved result and editor exist, using the .atlasSplit, .codehead, .snippet, .savedOutput and .interpretation structure of atlas-reader.js. Connect the selected source to Copy, Edit, Run and Reset. Keep the browser runtime and existing safety checks.
-5. Apply both navbar replacements and both demo wrappers below. Run the menu generator **before** rendering. Validate the built output. A change to the Atlas sidebar alone cannot update the global navigation.
-6. Compare the rendered hospital case, ds_machine_learning, data-science-further, Time Series and both demos with index.html at desktop and mobile widths. Run the supplied presentation and example-groups Node tests and quality-checks/verify-presentation.py on the package. Check both direct page loads and client-side navigation in the host.
+- Use example_placement and worked_example.display. Keep inline illustrations inline and narrative cases in the shared presenter. Show Behind Data-Science.lu directly. Use chapter_end with one collapsed formula recap where applicable and study_topics on the final Time Series topic. Keep one closed External resources disclosure per supplementary subject.
+- Resolve supplementary_routes before retired subjects in both resolvers. Preserve fragments and further_aliases. Keep project-or-direct examples available from old links, gallery and project. Reveal ancestors before focus or scrolling. Preserve stagePanel0 through stagePanel7, stage selection on return, browser history and all original example anchors.
+- Render tool_overview_html links through the normal resolver. Preserve the four chart tasks, three libraries per task and source URLs. Use one native selector for many choices, inline links for up to three code destinations and a closed list for larger groups.
+- Style benchmark and lab summaries like other closed examples. Render the inline_links method anchor to parquet_dashboard_performance exactly once. Keep the publishing overview link, size confirmation, viewer ID and data-viewer. Remove dangling separators. Keep the viewer unloaded until requested.
+- Check affected routes, redirects, project links, gallery and responsive layout against the catalogue. Never give visitors downloadable code samples, bundles or companion SQL. Preserve inline source, Copy, explorer links, runtime files and approved image sharing.
 
-## Chapter endings and examples
+## Technical reference for affected components
 
-Use **Recap of <chapter name> and new adventures** at the end of each established major chapter or group with a `chapter_end` record. Keep the existing route and former Further Reading aliases. Use **Recap and new adventures** in its local menu. Keep the Time Series ending on the last topic. No additional public pages.
-
-1. **Chapter recap** explains the method, assumptions, calculations or limits in technical language. Link relevant keywords in the prose. Each chapter needs its own explanation.
-2. Place the single collapsed **Formula recap** here when `chapter_end.formula_numbers` is populated. These are one-based indices into the parent chapter’s `formula_summary.rows`. Use the original row ID and source link. Never append a second table after the previous lesson.
-3. **Explore other Atlas chapters and Demos** explains the relationship with other methods and identifies a specific comparison available in a demo. Keep all query parameters and fragments.
-4. **Subjects not currently covered in the DataAtlas** introduces the supplementary catalogue. Use distinct pale H2 bands with a teal left rule for the three sections, smaller uppercase teal H3 category headings with a fine horizontal rule, then indented H4 subject titles, short paragraphs and one closed External resources disclosure per subject. No category counts, extra Examples panels or link strips.
-
-For narrative cases use the actual inputs, method, result and limits. Retain the contextual destinations on short phrases. Do not reproduce the old diagram as a row of linked headings or full-card targets. Preserve the hospital comparison, hospital trial denominators and uncertainty. Keep the population project calculations and all eight stages accessible.
-
-Group samples by `example_groups`, preserving stable IDs and original indices. Show the question and short explanation above the light code and result panes. Use one compact toolbar, draggable and keyboard-adjustable divider, independent pane controls and full screen. Keep Setup closed, display the interpretation with the output and put unobtrusive data explorer references below. Keep files available to the runtime without download controls. Label saved outputs accurately. Never run a heavy engine merely by expanding a panel.
-
-## Site menus and population demo sidebar
-
-Merge the population sidebar and the outstanding site menus together. Keep local fixes, deployment settings and unrelated pages. This is the only integration guide. Remove any obsolete nested copies.
-
-1. Merge changes to `Demo-Luxembourg-Population/demo.js`, `demo.css`, `source/compare.html` and `compare-parquet.html`. Keep both existing report routes and the shared split controls. Merge `website-changes/assets/population-demo.js` into `assets/population-demo.js` so the iframe uses the available height below the site navbar. Keep host-specific editor, sharing, notebook and timeout corrections. Scope legacy top-bar styling in population-demo-frame.css away from body.demoShell. Remove duplicate page titles and horizontal method bars. Keep one sidebar inside the frame.
-2. Merge `website-changes/atlas/build-directories.mjs` into `atlas/build-directories.mjs`. Replace only stale navbar blocks in the host `_quarto.yml`. Use the marked blocks from `website-changes/atlas/tools-menu.yml` and `website-changes/atlas/directories.yml`. Keep each marker pair once. Remove duplicate hand-written menus, including stale overrides. Preserve existing unrelated navigation and translations. Regenerate localised menus through the host pipeline.
-3. At the host root run `node atlas/build-directories.mjs` before Quarto reads its configuration. Render the site. Copy `website-changes/atlas/check-rendered-menus.py` into `atlas/` and run `python -B atlas/check-rendered-menus.py _site` against the English output. Resolve stale or duplicated output in the source. Check the actual desktop and phone dropdowns, directory cards and destinations. Check that the host displays both sidebar demos without a second header, clipped content or double scrolling. The catalogue and generated YAML alone do not prove integration.
-4. Keep #present as the entry point. Workspace choices include Code and results (view=both), Examples (view=examples), Full report (view=result) and the method-specific source pane (view=code). Retain saved notebook controls and consent gates. Direct JavaScript method links without settings start split. Check all five methods in both demos, including sidebar collapse, mobile drawer, pane resizing, exit from full screen, browser Back, sharing and retained filters. Test the Python and SQL reports as well as edited JavaScript. Avoid reintroducing CSV exports when regenerating comparisons.
-
-See [population demos and study](#population-demos-and-study), [JupyterLite](#rebuilding-reports-and-jupyterlite), [acceptance checks](#population-acceptance-checks), [benchmarks](#embedded-benchmark-behaviour) and the [demo template](#full-demo-template).
-
-Keep the Atlas backend-free on [Quarto and GitHub Pages](https://quarto.org/docs/publishing/github-pages.html). This guide overrides historical notes and conflicting reader defaults.
-
-## Reader and navigation contract
-
-Use `site_tools_menu` for the main site’s seven Tools entries in order. Python, Databases, JS for dataviz, Git, Web Publishing, Home Assistant and Tool Directory. Keep subtopics in the Atlas sidebar. Leave the main Data Atlas destinations and the separate Demos and Studies menus intact.
+Use only the sections relevant to the change. These describe behaviour to preserve. They do not request additional rebuilds, data preparation or repeat tests.
 
 After the essential explanation, use `reader_order` for chapter panels. Claims / Citations → Examples or Project → Plots — Luxembourg Population → Python — Luxembourg Population → More plots → More Python examples → SQL — Luxembourg Population → More SQL examples → More code — <language> → Tools → External resources. Omit empty panels. Close panels initially and respect explicit reader settings. Keep nested controls with their parent and open ancestors on direct links. Use the summary as the sole title. Keep all primary explanations and diagrams visible. Behind Data-Science.lu is the only expanded case, with one heading and no disclosure. Give a case real inputs, a result and a limit on its interpretation.
 
@@ -71,94 +45,9 @@ For Project · Luxembourg Population, render one closed disclosure with a labell
 
 Keep the dark page header. Use a light background, readable dark text and restrained accents in embedded landscape and narrow diagrams, including internal heading bands. Preserve chart encodings and hotspots. Keep standalone social, Pinterest and share assets separate.
 
-### Host integration
-
-Merge the panel logic into `atlas/runtime/atlas-render-parts.js` and the file-control changes from `website-changes/assets/atlas-examples.js` into `atlas/runtime/atlas-examples.js`. Pass `explorer_views` through to each example. Preserve newer editor and timeout changes in the host. Copy the current generator into atlas/build-directories.mjs. Replace only the old Tools navbar entry with the marked block from website-changes/atlas/tools-menu.yml. Run `node atlas/build-directories.mjs` before Quarto. Keep both marker pairs. Merge the reader logic into static and interactive host templates, including the project data, method tools, nested links, disclosure ordering and updated SVG paths. Map explorer links to /demos/self-service-bi/ and keep their query. Preserve the existing sidebar and routing fixes. Verify the seven destinations, eight tabs, 36 example links, closed recaps, one source disclosure per Further Reading subject and light diagrams at desktop and mobile widths. Do not reapply old patches.
-
-## Existing v295 integration baseline
-
-Merge the changes into the host templates before rendering Quarto. Preserve working sitebuilder corrections. Historical patches describe older releases. Do not replay them over the current reader. Compare the rendered site with the package’s `index.html`.
-
-1. Apply the hierarchy below to desktop, mobile, static HTML and dynamic navigation. The Atlas header and its eight main destinations stay intact. Retain the sequence Fundamentals → History → Data Disciplines / Overview → Comparing CS, DS and DE.
-2. Run `node atlas/build-directories.mjs` at the host root before Quarto. The script updates the marked Tools and directory blocks in `_quarto.yml`. If either marker pair is absent, install the corresponding marked block in place of its legacy equivalent. The supplied `website-changes/atlas/directories.yml` shows the exact generated menu. Preserve other menu items and check the rendered menu text.
-3. Publish `/data-atlas/home_assistant/`. Deploy `metadata/aliases/integrating_sensor_data.html` at the old path as index.html. Preserve search and hash. Resolve old Time Series fragment URLs using `section_topic_aliases` and the owning `study_topics` record. Keep the latter at the end of Time Series. Do not add a page.
-4. Use the same chapter disclosure component for all 69 retained subjects, including the three Time Series entries. Put product access details and documentation inside the resource disclosure. Preserve free and paid labels, provider names and annotations. Render only populated columns. Avoid rendering supplementary examples or demo links twice when enhancing static HTML.
-5. Check 14 chapter endings, 13 populated formula panels and 188 row links, the Tools chevrons, old Home Assistant bookmarks, the Data Science introduction and the forecasting notebook destination. Verify the 31 distinct demo configurations on rendered pages. Keep the existing large-runtime consent gates, publication dates, blog and IndexNow behaviour intact.
-
-Use the catalogue’s `tools_navigation` to group existing records. In Tools, keep Overview, Python, Databases, JS for Data Visualisation, Git, Web Publishing, Home Assistant and Tool directory in that order. Databases opens `sql-overview` and contains SQL with its subtree, then DuckDB with its sections. JS for Data Visualisation opens `javascript_visualisation` and contains Intro (the same page), D3.js, Chart.js and Plotly.js, then Data Exploration Tools. Preserve section anchors. Render each page once. Group labels navigate and separate chevrons expand children.
-
-Keep the Demos menu and cards in sync with `menu_title`. Use BI Dashboard Publishing, ML Forecasting & Validation and Data Exploration Tools. Keep the underlying demo paths and settings. Name the dataset on the page. Home Assistant uses `home_assistant` and demonstrates data collection, measurement units, missing observations and analysis. Name verified products with links to their technical documentation. Label simulated readings.
-
-Use `inline_links` on relevant phrases, including a target chapter with a subject anchor. Distinguish `demo_context.placement` values. Place `prose` inside the technical explanation before any case. Group `example` links in the relevant optional case with descriptive text. Preserve every query string and fragment. Keep any `supplementary_examples` in the owning main chapter, never under a Further Reading subject. Show essential formulas inline. Close every formula recap by default and link each row label to its source. A direct row link opens its recap.
-
-## Reader changes
-
-Match the sitemap date using editorial.sitemap_lastmod_on when present and editorial.last_major_update_on otherwise. Omit the date and separator for an empty value. Use DD.MM.YYYY and regular 0.75rem text with sufficient contrast, right aligned where possible and below on mobile. Preserve heading focus for assistive technology and visible keyboard focus for all controls. Remove stale injected headings during hydration. Apply the same rules in translated wrappers.
-
-Use `reading_order` for continuous reading, menu order and the first page. Resolve each ID once from the source records. Data Fundamentals opens the Atlas. History follows, then Data Disciplines / Overview, then Comparing CS, DS and DE. Keep the root overview in this position only. The site label opens Fundamentals and its chevron opens the eight links. Indent Overview like its siblings. Only expandable groups have arrows.
-
-Use `worked_example.display` and section `collapsed` to distinguish optional cases from direct illustrations. Readers must understand the main text with all optional material closed. Keep the hospital case and Luxembourg project separate. Use the single project selector described above. Open a linked stage or example on arrival. Keep controls, safety warnings and Study findings visible.
-
-Supplementary subjects belong only in the final section of the recap. Each subject has a visible title, two to five complete explanatory sentences and exactly one closed **External resources** disclosure. Use the same resource layout as the main chapters, even for one source. Keep a short illustration in the prose when useful. Omit example disclosures, standalone prompts, counts, tiled cards and related-subject strips. Retain the contextual terms in body_parts without separate calls to action. Link to these subjects from relevant main text. Keep every anchor stable.
-
 For evidence, show `context` outside quotation marks. For `presentation: attributed_summary` show only that context and the linked source. Retain the source extract for verification. Show remaining quotations verbatim with their credit and no repeated type heading. Keep `highlight` cautions visible.
 
-Use the shared `split-view.js` with the host component and keep the same controls on read-only examples. Embed with fullscreen permission. Use `browser_load_policy` and measure each deployed cold start. Show saved examples first. Never start a heavy report in a hidden frame.
-
-Generate the HTML title from `seo.title`, the description from `seo.description` and structured data from `seo.json_ld`. Keep visible labels separate. Preserve dates, blog eligibility and the existing IndexNow state. Compare against the actual deployed content before normal incremental submission.
-
-## Reading and navigation
-
-- Replace the Data Atlas dropdown contents using [these eight links](website-changes/atlas/atlas-menu.html). Preserve all other site menus. Refresh the BI demo assets and Quarto source.
-- Use the current Data Exploration Tools implementation at the existing demo path. Remove the obsolete preview folder and any job that copies a standalone index over the Quarto page. Keep existing host changes, tests and routes.
-- From v288, also refresh the catalogue, generated HTML and `Demo-Luxembourg-Population/demo.js`. Keep full query strings before the fragment. Verify `?exercise=20#analyse` opens at the saved step after styles load and `?view=result#present` opens the report. Keep SQL activation explicit.
-- Older navigation patches are historical references only. Compare against the current host and merge any outstanding requirements without reverting newer work.
-- Run `node atlas/build-directories.mjs` before Quarto reads its configuration. Link the homepage and menu headings to `/demos/` and `/studies/`. Use the generated menus and overview pages.
-- Use the catalogue titles and stable URLs. Publish all three demos. Preserve the active table’s fictional-data label, including direct links. Only Luxembourg Population remains in Studies. Remove Smart Building from generated listings, feed and sitemap. If previously public, redirect its old URL to `/data-atlas/home_assistant/`.
-- Remove every “Explanation” and generic “Example” shortcut, repeated workflow rows, “Methods used here”, project banners and automatic diagram-link lists. Keep the workflow diagrams, accessible descriptions, project controls, code and examples.
-- Use the supplied SVGs and matching hotspots. Omit diagram cards. Use inline_links only in explanatory prose and preserve their fragments.
-- Link each `inline_links` phrase once in its lead, explanation or example. Use `target` and optional `anchor`. Render `demo_context` once beside the example or explanation, linking its phrases to `public_path` plus `settings`. Keep the technical sections and editor links on Data Exploration Tools.
-- Check direct and scrolling views on desktop and phone, including Data Science, Git fragments and demo settings. These reading changes need no mass date update or indexing submission.
-- Use transparent figure wrappers and SVG canvases in both layouts. Preserve white cards, chart areas and export backgrounds. Render `implementation_sections[].title` as a prominent H2, larger than card headings, with clear spacing above the figure. Apply the shared CSS to both readers. Check “Four projects, three disciplines” on desktop and mobile.
-
-## Integrate the Python plot gallery in v286
-
-- Mount the gallery once after the example on `/data-atlas/data_visualization_principles/#python-plot-gallery`. Link it from the Data Visualization menu, the page shortcuts and Matplotlib & Seaborn. Keep the existing routes, publication dates and blog entries. This navigation update adds no notification candidates.
-- Use `plot_gallery` for placement and all `section="plot"` examples for the index. The reference uses the template `#atlas-plot-template` from `index.html`, `plot-gallery/gallery.js`, its CSS and thumbnails. Call `mountAtlasPlotGallery(host, pages, {asset, exampleURL: x => x.url + '#' + x.anchor})` with catalogue pages in reader order and an asset resolver for package-relative paths. Only load `plot-gallery/interactive.js` and `browser-labs/plotly-basic.min.js` when needed. Retain the Plotly notice. The standalone review file stays private.
-- Keep **View source code** on every card and list row. Source, Setup, Copy and documentation use the original example. Assign each snippet its unique `example_anchor`. Link back to the gallery with the stable example ID and call `gallery.reveal(id)` on the returned component to focus that plot. Check that the original disclosure opens on direct links and that Back, reload, keyboard focus and mobile navigation work.
-- Check all 75 plots, both animations and the hover plot on the built site.
-
-## Refresh the clustering comparison in v285
-
-Replace the two supplementary `clustering_comparison_*` sharing images, their SVG sources, alt text and `sample_data/clustering_comparison.py` together. Refresh cached copies. Check 18 panels on Social and 30 on Pinterest at `/data-atlas/clustering/#clustering-comparison`. Keep the main page images, linked credit, URLs and dates unchanged. This artwork refresh adds no IndexNow candidate.
-
-## Integration from v284
-
-- Keep existing routes and primary share images. For `example_links` on topics and sections, resolve `subject` to its canonical path and append `#` plus `anchor`. Use `example_anchor` once as the snippet ID. Open its parent code panel, focus the snippet and preserve Back, Forward and reload. Keep Setup and External resources closed. Resolve each example’s `method_links` to topics or Further Reading anchors.
-- Render `rule_table` after the example guide with caption and header cells. For `inline_docs`, show the linked documentation under each listing even if a link recurs. Keep local-only instructions visible once. Stage the declared inputs and packages. Check saved plots, Copy, editing, Reset and browser execution on the host.
-- Mount `sampling_design` under Sampling Methods with the bundled explorer scripts and styles. In Clustering, preserve `#clustering-comparison`, its two responsive layouts and the linked scikit-learn credit immediately beneath the figure. Resolve the five supplemental downloads in `body` against the Atlas asset root, including the Python source. Keep the external references and the algorithm key. Serve the full SVG at its own URL for zoom.
-- Verify the new fragments, for example `/data-atlas/pandas_advanced/#code-regex-precedence`, plus both narrow and desktop layouts. Use the private v284 release notes for candidate notification URLs, subject to the deployment check in section 5.
-
-## 1. Build from `infographics.json` alone
-
-- Show only these eight items in the main site header’s Data Atlas menu, in order — Introduction & History, Data Disciplines, Data Science, Business Intelligence, Data Engineering, Statistics, Machine Learning, Shared methods. Every heading links directly to the first page in its group. Read the label and first target from `site_atlas_menu`. No intermediate lists. Keep the full sidebar.
-- In the sidebar, put Data Fundamentals and A brief history of data under **Introduction to the world of Data**. Follow with **Data Disciplines**, starting with **Overview** linked to the existing `data_disciplines` page. Link every category heading to its first entry. Keep all stable URLs. Check desktop, mobile, keyboard navigation, active links, edits, resets and offline use.
-- Use `reading_order` to order the records in `root_pages`, `chapters`, groups, landing pages (even without children), topics, chapter endings and the directory. Derive counts, menus, breadcrumbs and search. Keep one home per topic.
-- Render initial HTML and JavaScript navigation identically, without duplication. Resolve `page_aliases`, `further_aliases`, legacy fragments and artwork `redirects` before scrolling. Preserve URLs, queries, anchors, focus and history.
-- Omit Next and Related blocks. Place local Tools immediately before External resources. Resolve `tool_catalogue` links via `overview_id` and `lesson_id` plus `lesson_anchor`. Keep `directory_tool_ids` internal.
-- Follow `display_preferences`. Keep External resources closed even on deep links. The supplementary list uses `gap.group_order`, plain subject rows and annotated readings without generated tool lists or parent links.
-- Place inline `notes` by `after` (−1 means summary). Only `placement=claims` enters the closed Claims / Citations panel. Preserve verbatim italic quotes and linked bracketed credits.
-
-- Use “Web Publishing” for the Tools group and landing page. Keep the existing `publishing-overview` route. Use `menu_title` for “Conversational AI and LLMs” and the full heading on the page. Refresh both reader SVG layouts and their hotspot coordinates together. Preserve existing download and sharing artwork.
-
-## 2. Integrate the package
-
-- Resolve assets under `/assets/data_atlas/`. Retain `/sample_data/` URLs. Merge applicable `website-changes/{assets,atlas,demos,de,fr}` into host source, preserving newer work. Exclude maintenance files, tests and review pages from publication.
-- Follow `index.html`, `atlas-reader.js` and `atlas-reader.css`. Use `path` or `portrait.path` with matching accessible hotspots and `diagram_topic` overrides. Remove “Diagram links” sections. Keep comparisons visible at all widths, code dark and Setup closed.
-- Keep `share_path`, `png_path`, `open_graph.image_path`, `pinterest.image_path` and the separate print PDF unchanged. Keep the named data views and inline sources. Omit Save code and automatic clipboard download fallbacks in both population demos. Keep Copy, the native editor and the size-labelled consent controls. For ML use explorer tables 11, 10 and 123. Omit file and artwork download lists. Do not add Save, Download or Export buttons to the two population demos. Retain native notebook controls.
-- Render `implementation_sections` and `duckdb_sections` in order with anchors, subanchors, graphics, panels and `additional_panels`. Mount each explorer once with `atlas-explorers.js`, `atlas-explorers.css` and escaped configuration. Use `example-groups.js`, keeping original indices and placing each `example_ids` entry once.
-
-## 3. Run browser examples
+Keep the gallery at /data-atlas/data_visualization_principles/#python-plot-gallery. Derive entries from plot_gallery and section=plot. Keep original Setup, View source code, Copy, documentation, animation and hover behaviour. Resolve example_links to the canonical subject and fragment. Preserve rule_table, inline_docs, sampling_design, the clustering comparison and section hotspots.
 
 ### Resizable code and results across the site
 
@@ -181,34 +70,21 @@ Load lightweight panels on expansion and engines on Run or launch. Keep local bu
 
 - Keep **D3.js, Chart.js and Plotly.js** as a dedicated Tools page. Move the library comparison and three examples there. Keep the existing JS for Visualisation URL for browser runtimes, Hyparquet and linked dashboards. Cross-link both pages and preserve old example links.
 - Use the standard Atlas editor in three full-width rows, one per library. Place editable JavaScript and folded Setup on the left, live output on the right. Run updates the adjacent chart in place. Keep Copy, Reset example, errors and state independent. On phones place output immediately below the editor. No scroll-back buttons. Keep the task comparison and source listings.
-- Keep `atlas-tool-block` markup in section bodies. Load `browser-labs/atlas-tools.js` once on these two pages, preserving sibling CSS and `chart-data/`. Use the supplied local D3, Chart.js and Plotly bundles once. Map `section_hotspots` in both layouts to local section anchors, using their labels. Resolve Atlas fragments and demo paths to hosted URLs. Preserve the saved starting charts, isolated timed workers, source data, accessible tables, licence notices and last valid result on error. Test keyboard, desktop, mobile and offline use. Use the new wide PNG for Open Graph and X, and the separate vertical PNG for Pinterest. Keep the SVG sources. Set the new Tools page’s sharing metadata, descriptive alt text and canonical URL independently of the JavaScript overview.
+- Keep `atlas-tool-block` markup in section bodies. Load `browser-labs/atlas-tools.js` once on these two pages, preserving sibling CSS and `chart-data/`. Use the supplied local D3, Chart.js and Plotly bundles once. Map `section_hotspots` in both layouts to local section anchors, using their labels. Resolve Atlas fragments and demo paths to hosted URLs. Preserve the saved starting charts, isolated timed workers, source data, accessible tables, licence notices and last valid result on error. Test keyboard, desktop and mobile use. Use the new wide PNG for Open Graph and X, and the separate vertical PNG for Pinterest. Keep the SVG sources. Set the new Tools page’s sharing metadata, descriptive alt text and canonical URL independently of the JavaScript overview.
 
 Hide Run for blocked examples. Preserve `browser_blockers` and show `browser_reason`. Copy and Run use current Setup then code. Reset cancels and restores only that example. Distinguish saved and live results. Retain saved output on failure and retry without switching engines.
 
-## 4. Demos, studies and benchmarks
-
-- Publish Luxembourg Population BI from `applied_project.demo_page`, Luxembourg Population DS/ML from `demo_pages` and studies from `study_pages` at their `public_path`. Preserve same-origin wrappers, `implementation_guides`, `implementation_anchors` and reciprocal links. Map `Demo-Luxembourg-Population/share-demo.mjs` to `/assets/population-share-demo.js`. Restore settings independently across five methods and reloads. Follow `Demo-Luxembourg-Population/README.md` for rebuilds.
-- Stage three notebooks with `Demo-Luxembourg-Population/stage-jupyterlite.py` into an empty external folder. [Build JupyterLite](https://jupyterlite.readthedocs.io/en/latest/howto/content/files.html) with `--contents`, then run `website-changes/atlas/install-notebook-recovery.py` on the output. Launch on request, preserving drafts and originals. Avoid global PyArrow preload.
-- Show the saved benchmark on expansion. Gate the actual run. Mount one `embed=atlas` frame for `#duckdb-benchmark` and `#clinic-performance`. Keep the clinic viewer at `/sample_data/clinic_benchmark.html`. Preserve measured workloads, two-decimal timings and Reset.
+### Demos and studies
 
 ### Data Exploration Tools
 
-- Use [the supplied Quarto source](website-changes/demos/self-service-bi/index.qmd) at `demos/self-service-bi/index.qmd`. Keep the existing `self_service_bi_demo` route `/demos/self-service-bi/`, Demos menu and overview card. Render one title and the shared site navigation with Demos active. The packaged HTML index is for offline use.
 - Serve `demo.js`, `demo.css` and `assets/` together under `/assets/data_atlas/demos/self-service-bi/`. Keep the local workers, WebAssembly, licences and sharing data. Ask once per editor per page visit. Shared table data and licences load separately. Preserve the comparison, active technology, data origin and projection notes.
 - Keep Tools → JS for Data Visualisation → Data Exploration Tools at `self_service_bi` after the three-library page. Link [Graphic Walker](https://github.com/Kanaries/graphic-walker), [Perspective](https://perspective-dev.github.io/guide/) and [Huey](https://github.com/rpbouman/huey) using `?tool=graphic-walker`, `?tool=perspective` and `?tool=huey`. Keep the `dataset` index on switches, sharing and reload. Return to `/data-atlas/self_service_bi/#bi-<slug>` even on localhost.
 - Test menu, overview and guide entry on desktop and phone. At `?tool=huey&dataset=11`, click Load full demo and check 140 searchable tables in Datasources and only Places loaded in DuckDB (100 rows, 12 cantons, 690,959 residents). Change table, verify fictional labels, switch tools, edit fields, reset, reload and leave through the site menu.
 
-### Population demos and study
+### Population integration
 
-Use this checklist for changes to the population reports or their deployment. A documentation-only refresh does not trigger a report rebuild. The [population README](Demo-Luxembourg-Population/README.md) supplies the source build order and prerequisites.
-
-| Public route | Packaged entry |
-| --- | --- |
-| /demos/luxembourg-population/ | demos/luxembourg-population/index.html |
-| /demos/luxembourg-population-ds-ml/ | demos/luxembourg-population-ds-ml/index.html |
-| /studies/luxembourg-population/ | studies/luxembourg-population/index.html |
-
-Preserve the BI .html redirect, queries and fragments. Serve the supplied same-origin HTML with one visible title, one sidebar and one Share control. Keep the complete `Demo-Luxembourg-Population/` tree beside the wrappers, including `ds/`, `vendor/`, data, source trees, report templates, notebook views, links.js, sections.css, demo.js and demo.css. Preserve the root split-view.js, shared dashboard helpers, all ten report views, 35 source previews, study assets and six landscape and portrait cards under /data-atlas/png/. Refresh caches as a unit. Retain source/rows.js for previews. Remove stale local.js, source/map.js and ds/source/inputs.js entries from old manifests. Keep the study independently usable.
+Use one collapsible sidebar for each population demo. Keep report and editor at the top. Preserve method, workspace, dataset, place, year, model, threshold, map and filter state independently. Keep the three compact SQL views and the two contextual links beneath the JavaScript and Parquet reports. Retain the same-origin dependencies for all ten reports, source previews, study, licences, workers and shared dashboard controls. Preserve the BI .html redirect with queries and fragments. Refresh dependent caches together.
 
 **Delivery methods.** Default to #present. Keep the collapsible method rail at phone width, the explanation under How it works and all five fragments. Preserve the dataset description. Apply lens, focusPlace, focusYear, direction and focusModel independently once options exist. Missing or invalid settings must leave valid selections intact. Preserve the four-digit place code, query and fragment across methods, Back, reload and sharing. Forward both search and hash into the frame. Use `currentShareURL(location.href, demoFrame.contentWindow)` from share-demo.mjs for the host menu.
 
@@ -222,28 +98,10 @@ In methods 02–05, keep Code and results in the wrapper. Bind Full report, Sour
 
 **Reciprocal links.** Synchronise atlasGuides in demo.js with implementation_guides.bi and .ds. Update #tip documentation at load and on method or SQL status changes. Keep the desktop title shortcut, mobile Guide, measure and analysis shortcuts aligned with the active report. Resolve public links through public_path plus settings, offline links through demo_path plus settings. Preserve topic anchors, including Further Reading. Open Atlas links in a new tab with noopener and keep the original frame mounted. Check the density ratio, decline threshold and correlation targets, the DuckDB link before and after activation, and returns to `?topic=groups#compare-parquet` and `?topic=forecast#present`.
 
-### Rebuilding reports and JupyterLite
+### JupyterLite when affected
 
-For a data or code rebuild only, use a working copy of Demo-Luxembourg-Population with Python 3.11+ and its requirements.txt. Regenerate previews from actual sources. Run there in order.
+Use the maintained website build and recovery workflow. Preserve staged content paths, original copies, browser drafts and on-demand loading. Check a fresh profile and a profile with saved changes.
 
-```sh
-python -B publish-density.py
-python -B verify-notebooks.py
-python -B verify-population.py
-python -B verify-rebuild.py --check-shipped
-```
-
-The strict comparison requires the matching release environment including the Parquet writer (PyArrow 25.0.1 for the inherited files). Elsewhere run without --check-shipped and record that shipped-byte equivalence remains unverified. Check both temporary builds and two panel refreshes for repeatability, duplicate calls, injected validation and duplicate scripts. Confirm all 1,600 density comparisons, the two municipal mergers and the two-city comparison when changing years.
-
-After notebook changes build Lite separately. From the Atlas root use fresh external directories. The staging script includes BI, DS/ML and the browser-labs population example. The lifecycle project is separate.
-
-```sh
-python -B Demo-Luxembourg-Population/stage-jupyterlite.py ../lite-input
-jupyter lite build --contents ../lite-input --output-dir ../lite-site
-python -B website-changes/atlas/install-notebook-recovery.py ../lite-site
-```
-
-- Run the recovery installer after every Lite build. Check the notebook startup hook and atlas-config-v232.js. Mount staged contents at the existing Lite root. Compare its file listings and bytes with staging, including tools/population, dashboard helpers, density sources, notebook views, check-annual.sql, map, areas, density checks, CSV, XML and the BI handoff. Preserve analyse.ipynb and ds/analyse.ipynb, sample_data and writable working and data folders. Keep staging out of public assets.
 - Serve the Pyodide kernel and required packages on demand. BI imports PyArrow before pandas and reloads two nonempty buffered Parquet files. Avoid global PyArrow preload. DS/ML uses scikit-learn and browser JSON, including ../data/rows.json for independent startup. Produce public Parquet files with desktop Python. Keep the public SQL and Parquet methods enabled.
 - Refresh the site and Lite service worker, jupyter-lite.json, api/contents/ and files/ together. Preserve browser workspaces, native notebook Save and Export and recovery in a fresh storage namespace. Never clear storage, grant global script trust or autorun a notebook from a link. If packages fail, offer saved results or local JupyterLab.
 - On the deployed origin test both a clean and an edited profile. Check iframe permissions, restart kernels, run all cells and compare final dashboards with saved views. Start DS/ML independently and check 100 municipalities and 500 forecasts. Save and reopen a draft and open an original copy in another tab without disturbing the draft.
@@ -262,28 +120,8 @@ Use the following baselines for the bundled 2026 data. Keep raw precision for ca
 
 Use one closed, keyboard-accessible details.atlasBenchmark per viewer with data-viewer and one summary. Use duckdb_benchmark.path under /assets/data_atlas/ for “Interactive benchmark — DuckDB-Wasm vs JavaScript”. Resolve benchmark.viewer and benchmark_link.viewer to the clinic viewer for “Interactive benchmark — Three million simulated visits”, including the publishing overview. Keep methodology and measured data accessible. Create a titled iframe only on first expansion, retain it on collapse and use ResizeObserver with a scrollable fallback. Only Run locally starts the benchmark. Keep Reset / stop, the standalone URLs, the real SQL editor and the simulated column scan distinct. Check all ten placements, deep links, reopening and saved results at 390 and 1,380 px. Display timings in milliseconds with two decimals, including trailing zeros.
 
-### Full demo template
-
-Use the [template checklist](templates/full-demo/README.md) for approved demos. Keep drafts unpublished and outside navigation, search and feeds. Replace sample titles, references, data, assets, metadata and the draft noindex setting before publication. Include only needed engines. Hide method navigation for one mode and show a full-width result when no source files exist. Keep one primary heading, same-origin frames and a visible Share action. Connect window.openDemoShare to the host adapter and forward the approved query and fragment.
-
-Even one-mode demos need their own canonical URL, title, description, landscape card (1,200 × 630), large-image metadata, portrait Pin (1,000 × 1,500), alt text and destination copy. Use applied_project.demo_page.sharing.platforms for BI and demo_pages[].sharing.platforms for other demos. Match chapter share.platforms destinations and fields. Include crawlable metadata in the initial head. Verify public previews and reopen a shared link in a clean browser.
-
-Use the shared platform grid. Keep platform metadata internal. Use one optional caption and one optional hashtag field in closed Details. Apply edits and intentional clearing across supported destinations. Preserve line breaks and append each hashtag once. Use direct links for LinkedIn and Facebook, title and URL together for Reddit, one Threads topic and the portrait for Pinterest. Omit platform selectors, per-platform editors, duplicate previews and supplementary paste or attachment actions. Preserve the report, layout and filters while excluding edits, private notebook data, credentials and browser storage. Verify generated demoSharing copies with `python -B metadata_release.py` from the Atlas root.
-
-Only a genuinely new demo, materially changed results or methods, or new analytical functionality qualify for an announcement. Equivalent implementations, rebuilds, styling, documentation and technical maintenance keep their dates and generate no notifications. Review canonical additions, moves and removals separately.
-
-## 5. Publish and verify
+### Publishing
 
 - Use `metadata/heads/` once and `metadata/introductions/` as fallback copy only. Never append fallback content to a rendered topic. Align canonical, Open Graph, X, JSON-LD and sitemap URLs. Merge `metadata/sitemap-atlas.xml` without aliases. Follow `date_display` and `blog_policy.card`. Filter eligible items before pagination. Keep one entry per item. Never use build dates.
 - Initialise closed Sharing details from active `share` or `sharing` fields `text` and `preferred_hashtags`. Respect edits and clearing. Encode supported fields once, preserving public settings and excluding drafts. Keep Pinterest consent, native sharing and one action per service. Only Copy link uses the clipboard here.
-- Refresh caches together. Keep the host validator and browser regression coverage. Compare the generated site with the catalogue, including pages, menus, links, assets, examples and controls. Check shared CSS, keyboard, mobile, history, deep links, gallery, demos and both reports. Atlas preparation covers offline checks and source-data reconstruction.
-- Batch-test each runnable example in isolation through the real site controls before release. Verify actual output or charts, display-only presentation, editing, Copy, Run, Reset, Run All and error recovery. During fixes retest affected groups, including shared runtime changes. Run all when scope is uncertain.
-- Announce the manual preview. Report passes, failures, blockers, unexpected skips and readiness for commit and push. Preserve unique assertions when consolidating tests.
-- After verifying production, compare fingerprints of normalised teaching content against the last successfully processed deployment. Exclude rebuilds and maintenance. Preserve `indexnow-state`. Migrate against that baseline. Stop on missing state or unexplained spikes. Recover from verified history. [Notify IndexNow](https://www.indexnow.org/documentation) only of new or substantively changed pages, deletions and both ends of moves. Advance successes only, retry failures and verify zero submissions after an identical rebuild. Preserve Search Console.
-
-## 6. Proposed demos · await approval
-
-Offer all public datasets via one selector. Link from `browser_analytics`. Report blockers before changing headers or hosting.
-
-- [Spark Rust](https://github.com/tomz/spark-rust) · [PySpark-compatible editor](https://pyspark-in-browser.sparkrust.org/) in `distributed_data_processing` using Spark Wasm and Pyodide.
-- [chDB-Wasm](https://github.com/chdb-io/chdb-wasm) · [SQL shell](https://wasm.chdb.io/) in `analytical_architecture_performance`. Test single-threaded `chdb-wasm` on Pages before enabling.
+- Preserve existing IndexNow state. Follow the website baseline for deployment. No submission is requested by this handoff.

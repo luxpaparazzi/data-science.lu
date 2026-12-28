@@ -193,6 +193,8 @@ export async function buildAtlasPages(output: string, production = false) {
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const navigation = {
     tools_navigation: catalog.tools_navigation ?? [],
+    supplementary_routes: catalog.supplementary_routes ?? {},
+    further_aliases: catalog.further_aliases ?? {},
     chapters: catalog.chapters.map((
       chapter: {
         id: string;

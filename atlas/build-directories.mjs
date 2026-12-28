@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateSiteToolsMenu } from "./site-atlas-menu.js";
+import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 
 const cardCss = `.atlas-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:22px;align-items:start}.atlas-cards a{display:block;color:#17394d!important;text-decoration:none!important;background:#fff;border:1px solid #ccdfe5;border-radius:12px;overflow:hidden;height:100%}.atlas-cards img{width:100%;display:block;aspect-ratio:1200/630;object-fit:contain;background:#eef5f8}.atlas-cards h2{color:#006e66;font-size:1.26rem;margin:20px 20px 8px;padding:0;border:0}.atlas-cards p{margin:10px 20px 22px;line-height:1.5}.atlas-cards small{display:block;margin:10px 20px 22px;color:#496578}.atlas-cards a:hover h2,.atlas-cards a:focus-visible h2{text-decoration:underline}.atlas-cards a:focus-visible{outline:3px solid #138671}`;
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
@@ -20,7 +20,14 @@ export function buildDirectories(atlas, config, assetExists) {
     toolTargets.add(entry.target);
   }
 
-  const groups = { demos: [atlas.applied_project.demo_page, ...atlas.demo_pages], studies: atlas.study_pages };
+  const demoIds = new Set();
+  const demos = [atlas.applied_project.demo_page, ...atlas.demo_pages].filter((item) => {
+    if (!item.id) throw new Error("Missing catalogue demo ID");
+    if (demoIds.has(item.id)) return false;
+    demoIds.add(item.id);
+    return true;
+  });
+  const groups = { demos, studies: atlas.study_pages };
   const pages = {};
   let menu = "";
   for (const [group, items] of Object.entries(groups)) {
@@ -36,11 +43,11 @@ export function buildDirectories(atlas, config, assetExists) {
     }).join("\n");
     if (!cards) throw new Error(`Empty ${title}`);
     pages[group] = `---\ntitle: ${title}\npage-layout: full\n---\n\n\`\`\`{=html}\n<style>${cardCss}</style>\n<div class="atlas-cards">${cards}</div>\n\`\`\`\n`;
-    menu += `      - text: ${title}\n        menu:\n          - href: ${group}/index.qmd\n            text: All ${group}\n`;
+    menu += `      - text: ${title}\n        menu:\n`;
+    if (group !== "demos") menu += `          - href: ${group}/index.qmd\n            text: All ${group}\n`;
     for (const item of items) {
       menu += `          - href: ${JSON.stringify(item.public_path)}\n            text: ${JSON.stringify(item.menu_title || item.name)}\n`;
     }
-    if (group === "demos") menu += "          - href: experiments.qmd\n            text: Testing\n";
   }
   const block = /^      # BEGIN ATLAS DIRECTORIES\r?\n[\s\S]*?^      # END ATLAS DIRECTORIES/m;
   if (!block.test(config)) throw new Error("Missing Atlas directory menu markers in _quarto.yml");
@@ -54,7 +61,7 @@ export function buildDirectories(atlas, config, assetExists) {
   ].join("\n");
   const toolsPattern = /^      # BEGIN ATLAS TOOLS\r?\n[\s\S]*?^      # END ATLAS TOOLS/m;
   if (!toolsPattern.test(config)) throw new Error("Missing Atlas Tools menu markers in _quarto.yml");
-  const updated = config.replace(toolsPattern, () => toolsBlock)
+  const updated = updateSiteAtlasMenu(config, atlas.site_atlas_menu).replace(toolsPattern, () => toolsBlock)
     .replace(block, () => `      # BEGIN ATLAS DIRECTORIES\n${menu}      # END ATLAS DIRECTORIES`);
   validateSiteToolsMenu(updated, atlas.reading_order);
   return { pages, config: updated };

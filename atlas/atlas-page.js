@@ -3,7 +3,7 @@ import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./
 import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
 import { initializeExperiments, initializeSeriesLabs } from "/assets/atlas-experiments.js";
-import { enableProjectTabs } from "/assets/atlas-project-tabs.js";
+import { enableProjectTabs, initializeProjectStages, showProjectStage } from "/assets/atlas-project-tabs.js";
 import { installBenchmarks } from "/assets/atlas-benchmark.js";
 import { initializeAtlasGallery } from "/assets/atlas-gallery.js";
 
@@ -122,15 +122,33 @@ const byId = new Map(Object.entries(names).map(([id, name]) => [id, { name }]));
 const fragmentOwners = new Map(navigation.pages.flatMap((page) =>
   (page.fragments || []).map((fragment) => [fragment.id, page.id])));
 const sectionAliases = new Map(navigation.pages.flatMap((page) =>
-  (page.section_topic_aliases || []).map((fragment) => {
+  (page.section_topic_aliases || []).flatMap((fragment) => {
+    if (navigation.supplementary_routes?.[fragment]?.source === page.id ||
+        (!fragmentOwners.has(fragment) && navigation.further_aliases?.[fragment])) return [];
     const owner = fragmentOwners.get(fragment);
     if (!owner) throw new Error(`Missing study topic for section alias ${fragment}`);
-    return [`${page.id}\0${fragment}`, owner];
+    return [[`${page.id}\0${fragment}`, owner]];
   })));
 function resolveSectionAlias(index, hash) {
   let fragment;
   try { fragment = decodeURIComponent(hash.slice(1)); }
   catch { return index; }
+  const route = navigation.supplementary_routes?.[fragment];
+  if (route?.source === topics[index].id) {
+    const target = topics.findIndex((topic) => topic.id === route.destination);
+    if (target < 0) throw new Error(`Missing supplementary destination ${route.destination}`);
+    const suffix = route.fragment ? `#${encodeURIComponent(route.fragment)}` : "";
+    history.replaceState(history.state, "", paths[target] + location.search + suffix);
+    return target;
+  }
+  const alias = navigation.further_aliases?.[fragment];
+  if (alias && (fragment.startsWith(`${topics[index].id}--`) ||
+      navigation.pages[index].section_topic_aliases?.includes(fragment))) {
+    const target = topics.findIndex((topic) => topic.id === alias);
+    if (target < 0) throw new Error(`Missing further-reading destination ${alias}`);
+    history.replaceState(history.state, "", paths[target] + location.search);
+    return target;
+  }
   const owner = sectionAliases.get(`${topics[index].id}\0${fragment}`);
   if (!owner) return index;
   const target = topics.findIndex((topic) => topic.id === owner);
@@ -140,9 +158,14 @@ function resolveSectionAlias(index, hash) {
 }
 const { art } = createAtlasArt({
   catalog: { url: new URL("/assets/data_atlas/infographics.json", location.href).href },
-  byId, topicUrl: (id) => fragmentOwners.has(id)
-    ? `https://www.data-science.lu/data-atlas/${fragmentOwners.get(id)}/#${encodeURIComponent(id)}`
-    : `https://www.data-science.lu/data-atlas/${id}/`,
+  byId, topicUrl: (id) => {
+    const route = navigation.supplementary_routes?.[id];
+    if (route) return `https://www.data-science.lu/data-atlas/${route.destination}/` +
+      (route.fragment ? `#${encodeURIComponent(route.fragment)}` : "");
+    return fragmentOwners.has(id)
+      ? `https://www.data-science.lu/data-atlas/${fragmentOwners.get(id)}/#${encodeURIComponent(id)}`
+      : `https://www.data-science.lu/data-atlas/${id}/`;
+  },
   sectionUrl: (id, fragment) => `/data-atlas/${id}/#${encodeURIComponent(fragment)}`, eager: true,
 });
 const viewer = document.querySelector(".atlas-view");
@@ -310,6 +333,10 @@ function decorateTopic(index, section) {
   scheduleHeadingUpdate();
   updateArt(index, section);
   globalThis.AtlasPresentation.orderPanels(section, { example_groups: config.exampleGroups });
+  initializeProjectStages(section);
+  for (const group of section.querySelectorAll("details.exampleCode[hidden]")) {
+    if ([...group.querySelectorAll(".snippet")].some((snippet) => !snippet.closest(".directSample"))) group.hidden = false;
+  }
   if (section.querySelector("atlas-tool-block") && !document.querySelector('script[data-atlas-tool-blocks]')) {
     const script = document.createElement("script");
     script.dataset.atlasToolBlocks = "";
@@ -529,6 +556,7 @@ function showExample(index, hash) {
     const target = document.getElementById(fragment);
     if (target && section.contains(target) && target.matches("details.atlasBenchmark")) {
     for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
+      if (node.classList.contains("directSample") || node.matches("details.exampleCode")) node.hidden = false;
       if (node.tagName === "DETAILS") node.open = true;
     }
     target.open = true;
@@ -548,7 +576,10 @@ function showExample(index, hash) {
   }
   const target = document.getElementById(id);
   if (!target || !section.contains(target)) return false;
+  const stage = target.closest(".projectStage");
+  if (stage) showProjectStage(stage.closest(".stageProject"), Number(stage.dataset.stage));
   for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
+    if (node.classList.contains("directSample") || node.matches("details.exampleCode")) node.hidden = false;
     if (node.tagName === "DETAILS") node.open = true;
   }
   const heading = section.querySelector(".subject");

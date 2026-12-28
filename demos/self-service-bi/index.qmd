@@ -12,12 +12,8 @@ toc: false
 <p>Compare a chart, an expandable grid and a pivot table using the same data in your browser.</p></div>
 <div class="bi-nav"><button type="button" data-bi-action="help">About this demo</button></div></header>
 <section class="selector" aria-label="Compare editors">
-<div class="tabs" role="group" aria-label="Choose a tool">
-<button type="button" data-k="g" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 3v25h25M10 22v-8m7 8V5m7 17V10"/></svg><span><b>Graphic Walker</b><small>Build a chart</small></span></button>
-<button type="button" data-k="p" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 12h26M3 20h26m-16-8v15"/></svg><span><b>Perspective</b><small>Expand a group</small></span></button>
-<button type="button" data-k="h" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 4h23v23H4ZM4 12h23M12 4v23m5-9h5m-2.5-2.5v5"/></svg><span><b>Huey</b><small>Pivot with DuckDB</small></span></button>
-</div>
 <div class="toolbar">
+<label>Editor <select id="editorChoice"><option value="g">Graphic Walker</option><option value="p">Perspective</option><option value="h">Huey</option></select></label>
 <button type="button" class="source" data-bi-action="pick" aria-haspopup="dialog"><span>Table</span><strong id="name">Preparing tables…</strong><span id="size"></span><b id="choose">Change table ▾</b></button>
 <button type="button" data-bi-action="rows">View data</button><button type="button" data-bi-action="clear">Clear layout</button><button type="button" data-bi-action="reset">Reset</button><button type="button" data-bi-action="expand" aria-controls="stage" aria-expanded="false" title="Expand the editor">Expand</button>
 </div>

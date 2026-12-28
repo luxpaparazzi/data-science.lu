@@ -85,7 +85,7 @@ def check_dates(page, catalog):
             'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.textContent,a.getAttribute("href")])')
     require(links and sorted(rendered(".topic-explanation p>a:not([data-demo]),.lessonLead p>a,.introCopy>a"))==sorted(links), "Contextual topic links")
     require(demos and sorted(rendered(".demoContext a"))==sorted(demos), "Contextual demo links")
-    require(len(demos)==page.locator('.topic-explanation .demoContext a,.caseFold .demoContext a,.intro>.demoContext a').count(),'Detached demos')
+    require(len(demos)==page.locator('.topic-explanation .demoContext a,.caseFold .demoContext a,.intro>.demoContext a,section[data-subject]>.demoContext a').count(),'Detached demos')
     subjects=sum(len(v.get("gap",{}).get("topics",[]))+len(v.get("study_topics",[])) for _,v in topics([catalog["root_pages"], catalog["chapters"]]))
     cards=page.locator('.nextstudy article')
     require(cards.count()==subjects and cards.evaluate_all('''rows=>rows.every(r=>r.querySelectorAll('details').length===1 && r.querySelector('summary')?.innerText.trim()==='External resources' && !r.querySelector('details').open && r.querySelector('details a[href^="http"]'))'''), 'Further Reading resources')

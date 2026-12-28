@@ -1,4 +1,3 @@
-import { updateSiteAtlasMenu } from "./site-atlas-menu.js";
 import { validateSitebuilderGuide } from "./validate-sitebuilder.ts";
 
 if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
@@ -19,6 +18,7 @@ function seconds(name: string, fallback: number): number {
 type Step = { name: string; command: string; args: string[]; timeout: string; defaultTimeout: number };
 const progressMs = seconds("ATLAS_VALIDATE_PROGRESS_SECONDS", 30) * 1000;
 const stallMs = seconds("ATLAS_VALIDATE_STALL_SECONDS", 120) * 1000;
+const noGit = Deno.env.get("ATLAS_VALIDATE_NO_GIT") === "1";
 
 async function runStep(step: Step, capture = false): Promise<Deno.CommandOutput> {
   const options = {
@@ -77,7 +77,8 @@ console.log(`[OK] Deno version: ${Deno.version.deno}`);
 await checkEnvironment("Node.js", "node", ["--version"]);
 await checkEnvironment("Python", "python", ["--version"]);
 await checkEnvironment("JupyterLite", "jupyter-lite", ["--version"]);
-await checkEnvironment("Git", "git", ["--version"]);
+if (noGit) console.log("[SKIPPED] Git diagnostics (ATLAS_VALIDATE_NO_GIT=1)");
+else await checkEnvironment("Git", "git", ["--version"]);
 
 console.log("=== Environment checks completed ===\n");
 
@@ -123,12 +124,6 @@ if (!Deno.env.get("GITHUB_ACTIONS")) {
 try {
   for (const step of steps) {
     console.log(`\n${step.name}`);
-    if (step.name === "Quarto render") {
-      const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-      const config = await Deno.readTextFile("_quarto.yml");
-      const updated = updateSiteAtlasMenu(config, catalog.site_atlas_menu);
-      if (updated !== config) await Deno.writeTextFile("_quarto.yml", updated);
-    }
     const result = await runStep(step);
     if (!result.success) throw new Error(`${step.name} failed (${result.code})`);
     if (step.name === "Quarto render" && !Deno.env.get("GITHUB_ACTIONS")) {
@@ -148,6 +143,10 @@ try {
       { name: "Git staged whitespace check", command: "git", args: ["--no-pager", "-c", "core.safecrlf=false", "diff", "--cached", "--check"] },
       { name: "Latest GitHub IndexNow report", command: "node", args: ["atlas/indexnow/last-deployment.js"] },
     ]) {
+      if (noGit && check.command === "git") {
+        console.log(`\n${check.name}: skipped (ATLAS_VALIDATE_NO_GIT=1)`);
+        continue;
+      }
       console.log(`\n${check.name}`);
       try {
         const result = await runStep({

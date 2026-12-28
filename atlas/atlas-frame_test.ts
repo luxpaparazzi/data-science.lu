@@ -517,7 +517,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   }
 });
 
-Deno.test("catalogue explanations are rendered and searchable", async () => {
+Deno.test("catalogue explanations are rendered", async () => {
   type Topic = { id: string; name: string; path?: string; explanation?: { summary: string; paragraphs: string[] }; seo?: { title: string; description: string } };
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; further?: Topic; infographics?: Topic[]; groups?: Group[] };
@@ -539,9 +539,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
     !topic.seo?.title || !topic.seo.description)) {
     throw new Error("A catalogue graphic is missing its explanation or search metadata");
   }
-  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html") +
-    await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
-  const functions = ["matchesTopic", "notesFor", "linkedProse", "explanation"].map((name) => {
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
+  const functions = ["notesFor", "linkedProse", "explanation"].map((name) => {
     const body = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
     if (!body) throw new Error(`Missing reader function ${name}`);
     return body;
@@ -553,8 +552,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
     const toolItems = () => [];
     const diagramChoices = () => "";
     ${functions}
-    return { matchesTopic, explanation };
-  `)() as { matchesTopic: (topic: object, query: string) => boolean; explanation: (topic: object) => string };
+    return { explanation };
+  `)() as { explanation: (topic: object) => string };
   const topic = {
     id: "example", name: "Example <topic>", explanation: { summary: "Find <summary>", paragraphs: ["First & second", "Last paragraph"] },
     seo: { description: "Searchable metadata" },
@@ -563,11 +562,9 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
   if (html.includes("<h2") || !html.includes("Find &lt;summary&gt;") ||
       !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
       render.explanation({}) !== "" ||
-      !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
-      render.matchesTopic(topic, "not present") ||
       !reader.includes("const intro=explanation(v)+demoContext(v,'prose')") ||
       !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||
-      !reader.includes("projectBlock(v)+projectFiles(v)") ||
+      !reader.includes("const projectContent=applied?projectBlock(v):''") ||
       !reader.includes("+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }

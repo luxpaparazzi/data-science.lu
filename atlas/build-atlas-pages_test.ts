@@ -336,6 +336,10 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
       }
     }
     const search = JSON.parse(await Deno.readTextFile(`${root}/search.json`));
+    const explained = topics.find((topic: { explanation?: { summary?: string } }) => topic.explanation?.summary);
+    if (!explained || !search[explained.id].includes(normalizeAtlasSearch(explained.explanation.summary))) {
+      throw new Error("Catalogue explanation is missing from topic search");
+    }
     const matches = renderAtlasNavigation(nav, topics[0].id, new Set(topics.map((topic: { id: string }) => topic.id)),
       "experimental design", search);
     if (!matches.includes('data-nav-id="experimental_design"') ||

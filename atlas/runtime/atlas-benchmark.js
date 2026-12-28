@@ -83,7 +83,7 @@ export function benchmarkMarkup(topic, topicLink) {
   const sections = [];
   const related = topic.benchmark_link;
   if (related) {
-    sections.push(`<div class="atlas-benchmark-related">${topicLink(related.target, related.label)} · <details class="atlasBenchmark" data-viewer="/${related.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></div>`);
+    sections.push(`<div class="atlas-benchmark-related"><details class="fold atlasBenchmark" data-viewer="/${esc(related.viewer)}"><summary>${esc(related.summary)}</summary><p>${esc(related.explanation)}</p></details></div>`);
   }
   const b = topic.benchmark;
   if (b) {
@@ -103,7 +103,7 @@ export function benchmarkMarkup(topic, topicLink) {
       `<details><summary>Test method, cache and limitations</summary>` +
       `<p>${esc(b.rows)} rows · ${esc(b.runs)} rounds</p>` +
       [b.method, b.cache, b.version, b.limits].map((text) => `<p>${esc(text)}</p>`).join("") +
-      `</details><details class="atlasBenchmark" id="clinic-performance" data-viewer="/${b.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></section>`);
+      `</details><details class="fold atlasBenchmark" id="clinic-performance" data-viewer="/${b.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></section>`);
   }
   return sections.join("");
 }

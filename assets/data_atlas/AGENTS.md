@@ -1,8 +1,26 @@
 # Data-Science.lu · Data Atlas editorial manual
 
-## v299 editorial and navigation rules
+## Author responsibilities and release checks
 
-Keep one AGENTS.md and one SITEBUILDER.md at the Atlas root. The Atlas owns content, identifiers, examples, references, figures and the standalone preview. The sitebuilder owns the production templates, styling, routing and interactions. Preserve later sitebuilder fixes and merge by behaviour. Never copy a complete older site renderer over the current host.
+The owner's current project instructions take priority. Read the latest approved Atlas manual before starting. Audit first. Create a release only on request.
+
+### Separate the two instruction files
+
+This AGENTS.md is for the Atlas author. The website repository has its own permanent root AGENTS.md. Never replace that file with this one. The only Atlas instructions for the sitebuilder are in the single root SITEBUILDER.md. Read the current website baseline when available, record only additional integration requirements and preserve existing technical contracts. Keep past decisions outside active instructions. A handoff describes desired behaviour, affected catalogue fields, dependencies and acceptance checks. Never require blanket imports, installer runs, patch application, menu markers or a second validation workflow.
+
+The sitebuilder reads assets/data_atlas/ directly and owns production HTML, CSS, JavaScript, Quarto, navigation, templates and rendering. Treat the live site as the reference. Before a styled preview or visual proposal retrieve the relevant live HTML, CSS and JavaScript. Reuse existing components, isolate experiments, distinguish proposed changes, report discrepancies and deliver approved behaviour through SITEBUILDER.md. Supply no production overrides unless expressly requested. Keep the independent reader, author checks and experimental files private. Infographics remain editorial.
+
+### Mandatory checks before every ZIP
+
+1. Inventory all examples recursively in the final catalogue by stable ID, topic, language, dialect, runner and eligibility. Include Setup and any examples exposed only by a project, gallery or direct link. Compare source with highlighted code and Setup. Check dependencies, anchors and case-sensitive file paths. Reconcile results against the complete inventory.
+2. Execute every browser-capable example individually in a real browser with the target worker, pinned engine, declared packages, actual files and Setup followed by code. Use a fresh namespace, database or isolated frame per example. Check a cold start for each dependency group. Use Pyodide for Python, sql.js for SQLite, DuckDB-Wasm for DuckDB and the relevant browser libraries for JavaScript. Test examples in embedded labs through their controls. Never infer browser success from native Python, compilation, saved output or mocks. Record browser and engine versions, any mirrored dependencies, fixtures and differences from deployment.
+3. Check values and assertions independently. Preserve identifiers with leading zeroes, source dtypes, index types, nulls and numeric precision across platforms. Compare deterministic saved_text exactly including diagnostics and indentation, and saved_rows by ordered columns and values. For random draws verify membership and sampling constraints. Avoid volatile plan text. Check figures, series, map and animation payloads and rendered outputs. Check edit, Copy, Run, Reset, error recovery and cached and fallback presentation where supported.
+4. Investigate differences before changing expectations. Correct the source or stale result, reproduce the failure, refresh highlighting, derived views and offline mirror, then rerun the affected checks. Never remove an assertion, hide a failure by reclassifying the example, or ask the sitebuilder to repair catalogue data. An unresolved failure or missing required browser run blocks normal release. Report the exact exception to the owner before any exceptional handoff.
+5. Check genuinely external, command-line or service-dependent examples separately. Record the reason and scope of verification. Never run commands against a real repository, use private credentials or make live writes as a test. Keep a per-example report outside the public package. Report executed, inspected, failed and unverified counts separately. The sitebuilder checks the integrated website and affected runtime paths. Author tests and offline-reader checks stay here.
+
+### Editorial and navigation rules
+
+
 
 For each chapter ending, first compare the proposed subject with existing explanations, case studies and tools. Keep a distinct extension only if it answers a new technical question. Limit each entry to two to five explanatory sentences and one first reference in a closed External resources disclosure. Explain where to begin. Place product documentation with the actual operation or directory entry. Check prerequisites, language, access and product identity. Do not equate retrieval failure with a dead link. Protect former fragments through supplementary_routes and further_aliases. Never point an old product bookmark at an unrelated new concept.
 
@@ -36,7 +54,7 @@ Check the actual generated Tools, Demos and Studies menus after rendering. Requi
 
 ## Reader and navigation contract
 
-Use `site_tools_menu` for the main site’s seven Tools entries in order. Python, Databases, JS for dataviz, Git, Web Publishing, Home Assistant and Tool Directory. Keep subtopics in the Atlas sidebar. Leave the main Data Atlas destinations and the separate Demos and Studies menus intact.
+Supply the Atlas sidebar through reading_order and tools_navigation. Treat site_atlas_menu and site_tools_menu as catalogue inputs to the site-owned navigation generator. Keep host-only entries and newer corrections. Resolve genuine conflicts with the owner before replacing links. Include all approved Demos and Studies and keep subordinate Tools in the Atlas.
 
 After the essential explanation, use `reader_order` for chapter panels. Claims / Citations → Examples or Project → Plots — Luxembourg Population → Python — Luxembourg Population → More plots → More Python examples → SQL — Luxembourg Population → More SQL examples → More code — <language> → Tools → External resources. Omit empty panels. Close panels initially and respect explicit reader settings. Keep nested controls with their parent and open ancestors on direct links. Use the summary as the sole title. Keep all primary explanations and diagrams visible. Behind Data-Science.lu is the only expanded case, with one heading and no disclosure. Give a case real inputs, a result and a limit on its interpretation.
 
@@ -98,7 +116,7 @@ Keep examples, numerical results, named sample records, setup commands and examp
 
 Name the operation and its object in the heading. Include the language, protocol or format where it distinguishes the material. Never suggest the reader chooses an output format when the service determines it. Check that the rows in a comparison perform the operation named by the heading. Separate cloud requests, mobile queries and user exports.
 
-Readers explore examples in the chapter itself. Use embedded selectors, syntax-highlighted code, editable inputs, labelled results and reset controls as appropriate. Never direct readers to download or extract a companion ZIP, open a separate HTML file or run local scripts to follow the chapter. Complete Atlas archives are author-to-builder handoffs. Internal review files are for verification. A provider returning a compressed recording is a separate technical fact. Preserve accurate API response formats. Keep private credentials and real writes out of the public interface.
+Readers explore examples in the chapter itself. Use embedded selectors, syntax-highlighted code, editable inputs, labelled results and reset controls as appropriate. Never direct readers to download or extract a companion ZIP, open a separate HTML file or run local scripts to follow the chapter. Complete Atlas archives are author-to-builder handoffs. Internal review files are for verification. A provider returning a compressed recording is a separate technical fact. Preserve accurate API response formats. Keep private credentials and real writes out of the public interface. Never offer code examples as downloadable files or archives. Preserve Copy, View source, educational assets and runtime inputs. Check links, download attributes and generated archives. Keep private authoring bundles out of public resources.
 
 ### Reader test
 
@@ -196,7 +214,7 @@ Teach the analytical integration of an existing device or home-automation source
 
 ### Sensor integration implementation
 
-Identify the dataset and scenario before each operation. Introduce downloaded scripts by purpose and italicise their filenames in prose. Wrap tables at word boundaries. Explain what a component does before its first command. Distinguish built-in modules, installed packages and Atlas helper files. Explain REST, WebSocket, MQTT and webhooks in Web & API Data Import. Link directly between the protocol sections and the relevant applications in both directions. Keep live requests separate from offline examples and mark local-only code with its browser execution flag, reason and blockers. Separate annual payload estimates from selected retention, on-disk samples and in-memory values. A scheduled workflow must identify the scheduler, command, timing, inputs, saved result, retry policy and monitoring step. State when the prediction was actually issued. Keep code and setup syntax-highlighted across the web chapter and its review PDF.
+Identify the dataset and scenario before each operation. Introduce embedded scripts by purpose and italicise their filenames in prose. Wrap tables at word boundaries. Explain what a component does before its first command. Distinguish built-in modules, installed packages and Atlas helper files. Explain REST, WebSocket, MQTT and webhooks in Web & API Data Import. Link directly between the protocol sections and the relevant applications in both directions. Keep live requests separate from offline examples and mark local-only code with its browser execution flag, reason and blockers. Separate annual payload estimates from selected retention, on-disk samples and in-memory values. A scheduled workflow must identify the scheduler, command, timing, inputs, saved result, retry policy and monitoring step. State when the prediction was actually issued. Keep code and setup syntax-highlighted across the web chapter and its review PDF.
 
 Keep the existing Home Assistant Tools topic as the home of the applied API-to-model pipeline. Keep general data-engineering, time-series and ML theory in its existing topic. The synthetic meter and tariff example belongs in Home Assistant. Show a documented bounded request, transport contract, recovery semantics, an adjustable volume estimate, a repeat-safe transaction, a feature grid with missing intervals, and genuine chronological model evaluation. Use real endpoint/parameter examples backed by mock fixtures; distinguish fixture execution, local Python verification, browser compatibility, hosted execution and live API validation. Provide optional private collectors with configurable source identity, entity, units and period; never run them on the public host. Counter resets and late/irregular measurements require an explicit policy. Do not treat archive weather as historical forecast availability. Retain the distinction between residual review flags and confirmed faults. Inference must use only inputs available at the score time; track availability and data/model lineage. Deliver a self-contained synthetic workflow without credentials or serialized executable model objects.
 
@@ -386,7 +404,7 @@ Use `example_groups` in catalogue order through the shared `example-groups.js`. 
 
 Separate HTML templates, CSS, JavaScript, Python, SQL, shell, Git and HTTP in their own files or labelled disclosures. Store reusable markup, styles and scripts in companion files. Use named JavaScript functions and small steps for filtering, calculation and ranking. Explain the inclusion rule. Prefer an explicit record copy to dense syntax or nested callbacks. Keep third-party bundles intact.
 
-Link the exact operation, method and receiver in the relevant official documentation. Group links by language, library or SQL dialect. Use precise section anchors. Keep Files after documentation and tutorials. Separate database and companion SQL downloads. Keep a DuckDB query in its own labelled SQL example when pairing it with Python. Explain the call from Python and ensure both paths use the same query.
+Link the exact operation, method and receiver in the relevant official documentation. Group links by language, library or SQL dialect. Use precise section anchors. Keep Files after documentation and tutorials. Offer the data explorer and show companion SQL inline. Keep a DuckDB query in its own labelled SQL example when pairing it with Python. Explain the call from Python and ensure both paths use the same query.
 
 Preserve indentation and line breaks. Copy and run the current Setup then the current code, excluding guides, explanations and outputs. Give each editable example its own **Reset example**. Cancel outstanding work, restore both fields and restore the original result or clear stale output without changing other examples. Leave code actions to the host where integrated. Never execute on opening or run untrusted material as part of review.
 
@@ -429,7 +447,7 @@ Distinguish the nine-stage discipline map from the eight-stage, 36-example refer
 ### Population comparison
 
 - Preserve the population article’s reference dates, meaningful comparisons and practical local lookup.
-- Keep BI under `applied_project.demo_page`, DS/ML under `demo_pages` and public articles under `study_pages`. Preserve the existing routes, compatibility redirect and `workflow` targets. Use `implementation_guides.bi` and `.ds` to regenerate the shared `atlasGuides`. Keep `demo_context`, page IDs and settings aligned. Never restore retired fallback prompts. Resolve `demo_path` locally and `public_path` on the site. Test `#analyse`, `#present`, `#compare-js`, `#compare-parquet` and `#explore`. Put documentation in `#tip` after the method explanation on first load and method changes.
+- Keep BI under `applied_project.demo_page`, DS/ML and Data Exploration Tools under `demo_pages` and public articles under `study_pages`. Preserve the existing routes, compatibility redirect and `workflow` targets. Use `implementation_guides.bi` and `.ds` to regenerate the shared `atlasGuides`. Keep `demo_context`, page IDs and settings aligned. Never restore retired fallback prompts. Resolve `demo_path` locally and `public_path` on the site. Test `#analyse`, `#present`, `#compare-js`, `#compare-parquet` and `#explore`. Put documentation in `#tip` after the method explanation on first load and method changes.
 - Use the supplied `sample_data/luxembourg_population.csv` snapshot with text codes, missing observations and an official source comment. Retain `sample_data/lustat_population.xml` for the optional comparison. Check reference dates, boundaries and merger mappings whenever data changes. Avoid live requests for these inputs.
 - BI reconciles the 100 municipal histories and publishes `data/rows.json` and `data/population.parquet`. DS/ML consumes the saved handoff independently of any visitor session. Fit in Python. Use identical cases, periods and units to compare scores. Distinguish validation, held-out tests and illustrative projections.
 - Calculate density using DF_X010 and DF_X021, cross-check against DF_X020 and use ACT polygons for maps. Run `density.py` before publication, `ds/density_analysis.py` after original model exports and `publish-density.py` after report rebuilds. Preserve compact results in all ten saved views. Rebuild all six social and Pinterest cards through `artwork/render.py` when affected.
@@ -506,7 +524,7 @@ Specify preservation of the page builder's separate `indexnow-state`, migration 
 
 1. Confirm scope, approved baseline and the latest manual. For an audit, inspect the package without modifying it. Record page and location, finding, reader impact, evidence, uncertainty and recommended action. Distinguish keep, integrate, replace, remove and unresolved. Surface conflicts with the main instructions. Do not turn a recommendation into an undocumented release.
 2. For an authorised implementation, preserve a clean baseline and work in a separate candidate. Inventory IDs, pages, links, teaching examples, sources, disclosures and assets from the actual catalogue. Explain changes. Reconcile all deliberate removals with their reader benefit and preserve useful content in its proper context. Review the actual text and the rendered result.
-3. Edit source data and generators first. Regenerate all affected mirrors and derived material. Include applicable handoff changes in `SITEBUILDER.md`, `website-changes/README.md` and component instructions. Check for conflicting scope, duplicate guidance and stale review counts. Keep previous decisions in release history outside active instructions.
+3. Edit source data and generators first. Regenerate all affected mirrors and derived material. Include applicable handoff changes only in `SITEBUILDER.md`. Check for conflicting scope, duplicate guidance and stale review counts. Keep previous decisions in release history outside active instructions.
 4. Use Python 3.9 or later with Europe/Luxembourg time zone data for the metadata comparison. From the candidate root point to the actual preceding ZIP and a temporary review file outside the package.
 
 ```sh
@@ -530,6 +548,7 @@ Run the project-wide checks after the edits. Use the appropriate release-specifi
 python -B quality-checks/verify-project.py
 python -B verify-examples.py
 node --test website-changes/atlas/example-groups_test.mjs
+python -B quality-checks/verify-outputs.py
 python -B quality-checks/verify-reader.py
 ```
 

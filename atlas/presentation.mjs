@@ -11,8 +11,10 @@ export function presentationFor(catalog, resolveTopic, resolveDemo = page => pag
       return globalThis.groupAtlasExamples(catalog, page).map(group => {
         const escape = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
           .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-        return `<details class="fold exampleCode" data-section="${escape(group.section)}" data-tech="${escape(group.technology)}"><summary>${escape(group.label)}</summary>` +
-          group.list.map(({ e, k }) => renderSnippet(e, k, group)).join("") + "</details>";
+        return `<details class="fold exampleCode" data-section="${escape(group.section)}" data-tech="${escape(group.technology)}"${group.list.every(({ e }) => e.visibility === "project-or-direct") ? " hidden" : ""}><summary>${escape(group.label)}</summary>` +
+          group.list.map(({ e, k }) => e.visibility === "project-or-direct"
+            ? `<div class="directSample" hidden>${renderSnippet(e, k, group)}</div>`
+            : renderSnippet(e, k, group)).join("") + "</details>";
       }).join("");
     },
   };

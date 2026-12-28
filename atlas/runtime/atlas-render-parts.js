@@ -15,18 +15,27 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  const studyById=new Map(all.flatMap(page=>(page.study_topics||[]).map(topic=>[topic.id,{page,topic}])));
  const galleryOwner=all.find(page=>page.plot_gallery?.role==='gallery');
  function targetLink(id,label){
+  const route=catalog.supplementary_routes?.[id];
+  if(route){
+   const page=byId.get(route.destination);
+   if(!page)throw new Error(`Unknown supplementary destination ${route.destination}`);
+   return link(page,label||page.name,route.fragment||undefined);
+  }
   const fragment=furtherById.get(id)||studyById.get(id);
-  const page=fragment?.page||sectionOwners.get(id)||byId.get(id);
+  const page=fragment?.page||sectionOwners.get(id)||byId.get(id)||byId.get(catalog.further_aliases?.[id]);
   if(!page)throw new Error(`Unknown Atlas target ${id}`);
   return link(page,label||fragment?.topic.title||page.name,fragment||sectionOwners.has(id)?id:undefined);
  }
  function exampleLinks(value){
   if(!value.example_links?.length)return '';
-  return '<nav class="codeLinks" aria-label="Python examples"><b>Python examples</b> '+value.example_links.map(item=>{
+  const links=value.example_links.map(item=>{
    const page=byId.get(item.subject);
    if(!page)throw new Error(`Unknown example subject ${item.subject}`);
    return exampleLink(page,item.anchor,item.label);
-  }).join(' · ')+'</nav>';
+  }).join(' · ');
+  return value.example_links.length<=3
+   ?'<p class="codeLinks">'+links+'</p>'
+   :'<details class="fold codeLinks"><summary>Python examples</summary><p>'+links+'</p></details>';
  }
  function gallerySlot(page){
   const gallery=page.plot_gallery;
@@ -46,25 +55,24 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  const stepLink=(step,label)=>exampleLink(step.page,step.example.id,label||step.example.title);
  const sampleUrl=path=>path.startsWith('sample_data/')?'/'+path:
   path.startsWith('demos/luxembourg-population/index.html')?assetUrl(path):path;
+ const stageText=text=>esc(text).replaceAll('&lt;b&gt;','<b>').replaceAll('&lt;/b&gt;','</b>')
+  .replaceAll('&lt;br&gt;','<br>').replaceAll('&amp;nbsp;','&nbsp;');
  function projectBlock(v){
   if(!project)return '';
   if(v.id===project.overview){
-   const tabs=project.stages.map((stage,i)=>'<button type="button" role="tab" id="project-tab-'+i+'" aria-controls="project-stage-'+i+'" aria-selected="'+(i===0)+'" tabindex="'+(i===0?0:-1)+'" data-project-stage="'+i+'">'+esc((i+1)+'. '+stage.title)+'</button>').join('');
+   const options=project.stages.map((stage,i)=>'<option value="'+i+'">'+esc((i+1)+'. '+stage.title)+'</option>').join('');
+   const explorer=(catalog.demo_pages||[]).find(page=>page.modes?.perspective);
    const panels=project.stages.map((stage,i)=>{
     const stageSteps=steps.filter(step=>step.stage===i+1);
     const subjectOrder=[];
     for(const step of stageSteps)if(!subjectOrder.includes(step.subject))subjectOrder.push(step.subject);
-    const workflow=(stage.workflow_stages||[]).map(n=>{
-     const row=catalog.workflow_map?.stage_definitions?.[n-1];
-     if(!row)throw new Error(`Unknown project workflow stage ${n}`);
-     return link(byId.get(row.target),`${n}. ${row.label}`);
-    }).join(' · ');
-    return '<section role="tabpanel" tabindex="0" id="project-stage-'+i+'" aria-labelledby="project-tab-'+i+'"'+(i?' hidden':'')+'><h3>'+(i+1)+' · '+esc(stage.title)+'</h3>'+(workflow?'<p><strong>Workflow:</strong> '+workflow+'</p>':'')+subjectOrder.map(subject=>{
+    const view=stage.dataset!==undefined&&explorer?'<p><a href="'+esc(publicPageUrl(explorer)+'?tool=perspective&dataset='+encodeURIComponent(stage.dataset))+'">'+esc(stage.view_label)+'</a></p>':'';
+    return '<section class="projectStage" data-stage="'+i+'" tabindex="-1" id="stagePanel'+i+'"'+(i?' hidden':'')+'><span id="project-stage-'+i+'"></span><h3>'+esc(stage.question)+'</h3><p>'+stageText(stage.concept)+'</p><p>'+stageText(stage.calculation)+'</p><p>'+stageText(stage.interpretation)+'</p>'+view+'<details><summary>Calculations and code</summary>'+subjectOrder.map(subject=>{
      const page=byId.get(subject);
      return '<div class="projectSubject"><h4>'+link(page,page.name)+'</h4><ul>'+stageSteps.filter(step=>step.subject===subject).map(step=>'<li>'+stepLink(step)+'</li>').join('')+'</ul></div>';
-    }).join('')+'</section>';
+    }).join('')+'</details></section>';
    }).join('');
-   return '<div class="journey stageProject"><h2>Worked project · '+esc(project.title)+'</h2><p>Follow the stages or open any example in its topic.</p><div class="stageTabs" role="tablist" aria-label="Project stages">'+tabs+'</div>'+panels+'<details><summary>Data and downloads</summary><p><a download href="'+esc(sampleUrl(project.file))+'">Download the local CSV</a> · <a href="'+esc(project.source_url)+'" target="_blank" rel="noopener noreferrer">Official STATEC download</a></p></details></div>';
+   return '<details class="fold stageProject"><summary>Project · '+esc(project.title)+'</summary><div class="stageControls"><label>Stage <select data-project-stage>'+options+'</select></label><button type="button" data-project-previous>Previous</button><button type="button" data-project-next>Next</button></div>'+panels+'</details>';
   }
   return '';
  }
@@ -74,7 +82,7 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
   const step=steps[index];
   return '<div class="journey stepNav" tabindex="-1" id="'+esc(e.id)+'"><strong>'+esc(project.title)+' · Stage '+step.stage+' of '+project.stages.length+' · '+esc(step.stageName)+'</strong><div>'+[
    index?stepLink(steps[index-1],'← Previous example'):'',
-   link(byId.get(project.overview),'View complete lifecycle'),
+   link(byId.get(project.overview),'View complete lifecycle','stagePanel'+(step.stage-1)),
    index+1<steps.length?stepLink(steps[index+1],'Next example →'):stepLink(steps[0],'Restart the project')
   ].filter(Boolean).join(' · ')+'</div></div>';
  }
@@ -208,13 +216,16 @@ function sanitizeDuckBody(body){
  return value;
 }
 function implementationSections(v,i){
- const panel=(path,label)=>`<details class="atlasBenchmark" data-viewer="${esc(assetUrl(path).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,''))}"><summary>${esc(label)}</summary></details>`;
+ const panel=(path,label)=>`<details class="fold atlasBenchmark" data-viewer="${esc(assetUrl(path).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,''))}"><summary>${esc(label)}</summary></details>`;
  return (v.implementation_sections||[]).map(section=>{
   const anchor=section.anchor?` id="${esc(section.anchor)}" tabindex="-1"`:'';
   const graphic=section.graphic?`<figure class="conceptFigure">${art(edition(section.graphic))}</figure>`:'';
   const explorer=section.explorer?`<atlas-explorer data-kind="${esc(section.explorer.kind)}" data-config="${esc(JSON.stringify(section.explorer))}"></atlas-explorer>`:'';
   const body=sanitizeDuckBody(section.body);
-  const content=`<h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
+  const sources=(section.source_files||[]).map(path=>({path,url:path.startsWith('sample_data/')?sampleUrl(path):assetUrl(path)}))
+   .filter(file=>!body.includes(esc(file.url)))
+   .map(file=>`<a href="${esc(file.url)}" download>${esc(file.path.split('/').at(-1))}</a>`).join(' · ');
+  const content=`<h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sources?`<p>Source files: ${sources}</p>`:''}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
    (section.panel?panel(section.panel,section.label||section.title):'')+
    (section.additional_panels||[]).map(item=>panel(item.path,item.label)).join('')+
    examplesForIds(v,i,section.example_ids);
@@ -231,7 +242,7 @@ function duckChapter(v,i){
   const anchor=part.anchor?` id="${esc(part.anchor)}"`:'';
   return `<div class="du-unit"${anchor}><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${examplesForIds(v,i,part.example_ids)}</div>`;
  }).join('');
- const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><details class="atlasBenchmark" id="${esc(benchmark.anchor||'benchmark')}" data-viewer="/assets/data_atlas/${esc(benchmark.path)}"><summary>${esc(benchmark.summary||benchmark.title)}</summary></details></div>`:'';
+ const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><details class="fold atlasBenchmark" id="${esc(benchmark.anchor||'benchmark')}" data-viewer="/assets/data_atlas/${esc(benchmark.path)}"><summary>${esc(benchmark.summary||benchmark.title)}</summary></details></div>`:'';
  return `<div class="du-chapter">${body}${bench}</div>`;
 }
 function exampleSnippet(v,i,e,k){
@@ -254,7 +265,9 @@ function examplesForIds(v,i,ids){
  return ids.map(id=>{
   const k=v.examples?.findIndex(e=>e.id===id);
   if(k<0)throw new Error(`Missing example ${id} in ${v.id}`);
-  return exampleSnippet(v,i,v.examples[k],k);
+  const example=v.examples[k];
+  const html=exampleSnippet(v,i,example,k);
+  return example.visibility==='project-or-direct'?'<div class="directSample" hidden>'+html+'</div>':html;
  }).join('');
 }
 function examples(v,i,excluded=new Set()){
@@ -265,7 +278,11 @@ function examples(v,i,excluded=new Set()){
   if(!list.length)return '';
   const context=!inProject&&!contextShown&&list.some(({e})=>e.demo_role==='additional')
    ?(contextShown=true,'<p>'+esc(v.additional_context||'These examples use other inputs.')+'</p>'):'';
-  return '<details class="fold exampleCode" data-section="'+esc(section)+'" data-tech="'+esc(technology)+'"'+(wanted.has(technology)?' open':'')+'><summary>'+esc(label)+'</summary>'+context+list.map(({e,k})=>exampleSnippet(v,i,e,k)).join('')+'</details>';
+  const hidden=list.every(({e})=>e.visibility==='project-or-direct');
+  return '<details class="fold exampleCode" data-section="'+esc(section)+'" data-tech="'+esc(technology)+'"'+(hidden?' hidden':wanted.has(technology)?' open':'')+'><summary>'+esc(label)+'</summary>'+context+list.map(({e,k})=>{
+   const html=exampleSnippet(v,i,e,k);
+   return e.visibility==='project-or-direct'?'<div class="directSample" hidden>'+html+'</div>':html;
+  }).join('')+'</details>';
  }).join('');
 }
 function headline(v,tag='div'){
@@ -533,19 +550,19 @@ function supplements(v){
 function renderTopic(v,i){
  let className='',html;
  const lead=v.lead?.length?'<div class="lessonLead">'+v.lead.map(text=>'<p>'+linkedProse(v,text)+'</p>').join('')+'</div>':'';
- const worked=v.worked_example;
+ const worked=(!v.example_placement||v.example_placement==='case')?v.worked_example:undefined;
  const narrative=worked?.presentation==='narrative';
  const figure=worked?.path&&!narrative?'<figure class="exampleFigure">'+art(edition(worked))+'</figure>':'';
  const applied=v.id===project?.overview;
- const projectContent=applied?projectBlock(v)+projectFiles(v):'';
+ const projectContent=applied?projectBlock(v):'';
  const exampleContext=demoContext(v,'example')+additionalDemoLinks(v);
- const caseBody=figure+(worked?(narrative?presentation.narrative(worked):explanation(worked)):'')+exampleContext+projectContent;
- const example=caseBody?(worked?.display==='collapsed'||applied||!worked||exampleContext
+ const caseBody=figure+(worked?(narrative?presentation.narrative(worked):explanation(worked)):'')+exampleContext;
+ const example=caseBody?(worked?.display==='collapsed'||!worked||exampleContext
   ?'<details class="fold workedExample"><summary>Examples · '+esc(worked?.name||v.name)+'</summary>'+caseBody+'</details>'
   :'<div class="workedExample"><h2>Example · '+esc(worked?.name||v.name)+'</h2>'+caseBody+'</div>'):'';
  const files=applied?'':projectFiles(v);
- const intro=explanation(v)+demoContext(v,'prose');
- const practice=example+supplements(v);
+ const intro=explanation(v)+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html):'');
+ const practice=example+((v.example_placement==='inline'||v.example_placement==='link')?'':supplements(v))+projectContent;
  if(v.intro){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);

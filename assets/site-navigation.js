@@ -99,12 +99,13 @@
 
   navbar.querySelectorAll(".navbar-nav.me-auto a.nav-link:not(.dropdown-toggle)[href], .navbar-nav.me-auto a.dropdown-item[href]").forEach((link) => {
     const target = new URL(link.href);
+    const catalogueMenu = link.closest('[aria-labelledby="nav-menu-the-data-atlas"], [aria-labelledby="nav-menu-tools"], [aria-labelledby="nav-menu-demos"], [aria-labelledby="nav-menu-studies"]');
     const atlasRoot = new URL(atlasPath, root).pathname;
     if (target.pathname.startsWith(atlasRoot)) {
       const id = target.pathname.slice(atlasRoot.length).replace(/\/$/, "") || target.hash.slice(1);
       const text = link.querySelector(".menu-text, .dropdown-text");
       const translations = atlasMenuLabels[text?.textContent?.trim()] || (active === "en" ? null : atlasLabels[id]);
-      if (translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
+      if (!catalogueMenu && translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
       return;
     }
     if (target.pathname === new URL("atlas-topics.html", root).pathname) {
@@ -119,7 +120,9 @@
     if (index < 0) return;
     link.href = new URL(localizedPath(active, pages[index]), root).href;
     const text = link.querySelector(".menu-text, .dropdown-text");
-    if (text) text.textContent = labels[active].pages[index];
+    if (text && !catalogueMenu) {
+      text.textContent = labels[active].pages[index];
+    }
     link.classList.toggle("active", pages[index] === path);
     if (pages[index] === path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -209,7 +212,7 @@
     if (!firstItem) throw new Error("Demo menu has no first page");
     const demoHome = document.createElement("a");
     demoHome.className = "nav-link demo-home-link";
-    demoHome.href = firstItem.href;
+    demoHome.href = new URL("demos/", root).href;
     demoHome.textContent = labels[active].demo;
     demoHome.classList.toggle("active", path === "demos/index.html");
     if (path === "demos/index.html") demoHome.setAttribute("aria-current", "page");

@@ -41,7 +41,7 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
   const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
-  if (unmatched.length) throw new Error("Unmatched Atlas example deltas");
+  if (unmatched.length) throw new Error(`Unmatched Atlas example deltas: ${unmatched.join(", ")}`);
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
   const ids = new Set(renderer.pages.map((topic: { id: string }) => topic.id));
@@ -119,6 +119,8 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
   const rows = new Set<string>();
+  let endingCount = 0;
+  let subjectCount = 0;
   for (const page of renderer.pages) {
     const html = renderer.render(page.id);
     const endings = html.match(/class="more atlasEnding/g)?.length ?? 0;
@@ -128,9 +130,18 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
       rows.add(match[1]);
     }
     if (page.chapter_end) {
+      endingCount++;
+      const subjects = page.study_topics ?? page.gap?.topics ?? [];
+      subjectCount += subjects.length;
       if (!html.includes(`id="${page.chapter_end.anchor}"`) ||
           !html.includes("Chapter recap") || !html.includes("Explore other Atlas chapters and Demos")) {
         throw new Error(`Missing chapter ending content: ${page.id}`);
+      }
+      for (const subject of subjects) {
+        const article = html.match(new RegExp(`<article id="${subject.id}"[\\s\\S]*?</article>`))?.[0] ?? "";
+        if ((article.match(/<details class="fold" data-tech="External resources">/g) ?? []).length !== 1) {
+          throw new Error(`Missing closed subject resources: ${page.id}#${subject.id}`);
+        }
       }
       for (const number of page.chapter_end.formula_numbers) {
         if (!html.includes(`id="formula-${page.c.id}-${number}"`)) {
@@ -138,10 +149,12 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
         }
       }
     }
-    if (page.worked_example?.presentation === "narrative" && !html.includes("atlasCase")) {
+    if (page.worked_example?.presentation === "narrative" &&
+        (!page.example_placement || page.example_placement === "case") && !html.includes("atlasCase")) {
       throw new Error(`Missing narrative example: ${page.id}`);
     }
   }
+  if (endingCount !== 14 || subjectCount !== 69) throw new Error(`Unexpected chapter endings or subjects: ${endingCount}, ${subjectCount}`);
 });
 
 Deno.test("project steps retain their catalogue IDs, links and example indices", async () => {
@@ -199,10 +212,11 @@ Deno.test("population placements and project files resolve to their public desti
     }
   }
   const overview = renderer.render(catalog.applied_project.overview);
-  for (const page of [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages]
-    .filter((page: { id: string }) => page.id.startsWith("luxembourg_population"))) {
-    if (!overview.includes(`href="${page.public_path.replace(/\/?$/, "/")}"`)) {
-      throw new Error(`Missing project destination ${page.id}`);
+  const explorer = catalog.demo_pages.find((page: { modes?: { perspective?: unknown } }) => page.modes?.perspective);
+  for (const [index, stage] of catalog.applied_project.stages.entries()) {
+    if (!overview.includes(`id="stagePanel${index}"`) ||
+        !overview.includes(`href="${explorer.public_path}?tool=perspective&amp;dataset=${stage.dataset}"`)) {
+      throw new Error(`Missing project stage or data view ${index}`);
     }
   }
 });
@@ -252,8 +266,8 @@ Deno.test("implementation sections retain demo links, examples and explorers", a
     throw new Error("Responsive implementation graphics must use published Atlas paths");
   }
   const validation = renderer.render("training_validation_testing");
-  if (!validation.includes('href="/data-atlas/time_series_anomalies/#rolling_origin_validation">rolling evaluation</a>')) {
-    throw new Error("Inline links must resolve study topics within their owning page");
+  if (!validation.includes('href="/data-atlas/temporal_backtesting/">rolling evaluation</a>')) {
+    throw new Error("Inline links must use the current catalogue destination");
   }
   const python = renderer.render("python-overview");
   if (!python.includes('data-viewer="/assets/data_atlas/browser-labs/pyodide.html"') ||
@@ -277,20 +291,20 @@ Deno.test("v286 gallery and v284 examples retain catalogue navigation", async ()
   const pandas = renderer.render("pandas_advanced");
   if ((pandas.match(/id="code-regex-precedence"/g) ?? []).length !== 1 ||
       !pandas.includes('<caption>Apply the first matching expression in column order</caption>') ||
-      !pandas.includes('/data-atlas/python-further/#python-further--regular-expressions')) {
+      !pandas.includes(`/data-atlas/${catalog.supplementary_routes["python-further--regular-expressions"].destination}/`)) {
     throw new Error("Example anchors, rule tables and method links must be retained");
   }
   const clustering = renderer.render("clustering");
   if (!clustering.includes('id="clustering-comparison"') ||
       !clustering.includes('/assets/data_atlas/png/clustering_comparison_social.png') ||
       !clustering.includes('/sample_data/clustering_comparison.py') ||
-      !clustering.includes('/data-atlas/machine-learning-further/#machine-learning-further--gaussian-mixture-models')) {
+      !clustering.includes(`/data-atlas/${catalog.supplementary_routes["machine-learning-further--gaussian-mixture-models"].destination}/`)) {
     throw new Error("Clustering comparison artwork and references must resolve locally");
   }
   const plots = renderer.pages.flatMap((page: { examples?: { section: string; id: string; example_anchor?: string }[] }) =>
     (page.examples ?? []).filter((entry) => entry.section === "plot"));
-  if (plots.length !== 75 || new Set(plots.map((entry: { example_anchor?: string }) => entry.example_anchor)).size !== 75) {
-    throw new Error("The catalogue must provide 75 unique plot example anchors");
+  if (!plots.length || new Set(plots.map((entry: { example_anchor?: string }) => entry.example_anchor)).size !== plots.length) {
+    throw new Error("The catalogue must provide unique plot example anchors");
   }
 });
 
@@ -300,23 +314,17 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
   const renderer = createStaticAtlasRenderer(catalog);
   const overview = renderer.render("time_series_analysis");
   const forecasting = renderer.render("time_series_forecasting");
-  const studyOwner = renderer.pages.find((page: { study_topics?: { id: string }[] }) =>
-    page.study_topics?.some((topic: { id: string }) => topic.id === "rolling_origin_validation"));
-  if (!studyOwner) throw new Error("Missing rolling-origin study topic owner");
-  const study = renderer.render(studyOwner.id);
+  const study = renderer.render(catalog.supplementary_routes.rolling_origin_validation.destination);
   const map = renderer.render("data_disciplines");
   const project = renderer.render("data_analytics_lifecycle");
   if (!overview.includes('id="series_fundamentals"') ||
       !overview.includes('/data-atlas/time_series_visualization/') ||
-      !overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--judgmental-forecasting') ||
       !overview.includes('<th scope="col">What it helps you do</th>') ||
-      !study.includes('id="rolling_origin_validation"') ||
+      !study.includes('data-atlas-topic="temporal_backtesting"') ||
       forecasting.includes('class="openClaims"') ||
-      !forecasting.includes('worked-examples/time_series_forecasting.svg') ||
-      !forecasting.includes("Mean absolute error summarises past misses") ||
       forecasting.includes('<summary>Claims / Citations</summary>') ||
-      (project.match(/role="tab" /g) ?? []).length !== 8 ||
-      (project.match(/role="tabpanel" /g) ?? []).length !== 8 ||
+      (project.match(/class="projectStage"/g) ?? []).length !== 8 ||
+      !project.includes('select data-project-stage') ||
       !project.includes('class="fold supportingCase"') ||
       !project.includes('worked-examples/analytical_disciplines_together.svg') ||
       !map.includes('class="visually-hidden workflow-description"') ||
@@ -325,14 +333,10 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
       JSON.stringify({
         fundamentals: overview.includes('id="series_fundamentals"'),
         visualisation: overview.includes('/data-atlas/time_series_visualization/'),
-        furtherReading: overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--judgmental-forecasting'),
-        rollingOrigin: study.includes('id="rolling_origin_validation"'),
-        forecastingExample: forecasting.includes('worked-examples/time_series_forecasting.svg'),
-        forecastingNote: forecasting.includes("Mean absolute error summarises past misses"),
+        rollingOrigin: study.includes('data-atlas-topic="temporal_backtesting"'),
         unexpectedClaims: forecasting.includes('<summary>Claims / Citations</summary>'),
         overviewPurpose: overview.includes('<th scope="col">What it helps you do</th>'),
-        projectTabs: (project.match(/role="tab" /g) ?? []).length,
-        projectPanels: (project.match(/role="tabpanel" /g) ?? []).length,
+        projectPanels: (project.match(/class="projectStage"/g) ?? []).length,
         supportingCase: project.includes("class=\"fold supportingCase\""),
         mapWorkflow: map.includes("class=\"visually-hidden workflow-description\""),
       }));

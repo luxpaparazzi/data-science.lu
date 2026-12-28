@@ -68,7 +68,12 @@ def check(page, base, entries, cached):
         const images = [...panel.querySelectorAll("img")];
         if (box.querySelectorAll(".atlas-example-output").length !== 1 ||
             images.length !== Number(Boolean(entry.saved_plot)) ||
-            box.querySelectorAll("a[download]").length !== entry.required_files.length ||
+            box.querySelector("a[download]") ||
+            box.querySelectorAll("a.exampleInput").length !== (entry.explorer_views || []).length ||
+            (entry.explorer_views || []).some((view, i) => {
+              const link = box.querySelectorAll("a.exampleInput")[i];
+              return link.textContent !== view.label || link.getAttribute("href") !== "/demos/self-service-bi/?tool=perspective&dataset=" + view.id;
+            }) ||
             box.querySelector('a[href*="population_plots"]')) throw Error(entry.title);
         if (entry.dialect==="SQLite") {
           const values=[...panel.querySelectorAll('tbody tr')].map(tr=>[...tr.cells].map(td=>Number(td.textContent)));

@@ -37,9 +37,9 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
 test("updated catalogue statistics produce the expected sample results", async () => {
   const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const expected = new Map([
-    ["Check the prepared series", [[2011, 2026, 100, 1600]]],
+    ["Check the prepared series", [[2011, 2026, 100, 1600, 16, 0, 0]]],
     ["Benchmark Contern against the country", [["Contern", 6.15, 4.83]]],
-    ["Month, quarter and previous-year comparison", [[900, 2450, 8350, 8250]]],
+    ["Month, quarter and previous-year comparison", [[800, 1550, 7450, 7250], [900, 2450, 8350, 8250]]],
   ]);
   let checked = 0;
   for (const page of atlasPages(catalogue)) {

@@ -121,6 +121,18 @@ test("web import examples run against the browser sample adapter", async () => {
   }
 });
 
+test("the population reshape preserves keyed values in Pyodide", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const example = atlasPages(catalog).flatMap((page) => page.examples || [])
+    .find((entry) => entry.id === "lu-pandas-advanced-1");
+  assert.ok(example);
+  const files = { "population_annual.csv": await readFile("assets/data_atlas/sample_data/population_annual.csv") };
+  const result = await executePython(loadPyodide(), `${example.setup}\n\n${example.code}`, files,
+    example.required_files, example.required_packages);
+  assert.equal(result.error, undefined);
+  assert.deepEqual(result.stdout, ["Shapes: (100, 16) (1600, 3)", "All keyed values agree"]);
+});
+
 test("Plotly figures are captured as real interactive output", async () => {
   const result = await executePython(loadPyodide(),
     "import numpy as np\nimport plotly.express as px\npx.scatter(x=np.array([1, 2]), y=np.array([3, 4])).show()");

@@ -1,12 +1,20 @@
 # Data-Science.lu · Sitebuilder instructions
 
-Maintain the multilingual Quarto website and its integration with the supplied Data Atlas. Own the site CSS, JavaScript, runtime adapters, menus, publishing pipeline and integrated tests. Keep explanations concise and visitor-facing.
+Maintain the multilingual Quarto website and its integration with the Data Atlas. Keep explanations concise and visitor-facing.
+
+## Authority and responsibilities
+
+- This repository-root `AGENTS.md` is the permanent baseline for the sitebuilder. Apply it to every task. Only explicit owner decisions change standing policy. Keep one-time tasks, design briefs and rollout checklists in separate task messages. Never insert them into this file.
+- `assets/data_atlas/SITEBUILDER.md` is the single supplementary integration guide for the current Atlas update. Read it alongside this file. Implement applicable additions, changes, migrations and acceptance criteria. Its silence leaves standing rules in force. Do not copy release checklists or changing menu inventories into this file.
+- `assets/data_atlas/infographics.json` is authoritative for editorial content, identifiers, display labels, hierarchy, ordering and relationships. `assets/data_atlas/AGENTS.md` governs the Atlas author only. Historical notes, patches and prototypes are reference material.
+- Follow explicit owner instructions first. If the supplement conflicts with this baseline, keep the baseline in force unless the owner explicitly approves an exception. Report the exact conflict and recommended resolution. If the guide and catalogue disagree, identify the affected route and field. Continue independent work and pause only the unresolved part. Never silently omit a requirement.
+- The sitebuilder owns all production HTML, CSS, JavaScript, Quarto templates, rendering, navigation, routing, search, accessibility, technical SEO, sharing, builds, testing and deployment. The Atlas team owns educational content, accuracy, editorial organisation, examples, datasets, infographics and editorial metadata. It supplies design proposals and review prototypes. The sitebuilder chooses the technical implementation for approved outcomes.
 
 ## Routine update
 
-1. Briefly state what you are updating. Read the current request, `assets/data_atlas/infographics.json`, the sole Atlas integration guide `assets/data_atlas/SITEBUILDER.md`, its applicable demo sections and `website-changes/README.md` where supplied. Identify additions, changes and removals. Check for local work before editing.
+1. Briefly state the scope and check for local work. For Atlas updates read the current request, the root baseline, `assets/data_atlas/SITEBUILDER.md` including applicable demo sections, and `assets/data_atlas/infographics.json`. Identify additions, changes, removals, dependencies and affected navigation, templates and routes.
 
-2. Apply the relevant changes to site-owned source. Use the existing update workflow and applicable supplied patches once, preserving newer work. Refresh affected links and resources. Keep the supplied package read-only unless explicitly authorised.
+2. Work directly from the read-only `assets/data_atlas/` directory. Apply relevant changes to site-owned source through the existing workflow. Preserve newer fixes. Follow the import boundary below and regenerate affected links, menus, directories and resources through the normal build.
 
 3. Complete related implementation changes and select validation based on the actual changes. When an update affects rendered content or website functionality, ensure the existing preview at `http://127.0.0.1:18765/` is serving `_site`, then run the following command from the repository root **once per completed update**. It performs the full render and regression tests, including browser checks after publication. Do not precede it with a separate Quarto render or independently repeat included tests.
 
@@ -36,7 +44,7 @@ Ready for manual testing
 
 - For a small CSS issue, reproduce at the affected viewport, inspect computed styles and the winning rule, make the smallest shared fix, then check the original case and adjacent layouts. Avoid unrelated refactors and repeated full builds during diagnosis.
 
-- Maintain permanent project rules exclusively in this root file and use the supplied SITEBUILDER guide for Atlas integration requirements. Do not use Copilot Memory to store, update or vote on repository instructions. The package AGENTS file documents Atlas authoring and design conventions. Do not adopt authoring tasks or run package preparation simply because those files exist.
+- Maintain permanent sitebuilder rules only in this root file. Keep the current Atlas supplement in its own directory. Do not create additional competing instruction files or use Copilot Memory to store, update or vote on repository instructions. Do not undertake editorial preparation simply because authoring instructions exist.
 
 - Apply explicit owner decisions. Keep public demos integrated even when the offline source includes its own index. If requirements genuinely conflict or a missing decision affects behaviour, explain the options and recommendation once. Pause only the affected work. Preserve existing behaviour elsewhere. Never overwrite unrelated changes or delete originals.
 
@@ -44,15 +52,36 @@ Ready for manual testing
 
 ## Integration and source ownership
 
-- The offline Atlas reader belongs exclusively to the Atlas author. Do not test, validate, maintain or modify it, compare the integrated website against it during routine validation, or execute supplier quality-check scripts for offline content. Do not report missing offline-reader validation as a limitation. Consult the offline reader only when an implementation requirement is genuinely unclear.
+### Import boundary
+
+Use an explicit allowlist or equivalent rules in the existing resource selection and publication pipeline. Never synchronise the entire Atlas directory into production. Keep source originals intact. Verify the rendered output, including files automatically copied by Quarto.
+
+**Content inputs.** Process `infographics.json` and `metadata/` through the site generators. Reading source data does not require publishing its source files. Include required infographic sources and dependencies such as `infograph.css`, `png/`, `portrait/`, `sharable-infographs/` and `sharing-artwork/`. Preserve educational code, datasets, notebooks, `sample_data/`, `worked-examples/`, `plot-gallery/`, `browser-labs/`, approved demo and study content, and their required engines, workers, manifests, licences and supporting files.
+
+**Exclude from automatic import and publication.** All paths below are relative to `assets/data_atlas/`. Match named files at its root only. Do not recursively ban identical filenames inside approved demos, studies, labs or examples.
+
+- `website-changes/`, `templates/`, `quality-checks/` and `release-history/`.
+- `AGENTS.md`, `SITEBUILDER.md`, `index.html`, `atlas.js`, `atlas-offline.js`, `atlas-reader.css` and `atlas-reader.js`.
+- `blog.html`, `blog.css`, `blog.js`, `compare.html`, `compare.css` and `compare.js`.
+- `editorial_checks.py`, `metadata_release.py`, `render_share.py` and `verify-examples.py`.
+- Editorial audit reports, internal previews, historical patches, implementation proposals and draft templates. Keep the design reference directory private too.
+
+**Site-owned components.** Do not automatically import or overwrite production implementations with the Atlas root copies of `atlas-explorers.js`, `atlas-explorers.css`, `split-view.js`, `split-view.css`, `snippet-editor.js` or `example-groups.js`. Review relevant differences and integrate required behaviour into maintained site components. Preserve existing public asset URLs and their consumers.
+
+**Dependency safety.** Before excluding an existing runtime dependency, trace its consumers, supply the site-owned equivalent and verify them on rendered pages. Keep working dependencies in place during migration. Record dependency exceptions by path, consumer and reason. Never delete working files or drop functionality to satisfy an exclusion. Report unknown dependencies. Review incoming demo and study HTML, CSS and JavaScript selectively, preserving educational behaviour, state and newer production fixes.
+
+**Reference material.** Consult `website-changes/` only to clarify specific integration requirements. Never install supplied patches or run supplier installers. Implement applicable requirements in maintained site sources. The offline Atlas reader belongs to the Atlas author. Do not maintain, modify or validate it, use it for routine comparison or report missing offline validation as a limitation. Leave supplier editorial quality checks to the author.
+
+### Production integration
 
 - The production website is authoritative for HTML, CSS, JavaScript, navigation and rendering behaviour. Validate the integrated Quarto website using `assets/data_atlas/infographics.json`, `assets/data_atlas/SITEBUILDER.md` and the website's own regression tests.
 
 - The Data Atlas is published at `/data-atlas/` and as direct, indexable `/data-atlas/<topic>/` pages generated from `assets/data_atlas/infographics.json`. Site-owned sources, builds and tests live in `atlas/`. Post-render publication uses `data-atlas/index.qmd` as the Quarto site shell. Preserve legacy fragments, topic links and browser history.
-- The site-owned `atlas/build-directories.mjs` generates the marked Tools, Demos and Studies menus and overview cards from the catalogue. Keep subordinate Tools topics in the Atlas sidebar and validate unique destinations.
+- Maintain the existing site navigation generator, including `atlas/build-directories.mjs` for directories, menus and cards. Generate once before Quarto consumes its configuration. Respect site-owned boundaries and preserve unrelated links. Never require supplier markers or replace the entire menu.
+- Resolve `site_atlas_menu` and `site_tools_menu` labels and targets for the corresponding main dropdowns. Use `reading_order` and `tools_navigation` for the Atlas sidebar, including subordinate Tools topics. Check for duplicate destinations within each menu.
 - Follow the catalogue's `reading_order` for the sidebar and continuous scrolling, with every page represented once. Derive short Tools and Demo labels from catalogue fields without replacing descriptive SEO titles.
 - On wide screens, keep a topic heading pinned while meaningful content and comfortable reading space remain, even if the next heading is visible. Release it as the section ends or space becomes cramped; use breadcrumbs on smaller screens.
-- Use the supplied shared split controls for code and result panes, including read-only examples. Require an explicit size-labelled load action for downloads covered by `browser_load_policy`, including direct links.
+- Use the site-owned shared split controls for code and result panes, including read-only examples. Require an explicit size-labelled load action for downloads covered by `browser_load_policy`, including direct links.
 
 - Reuse the existing catalogue, renderer, styles and example controller before introducing any topic-specific or platform-specific implementation.
 
@@ -74,14 +103,26 @@ Ready for manual testing
 
 ## Navigation and presentation
 
-- On other site pages, the Data Atlas heading opens Data Fundamentals and has an independent dropdown toggle linking to chapter introductions. Tools opens a dropdown containing the top-level Python, SQL, Git and Publishing introductions. Preserve accessible mouse, keyboard and touch navigation and links back to the main site.
+### Navigation ownership
+
+- The sitebuilder builds and maintains all site navigation, including the main bar, dropdowns, Atlas sidebar, secondary toolbar, breadcrumbs, previous and next controls, directories, search, mobile layouts and multilingual variants. Preserve site-specific entries outside the Atlas catalogue.
+- Regenerate affected navigation when content structure, visibility, labels, ordering or metadata change. Keep static and dynamic navigation consistent. Never import supplied navigation HTML, scripts or Quarto menu definitions over maintained generators. Derive changing lists from catalogue fields and approved structural requirements.
+- The homepage Atlas card links to `/data-atlas/`, Demos to `/demos/` and Studies to `/studies/`. Keep the existing main Data Atlas heading link to Data Fundamentals and its independent dropdown toggle. Support mouse, keyboard and touch.
+- Verify rendered menus, sidebar branches, directory cards and search against the catalogue and current supplement. Check labels, order, destinations, active states and opening and closing behaviour on desktop and phone in supported languages. Source configuration alone is insufficient. Use existing regression coverage and check only gaps manually.
+
+### Shared presentation rules
+
+- The live website at [Data-Science.lu](https://www.data-science.lu/) is the reference for the current published appearance and behaviour. The Atlas team uses published HTML, CSS and JavaScript for previews. Keep experiments isolated. Report discrepancies with approved outcomes.
+- Adapt shared components and existing styles. Never ship comparison controls, static menu lists, embedded preview catalogues or simulated functionality. Avoid wholesale CSS, JavaScript or HTML rebuilds.
+- Preserve infographic artwork, internal CSS, SVG geometry, colours, PNGs, sharing images, Pinterest variants and hotspot coordinates during design changes. Scope website styles to their containers. Keep approved editorial asset updates separate from website styling.
+- Styling, rebuilds and implementation-only changes must not change editorial dates, create blog entries or trigger bulk IndexNow submissions. Follow the change-detection rules below.
 
 - Keep the site header pinned while scrolling. On mobile, keep it compact, with navigation wrapping onto additional lines instead of scrolling and search on the right. Atlas swipes navigate topics without intercepting horizontally scrollable graphics or code.
 - On large screens keep each Atlas topic title visible while reading that topic, without obscuring fragment targets. On smaller screens keep the current breadcrumb readable and visible instead.
 
-- Limit landscape Atlas graphics to 68rem and portrait graphics to 28rem, preserving responsive scaling, original SVG aspect ratios and horizontal panels. On wide screens keep the sidebar, centred content and toolbar together within a centred maximum width. Keep full-width header backgrounds. Keep site navigation and language icons in the top bar, and Atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Fullscreen hides only the site header and retains the Atlas toolbar. Its logo restores normal navigation.
+- Limit landscape Atlas graphics to 68rem and portrait graphics to 28rem, preserving responsive scaling, original SVG aspect ratios and horizontal panels. On wide screens keep the sidebar, centred content and toolbar together within a centred maximum width. Keep full-width header backgrounds. Keep site navigation and language icons in the top bar, and Atlas topics in a visible sidebar on wide screens and an accessible menu on smaller screens. Atlas reading fullscreen hides only the site header and retains the Atlas toolbar. Its logo restores normal navigation. Code-pair fullscreen separately isolates the pair and its controls. Escape restores the prior view and focus.
 
-- Use the supplied horizontal logo in both orientations, including the fullscreen navigation control.
+- Use the approved horizontal logo in both orientations, including the fullscreen navigation control. Choose a contrast-appropriate approved variant for its background.
 
 - The integrated Atlas selects graphics automatically. Keep orientation changes, horizontal graphic panels and the current reading position working on direct topic pages. Image downloads in the sharing panel always use the landscape SVG or PNG regardless of display orientation. Portrait PNGs are not required, even if the supplied catalogue or Atlas instructions mention them. Topic search is accessible from the Atlas toolbar. Preserve the supplied files unchanged unless explicitly authorised.
 
@@ -99,7 +140,7 @@ Ready for manual testing
 
 - Keep the catalogue’s chapter structure and relationships. Preserve the Time Series sections, contextual Data Visualization link, reference table and independent interactive plots. Keep contextual links out of duplicate sidebar entries. Preserve queries and fragments through alias redirects.
 
-- Keep Publishing after Git in Tools, followed by its Further Reading, the Tools formula recap and the tool directory. Render the overview's catalogue-provided clinic report, explorer and benchmark links.
+- Follow the current Tools hierarchy for Publishing, chapter recaps and the directory. Render the overview’s catalogue-provided clinic report, explorer and benchmark links.
 
 - Show catalogue explanations below their matching Atlas graphics. Additional non-duplicated context from former discipline pages is retained in `archive/atlas-additional-context.qmd` for later review. Keep the supplied reader unchanged.
 
@@ -107,9 +148,9 @@ Ready for manual testing
 
 - Use chapter, section, topic and example in visitor-facing Atlas text. Retain schema keys and external course titles unchanged.
 
-- Render catalogue architecture diagrams in both orientations, with the supplied colour explanation above each diagram, and include project file links. In Tools, link product names to official URLs and put resolved tutorial links on their own smaller line. Keep external resources separate.
+- Render catalogue architecture diagrams in both orientations, with the supplied colour explanation above each diagram, and resolve project links to approved in-page sources or viewers. In Tools, link product names to official URLs and put resolved tutorial links on their own smaller line. Keep external resources separate.
 
-- Render Further Reading groups, lesson and related links from the catalogue. The dashboard benchmark separates paired browser cache timings from uncached server timings and links to the standalone viewer and CSV files.
+- Render Further Reading groups, lesson and related links from the catalogue. The dashboard benchmark separates paired browser cache timings from uncached server timings and retains standalone viewer URLs and measured data. Use the catalogue’s lazy embedded viewer and method link where specified.
 
 - The always-visible Atlas Display preferences start inline after their label, wrap compactly, and include SQL, Python, Git, Tools and External sources. Each controls matching disclosures and is remembered across topics and visits.
 
@@ -117,29 +158,29 @@ Ready for manual testing
 
 ## Demos and studies
 
-- Generate the Demos and Studies menus and overview cards from the current catalogue. Link the headings to `/demos/` and `/studies/`. Preserve Luxembourg Population, localised routes, Testing links and both former HTML redirects with their queries and fragments. Use the current release’s order and listed entries.
+- Combine `applied_project.demo_page` and `demo_pages` in catalogue order, deduplicating by ID once for both the Demos menu and overview. Use `study_pages` for Studies. Resolve `public_path` through the site router. Use `menu_title` with `name` as fallback and preserve `seo.title`. Report conflicting records or duplicate routes. Preserve overview pages, localised routes, Testing links elsewhere and both former HTML redirects with their queries and fragments.
 
 - All public demos open within the normal site layout with the main menu accessible. Preserve the standalone sources. Keep assets, licences and editor functionality intact. Do not let an offline index replace a public Quarto route.
 
-- **Self-Service BI & Visual Exploration** uses the existing Demos menu item and card at `/demos/self-service-bi/`. Keep the shared header, active Demos navigation, one title and room for the editor. Preserve `tool` and `dataset` in the public URL. Graphic Walker, Perspective and Huey guide links must return to the corresponding `/data-atlas/self_service_bi/#bi-<slug>` section even on localhost. Test each editor, field changes, Reset, dataset switching, labels, expected results and hard reload. Enter through the main menu, overview and guide, then leave via the main menu on desktop and phone.
+- The self-service BI demo remains available from its card and guide at `/demos/self-service-bi/`. Keep the shared header, active Demos navigation, one title and room for the editor. Preserve `tool` and `dataset` in the public URL. Graphic Walker, Perspective and Huey guide links must return to the corresponding `/data-atlas/self_service_bi/#bi-<slug>` section even on localhost. Test each editor, field changes, Reset, dataset switching, labels, expected results and hard reload. Enter through the overview and guide, then leave via the main menu on desktop and phone.
 
 - Embedded demo links to Atlas topics must open the site’s direct topic pages with navigation, including on local previews. Preserve Further Reading fragments and keep the supplied standalone reader unchanged.
 
 ### Luxembourg Population
 
-- Group examples for display by the catalogue's project membership and `demo_role`, preserving original indices and IDs. Show the Luxembourg lifecycle as an eight-stage tabbed worked project. Group its example links by lesson in first-appearance order while retaining the original Previous, Next and Restart sequence.
+- Group examples for display by the catalogue's project membership and `demo_role`, preserving original indices and IDs. Show the Luxembourg lifecycle as an eight-stage worked project with a stage selector and previous/next controls. Group its example links by lesson in first-appearance order while retaining the original Previous, Next and Restart sequence.
 
-- Publish `assets/data_atlas/Demo-Luxembourg-Population/` unchanged except for the generated copy's canonical and sharing URLs, which must use `/demos/luxembourg-population/`, and omit the obsolete `vendor/duckdb-mvp.wasm` and `source/reshape.sql`. Retain the packed engine, manifest, client, worker, licences and Parquet extension. Embed its entry point once and use its own source, sandboxed Run and paired-document controls. Load DuckDB only after selecting "Load DuckDB SQL" or the benchmark's explicit "Run locally".
+- Publish the verified runtime assets and educational sources from `assets/data_atlas/Demo-Luxembourg-Population/`. Preserve newer site-owned changes. Use `/demos/luxembourg-population/` for the generated copy’s canonical and sharing URLs. Omit the obsolete `vendor/duckdb-mvp.wasm` and `source/reshape.sql`. Retain the packed engine, manifest, client, worker, licences and Parquet extension. Embed its entry point once and use its own source, sandboxed Run and paired-document controls. Load DuckDB only after selecting "Load DuckDB SQL" or the benchmark's explicit "Run locally".
 
 - Serve the demo engine manifest with revalidation and the precompressed engine `.bin` as ordinary binary bytes without a `Content-Encoding` header. GitHub Pages serves the Parquet extension `.wasm` as `application/wasm`.
 
-- Keep the supplied Atlas `compare.html` and `atlas.js` together. Publish the demo's saved benchmark without preloading DuckDB. Its explicit "Run locally" control may load the engine.
+- Preserve the working comparison viewer and its data dependencies. If it still relies on root comparison files or `atlas.js`, migrate the dependent behaviour and verify its links before ending that dependency. Publish the demo’s saved benchmark without preloading DuckDB. Its explicit "Run locally" control may load the engine.
 
 - Let the supplied demo size its own workspace. Resize only the outer frame. Connect its share button to the standard site menu with the supplied share-state module, and exclude `templates/` from publication.
 
 - An unfragmented demo opens the Quarto report. Keep explicit mode fragments on the host URL and preserve browser history.
 
-- Build the on-demand JupyterLite notebooks from `atlas/jupyterlite-requirements.txt`. Stage all notebooks and supporting files required by the current package together. Keep the saved notebook mounted, never autorun cells, and retain exercise navigation when returning from the live view. Preserve `session=live` in shared settings and never clear existing workspaces when opening an original copy.
+- Build the on-demand JupyterLite notebooks from `atlas/jupyterlite-requirements.txt`. Stage all notebooks and supporting files required by the current Atlas directory together. Keep the saved notebook mounted, never autorun cells, and retain exercise navigation when returning from the live view. Preserve `session=live` in shared settings and never clear existing workspaces when opening an original copy.
 
 - Saved notebook stage links scroll within the notebook pane without moving the surrounding page.
 
@@ -147,11 +188,15 @@ Ready for manual testing
 
 ## Graphics and examples
 
-- Keep SVGs editable, readable and consistent with the existing Atlas visual language. Do not remove originals without approval.
+- Refresh static pages, client data, highlighted source, runnable flags and results together. Preserve IDs, original indices, anchors and URLs. Apply site-specific additions only to matching upstream inputs. Never change supplied code, expected results, assertions or runnable flags to pass a test. Correct host defects in site code. Report suspected editorial errors with route, example ID, runtime, expected and actual output.
+- Stage `required_files` at their exact paths and load `required_packages` before Setup. Use the existing `python_browser_runtime` worker for eligible Python, sql.js for SQLite and DuckDB-Wasm for its declared runner. Preserve load consent, worker isolation and the installed loader. Never run URL-supplied code, live collectors or credential prompts.
+- Follow `reader_order`, `example_placement` and `worked_example.display` in both renderers. Preserve chapter endings, deep links, alias resolution, project stages and gallery links. Open the necessary ancestors before focusing a destination. Apply the current supplement for exact presentation and resolver rules.
+
+- Preserve the original editable graphics. Report artwork issues to the Atlas team with the affected route and asset path. Do not redraw, recolour, regenerate or delete editorial originals without explicit approval.
 
 - Provide descriptive text, stable IDs, appropriate related links, and commented copyable examples where code helps. Verify formulae, examples, units and calculations. Conceptual graphics need not have artificial code.
 
-- Show catalogue interpretations beneath their examples, followed by external documentation. Go further reveals its resources directly.
+- Show catalogue interpretations beneath their examples, followed by external documentation. Keep one initially closed External resources disclosure per supplementary subject.
 
 - The integrated Atlas enhances supported Python snippets with editable, on-demand Pyodide execution in a worker and highlights edits using highlight.js from jsDelivr. Seaborn and Plotly are installed on demand through Pyodide's micropip from PyPI. Keep the supplied reader unchanged. Label illustrative sample inputs, include them when copying or running, and report missing inputs, unsupported packages and execution errors honestly. PySpark requires a local environment and has no in-browser result pane.
 
@@ -159,11 +204,11 @@ Ready for manual testing
 
 - Publish the supplied `assets/data_atlas/sample_data/` files unchanged at `/sample_data/` and block both paths in robots.txt. Python examples use fresh copies of the supplied files. Sample web responses use the downloaded files in the browser and must not send authentication headers to them.
 
-- SQLite examples use the supplied database named by the catalogue, loaded into a fresh in-memory copy for each run. Keep its download accessible, allow editing a catalogue setup when present, and regenerate results for all supported SQL examples.
+- SQLite examples use the supplied database named by the catalogue, loaded into a fresh in-memory copy for each run. Keep the database URL reachable by the runtime. Allow editing a catalogue setup when present. Do not offer companion SQL, source bundles or code downloads. Preserve inline source, Copy, legitimate runtime requests and approved image downloads.
 
 - Use the catalogue's example setup without site-generated substitutes. Setup disclosures share one lazily loaded, reusable iframe editor. Copy and Run combine the edited setup and code. Offer Python Run only when the catalogue marks it browser-runnable.
 
-- Atlas results are generated during Quarto pre-render, including with `--no-execute`. The build needs Node.js and access to Pyodide packages. Attempt all Python and supported SQL examples without a separate review list. Report runtime limitations and execution failures explicitly. PyTorch, Dash and other unsupported browser packages need a separate runtime. Do not treat these expected limitations as successful example executions.
+- Atlas results are generated during Quarto pre-render, including with `--no-execute`. The build needs Node.js and access to Pyodide packages. Process all examples through the existing pipeline. Run only supported examples on their declared engines. Reuse valid unchanged results and refresh stale derived results. Keep non-runnable examples clearly identified. Report runtime limitations and execution failures explicitly. PyTorch, Dash and other unsupported browser packages need a separate runtime. Do not treat these expected limitations as successful example executions.
 
 ## Sharing and blog
 
@@ -193,7 +238,7 @@ Ready for manual testing
 
 - The production canonical URL is `https://www.data-science.lu`. Maintain the sitemap, robots file, meaningful titles and descriptions, and crawlable links.
 
-- Publish no standalone implementation HTML as indexable content. Recursively add `noindex,nofollow` to `_site/assets/data_atlas/**/*.html` and `_site/jupyterlite/**/*.html`, and block `/assets/` and `/jupyterlite/` in robots.txt. Keep `/assets/social/` crawlable for social previews. Keep only the integrated Quarto demo and study routes crawlable. Treat `benchmark.html`, source previews, notebook views and the supplied offline reader as implementation assets.
+- Publish no standalone implementation HTML as indexable content. Recursively add `noindex,nofollow` to `_site/assets/data_atlas/**/*.html` and `_site/jupyterlite/**/*.html`, and block `/assets/` and `/jupyterlite/` in robots.txt. Keep `/assets/social/` crawlable for social previews. Keep only the integrated Quarto demo and study routes crawlable. Publish only approved runtime views such as required benchmark and notebook pages. Keep offline readers and editorial previews out of publication. Crawler directives do not replace file exclusions.
 
 - Keep sitemap modification dates tied to verified editorial changes. Do not replace them with render or deployment timestamps. IndexNow does not replace the XML sitemap or Google Search Console.
 
@@ -209,7 +254,7 @@ Ready for manual testing
 
 - To rotate the IndexNow key, update the key constant in `atlas/indexnow/submit.js`, the root key filename and contents, and the resource entry in `_quarto.yml` together. Deploy and verify the new file before submission.
 
-- Preserve the independent `indexnow-state` branch. Never reset or initialise it when missing. On the first deployment, migrate the exact verified legacy state using `atlas/indexnow/baseline-v1.json` before submitting pending changes.
+- Preserve the independent `indexnow-state` branch. Never reset or initialise it when missing. Any authorised legacy migration must preserve the exact verified state from `atlas/indexnow/baseline-v1.json` before submitting pending changes.
 
 - Use the sitemap as the page inventory but exclude noindex pages, `sharable-pages.html`, Testing pages (`experiments.html`) and their linked salary/wage notebooks in every language. Do not exclude Atlas topics about statistical testing. Do not alter the sitemap solely for IndexNow.
 
@@ -221,11 +266,11 @@ Ready for manual testing
 
 ## Required website tests
 
-- Retain the site’s regression suite. Before retiring a supplied check, identify any unique website assertions and cover them in the host suite. Leave offline-reader QA, input recomputation and artwork generation with the Atlas author. Do not routinely run package quality-check scripts. Verify the integrated output using known results.
+- Retain the site’s regression suite. Before retiring a supplied check, identify any unique website assertions and cover them in the host suite. Leave offline-reader QA, input recomputation and artwork generation with the Atlas author. Do not run Atlas editorial quality checks as website tests. Verify the integrated output using known results.
 
 - Keep testing proportional to the change. Verify affected published content, routes, controls and layouts, including accessibility, contrast, desktop and narrow screens, history and deep links where relevant. Preserve meaningful regression coverage; do not create release-specific tests for ordinary content changes or add test frameworks, scripts or dependencies without need.
 
-- For changes affecting example execution, test affected runnable examples through the real browser interface with isolated state and verify actual output, tables or charts. A saved result is insufficient proof of live execution. Exercise affected editors, Setup, Copy, Run, Reset, Run All, cancellation and errors as applicable. Verify unsupported examples display the correct explanation, check affected dialects on their intended engine and report untested targets.
+- For changes affecting example execution, test every new or changed runnable example and affected dependants of shared changes through the real browser interface with isolated state and verify actual output, tables or charts. Compare actual values, ordered tables, diagnostics or figures with expected results. A saved result or native run cannot establish browser success. Distinguish passed, failed, unsupported and unverified cases. Reuse completed checks for unchanged inputs. Exercise affected editors, Setup, Copy, Run, Reset, Run All, cancellation and errors as applicable. Verify unsupported examples display the correct explanation, check affected dialects on their intended engine and report untested targets.
 
 - Keep a record of completed tests. During debugging run only affected tests; identify and correct the cause before retrying. After two unsuccessful correction attempts, stop repeating that approach and explain the underlying problem. Never repeat successful tests unless relevant source, dependencies or build outputs changed. Do not run further validation after a successful complete run unless a relevant change or previously uncovered issue justifies it.
 
@@ -238,6 +283,7 @@ Ready for manual testing
 Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
 At the end it checks Git status and staged/unstaged whitespace, then reports the latest main-branch GitHub deployment and confirmed IndexNow submissions.
+When the owner prohibits Git commands, set `ATLAS_VALIDATE_NO_GIT=1` for the validator. It skips Git diagnostics and reports them as skipped; all other validation remains enabled.
 
 Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access. Without it the report explicitly says the submission details are unavailable.
 

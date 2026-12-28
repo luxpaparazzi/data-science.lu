@@ -1,34 +1,39 @@
-export function enableProjectTabs(root) {
-  function select(tab, focus = false) {
-    const project = tab.closest(".stageProject");
-    const tabs = [...project.querySelectorAll('[role="tab"][data-project-stage]')];
-    for (const item of tabs) {
-      const selected = item === tab;
-      item.setAttribute("aria-selected", String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      const panel = project.querySelector(`#${item.getAttribute("aria-controls")}`);
-      if (!panel) throw new Error("Missing project stage panel");
-      panel.hidden = !selected;
-    }
-    if (focus) tab.focus();
+let currentStage = 0;
+
+export function showProjectStage(project, index) {
+  const select = project.querySelector("select[data-project-stage]");
+  if (!select || !Number.isInteger(index) || index < 0 || index >= select.options.length) {
+    throw new Error("Invalid project stage");
   }
-  root.addEventListener("click", (event) => {
-    const tab = event.target.closest('[role="tab"][data-project-stage]');
-    if (tab && root.contains(tab)) select(tab);
+  currentStage = index;
+  select.value = String(index);
+  for (const panel of project.querySelectorAll(".projectStage")) {
+    panel.hidden = Number(panel.dataset.stage) !== index;
+  }
+  project.querySelector("[data-project-previous]").disabled = index === 0;
+  project.querySelector("[data-project-next]").disabled = index === select.options.length - 1;
+}
+
+export function initializeProjectStages(root) {
+  for (const project of root.querySelectorAll(".stageProject")) showProjectStage(project, currentStage);
+}
+
+export function enableProjectTabs(root) {
+  function select(project, index) {
+    showProjectStage(project, index);
+    const url = new URL(location.href);
+    url.hash = `stagePanel${index}`;
+    history.pushState(history.state, "", url);
+  }
+  root.addEventListener("change", (event) => {
+    const control = event.target.closest("select[data-project-stage]");
+    if (control && root.contains(control)) select(control.closest(".stageProject"), Number(control.value));
   });
-  root.addEventListener("keydown", (event) => {
-    const tab = event.target.closest('[role="tab"][data-project-stage]');
-    if (!tab || event.altKey || event.ctrlKey || event.metaKey) return;
-    const tabs = [...tab.parentElement.querySelectorAll('[role="tab"][data-project-stage]')];
-    const index = tabs.indexOf(tab);
-    const destination = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    }[event.key];
-    if (destination === undefined) return;
-    event.preventDefault();
-    select(tabs[destination], true);
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-project-previous], [data-project-next]");
+    if (!button || !root.contains(button)) return;
+    const project = button.closest(".stageProject");
+    const index = Number(project.querySelector("select[data-project-stage]").value);
+    select(project, index + (button.hasAttribute("data-project-next") ? 1 : -1));
   });
 }

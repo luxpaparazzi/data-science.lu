@@ -29,22 +29,31 @@ test("Tools destinations are unique, valid and independent of sidebar groups", (
   assert.throws(() => validateSiteToolsMenu(config.replace("# END ATLAS TOOLS", "# END OTHER"), ["visualisation", "extra"]), /marked Tools menu/);
 });
 
-test("directory generation replaces legacy Tools entries from the catalogue", () => {
+test("directory generation uses the catalogue for all site menus", () => {
   const tools = '      # BEGIN ATLAS TOOLS\n      - text: Tools\n        menu:\n          - href: /data-atlas/one/\n            text: First\n          - href: /data-atlas/two/\n            text: Second\n      # END ATLAS TOOLS\n';
-  const config = `${tools}      # BEGIN ATLAS DIRECTORIES\nold\n      # END ATLAS DIRECTORIES\n`;
+  const config = `      - text: "The data atlas"\n        menu:\n          - href: /old/\n            text: Old\n${tools}      # BEGIN ATLAS DIRECTORIES\nold\n      # END ATLAS DIRECTORIES\n`;
   const item = (id, group) => ({
     id, public_path: `/${group}/${id}/`, demo_path: `${group}/${id}/index.html`,
     name: id, seo: { description: "Description" }, open_graph: { image_path: `${id}.png` },
   });
   const atlas = {
-    reading_order: ["one", "two"], site_tools_menu: [{ label: "One", target: "one" }],
-    applied_project: { demo_page: item("demo", "demos") }, demo_pages: [],
+    reading_order: ["one", "two"], site_atlas_menu: [{ label: "Atlas Two", targets: ["two"] }],
+    site_tools_menu: [{ label: "One", target: "one" }],
+    applied_project: { demo_page: { ...item("demo", "demos"), study_id: "study" } },
+    demo_pages: [item("demo", "demos"), { ...item("other", "demos"), menu_title: "Other demo" }],
     study_pages: [item("study", "studies")],
   };
   const result = buildDirectories(atlas, config, () => true);
+  assert.match(result.config, /href: \/data-atlas\/two\/\n\s+text: "Atlas Two"/);
   assert.match(result.config, /href: "\/data-atlas\/one\/"\n\s+text: "One"/);
-  assert.doesNotMatch(result.config, /\/data-atlas\/two\//);
+  assert.doesNotMatch(result.config, /\/old\/|text: Second/);
   assert.match(result.pages.demos, /href="\/demos\/demo\/"/);
+  assert.match(result.pages.demos, /href="\/demos\/other\/"/);
+  assert.equal((result.pages.demos.match(/href="\/demos\/demo\/"/g) || []).length, 1);
+  assert.equal((result.config.match(/href: "\/demos\/demo\/"/g) || []).length, 1);
+  assert.match(result.config, /href: "\/demos\/other\/"\n\s+text: "Other demo"/);
+  assert.doesNotMatch(result.config, /All demos|experiments\.qmd/);
+  assert.ok(result.config.indexOf('href: "/demos/demo/"') < result.config.indexOf('href: "/demos/other/"'));
   assert.match(result.config, /href: "\/studies\/study\/"/);
   assert.throws(() => buildDirectories({ ...atlas, site_tools_menu: [
     { label: "One", target: "one" }, { label: "Again", target: "one" },

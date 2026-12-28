@@ -239,7 +239,7 @@
     "https://www.data-science.lu/data-atlas/enterprise_integration/": null,
     "https://www.data-science.lu/data-atlas/report_migration/": null,
     "https://www.data-science.lu/data-atlas/publishing-further/": null,
-    "https://www.data-science.lu/data-atlas/integrating_sensor_data/": "2026-12-27",
+    "https://www.data-science.lu/data-atlas/home_assistant/": "2026-12-27",
     "https://www.data-science.lu/data-atlas/other-tools/": "2026-12-20"
   },
   "excluded": [
@@ -261,7 +261,7 @@
     "commit": "e3a92f0084564a812e710ca1ecd77b5533a0a8f8"
   },
   "deployment": {
-    "marker": "52132420350-1",
-    "commit": "f3ae4a9830877723dfe122ae5e608a9443fec6bb"
+    "marker": "52212367450-1",
+    "commit": "a66359919477242d7a4c70eb9010e5c55ca86e3f"
   }
 }

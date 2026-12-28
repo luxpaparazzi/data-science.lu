@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 LANGUAGES = {
-    "python": "Python", "plot": "Python", "sql": "SQL", "git": "Shell",
+    "python": "Python", "plot": "Python", "sql": "SQL", "git": "Git",
     "shell": "Shell", "html": "HTML", "css": "CSS", "javascript": "JavaScript",
     "http": "HTTP",
 }
@@ -133,8 +133,12 @@ def verify(example, label, sections, queries):
                               example["code"], re.I), label, "Inline script or style")
     elif lang == "JavaScript":
         require(not MARKUP.search(example["code"]), label, "Embedded markup")
-    elif lang == "Shell":
-        for line in example["code"].splitlines():
+    elif lang in ("Git", "Shell"):
+        if lang == "Git":
+            require(example["runner"]=="isomorphic-git" and example["browser_runnable"] is True and
+                    example["code"]==example["git_lab"]["commands"] and example["local_source"] and
+                    example["saved_text"]=="\n".join(example["git_lab"]["output"]),label,"Git execution contract")
+        for line in example.get("local_source", example["code"]).splitlines():
             require(not re.match(r"^\s*(git (?:restore (?!-)|revert |reset --)|.*?twine upload )",
                                  line) or line.lstrip().startswith("#"),
                     label, "Comment out commands that discard, rewrite or publish work")

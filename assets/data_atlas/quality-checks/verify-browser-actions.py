@@ -35,7 +35,7 @@ for key, (page, e) in samples.items():
     actions += 1
     a = e['browser_action']
     dest = a['destination']
-    assert a['label'] and not e.get('browser_runnable'), key
+    assert a['label'] and (bool(e.get('browser_runnable')) == ('git_lab' in e)), key
     if a['mode'] == 'example':
         target = samples[dest][1]
         assert target['example_anchor'] and target['browser_runnable'], key
@@ -50,7 +50,7 @@ labs = sorted((e for _,e in samples.values() if 'git_lab' in e),key=lambda e:e['
 records = json.loads((root/'sample_data/git-lab/exercises.js').read_text(encoding='utf8').split(' = ',1)[1].strip()[:-1])
 assert len(labs)==len(records)==13
 for i,(e,rec) in enumerate(zip(labs,records),1):
-    assert rec==dict(id=e['id'],title=e['title'],guide=e['guide'],meaning=e['interpretation'],source=e['code'],**e['git_lab'])
+    assert rec==dict(id=e['id'],title=e['title'],guide=e['guide'],meaning=e['interpretation'],source=e['local_source'],**e['git_lab'])
     assert rec['number']==i and (rec['transfer']=='simulated')==(i>=11)
 assert (actions, companions) == (20, 5)
 print('Verified', actions, 'browser destinations and', companions, 'companion placements')

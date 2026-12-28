@@ -110,7 +110,7 @@ def check_reader(browser, base, chapters):
         require(preview.querySelector('summary').textContent===a.label && link.target==='_blank','disclosure');
         if(e.git_lab){
           require(text.length && preview.matches('.gitPreview') && a.destination.endsWith('#'+e.id),'Git pairing');
-          require(!pair.querySelector('.runLocal,.runDuck'),'shell execution');
+          require(!pair.querySelector('.runLocal,.runDuck') && pair.querySelector('.runGit') && box.querySelector('pre code').textContent===e.git_lab.commands,'restricted Git command editor');
           const toggle=open=>new Promise((resolve,reject)=>{
             const timer=setTimeout(()=>reject(Error(e.id+' toggle timeout')),5000);
             preview.addEventListener('toggle',()=>{clearTimeout(timer);resolve()},{once:true});

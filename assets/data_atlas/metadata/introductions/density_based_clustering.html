@@ -4,7 +4,7 @@
 <p>DBSCAN stands for density-based spatial clustering of applications with noise. On the number line, a core point needs three observations within the radius, counting itself. A nearby border point can join without meeting that condition.</p>
 <p>Keep the minimum at three and increase the radius from 1.1 to 4.1. The gap between 3 and 7 closes and two groups become one. The point at 15 remains noise at these settings.</p>
 <p><a href="https://www.data-science.lu/data-atlas/feature_preparation/">Scale the features</a> before choosing a neighbourhood radius so that one variable’s units do not dominate the distances.</p>
-<p><a href="https://www.data-science.lu/data-atlas/clustering/">Gaussian mixtures</a> assign membership probabilities when clusters overlap.</p>
+<p><a href="https://www.data-science.lu/data-atlas/clustering/">Gaussian mixtures</a> assign membership probabilities when <a href="https://www.data-science.lu/data-atlas/clustering/#code-clustering-grid">clusters</a> overlap.</p>
 <p>For the nine observations on the line, a core point needs three observations within the radius, counting itself. Increasing the radius from 1.1 to 4.1 bridges the gap from 3 to 7. Two groups become one while 15 remains isolated.</p>
 
 <p class="demoContext">The <a href="https://www.data-science.lu/demos/machine_learning/?topic=groups#compare-parquet">DBSCAN result</a> distinguishes unassigned municipalities from members of a cluster.</p>

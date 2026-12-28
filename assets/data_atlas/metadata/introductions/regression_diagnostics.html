@@ -1,6 +1,6 @@
 <h1>Regression Diagnostics and Model Fit</h1>
 
-<p>For a <a href="https://www.data-science.lu/data-atlas/linear_regression/">least-squares fit</a> with an intercept, R² measures the fraction of variation explained relative to predicting the mean. Plot the residuals to find patterns a single number can hide.</p>
+<p>For a <a href="https://www.data-science.lu/data-atlas/linear_regression/">least-squares fit</a> with an intercept, R² measures the fraction of variation explained relative to predicting the mean. Plot the <a href="https://www.data-science.lu/data-atlas/statsmodels/#code-ols-residuals">residuals</a> to find patterns a single number can hide.</p>
 <p>Predicting 6 for everyone gives a total squared error of 42. Using the fitted line leaves 23.49. The reduction of 18.51 is about 44.1% of the original 42, so R² ≈ 0.441.</p>
 <p>At D, the squared error increases from (5 − 6)² = 1 to about (5 − 6.514)² ≈ 2.29. The other observations more than offset that loss. The sketches below the calculation illustrate possible residual patterns.</p>
 <p>Read the residual plot from left to right. A curve suggests that the line misses a pattern. A widening band suggests that the spread changes. An isolated point deserves a closer look.</p>

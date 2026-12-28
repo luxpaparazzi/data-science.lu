@@ -46,15 +46,17 @@ function installDuckLab(root){
     if(!sql.trim()){status.textContent='Enter a SQL query.';return;}
     busy=true;
     clear(box);
-    box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden=true;
+
     for(const b of buttons)b.disabled=true;
     const controls=box.querySelectorAll('.editSnippet,.resetSnippet,textarea');
     for(const c of controls)c.disabled=true;
     status.textContent=lab?'Running SQL…':'Loading DuckDB-Wasm and Parquet support…';
     try{
       lab??=await (await import('./standalone.mjs')).start();
+      for(const b of buttons)if(!b.dataset.check)b.removeAttribute('data-hint');
       const setup=box.querySelector('.inputs textarea')?.value??box.querySelector('.inputs pre code')?.textContent??'';
       const rows=await lab.run(event.target.dataset.demo,sql,setup);
+      box.parentElement.querySelector('.resultPane .originalResult').hidden=true;
       box.parentElement.querySelector(".resultPane").querySelector('.liveDuck').append(duckResult(rows,'Browser result'));
       if(!field){
         const note=box.parentElement.querySelector(".resultPane").querySelector('.interpretation');
@@ -63,6 +65,8 @@ function installDuckLab(root){
       status.textContent='Query complete.';
     }catch(error){
       lab?.stop(); lab=null;
+      for(const b of buttons)if(b.dataset.cold)b.dataset.hint=b.dataset.cold;
+      box.parentElement.querySelector('.resultPane .originalResult').hidden=false;
       status.textContent='Query failed. '+error.message+' · Edit or reset the SQL and retry.';
     }finally{
       busy=false;

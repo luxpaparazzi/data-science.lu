@@ -1,6 +1,6 @@
 <h1>Covariance and Correlation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
-<p>Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1.</p>
+<p>Covariance records whether two measurements tend to fall on the same side of their respective means. <a href="https://www.data-science.lu/data-atlas/pandas_advanced/#code-correlation-matrix">Correlation</a> puts that pattern on a scale from −1 to +1.</p>
 <p>At A and B, both values fall below their means. At E and F, both lie above. Each pair contributes a positive product. At C and D, one value is above its mean and the other below, so each product is negative.</p>
 <p>The signed products sum to 18. Estimating the means leaves five freely varying deviations per variable, since each set must sum to zero. Sample covariance is 18 ÷ 5 = 3.6 in X-units times Y-units.</p>
 <p>Divide by the two <a href="https://www.data-science.lu/data-atlas/descriptive_statistics/">sample standard deviations</a> to cancel the units. The resulting r ≈ 0.664 describes a positive linear association. A curved pattern can still have r near zero.</p>

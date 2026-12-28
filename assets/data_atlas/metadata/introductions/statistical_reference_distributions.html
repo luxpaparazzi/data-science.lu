@@ -1,9 +1,7 @@
 <h1>Statistical Reference Distributions</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
-<p>Why does one cutoff use the 97.5th percentile and the others use the 95th?</p>
-<p>A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the population SD leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.</p>
-<p>In the two other examples, large discrepancies count against the null. The <a href="https://www.data-science.lu/data-atlas/chi_square_tests/">2 × 2 independence test</a> uses one degree of freedom. <a href="https://www.data-science.lu/data-atlas/anova/">ANOVA</a> with three groups and twelve observations uses two and nine.</p>
-<p>A two-sided t-test on eight independent observations allows a total of 5% in the rejection regions. Splitting that allowance equally leaves 2.5% above the upper cutoff, so it lies at the 97.5th percentile. An upper-tail chi-square test puts all 5% above its cutoff and uses the 95th percentile.</p>
-<p>For a two-sided t test at 5%, leave 2.5% in each tail. For an upper-tail test put the entire 5% above one cutoff. Calculate a p-value using the same reference distribution and tail convention.</p>
-<p>A chi-square independence table has (rows − 1)(columns − 1) degrees of freedom. One-way ANOVA compares between-group and within-group variation. With k groups and n records the F degrees of freedom are k − 1 and n − k.</p>
+<p>The choice of cutoff depends on which outcomes count as evidence against the null hypothesis.</p>
+<p>A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the mean leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.</p>
+<p>For a <a href="https://www.data-science.lu/data-atlas/chi_square_tests/">2 × 2 independence test</a> or a one-way <a href="https://www.data-science.lu/data-atlas/anova/">ANOVA</a>, larger test statistics give stronger evidence against the null. The 5% rejection region lies entirely above the 95th percentile.</p>
+<p>A chi-square independence table has (rows − 1)(columns − 1) degrees of freedom. One-way ANOVA compares between-group and within-group variation. With k groups and n records the F degrees of freedom are k − 1 and n − k. For three groups and twelve observations these are 2 and 9.</p>
 

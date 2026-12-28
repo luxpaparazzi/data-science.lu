@@ -7,4 +7,5 @@
 <p>Naive Bayes combines word evidence under a conditional independence assumption.</p>
 <p>Multinomial naive Bayes combines word counts with class frequencies. Its conditional independence assumption can make repeated, related terms count as stronger evidence than they deserve.</p>
 <p>The messages “train late” and “train full” each contain the word “train”. With the unsmoothed formula shown here, “train” receives a weight of ln(2 ÷ 2) = 0 and “late” receives ln(2 ÷ 1) ≈ 0.693. The rarer word helps distinguish the messages, though library defaults can assign different weights.</p>
+<p>For text collected from a web page, <a href="https://www.data-science.lu/data-atlas/web_api_data_import/#code-html-select-headings">extract the relevant HTML elements</a> before splitting the text into tokens.</p>
 

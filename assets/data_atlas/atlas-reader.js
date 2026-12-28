@@ -336,7 +336,7 @@ function installBenchmarks(){
    if(cost&&!details.dataset.allowed){
     if(details.querySelector('.loadDemo'))return;
     const button=document.createElement('button');button.className='loadDemo';
-    button.textContent='Start interactive lab ('+cost.toFixed(2)+' MB)';
+    button.textContent='Start interactive lab';button.dataset.hint='Download · '+cost.toFixed(2)+' MB';button.setAttribute('aria-label','Start interactive lab · '+cost.toFixed(2)+' MB');
     button.onclick=()=>{details.dataset.allowed=1;button.remove();details.dispatchEvent(new Event('toggle'))};
     details.append(button);return;
    }
@@ -415,7 +415,7 @@ function sampleAction(e){
   return '<p><a href="#'+esc(target.example_anchor)+'">'+esc(a.label)+'</a></p>';
  }
  const href=esc(a.destination);
- if(e.git_lab)return '<details class="fold fixedPreview gitPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open Git lab in a new tab</a></p><iframe title="Git lab · '+esc(e.title)+'" width="100%" height="790" data-preview="'+href+'"></iframe></details>';
+ if(e.git_lab)return '<details class="fold localShell"><summary>Local shell script</summary><pre><code>'+esc(e.local_source)+'</code></pre></details><details class="fold fixedPreview gitPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open full workspace in a new tab</a></p><iframe title="Git lab · '+esc(e.title)+'" width="100%" height="940" data-preview="'+href+'"></iframe></details>';
  if(a.mode==='embed')return '<details class="fold fixedPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open dashboard in a new tab</a></p><iframe title="Luxembourg municipal population" width="100%" height="740" data-preview="'+href+'"></iframe></details>';
  return '<p><a target="_blank" rel="noopener" href="'+href+'">'+esc(a.label)+'</a></p>';
 }
@@ -429,7 +429,7 @@ function examples(v,i,ids){
  }
  const groups = groupAtlasExamples(catalog, v).map(g=>ids?{...g,list:g.list.filter(({e})=>ids.includes(e.id))}:g).filter(g=>g.list.length);
  const snippet = ({e, k}) => {
-  const language = esc(e.dialect || e.language);
+  const language = e.git_lab?'Git'+(e.git_lab.transfer==='simulated'?' · Simulated remote':''):esc(e.dialect || e.language);
   const allowRun = e.language === 'Python'
    ? ' data-browser-runnable="' + String(e.browser_runnable === true) + '" data-browser-blockers="'+esc(JSON.stringify(e.browser_blockers||[]))+'"' +
      (e.browser_reason ? ' data-browser-reason="' + esc(e.browser_reason) + '"' : '')
@@ -448,10 +448,10 @@ function examples(v,i,ids){
    <div ${e.example_anchor?'id="'+esc(e.example_anchor)+'" tabindex="-1" ':''}class="snippet${plot ? ' withFigure' : ''}"${allowRun}>
     <div class="codehead" data-page="${i}" data-code="${k}">
      <b>${language}</b>
-     ${e.duckdb_demo?'<button type="button" class="runDuck" data-demo="'+esc(e.duckdb_demo)+'">Start DuckDB ('+({csv:'13.54',parquet:'13.50',patients:'13.48',check:'13.56'}[e.duckdb_demo])+' MB) · Run SQL</button>':''}
+     ${e.duckdb_demo?'<button type="button" class="runDuck" data-demo="'+esc(e.duckdb_demo)+'" data-hint="DuckDB · '+({csv:'13.54',parquet:'13.50',patients:'13.48',check:'13.56'}[e.duckdb_demo])+' MB">▶ Run</button>':''}
      ${e.runner==='duckdb-register-csv'?'<button type="button" class="runDuck" data-demo="csv" data-check="'+esc(e.registration_check)+'">Register CSV and check rows</button>':''}
-     ${e.reader_python?'<button type="button" class="runLocal">Run Python</button>':''}
-     ${e.local_worker&&e.browser_runnable?'<button type="button" class="runLocal">Start Python ('+(catalog.browser_load_policy.local_mb[e.local_worker]||18.53).toFixed(2)+' MB) · Run Python</button>':''}
+     ${e.git_lab&&e.runner==='isomorphic-git'&&e.browser_runnable?'<button type="button" class="runGit">▶ Run</button>':''}
+     ${e.language==="Python"&&e.browser_runnable?'<button type="button" class="runLocal">▶ Run</button>':''}
      <button type="button" class="editSnippet">Edit</button>
      <button type="button" class="resetSnippet" hidden>Reset example</button>
      <button type="button" class="copySnippet">Copy</button>
@@ -461,12 +461,12 @@ function examples(v,i,ids){
     ${setup}<pre><code>${formatted(e.code, e.highlighted)}</code></pre>
     ${(e.duckdb_demo||e.registration_check)?'<div class="liveDuck" aria-live="polite"></div>':''}
     <div class="snippetStatus" role="status" hidden></div>
-    ${(e.local_worker||e.reader_python)?'<output style="white-space:pre-wrap;display:block;overflow-wrap:anywhere" class="localResult"></output>':''}
+    ${(e.git_lab||(e.language==="Python"&&e.browser_runnable))?'<output style="white-space:pre-wrap;display:block;overflow-wrap:anywhere" class="localResult"></output>':''}
    </div>
    <div class="resultPane">${plot}<div class="originalResult">
     ${e.saved_rows?duckResult(e.saved_rows,'Saved result').outerHTML:''}
     ${e.saved_text ? '<pre class="savedText">' + esc(e.saved_text) + '</pre>' : ''}
-    ${e.interpretation ? '<p class="interpretation"><b>Interpretation</b> · ' + esc(e.interpretation) + '</p>' : ''}
+    ${e.interpretation&&e.interpretation!==e.guide ? '<p class="interpretation"><b>Interpretation</b> · ' + esc(e.interpretation) + '</p>' : ''}
    </div>
    </div></div>
    ${e.requirements ? '<p class="interpretation">' + esc(e.requirements) + '</p>' : ''}
@@ -481,8 +481,8 @@ function examples(v,i,ids){
     const code=q.groups.map(g=>{
      const list=g.example_ids.map(id=>entries.get(id)).filter(Boolean);
      if(!list.length)return '';
-     const label=g.section==='plot'?'Plots':list[0].e.language;
-     return fold(label+' · '+list.length,list.map(row=>snippet(row).replace('<div class="sampleIntro"><b>'+esc(row.e.task_label||row.e.title)+'</b><p>'+esc(row.e.guide)+'</p></div>',row.e.title===q.title&&row.e.guide===q.intro?'':'<p>'+esc(row.e.guide)+'</p>')).join(''),label).replace('class="fold"','class="fold exampleCode" data-section="'+esc(g.section)+'"')
+     const label=g.section==='plot'?'Plots':list[0].e.git_lab?'Git':list[0].e.language;
+     return fold(label+' · '+list.length,list.map(row=>snippet(row).replace('<div class="sampleIntro"><b>'+esc(row.e.task_label||row.e.title)+'</b><p>'+esc(row.e.guide)+'</p></div>',(list.length>1?'<p><strong>'+esc(row.e.title)+'</strong></p>':'')+(row.e.guide&&row.e.guide!==q.intro?'<p>'+esc(row.e.guide)+'</p>':''))).join(''),label).replace('class="fold"','class="fold exampleCode" data-section="'+esc(g.section)+'"')
     }).join('');
     return code?'<div class="problem"><h4>'+esc(q.title)+'</h4>'+(q.intro?'<p>'+esc(q.intro)+'</p>':'')+code+'</div>':''
    }).join('');
@@ -885,20 +885,15 @@ function projectGuide(v){
   let body=esc(p.text);
   for(const a of p.links){
    let href=a.url;
-   if(href.startsWith('https://www.data-science.lu/data-atlas/'))href='#'+href.split('/data-atlas/')[1].split('/')[0];
+   if(href.startsWith('https://www.data-science.lu/data-atlas/'))href=href.includes('#')?'#'+href.split('#')[1]:'#'+href.split('/data-atlas/')[1].split('/')[0];
    body=body.replace(esc(a.label),'<a href="'+esc(href)+'">'+esc(a.label)+'</a>')
   }
   return '<p>'+body+'</p>'
  }).join('')).join('');
  const demo=v.dashboard?'<p><a href="'+v.dashboard+'" target="_blank">Open Luxembourg Weather Analytics</a></p><details class="fold" ontoggle="if(this.open&&!this.firstElementChild.nextElementSibling.src)this.firstElementChild.nextElementSibling.src=this.firstElementChild.nextElementSibling.dataset.path"><summary>Explore weather observations</summary><iframe width="100%" height="760" title="Luxembourg Weather" data-path="'+v.dashboard+'"></iframe></details>':'';
  const downloads=fold('Data files · '+v.downloads.length,v.downloads.map(path=>'<p><a download href="'+esc(path)+'">'+esc(path)+'</a></p>').join(''));
- return flow+demo+downloads+'<h2>Examples by chapter</h2>'+v.chapter_examples.map(ref=>{
- const chapter=byId.get(ref.chapter_id);
- if(!chapter)return '';
- return fold(chapter.name+' · '+ref.example_ids.length,ref.example_ids.map(id=>{
- const e=chapter.examples.find(x=>x.id===id);
- return '<p><a href="#'+esc(e.example_anchor)+'">'+esc(e.title)+'</a> · '+esc(e.language)+'</p>'
- }).join(''))}).join('')
+ return flow+demo+downloads
+
 }
 function afterGraphic(v){
  return (v.concept_intro?'<p>'+esc(v.concept_intro)+'</p>':'')+seriesDetail(v)+explanation(v)+projectGuide(v)+(v.concept_figure?'<figure class="conceptFigure">'+art(edition(v.concept_figure))+'</figure>':'')+explorer(v)+exampleLinks(v)+lessonContext(v);

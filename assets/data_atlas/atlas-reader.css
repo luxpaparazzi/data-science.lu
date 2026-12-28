@@ -1177,3 +1177,21 @@ atlas-plot-gallery:focus-visible{outline:2px solid #00766c;outline-offset:1px}
 #content .quietCode{font-size:.92rem;margin:.5rem 0}
 #content details.atlasBenchmark>p{margin:.75rem 1rem}
 #content .relatedBench{width:100%;margin:0;padding:0}
+
+#content fieldset.projectSamples{min-width:0;margin:1.1rem 0;border-radius:14px;border:1.5px solid #72afa9;padding:0 15px 12px;background:white;color:#16384a}
+#content .projectSamples legend{float:none;width:auto;max-width:100%;margin:0;padding:0;border:1px solid #72afa9;background:#e1f4ef;border-radius:20px;font:680 .95rem/1.35 system-ui;color:#075d58}
+#content .projectSamples legend a,#content .projectSamples legend:not(:has(a)){display:block;color:inherit;text-decoration:none;padding:5px 13px;border-radius:20px}
+#content .projectSamples legend a:hover{text-decoration:underline}
+#content .projectSamples .problem>h4{margin:14px 0 5px;font:650 1.03rem/1.38 system-ui;color:#16384a;border:0}
+#content .projectSamples .problem>p{margin:0 0 .55rem}
+#content .projectSamples .problem+.problem{border-top:1px solid #d5e5e9;margin-top:1rem}
+#content .gitPreview{width:100%;clear:both;margin:1rem 0}
+#content .gitPreview iframe{display:block;width:100%;height:clamp(750px,90vh,1100px);border:0}
+#content .localShell pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#123047;color:white}
+#content .localResult:not(:empty){padding:1rem;font:14px/1.55 monospace;color:#14384e;background:#f0f8f6}
+#run-hint{position:fixed;z-index:2147483647;max-width:min(23rem,90vw);border-radius:6px;padding:.55rem .8rem;font:14px/1.4 system-ui;background:#102f45;color:#fff;pointer-events:none;overflow-wrap:anywhere}
+@media(max-width:550px){#content fieldset.projectSamples{padding:0 7px 10px}}
+
+#content .codehead button.downloadInfo{display:none}
+@media(any-pointer:coarse){#content .codehead button[data-hint]+button.downloadInfo{display:inline-flex}}
+#content .projectSamples legend a:focus-visible{outline:3px solid #095aa0;outline-offset:3px}

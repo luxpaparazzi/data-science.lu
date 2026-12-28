@@ -1544,15 +1544,17 @@ window.atlasOffline = {
         "portrait": {
           "name": "Luxembourg Population",
           "path": "portrait/project_luxembourg_population.svg",
-          "width": 1000,
-          "height": 1500,
+          "width": 400,
+          "height": 365,
           "wide": [],
           "hotspots": []
         },
         "blog_category": "Example Projects",
         "explanation": {
-          "summary": "Compare population growth across Luxembourg’s municipalities and test how well past changes predict the next year.",
-          "paragraphs": []
+          "summary": "",
+          "paragraphs": [
+            "Compare the same municipality across years. Use the starting population to see how quickly it grew."
+          ]
         },
         "project_sections": [
           {
@@ -1585,11 +1587,11 @@ window.atlasOffline = {
                 "links": [
                   {
                     "label": "data pipelines chapter",
-                    "url": "https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/#population-etl-elt-data-pipelines"
+                    "url": "https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/#code-population-etl-elt-data-pipelines"
                   },
                   {
                     "label": "check their sum against the national total",
-                    "url": "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/#population-data-quality-integration-harmonization"
+                    "url": "https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/#code-population-data-quality-integration-harmonization"
                   }
                 ]
               },
@@ -1598,7 +1600,7 @@ window.atlasOffline = {
                 "links": [
                   {
                     "label": "calculate this growth rate in Python",
-                    "url": "https://www.data-science.lu/data-atlas/kpis_performance_measurement/#population-kpis-performance-measurement"
+                    "url": "https://www.data-science.lu/data-atlas/kpis_performance_measurement/#code-population-kpis-performance-measurement"
                   }
                 ]
               },
@@ -1607,11 +1609,11 @@ window.atlasOffline = {
                 "links": [
                   {
                     "label": "set aside recent years",
-                    "url": "https://www.data-science.lu/data-atlas/training_validation_testing/#population-training-validation-testing"
+                    "url": "https://www.data-science.lu/data-atlas/training_validation_testing/#code-population-training-validation-testing"
                   },
                   {
                     "label": "compare forecast errors",
-                    "url": "https://www.data-science.lu/data-atlas/model_evaluation/#population-model-evaluation"
+                    "url": "https://www.data-science.lu/data-atlas/model_evaluation/#code-population-model-evaluation"
                   }
                 ]
               }
@@ -1642,7 +1644,7 @@ window.atlasOffline = {
         ],
         "examples": [],
         "width": 1200,
-        "height": 630,
+        "height": 205,
         "hotspots": [],
         "map_links": [],
         "share_lesson": {
@@ -2594,7 +2596,8 @@ window.atlasOffline = {
           "sample_data/luxembourg_population.csv",
           "sample_data/municipal_boundaries.geojson",
           "sample_data/population_annual.csv"
-        ]
+        ],
+        "image_alt": "Municipal records · One place per year · Match the years · Use the municipal code · Compare growth · Gain ÷ starting count · Esch-sur-Alzette   ·   2025   37,922 residents     /     2026   38,275 residents"
       },
       "infographics": [
         {
@@ -2897,15 +2900,17 @@ window.atlasOffline = {
           "portrait": {
             "name": "Luxembourg Weather",
             "path": "portrait/project_luxembourg_weather.svg",
-            "width": 1000,
-            "height": 1500,
+            "width": 400,
+            "height": 365,
             "wide": [],
             "hotspots": []
           },
           "blog_category": "Example Projects",
           "explanation": {
-            "summary": "Explore how temperatures at Findel have changed since 1947 and how weather varies across Luxembourg.",
-            "paragraphs": []
+            "summary": "",
+            "paragraphs": [
+              "Track temperature at Findel over time and compare stations across Luxembourg. A missing month can change the conclusion."
+            ]
           },
           "project_sections": [
             {
@@ -2938,7 +2943,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "time series chapter",
-                      "url": "https://www.data-science.lu/data-atlas/time_series_anomalies/#comparable_partial_months"
+                      "url": "https://www.data-science.lu/data-atlas/time_series_anomalies/#code-weather-3"
                     }
                   ]
                 },
@@ -2960,7 +2965,7 @@ window.atlasOffline = {
                     },
                     {
                       "label": "Python example using Open-Meteo",
-                      "url": "https://www.data-science.lu/data-atlas/web_api_data_import/#api-weather"
+                      "url": "https://www.data-science.lu/data-atlas/web_api_data_import/#code-api-weather"
                     }
                   ]
                 }
@@ -2985,7 +2990,7 @@ window.atlasOffline = {
             "sample_data/weather/weather_response.json"
           ],
           "width": 1200,
-          "height": 630,
+          "height": 205,
           "hotspots": [],
           "map_links": [],
           "share_lesson": {
@@ -3071,7 +3076,8 @@ window.atlasOffline = {
             "open_data_sdmx",
             "probability_distribution_functions",
             "comparing_two_means"
-          ]
+          ],
+          "image_alt": "Station readings · Daily high and low · Match the months · Check for missing days · Compare years · Use the same period · Findel   ·   January to November    /    2022   12.09 °C     /     2026   12.01 °C"
         },
         {
           "seo": {
@@ -3373,15 +3379,17 @@ window.atlasOffline = {
           "portrait": {
             "name": "Healthcare",
             "path": "portrait/project_healthcare.svg",
-            "width": 1000,
-            "height": 1500,
+            "width": 400,
+            "height": 365,
             "wide": [],
             "hotspots": []
           },
           "blog_category": "Example Projects",
           "explanation": {
-            "summary": "Learn how to check a clinic’s reported waiting time and how to assess predictions of hospital readmission.",
-            "paragraphs": []
+            "summary": "",
+            "paragraphs": [
+              "Check the average wait at a clinic using individual visits. A separate set of hospital discharges shows how to evaluate predictions of readmission."
+            ]
           },
           "project_sections": [
             {
@@ -3449,7 +3457,7 @@ window.atlasOffline = {
           ],
           "examples": [],
           "width": 1200,
-          "height": 630,
+          "height": 205,
           "hotspots": [],
           "map_links": [],
           "share_lesson": {
@@ -3947,7 +3955,8 @@ window.atlasOffline = {
             "sample_data/ml_discharges.csv",
             "sample_data/web_api/data/patients_1.json",
             "sample_data/web_api/data/patients_2.json"
-          ]
+          ],
+          "image_alt": "Clinic visits · Minutes per visit · Group the visits · Same clinic and month · Find the mean · Total minutes ÷ visits · Clinic A   ·   Month 1    /    8 visits    /    128 minutes of waiting"
         },
         {
           "seo": {
@@ -4249,15 +4258,17 @@ window.atlasOffline = {
           "portrait": {
             "name": "Smart Home & Energy Consumption",
             "path": "portrait/project_smart_home_energy.svg",
-            "width": 1000,
-            "height": 1500,
+            "width": 400,
+            "height": 365,
             "wide": [],
             "hotspots": []
           },
           "blog_category": "Example Projects",
           "explanation": {
-            "summary": "Turn cumulative meter readings into hourly energy use and test a forecast for the next hour.",
-            "paragraphs": []
+            "summary": "",
+            "paragraphs": [
+              "Turn meter readings into hourly consumption and estimate the next hour’s demand. A missing reading can leave the total known and the hourly cost uncertain."
+            ]
           },
           "project_sections": [
             {
@@ -4286,7 +4297,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "Home Assistant",
-                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#sensor-pipeline-hourly-features"
+                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#code-sensor-pipeline-hourly-features"
                     }
                   ]
                 },
@@ -4295,7 +4306,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "data integration example",
-                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#iot-hourly-join"
+                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#code-iot-hourly-join"
                     }
                   ]
                 },
@@ -4304,7 +4315,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "forecast the next hour",
-                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#sensor-pipeline-ridge"
+                      "url": "https://www.data-science.lu/data-atlas/home_assistant/#code-sensor-pipeline-ridge"
                     },
                     {
                       "label": "compare predictions with actual use",
@@ -4317,7 +4328,7 @@ window.atlasOffline = {
           ],
           "examples": [],
           "width": 1200,
-          "height": 630,
+          "height": 205,
           "hotspots": [],
           "map_links": [],
           "share_lesson": {
@@ -4411,7 +4422,8 @@ window.atlasOffline = {
             "sample_data/iot/weather.csv",
             "sample_data/web_api/data/index.html",
             "sample_data/web_api/data/mqtt_payload.json"
-          ]
+          ],
+          "image_alt": "Meter readings · Cumulative kWh · Check the gaps · Subtract adjacent values · Estimate cost · Match the hourly tariff · Reading times   ·   09:00 recorded    /    10:00 missing    /    11:00 recorded"
         },
         {
           "seo": {
@@ -4713,15 +4725,17 @@ window.atlasOffline = {
           "portrait": {
             "name": "Wearables & Fitness",
             "path": "portrait/project_wearables_fitness.svg",
-            "width": 1000,
-            "height": 1500,
+            "width": 400,
+            "height": 365,
             "wide": [],
             "hotspots": []
           },
           "blog_category": "Example Projects",
           "explanation": {
-            "summary": "Follow a run from device readings to a corrected training history and an estimate of how long a future run might take.",
-            "paragraphs": []
+            "summary": "",
+            "paragraphs": [
+              "Follow a run from a device to a training log. See how a corrected distance changes pace and how elevation helps estimate the duration of a future run."
+            ]
           },
           "project_sections": [
             {
@@ -4750,7 +4764,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "Python example",
-                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#wearable-summary"
+                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#code-wearable-summary"
                     }
                   ]
                 },
@@ -4759,11 +4773,11 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "bidirectional data integration",
-                      "url": "https://www.data-science.lu/data-atlas/bidirectional_data_integration/#wearable-upsert"
+                      "url": "https://www.data-science.lu/data-atlas/bidirectional_data_integration/#code-wearable-upsert"
                     },
                     {
                       "label": "compare both edits with the original",
-                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#wearable-conflict"
+                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#code-wearable-conflict"
                     }
                   ]
                 },
@@ -4772,7 +4786,7 @@ window.atlasOffline = {
                   "links": [
                     {
                       "label": "linear regression example",
-                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#wearable-duration-model"
+                      "url": "https://www.data-science.lu/data-atlas/wearables_fitness_data/#code-wearable-duration-model"
                     }
                   ]
                 }
@@ -4781,7 +4795,7 @@ window.atlasOffline = {
           ],
           "examples": [],
           "width": 1200,
-          "height": 630,
+          "height": 205,
           "hotspots": [],
           "map_links": [],
           "share_lesson": {
@@ -4863,7 +4877,8 @@ window.atlasOffline = {
             "sample_data/wearables/recording.csv",
             "sample_data/wearables/sessions.csv",
             "sample_data/wearables/workflow_responses.json"
-          ]
+          ],
+          "image_alt": "Activity records · Time and distance · Check for updates · Keep one record per run · Compare pace · Minutes per kilometre · Training log   ·   8 runs of 10 km    /    3 completed within an hour"
         }
       ],
       "hashtags": [
@@ -6414,8 +6429,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Reconcile the headline before presenting it",
-              "problem_intro": "What share of the national increase came from the three largest gains? Include municipal losses in the national denominator for 2025–2026.",
+              "problem": "Reconcile the national increase with municipal gains and losses",
+              "problem_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-analytical-disciplines-together-1"
             },
@@ -6424,10 +6439,10 @@ window.atlasOffline = {
               "title": "Reconcile gains, losses and the published totals",
               "language": "Python",
               "section": "python",
-              "problem": "Reconcile gains, losses and the published totals",
+              "problem": "Reconcile the national increase with municipal gains and losses",
               "project_id": "project_luxembourg_population",
-              "guide": "The existing example checks the net increase. Count the contributing municipalities too, with one observation per code and year.",
-              "interpretation": "The existing example checks the net increase. Count the contributing municipalities too, with one observation per code and year.",
+              "guide": "Count the municipalities contributing to gains and losses. Keep one observation per municipal code and year.",
+              "interpretation": "The 83 growing municipalities gained 9,304 residents. The other 17 lost 318, leaving a net increase of 8,986.",
               "code": "df = pd.read_csv(\"sample_data/population_annual.csv\", dtype={\"code\":str})\npanel = df.pivot(index=\"code\", columns=\"year\", values=\"residents\")\npair = panel[[2025,2026]]\nassert pair.shape == (100,2) and pair.notna().all().all()\ngain = pair[2026]-pair[2025]\nfor name, x in [(\"Gains\",gain[gain>0]),(\"Losses\",gain[gain<0])]:\n    print(name, len(x), \"municipalities:\", x.sum())\nprint(\"Totals:\", pair.sum().tolist())\nprint(\"Net gain:\", gain.sum())\nassert gain.sum() == 690959 - 681973",
               "highlighted": "<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">pd</span><span class=\"o\">.</span><span class=\"n\">read_csv</span><span class=\"p\">(</span><span class=\"s2\">\"sample_data/population_annual.csv\"</span><span class=\"p\">,</span> <span class=\"n\">dtype</span><span class=\"o\">=</span><span class=\"p\">{</span><span class=\"s2\">\"code\"</span><span class=\"p\">:</span><span class=\"nb\">str</span><span class=\"p\">})</span>\n<span class=\"n\">panel</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">pivot</span><span class=\"p\">(</span><span class=\"n\">index</span><span class=\"o\">=</span><span class=\"s2\">\"code\"</span><span class=\"p\">,</span> <span class=\"n\">columns</span><span class=\"o\">=</span><span class=\"s2\">\"year\"</span><span class=\"p\">,</span> <span class=\"n\">values</span><span class=\"o\">=</span><span class=\"s2\">\"residents\"</span><span class=\"p\">)</span>\n<span class=\"n\">pair</span> <span class=\"o\">=</span> <span class=\"n\">panel</span><span class=\"p\">[[</span><span class=\"mi\">2025</span><span class=\"p\">,</span><span class=\"mi\">2026</span><span class=\"p\">]]</span>\n<span class=\"k\">assert</span> <span class=\"n\">pair</span><span class=\"o\">.</span><span class=\"n\">shape</span> <span class=\"o\">==</span> <span class=\"p\">(</span><span class=\"mi\">100</span><span class=\"p\">,</span><span class=\"mi\">2</span><span class=\"p\">)</span> <span class=\"ow\">and</span> <span class=\"n\">pair</span><span class=\"o\">.</span><span class=\"n\">notna</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">all</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">all</span><span class=\"p\">()</span>\n<span class=\"n\">gain</span> <span class=\"o\">=</span> <span class=\"n\">pair</span><span class=\"p\">[</span><span class=\"mi\">2026</span><span class=\"p\">]</span><span class=\"o\">-</span><span class=\"n\">pair</span><span class=\"p\">[</span><span class=\"mi\">2025</span><span class=\"p\">]</span>\n<span class=\"k\">for</span> <span class=\"n\">name</span><span class=\"p\">,</span> <span class=\"n\">x</span> <span class=\"ow\">in</span> <span class=\"p\">[(</span><span class=\"s2\">\"Gains\"</span><span class=\"p\">,</span><span class=\"n\">gain</span><span class=\"p\">[</span><span class=\"n\">gain</span><span class=\"o\">&gt;</span><span class=\"mi\">0</span><span class=\"p\">]),(</span><span class=\"s2\">\"Losses\"</span><span class=\"p\">,</span><span class=\"n\">gain</span><span class=\"p\">[</span><span class=\"n\">gain</span><span class=\"o\">&lt;</span><span class=\"mi\">0</span><span class=\"p\">])]:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">name</span><span class=\"p\">,</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">),</span> <span class=\"s2\">\"municipalities:\"</span><span class=\"p\">,</span> <span class=\"n\">x</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">())</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Totals:\"</span><span class=\"p\">,</span> <span class=\"n\">pair</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">tolist</span><span class=\"p\">())</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Net gain:\"</span><span class=\"p\">,</span> <span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">())</span>\n<span class=\"k\">assert</span> <span class=\"n\">gain</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"o\">==</span> <span class=\"mi\">690959</span> <span class=\"o\">-</span> <span class=\"mi\">681973</span>",
               "setup": "import pandas as pd",
@@ -6457,7 +6472,8 @@ window.atlasOffline = {
                 "sample_data/population_annual.csv"
               ],
               "project_title": "Luxembourg Population",
-              "example_anchor": "code-calc-61"
+              "example_anchor": "code-calc-61",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/data-analytics-graphs/data_analytics_lifecycle.svg",
@@ -7551,24 +7567,13 @@ window.atlasOffline = {
                   ]
                 },
                 {
-                  "title": "Reconcile the headline before presenting it",
-                  "intro": "What share of the national increase came from the three largest gains? Include municipal losses in the national denominator for 2025–2026.",
+                  "title": "Reconcile the national increase with municipal gains and losses",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "lu-analytical-disciplines-together-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Reconcile gains, losses and the published totals",
-                  "intro": "The existing example checks the net increase. Count the contributing municipalities too, with one observation per code and year.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "lu-analytical-disciplines-together-1",
                         "calc-61"
                       ]
                     }
@@ -7645,8 +7650,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Specify the target before training",
-              "problem_intro": "For a forecast made in each year, attach the following year’s gain for the same municipality. Inspect Contern to see where the target is still unknown.",
+              "problem": "Set the forecast cutoff before defining the target",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-scientific-problem-formulation-1"
@@ -7729,8 +7734,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Visualise the prediction cutoff",
-              "problem_intro": "What could a forecaster know at the end of 2025?",
+              "problem": "Set the forecast cutoff before defining the target",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             }
@@ -8192,25 +8197,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Specify the target before training",
-                  "intro": "For a forecast made in each year, attach the following year’s gain for the same municipality. Inspect Contern to see where the target is still unknown.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "lu-scientific-problem-formulation-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Visualise the prediction cutoff",
-                  "intro": "What could a forecaster know at the end of 2025?",
+                  "title": "Set the forecast cutoff before defining the target",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-scientific-problem-formulation-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "lu-scientific-problem-formulation-1"
                       ]
                     }
                   ]
@@ -9894,8 +9893,8 @@ window.atlasOffline = {
                 }
               },
               "project_id": "project_luxembourg_population",
-              "problem": "Do higher scores identify more declines?",
-              "problem_intro": "The model ranked 100 municipalities by their predicted risk of losing residents in 2025. Each pair of bars compares the average prediction with the share that actually lost residents.",
+              "problem": "Check whether higher risk scores identify more declines",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -9904,7 +9903,7 @@ window.atlasOffline = {
               "title": "Translate risk groups into alert counts",
               "language": "Python",
               "section": "python",
-              "problem": "Translate risk groups into alert counts",
+              "problem": "Check whether higher risk scores identify more declines",
               "project_id": "project_luxembourg_population",
               "guide": "The chart compares the observed rates of population decline. If all 25 municipalities in the highest risk group triggered alerts, 20 alerts would be false.",
               "interpretation": "The chart compares the observed rates of population decline. If all 25 municipalities in the highest risk group triggered alerts, 20 alerts would be false.",
@@ -9925,7 +9924,8 @@ window.atlasOffline = {
               "also_used_in": [],
               "inputs": [],
               "project_title": "Luxembourg Population",
-              "example_anchor": "code-calc-80"
+              "example_anchor": "code-calc-80",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/data-science-graphs/ds_machine_learning.svg",
@@ -10393,21 +10393,15 @@ window.atlasOffline = {
                   ]
                 },
                 {
-                  "title": "Do higher scores identify more declines?",
-                  "intro": "The model ranked 100 municipalities by their predicted risk of losing residents in 2025. Each pair of bars compares the average prediction with the share that actually lost residents.",
+                  "title": "Check whether higher risk scores identify more declines",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-ds-machine-learning-2"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Translate risk groups into alert counts",
-                  "intro": "The chart compares the observed rates of population decline. If all 25 municipalities in the highest risk group triggered alerts, 20 alerts would be false.",
-                  "groups": [
+                    },
                     {
                       "section": "python",
                       "example_ids": [
@@ -10495,8 +10489,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Check an estimate against observed growth",
-              "problem_intro": "Use each municipality’s 2025 gain as its prediction for 2026.",
+              "problem": "Check last year’s gain against observed growth",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-scientific-evaluation-interpretation-1"
@@ -10579,8 +10573,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Check baseline errors",
-              "problem_intro": "Subtract the gain predicted from 2025 from the observed 2026 gain in every municipality. Which side of zero has the largest errors?",
+              "problem": "Check last year’s gain against observed growth",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -11166,25 +11160,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Check an estimate against observed growth",
-                  "intro": "Use each municipality’s 2025 gain as its prediction for 2026.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "lu-scientific-evaluation-interpretation-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Check baseline errors",
-                  "intro": "Subtract the gain predicted from 2025 from the observed 2026 gain in every municipality. Which side of zero has the largest errors?",
+                  "title": "Check last year’s gain against observed growth",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-scientific-evaluation-interpretation-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "lu-scientific-evaluation-interpretation-1"
                       ]
                     }
                   ]
@@ -13410,8 +13398,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Define the denominator once",
-              "problem_intro": "What fraction of the 2025 national population did the 2026 gain represent?",
+              "problem": "Choose the denominator for a growth rate",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-business-intelligence-introduction-1"
@@ -13475,8 +13463,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare two definitions of growth",
-              "problem_intro": "How does the average of 100 local growth rates compare with national growth? Give each municipality equal weight first, then weight by its 2025 population.",
+              "problem": "Choose the denominator for a growth rate",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-business-intelligence-introduction-2"
@@ -13966,25 +13954,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Define the denominator once",
-                  "intro": "What fraction of the 2025 national population did the 2026 gain represent?",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-business-intelligence-introduction-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare two definitions of growth",
-                  "intro": "How does the average of 100 local growth rates compare with national growth? Give each municipality equal weight first, then weight by its 2025 population.",
+                  "title": "Choose the denominator for a growth rate",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-business-intelligence-introduction-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-business-intelligence-introduction-1"
                       ]
                     }
                   ]
@@ -14057,8 +14039,8 @@ window.atlasOffline = {
               "panel_label": "Python",
               "example_anchor": "code-population-kpis-performance-measurement",
               "project_id": "project_luxembourg_population",
-              "problem": "Calculate annual population growth",
-              "problem_intro": "This calculation gives a growth measure. To use it as a KPI, first specify an objective, a target and the desired direction.",
+              "problem": "Calculate and compare annual national growth rates",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -14138,8 +14120,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-kpis-performance-measurement-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare percentage points with relative change",
-              "problem_intro": "How much did the national growth rate change between 2025 and 2026? Express the difference in percentage points and as a percentage of the earlier rate.",
+              "problem": "Calculate and compare annual national growth rates",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -14217,8 +14199,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Track annual national growth",
-              "problem_intro": "For each January total, calculate the percentage change from the previous January. Which years show the steepest slowdown?",
+              "problem": "Calculate and compare annual national growth rates",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -14310,8 +14292,8 @@ window.atlasOffline = {
               "panel_label": "More SQL examples",
               "id": "existing-16",
               "project_id": null,
-              "problem": "KPI attainment — divide total actuals by total targets",
-              "problem_intro": "Compare each branch with the combined target for December.",
+              "problem": "Check pass sales against targets and capacity",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-16"
             },
@@ -14341,8 +14323,8 @@ window.atlasOffline = {
               "database": "sample_data/studio_passes.sqlite",
               "dialect": "SQLite",
               "project_id": null,
-              "problem": "Capacity and target gaps",
-              "problem_intro": "Compare 72% of capacity with the target of 76%.",
+              "problem": "Check pass sales against targets and capacity",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-local-kpis_performance_measurement-5"
             },
@@ -14391,7 +14373,7 @@ window.atlasOffline = {
               "title": "Reconcile passes, targets and capacity",
               "language": "Python",
               "section": "python",
-              "problem": "Reconcile passes, targets and capacity",
+              "problem": "Check pass sales against targets and capacity",
               "project_id": null,
               "guide": "The overall target can be met even if North misses its own target. Check both levels.",
               "interpretation": "The overall target can be met even if North misses its own target. Check both levels.",
@@ -14414,7 +14396,8 @@ window.atlasOffline = {
                 "reports_dashboards_analytical_exploration"
               ],
               "inputs": [],
-              "example_anchor": "code-calc-2"
+              "example_anchor": "code-calc-2",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/business-intelligence-graphs/kpis_performance_measurement.svg",
@@ -14974,37 +14957,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Calculate annual population growth",
-                  "intro": "This calculation gives a growth measure. To use it as a KPI, first specify an objective, a target and the desired direction.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-kpis-performance-measurement"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare percentage points with relative change",
-                  "intro": "How much did the national growth rate change between 2025 and 2026? Express the difference in percentage points and as a percentage of the earlier rate.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-kpis-performance-measurement-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Track annual national growth",
-                  "intro": "For each January total, calculate the percentage change from the previous January. Which years show the steepest slowdown?",
+                  "title": "Calculate and compare annual national growth rates",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-kpis-performance-measurement-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-kpis-performance-measurement"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-kpis-performance-measurement-1"
                       ]
                     }
                   ]
@@ -15018,24 +14989,19 @@ window.atlasOffline = {
               "title": "General examples",
               "problems": [
                 {
-                  "title": "KPI attainment — divide total actuals by total targets",
-                  "intro": "Compare each branch with the combined target for December.",
+                  "title": "Check pass sales against targets and capacity",
+                  "intro": "",
                   "groups": [
                     {
-                      "section": "sql",
+                      "section": "python",
                       "example_ids": [
-                        "existing-16"
+                        "calc-2"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Capacity and target gaps",
-                  "intro": "Compare 72% of capacity with the target of 76%.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
+                        "existing-16",
                         "local-kpis_performance_measurement-5"
                       ]
                     }
@@ -15049,18 +15015,6 @@ window.atlasOffline = {
                       "section": "plot",
                       "example_ids": [
                         "local-kpis_performance_measurement-6"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Reconcile passes, targets and capacity",
-                  "intro": "The overall target can be met even if North misses its own target. Check both levels.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "calc-2"
                       ]
                     }
                   ]
@@ -15132,8 +15086,8 @@ window.atlasOffline = {
               "panel_label": "Python",
               "example_anchor": "code-population-reports-dashboards-analytical-exploration",
               "project_id": "project_luxembourg_population",
-              "problem": "Drill down from a KPI to municipalities",
-              "problem_intro": "Apply the report design principles to municipal population data. Find the areas contributing the largest gains to the national indicator.",
+              "problem": "Trace a canton total back to its municipalities",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -15189,8 +15143,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Drill from a canton into its municipalities",
-              "problem_intro": "For the five largest municipalities in Luxembourg canton, show the 2026 count alongside the total for the entire canton. Calculate the total before limiting the rows.",
+              "problem": "Trace a canton total back to its municipalities",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-reports-dashboards-analytical-exploration-1"
@@ -15269,8 +15223,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Drill from a canton to its municipalities",
-              "problem_intro": "Within Luxembourg canton, which municipalities added the most residents between January 2025 and January 2026?",
+              "problem": "Trace a canton total back to its municipalities",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -16014,37 +15968,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Drill down from a KPI to municipalities",
-                  "intro": "Apply the report design principles to municipal population data. Find the areas contributing the largest gains to the national indicator.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-reports-dashboards-analytical-exploration"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Drill from a canton into its municipalities",
-                  "intro": "For the five largest municipalities in Luxembourg canton, show the 2026 count alongside the total for the entire canton. Calculate the total before limiting the rows.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-reports-dashboards-analytical-exploration-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Drill from a canton to its municipalities",
-                  "intro": "Within Luxembourg canton, which municipalities added the most residents between January 2025 and January 2026?",
+                  "title": "Trace a canton total back to its municipalities",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-reports-dashboards-analytical-exploration-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-reports-dashboards-analytical-exploration"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-reports-dashboards-analytical-exploration-1"
                       ]
                     }
                   ]
@@ -17395,8 +17337,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Share one growth definition across reports",
-              "problem_intro": "For each canton, divide the combined 2026 gain by its combined 2025 population. Rank the cantons by the number of residents added.",
+              "problem": "Use one growth measure across reports",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-bi-stack-1"
@@ -17459,8 +17401,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Prepare a reusable KPI table",
-              "problem_intro": "Build one row per canton with 2025 and 2026 population totals, then calculate growth from those two columns.",
+              "problem": "Use one growth measure across reports",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-bi-stack-2"
@@ -17535,8 +17477,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Turn a shared measure into a report",
-              "problem_intro": "Which cantons had the largest populations in January 2026? Aggregate the municipality counts once and order the bars by the resulting total.",
+              "problem": "Use one growth measure across reports",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             }
@@ -18190,37 +18132,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Share one growth definition across reports",
-                  "intro": "For each canton, divide the combined 2026 gain by its combined 2025 population. Rank the cantons by the number of residents added.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-bi-stack-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Prepare a reusable KPI table",
-                  "intro": "Build one row per canton with 2025 and 2026 population totals, then calculate growth from those two columns.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "lu-bi-stack-2"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Turn a shared measure into a report",
-                  "intro": "Which cantons had the largest populations in January 2026? Aggregate the municipality counts once and order the bars by the resulting total.",
+                  "title": "Use one growth measure across reports",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-bi-stack-3"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "lu-bi-stack-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-bi-stack-1"
                       ]
                     }
                   ]
@@ -20144,8 +20074,8 @@ window.atlasOffline = {
               "panel_label": "Python",
               "example_anchor": "code-population-business-question-to-decision",
               "project_id": "project_luxembourg_population",
-              "problem": "Define the observation grain and indicators",
-              "problem_intro": "Use one count per municipality and year. Compare the same 100 places on two dates, then reconcile gains and losses.",
+              "problem": "Count declines at the municipality level",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -20207,8 +20137,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-business-question-to-decision-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Count municipalities with falling populations",
-              "problem_intro": "How many of the 100 municipalities had fewer residents in January 2026 than a year earlier? Count only negative changes.",
+              "problem": "Count declines at the municipality level",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -20820,21 +20750,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Define the observation grain and indicators",
-                  "intro": "Use one count per municipality and year. Compare the same 100 places on two dates, then reconcile gains and losses.",
+                  "title": "Count declines at the municipality level",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-business-question-to-decision"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Count municipalities with falling populations",
-                  "intro": "How many of the 100 municipalities had fewer residents in January 2026 than a year earlier? Count only negative changes.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -20927,8 +20851,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare local growth with the national rate",
-              "problem_intro": "Use a common baseline year for both local and national rates.",
+              "problem": "Compare Contern’s growth with national growth",
+              "problem_intro": "Use the same start and end dates for both growth rates.",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-comparative-analysis-benchmarking"
@@ -20985,8 +20909,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Benchmark Contern against the country",
-              "problem_intro": "How far above or below national growth was Contern in 2026? Subtract the rate computed from national totals from Contern’s rate.",
+              "problem": "Compare Contern’s growth with national growth",
+              "problem_intro": "Use the same start and end dates for both growth rates.",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-comparative-analysis-benchmarking-1"
@@ -21065,8 +20989,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare Contern with national growth",
-              "problem_intro": "Compare the two 2025–2026 rates on one scale. Use Contern’s own starting population for its rate and the national starting population for the other.",
+              "problem": "Compare Contern’s growth with national growth",
+              "problem_intro": "Use the same start and end dates for both growth rates.",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -21585,37 +21509,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Compare local growth with the national rate",
-                  "intro": "Use a common baseline year for both local and national rates.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-comparative-analysis-benchmarking"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Benchmark Contern against the country",
-                  "intro": "How far above or below national growth was Contern in 2026? Subtract the rate computed from national totals from Contern’s rate.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-comparative-analysis-benchmarking-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare Contern with national growth",
-                  "intro": "Compare the two 2025–2026 rates on one scale. Use Contern’s own starting population for its rate and the national starting population for the other.",
+                  "title": "Compare Contern’s growth with national growth",
+                  "intro": "Use the same start and end dates for both growth rates.",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-comparative-analysis-benchmarking-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-comparative-analysis-benchmarking"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-comparative-analysis-benchmarking-1"
                       ]
                     }
                   ]
@@ -21706,8 +21618,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Distinguish slower growth from decline",
-              "problem_intro": "Use sign and size of annual gains to define distinct groups.",
+              "problem": "Separate slower growth from population decline",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-segmentation-cohort-analysis"
@@ -21770,8 +21682,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-segmentation-cohort-analysis-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Segment municipalities by annual change",
-              "problem_intro": "Classify each municipality by the sign of its 2025–2026 change. Keep zero separate from both growth and decline.",
+              "problem": "Separate slower growth from population decline",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -21854,8 +21766,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare municipalities by direction of change",
-              "problem_intro": "Group the 100 municipalities by the direction of their 2026 change. Each bar counts places, regardless of their population.",
+              "problem": "Separate slower growth from population decline",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -21929,8 +21841,8 @@ window.atlasOffline = {
               "panel_label": "More SQL examples",
               "id": "existing-36",
               "project_id": null,
-              "problem": "Active pass buyers by month since first purchase",
-              "problem_intro": "The stored field months_since_signup counts months since first purchase in this sample. Compare customers at the same cohort age.",
+              "problem": "Measure retention from each buyer’s first month",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-36"
             },
@@ -21977,8 +21889,8 @@ window.atlasOffline = {
               "panel_label": "More Python examples",
               "id": "existing-37",
               "project_id": null,
-              "problem": "Compute cohort retention against month zero",
-              "problem_intro": "Divide each later count by its own starting cohort size.",
+              "problem": "Measure retention from each buyer’s first month",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-37"
             },
@@ -22024,8 +21936,8 @@ window.atlasOffline = {
               },
               "panel_label": "More plots",
               "project_id": null,
-              "problem": "Retention heatmap with unobserved months left blank",
-              "problem_intro": "Separate months with zero renewals from months the cohort has yet to reach.",
+              "problem": "Measure retention from each buyer’s first month",
+              "problem_intro": "",
               "case_intro": ""
             }
           ],
@@ -22577,37 +22489,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Distinguish slower growth from decline",
-                  "intro": "Use sign and size of annual gains to define distinct groups.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-segmentation-cohort-analysis"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Segment municipalities by annual change",
-                  "intro": "Classify each municipality by the sign of its 2025–2026 change. Keep zero separate from both growth and decline.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-segmentation-cohort-analysis-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare municipalities by direction of change",
-                  "intro": "Group the 100 municipalities by the direction of their 2026 change. Each bar counts places, regardless of their population.",
+                  "title": "Separate slower growth from population decline",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-segmentation-cohort-analysis-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-segmentation-cohort-analysis"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-segmentation-cohort-analysis-1"
                       ]
                     }
                   ]
@@ -22621,37 +22521,25 @@ window.atlasOffline = {
               "title": "General examples",
               "problems": [
                 {
-                  "title": "Active pass buyers by month since first purchase",
-                  "intro": "The stored field months_since_signup counts months since first purchase in this sample. Compare customers at the same cohort age.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "existing-36"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compute cohort retention against month zero",
-                  "intro": "Divide each later count by its own starting cohort size.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "existing-37"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Retention heatmap with unobserved months left blank",
-                  "intro": "Separate months with zero renewals from months the cohort has yet to reach.",
+                  "title": "Measure retention from each buyer’s first month",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "retention-heatmap"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "existing-37"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "existing-36"
                       ]
                     }
                   ]
@@ -22723,8 +22611,8 @@ window.atlasOffline = {
               "panel_label": "Python",
               "example_anchor": "code-population-diagnostic-analysis-business-drivers",
               "project_id": "project_luxembourg_population",
-              "problem": "Reconcile gains and losses",
-              "problem_intro": "Add increases and decreases separately, keeping losses negative. Check that the two amounts add up to the national population change in 2026.",
+              "problem": "Reconcile municipal contributions to national change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -22781,8 +22669,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-diagnostic-analysis-business-drivers-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Reconcile gains and losses",
-              "problem_intro": "Add increases and decreases separately, keeping losses negative. Check that the two amounts add up to the national population change in 2026.",
+              "problem": "Reconcile municipal contributions to national change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -22864,8 +22752,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Reconcile positive and negative contributions",
-              "problem_intro": "Why can the total added in growing places exceed the national increase? Plot positive contributions, losses and the net change together.",
+              "problem": "Reconcile municipal contributions to national change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -22900,8 +22788,8 @@ window.atlasOffline = {
               "panel_label": "More Python examples",
               "id": "existing-42",
               "project_id": null,
-              "problem": "Revenue decomposition — volume and price effects",
-              "problem_intro": "Hold price fixed to isolate the effect of selling fewer passes.",
+              "problem": "Separate price and volume effects on revenue",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-42"
             },
@@ -22931,8 +22819,8 @@ window.atlasOffline = {
               "saved_text": "Volume first -100 90 final revenue 990\nPrice first 100 -110 final revenue 990",
               "setup": "",
               "project_id": null,
-              "problem": "Two decompositions of the same change",
-              "problem_intro": "Suppose the studio sells 90 passes at €11 instead of 100 at €10.",
+              "problem": "Separate price and volume effects on revenue",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-local-diagnostic_analysis_business_drivers-5"
             }
@@ -23403,9 +23291,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Reconcile gains and losses",
-                  "intro": "Add increases and decreases separately, keeping losses negative. Check that the two amounts add up to the national population change in 2026.",
+                  "title": "Reconcile municipal contributions to national change",
+                  "intro": "",
                   "groups": [
+                    {
+                      "section": "plot",
+                      "example_ids": [
+                        "lu-diagnostic-analysis-business-drivers-2"
+                      ]
+                    },
                     {
                       "section": "python",
                       "example_ids": [
@@ -23419,18 +23313,6 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                },
-                {
-                  "title": "Reconcile positive and negative contributions",
-                  "intro": "Why can the total added in growing places exceed the national increase? Plot positive contributions, losses and the net change together.",
-                  "groups": [
-                    {
-                      "section": "plot",
-                      "example_ids": [
-                        "lu-diagnostic-analysis-business-drivers-2"
-                      ]
-                    }
-                  ]
                 }
               ],
               "intro": "",
@@ -23441,24 +23323,13 @@ window.atlasOffline = {
               "title": "General examples",
               "problems": [
                 {
-                  "title": "Revenue decomposition — volume and price effects",
-                  "intro": "Hold price fixed to isolate the effect of selling fewer passes.",
+                  "title": "Separate price and volume effects on revenue",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "existing-42"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Two decompositions of the same change",
-                  "intro": "Suppose the studio sells 90 passes at €11 instead of 100 at €10.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "existing-42",
                         "local-diagnostic_analysis_business_drivers-5"
                       ]
                     }
@@ -23529,8 +23400,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Select areas for a capacity review",
-              "problem_intro": "Compare shortlists by absolute and proportional change.",
+              "problem": "Identify municipalities for a capacity review",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-decision-analysis-business-cases"
@@ -23582,8 +23453,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-decision-analysis-business-cases-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Shortlist places for a capacity review",
-              "problem_intro": "Which three municipalities added the most residents in 2026? Rank by headcount and display the growth rate for context.",
+              "problem": "Identify municipalities for a capacity review",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -23665,8 +23536,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Prioritise large absolute increases",
-              "problem_intro": "Show the five largest gains from 2025 to 2026 in residents. A service planner needs to see how many additional people might use the service.",
+              "problem": "Identify municipalities for a capacity review",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -23705,8 +23576,8 @@ window.atlasOffline = {
               "panel_label": "More Python examples",
               "id": "existing-47",
               "project_id": null,
-              "problem": "Net benefit and ROI for A, B and no change",
-              "problem_intro": "Include doing nothing as a baseline and leave ROI undefined when the cost is zero.",
+              "problem": "Compare the costs and benefits of calling",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-47"
             },
@@ -23736,8 +23607,8 @@ window.atlasOffline = {
               "saved_text": "Extra sales 8 Calls 10 Email 15\nExtra sales 9 Calls 15 Email 15\nExtra sales 10 Calls 20 Email 15",
               "setup": "",
               "project_id": null,
-              "problem": "When does calling pay more?",
-              "problem_intro": "Email is expected to earn €15 after costs, while calls cost €30 and each extra sale contributes €5.",
+              "problem": "Compare the costs and benefits of calling",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-local-decision_analysis_business_cases-5"
             }
@@ -24337,37 +24208,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Select areas for a capacity review",
-                  "intro": "Compare shortlists by absolute and proportional change.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-decision-analysis-business-cases"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Shortlist places for a capacity review",
-                  "intro": "Which three municipalities added the most residents in 2026? Rank by headcount and display the growth rate for context.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-decision-analysis-business-cases-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Prioritise large absolute increases",
-                  "intro": "Show the five largest gains from 2025 to 2026 in residents. A service planner needs to see how many additional people might use the service.",
+                  "title": "Identify municipalities for a capacity review",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-decision-analysis-business-cases-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-decision-analysis-business-cases"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-decision-analysis-business-cases-1"
                       ]
                     }
                   ]
@@ -24381,24 +24240,13 @@ window.atlasOffline = {
               "title": "General examples",
               "problems": [
                 {
-                  "title": "Net benefit and ROI for A, B and no change",
-                  "intro": "Include doing nothing as a baseline and leave ROI undefined when the cost is zero.",
+                  "title": "Compare the costs and benefits of calling",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "existing-47"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "When does calling pay more?",
-                  "intro": "Email is expected to earn €15 after costs, while calls cost €30 and each extra sale contributes €5.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "existing-47",
                         "local-decision_analysis_business_cases-5"
                       ]
                     }
@@ -29427,8 +29275,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Write 19 columns, read two and verify the total",
-                  "problem_intro": "Convert the municipal records to an Arrow table. Write Parquet into a memory buffer and read two columns. Check the four-digit identifier before adding the January 2026 counts.",
+                  "problem": "Verify the population total after a Parquet export",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-apache-arrow-pyarrow-parquet-1"
@@ -29458,8 +29306,8 @@ window.atlasOffline = {
                   "browser_reason": null,
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Verify the exported total with DuckDB",
-                  "problem_intro": "Check the exported municipality count and January 2026 total against the PyArrow result.",
+                  "problem": "Verify the population total after a Parquet export",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-apache-arrow-parquet-duckdb",
@@ -30043,21 +29891,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Write 19 columns, read two and verify the total",
-                      "intro": "Convert the municipal records to an Arrow table. Write Parquet into a memory buffer and read two columns. Check the four-digit identifier before adding the January 2026 counts.",
+                      "title": "Verify the population total after a Parquet export",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-apache-arrow-pyarrow-parquet-1"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Verify the exported total with DuckDB",
-                      "intro": "Check the exported municipality count and January 2026 total against the PyArrow result.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -34150,8 +33992,8 @@ window.atlasOffline = {
                   "panel_label": "Python",
                   "example_anchor": "code-population-etl-elt-data-pipelines",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Separate geographic levels",
-                  "problem_intro": "Classify codes while preserving leading zeros. Inspect unknown values before loading.",
+                  "problem": "Separate geographic levels before or after loading",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -34219,8 +34061,8 @@ window.atlasOffline = {
                   "panel_label": "SQL",
                   "example_anchor": "code-lu-etl-elt-data-pipelines-1",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Transform after loading",
-                  "problem_intro": "Compute changes in the database after loading the annual counts. Keep previous values within each code and sum the differences by year.",
+                  "problem": "Separate geographic levels before or after loading",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -34286,8 +34128,8 @@ window.atlasOffline = {
                   "panel_label": "Python",
                   "id": "existing-56",
                   "project_id": "project_healthcare",
-                  "problem": "ETL — remove repeated discharges before loading",
-                  "problem_intro": "Remove duplicate discharges before loading a fresh SQLite database. Check that the discharge key is unique and the number of inserted rows matches the cleaned data.",
+                  "problem": "Check whether duplicate discharges survive the load",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-existing-56"
@@ -34317,8 +34159,8 @@ window.atlasOffline = {
                   "database": "sample_data/discharges.sqlite",
                   "dialect": "SQLite",
                   "project_id": "project_healthcare",
-                  "problem": "Compare records before and after the load",
-                  "problem_intro": "A hospital file contains 1,002 discharge rows, including two extra copies of existing records.",
+                  "problem": "Check whether duplicate discharges survive the load",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-etl_elt_data_pipelines-4"
@@ -34967,21 +34809,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Separate geographic levels",
-                      "intro": "Classify codes while preserving leading zeros. Inspect unknown values before loading.",
+                      "title": "Separate geographic levels before or after loading",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "population-etl-elt-data-pipelines"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Transform after loading",
-                      "intro": "Compute changes in the database after loading the annual counts. Keep previous values within each code and sum the differences by year.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -34999,21 +34835,15 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "ETL — remove repeated discharges before loading",
-                      "intro": "Remove duplicate discharges before loading a fresh SQLite database. Check that the discharge key is unique and the number of inserted rows matches the cleaned data.",
+                      "title": "Check whether duplicate discharges survive the load",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "existing-56"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare records before and after the load",
-                      "intro": "A hospital file contains 1,002 discharge rows, including two extra copies of existing records.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -35085,8 +34915,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read the national series from SDMX-CSV",
-                  "problem_intro": "Use the full local CSV first. Select the same years and national area as the XML comparison.",
+                  "problem": "Read the national series from CSV and XML",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-import-sdmx"
@@ -35133,8 +34963,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Flatten the same three observations from XML",
-                  "problem_intro": "Optional comparison using a saved GenericData response. Read the shared frequency and area before extracting each year.",
+                  "problem": "Read the national series from CSV and XML",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-import-sdmx-xml"
@@ -35612,24 +35442,13 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Read the national series from SDMX-CSV",
-                      "intro": "Use the full local CSV first. Select the same years and national area as the XML comparison.",
+                      "title": "Read the national series from CSV and XML",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "population-import-sdmx"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Flatten the same three observations from XML",
-                      "intro": "Optional comparison using a saved GenericData response. Read the shared frequency and area before extracting each year.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "population-import-sdmx",
                             "population-import-sdmx-xml"
                           ]
                         }
@@ -35699,8 +35518,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Load only the next annual release",
-                  "problem_intro": "If the last complete release was 2025, how many new rows belong to the batch ending in 2026?",
+                  "problem": "Append an annual release exactly once",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-batch-streaming-incremental-processing-1"
@@ -35763,8 +35582,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Append a release without duplicating keys",
-                  "problem_intro": "What happens if the 2026 batch arrives twice? Replay it and keep one record per municipality and year before checking the final count.",
+                  "problem": "Append an annual release exactly once",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-batch-streaming-incremental-processing-2"
@@ -36392,25 +36211,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Load only the next annual release",
-                      "intro": "If the last complete release was 2025, how many new rows belong to the batch ending in 2026?",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-batch-streaming-incremental-processing-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Append a release without duplicating keys",
-                      "intro": "What happens if the 2026 batch arrives twice? Replay it and keep one record per municipality and year before checking the final count.",
+                      "title": "Append an annual release exactly once",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-batch-streaming-incremental-processing-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-batch-streaming-incremental-processing-1"
                           ]
                         }
                       ]
@@ -37406,8 +37219,8 @@ window.atlasOffline = {
                   "panel_label": "SQL",
                   "example_anchor": "code-lu-distributed-data-processing-1",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Combine partial sums",
-                  "problem_intro": "How many canton subtotals make up the 2026 national count? Sum each partition separately before adding them together.",
+                  "problem": "Recover a total from disjoint partitions",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -37470,8 +37283,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Reduce disjoint partitions",
-                  "problem_intro": "Divide the 2026 records into disjoint cantons. Verify that summing their subtotals gives the same answer as summing all rows directly.",
+                  "problem": "Recover a total from disjoint partitions",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-distributed-data-processing-2"
@@ -37501,8 +37314,8 @@ window.atlasOffline = {
                   "database": "sample_data/discharges.sqlite",
                   "dialect": "SQLite",
                   "project_id": "project_healthcare",
-                  "problem": "Recombine partition totals",
-                  "problem_intro": "Add the contributions from three partitions within each ward.",
+                  "problem": "Recover the overall rate from ward counts",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-distributed_data_processing-3"
@@ -37512,7 +37325,7 @@ window.atlasOffline = {
                   "title": "Combine partial counts before dividing",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Combine partial counts before dividing",
+                  "problem": "Recover the overall rate from ward counts",
                   "project_id": "project_healthcare",
                   "guide": "A mean of the two percentages gives each ward equal influence. The combined rate gives each discharge equal weight.",
                   "interpretation": "A mean of the two percentages gives each ward equal influence. The combined rate gives each discharge equal weight.",
@@ -37533,7 +37346,8 @@ window.atlasOffline = {
                   "also_used_in": [],
                   "inputs": [],
                   "project_title": "Healthcare",
-                  "example_anchor": "code-calc-7"
+                  "example_anchor": "code-calc-7",
+                  "problem_intro": ""
                 }
               ],
               "share_path": "sharable-infographs/data-engineering-graphs/distributed_data_processing.svg",
@@ -38108,25 +37922,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Combine partial sums",
-                      "intro": "How many canton subtotals make up the 2026 national count? Sum each partition separately before adding them together.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-distributed-data-processing-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Reduce disjoint partitions",
-                      "intro": "Divide the 2026 records into disjoint cantons. Verify that summing their subtotals gives the same answer as summing all rows directly.",
+                      "title": "Recover a total from disjoint partitions",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-distributed-data-processing-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-distributed-data-processing-1"
                           ]
                         }
                       ]
@@ -38140,25 +37948,19 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Recombine partition totals",
-                      "intro": "Add the contributions from three partitions within each ward.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "local-distributed_data_processing-3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Combine partial counts before dividing",
-                      "intro": "A mean of the two percentages gives each ward equal influence. The combined rate gives each discharge equal weight.",
+                      "title": "Recover the overall rate from ward counts",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "calc-7"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "local-distributed_data_processing-3"
                           ]
                         }
                       ]
@@ -38231,8 +38033,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check a release before refreshing the dashboard",
-                  "problem_intro": "Run coverage and reconciliation checks each time the source snapshot changes.",
+                  "problem": "Check the release before refreshing a dashboard",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-pipeline-orchestration-reliability"
@@ -38289,8 +38091,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check the grain before a refresh",
-                  "problem_intro": "Before a 2026 refresh, compare the number of rows with the number of distinct municipal codes and verify the national population total.",
+                  "problem": "Check the release before refreshing a dashboard",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-pipeline-orchestration-reliability-1"
@@ -38992,21 +38794,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Check a release before refreshing the dashboard",
-                      "intro": "Run coverage and reconciliation checks each time the source snapshot changes.",
+                      "title": "Check the release before refreshing a dashboard",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "population-pipeline-orchestration-reliability"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Check the grain before a refresh",
-                      "intro": "Before a 2026 refresh, compare the number of rows with the number of distinct municipal codes and verify the national population total.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -41152,8 +40948,8 @@ window.atlasOffline = {
                   "panel_label": "SQL",
                   "example_anchor": "code-lu-modern-data-stacks-1",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Reconcile the serving view",
-                  "problem_intro": "Check the number of rows and the total residents in the reporting view for the latest three years. Compare each year with its source release.",
+                  "problem": "Verify the population table supplied to reports",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -41215,8 +41011,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check the output contract",
-                  "problem_intro": "Check all 16 dates for unique four-digit codes and the same set of 100 municipalities.",
+                  "problem": "Verify the population table supplied to reports",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-modern-data-stacks-2"
@@ -42208,25 +42004,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Reconcile the serving view",
-                      "intro": "Check the number of rows and the total residents in the reporting view for the latest three years. Compare each year with its source release.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-modern-data-stacks-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Check the output contract",
-                      "intro": "Check all 16 dates for unique four-digit codes and the same set of 100 municipalities.",
+                      "title": "Verify the population table supplied to reports",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-modern-data-stacks-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-modern-data-stacks-1"
                           ]
                         }
                       ]
@@ -42911,8 +42701,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Identify the dataset and its coverage",
-              "problem_intro": "Identify the dimensions and published dataflow before selecting any records.",
+              "problem": "Check the coverage of the published series",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-open-data-sdmx"
@@ -42964,8 +42754,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Check the prepared series",
-              "problem_intro": "How many years and distinct municipal codes are in the prepared table? Compare their product with the row count.",
+              "problem": "Check the coverage of the published series",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-open-data-sdmx-1"
@@ -43628,21 +43418,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Identify the dataset and its coverage",
-                  "intro": "Identify the dimensions and published dataflow before selecting any records.",
+                  "title": "Check the coverage of the published series",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-open-data-sdmx"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Check the prepared series",
-                  "intro": "How many years and distinct municipal codes are in the prepared table? Compare their product with the row count.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -44356,8 +44140,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_smart_home_energy",
-              "problem": "Compare sampling intervals",
-              "problem_intro": "Use the same simulated 21 minute-boundary readings from 06:00 to 06:20 UTC. Keep every first, fifth or tenth minute; compare counts and observed maxima.",
+              "problem": "Measure how sensor sampling changes the result",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Smart Home & Energy Consumption",
               "example_anchor": "code-iot-sampling"
@@ -44367,7 +44151,7 @@ window.atlasOffline = {
               "title": "Move the sampling start while keeping the interval fixed",
               "language": "Python",
               "section": "python",
-              "problem": "Move the sampling start while keeping the interval fixed",
+              "problem": "Measure how sensor sampling changes the result",
               "project_id": "project_smart_home_energy",
               "guide": "The original changes the sampling interval. Holding it at five minutes isolates why one sensor schedule misses the peak.",
               "interpretation": "The original changes the sampling interval. Holding it at five minutes isolates why one sensor schedule misses the peak.",
@@ -44395,7 +44179,8 @@ window.atlasOffline = {
                 "sample_data/iot/power_minute.csv"
               ],
               "project_title": "Smart Home & Energy Consumption",
-              "example_anchor": "code-calc-69"
+              "example_anchor": "code-calc-69",
+              "problem_intro": ""
             }
           ],
           "related": [
@@ -44870,24 +44655,13 @@ window.atlasOffline = {
               "title": "Project: Smart Home & Energy Consumption",
               "problems": [
                 {
-                  "title": "Compare sampling intervals",
-                  "intro": "Use the same simulated 21 minute-boundary readings from 06:00 to 06:20 UTC. Keep every first, fifth or tenth minute; compare counts and observed maxima.",
+                  "title": "Measure how sensor sampling changes the result",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "iot-sampling"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Move the sampling start while keeping the interval fixed",
-                  "intro": "The original changes the sampling interval. Holding it at five minutes isolates why one sensor schedule misses the peak.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "iot-sampling",
                         "calc-69"
                       ]
                     }
@@ -45408,8 +45182,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_wearables_fitness",
-              "problem": "Plot the two series on a shared time axis",
-              "problem_intro": "Read 55 minutes of synthetic data. Convert elapsed seconds to minutes and metres per second to kilometres per hour.",
+              "problem": "Read heart rate over time and measure time above a threshold",
+              "problem_intro": "",
               "project_title": "Wearables & Fitness"
             },
             {
@@ -45463,8 +45237,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_wearables_fitness",
-              "problem": "Count one-second heart-rate measurements",
-              "problem_intro": "Check the sample spacing before summing the seconds that meet the threshold. Compare the result with a threshold of 150 bpm.",
+              "problem": "Read heart rate over time and measure time above a threshold",
+              "problem_intro": "",
               "project_title": "Wearables & Fitness",
               "example_anchor": "code-wearable-threshold"
             },
@@ -45473,10 +45247,10 @@ window.atlasOffline = {
               "title": "Compare time above two heart-rate thresholds",
               "language": "Python",
               "section": "python",
-              "problem": "Compare time above two heart-rate thresholds",
+              "problem": "Read heart rate over time and measure time above a threshold",
               "project_id": "project_wearables_fitness",
-              "guide": "The current listing counts one threshold. Check the one-second spacing before interpreting both counts as seconds in the same simulated run.",
-              "interpretation": "The current listing counts one threshold. Check the one-second spacing before interpreting both counts as seconds in the same simulated run.",
+              "guide": "Verify the one-second spacing before interpreting the number of readings as seconds above each threshold.",
+              "interpretation": "Raising the threshold from 145 to 150 bpm reduces the recorded time from 16 min 53 s to 6 min 25 s.",
               "code": "run = pd.read_csv(\"sample_data/wearables/recording.csv\")\nassert run.elapsed_s.eq(range(3300)).all()\nassert run.heart_rate_bpm.notna().all()\nfor limit in [145,150]:\n    seconds = int((run.heart_rate_bpm>=limit).sum())\n    m,s = divmod(seconds,60)\n    print(f\"≥ {limit} bpm: {seconds} s ({m}:{s:02d})\")",
               "highlighted": "<span class=\"n\">run</span> <span class=\"o\">=</span> <span class=\"n\">pd</span><span class=\"o\">.</span><span class=\"n\">read_csv</span><span class=\"p\">(</span><span class=\"s2\">\"sample_data/wearables/recording.csv\"</span><span class=\"p\">)</span>\n<span class=\"k\">assert</span> <span class=\"n\">run</span><span class=\"o\">.</span><span class=\"n\">elapsed_s</span><span class=\"o\">.</span><span class=\"n\">eq</span><span class=\"p\">(</span><span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">3300</span><span class=\"p\">))</span><span class=\"o\">.</span><span class=\"n\">all</span><span class=\"p\">()</span>\n<span class=\"k\">assert</span> <span class=\"n\">run</span><span class=\"o\">.</span><span class=\"n\">heart_rate_bpm</span><span class=\"o\">.</span><span class=\"n\">notna</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">all</span><span class=\"p\">()</span>\n<span class=\"k\">for</span> <span class=\"n\">limit</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">145</span><span class=\"p\">,</span><span class=\"mi\">150</span><span class=\"p\">]:</span>\n    <span class=\"n\">seconds</span> <span class=\"o\">=</span> <span class=\"nb\">int</span><span class=\"p\">((</span><span class=\"n\">run</span><span class=\"o\">.</span><span class=\"n\">heart_rate_bpm</span><span class=\"o\">&gt;=</span><span class=\"n\">limit</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">())</span>\n    <span class=\"n\">m</span><span class=\"p\">,</span><span class=\"n\">s</span> <span class=\"o\">=</span> <span class=\"nb\">divmod</span><span class=\"p\">(</span><span class=\"n\">seconds</span><span class=\"p\">,</span><span class=\"mi\">60</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"≥ </span><span class=\"si\">{</span><span class=\"n\">limit</span><span class=\"si\">}</span><span class=\"s2\"> bpm: </span><span class=\"si\">{</span><span class=\"n\">seconds</span><span class=\"si\">}</span><span class=\"s2\"> s (</span><span class=\"si\">{</span><span class=\"n\">m</span><span class=\"si\">}</span><span class=\"s2\">:</span><span class=\"si\">{</span><span class=\"n\">s</span><span class=\"si\">:</span><span class=\"s2\">02d</span><span class=\"si\">}</span><span class=\"s2\">)\"</span><span class=\"p\">)</span>",
               "setup": "import pandas as pd",
@@ -45503,7 +45277,8 @@ window.atlasOffline = {
                 "sample_data/wearables/recording.csv"
               ],
               "project_title": "Wearables & Fitness",
-              "example_anchor": "code-calc-68"
+              "example_anchor": "code-calc-68",
+              "problem_intro": ""
             }
           ],
           "related": [
@@ -46323,15 +46098,15 @@ window.atlasOffline = {
             {
               "title": "Plot heart rate and speed (CSV)",
               "body": "<p>Use the elapsed seconds, heart rate in beats per minute and speed in metres per second from the decoded recording. Two panels share an elapsed time axis so that each measurement keeps its own scale.</p>",
-              "example_ids": [
-                "wearable-training-plot"
-              ]
+              "example_ids": []
             },
             {
               "title": "Calculate time at or above a heart-rate threshold",
               "body": "<p>The chart shows 30-second averages. The calculation uses every one-second reading, including brief peaks hidden by averaging. Move the dashed threshold to recalculate the duration.</p><p>Counting rows works here because every interval is exactly one second. With irregular data, use verified durations and leave gaps unclassified.</p>",
               "example_ids": [
-                "wearable-threshold"
+                "wearable-training-plot",
+                "wearable-threshold",
+                "calc-68"
               ],
               "explorer": {
                 "kind": "wearable_threshold",
@@ -50649,36 +50424,19 @@ window.atlasOffline = {
                   ]
                 },
                 {
-                  "title": "Plot the two series on a shared time axis",
-                  "intro": "Read 55 minutes of synthetic data. Convert elapsed seconds to minutes and metres per second to kilometres per hour.",
+                  "title": "Read heart rate over time and measure time above a threshold",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "wearable-training-plot"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Count one-second heart-rate measurements",
-                  "intro": "Check the sample spacing before summing the seconds that meet the threshold. Compare the result with a threshold of 150 bpm.",
-                  "groups": [
+                    },
                     {
                       "section": "python",
                       "example_ids": [
-                        "wearable-threshold"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare time above two heart-rate thresholds",
-                  "intro": "The current listing counts one threshold. Check the one-second spacing before interpreting both counts as seconds in the same simulated run.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "wearable-threshold",
                         "calc-68"
                       ]
                     }
@@ -51596,8 +51354,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Keep missing counts distinct from zero",
-              "problem_intro": "Retain the missing observation and flag the incomplete year. Do not silently substitute zero.",
+              "problem": "Distinguish missing observations from zero change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-data-cleaning"
@@ -51666,8 +51424,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Distinguish an unavailable baseline from zero",
-              "problem_intro": "Count missing annual changes separately from zero changes in 2011 and 2026. Only a place with a previous count can be classified as unchanged.",
+              "problem": "Distinguish missing observations from zero change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-data-cleaning-1"
@@ -51736,8 +51494,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Check for gaps after the first year",
-              "problem_intro": "A previous row can be several years old. Check that each municipality has a valid count for the preceding calendar year before treating its change as annual.",
+              "problem": "Distinguish missing observations from zero change",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-data-cleaning-2"
@@ -52282,18 +52040,6 @@ window.atlasOffline = {
             3,
             4
           ],
-          "example_links": [
-            {
-              "subject": "pandas_advanced",
-              "anchor": "code-group-median-imputation",
-              "label": "Group median imputation"
-            },
-            {
-              "subject": "pandas_advanced",
-              "anchor": "code-regex-precedence",
-              "label": "Regex classification"
-            }
-          ],
           "inline_links": [
             {
               "text": "extreme value",
@@ -52307,6 +52053,11 @@ window.atlasOffline = {
               "text": "reason values are missing",
               "target": "data-preparation-further",
               "anchor": "data-preparation-further--missing-data-mechanisms"
+            },
+            {
+              "text": "imputation",
+              "target": "pandas_advanced",
+              "anchor": "code-group-median-imputation"
             }
           ],
           "demo_context": [
@@ -52566,37 +52317,20 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Keep missing counts distinct from zero",
-                  "intro": "Retain the missing observation and flag the incomplete year. Do not silently substitute zero.",
+                  "title": "Distinguish missing observations from zero change",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "population-data-cleaning"
+                        "population-data-cleaning",
+                        "lu-data-cleaning-2"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Distinguish an unavailable baseline from zero",
-                  "intro": "Count missing annual changes separately from zero changes in 2011 and 2026. Only a place with a previous count can be classified as unchanged.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
                         "lu-data-cleaning-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Check for gaps after the first year",
-                  "intro": "A previous row can be several years old. Check that each municipality has a valid count for the preceding calendar year before treating its change as annual.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "lu-data-cleaning-2"
                       ]
                     }
                   ]
@@ -52703,8 +52437,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Create lagged growth features",
-              "problem_intro": "Compute growth within each area before shifting it in time.",
+              "problem": "Build lagged growth features without looking ahead",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-feature-engineering"
@@ -52767,8 +52501,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Build lagged features",
-              "problem_intro": "Build a predictor for 2026 from the previous growth rate within each municipal code. Shift the full history before selecting the target year.",
+              "problem": "Build lagged growth features without looking ahead",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-feature-engineering-1"
@@ -52876,7 +52610,8 @@ window.atlasOffline = {
               "For a lagged feature, check when the earlier value first became available, even if its observation date is in the past.",
               "Mutual information can detect dependence that linear correlation misses.",
               "Regular expressions extract recurring patterns from strings.",
-              "A model scores a patient at discharge on 21 March, 42 days after a previous discharge on 7 February. Suppose the February record first reached the hospital database on 22 March. Using that 42-day interval in a historical prediction would give the model information it lacked on 21 March."
+              "A model scores a patient at discharge on 21 March, 42 days after a previous discharge on 7 February. Suppose the February record first reached the hospital database on 22 March. Using that 42-day interval in a historical prediction would give the model information it lacked on 21 March.",
+              "When several patterns match the same description, the order of the classification rules determines the feature value."
             ]
           },
           "seo": {
@@ -53223,13 +52958,6 @@ window.atlasOffline = {
             3,
             6
           ],
-          "example_links": [
-            {
-              "subject": "pandas_advanced",
-              "anchor": "code-regex-precedence",
-              "label": "Regex classification"
-            }
-          ],
           "inline_links": [
             {
               "text": "lagged feature",
@@ -53243,6 +52971,11 @@ window.atlasOffline = {
             {
               "text": "Regular expressions",
               "target": "pandas_advanced"
+            },
+            {
+              "text": "classification rules",
+              "target": "pandas_advanced",
+              "anchor": "code-regex-precedence"
             }
           ],
           "demo_context": [
@@ -53380,21 +53113,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Create lagged growth features",
-                  "intro": "Compute growth within each area before shifting it in time.",
+                  "title": "Build lagged growth features without looking ahead",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-feature-engineering"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Build lagged features",
-                  "intro": "Build a predictor for 2026 from the previous growth rate within each municipal code. Shift the full history before selecting the target year.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -53514,8 +53241,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Learn the scale on earlier years",
-              "problem_intro": "Estimate the minimum and maximum from records before 2026. Where do the 2026 counts fall when scaled against that earlier range?",
+              "problem": "Apply a scale learned on earlier years",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-feature-preparation-1"
@@ -53578,8 +53305,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Learn the scale on training years",
-              "problem_intro": "Compare a different scaler. Learn the mean and standard deviation on historical observations and freeze them before scoring 2026.",
+              "problem": "Apply a scale learned on earlier years",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-feature-preparation-2"
@@ -53724,8 +53451,8 @@ window.atlasOffline = {
               "panel_label": "Python",
               "id": "existing-104",
               "project_id": "project_healthcare",
-              "problem": "Median imputation and standardization in a pipeline",
-              "problem_intro": "This alternative uses StandardScaler after median imputation. Fit both steps on the training discharges and transform the held-out rows with the same parameters.",
+              "problem": "Impute and scale numeric measurements using training data",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Healthcare",
               "example_anchor": "code-existing-104"
@@ -53791,7 +53518,7 @@ window.atlasOffline = {
               "title": "Reuse a training scale on later records",
               "language": "Python",
               "section": "python",
-              "problem": "Reuse a training scale on later records",
+              "problem": "Impute and scale numeric measurements using training data",
               "project_id": "project_healthcare",
               "guide": "The existing pipeline uses standardization. The illustration uses a fixed minimum and maximum. A new measurement can exceed the training range.",
               "interpretation": "The existing pipeline uses standardization. The illustration uses a fixed minimum and maximum. A new measurement can exceed the training range.",
@@ -53812,7 +53539,8 @@ window.atlasOffline = {
               "also_used_in": [],
               "inputs": [],
               "project_title": "Healthcare",
-              "example_anchor": "code-calc-8"
+              "example_anchor": "code-calc-8",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/data-preparation-graphs/feature_preparation.svg",
@@ -53840,7 +53568,8 @@ window.atlasOffline = {
               "For a positive training range, the scaled value is (value − minimum) ÷ (maximum − minimum). A value above the training maximum gives a result above 1.",
               "Cross-fitted target encoding keeps each row’s outcome out of its own encoded value.",
               "A target encoding fitted on every outcome leaks information into the training rows. Out-of-fold estimates or strictly earlier observations keep each row’s target out of its own encoding.",
-              "Class weights change the cost of errors during fitting. Resampling belongs inside each training fold so duplicated observations cannot leak into validation."
+              "Class weights change the cost of errors during fitting. Resampling belongs inside each training fold so duplicated observations cannot leak into validation.",
+              "If the typical value varies by group, estimate group medians on training records before filling gaps."
             ]
           },
           "seo": {
@@ -54275,14 +54004,13 @@ window.atlasOffline = {
           "intro_paragraphs": [
             -1
           ],
-          "example_links": [
+          "inline_links": [
             {
-              "subject": "pandas_advanced",
-              "anchor": "code-group-median-imputation",
-              "label": "Group median imputation"
+              "text": "group medians",
+              "target": "pandas_advanced",
+              "anchor": "code-group-median-imputation"
             }
           ],
-          "inline_links": [],
           "example_placement": "case",
           "directory_tool_ids": [
             "cat",
@@ -54490,25 +54218,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Learn the scale on earlier years",
-                  "intro": "Estimate the minimum and maximum from records before 2026. Where do the 2026 counts fall when scaled against that earlier range?",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-feature-preparation-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Learn the scale on training years",
-                  "intro": "Compare a different scaler. Learn the mean and standard deviation on historical observations and freeze them before scoring 2026.",
+                  "title": "Apply a scale learned on earlier years",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-feature-preparation-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-feature-preparation-1"
                       ]
                     }
                   ]
@@ -54534,13 +54256,14 @@ window.atlasOffline = {
               "title": "Project: Healthcare",
               "problems": [
                 {
-                  "title": "Median imputation and standardization in a pipeline",
-                  "intro": "This alternative uses StandardScaler after median imputation. Fit both steps on the training discharges and transform the held-out rows with the same parameters.",
+                  "title": "Impute and scale numeric measurements using training data",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "existing-104"
+                        "existing-104",
+                        "calc-8"
                       ]
                     }
                   ]
@@ -54553,18 +54276,6 @@ window.atlasOffline = {
                       "section": "python",
                       "example_ids": [
                         "existing-105"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Reuse a training scale on later records",
-                  "intro": "The existing pipeline uses standardization. The illustration uses a fixed minimum and maximum. A new measurement can exceed the training range.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "calc-8"
                       ]
                     }
                   ]
@@ -54654,8 +54365,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Profile the municipal extract",
-              "problem_intro": "How wide is the range of municipal sizes? Compare the smallest, mean and largest populations for each of the latest four years.",
+              "problem": "Describe the distribution of municipality sizes",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-exploratory-data-analysis-1"
@@ -54727,8 +54438,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Profile the latest distribution",
-              "problem_intro": "Summarise the 100 municipal populations in 2026, then identify the three largest places. How do these extremes affect the average?",
+              "problem": "Describe the distribution of municipality sizes",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-exploratory-data-analysis-2"
@@ -55562,25 +55273,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Profile the municipal extract",
-                  "intro": "How wide is the range of municipal sizes? Compare the smallest, mean and largest populations for each of the latest four years.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-exploratory-data-analysis-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Profile the latest distribution",
-                  "intro": "Summarise the 100 municipal populations in 2026, then identify the three largest places. How do these extremes affect the average?",
+                  "title": "Describe the distribution of municipality sizes",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-exploratory-data-analysis-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-exploratory-data-analysis-1"
                       ]
                     }
                   ]
@@ -57483,8 +57188,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Check the composite key",
-              "problem_intro": "Test whether each municipality has at most one observation per year. Group the entire SQLite table by code and year. Count missing keys and extra rows within each group.",
+              "problem": "Check the municipality and year key",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-relational-data-modelling-1"
@@ -57553,8 +57258,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Check the observation key",
-              "problem_intro": "Test the full 2011–2026 municipal series. Compare the number of repeated codes with the number of repeated code–year pairs. Check whether any part of the key is missing.",
+              "problem": "Check the municipality and year key",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-relational-data-modelling-2"
@@ -58125,25 +57830,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Check the composite key",
-                  "intro": "Test whether each municipality has at most one observation per year. Group the entire SQLite table by code and year. Count missing keys and extra rows within each group.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-relational-data-modelling-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Check the observation key",
-                  "intro": "Test the full 2011–2026 municipal series. Compare the number of repeated codes with the number of repeated code–year pairs. Check whether any part of the key is missing.",
+                  "title": "Check the municipality and year key",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-relational-data-modelling-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-relational-data-modelling-1"
                       ]
                     }
                   ]
@@ -58230,8 +57929,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Validate a many-to-one join",
-              "problem_intro": "Check the lookup side of a relationship before trusting a merged total.",
+              "problem": "Detect duplicated rows after a dimension join",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-relationships-cardinality"
@@ -58287,8 +57986,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Measure a join that multiplies rows",
-              "problem_intro": "What happens if each 2026 row joins to all dates for the same code? Compare the number of pairs with the number of distinct municipalities.",
+              "problem": "Detect duplicated rows after a dimension join",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-relationships-cardinality-1"
@@ -58941,21 +58640,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Validate a many-to-one join",
-                  "intro": "Check the lookup side of a relationship before trusting a merged total.",
+                  "title": "Detect duplicated rows after a dimension join",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-relationships-cardinality"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Measure a join that multiplies rows",
-                  "intro": "What happens if each 2026 row joins to all dates for the same code? Compare the number of pairs with the number of distinct municipalities.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -59050,8 +58743,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Build a municipal fact table",
-              "problem_intro": "Separate geography and date keys from the measured population.",
+              "problem": "Join population facts to the place dimension",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-dimensional-semantic-data-modelling"
@@ -59113,8 +58806,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Join the fact and place dimension",
-              "problem_intro": "Attach canton names to the 2026 population facts using the municipality key, then calculate one population total per canton.",
+              "problem": "Join population facts to the place dimension",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-dimensional-semantic-data-modelling-1"
@@ -59740,21 +59433,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Build a municipal fact table",
-                  "intro": "Separate geography and date keys from the measured population.",
+                  "title": "Join population facts to the place dimension",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-dimensional-semantic-data-modelling"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Join the fact and place dimension",
-                  "intro": "Attach canton names to the 2026 population facts using the municipality key, then calculate one population total per canton.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -59848,8 +59535,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Separate the filtered total from the national total",
-              "problem_intro": "What percentage of the 2026 population lives in each canton? Divide each canton total by the sum over all cantons.",
+              "problem": "Calculate a filtered share of the national total",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-dimensions-measures-calculation-context-1"
@@ -59912,8 +59599,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Calculate a share under filter context",
-              "problem_intro": "Filter to Luxembourg canton for the numerator. How does its 2026 population compare with the total before applying that filter?",
+              "problem": "Calculate a filtered share of the national total",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-dimensions-measures-calculation-context-2"
@@ -60475,25 +60162,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Separate the filtered total from the national total",
-                  "intro": "What percentage of the 2026 population lives in each canton? Divide each canton total by the sum over all cantons.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-dimensions-measures-calculation-context-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Calculate a share under filter context",
-                  "intro": "Filter to Luxembourg canton for the numerator. How does its 2026 population compare with the total before applying that filter?",
+                  "title": "Calculate a filtered share of the national total",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-dimensions-measures-calculation-context-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-dimensions-measures-calculation-context-1"
                       ]
                     }
                   ]
@@ -60584,8 +60265,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Prevent triple counting",
-              "problem_intro": "Check both geography and time before summing population.",
+              "problem": "Avoid counting residents at multiple geographic levels",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-measure-additivity"
@@ -60647,8 +60328,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Prevent triple counting across geographic levels",
-              "problem_intro": "Build municipality, canton and national totals for the same date.",
+              "problem": "Avoid counting residents at multiple geographic levels",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-measure-additivity-1"
@@ -60706,8 +60387,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare two snapshots without summing across time",
-              "problem_intro": "Use the January 2025 count as the base for the 2026 change. Compute the difference in residents and then the growth rate.",
+              "problem": "Compare two population snapshots",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-measure-additivity-2"
@@ -60777,8 +60458,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Reconcile the change between two snapshots",
-              "problem_intro": "Does the difference between the January totals match the sum of the 100 municipal changes?",
+              "problem": "Compare two population snapshots",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-measure-additivity-3"
@@ -61499,21 +61180,15 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Prevent triple counting",
-                  "intro": "Check both geography and time before summing population.",
+                  "title": "Avoid counting residents at multiple geographic levels",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "population-measure-additivity"
                       ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Prevent triple counting across geographic levels",
-                  "intro": "Build municipality, canton and national totals for the same date.",
-                  "groups": [
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -61523,25 +61198,19 @@ window.atlasOffline = {
                   ]
                 },
                 {
-                  "title": "Compare two snapshots without summing across time",
-                  "intro": "Use the January 2025 count as the base for the 2026 change. Compute the difference in residents and then the growth rate.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-measure-additivity-2"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Reconcile the change between two snapshots",
-                  "intro": "Does the difference between the January totals match the sum of the 100 municipal changes?",
+                  "title": "Compare two population snapshots",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-measure-additivity-3"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-measure-additivity-2"
                       ]
                     }
                   ]
@@ -61640,8 +61309,8 @@ window.atlasOffline = {
               "panel_label": "SQL",
               "example_anchor": "code-lu-historical-data-change-management-1",
               "project_id": "project_luxembourg_population",
-              "problem": "Build validity intervals between observations",
-              "problem_intro": "Use Contern’s next observation to mark the end of each snapshot interval. Why is the final end date missing?",
+              "problem": "Build validity intervals for population snapshots",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -61703,8 +61372,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Attach an end date to each snapshot",
-              "problem_intro": "Within each municipal code, shift the year column backwards by one row to attach the next date.",
+              "problem": "Build validity intervals for population snapshots",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-historical-data-change-management-2"
@@ -61770,8 +61439,8 @@ window.atlasOffline = {
               "panel_label": "More SQL examples",
               "id": "existing-125",
               "project_id": null,
-              "problem": "Match orders to the region on the sale date",
-              "problem_intro": "Select the customer version valid on the order date.",
+              "problem": "Compare historical and current sales regions",
+              "problem_intro": "",
               "case_intro": "",
               "example_anchor": "code-existing-125"
             },
@@ -61870,7 +61539,7 @@ window.atlasOffline = {
               "title": "Compare historical and current attribution",
               "language": "Python",
               "section": "python",
-              "problem": "Compare historical and current attribution",
+              "problem": "Compare historical and current sales regions",
               "project_id": null,
               "guide": "The original SQL finds the correct version. Grouping by both definitions exposes the shift that a grand total hides.",
               "interpretation": "The original SQL finds the correct version. Grouping by both definitions exposes the shift that a grand total hides.",
@@ -61890,7 +61559,8 @@ window.atlasOffline = {
               "saved_text": "Sale date {'North': 300, 'South': 100} Total 400\nCurrent {'South': 350, 'North': 50} Total 400",
               "also_used_in": [],
               "inputs": [],
-              "example_anchor": "code-calc-11"
+              "example_anchor": "code-calc-11",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/data-modelling-graphs/historical_data_change_management.svg",
@@ -62399,25 +62069,19 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Build validity intervals between observations",
-                  "intro": "Use Contern’s next observation to mark the end of each snapshot interval. Why is the final end date missing?",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-historical-data-change-management-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Attach an end date to each snapshot",
-                  "intro": "Within each municipal code, shift the year column backwards by one row to attach the next date.",
+                  "title": "Build validity intervals for population snapshots",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
                         "lu-historical-data-change-management-2"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-historical-data-change-management-1"
                       ]
                     }
                   ]
@@ -62431,9 +62095,15 @@ window.atlasOffline = {
               "title": "General examples",
               "problems": [
                 {
-                  "title": "Match orders to the region on the sale date",
-                  "intro": "Select the customer version valid on the order date.",
+                  "title": "Compare historical and current sales regions",
+                  "intro": "",
                   "groups": [
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "calc-11"
+                      ]
+                    },
                     {
                       "section": "sql",
                       "example_ids": [
@@ -62450,18 +62120,6 @@ window.atlasOffline = {
                       "section": "sql",
                       "example_ids": [
                         "existing-126"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare historical and current attribution",
-                  "intro": "The original SQL finds the correct version. Grouping by both definitions exposes the shift that a grand total hides.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "calc-11"
                       ]
                     }
                   ]
@@ -65215,8 +64873,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Describe municipal population sizes in 2026",
-                  "problem_intro": "Compare the mean and median across all 100 municipalities on 1 January 2026. Each municipality has equal weight.",
+                  "problem": "Describe the distribution of municipal population in 2026",
+                  "problem_intro": "How large is a typical municipality, and how much do the largest places affect the mean?",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-descriptive-statistics"
                 },
@@ -65276,8 +64934,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Locate the median with ordered rows",
-                  "problem_intro": "For 100 ordered municipal counts in 2026, which two positions straddle the centre? Average their values to find the median.",
+                  "problem": "Describe the distribution of municipal population in 2026",
+                  "problem_intro": "How large is a typical municipality, and how much do the largest places affect the mean?",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-descriptive-statistics-1"
                 },
@@ -65355,8 +65013,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Plot the spread of municipality sizes",
-                  "problem_intro": "Use the log axis to see the central half of the 100 population counts and the cities beyond the upper whisker. The quartiles are calculated in residents.",
+                  "problem": "Describe the distribution of municipal population in 2026",
+                  "problem_intro": "How large is a typical municipality, and how much do the largest places affect the mean?",
                   "project_title": "Luxembourg Population"
                 },
                 {
@@ -65416,7 +65074,8 @@ window.atlasOffline = {
                   "A median describes these records. Extending it to a wider population requires a suitable sample.",
                   "jamovi updates descriptive summaries when the source table changes.",
                   "In jamovi, splitting the summary by group reveals the group sizes behind each mean. A pooled mean weights the groups by those sizes.",
-                  "The middle half of the 17 observations runs from 4 to 10, a span of 6. Extending each end by 1.5 times that span gives fences of −5 and 19, but the outermost observations inside them are 0 and 14. The whiskers end at those observed values."
+                  "The middle half of the 17 observations runs from 4 to 10, a span of 6. Extending each end by 1.5 times that span gives fences of −5 and 19, but the outermost observations inside them are 0 and 14. The whiskers end at those observed values.",
+                  "Use side-by-side box plots to compare medians and spreads, or compare group means with counts to see how much data supports each estimate."
                 ]
               },
               "seo": {
@@ -65768,22 +65427,20 @@ window.atlasOffline = {
                 "quartiles",
                 "whiskers"
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-boxplot-facets",
-                  "label": "Grouped box plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-compare-categorical-estimates",
-                  "label": "Counts and means"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "whether any records need correction",
                   "target": "data_cleaning"
+                },
+                {
+                  "text": "side-by-side box plots",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-boxplot-facets"
+                },
+                {
+                  "text": "compare group means with counts",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-compare-categorical-estimates"
                 }
               ],
               "demo_context": [
@@ -65926,37 +65583,25 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Describe municipal population sizes in 2026",
-                      "intro": "Compare the mean and median across all 100 municipalities on 1 January 2026. Each municipality has equal weight.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "population-descriptive-statistics"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Locate the median with ordered rows",
-                      "intro": "For 100 ordered municipal counts in 2026, which two positions straddle the centre? Average their values to find the median.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-descriptive-statistics-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Plot the spread of municipality sizes",
-                      "intro": "Use the log axis to see the central half of the 100 population counts and the cities beyond the upper whisker. The quartiles are calculated in residents.",
+                      "title": "Describe the distribution of municipal population in 2026",
+                      "intro": "How large is a typical municipality, and how much do the largest places affect the mean?",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-descriptive-statistics-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "population-descriptive-statistics"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-descriptive-statistics-1"
                           ]
                         }
                       ]
@@ -66058,8 +65703,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Plot the distribution of municipality sizes in 2026",
-                  "problem_intro": "Plot the 100 municipal counts for 1 January 2026. Compare the mean and median and calculate the same corrected skewness as in the SciPy example.",
+                  "problem": "Measure the skew and tail of the size distribution",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -66132,8 +65777,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Measure asymmetry and tail weight",
-                  "problem_intro": "Use the same 2026 observations with and without the finite-sample correction. Fisher’s convention gives a normal reference of zero for excess kurtosis.",
+                  "problem": "Measure the skew and tail of the size distribution",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-distribution-shape-1"
@@ -66520,18 +66165,6 @@ window.atlasOffline = {
                 4,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-histogram-density",
-                  "label": "Histogram and density"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-boxplot-facets",
-                  "label": "Grouped box plots"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "probability by area",
@@ -66540,6 +66173,11 @@ window.atlasOffline = {
                 {
                   "text": "violin plot",
                   "target": "visualizing_uncertainty"
+                },
+                {
+                  "text": "Histogram",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-histogram-density"
                 }
               ],
               "demo_context": [
@@ -66611,21 +66249,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Plot the distribution of municipality sizes in 2026",
-                      "intro": "Plot the 100 municipal counts for 1 January 2026. Compare the mean and median and calculate the same corrected skewness as in the SciPy example.",
+                      "title": "Measure the skew and tail of the size distribution",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "population-distribution-shape"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Measure asymmetry and tail weight",
-                      "intro": "Use the same 2026 observations with and without the finite-sample correction. Fisher’s convention gives a normal reference of zero for excess kurtosis.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -66696,8 +66328,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Flag unusually large municipalities",
-                  "problem_intro": "How many municipalities lie above the upper fence in 2026? Add 1.5 times the interquartile range to the third quartile.",
+                  "problem": "Check how the largest municipality affects the summary",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-robust-statistics"
@@ -66836,8 +66468,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "How sensitive are the mean and median to the largest city?",
-                  "problem_intro": "Temporarily set aside the largest municipality and compare the two centres. Which estimate changes more?",
+                  "problem": "Check how the largest municipality affects the summary",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 }
@@ -67299,9 +66931,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Flag unusually large municipalities",
-                      "intro": "How many municipalities lie above the upper fence in 2026? Add 1.5 times the interquartile range to the third quartile.",
+                      "title": "Check how the largest municipality affects the summary",
+                      "intro": "",
                       "groups": [
+                        {
+                          "section": "plot",
+                          "example_ids": [
+                            "lu-robust-statistics-1"
+                          ]
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -67318,18 +66956,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "population-robust-statistics-z"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "How sensitive are the mean and median to the largest city?",
-                      "intro": "Temporarily set aside the largest municipality and compare the two centres. Which estimate changes more?",
-                      "groups": [
-                        {
-                          "section": "plot",
-                          "example_ids": [
-                            "lu-robust-statistics-1"
                           ]
                         }
                       ]
@@ -67401,8 +67027,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare size with absolute and relative growth",
-                  "problem_intro": "Compare two Pearson correlations for the same set of areas.",
+                  "problem": "Relate starting population to absolute and relative growth",
+                  "problem_intro": "Does a larger starting population predict a larger gain in residents, a higher growth rate or both?",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-covariance-correlation"
@@ -67457,8 +67083,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Calculate population covariance",
-                  "problem_intro": "Calculate population covariance between the starting count and the gain in 2026. Give all 100 municipalities equal weight.",
+                  "problem": "Relate starting population to absolute and relative growth",
+                  "problem_intro": "Does a larger starting population predict a larger gain in residents, a higher growth rate or both?",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-covariance-correlation-1"
@@ -67537,8 +67163,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare size with absolute and relative change",
-                  "problem_intro": "Keep the starting population on the horizontal axis. How does the pattern change when 2026 gains are expressed as a percentage of the 2025 count?",
+                  "problem": "Relate starting population to absolute and relative growth",
+                  "problem_intro": "Does a larger starting population predict a larger gain in residents, a higher growth rate or both?",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -67547,7 +67173,7 @@ window.atlasOffline = {
                   "title": "Fit the line through observations A–F",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Fit the line through observations A–F",
+                  "problem": "Measure association in the six observations A–F",
                   "project_id": null,
                   "guide": "The line reduces total squared error, even though its prediction at point D is worse than the mean. Use the same six pairs throughout.",
                   "interpretation": "The line reduces total squared error, even though its prediction at point D is worse than the mean. Use the same six pairs throughout.",
@@ -67573,14 +67199,15 @@ window.atlasOffline = {
                     "regression_diagnostics"
                   ],
                   "inputs": [],
-                  "example_anchor": "code-calc-46"
+                  "example_anchor": "code-calc-46",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b20",
                   "title": "Compare size, gain and growth",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Compare size, gain and growth",
+                  "problem": "Relate starting population to absolute and relative growth",
                   "project_id": "project_luxembourg_population",
                   "guide": "For all 100 municipalities, starting size is strongly correlated with the number of residents gained. The relationship almost disappears when we compare percentage growth.",
                   "interpretation": "For all 100 municipalities, starting size is strongly correlated with the number of residents gained. The relationship almost disappears when we compare percentage growth.",
@@ -67607,14 +67234,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "Municipalities 100\nGain | Pearson 0.902 | Spearman 0.626\nGrowth rate | Pearson 0.014 | Spearman 0.101",
                   "project_title": "Luxembourg Population",
-                  "example_anchor": "code-test-b20"
+                  "example_anchor": "code-test-b20",
+                  "problem_intro": "Does a larger starting population predict a larger gain in residents, a higher growth rate or both?"
                 },
                 {
                   "id": "test-b8",
                   "title": "Pearson correlation test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Pearson correlation test",
+                  "problem": "Measure association in the six observations A–F",
                   "project_id": null,
                   "guide": "Six points give Pearson r = 0.664 and a two-sided p-value of 0.1504 under the normal model.",
                   "interpretation": "Six points give Pearson r = 0.664 and a two-sided p-value of 0.1504 under the normal model.",
@@ -67634,14 +67262,15 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "r = 0.664, t = 1.776\ndf = 4, p = 0.1504",
-                  "example_anchor": "code-test-b8"
+                  "example_anchor": "code-test-b8",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b9",
                   "title": "Spearman rank correlation",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Spearman rank correlation",
+                  "problem": "Measure association in the six observations A–F",
                   "project_id": null,
                   "guide": "Use the ranks of the same six points and compare all 720 possible pairings.",
                   "interpretation": "Use the ranks of the same six points and compare all 720 possible pairings.",
@@ -67661,14 +67290,25 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "Rank correlation = 0.657\nPermutation p = 0.1750",
-                  "example_anchor": "code-test-b9"
+                  "example_anchor": "code-test-b9",
+                  "problem_intro": ""
                 }
               ],
               "share_path": "sharable-infographs/stat-graphs/covariance_correlation.svg",
-              "map_links": [],
-              "hotspots": [],
-              "width": 1200,
-              "height": 630,
+              "map_links": [
+                "descriptive_statistics"
+              ],
+              "hotspots": [
+                {
+                  "target": "descriptive_statistics",
+                  "left": 1.75,
+                  "top": 16.86404547607769,
+                  "width": 43.75,
+                  "height": 2.8422548555187115
+                }
+              ],
+              "width": 1600,
+              "height": 2111.0,
               "related": [
                 "linear_regression",
                 "multiple_linear_regression",
@@ -67678,12 +67318,20 @@ window.atlasOffline = {
               ],
               "png_path": "png/covariance_correlation.png",
               "portrait": {
-                "name": "Covariance and Correlation",
                 "path": "portrait/covariance_correlation.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400,
+                "height": 2115.0,
+                "name": "Covariance and Correlation",
+                "hotspots": [
+                  {
+                    "target": "descriptive_statistics",
+                    "left": 1.75,
+                    "top": 13.522458628841608,
+                    "width": 96.5,
+                    "height": 2.0803782505910164
+                  }
+                ],
+                "wide": []
               },
               "explanation": {
                 "summary": "Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1.",
@@ -68044,18 +67692,6 @@ window.atlasOffline = {
                 4,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-correlation-matrix",
-                  "label": "Correlation matrix"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-pair-grid",
-                  "label": "Pair plots"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "sample standard deviations",
@@ -68064,6 +67700,11 @@ window.atlasOffline = {
                 {
                   "text": "A regression containing both predictors",
                   "target": "multiple_linear_regression"
+                },
+                {
+                  "text": "Correlation",
+                  "target": "pandas_advanced",
+                  "anchor": "code-correlation-matrix"
                 }
               ],
               "demo_context": [
@@ -68135,40 +67776,6 @@ window.atlasOffline = {
                   "provider": "DataCamp"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/covariance_correlation_concept.svg",
-                "width": 1600,
-                "height": 2111.0,
-                "hotspots": [
-                  {
-                    "target": "descriptive_statistics",
-                    "left": 1.75,
-                    "top": 16.86404547607769,
-                    "width": 43.75,
-                    "height": 2.8422548555187115
-                  }
-                ],
-                "map_links": [
-                  "descriptive_statistics"
-                ],
-                "portrait": {
-                  "path": "portrait/covariance_correlation_concept.svg",
-                  "width": 400,
-                  "height": 2115.0,
-                  "name": "Covariance and Correlation",
-                  "hotspots": [
-                    {
-                      "target": "descriptive_statistics",
-                      "left": 1.75,
-                      "top": 13.522458628841608,
-                      "width": 96.5,
-                      "height": 2.0803782505910164
-                    }
-                  ],
-                  "wide": []
-                },
-                "name": "Covariance and Correlation"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/covariance_correlation/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/covariance_correlation_pinterest.png",
@@ -68180,49 +67787,26 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Compare size with absolute and relative growth",
-                      "intro": "Compare two Pearson correlations for the same set of areas.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "population-covariance-correlation"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Calculate population covariance",
-                      "intro": "Calculate population covariance between the starting count and the gain in 2026. Give all 100 municipalities equal weight.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-covariance-correlation-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare size with absolute and relative change",
-                      "intro": "Keep the starting population on the horizontal axis. How does the pattern change when 2026 gains are expressed as a percentage of the 2025 count?",
+                      "title": "Relate starting population to absolute and relative growth",
+                      "intro": "Does a larger starting population predict a larger gain in residents, a higher growth rate or both?",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-covariance-correlation-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare size, gain and growth",
-                      "intro": "For all 100 municipalities, starting size is strongly correlated with the number of residents gained. The relationship almost disappears when we compare percentage growth.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
+                            "population-covariance-correlation",
                             "test-b20"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-covariance-correlation-1"
                           ]
                         }
                       ]
@@ -68236,36 +67820,14 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Fit the line through observations A–F",
-                      "intro": "The line reduces total squared error, even though its prediction at point D is worse than the mean. Use the same six pairs throughout.",
+                      "title": "Measure association in the six observations A–F",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "calc-46"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Pearson correlation test",
-                      "intro": "Six points give Pearson r = 0.664 and a two-sided p-value of 0.1504 under the normal model.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "test-b8"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Spearman rank correlation",
-                      "intro": "Use the ranks of the same six points and compare all 720 possible pairings.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "calc-46",
+                            "test-b8",
                             "test-b9"
                           ]
                         }
@@ -68274,7 +67836,8 @@ window.atlasOffline = {
                   ],
                   "count": 3
                 }
-              ]
+              ],
+              "image_alt": "Covariance and Correlation · Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1."
             }
           ],
           "hashtags": [
@@ -69496,8 +69059,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Condition on one canton",
-                  "problem_intro": "For each canton, divide the number of municipalities losing residents in 2026 by the number of municipalities in that canton.",
+                  "problem": "Calculate a conditional probability within a canton",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-conditional-probability-1"
@@ -69562,8 +69125,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Condition on a canton",
-                  "problem_intro": "Given that a randomly selected municipality is in Luxembourg canton, what is the probability that it lost residents in 2026?",
+                  "problem": "Calculate a conditional probability within a canton",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-conditional-probability-2"
@@ -70109,25 +69672,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Condition on one canton",
-                      "intro": "For each canton, divide the number of municipalities losing residents in 2026 by the number of municipalities in that canton.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-conditional-probability-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Condition on a canton",
-                      "intro": "Given that a randomly selected municipality is in Luxembourg canton, what is the probability that it lost residents in 2026?",
+                      "title": "Calculate a conditional probability within a canton",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-conditional-probability-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-conditional-probability-1"
                           ]
                         }
                       ]
@@ -71322,8 +70879,8 @@ window.atlasOffline = {
                   "language": "Python",
                   "code": "x = places.residents.dropna().sort_values()\nprint(f\"At most 5,000 residents: {x.le(5000).mean():.0%}\")\nprint(\"80th percentile:\", x.iloc[ceil(.8 * len(x)) - 1])",
                   "highlighted": "<span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"n\">places</span><span class=\"o\">.</span><span class=\"n\">residents</span><span class=\"o\">.</span><span class=\"n\">dropna</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sort_values</span><span class=\"p\">()</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"At most 5,000 residents: </span><span class=\"si\">{</span><span class=\"n\">x</span><span class=\"o\">.</span><span class=\"n\">le</span><span class=\"p\">(</span><span class=\"mi\">5000</span><span class=\"p\">)</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">()</span><span class=\"si\">:</span><span class=\"s2\">.0%</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"80th percentile:\"</span><span class=\"p\">,</span> <span class=\"n\">x</span><span class=\"o\">.</span><span class=\"n\">iloc</span><span class=\"p\">[</span><span class=\"n\">ceil</span><span class=\"p\">(</span><span class=\"mf\">.8</span> <span class=\"o\">*</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">))</span> <span class=\"o\">-</span> <span class=\"mi\">1</span><span class=\"p\">])</span>",
-                  "guide": "Use the first population threshold covering 80% of municipalities. The preview’s higher interpolation returns 7,449. The project review already selects the 80th observation, 7,398. This version also works if the number of places changes.",
-                  "interpretation": "Use the first population threshold covering 80% of municipalities. The preview’s higher interpolation returns 7,449. The project review already selects the 80th observation, 7,398. This version also works if the number of places changes.",
+                  "guide": "Sort the 100 municipal populations and select the first count whose cumulative share reaches 80%.",
+                  "interpretation": "61 municipalities had at most 5,000 residents. The 80th observation is 7,398. The higher interpolation method selects the 81st observation, 7,449, which covers 81% of municipalities.",
                   "section": "python",
                   "demo_role": "walkthrough",
                   "demo_name": "Luxembourg Population",
@@ -71379,8 +70936,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read an empirical cumulative distribution",
-                  "problem_intro": "What share of municipalities had at most 5,000 residents in 2026? Then look up the 80th percentile using the higher of the two bounding observations.",
+                  "problem": "Read the empirical CDF and its 80th percentile",
+                  "problem_intro": "What share of municipalities had at most 5,000 residents in 2026? Read the curve at 5,000, then find the smallest population covering 80% of municipalities.",
                   "case_intro": "",
                   "saved_text": "At most 5,000 residents: 61%\n80th percentile: 7398",
                   "project_title": "Luxembourg Population",
@@ -71465,8 +71022,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read the cumulative share of places",
-                  "problem_intro": "Order the 100 population counts for 2026. Each observation increases the cumulative share by one percentage point. Read the height at 5,000 residents.",
+                  "problem": "Read the empirical CDF and its 80th percentile",
+                  "problem_intro": "What share of municipalities had at most 5,000 residents in 2026? Read the curve at 5,000, then find the smallest population covering 80% of municipalities.",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -71506,7 +71063,7 @@ window.atlasOffline = {
                     }
                   ],
                   "kind": "plot",
-                  "interpretation": "6 animation frames",
+                  "interpretation": "Widening the interval increases the shaded probability. The density curve stays fixed.",
                   "required_files": [],
                   "required_packages": [
                     "numpy",
@@ -71534,8 +71091,8 @@ window.atlasOffline = {
                   },
                   "panel_label": "More plots",
                   "project_id": null,
-                  "problem": "Normal PDF · Change the interval width",
-                  "problem_intro": "Move the interval endpoints and compare the shaded area with the density height.",
+                  "problem": "Compare normal density, cumulative probability and quantiles",
+                  "problem_intro": "",
                   "case_intro": ""
                 },
                 {
@@ -71592,8 +71149,8 @@ window.atlasOffline = {
                   },
                   "panel_label": "More plots",
                   "project_id": null,
-                  "problem": "Normal distribution — plot the CDF, survival function and quantiles",
-                  "problem_intro": "Inspect how density, cumulative probability and quantiles relate.",
+                  "problem": "Compare normal density, cumulative probability and quantiles",
+                  "problem_intro": "",
                   "case_intro": ""
                 },
                 {
@@ -71601,7 +71158,7 @@ window.atlasOffline = {
                   "title": "Distinguish exactly five, at most five and above five",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Distinguish exactly five, at most five and above five",
+                  "problem": "Compare exact and cumulative probabilities for ten fair tosses",
                   "project_id": null,
                   "guide": "With ten independent fair tosses, the inverse CDF returns the first count that reaches the requested probability.",
                   "interpretation": "With ten independent fair tosses, the inverse CDF returns the first count that reaches the requested probability.",
@@ -71625,17 +71182,18 @@ window.atlasOffline = {
                     "probability_distributions"
                   ],
                   "inputs": [],
-                  "example_anchor": "code-calc-49"
+                  "example_anchor": "code-calc-49",
+                  "problem_intro": ""
                 },
                 {
                   "id": "calc-64",
                   "title": "Find the smallest cutoff covering 80% of municipalities",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Find the smallest cutoff covering 80% of municipalities",
+                  "problem": "Read the empirical CDF and its 80th percentile",
                   "project_id": "project_luxembourg_population",
-                  "guide": "The existing listing selects the 80th count. Compare it with the higher interpolation convention using the same records.",
-                  "interpretation": "The existing listing selects the 80th count. Compare it with the higher interpolation convention using the same records.",
+                  "guide": "Compare the inverse empirical CDF with NumPy’s higher interpolation rule using the same ordered counts.",
+                  "interpretation": "The 80th count covers exactly 80% of these municipalities. Rounding the fractional index upwards selects the next count and covers 81%.",
                   "code": "df = pd.read_csv(\"sample_data/population_annual.csv\")\nx = df[df.year==2026].residents.to_numpy()\nfor method in [\"inverted_cdf\",\"higher\"]:\n    value = np.quantile(x,.8,method=method)\n    print(method, value, \"residents\")\n    print(f\"Coverage: {np.mean(x<=value):.0%}\")",
                   "highlighted": "<span class=\"n\">df</span> <span class=\"o\">=</span> <span class=\"n\">pd</span><span class=\"o\">.</span><span class=\"n\">read_csv</span><span class=\"p\">(</span><span class=\"s2\">\"sample_data/population_annual.csv\"</span><span class=\"p\">)</span>\n<span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"n\">df</span><span class=\"p\">[</span><span class=\"n\">df</span><span class=\"o\">.</span><span class=\"n\">year</span><span class=\"o\">==</span><span class=\"mi\">2026</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">residents</span><span class=\"o\">.</span><span class=\"n\">to_numpy</span><span class=\"p\">()</span>\n<span class=\"k\">for</span> <span class=\"n\">method</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s2\">\"inverted_cdf\"</span><span class=\"p\">,</span><span class=\"s2\">\"higher\"</span><span class=\"p\">]:</span>\n    <span class=\"n\">value</span> <span class=\"o\">=</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">quantile</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">,</span><span class=\"mf\">.8</span><span class=\"p\">,</span><span class=\"n\">method</span><span class=\"o\">=</span><span class=\"n\">method</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">method</span><span class=\"p\">,</span> <span class=\"n\">value</span><span class=\"p\">,</span> <span class=\"s2\">\"residents\"</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"Coverage: </span><span class=\"si\">{</span><span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"o\">&lt;=</span><span class=\"n\">value</span><span class=\"p\">)</span><span class=\"si\">:</span><span class=\"s2\">.0%</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>",
                   "setup": "import numpy as np\nimport pandas as pd",
@@ -71663,7 +71221,8 @@ window.atlasOffline = {
                     "sample_data/population_annual.csv"
                   ],
                   "project_title": "Luxembourg Population",
-                  "example_anchor": "code-calc-64"
+                  "example_anchor": "code-calc-64",
+                  "problem_intro": "What share of municipalities had at most 5,000 residents in 2026? Read the curve at 5,000, then find the smallest population covering 80% of municipalities."
                 },
                 {
                   "id": "dist-10",
@@ -71703,7 +71262,7 @@ window.atlasOffline = {
                   "title": "Exact, cumulative, upper-tail and inverse probabilities",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Exact, cumulative, upper-tail and inverse probabilities",
+                  "problem": "Compare exact and cumulative probabilities for ten fair tosses",
                   "project_id": null,
                   "guide": "Match the four operations in the functions infographic. The first count covering at least 60% is five.",
                   "interpretation": "Match the four operations in the functions infographic. The first count covering at least 60% is five.",
@@ -71723,7 +71282,8 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "Exactly five: 24.61%\nAt most five: 62.30%\nMore than five: 37.70%\n60th percentile: 5",
-                  "example_anchor": "code-dist-13"
+                  "example_anchor": "code-dist-13",
+                  "problem_intro": ""
                 },
                 {
                   "id": "weather-frost",
@@ -71760,10 +71320,20 @@ window.atlasOffline = {
                 }
               ],
               "share_path": "sharable-infographs/stat-graphs/probability_distribution_functions.svg",
-              "map_links": [],
-              "hotspots": [],
-              "width": 1200,
-              "height": 630,
+              "map_links": [
+                "probability_distributions"
+              ],
+              "hotspots": [
+                {
+                  "target": "probability_distributions",
+                  "left": 3.2,
+                  "top": 4.105185125925924,
+                  "width": 8.33375,
+                  "height": 1.1111109333333333
+                }
+              ],
+              "width": 1600,
+              "height": 1350.0,
               "related": [
                 "bootstrapping_confidence_intervals",
                 "scipy",
@@ -71772,12 +71342,20 @@ window.atlasOffline = {
               ],
               "png_path": "png/probability_distribution_functions.png",
               "portrait": {
-                "name": "Probability Distribution Functions",
                 "path": "portrait/probability_distribution_functions.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400,
+                "height": 1613.0,
+                "hotspots": [
+                  {
+                    "target": "probability_distributions",
+                    "left": 4.5625,
+                    "top": 2.2523250545567253,
+                    "width": 16.98,
+                    "height": 0.473651291382517
+                  }
+                ],
+                "name": "Probability Distribution Functions",
+                "wide": []
               },
               "explanation": {
                 "summary": "The cumulative distribution function (CDF) gives the probability of a value at or below a cutoff. The survival function gives the probability above it. For a discrete variable, the probability mass function gives the probability of one exact value.",
@@ -71787,10 +71365,7 @@ window.atlasOffline = {
                   "The inverse CDF reverses the question. To cover at least 60% of outcomes, the smallest cutoff is five because four covers only 37.70%.",
                   "For continuous measurements, probability is the area under the density curve between two values. The height of the curve at one value is a density.",
                   "For the standard normal curve, about 84.13% of the area lies to the left of z = 1. Entering 0.8413 into the inverse CDF returns approximately one standard deviation above the mean. The same operation on a t distribution supplies a confidence interval’s critical value.",
-                  "For a continuous variable, integrating the density gives the probability of an interval.",
-                  "Among Luxembourg’s 100 municipalities in 2026, 61 have at most 5,000 residents. To find the smallest cutoff covering 80%, sort the counts and take the 80th value, 7,398 residents. The alternative “higher” interpolation returns 7,449, covering 81%, so the convention matters when a precise coverage threshold is required.",
-                  "The probability mass function gives P(X = x) for a discrete variable. For a continuous variable, a density is a height. Integrate over an interval to obtain its probability.",
-                  "For any distribution, F(b) − F(a) gives P(a < X ≤ b). The survival function gives P(X > b). A quantile is the first value whose cumulative probability reaches the chosen level. With ten fair tosses, the 60th percentile is five heads."
+                  "Among Luxembourg’s 100 municipalities in 2026, 61 have at most 5,000 residents. To find the smallest cutoff covering 80%, sort the counts and take the 80th value, 7,398 residents. The alternative “higher” interpolation returns 7,449, covering 81%, so the convention matters when a precise coverage threshold is required."
                 ]
               },
               "seo": {
@@ -72139,13 +71714,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "scipy",
-                  "anchor": "code-normal-quantiles",
-                  "label": "Inverse CDF"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "confidence interval",
@@ -72154,6 +71722,11 @@ window.atlasOffline = {
                 {
                   "text": "t distribution",
                   "target": "statistical_reference_distributions"
+                },
+                {
+                  "text": "inverse CDF",
+                  "target": "scipy",
+                  "anchor": "code-normal-quantiles"
                 }
               ],
               "supplementary_examples": [],
@@ -72264,40 +71837,6 @@ window.atlasOffline = {
                   "provider": "DataCamp"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/probability_distribution_functions_concept.svg",
-                "width": 1600,
-                "height": 1350.0,
-                "hotspots": [
-                  {
-                    "target": "probability_distributions",
-                    "left": 3.2,
-                    "top": 4.105185125925924,
-                    "width": 8.33375,
-                    "height": 1.1111109333333333
-                  }
-                ],
-                "map_links": [
-                  "probability_distributions"
-                ],
-                "portrait": {
-                  "path": "portrait/probability_distribution_functions_concept.svg",
-                  "width": 400,
-                  "height": 1613.0,
-                  "hotspots": [
-                    {
-                      "target": "probability_distributions",
-                      "left": 4.5625,
-                      "top": 2.2523250545567253,
-                      "width": 16.98,
-                      "height": 0.473651291382517
-                    }
-                  ],
-                  "name": "Probability Distribution Functions",
-                  "wide": []
-                },
-                "name": "Probability Distribution Functions"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/probability_distribution_functions/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/probability_distribution_functions_pinterest.png",
@@ -72309,36 +71848,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Read an empirical cumulative distribution",
-                      "intro": "What share of municipalities had at most 5,000 residents in 2026? Then look up the 80th percentile using the higher of the two bounding observations.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-probability-distribution-functions-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Read the cumulative share of places",
-                      "intro": "Order the 100 population counts for 2026. Each observation increases the cumulative share by one percentage point. Read the height at 5,000 residents.",
+                      "title": "Read the empirical CDF and its 80th percentile",
+                      "intro": "What share of municipalities had at most 5,000 residents in 2026? Read the curve at 5,000, then find the smallest population covering 80% of municipalities.",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-probability-distribution-functions-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Find the smallest cutoff covering 80% of municipalities",
-                      "intro": "The existing listing selects the 80th count. Compare it with the higher interpolation convention using the same records.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
+                            "lu-probability-distribution-functions-1",
                             "calc-64"
                           ]
                         }
@@ -72393,48 +71915,26 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Normal PDF · Change the interval width",
-                      "intro": "Move the interval endpoints and compare the shaded area with the density height.",
+                      "title": "Compare normal density, cumulative probability and quantiles",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
-                            "normal-pdf-interval"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Normal distribution — plot the CDF, survival function and quantiles",
-                      "intro": "Inspect how density, cumulative probability and quantiles relate.",
-                      "groups": [
-                        {
-                          "section": "plot",
-                          "example_ids": [
+                            "normal-pdf-interval",
                             "normal-cdf-quantiles"
                           ]
                         }
                       ]
                     },
                     {
-                      "title": "Distinguish exactly five, at most five and above five",
-                      "intro": "With ten independent fair tosses, the inverse CDF returns the first count that reaches the requested probability.",
+                      "title": "Compare exact and cumulative probabilities for ten fair tosses",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "calc-49"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Exact, cumulative, upper-tail and inverse probabilities",
-                      "intro": "Match the four operations in the functions infographic. The first count covering at least 60% is five.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "calc-49",
                             "dist-13"
                           ]
                         }
@@ -72443,7 +71943,8 @@ window.atlasOffline = {
                   ],
                   "count": 4
                 }
-              ]
+              ],
+              "image_alt": "Probability Distribution Functions · The cumulative distribution function (CDF) gives the probability of a value at or below a cutoff. The survival function gives the probability above it. For a discrete variable, the probability mass function gives the probability of one exact value."
             },
             {
               "order": 6,
@@ -72515,8 +72016,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Model declines under repeated draws",
-                  "problem_intro": "Draw five municipalities independently with replacement. Using the 2026 decline share as the chance on each draw, how likely is at least one decline?",
+                  "problem": "Count declines in independent draws with replacement",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-probability-distributions-1"
@@ -72605,8 +72106,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Count declines in independent draws",
-                  "problem_intro": "How many declines might appear in ten draws with replacement?",
+                  "problem": "Count declines in independent draws with replacement",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -72774,7 +72275,7 @@ window.atlasOffline = {
                   "title": "Calculate the mean and variance of a binary outcome",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Calculate the mean and variance of a binary outcome",
+                  "problem": "Model a single toss and repeated coin tosses",
                   "project_id": null,
                   "guide": "A single trial has just two outcomes. Weight each by its probability to see why the mean is 0.30 even though no individual trial can produce 0.30.",
                   "interpretation": "A single trial has just two outcomes. Weight each by its probability to see why the mean is 0.30 even though no individual trial can produce 0.30.",
@@ -72794,7 +72295,8 @@ window.atlasOffline = {
                   "saved_text": "P(X = 0) = 0.70\nP(X = 1) = 0.30\nMean = 0.30\nVariance = 0.21",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-79"
+                  "example_anchor": "code-calc-79",
+                  "problem_intro": ""
                 },
                 {
                   "id": "dist-2",
@@ -72863,7 +72365,7 @@ window.atlasOffline = {
                   "title": "One coin, three random variables",
                   "language": "Python",
                   "section": "python",
-                  "problem": "One coin, three random variables",
+                  "problem": "Model a single toss and repeated coin tosses",
                   "project_id": null,
                   "guide": "The same fair coin produces different probabilities. Exactly five heads in ten tosses allows many sequences. A first head on toss five requires four tails followed by a head.",
                   "interpretation": "The same fair coin produces different probabilities. Exactly five heads in ten tosses allows many sequences. A first head on toss five requires four tails followed by a head.",
@@ -72883,14 +72385,15 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "One head on one toss: 50%\nFive heads in ten tosses: 24.61%\nFirst head on toss five: 3.125%",
-                  "example_anchor": "code-dist-6"
+                  "example_anchor": "code-dist-6",
+                  "problem_intro": ""
                 },
                 {
                   "id": "coin-plot",
                   "title": "One coin, three random variables",
                   "language": "Python",
                   "section": "plot",
-                  "problem": "One coin, three random variables",
+                  "problem": "Model a single toss and repeated coin tosses",
                   "project_id": null,
                   "guide": "The first two plots count heads. The third counts tosses until the first head. Its tail continues beyond ten.",
                   "interpretation": "The first two plots count heads. The third counts tosses until the first head. Its tail continues beyond ten.",
@@ -72918,7 +72421,8 @@ window.atlasOffline = {
                     "also": [],
                     "keywords": "One coin, three random variables",
                     "thumbnail": "plot-gallery/thumbs/coin-plot.png"
-                  }
+                  },
+                  "problem_intro": ""
                 },
                 {
                   "id": "arrival-plot",
@@ -72960,10 +72464,20 @@ window.atlasOffline = {
                 }
               ],
               "share_path": "sharable-infographs/stat-graphs/probability_distributions.svg",
-              "map_links": [],
-              "hotspots": [],
-              "width": 1200,
-              "height": 630,
+              "map_links": [
+                "probability_distribution_functions"
+              ],
+              "hotspots": [
+                {
+                  "target": "probability_distribution_functions",
+                  "left": 14.661875,
+                  "top": 4.636678337370242,
+                  "width": 8.62375,
+                  "height": 1.6435990467128028
+                }
+              ],
+              "width": 1600,
+              "height": 1156.0,
               "related": [
                 "large_numbers_clt",
                 "probability_distribution_functions",
@@ -72971,12 +72485,20 @@ window.atlasOffline = {
               ],
               "png_path": "png/probability_distributions.png",
               "portrait": {
-                "name": "Probability Distributions",
                 "path": "portrait/probability_distributions.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400,
+                "height": 1381.0,
+                "hotspots": [
+                  {
+                    "target": "probability_distribution_functions",
+                    "left": 28.195,
+                    "top": 2.300506679942071,
+                    "width": 17.35,
+                    "height": 0.6922522114409848
+                  }
+                ],
+                "name": "Probability Distributions",
+                "wide": []
               },
               "explanation": {
                 "summary": "Choose the distribution from the quantity being recorded and the process that produces it.",
@@ -72984,7 +72506,7 @@ window.atlasOffline = {
                   "For a count, use the probability mass function to find the chance of observing exactly three events.",
                   "Suppose arrivals follow a Poisson process at a constant rate of six per hour. The number arriving in an hour follows a Poisson distribution, while the wait until the next arrival follows an exponential distribution with mean 60 ÷ 6 = 10 minutes. A regular lunchtime surge would challenge the constant-rate assumption.",
                   "A Bernoulli variable records one yes or no. With independent trials and a fixed chance of success, a binomial variable counts successes in a fixed number of trials. A geometric variable counts trials up to and including the first success.",
-                  "In a homogeneous Poisson process the event count in a fixed interval is Poisson and the wait to the next event is exponential. At six arrivals per hour, ten minutes have an expected count of one. A zero count has probability exp(−1), about 36.79%.",
+                  "Over ten minutes at six arrivals per hour, the expected count is one. The probability of no arrivals is exp(−1), about 36.79%. This is also the probability of waiting longer than ten minutes for the next arrival.",
                   "A continuous uniform model assigns equal probability to intervals of equal length inside its support. The normal distribution models symmetric variation around a mean. Student’s t, chi-square and F distributions also provide reference values for tests."
                 ]
               },
@@ -73406,40 +72928,6 @@ window.atlasOffline = {
                   "provider": "LinkedIn Learning"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/probability_distributions_concept.svg",
-                "width": 1600,
-                "height": 1156.0,
-                "hotspots": [
-                  {
-                    "target": "probability_distribution_functions",
-                    "left": 14.661875,
-                    "top": 4.636678337370242,
-                    "width": 8.62375,
-                    "height": 1.6435990467128028
-                  }
-                ],
-                "map_links": [
-                  "probability_distribution_functions"
-                ],
-                "portrait": {
-                  "path": "portrait/probability_distributions_concept.svg",
-                  "width": 400,
-                  "height": 1381.0,
-                  "hotspots": [
-                    {
-                      "target": "probability_distribution_functions",
-                      "left": 28.195,
-                      "top": 2.300506679942071,
-                      "width": 17.35,
-                      "height": 0.6922522114409848
-                    }
-                  ],
-                  "name": "Probability Distributions",
-                  "wide": []
-                },
-                "name": "Probability Distributions"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/probability_distributions/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/probability_distributions_pinterest.png",
@@ -73451,25 +72939,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Model declines under repeated draws",
-                      "intro": "Draw five municipalities independently with replacement. Using the 2026 decline share as the chance on each draw, how likely is at least one decline?",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-probability-distributions-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Count declines in independent draws",
-                      "intro": "How many declines might appear in ten draws with replacement?",
+                      "title": "Count declines in independent draws with replacement",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-probability-distributions-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-probability-distributions-1"
                           ]
                         }
                       ]
@@ -73559,20 +73041,8 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Calculate the mean and variance of a binary outcome",
-                      "intro": "A single trial has just two outcomes. Weight each by its probability to see why the mean is 0.30 even though no individual trial can produce 0.30.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "calc-79"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "One coin, three random variables",
-                      "intro": "The same fair coin produces different probabilities. Exactly five heads in ten tosses allows many sequences. A first head on toss five requires four tails followed by a head.",
+                      "title": "Model a single toss and repeated coin tosses",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
@@ -73583,6 +73053,7 @@ window.atlasOffline = {
                         {
                           "section": "python",
                           "example_ids": [
+                            "calc-79",
                             "dist-6"
                           ]
                         }
@@ -73591,7 +73062,8 @@ window.atlasOffline = {
                   ],
                   "count": 6
                 }
-              ]
+              ],
+              "image_alt": "Probability Distributions · Choose the distribution from the quantity being recorded and the process that produces it."
             },
             {
               "id": "statistical_reference_distributions",
@@ -73781,13 +73253,11 @@ window.atlasOffline = {
               ],
               "also_in": [],
               "explanation": {
-                "summary": "Why does one cutoff use the 97.5th percentile and the others use the 95th?",
+                "summary": "The choice of cutoff depends on which outcomes count as evidence against the null hypothesis.",
                 "paragraphs": [
-                  "A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the population SD leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.",
-                  "In the two other examples, large discrepancies count against the null. The 2 × 2 independence test uses one degree of freedom. ANOVA with three groups and twelve observations uses two and nine.",
-                  "A two-sided t-test on eight independent observations allows a total of 5% in the rejection regions. Splitting that allowance equally leaves 2.5% above the upper cutoff, so it lies at the 97.5th percentile. An upper-tail chi-square test puts all 5% above its cutoff and uses the 95th percentile.",
-                  "For a two-sided t test at 5%, leave 2.5% in each tail. For an upper-tail test put the entire 5% above one cutoff. Calculate a p-value using the same reference distribution and tail convention.",
-                  "A chi-square independence table has (rows − 1)(columns − 1) degrees of freedom. One-way ANOVA compares between-group and within-group variation. With k groups and n records the F degrees of freedom are k − 1 and n − k."
+                  "A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the mean leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.",
+                  "For a 2 × 2 independence test or a one-way ANOVA, larger test statistics give stronger evidence against the null. The 5% rejection region lies entirely above the 95th percentile.",
+                  "A chi-square independence table has (rows − 1)(columns − 1) degrees of freedom. One-way ANOVA compares between-group and within-group variation. With k groups and n records the F degrees of freedom are k − 1 and n − k. For three groups and twelve observations these are 2 and 9."
                 ]
               },
               "related": [
@@ -73796,12 +73266,22 @@ window.atlasOffline = {
                 "probability_distributions",
                 "probability_distribution_functions"
               ],
-              "width": 1200,
-              "height": 630,
+              "width": 1600,
+              "height": 981.0,
               "share_path": "sharable-infographs/stat-graphs/statistical_reference_distributions.svg",
               "png_path": "png/statistical_reference_distributions.png",
-              "map_links": [],
-              "hotspots": [],
+              "map_links": [
+                "chi_square_tests"
+              ],
+              "hotspots": [
+                {
+                  "target": "chi_square_tests",
+                  "left": 34.25,
+                  "top": 22.52803261977574,
+                  "width": 31.5,
+                  "height": 5.810397553516819
+                }
+              ],
               "seo": {
                 "title": "Statistical Reference Distributions | The Data Atlas",
                 "description": "Compare the normal, t, chi-square and F distributions. Identify which tail areas matter for each statistical test.",
@@ -74069,12 +73549,20 @@ window.atlasOffline = {
                 }
               },
               "portrait": {
-                "name": "Statistical Reference Distributions",
                 "path": "portrait/statistical_reference_distributions.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400,
+                "height": 1964.5488505747126,
+                "name": "Statistical Reference Distributions",
+                "hotspots": [
+                  {
+                    "target": "chi_square_tests",
+                    "left": 1.7241379310344827,
+                    "width": 96.55172413793103,
+                    "top": 43.19130916840608,
+                    "height": 2.223317628714732
+                  }
+                ],
+                "wide": []
               },
               "order": 7,
               "heading": {
@@ -74205,40 +73693,6 @@ window.atlasOffline = {
                   "provider": "GeeksforGeeks"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/statistical_reference_distributions_concept.svg",
-                "width": 1600,
-                "height": 981.0,
-                "hotspots": [
-                  {
-                    "target": "chi_square_tests",
-                    "left": 34.25,
-                    "top": 22.52803261977574,
-                    "width": 31.5,
-                    "height": 5.810397553516819
-                  }
-                ],
-                "map_links": [
-                  "chi_square_tests"
-                ],
-                "portrait": {
-                  "path": "portrait/statistical_reference_distributions_concept.svg",
-                  "width": 400,
-                  "height": 1964.5488505747126,
-                  "name": "Statistical Reference Distributions",
-                  "hotspots": [
-                    {
-                      "target": "chi_square_tests",
-                      "left": 1.7241379310344827,
-                      "width": 96.55172413793103,
-                      "top": 43.19130916840608,
-                      "height": 2.223317628714732
-                    }
-                  ],
-                  "wide": []
-                },
-                "name": "Statistical Reference Distributions"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/statistical_reference_distributions/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/statistical_reference_distributions_pinterest.png",
@@ -74316,7 +73770,8 @@ window.atlasOffline = {
                   ],
                   "count": 2
                 }
-              ]
+              ],
+              "image_alt": "Statistical Reference Distributions · The choice of cutoff depends on which outcomes count as evidence against the null hypothesis."
             }
           ],
           "hashtags": [
@@ -74871,8 +74326,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Draw a reproducible municipal sample",
-                  "problem_intro": "Draw 20 different municipalities from the 100 observed in 2026. Compare their average population with the mean across all municipalities.",
+                  "problem": "Compare a random municipal sample with its sampling frame",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-sampling-methods"
@@ -75004,8 +74459,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare the sample and the sampling frame",
-                  "problem_intro": "Where do the same 20 sampled municipalities fall among the 100 population counts for 2026?",
+                  "problem": "Compare a random municipal sample with its sampling frame",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -76948,28 +76403,6 @@ window.atlasOffline = {
                   ]
                 ]
               },
-              "example_links": [
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-strata-allocation",
-                  "label": "Stratified allocation"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-cluster-stages",
-                  "label": "Two-stage sampling"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-sample-weights",
-                  "label": "Weighted sampling"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-systematic-interval",
-                  "label": "Systematic sampling"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "conditional chance of selection",
@@ -76979,6 +76412,11 @@ window.atlasOffline = {
                   "text": "selection bias",
                   "target": "data-preparation-further",
                   "anchor": "data-preparation-further--survivorship-and-self-selection-bias"
+                },
+                {
+                  "text": "Two-stage sampling",
+                  "target": "pandas_sampling",
+                  "anchor": "code-cluster-stages"
                 }
               ],
               "supplementary_examples": [],
@@ -77081,9 +76519,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Draw a reproducible municipal sample",
-                      "intro": "Draw 20 different municipalities from the 100 observed in 2026. Compare their average population with the mean across all municipalities.",
+                      "title": "Compare a random municipal sample with its sampling frame",
+                      "intro": "",
                       "groups": [
+                        {
+                          "section": "plot",
+                          "example_ids": [
+                            "lu-sampling-methods-2"
+                          ]
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -77100,18 +76544,6 @@ window.atlasOffline = {
                           "section": "sql",
                           "example_ids": [
                             "lu-sampling-methods-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare the sample and the sampling frame",
-                      "intro": "Where do the same 20 sampled municipalities fall among the 100 population counts for 2026?",
-                      "groups": [
-                        {
-                          "section": "plot",
-                          "example_ids": [
-                            "lu-sampling-methods-2"
                           ]
                         }
                       ]
@@ -77201,8 +76633,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Estimate sampling variability",
-                  "problem_intro": "Draw 20 distinct municipalities from the 100 recorded on 1 January 2026. Repeat 5,000 times and average the resident counts within each sample.",
+                  "problem": "Compare repeated sample means with the population mean",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-sampling-distributions-standard-error"
@@ -77259,8 +76691,8 @@ window.atlasOffline = {
                   "panel_label": "SQL",
                   "example_anchor": "code-lu-sampling-distributions-standard-error-1",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Find the finite population mean",
-                  "problem_intro": "What is the reference mean for the sampling example? Take one population count per municipality on 1 January 2026.",
+                  "problem": "Compare repeated sample means with the population mean",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -77331,8 +76763,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Visualise sampling variation",
-                  "problem_intro": "Plot the 5,000 sample means from the 2026 counts. Each sample contains 20 distinct municipalities. Keep the same seed and sampling rule as in the calculation.",
+                  "problem": "Compare repeated sample means with the population mean",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 }
@@ -77798,37 +77230,25 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Estimate sampling variability",
-                      "intro": "Draw 20 distinct municipalities from the 100 recorded on 1 January 2026. Repeat 5,000 times and average the resident counts within each sample.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "population-sampling-distributions-standard-error"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Find the finite population mean",
-                      "intro": "What is the reference mean for the sampling example? Take one population count per municipality on 1 January 2026.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-sampling-distributions-standard-error-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Visualise sampling variation",
-                      "intro": "Plot the 5,000 sample means from the 2026 counts. Each sample contains 20 distinct municipalities. Keep the same seed and sampling rule as in the calculation.",
+                      "title": "Compare repeated sample means with the population mean",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-sampling-distributions-standard-error-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "population-sampling-distributions-standard-error"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-sampling-distributions-standard-error-1"
                           ]
                         }
                       ]
@@ -77908,8 +77328,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare sampling distributions",
-                  "problem_intro": "Take 3,000 samples of five municipalities and 3,000 samples of 40 from the 2026 counts. Draw with replacement so each selection is independent.",
+                  "problem": "See how sample size changes the distribution of means",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -77991,8 +77411,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare sampling distributions by size",
-                  "problem_intro": "Repeat the sample-size comparison with growth rates instead of population counts. Draw with replacement 400 times for each size and compare the spreads in percentage points.",
+                  "problem": "See how sample size changes the distribution of means",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -78033,8 +77453,8 @@ window.atlasOffline = {
                     "keywords": "One running mean"
                   },
                   "project_id": null,
-                  "problem": "One running mean",
-                  "problem_intro": "Suppose independent waiting times follow an exponential distribution with a mean of ten minutes.",
+                  "problem": "Compare one running mean with repeated samples",
+                  "problem_intro": "",
                   "case_intro": ""
                 },
                 {
@@ -78044,8 +77464,8 @@ window.atlasOffline = {
                   "section": "python",
                   "problem": "Compare one running mean with repeated samples",
                   "project_id": null,
-                  "guide": "The existing plot follows a single average. Here each simulated group contributes one new mean to the sampling distribution.",
-                  "interpretation": "The existing plot follows a single average. Here each simulated group contributes one new mean to the sampling distribution.",
+                  "guide": "Calculate one mean for each independently simulated group and measure how much the means vary.",
+                  "interpretation": "The means centre near 10. Their observed standard deviation of 2.00 matches the theoretical standard error to two decimal places.",
                   "code": "rng = np.random.default_rng(42)\nsamples = rng.exponential(10, size=(10000, 25))\nmeans = samples.mean(axis=1)\nprint(f\"Mean of means: {means.mean():.2f}\")\nprint(f\"Observed SD: {means.std(ddof=1):.2f}\")\nprint(f\"Theoretical SD: {10/np.sqrt(25):.2f}\")",
                   "highlighted": "<span class=\"n\">rng</span> <span class=\"o\">=</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">default_rng</span><span class=\"p\">(</span><span class=\"mi\">42</span><span class=\"p\">)</span>\n<span class=\"n\">samples</span> <span class=\"o\">=</span> <span class=\"n\">rng</span><span class=\"o\">.</span><span class=\"n\">exponential</span><span class=\"p\">(</span><span class=\"mi\">10</span><span class=\"p\">,</span> <span class=\"n\">size</span><span class=\"o\">=</span><span class=\"p\">(</span><span class=\"mi\">10000</span><span class=\"p\">,</span> <span class=\"mi\">25</span><span class=\"p\">))</span>\n<span class=\"n\">means</span> <span class=\"o\">=</span> <span class=\"n\">samples</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">(</span><span class=\"n\">axis</span><span class=\"o\">=</span><span class=\"mi\">1</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"Mean of means: </span><span class=\"si\">{</span><span class=\"n\">means</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">()</span><span class=\"si\">:</span><span class=\"s2\">.2f</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"Observed SD: </span><span class=\"si\">{</span><span class=\"n\">means</span><span class=\"o\">.</span><span class=\"n\">std</span><span class=\"p\">(</span><span class=\"n\">ddof</span><span class=\"o\">=</span><span class=\"mi\">1</span><span class=\"p\">)</span><span class=\"si\">:</span><span class=\"s2\">.2f</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"Theoretical SD: </span><span class=\"si\">{</span><span class=\"mi\">10</span><span class=\"o\">/</span><span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">sqrt</span><span class=\"p\">(</span><span class=\"mi\">25</span><span class=\"p\">)</span><span class=\"si\">:</span><span class=\"s2\">.2f</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>",
                   "setup": "import numpy as np",
@@ -78064,7 +77484,8 @@ window.atlasOffline = {
                   "saved_text": "Mean of means: 9.99\nObserved SD: 2.00\nTheoretical SD: 2.00",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-14"
+                  "example_anchor": "code-calc-14",
+                  "problem_intro": ""
                 }
               ],
               "also_in": [],
@@ -78561,24 +77982,13 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Compare sampling distributions",
-                      "intro": "Take 3,000 samples of five municipalities and 3,000 samples of 40 from the 2026 counts. Draw with replacement so each selection is independent.",
+                      "title": "See how sample size changes the distribution of means",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
-                            "population-large-numbers-clt"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare sampling distributions by size",
-                      "intro": "Repeat the sample-size comparison with growth rates instead of population counts. Draw with replacement 400 times for each size and compare the spreads in percentage points.",
-                      "groups": [
-                        {
-                          "section": "plot",
-                          "example_ids": [
+                            "population-large-numbers-clt",
                             "lu-large-numbers-clt-1"
                           ]
                         }
@@ -78593,21 +78003,15 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "One running mean",
-                      "intro": "Suppose independent waiting times follow an exponential distribution with a mean of ten minutes.",
+                      "title": "Compare one running mean with repeated samples",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "local-large_numbers_clt-3"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare one running mean with repeated samples",
-                      "intro": "The existing plot follows a single average. Here each simulated group contributes one new mean to the sampling distribution.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -78743,8 +78147,8 @@ window.atlasOffline = {
                   "panel_label": "Plots",
                   "dataset_label": "Eight clinic waits",
                   "project_id": "project_healthcare",
-                  "problem": "Bootstrap means and t limits",
-                  "problem_intro": "Use the same eight waits to compare t limits with resampled means.",
+                  "problem": "Compare bootstrap and t intervals for the same waits",
+                  "problem_intro": "Use the same eight waiting times for both estimates so that only the interval method changes.",
                   "case_intro": "",
                   "project_title": "Healthcare"
                 },
@@ -78777,8 +78181,8 @@ window.atlasOffline = {
                   "setup": "import numpy as np\nfrom scipy import stats",
                   "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">numpy</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">np</span>\n<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">scipy</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">stats</span>",
                   "project_id": "project_healthcare",
-                  "problem": "Two intervals from the same waits",
-                  "problem_intro": "Eight independent waits of 4, 6, 8, 10, 12, 14, 16 and 18 minutes average 11 minutes.",
+                  "problem": "Compare bootstrap and t intervals for the same waits",
+                  "problem_intro": "Use the same eight waiting times for both estimates so that only the interval method changes.",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-bootstrapping_confidence_intervals-3"
@@ -79344,21 +78748,15 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Bootstrap means and t limits",
-                      "intro": "Use the same eight waits to compare t limits with resampled means.",
+                      "title": "Compare bootstrap and t intervals for the same waits",
+                      "intro": "Use the same eight waiting times for both estimates so that only the interval method changes.",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-bootstrapping-confidence-intervals-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Two intervals from the same waits",
-                      "intro": "Eight independent waits of 4, 6, 8, 10, 12, 14, 16 and 18 minutes average 11 minutes.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -79941,8 +79339,8 @@ window.atlasOffline = {
                   "panel_label": "Plots",
                   "dataset_label": "Eight clinic waits",
                   "project_id": "project_healthcare",
-                  "problem": "Simulated test statistics under a seven-minute mean",
-                  "problem_intro": "Simulate samples of eight waits assuming a mean of seven minutes. The random seed fixes the simulation.",
+                  "problem": "Test the clinic’s seven-minute benchmark",
+                  "problem_intro": "Compare the observed mean wait with seven minutes. Check what changes when the population standard deviation is known.",
                   "case_intro": "",
                   "project_title": "Healthcare"
                 },
@@ -79975,8 +79373,8 @@ window.atlasOffline = {
                   "setup": "import numpy as np\nfrom scipy import stats",
                   "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">numpy</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">np</span>\n<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">scipy</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">stats</span>",
                   "project_id": "project_healthcare",
-                  "problem": "A seven-minute benchmark",
-                  "problem_intro": "A clinic plans a two-sided test at 5% against a seven-minute benchmark, then records eight independent waits averaging 11 minutes.",
+                  "problem": "Test the clinic’s seven-minute benchmark",
+                  "problem_intro": "Compare the observed mean wait with seven minutes. Check what changes when the population standard deviation is known.",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-hypothesis_testing-3"
@@ -79986,7 +79384,7 @@ window.atlasOffline = {
                   "title": "One-sample t-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "One-sample t-test",
+                  "problem": "Test the clinic’s seven-minute benchmark",
                   "project_id": "project_healthcare",
                   "guide": "For eight illustrative waits averaging 11 minutes, the 95% interval includes the seven-minute benchmark.",
                   "interpretation": "For eight illustrative waits averaging 11 minutes, the 95% interval includes the seven-minute benchmark.",
@@ -80008,14 +79406,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "t = 2.309\np = 0.0542\n95% CI = 6.90 to 15.10 min",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b1"
+                  "example_anchor": "code-test-b1",
+                  "problem_intro": "Compare the observed mean wait with seven minutes. Check what changes when the population standard deviation is known."
                 },
                 {
                   "id": "test-b0",
                   "title": "One-sample Z-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "One-sample Z-test",
+                  "problem": "Test the clinic’s seven-minute benchmark",
                   "project_id": "project_healthcare",
                   "guide": "Keep the same eight waits and suppose an external source gives a population standard deviation of 4.90 minutes.",
                   "interpretation": "Keep the same eight waits and suppose an external source gives a population standard deviation of 4.90 minutes.",
@@ -80037,14 +79436,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "z = 2.309, p = 0.0209",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b0"
+                  "example_anchor": "code-test-b0",
+                  "problem_intro": "Compare the observed mean wait with seven minutes. Check what changes when the population standard deviation is known."
                 }
               ],
               "share_path": "sharable-infographs/stat-graphs/hypothesis_testing.svg",
               "map_links": [],
               "hotspots": [],
-              "width": 1200,
-              "height": 630,
+              "width": 1600.0,
+              "height": 591.0,
               "related": [
                 "statistical_test_selection",
                 "scientific_problem_formulation",
@@ -80053,12 +79453,12 @@ window.atlasOffline = {
               ],
               "png_path": "png/hypothesis_testing.png",
               "portrait": {
-                "name": "Hypothesis Testing — One-Sample Mean",
                 "path": "portrait/hypothesis_testing.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400.0,
+                "height": 1110.0,
+                "hotspots": [],
+                "name": "Hypothesis Testing — One-Sample Mean",
+                "wide": []
               },
               "explanation": {
                 "summary": "If the two-sided test fails to reject the proposed mean, other means can still fit the observations. A confidence interval shows the range of plausible values.",
@@ -80582,22 +79982,6 @@ window.atlasOffline = {
                   "provider": "DataCamp"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/hypothesis_testing_concept.svg",
-                "width": 1600.0,
-                "height": 591.0,
-                "hotspots": [],
-                "map_links": [],
-                "portrait": {
-                  "path": "portrait/hypothesis_testing_concept.svg",
-                  "width": 400.0,
-                  "height": 1110.0,
-                  "hotspots": [],
-                  "name": "Hypothesis Testing — One-Sample Mean",
-                  "wide": []
-                },
-                "name": "Hypothesis Testing — One-Sample Mean"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/hypothesis_testing/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/hypothesis_testing_pinterest.png",
@@ -80630,48 +80014,20 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Simulated test statistics under a seven-minute mean",
-                      "intro": "Simulate samples of eight waits assuming a mean of seven minutes. The random seed fixes the simulation.",
+                      "title": "Test the clinic’s seven-minute benchmark",
+                      "intro": "Compare the observed mean wait with seven minutes. Check what changes when the population standard deviation is known.",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-hypothesis-testing-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "A seven-minute benchmark",
-                      "intro": "A clinic plans a two-sided test at 5% against a seven-minute benchmark, then records eight independent waits averaging 11 minutes.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
-                            "local-hypothesis_testing-3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "One-sample t-test",
-                      "intro": "For eight illustrative waits averaging 11 minutes, the 95% interval includes the seven-minute benchmark.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "test-b1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "One-sample Z-test",
-                      "intro": "Keep the same eight waits and suppose an external source gives a population standard deviation of 4.90 minutes.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "local-hypothesis_testing-3",
+                            "test-b1",
                             "test-b0"
                           ]
                         }
@@ -80681,7 +80037,8 @@ window.atlasOffline = {
                   "intro": "",
                   "count": 4
                 }
-              ]
+              ],
+              "image_alt": "Hypothesis Testing — One-Sample Mean · If the two-sided test fails to reject the proposed mean, other means can still fit the observations. A confidence interval shows the range of plausible values."
             },
             {
               "order": 2,
@@ -80725,8 +80082,8 @@ window.atlasOffline = {
                   "dataset_label": "Recovery trial",
                   "panel_label": "More Python examples",
                   "project_id": null,
-                  "problem": "Calculate power for 51 participants per arm",
-                  "problem_intro": "For a one-sided test of two independent groups with equal variances, find the critical t under the null and the chance of exceeding it under the planned effect.",
+                  "problem": "Choose a group size for the planned power",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-power-two-arm-recovery"
                 },
@@ -80920,8 +80277,8 @@ window.atlasOffline = {
                     "keywords": "Power and group size"
                   },
                   "project_id": null,
-                  "problem": "Power and group size",
-                  "problem_intro": "A planned one-sided t-test compares two groups of 51 at a 5% significance level, assuming a common standard deviation of ten days.",
+                  "problem": "Choose a group size for the planned power",
+                  "problem_intro": "",
                   "case_intro": ""
                 },
                 {
@@ -81543,25 +80900,19 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Calculate power for 51 participants per arm",
-                      "intro": "For a one-sided test of two independent groups with equal variances, find the critical t under the null and the chance of exceeding it under the planned effect.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "power-two-arm-recovery"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Power and group size",
-                      "intro": "A planned one-sided t-test compares two groups of 51 at a 5% significance level, assuming a common standard deviation of ten days.",
+                      "title": "Choose a group size for the planned power",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "local-statistical_power_effect_size-4"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "power-two-arm-recovery"
                           ]
                         }
                       ]
@@ -81642,8 +80993,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Randomise a hypothetical pilot within cantons",
-                  "problem_intro": "How can a pilot keep both arms represented within each canton? Shuffle the municipalities, then alternate assignments inside each canton.",
+                  "problem": "Randomise a pilot within cantons",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-experimental-design-1"
@@ -81694,8 +81045,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Construct blocks for a hypothetical pilot",
-                  "problem_intro": "Use cantons as blocks for a hypothetical pilot.",
+                  "problem": "Randomise a pilot within cantons",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-experimental-design-2"
@@ -82268,21 +81619,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Randomise a hypothetical pilot within cantons",
-                      "intro": "How can a pilot keep both arms represented within each canton? Shuffle the municipalities, then alternate assignments inside each canton.",
+                      "title": "Randomise a pilot within cantons",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-experimental-design-1"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Construct blocks for a hypothetical pilot",
-                      "intro": "Use cantons as blocks for a hypothetical pilot.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -82448,7 +81793,7 @@ window.atlasOffline = {
                   "title": "Welch’s t-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Welch’s t-test",
+                  "problem": "Compare recovery times under independent and paired designs",
                   "project_id": "project_healthcare",
                   "guide": "Two independent groups averaged 7 and 8.75 recovery days. Welch’s test allows their variances to differ.",
                   "interpretation": "Two independent groups averaged 7 and 8.75 recovery days. Welch’s test allows their variances to differ.",
@@ -82470,14 +81815,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "t = 0.835\ndf = 5.669\np = 0.4377",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b3"
+                  "example_anchor": "code-test-b3",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b5",
                   "title": "Paired t-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Paired t-test",
+                  "problem": "Compare recovery times under independent and paired designs",
                   "project_id": "project_healthcare",
                   "guide": "If the readings came from the same four people at two visits, the changes would be 1, 2, 1 and 3 days.",
                   "interpretation": "If the readings came from the same four people at two visits, the changes would be 1, 2, 1 and 3 days.",
@@ -82499,14 +81845,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "Changes in days [1 2 1 3]\nSE = 0.479 days\nt = 3.656\np = 0.0354",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b5"
+                  "example_anchor": "code-test-b5",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b2",
                   "title": "Two-sample Z-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Two-sample Z-test",
+                  "problem": "Compare recovery times under different variance assumptions",
                   "project_id": null,
                   "guide": "Illustrative assumption. Suppose the population spreads were already known to be 2.5 and 3 days.",
                   "interpretation": "Illustrative assumption. Suppose the population spreads were already known to be 2.5 and 3 days.",
@@ -82527,14 +81874,15 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "z = 0.896, p = 0.3701",
-                  "example_anchor": "code-test-b2"
+                  "example_anchor": "code-test-b2",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b4",
                   "title": "Pooled Student’s t-test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Pooled Student’s t-test",
+                  "problem": "Compare recovery times under different variance assumptions",
                   "project_id": null,
                   "guide": "Illustrative assumption. Assume both recovery groups have the same population variance.",
                   "interpretation": "Illustrative assumption. Assume both recovery groups have the same population variance.",
@@ -82555,17 +81903,17 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "Pooled variance = 8.792\nt = 0.835\ndf = 6, p = 0.4359",
-                  "example_anchor": "code-test-b4"
+                  "example_anchor": "code-test-b4",
+                  "problem_intro": ""
                 }
               ],
               "also_in": [],
               "explanation": {
                 "summary": "Pairing must follow from the study design. Aligning two unrelated samples by row can give a misleading standard error.",
                 "paragraphs": [
-                  "JASP offers classical and Bayesian comparisons of two means.",
-                  "JASP offers paired and independent comparisons. Two readings per participant call for analysing paired differences when the same people contribute both measurements.",
                   "Use a two-sample Z statistic only when both population spreads are known. With estimated spreads, Welch’s t test allows unequal variances. A pooled t test requires a defensible common variance.",
-                  "For two measurements on each unit, use the within-unit differences. Their variability determines the standard error. Choose the design before calculating p-values."
+                  "For two measurements on each unit, use the within-unit differences. Their variability determines the standard error. Choose the design before calculating p-values.",
+                  "JASP supports both paired and independent comparisons using classical or Bayesian methods."
                 ]
               },
               "related": [
@@ -82575,8 +81923,8 @@ window.atlasOffline = {
                 "statistical_test_selection",
                 "statistical_reference_distributions"
               ],
-              "width": 1200,
-              "height": 630,
+              "width": 1600,
+              "height": 981.0,
               "share_path": "sharable-infographs/stat-graphs/comparing_two_means.svg",
               "png_path": "png/comparing_two_means.png",
               "map_links": [],
@@ -82853,12 +82201,12 @@ window.atlasOffline = {
                 }
               },
               "portrait": {
-                "name": "Comparing Two Means",
                 "path": "portrait/comparing_two_means.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400,
+                "height": 1964.5488505747126,
+                "name": "Comparing Two Means",
+                "hotspots": [],
+                "wide": []
               },
               "order": 4,
               "heading": {
@@ -83025,22 +82373,6 @@ window.atlasOffline = {
                   "provider": "LinkedIn Learning"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/comparing_two_means_concept.svg",
-                "width": 1600,
-                "height": 981.0,
-                "hotspots": [],
-                "map_links": [],
-                "portrait": {
-                  "path": "portrait/comparing_two_means_concept.svg",
-                  "width": 400,
-                  "height": 1964.5488505747126,
-                  "name": "Comparing Two Means",
-                  "hotspots": [],
-                  "wide": []
-                },
-                "name": "Comparing Two Means"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/comparing_two_means/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/comparing_two_means_pinterest.png",
@@ -83092,24 +82424,13 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Welch’s t-test",
-                      "intro": "Two independent groups averaged 7 and 8.75 recovery days. Welch’s test allows their variances to differ.",
+                      "title": "Compare recovery times under independent and paired designs",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "test-b3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Paired t-test",
-                      "intro": "If the readings came from the same four people at two visits, the changes would be 1, 2, 1 and 3 days.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "test-b3",
                             "test-b5"
                           ]
                         }
@@ -83124,24 +82445,13 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Two-sample Z-test",
-                      "intro": "Illustrative assumption. Suppose the population spreads were already known to be 2.5 and 3 days.",
+                      "title": "Compare recovery times under different variance assumptions",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "test-b2"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Pooled Student’s t-test",
-                      "intro": "Illustrative assumption. Assume both recovery groups have the same population variance.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "test-b2",
                             "test-b4"
                           ]
                         }
@@ -83150,7 +82460,8 @@ window.atlasOffline = {
                   ],
                   "count": 2
                 }
-              ]
+              ],
+              "image_alt": "Comparing Two Means · Pairing must follow from the study design. Aligning two unrelated samples by row can give a misleading standard error."
             },
             {
               "id": "comparing_proportions",
@@ -83804,7 +83115,7 @@ window.atlasOffline = {
                   "title": "Reconcile the pooled z-test and Pearson chi-square",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Reconcile the pooled z-test and Pearson chi-square",
+                  "problem": "Compare booking rates with equivalent two-sided tests",
                   "project_id": null,
                   "guide": "Use the same 200 booking observations for both tests. The equivalence requires the uncorrected 2 × 2 statistic.",
                   "interpretation": "Use the same 200 booking observations for both tests. The equivalence requires the uncorrected 2 × 2 statistic.",
@@ -83830,7 +83141,8 @@ window.atlasOffline = {
                     "testing_intro"
                   ],
                   "inputs": [],
-                  "example_anchor": "code-calc-15"
+                  "example_anchor": "code-calc-15",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b6",
@@ -83864,7 +83176,7 @@ window.atlasOffline = {
                   "title": "Chi-square independence",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Chi-square independence",
+                  "problem": "Compare booking rates with equivalent two-sided tests",
                   "project_id": null,
                   "guide": "Compare versions A and B using the same two outcomes. The expected count for bookings on A is now 52.5.",
                   "interpretation": "Compare versions A and B using the same two outcomes. The expected count for bookings on A is now 52.5.",
@@ -83884,7 +83196,8 @@ window.atlasOffline = {
                     }
                   ],
                   "saved_text": "Expected per row [52.5 47.5]\nChi-square = 4.511\ndf = 1, p = 0.0337",
-                  "example_anchor": "code-test-b7"
+                  "example_anchor": "code-test-b7",
+                  "problem_intro": ""
                 }
               ],
               "also_in": [],
@@ -83894,7 +83207,8 @@ window.atlasOffline = {
                   "Use the upper tail of the chi-square distribution when observations are independent and expected counts are adequate. A category with zero expected count needs separate treatment. Estimating parameters from the sample may reduce the degrees of freedom.",
                   "For a test of independence, use observed counts. Row percentages describe a conditional distribution within each row. Two rows can have identical percentages but very different sample sizes. A correlation coefficient summarises a different relationship between numerical measurements.",
                   "Goodness of fit compares one set of observed frequencies with a specified probability model. If the probabilities were estimated from the data, account for fitted parameters in the degrees of freedom.",
-                  "Independence compares two categorical variables. Compute each expected count as its row total times its column total divided by the grand total. For sparse independent 2 × 2 tables consider Fisher’s exact test."
+                  "Independence compares two categorical variables. Compute each expected count as its row total times its column total divided by the grand total. For sparse independent 2 × 2 tables consider Fisher’s exact test.",
+                  "Build a cross-tabulation of counts before using row percentages in a heatmap to compare the patterns."
                 ]
               },
               "related": [
@@ -83905,8 +83219,8 @@ window.atlasOffline = {
                 "covariance_correlation",
                 "statistical_test_selection"
               ],
-              "width": 1200,
-              "height": 630,
+              "width": 1600.0,
+              "height": 708.0,
               "share_path": "sharable-infographs/stat-graphs/chi_square_tests.svg",
               "png_path": "png/chi_square_tests.png",
               "map_links": [],
@@ -84184,12 +83498,12 @@ window.atlasOffline = {
                 }
               },
               "portrait": {
-                "name": "Chi-Square Tests",
                 "path": "portrait/chi_square_tests.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400.0,
+                "height": 1182.0,
+                "name": "Chi-Square Tests",
+                "hotspots": [],
+                "wide": []
               },
               "order": 6,
               "heading": {
@@ -84294,18 +83608,6 @@ window.atlasOffline = {
                 4,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-crosstab-shares",
-                  "label": "Cross-tabulation"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-heatmap-denominators",
-                  "label": "Heatmaps"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "correlation",
@@ -84318,6 +83620,16 @@ window.atlasOffline = {
                 {
                   "text": "conditional distribution",
                   "target": "conditional_probability"
+                },
+                {
+                  "text": "cross-tabulation of counts",
+                  "target": "pandas_advanced",
+                  "anchor": "code-crosstab-shares"
+                },
+                {
+                  "text": "row percentages in a heatmap",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-heatmap-denominators"
                 }
               ],
               "example_placement": "case",
@@ -84365,22 +83677,6 @@ window.atlasOffline = {
                   "pages": "302"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/chi_square_tests_concept.svg",
-                "width": 1600.0,
-                "height": 708.0,
-                "hotspots": [],
-                "map_links": [],
-                "portrait": {
-                  "path": "portrait/chi_square_tests_concept.svg",
-                  "width": 400.0,
-                  "height": 1182.0,
-                  "name": "Chi-Square Tests",
-                  "hotspots": [],
-                  "wide": []
-                },
-                "name": "Chi-Square Tests"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/chi_square_tests/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/chi_square_tests_pinterest.png",
@@ -84412,13 +83708,14 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Reconcile the pooled z-test and Pearson chi-square",
-                      "intro": "Use the same 200 booking observations for both tests. The equivalence requires the uncorrected 2 × 2 statistic.",
+                      "title": "Compare booking rates with equivalent two-sided tests",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "calc-15"
+                            "calc-15",
+                            "test-b7"
                           ]
                         }
                       ]
@@ -84434,23 +83731,12 @@ window.atlasOffline = {
                           ]
                         }
                       ]
-                    },
-                    {
-                      "title": "Chi-square independence",
-                      "intro": "Compare versions A and B using the same two outcomes. The expected count for bookings on A is now 52.5.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "test-b7"
-                          ]
-                        }
-                      ]
                     }
                   ],
                   "count": 3
                 }
-              ]
+              ],
+              "image_alt": "Chi-Square Tests · Large contributions identify where the table departs from the proposed pattern. Check whether each observed count is above or below its expectation to recover the direction."
             },
             {
               "id": "anova",
@@ -85233,7 +84519,7 @@ window.atlasOffline = {
                   "title": "Wilcoxon signed-rank",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Wilcoxon signed-rank",
+                  "problem": "Compare paired changes using signs and signed ranks",
                   "project_id": "project_healthcare",
                   "guide": "Six paired waiting times give one negative and five positive changes. The signed-rank test also uses their magnitudes.",
                   "interpretation": "Six paired waiting times give one negative and five positive changes. The signed-rank test also uses their magnitudes.",
@@ -85254,14 +84540,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "W = 1, p = 0.0625",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b17"
+                  "example_anchor": "code-test-b17",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b19",
                   "title": "Exact sign test",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Exact sign test",
+                  "problem": "Compare paired changes using signs and signed ranks",
                   "project_id": "project_healthcare",
                   "guide": "Count only the directions of the same six changes. The exact sign test gives p = 0.2188.",
                   "interpretation": "Count only the directions of the same six changes. The exact sign test gives p = 0.2188.",
@@ -85282,7 +84569,8 @@ window.atlasOffline = {
                   ],
                   "saved_text": "Positive = 5 of 6\np = 0.2188",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b19"
+                  "example_anchor": "code-test-b19",
+                  "problem_intro": ""
                 }
               ],
               "also_in": [],
@@ -85799,24 +85087,13 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Wilcoxon signed-rank",
-                      "intro": "Six paired waiting times give one negative and five positive changes. The signed-rank test also uses their magnitudes.",
+                      "title": "Compare paired changes using signs and signed ranks",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "test-b17"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Exact sign test",
-                      "intro": "Count only the directions of the same six changes. The exact sign test gives p = 0.2188.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "test-b17",
                             "test-b19"
                           ]
                         }
@@ -86547,10 +85824,81 @@ window.atlasOffline = {
                 }
               ],
               "share_path": "sharable-infographs/stat-graphs/statistical_test_selection.svg",
-              "map_links": [],
-              "hotspots": [],
-              "width": 1200,
-              "height": 630,
+              "map_links": [
+                "hypothesis_testing",
+                "comparing_two_means",
+                "anova",
+                "comparing_proportions",
+                "chi_square_tests",
+                "nonparametric_tests"
+              ],
+              "hotspots": [
+                {
+                  "target": "hypothesis_testing",
+                  "left": 59.32188,
+                  "top": 22.3371249,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "comparing_two_means",
+                  "left": 59.32188,
+                  "top": 27.81799362,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "comparing_two_means",
+                  "left": 59.32188,
+                  "top": 33.29886234,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "anova",
+                  "left": 59.32188,
+                  "top": 38.77973107,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "comparing_proportions",
+                  "left": 59.32188,
+                  "top": 44.26059979,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "chi_square_tests",
+                  "left": 59.32188,
+                  "top": 55.22233723,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "chi_square_tests",
+                  "left": 59.32188,
+                  "top": 60.70320596,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "nonparametric_tests",
+                  "left": 59.32188,
+                  "top": 66.18407468,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                },
+                {
+                  "target": "nonparametric_tests",
+                  "left": 59.32188,
+                  "top": 71.6649434,
+                  "width": 39.67813,
+                  "height": 5.37745649
+                }
+              ],
+              "width": 1600.0,
+              "height": 967.0,
               "related": [
                 "scipy",
                 "scientific_problem_formulation",
@@ -86559,12 +85907,76 @@ window.atlasOffline = {
               ],
               "png_path": "png/statistical_test_selection.png",
               "portrait": {
-                "name": "Statistical Test Selection",
                 "path": "portrait/statistical_test_selection.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400.0,
+                "height": 888.0,
+                "hotspots": [
+                  {
+                    "target": "hypothesis_testing",
+                    "left": 58.16,
+                    "top": 18.01801794,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "comparing_two_means",
+                    "left": 58.16,
+                    "top": 23.42342301,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "comparing_two_means",
+                    "left": 58.16,
+                    "top": 28.82882912,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "anova",
+                    "left": 58.16,
+                    "top": 34.23423419,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "comparing_proportions",
+                    "left": 58.16,
+                    "top": 39.63963926,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "chi_square_tests",
+                    "left": 58.16,
+                    "top": 50.45045044,
+                    "width": 39.59,
+                    "height": 7.20720676
+                  },
+                  {
+                    "target": "chi_square_tests",
+                    "left": 58.16,
+                    "top": 57.77026993,
+                    "width": 39.59,
+                    "height": 7.20720676
+                  },
+                  {
+                    "target": "nonparametric_tests",
+                    "left": 58.16,
+                    "top": 65.09009047,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  },
+                  {
+                    "target": "nonparametric_tests",
+                    "left": 58.16,
+                    "top": 70.49549554,
+                    "width": 39.59,
+                    "height": 5.29279233
+                  }
+                ],
+                "name": "Statistical Test Selection",
+                "wide": []
               },
               "explanation": {
                 "summary": "Matching changes the unit of analysis. With paired observations, each pair contributes one difference or one joint outcome. A test for independent groups would lose that information.",
@@ -86990,157 +86402,6 @@ window.atlasOffline = {
                   "provider": "DataCamp"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/statistical_test_selection_concept.svg",
-                "width": 1600.0,
-                "height": 967.0,
-                "hotspots": [
-                  {
-                    "target": "hypothesis_testing",
-                    "left": 59.32188,
-                    "top": 22.3371249,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "comparing_two_means",
-                    "left": 59.32188,
-                    "top": 27.81799362,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "comparing_two_means",
-                    "left": 59.32188,
-                    "top": 33.29886234,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "anova",
-                    "left": 59.32188,
-                    "top": 38.77973107,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "comparing_proportions",
-                    "left": 59.32188,
-                    "top": 44.26059979,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "chi_square_tests",
-                    "left": 59.32188,
-                    "top": 55.22233723,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "chi_square_tests",
-                    "left": 59.32188,
-                    "top": 60.70320596,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "nonparametric_tests",
-                    "left": 59.32188,
-                    "top": 66.18407468,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  },
-                  {
-                    "target": "nonparametric_tests",
-                    "left": 59.32188,
-                    "top": 71.6649434,
-                    "width": 39.67813,
-                    "height": 5.37745649
-                  }
-                ],
-                "map_links": [
-                  "hypothesis_testing",
-                  "comparing_two_means",
-                  "anova",
-                  "comparing_proportions",
-                  "chi_square_tests",
-                  "nonparametric_tests"
-                ],
-                "portrait": {
-                  "path": "portrait/statistical_test_selection_concept.svg",
-                  "width": 400.0,
-                  "height": 888.0,
-                  "hotspots": [
-                    {
-                      "target": "hypothesis_testing",
-                      "left": 58.16,
-                      "top": 18.01801794,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "comparing_two_means",
-                      "left": 58.16,
-                      "top": 23.42342301,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "comparing_two_means",
-                      "left": 58.16,
-                      "top": 28.82882912,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "anova",
-                      "left": 58.16,
-                      "top": 34.23423419,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "comparing_proportions",
-                      "left": 58.16,
-                      "top": 39.63963926,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "chi_square_tests",
-                      "left": 58.16,
-                      "top": 50.45045044,
-                      "width": 39.59,
-                      "height": 7.20720676
-                    },
-                    {
-                      "target": "chi_square_tests",
-                      "left": 58.16,
-                      "top": 57.77026993,
-                      "width": 39.59,
-                      "height": 7.20720676
-                    },
-                    {
-                      "target": "nonparametric_tests",
-                      "left": 58.16,
-                      "top": 65.09009047,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    },
-                    {
-                      "target": "nonparametric_tests",
-                      "left": 58.16,
-                      "top": 70.49549554,
-                      "width": 39.59,
-                      "height": 5.29279233
-                    }
-                  ],
-                  "name": "Statistical Test Selection",
-                  "wide": []
-                },
-                "name": "Statistical Test Selection"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/statistical_test_selection/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/statistical_test_selection_pinterest.png",
@@ -87187,7 +86448,8 @@ window.atlasOffline = {
                   "intro": "",
                   "count": 1
                 }
-              ]
+              ],
+              "image_alt": "Statistical Test Selection · Matching changes the unit of analysis. With paired observations, each pair contributes one difference or one joint outcome. A test for independent groups would lose that information."
             }
           ],
           "hashtags": [
@@ -87214,7 +86476,8 @@ window.atlasOffline = {
                 "To assess prediction, check errors on held-out observations separately from the precision of the slope.",
                 "Generalised linear models extend regression to binary outcomes and counts.",
                 "Multilevel models account for dependence among observations in the same group.",
-                "At point D the observed value is 5, the average predicts 6 and the fitted line predicts 6.51. The line misses by 1.51 instead of 1, yet across all six points the total squared error falls from 42 to 23.49. A better overall fit can leave some individual predictions worse."
+                "At point D the observed value is 5, the average predicts 6 and the fitted line predicts 6.51. The line misses by 1.51 instead of 1, yet across all six points the total squared error falls from 42 to 23.49. A better overall fit can leave some individual predictions worse.",
+                "Inspect the differences between observed and fitted values for patterns the model missed."
               ]
             },
             "order": 0,
@@ -87656,17 +86919,15 @@ window.atlasOffline = {
                 "text": "Multilevel models",
                 "target": "stat-further",
                 "anchor": "stat-further--mixed-effects"
+              },
+              {
+                "text": "differences between observed and fitted values",
+                "target": "statsmodels",
+                "anchor": "code-ols-residuals"
               }
             ],
             "supplementary_examples": [],
             "example_placement": "inline",
-            "example_links": [
-              {
-                "subject": "statsmodels",
-                "anchor": "code-ols-residuals",
-                "label": "OLS residuals"
-              }
-            ],
             "directory_tool_ids": [
               "ibm",
               "lifelines",
@@ -87853,8 +87114,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Fit change against starting population",
-                  "problem_intro": "Regress the 2026 gain on the 2025 population. Express the slope as the predicted difference in gain for 1,000 additional starting residents.",
+                  "problem": "Fit municipal gains against starting population",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-linear-regression-1"
@@ -87944,8 +87205,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Fit a straight line to municipal gains",
-                  "problem_intro": "Fit a line through the 100 starting populations and subsequent gains. Draw it over the observations to see which municipalities may influence the slope.",
+                  "problem": "Fit municipal gains against starting population",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 }
@@ -88480,25 +87741,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Fit change against starting population",
-                      "intro": "Regress the 2026 gain on the 2025 population. Express the slope as the predicted difference in gain for 1,000 additional starting residents.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-linear-regression-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Fit a straight line to municipal gains",
-                      "intro": "Fit a line through the 100 starting populations and subsequent gains. Draw it over the observations to see which municipalities may influence the slope.",
+                      "title": "Fit municipal gains against starting population",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-linear-regression-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-linear-regression-1"
                           ]
                         }
                       ]
@@ -88628,7 +87883,8 @@ window.atlasOffline = {
                   "In time series forecasting, uncertainty can also depend on how far ahead you predict. Compare interval widths at different forecast horizons.",
                   "Statistical modelling distinguishes parameter estimation from prediction.",
                   "Maximum likelihood estimates model parameters by comparing how well they explain the observed data.",
-                  "At X = 3.5 the fitted line estimates an average response of 6. Under the model, the 95% confidence interval for that mean is 3.25–8.75, while the 95% prediction interval for one new observation is −1.27–13.27. The wider interval also accounts for individual variation around the mean."
+                  "At X = 3.5 the fitted line estimates an average response of 6. Under the model, the 95% confidence interval for that mean is 3.25–8.75, while the 95% prediction interval for one new observation is −1.27–13.27. The wider interval also accounts for individual variation around the mean.",
+                  "Check the residuals against fitted values for changing spread before interpreting conventional standard errors."
                 ]
               },
               "related": [
@@ -89019,13 +88275,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "statsmodels",
-                  "anchor": "code-ols-residuals",
-                  "label": "OLS residuals"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "confidence interval",
@@ -89051,6 +88300,11 @@ window.atlasOffline = {
                   "text": "Maximum likelihood",
                   "target": "stat-further",
                   "anchor": "stat-further--maximum-likelihood-estimation"
+                },
+                {
+                  "text": "residuals against fitted values",
+                  "target": "statsmodels",
+                  "anchor": "code-ols-residuals"
                 }
               ],
               "example_placement": "inline",
@@ -89238,8 +88492,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Identify large residuals",
-                  "problem_intro": "Which municipalities differ most from the gain predicted by their 2025 size? Rank the absolute residuals in residents.",
+                  "problem": "Locate and interpret the largest regression residuals",
+                  "problem_intro": "Which municipalities gained more or fewer residents than the fitted line predicts?",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-regression-diagnostics-1"
@@ -89327,8 +88581,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Inspect residuals around zero",
-                  "problem_intro": "Plot observed minus fitted 2026 gains against fitted gains. Look for curvature or a change in vertical spread around the zero line.",
+                  "problem": "Locate and interpret the largest regression residuals",
+                  "problem_intro": "Which municipalities gained more or fewer residents than the fitted line predicts?",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -89337,7 +88591,7 @@ window.atlasOffline = {
                   "title": "Keep the sign when inspecting municipal residuals",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Keep the sign when inspecting municipal residuals",
+                  "problem": "Locate and interpret the largest regression residuals",
                   "project_id": "project_luxembourg_population",
                   "guide": "The existing ranking displays absolute error. Recover the direction of each miss to tell an overestimate from an underestimate.",
                   "interpretation": "The existing ranking displays absolute error. Recover the direction of each miss to tell an overestimate from an underestimate.",
@@ -89368,7 +88622,8 @@ window.atlasOffline = {
                     "sample_data/population_annual.csv"
                   ],
                   "project_title": "Luxembourg Population",
-                  "example_anchor": "code-calc-72"
+                  "example_anchor": "code-calc-72",
+                  "problem_intro": "Which municipalities gained more or fewer residents than the fitted line predicts?"
                 }
               ],
               "also_in": [],
@@ -89781,13 +89036,6 @@ window.atlasOffline = {
                 4,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "statsmodels",
-                  "anchor": "code-ols-residuals",
-                  "label": "OLS residuals"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "least-squares fit",
@@ -89801,6 +89049,11 @@ window.atlasOffline = {
                   "text": "Generalised linear models",
                   "target": "stat-further",
                   "anchor": "stat-further--glm"
+                },
+                {
+                  "text": "residuals",
+                  "target": "statsmodels",
+                  "anchor": "code-ols-residuals"
                 }
               ],
               "demo_context": [
@@ -89943,36 +89196,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Identify large residuals",
-                      "intro": "Which municipalities differ most from the gain predicted by their 2025 size? Rank the absolute residuals in residents.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-regression-diagnostics-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Inspect residuals around zero",
-                      "intro": "Plot observed minus fitted 2026 gains against fitted gains. Look for curvature or a change in vertical spread around the zero line.",
+                      "title": "Locate and interpret the largest regression residuals",
+                      "intro": "Which municipalities gained more or fewer residents than the fitted line predicts?",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-regression-diagnostics-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Keep the sign when inspecting municipal residuals",
-                      "intro": "The existing ranking displays absolute error. Recover the direction of each miss to tell an overestimate from an underestimate.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
+                            "lu-regression-diagnostics-1",
                             "calc-72"
                           ]
                         }
@@ -90160,7 +89396,7 @@ window.atlasOffline = {
                   "title": "Partial F-test for ward",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Partial F-test for ward",
+                  "problem": "Test the contribution of ward and its interaction with age",
                   "project_id": "project_healthcare",
                   "guide": "For 12 illustrative stays, fitting a separate intercept for each ward changes the residual sum of squares only slightly.",
                   "interpretation": "For 12 illustrative stays, fitting a separate intercept for each ward changes the residual sum of squares only slightly.",
@@ -90182,14 +89418,15 @@ window.atlasOffline = {
                   ],
                   "saved_text": "SSE = 25.15 to 24.16\nF = 0.368, p = 0.5589",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b12"
+                  "example_anchor": "code-test-b12",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b13",
                   "title": "Partial F-test for interaction",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Partial F-test for interaction",
+                  "problem": "Test the contribution of ward and its interaction with age",
                   "project_id": "project_healthcare",
                   "guide": "When the age slope can differ between wards, the residual sum of squares falls from 24.16 to 12.04 days squared.",
                   "interpretation": "When the age slope can differ between wards, the residual sum of squares falls from 24.16 to 12.04 days squared.",
@@ -90211,7 +89448,8 @@ window.atlasOffline = {
                   ],
                   "saved_text": "New SSE = 12.04\nF = 8.052, p = 0.0219",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b13"
+                  "example_anchor": "code-test-b13",
+                  "problem_intro": ""
                 },
                 {
                   "id": "test-b23",
@@ -90269,8 +89507,8 @@ window.atlasOffline = {
                 "statistical_test_selection",
                 "statistical_reference_distributions"
               ],
-              "width": 1200,
-              "height": 630,
+              "width": 1600.0,
+              "height": 1038.41,
               "share_path": "sharable-infographs/stat-graphs/multiple_linear_regression.svg",
               "png_path": "png/multiple_linear_regression.png",
               "map_links": [],
@@ -90550,12 +89788,12 @@ window.atlasOffline = {
                 }
               },
               "portrait": {
-                "name": "Multiple Linear Regression",
                 "path": "portrait/multiple_linear_regression.svg",
-                "width": 1000,
-                "height": 1500,
-                "wide": [],
-                "hotspots": []
+                "width": 400.0,
+                "height": 1223.465,
+                "name": "Multiple Linear Regression",
+                "hotspots": [],
+                "wide": []
               },
               "heading": {
                 "title": "Multiple Linear Regression",
@@ -90791,22 +90029,6 @@ window.atlasOffline = {
                   "provider": "LinkedIn Learning"
                 }
               ],
-              "concept_figure": {
-                "path": "stat-graphs/multiple_linear_regression_concept.svg",
-                "width": 1600.0,
-                "height": 1038.41,
-                "hotspots": [],
-                "map_links": [],
-                "portrait": {
-                  "path": "portrait/multiple_linear_regression_concept.svg",
-                  "width": 400.0,
-                  "height": 1223.465,
-                  "name": "Multiple Linear Regression",
-                  "hotspots": [],
-                  "wide": []
-                },
-                "name": "Multiple Linear Regression"
-              },
               "image_search": {
                 "canonical": "https://www.data-science.lu/data-atlas/multiple_linear_regression/",
                 "content_url": "https://www.data-science.lu/data-atlas/png/multiple_linear_regression_pinterest.png",
@@ -90850,24 +90072,13 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Partial F-test for ward",
-                      "intro": "For 12 illustrative stays, fitting a separate intercept for each ward changes the residual sum of squares only slightly.",
+                      "title": "Test the contribution of ward and its interaction with age",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "test-b12"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Partial F-test for interaction",
-                      "intro": "When the age slope can differ between wards, the residual sum of squares falls from 24.16 to 12.04 days squared.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "test-b12",
                             "test-b13"
                           ]
                         }
@@ -90928,7 +90139,8 @@ window.atlasOffline = {
                   ],
                   "count": 2
                 }
-              ]
+              ],
+              "image_alt": "Multiple Linear Regression · With two predictors, the fitted values form a plane. Moving along the plane in one direction shows the fitted change in the outcome while the other predictor stays fixed."
             }
           ],
           "hashtags": [
@@ -93426,8 +92638,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Plot annual population gains",
-                  "problem_intro": "Transfer the same encoding rule to municipalities.",
+                  "problem": "Rank and plot annual population gains",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -93470,8 +92682,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Rank the largest gains for a chart",
-                  "problem_intro": "Which five municipalities added the most residents in 2026?",
+                  "problem": "Rank and plot annual population gains",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-visual-encoding-1"
@@ -93529,7 +92741,8 @@ window.atlasOffline = {
                 "summary": "Doubling a circle’s radius multiplies its area by four. Use a shared axis when exact differences matter.",
                 "paragraphs": [
                   "For categories, combine colour and shape so the groups remain distinct in greyscale.",
-                  "Graphical perception explains why aligned positions are often easier to compare than areas."
+                  "Graphical perception explains why aligned positions are often easier to compare than areas.",
+                  "A heatmap of row percentages can reveal a different pattern from one that encodes raw counts."
                 ]
               },
               "seo": {
@@ -93939,42 +93152,15 @@ window.atlasOffline = {
                 {
                   "text": "colour and shape",
                   "target": "colour_accessibility"
+                },
+                {
+                  "text": "heatmap of row percentages",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-heatmap-denominators"
                 }
               ],
               "supplementary_examples": [],
               "example_placement": "case",
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-compare-categorical-estimates",
-                  "label": "Counts and means"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-scatter-facets",
-                  "label": "Faceted scatter plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-pair-grid",
-                  "label": "Pair plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-heatmap-denominators",
-                  "label": "Heatmaps"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-line-facets",
-                  "label": "Faceted line plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-point-facets",
-                  "label": "Point estimates"
-                }
-              ],
               "youtube": [
                 {
                   "name": "IAT355 Lecture 7.1  Visual Encodings: Marks and Channels",
@@ -94102,21 +93288,15 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Plot annual population gains",
-                      "intro": "Transfer the same encoding rule to municipalities.",
+                      "title": "Rank and plot annual population gains",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "population-visual-encoding"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Rank the largest gains for a chart",
-                      "intro": "Which five municipalities added the most residents in 2026?",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
@@ -97096,28 +96276,6 @@ window.atlasOffline = {
                 4,
                 7
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-scatter-facets",
-                  "label": "Faceted scatter plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-scatter-groups",
-                  "label": "Scatter plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-pair-grid",
-                  "label": "Pair plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-heatmap-denominators",
-                  "label": "Heatmaps"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "common scales",
@@ -97131,6 +96289,11 @@ window.atlasOffline = {
                   "text": "network diagram",
                   "target": "data-visualization-further",
                   "anchor": "data-visualization-further--network-diagrams"
+                },
+                {
+                  "text": "heatmap",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-heatmap-denominators"
                 }
               ],
               "demo_context": [
@@ -97527,8 +96690,8 @@ window.atlasOffline = {
                     "keywords": "A mean and a single new observation"
                   },
                   "project_id": "project_healthcare",
-                  "problem": "A mean and a single new observation",
-                  "problem_intro": "Eight April visits at clinic A averaged 28 minutes.",
+                  "problem": "Compare the interval for a mean with one for a single visit",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare"
                 },
@@ -97537,7 +96700,7 @@ window.atlasOffline = {
                   "title": "Print both intervals for clinic A in April",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Print both intervals for clinic A in April",
+                  "problem": "Compare the interval for a mean with one for a single visit",
                   "project_id": "project_healthcare",
                   "guide": "The chart already calculates interval lengths. This small alternative prints the endpoints and checks a 40-minute visit under each interpretation.",
                   "interpretation": "The chart already calculates interval lengths. This small alternative prints the endpoints and checks a 40-minute visit under each interpretation.",
@@ -97567,7 +96730,8 @@ window.atlasOffline = {
                     "sample_data/clinic_visits.csv"
                   ],
                   "project_title": "Healthcare",
-                  "example_anchor": "code-calc-66"
+                  "example_anchor": "code-calc-66",
+                  "problem_intro": ""
                 }
               ],
               "share_path": "sharable-infographs/data-visualization-graphs/visualizing_uncertainty.svg",
@@ -97593,7 +96757,8 @@ window.atlasOffline = {
                 "summary": "Label what each interval covers and how it was calculated. More observations can pin down the mean while individual values still vary widely around it.",
                 "paragraphs": [
                   "A count bar shows how many observations enter a group. A mean bar or point shows their average. Bars spanning one standard deviation either side of the mean describe spread among observations. A confidence interval shows uncertainty in an estimated quantity.",
-                  "A violin plot estimates density. A different smoothing bandwidth can hide a second peak or make random fluctuations look like distinct groups."
+                  "A violin plot estimates density. A different smoothing bandwidth can hide a second peak or make random fluctuations look like distinct groups.",
+                  "Compare group means with error bars and the underlying distributions to see what the bars leave out."
                 ]
               },
               "seo": {
@@ -97997,32 +97162,20 @@ window.atlasOffline = {
                 6,
                 7
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-compare-categorical-estimates",
-                  "label": "Counts and means"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-point-facets",
-                  "label": "Point estimates"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-histogram-density",
-                  "label": "Histogram and density"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-boxplot-facets",
-                  "label": "Grouped box plots"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "standard deviation",
                   "target": "descriptive_statistics"
+                },
+                {
+                  "text": "group means with error bars",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-point-facets"
+                },
+                {
+                  "text": "the underlying distributions",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-boxplot-facets"
                 }
               ],
               "supplementary_examples": [],
@@ -98161,21 +97314,15 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "A mean and a single new observation",
-                      "intro": "Eight April visits at clinic A averaged 28 minutes.",
+                      "title": "Compare the interval for a mean with one for a single visit",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "local-visualizing_uncertainty-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Print both intervals for clinic A in April",
-                      "intro": "The chart already calculates interval lengths. This small alternative prints the endpoints and checks a 40-minute visit under each interpretation.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -98243,8 +97390,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Prepare one map value per code",
-                  "problem_intro": "Prepare a map lookup with one municipal code and growth rate per row. Inspect the five highest rates for 2026 before joining the boundary data.",
+                  "problem": "Prepare and map municipal growth rates",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-geographical-visualization-1"
@@ -98312,8 +97459,8 @@ window.atlasOffline = {
                   "panel_label": "Python",
                   "example_anchor": "code-lu-geographical-visualization-2",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Prepare geographic measures",
-                  "problem_intro": "Which three municipalities grew fastest relative to their 2025 counts? Retain the four-digit identifier for the map join.",
+                  "problem": "Prepare and map municipal growth rates",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -98399,8 +97546,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Map annual growth by municipality",
-                  "problem_intro": "Match each 2025–2026 growth rate to a boundary by municipal code. Use a colour scale centred on zero so gains and losses have opposite colours.",
+                  "problem": "Prepare and map municipal growth rates",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -99092,37 +98239,25 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Prepare one map value per code",
-                      "intro": "Prepare a map lookup with one municipal code and growth rate per row. Inspect the five highest rates for 2026 before joining the boundary data.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-geographical-visualization-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Prepare geographic measures",
-                      "intro": "Which three municipalities grew fastest relative to their 2025 counts? Retain the four-digit identifier for the map join.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-geographical-visualization-2"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Map annual growth by municipality",
-                      "intro": "Match each 2025–2026 growth rate to a boundary by municipal code. Use a colour scale centred on zero so gains and losses have opposite colours.",
+                      "title": "Prepare and map municipal growth rates",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-geographical-visualization-3"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-geographical-visualization-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-geographical-visualization-1"
                           ]
                         }
                       ]
@@ -99231,7 +98366,8 @@ window.atlasOffline = {
                   "A line through monthly means shows the movement of the average. Add a separate view of the individual spread at each month. Keep scales aligned across groups and mark the units and interval definition on each view.",
                   "Indexing outpatient visits helps compare growth across facilities of different sizes. Staffing decisions also need the absolute increase in visits.",
                   "Graphical perception explains why aligned positions are often easier to compare than areas.",
-                  "The chart follows 24 monthly observations over two years. Aligning each January with January, February with February and so on shows that every month in year two is three units higher. The seasonal pattern repeats at a higher level, though two years alone give little evidence that the shift will continue."
+                  "The chart follows 24 monthly observations over two years. Aligning each January with January, February with February and so on shows that every month in year two is three units higher. The seasonal pattern repeats at a higher level, though two years alone give little evidence that the shift will continue.",
+                  "Use separate panels with a common time axis when overlapping lines obscure individual trends."
                 ]
               },
               "editorial": {
@@ -99678,18 +98814,6 @@ window.atlasOffline = {
               "lead": [
                 "Plot observations in time order to see change. Align cycles to compare seasons, or pair lagged values to inspect dependence."
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-line-facets",
-                  "label": "Faceted line plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-point-facets",
-                  "label": "Point estimates"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "A lag plot",
@@ -99706,6 +98830,11 @@ window.atlasOffline = {
                 {
                   "text": "Graphical perception",
                   "target": "visual_encoding"
+                },
+                {
+                  "text": "separate panels with a common time axis",
+                  "target": "matplotlib_seaborn",
+                  "anchor": "code-line-facets"
                 }
               ],
               "operation_notes": [
@@ -100311,8 +99440,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Prepare the chart table",
-                  "problem_intro": "Sum the 2026 gains by canton and check that all subtotals reconcile to the national increase before selecting the largest three.",
+                  "problem": "Verify the chart against the canton totals",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-visualization-stack-1"
@@ -100391,8 +99520,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check the largest canton against the grouped table",
-                  "problem_intro": "Add municipal counts within each canton on the same date.",
+                  "problem": "Verify the chart against the canton totals",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -101114,25 +100243,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Prepare the chart table",
-                      "intro": "Sum the 2026 gains by canton and check that all subtotals reconcile to the national increase before selecting the largest three.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-visualization-stack-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Check the largest canton against the grouped table",
-                      "intro": "Add municipal counts within each canton on the same date.",
+                      "title": "Verify the chart against the canton totals",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-visualization-stack-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-visualization-stack-1"
                           ]
                         }
                       ]
@@ -107157,8 +106280,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Chronological split by target year for all municipalities",
-                  "problem_intro": "Use three previous annual growth rates for each forecast.",
+                  "problem": "Split the panel by target year and verify the boundaries",
+                  "problem_intro": "Keep all municipalities from a given target year in the same split. Check the last training year against the first validation year.",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-training-validation-testing"
                 },
@@ -107219,8 +106342,8 @@ window.atlasOffline = {
                   "dialect": "SQLite",
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Split by year before fitting",
-                  "problem_intro": "For each municipality, require the target growth rate and all three previous annual rates. Split eligible rows by target year using the same cutoffs as in Python.",
+                  "problem": "Split the panel by target year and verify the boundaries",
+                  "problem_intro": "Keep all municipalities from a given target year in the same split. Check the last training year against the first validation year.",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-training-validation-testing-1"
                 },
@@ -107286,8 +106409,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Verify that the time split cannot overlap",
-                  "problem_intro": "Check the first and last target years in each group. Are the validation and test outcomes strictly later than the training outcomes?",
+                  "problem": "Split the panel by target year and verify the boundaries",
+                  "problem_intro": "Keep all municipalities from a given target year in the same split. Check the last training year against the first validation year.",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-training-validation-testing-2"
                 },
@@ -108028,37 +107151,20 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Chronological split by target year for all municipalities",
-                      "intro": "Use three previous annual growth rates for each forecast.",
+                      "title": "Split the panel by target year and verify the boundaries",
+                      "intro": "Keep all municipalities from a given target year in the same split. Check the last training year against the first validation year.",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "population-training-validation-testing"
+                            "population-training-validation-testing",
+                            "lu-training-validation-testing-2"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Split by year before fitting",
-                      "intro": "For each municipality, require the target growth rate and all three previous annual rates. Split eligible rows by target year using the same cutoffs as in Python.",
-                      "groups": [
+                        },
                         {
                           "section": "sql",
                           "example_ids": [
                             "lu-training-validation-testing-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Verify that the time split cannot overlap",
-                      "intro": "Check the first and last target years in each group. Are the validation and test outcomes strictly later than the training outcomes?",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-training-validation-testing-2"
                           ]
                         }
                       ]
@@ -109407,8 +108513,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Estimate the probability of a decline",
-                  "problem_intro": "Estimate the probability of losing residents in 2025.",
+                  "problem": "Predict the probability of population decline",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-logistic-regression-1"
@@ -109501,8 +108607,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Plot the fitted logistic response",
-                  "problem_intro": "Vary the previous growth rate while holding municipal size at the training median. Trace how the fitted model changes its estimated probability of decline.",
+                  "problem": "Predict the probability of population decline",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -110047,25 +109153,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Estimate the probability of a decline",
-                      "intro": "Estimate the probability of losing residents in 2025.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-logistic-regression-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Plot the fitted logistic response",
-                      "intro": "Vary the previous growth rate while holding municipal size at the training median. Trace how the fitted model changes its estimated probability of decline.",
+                      "title": "Predict the probability of population decline",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-logistic-regression-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-logistic-regression-1"
                           ]
                         }
                       ]
@@ -110174,8 +109274,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Find similar growth histories",
-                  "problem_intro": "Which three municipalities have the growth histories closest to Contern? Standardise each of the five annual rates from 2022 to 2026 before measuring Euclidean distance.",
+                  "problem": "Find growth histories similar to Contern’s",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-distance-measures-knn-1"
@@ -110260,8 +109360,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare distances to Contern",
-                  "problem_intro": "Show the five shortest distances from Contern using the same standardised 2022–2026 rates. Compare the first three with the neighbour search.",
+                  "problem": "Find growth histories similar to Contern’s",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -110848,25 +109948,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Find similar growth histories",
-                      "intro": "Which three municipalities have the growth histories closest to Contern? Standardise each of the five annual rates from 2022 to 2026 before measuring Euclidean distance.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-distance-measures-knn-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare distances to Contern",
-                      "intro": "Show the five shortest distances from Contern using the same standardised 2022–2026 rates. Compare the first three with the neighbour search.",
+                      "title": "Find growth histories similar to Contern’s",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-distance-measures-knn-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-distance-measures-knn-1"
                           ]
                         }
                       ]
@@ -110959,8 +110053,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Limit the depth of a regression tree",
-                  "problem_intro": "Predict annual growth from three lagged rates. Train through 2021 and score the depth-three tree on 2022 and 2023 using mean absolute error.",
+                  "problem": "Inspect the splits of a depth-limited regression tree",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-population-decision-trees-ensemble"
@@ -111048,8 +110142,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read a single regression split",
-                  "problem_intro": "Fit a one-split tree. Which variable separates the observations, and how much growth does the model predict on each side?",
+                  "problem": "Inspect the splits of a depth-limited regression tree",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -111625,22 +110719,15 @@ window.atlasOffline = {
                 }
               ],
               "claims_context": "Each tree in a random forest sees a partly different training sample and considers a random selection of features at each split. In a classification vote, the class with the most votes wins. Some implementations average class probabilities instead.",
-              "example_links": [
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-forest-scores",
-                  "label": "Random forests"
-                },
-                {
-                  "subject": "decision_trees_ensemble",
-                  "anchor": "code-boosting-comparison",
-                  "label": "Gradient boosting"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "features",
                   "target": "ml_features_training"
+                },
+                {
+                  "text": "random forest",
+                  "target": "scikit_learn",
+                  "anchor": "code-forest-scores"
                 }
               ],
               "demo_context": [
@@ -111898,25 +110985,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Limit the depth of a regression tree",
-                      "intro": "Predict annual growth from three lagged rates. Train through 2021 and score the depth-three tree on 2022 and 2023 using mean absolute error.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "population-decision-trees-ensemble"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Read a single regression split",
-                      "intro": "Fit a one-split tree. Which variable separates the observations, and how much growth does the model predict on each side?",
+                      "title": "Inspect the splits of a depth-limited regression tree",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-decision-trees-ensemble-1"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "population-decision-trees-ensemble"
                           ]
                         }
                       ]
@@ -112770,7 +111851,8 @@ window.atlasOffline = {
                   "Both rates are conditional probabilities. Precision starts with the predicted positives and recall starts with the actual positives.",
                   "Class weighting changes the cost of errors during training.",
                   "Group error rates reveal disparities hidden by an overall score.",
-                  "Shuffling one feature in validation data measures how much the fitted model relies on it. Correlated predictors can substitute for each other and mask that reliance."
+                  "Shuffling one feature in validation data measures how much the fitted model relies on it. Correlated predictors can substitute for each other and mask that reliance.",
+                  "Read the counts at each cutoff alongside the ROC curve to see how many false alarms a decision would trigger."
                 ]
               },
               "seo": {
@@ -113204,18 +112286,6 @@ window.atlasOffline = {
                 6,
                 8
               ],
-              "example_links": [
-                {
-                  "subject": "classification_thresholds_roc",
-                  "anchor": "code-roc-threshold-metrics",
-                  "label": "ROC thresholds"
-                },
-                {
-                  "subject": "classification_thresholds_roc",
-                  "anchor": "code-threshold-rates",
-                  "label": "Threshold table"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "conditional probabilities",
@@ -113229,6 +112299,16 @@ window.atlasOffline = {
                   "text": "Group error rates",
                   "target": "machine-learning-further",
                   "anchor": "machine-learning-further--model-fairness-and-group-error-rates"
+                },
+                {
+                  "text": "counts at each cutoff",
+                  "target": "classification_thresholds_roc",
+                  "anchor": "code-threshold-rates"
+                },
+                {
+                  "text": "ROC curve",
+                  "target": "classification_thresholds_roc",
+                  "anchor": "code-roc-threshold-metrics"
                 }
               ],
               "demo_context": [
@@ -113597,8 +112677,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare two thresholds before testing",
-                  "problem_intro": "How many alerts and actual declines does each cutoff capture in 2025? Compare 10% and 20% using the same probabilities before opening the 2026 test set.",
+                  "problem": "Compare classification thresholds on the ROC curve",
+                  "problem_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-classification-thresholds-roc-1"
                 },
@@ -113695,8 +112775,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Trace the ROC curve across cutoffs",
-                  "problem_intro": "Trace true-positive and false-positive rates as the cutoff changes.",
+                  "problem": "Compare classification thresholds on the ROC curve",
+                  "problem_intro": "",
                   "project_title": "Luxembourg Population"
                 },
                 {
@@ -113849,8 +112929,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_healthcare",
-                  "problem": "Plot an ROC curve and compare classification thresholds",
-                  "problem_intro": "Use positive-class probabilities for the ROC curve. At three prespecified cutoffs, divide false positives by 220 nonreturns and true positives by 30 returns.",
+                  "problem": "Compare alert thresholds using true and false positive rates",
+                  "problem_intro": "",
                   "project_title": "Healthcare"
                 },
                 {
@@ -113903,8 +112983,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_healthcare",
-                  "problem": "Calculate false and true positive rates at fixed cutoffs",
-                  "problem_intro": "Compare confusion matrices at three score thresholds using the same forest and test split.",
+                  "problem": "Compare alert thresholds using true and false positive rates",
+                  "problem_intro": "",
                   "project_title": "Healthcare"
                 },
                 {
@@ -113961,7 +113041,8 @@ window.atlasOffline = {
                   "To check whether predicted probabilities match observed frequencies, compare the average prediction in each probability band with the fraction of cases in that band that actually had the event. This is a separate check called calibration.",
                   "For each cutoff, divide true positives by actual positives to obtain sensitivity. Divide false positives by actual negatives to obtain the false positive rate. The ROC curve plots these pairs from the original scores. A single set of class labels gives only one operating point.",
                   "Tuning selects model settings. Deciding what action to take also depends on the costs of the possible outcomes.",
-                  "Group error rates reveal disparities hidden by an overall score."
+                  "Group error rates reveal disparities hidden by an overall score.",
+                  "Compare tree and forest scores on the same held-out observations before choosing a cutoff."
                 ]
               },
               "seo": {
@@ -114355,23 +113436,6 @@ window.atlasOffline = {
                 6,
                 8
               ],
-              "example_links": [
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-forest-scores",
-                  "label": "Random forests"
-                },
-                {
-                  "subject": "classification_thresholds_roc",
-                  "anchor": "code-roc-threshold-metrics",
-                  "label": "ROC thresholds"
-                },
-                {
-                  "subject": "classification_thresholds_roc",
-                  "anchor": "code-threshold-rates",
-                  "label": "Threshold table"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "validation data",
@@ -114381,6 +113445,11 @@ window.atlasOffline = {
                   "text": "Group error rates",
                   "target": "machine-learning-further",
                   "anchor": "machine-learning-further--model-fairness-and-group-error-rates"
+                },
+                {
+                  "text": "tree and forest scores",
+                  "target": "scikit_learn",
+                  "anchor": "code-forest-scores"
                 }
               ],
               "demo_context": [
@@ -114496,25 +113565,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Compare two thresholds before testing",
-                      "intro": "How many alerts and actual declines does each cutoff capture in 2025? Compare 10% and 20% using the same probabilities before opening the 2026 test set.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-classification-thresholds-roc-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Trace the ROC curve across cutoffs",
-                      "intro": "Trace true-positive and false-positive rates as the cutoff changes.",
+                      "title": "Compare classification thresholds on the ROC curve",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-classification-thresholds-roc-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-classification-thresholds-roc-1"
                           ]
                         }
                       ]
@@ -114540,21 +113603,15 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Plot an ROC curve and compare classification thresholds",
-                      "intro": "Use positive-class probabilities for the ROC curve. At three prespecified cutoffs, divide false positives by 220 nonreturns and true positives by 30 returns.",
+                      "title": "Compare alert thresholds using true and false positive rates",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "roc-threshold-metrics"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Calculate false and true positive rates at fixed cutoffs",
-                      "intro": "Compare confusion matrices at three score thresholds using the same forest and test split.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
@@ -114663,8 +113720,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Select depth on the validation year",
-                  "problem_intro": "Use starting population and the previous growth rate as a two-feature example. Fit through 2024, then choose the tree depth with the smallest 2025 mean absolute error.",
+                  "problem": "Select tree depth using validation error",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-generalization-optimization-1"
@@ -114752,8 +113809,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare validation error across depths",
-                  "problem_intro": "For the same two features, plot the 2025 validation error in percentage points at each depth.",
+                  "problem": "Select tree depth using validation error",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -114897,7 +113954,8 @@ window.atlasOffline = {
                   "The cost of each type of error informs the classification threshold.",
                   "Elastic net combines the penalties used by ridge and lasso. Validation folds select their mixture and overall strength before the final test.",
                   "Individual conditional expectation curves vary one input for each record. Opposite responses can cancel in the average, and some constructed combinations may be unrealistic.",
-                  "Five trees of different depths use municipal data through 2024 to predict growth in 2025. Mean absolute error is lowest at depth 5, about 1.10 percentage points, then rises to about 1.22 at depth 8. Depth 5 wins on this validation year, leaving the 2026 test as a separate check."
+                  "Five trees of different depths use municipal data through 2024 to predict growth in 2025. Mean absolute error is lowest at depth 5, about 1.10 percentage points, then rises to about 1.22 at depth 8. Depth 5 wins on this validation year, leaving the 2026 test as a separate check.",
+                  "Use cross-validated parameter search to compare candidate settings without consulting the test set."
                 ]
               },
               "seo": {
@@ -115240,18 +114298,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "generalization_optimization",
-                  "anchor": "code-descent-rates",
-                  "label": "Gradient descent"
-                },
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-search-hyperparameters",
-                  "label": "Hyperparameter search"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "test set",
@@ -115264,6 +114310,11 @@ window.atlasOffline = {
                 {
                   "text": "classification threshold",
                   "target": "classification_thresholds_roc"
+                },
+                {
+                  "text": "cross-validated parameter search",
+                  "target": "scikit_learn",
+                  "anchor": "code-search-hyperparameters"
                 }
               ],
               "demo_context": [
@@ -115566,25 +114617,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Select depth on the validation year",
-                      "intro": "Use starting population and the previous growth rate as a two-feature example. Fit through 2024, then choose the tree depth with the smallest 2025 mean absolute error.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-generalization-optimization-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare validation error across depths",
-                      "intro": "For the same two features, plot the 2025 validation error in percentage points at each depth.",
+                      "title": "Select tree depth using validation error",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-generalization-optimization-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-generalization-optimization-1"
                           ]
                         }
                       ]
@@ -116223,8 +115268,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Cluster five years of municipal growth",
-                  "problem_intro": "Group municipalities using five standardised growth rates for 2022–2026.",
+                  "problem": "Compare growth patterns across clusters",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-clustering-1"
@@ -116316,8 +115361,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare growth trajectories by cluster",
-                  "problem_intro": "Group on the five standardised rates, then average the original growth percentages within each cluster by year. Which trajectories differ most?",
+                  "problem": "Compare growth patterns across clusters",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -116956,16 +116001,9 @@ window.atlasOffline = {
                       "image_alt": "Six simulations compare K-Means, a Gaussian mixture and spectral clustering with fixed counts against mean shift and DBSCAN with inferred counts. On uniform noise, mean shift finds six groups and DBSCAN finds seven."
                     }
                   },
-                  "body": "<small>Inspired by the <a href=\"https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html\" target=\"_blank\" rel=\"noopener noreferrer\">scikit-learn clustering comparison</a>. All datasets, clustering results and visualisations in this figure were independently generated by Data-Science.lu.</small>\n<p><a href=\"sharable-infographs/machine-learning-graphs/clustering_comparison.svg\" target=\"_blank\" rel=\"noopener noreferrer\">Open full-size comparison</a> · <a href=\"sharable-infographs/machine-learning-graphs/clustering_comparison.svg\" download>SVG</a> · <a href=\"png/clustering_comparison.png\" download>PNG</a> · <a href=\"png/clustering_comparison_social.png\" download>Social</a> · <a href=\"png/clustering_comparison_pinterest.png\" download>Pinterest</a></p>\n<p>The two <a href=\"#hierarchical_clustering\">agglomerative</a> columns change only the linkage rule. Ward minimises the increase in within-cluster squared error. Average linkage compares the mean distance between members of two clusters.</p>\n<p>The last simulation contains uniformly distributed points with no planted groups. With a radius of 0.15 and six points required for a dense neighbourhood, <a href=\"#density_based_clustering\">DBSCAN</a> still finds seven groups and labels 23 points as noise. A partition alone cannot establish that the groups are meaningful.</p>\n<details><summary>Clustering families and assignment rules</summary>\n<p>Each family describes the main mechanism. Some methods combine several mechanisms. Ten configurations use nine estimator classes because Ward and average linkage use the same class.</p>\n<ul><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html\" target=\"_blank\" rel=\"noopener noreferrer\">K-Means</a> · Centroid</strong> — Assigns points to the nearest of k centres and recomputes each centre as the group mean.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MiniBatchKMeans.html\" target=\"_blank\" rel=\"noopener noreferrer\">MiniBatch K-Means</a> · Centroid</strong> — Updates the same kind of centres from small random batches of points.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AffinityPropagation.html\" target=\"_blank\" rel=\"noopener noreferrer\">Affinity Propagation</a> · Exemplar</strong> — Exchanges messages between points to choose actual observations as group representatives.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MeanShift.html\" target=\"_blank\" rel=\"noopener noreferrer\">Mean Shift</a> · Density peaks</strong> — Moves candidate centres towards local density peaks. Bandwidth sets the neighbourhood size.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html\" target=\"_blank\" rel=\"noopener noreferrer\">Spectral Clustering</a> · Graph</strong> — Uses links in a similarity graph to separate groups that may curve around one another.</li><li><strong><a href=\"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.ward.html\" target=\"_blank\" rel=\"noopener noreferrer\">Ward linkage</a> · Hierarchical</strong> — Merges the pair that adds the least within-group squared error. Uses Euclidean distance.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html\" target=\"_blank\" rel=\"noopener noreferrer\">Average linkage</a> · Hierarchical</strong> — Merges the two groups with the smallest average distance across all pairs between them.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html\" target=\"_blank\" rel=\"noopener noreferrer\">DBSCAN</a> · Density connectivity</strong> — Joins dense neighbourhoods and flags points outside them as noise.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html\" target=\"_blank\" rel=\"noopener noreferrer\">BIRCH</a> · Incremental tree</strong> — Compresses nearby points into a tree of subclusters, then merges summaries into the chosen number of groups.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html\" target=\"_blank\" rel=\"noopener noreferrer\">Gaussian mixture</a> · Probabilistic</strong> — Fits overlapping Gaussian components. Each colour shows the most probable component. See <a href=\"#clustering\">Gaussian mixtures and expectation–maximisation</a>.</li></ul></details>\n<details><summary>Simulation parameters and cluster counts</summary>\n<p>Each simulation uses seed 42. The radius ratio sets the separation of the two rings. Coordinate noise perturbs the rings and moons. The Gaussian clouds use either a shared spread or one standard deviation per cloud. A matrix stretches and tilts three clouds. One scale factor per dataset keeps both axes in proportion.</p>\n<p>Seven configurations use two groups for the rings and moons and three groups elsewhere. Affinity propagation, mean shift and DBSCAN infer the count. Preference affects how many representatives affinity propagation selects. Damping stabilises its updates. Mean shift uses a bandwidth of 0.48. DBSCAN counts the point itself among its six neighbours.</p>\n<p>For K-Means, <code>n_init</code> controls repeated initialisations. MiniBatch K-Means updates its centres in batches of 64. In spectral clustering, a larger <code>gamma</code> shortens the range of the radial basis function. The BIRCH threshold limits the radius of a subcluster. Full covariance allows each Gaussian component its own spread and orientation.</p>\n<p>Colours indicate membership inside a single panel. They do not identify corresponding groups across fits. The Python examples reproduce the simulation and draw the grid with Matplotlib. The source file also exports the branded artwork.</p></details>",
+                  "body": "<small>Inspired by the <a href=\"https://scikit-learn.org/stable/auto_examples/cluster/plot_cluster_comparison.html\" target=\"_blank\" rel=\"noopener noreferrer\">scikit-learn clustering comparison</a>. All datasets, clustering results and visualisations in this figure were independently generated by Data-Science.lu.</small>\n<p><a href=\"sharable-infographs/machine-learning-graphs/clustering_comparison.svg\" target=\"_blank\" rel=\"noopener noreferrer\">Open full-size comparison</a> · <a href=\"sharable-infographs/machine-learning-graphs/clustering_comparison.svg\" download>SVG</a> · <a href=\"png/clustering_comparison.png\" download>PNG</a> · <a href=\"png/clustering_comparison_social.png\" download>Social</a> · <a href=\"png/clustering_comparison_pinterest.png\" download>Pinterest</a></p>\n<p>The two <a href=\"#hierarchical_clustering\">agglomerative</a> columns change only the linkage rule. Ward minimises the increase in within-cluster squared error. Average linkage compares the mean distance between members of two clusters.</p>\n<p>The last simulation contains uniformly distributed points with no planted groups. With a radius of 0.15 and six points required for a dense neighbourhood, <a href=\"#density_based_clustering\">DBSCAN</a> still finds seven groups and labels 23 points as noise. A partition alone cannot establish that the groups are meaningful.</p>\n<details><summary>Clustering families and assignment rules</summary>\n<p>Each family describes the main mechanism. Some methods combine several mechanisms. Ten configurations use nine estimator classes because Ward and average linkage use the same class.</p>\n<ul><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html\" target=\"_blank\" rel=\"noopener noreferrer\">K-Means</a> · Centroid</strong> — Assigns points to the nearest of k centres and recomputes each centre as the group mean.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MiniBatchKMeans.html\" target=\"_blank\" rel=\"noopener noreferrer\">MiniBatch K-Means</a> · Centroid</strong> — Updates the same kind of centres from small random batches of points.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AffinityPropagation.html\" target=\"_blank\" rel=\"noopener noreferrer\">Affinity Propagation</a> · Exemplar</strong> — Exchanges messages between points to choose actual observations as group representatives.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MeanShift.html\" target=\"_blank\" rel=\"noopener noreferrer\">Mean Shift</a> · Density peaks</strong> — Moves candidate centres towards local density peaks. Bandwidth sets the neighbourhood size.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.SpectralClustering.html\" target=\"_blank\" rel=\"noopener noreferrer\">Spectral Clustering</a> · Graph</strong> — Uses links in a similarity graph to separate groups that may curve around one another.</li><li><strong><a href=\"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.ward.html\" target=\"_blank\" rel=\"noopener noreferrer\">Ward linkage</a> · Hierarchical</strong> — Merges the pair that adds the least within-group squared error. Uses Euclidean distance.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html\" target=\"_blank\" rel=\"noopener noreferrer\">Average linkage</a> · Hierarchical</strong> — Merges the two groups with the smallest average distance across all pairs between them.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.DBSCAN.html\" target=\"_blank\" rel=\"noopener noreferrer\">DBSCAN</a> · Density connectivity</strong> — Joins dense neighbourhoods and flags points outside them as noise.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html\" target=\"_blank\" rel=\"noopener noreferrer\">BIRCH</a> · Incremental tree</strong> — Compresses nearby points into a tree of subclusters, then merges summaries into the chosen number of groups.</li><li><strong><a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html\" target=\"_blank\" rel=\"noopener noreferrer\">Gaussian mixture</a> · Probabilistic</strong> — Fits overlapping Gaussian components. Each colour shows the most probable component. See <a href=\"#clustering\">Gaussian mixtures and expectation–maximisation</a>.</li></ul></details>\n<details><summary>Simulation parameters and cluster counts</summary>\n<p>Each simulation uses seed 42. The radius ratio sets the separation of the two rings. Coordinate noise perturbs the rings and moons. The Gaussian clouds use either a shared spread or one standard deviation per cloud. A matrix stretches and tilts three clouds. One scale factor per dataset keeps both axes in proportion.</p>\n<p>Seven configurations use two groups for the rings and moons and three groups elsewhere. Affinity propagation, mean shift and DBSCAN infer the count. Preference affects how many representatives affinity propagation selects. Damping stabilises its updates. Mean shift uses a bandwidth of 0.48. DBSCAN counts the point itself among its six neighbours.</p>\n<p>For K-Means, <code>n_init</code> controls repeated initialisations. MiniBatch K-Means updates its centres in batches of 64. In spectral clustering, a larger <code>gamma</code> shortens the range of the radial basis function. The BIRCH threshold limits the radius of a subcluster. Full covariance allows each Gaussian component its own spread and orientation.</p>\n<p>Colours indicate membership inside a single panel. They do not identify corresponding groups across fits. The Python examples reproduce the simulation and draw the grid with Matplotlib. The source file also exports the branded artwork.</p></details><p>Use the <a href=\"#code-clustering-grid\">cluster assignment plot</a> to compare the labels that each method gives the same observations.</p>",
                   "source_files": [
                     "sample_data/clustering_comparison.py"
-                  ],
-                  "example_links": [
-                    {
-                      "subject": "clustering",
-                      "anchor": "code-clustering-grid",
-                      "label": "Plot cluster assignments"
-                    }
                   ]
                 }
               ],
@@ -117005,13 +116043,6 @@ window.atlasOffline = {
               ],
               "supplementary_examples": [],
               "example_placement": "case",
-              "example_links": [
-                {
-                  "subject": "clustering",
-                  "anchor": "code-clustering-grid",
-                  "label": "Plot cluster assignments"
-                }
-              ],
               "directory_tool_ids": [
                 "matlab",
                 "mllib",
@@ -117225,25 +116256,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Cluster five years of municipal growth",
-                      "intro": "Group municipalities using five standardised growth rates for 2022–2026.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-clustering-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare growth trajectories by cluster",
-                      "intro": "Group on the five standardised rates, then average the original growth percentages within each cluster by year. Which trajectories differ most?",
+                      "title": "Compare growth patterns across clusters",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-clustering-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-clustering-1"
                           ]
                         }
                       ]
@@ -118197,13 +117222,6 @@ window.atlasOffline = {
                 5,
                 6
               ],
-              "example_links": [
-                {
-                  "subject": "clustering",
-                  "anchor": "code-clustering-grid",
-                  "label": "Plot cluster assignments"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Scale the features",
@@ -118212,6 +117230,11 @@ window.atlasOffline = {
                 {
                   "text": "Gaussian mixtures",
                   "target": "clustering"
+                },
+                {
+                  "text": "clusters",
+                  "target": "clustering",
+                  "anchor": "code-clustering-grid"
                 }
               ],
               "demo_context": [
@@ -118452,8 +117475,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Merge similar growth trajectories",
-                  "problem_intro": "Use Ward linkage on five standardised annual rates for 2022–2026.",
+                  "problem": "Trace merges between growth trajectories",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-hierarchical-clustering-1"
@@ -118538,8 +117561,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "View the final hierarchical merges",
-                  "problem_intro": "Read the heights of the final merges. Which groups join only at a large Ward distance?",
+                  "problem": "Trace merges between growth trajectories",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 }
@@ -118914,13 +117937,6 @@ window.atlasOffline = {
                 5,
                 7
               ],
-              "example_links": [
-                {
-                  "subject": "clustering",
-                  "anchor": "code-clustering-grid",
-                  "label": "Plot cluster assignments"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Euclidean distances",
@@ -118929,6 +117945,11 @@ window.atlasOffline = {
                 {
                   "text": "Gaussian mixtures",
                   "target": "clustering"
+                },
+                {
+                  "text": "clusters",
+                  "target": "clustering",
+                  "anchor": "code-clustering-grid"
                 }
               ],
               "demo_context": [
@@ -119038,25 +118059,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Merge similar growth trajectories",
-                      "intro": "Use Ward linkage on five standardised annual rates for 2022–2026.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-hierarchical-clustering-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "View the final hierarchical merges",
-                      "intro": "Read the heights of the final merges. Which groups join only at a large Ward distance?",
+                      "title": "Trace merges between growth trajectories",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-hierarchical-clustering-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-hierarchical-clustering-1"
                           ]
                         }
                       ]
@@ -119148,8 +118163,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Measure the variance retained by two components",
-                  "problem_intro": "How much variance do two components retain? Standardise the five annual growth rates for 2022–2026 first. The demo uses three summary measures across 15 years.",
+                  "problem": "Project growth onto two components and measure retained variance",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-dimensionality-reduction-1"
@@ -119241,8 +118256,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Project five years of growth onto two axes",
-                  "problem_intro": "Project the five standardised annual rates for 2022–2026 onto two components.",
+                  "problem": "Project growth onto two components and measure retained variance",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -120035,25 +119050,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Measure the variance retained by two components",
-                      "intro": "How much variance do two components retain? Standardise the five annual growth rates for 2022–2026 first. The demo uses three summary measures across 15 years.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-dimensionality-reduction-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Project five years of growth onto two axes",
-                      "intro": "Project the five standardised annual rates for 2022–2026 onto two components.",
+                      "title": "Project growth onto two components and measure retained variance",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-dimensionality-reduction-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-dimensionality-reduction-1"
                           ]
                         }
                       ]
@@ -120212,8 +119221,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare two neighbourhood settings",
-                  "problem_intro": "Use the same five standardised growth rates per municipality for both t-SNE runs.",
+                  "problem": "Compare neighbourhoods in a nonlinear projection",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-nonlinear-dimensionality-reduction-1"
@@ -120305,8 +119314,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Inspect a nonlinear projection",
-                  "problem_intro": "Map the 2022–2026 growth histories using t-SNE with perplexity 15. Inspect local neighbours and consider whether a different setting would change the display.",
+                  "problem": "Compare neighbourhoods in a nonlinear projection",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 }
@@ -125052,25 +124061,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Compare two neighbourhood settings",
-                      "intro": "Use the same five standardised growth rates per municipality for both t-SNE runs.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-nonlinear-dimensionality-reduction-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Inspect a nonlinear projection",
-                      "intro": "Map the 2022–2026 growth histories using t-SNE with perplexity 15. Inspect local neighbours and consider whether a different setting would change the display.",
+                      "title": "Compare neighbourhoods in a nonlinear projection",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-nonlinear-dimensionality-reduction-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-nonlinear-dimensionality-reduction-1"
                           ]
                         }
                       ]
@@ -125151,8 +124154,8 @@ window.atlasOffline = {
                 "example_anchor": "code-reinforcement_learning-original-1",
                 "id": "existing-254",
                 "project_id": null,
-                "problem": "Plan a delivery with two route segments",
-                "problem_intro": "Use a two-step planner when the travel times are known. Each action selects a route at the depot. After that, the robot must finish that route.",
+                "problem": "Compare returns on two delivery routes",
+                "problem_intro": "",
                 "case_intro": "",
                 "saved_text": "WARNING: check conditions of convergence. With no discount, convergence can not be assumed.\nRoute from the depot: B\nExpected return: -6.0",
                 "reader_python": true
@@ -125183,8 +124186,8 @@ window.atlasOffline = {
                 "saved_text": "{'A': -9.0} Best observed A\n{'A': -9.0, 'B': -6.0} Best observed B\n{'A': -7.0, 'B': -6.0} Best observed B\n{'A': -7.0, 'B': -8.0} Best observed A",
                 "setup": "",
                 "project_id": null,
-                "problem": "Update route returns",
-                "problem_intro": "A robot loses one point per second travelled. Suppose its first trip takes nine seconds on route A and six on route B.",
+                "problem": "Compare returns on two delivery routes",
+                "problem_intro": "",
                 "case_intro": "",
                 "example_anchor": "code-local-reinforcement_learning-2"
               }
@@ -125728,24 +124731,13 @@ window.atlasOffline = {
                 "title": "General examples",
                 "problems": [
                   {
-                    "title": "Plan a delivery with two route segments",
-                    "intro": "Use a two-step planner when the travel times are known. Each action selects a route at the depot. After that, the robot must finish that route.",
+                    "title": "Compare returns on two delivery routes",
+                    "intro": "",
                     "groups": [
                       {
                         "section": "python",
                         "example_ids": [
-                          "existing-254"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "title": "Update route returns",
-                    "intro": "A robot loses one point per second travelled. Suppose its first trip takes nine seconds on route A and six on route B.",
-                    "groups": [
-                      {
-                        "section": "python",
-                        "example_ids": [
+                          "existing-254",
                           "local-reinforcement_learning-2"
                         ]
                       }
@@ -126666,7 +125658,8 @@ window.atlasOffline = {
                   "For label 1 the gradient is −0.269. Subtracting a negative step raises the first output weight from 1.000 to 1.027. With the hidden values held fixed, the positive-class score increases. The learning rate controls the size of that change.",
                   "Transformers also use softmax to weight input positions. In a language model, a separate softmax can produce probabilities for the next token.",
                   "Backpropagation carries gradients from the loss back through successive layers.",
-                  "The network predicts class 1 with probability 0.731, and the true label is 1. With a learning rate of 0.1, the gradient of −0.269 raises the first output weight from 1 to about 1.027. Holding the other values fixed raises the probability to about 0.736, a small step towards the observed label."
+                  "The network predicts class 1 with probability 0.731, and the true label is 1. With a learning rate of 0.1, the gradient of −0.269 raises the first output weight from 1 to about 1.027. Holding the other values fixed raises the probability to about 0.736, a small step towards the observed label.",
+                  "Compare gradient descent at different learning rates to see how a large step can overshoot the minimum."
                 ]
               },
               "width": 1600.0,
@@ -126780,22 +125773,15 @@ window.atlasOffline = {
                 {
                   "text": "language model",
                   "target": "large_language_models"
+                },
+                {
+                  "text": "gradient descent at different learning rates",
+                  "target": "generalization_optimization",
+                  "anchor": "code-descent-rates"
                 }
               ],
               "supplementary_examples": [],
               "example_placement": "inline",
-              "example_links": [
-                {
-                  "subject": "generalization_optimization",
-                  "anchor": "code-descent-rates",
-                  "label": "Gradient descent"
-                },
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-search-hyperparameters",
-                  "label": "Hyperparameter search"
-                }
-              ],
               "directory_tool_ids": [
                 "opt",
                 "pytorch",
@@ -127796,8 +126782,8 @@ window.atlasOffline = {
                   "section": "python",
                   "guide": "Vary padding for a 5 × 5 input with a 3 × 3 kernel, stride 2 and dilation 1. Then take the maximum of each separate 2 × 2 block.",
                   "interpretation": "Padding one increases each side of the output from two to three. Pooling the supplied map retains four maxima. This checks dimensions and pooling without fitting a network.",
-                  "problem": "Convolution dimensions and pooling",
-                  "problem_intro": "Vary padding for a 5 × 5 input with a 3 × 3 kernel, stride 2 and dilation 1. Then take the maximum of each separate 2 × 2 block.",
+                  "problem": "Trace a filter response through convolution and pooling",
+                  "problem_intro": "",
                   "project_id": null,
                   "panel_label": "Python",
                   "example_anchor": "code-conv-shape-pooling",
@@ -127861,8 +126847,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-258",
                   "project_id": null,
-                  "problem": "Convolution dimensions and pooling",
-                  "problem_intro": "Vary padding for a 5 × 5 input with a 3 × 3 kernel, stride 2 and dilation 1. Then take the maximum of each separate 2 × 2 block.",
+                  "problem": "Trace a filter response through convolution and pooling",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-258",
                   "task_label": "Local Python · Check feature map sizes before stacking layers"
@@ -127872,7 +126858,7 @@ window.atlasOffline = {
                   "title": "Calculate a filter response before changing padding",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Calculate a filter response before changing padding",
+                  "problem": "Trace a filter response through convolution and pooling",
                   "project_id": null,
                   "guide": "The original PyTorch sample checks shapes. These two dot products explain why the same filter responds differently to an edge and a flat patch.",
                   "interpretation": "The original PyTorch sample checks shapes. These two dot products explain why the same filter responds differently to an edge and a flat patch.",
@@ -127892,7 +126878,8 @@ window.atlasOffline = {
                   "saved_text": "Pair: 2 8 Response: 6\nPair: 8 8 Response: 0\nPadding 0: 2 × 2\nPadding 1: 3 × 3",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-32"
+                  "example_anchor": "code-calc-32",
+                  "problem_intro": ""
                 }
               ],
               "map_links": [],
@@ -128485,25 +127472,14 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Convolution dimensions and pooling",
-                      "intro": "Vary padding for a 5 × 5 input with a 3 × 3 kernel, stride 2 and dilation 1. Then take the maximum of each separate 2 × 2 block.",
+                      "title": "Trace a filter response through convolution and pooling",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "conv-shape-pooling",
-                            "existing-258"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Calculate a filter response before changing padding",
-                      "intro": "The original PyTorch sample checks shapes. These two dot products explain why the same filter responds differently to an edge and a flat patch.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "existing-258",
                             "calc-32"
                           ]
                         }
@@ -130157,7 +129133,8 @@ window.atlasOffline = {
                   "Tokenisation splits text into units such as words or punctuation. Splitting only at spaces keeps punctuation attached. Apply the same rules to training and incoming text. Term frequency–inverse document frequency (TF–IDF) weights the resulting terms using their frequency in a document and their rarity across documents.",
                   "Naive Bayes combines word evidence under a conditional independence assumption.",
                   "Multinomial naive Bayes combines word counts with class frequencies. Its conditional independence assumption can make repeated, related terms count as stronger evidence than they deserve.",
-                  "The messages “train late” and “train full” each contain the word “train”. With the unsmoothed formula shown here, “train” receives a weight of ln(2 ÷ 2) = 0 and “late” receives ln(2 ÷ 1) ≈ 0.693. The rarer word helps distinguish the messages, though library defaults can assign different weights."
+                  "The messages “train late” and “train full” each contain the word “train”. With the unsmoothed formula shown here, “train” receives a weight of ln(2 ÷ 2) = 0 and “late” receives ln(2 ÷ 1) ≈ 0.693. The rarer word helps distinguish the messages, though library defaults can assign different weights.",
+                  "For text collected from a web page, extract the relevant HTML elements before splitting the text into tokens."
                 ]
               },
               "width": 1600.0,
@@ -130232,22 +129209,15 @@ window.atlasOffline = {
                 3,
                 5
               ],
-              "example_links": [
-                {
-                  "subject": "natural_language_processing",
-                  "anchor": "code-tokenization-punctuation",
-                  "label": "Tokenisation"
-                },
-                {
-                  "subject": "web_api_data_import",
-                  "anchor": "code-html-select-headings",
-                  "label": "HTML extraction"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Apply the same rules to training and incoming text",
                   "target": "machine_learning_pipelines_data_leakage"
+                },
+                {
+                  "text": "extract the relevant HTML elements",
+                  "target": "web_api_data_import",
+                  "anchor": "code-html-select-headings"
                 }
               ],
               "supplementary_examples": [],
@@ -130655,8 +129625,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-262",
                   "project_id": null,
-                  "problem": "Tag 101 as a train or platform number",
-                  "problem_intro": "Fit identical logistic classifiers on word vectors saved from DistilBERT and Qwen. Train on 40 questions and predict the role of 101 in two new questions.",
+                  "problem": "Interpret 101 as a train or platform number",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-262"
                 },
@@ -130700,8 +129670,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-263",
                   "project_id": null,
-                  "problem": "Inspect attention in Qwen for “Is train 101 late?”",
-                  "problem_intro": "Ask the model for attention weights. Select the first layer, first head and final question mark. Decode each token so the weights have readable labels.",
+                  "problem": "Interpret 101 as a train or platform number",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-263"
                 },
@@ -130750,8 +129720,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-264",
                   "project_id": null,
-                  "problem": "Ask Qwen to label the number after the full question",
-                  "problem_intro": "Keep the two questions fixed. Give the decoder zero, two and then forty examples in the prompt. No model weights are updated.",
+                  "problem": "Interpret 101 as a train or platform number",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-264"
                 }
@@ -131440,36 +130410,14 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Tag 101 as a train or platform number",
-                      "intro": "Fit identical logistic classifiers on word vectors saved from DistilBERT and Qwen. Train on 40 questions and predict the role of 101 in two new questions.",
+                      "title": "Interpret 101 as a train or platform number",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "existing-262"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Inspect attention in Qwen for “Is train 101 late?”",
-                      "intro": "Ask the model for attention weights. Select the first layer, first head and final question mark. Decode each token so the weights have readable labels.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "existing-263"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Ask Qwen to label the number after the full question",
-                      "intro": "Keep the two questions fixed. Give the decoder zero, two and then forty examples in the prompt. No model weights are updated.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "existing-262",
+                            "existing-263",
                             "existing-264"
                           ]
                         }
@@ -131740,8 +130688,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-268",
                   "project_id": null,
-                  "problem": "Check how temperature changes the next token distribution",
-                  "problem_intro": "Next-token probabilities = softmax(logits ÷ temperature).",
+                  "problem": "Compare next-token probabilities at different temperatures",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-268",
                   "browser_action": {
@@ -131809,8 +130757,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "More plots",
                   "project_id": null,
-                  "problem": "Next-token probabilities · Adjust temperature",
-                  "problem_intro": "Probability = softmax(logits ÷ temperature). Explore Qwen’s recorded scores for “The train is” without loading the model. The plot displays the six highest-ranked tokens.",
+                  "problem": "Compare next-token probabilities at different temperatures",
+                  "problem_intro": "",
                   "case_intro": ""
                 },
                 {
@@ -131818,7 +130766,7 @@ window.atlasOffline = {
                   "title": "Calculate token probabilities from three logits",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Calculate token probabilities from three logits",
+                  "problem": "Compare next-token probabilities at different temperatures",
                   "project_id": null,
                   "guide": "The illustration uses a three-token vocabulary. The existing model examples score a much larger vocabulary, so their probabilities cannot be compared directly.",
                   "interpretation": "The illustration uses a three-token vocabulary. The existing model examples score a much larger vocabulary, so their probabilities cannot be compared directly.",
@@ -131838,7 +130786,8 @@ window.atlasOffline = {
                   "saved_text": "Temperature 1.0\nlate: 66.5%\nfull: 24.5%\nhere: 9.0%\nTemperature 0.5\nlate: 86.7%\nfull: 11.7%\nhere: 1.6%",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-75"
+                  "example_anchor": "code-calc-75",
+                  "problem_intro": ""
                 }
               ],
               "map_links": [
@@ -132447,36 +131396,19 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Check how temperature changes the next token distribution",
-                      "intro": "Next-token probabilities = softmax(logits ÷ temperature).",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "existing-268"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Next-token probabilities · Adjust temperature",
-                      "intro": "Probability = softmax(logits ÷ temperature). Explore Qwen’s recorded scores for “The train is” without loading the model. The plot displays the six highest-ranked tokens.",
+                      "title": "Compare next-token probabilities at different temperatures",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "token-temperature"
                           ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Calculate token probabilities from three logits",
-                      "intro": "The illustration uses a three-token vocabulary. The existing model examples score a much larger vocabulary, so their probabilities cannot be compared directly.",
-                      "groups": [
+                        },
                         {
                           "section": "python",
                           "example_ids": [
+                            "existing-268",
                             "calc-75"
                           ]
                         }
@@ -133875,8 +132807,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-272",
                   "project_id": null,
-                  "problem": "Runnable baselines · Keyword rules and logistic regression",
-                  "problem_intro": "Evaluate the rule baseline and logistic regression on identical unseen messages.",
+                  "problem": "Check where the intent classifier improves",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-272"
                 },
@@ -133885,7 +132817,7 @@ window.atlasOffline = {
                   "title": "Audit the change in accuracy by intent",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Audit the change in accuracy by intent",
+                  "problem": "Check where the intent classifier improves",
                   "project_id": null,
                   "guide": "Recalculate the word-count DIET results from the illustration. The runnable logistic regression baseline is a different model. This checks counts without retraining either model.",
                   "interpretation": "Recalculate the word-count DIET results from the illustration. The runnable logistic regression baseline is a different model. This checks counts without retraining either model.",
@@ -133905,7 +132837,8 @@ window.atlasOffline = {
                   "saved_text": "Training examples: 4\nDelay 30/30 · Platform 9/30\nAccuracy 65.0%\nTraining examples: 40\nDelay 21/30 · Platform 28/30\nAccuracy 81.7%\nNet gain: 10",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-33"
+                  "example_anchor": "code-calc-33",
+                  "problem_intro": ""
                 }
               ],
               "map_links": [],
@@ -134588,24 +133521,13 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Runnable baselines · Keyword rules and logistic regression",
-                      "intro": "Evaluate the rule baseline and logistic regression on identical unseen messages.",
+                      "title": "Check where the intent classifier improves",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "existing-272"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Audit the change in accuracy by intent",
-                      "intro": "Recalculate the word-count DIET results from the illustration. The runnable logistic regression baseline is a different model. This checks counts without retraining either model.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "existing-272",
                             "calc-33"
                           ]
                         }
@@ -134665,8 +133587,8 @@ window.atlasOffline = {
                   "section": "python",
                   "guide": "Apply a regular expression to the same four requests as the model. Change one request to “Is 101 late?” and check which assumption fails.",
                   "interpretation": "The rule succeeds here because each number follows the word train. Four matching templates give little evidence about unfamiliar wording or language performance.",
-                  "problem": "Extract train numbers and check the answers",
-                  "problem_intro": "Apply a regular expression to the same four requests as the model. Change one request to “Is 101 late?” and check which assumption fails.",
+                  "problem": "Compare train number extraction across languages",
+                  "problem_intro": "",
                   "project_id": null,
                   "panel_label": "Python",
                   "example_anchor": "code-train-number-baseline",
@@ -134735,8 +133657,8 @@ window.atlasOffline = {
                   "panel_label": "More Python examples",
                   "id": "existing-273",
                   "project_id": null,
-                  "problem": "Extract train numbers and check the answers",
-                  "problem_intro": "Apply a regular expression to the same four requests as the model. Change one request to “Is 101 late?” and check which assumption fails.",
+                  "problem": "Compare train number extraction across languages",
+                  "problem_intro": "",
                   "case_intro": "",
                   "example_anchor": "code-existing-273",
                   "task_label": "Local Python · Extract train numbers from four requests"
@@ -134746,7 +133668,7 @@ window.atlasOffline = {
                   "title": "Compare accuracy by language with pooled accuracy",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Compare accuracy by language with pooled accuracy",
+                  "problem": "Compare train number extraction across languages",
                   "project_id": null,
                   "guide": "The figure’s illustrative language totals are separate from the four train-number extraction prompts. The larger group contributes twice as many observations.",
                   "interpretation": "The figure’s illustrative language totals are separate from the four train-number extraction prompts. The larger group contributes twice as many observations.",
@@ -134766,7 +133688,8 @@ window.atlasOffline = {
                   "saved_text": "English: 90.0%\nFrench: 60.0%\nPooled: 80.0%\nEqual language weights: 75.0%",
                   "also_used_in": [],
                   "inputs": [],
-                  "example_anchor": "code-calc-76"
+                  "example_anchor": "code-calc-76",
+                  "problem_intro": ""
                 }
               ],
               "map_links": [
@@ -135396,25 +134319,14 @@ window.atlasOffline = {
                   "title": "General examples",
                   "problems": [
                     {
-                      "title": "Extract train numbers and check the answers",
-                      "intro": "Apply a regular expression to the same four requests as the model. Change one request to “Is 101 late?” and check which assumption fails.",
+                      "title": "Compare train number extraction across languages",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "train-number-baseline",
-                            "existing-273"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare accuracy by language with pooled accuracy",
-                      "intro": "The figure’s illustrative language totals are separate from the four train-number extraction prompts. The larger group contributes twice as many observations.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "existing-273",
                             "calc-76"
                           ]
                         }
@@ -138525,8 +137437,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare matching calendar years",
-              "problem_intro": "Match the previous calendar year explicitly when the dates are irregular.",
+              "problem": "Match population counts one calendar year apart",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-time-intelligence"
@@ -138589,8 +137501,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Match the same date one year earlier",
-              "problem_intro": "Join each municipal count to the same code exactly one year earlier.",
+              "problem": "Match population counts one calendar year apart",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-time-intelligence-1"
@@ -138669,8 +137581,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare the same reference date",
-              "problem_intro": "Plot the last five national population counts. Each bar measures residents present on 1 January of that year.",
+              "problem": "Match population counts one calendar year apart",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             },
@@ -139399,37 +138311,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Compare matching calendar years",
-                  "intro": "Match the previous calendar year explicitly when the dates are irregular.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-time-intelligence"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Match the same date one year earlier",
-                  "intro": "Join each municipal count to the same code exactly one year earlier.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-time-intelligence-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare the same reference date",
-                  "intro": "Plot the last five national population counts. Each bar measures residents present on 1 January of that year.",
+                  "title": "Match population counts one calendar year apart",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-time-intelligence-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-time-intelligence"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-time-intelligence-1"
                       ]
                     }
                   ]
@@ -139536,8 +138436,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Python",
               "project_id": "project_luxembourg_population",
-              "problem": "Separate population level from annual growth",
-              "problem_intro": "Compare a level, a difference and a percentage change.",
+              "problem": "Compare annual growth with its trailing mean",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-population-trend-time-series-analysis"
@@ -139618,8 +138518,8 @@ window.atlasOffline = {
               "dialect": "SQLite",
               "panel_label": "SQL",
               "project_id": "project_luxembourg_population",
-              "problem": "Smooth the national trend",
-              "problem_intro": "Sum municipal counts by year, then average the latest three annual totals at each date.",
+              "problem": "Compare annual growth with its trailing mean",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population",
               "example_anchor": "code-lu-trend-time-series-analysis-1"
@@ -139702,8 +138602,8 @@ window.atlasOffline = {
               ],
               "panel_label": "Plots",
               "project_id": "project_luxembourg_population",
-              "problem": "Compare national growth with its trailing mean",
-              "problem_intro": "How volatile were annual additions to the national population? Plot the change in residents beside its trailing three-year average.",
+              "problem": "Compare annual growth with its trailing mean",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Luxembourg Population"
             }
@@ -140370,37 +139270,25 @@ window.atlasOffline = {
               "title": "Project: Luxembourg Population",
               "problems": [
                 {
-                  "title": "Separate population level from annual growth",
-                  "intro": "Compare a level, a difference and a percentage change.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
-                        "population-trend-time-series-analysis"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Smooth the national trend",
-                  "intro": "Sum municipal counts by year, then average the latest three annual totals at each date.",
-                  "groups": [
-                    {
-                      "section": "sql",
-                      "example_ids": [
-                        "lu-trend-time-series-analysis-1"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Compare national growth with its trailing mean",
-                  "intro": "How volatile were annual additions to the national population? Plot the change in residents beside its trailing three-year average.",
+                  "title": "Compare annual growth with its trailing mean",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "plot",
                       "example_ids": [
                         "lu-trend-time-series-analysis-2"
+                      ]
+                    },
+                    {
+                      "section": "python",
+                      "example_ids": [
+                        "population-trend-time-series-analysis"
+                      ]
+                    },
+                    {
+                      "section": "sql",
+                      "example_ids": [
+                        "lu-trend-time-series-analysis-1"
                       ]
                     }
                   ]
@@ -143291,8 +142179,8 @@ window.atlasOffline = {
               "saved_text": "Naïve: [150, 150]; MAE = 15.0 visits\nDrift: [160, 170]; MAE = 0.0 visits\nNaïve MAE on reversal 1.5\nDrift MAE on reversal 16.5",
               "panel_label": "Python",
               "project_id": "project_healthcare",
-              "problem": "Compare fixed-origin forecasts",
-              "problem_intro": "Forecast July and August from January–June. Compare mean absolute error (MAE) on the held-out months.",
+              "problem": "Score fixed forecasts against different observed visits",
+              "problem_intro": "",
               "case_intro": "",
               "project_title": "Healthcare",
               "example_anchor": "code-forecast-holdout-baselines"
@@ -143302,10 +142190,10 @@ window.atlasOffline = {
               "title": "Keep the forecasts fixed and change only the observed visits",
               "language": "Python",
               "section": "python",
-              "problem": "Keep the forecasts fixed and change only the observed visits",
+              "problem": "Score fixed forecasts against different observed visits",
               "project_id": "project_healthcare",
-              "guide": "The current script uses 149 and 148 for its second scenario. The text uses 150 and 150. This version reproduces the text and keeps both forecast errors visible.",
-              "interpretation": "The current script uses 149 and 148 for its second scenario. The text uses 150 and 150. This version reproduces the text and keeps both forecast errors visible.",
+              "guide": "Compare a rising series with one that stays at 150 visits in both months. Keep the forecasts fixed.",
+              "interpretation": "Drift predicts 160 and 170 exactly. Repeating the last value predicts the flat series exactly. The preferred method depends on how visits evolve.",
               "code": "for actual in ([160,170],[150,150]):\n    print(\"Observed:\", actual)\n    for name,pred in [(\"Naïve\",[150,150]),(\"Drift\",[160,170])]:\n        mae = mean(abs(y-p) for y,p in zip(actual,pred))\n        print(f\"{name}: MAE {mae:.1f} visits\")",
               "highlighted": "<span class=\"k\">for</span> <span class=\"n\">actual</span> <span class=\"ow\">in</span> <span class=\"p\">([</span><span class=\"mi\">160</span><span class=\"p\">,</span><span class=\"mi\">170</span><span class=\"p\">],[</span><span class=\"mi\">150</span><span class=\"p\">,</span><span class=\"mi\">150</span><span class=\"p\">]):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Observed:\"</span><span class=\"p\">,</span> <span class=\"n\">actual</span><span class=\"p\">)</span>\n    <span class=\"k\">for</span> <span class=\"n\">name</span><span class=\"p\">,</span><span class=\"n\">pred</span> <span class=\"ow\">in</span> <span class=\"p\">[(</span><span class=\"s2\">\"Naïve\"</span><span class=\"p\">,[</span><span class=\"mi\">150</span><span class=\"p\">,</span><span class=\"mi\">150</span><span class=\"p\">]),(</span><span class=\"s2\">\"Drift\"</span><span class=\"p\">,[</span><span class=\"mi\">160</span><span class=\"p\">,</span><span class=\"mi\">170</span><span class=\"p\">])]:</span>\n        <span class=\"n\">mae</span> <span class=\"o\">=</span> <span class=\"n\">mean</span><span class=\"p\">(</span><span class=\"nb\">abs</span><span class=\"p\">(</span><span class=\"n\">y</span><span class=\"o\">-</span><span class=\"n\">p</span><span class=\"p\">)</span> <span class=\"k\">for</span> <span class=\"n\">y</span><span class=\"p\">,</span><span class=\"n\">p</span> <span class=\"ow\">in</span> <span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">actual</span><span class=\"p\">,</span><span class=\"n\">pred</span><span class=\"p\">))</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span><span class=\"n\">name</span><span class=\"si\">}</span><span class=\"s2\">: MAE </span><span class=\"si\">{</span><span class=\"n\">mae</span><span class=\"si\">:</span><span class=\"s2\">.1f</span><span class=\"si\">}</span><span class=\"s2\"> visits\"</span><span class=\"p\">)</span>",
               "setup": "from statistics import mean",
@@ -143323,7 +142211,8 @@ window.atlasOffline = {
               "also_used_in": [],
               "inputs": [],
               "project_title": "Healthcare",
-              "example_anchor": "code-calc-67"
+              "example_anchor": "code-calc-67",
+              "problem_intro": ""
             }
           ],
           "share_path": "sharable-infographs/data-analysis-graphs/time_series_forecasting.svg",
@@ -144065,24 +142954,13 @@ window.atlasOffline = {
               "title": "Project: Healthcare",
               "problems": [
                 {
-                  "title": "Compare fixed-origin forecasts",
-                  "intro": "Forecast July and August from January–June. Compare mean absolute error (MAE) on the held-out months.",
+                  "title": "Score fixed forecasts against different observed visits",
+                  "intro": "",
                   "groups": [
                     {
                       "section": "python",
                       "example_ids": [
-                        "forecast-holdout-baselines"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "title": "Keep the forecasts fixed and change only the observed visits",
-                  "intro": "The current script uses 149 and 148 for its second scenario. The text uses 150 and 150. This version reproduces the text and keeps both forecast errors visible.",
-                  "groups": [
-                    {
-                      "section": "python",
-                      "example_ids": [
+                        "forecast-holdout-baselines",
                         "calc-67"
                       ]
                     }
@@ -150043,18 +148921,6 @@ window.atlasOffline = {
                 3,
                 4
               ],
-              "example_links": [
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-cluster-stages",
-                  "label": "Two-stage sampling"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-regex-precedence",
-                  "label": "Regex classification"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Regular expressions",
@@ -150536,7 +149402,8 @@ window.atlasOffline = {
                   "Algorithmic complexity explains how the cost grows as the input gets larger.",
                   "A set discards repeated keys and supports membership checks. A list retains order and duplicates, which matter when counting events.",
                   "Type hints let a checker flag incompatible arguments. A value read from a file still needs runtime validation.",
-                  "The 2026 table records 5,006 residents for code 0302. Code 9999 is absent. The lookup returns 5,006 for the first request and None for the second. Returning zero for the missing code would turn an unknown value into an unsupported population count."
+                  "The 2026 table records 5,006 residents for code 0302. Code 9999 is absent. The lookup returns 5,006 for the first request and None for the second. Returning zero for the missing code would turn an unknown value into an unsupported population count.",
+                  "A Cartesian product lists every expected combination so that missing records become visible."
                 ]
               },
               "seo": {
@@ -150891,23 +149758,16 @@ window.atlasOffline = {
                 3,
                 9
               ],
-              "example_links": [
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-cartesian-grid",
-                  "label": "Cartesian products"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-regex-precedence",
-                  "label": "Regex classification"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Profiling",
                   "target": "python-further",
                   "anchor": "python-further--python-performance-profiling"
+                },
+                {
+                  "text": "Cartesian product",
+                  "target": "pandas_advanced",
+                  "anchor": "code-cartesian-grid"
                 }
               ],
               "example_placement": "code",
@@ -151896,18 +150756,6 @@ window.atlasOffline = {
                 "np.random.choice",
                 "rng.choice"
               ],
-              "example_links": [
-                {
-                  "subject": "numpy",
-                  "anchor": "code-choice-probabilities",
-                  "label": "Random choice"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-regex-precedence",
-                  "label": "Regex classification"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "random sampling",
@@ -152176,8 +151024,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Draw a balanced sample by canton",
-                  "problem_intro": "Give each canton one place in the sample. Select one municipality per group from the 2026 snapshot and inspect the first few selections.",
+                  "problem": "Weight a sample with one municipality per canton",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-pandas-sampling-1"
@@ -152803,7 +151651,7 @@ window.atlasOffline = {
                   "title": "Weight one draw per canton by the number it represents",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Weight one draw per canton by the number it represents",
+                  "problem": "Weight a sample with one municipality per canton",
                   "project_id": "project_luxembourg_population",
                   "guide": "The selection code prints probabilities. This extension compares the sample estimate against the known mean across all 100 municipalities.",
                   "interpretation": "The selection code prints probabilities. This extension compares the sample estimate against the known mean across all 100 municipalities.",
@@ -152833,7 +151681,8 @@ window.atlasOffline = {
                     "sample_data/population_annual.csv"
                   ],
                   "project_title": "Luxembourg Population",
-                  "example_anchor": "code-calc-36"
+                  "example_anchor": "code-calc-36",
+                  "problem_intro": ""
                 }
               ],
               "share_path": "sharable-infographs/tools-graphs/pandas_sampling.svg",
@@ -153333,9 +152182,10 @@ window.atlasOffline = {
                   "title": "Sampling within groups",
                   "body": "<p>A total needs all municipalities. A sample can instead represent each canton with one observation. Compare selection probabilities in <a href=\"#sampling_methods\">sampling methods</a> before estimating a national mean.</p>",
                   "example_ids": [
-                    "lu-pandas-sampling-1",
                     "lu-pandas-sampling-4",
-                    "lu-pandas-sampling-5"
+                    "lu-pandas-sampling-5",
+                    "lu-pandas-sampling-1",
+                    "calc-36"
                   ]
                 }
               ],
@@ -153346,28 +152196,6 @@ window.atlasOffline = {
                 "random.sample",
                 "remove_unused_categories",
                 "isin"
-              ],
-              "example_links": [
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-strata-allocation",
-                  "label": "Stratified allocation"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-cluster-stages",
-                  "label": "Two-stage sampling"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-sample-weights",
-                  "label": "Weighted sampling"
-                },
-                {
-                  "subject": "pandas_sampling",
-                  "anchor": "code-systematic-interval",
-                  "label": "Systematic sampling"
-                }
               ],
               "inline_links": [
                 {
@@ -153466,13 +152294,14 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Draw a balanced sample by canton",
-                      "intro": "Give each canton one place in the sample. Select one municipality per group from the 2026 snapshot and inspect the first few selections.",
+                      "title": "Weight a sample with one municipality per canton",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "lu-pandas-sampling-1"
+                            "lu-pandas-sampling-1",
+                            "calc-36"
                           ]
                         }
                       ]
@@ -153533,18 +152362,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "pandas-canton-totals"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Weight one draw per canton by the number it represents",
-                      "intro": "The selection code prints probabilities. This extension compares the sample estimate against the known mean across all 100 municipalities.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "calc-36"
                           ]
                         }
                       ]
@@ -154796,33 +153613,6 @@ window.atlasOffline = {
                 "expand_grid",
                 "crosstab",
                 "corr"
-              ],
-              "example_links": [
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-cartesian-grid",
-                  "label": "Cartesian products"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-regex-precedence",
-                  "label": "Regex classification"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-group-median-imputation",
-                  "label": "Group median imputation"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-crosstab-shares",
-                  "label": "Cross-tabulation"
-                },
-                {
-                  "subject": "pandas_advanced",
-                  "anchor": "code-correlation-matrix",
-                  "label": "Correlation matrix"
-                }
               ],
               "inline_links": [
                 {
@@ -156279,8 +155069,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check the STATEC population CSV",
-                  "problem_intro": "Read the dataflow identifier and row count from luxembourg_population.csv, the saved SDMX-CSV extract supplied with the Atlas.",
+                  "problem": "Check the coverage of the STATEC dataflow",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-web-api-data-import-1"
@@ -156388,8 +155178,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Count areas and years in STATEC DF_X021",
-                  "problem_intro": "Use the same CSV to count unique areas and reference years before selecting municipalities.",
+                  "problem": "Check the coverage of the STATEC dataflow",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-web-api-data-import-from-population-open-data-sdmx"
@@ -156550,7 +155340,8 @@ window.atlasOffline = {
                   "When importing official statistics with SDMX, keep the full series key, unit and status flags alongside each observation.",
                   "FastAPI exposes a Python function through an HTTP endpoint.",
                   "FastAPI can expose a calculation through an HTTP endpoint. Rejecting invalid input before the calculation keeps an invalid request distinct from an empty result.",
-                  "Consider two successful downloads of a population table. In a test copy, remove OBS_VALUE while preserving the other headers. Both responses have HTTP status 200. Only the complete one passes the required-column check. Reject the incomplete table before calculating totals. A successful transfer alone says nothing about whether the values are usable."
+                  "Consider two successful downloads of a population table. In a test copy, remove OBS_VALUE while preserving the other headers. Both responses have HTTP status 200. Only the complete one passes the required-column check. Reject the incomplete table before calculating totals. A successful transfer alone says nothing about whether the values are usable.",
+                  "After extracting a heading, compare how tokenisers handle punctuation before counting words."
                 ]
               },
               "seo": {
@@ -157085,22 +155876,10 @@ window.atlasOffline = {
                   "example_ids": [
                     "api-html",
                     "html-select-headings",
+                    "lu-web-api-data-import-2",
                     "lu-web-api-data-import-1",
-                    "lu-web-api-data-import-from-population-open-data-sdmx",
-                    "lu-web-api-data-import-2"
+                    "lu-web-api-data-import-from-population-open-data-sdmx"
                   ]
-                }
-              ],
-              "example_links": [
-                {
-                  "subject": "web_api_data_import",
-                  "anchor": "code-html-select-headings",
-                  "label": "HTML extraction"
-                },
-                {
-                  "subject": "natural_language_processing",
-                  "anchor": "code-tokenization-punctuation",
-                  "label": "Tokenisation"
                 }
               ],
               "inline_links": [
@@ -157111,6 +155890,11 @@ window.atlasOffline = {
                 {
                   "text": "importing official statistics with SDMX",
                   "target": "import_sdmx"
+                },
+                {
+                  "text": "compare how tokenisers handle punctuation",
+                  "target": "natural_language_processing",
+                  "anchor": "code-tokenization-punctuation"
                 }
               ],
               "example_placement": "code",
@@ -157290,13 +156074,14 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Check the STATEC population CSV",
-                      "intro": "Read the dataflow identifier and row count from luxembourg_population.csv, the saved SDMX-CSV extract supplied with the Atlas.",
+                      "title": "Check the coverage of the STATEC dataflow",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "lu-web-api-data-import-1"
+                            "lu-web-api-data-import-1",
+                            "lu-web-api-data-import-from-population-open-data-sdmx"
                           ]
                         }
                       ]
@@ -157309,18 +156094,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "lu-web-api-data-import-2"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Count areas and years in STATEC DF_X021",
-                      "intro": "Use the same CSV to count unique areas and reference years before selecting municipalities.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-web-api-data-import-from-population-open-data-sdmx"
                           ]
                         }
                       ]
@@ -159074,53 +157847,6 @@ window.atlasOffline = {
                 "col_wrap",
                 "set_titles"
               ],
-              "example_links": [
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-compare-categorical-estimates",
-                  "label": "Counts and means"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-histogram-density",
-                  "label": "Histogram and density"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-scatter-facets",
-                  "label": "Faceted scatter plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-boxplot-facets",
-                  "label": "Grouped box plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-scatter-groups",
-                  "label": "Scatter plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-pair-grid",
-                  "label": "Pair plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-heatmap-denominators",
-                  "label": "Heatmaps"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-line-facets",
-                  "label": "Faceted line plots"
-                },
-                {
-                  "subject": "matplotlib_seaborn",
-                  "anchor": "code-point-facets",
-                  "label": "Point estimates"
-                }
-              ],
               "plot_gallery": {
                 "role": "shortcut",
                 "target": "python-plot-gallery"
@@ -159530,8 +158256,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Measure the linear association",
-                  "problem_intro": "How strong is the linear association between the 2025 population and the 2026 gain in residents?",
+                  "problem": "Compare linear and rank correlation for municipal growth",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-scipy-1"
@@ -159746,8 +158472,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare ranks and linear association",
-                  "problem_intro": "Compare Pearson’s correlation of starting size and gain with Spearman’s correlation of their ranks. What changes when magnitudes become positions?",
+                  "problem": "Compare linear and rank correlation for municipal growth",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-scipy-4"
@@ -160362,13 +159088,6 @@ window.atlasOffline = {
                 "ppf",
                 "inverse cumulative distribution function"
               ],
-              "example_links": [
-                {
-                  "subject": "scipy",
-                  "anchor": "code-normal-quantiles",
-                  "label": "Inverse CDF"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "correlation",
@@ -160472,13 +159191,14 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Measure the linear association",
-                      "intro": "How strong is the linear association between the 2025 population and the 2026 gain in residents?",
+                      "title": "Compare linear and rank correlation for municipal growth",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "lu-scipy-1"
+                            "lu-scipy-1",
+                            "lu-scipy-4"
                           ]
                         }
                       ]
@@ -160503,18 +159223,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "lu-scipy-3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare ranks and linear association",
-                      "intro": "Compare Pearson’s correlation of starting size and gain with Spearman’s correlation of their ranks. What changes when magnitudes become positions?",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-scipy-4"
                           ]
                         }
                       ]
@@ -160637,8 +159345,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Fit a model with an intercept",
-                  "problem_intro": "Predict the gain in residents from the 2025 starting population. Add a constant term and inspect the intercept and slope separately.",
+                  "problem": "Check the slope and residuals of the municipal gain model",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-statsmodels-1"
@@ -160722,8 +159430,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Plots",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Check the regression residuals",
-                  "problem_intro": "Plot the errors of the population–gain regression against its fitted values. Does the spread change as the predicted gain increases?",
+                  "problem": "Check the slope and residuals of the municipal gain model",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -160854,8 +159562,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read uncertainty around a slope",
-                  "problem_intro": "How uncertain is the estimated relationship between starting size and gain? Calculate the 95% interval with HC3 standard errors to allow for unequal variance.",
+                  "problem": "Check the slope and residuals of the municipal gain model",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-statsmodels-4"
@@ -161487,13 +160195,6 @@ window.atlasOffline = {
                 "resid",
                 "params"
               ],
-              "example_links": [
-                {
-                  "subject": "statsmodels",
-                  "anchor": "code-ols-residuals",
-                  "label": "OLS residuals"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "Generalised linear models",
@@ -161569,25 +160270,20 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Fit a model with an intercept",
-                      "intro": "Predict the gain in residents from the 2025 starting population. Add a constant term and inspect the intercept and slope separately.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-statsmodels-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Check the regression residuals",
-                      "intro": "Plot the errors of the population–gain regression against its fitted values. Does the spread change as the predicted gain increases?",
+                      "title": "Check the slope and residuals of the municipal gain model",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "plot",
                           "example_ids": [
                             "lu-statsmodels-2"
+                          ]
+                        },
+                        {
+                          "section": "python",
+                          "example_ids": [
+                            "lu-statsmodels-1",
+                            "lu-statsmodels-4"
                           ]
                         }
                       ]
@@ -161600,18 +160296,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "lu-statsmodels-3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Read uncertainty around a slope",
-                      "intro": "How uncertain is the estimated relationship between starting size and gain? Calculate the 95% interval with HC3 standard errors to allow for unequal variance.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "lu-statsmodels-4"
                           ]
                         }
                       ]
@@ -162212,8 +160896,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_healthcare",
-                  "problem": "Compare a decision tree and a random forest by ROC AUC",
-                  "problem_intro": "Fit a single tree and a forest of the same maximum depth on 750 simulated discharges. Rank the same 250 held-out records by estimated return probability.",
+                  "problem": "Compare a tree and a forest on the same held-out discharges",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare"
                 },
@@ -162300,7 +160984,7 @@ window.atlasOffline = {
                   "title": "Compare errors on the same held-out discharges",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Compare errors on the same held-out discharges",
+                  "problem": "Compare a tree and a forest on the same held-out discharges",
                   "project_id": "project_healthcare",
                   "guide": "At a fixed 0.50 threshold, the forest alone was correct on three discharges and the tree alone on none. Three disagreements give little evidence of a difference in error rates.",
                   "interpretation": "At a fixed 0.50 threshold, the forest alone was correct on three discharges and the tree alone on none. Three disagreements give little evidence of a difference in error rates.",
@@ -162328,7 +161012,8 @@ window.atlasOffline = {
                   ],
                   "saved_text": "Test rows 250\nOnly forest correct 3\nOnly tree correct 0\nExact p = 0.2500",
                   "project_title": "Healthcare",
-                  "example_anchor": "code-test-b24"
+                  "example_anchor": "code-test-b24",
+                  "problem_intro": ""
                 }
               ],
               "share_path": "sharable-infographs/tools-graphs/scikit_learn.svg",
@@ -162353,7 +161038,8 @@ window.atlasOffline = {
               "explanation": {
                 "summary": "Pass the complete pipeline to cross-validation so that every fold learns its transformations independently.",
                 "paragraphs": [
-                  "GridSearchCV evaluates every specified combination. RandomizedSearchCV samples a fixed number of candidates. Use the same scoring rule and folds for both, then evaluate the selected model on data held out from the search."
+                  "GridSearchCV evaluates every specified combination. RandomizedSearchCV samples a fixed number of candidates. Use the same scoring rule and folds for both, then evaluate the selected model on data held out from the search.",
+                  "Compare the assignments from six clustering methods on the same simulated observations to see how cluster shape affects the result."
                 ]
               },
               "seo": {
@@ -162736,32 +161422,15 @@ window.atlasOffline = {
                   "settings": "?exercise=8#analyse"
                 }
               ],
-              "example_links": [
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-forest-scores",
-                  "label": "Random forests"
-                },
-                {
-                  "subject": "classification_thresholds_roc",
-                  "anchor": "code-roc-threshold-metrics",
-                  "label": "ROC thresholds"
-                },
-                {
-                  "subject": "scikit_learn",
-                  "anchor": "code-search-hyperparameters",
-                  "label": "Hyperparameter search"
-                },
-                {
-                  "subject": "clustering",
-                  "anchor": "code-clustering-grid",
-                  "label": "Plot cluster assignments"
-                }
-              ],
               "inline_links": [
                 {
                   "text": "cross-validation",
                   "target": "training_validation_testing"
+                },
+                {
+                  "text": "the assignments from six clustering methods",
+                  "target": "clustering",
+                  "anchor": "code-clustering-grid"
                 }
               ],
               "demo_context": [
@@ -162941,13 +161610,14 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Compare a decision tree and a random forest by ROC AUC",
-                      "intro": "Fit a single tree and a forest of the same maximum depth on 750 simulated discharges. Rank the same 250 held-out records by estimated return probability.",
+                      "title": "Compare a tree and a forest on the same held-out discharges",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "forest-scores"
+                            "forest-scores",
+                            "test-b24"
                           ]
                         }
                       ]
@@ -162960,18 +161630,6 @@ window.atlasOffline = {
                           "section": "python",
                           "example_ids": [
                             "search-hyperparameters"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare errors on the same held-out discharges",
-                      "intro": "At a fixed 0.50 threshold, the forest alone was correct on three discharges and the tree alone on none. Three disagreements give little evidence of a difference in error rates.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "test-b24"
                           ]
                         }
                       ]
@@ -163733,13 +162391,6 @@ window.atlasOffline = {
               "workflow_stages": [
                 7,
                 9
-              ],
-              "example_links": [
-                {
-                  "subject": "python_package_development",
-                  "anchor": "code-test-sampling",
-                  "label": "Sampling tests"
-                }
               ],
               "inline_links": [
                 {
@@ -169147,8 +167798,8 @@ window.atlasOffline = {
                 "required_files": [],
                 "panel_label": "More Python examples",
                 "project_id": null,
-                "problem": "DuckDB SQL and Pandas groupby",
-                "problem_intro": "Calculate the mean age by region twice, then use a pandas assertion to check that the results agree.",
+                "problem": "Verify regional averages in DuckDB and pandas",
+                "problem_intro": "",
                 "case_intro": "",
                 "example_anchor": "code-duckdb-python",
                 "browser_blockers": [],
@@ -169363,8 +168014,8 @@ window.atlasOffline = {
                 ],
                 "panel_label": "More SQL examples",
                 "project_id": null,
-                "problem": "Mean age by region",
-                "problem_intro": "Run SQL to calculate the mean age for each region.",
+                "problem": "Verify regional averages in DuckDB and pandas",
+                "problem_intro": "",
                 "case_intro": "",
                 "example_anchor": "code-duckdb-patients"
               }
@@ -169901,9 +168552,7 @@ window.atlasOffline = {
               {
                 "title": "DuckDB SQL and Pandas groupby",
                 "body": "<p>For one average on a DataFrame you already have, Pandas keeps things simple. DuckDB earns its place when the next step joins those rows to a Parquet file or reuses a SQL query.</p><p>Both methods give North 35.00 years and South 55.00 years. In Pandas, <code>dropna=False</code> keeps missing group keys as SQL does. The final assertion checks that the two results agree. Four records show equivalence, not speed.</p><p>A <a href=\"#pandas_sampling\">row selection</a> made before grouping changes the observations behind the average.</p>",
-                "example_ids": [
-                  "duckdb-python"
-                ]
+                "example_ids": []
               },
               {
                 "title": "DuckDB-Wasm in the browser",
@@ -169911,6 +168560,7 @@ window.atlasOffline = {
                 "anchor": "duckdb-wasm",
                 "menu_title": "DuckDB-Wasm",
                 "example_ids": [
+                  "duckdb-python",
                   "duckdb-patients"
                 ],
                 "graphic": {
@@ -170291,21 +168941,15 @@ window.atlasOffline = {
                 "title": "General examples",
                 "problems": [
                   {
-                    "title": "DuckDB SQL and Pandas groupby",
-                    "intro": "Calculate the mean age by region twice, then use a pandas assertion to check that the results agree.",
+                    "title": "Verify regional averages in DuckDB and pandas",
+                    "intro": "",
                     "groups": [
                       {
                         "section": "python",
                         "example_ids": [
                           "duckdb-python"
                         ]
-                      }
-                    ]
-                  },
-                  {
-                    "title": "Mean age by region",
-                    "intro": "Run SQL to calculate the mean age for each region.",
-                    "groups": [
+                      },
                       {
                         "section": "sql",
                         "example_ids": [
@@ -172071,9 +170715,9 @@ window.atlasOffline = {
                 {
                   "id": "lu-git-fundamentals-1",
                   "title": "Inspect a population data revision",
-                  "language": "Shell",
-                  "code": "git status --short\ngit diff -- data/rows.json\ngit log -3 --oneline -- analyse.ipynb\n# A saved two-line revision check\nprintf 'Earlier revision: 2025 = 681973\\nCurrent revision: 2026 = 690959\\n'",
-                  "highlighted": "<span class=\"n\">git</span> <span class=\"n\">status</span> <span class=\"o\">--</span><span class=\"n\">short</span>\n<span class=\"n\">git</span> <span class=\"n\">diff</span> <span class=\"o\">--</span> <span class=\"n\">data</span><span class=\"o\">/</span><span class=\"n\">rows</span><span class=\"o\">.</span><span class=\"n\">json</span>\n<span class=\"n\">git</span> <span class=\"n\">log</span> <span class=\"o\">-</span><span class=\"mi\">3</span> <span class=\"o\">--</span><span class=\"n\">oneline</span> <span class=\"o\">--</span> <span class=\"n\">analyse</span><span class=\"o\">.</span><span class=\"n\">ipynb</span>\n<span class=\"c1\"># A saved two-line revision check</span>\n<span class=\"n\">printf</span> <span class=\"s1\">'Earlier revision: 2025 = 681973</span><span class=\"se\">\\n</span><span class=\"s1\">Current revision: 2026 = 690959</span><span class=\"se\">\\n</span><span class=\"s1\">'</span>",
+                  "language": "Git",
+                  "code": "git status --short\ngit diff -- data/rows.json\ngit log -3 --oneline -- analyse.ipynb",
+                  "highlighted": "git status --short\ngit diff -- data/rows.json\ngit log -3 --oneline -- analyse.ipynb",
                   "guide": "Compare the working population file with its last commit. The notebook and revision history are illustrative.",
                   "interpretation": "The population rose by 8,986. The two totals come from the file versions, while the path filter excludes commits that only changed the data.",
                   "section": "git",
@@ -172085,20 +170729,19 @@ window.atlasOffline = {
                       "url": "https://git-scm.com/docs/git-diff"
                     }
                   ],
-                  "panel_label": "Shell",
+                  "panel_label": "Git",
                   "project_id": "project_luxembourg_population",
                   "problem": "Inspect a population data revision",
                   "problem_intro": "Compare the working population file with its last commit. The notebook and revision history are illustrative.",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-git-fundamentals-1",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nOn main\n M data/rows.json\ndata/rows.json\n− [2025,681973]\n+ [2026,690959]\nPopulation change  8,986\n916e4dd  Notebook revision 3\nedd4b8e  Notebook revision 2\n6618a6e  Notebook revision 1",
+                  "browser_runnable": true,
+                  "saved_text": "On main\n M data/rows.json\ndata/rows.json\n− [2025,681973]\n+ [2026,690959]\nPopulation change  8,986\n916e4dd  Notebook revision 3\nedd4b8e  Notebook revision 2\n6618a6e  Notebook revision 1",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#lu-git-fundamentals-1",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 1,
@@ -172109,13 +170752,15 @@ window.atlasOffline = {
                       "916e4dd  Notebook revision 3\nedd4b8e  Notebook revision 2\n6618a6e  Notebook revision 1"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git status --short\ngit diff -- data/rows.json\ngit log -3 --oneline -- analyse.ipynb\n# A saved two-line revision check\nprintf 'Earlier revision: 2025 = 681973\\nCurrent revision: 2026 = 690959\\n'"
                 },
                 {
                   "title": "Initialize a repository",
-                  "language": "Shell",
-                  "code": "cd my_project\ngit init -b main\ngit config user.name \"Your Name\"\ngit config user.email \"you@example.com\"\necho \"Repository status:\"\ngit status",
-                  "highlighted": "<span class=\"nb\">cd</span><span class=\"w\"> </span>my_project\ngit<span class=\"w\"> </span>init<span class=\"w\"> </span>-b<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>config<span class=\"w\"> </span>user.name<span class=\"w\"> </span><span class=\"s2\">\"Your Name\"</span>\ngit<span class=\"w\"> </span>config<span class=\"w\"> </span>user.email<span class=\"w\"> </span><span class=\"s2\">\"you@example.com\"</span>\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Repository status:\"</span>\ngit<span class=\"w\"> </span>status\n",
+                  "language": "Git",
+                  "code": "git init -b main\ngit config user.name \"Your Name\"\ngit config user.email \"you@example.com\"\ngit status",
+                  "highlighted": "git init -b main\ngit config user.name \"Your Name\"\ngit config user.email \"you@example.com\"\ngit status",
                   "docs": [
                     {
                       "name": "git init (Git)",
@@ -172135,20 +170780,19 @@ window.atlasOffline = {
                   "guide": "Create a repository called my_project with a local identity.",
                   "demo_role": "additional",
                   "dataset_label": "Local analysis repository",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-417",
                   "project_id": null,
                   "problem": "Initialize a repository",
                   "problem_intro": "Create a repository called my_project with a local identity.",
                   "case_intro": "",
                   "example_anchor": "code-existing-417",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nInitialised main\nuser.name  Your Name\nuser.email  you@example.com\nOn main\nWorking tree clean",
+                  "browser_runnable": true,
+                  "saved_text": "Initialised main\nuser.name  Your Name\nuser.email  you@example.com\nOn main\nWorking tree clean",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-417",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 2,
@@ -172160,13 +170804,15 @@ window.atlasOffline = {
                       "On main\nWorking tree clean"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "cd my_project\ngit init -b main\ngit config user.name \"Your Name\"\ngit config user.email \"you@example.com\"\necho \"Repository status:\"\ngit status"
                 },
                 {
                   "title": "Stage and commit",
-                  "language": "Shell",
-                  "code": "# In a new demonstration repository\nprintf 'year = 2025\\n' > analysis.py\ngit add analysis.py\nprintf 'year = 2026\\n' > analysis.py\ngit diff --staged\ngit diff",
-                  "highlighted": "<span class=\"c1\"># In a new demonstration repository</span>\n<span class=\"n\">printf</span> <span class=\"s1\">'year = 2025</span><span class=\"se\">\\n</span><span class=\"s1\">'</span> <span class=\"o\">&gt;</span> <span class=\"n\">analysis</span><span class=\"o\">.</span><span class=\"n\">py</span>\n<span class=\"n\">git</span> <span class=\"n\">add</span> <span class=\"n\">analysis</span><span class=\"o\">.</span><span class=\"n\">py</span>\n<span class=\"n\">printf</span> <span class=\"s1\">'year = 2026</span><span class=\"se\">\\n</span><span class=\"s1\">'</span> <span class=\"o\">&gt;</span> <span class=\"n\">analysis</span><span class=\"o\">.</span><span class=\"n\">py</span>\n<span class=\"n\">git</span> <span class=\"n\">diff</span> <span class=\"o\">--</span><span class=\"n\">staged</span>\n<span class=\"n\">git</span> <span class=\"n\">diff</span>",
+                  "language": "Git",
+                  "code": "echo \"year = 2025\" > analysis.py\ngit add analysis.py\necho \"year = 2026\" > analysis.py\ngit diff --staged\ngit diff\ngit commit -m \"Save the staged year\"\ngit status",
+                  "highlighted": "echo \"year = 2025\" &gt; analysis.py\ngit add analysis.py\necho \"year = 2026\" &gt; analysis.py\ngit diff --staged\ngit diff\ngit commit -m \"Save the staged year\"\ngit status",
                   "docs": [
                     {
                       "name": "git status (Git)",
@@ -172190,20 +170836,19 @@ window.atlasOffline = {
                   "guide": "Stage 2025, edit the working year and commit. Try changing the second year.",
                   "demo_role": "additional",
                   "dataset_label": "Local analysis repository",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-418",
                   "project_id": null,
                   "problem": "Stage and commit",
                   "problem_intro": "Stage 2025, edit the working year and commit. Try changing the second year.",
                   "case_intro": "",
                   "example_anchor": "code-existing-418",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nUpdated analysis.py\nStaged analysis.py\nUpdated analysis.py\nanalysis.py\n+ year = 2025\nanalysis.py\n− year = 2025\n+ year = 2026\n581dcf6  Save the staged year · 0 parent(s)\nOn main\n M analysis.py",
+                  "browser_runnable": true,
+                  "saved_text": "Updated analysis.py\nStaged analysis.py\nUpdated analysis.py\nanalysis.py\n+ year = 2025\nanalysis.py\n− year = 2025\n+ year = 2026\n581dcf6  Save the staged year · 0 parent(s)\nOn main\n M analysis.py",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-418",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 3,
@@ -172218,13 +170863,15 @@ window.atlasOffline = {
                       "On main\n M analysis.py"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "# In a new demonstration repository\nprintf 'year = 2025\\n' > analysis.py\ngit add analysis.py\nprintf 'year = 2026\\n' > analysis.py\ngit diff --staged\ngit diff"
                 },
                 {
                   "title": "Inspect history and differences",
-                  "language": "Shell",
-                  "code": "echo \"Commit history:\"\ngit log --oneline\ngit log --oneline -- analysis.py\ngit diff\ngit diff --staged\ngit show HEAD\ngit diff HEAD~1 HEAD",
-                  "highlighted": "<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Commit history:\"</span>\ngit<span class=\"w\"> </span>log<span class=\"w\"> </span>--oneline\ngit<span class=\"w\"> </span>log<span class=\"w\"> </span>--oneline<span class=\"w\"> </span>--<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>diff\ngit<span class=\"w\"> </span>diff<span class=\"w\"> </span>--staged\ngit<span class=\"w\"> </span>show<span class=\"w\"> </span>HEAD\ngit<span class=\"w\"> </span>diff<span class=\"w\"> </span>HEAD~1<span class=\"w\"> </span>HEAD\n",
+                  "language": "Git",
+                  "code": "git log --oneline\ngit log --oneline -- analysis.py\ngit diff\ngit diff --staged\ngit show HEAD\ngit diff HEAD~1 HEAD",
+                  "highlighted": "git log --oneline\ngit log --oneline -- analysis.py\ngit diff\ngit diff --staged\ngit show HEAD\ngit diff HEAD~1 HEAD",
                   "docs": [
                     {
                       "name": "git log (Git)",
@@ -172244,20 +170891,19 @@ window.atlasOffline = {
                   "guide": "Inspect three commits and compare HEAD, the index and the working file.",
                   "demo_role": "additional",
                   "dataset_label": "Local analysis repository",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-419",
                   "project_id": null,
                   "problem": "Inspect history and differences",
                   "problem_intro": "Inspect three commits and compare HEAD, the index and the working file.",
                   "case_intro": "",
                   "example_anchor": "code-existing-419",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nbeaa8f4  Add notes\n3a49dd8  Update analysis\n6c56120  Create analysis\n3a49dd8  Update analysis\n6c56120  Create analysis\nanalysis.py\n− year = 2026\n+ year = 2027\nanalysis.py\n− year = 2025\n+ year = 2026\nbeaa8f4  Add notes\nnotes.txt\n+ Notes\nnotes.txt\n+ Notes",
+                  "browser_runnable": true,
+                  "saved_text": "beaa8f4  Add notes\n3a49dd8  Update analysis\n6c56120  Create analysis\n3a49dd8  Update analysis\n6c56120  Create analysis\nanalysis.py\n− year = 2026\n+ year = 2027\nanalysis.py\n− year = 2025\n+ year = 2026\nbeaa8f4  Add notes\nnotes.txt\n+ Notes\nnotes.txt\n+ Notes",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-419",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 4,
@@ -172271,13 +170917,15 @@ window.atlasOffline = {
                       "notes.txt\n+ Notes"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "echo \"Commit history:\"\ngit log --oneline\ngit log --oneline -- analysis.py\ngit diff\ngit diff --staged\ngit show HEAD\ngit diff HEAD~1 HEAD"
                 },
                 {
                   "title": "Restore or undo changes",
-                  "language": "Shell",
-                  "code": "# Unstage but keep the file edits\ngit restore --staged analysis.py\n# Discard unstaged tracked edits\n# git restore analysis.py\n# Undo a commit with a new commit\n# git revert HEAD\n# Move branch back, keep edits staged\n# git reset --soft HEAD~1\necho \"Working tree:\"\ngit status",
-                  "highlighted": "<span class=\"c1\"># Unstage but keep the file edits</span>\ngit<span class=\"w\"> </span>restore<span class=\"w\"> </span>--staged<span class=\"w\"> </span>analysis.py\n<span class=\"c1\"># Discard unstaged tracked edits</span>\n<span class=\"c1\"># git restore analysis.py</span>\n<span class=\"c1\"># Undo a commit with a new commit</span>\n<span class=\"c1\"># git revert HEAD</span>\n<span class=\"c1\"># Move branch back, keep edits staged</span>\n<span class=\"c1\"># git reset --soft HEAD~1</span>\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Working tree:\"</span>\ngit<span class=\"w\"> </span>status\n",
+                  "language": "Git",
+                  "code": "git status\ngit restore --staged analysis.py\ngit status\ngit diff",
+                  "highlighted": "git status\ngit restore --staged analysis.py\ngit status\ngit diff",
                   "docs": [
                     {
                       "name": "git restore (Git)",
@@ -172301,20 +170949,19 @@ window.atlasOffline = {
                   "guide": "Unstage the new year and check that the edit survives.",
                   "demo_role": "additional",
                   "dataset_label": "Local analysis repository",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-420",
                   "project_id": null,
                   "problem": "Restore or undo changes",
                   "problem_intro": "Unstage the new year and check that the edit survives.",
                   "case_intro": "",
                   "example_anchor": "code-existing-420",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nOn main\nM  analysis.py\nUnstaged analysis.py · working file retained\nOn main\n M analysis.py\nanalysis.py\n− year = 2025\n+ year = 2026",
+                  "browser_runnable": true,
+                  "saved_text": "On main\nM  analysis.py\nUnstaged analysis.py · working file retained\nOn main\n M analysis.py\nanalysis.py\n− year = 2025\n+ year = 2026",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-420",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 5,
@@ -172326,13 +170973,15 @@ window.atlasOffline = {
                       "analysis.py\n− year = 2025\n+ year = 2026"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "# Unstage but keep the file edits\ngit restore --staged analysis.py\n# Discard unstaged tracked edits\n# git restore analysis.py\n# Undo a commit with a new commit\n# git revert HEAD\n# Move branch back, keep edits staged\n# git reset --soft HEAD~1\necho \"Working tree:\"\ngit status"
                 },
                 {
                   "title": "Ignore generated or sensitive files",
-                  "language": "Shell",
-                  "code": "work=$(mktemp -d) && cd \"$work\" || exit 1\ngit init -q\nprintf '%s\\n' '.venv/' '.env' 'data/private/' '*.pyc' > .gitignore\ngit check-ignore -v .venv/example .env data/private/patients.csv\ngit check-ignore -v analysis.py || echo \"analysis.py is visible\"",
-                  "highlighted": "<span class=\"nv\">work</span><span class=\"o\">=</span><span class=\"k\">$(</span>mktemp<span class=\"w\"> </span>-d<span class=\"k\">)</span><span class=\"w\"> </span><span class=\"o\">&amp;&amp;</span><span class=\"w\"> </span><span class=\"nb\">cd</span><span class=\"w\"> </span><span class=\"s2\">\"</span><span class=\"nv\">$work</span><span class=\"s2\">\"</span><span class=\"w\"> </span><span class=\"o\">||</span><span class=\"w\"> </span><span class=\"nb\">exit</span><span class=\"w\"> </span><span class=\"m\">1</span>\ngit<span class=\"w\"> </span>init<span class=\"w\"> </span>-q\n<span class=\"nb\">printf</span><span class=\"w\"> </span><span class=\"s1\">'%s\\n'</span><span class=\"w\"> </span><span class=\"s1\">'.venv/'</span><span class=\"w\"> </span><span class=\"s1\">'.env'</span><span class=\"w\"> </span><span class=\"s1\">'data/private/'</span><span class=\"w\"> </span><span class=\"s1\">'*.pyc'</span><span class=\"w\"> </span>&gt;<span class=\"w\"> </span>.gitignore\ngit<span class=\"w\"> </span>check-ignore<span class=\"w\"> </span>-v<span class=\"w\"> </span>.venv/example<span class=\"w\"> </span>.env<span class=\"w\"> </span>data/private/patients.csv\ngit<span class=\"w\"> </span>check-ignore<span class=\"w\"> </span>-v<span class=\"w\"> </span>analysis.py<span class=\"w\"> </span><span class=\"o\">||</span><span class=\"w\"> </span><span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"analysis.py is visible\"</span>",
+                  "language": "Git",
+                  "code": "printf '%s\\n' '.venv/' '.env' 'data/private/' '*.pyc' > .gitignore\ngit check-ignore -v .venv/example .env data/private/patients.csv cache.pyc analysis.py",
+                  "highlighted": "printf '%s\\n' '.venv/' '.env' 'data/private/' '*.pyc' &gt; .gitignore\ngit check-ignore -v .venv/example .env data/private/patients.csv cache.pyc analysis.py",
                   "docs": [
                     {
                       "name": "gitignore (Git)",
@@ -172348,20 +170997,19 @@ window.atlasOffline = {
                   "guide": "Test ignore rules on synthetic paths in a fresh repository.",
                   "demo_role": "additional",
                   "dataset_label": "Local analysis repository",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-421",
                   "project_id": null,
                   "problem": "Ignore generated or sensitive files",
                   "problem_intro": "Test ignore rules on synthetic paths in a fresh repository.",
                   "case_intro": "",
                   "example_anchor": "code-existing-421",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\n.venv/  .env  data/private/  *.pyc\nIgnored  .venv/example\nIgnored  .env\nIgnored  data/private/patients.csv\nIgnored  cache.pyc\nVisible  analysis.py",
+                  "browser_runnable": true,
+                  "saved_text": ".venv/  .env  data/private/  *.pyc\nIgnored  .venv/example\nIgnored  .env\nIgnored  data/private/patients.csv\nIgnored  cache.pyc\nVisible  analysis.py",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-421",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 6,
@@ -172371,7 +171019,9 @@ window.atlasOffline = {
                       "Ignored  .venv/example\nIgnored  .env\nIgnored  data/private/patients.csv\nIgnored  cache.pyc\nVisible  analysis.py"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "work=$(mktemp -d) && cd \"$work\" || exit 1\ngit init -q\nprintf '%s\\n' '.venv/' '.env' 'data/private/' '*.pyc' > .gitignore\ngit check-ignore -v .venv/example .env data/private/patients.csv\ngit check-ignore -v analysis.py || echo \"analysis.py is visible\""
                 }
               ],
               "share_path": "sharable-infographs/tools-graphs/git_fundamentals.svg",
@@ -173010,9 +171660,9 @@ window.atlasOffline = {
                 {
                   "id": "lu-git-intermediate-1",
                   "title": "Compare a report branch with main",
-                  "language": "Shell",
+                  "language": "Git",
                   "code": "git diff main...HEAD -- present.qmd source/measure.js\ngit log main..HEAD --oneline",
-                  "highlighted": "git<span class=\"w\"> </span>diff<span class=\"w\"> </span>main...HEAD<span class=\"w\"> </span>--<span class=\"w\"> </span>present.qmd<span class=\"w\"> </span>source/measure.js\ngit<span class=\"w\"> </span>log<span class=\"w\"> </span>main..HEAD<span class=\"w\"> </span>--oneline",
+                  "highlighted": "git diff main...HEAD -- present.qmd source/measure.js\ngit log main..HEAD --oneline",
                   "guide": "Compare a report and a measure with their common ancestor. The lab uses a small report fixture.",
                   "interpretation": "The report branch changed two files. An independent notes commit on main is outside the feature diff.",
                   "section": "git",
@@ -173024,20 +171674,19 @@ window.atlasOffline = {
                       "url": "https://git-scm.com/docs/git-diff"
                     }
                   ],
-                  "panel_label": "Shell",
+                  "panel_label": "Git",
                   "project_id": "project_luxembourg_population",
                   "problem": "Compare a report branch with main",
                   "problem_intro": "Compare a report and a measure with their common ancestor. The lab uses a small report fixture.",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-git-intermediate-1",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nCommon base  6880a1f\npresent.qmd\n− Year: 2025\n+ Year: 2026\nsource/measure.js\n− const year = 2025\n+ const year = 2026\n8382994  Report 2026",
+                  "browser_runnable": true,
+                  "saved_text": "Common base  6880a1f\npresent.qmd\n− Year: 2025\n+ Year: 2026\nsource/measure.js\n− const year = 2025\n+ const year = 2026\n8382994  Report 2026",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#lu-git-intermediate-1",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 7,
@@ -173047,13 +171696,15 @@ window.atlasOffline = {
                       "8382994  Report 2026"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git diff main...HEAD -- present.qmd source/measure.js\ngit log main..HEAD --oneline"
                 },
                 {
                   "title": "Create and switch branches",
-                  "language": "Shell",
-                  "code": "git switch main\ngit switch -c feature/analysis\n# Edit and save files\ngit add analysis.py\ngit commit -m \"Add analysis\"\necho \"Local branches:\"\ngit branch\ngit switch main",
-                  "highlighted": "git<span class=\"w\"> </span>switch<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>switch<span class=\"w\"> </span>-c<span class=\"w\"> </span>feature/analysis\n<span class=\"c1\"># Edit and save files</span>\ngit<span class=\"w\"> </span>add<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>-m<span class=\"w\"> </span><span class=\"s2\">\"Add analysis\"</span>\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Local branches:\"</span>\ngit<span class=\"w\"> </span>branch\ngit<span class=\"w\"> </span>switch<span class=\"w\"> </span>main\n",
+                  "language": "Git",
+                  "code": "git switch main\ngit switch -c feature/analysis\necho \"year = 2026\" > analysis.py\ngit add analysis.py\ngit commit -m \"Add analysis\"\ngit branch\ngit switch main\ncat analysis.py",
+                  "highlighted": "git switch main\ngit switch -c feature/analysis\necho \"year = 2026\" &gt; analysis.py\ngit add analysis.py\ngit commit -m \"Add analysis\"\ngit branch\ngit switch main\ncat analysis.py",
                   "docs": [
                     {
                       "name": "git switch (Git)",
@@ -173077,20 +171728,19 @@ window.atlasOffline = {
                   "guide": "Commit a changed year on a new branch, then return to main.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-424",
                   "project_id": null,
                   "problem": "Create and switch branches",
                   "problem_intro": "Commit a changed year on a new branch, then return to main.",
                   "case_intro": "",
                   "example_anchor": "code-existing-424",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nOn main\nOn feature/analysis\nUpdated analysis.py\nStaged analysis.py\n868d0d7  Add analysis · 1 parent(s)\n* feature/analysis\n  main\nOn main\nanalysis.py  year = 2025",
+                  "browser_runnable": true,
+                  "saved_text": "On main\nOn feature/analysis\nUpdated analysis.py\nStaged analysis.py\n868d0d7  Add analysis · 1 parent(s)\n* feature/analysis\n  main\nOn main\nanalysis.py  year = 2025",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-424",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 8,
@@ -173106,13 +171756,15 @@ window.atlasOffline = {
                       "analysis.py  year = 2025"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git switch main\ngit switch -c feature/analysis\n# Edit and save files\ngit add analysis.py\ngit commit -m \"Add analysis\"\necho \"Local branches:\"\ngit branch\ngit switch main"
                 },
                 {
                   "title": "Compare and merge branches",
-                  "language": "Shell",
-                  "code": "echo \"Branch history:\"\ngit log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis\npython -c \"caption_year=2026; data_year=2026; assert caption_year==data_year\" ",
-                  "highlighted": "<span class=\"n\">echo</span> <span class=\"s2\">\"Branch history:\"</span>\n<span class=\"n\">git</span> <span class=\"n\">log</span> <span class=\"o\">--</span><span class=\"n\">graph</span> <span class=\"o\">--</span><span class=\"n\">oneline</span> <span class=\"o\">--</span><span class=\"nb\">all</span>\n<span class=\"n\">git</span> <span class=\"n\">diff</span> <span class=\"n\">main</span><span class=\"o\">...</span><span class=\"n\">feature</span><span class=\"o\">/</span><span class=\"n\">analysis</span>\n<span class=\"n\">git</span> <span class=\"n\">switch</span> <span class=\"n\">main</span>\n<span class=\"n\">git</span> <span class=\"n\">merge</span> <span class=\"n\">feature</span><span class=\"o\">/</span><span class=\"n\">analysis</span>\n<span class=\"n\">git</span> <span class=\"n\">branch</span> <span class=\"o\">-</span><span class=\"n\">d</span> <span class=\"n\">feature</span><span class=\"o\">/</span><span class=\"n\">analysis</span>\n<span class=\"n\">python</span> <span class=\"o\">-</span><span class=\"n\">c</span> <span class=\"s2\">\"caption_year=2026; data_year=2026; assert caption_year==data_year\"</span>",
+                  "language": "Git",
+                  "code": "git log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis\ncat present.qmd source/measure.js",
+                  "highlighted": "git log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis\ncat present.qmd source/measure.js",
                   "docs": [
                     {
                       "name": "git log (Git)",
@@ -173140,20 +171792,19 @@ window.atlasOffline = {
                   "guide": "Review the report branch, merge it and check both files.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-425",
                   "project_id": null,
                   "problem": "Compare and merge branches",
                   "problem_intro": "Review the report branch, merge it and check both files.",
                   "case_intro": "",
                   "example_anchor": "code-existing-425",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\n8382994  Report 2026\n6880a1f  Report 2025\nCommon base  6880a1f\npresent.qmd\n− Year: 2025\n+ Year: 2026\nsource/measure.js\n− const year = 2025\n+ const year = 2026\nOn main\nFast-forward · 8382994\nDeleted feature/analysis\npresent.qmd  Year: 2026\nsource/measure.js  const year = 2026\nYears agree",
+                  "browser_runnable": true,
+                  "saved_text": "8382994  Report 2026\n6880a1f  Report 2025\nCommon base  6880a1f\npresent.qmd\n− Year: 2025\n+ Year: 2026\nsource/measure.js\n− const year = 2025\n+ const year = 2026\nOn main\nFast-forward · 8382994\nDeleted feature/analysis\npresent.qmd  Year: 2026\nsource/measure.js  const year = 2026\nYears agree",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-425",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 9,
@@ -173167,13 +171818,15 @@ window.atlasOffline = {
                       "present.qmd  Year: 2026\nsource/measure.js  const year = 2026\nYears agree"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "echo \"Branch history:\"\ngit log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis\npython -c \"caption_year=2026; data_year=2026; assert caption_year==data_year\" "
                 },
                 {
                   "title": "Resolve a merge conflict",
-                  "language": "Shell",
-                  "code": "work=$(mktemp -d) && cd \"$work\" || exit 1\ngit init -q -b main\ngit config user.name \"Example\"\ngit config user.email \"example@example.invalid\"\necho \"year = 2024\" > analysis.py\ngit add analysis.py\ngit commit -qm base\ngit switch -qc update\necho \"year = 2025\" > analysis.py\ngit commit -qam update\ngit switch -q main\necho \"year = 2026\" > analysis.py\ngit commit -qam current\ngit merge update\ngit diff --cc analysis.py\necho \"year = 2026\" > analysis.py\ngit add analysis.py\ngit commit -qm \"Keep the current year\"\ncat analysis.py",
-                  "highlighted": "<span class=\"nv\">work</span><span class=\"o\">=</span><span class=\"k\">$(</span>mktemp<span class=\"w\"> </span>-d<span class=\"k\">)</span><span class=\"w\"> </span><span class=\"o\">&amp;&amp;</span><span class=\"w\"> </span><span class=\"nb\">cd</span><span class=\"w\"> </span><span class=\"s2\">\"</span><span class=\"nv\">$work</span><span class=\"s2\">\"</span><span class=\"w\"> </span><span class=\"o\">||</span><span class=\"w\"> </span><span class=\"nb\">exit</span><span class=\"w\"> </span><span class=\"m\">1</span>\ngit<span class=\"w\"> </span>init<span class=\"w\"> </span>-q<span class=\"w\"> </span>-b<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>config<span class=\"w\"> </span>user.name<span class=\"w\"> </span><span class=\"s2\">\"Example\"</span>\ngit<span class=\"w\"> </span>config<span class=\"w\"> </span>user.email<span class=\"w\"> </span><span class=\"s2\">\"example@example.invalid\"</span>\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"year = 2024\"</span><span class=\"w\"> </span>&gt;<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>add<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>-qm<span class=\"w\"> </span>base\ngit<span class=\"w\"> </span>switch<span class=\"w\"> </span>-qc<span class=\"w\"> </span>update\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"year = 2025\"</span><span class=\"w\"> </span>&gt;<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>-qam<span class=\"w\"> </span>update\ngit<span class=\"w\"> </span>switch<span class=\"w\"> </span>-q<span class=\"w\"> </span>main\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"year = 2026\"</span><span class=\"w\"> </span>&gt;<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>-qam<span class=\"w\"> </span>current\ngit<span class=\"w\"> </span>merge<span class=\"w\"> </span>update\ngit<span class=\"w\"> </span>diff<span class=\"w\"> </span>--cc<span class=\"w\"> </span>analysis.py\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"year = 2026\"</span><span class=\"w\"> </span>&gt;<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>add<span class=\"w\"> </span>analysis.py\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>-qm<span class=\"w\"> </span><span class=\"s2\">\"Keep the current year\"</span>\ncat<span class=\"w\"> </span>analysis.py",
+                  "language": "Git",
+                  "code": "git merge update\ngit diff --cc analysis.py\necho \"year = 2026\" > analysis.py\ngit add analysis.py\ngit commit -m \"Resolve the year\"\ncat analysis.py",
+                  "highlighted": "git merge update\ngit diff --cc analysis.py\necho \"year = 2026\" &gt; analysis.py\ngit add analysis.py\ngit commit -m \"Resolve the year\"\ncat analysis.py",
                   "docs": [
                     {
                       "name": "git status (Git)",
@@ -173193,20 +171846,19 @@ window.atlasOffline = {
                   "guide": "Both branches edited the same year. Step through the merge and choose a year before staging the resolution.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-426",
                   "project_id": null,
                   "problem": "Resolve a merge conflict",
                   "problem_intro": "Both branches edited the same year. Step through the merge and choose a year before staging the resolution.",
                   "case_intro": "",
                   "example_anchor": "code-existing-426",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result\nConflict. Inspect the markers, replace the file and stage the resolution.\n<<<<<<< main\nyear = 2026\n=======\nyear = 2025\n>>>>>>> update\n\n<<<<<<< main\nyear = 2026\n=======\nyear = 2025\n>>>>>>> update\n\nUpdated analysis.py\nStaged analysis.py\n7b45203  Resolve the year · 2 parent(s)\nanalysis.py  year = 2026",
+                  "browser_runnable": true,
+                  "saved_text": "Conflict. Inspect the markers, replace the file and stage the resolution.\n<<<<<<< main\nyear = 2026\n=======\nyear = 2025\n>>>>>>> update\n\n<<<<<<< main\nyear = 2026\n=======\nyear = 2025\n>>>>>>> update\n\nUpdated analysis.py\nStaged analysis.py\n7b45203  Resolve the year · 2 parent(s)\nanalysis.py  year = 2026",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-426",
-                    "label": "Open Git lab · in browser"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 10,
@@ -173220,13 +171872,15 @@ window.atlasOffline = {
                       "analysis.py  year = 2026"
                     ],
                     "transfer": "local"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "work=$(mktemp -d) && cd \"$work\" || exit 1\ngit init -q -b main\ngit config user.name \"Example\"\ngit config user.email \"example@example.invalid\"\necho \"year = 2024\" > analysis.py\ngit add analysis.py\ngit commit -qm base\ngit switch -qc update\necho \"year = 2025\" > analysis.py\ngit commit -qam update\ngit switch -q main\necho \"year = 2026\" > analysis.py\ngit commit -qam current\ngit merge update\ngit diff --cc analysis.py\necho \"year = 2026\" > analysis.py\ngit add analysis.py\ngit commit -qm \"Keep the current year\"\ncat analysis.py"
                 },
                 {
                   "title": "Work with remote repositories",
-                  "language": "Shell",
-                  "code": "git init --bare -b main demo.git\ngit clone demo.git p\ncd p\necho \"Remote URLs:\"\ngit remote -v\ngit commit --allow-empty -m \"Start demo\"\ngit push -u origin main",
-                  "highlighted": "git<span class=\"w\"> </span>init<span class=\"w\"> </span>--bare<span class=\"w\"> </span>-b<span class=\"w\"> </span>main<span class=\"w\"> </span>demo.git\ngit<span class=\"w\"> </span>clone<span class=\"w\"> </span>demo.git<span class=\"w\"> </span>p\n<span class=\"nb\">cd</span><span class=\"w\"> </span>p\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Remote URLs:\"</span>\ngit<span class=\"w\"> </span>remote<span class=\"w\"> </span>-v\ngit<span class=\"w\"> </span>commit<span class=\"w\"> </span>--allow-empty<span class=\"w\"> </span>-m<span class=\"w\"> </span><span class=\"s2\">\"Start demo\"</span>\ngit<span class=\"w\"> </span>push<span class=\"w\"> </span>-u<span class=\"w\"> </span>origin<span class=\"w\"> </span>main\n",
+                  "language": "Git",
+                  "code": "git remote -v\ngit commit --allow-empty -m \"Start demo\"\ngit push -u origin main",
+                  "highlighted": "git remote -v\ngit commit --allow-empty -m \"Start demo\"\ngit push -u origin main",
                   "docs": [
                     {
                       "name": "git clone (Git)",
@@ -173254,20 +171908,19 @@ window.atlasOffline = {
                   "guide": "Start with an empty practice repository and an empty peer. Inspect origin before the first push.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-427",
                   "project_id": null,
                   "problem": "Work with remote repositories",
                   "problem_intro": "Start with an empty practice repository and an empty peer. Inspect origin before the first push.",
                   "case_intro": "",
                   "example_anchor": "code-existing-427",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result · simulated transfer\norigin  memory://peer (simulated)\na618ae7  Start demo · 0 parent(s)\nSimulated push · origin/main  a618ae7",
+                  "browser_runnable": true,
+                  "saved_text": "origin  memory://peer (simulated)\na618ae7  Start demo · 0 parent(s)\nSimulated push · origin/main  a618ae7",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-427",
-                    "label": "Open Git lab · simulated remote"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 11,
@@ -173278,13 +171931,15 @@ window.atlasOffline = {
                       "Simulated push · origin/main  a618ae7"
                     ],
                     "transfer": "simulated"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git init --bare -b main demo.git\ngit clone demo.git p\ncd p\necho \"Remote URLs:\"\ngit remote -v\ngit commit --allow-empty -m \"Start demo\"\ngit push -u origin main"
                 },
                 {
                   "title": "Fetch and fast-forward main",
-                  "language": "Shell",
-                  "code": "git switch main\ngit fetch origin\ngit log main..origin/main --oneline\ngit merge --ff-only origin/main",
-                  "highlighted": "git<span class=\"w\"> </span>switch<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>fetch<span class=\"w\"> </span>origin\ngit<span class=\"w\"> </span>log<span class=\"w\"> </span>main..origin/main<span class=\"w\"> </span>--oneline\ngit<span class=\"w\"> </span>merge<span class=\"w\"> </span>--ff-only<span class=\"w\"> </span>origin/main",
+                  "language": "Git",
+                  "code": "git switch main\ngit fetch origin\ngit log main..origin/main --oneline\ncat analysis.py\ngit merge --ff-only origin/main\ncat analysis.py",
+                  "highlighted": "git switch main\ngit fetch origin\ngit log main..origin/main --oneline\ncat analysis.py\ngit merge --ff-only origin/main\ncat analysis.py",
                   "docs": [
                     {
                       "name": "git fetch (Git)",
@@ -173312,20 +171967,19 @@ window.atlasOffline = {
                   "guide": "Fetch the next year. Inspect the working file before and after the fast-forward.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-428",
                   "project_id": null,
                   "problem": "Fetch and fast-forward main",
                   "problem_intro": "Fetch the next year. Inspect the working file before and after the fast-forward.",
                   "case_intro": "",
                   "example_anchor": "code-existing-428",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result · simulated transfer\nOn main\nSimulated fetch · origin/main  dc566de\ndc566de  Publish 2026\nanalysis.py  year = 2025\nFast-forward · dc566de\nanalysis.py  year = 2026",
+                  "browser_runnable": true,
+                  "saved_text": "On main\nSimulated fetch · origin/main  dc566de\ndc566de  Publish 2026\nanalysis.py  year = 2025\nFast-forward · dc566de\nanalysis.py  year = 2026",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-428",
-                    "label": "Open Git lab · simulated remote"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 12,
@@ -173339,13 +171993,15 @@ window.atlasOffline = {
                       "analysis.py  year = 2026"
                     ],
                     "transfer": "simulated"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git switch main\ngit fetch origin\ngit log main..origin/main --oneline\ngit merge --ff-only origin/main"
                 },
                 {
                   "title": "Collaborate using feature branches",
-                  "language": "Shell",
-                  "code": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\n# Edit, stage and commit\ngit push -u origin feature/plots\n# Open a pull request on the hosting site\necho \"Tracking branches:\"\ngit branch -vv",
-                  "highlighted": "git<span class=\"w\"> </span>switch<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>pull<span class=\"w\"> </span>--ff-only<span class=\"w\"> </span>origin<span class=\"w\"> </span>main\ngit<span class=\"w\"> </span>switch<span class=\"w\"> </span>-c<span class=\"w\"> </span>feature/plots\n<span class=\"c1\"># Edit, stage and commit</span>\ngit<span class=\"w\"> </span>push<span class=\"w\"> </span>-u<span class=\"w\"> </span>origin<span class=\"w\"> </span>feature/plots\n<span class=\"c1\"># Open a pull request on the hosting site</span>\n<span class=\"nb\">echo</span><span class=\"w\"> </span><span class=\"s2\">\"Tracking branches:\"</span>\ngit<span class=\"w\"> </span>branch<span class=\"w\"> </span>-vv\n",
+                  "language": "Git",
+                  "code": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\necho \"plot(year)\" > plot.py\ngit add plot.py\ngit commit -m \"Add a plot\"\ngit push -u origin feature/plots\ngit branch -vv",
+                  "highlighted": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\necho \"plot(year)\" &gt; plot.py\ngit add plot.py\ngit commit -m \"Add a plot\"\ngit push -u origin feature/plots\ngit branch -vv",
                   "docs": [
                     {
                       "name": "git switch (Git)",
@@ -173369,20 +172025,19 @@ window.atlasOffline = {
                   "guide": "Update main and publish a plot branch to the simulated peer.",
                   "demo_role": "additional",
                   "dataset_label": "Analysis branches",
-                  "panel_label": "More code — Git",
+                  "panel_label": "Git",
                   "id": "existing-429",
                   "project_id": null,
                   "problem": "Collaborate using feature branches",
                   "problem_intro": "Update main and publish a plot branch to the simulated peer.",
                   "case_intro": "",
                   "example_anchor": "code-existing-429",
-                  "browser_runnable": false,
-                  "browser_reason": "The shell source is for local use. Open the lab to edit and run its supported commands in a temporary repository.",
-                  "saved_text": "Saved Git lab result · simulated transfer\nOn main\nSimulated fetch · origin/main  dc566de\nFast-forward · dc566de\nOn feature/plots\nUpdated plot.py\nStaged plot.py\n0fe21ac  Add a plot · 1 parent(s)\nSimulated push · origin/feature/plots  0fe21ac\n* feature/plots  0fe21ac [origin/feature/plots]\n  main  dc566de [origin/main]",
+                  "browser_runnable": true,
+                  "saved_text": "On main\nSimulated fetch · origin/main  dc566de\nFast-forward · dc566de\nOn feature/plots\nUpdated plot.py\nStaged plot.py\n0fe21ac  Add a plot · 1 parent(s)\nSimulated push · origin/feature/plots  0fe21ac\n* feature/plots  0fe21ac [origin/feature/plots]\n  main  dc566de [origin/main]",
                   "browser_action": {
                     "mode": "embed",
                     "destination": "sample_data/git-lab/index.html#existing-429",
-                    "label": "Open Git lab · simulated remote"
+                    "label": "Explore repository history and files"
                   },
                   "git_lab": {
                     "number": 13,
@@ -173398,7 +172053,9 @@ window.atlasOffline = {
                       "* feature/plots  0fe21ac [origin/feature/plots]\n  main  dc566de [origin/main]"
                     ],
                     "transfer": "simulated"
-                  }
+                  },
+                  "runner": "isomorphic-git",
+                  "local_source": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\n# Edit, stage and commit\ngit push -u origin feature/plots\n# Open a pull request on the hosting site\necho \"Tracking branches:\"\ngit branch -vv"
                 }
               ],
               "share_path": "sharable-infographs/tools-graphs/git_intermediate.svg",
@@ -178030,8 +176687,8 @@ window.atlasOffline = {
                   "task_label": "Run the analysis in the browser",
                   "panel_label": "JavaScript",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Read Parquet in JavaScript with Hyparquet",
-                  "problem_intro": "Run as a browser module on the hosted Atlas. This example fetches the complete file. The offline dashboard embeds the same bytes.",
+                  "problem": "Check the same Parquet total in two browser readers",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-browser-analytics-2"
@@ -178061,8 +176718,8 @@ window.atlasOffline = {
                   "browser_reason": null,
                   "panel_label": "SQL",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Query the same Parquet file with DuckDB",
-                  "problem_intro": "Sum the same 2026 column as the JavaScript example and compare the totals.",
+                  "problem": "Check the same Parquet total in two browser readers",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-browser-analytics-3",
@@ -178810,25 +177467,19 @@ window.atlasOffline = {
                       ]
                     },
                     {
-                      "title": "Read Parquet in JavaScript with Hyparquet",
-                      "intro": "Run as a browser module on the hosted Atlas. This example fetches the complete file. The offline dashboard embeds the same bytes.",
-                      "groups": [
-                        {
-                          "section": "javascript",
-                          "example_ids": [
-                            "lu-browser-analytics-2"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Query the same Parquet file with DuckDB",
-                      "intro": "Sum the same 2026 column as the JavaScript example and compare the totals.",
+                      "title": "Check the same Parquet total in two browser readers",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "sql",
                           "example_ids": [
                             "lu-browser-analytics-3"
+                          ]
+                        },
+                        {
+                          "section": "javascript",
+                          "example_ids": [
+                            "lu-browser-analytics-2"
                           ]
                         }
                       ]
@@ -178904,8 +177555,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare decoded records with the source",
-                  "problem_intro": "How much memory do the code, year and population fields occupy after loading the annual table?",
+                  "problem": "Compare the two published datasets with the source",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-parquet-dashboard-performance-1"
@@ -178952,8 +177603,8 @@ window.atlasOffline = {
                   ],
                   "panel_label": "Python",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Compare the two published files",
-                  "problem_intro": "Compare the bytes in the JSON and Parquet snapshots before the web page adds scripts or packages the data.",
+                  "problem": "Compare the two published datasets with the source",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population",
                   "example_anchor": "code-lu-parquet-dashboard-performance-2"
@@ -178997,8 +177648,8 @@ window.atlasOffline = {
                   "panel_label": "Python",
                   "id": "existing-441",
                   "project_id": "project_healthcare",
-                  "problem": "Read the benchmark medians",
-                  "problem_intro": "Start at the Atlas root with the supplied browser results. The two columns refer to the same selection with the result cache bypassed and then reused.",
+                  "problem": "Compare recorded benchmark medians with and without caching",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-existing-441"
@@ -179219,7 +177870,7 @@ window.atlasOffline = {
                   "title": "Measure the effect of caching separately for each operation",
                   "language": "Python",
                   "section": "python",
-                  "problem": "Measure the effect of caching separately for each operation",
+                  "problem": "Compare recorded benchmark medians with and without caching",
                   "project_id": "project_healthcare",
                   "guide": "Use the recorded browser medians from the chapter. These are arithmetic comparisons of saved timings, not a new browser benchmark.",
                   "interpretation": "Use the recorded browser medians from the chapter. These are arithmetic comparisons of saved timings, not a new browser benchmark.",
@@ -179240,7 +177891,8 @@ window.atlasOffline = {
                   "also_used_in": [],
                   "inputs": [],
                   "project_title": "Healthcare",
-                  "example_anchor": "code-calc-71"
+                  "example_anchor": "code-calc-71",
+                  "problem_intro": ""
                 }
               ],
               "related": [
@@ -179929,24 +178581,13 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Compare decoded records with the source",
-                      "intro": "How much memory do the code, year and population fields occupy after loading the annual table?",
+                      "title": "Compare the two published datasets with the source",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "lu-parquet-dashboard-performance-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Compare the two published files",
-                      "intro": "Compare the bytes in the JSON and Parquet snapshots before the web page adds scripts or packages the data.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "lu-parquet-dashboard-performance-1",
                             "lu-parquet-dashboard-performance-2"
                           ]
                         }
@@ -179961,13 +178602,14 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Read the benchmark medians",
-                      "intro": "Start at the Atlas root with the supplied browser results. The two columns refer to the same selection with the result cache bypassed and then reused.",
+                      "title": "Compare recorded benchmark medians with and without caching",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "existing-441"
+                            "existing-441",
+                            "calc-71"
                           ]
                         }
                       ]
@@ -180004,18 +178646,6 @@ window.atlasOffline = {
                           "section": "shell",
                           "example_ids": [
                             "existing-444"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Measure the effect of caching separately for each operation",
-                      "intro": "Use the recorded browser medians from the chapter. These are arithmetic comparisons of saved timings, not a new browser benchmark.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
-                            "calc-71"
                           ]
                         }
                       ]
@@ -181603,8 +180233,8 @@ window.atlasOffline = {
                   "panel_label": "SQL",
                   "example_anchor": "code-lu-report-migration-1",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Test a migrated report against the snapshot",
-                  "problem_intro": "Does the migrated 2026 report preserve the national population, total gain and number of municipalities in decline? Test all three values separately.",
+                  "problem": "Verify a migrated report against the original figures",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -181667,8 +180297,8 @@ window.atlasOffline = {
                   "panel_label": "Python",
                   "example_anchor": "code-lu-report-migration-2",
                   "project_id": "project_luxembourg_population",
-                  "problem": "Reconcile a dashboard migration",
-                  "problem_intro": "Check Contern’s January 2026 count and annual growth against the original report. Round the percentage only when comparing with its displayed value.",
+                  "problem": "Verify a migrated report against the original figures",
+                  "problem_intro": "",
                   "case_intro": "",
                   "project_title": "Luxembourg Population"
                 },
@@ -181703,8 +180333,8 @@ window.atlasOffline = {
                   "setup": "import csv\nfrom statistics import mean",
                   "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">csv</span>\n<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">statistics</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">mean</span>",
                   "project_id": "project_healthcare",
-                  "problem": "Reconcile three filter scopes",
-                  "problem_intro": "Both clinic dashboards show an average wait of 26.5 minutes overall and 30 minutes at clinic B.",
+                  "problem": "Detect a missing month filter in a migrated report",
+                  "problem_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-report_migration-3"
                 },
@@ -181739,8 +180369,8 @@ window.atlasOffline = {
                   "setup": "import csv",
                   "setuphtml": "<span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">csv</span>",
                   "project_id": "project_healthcare",
-                  "problem": "Detect a lost month filter",
-                  "problem_intro": "Check both the visit count and the reported mean for April at B.",
+                  "problem": "Detect a missing month filter in a migrated report",
+                  "problem_intro": "",
                   "project_title": "Healthcare",
                   "example_anchor": "code-local-report_migration-4"
                 }
@@ -182351,25 +180981,19 @@ window.atlasOffline = {
                   "title": "Project: Luxembourg Population",
                   "problems": [
                     {
-                      "title": "Test a migrated report against the snapshot",
-                      "intro": "Does the migrated 2026 report preserve the national population, total gain and number of municipalities in decline? Test all three values separately.",
-                      "groups": [
-                        {
-                          "section": "sql",
-                          "example_ids": [
-                            "lu-report-migration-1"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Reconcile a dashboard migration",
-                      "intro": "Check Contern’s January 2026 count and annual growth against the original report. Round the percentage only when comparing with its displayed value.",
+                      "title": "Verify a migrated report against the original figures",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
                             "lu-report-migration-2"
+                          ]
+                        },
+                        {
+                          "section": "sql",
+                          "example_ids": [
+                            "lu-report-migration-1"
                           ]
                         }
                       ]
@@ -182383,24 +181007,13 @@ window.atlasOffline = {
                   "title": "Project: Healthcare",
                   "problems": [
                     {
-                      "title": "Reconcile three filter scopes",
-                      "intro": "Both clinic dashboards show an average wait of 26.5 minutes overall and 30 minutes at clinic B.",
+                      "title": "Detect a missing month filter in a migrated report",
+                      "intro": "",
                       "groups": [
                         {
                           "section": "python",
                           "example_ids": [
-                            "local-report_migration-3"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "title": "Detect a lost month filter",
-                      "intro": "Check both the visit count and the reported mean for April at B.",
-                      "groups": [
-                        {
-                          "section": "python",
-                          "example_ids": [
+                            "local-report_migration-3",
                             "local-report_migration-4"
                           ]
                         }
@@ -184074,8 +182687,8 @@ window.atlasOffline = {
                 ],
                 "panel_label": "Python",
                 "project_id": "project_smart_home_energy",
-                "problem": "Join meter, weather and tariff on the UTC hour",
-                "problem_intro": "Derive interval import from 25 meter boundaries. Repeat after removing the 18:00 boundary, preserving the expected grid. Join exactly one outdoor temperature and price record per hour.",
+                "problem": "Check hourly inputs when a meter reading is missing",
+                "problem_intro": "",
                 "project_title": "Smart Home & Energy Consumption",
                 "example_anchor": "code-iot-hourly-join"
               },
@@ -184156,7 +182769,7 @@ window.atlasOffline = {
                 "title": "Bound the cost across a missing meter reading",
                 "language": "Python",
                 "section": "python",
-                "problem": "Bound the cost across a missing meter reading",
+                "problem": "Check hourly inputs when a meter reading is missing",
                 "project_id": "project_smart_home_energy",
                 "guide": "The meter change is known across two hours. With non-negative import and no other constraint, pricing all unresolved energy at either tariff gives the two limits for that gap alone.",
                 "interpretation": "The meter change is known across two hours. With non-negative import and no other constraint, pricing all unresolved energy at either tariff gives the two limits for that gap alone.",
@@ -184191,7 +182804,8 @@ window.atlasOffline = {
                   "sample_data/iot/meter_missing.csv"
                 ],
                 "project_title": "Smart Home & Energy Consumption",
-                "example_anchor": "code-calc-70"
+                "example_anchor": "code-calc-70",
+                "problem_intro": ""
               }
             ],
             "related": [
@@ -184806,7 +183420,8 @@ window.atlasOffline = {
                 "example_ids": [
                   "sensor-pipeline-hourly-features",
                   "sensor-pipeline-ridge",
-                  "iot-hourly-join"
+                  "iot-hourly-join",
+                  "calc-70"
                 ],
                 "anchor": "ha-training"
               },
@@ -185181,13 +183796,14 @@ window.atlasOffline = {
                     ]
                   },
                   {
-                    "title": "Join meter, weather and tariff on the UTC hour",
-                    "intro": "Derive interval import from 25 meter boundaries. Repeat after removing the 18:00 boundary, preserving the expected grid. Join exactly one outdoor temperature and price record per hour.",
+                    "title": "Check hourly inputs when a meter reading is missing",
+                    "intro": "",
                     "groups": [
                       {
                         "section": "python",
                         "example_ids": [
-                          "iot-hourly-join"
+                          "iot-hourly-join",
+                          "calc-70"
                         ]
                       }
                     ]
@@ -185212,18 +183828,6 @@ window.atlasOffline = {
                         "section": "python",
                         "example_ids": [
                           "home-assistant-target"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "title": "Bound the cost across a missing meter reading",
-                    "intro": "The meter change is known across two hours. With non-negative import and no other constraint, pricing all unresolved energy at either tariff gives the two limits for that gap alone.",
-                    "groups": [
-                      {
-                        "section": "python",
-                        "example_ids": [
-                          "calc-70"
                         ]
                       }
                     ]
@@ -193248,7 +191852,7 @@ window.atlasOffline = {
   ],
   "browser_load_policy": {
     "threshold_mb": 1,
-    "label": "Start [engine or editor] (xx MB)",
+    "label": "Run",
     "on": "explicit user click",
     "panel_mb": {
       "js-lab.html": 4.5,
@@ -193273,7 +191877,8 @@ window.atlasOffline = {
       "compare-parquet",
       "clinic_report.html",
       "report.html"
-    ]
+    ],
+    "download_hint": "Show the remaining download on hover and focus until the worker confirms readiness. Announce loading separately. Keep activation explicit."
   },
   "tools_navigation": [
     {

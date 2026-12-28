@@ -147,7 +147,7 @@ function downloads(v){
   if(link)link.id=id;
  }
 }
-function imageFiles(v){return v?.pinterest?'<p><a href="'+esc(v.pinterest.image_path)+'" target="_blank">Pinterest image</a></p>':''}
+function imageFiles(v){return v?.pinterest?'<details class="shareImages"><summary>Share</summary><a href="'+esc(v.pinterest.image_path)+'" target="_blank" rel="noopener" data-no-prefetch>Open Pinterest PNG</a></details>':''}
 function locationTag(v){
  return v.environment?'<small class="where '+v.environment+'">'+(v.environment==='local'?'Local':'Cloud')+'</small>':''
 }
@@ -227,9 +227,14 @@ const prefKey='dataAtlas.openExamples';
 let wanted=new Set(catalog.sections.find(s=>s.id==='tools').open_by_default?['Tools']:[]);
 try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||JSON.stringify([...wanted])).filter(t=>settings.includes(t)&&t!=='External resources'))}catch{}
 $('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
-function fold(label,body,tech=''){
+function caption(label,description){
+ const code=!['Example','Numerical example','Visualisation','Simulation'].includes(label);
+ const path=code?'M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16':'M3 3v18h18M8 16v-4m5 4V5m5 11V9';
+ return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="'+path+'"/></svg><span><strong>'+esc(label)+'</strong> · '+esc(description)+'</span>'
+}
+function fold(label,body,tech='',description=''){
  if(!body)return '';
- const title=esc(label);
+ const title=description?caption(label,description):esc(label);
  return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+((wanted.has(tech))?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
 function formatted(code, markup){
@@ -419,6 +424,10 @@ function sampleAction(e){
  if(a.mode==='embed')return '<details class="fold fixedPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open dashboard in a new tab</a></p><iframe title="Luxembourg municipal population" width="100%" height="740" data-preview="'+href+'"></iframe></details>';
  return '<p><a target="_blank" rel="noopener" href="'+href+'">'+esc(a.label)+'</a></p>';
 }
+function projectLink(id){
+ const pulse=id==='project_healthcare'?'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M1 12h6l3-9 5 18 2-9h6" stroke="currentColor" fill="none" stroke-width="2"/></svg> ':'';
+ return '<a href="#'+esc(id)+'">'+pulse+'Project: '+esc(byId.get(id).name)+'</a>'
+}
 function examples(v,i,ids){
  const seenDocs=new Set();
  function documented(e){
@@ -481,14 +490,14 @@ function examples(v,i,ids){
     const code=q.groups.map(g=>{
      const list=g.example_ids.map(id=>entries.get(id)).filter(Boolean);
      if(!list.length)return '';
-     const label=g.section==='plot'?'Plots':list[0].e.git_lab?'Git':list[0].e.language;
-     return fold(label+' · '+list.length,list.map(row=>snippet(row).replace('<div class="sampleIntro"><b>'+esc(row.e.task_label||row.e.title)+'</b><p>'+esc(row.e.guide)+'</p></div>',(list.length>1?'<p><strong>'+esc(row.e.title)+'</strong></p>':'')+(row.e.guide&&row.e.guide!==q.intro?'<p>'+esc(row.e.guide)+'</p>':''))).join(''),label).replace('class="fold"','class="fold exampleCode" data-section="'+esc(g.section)+'"')
+     const label=g.label;
+     return fold(label,list.map(row=>snippet(row).replace('<div class="sampleIntro"><b>'+esc(row.e.task_label||row.e.title)+'</b><p>'+esc(row.e.guide)+'</p></div>',(list.length>1?'<p><strong>'+esc(row.e.title)+'</strong></p>':'')+(row.e.guide&&row.e.guide!==q.intro&&row.e.guide!==q.lead?'<p>'+esc(row.e.guide)+'</p>':''))).join(''),g.section==='plot'?'Plots':label,g.description).replace('class="fold"','class="fold exampleCode" data-section="'+esc(g.section)+'"')
     }).join('');
-    return code?'<div class="problem"><h4>'+esc(q.title)+'</h4>'+(q.intro?'<p>'+esc(q.intro)+'</p>':'')+code+'</div>':''
+    return code?'<div class="problem" data-question="'+esc(q.title)+'"><p class="problemLead">'+esc(q.lead)+'</p>'+code+'</div>':''
    }).join('');
    if(!body)return '';
-   const label=box.project_id?'<a href="#'+box.project_id+'">'+esc(box.title)+'</a>':esc(box.title);
-   return '<fieldset class="projectSamples"><legend>'+label+'</legend>'+(box.intro?'<p>'+esc(box.intro)+'</p>':'')+body+'</fieldset>'
+   const label=box.project_id?projectLink(box.project_id):'';
+   return '<fieldset class="projectSamples">'+(label?'<legend>'+label+'</legend>':'')+(box.intro?'<p>'+esc(box.intro)+'</p>':'')+body+'</fieldset>'
   }).join('')
  }
  let contextAdded=false;
@@ -503,7 +512,7 @@ function examples(v,i,ids){
 }
 function headline(v){
  const h=v.heading;
- return '<div class="subject"><h1>'+esc(h.title)+'</h1>'+h.subtitles.map((line,i)=>{
+ return '<div class="subject">'+imageFiles(v)+'<h1>'+esc(h.title)+'</h1>'+h.subtitles.map((line,i)=>{
   let text=esc(line);
   for(const a of h.links||[])if(a.line===i)text=text.replace(esc(a.label),link(byId.get(a.target),a.label));
   return '<p>'+text+'</p>'
@@ -775,7 +784,7 @@ function workflows(v){
   return [topicLink(r.target,stage||defs[i]?.label),asText(r.contributors),asText(r.deliverable)]
  }),'hospitalCase');
   if(c){
-   html+='<details class="fold hospitalWorkflow"><summary>Examples · '+esc(c.name)+'</summary>'+
+   html+='<details class="fold hospitalWorkflow"><summary>Example · '+esc(c.name)+'</summary>'+
     '<figure class="caseFigure">'+art(edition(c))+'</figure>'+explanation(c)+
     '<details class="mapText"><summary>Responsibilities and results at each stage</summary>'+report+'</details></details>';
   }else html+=report;
@@ -1012,7 +1021,7 @@ function comparison(v){
  if(!v.technology_choice)return '';
  return '<h2>'+esc(v.name)+' and other approaches</h2><table class="technologyCompare"><thead><tr><th style="width:21%">Comparison</th><th>'+esc(v.name)+'</th><th>Other approach</th></tr></thead><tbody>'+v.technology_choice.map(row=>'<tr>'+row.map((x,i)=>'<td '+(i?'data-tool="'+esc(i===1?v.name:row[0])+'" ':'')+'style="vertical-align:top;padding:.45em;border-bottom:1px solid #c7dce0">'+(i?esc(x):'<strong>'+esc(x)+'</strong>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(v.library_guide?'<details><summary style="cursor:pointer;padding:12px 0;font-weight:bold">Python libraries by task</summary>'+v.library_guide.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'');
 }
-function worked(body,label='Examples',name='',options=''){
+function worked(body,label='Example',name='',options=''){
  if(!body)return '';
  const title=name?' <span class="exampleTitle">'+esc(name)+'</span>':'';
  const count=options==='projectExample'?'<small>'+project.stages.length+' stages · '+routeItems.length+' examples</small>':'';
@@ -1024,7 +1033,7 @@ function supplements(v){
  if(!topics.length)return '';
  const body=topics.map(t=>'<section data-example-for="'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3>'+topicExample(t)+exampleLinks(t)+(t.worked_lesson&&t.worked_lesson!==v.id?targetLink(t.worked_lesson):'')+'</section>').join('');
  const title=topics.length===1?topics[0].title:v.name;
- return '<details class="fold supplement"><summary>Examples · '+esc(title)+'</summary>'+body+'</details>';
+ return '<details class="fold supplement"><summary>Example · '+esc(title)+'</summary>'+body+'</details>';
 }
 function topicExample(t){
  if(t.practice_prompt){
@@ -1102,7 +1111,7 @@ renderComparison();
 
 }
 function implementations(v,i){
- return (v.implementation_sections||[]).map(s=>s.collapsed?'<details class="fold caseFold"><summary>Examples · '+esc(s.title)+'</summary><div class="implementationUnit">'+s.body+'</div></details>':'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+s.body+(s.comparison||'')+exampleLinks(s)+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+(s.example_ids?.length?examples(v,i,s.example_ids):'')+'</div>').join('');
+ return (v.implementation_sections||[]).map(s=>s.collapsed?'<details class="fold caseFold"><summary>'+caption(s.label,s.description)+'</summary><div class="implementationUnit">'+s.body+'</div></details>':'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+s.body+(s.comparison||'')+exampleLinks(s)+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+(s.example_ids?.length?examples(v,i,s.example_ids):'')+'</div>').join('');
 }
 function lessonExample(v,i,exercise='',ids){
  const demos=demoContext(v,'example');
@@ -1120,17 +1129,14 @@ function lessonExample(v,i,exercise='',ids){
  const collapsed=e?.display==='collapsed';
  const story=e?.presentation==='narrative'?presentation.narrative(e):detail;
  const caseBody=applied?story+projectPanel:story+(e?demos:'');
- const lead=collapsed?'<details class="fold caseFold"><summary>'+(applied?'Project':'Examples')+' · '+esc(e.name)+'</summary>'+caseBody+'</details>':'';
- const rendered=(!e?demos:'')+lead+worked((collapsed?'':caseBody)+widgets+exercise+
+ const caseFold=collapsed?'<details class="fold caseFold" data-case="'+esc(v.id)+'"><summary>'+caption(e.label,e.description)+'</summary>'+caseBody+widgets+'</details>':'';
+ const extras=(!e?demos:'')+worked((collapsed?'':caseBody+widgets)+exercise+
   (v.id==='tools-overview'&&v.reading_hint?'<p>'+esc(v.reading_hint)+'</p>':'')+
-  architectureBlock(v)+benchBlock(v)+
-  experiment(v)+stackTable(v),'Examples',collapsed?'':e?.name,collapsed?'':options)+demoPanel;
+  architectureBlock(v)+benchBlock(v)+stackTable(v),'Example',collapsed?'':e?.name,collapsed?'':options)+experiment(v)+demoPanel;
  const code=examples(v,i,ids);
- if(e?.project_id&&rendered){
- const tag='<a href="#'+e.project_id+'">Project: '+esc(byId.get(e.project_id).name)+'</a></legend>';
- return code.includes(tag)?code.replace(tag,()=>tag+rendered):'<fieldset><legend>'+tag+rendered+'</fieldset>'+code
- }
- return rendered+code
+ if(!caseFold)return extras+code;
+ const badge=e.project_id?'<legend>'+projectLink(e.project_id)+'</legend>':'';
+ return '<fieldset class="projectSamples caseOwner">'+badge+'<div class="problem"><p class="problemLead">'+esc(e.lead)+'</p>'+caseFold+'</div></fieldset>'+extras+code
 }
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
@@ -1147,19 +1153,40 @@ for(const [i,v] of all.entries()){
  }
  if(v.gap){
  page.className='further';
- page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):chapterEnd(v);
+ page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):imageFiles(v)+chapterEnd(v);
  page.innerHTML+=supplements(v)+examples(v,i);
- page.insertAdjacentHTML('beforeend',imageFiles(v));
+
  pane.append(page);continue
  }
  page.innerHTML=headline(v)+(v.lead?'<div class="lessonLead">'+v.lead.map(t=>'<p>'+linkedProse(v,t)+'</p>').join('')+'</div>':'')+'<figure class="conceptFigure'+(v.id===flow.source?' opening':'')+'">'+mainArt(v)+'</figure>'+
   afterGraphic(v)+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):'')+(v.tools_before_implementations?toolSection(v):'')+implementations(v,i)+lessonExample(v,i,'',v.implementation_sections?.some(s=>s.example_ids)?(v.examples||[]).filter(e=>!v.implementation_sections.some(s=>s.example_ids?.includes(e.id))).map(e=>e.id):undefined)+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+(v.tools_before_implementations?'':toolSection(v))+references(v);
  page.innerHTML+=supplements(v)+followUp(v);
  
- page.insertAdjacentHTML('beforeend',imageFiles(v));
+
  pane.append(page)
 }
 
+for(const page of pages){
+ const spec=byId.get(page.dataset.subject)?.simulation;
+ const lab=page.querySelector('.experiment,.tsLab');
+ if(spec&&lab){
+  const outer=document.createElement('div');outer.className='projectSamples';
+  outer.innerHTML='<div class="problem"><p class="problemLead">'+esc(spec.lead)+'</p><details class="fold simulation"><summary>'+caption(spec.label,spec.description)+'</summary></details></div>';
+  lab.replaceWith(outer);lab.querySelector('h2,h3')?.remove();outer.querySelector('details').append(lab);
+ }
+}
+for(const page of pages){
+ const fold=page.querySelector('[data-case]');if(!fold)continue;
+ const v=byId.get(fold.dataset.case),e=v.worked_example;
+ const owner=fold.closest('.caseOwner');
+ const lead=owner.querySelector('.problemLead');
+ const first=fold.querySelector('.atlasCase>p:first-child,.concept-summary');
+ if(first&&first.textContent.trim()===e.lead.trim()){lead.innerHTML=first.innerHTML;first.remove()}
+ if(v.id==='data_disciplines')lead.innerHTML=lead.innerHTML.replace('10% to 12%','<strong>10% to 12%</strong>');
+ const anchor=v.examples?.find(x=>x.id===e.before_example_id)?.example_anchor;
+ const target=anchor&&page.querySelector('#'+CSS.escape(anchor))?.closest('.problem');
+ if(target){target.querySelector('.problemLead').replaceWith(lead,fold);owner.remove()}
+}
 for(const pair of pane.querySelectorAll('.snippetPair')){
  const box=pair.firstElementChild,right=pair.lastElementChild;
  for(const out of box.querySelectorAll('.localResult,.liveDuck'))right.prepend(out);

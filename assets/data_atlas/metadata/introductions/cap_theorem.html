@@ -7,4 +7,4 @@
 <p>Replication raises the question of which copy a reader can see after a write.</p>
 <p>A replica can lag behind a successful write. Replication also propagates deletions, so recovery still requires access to an earlier state.</p>
 
-<details class="caseFold"><summary>Examples · A booking confirmed while the network is down</summary><p>Both clinics show slot S7 as free when the network link fails.</p><p>Clinic 1 confirms a booking before Clinic 2 asks for the slot, yet the second copy still says free.</p><p>Answering from that copy gives a stale result, while waiting for confirmation can leave Clinic 2 without an answer during the split.</p></details>
+<p class="problemLead">Both clinics show slot S7 as free when the network link fails.</p><details class="caseFold"><summary>Example · A booking confirmed while the network is down</summary><p>Clinic 1 confirms a booking before Clinic 2 asks for the slot, yet the second copy still says free.</p><p>Answering from that copy gives a stale result, while waiting for confirmation can leave Clinic 2 without an answer during the split.</p></details>

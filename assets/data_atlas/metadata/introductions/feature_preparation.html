@@ -7,4 +7,4 @@
 <p>Class weights change the cost of errors during fitting. Resampling belongs inside each training fold so duplicated observations cannot leak into validation.</p>
 <p>If the typical value varies by group, estimate <a href="https://www.data-science.lu/data-atlas/pandas_advanced/#code-group-median-imputation">group medians</a> on training records before filling gaps.</p>
 
-<details class="caseFold"><summary>Examples · Imputing, scaling and encoding a new visit</summary><p>Training weights range from 50 to 140 kg, with a median of 70 kg.</p><p>Filling a missing weight with 70 gives a scaled input of (70 − 50) ÷ 90 ≈ 0.22, while a later weight of 149 gives 1.10.</p><p>A score above one can be valid when the training scale stays fixed.</p></details>
+<p class="problemLead">Training weights range from 50 to 140 kg, with a median of 70 kg.</p><details class="caseFold"><summary>Numerical example · Imputing, scaling and encoding a new visit</summary><p>Filling a missing weight with 70 gives a scaled input of (70 − 50) ÷ 90 ≈ 0.22, while a later weight of 149 gives 1.10.</p><p>A score above one can be valid when the training scale stays fixed.</p></details>

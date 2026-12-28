@@ -287,7 +287,13 @@ def render_evidence(row):
   if worked.get('inline_links') or (worked.get('display')=='collapsed' and worked.get('explanation')):
    body=worked['explanation']
    inline.append('<section class="workedExample"><h2>'+esc(worked['name'])+'</h2>'+''.join('<p>'+linked_passage(worked,p)+'</p>' for p in [body['summary'],*body.get('paragraphs',[])])+'</section>')
-   if worked.get('display')=='collapsed':inline[-1]='<details class="caseFold"><summary>Examples · '+esc(worked['name'])+'</summary>'+inline[-1].split('</h2>',1)[1].replace('</section>','</details>')
+   if worked.get('display')=='collapsed':
+    intro=linked_passage(worked,worked['lead'])
+    rest=''.join('<p>'+linked_passage(worked,p)+'</p>' for p in body.get('paragraphs',[]))
+    c=worked.get('comparison')
+    if c:
+     rest+='<table><caption>'+esc(c['caption'])+'</caption><tbody>'+''.join('<tr><th scope="row">'+esc(label)+'</th><td>'+str(n)+' of '+str(total)+'</td></tr>' for label,n,total in c['rows'])+'</tbody></table>'
+    inline[-1]='<p class="problemLead">'+intro+'</p><details class="caseFold"><summary>'+esc(worked['label'])+' · '+esc(worked['description'])+'</summary>'+rest+'</details>'
  cases=[]
  for prompt in row.get('demo_context',[]):
   para='<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>'
@@ -297,7 +303,7 @@ def render_evidence(row):
   else:cases.append(para)
  if cases:
   label='Compare three data exploration tools' if row['id']=='self_service_bi' else 'Luxembourg population'
-  inline.append('<details class="fold demoCase"><summary>Examples · '+label+'</summary>'+''.join(cases)+'</details>')
+  inline.append('<details class="fold demoCase"><summary>Example · '+label+'</summary>'+''.join(cases)+'</details>')
  if row['id']=='time_series_analysis':
   inline.append('<section><h2>Contributions by discipline</h2><dl>'+''.join('<dt>'+subject(x['target'],x['label'])+'</dt><dd>'+esc(x['text'])+'</dd>' for x in row['purposes'])+'</dl></section>')
  if row.get('reference_table'):

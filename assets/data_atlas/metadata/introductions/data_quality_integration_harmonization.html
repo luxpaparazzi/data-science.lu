@@ -5,5 +5,5 @@
 <p><a href="https://www.data-science.lu/data-atlas/data-preparation-further/#data-preparation-further--probabilistic-record-linkage">Probabilistic linkage</a> scores candidate pairs when a shared identifier is unavailable.</p>
 <p>Coverage checks show which records a join leaves unmatched.</p>
 
+<p class="problemLead">Patient P2 made visits B and F, and the scale logged one reading of 60,000 grams under ID S12.</p><details class="caseFold"><summary>Example · Linking a scale reading to the correct visit</summary><p>Joining by patient gives both visits 60 kg, but the device log links S12 only to B.</p><p>Leaving F empty preserves the real gap of one missing weight in six visits.</p></details>
 <p class="demoContext">The <a href="https://www.data-science.lu/demos/business_intelligence/?exercise=6#analyse">2010 reconciliation</a> illustrates why the national total needs a separate check against the sum of municipal counts.</p>
-<details class="caseFold"><summary>Examples · Linking a scale reading to the correct visit</summary><p>Patient P2 made visits B and F, and the scale logged one reading of 60,000 grams under ID S12.</p><p>Joining by patient gives both visits 60 kg, but the device log links S12 only to B.</p><p>Leaving F empty preserves the real gap of one missing weight in six visits.</p></details>

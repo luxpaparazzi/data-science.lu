@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
 data=json.loads((base/'infographics.json').read_text(encoding='utf8'))
 labels=[g['label'] for g in data['example_groups']]
-assert labels[:6]==['Plots — Luxembourg Population','Python — Luxembourg Population','More plots','More Python examples','SQL — Luxembourg Population','More SQL examples']
+assert labels[:6]==['Visualisation · Luxembourg Population','Python · Luxembourg Population','Visualisation','Python','SQL · Luxembourg Population','SQL']
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  p=b.new_page(offline=True,viewport={'width':1440,'height':930})
@@ -32,8 +32,12 @@ with sync_playwright() as pw:
    }
  }
  for(const group of q('.projectSamples details.exampleCode')){
-   check(group.closest('.problem')&&group.querySelector('.snippet')&&group.querySelector('summary').textContent.trim().endsWith('· '+q('.snippet',group).length),'problem grouping');
+   check(group.closest('.problem')&&group.querySelector('.snippet')&&group.closest('.problem').firstElementChild.matches('p.problemLead')&&group.querySelector('summary strong')&&/ · [^0-9 ]| · [0-9]+ .+/.test(group.querySelector('summary').textContent),'problem grouping');
  }
+ check(q('[data-case]').length===71&&q('.simulation').length===5,'case or simulation count');
+ check(q('.shareImages a').length===pages.length,'sharing link count');
+ check(!q('.projectSamples h4').some(h=>h.parentNode.matches('.problem')),'redundant problem heading');
+ check(!q('.projectSamples summary').some(h=>/^(Worked example|Python coding|Git commands|Examples ·)/i.test(h.textContent.trim())),'generic label');
  const ends=q('.atlasEnding');
  for(const e of ends){
    check(e.querySelector('header').textContent.startsWith('Recap of '),e.id);

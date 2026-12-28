@@ -99,6 +99,7 @@ def check_examples(page, expected):
     require(not page.locator("body > p[role=alert]").count(), "Reader initialisation failed")
     require(not page.evaluate(r"()=>/\blessons?\b/i.test(document.body.innerText)"), "Course terminology in reader")
     for lab in page.locator(".tsLab").all():
+        lab.locator("xpath=ancestor::details[1]/summary").click()
         plot = lab.locator(".tsPlot")
         initial = plot.inner_html()
         lab.locator("input").first.fill("-0.5")

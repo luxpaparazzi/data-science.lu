@@ -410,8 +410,6 @@ function describeCalculation() {
 
   let description = pages[mode][1];
   if (mode === 'explore') {
-    if (active && !$('pairButton').hidden && !$('pairButton').disabled)
-      $('pairButton').textContent = 'Run both queries';
     if (offline) {
       description =
         'Saved results · Open over HTTP or HTTPS to run DuckDB, or select a JavaScript method offline.';
@@ -917,41 +915,6 @@ $('run').onclick = async () => {
   }
 };
 
-// Fixed copies always use the published function and example period.
-// The separate editor's Copy action includes the reader's drafts and filters.
-for (const button of document.querySelectorAll('[data-copy]')) {
-  button.onclick = async () => {
-    const file = button.dataset.copy;
-    const block = button.closest('.pair');
-    const code = block.querySelector('pre code').textContent;
-    let source;
-    if (file === 'measure.js') {
-      source = block.querySelector('details code').textContent + '\n\n' + code;
-    } else {
-      const accuracy = file === 'score.js';
-      const rows = state?.inputs?.cases;
-      if (!rows) {
-        button.textContent = 'Inputs unavailable · Retry';
-        return;
-      }
-      const input = rows.filter(r => accuracy ? r.year === 2026 : r.year >= 2024 && r.year <= 2026)
-        .map(({year, observed, average, declineProbability}) =>
-          JSON.stringify(accuracy ? {year, observed, average} : {year, observed, declineProbability}));
-      source = lessons[file] + '\nconst cases = [\n  ' + input.join(',\n  ') + '\n];\n' + code;
-    }
-    try {
-      await navigator.clipboard.writeText(source);
-      button.textContent = 'Copied';
-    } catch {
-      manualCopy(button.parentElement,source);
-      button.textContent = 'Select text to copy';
-    }
-    setTimeout(() => { button.textContent = 'Copy complete example'; }, 1800);
-  };
-}
-
-// Fixed examples live in the wrapper. Selecting a view never rebuilds the report.
-
 const workPane=$('work'),divider=$('divider');
 const dragBar=document.createElement('div');
 dragBar.className='sizeHandle';dragBar.tabIndex=0;
@@ -992,96 +955,24 @@ expand.onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)restorePane()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&workPane.hasAttribute('data-max')){if(document.fullscreenElement===workPane)document.exitFullscreen().catch(restorePane);else restorePane()}});
-let showExamples = true;
-let workspaceChosen = false;
-let sectionGeneration = 0;
-const originalSQL = document.querySelector('[data-examples=explore]').innerHTML;
 function startSection(previous) {
-  sectionGeneration++;
-  const linked = initial.size > 0 && !previous;
-  if (!previous) showExamples = requested === 'examples' || (!preferred && !linked);
-  if (previous === 'analyse' && !preferred && !initial.size) showExamples = true;
-  if (mode.startsWith('compare-') && !requested &&
-      ((!previous && !linked) || (previous && !workspaceChosen && !preferred))) {
-    preferred='both'; showExamples=false;
-  }
-  if (mode === 'present' && (initial.has('file') || initial.has('section'))) {
-    showExamples = false;
+  if (mode === 'present' && (initial.has('file') || initial.has('section')))
     preferred = compact.matches ? 'code' : 'both';
-  }
-  for (const block of $('pairs').children) block.hidden = !block.dataset.examples.split(' ').includes(mode);
-  if (mode !== 'explore') return;
-  document.querySelector('[data-examples=explore]').innerHTML = originalSQL;
-  window.atlasSplit?.scan($('pairs'));
-  $('pairButton').hidden = offline;
-  $('pairButton').disabled = false;
-  $('pairButton').textContent = 'Start DuckDB ('+(ds?'13.56':'13.51')+' MB) · Run SQL';
-  $('pairStatus').textContent = offline ? 'Saved results only' : '';
+  else if (!previous && requested === 'examples') preferred = 'both';
+  else if (!preferred && (!initial.size || previous || ![...initial.keys()].some(k=>k!=='mode')))
+    preferred = 'both';
 }
 function displaySection(view) {
-  const notebook = mode === 'analyse';
-  $('views').hidden = notebook;
-  $('pairs').hidden = notebook || !showExamples;
-  $('work').hidden = !notebook && showExamples;
-  $('runPairs').hidden = !showExamples || mode !== 'explore';
+  $('views').hidden = mode === 'analyse';
+  $('work').hidden = false;
   $('sourceView').textContent = mode === 'present' ? 'Source files' : mode === 'explore' ? 'Report SQL' : 'Code editor';
-  const chosen = showExamples ? 'examplesView' : view === 'result' ? 'reportView' : 'sourceView';
-  for (const id of ['examplesView', 'reportView', 'sourceView'])
-    $(id).setAttribute('aria-pressed', String(chosen === id));
 }
 function chooseSection(view) {
-  workspaceChosen = true;
-  showExamples = view === 'examples';
-  preferred = showExamples ? null : view;
+  preferred = view;
   layout();
 }
-$('examplesView').onclick = () => chooseSection('examples');
 $('reportView').onclick = () => chooseSection('result');
-$('sourceView').onclick = () =>
-  chooseSection('code');
-
-// Same-origin children accept only names in the fixed query registry.
-function resultCells(key, rows) {
-  const n = (value) => Number(value).toLocaleString('en-GB');
-  if (key === 'history') return rows.flatMap(r => [String(r.yr), n(r.residents)]);
-  if (key === 'ranking') return rows.flatMap(r => [r.municipality, '+' + n(r.gain)]);
-  const r = rows[0];
-  if (key === 'errors') return [String(r.cases), Number(r.mae).toFixed(3) + ' pp'];
-  return [r.tp, r.fp, r.fn, r.tn, r.cases].map(String);
-}
-$('pairButton').onclick = async () => {
-  const generation = sectionGeneration;
-  const report = $('result').contentWindow;
-  const button = $('pairButton');
-  const status = $('pairStatus');
-  button.disabled = true;
-  status.textContent = 'Starting DuckDB…';
-  try {
-    await report.activateSQL();
-    if (generation !== sectionGeneration) return;
-    const sections = document.querySelectorAll('[data-examples=explore] .pair');
-    const results = await Promise.all([...sections].map(async (section) => {
-      const key = section.dataset.query;
-      const rows = await report.runDemoPair(key);
-      const cells = section.querySelectorAll(key === 'alerts' ? 'tbody td:last-child' : 'tbody td');
-      const values = resultCells(key, rows);
-      if (values.length !== cells.length) throw Error('Unexpected result size.');
-      return { section, values, cells };
-    }));
-    if (generation !== sectionGeneration) return;
-    for (const { section, values, cells } of results) {
-      cells.forEach((cell, i) => { cell.textContent = values[i]; });
-      section.querySelector('strong').textContent = 'DuckDB result';
-    }
-    status.textContent = 'Both queries ran in DuckDB.';
-    button.hidden = true;
-  } catch (error) {
-    if (generation !== sectionGeneration) return;
-    status.textContent = 'Saved results retained. Retry or select JS + Parquet.';
-    button.textContent = 'Retry SQL';
-    button.disabled = false;
-  }
-};
+$('sourceView').onclick = () => chooseSection('code');
 
 // A share link can choose the initial layout without locking the reader into it.
 const compact = matchMedia('(max-width:980px)');
@@ -1362,7 +1253,7 @@ function carryComparison(params) {
 window.demoShareState = () => {
   const state = new URLSearchParams();
   const view = $('work').dataset.view;
-  if (mode !== 'analyse') state.set('view', showExamples ? 'examples' : view);
+  if (mode !== 'analyse') state.set('view', view);
   const child = $('result').contentWindow;
   if (
     mode !== 'analyse' &&
@@ -1623,9 +1514,7 @@ const group=$('views').querySelector('[role=group]');
 const liveButton=document.createElement('button');
 liveButton.id='liveView';liveButton.textContent='Code and results';liveButton.onclick=()=>chooseSection('both');
 group.prepend(liveButton);
-$('examplesView').textContent='Examples';
 $('viewSlot').append($('views'));
-$('pairs').before($('runPairs'));
 const exitNotebook=document.createElement('button');
 exitNotebook.type='button';
 exitNotebook.id='exitNotebook';
@@ -1642,7 +1531,7 @@ function railAction(id,label,action){
 }
 railAction('guideOpen','How it works',()=>{drawer.showModal();drawer.scrollTop=0});
 function updateReader(){
- const input=document.querySelector('#pairs [data-examples="'+mode+'"] .reader');
+ const input=$('demoSources').content.querySelector('[data-method="'+mode+'"] .reader');
  const box=$('inputSlot');box.replaceChildren();
  if(input)box.append(input.cloneNode(true));
  $('inputOpen').hidden=!input;
@@ -1655,20 +1544,18 @@ document.body.append(sourceBox);
 railAction('inputOpen','Source data',()=>sourceBox.showModal());
 $('railEnd').append($('shareDemo'));
 railAction('railFull','Full screen',()=>{
- if(!workPane.hidden){expand.click();return}
- const split=document.querySelector('#pairs [data-examples]:not([hidden]) .splitControls button:last-child');
- if(split)split.click();
+ expand.click();
 });
 function labelControl(button,icon){
  button.dataset.glyph=icon;button.title=button.textContent.trim();button.setAttribute('aria-label',button.title);
 }
 function railState(view){
  $('viewSlot').hidden=mode==='analyse';
- for(const id of ['liveView','examplesView','reportView','sourceView']){
+ for(const id of ['liveView','reportView','sourceView']){
   const b=$(id);
   if(id==='sourceView'&&mode==='present')b.textContent='Source files';
-  labelControl(b,({liveView:'◫',reportView:'▤',sourceView:'‹›',examplesView:'≡'})[id]);
-  b.setAttribute('aria-pressed',String(id===(showExamples?'examplesView':view==='result'?'reportView':view==='both'?'liveView':'sourceView')));
+  labelControl(b,({liveView:'◫',reportView:'▤',sourceView:'‹›'})[id]);
+  b.setAttribute('aria-pressed',String(id===(view==='result'?'reportView':view==='both'?'liveView':'sourceView')));
  }
  $('railFull').disabled=false;
 }

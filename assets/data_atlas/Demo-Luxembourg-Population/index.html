@@ -166,35 +166,19 @@
       <!-- examples:start -->
 <div id="views" hidden>
   <div role="group" aria-label="Demo view">
-    <button id="examplesView" type="button">Code and results</button>
     <button id="reportView" type="button">Full report</button>
     <button id="sourceView" type="button">Source files</button>
   </div>
-  <div id="runPairs" hidden>
-    <span id="pairStatus" role="status"></span>
-    <button id="pairButton" type="button">Start DuckDB (13.51 MB) · Run SQL</button>
-  </div>
 </div>
-<div id="pairs" hidden>
-  <div data-examples="present" hidden><section class="pair" data-query="">
-<h3>Annual population growth in Esch-sur-Alzette</h3><p>Add the counts for each January first. Divide the change by the earlier total.</p>
-<div class="matchResult"><div><pre><code><span class="keyword">def</span> measure(counts, i):
-    previous, current = counts[i - 1 : i + 1]
-    change = current - previous
-    <span class="keyword">return</span> change, 100 * change / previous
-
-counts = [37922, 38275]
-print(measure(counts, 1))</code></pre><details><summary>Inputs and source</summary>Python reads data/rows.json in indicators.py. The second count has index 1. The Python cell in present.qmd calls panel() in publish.py. The final build in publish-reports.py adds the map using quarto_metrics.py and the density-view files.</details></div>
-<div><strong>2025–26</strong>
-<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>January 2025</td><td>37,922</td></tr><tr><td>January 2026</td><td>38,275</td></tr><tr><td>Change</td><td>+353 residents</td></tr><tr><td>Growth</td><td>+0.93%</td></tr></tbody></table></div></div></section></div>
-  <div data-examples="compare-js" hidden><details class="reader"><summary>Read the JSON input · source/load-js.js</summary><pre><code><span class="comment">// The page embeds the records as JSON, so the report also works offline.</span>
+<template id="demoSources">
+  <div data-method="compare-js"><details class="reader"><summary>Read the JSON input · source/load-js.js</summary><pre><code><span class="comment">// The page embeds the records as JSON, so the report also works offline.</span>
 <span class="keyword">function</span> readSnapshot() {
   <span class="keyword">const</span> snapshot = document.getElementById(&#x27;snapshot&#x27;);
   <span class="keyword">return</span> JSON.parse(snapshot.textContent);
 }
 
 <span class="keyword">const</span> rows = <span class="keyword">await</span> readSnapshot();</code></pre></details></div>
-  <div data-examples="compare-parquet" hidden><details class="reader"><summary>Read the Parquet input · source/load-parquet.js</summary><pre><code><span class="comment">// The page stores the Parquet bytes as Base64 text for offline use.</span>
+  <div data-method="compare-parquet"><details class="reader"><summary>Read the Parquet input · source/load-parquet.js</summary><pre><code><span class="comment">// The page stores the Parquet bytes as Base64 text for offline use.</span>
 <span class="keyword">async</span> <span class="keyword">function</span> readSnapshot() {
   <span class="keyword">const</span> snapshot = document.getElementById(&#x27;snapshot&#x27;);
   <span class="keyword">const</span> binary = atob(snapshot.textContent);
@@ -205,50 +189,7 @@ print(measure(counts, 1))</code></pre><details><summary>Inputs and source</summa
 }
 
 <span class="keyword">const</span> rows = <span class="keyword">await</span> readSnapshot();</code></pre></details></div>
-  <div data-examples="compare-js compare-parquet" hidden><section class="pair" data-query="">
-<h3>Annual population growth in Esch-sur-Alzette</h3><p>Add the counts for each January first. Divide the change by the earlier total.</p>
-<div class="matchResult"><div><pre><code><span class="keyword">function</span> measure(rows, year) {
-  <span class="keyword">const</span> pop = total(rows, year);
-  <span class="keyword">const</span> prior = total(rows, year - 1);
-  <span class="keyword">const</span> change = pop - prior;
-  <span class="keyword">const</span> growth = prior === 0 ? <span class="keyword">null</span> : 100 * change / prior;
-  <span class="keyword">return</span> { pop, prior, change, growth };
-}
-
-<span class="keyword">const</span> esch = [{ y2025: 37922, y2026: 38275 }];
-console.log(measure(esch, 2026));</code></pre><details><summary>Inputs and source</summary>The helper in measure.js reads one column and checks the counts. Copy includes both functions.<pre><code><span class="comment">// Each column counts residents on 1 January, for example y2026.</span>
-<span class="keyword">function</span> total(rows, year) {
-  <span class="keyword">const</span> column = &#x27;y&#x27; + year;
-  <span class="keyword">if</span> (!rows.length) <span class="keyword">throw</span> Error(&#x27;Unavailable. Select at least one place.&#x27;);
-  <span class="keyword">let</span> residents = 0;
-  <span class="keyword">for</span> (<span class="keyword">const</span> row <span class="keyword">of</span> rows) {
-    <span class="keyword">const</span> count = row[column];
-    <span class="keyword">if</span> (!Number.isSafeInteger(count) || count &lt; 0)
-      <span class="keyword">throw</span> Error(&#x27;Unavailable. Check the counts for &#x27; + year + &#x27;.&#x27;);
-    residents += count;
-  }
-  <span class="keyword">return</span> residents;
-}</code></pre></details><button type="button" data-copy="measure.js">Copy complete example</button></div>
-<div><strong>2025–26</strong>
-<table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><td>January 2025</td><td>37,922</td></tr><tr><td>January 2026</td><td>38,275</td></tr><tr><td>Change</td><td>+353 residents</td></tr><tr><td>Growth</td><td>+0.93%</td></tr></tbody></table></div></div></section></div>
-  <div data-examples="explore" hidden><section class="pair" data-query="history">
-<h3>Annual population in Esch-sur-Alzette</h3><p>Filter by municipality code 0204 and order the January counts by year.</p>
-<div class="matchResult"><div><pre><code><span class="keyword">SELECT</span> yr, residents
-<span class="keyword">FROM</span> municipal_facts
-<span class="keyword">WHERE</span> code = &#x27;0204&#x27;
-  <span class="keyword">AND</span> yr <span class="keyword">BETWEEN</span> 2024 <span class="keyword">AND</span> 2026
-<span class="keyword">ORDER</span> <span class="keyword">BY</span> yr</code></pre><details><summary>Inputs and source</summary>The municipal_facts table has one row per municipality and year in data/density/facts.parquet.</details></div>
-<div><strong>Saved result</strong>
-<table><thead><tr><th scope="col">1 January</th><th scope="col">Residents</th></tr></thead><tbody><tr><td>2024</td><td>37,455</td></tr><tr><td>2025</td><td>37,922</td></tr><tr><td>2026</td><td>38,275</td></tr></tbody></table></div></div></section><section class="pair" data-query="ranking">
-<h3>Largest population increases in Esch canton</h3><p>Subtract the 2025 count from the 2026 count for each municipality. Keep the three largest gains.</p>
-<div class="matchResult"><div><pre><code><span class="keyword">SELECT</span> municipality, y2026 - y2025 <span class="keyword">AS</span> gain
-<span class="keyword">FROM</span> wide
-<span class="keyword">WHERE</span> canton = &#x27;Esch&#x27;
-<span class="keyword">ORDER</span> <span class="keyword">BY</span> gain <span class="keyword">DESC</span>, municipality
-<span class="keyword">LIMIT</span> 3</code></pre><details><summary>Inputs and source</summary>The wide table has one row per municipality in data/population.parquet. Each January count has its own column.</details></div>
-<div><strong>Saved result</strong>
-<table><thead><tr><th scope="col">Municipality</th><th scope="col">Residents gained</th></tr></thead><tbody><tr><td>Differdange</td><td>+632</td></tr><tr><td>Sanem</td><td>+526</td></tr><tr><td>Esch-sur-Alzette</td><td>+353</td></tr></tbody></table></div></div></section></div>
-</div>
+</template>
 <!-- examples:end -->
       <div id="work">
         <aside id="codePanel" aria-label="Code examples">

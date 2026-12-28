@@ -4,6 +4,7 @@ import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.request import urlopen
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
@@ -24,6 +25,14 @@ def records(data):
 
 def check_reader(browser, base, chapters):
     """Compare rendered groups and their own outputs, never a global pool of results."""
+    # Detect module-serving failures before interpreting browser results.
+    for module in ("duckdb/atlas-files.mjs", "duckdb/standalone.mjs",
+                   "Demo-Luxembourg-Population/load-engine.js"):
+        with urlopen(f"{base}/{module}", timeout=15) as result:
+            mime = result.headers.get_content_type()
+            assert result.status == 200 and mime in ("text/javascript", "application/javascript"), (module, mime)
+            assert b"export " in result.read(), module
+            print(module, mime)
     page = browser.new_page()
     page.route("https://**", lambda route: route.abort())
     page.goto(base + "/index.html#data_disciplines", wait_until="domcontentloaded")
@@ -43,12 +52,12 @@ def check_reader(browser, base, chapters):
                     for g in q["groups"]:
                         ids = [k for k in g["example_ids"] if allowed is None or k in allowed]
                         if ids:
-                            expected.append([c["id"], box["project_id"], q["title"], g["section"],
+                            expected.append([c["id"], box["project_id"], q["lead"], g["label"]+" · "+g["description"], g["section"],
                                              [items[k]["example_anchor"] for k in ids]])
     groups = page.evaluate("""() => [...document.querySelectorAll('.projectSamples .exampleCode')].map(g => [
       g.closest('[data-subject]').dataset.subject,
       g.closest('fieldset').querySelector('legend a')?.hash.slice(1) ?? null,
-      g.closest('.problem').querySelector('h4').textContent, g.dataset.section,
+      g.closest('.problem').querySelector('.problemLead').textContent, g.querySelector('summary').textContent.trim(), g.dataset.section,
       [...g.querySelectorAll('.snippet')].map(s=>s.id)])""")
     # Chapter order in the JSON tree differs from reading_order.
     assert sorted(groups, key=lambda g:g[0]) == sorted(expected, key=lambda g:g[0]), "Group order or membership"
@@ -129,6 +138,7 @@ def check_reader(browser, base, chapters):
 
 
 class Quiet(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mjs": "text/javascript", ".js": "text/javascript", ".wasm": "application/wasm"}
     def copyfile(self, source, outputfile):
         # Closing a lazy iframe cancels pending HTTP transfers.
         try:

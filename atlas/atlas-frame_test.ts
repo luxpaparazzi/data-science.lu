@@ -1,4 +1,4 @@
-import "../assets/data_atlas/example-groups.js";
+import "./runtime/example-groups.js";
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
@@ -567,7 +567,7 @@ Deno.test("catalogue explanations are rendered", async () => {
   if (html.includes("<h2") || !html.includes("Find &lt;summary&gt;") ||
       !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
       render.explanation({}) !== "" ||
-      !reader.includes("const intro=explanation(v)+demoContext(v,'prose')") ||
+      !reader.includes("const intro=concept+explanation(v)+demoContext(v,'prose')") ||
       !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||
       !reader.includes("const projectContent=applied?projectBlock(v):''") ||
       !reader.includes("+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
@@ -765,6 +765,12 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
   const root = "assets/data_atlas";
   const catalogText = await Deno.readTextFile(`${root}/infographics.json`);
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } = JSON.parse(catalogText);
+  const config = await Deno.readTextFile("_quarto.yml");
+  if (/^\s+- assets\/data_atlas\s*$/m.test(config)) {
+    throw new Error("Atlas resources must not import the entire supplier directory");
+  }
+  const resources = [...config.matchAll(/^\s+- assets\/data_atlas\/([^\s#]+)\s*$/gm)]
+    .map((match) => match[1]);
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const loader = await Deno.readTextFile("atlas/runtime/atlas-catalog.js");
   if (!reader.includes('src="atlas-catalog.js"') || !loader.includes("data_atlas/infographics.json")) {
@@ -789,14 +795,11 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
       graphic.portrait.path,
     ]) {
       if (!(await Deno.stat(`${root}/${path}`)).isFile) throw new Error(`Missing atlas asset ${path}`);
+      if (!resources.some((resource) => path === resource || path.startsWith(`${resource}/`))) {
+        throw new Error(`Atlas graphic is not included in the resource allowlist: ${path}`);
+      }
     }
   }
-  const compare = await Deno.readTextFile(`${root}/compare.html`);
-  const comparisonScript = await Deno.readTextFile(`${root}/compare.js`);
-  if (!compare.includes('src="atlas.js"') || !compare.includes('src="compare.js"') || !comparisonScript.includes("loadAtlas(")) {
-    throw new Error("The supplied comparison viewer must use the shared catalogue loader");
-  }
-
   const downloadBody = reader.match(/function downloads\(v\)\{([\s\S]*?)\r?\n\}/)?.[1];
   if (!downloadBody) throw new Error("Missing atlas download routing");
   const imageLink = () => ({
@@ -821,8 +824,7 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
 
 Deno.test("example interpretations and Go further resources are rendered directly", async () => {
   // Every URL in this test is a reserved fixture and must not enter shipped data.
-  const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html") +
-    await Deno.readTextFile("atlas/runtime/atlas-render-parts.js") +
+  const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js") +
     await Deno.readTextFile("atlas/runtime/atlas-code-format.js");
   const functions = ["resources", "documentation", "fold", "formatted", "exampleSnippet", "examples", "references", "furtherCards", "renderTopic"]
     .map((name) => {
@@ -870,12 +872,15 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const headline = () => '<h1>Tool directory</h1>';
     const demoContext = () => "";
     const projectFiles = () => "";
+    const projectSections = () => "", projectResources = () => "";
+    const exampleBoxes = () => ({ html: "", ids: new Set(), hasWorked: false });
     const explanation = () => "";
     const toolTable = () => '<table>directory</table>';
     const toolSection = () => '<details class="fold">Tools</details>';
     const topicLinks = () => "";
     const notesFor = () => "", lessonContext = () => "", followUp = () => "";
     const exampleLinks = () => "", targetLink = () => "", gallerySlot = () => "", galleryOwner = null;
+    const browserAction = () => "";
     const supplements = () => "", additionalDemoLinks = () => "";
     const stepMap = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
@@ -934,28 +939,22 @@ Deno.test("example interpretations and Go further resources are rendered directl
     { tool_id: "alpha", feature_name: "Export guide", feature_url: "https://example.com/shared-feature" },
     { tool_id: "beta", feature_name: "Embedding guide", feature_url: "https://example.com/shared-feature" },
   ];
-  const topicReferences = render.references({ id: "topic", tools: { items: toolItems } }, true);
+  const topicReferences = render.references({ id: "topic", tools: { items: toolItems },
+    readings: [{ name: "Selected documentation", url: "https://example.com/selected", free: true }] }, true);
   const directoryReferences = render.references({ id: "other-tools" }, true);
   const directoryPage = render.renderTopic({ id: "other-tools", gap: { topics: [] } }, 0).html;
   const card = render.furtherCards({ id: "further", gap: { topics: [{
     id: "further-card", title: "Further lesson", body: "A useful workflow", lesson_id: "core",
     tools: { items: [toolItems[0]] },
+    readings: [{ name: "Article reading", url: "https://example.com/article", free: true }],
   }] } });
-  if ((topicReferences.match(/href="https:\/\/example\.com\/shared-feature"/g) || []).length !== 1 ||
-      !topicReferences.includes("Alpha tool · Export guide") ||
-      (directoryReferences.match(/href="https:\/\/example\.com\/shared-reference"/g) || []).length !== 1 ||
-      !directoryReferences.includes("Alpha tool · Reference documentation") ||
-      !directoryReferences.includes("Beta tool · Reference documentation") ||
-      !directoryReferences.includes("Alpha tool · Getting started") ||
-      !directoryReferences.includes("Beta tool · Getting started") ||
-      directoryReferences.includes("https://example.com/alpha-product") ||
-      !directoryPage.includes('href="https://example.com/shared-reference"') ||
-      !directoryPage.includes('href="https://example.com/shared-feature"') ||
-      !card.includes('href="https://example.com/shared-feature"') ||
-      !card.includes('href="https://example.com/shared-reference"') ||
-      !card.includes('href="https://example.com/alpha-guide"') ||
-      card.includes('<details class="fold">Tools</details>')) {
-    throw new Error("Tool feature links, catalogue references and readings must be deduplicated and shown as External resources");
+  if (!topicReferences.includes("Selected documentation") || !topicReferences.includes("<b>Readings</b>") ||
+      topicReferences.includes("Tool references") || topicReferences.includes("shared-feature") ||
+      topicReferences.includes("<b>Videos</b>") || topicReferences.includes("<b>Courses</b>") ||
+      directoryReferences || !directoryPage.includes("<table>directory</table>") ||
+      !card.includes('<details class="fold">Tools</details>') || !card.includes("Article reading") ||
+      card.includes("Tool references") || card.includes("shared-feature")) {
+    throw new Error("External resources must contain selected educational resources, not tool references");
   }
 });
 

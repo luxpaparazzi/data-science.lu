@@ -58,17 +58,17 @@ Deno.test("an advertising script that finishes after consent withdrawal does not
   }
 });
 
-Deno.test("the study places its footer ad before the footer after the document is ready", () => {
+for (const pageClass of ["home-landing", "population-study-page"]) Deno.test(`${pageClass} places its ad before the footer after the document is ready`, () => {
   const body = new Element("BODY");
   const placements: Element[] = [];
   const listeners: Record<string, () => void> = {};
   const doc = {
-    body: Object.assign(body, { classList: { contains: (name: string) => name === "population-study-page" } }),
+    body: Object.assign(body, { classList: { contains: (name: string) => name === pageClass } }),
     documentElement: { lang: "en" }, readyState: "loading",
     cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
     createElement: (tag: string) => new Element(tag.toUpperCase()),
     getElementById: () => null,
-    querySelector: (selector: string) => selector === "body.population-study-page > footer.footer"
+    querySelector: (selector: string) => selector === "body > footer.footer"
       ? { before: (node: Element) => placements.push(node) } : null,
     addEventListener: (name: string, listener: () => void) => { listeners[name] = listener; },
   };
@@ -84,7 +84,7 @@ Deno.test("the study places its footer ad before the footer after the document i
   doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`;
   listeners.DOMContentLoaded();
   if (placements.length !== 1 || body.children.length || adCount() !== 1) {
-    throw new Error("The study ad must precede the footer and be requested once");
+    throw new Error("The page ad must precede the footer and be requested once");
   }
 });
 

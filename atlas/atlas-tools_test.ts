@@ -59,8 +59,7 @@ Deno.test("tool links resolve catalogue lessons and routed Further Reading subje
   const tutorialUrl = `/data-atlas/publishing-further/#${subject.id}`;
   const tutorial = `<br><a class="tutorialLink" href="${tutorialUrl}">(check our Tutorial)</a>`;
   if (!local.includes('href="https://quarto.org/" target="_blank" rel="noopener noreferrer">Quarto</a>') ||
-      !local.includes('href="/data-atlas/scientific_publishing/"') ||
-      local.includes('href="https://quarto.org/docs/websites/"')) {
+      !local.includes('href="/data-atlas/scientific_publishing/"')) {
     throw new Error("Publishing tools must retain their catalogue lesson links");
   }
   const withTutorial = { ...topic, tools: { ...topic.tools, items: topic.tools.items.map((item: { tool_id: string }) =>
@@ -70,15 +69,43 @@ Deno.test("tool links resolve catalogue lessons and routed Further Reading subje
   }
   const directory = toolTable(catalog, pages, pages.find((page: { id: string }) => page.id === "other-tools"),
     true, routedTopicLink);
-  if (directory.includes('href="https://docs.knime.com/get-started/first-workflow#step-1-add-your-data"') ||
-      !directory.includes('href="/data-atlas/publishing-overview/"')) {
-    throw new Error("The tool directory must link each tool and tutorial once without embedding external readings");
+  if (!directory.includes('href="/data-atlas/publishing-overview/"')) {
+    throw new Error("The tool directory must link each tool and tutorial");
   }
   const rendered = createStaticAtlasRenderer({
     ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
   }).render("publishing-overview");
   if (!rendered.includes('href="/data-atlas/scientific_publishing/"')) {
     throw new Error("Static Atlas pages must resolve the catalogue lesson to its canonical route");
+  }
+});
+
+Deno.test("tool references stay in local tables and the central directory", () => {
+  const fixture = {
+    ...catalog,
+    tool_catalogue: {
+      alpha: { name: "Alpha", url: "https://example.com/product", group: "OpenSource",
+        licence: "MIT", introduction: "A tool", reference_url: "https://example.com/reference",
+        readings: [{ name: "Guide", url: "https://example.com/guide" }] },
+    },
+  };
+  const subject = { id: "lesson", name: "Lesson", tools: { intro: "Tools", items: [{
+    tool_id: "alpha", application: "Explore", feature_url: "https://example.com/feature", feature_name: "Feature",
+  }] } };
+  const article = { id: "article", title: "Article", tools: { intro: "Tools", items: [{
+    tool_id: "alpha", feature_url: "https://example.com/article-feature", feature_name: "Article feature",
+  }] } };
+  const all = [{ ...subject, gap: { topics: [article] } }];
+  const local = toolTable(fixture, all, subject, false, topicLink);
+  const directory = toolTable(fixture, all, { id: "other-tools" }, true, topicLink);
+  for (const url of ["https://example.com/product", "https://example.com/reference",
+    "https://example.com/guide", "https://example.com/feature"]) {
+    if (!local.includes(`href="${url}"`) || !directory.includes(`href="${url}"`)) {
+      throw new Error(`Missing tool reference ${url}`);
+    }
+  }
+  if (!local.includes("MIT") || !directory.includes('href="https://example.com/article-feature"')) {
+    throw new Error("Tool licences and Further Reading references must remain available");
   }
 });
 

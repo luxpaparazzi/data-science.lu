@@ -379,7 +379,20 @@
       }
       const language = example.language;
       snippet.dataset.outputInstalled = "true";
-      snippet.querySelector(":scope > .savedOutput")?.remove();
+      const savedOutput = snippet.querySelector(":scope > .savedOutput");
+      savedOutput?.remove();
+      const browserEmbed = snippet.querySelector(":scope > .atlasBrowserEmbed");
+      if (browserEmbed) {
+        const link = browserEmbed.querySelector("a");
+        browserEmbed.addEventListener("toggle", () => {
+          browserEmbed.querySelector("iframe")?.remove();
+          if (!browserEmbed.open) return;
+          const iframe = doc.createElement("iframe");
+          iframe.title = `${example.title} interactive example`;
+          iframe.src = link.href;
+          browserEmbed.append(iframe);
+        });
+      }
       header.querySelectorAll("a.exampleInput, a.atlas-download").forEach((link) => link.remove());
       for (const file of example.required_files || []) {
         if (!/^(?:sample_data\/|Demo-Luxembourg-Population\/data\/)(?:(?!\.{1,2}(?:\/|$))[a-zA-Z0-9_.-]+\/)*(?!\.{1,2}$)[a-zA-Z0-9_.-]+$/.test(file.path)) {
@@ -455,7 +468,8 @@
         fullscreen.title = label;
       });
 
-      if (language === "SQL" && example.dialect === "DuckDB" && example.runner === "duckdb-wasm") {
+      const registration = example.id === "duckdb-registration" && example.runner === "duckdb-register-csv" && example.browser_runnable === true;
+      if (registration || (language === "SQL" && example.dialect === "DuckDB" && example.runner === "duckdb-wasm" && example.browser_runnable !== false)) {
         const title = header.querySelector("b").textContent.replace(/ · DuckDB$/, "");
         const original = code.textContent;
         code.textContent = original;
@@ -467,27 +481,44 @@
         const editor = doc.createElement("textarea");
         editor.className = "atlas-code-editor";
         editor.value = original;
-        editor.setAttribute("aria-label", `Editable DuckDB SQL: ${title}`);
+        editor.setAttribute("aria-label", `${registration ? "Editable JavaScript listing" : "Editable DuckDB SQL"}: ${title}`);
         editor.setAttribute("spellcheck", "false");
         pre.replaceWith(wrapper);
         wrapper.append(pre, editor);
         installLineNumbers(snippet, wrapper, editor, pre);
         codeSizeObserver.observe(wrapper);
-        const entry = { id: editors.length, revision: 0, editor, code, wrapper, language: "sql" };
+        const entry = { id: editors.length, revision: 0, editor, code, wrapper, language: registration ? "javascript" : "sql" };
         editors.push(entry);
         highlight(entry);
         const live = doc.createElement("div");
         live.className = "liveDuck";
         live.setAttribute("aria-live", "polite");
+        const restoreSaved = () => {
+          live.replaceChildren();
+          if (savedOutput) live.append(savedOutput.cloneNode(true));
+        };
+        restoreSaved();
         const status = doc.createElement("p");
         status.className = "snippetStatus";
         status.setAttribute("role", "status");
         status.hidden = true;
+        const originalSetup = example.setup?.trim() ? example.setup : "";
+        snippet.querySelector(":scope > details.inputs")?.remove();
+        let setupControl;
+        if (originalSetup) {
+          setupControl = setupDisclosure("Setup", originalSetup, "sql", false, () => {
+            status.hidden = false;
+            status.textContent = "Edited setup · Run SQL to refresh the result.";
+            reset.hidden = editor.value === original && setupControl.value === originalSetup;
+          }, (error) => { status.hidden = false; status.textContent = error; });
+          header.insertBefore(setupControl.details, copy);
+        }
         const run = doc.createElement("button");
         run.type = "button";
         run.className = "runDuck";
-        run.textContent = "Run SQL";
-        run.dataset.demo = example.duckdb_demo;
+        const runLabel = registration ? "Register CSV and check rows" : "Run SQL";
+        run.textContent = snippet.dataset.runtimeSize ? `${runLabel} · DuckDB ${snippet.dataset.runtimeSize} MB` : runLabel;
+        run.dataset.demo = registration ? "csv" : example.duckdb_demo;
         const reset = doc.createElement("button");
         reset.type = "button";
         reset.className = "atlas-reset-example";
@@ -534,20 +565,25 @@
           }
         };
         const clearResult = () => {
-          live.replaceChildren();
+          restoreSaved();
           status.hidden = true;
         };
         editor.addEventListener("input", () => {
           highlight(entry);
-          clearResult();
           status.hidden = false;
-          status.textContent = "Edited SQL · Run SQL to refresh the result.";
-          reset.hidden = editor.value === original;
+          status.textContent = registration ? "The registration check is available only for the original listing." : "Edited SQL · Run SQL to refresh the result.";
+          if (registration) run.hidden = editor.value !== original;
+          reset.hidden = editor.value === original && (!setupControl || setupControl.value === originalSetup);
         });
         reset.addEventListener("click", () => {
           editor.value = original;
+          if (setupControl) {
+            setupControl.value = originalSetup;
+            setupControl.details.open = false;
+          }
           editor.scrollTop = editor.scrollLeft = 0;
           reset.hidden = true;
+          run.hidden = false;
           clearResult();
           highlight(entry);
           editor.focus({ preventScroll: true });
@@ -557,7 +593,7 @@
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
-            await navigator.clipboard.writeText(editor.value);
+            await navigator.clipboard.writeText([setupControl?.value, editor.value].filter(Boolean).join("\n\n"));
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited DuckDB SQL", error);
@@ -568,6 +604,7 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
         run.addEventListener("click", async () => {
+          if (registration && editor.value !== original) return;
           if (activeDuck) {
             status.hidden = false;
             status.textContent = "Another DuckDB example is running.";
@@ -623,7 +660,8 @@
                 URL.revokeObjectURL(engine.url);
               }
             }
-            const rows = await duckLab.run(example.duckdb_demo, editor.value);
+            const rows = await duckLab.run(registration ? "csv" : example.duckdb_demo,
+              registration ? example.registration_check : editor.value, setupControl?.value || "");
             live.replaceChildren();
             showRows(rows);
             status.textContent = "Query complete.";
@@ -639,9 +677,7 @@
         panel.append(output);
       } else if (language === "Python") {
         const runnable = snippet.dataset.browserRunnable === "true" && !externalRuntime;
-        const title = example.title;
-        const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
-        const result = built.results?.[`${topic}\0${title}`];
+        const result = built.results?.[example.site?.resultKey];
         const supplied = snippet.querySelector(":scope > details.inputs");
         const setup = example.setup;
         if (supplied) supplied.remove();
@@ -681,7 +717,7 @@
         const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
         const run = doc.createElement("button");
         run.type = "button";
-        run.textContent = "Run";
+        run.textContent = snippet.dataset.runtimeSize ? `Run · Python ${snippet.dataset.runtimeSize} MB plus packages` : "Run";
         const cancel = doc.createElement("button");
         cancel.type = "button";
         cancel.textContent = "Stop";
@@ -790,10 +826,8 @@
           attachReset(header, editor, setupControl, run, cancel, restoreOriginal);
         }
         if (externalRuntime) return;
-      } else if (example.language === "SQL" && example.dialect === "SQLite") {
-        const title = header.querySelector("b").textContent.replace(/ · (?:SQLite|SQL(?: Server)?)$/, "");
-        const topic = snippet.closest("#content > section")?.getAttribute("aria-label");
-        const result = sql.results?.examples?.[`${topic}\0${title}`];
+      } else if (example.language === "SQL" && example.dialect === "SQLite" && example.browser_runnable !== false) {
+        const result = sql.results?.examples?.[example.site?.resultKey];
         const setup = example.setup?.trim() ? example.setup : undefined;
         const rawSource = code.textContent;
         const source = result && rawSource === `${result.source}\n` ? result.source : rawSource;
@@ -828,7 +862,7 @@
           return { editor, wrapper };
         };
         const database = result.database;
-        if (database !== example.database || !/^sample_data\/[a-z0-9_]+\.sqlite$/.test(database)) {
+        if (database !== example.database || !/^sample_data\/(?:[a-z0-9_]+\/)*[a-z0-9_]+\.sqlite$/.test(database)) {
           output.textContent = "The sample database does not match the pre-rendered example.";
           panel.append(output);
           attachOutput();
@@ -848,6 +882,7 @@
         download.textContent = "Download data";
         download.setAttribute("download", "");
         header.insertBefore(download, copy);
+        const title = example.title;
         header.querySelector("b").textContent = `${title} · SQLite`;
 
         const main = makeSqlEditor(code.parentElement, result.code, `Editable SQLite query: ${title}`,
@@ -905,7 +940,7 @@
         };
         const run = doc.createElement("button");
         run.type = "button";
-        run.textContent = "Run";
+        run.textContent = snippet.dataset.runtimeSize ? `Run · SQLite ${snippet.dataset.runtimeSize} MB` : "Run";
         const cancel = doc.createElement("button");
         cancel.type = "button";
         cancel.textContent = "Stop";
@@ -971,9 +1006,9 @@
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
       } else {
-        if (example.site?.output) {
+        if (example.saved_text || example.site?.output) {
           const text = doc.createElement("pre");
-          text.textContent = example.site.output;
+          text.textContent = example.saved_text || example.site.output;
           output.append(text);
         } else {
           output.textContent = example.browser_reason || "The result of this file or command depends on your local environment.";

@@ -17,6 +17,9 @@
 #content .rateTrack span { background: #146583; }
 #content .caseRates > div:last-child .rateTrack span { background: #078578; }
 #content .exampleCode, #content .exampleCode .splitControls { font-style: normal; }
+#content .projectExampleBox { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #c9dfe0; border-radius: .6rem; }
+#content .projectLegend, #content .projectLegend a { color: #17684f; }
+#content .projectLegend { margin: .15rem 0 .55rem; font-size: 1.12rem; }
 #content .sampleEditor .splitControls, #content .sampleEditor .splitControls .codehead { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; background: #edf5f6; color: #14374e; padding: .4rem; border: 0; }
 #content .sampleEditor .splitControls .codehead { flex: auto; padding: 0; }
 #content .sampleEditor .codehead b { flex: 1 1 11rem; overflow-wrap: anywhere; }
@@ -44,6 +47,11 @@
 #content .snippet pre code :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .l, .hljs-number) { color: #d7b6ff; }
 #content .snippet pre code :is(.na, .nc, .nd, .ne, .nf, .nx, .nt, .fm, .hljs-title, .hljs-built_in) { color: #bde67c; }
 #content .atlasNotebook .nbLine pre:not(.stdout) { background: #102e46; color: #f5faff; border-color: #264c64; }
+#content .riskGroupChart { fill: #163a4e; }
+#content .riskGroupChart .risk-predicted { fill: #146583; }
+#content .riskGroupChart .risk-observed { fill: #bd641f; }
+#content .riskGroupChart .risk-observed-label { fill: #a9541a; }
+#content .riskGroupChart path { stroke: #688592; }
 #content .atlasNotebook .nbLine pre:not(.stdout) span { color: #f5faff; }
 #content .atlasNotebook .nbLine pre:not(.stdout) :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: #66d9ef; }
 #content .atlasNotebook .nbLine pre:not(.stdout) :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl) { color: #e6db74; }

@@ -14,7 +14,7 @@ Deno.test("Atlas reading order follows the navigation groups without duplicate t
   if (!expected.every((id, index) => ids.includes(id) && (!index || ids.indexOf(expected[index - 1]) < ids.indexOf(id)))) {
     throw new Error("Atlas chapters are not in the required reading order");
   }
-  if (ids[0] !== "data_fundamentals" || ids[1] !== "history_of_data" || ids[2] !== "data_disciplines") {
+  if (ids[0] !== "data_fundamentals" || ids[1] !== "history_of_data") {
     throw new Error("Atlas must start with the introduction followed by the disciplines overview");
   }
 });
@@ -88,6 +88,7 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
     }
     for (const match of html.matchAll(/href="\/data-atlas\/([^"]+)"/g)) {
       const path = match[1].split(/[?#]/)[0];
+      if (path === new URL(topic.pinterest.image_url).pathname.slice("/data-atlas/".length)) continue;
       if (!path.endsWith("/") || !ids.has(path.slice(0, -1))) {
         throw new Error(`Invalid static topic link in ${topic.id}: ${match[1]}`);
       }
@@ -112,6 +113,57 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
     failed = true;
   }
   if (!failed) throw new Error("Unknown topics must not produce an empty static page");
+});
+
+Deno.test("external resources use only educational categories across the Atlas", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const allowed = new Set(["Videos", "Readings", "Courses"]);
+  let resourceCount = 0;
+  for (const page of renderer.pages) {
+    const html = renderer.render(page.id);
+    if (html.includes("<b>Tool references</b>")) throw new Error(`Unexpected tool references: ${page.id}`);
+    for (const [, heading] of html.matchAll(/class="rescell"><b>([^<]+)<\/b>/g)) {
+      if (!allowed.has(heading)) throw new Error(`Unexpected resource category ${heading}: ${page.id}`);
+      resourceCount++;
+    }
+  }
+  if (!resourceCount) throw new Error("No external resources were rendered");
+});
+
+Deno.test("project pages preserve sections, input links and chapter examples", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  for (const id of catalog.project_order) {
+    const page = renderer.pages.find((entry: { id: string }) => entry.id === id);
+    if (!page) throw new Error(`Missing project page ${id}`);
+    const html = renderer.render(id);
+    for (const section of page.project_sections ?? []) {
+      if (!html.includes(section.title.replaceAll("&", "&amp;"))) throw new Error(`Missing project section ${id}: ${section.title}`);
+      for (const paragraph of section.paragraphs ?? []) {
+        for (const link of paragraph.links ?? []) {
+          if (!html.includes(`>${link.label.replaceAll("&", "&amp;")}</a>`)) throw new Error(`Missing project link ${id}: ${link.label}`);
+        }
+      }
+    }
+    for (const path of page.downloads ?? []) {
+      const expected = path.startsWith("sample_data/") ? `/${path}` :
+        `https://www.data-science.lu/assets/data_atlas/${path}`;
+      if (!html.includes(`href="${expected}"`)) throw new Error(`Missing project input ${id}: ${path}`);
+    }
+    for (const group of page.chapter_examples ?? []) {
+      const chapter = renderer.pages.find((entry: { id: string }) => entry.id === group.chapter_id);
+      for (const exampleId of group.example_ids) {
+        const example = chapter?.examples?.find((entry: { id: string }) => entry.id === exampleId);
+        const anchor = example?.example_anchor || exampleId;
+        if (!html.includes(`href="/data-atlas/${group.chapter_id}/#${encodeURIComponent(anchor)}"`)) {
+          throw new Error(`Missing project example ${id}: ${group.chapter_id}#${exampleId}`);
+        }
+      }
+    }
+  }
 });
 
 Deno.test("chapter endings render catalogue recaps and formula rows once", async () => {
@@ -157,6 +209,98 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
   if (endingCount !== 14 || subjectCount !== 69) throw new Error(`Unexpected chapter endings or subjects: ${endingCount}, ${subjectCount}`);
 });
 
+Deno.test("example boxes preserve catalogue order and example anchors", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  let boxCount = 0;
+  for (const page of renderer.pages) {
+    if (!page.example_boxes?.length) continue;
+    const html = renderer.render(page.id);
+    let position = 0;
+    for (const box of page.example_boxes) {
+      const boxPosition = html.indexOf(box.title.replaceAll("&", "&amp;"), position);
+      if (boxPosition < position) throw new Error(`Missing or misplaced box ${page.id}: ${box.title}`);
+      position = boxPosition + box.title.length;
+      boxCount++;
+      for (const problem of box.problems) {
+        const problemPosition = html.indexOf(problem.title.replaceAll("&", "&amp;"), position);
+        if (problemPosition < position) throw new Error(`Missing or misplaced problem ${page.id}: ${problem.title}`);
+        position = problemPosition + problem.title.length;
+        for (const group of problem.groups) {
+          for (const id of group.example_ids) {
+            const index = page.examples.findIndex((example: { id: string }) => example.id === id);
+            const anchor = page.examples[index]?.example_anchor || id;
+            const matches = html.split(`id="${anchor}"`).length - 1;
+            if (index < 0 || matches !== 1 || !html.includes(`data-code="${index}"`)) {
+              throw new Error(`Missing or duplicated example ${page.id}#${id}`);
+            }
+          }
+        }
+      }
+    }
+  }
+  if (!boxCount) throw new Error("No catalogue example boxes were checked");
+});
+
+Deno.test("Pinterest images have crawlable links without eager image requests", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  for (const page of renderer.pages) {
+    const path = new URL(page.pinterest.image_url).pathname;
+    const html = renderer.render(page.id);
+    if (!html.includes(`href="${path}" data-no-prefetch`) ||
+        html.includes(`src="${path}"`) || html.includes(`src="${page.pinterest.image_url}"`)) {
+      throw new Error(`Pinterest image link or loading is incorrect: ${page.id}`);
+    }
+  }
+});
+
+Deno.test("concept introductions and diagrams remain visible", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  let diagrams = 0;
+  for (const page of renderer.pages) {
+    if (!page.concept_intro && !page.concept_figure) continue;
+    const html = renderer.render(page.id);
+    if (page.concept_intro && !html.includes(page.concept_intro.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"))) {
+      throw new Error(`Missing concept introduction: ${page.id}`);
+    }
+    if (page.concept_figure) {
+      if (!html.includes(page.concept_figure.path)) throw new Error(`Missing concept diagram: ${page.id}`);
+      for (const hotspot of page.concept_figure.hotspots ?? []) {
+        if (!html.includes(`/data-atlas/${hotspot.target}/`)) throw new Error(`Missing concept link: ${page.id}#${hotspot.target}`);
+      }
+      diagrams++;
+    }
+  }
+  if (!diagrams) throw new Error("No concept diagrams were checked");
+});
+
+Deno.test("Git labs retain saved output and on-demand destinations", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  let labs = 0;
+  for (const page of renderer.pages) {
+    for (const example of page.examples ?? []) {
+      if (!example.git_lab) continue;
+      const html = renderer.render(page.id);
+      const destination = `/${example.browser_action.destination}`;
+      if (example.browser_runnable !== false || !example.saved_text ||
+          !html.includes(`href="${destination}"`) ||
+          !html.includes(example.saved_text.split("\n")[0]) ||
+          !html.includes('class="atlasBrowserAction atlasBrowserEmbed"')) {
+        throw new Error(`Missing saved Git lab or action: ${page.id}#${example.id}`);
+      }
+      labs++;
+    }
+  }
+  if (labs !== 13) throw new Error(`Expected 13 Git labs, found ${labs}`);
+});
+
 Deno.test("project steps retain their catalogue IDs, links and example indices", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
@@ -184,7 +328,7 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
   const html = renderer.render("data_cleaning");
   const topic = renderer.pages.find((page: { id: string }) => page.id === "data_cleaning");
   if (!html.includes('data-section="python" data-tech="Python"') ||
-      !html.includes(topic.additional_context || "These examples use other inputs.")) throw new Error("Missing additional examples or their context");
+      !html.includes(topic.example_boxes[1].title)) throw new Error("Missing additional project examples");
   const lesson = renderer.render("descriptive_statistics");
   if (!lesson.includes('class="savedOutput"') || !lesson.includes("lu-descriptive-statistics-2") ||
       lesson.includes("Save this plot as SVG")) {

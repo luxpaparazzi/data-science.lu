@@ -309,7 +309,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
         ? page.pinterestSource || pinMedia
         : pinMedia === page.previewImage ? page.previewSource || pinMedia : pinMedia;
       pinLink.href = source;
-      pinImage.src = source;
+      if (details.open) pinImage.src = source;
       pinImage.alt = page.pinterestAlt || page.previewAlt || text.pinterestPreview;
       pinCaption.textContent = !page.pinterestImage && pinMedia === page.previewImage
         ? text.pinterestFallback : text.pinterestPreview;
@@ -346,6 +346,9 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   };
   caption.addEventListener("input", () => { captionEdited = true; updatePlatforms(); });
   tags.addEventListener("input", () => { tagsEdited = true; updatePlatforms(); });
+  details.addEventListener("toggle", () => {
+    if (details.open && page && !popup.hidden) updatePlatforms();
+  });
   const close = (restoreFocus = false) => {
     if (popup.hidden) return;
     popup.hidden = true;

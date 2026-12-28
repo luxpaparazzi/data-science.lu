@@ -9,7 +9,7 @@ import { initializeAtlasGallery } from "/assets/atlas-gallery.js";
 
 const sharedData = /*ATLAS_SHARED_DATA*/ null;
 if (!sharedData) throw new Error("Missing built Atlas navigation data");
-const { config, topics, navigation, names } = sharedData;
+const { config, topics, galleryPages, navigation, names } = sharedData;
 const content = document.querySelector("#content");
 const searchOptions = document.querySelector("#quarto-search-options");
 const searchShortcuts = searchOptions ? JSON.parse(searchOptions.textContent)["keyboard-shortcut"] || [] : [];
@@ -84,6 +84,17 @@ const exampleData = new Map();
 const addExamples = window.createAtlasExamplesController(document);
 enableToolFilters(content);
 enableProjectTabs(content);
+
+function restoreBrowserActionDestinations() {
+  // Quarto normalizes index.html links after parsing; browser actions need their supplied paths.
+  content.querySelectorAll(".atlasBrowserAction a[data-original-href]").forEach((link) => {
+    const original = new URL(link.dataset.originalHref);
+    if (original.origin === location.origin) {
+      link.setAttribute("href", original.pathname + original.search + original.hash);
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", restoreBrowserActionDestinations, { once: true });
 
 function getTopicData(index) {
   if (!topicRequests.has(index)) {
@@ -358,6 +369,8 @@ function updateArt(index, section) {
   update(figure, topic);
   const example = section.querySelector(".workedExample > figure.exampleFigure");
   if (example && topic.worked_example?.path) update(example, topic.worked_example);
+  const concept = section.querySelector("figure.conceptFigure");
+  if (concept && topic.concept_figure?.path) update(concept, topic.concept_figure);
   const supportingCase = section.querySelector(".hospitalWorkflow > figure.caseFigure");
   if (supportingCase && topic.supporting_case?.path) update(supportingCase, topic.supporting_case);
 }
@@ -403,7 +416,7 @@ function decorateTopic(index, section) {
   initializeSeriesLabs(section);
   initializeTopic(index, section);
   installBenchmarks(section, config.browserLoadPolicy);
-  initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), undefined,
+  initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), galleryPages,
     new URLSearchParams(location.search).get("plot"));
 }
 

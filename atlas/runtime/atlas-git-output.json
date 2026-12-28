@@ -15,14 +15,6 @@
     "Restore or undo changes": {
       "source": "# Unstage but keep the file edits\ngit restore --staged analysis.py\n# Discard unstaged tracked edits\n# git restore analysis.py\n# Undo a commit with a new commit\n# git revert HEAD\n# Move branch back, keep edits staged\n# git reset --soft HEAD~1\necho \"Working tree:\"\ngit status",
       "output": "Illustrative output:\nWorking tree:\nOn branch main\nChanges not staged for commit:\n  modified: analysis.py\n\nThe commented recovery commands are alternatives and are not executed."
-    },
-    "Ignore generated or sensitive files": {
-      "source": "# Preview the lines to put in .gitignore\necho \"Ignore patterns:\"\ncat <<'EOF'\n.venv/\n__pycache__/\n.ipynb_checkpoints/\n.env\ndata/private/\n*.pyc\nEOF\n# After saving the patterns, verify an example path\ngit check-ignore -v .venv/example",
-      "output": "Illustrative output:\nIgnore patterns:\n.venv/\n__pycache__/\n.ipynb_checkpoints/\n.env\ndata/private/\n*.pyc\n.gitignore:1:.venv/  .venv/example\n\nThe final line assumes the patterns were saved to .gitignore."
-    },
-    "A repeatable daily workflow": {
-      "source": "git status\n# Edit project files\ngit diff\ngit add analysis.py\ngit diff --staged\ngit commit -m \"Improve analysis\"\necho \"Recent commits:\"\ngit log --oneline -5",
-      "output": "Illustrative output:\nOn branch main\nnothing to commit, working tree clean\n\ndiff --git a/analysis.py b/analysis.py\n+print(\"Improved analysis\")\n[main c3d4e5f] Improve analysis\nc3d4e5f Improve analysis\na1b2c3d Add initial analysis"
     }
   },
   "git_intermediate": {
@@ -34,17 +26,9 @@
       "source": "echo \"Branch history:\"\ngit log --graph --oneline --all\ngit diff main...feature/analysis\ngit switch main\ngit merge feature/analysis\ngit branch -d feature/analysis\npython -c \"caption_year=2026; data_year=2026; assert caption_year==data_year\" ",
       "output": "Illustrative output (a fast-forward merge):\n* d4e5f6a Add analysis\n* a1b2c3d Add initial analysis\n\ndiff --git a/analysis.py b/analysis.py\n+print(\"Analysis ready\")\nAlready on 'main'\nUpdating a1b2c3d..d4e5f6a\nFast-forward\nDeleted branch feature/analysis (was d4e5f6a)."
     },
-    "Resolve a merge conflict": {
-      "source": "# One branch uses year = 2025, the other year = 2026.\n# The current snapshot is 2026. Preserve both branches’ other changes.\ngit status\ngit diff --cc analysis.py\n# Resolve the conflict with year = 2026, then verify the calculation.\ngit add analysis.py\ngit diff --staged",
-      "output": "Illustrative output (before resolving):\nOn branch main\nYou have unmerged paths.\n  both modified: analysis.py\n\nAfter resolving and staging, the staged diff reflects the selected year and the other preserved changes."
-    },
     "Work with remote repositories": {
       "source": "git init --bare -b main demo.git\ngit clone demo.git p\ncd p\necho \"Remote URLs:\"\ngit remote -v\ngit commit --allow-empty -m \"Start demo\"\ngit push -u origin main",
       "output": "Illustrative output:\nInitialized empty Git repository in demo.git/\nCloning into 'p'...\nwarning: You appear to have cloned an empty repository.\nRemote URLs:\norigin  /path/to/demo.git (fetch)\norigin  /path/to/demo.git (push)\n[main a1b2c3d] Start demo\n * [new branch] main -> main\nbranch 'main' set up to track 'origin/main'."
-    },
-    "Fetch, pull and push": {
-      "source": "git switch main\ngit fetch origin\ngit log main..origin/main --oneline\ngit merge --ff-only origin/main",
-      "output": "Illustrative output (no remote changes):\nAlready on 'main'\nAlready up to date."
     },
     "Collaborate using feature branches": {
       "source": "git switch main\ngit pull --ff-only origin main\ngit switch -c feature/plots\n# Edit, stage and commit\ngit push -u origin feature/plots\n# Open a pull request on the hosting site\necho \"Tracking branches:\"\ngit branch -vv",

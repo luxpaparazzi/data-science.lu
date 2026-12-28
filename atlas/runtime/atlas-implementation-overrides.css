@@ -1,0 +1,5 @@
+#content .implementationUnit pre:has(code) { background: #102e46; color: #f5faff; }
+#content .implementationUnit .wearCode pre code { color: #f5faff; }
+#content .implementationUnit .wearCode pre :is(.k, .kn, .ow, .kc) { color: #ff95ce; }
+#content .implementationUnit .wearCode pre :is(.s, .s1, .s2, .si, .sa, .sb) { color: #ffda8b; }
+#content .implementationUnit .wearCode pre :is(.nf, .nb, .nn, .mi, .mf) { color: #77efff; }

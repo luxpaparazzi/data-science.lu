@@ -260,17 +260,33 @@ const oldAtlas = `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
   `<body><p>The Data Atlas has moved to <a href="${atlas}">its new address</a>.</p></body></html>`;
 await Deno.writeTextFile("_site/data-atlas.html", oldAtlas);
 
-for (const prefix of ["", "fr/", "de/"]) {
-  const destination = `/${prefix}demos/luxembourg-population/`;
-  const html = `<!doctype html><html lang="${prefix ? prefix.slice(0, -1) : "en"}"><head>` +
-    `<meta charset="utf-8"><meta name="robots" content="noindex,follow">` +
-    `<link rel="canonical" href="${site}${destination}"><meta http-equiv="refresh" content="1;url=${destination}">` +
-    `<title>Luxembourg Population</title><script>location.replace(${JSON.stringify(destination)}+location.search+location.hash);</script>` +
-    `</head><body><p><a href="${destination}">Luxembourg Population</a></p></body></html>`;
-  await Deno.mkdir(`_site/${prefix}demo`, { recursive: true });
-  await Deno.writeTextFile(`_site/${prefix}demo/luxembourg-population.html`, html);
-  await Deno.mkdir(`_site/${prefix}demos`, { recursive: true });
-  await Deno.writeTextFile(`_site/${prefix}demos/luxembourg-population.html`, html);
+const legacyDemoRoutes = [
+  ["luxembourg-population", "luxembourg_population", true],
+  ["luxembourg-population-ds-ml", "luxembourg_population_ds_ml", false],
+] as const;
+const resolvedLegacyDemoRoutes = legacyDemoRoutes.map(([legacy, id, localized]) => {
+  const record = (catalog.demo_pages ?? []).find((page: { id: string }) => page.id === id);
+  if (!record?.public_path || !/^\/demos\/[a-z0-9_-]+\/$/.test(record.public_path)) {
+    throw new Error(`Missing or invalid demo route for ${id}`);
+  }
+  return { legacy, localized, publicPath: record.public_path as string };
+});
+for (const { legacy, localized, publicPath } of resolvedLegacyDemoRoutes) {
+  for (const prefix of ["", "fr/", "de/"]) {
+    const destination = localized ? `/${prefix}${publicPath.slice(1)}` : publicPath;
+    const html = `<!doctype html><html lang="${prefix ? prefix.slice(0, -1) : "en"}"><head>` +
+      `<meta charset="utf-8"><meta name="robots" content="noindex,follow">` +
+      `<link rel="canonical" href="${site}${destination}"><meta http-equiv="refresh" content="1;url=${destination}">` +
+      `<title>Luxembourg Population</title><script>location.replace(${JSON.stringify(destination)}+location.search+location.hash);</script>` +
+      `</head><body><p><a href="${destination}">Luxembourg Population</a></p></body></html>`;
+    await Deno.mkdir(`_site/${prefix}demos/${legacy}`, { recursive: true });
+    await Deno.writeTextFile(`_site/${prefix}demos/${legacy}/index.html`, html);
+    if (localized) {
+      await Deno.mkdir(`_site/${prefix}demo`, { recursive: true });
+      await Deno.writeTextFile(`_site/${prefix}demo/${legacy}.html`, html);
+      await Deno.writeTextFile(`_site/${prefix}demos/${legacy}.html`, html);
+    }
+  }
 }
 
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -624,12 +640,19 @@ const searchPath = "_site/search.json";
 const searchDocs: { objectID: string; href: string; title: string; section: string; text: string }[] =
   JSON.parse(await Deno.readTextFile(searchPath));
 const atlasUrls = new Set(topics.map((topic) => topic.share.url_path.slice(1)));
+const canonicalSearchPath = (path: string) => {
+  const match = path.match(/^(?:(fr|de)\/)?demos\/([^/]+)\/(?:index\.html)?(?=$|[?#])/);
+  const route = resolvedLegacyDemoRoutes.find((item) => item.legacy === match?.[2]);
+  if (match && route) {
+    const prefix = route.localized && match[1] ? `${match[1]}/` : "";
+    return `${prefix}${route.publicPath.slice(1)}${path.slice(match[0].length)}`;
+  }
+  return path.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/");
+};
 const otherDocs = searchDocs.filter((doc) => !atlasUrls.has(doc.href)).map((doc) => ({
   ...doc,
-  href: doc.href.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/")
-    .replace(/^((?:fr\/|de\/)?demos\/luxembourg-population\/)index\.html(?=$|#)/, "$1"),
-  objectID: doc.objectID.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/")
-    .replace(/^((?:fr\/|de\/)?demos\/luxembourg-population\/)index\.html(?=$|#)/, "$1"),
+  href: canonicalSearchPath(doc.href),
+  objectID: canonicalSearchPath(doc.objectID),
 }));
 const atlasDocs = topics.map((topic) => ({
   objectID: topic.share.url_path.slice(1),
@@ -647,6 +670,9 @@ for await (const entry of Deno.readDir("atlas/runtime")) {
   if (!entry.isFile) throw new Error(`Unexpected Atlas runtime entry: ${entry.name}`);
   await Deno.copyFile(`atlas/runtime/${entry.name}`, `_site/assets/${entry.name}`);
 }
+for (const name of ["split-view.js", "split-view.css", "example-groups.js", "atlas-explorers.js", "atlas-explorers.css"]) {
+  await Deno.copyFile(`atlas/runtime/${name}`, `_site/assets/data_atlas/${name}`);
+}
 const suppliedCss = await Deno.readTextFile("assets/data_atlas/atlas-reader.css");
 const suppliedReaderHtml = await Deno.readTextFile("assets/data_atlas/index.html");
 const galleryTemplate = suppliedReaderHtml.match(/<template id="atlas-plot-template">[\s\S]*?<\/template>/)?.[0];
@@ -662,18 +688,13 @@ const implementationCss = (suppliedCss.slice(implementationStart, furtherStart) 
   suppliedCss.slice(wearableStart))
   .replaceAll("[data-subject=", "[data-atlas-topic=")
   .replace(/,\s*#content \.snippet:not\(\.du-editor\) pre code span(?=\s*\{)/g, "");
-await Deno.writeTextFile("_site/assets/atlas-implementation.css", implementationCss +
-  `
-#content .implementationUnit pre:has(code){background:#102e46;color:#f5faff}
-#content .implementationUnit .wearCode pre code{color:#f5faff}
-#content .implementationUnit .wearCode pre :is(.k,.kn,.ow,.kc){color:#ff95ce}
-#content .implementationUnit .wearCode pre :is(.s,.s1,.s2,.si,.sa,.sb){color:#ffda8b}
-#content .implementationUnit .wearCode pre :is(.nf,.nb,.nn,.mi,.mf){color:#77efff}
-`);
+const implementationOverrides = await Deno.readTextFile("atlas/runtime/atlas-implementation-overrides.css");
+await Deno.writeTextFile("_site/assets/atlas-implementation.css", `${implementationCss}\n${implementationOverrides}`);
 
-async function publishFiles(source: string, target: string) {
+async function publishFiles(source: string, target: string, excludedEntries = new Set<string>()) {
   await Deno.mkdir(target, { recursive: true });
   for await (const entry of Deno.readDir(source)) {
+    if (excludedEntries.has(entry.name)) continue;
     const input = `${source}/${entry.name}`;
     const output = `${target}/${entry.name}`;
     if (entry.isDirectory) await publishFiles(input, output);
@@ -694,13 +715,38 @@ for (const path of retiredPlots) {
 await publishFiles(
   "assets/data_atlas/Demo-Luxembourg-Population",
   "_site/assets/data_atlas/Demo-Luxembourg-Population",
+  new Set(["templates"]),
 );
+try {
+  await Deno.remove("_site/assets/data_atlas/Demo-Luxembourg-Population/templates", { recursive: true });
+} catch (error) {
+  if (!(error instanceof Deno.errors.NotFound)) throw error;
+}
+const populationSourceCss = "_site/assets/data_atlas/Demo-Luxembourg-Population/source/source.css";
+await Deno.writeTextFile(populationSourceCss,
+  `@import url("/assets/population-demo-source.css");\n${await Deno.readTextFile(populationSourceCss)}`);
 const selfServiceDemo = (catalog.demo_pages ?? []).find((page: { id: string }) => page.id === "self_service_bi_demo");
 if (!selfServiceDemo || selfServiceDemo.source_path !== "demos/self-service-bi/index.html" ||
     selfServiceDemo.public_path !== "/demos/self-service-bi/") {
   throw new Error("Missing or invalid Self-Service BI demo paths");
 }
 const retiredSmartBuildingDestination = `/data-atlas/${catalog.page_aliases?.integrating_sensor_data ?? "integrating_sensor_data"}/`;
+const legacyReaderRoutes = Object.fromEntries([
+  ...topics.map((topic) => [topic.id, topic.share.url_path]),
+  ...Object.entries(catalog.page_aliases ?? {}).map(([alias, target]) =>
+    [alias, byId.get(target as string)!.share.url_path]),
+]);
+await Deno.writeTextFile(`_site${suppliedReader}`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+  `<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${site}${atlas}">` +
+  `<script>const routes=${JSON.stringify(legacyReaderRoutes)};let fragment;` +
+  `try{fragment=decodeURIComponent(location.hash.slice(1)).split("--")[0]}catch(error){` +
+  `if(!(error instanceof URIError))throw error;fragment=""}` +
+  `const target=Object.prototype.hasOwnProperty.call(routes,fragment)?routes[fragment]:${JSON.stringify(atlas)};` +
+  `location.replace(target+location.search+location.hash)</script>` +
+  `<noscript><meta http-equiv="refresh" content="0;url=${atlas}"></noscript>` +
+  `<title>Moved to the Data Atlas</title></head><body>` +
+  `<a href="${atlas}">Explore the Data Atlas</a></body></html>`);
 await Deno.mkdir("_site/studies/smart-building", { recursive: true });
 await Deno.writeTextFile("_site/studies/smart-building/index.html",
   `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
@@ -712,7 +758,6 @@ await Deno.writeTextFile("_site/studies/smart-building/index.html",
 async function noindexAssetHtml(directory: string): Promise<void> {
   for await (const entry of Deno.readDir(directory)) {
     const file = `${directory}/${entry.name}`;
-    if (directory === "_site/assets/data_atlas" && entry.name === "index.html") continue;
     if (directory === "_site/assets/data_atlas" && entry.name === "metadata") continue;
     if (entry.isDirectory) {
       await noindexAssetHtml(file);
@@ -744,22 +789,29 @@ for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
-for (const directory of ["templates", "website-changes", "quality-checks", "release-history"]) {
+for (const directory of ["templates", "website-changes", "quality-checks", "release-history", "metadata"]) {
   try {
     await Deno.remove(`_site/assets/data_atlas/${directory}`, { recursive: true });
   } catch (error) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
-  for (const path of [
-    "AGENTS.md", "SITEBUILDER.md", "editorial_checks.py", "metadata_release.py", "render_share.py",
-    "verify-examples.py", "metadata/gallery.html", "plot-gallery/build_interactive.py",
-    "plot-gallery/build_thumbnails.py",
-  ]) {
-    try {
-      await Deno.remove(`_site/assets/data_atlas/${path}`);
-    } catch (error) {
-      if (!(error instanceof Deno.errors.NotFound)) throw error;
-    }
+}
+for (const path of [
+  "AGENTS.md", "SITEBUILDER.md", "editorial_checks.py", "metadata_release.py", "render_share.py",
+  "verify-examples.py", "blog.html", "blog.css", "blog.js",
+  "atlas.js", "atlas-offline.js", "atlas-reader.css", "atlas-reader.js", "snippet-editor.js",
+  "compare.html", "compare.css", "compare.js",
+  "plot-gallery/build_interactive.py", "plot-gallery/build_thumbnails.py",
+]) {
+  try {
+    await Deno.remove(`_site/assets/data_atlas/${path}`);
+  } catch (error) {
+    if (!(error instanceof Deno.errors.NotFound)) throw error;
+  }
+}
+for await (const entry of Deno.readDir("_site/assets/data_atlas")) {
+  if (entry.isFile && /^Data_Atlas_v[0-9]+_Changes\.pdf$/i.test(entry.name)) {
+    await Deno.remove(`_site/assets/data_atlas/${entry.name}`);
   }
 }
 
@@ -790,49 +842,37 @@ for (const page of directoryRecords) {
   }
 }
 
-// The supplied standalone reader is copied without modification.
+// The site reader and legacy redirect are published separately.
 await Deno.stat(`_site${reader}`);
 await Deno.stat(`_site${suppliedReader}`);
-
-const demoUrl = new URL(populationDemo.public_path, site).href;
-const publishedDemo = "_site/assets/data_atlas/Demo-Luxembourg-Population";
-const canonicalPattern = /(<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
-const openGraphPattern = /(<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*\bcontent=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
-for (const path of [`${publishedDemo}/index.html`, "_site/assets/data_atlas/demos/luxembourg-population/index.html"]) {
-  let html = await Deno.readTextFile(path);
-  if (!canonicalPattern.test(html) || !openGraphPattern.test(html)) {
-    throw new Error(`Missing standalone demo URL metadata: ${path}`);
-  }
-  html = html.replace(canonicalPattern, (_match, start, end) => `${start}${demoUrl}${end}`)
-    .replace(openGraphPattern, (_match, start, end) => `${start}${demoUrl}${end}`);
-  await Deno.writeTextFile(path, html);
-}
-const demoScriptPath = `${publishedDemo}/demo.js`;
-const demoScript = await Deno.readTextFile(demoScriptPath);
-const demoPathPattern = /(["'])\/demos\/luxembourg-population\/?\1/g;
-await Deno.writeTextFile(demoScriptPath, demoScript.replace(demoPathPattern, (_match, quote) =>
-  `${quote}/demos/luxembourg-population/${quote}`));
-for (const path of ["_site/assets/data_atlas/infographics.json", "_site/assets/data_atlas/atlas-offline.js"]) {
-  const contents = await Deno.readTextFile(path);
-  const publicPath = /("public_path"\s*:\s*")\/demos\/luxembourg-population\/?(")/;
-  if (!publicPath.test(contents)) throw new Error(`Missing demo public path: ${path}`);
-  await Deno.writeTextFile(path, contents.replace(publicPath, '$1/demos/luxembourg-population/$2'));
-}
-
-// Correct the published standalone redirect without changing the supplied source.
-await Deno.writeTextFile("_site/assets/data_atlas/demos/luxembourg-population.html",
-  `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
-  `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${demoUrl}">` +
-  `<meta http-equiv="refresh" content="1;url=luxembourg-population/">` +
-  `<title>Luxembourg Population</title><script>location.replace("luxembourg-population/"+location.search+location.hash);</script>` +
-  `</head><body><p><a href="luxembourg-population/">Luxembourg Population</a></p></body></html>`);
 
 // Include canonical topic pages, but not redirects or fragment URLs.
 const sitemapFile = "_site/sitemap.xml";
 let sitemap = await Deno.readTextFile(sitemapFile);
+const imageSitemap = await Deno.readTextFile("assets/data_atlas/metadata/sitemap-atlas.xml");
+const topicImages = new Map<string, string[]>();
+for (const [, entry] of imageSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const canonical = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const images = [...entry.matchAll(/<image:image>\s*<image:loc>([^<]+)<\/image:loc>\s*<\/image:image>/g)]
+    .map((match) => decodeHtml(match[1]));
+  if (!canonical || !images.length || topicImages.has(decodeHtml(canonical))) {
+    throw new Error("Invalid or duplicate Atlas image sitemap entry");
+  }
+  topicImages.set(decodeHtml(canonical), images);
+}
+if (topicImages.size !== topics.length || topics.some((topic) => !topicImages.has(topic.seo.canonical_url))) {
+  throw new Error("Atlas image sitemap does not match the catalogue's canonical pages");
+}
+if (!/\sxmlns:image=/.test(sitemap)) {
+  sitemap = sitemap.replace(/<urlset\b/, '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+}
 const retired = new Set([
   ...Object.keys(pages).map((path) => `/${path}`),
   "/fr/data-disciplines.html", "/de/data-disciplines.html",
+  ...resolvedLegacyDemoRoutes.flatMap(({ legacy }) => ["", "fr/", "de/"].flatMap((prefix) => [
+    `/${prefix}demos/${legacy}/`, `/${prefix}demos/${legacy}/index.html`,
+    `/${prefix}demos/${legacy}.html`, `/${prefix}demo/${legacy}.html`,
+  ])),
 ]);
 const demos = ["/demo.html", "/fr/demo.html", "/de/demo.html"];
 sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry, value) => {
@@ -865,7 +905,9 @@ for (const page of [selfServiceDemo]) {
 }
 sitemap = sitemap.replace("</urlset>", `${topics.map((topic) => {
   const modified = editorialDates(topic.editorial, topic.id).sitemapModified;
-  return `  <url><loc>${site}${topic.share.url_path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}</url>`;
+  const images = topicImages.get(topic.seo.canonical_url)!;
+  return `  <url><loc>${site}${topic.share.url_path}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ""}` +
+    `${images.map((image) => `<image:image><image:loc>${escapeHtml(image)}</image:loc></image:image>`).join("")}</url>`;
 }).join("\n")}\n</urlset>`);
 await Deno.writeTextFile(sitemapFile, sitemap);
 
@@ -946,7 +988,13 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
       if (target.origin !== site) return attribute;
       if (target.pathname === "/index.html") target.pathname = "/";
       else if (target.pathname === "/fr/" || target.pathname === "/de/") target.pathname += "index.html";
-      else if (/^\/(?:fr\/|de\/)?(?:demos|studies)\/luxembourg-population(?:-ds-ml)?(?:\/index\.html|\/?)$/.test(target.pathname)) {
+      else if (/^\/(?:fr\/|de\/)?demos\/[^/]+\/(?:index\.html)?$/.test(target.pathname)) {
+        target.pathname = `/${canonicalSearchPath(target.pathname.slice(1))}`;
+        const locale = target.pathname.match(/^\/(?:fr|de)(?=\/)/)?.[0] ?? "";
+        const untranslated = target.pathname.slice(locale.length);
+        const record = directoryRecords.find((page) => `${page.public_path}index.html` === untranslated);
+        if (record) target.pathname = `${locale}${record.public_path}`;
+      } else if (/^\/(?:fr\/|de\/)?studies\/luxembourg-population(?:\/index\.html|\/?)$/.test(target.pathname)) {
         target.pathname = target.pathname.replace(/(?:\/index\.html|\/?)$/, "/");
       }
       else return attribute;

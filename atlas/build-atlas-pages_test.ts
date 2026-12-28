@@ -1,7 +1,23 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
-import { buildAtlasPages, exampleTechnologies } from "./build-atlas-pages.ts";
+import { buildAtlasPages, exampleTechnologies, galleryIndexPages } from "./build-atlas-pages.ts";
+
+Deno.test("gallery data retains all plot examples and their owning pages", async () => {
+  const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
+  const { catalog } = mergeAtlasDeltas(source, deltas);
+  const pages = createStaticAtlasRenderer(catalog).pages;
+  const gallery = galleryIndexPages(pages);
+  const expected = pages.flatMap((page: { id: string; examples?: { section?: string; id: string }[] }) =>
+    (page.examples ?? []).filter((example) => example.section === "plot").map((example) => [page.id, example.id]));
+  const actual = gallery.flatMap((page) =>
+    page.examples.map((example) => [page.id, example.id]));
+  if (!expected.length || JSON.stringify(actual) !== JSON.stringify(expected) ||
+      !gallery.some((page) => page.plot_gallery?.role === "gallery")) {
+    throw new Error("Gallery data must preserve all catalogue plots, owners and configuration in order");
+  }
+});
 
 Deno.test("Atlas display choices use example section technologies", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
@@ -127,6 +143,31 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
     if (!html.includes(`data-nav-id="${group.landing}"`) || !html.includes(`>${group.name}</a>`)) {
       throw new Error(`Missing Tools group ${group.name}`);
     }
+  }
+});
+
+Deno.test("project sidebar follows the catalogue project order after history", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const pages = createStaticAtlasRenderer(catalog).pages;
+  const navigation = {
+    project_order: catalog.project_order,
+    chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
+    pages: pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
+      gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string }[] }) => ({
+      id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing,
+      gap: Boolean(page.gap), fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
+    })),
+  };
+  const html = renderAtlasNavigation(navigation, catalog.project_order[0], new Set());
+  let position = html.indexOf('data-nav-id="history_of_data"');
+  if (position < 0 || !html.includes(">Example Projects</a>")) throw new Error("Missing project navigation heading");
+  for (const id of catalog.project_order) {
+    const marker = `data-nav-id="${id}"`;
+    const next = html.indexOf(marker);
+    if (next <= position || html.indexOf(marker, next + marker.length) !== -1) {
+      throw new Error(`Missing, duplicated or out-of-order project: ${id}`);
+    }
+    position = next;
   }
 });
 
@@ -310,6 +351,14 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     if (!sharedJson) throw new Error("Missing shared Atlas navigation data");
     const shared = JSON.parse(sharedJson);
     const nav = shared.navigation;
+    const expectedPlots = renderer.pages.flatMap((page: { examples?: { section?: string; id: string }[] }) =>
+      (page.examples ?? []).filter((example) => example.section === "plot").map((example) => example.id));
+    const builtPlots = shared.galleryPages.flatMap((page: { examples: { id: string }[] }) =>
+      page.examples.map((example) => example.id));
+    if (JSON.stringify(builtPlots) !== JSON.stringify(expectedPlots) ||
+        !shared.galleryPages.some((page: { plot_gallery?: { role?: string } }) => page.plot_gallery?.role === "gallery")) {
+      throw new Error("The shared gallery data must contain the catalogue's plots and gallery configuration in order");
+    }
     if (shared.topics.length !== topics.length || shared.config.topicBase !== "/__atlas-prototype/" ||
         !/^[a-f0-9]{16}$/.test(shared.config.assetVersion) ||
         !firstHtml.includes(`atlas-page.js?v=${shared.config.assetVersion}`) ||
@@ -363,7 +412,8 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
           `fragment=${fragment === renderer.render(topic.id)} embedded=${html.includes(fragment)} ` +
           `forbidden=${html.match(/<iframe\b|http-equiv="refresh"|<script\b[^>]*\bsrc=["'][^"']*infographics\.json/i)?.[0] ?? "none"}`);
       }
-      const keys = new Set<string>((topic.examples ?? []).map((example: { title: string }) => `${topic.name}\0${example.title}`));
+      const keys = new Set<string>((renderer.pages.find((page: { id: string }) => page.id === topic.id).examples ?? [])
+        .map((example: { site: { resultKey: string } }) => example.site.resultKey));
       for (const [actual, source] of [[data.python, python], [data.sql, sql]]) {
         const expected = Object.fromEntries([...keys].filter((key) => Object.hasOwn(source, key))
           .map((key) => [key, source[key]]));

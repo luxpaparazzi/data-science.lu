@@ -44,9 +44,9 @@
       document.documentElement.classList.remove("population-study-modal-open");
     });
     doc.querySelectorAll(".method a").forEach((link) => {
-      const match = link.pathname.match(/\/demos\/(luxembourg-population(?:-ds-ml)?)\/(?:index\.html)?$/);
+      const match = link.pathname.match(/\/demos\/([a-z0-9_-]+)\/(?:index\.html)?$/);
       if (match) {
-        link.href = `/demos/${match[1]}/`;
+        link.href = `/demos/${match[1]}/${link.search}${link.hash}`;
         link.target = "_top";
       }
     });

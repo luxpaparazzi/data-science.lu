@@ -28,12 +28,13 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
         id: "fixture",
         name: "Example topic",
         examples: [
-          { title: "Python example", language: "Python", code: 'print("Python result")', required_files: [], required_packages: [] },
-          { title: "SQL example", language: "SQL", dialect: "SQLite", code: "SELECT 42 AS answer;", database: "sample_data/studio_passes.sqlite" },
-          { title: "DuckDB example", language: "SQL", dialect: "DuckDB SQL", code: "SELECT * FROM read_parquet('sample_data/example.parquet');" },
-          { title: "External runtime", language: "Python", code: "import torch", required_files: [],
+          { id: "python-one", title: "Python example", language: "Python", code: 'print("Python result")', browser_runnable: true, required_files: [], required_packages: [] },
+          { id: "python-two", title: "Python example", language: "Python", code: 'print("Second result")', browser_runnable: true, required_files: [], required_packages: [] },
+          { id: "sql", title: "SQL example", language: "SQL", dialect: "SQLite", code: "SELECT 42 AS answer;", database: "sample_data/studio_passes.sqlite" },
+          { id: "duckdb", title: "DuckDB example", language: "SQL", dialect: "DuckDB SQL", code: "SELECT * FROM read_parquet('sample_data/example.parquet');" },
+          { id: "external", title: "External runtime", language: "Python", code: "import torch", required_files: [],
             required_packages: ["torch"], browser_blockers: ["pytorch_runtime"], browser_reason: "Run locally with torch" },
-          { title: "Blocked browser runtime", language: "Python", code: "import urllib.request", required_files: [],
+          { id: "blocked", title: "Blocked browser runtime", language: "Python", code: "import urllib.request", required_files: [],
             required_packages: [], browser_runnable: false, browser_blockers: ["url_reader"],
             browser_reason: "Run this request in network-enabled Python" },
         ],
@@ -50,17 +51,18 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
     }
     const python = JSON.parse(await Deno.readTextFile(join(temp, "atlas/runtime/atlas-example-results.json")));
     const sql = JSON.parse(await Deno.readTextFile(join(temp, "atlas/runtime/atlas-sql-results.json")));
-    if (python["Example topic\0Python example"]?.stdout?.join("\n") !== "Python result" ||
-        sql.examples["Example topic\0SQL example"]?.tables?.[0]?.values?.[0]?.[0] !== 42) {
+    if (python["fixture\0id:python-one"]?.stdout?.join("\n") !== "Python result" ||
+        python["fixture\0id:python-two"]?.stdout?.join("\n") !== "Second result" ||
+        sql.examples["fixture\0id:sql"]?.tables?.[0]?.values?.[0]?.[0] !== 42) {
       throw new Error("Missing pre-executed results for new catalogue examples");
     }
-    if (!python["Example topic\0External runtime"]?.error?.includes("Run locally with torch")) {
+    if (!python["fixture\0id:external"]?.error?.includes("Run locally with torch")) {
       throw new Error("Unavailable runtimes must be reported in the example output");
     }
-    if (!python["Example topic\0Blocked browser runtime"]?.error?.includes("network-enabled Python")) {
+    if (!python["fixture\0id:blocked"]?.error?.includes("network-enabled Python")) {
       throw new Error("Catalogue-blocked browser runtimes must not be executed");
     }
-    if (sql.examples["Example topic\0DuckDB example"]) {
+    if (sql.examples["fixture\0id:duckdb"]) {
       throw new Error("DuckDB examples must not be sent to SQLite");
     }
   } finally {

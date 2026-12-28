@@ -186,6 +186,21 @@ test("topic changes reset the draft, images and URL", () => {
   assert.match(ui.status.textContent, /Could not find/);
 });
 
+test("Pinterest previews load only when sharing details are opened", () => {
+  const ui = setup();
+  open(ui);
+  const pinLink = ui.pin.children[0];
+  const image = pinLink.children[0];
+  assert.equal(image.src, undefined);
+  assert.equal(pinLink.href, "https://preview.example/data-atlas/png/pin.png");
+  ui.details.open = true;
+  ui.details.callbacks.get("toggle")();
+  assert.equal(image.src, pinLink.href);
+  ui.share.close();
+  open(ui);
+  assert.equal(image.src, undefined);
+});
+
 test("Pinterest uses the shared caption with consent and falls back without it", () => {
   const ui = setup({ cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}` });
   let received;

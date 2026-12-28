@@ -65,8 +65,8 @@ test("saved notebook stage links scroll only the notebook and preserve history",
   const scrolls = [];
   const target = { getBoundingClientRect: () => ({ top: 750 }) };
   const stylesheets = [];
-  const reportLink = { href: "https://example.test/assets/data_atlas/demos/luxembourg-population-ds-ml/index.html?topic=groups#compare-parquet", target: "" };
-  const externalLink = { href: "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html", target: "" };
+  const reportLink = { href: "https://example.test/assets/data_atlas/demos/machine_learning/index.html?topic=groups#compare-parquet", target: "" };
+  const externalLink = { href: "https://elsewhere.test/assets/data_atlas/demos/machine_learning/index.html", target: "" };
   const notebook = {
     readyState: "complete",
     head: { append: (link) => stylesheets.push(link) }, createElement: () => ({}),
@@ -104,9 +104,9 @@ test("saved notebook stage links scroll only the notebook and preserve history",
   class ResizeObserver { observe() {} disconnect() {} }
   new Function("window", "document", "ResizeObserver", source)(window, document, ResizeObserver);
   assert.equal(stylesheets[0].href, "/assets/population-demo-frame.css");
-  assert.equal(reportLink.href, "/demos/luxembourg-population-ds-ml/?topic=groups#compare-parquet");
+  assert.equal(reportLink.href, "/demos/machine_learning/?topic=groups#compare-parquet");
   assert.equal(reportLink.target, "_top");
-  assert.equal(externalLink.href, "https://elsewhere.test/demos/luxembourg-population-ds-ml/index.html");
+  assert.equal(externalLink.href, "https://elsewhere.test/assets/data_atlas/demos/machine_learning/index.html");
   assert.equal(typeof handlers.load, "function");
   const anchor = { hash: "#import-and-validate", target: "", hasAttribute: () => false };
   const event = {
@@ -239,10 +239,10 @@ test("study share dialog follows the visible viewport and cleans up on reload", 
 });
 
 for (const path of [
-  "demos/luxembourg-population/index.qmd",
-  "de/demos/luxembourg-population/index.qmd",
-  "fr/demos/luxembourg-population/index.qmd",
-  "demos/luxembourg-population-ds-ml/index.qmd",
+  "demos/business_intelligence/index.qmd",
+  "de/demos/business_intelligence/index.qmd",
+  "fr/demos/business_intelligence/index.qmd",
+  "demos/machine_learning/index.qmd",
 ]) {
   test(`${path} starts one navigation with the complete view`, async () => {
     const markup = await readFile(path, "utf8");
@@ -251,7 +251,7 @@ for (const path of [
     assert.doesNotMatch(tag, /\ssrc\s*=/);
     const base = tag.match(/\sdata-src="([^"]+)"/)?.[1];
     const expected = "/assets/data_atlas/Demo-Luxembourg-Population/" +
-      (path.includes("-ds-ml") ? "ds/" : "") + "index.html";
+      (path.includes("machine_learning") ? "ds/" : "") + "index.html";
     assert.equal(base, expected);
     for (const suffix of ["", "?focusPlace=0204#compare-js", "?view=result&focusYear=2026#compare-parquet"]) {
       const location = new URL("https://example.test/" + path + suffix);

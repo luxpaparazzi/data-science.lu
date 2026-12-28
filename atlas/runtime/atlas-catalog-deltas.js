@@ -31,13 +31,17 @@ export function contextualAtlasPages(catalog) {
   return catalogPages(catalog, true);
 }
 
+export function atlasExampleResultKey(page, example, index) {
+  return `${page.id}\0${example.id ? `id:${example.id}` : `index:${index}`}`;
+}
+
 export function mergeAtlasDeltas(catalog, gitOutputs) {
   const merged = structuredClone(catalog);
   const pending = new Set(Object.entries(gitOutputs).flatMap(([id, examples]) =>
     Object.keys(examples).map((title) => `${id}\0${title}`)));
   for (const page of atlasPages(merged)) {
-    for (const example of page.examples || []) {
-      const site = {};
+    for (const [index, example] of (page.examples || []).entries()) {
+      const site = { resultKey: atlasExampleResultKey(page, example, index) };
       if (example.language === "Python") {
         site.displayed = example.code;
       } else if (example.language === "SQL") {

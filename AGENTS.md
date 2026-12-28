@@ -5,6 +5,7 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 ## Authority and scope
 
 - Follow explicit owner decisions first. This repository-root `AGENTS.md` alone defines permanent sitebuilder policy. Change policy only on explicit owner instructions. Do not create competing instruction files. Keep one-time tasks, design briefs, release checklists and changing inventories outside it. Never store, edit or vote on repository instructions in Copilot Memory.
+- Whenever the owner instructs the sitebuilder to change its behaviour, update this file to record that instruction.
 - For Atlas work, read the supplied `assets/data_atlas/SITEBUILDER.md` alongside this file. It is the sole integration supplement. Apply relevant migrations, dependencies, demo requirements and acceptance checks. Silence leaves standing rules intact.
 - `assets/data_atlas/infographics.json` governs editorial content, IDs, labels, order and relationships. The Atlas author owns accuracy, datasets, examples, graphics, editorial metadata and offline QA. `assets/data_atlas/AGENTS.md` governs the author alone.
 - The sitebuilder owns production HTML, CSS, JavaScript, Quarto templates, rendering, navigation, routing, search, accessibility, technical SEO, sharing, builds, tests and deployment. Choose the technical approach for approved outcomes.
@@ -12,10 +13,14 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 
 ## Working method
 
-1. State the scope, inspect local changes and identify affected components, dependencies, additions, removals and routes. Never overwrite unrelated changes or delete originals. Preserve newer corrections. Resolve routine implementation choices autonomously. For substantial work estimate duration, update it when circumstances change materially and report milestones, remaining work and blockers.
+1. State the scope, inspect local changes and identify affected components, dependencies, additions, removals and routes. Never overwrite unrelated changes or delete originals. Preserve newer corrections. Resolve routine implementation choices autonomously. For substantial work estimate duration and update it when circumstances change materially. Clearly announce major steps and provide regular progress updates describing completed work, current work, remaining work and blockers.
 2. Use built-in VS Code workspace tools to read, search and edit actual sources, source-control views for inspection and built-in browser tools where available. Never inspect ordinary sources through shell commands, inline scripts, history, logs, hidden exports, generated substitutes or guessed paths.
-3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval.
+3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Immediately before each command, briefly explain what it does and why it is needed. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval.
 4. Limit reviews and changes to the request and its dependencies. Use descriptive names, separate responsibilities and comment non-obvious decisions. Avoid unrelated audits, refactoring, unnecessary dependencies and parallel implementations.
+
+Give explicit explanations of findings, failures and status, including what happened and why.
+
+Never use computer-control tools or take control of the owner's desktop, applications or windows.
 
 ### Approved designs and responsive layout
 
@@ -24,6 +29,8 @@ Use [Data-Science.lu](https://www.data-science.lu/) as the published reference. 
 Inspect existing layout variables, breakpoints and responsive mechanisms first. Reuse shared definitions such as `--site-layout-width`. Prototype measurements are comparison targets. Prefer intrinsic, relative, fluid or container-based sizing. Use fixed pixels only with technical justification. Avoid mechanical unit conversions. Respect available space, content, zoom, font preferences, scaling, aspect ratios and pixel density.
 
 For CSS defects, reproduce at the affected viewport, inspect computed styles and the winning rule, then fix the shared source and check adjacent layouts. Centralise reusable properties. Remove redundancy and obsolete declarations introduced by the change. Avoid arbitrary values, excess specificity and unnecessary `!important`. Keep static styles in CSS files. Publish reader, integration, example and Setup editor styles from `atlas/runtime/` alongside the reader. Calculated layout values may remain dynamic.
+
+Use CSS, not JavaScript, for presentation that CSS can handle directly, including code colours.
 
 ## Validation workflow
 
@@ -41,7 +48,7 @@ For a completed rendered or functional update, ensure `http://127.0.0.1:18765/` 
 quarto run atlas/validate-site.ts --no-execute
 ```
 
-Let publication and automated browser checks finish. Refresh the existing preview after files stabilise. Refreshing alone cannot publish changes. Check uncovered routes and behaviours only. Once stable and initial browser checks pass, send this notice with the preview link, what to try and any outstanding checks. Never announce readiness during replacement.
+After publication finishes and files stabilise, refresh the existing preview. Refreshing alone cannot publish changes. Once the completed update is available on the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
 
 ```text
 ********************************
@@ -132,7 +139,7 @@ Keep the self-service BI demo at `/demos/self-service-bi/` accessible from its c
 
 Preserve the eight-stage walkthrough, selector, Previous, Next and Restart. Resolve project membership and `demo_role` without changing IDs or original indices. Group walkthrough links by topic in first-appearance order. Derive general chapter grouping from the catalogue independently.
 
-Publish verified assets and educational sources from `assets/data_atlas/Demo-Luxembourg-Population/`. Use `/demos/luxembourg-population/` for the generated copy’s canonical and sharing URLs. Omit obsolete `vendor/duckdb-mvp.wasm` and `source/reshape.sql`. Keep packed engine, manifest, client, worker, licences and Parquet extension. Revalidate the manifest. Serve precompressed `.bin` as binary without `Content-Encoding` and extension `.wasm` as `application/wasm`.
+Publish verified assets and educational sources from `assets/data_atlas/Demo-Luxembourg-Population/`. Use `/demos/business_intelligence/` and `/demos/machine_learning/` for the BI and DS/ML demos’ canonical and sharing URLs, respectively. Preserve former routes as redirects with queries and fragments. Omit obsolete `vendor/duckdb-mvp.wasm` and `source/reshape.sql`. Keep packed engine, manifest, client, worker, licences and Parquet extension. Revalidate the manifest. Serve precompressed `.bin` as binary without `Content-Encoding` and extension `.wasm` as `application/wasm`.
 
 Embed once with native source, sandboxed Run and paired-document controls. Resize only the outer frame. Connect sharing via the supplied share-state module. Default to the Quarto report without fragments. Preserve explicit mode fragments and history.
 
@@ -168,6 +175,8 @@ Use the header Share button and toolbar equivalent when fullscreen hides the hea
 ### Search and consent
 
 Use `https://www.data-science.lu` as canonical origin. Maintain crawlable links, titles, descriptions, robots.txt, categorised Atlas directory and XML sitemap with standalone topic URLs, excluding fragments. Update dynamic metadata, including complete JSON-LD author and educational fields. Load neighbouring topics progressively.
+
+Keep the site footer's cookie preferences and sharable-pages links below advertisements. Keep the Atlas cookie preferences at the end of Atlas content.
 
 Use documented `published_on` only for publication and verified major updates for modification. Respect `sitemap_lastmod_on` overrides including null for omission. Repairs, wording, layout, rebuilds and deployment never justify invented dates, blog entries or bulk notifications. Keep sharing utilities crawlable but noindex.
 

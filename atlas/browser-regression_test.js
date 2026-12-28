@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
-import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
+import initSqlJs from "sql.js";
+import { atlasExampleResultKey, atlasPages } from "./runtime/atlas-catalog-deltas.js";
+import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import {
   isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
 } from "./preview-validation.js";
@@ -30,6 +32,22 @@ before(async () => {
   assert.equal(published, built, "The preview is not serving the current _site build");
   assert.equal((await fetch(`${origin}/`, { cache: "no-store" })).status, 200, "The preview must serve the homepage");
   for (const name of ["chromium", "firefox"]) {
+    test(`${name}: browser lab split controls use the shared stylesheet under CSP`, async () => {
+      await withPage(name, { width: 1100, height: 900 }, async (page) => {
+        const response = await page.goto(`${origin}/assets/data_atlas/browser-labs/calculation.html`,
+          { waitUntil: "load" });
+        assert.equal(response.status(), 200);
+        const grip = page.locator(".atlasSplit .splitGrip");
+        await grip.waitFor({ state: "visible" });
+        assert.equal(await page.locator('link[data-split-css]').getAttribute("href"), "/assets/split-view.css");
+        const before = await grip.getAttribute("aria-valuenow");
+        await grip.focus();
+        await grip.press("ArrowRight");
+        assert.notEqual(await grip.getAttribute("aria-valuenow"), before);
+        assert.equal(await grip.evaluate((element) => getComputedStyle(element).touchAction), "none");
+      });
+    });
+
     try {
       browsers.set(name, await playwright[name].launch({ headless: true }));
     } catch (error) {
@@ -101,6 +119,168 @@ async function graphic(page, topic, layout, path) {
   }, { topic, layout, path }, { timeout: 15000 });
 }
 
+test("the legacy Atlas reader opens the integrated Atlas with its bookmark", async () => {
+  await withPage("chromium", { width: 1100, height: 900 }, async (page) => {
+    await page.goto(`${origin}/assets/data_atlas/index.html?source=bookmark#data_fundamentals`);
+    await page.waitForURL(`${origin}/data-atlas/data_fundamentals/?source=bookmark#data_fundamentals`);
+    await page.locator('[data-atlas-topic="data_fundamentals"]').waitFor({ state: "visible" });
+  });
+});
+
+test("nested SQLite examples execute against their declared databases", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const examples = atlasPages(catalog).flatMap((topic) =>
+    (topic.examples || []).filter((example) =>
+      example.language === "SQL" && example.dialect === "SQLite" &&
+      example.browser_runnable !== false && /^sample_data\/[^/]+\//.test(example.database))
+      .map((example) => ({ topic, example })));
+  assert.ok(examples.length, "The catalogue must contain nested SQLite examples");
+  const SQL = await initSqlJs();
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    for (const { topic, example } of examples) {
+      const database = await readFile(`assets/data_atlas/${example.database}`);
+      const expected = executeSql(SQL, example.setup || "", example.code, database);
+      assert.equal(expected.error, undefined, example.id);
+      await open(page, `${topic.share.url_path}#${example.example_anchor}`);
+      const snippet = page.locator(`#${example.example_anchor}`);
+      await snippet.evaluate((element) => {
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+          if (parent instanceof HTMLDetailsElement) parent.open = true;
+        }
+      });
+      await snippet.getByRole("button", { name: /^Run(?: ·|$)/ }).click();
+      const output = snippet.locator(".atlas-example-output");
+      await output.locator("table").first().waitFor({ state: "visible", timeout: 30000 });
+      const actual = await output.locator("table").evaluateAll((tables) =>
+        tables.map((table) => [...table.querySelectorAll("tbody tr")].map((row) =>
+          [...row.querySelectorAll("td")].map((cell) => cell.textContent))));
+      const expectedRows = expected.tables.map((table) => table.values.map((row) =>
+        row.map((value) => value === null ? "NULL"
+          : typeof value === "number" ? String(Number(value.toPrecision(8))) : String(value))));
+      assert.deepEqual(actual, expectedRows, example.id);
+    }
+  });
+});
+
+for (const name of ["chromium", "firefox"]) {
+  test(`${name}: catalogue explorers initialize on their topic pages`, async () => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const topics = atlasPages(catalog).map((topic) => ({
+      topic,
+      kinds: [topic.explorer, ...(topic.implementation_sections || []).map((section) => section.explorer)]
+        .filter(Boolean).map((explorer) => explorer.kind),
+    })).filter(({ kinds }) => kinds.length);
+    assert.ok(topics.length, "The catalogue must contain explorers");
+    await withPage(name, { width: 1100, height: 900 }, async (page) => {
+      for (const { topic, kinds } of topics) {
+        await open(page, topic.share.url_path);
+        for (const kind of kinds) {
+          const explorer = page.locator(`atlas-explorer[data-kind="${kind}"]`).first();
+          await explorer.waitFor({ state: "attached" });
+          await explorer.evaluate((element) => {
+            if (!element.shadowRoot?.querySelector("article")) {
+              throw new Error(`Explorer ${element.dataset.kind} did not initialize`);
+            }
+          });
+        }
+      }
+    });
+  });
+
+  test(`${name}: wearable explorers preserve chart interaction and CSS colours`, async () => {
+    await withPage(name, { width: 1100, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/wearables_fitness_data/");
+      const storage = page.locator('atlas-explorer[data-kind="wearable_storage"]');
+      const benchmark = page.locator('atlas-explorer[data-kind="wearable_benchmarks"]');
+      for (const explorer of [storage, benchmark]) {
+        await explorer.evaluate((element) => {
+          for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+            if (parent instanceof HTMLDetailsElement) parent.open = true;
+          }
+        });
+        await explorer.locator(".wearBar i").first().waitFor({ state: "visible" });
+      }
+      const bars = async (explorer) => explorer.locator(".wearBar").evaluateAll((rows) =>
+        rows.map((row) => ({
+          label: row.querySelector("span").textContent,
+          color: getComputedStyle(row.querySelector("i")).backgroundColor,
+          inline: row.querySelector("i").style.background,
+        })));
+      const storageBars = await bars(storage);
+      assert.ok(storageBars.some((row) => row.label === "Hybrid" && row.color === "rgb(8, 117, 108)"));
+      assert.ok(storageBars.filter((row) => row.label !== "Hybrid").every((row) => row.color === "rgb(18, 105, 153)"));
+      assert.ok(storageBars.every((row) => !row.inline));
+      const timingBars = await bars(benchmark);
+      assert.ok(timingBars.slice(0, 3).every((row) => row.color === "rgb(18, 105, 153)"));
+      assert.ok(timingBars.slice(3).every((row) => row.color === "rgb(8, 117, 108)"));
+      await benchmark.locator("select").first().selectOption({ index: 0 });
+      assert.ok((await bars(benchmark)).every((row) => row.color === "rgb(18, 105, 153)"));
+      await benchmark.getByRole("button", { name: "Reset" }).click();
+      assert.equal(await benchmark.locator("select").first().evaluate((select) => select.selectedIndex), 1);
+    });
+  });
+}
+
+test("Pinterest images load only when requested", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    const requests = [];
+    page.on("request", (request) => {
+      if (new URL(request.url()).pathname.endsWith("_pinterest.png")) requests.push(request.url());
+    });
+    await open(page, "/data-atlas/python-overview/");
+    await page.waitForLoadState("networkidle");
+    await page.locator("#content").evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    await page.setViewportSize({ width: 600, height: 900 });
+    await page.locator("#next").click();
+    await page.waitForURL("**/data-atlas/python_basics/**");
+    await page.waitForLoadState("networkidle");
+    assert.deepEqual(requests, [], "Pinterest images must not load before an explicit action");
+    const image = page.locator('[data-atlas-topic="python_basics"] .pinterestImageLink a');
+    const path = await image.getAttribute("href");
+    assert.ok(path?.endsWith("_pinterest.png"));
+    const [response] = await Promise.all([
+      page.waitForResponse((response) => new URL(response.url()).pathname === path),
+      image.click(),
+    ]);
+    assert.equal(response.status(), 200);
+  });
+});
+
+test("the Atlas plot gallery opens without fetching the raw catalogue", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const topic = atlasPages(catalog).find((entry) => entry.plot_gallery?.role === "gallery");
+    assert.ok(topic?.plot_gallery?.anchor, "The catalogue must identify its plot gallery");
+    const requests = [];
+    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+    await open(page, `/data-atlas/${topic.id}/#${topic.plot_gallery.anchor}`);
+    await page.locator("atlas-plot-gallery").locator("#results button.open").first()
+      .waitFor({ state: "visible", timeout: 30000 });
+    assert.ok(!requests.includes("/assets/data_atlas/infographics.json"),
+      "The direct Atlas gallery must use the generated site data");
+  });
+});
+
+test("Git lab opens on demand and is removed when closed", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/git_fundamentals/#code-lu-git-fundamentals-1");
+    const snippet = page.locator("#code-lu-git-fundamentals-1");
+    const lab = snippet.locator("details.atlasBrowserEmbed");
+    await lab.waitFor({ state: "attached" });
+    assert.match(await snippet.innerText(), /Saved Git lab result/);
+    assert.equal(await lab.locator("iframe").count(), 0);
+    const link = lab.locator("a");
+    assert.equal(await link.getAttribute("href"), "/sample_data/git-lab/index.html#lu-git-fundamentals-1");
+    await lab.locator("summary").click();
+    const frame = lab.locator("iframe");
+    await frame.waitFor({ state: "visible" });
+    assert.match(await frame.getAttribute("title"), /interactive example/);
+    assert.equal(await frame.getAttribute("src"), `${origin}/sample_data/git-lab/index.html#lu-git-fundamentals-1`);
+    await lab.locator("summary").click();
+    await frame.waitFor({ state: "detached" });
+  });
+});
+
 test("global footer retains preferences and sharing without the Atlas directory link", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     for (const path of ["/", "/fr/", "/de/"]) {
@@ -114,6 +294,29 @@ test("global footer retains preferences and sharing without the Atlas directory 
     }
     const response = await page.goto(`${origin}/atlas-topics.html`, { waitUntil: "domcontentloaded" });
     assert.equal(response.status(), 200, "The Atlas topic directory must remain available");
+  });
+});
+
+test("the footer remains below the advertisement on desktop and mobile", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      document.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}; path=/`;
+    });
+    await page.addScriptTag({ url: `${origin}/assets/adsense-placement.js` });
+    const ad = page.locator("body > .adsense-placement");
+    const footer = page.locator("body > footer.footer");
+    await ad.locator("ins").evaluate((element) => { element.style.height = "100px"; });
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const bounds = await ad.evaluate((element) => ({
+        adBottom: element.getBoundingClientRect().bottom,
+        footerTop: document.querySelector("body > footer.footer").getBoundingClientRect().top,
+      }));
+      assert.ok(bounds.adBottom <= bounds.footerTop, `The footer must follow the ad at ${width}px`);
+      assert.equal(await footer.locator("#open_preferences_center").count(), 1);
+      assert.equal(await footer.locator('a[href$="/sharable-pages.html"]').count(), 1);
+    }
   });
 });
 
@@ -452,10 +655,20 @@ test("editable examples distinguish syntax before and after editing", async () =
   });
 });
 
+test("the DuckDB registration listing highlights JavaScript edits", async () => {
+  await withPage("firefox", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/duckdb/#code-duckdb-registration");
+    const snippet = page.locator("#code-duckdb-registration");
+    await snippet.locator("textarea.atlas-code-editor").fill("const label = 'example';");
+    await snippet.locator(".atlas-editor-highlight .hljs-keyword").waitFor();
+    await snippet.locator(".atlas-editor-highlight .hljs-string").waitFor();
+  });
+});
+
 test("split editor layers stay aligned in implementation examples", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
-    await open(page, "/data-atlas/web_api_data_import/");
-    const snippet = page.locator(".snippet#api-response");
+    await open(page, "/data-atlas/web_api_data_import/#code-api-response");
+    const snippet = page.locator(".snippet#code-api-response");
     const editor = snippet.locator("textarea.atlas-code-editor");
     await editor.waitFor({ state: "visible" });
     const checkLayers = async () => {
@@ -505,10 +718,10 @@ test("browser Python examples execute with their declared packages and files", {
           const disclosure = ancestors.nth(i);
           if (!await disclosure.evaluate((element) => element.open)) await disclosure.locator(":scope > summary").click();
         }
-        const run = snippet.getByRole("button", { name: "Run", exact: true });
+        const run = snippet.getByRole("button", { name: /^Run(?: ·|$)/ });
         await run.click();
         await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 140000 });
-        const result = built[`${topic.name}\0${example.title}`];
+        const result = built[atlasExampleResultKey(topic, example, index)];
         assert.ok(result && !result.error, `${topic.id}: ${example.title}: no successful build result`);
         const output = snippet.locator(".atlas-example-output");
         const text = await output.innerText();
@@ -590,11 +803,14 @@ test("project stages restore direct examples and browser history", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
     const pages = atlasPages(catalog);
-    const match = catalog.applied_project.stages.flatMap((stage, index) =>
-      stage.examples.map((step) => ({ index, step }))).find(({ step }) =>
-      pages.find((item) => item.id === step.subject)?.examples?.some((example) =>
-        example.id === step.example && example.visibility === "project-or-direct"));
-    assert.ok(match, "A project-only example is needed for this check");
+    const steps = catalog.applied_project.stages.flatMap((stage, index) =>
+      stage.examples.map((step) => ({
+        index, step,
+        example: pages.find((item) => item.id === step.subject)?.examples?.find((example) => example.id === step.example),
+      })));
+    const match = steps.find(({ example }) => example?.visibility === "project-or-direct") ||
+      steps.find(({ example }) => example);
+    assert.ok(match, "A project example is needed for this check");
     await open(page, `/data-atlas/${catalog.applied_project.overview}/`);
     const project = page.locator(".stageProject");
     await project.locator(":scope > summary").click();
@@ -606,7 +822,9 @@ test("project stages restore direct examples and browser history", async () => {
     await page.waitForURL(`**/data-atlas/${match.step.subject}/#${match.step.example}`);
     const target = page.locator(`#${match.step.example}`);
     await target.waitFor({ state: "visible" });
-    assert.equal(await target.locator("xpath=ancestor::div[contains(@class,'directSample')]").count(), 1);
+    if (match.example.visibility === "project-or-direct") {
+      assert.equal(await target.locator("xpath=ancestor::div[contains(@class,'directSample')]").count(), 1);
+    }
     await page.goBack();
     await page.waitForURL(`**/data-atlas/${catalog.applied_project.overview}/#stagePanel${match.index}`);
     await page.locator(`#stagePanel${match.index}`).waitFor({ state: "visible" });
@@ -755,8 +973,8 @@ for (const name of ["chromium", "firefox"]) {
           ...catalog.demo_pages.map((item) => [item.menu_title || item.name, item.public_path]),
         ]);
         assert.ok(await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
-        await page.locator('nav[aria-label="Site"] a[href*="/demos/luxembourg-population/"]').first().click();
-        await page.waitForURL("**/demos/luxembourg-population/**");
+        await page.locator('nav[aria-label="Site"] a[href*="/demos/business_intelligence/"]').first().click();
+        await page.waitForURL("**/demos/business_intelligence/**");
         assert.ok(await page.locator('iframe[title="Luxembourg Population demo"]').isVisible());
         await page.frameLocator('iframe[title="Luxembourg Population demo"]').locator("body").waitFor();
         if (await toggle.isVisible()) await toggle.click();
@@ -1099,7 +1317,7 @@ for (const name of ["chromium", "firefox"]) {
   test(`${name}: edited SQL executes and Reset restores the example`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
       await open(page, "/data-atlas/sql_basics/");
-      const snippet = page.locator("#lu-sql-basics-1");
+      const snippet = page.locator("#code-lu-sql-basics-1");
       await snippet.locator("xpath=ancestor::details[1]/summary").click();
       const editor = snippet.locator("textarea.atlas-code-editor");
       const original = await editor.inputValue();
@@ -1113,9 +1331,9 @@ for (const name of ["chromium", "firefox"]) {
       await snippet.getByRole("button", { name: "Show both" }).click();
       assert.ok(await snippet.locator(".atlas-example-output").isVisible());
       await editor.fill("SELECT 7 AS browser_regression;");
-      await snippet.getByRole("button", { name: "Run", exact: true }).click();
+      await snippet.getByRole("button", { name: /^Run(?: ·|$)/ }).click();
       await snippet.locator(".atlas-example-output td").first().waitFor({ state: "visible", timeout: 30000 });
-      await page.waitForFunction(() => document.querySelector("#lu-sql-basics-1 .atlas-example-output")?.textContent.includes("browser_regression"));
+      await page.waitForFunction(() => document.querySelector("#code-lu-sql-basics-1 .atlas-example-output")?.textContent.includes("browser_regression"));
       assert.match(await snippet.locator(".atlas-example-output").innerText(), /\b7\b/);
       await snippet.getByRole("button", { name: "Reset example" }).click();
       assert.equal(await editor.inputValue(), original);
@@ -1129,8 +1347,9 @@ for (const name of ["chromium", "firefox"]) {
       page.on("request", (request) => requests.push(request.url()));
       await open(page, "/data-atlas/python-overview/#python-pyodide");
       const panel = page.locator('details.atlasBenchmark[data-viewer$="/pyodide.html"]');
-      await panel.locator("summary").click();
-      const gate = panel.getByRole("button", { name: "Load full demo (18.53 MB)" });
+      const gate = panel.getByRole("button", { name: "Load full demo (18.53 MB)", includeHidden: true });
+      await gate.waitFor({ state: "attached" });
+      if (!await panel.evaluate((element) => element.open)) await panel.locator("summary").click();
       await gate.waitFor({ state: "visible" });
       assert.equal(await panel.locator("iframe").count(), 0);
       assert.ok(!requests.some((url) => new URL(url).pathname.endsWith("/pyodide.html")));
@@ -1196,7 +1415,7 @@ for (const name of ["chromium", "firefox"]) {
 
   test(`${name}: demos and studies can hide and restore site navigation`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
-      for (const route of ["/demos/", "/studies/", "/demos/luxembourg-population/", "/studies/luxembourg-population/"]) {
+      for (const route of ["/demos/", "/studies/", "/demos/business_intelligence/", "/studies/luxembourg-population/"]) {
         const response = await page.goto(`${origin}${route}`, { waitUntil: "domcontentloaded" });
         assert.equal(response.status(), 200);
         const toggle = page.locator(".atlas-bars-toggle");
@@ -1222,7 +1441,15 @@ for (const name of ["chromium", "firefox"]) {
   ]) {
     test(`${name}: ${label} population demo sidebars and methods`, async () => {
       await withPage(name, viewport, async (page) => {
-        for (const route of ["/demos/luxembourg-population/", "/demos/luxembourg-population-ds-ml/"]) {
+        const engineRequests = [];
+        page.on("request", (request) => {
+          const path = new URL(request.url()).pathname;
+          if (path.includes("/jupyterlite/") || /\/vendor\/(?:engine\.json|[^/]*duckdb[^/]*\.(?:bin|wasm))$/.test(path)) {
+            engineRequests.push(path);
+          }
+        });
+        for (const route of ["/demos/business_intelligence/", "/demos/machine_learning/"]) {
+          engineRequests.length = 0;
           const response = await page.goto(`${origin}${route}`, { waitUntil: "domcontentloaded" });
           assert.equal(response.status(), 200);
           const consent = page.locator("#termsfeed-com---nb");
@@ -1249,14 +1476,60 @@ for (const name of ["chromium", "firefox"]) {
             await rail.locator(`nav a[href$="#${method}"]`).click();
             await page.waitForURL(`**/${route.slice(1)}#${method}`);
             await frame.locator(`nav a[href$="#${method}"][aria-current]`).waitFor();
+            if (method === "present") {
+              if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+              await frame.locator("#sourceView").click();
+              for (const [file, selector] of [
+                ["present.qmd", "#documentSource"],
+                ["density-view.js", "#otherSource"],
+              ]) {
+                if (file !== "present.qmd") {
+                  await frame.locator(`#sourceFiles button[data-file="${file}"]`).click();
+                  await page.waitForFunction((name) => {
+                    const demo = document.querySelector(".population-demo-frame")?.contentDocument;
+                    const source = demo?.querySelector("#otherSource")?.contentDocument;
+                    return source?.readyState === "complete" && source.location.pathname.endsWith(`/${name}.html`);
+                  }, file);
+                }
+                const source = frame.frameLocator(selector).locator("pre").first();
+                await source.waitFor({ state: "attached" });
+                await source.evaluate((pre) => new Promise((resolve) => {
+                  if (pre.ownerDocument.readyState === "complete") resolve();
+                  else pre.ownerDocument.defaultView.addEventListener("load", resolve, { once: true });
+                }));
+                const colors = await source.evaluate((pre) => {
+                  const luminance = (color) => {
+                    const match = color.match(/\d+/g);
+                    if (!match) throw new Error(`Cannot calculate contrast for color: ${color}`);
+                    const channels = match.slice(0, 3).map((value) => {
+                      const channel = Number(value) / 255;
+                      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+                    });
+                    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+                  };
+                  const background = luminance(getComputedStyle(pre).backgroundColor);
+                  const text = [pre, ...pre.querySelectorAll("span")].map((element) => luminance(getComputedStyle(element).color));
+                  return { background, contrast: text.map((value) => (value + 0.05) / (background + 0.05)) };
+                });
+                assert.ok(colors.background < 0.1 && colors.contrast.every((ratio) => ratio >= 4.5),
+                  `${file} must have a dark background with readable syntax`);
+              }
+              if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+              await frame.locator("#reportView").click();
+            }
+            if (method === "explore") {
+              const report = frame.frameLocator("#result");
+              const saved = report.locator("#saved-output");
+              await saved.waitFor({ state: "visible", timeout: 30000 });
+              assert.match(await saved.innerText(), /Saved report/);
+              assert.ok(await saved.locator("svg").count() > 0, "The saved SQL report must include its graphics");
+              const summary = await report.locator("#firstView").innerText();
+              assert.match(summary, route.includes("business_intelligence") ? /690,959 residents/ : /300 forecasts per model/);
+              assert.deepEqual(engineRequests, [], "Saved views must not start DuckDB or JupyterLite");
+            }
             if (method === "compare-js") {
               const gate = frame.locator(".reportGate:not([hidden])");
-              if (route.includes("-ds-ml")) {
-                await gate.waitFor({ state: "visible", timeout: 30000 });
-                await gate.click();
-              } else {
-                assert.equal(await gate.count(), 0, "The BI JavaScript report has no load gate");
-              }
+              assert.equal(await gate.count(), 0, "Saved JavaScript reports have no load gate");
               await frame.locator("#result").waitFor({ state: "visible" });
               await frame.locator("#examplesView").click();
               const exampleCode = frame.locator(".matchResult:visible .paneCode pre").first();
@@ -1338,13 +1611,13 @@ for (const name of ["chromium", "firefox"]) {
       await page.keyboard.press("/");
       await page.locator(".aa-DetachedContainer").waitFor({ state: "visible" });
       await page.keyboard.press("Escape");
-      await d3.getByRole("button", { name: "Run", exact: true }).click();
+      await d3.getByRole("button", { name: /^Run(?: ·|$)/ }).click();
       await d3.locator(".status").getByText("Chart updated.").waitFor({ timeout: 30000 });
       await d3.getByRole("button", { name: "Reset example" }).click();
       await d3.locator(".status").getByText("Original code, controls and chart restored.").waitFor({ timeout: 30000 });
       const plot = page.locator('atlas-tool-block[data-mode="plot"]');
       await plot.scrollIntoViewIfNeeded();
-      const load = plot.getByRole("button", { name: /Load full demo/ });
+      const load = plot.getByRole("button", { name: /Start Plotly \(.*MB\)/ });
       await load.waitFor();
       assert.ok(!requests.some((url) => url.includes("/chart-data/plot.js")), "Plotly data must remain opt-in");
       await load.click();
@@ -1354,7 +1627,7 @@ for (const name of ["chromium", "firefox"]) {
       assert.equal(response.status(), 200);
       assert.ok(await page.locator("#quarto-header").isVisible());
       assert.equal(await page.locator("h1.title").count(), 1);
-      const gate = page.getByRole("button", { name: /Load full demo/ });
+      const gate = page.getByRole("button", { name: /Start Huey \(.*MB\)/ });
       await gate.waitFor({ state: "visible", timeout: 30000 });
       assert.match(await gate.innerText(), /MB/);
       assert.equal(await page.locator("#topic").getAttribute("href"), "/data-atlas/self_service_bi/#bi-huey");

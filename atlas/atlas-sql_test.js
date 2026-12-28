@@ -4,7 +4,7 @@ import initSqlJs from "sql.js";
 import { readFile } from "node:fs/promises";
 import { sqlSetup } from "./test-fixtures/atlas-sql-data.js";
 import { sqliteCode } from "./test-fixtures/atlas-sql-code.js";
-import { executeSql } from "./runtime/atlas-sql-runtime.js";
+import { executeSql, isSampleDatabasePath } from "./runtime/atlas-sql-runtime.js";
 import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 
 const SQL = await initSqlJs();
@@ -15,7 +15,7 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
   for (const page of atlasPages(catalogue)) {
     for (const example of page.examples || []) {
       if (example.language !== "SQL" || example.dialect !== "SQLite") continue;
-      assert.match(example.database, /^sample_data\/[a-z0-9_]+\.sqlite$/);
+      assert.ok(isSampleDatabasePath(example.database), `Invalid database path: ${example.database}`);
       if (!databases.has(example.database)) {
         databases.set(example.database, await readFile(`assets/data_atlas/${example.database}`));
       }
@@ -31,6 +31,16 @@ test("catalogue queries run repeatedly against fresh supplied databases", async 
       }
       assert.ok(first.tables.length, `${page.name}: ${example.title} has no result table`);
     }
+  }
+});
+
+test("SQLite database paths allow nested sample data without path traversal", () => {
+  for (const path of ["sample_data/studio_passes.sqlite", "sample_data/weather/weather.sqlite"]) {
+    assert.ok(isSampleDatabasePath(path), path);
+  }
+  for (const path of ["sample_data/../weather.sqlite", "sample_data//weather.sqlite",
+    "sample_data/%2e%2e/weather.sqlite", "sample_data\\weather.sqlite", "/sample_data/weather.sqlite"]) {
+    assert.equal(isSampleDatabasePath(path), false, path);
   }
 });
 

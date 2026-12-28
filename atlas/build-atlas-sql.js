@@ -1,7 +1,7 @@
 import { copyFile, readFile, writeFile } from "node:fs/promises";
 import initSqlJs from "sql.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
-import { executeSql } from "./runtime/atlas-sql-runtime.js";
+import { executeSql, isSampleDatabasePath } from "./runtime/atlas-sql-runtime.js";
 
 await Promise.all(["sql-wasm.js", "sql-wasm.wasm"].map((file) =>
   copyFile(`node_modules/sql.js/dist/${file}`, `atlas/runtime/${file}`)
@@ -17,12 +17,12 @@ const results = {};
 let failed = 0;
 for (const topic of atlasPages(catalogue)) {
   for (const example of topic.examples || []) {
-    if (example.language !== "SQL" || example.dialect !== "SQLite") continue;
-    const key = `${topic.name}\0${example.title}`;
+    if (example.language !== "SQL" || example.dialect !== "SQLite" || example.browser_runnable === false) continue;
+    const key = example.site.resultKey;
     if (Object.hasOwn(results, key)) throw new Error(`Duplicate SQL example: ${key}`);
     const setup = example.setup?.trim() ? example.setup : undefined;
     const code = example.site.sqliteCode;
-    if (!/^sample_data\/[a-z0-9_]+\.sqlite$/.test(example.database) || !code) {
+    if (!isSampleDatabasePath(example.database) || !code) {
       throw new Error(`Invalid SQLite source for ${key}`);
     }
     if (!databases.has(example.database)) {

@@ -57,14 +57,14 @@ function run(code, requiredFiles, requiredPackages) {
 for (const page of pages) {
   for (const example of page.examples || []) {
     if (example.language !== "Python") continue;
-    const key = `${page.name}\0${example.title}`;
-    if (seen.has(key)) throw new Error(`Duplicate atlas example: ${page.name}: ${example.title}`);
+    const key = example.site.resultKey;
+    if (seen.has(key)) throw new Error(`Duplicate atlas example ID: ${page.id}: ${example.id}`);
     seen.add(key);
     const setup = example.setup;
     const extra = example.site.extra;
     const displayed = example.site.displayed;
     const code = extra ? `${displayed}\n\n${extra}` : displayed;
-    if (example.browser_runnable === false) {
+    if (example.browser_runnable !== true) {
       unavailable++;
       console.warn(`Atlas example requires another runtime: ${page.name}: ${example.title} (${example.browser_reason || "not available in the browser"})`);
       results[key] = {

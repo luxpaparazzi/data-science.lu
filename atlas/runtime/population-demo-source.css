@@ -1,0 +1,15 @@
+.src article pre {
+  background: #102e46;
+  color: #f5faff;
+}
+
+.src pre span[class] {
+  background: transparent;
+  color: inherit;
+}
+
+.src pre span:is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) { color: #66d9ef; }
+.src pre span:is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx, .dl) { color: #e6db74; }
+.src pre span:is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) { color: #b7c8c9; }
+.src pre span:is(.m, .mb, .mf, .mh, .mi, .mo, .il, .l) { color: #d7b6ff; }
+.src pre span:is(.na, .nc, .nd, .ne, .nf, .nx, .nt, .fm) { color: #bde67c; }

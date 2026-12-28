@@ -33,6 +33,17 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
   const rows = entries.map((item) => {
     const tool = catalog.tool_catalogue[item.tool_id];
     if (!tool) throw new Error(`Unknown tool ${item.tool_id} in ${topic.id}`);
+    const references = new Map();
+    const addReference = (url, label) => {
+      if (url && url !== tool.url && !references.has(url)) references.set(url, label);
+    };
+    const addItemReferences = (entry) => {
+      addReference(entry.reference_url, "Reference documentation");
+      addReference(entry.feature_url, entry.feature_name || "Feature documentation");
+    };
+    addItemReferences(item);
+    addReference(tool.reference_url, "Reference documentation");
+    for (const reading of tool.readings || []) addReference(reading.url, reading.name);
     const tutorialId = item.overview_id ?? item.tutorial_id ?? tool.overview_id ?? tool.tutorial_id;
     const uses = new Map();
     for (const page of pages) {
@@ -44,9 +55,16 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
           uses.set(subject.id, { page, link: topicLink(page, subject.title, subject.id) });
         }
       }
+      if (full) {
+        for (const subject of [page, ...(page.gap?.topics ?? []), ...(page.study_topics ?? [])]) {
+          for (const entry of subject.tools?.items ?? []) {
+            if (entry.tool_id === item.tool_id) addItemReferences(entry);
+          }
+        }
+      }
     }
     const chapters = [...new Set([...uses.values()].map(({ page }) => page.c?.id).filter(Boolean))];
-    return { tool, uses: [...uses.values()].map(({ link }) => link), chapters, application: item.application,
+    return { tool, references, uses: [...uses.values()].map(({ link }) => link), chapters, application: item.application,
       tutorial_id: tutorialId, lesson_id: item.lesson_id ?? tool.lesson_id,
       lesson_anchor: item.lesson_anchor ?? tool.lesson_anchor };
   });
@@ -61,14 +79,16 @@ export function toolTable(catalog, pages, topic, full, topicLink) {
     select("section", directory.filters[1], catalog.chapters
       .filter((chapter) => rows.some((row) => row.chapters.includes(chapter.id))).map((chapter) => [chapter.id, chapter.name])) +
     (providers.length ? select("provider", directory.filters[2], providers.map((provider) => [provider, provider])) : "")}<button type="button">Reset</button><output aria-live="polite">${rows.length} of ${rows.length}</output></div>` : "";
-  const body = rows.map(({ tool, uses, chapters, application, tutorial_id, lesson_id, lesson_anchor }) => {
+  const body = rows.map(({ tool, references, uses, chapters, application, tutorial_id, lesson_id, lesson_anchor }) => {
     const example = full && tool.example ? `<div class="toolExample">${esc(tool.example)}</div>` : "";
     const task = full ? example : `<div class="toolExample">${esc(application)}</div>`;
     const tutorial = tutorialLink(pages, tutorial_id, topic.id, topicLink);
     const lesson = lesson_id !== tutorial_id || lesson_anchor
       ? tutorialLink(pages, lesson_id, topic.id, topicLink, "(Atlas topic)", lesson_anchor) : "";
+    const documentation = [...references].map(([url, label]) =>
+      `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(" · ");
     const topics = full ? `<td data-label="${esc(columns[2])}">${uses.join(" · ")}</td>` : "";
-    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a>${lesson}${tutorial}</th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
+    return `<tr data-licence="${esc(tool.group)}" data-section="${esc(chapters.join(" "))}" data-provider="${esc(tool.provider || "")}"><th scope="row" data-label="${esc(columns[0])}"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">${esc(tool.name)}</a>${lesson}${tutorial}${documentation ? `<br><small>${documentation}</small>` : ""}</th><td data-label="${esc(columns[1])}">${esc(tool.introduction)}${task}</td>${topics}<td data-label="${esc(columns.at(-1))}"><b class="licenceTag">${esc(tool.group)}</b><small>${esc(tool.licence)}</small></td></tr>`;
   }).join("");
   return `<div class="directory"><p>${esc(full ? directory.intro : topic.tools.intro)}</p>${controls}<div class="toolTableScroll" role="region" aria-label="${esc(full ? directory.title : catalog.sections.find((section) => section.id === "tools").label)}" tabindex="0"><table><thead><tr>${columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${controls ? '<p hidden class="noTools">No matching tools. Try another combination or reset the filters.</p>' : ""}</div>`;
 }

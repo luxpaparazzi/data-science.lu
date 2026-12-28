@@ -23,6 +23,29 @@ export function exampleTechnologies(
   ];
 }
 
+type GalleryPage = {
+  id: string;
+  plot_gallery?: { role?: string };
+  examples?: { id: string; section?: string }[];
+  blog_category?: string;
+  heading?: unknown;
+  share?: unknown;
+};
+
+export function galleryIndexPages(pages: GalleryPage[]) {
+  return pages
+    .filter((page) =>
+      page.plot_gallery?.role === "gallery" || page.examples?.some((example) => example.section === "plot"))
+    .map((page) => ({
+      id: page.id,
+      plot_gallery: page.plot_gallery,
+      examples: (page.examples ?? []).filter((example) => example.section === "plot"),
+      blog_category: page.blog_category,
+      heading: page.heading,
+      share: page.share,
+    }));
+}
+
 export async function buildAtlasPages(output: string, production = false) {
   // Keep prototype output outside the repository and use the same catalogue
   // merging/rendering path for prototype and production pages.
@@ -85,6 +108,7 @@ export async function buildAtlasPages(output: string, production = false) {
       image_alt?: string;
       lesson_context?: unknown;
       diagram_topic?: unknown;
+      concept_figure?: unknown;
       worked_example?: unknown;
       supporting_case?: unknown;
       open_graph: unknown;
@@ -106,6 +130,7 @@ export async function buildAtlasPages(output: string, production = false) {
       image_alt: topic.image_alt,
       lesson_context: topic.lesson_context,
       diagram_topic: topic.diagram_topic,
+      concept_figure: topic.concept_figure,
       worked_example: topic.worked_example,
       supporting_case: topic.supporting_case,
       share_path: topic.share_path,
@@ -193,6 +218,7 @@ export async function buildAtlasPages(output: string, production = false) {
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const navigation = {
     tools_navigation: catalog.tools_navigation ?? [],
+    project_order: catalog.project_order ?? [],
     supplementary_routes: catalog.supplementary_routes ?? {},
     further_aliases: catalog.further_aliases ?? {},
     chapters: catalog.chapters.map((
@@ -386,6 +412,7 @@ export async function buildAtlasPages(output: string, production = false) {
       exampleGroups: catalog.example_groups,
     },
     topics: topics.map(({ id, name }: { id: string; name: string }) => ({ id, name })),
+    galleryPages: galleryIndexPages(renderer.pages),
     navigation,
     names,
   };
@@ -419,9 +446,7 @@ export async function buildAtlasPages(output: string, production = false) {
     const results = (source: Record<string, unknown>) =>
       Object.fromEntries(
         examples
-          .map((example: { title: string }) =>
-            `${topic.name}\0${example.title}`
-          )
+          .map((example: { site: { resultKey: string } }) => example.site.resultKey)
           .filter((key: string) => Object.hasOwn(source, key)).map((
             key: string,
           ) => [key, source[key]]),

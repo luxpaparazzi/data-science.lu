@@ -35,7 +35,39 @@ project:
     - assets/population-live.js
     - assets/population-live-copy.css
     - assets/profile_pic.png
-    - assets/data_atlas
+    - assets/data_atlas/browser-labs
+    - assets/data_atlas/business-intelligence-graphs
+    - assets/data_atlas/data-analysis-graphs
+    - assets/data_atlas/data-analytics-graphs
+    - assets/data_atlas/data-engineering-graphs
+    - assets/data_atlas/data-modelling-graphs
+    - assets/data_atlas/data-preparation-graphs
+    - assets/data_atlas/data-science-graphs
+    - assets/data_atlas/data-visualization-graphs
+    - assets/data_atlas/demos
+    - assets/data_atlas/duckdb
+    - assets/data_atlas/fundamentals-graphs
+    - assets/data_atlas/machine-learning-graphs
+    - assets/data_atlas/plot-gallery
+    - assets/data_atlas/png
+    - assets/data_atlas/portrait
+    - assets/data_atlas/sample_data
+    - assets/data_atlas/sharable-infographs
+    - assets/data_atlas/sharing-artwork
+    - assets/data_atlas/stat-graphs
+    - assets/data_atlas/studies
+    - assets/data_atlas/time-series-graphs
+    - assets/data_atlas/tools-graphs
+    - assets/data_atlas/worked-examples
+    - assets/data_atlas/data-science-lu-horizontal.svg
+    - assets/data_atlas/data-science-lu-stacked.svg
+    - assets/data_atlas/data-science-lu-stencil.svg
+    - assets/data_atlas/data-science-lu-text-left.svg
+    - assets/data_atlas/data_disciplines.svg
+    - assets/data_atlas/Data_Atlas_Print.pdf
+    - assets/data_atlas/infograph.css
+    # Temporary compatibility dependency: the site reader consumes the catalogue.
+    - assets/data_atlas/infographics.json
     - assets/social
     - BingSiteAuth.xml
     - ads.txt
@@ -53,6 +85,10 @@ project:
     - "!assets/data_atlas/"
     - "!atlas/"
     - "!archive/"
+    - "!demos/luxembourg-population/"
+    - "!demos/luxembourg-population-ds-ml/"
+    - "!fr/demos/luxembourg-population/"
+    - "!de/demos/luxembourg-population/"
 
 website:
   title: "The data world, visually explained."
@@ -73,7 +109,7 @@ website:
       - text: "The data atlas"
         menu:
           - href: /data-atlas/data_fundamentals/
-            text: "Introduction & History"
+            text: "Introduction to the world of Data"
           - href: /data-atlas/data_disciplines/
             text: "Data Disciplines"
           - href: /data-atlas/data_science_introduction/
@@ -113,9 +149,9 @@ website:
         menu:
           - href: "/demos/"
             text: "All demos"
-          - href: "/demos/luxembourg-population/"
+          - href: "/demos/business_intelligence/"
             text: "BI Dashboard Publishing"
-          - href: "/demos/luxembourg-population-ds-ml/"
+          - href: "/demos/machine_learning/"
             text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
             text: "Data Exploration Tools"

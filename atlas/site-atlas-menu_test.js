@@ -57,7 +57,7 @@ test("directory menus and overview cards share validated catalogue records", () 
     ...overrides,
   });
 
-  test("the schema-49 catalogue supplies every demo and study to its menus and cards", () => {
+  test("the catalogue supplies every demo and study to its menus and cards", () => {
     const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));
     const config = readFileSync(resolve(root, "_quarto.yml"), "utf8");
     const result = buildDirectories(catalog, config,

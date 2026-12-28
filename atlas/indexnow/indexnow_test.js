@@ -116,11 +116,15 @@ async function fixture(t) {
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, content);
   }
-  async function page(name, body = "Original", description = "Description", extra = "") {
+  async function page(name, body = "Original", description = "Description", extra = "", modified = null) {
     const url = `${ORIGIN}/${name}/`;
+    const editorial = name.startsWith("data-atlas/") ?
+      `<script type="application/ld+json">${JSON.stringify({
+        "@graph": [{ "@type": ["LearningResource"], ...(modified ? { dateModified: modified } : {}) }],
+      })}</script>${modified ? `<meta property="article:modified_time" content="${modified}">` : ""}` : "";
     await write(`${name}/index.html`, `<!doctype html><html><head><title>${name}</title>
       <link rel="canonical" href="${url}"><meta name="description" content="${description}">
-      <meta name="generated-at" content="2026-01-01"></head><body><main>${body}${extra}</main></body></html>`);
+      <meta name="generated-at" content="2026-01-01">${editorial}</head><body><main>${body}${extra}</main></body></html>`);
   }
   async function sitemap(names) {
     await write("sitemap.xml", `<urlset>${names.map((name) => `<url><loc>${ORIGIN}/${name}/</loc></url>`).join("")}</urlset>`);
@@ -130,22 +134,32 @@ async function fixture(t) {
 
 test("editorial dates detect major updates without resubmitting cosmetic changes or date repairs", async (t) => {
   const f = await fixture(t);
-  const entry = { id: "alpha", share: {}, editorial: { last_major_update_on: "2026-12-20" } };
-  const saveCatalog = () => f.write("assets/data_atlas/infographics.json", JSON.stringify({ root_pages: [entry] }));
-  await saveCatalog();
-  await f.page("data-atlas/alpha", "Before");
+  await f.page("data-atlas/alpha", "Before", "Description", "", "2026-12-20");
   await f.sitemap(["data-atlas/alpha"]);
   const before = await buildEditorialManifest(f.root);
-  await f.page("data-atlas/alpha", "<div>Cosmetic change</div>", "New metadata");
+  await f.page("data-atlas/alpha", "<div>Cosmetic change</div>", "New metadata", "", "2026-12-20");
   assert.deepEqual(editorialChanges(before, await buildEditorialManifest(f.root)).urls, []);
-  entry.editorial.last_major_update_on = "2026-12-21";
-  await saveCatalog();
+  await f.page("data-atlas/alpha", "Before", "Description", "", "2026-12-21");
   const updated = await buildEditorialManifest(f.root);
   assert.deepEqual(editorialChanges(before, updated).modified, [`${ORIGIN}/data-atlas/alpha/`]);
-  entry.editorial.last_major_update_on = "2026-12-19";
-  await saveCatalog();
+  await f.page("data-atlas/alpha", "Before", "Description", "", "2026-12-19");
   assert.deepEqual(editorialChanges(before, await buildEditorialManifest(f.root)).urls, []);
   assert.deepEqual(editorialChanges(updated, updated).urls, []);
+});
+
+test("Atlas editorial audits reject inconsistent or missing published metadata", async (t) => {
+  const f = await fixture(t);
+  await f.sitemap(["data-atlas/alpha"]);
+  await f.page("data-atlas/alpha");
+  assert.equal((await buildEditorialManifest(f.root)).pages[`${ORIGIN}/data-atlas/alpha/`], null);
+  await f.write("data-atlas/alpha/index.html", `<html><head><link rel="canonical" href="${ORIGIN}/data-atlas/alpha/">
+    <meta property="article:modified_time" content="2026-12-20">
+    <script type="application/ld+json">{"@graph":[{"@type":["LearningResource"],"dateModified":"2026-12-21"}]}</script>
+    </head><body><main>Topic</main></body></html>`);
+  await assert.rejects(buildEditorialManifest(f.root), /Inconsistent Atlas editorial metadata/);
+  await f.write("data-atlas/alpha/index.html", `<html><head><link rel="canonical" href="${ORIGIN}/data-atlas/alpha/">
+    </head><body><main>Topic</main></body></html>`);
+  await assert.rejects(buildEditorialManifest(f.root), /Missing or ambiguous Atlas editorial metadata/);
 });
 
 test("migration accepts only the verified prior state and rejects missing state", async () => {
@@ -212,15 +226,11 @@ test("failed and unexpectedly large submissions do not advance state", async () 
 
 test("deployment submits dated changes and saves only after IndexNow accepts them", async (t) => {
   const f = await fixture(t);
-  const entry = { id: "alpha", share: {}, editorial: { last_major_update_on: "2026-12-20" } };
-  const saveCatalog = () => f.write("assets/data_atlas/infographics.json", JSON.stringify({ root_pages: [entry] }));
-  await saveCatalog();
-  await f.page("data-atlas/alpha");
+  await f.page("data-atlas/alpha", "Original", "Description", "", "2026-12-20");
   await f.sitemap(["data-atlas/alpha"]);
   await f.write("indexnow-deployment.txt", "42-1");
   const previous = await buildEditorialManifest(f.root);
-  entry.editorial.last_major_update_on = "2026-12-21";
-  await saveCatalog();
+  await f.page("data-atlas/alpha", "Original", "Description", "", "2026-12-21");
   const env = {
     GITHUB_ACTIONS: "true", GH_TOKEN: "test-token", GITHUB_REPOSITORY: "example/site",
     GITHUB_RUN_ID: "42", GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: "b".repeat(40),
@@ -309,18 +319,18 @@ test("ignores cosmetic markup and generated timestamps, but detects related data
 test("tracks demo data and its own scripts without treating source formatting as a change", async (t) => {
   const f = await fixture(t);
   const demo = "assets/data_atlas/Demo-Luxembourg-Population";
-  await f.page("demos/luxembourg-population", '<iframe data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html"></iframe>');
+  await f.page("demos/business_intelligence", '<iframe data-src="/assets/data_atlas/Demo-Luxembourg-Population/index.html"></iframe>');
   await f.write(`${demo}/data/rows.json`, '{"rows":[1]}');
   await f.write(`${demo}/present.js`, 'const label = "People";');
-  await f.sitemap(["demos/luxembourg-population"]);
+  await f.sitemap(["demos/business_intelligence"]);
   const original = await buildManifest(f.root);
   await f.write(`${demo}/present.js`, 'const label="People"; // formatting only');
   assert.equal(changes(original, await buildManifest(f.root)).urls.length, 0);
   await f.write(`${demo}/data/rows.json`, '{"rows":[2]}');
   const changed = await buildManifest(f.root);
-  assert.deepEqual(changes(original, changed).modified, [`${ORIGIN}/demos/luxembourg-population/`]);
+  assert.deepEqual(changes(original, changed).modified, [`${ORIGIN}/demos/business_intelligence/`]);
   await f.write(`${demo}/present.js`, 'const label="Residents";');
-  assert.deepEqual(changes(changed, await buildManifest(f.root)).modified, [`${ORIGIN}/demos/luxembourg-population/`]);
+  assert.deepEqual(changes(changed, await buildManifest(f.root)).modified, [`${ORIGIN}/demos/business_intelligence/`]);
 });
 
 test("tracks individual Atlas entries, both orientations and social images independently", async (t) => {

@@ -78,7 +78,7 @@ Deno.test("Luxembourg project files render with working asset URLs", () => {
   }
 });
 
-Deno.test("topic and directory resources include feature, reference and catalogue readings", () => {
+Deno.test("external resources include selected readings but not automatic tool references", () => {
   const catalog = {
     url: "https://example.test/assets/data_atlas/infographics.json",
     tool_directory: { subject: "other-tools" },
@@ -98,6 +98,7 @@ Deno.test("topic and directory resources include feature, reference and catalogu
     heading: { title: "Forecast", subtitles: [] },
     c: { name: "Statistics" },
     gap: { topics: [] },
+    readings: [{ name: "Selected documentation", url: "https://example.test/forecast/guide" }],
     tools: {
       items: [{
         tool_id: "forecast",
@@ -114,17 +115,14 @@ Deno.test("topic and directory resources include feature, reference and catalogu
     experimentMarkup: () => "",
   });
   const topicHtml = render.resources(topic);
-  if (!topicHtml.includes("Forecast ARIMA") ||
-      !topicHtml.includes("Forecast · Reference") ||
-      !topicHtml.includes("Forecast reading") ||
-      (topicHtml.match(/forecast\/reading/g) || []).length !== 1) {
-    throw new Error("Topic tool resources are incomplete or duplicated");
-  }
   const directoryHtml = render.resources(directory);
-  if (!directoryHtml.includes("https://example.test/forecast/arima") ||
-      !directoryHtml.includes("https://example.test/forecast/reference") ||
-      !directoryHtml.includes("https://example.test/forecast/reading")) {
-    throw new Error("Directory tool resources omit catalogue or feature links");
+  for (const html of [topicHtml, directoryHtml]) {
+    if (!html.includes("Selected documentation") ||
+        html.includes("forecast/arima") ||
+        html.includes("forecast/reference") ||
+        html.includes("forecast/reading")) {
+      throw new Error("External resources must retain selected readings without adding tool references");
+    }
   }
 });
 

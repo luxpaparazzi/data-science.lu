@@ -69,8 +69,10 @@ After rendering:
 * atlas\publish-atlas.ts reads the catalogue and prepares Atlas pages, sharing
   and SEO metadata, image paths, redirects, search entries, sitemap entries
   and demo integration resources. It corrects the population demo's directory
-  URLs in generated standalone files and both published catalogues without
-  changing the supplied source files.
+  URLs in generated standalone files without changing the supplied source files.
+  The former supplier-reader URL redirects known topic bookmarks to their
+  direct Atlas pages, preserving queries and fragments. Unknown fragments fall
+  back to the Atlas overview; supplier reader and design-review files stay private.
   It publishes the catalogue demo pages and keeps Luxembourg Population as the
   only public study. The retired Smart Building route redirects to the current
   Home Assistant topic; it is excluded from generated listings, feeds and sitemap.
@@ -122,6 +124,11 @@ loader also fetches the published catalogue and combines it with site-specific
 example data. The build performs a similar merge for generated pages.
 Both catalogue traversal modes share the same ordering logic; the plain mode
 retains the original topic references needed to attach example results.
+
+The published assets\data_atlas\infographics.json remains a compatibility
+dependency of the integrated reader and standalone plot gallery. Interactive
+explorers use site-owned controller and stylesheet sources, published at their
+existing assets\data_atlas URLs.
 
 Consequently, simply replacing the published JSON can leave generated pages,
 navigation, search, sharing previews or metadata out of sync. Build and deploy
@@ -176,6 +183,9 @@ and an Atlas topic. An individual browser case retries once for a transient loca
 connection error, retaining diagnostics; functional assertions are not retried.
 CI renders the locally validated site without repeating
 the full regression or browser suites; it retains the IndexNow safety checks.
+The IndexNow audit reads each Atlas topic's validated major-update date from
+its published structured metadata and checks that its social date agrees.
+This does not change the date-based submission policy or submit URLs locally.
 For validation-only or documentation-only changes, do not rebuild unchanged
 content; run only affected checks. For changes to the shared browser workflow,
 run node --test atlas\browser-regression_test.js against the existing preview,

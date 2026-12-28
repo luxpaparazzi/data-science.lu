@@ -14,6 +14,8 @@
         background: #365266; color: white; border-color: white; }
       .atlas-simulation-label { color: #153952; font-size: 11px; }
       .snippet .atlas-run-reason { grid-column: 1 / -1; margin: .5rem 1rem; color: #503c22; }
+      .atlasBrowserAction { margin: .6rem; }
+      .atlasBrowserEmbed iframe { display: block; width: 100%; min-height: 32rem; border: 1px solid #d5e2e8; }
 
 .snippet .codehead .atlas-reset-example {
   color: #68390d;

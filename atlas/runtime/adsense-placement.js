@@ -76,12 +76,12 @@
     const place = () => {
       if (!targetingAllowed()) return;
       const placement = createPlacement(document);
-      const footer = document.querySelector("body.population-study-page > footer.footer");
+      const footer = document.querySelector("body > footer.footer");
       if (footer) footer.before(placement);
       else document.body.append(placement);
       request(window);
     };
-    if (document.readyState === "loading" && document.body.classList.contains("population-study-page")) {
+    if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", place, { once: true });
     } else place();
     return;

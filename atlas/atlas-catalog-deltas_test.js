@@ -1,8 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
-import "../assets/data_atlas/example-groups.js";
+import { atlasExampleResultKey, atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import "./runtime/example-groups.js";
+
+test("example result identifiers distinguish all catalogue examples", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const keys = atlasPages(catalog).flatMap((page) =>
+    (page.examples || []).map((example, index) => atlasExampleResultKey(page, example, index)));
+  assert.equal(new Set(keys).size, keys.length, "Example result identifiers must be unique");
+});
 
 test("example groups retain catalogue indexes and plots before Python", async () => {
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
@@ -12,10 +19,13 @@ test("example groups retain catalogue indexes and plots before Python", async ()
     for (const group of groups) {
       assert.ok(group.list.length, page.id);
       assert.equal(new Set(group.list.map((row) => row.e.language)).size, 1, page.id);
+      const definition = catalog.example_groups.find((item) =>
+        item.section === group.section && item.project === group.project);
+      const section = catalog.sections.find((item) => item.id === group.section);
+      assert.equal(group.label, definition?.label ?? section.label, page.id);
       for (const row of group.list) {
         assert.equal(row.e, page.examples[row.k], page.id);
         assert.equal(row.e.section, group.section, page.id);
-        assert.equal(row.e.panel_label, group.label, page.id);
         indexes.push(row.k);
       }
     }

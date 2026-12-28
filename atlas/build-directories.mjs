@@ -125,7 +125,7 @@ export function buildDirectories(atlas, config, assetExists, templates = {}) {
       if (allIds.has(id)) throw new Error(`Duplicate catalogue ID: ${id}`);
       allIds.add(id);
       requiredString(item.public_path, id, "public_path");
-      if (!new RegExp(`^/${group.name}/[a-z0-9-]+/$`, "i").test(item.public_path) ||
+      if (!new RegExp(`^/${group.name}/[a-z0-9_-]+/$`, "i").test(item.public_path) ||
           allRoutes.has(item.public_path)) {
         throw new Error(`Invalid catalogue record ${id}: public_path (${item.public_path})`);
       }

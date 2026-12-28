@@ -109,7 +109,7 @@ export async function buildManifest(directory, { editorial = false } = {}) {
   const lastmods = new Map([...sitemap.matchAll(/<url>\s*<loc>\s*([^<]+?)\s*<\/loc>([\s\S]*?)<\/url>/g)]
     .map((match) => [match[1].replaceAll("&amp;", "&"), match[2].match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/)?.[1] ?? null]));
   const topics = new Map();
-  if (urls.some((url) => /^https:\/\/www\.data-science\.lu\/data-atlas\/[^/]+\/$/.test(url))) {
+  if (!editorial && urls.some((url) => /^https:\/\/www\.data-science\.lu\/data-atlas\/[^/]+\/$/.test(url))) {
     const catalog = JSON.parse(await readFile(path.join(site, "assets", "data_atlas", "infographics.json"), "utf8"));
     function collect(value) {
       if (!value || typeof value !== "object") return;
@@ -186,9 +186,23 @@ export async function buildManifest(directory, { editorial = false } = {}) {
     }
     if (editorial) {
       const id = parsed.pathname.match(/^\/data-atlas\/([^/]+)\/$/)?.[1];
-      const topic = id ? topics.get(id) : null;
-      if (id && !topic) throw new Error(`Missing Atlas catalogue entry: ${id}`);
-      const date = id ? topic.editorial.last_major_update_on : lastmods.get(url);
+      let date = lastmods.get(url);
+      if (id) {
+        const graphs = content.head.filter(([name]) => name === "jsonld")
+          .flatMap(([, value]) => Array.isArray(value["@graph"]) ? value["@graph"] : [value]);
+        const lessons = graphs.filter((item) => {
+          const types = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
+          return types.includes("LearningResource");
+        });
+        if (lessons.length !== 1) throw new Error(`Missing or ambiguous Atlas editorial metadata: ${url}`);
+        date = lessons[0].dateModified ?? null;
+        const socialDates = content.head.filter(([name]) => name === "article:modified_time")
+          .map(([, value]) => value);
+        if ((date === null && socialDates.length !== 0) ||
+            (date !== null && (socialDates.length !== 1 || socialDates[0] !== date))) {
+          throw new Error(`Inconsistent Atlas editorial metadata: ${url}`);
+        }
+      }
       if (date != null && !validDate(date)) {
         throw new Error(`Invalid editorial update date: ${url}`);
       }
@@ -221,17 +235,18 @@ export async function buildManifest(directory, { editorial = false } = {}) {
       const file = path.join(site, "assets", "atlas-pages", "data", `${topic}.json`);
       if (await exists(file)) dependencies.add(file);
     }
-    if (/^\/(?:fr\/|de\/)?demos\/luxembourg-population(?:-ds-ml)?\/$/.test(parsed.pathname)) {
+    if (/^\/(?:fr\/|de\/)?demos\/(?:luxembourg-population(?:-ds-ml)?|business_intelligence|machine_learning)\/$/.test(parsed.pathname)) {
       const demo = path.join(site, "assets", "data_atlas", "Demo-Luxembourg-Population");
+      const machineLearning = /(?:-ds-ml|machine_learning)\/$/.test(parsed.pathname);
       for (const file of await filesIn(path.join(demo, "data"))) dependencies.add(file);
-      if (parsed.pathname.includes("-ds-ml")) for (const file of await filesIn(path.join(demo, "ds"))) dependencies.add(file);
-      for (const dir of [demo, ...(parsed.pathname.includes("-ds-ml") ? [path.join(demo, "ds")] : [])]) {
+      if (machineLearning) for (const file of await filesIn(path.join(demo, "ds"))) dependencies.add(file);
+      for (const dir of [demo, ...(machineLearning ? [path.join(demo, "ds")] : [])]) {
         for (const entry of await readdir(dir, { withFileTypes: true })) {
           if (entry.isFile() && entry.name.endsWith(".js")) dependencies.add(path.join(dir, entry.name));
         }
       }
       for (const file of ["analyse.html", "present.html", "compare-js.html", "compare-parquet.html", "explore.html"]) {
-        const target = path.join(demo, parsed.pathname.includes("-ds-ml") ? "ds" : "", file);
+        const target = path.join(demo, machineLearning ? "ds" : "", file);
         if (await exists(target)) dependencies.add(target);
       }
     }

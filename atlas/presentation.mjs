@@ -1,4 +1,4 @@
-import "../assets/data_atlas/example-groups.js";
+import "./runtime/example-groups.js";
 
 export function presentationFor(catalog, resolveTopic, resolveDemo = page => page.public_path) {
   const shared = globalThis.AtlasPresentation;

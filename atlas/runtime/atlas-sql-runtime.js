@@ -1,3 +1,8 @@
+export function isSampleDatabasePath(path) {
+  return typeof path === "string" &&
+    /^sample_data\/(?:[a-z0-9_]+\/)*[a-z0-9_]+\.sqlite$/.test(path);
+}
+
 export function executeSql(SQL, setup, code, database) {
   const db = database ? new SQL.Database(Uint8Array.from(database)) : new SQL.Database();
   try {

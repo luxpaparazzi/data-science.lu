@@ -6,7 +6,7 @@
   const root = new URL(".", brand.href);
   const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
     .replace(/^data-atlas\/index\.html$/, "data-atlas/")
-    .replace(/^((?:demos|studies)\/luxembourg-population(?:-ds-ml)?)\/?$/, "$1/index.html") || "index.html";
+    .replace(/^((?:demos\/(?:business_intelligence|machine_learning)|studies\/luxembourg-population))\/?$/, "$1/index.html") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
@@ -22,7 +22,7 @@
       pages: ["Startseite", "Datendisziplinen", "Statistik", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Datenanalyse / Business Analytics", "Data Analytics", "Datenvisualisierung", "Testing", "Über den Autor", "Blog", "Python", "SQL", "Luxemburger Bevölkerung (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
   };
-  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/luxembourg-population/index.html", "demos/luxembourg-population-ds-ml/index.html", "studies/luxembourg-population/index.html"];
+  const pages = ["index.html", "data-disciplines.html", "stats-foundations.html", "machine-learning-foundations.html", "data-science-foundations.html", "data-engineering-foundations.html", "business-intelligence-foundations.html", "data-analysis-foundations.html", "data-analytics.html", "data-visualization.html", "experiments.html", "about.html", "blog.html", "python.html", "sql.html", "demos/business_intelligence/index.html", "demos/machine_learning/index.html", "studies/luxembourg-population/index.html"];
   const preferenceKey = "site-language";
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
@@ -62,7 +62,7 @@
   navbar.setAttribute("lang", active);
   const localizedPath = (target, page) => {
     const localized = target !== "en" && window.localizedPages[target]?.includes(page);
-    const destination = /^(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(page) ? page.slice(0, -"index.html".length) : page;
+    const destination = /^(?:demos\/(?:business_intelligence|machine_learning)|studies\/luxembourg-population)\/index\.html$/.test(page) ? page.slice(0, -"index.html".length) : page;
     return localized ? `${target}/${destination}` : page === "index.html" ? "" : destination;
   };
   document.addEventListener("DOMContentLoaded", () => {
@@ -135,7 +135,7 @@
       return;
     }
     const index = pages.findIndex((page) => target.pathname === new URL(page, root).pathname ||
-      (/^(?:demos|studies)\/luxembourg-population(?:-ds-ml)?\/index\.html$/.test(page) &&
+      (/^(?:demos\/(?:business_intelligence|machine_learning)|studies\/luxembourg-population)\/index\.html$/.test(page) &&
         [new URL(page.replace(/\/index\.html$/, ""), root).pathname,
           new URL(page.replace(/index\.html$/, ""), root).pathname].includes(target.pathname)));
     if (index < 0) return;

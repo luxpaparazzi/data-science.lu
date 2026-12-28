@@ -85,7 +85,15 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         rows.filter((page) => page.id !== group.landing).map((page) => item(page, page.menu_title || page.name, "", level + 1)).join("")
       }${sections}</details>`;
     };
-    const body = chapter.show_groups
+    const projectPages = (data.project_order || []).map((id) => all.find((page) => page.id === id));
+    if (projectPages.some((page) => !page)) throw new Error("Missing project navigation page");
+    const projectChapter = projectPages.some((page) => page.chapter === chapter.id);
+    if (projectChapter && projectPages.some((page) => page.chapter !== chapter.id)) {
+      throw new Error("Project navigation pages must belong to one chapter");
+    }
+    const body = projectChapter
+      ? projectPages.filter((page) => shown.includes(page)).map((page) => item(page, page.menu_title || page.name, "", 2)).join("")
+      : chapter.show_groups
       ? [...chapter.groups].sort((a, b) => all.findIndex((page) => page.id === a.landing) -
         all.findIndex((page) => page.id === b.landing)).map((group) => {
         const cluster = chapter.id === "tools" && (data.tools_navigation || []).find((entry) =>
@@ -109,7 +117,10 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
       return item(first, "Overview", "atlas-direct-chapter", 1) + `<div class="atlas-tools-tree">${body}</div>`;
     }
     const open = isOpen("chapters", chapter.id, active?.chapter === chapter.id);
-    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${item(first, first.menu_title || chapter.name, "", 1)}</summary>${gallery}${body}</details>`;
+    const heading = projectChapter
+      ? `<a href="${escape(prototypeIds.has(first.id) ? `/__atlas-prototype/${first.id}/` : `/data-atlas/${first.id}/`)}">${escape(chapter.name)}</a>`
+      : item(first, first.menu_title || chapter.name, "", 1);
+    return `<details data-tree-chapter="${escape(chapter.id)}"${open ? " open" : ""}><summary data-nav-level="1">${heading}</summary>${gallery}${body}</details>`;
   };
   const root = all.find((page) => !page.chapter);
   let previousGroup;

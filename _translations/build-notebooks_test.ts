@@ -51,13 +51,13 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
     throw new Error("Demos and Studies navigation must follow the catalogue and retain the studies overview");
   }
   for (const prefix of ["", "fr/", "de/"]) {
-    const page = await Deno.readTextFile(new URL(`../${prefix}demos/luxembourg-population/index.qmd`, import.meta.url));
+    const page = await Deno.readTextFile(new URL(`../${prefix}demos/business_intelligence/index.qmd`, import.meta.url));
     const testing = await Deno.readTextFile(new URL(`../${prefix}experiments.qmd`, import.meta.url));
     if ((page.match(/<iframe\b/g) ?? []).length !== 1 ||
         !page.includes('src="/assets/data_atlas/Demo-Luxembourg-Population/index.html"') ||
         !page.includes("body-classes: population-demo-page") ||
         !page.includes("{.column-screen}") || testing.includes("<iframe")) {
-      throw new Error(`${prefix}demos/luxembourg-population/index.qmd must embed the demo once, separately from Testing`);
+      throw new Error(`${prefix}demos/business_intelligence/index.qmd must embed the demo once, separately from Testing`);
     }
   }
 
@@ -486,7 +486,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     addEventListener(type: string, listener: (event: ClickEvent) => void, capture: boolean) {
       if (type === "click" && capture) clickCaptures.push(listener);
     },
-    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html", "demos/luxembourg-population/index.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
+    localizedPages: { fr: ["index.html", "data-disciplines.html", "experiments.html", "demos/business_intelligence/index.html"], de: ["index.html", "data-disciplines.html", "new%20page.html"] },
     bootstrap: {
       Dropdown: {
         getOrCreateInstance(toggle: { setAttribute(name: string, value: string): void }) {
@@ -536,7 +536,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
     const analysis = makeLink("https://example.com/data-analysis-foundations.html", "Data Analysis / Business Analytics");
     const experiments = makeLink("https://example.com/experiments.html", "Experiments");
     const demos = makeLink("https://example.com/demos/index.html", "All demos");
-    const population = makeLink("https://example.com/demos/luxembourg-population/index.html", "Luxembourg Population");
+    const population = makeLink("https://example.com/demos/business_intelligence/index.html", "Luxembourg Population");
     const study = makeLink("https://example.com/studies/luxembourg-population/index.html", "Luxembourg Population");
     const python = makeLink("https://example.com/python.html", "Python");
     const sql = makeLink("https://example.com/sql.html", "SQL");
@@ -652,7 +652,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.overview.href !== "https://example.com/fr/data-disciplines.html" ||
       frenchPage.experiments.href !== "https://example.com/fr/experiments.html" ||
       frenchPage.experiments.label.textContent !== "Tests" ||
-      frenchPage.population.href !== "https://example.com/fr/demos/luxembourg-population/" ||
+      frenchPage.population.href !== "https://example.com/fr/demos/business_intelligence/" ||
       frenchPage.population.label.textContent !== "Population luxembourgeoise (BI)" ||
       frenchPage.demoDropdown.inserted?.href !== "https://example.com/demos/" ||
       frenchPage.demoDropdown.inserted?.textContent !== "Démos" ||

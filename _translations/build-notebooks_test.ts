@@ -10,34 +10,44 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const catalog: {
     site_atlas_menu: { targets: string[] }[];
     site_tools_menu: { target: string }[];
-    applied_project: { demo_page: { id: string; public_path: string } };
+    directory_pages: {
+      demos: { overview_label: string; public_path: string };
+      studies: { overview_label: string; public_path: string };
+    };
     demo_pages: { id: string; public_path: string }[];
+    study_pages: { id: string; public_path: string }[];
     chapters: {
       id: string;
+      landing: string;
       landing_page: { id: string };
       groups?: { landing_page: { id: string } }[];
       other_tools?: { id: string };
     }[];
   } = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
-  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: Demos/)?.[1];
+  const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: "?Demos"?/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
   const targets = (menu: string) => [...menu.matchAll(/href:\s*"?\/data-atlas\/([^/\s]+)\//g)]
     .map((match) => match[1]);
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
   const expectedAtlas = catalog.site_atlas_menu.map((entry) => entry.targets[0]);
-  const expectedTools = catalog.site_tools_menu.map((entry) => entry.target);
+  const toolsChapter = catalog.chapters.find((chapter) => chapter.id === "tools");
+  if (!toolsChapter) throw new Error("Missing Tools chapter");
+  const expectedTools = [toolsChapter.landing, ...catalog.site_tools_menu.map((entry) => entry.target)];
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
       JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Existing website navigation must remain intact");
   }
-  const demoMenu = config.match(/- text: Demos\s+menu:([\s\S]*?)\n\s+- text: Studies/)?.[1];
+  const demoMenu = config.match(/- text: "?Demos"?\s+menu:([\s\S]*?)\n\s+- text: "?Studies"?/)?.[1];
   const demos = demoMenu ? [...demoMenu.matchAll(/href:\s*"?([^"\s]+)"?/g)].map((match) => match[1]) : [];
-  const expectedDemos = [catalog.applied_project.demo_page, ...catalog.demo_pages]
-    .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
+  const expectedDemos = [catalog.directory_pages.demos, ...catalog.demo_pages]
+    .map((item) => item.public_path);
+  const expectedStudies = [catalog.directory_pages.studies, ...catalog.study_pages]
     .map((item) => item.public_path);
   if (JSON.stringify(demos) !== JSON.stringify(expectedDemos) ||
-      !/- text: Studies[\s\S]*- href: studies\/index\.qmd[\s\S]*# END ATLAS DIRECTORIES/.test(config)) {
+      JSON.stringify([...config.matchAll(/- text: "?Studies"?\s+menu:([\s\S]*?)(?=      # END ATLAS DIRECTORIES)/g)]
+        .flatMap(([, menu]) => [...menu.matchAll(/href:\s*"?([^"\s]+)"?/g)].map((match) => match[1]))) !==
+        JSON.stringify(expectedStudies)) {
     throw new Error("Demos and Studies navigation must follow the catalogue and retain the studies overview");
   }
   for (const prefix of ["", "fr/", "de/"]) {
@@ -63,9 +73,9 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
     const home = await Deno.readTextFile(new URL(path, import.meta.url));
     for (const [label, chapterId] of Object.entries(diagramChapters)) {
       const chapter = chapters.find((item) => item.id === chapterId);
-      const target = home.match(new RegExp(`class="home-map-link home-map-${label}" href="[^"]*data-atlas/([^/"]+)/"`))?.[1];
-      if (!chapter || target !== chapter.landing_page.id) {
-        throw new Error(`${path}: diagram ${label} does not target its chapter introduction`);
+      const target = chapter && `href="/data-atlas/${chapter.landing_page.id}/"`;
+      if (!target || !home.includes(target)) {
+        throw new Error(`${path}: homepage link ${label} does not target its chapter introduction`);
       }
     }
   }
@@ -454,36 +464,13 @@ Deno.test("publication dates move to the end without moving other title metadata
   if (appended.length !== 2) throw new Error("A footer was created without a publication date");
 });
 
-Deno.test("navigation uses responsive logos for both color schemes", async () => {
+Deno.test("navigation uses the approved logo without portrait substitution", async () => {
   const source = await Deno.readTextFile("assets/site-navigation.js");
-  const block = source.match(/  brand\.querySelectorAll\("img\.navbar-logo"\)\.forEach\([\s\S]*?\n  \}\);/)?.[0];
-  if (!block) throw new Error("Missing responsive logo setup");
-  type Element = {
-    tagName: string;
-    media?: string;
-    srcset?: string;
-    children: Element[];
-    before: (element: Element) => void;
-    append: (...elements: Element[]) => void;
-  };
-  const element = (tagName: string): Element => ({
-    tagName, children: [],
-    before() {},
-    append(...elements) { this.children.push(...elements); },
-  });
-  const images = [element("IMG"), element("IMG")];
-  const pictures: Element[] = [];
-  images.forEach((image) => { image.before = (picture) => { pictures.push(picture); }; });
-  new Function("brand", "document", "root", block)(
-    { querySelectorAll: () => images },
-    { createElement: (tag: string) => element(tag.toUpperCase()) },
-    new URL("https://example.com/"),
-  );
-  if (pictures.length !== 2 || pictures.some((picture, index) =>
-    picture.children[0].media !== "(orientation: portrait)" ||
-    picture.children[0].srcset !== "https://example.com/assets/data_atlas/data-science-lu-horizontal.svg" ||
-    picture.children[1] !== images[index])) {
-    throw new Error("Both navbar logos must switch to the horizontal logo in portrait");
+  const config = await Deno.readTextFile("_quarto.yml");
+  if (!/logo:\s+assets\/Data-Science-Navy\.svg/.test(config) ||
+      source.includes("data-science-lu-horizontal.svg") ||
+      source.includes('createElement("picture")')) {
+    throw new Error("Use the approved navy logo directly in every orientation");
   }
 });
 
@@ -491,9 +478,11 @@ Deno.test("navigation remembers the selected language across English fallbacks",
   const script = await Deno.readTextFile("assets/site-navigation.js");
   const values = new Map<string, string>();
   const dropdownActions: string[] = [];
+  let canHover = true;
   type ClickEvent = { target: object; preventDefault(): void; stopPropagation(): void };
   const clickCaptures: ((event: ClickEvent) => void)[] = [];
   const window = {
+    matchMedia() { return { matches: canHover }; },
     addEventListener(type: string, listener: (event: ClickEvent) => void, capture: boolean) {
       if (type === "click" && capture) clickCaptures.push(listener);
     },
@@ -584,9 +573,18 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       },
     };
     const toolsListeners = new Map<string, (event: { pointerType?: string; relatedTarget?: object | null }) => void>();
+    let toolsOverviewRemoved = false;
+    const toolsOverview = {
+      ...makeLink("https://example.com/data-atlas/tools-overview/", "Tools"),
+      closest() { return { remove() { toolsOverviewRemoved = true; } }; },
+    };
     const toolsNav = {
       classList: { add() {} },
-      querySelector() { return { style: { setProperty() {} } }; },
+      querySelector(query: string) {
+        return query === ".dropdown-menu a.dropdown-item[href]"
+          ? toolsOverview
+          : { style: { setProperty() {} } };
+      },
       focused: false,
       hovered: false,
       contains() { return this.focused; },
@@ -636,7 +634,7 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       link.href = link.href.replace(/\/index\.html(?=[?#]|$)/, "/");
     }
     ready.forEach((callback) => callback());
-    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, population, study, demoDropdown, studiesDropdown, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
+    return { home, overview, overviewContentLink, stats, analytics, visualization, analysis, experiments, population, study, demoDropdown, studiesDropdown, python, sql, atlasStats, atlasPython, atlasPublishing, atlasDirectory, toolsLabel, brand, dropdown, toolsDropdown, toolsOverviewRemoved, worldNav, listeners, toolsNav, toolsListeners, english, french, german, selector, collapse };
   };
 
   const frenchPage = render("/fr/index.html", "fr");
@@ -666,6 +664,9 @@ Deno.test("navigation remembers the selected language across English fallbacks",
       frenchPage.python.href !== "https://example.com/python.html" ||
       frenchPage.sql.href !== "https://example.com/sql.html" ||
       frenchPage.toolsLabel.textContent !== "Outils" ||
+      frenchPage.toolsDropdown.inserted?.href !== "https://example.com/data-atlas/tools-overview/" ||
+      frenchPage.toolsDropdown.inserted?.textContent !== "Outils" ||
+      !frenchPage.toolsOverviewRemoved ||
       frenchPage.brand.attributes.get("aria-label") !== "Accueil" ||
       frenchPage.dropdown.inserted?.textContent !== "L'atlas des données" ||
       frenchPage.dropdown.inserted?.href !== "https://example.com/data-atlas/data_fundamentals/" ||
@@ -701,6 +702,16 @@ Deno.test("navigation remembers the selected language across English fallbacks",
   frenchPage.toolsListeners.get("focusout")?.({ relatedTarget: null });
   if (dropdownActions.join(",") !== "show,hide,hide") {
     throw new Error(`Unexpected Tools hover menu actions: ${dropdownActions.join(",")}`);
+  }
+  dropdownActions.length = 0;
+  frenchPage.toolsListeners.get("pointerenter")?.({ pointerType: "" });
+  frenchPage.toolsListeners.get("pointerleave")?.({ pointerType: "" });
+  canHover = false;
+  frenchPage.toolsListeners.get("pointerenter")?.({ pointerType: "" });
+  frenchPage.toolsListeners.get("pointerleave")?.({ pointerType: "" });
+  canHover = true;
+  if (dropdownActions.join(",") !== "show,hide") {
+    throw new Error(`Unknown pointer types must only open menus on hover-capable devices: ${dropdownActions.join(",")}`);
   }
   for (const [toggle, listeners] of [
     [frenchPage.dropdown, frenchPage.listeners],

@@ -4,21 +4,13 @@
   if (!navbar || !brand) return;
 
   const root = new URL(".", brand.href);
-  brand.querySelectorAll("img.navbar-logo").forEach((logo) => {
-    const picture = document.createElement("picture");
-    const portrait = document.createElement("source");
-    portrait.media = "(orientation: portrait)";
-    portrait.srcset = new URL("assets/data_atlas/data-science-lu-horizontal.svg", root).href;
-    logo.before(picture);
-    picture.append(portrait, logo);
-  });
   const path = location.pathname.slice(root.pathname.length).replace(/^(fr|de)\//, "")
     .replace(/^data-atlas\/index\.html$/, "data-atlas/")
     .replace(/^((?:demos|studies)\/luxembourg-population(?:-ds-ml)?)\/?$/, "$1/index.html") || "index.html";
   const pageLanguage = document.documentElement.lang.slice(0, 2);
   const labels = {
     en: {
-      world: "The data atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demos", studies: "Studies", topics: "All Atlas topics",
+      world: "The Data Atlas", openMenu: "Open the data atlas menu", tools: "Tools", demo: "Demos", studies: "Studies", topics: "All Atlas topics",
       pages: ["Home", "Data Disciplines", "Statistics", "Machine Learning", "Data Science", "Data Engineering", "Business Intelligence", "Data Analysis / Business Analytics", "Data Analytics", "Data Visualization", "Testing", "About the author", "Blog", "Python", "SQL", "Luxembourg Population (BI)", "Luxembourg Population (DS/ML)", "Luxembourg Population"],
     },
     fr: {
@@ -35,6 +27,35 @@
   const preferredLanguage = window.localStorage.getItem(preferenceKey);
   const active = pageLanguage !== "en" && labels[pageLanguage] ? pageLanguage :
     labels[preferredLanguage] ? preferredLanguage : "en";
+  if (/^(demos|studies)(\/|$)/.test(path)) {
+    const navigationLabels = {
+      en: ["Hide navigation", "Show navigation"],
+      fr: ["Masquer la navigation", "Afficher la navigation"],
+      de: ["Navigation ausblenden", "Navigation einblenden"],
+    }[active];
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "atlas-bars-toggle";
+    toggle.textContent = "⛶";
+    toggle.setAttribute("aria-controls", "quarto-header");
+    const setNavigationHidden = (hidden) => {
+      document.body.classList.toggle("site-navigation-hidden", hidden);
+      toggle.setAttribute("aria-expanded", String(!hidden));
+      toggle.setAttribute("aria-label", navigationLabels[hidden ? 1 : 0]);
+      toggle.title = navigationLabels[hidden ? 1 : 0];
+    };
+    setNavigationHidden(false);
+    toggle.addEventListener("click", () => {
+      setNavigationHidden(!document.body.classList.contains("site-navigation-hidden"));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("site-navigation-hidden")) {
+        setNavigationHidden(false);
+        toggle.focus();
+      }
+    });
+    document.body.append(toggle);
+  }
   if (pageLanguage !== "en" && labels[pageLanguage]) {
     window.localStorage.setItem(preferenceKey, pageLanguage);
   }
@@ -133,6 +154,8 @@
   const enableHoverDropdown = (toggle) => {
     const menu = toggle.parentElement;
     const dropdownMenu = menu.querySelector(".dropdown-menu");
+    const isMouseHover = (event) => event.pointerType === "mouse" ||
+      (event.pointerType === "" && window.matchMedia("(hover: hover)").matches);
     let openedByHover = false;
     const positionDropdown = () => {
       const bounds = toggle.getBoundingClientRect();
@@ -150,7 +173,7 @@
       }
     });
     menu.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse" || navbar.querySelector("#navbarCollapse")?.classList.contains("show")) return;
+      if (!isMouseHover(event) || navbar.querySelector("#navbarCollapse")?.classList.contains("show")) return;
       const previousFocus = document.activeElement;
       openedByHover = toggle.getAttribute("aria-expanded") !== "true";
       window.bootstrap.Dropdown.getOrCreateInstance(toggle).show();
@@ -160,7 +183,7 @@
       }
     });
     menu.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) {
+      if (isMouseHover(event) && !menu.contains(document.activeElement)) {
         window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
         openedByHover = false;
       }
@@ -201,7 +224,131 @@
   const toolsDropdown = navbar.querySelector("#nav-menu-tools");
   if (toolsDropdown) {
     toolsDropdown.parentElement.classList.add("tools-nav");
+    const text = toolsDropdown.querySelector(".menu-text");
+    if (text) text.classList.add("visually-hidden");
+    const firstItem = toolsDropdown.parentElement.querySelector(".dropdown-menu a.dropdown-item[href]");
+    if (!firstItem) throw new Error("Tools menu has no overview page");
+    const toolsHome = document.createElement("a");
+    toolsHome.className = "nav-link tools-home-link";
+    toolsHome.href = firstItem.href;
+    toolsHome.textContent = labels[active].tools;
+    toolsDropdown.before(toolsHome);
+    firstItem.closest("li").remove();
+    toolsDropdown.setAttribute("aria-label", { en: "Open Tools menu", fr: "Ouvrir le menu Outils", de: "Werkzeuge-Menü öffnen" }[active]);
     enableHoverDropdown(toolsDropdown);
+    document.addEventListener("atlas:topicchange", (event) => {
+      const isTools = event.detail.chapter === "tools";
+      const atlasActive = !isTools;
+      navbar.querySelector(".atlas-home-link")?.classList.toggle("active", atlasActive);
+      dropdown?.classList.toggle("active", atlasActive);
+      toolsHome.classList.toggle("active", isTools);
+      toolsDropdown.classList.toggle("active", isTools);
+    });
+    const homeTools = document.querySelector(".navy-tools");
+    if (homeTools) {
+      const toolIcons = new Set(["python-overview", "sql-overview", "javascript_visualisation", "git-overview", "publishing-overview", "home_assistant", "other-tools"]);
+      toolsDropdown.parentElement.querySelectorAll(".dropdown-item[href]").forEach((item) => {
+        const link = document.createElement("a");
+        link.href = item.href;
+        const id = new URL(item.href).pathname.split("/").filter(Boolean).pop();
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("aria-hidden", "true");
+        use.setAttribute("href", new URL(`assets/home-icons.svg#${toolIcons.has(id) ? id : "other-tools"}`, root).href);
+        icon.append(use);
+        link.append(icon);
+        const label = item.querySelector(".menu-text, .dropdown-text")?.textContent?.trim() ||
+          item.textContent.trim();
+        link.append(document.createTextNode(label));
+        homeTools.append(link);
+      });
+    }
+  }
+  const homeSearch = document.querySelector(".navy-atlas-search");
+  if (homeSearch) {
+    const input = homeSearch.querySelector("input");
+    const results = homeSearch.querySelector(".navy-search-results");
+    const status = homeSearch.querySelector(".navy-search-status");
+    if (!input || !results || !status) throw new Error("Homepage search controls are incomplete");
+    const messages = {
+      en: { none: "No results.", error: "Search is unavailable. Please try again.", count: (n) => `${n} results` },
+      fr: { none: "Aucun résultat.", error: "La recherche est indisponible. Réessayez.", count: (n) => `${n} résultats` },
+      de: { none: "Keine Ergebnisse.", error: "Die Suche ist nicht verfügbar. Bitte erneut versuchen.", count: (n) => `${n} Ergebnisse` },
+    }[pageLanguage] || { none: "No results.", error: "Search is unavailable. Please try again.", count: (n) => `${n} results` };
+    let request = 0;
+    let timer;
+    const close = () => {
+      results.hidden = true;
+      status.textContent = "";
+    };
+    const update = async () => {
+      const query = input.value.trim();
+      const current = ++request;
+      if (!query) {
+        close();
+        return;
+      }
+      try {
+        if (typeof window.readSearchData !== "function") throw new Error("Quarto search is not available");
+        const index = await window.readSearchData();
+        const matches = await index.search(query, { isCaseSensitive: false, shouldSort: true, minMatchCharLength: 2, limit: 8 });
+        if (current !== request) return;
+        results.replaceChildren();
+        for (const { item } of matches) {
+          const link = document.createElement("a");
+          const url = new URL(item.href, root);
+          url.searchParams.set("q", query);
+          link.href = url.href;
+          link.textContent = item.section && item.section !== item.title ? `${item.title} — ${item.section}` : item.title;
+          results.append(link);
+        }
+        if (!matches.length) results.textContent = messages.none;
+        results.hidden = false;
+        status.textContent = matches.length ? messages.count(matches.length) : messages.none;
+      } catch (error) {
+        if (current !== request) return;
+        console.error("Homepage search failed", error);
+        results.textContent = messages.error;
+        results.hidden = false;
+        status.textContent = messages.error;
+      }
+    };
+    input.addEventListener("input", () => {
+      ++request;
+      clearTimeout(timer);
+      results.replaceChildren();
+      close();
+      timer = setTimeout(update, 125);
+    });
+    input.addEventListener("focus", () => {
+      if (input.value.trim() && results.childNodes.length) results.hidden = false;
+    });
+    homeSearch.addEventListener("submit", (event) => {
+      event.preventDefault();
+      results.querySelector("a")?.click();
+    });
+    homeSearch.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        ++request;
+        clearTimeout(timer);
+        input.focus();
+        close();
+      } else if (event.key === "ArrowDown" && !results.hidden) {
+        const first = results.querySelector("a");
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!homeSearch.contains(event.target)) {
+        ++request;
+        clearTimeout(timer);
+        close();
+      }
+    });
   }
   const demoDropdown = navbar.querySelector("#nav-menu-demos, #nav-menu-demo");
   if (demoDropdown) {

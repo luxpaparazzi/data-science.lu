@@ -200,7 +200,7 @@ Deno.test("population placements and project files resolve to their public desti
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
-  const pages = [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages];
+  const pages = [...catalog.demo_pages, ...catalog.study_pages];
   for (const topic of renderer.pages) {
     for (const placement of [topic.population_demo, ...(topic.population_demo_links ?? [])].filter(Boolean)) {
       const page = pages.find((item: { id: string }) => item.id === placement.page_id);

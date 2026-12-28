@@ -63,16 +63,14 @@ def validate_demo(document, folder):
     if updated != source:
         page.write_text(updated,encoding='utf-8')
 
-project = D['applied_project']['demo_page']
-validate_demo(project,project['demo_path'])
-validate_demo(project,'Demo-Luxembourg-Population/index.html')
+project = next(x for x in D['demo_pages'] if x['id']=='luxembourg_population')
 validate_demo(project,'templates/full-demo/index.html')
 for demo in D.get('demo_pages', []):
-    validate_demo(demo,demo['demo_path'])
+    validate_demo(demo,demo['source_path'])
     if demo.get('asset_path'):
         validate_demo(demo, demo['asset_path']+'index.html')
 for study in D.get('study_pages', []):
-    validate_demo(study,study['demo_path'])
+    validate_demo(study,study['source_path'])
 for topic, _ in pages:
     lesson = topic['share_lesson']
     assert lesson['question'].strip() and lesson['takeaway'].strip(), topic['id']
@@ -211,7 +209,7 @@ for page,_ in pages:
 print(len(pages),'editorial records verified')
 
 
-demo_paths={p['id']:p['public_path'] for p in [D['applied_project']['demo_page'],*D['demo_pages']]}
+demo_paths={p['id']:p['public_path'] for p in D['demo_pages']}
 def article_url(ref):
  return byid[ref['target']]['seo']['canonical_url']+('#'+ref['anchor'] if ref.get('anchor') else '')
 

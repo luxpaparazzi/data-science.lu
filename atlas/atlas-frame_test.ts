@@ -472,7 +472,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
   if (classes.has("show") || !menuFocused) throw new Error("Escape did not close the menu and restore focus");
   toggleBars();
   if (!bodyClasses.has("atlas-navigation-hidden") || !childBodyClasses.has("atlas-navigation-hidden") ||
-      !bars.hidden || !restoreNavigation.focused ||
+      bars.hidden || !bars.focused ||
       bars.attributes.get("aria-expanded") !== "false" || bars.textContent !== "⛶" ||
       bars.attributes.get("aria-label") !== "Show navigation" || bars.attributes.get("title") !== "Show navigation") {
     throw new Error("Focus view did not hide the site navigation");
@@ -498,6 +498,11 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
       bars.attributes.get("aria-expanded") !== "true" || String(bars.textContent) !== "⛶" ||
       bars.attributes.get("aria-label") !== "Hide navigation" || bars.attributes.get("title") !== "Hide navigation") {
     throw new Error("Site navigation was not restored");
+  }
+  toggleBars();
+  childEvents.keydown({ key: "Escape", preventDefault() {}, stopPropagation() {} });
+  if (bodyClasses.has("atlas-navigation-hidden") || !bars.focused) {
+    throw new Error("Escape must restore navigation and focus the visible toggle");
   }
 
   child.history.pushState(null, "", "#python_basics");
@@ -736,9 +741,17 @@ Deno.test("website Tools menu follows the catalogue", async () => {
   if (!tools) throw new Error("Missing Tools menu");
   const links = [...tools.matchAll(/href: "?\/data-atlas\/([^/\s]+)\/"?\s+text: ([^\r\n]+)/g)]
     .map((match) => ({ id: match[1], name: match[2].startsWith('"') ? JSON.parse(match[2]) : match[2] }));
-  const catalog: { site_tools_menu: { target: string; label: string }[] } =
+  const catalog: {
+    chapters: { id: string; name: string; landing: string }[];
+    site_tools_menu: { target: string; label: string }[];
+  } =
     JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  const expected = catalog.site_tools_menu.map(({ target, label }) => ({ id: target, name: label }));
+  const chapter = catalog.chapters.find(({ id }) => id === "tools");
+  if (!chapter) throw new Error("Missing Tools chapter");
+  const expected = [
+    { id: chapter.landing, name: chapter.name },
+    ...catalog.site_tools_menu.map(({ target, label }) => ({ id: target, name: label })),
+  ];
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
   }

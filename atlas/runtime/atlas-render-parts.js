@@ -13,6 +13,17 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  }
  const furtherById=new Map(all.flatMap(page=>(page.gap?.topics||[]).map(topic=>[topic.id,{page,topic}])));
  const studyById=new Map(all.flatMap(page=>(page.study_topics||[]).map(topic=>[topic.id,{page,topic}])));
+ const demoPages=catalog.demo_pages||[];
+ const studyPages=catalog.study_pages||[];
+ const directoryPages=[...demoPages,...studyPages];
+ const demosById=new Map(demoPages.map(page=>[page.id,page]));
+ const directoryPagesById=new Map(directoryPages.map(page=>[page.id,page]));
+ const pageForSourcePath=path=>directoryPages.find(page=>path===page.source_path||
+  path.startsWith(page.source_path+'?')||path.startsWith(page.source_path+'#'));
+ const publicUrlForSourcePath=path=>{
+  const page=pageForSourcePath(path);
+  return page?publicPageUrl(page)+path.slice(page.source_path.length):undefined;
+ };
  const galleryOwner=all.find(page=>page.plot_gallery?.role==='gallery');
  function targetLink(id,label){
   const route=catalog.supplementary_routes?.[id];
@@ -53,15 +64,14 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  }));
  const stepMap=new Map(steps.map((step,i)=>[step.subject+'\0'+step.example.id,i]));
  const stepLink=(step,label)=>exampleLink(step.page,step.example.id,label||step.example.title);
- const sampleUrl=path=>path.startsWith('sample_data/')?'/'+path:
-  path.startsWith('demos/luxembourg-population/index.html')?assetUrl(path):path;
+ const sampleUrl=path=>path.startsWith('sample_data/')?'/'+path:publicUrlForSourcePath(path)||path;
  const stageText=text=>esc(text).replaceAll('&lt;b&gt;','<b>').replaceAll('&lt;/b&gt;','</b>')
   .replaceAll('&lt;br&gt;','<br>').replaceAll('&amp;nbsp;','&nbsp;');
  function projectBlock(v){
   if(!project)return '';
   if(v.id===project.overview){
    const options=project.stages.map((stage,i)=>'<option value="'+i+'">'+esc((i+1)+'. '+stage.title)+'</option>').join('');
-   const explorer=(catalog.demo_pages||[]).find(page=>page.modes?.perspective);
+   const explorer=demoPages.find(page=>page.modes?.perspective);
    const panels=project.stages.map((stage,i)=>{
     const stageSteps=steps.filter(step=>step.stage===i+1);
     const subjectOrder=[];
@@ -201,9 +211,8 @@ function sanitizeDuckBody(body){
  const resolvePath=path=>{
   const raw=path.replaceAll('&amp;','&');
   if(/^(?:#|\/|[a-z][a-z0-9+.-]*:)/i.test(raw))return raw;
-  const demo=[project?.demo_page,...(catalog.demo_pages||[])].find(page=>page?.demo_path&&
-   (raw===page.demo_path||raw.startsWith(page.demo_path+'?')||raw.startsWith(page.demo_path+'#')));
-  if(demo)return demo.public_path+raw.slice(demo.demo_path.length);
+  const publicUrl=publicUrlForSourcePath(raw);
+  if(publicUrl)return publicUrl;
   return raw.startsWith('sample_data/')?'/'+raw:assetUrl(raw).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,'');
  };
  value=value.replace(/\b(href|src|srcset)=(["'])([^"']+)\2/gi,(match,attribute,quote,path)=>{
@@ -334,7 +343,7 @@ function diagramChoices(v){
 function demoContext(v,placement){
  return (v.demo_context||[]).filter(row=>(row.placement||'prose')===placement).map(row=>{
   const parts=(row.links||[]).map(ref=>{
-   const page=[project?.demo_page,...(catalog.demo_pages||[])].find(p=>p?.id===ref.page_id);
+   const page=demosById.get(ref.page_id);
    const pos=row.text.indexOf(ref.text);
    if(!page||!ref.text||pos<0)throw new Error('Invalid contextual demo in '+v.id);
    return {pos,end:pos+ref.text.length,html:'<a href="'+esc(publicPageUrl(page)+(ref.settings||''))+'" target="_blank" rel="noopener">'+esc(ref.text)+'</a>'};
@@ -355,7 +364,7 @@ function additionalDemoLinks(v){
  for(const entry of entries){
   const key=entry.page_id+'\0'+(entry.settings||'');
   if(seen.has(key))continue;
-  const page=[project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].find(p=>p?.id===entry.page_id);
+  const page=directoryPagesById.get(entry.page_id);
   if(!page||!entry.label)throw new Error('Invalid population demo in '+v.id);
   seen.add(key);
   links.push('<a href="'+esc(publicPageUrl(page)+(entry.settings||''))+'" target="_blank" rel="noopener">'+esc(entry.label)+'</a>');
@@ -438,8 +447,8 @@ function toolSection(v){
  return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
 }
 function assetUrl(path){
- const page=[project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].find(item=>item&&(path===item.demo_path||path.startsWith(item.demo_path+'#')||path.startsWith(item.demo_path+'?')));
- if(page)return publicPageUrl(page)+path.slice(page.demo_path.length);
+ const publicUrl=publicUrlForSourcePath(path);
+ if(publicUrl)return publicUrl;
  const base=catalog.url||'/assets/data_atlas/infographics.json';
  return new URL(path,base).href;
 }
@@ -471,7 +480,7 @@ function projectFiles(v){
  }).join('')+'</div></section>';
 }
 function publishingAssetUrl(path, allowedFiles=[]){
- if([project?.demo_page,...(catalog.demo_pages||[]),...(catalog.study_pages||[])].some(page=>page?.demo_path===path))return assetUrl(path);
+ if(pageForSourcePath(path))return assetUrl(path);
  const allowed=path.startsWith('sample_data/');
  if(!allowed||!/^[/A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*$/.test(path)||path.split('/').some(part=>!part||part==='.'||part==='..'))
   throw new Error('Invalid catalogue sample path: '+path);
@@ -482,7 +491,7 @@ function publishingDemo(v){
  if(!d)return '';
  for(const file of d.files||[]){publishingAssetUrl(file.path,d.files);for(const source of file.source_files||[])publishingAssetUrl(source,d.files);}
  if(d.groups)return d.groups.map(group=>{
-  const demoPaths=[...new Set([project?.demo_page?.demo_path,...(catalog.demo_pages||[]).map(page=>page.demo_path)].filter(Boolean))];
+  const demoPaths=[...new Set(demoPages.map(page=>page.source_path))];
   const files=(d.files||[]).filter(file=>file.path.startsWith(group.path_prefix)||
    demoPaths.includes(file.path));
   const links=files.map(file=>{

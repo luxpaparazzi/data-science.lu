@@ -366,8 +366,8 @@ function installBenchmarks(){
 }
 function methodTargets(v){
  return new Set((v.implementation_links||[]).map(x=>{
-  const page=[project.demo_page,...catalog.demo_pages].find(d=>d.id===x.page_id);
-  return page.demo_path+x.settings;
+  const page=catalog.demo_pages.find(d=>d.id===x.page_id);
+  return page.source_path+x.settings;
  }));
 }
 function architectureBlock(v){
@@ -482,10 +482,10 @@ function diagramChoices(){return ''}
 function demoContext(v,placement){
  return (v.demo_context||[]).filter(r=>r.placement===placement).map(row=>{
   const parts=(row.links||[]).map(ref=>{
-   const page=[project?.demo_page,...(catalog.demo_pages||[])].find(p=>p?.id===ref.page_id);
+   const page=(catalog.demo_pages||[]).find(p=>p?.id===ref.page_id);
    const pos=row.text.indexOf(ref.text);
    if(!page||!ref.text||pos<0)throw new Error('Invalid contextual demo in '+v.id);
-   return {pos,end:pos+ref.text.length,html:'<a data-demo="'+esc(page.id)+'" href="'+esc(page.demo_path+(ref.settings||''))+'" target="_blank" rel="noopener">'+esc(ref.text)+'</a>'};
+   return {pos,end:pos+ref.text.length,html:'<a data-demo="'+esc(page.id)+'" href="'+esc(page.source_path+(ref.settings||''))+'" target="_blank" rel="noopener">'+esc(ref.text)+'</a>'};
   });
   let html='',start=0;
   for(const part of parts.sort((a,b)=>a.pos-b.pos)){

@@ -180,6 +180,17 @@ test("moves include both the retired URL and its existing destination", async (t
   await assert.rejects(movedDestinations(f.root, diff.deleted, current), /Unverified moved-page destination/);
 });
 
+test("a retired index.html alias resolves to its published canonical page", async (t) => {
+  const f = await fixture(t);
+  const canonical = `${ORIGIN}/studies/`;
+  const alias = `${canonical}index.html`;
+  await f.page("studies", "Directory", "Published studies", '<script src="/site.js"></script>');
+  const current = { version: 2, pages: { [canonical]: null } };
+  assert.deepEqual(await movedDestinations(f.root, [alias], current), [canonical]);
+  await f.write("studies/index.html", `<link rel="canonical" href="${ORIGIN}/other/"><script src="/site.js"></script>`);
+  await assert.rejects(movedDestinations(f.root, [alias], current), /Unrecognized retired-page script/);
+});
+
 test("failed and unexpectedly large submissions do not advance state", async () => {
   const before = { version: 2, pages: { [`${ORIGIN}/lesson/`]: null } };
   const after = { version: 2, pages: { [`${ORIGIN}/lesson/`]: "2026-12-26" } };

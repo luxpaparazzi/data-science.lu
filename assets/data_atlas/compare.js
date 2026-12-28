@@ -1,7 +1,6 @@
 loadAtlas((catalog,all)=>{
 const $=id=>document.getElementById(id),narrow=matchMedia('(max-width:1050px)');
 const data=all.filter(v=>v.open_graph?.image_path||v.path);
-if(catalog.applied_project?.demo_page)data.push({...catalog.applied_project.demo_page,c:{id:'demo',name:'Demo'}});
 for(const page of catalog.demo_pages||[])data.push({...page,c:{id:'demo',name:'Demo'}});
 for(const page of catalog.study_pages||[])data.push({...page,c:{id:'studies',name:'Studies'}});
 let flags=new Set(),list=data,v,share=false;
@@ -64,7 +63,7 @@ function show(id,push=true){
  v=list.find(t=>t.id===id)||list[0];
  $('subject').replaceChildren(...list.map(t=>new Option((flags.has(t.id)?'★ ':'')+[t.c?.name,t.g?.name,t.name].filter((s,i,a)=>s&&a.indexOf(s)===i).join(' › '),t.id)));
  $('subject').value=v.id;$('counter').textContent=(list.indexOf(v)+1)+' / '+list.length;
- $('back').href=v.demo_path||'index.html#'+v.id;$('name').textContent=v.heading?.title||v.name;
+ $('back').href=v.source_path||'index.html#'+v.id;$('name').textContent=v.heading?.title||v.name;
  $('subtitle').textContent=(v.heading?.subtitles||[]).join(' · ');
  const available=!!(v.path&&v.portrait?.path),shared=share||!available;
  $('layouts').disabled=!available;$('layouts').setAttribute('aria-pressed',!shared);$('shared').setAttribute('aria-pressed',shared);

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 138" role="img" aria-labelledby="title">
+  <title id="title">Two groups of observations separated by a classification boundary</title>
+  <defs>
+    <pattern id="teal" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="3" cy="3" r="3" fill="#007e78"/><circle cx="9" cy="9" r="2.5" fill="#007e78"/></pattern>
+    <pattern id="gold" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><circle cx="3" cy="3" r="3" fill="#efa51b"/><circle cx="9" cy="9" r="2.5" fill="#efa51b"/></pattern>
+    <clipPath id="left"><path d="M5 5h83c25 30 1 43-7 64s-12 37 2 59H5z"/></clipPath>
+    <clipPath id="right"><path d="M88 5h71v123H83c-14-22-9-38-2-59S113 35 88 5z"/></clipPath>
+  </defs>
+  <path d="M5 5h83c25 30 1 43-7 64s-12 37 2 59H5z" fill="#e2f2ef"/>
+  <path d="M88 5h71v123H83c-14-22-9-38-2-59S113 35 88 5z" fill="#fff1d8"/>
+  <path d="M14 11h90v110H14z" fill="url(#teal)" clip-path="url(#left)"/>
+  <path d="M67 20h86v102H67z" fill="url(#gold)" clip-path="url(#right)"/>
+  <path d="M88 5c25 30 1 43-7 64s-12 37 2 59" fill="none" stroke="#103752" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>

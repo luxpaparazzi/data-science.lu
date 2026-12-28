@@ -1,16 +1,73 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 
-const cardCss = `.atlas-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:22px;align-items:start}.atlas-cards a{display:block;color:#17394d!important;text-decoration:none!important;background:#fff;border:1px solid #ccdfe5;border-radius:12px;overflow:hidden;height:100%}.atlas-cards img{width:100%;display:block;aspect-ratio:1200/630;object-fit:contain;background:#eef5f8}.atlas-cards h2{color:#006e66;font-size:1.26rem;margin:20px 20px 8px;padding:0;border:0}.atlas-cards p{margin:10px 20px 22px;line-height:1.5}.atlas-cards small{display:block;margin:10px 20px 22px;color:#496578}.atlas-cards a:hover h2,.atlas-cards a:focus-visible h2{text-decoration:underline}.atlas-cards a:focus-visible{outline:3px solid #138671}`;
-const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+const escapeHtml = (text) => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const directoryGroups = [
+  { name: "demos", collection: "demo_pages" },
+  { name: "studies", collection: "study_pages" },
+];
 
-export function buildDirectories(atlas, config, assetExists) {
+function requiredString(value, id, field) {
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`Invalid catalogue record ${id}: ${field}`);
+  }
+  return value;
+}
+
+function validateSourcePath(path, id, field, assetExists) {
+  if (typeof path !== "string" || path.startsWith("/") ||
+      path.split("/").some((part) => !part || part === "." || part === "..") ||
+      !assetExists(path)) {
+    throw new Error(`Invalid catalogue record ${id}: ${field} (${path})`);
+  }
+}
+
+function replaceMarkedRegion(template, group, begin, end, content) {
+  if (template.split(begin).length !== 2 || template.split(end).length !== 2) {
+    throw new Error(`Expected one ${begin} and ${end} marker in ${group}/index.qmd`);
+  }
+  const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`^${escapePattern(begin)}\\r?\\n[\\s\\S]*?^${escapePattern(end)}$`, "m");
+  if (!pattern.test(template)) throw new Error(`Invalid marker order in ${group}/index.qmd`);
+  return template.replace(pattern, `${begin}\n${content}\n${end}`);
+}
+
+function renderDirectoryTemplate(template, group, overview, cards) {
+  const titleMarker = "# ATLAS_DIRECTORY_TITLE";
+  const titlePattern = /^title: .* # ATLAS_DIRECTORY_TITLE$/m;
+  if (template.split(titleMarker).length !== 2 || !titlePattern.test(template)) {
+    throw new Error(`Expected one ${titleMarker} marker in ${group}/index.qmd`);
+  }
+  let output = template.replace(titlePattern, `title: ${JSON.stringify(overview.title)} ${titleMarker}`);
+  const metadata = [
+    `pagetitle: ${JSON.stringify(overview.seo.title)}`,
+    `description: ${JSON.stringify(overview.seo.description)}`,
+    `canonical-url: ${JSON.stringify(overview.seo.canonical_url)}`,
+  ].join("\n");
+  output = replaceMarkedRegion(output, group, "# BEGIN ATLAS DIRECTORY SEO", "# END ATLAS DIRECTORY SEO", metadata);
+  return replaceMarkedRegion(
+    output,
+    group,
+    "<!-- BEGIN ATLAS DIRECTORY CARDS -->",
+    "<!-- END ATLAS DIRECTORY CARDS -->",
+    cards,
+  );
+}
+
+export function buildDirectories(atlas, config, assetExists, templates = {}) {
   if (!Array.isArray(atlas.site_tools_menu) || !atlas.site_tools_menu.length) {
     throw new Error("Missing catalogue site_tools_menu");
   }
-  const toolTargets = new Set();
+  if (!Array.isArray(atlas.reading_order)) throw new Error("Missing catalogue reading_order");
+  const toolsChapter = atlas.chapters?.find((chapter) => chapter.id === "tools");
+  if (typeof toolsChapter?.name !== "string" || !toolsChapter.name.trim() ||
+      typeof toolsChapter.landing !== "string" || !atlas.reading_order.includes(toolsChapter.landing)) {
+    throw new Error("Invalid catalogue Tools chapter landing");
+  }
+  const toolTargets = new Set([toolsChapter.landing]);
   for (const entry of atlas.site_tools_menu) {
     if (!entry?.label || typeof entry.label !== "string" ||
         typeof entry.target !== "string" || !atlas.reading_order.includes(entry.target)) {
@@ -20,31 +77,110 @@ export function buildDirectories(atlas, config, assetExists) {
     toolTargets.add(entry.target);
   }
 
-  const demoIds = new Set();
-  const demos = [atlas.applied_project.demo_page, ...atlas.demo_pages].filter((item) => {
-    if (!item.id) throw new Error("Missing catalogue demo ID");
-    if (demoIds.has(item.id)) return false;
-    demoIds.add(item.id);
-    return true;
-  });
-  const groups = { demos, studies: atlas.study_pages };
+  if (!atlas.directory_pages || typeof atlas.directory_pages !== "object") {
+    throw new Error("Missing catalogue directory_pages");
+  }
+
+  const allIds = new Set();
+  const allRoutes = new Set();
+  const records = {};
+  const overviews = {};
+  for (const group of directoryGroups) {
+    const overview = atlas.directory_pages[group.name];
+    if (!overview || overview.collection !== group.collection ||
+        !Array.isArray(atlas[group.collection])) {
+      throw new Error(`Invalid directory collection for ${group.name}: expected ${group.collection}`);
+    }
+    const overviewId = requiredString(overview.id, group.name, "id");
+    requiredString(overview.title, overviewId, "title");
+    requiredString(overview.menu_title, overviewId, "menu_title");
+    requiredString(overview.overview_label, overviewId, "overview_label");
+    requiredString(overview.public_path, overviewId, "public_path");
+    validateSourcePath(overview.source_path, overviewId, "source_path", assetExists);
+    if (overview.public_path !== `/${group.name}/`) {
+      throw new Error(`Invalid catalogue record ${overviewId}: public_path (${overview.public_path})`);
+    }
+    for (const field of ["title", "description", "canonical_url"]) {
+      requiredString(overview.seo?.[field], overviewId, `seo.${field}`);
+    }
+    let canonical;
+    try {
+      canonical = new URL(overview.seo.canonical_url);
+    } catch {
+      throw new Error(`Invalid catalogue record ${overviewId}: seo.canonical_url`);
+    }
+    if (canonical.protocol !== "https:" || canonical.pathname !== overview.public_path ||
+        canonical.search || canonical.hash) {
+      throw new Error(`Invalid catalogue record ${overviewId}: seo.canonical_url`);
+    }
+    if (allIds.has(overviewId)) throw new Error(`Duplicate catalogue ID: ${overviewId}`);
+    allIds.add(overviewId);
+    overviews[group.name] = overview;
+    records[group.name] = atlas[group.collection];
+  }
+
+  for (const group of directoryGroups) {
+    for (const item of records[group.name]) {
+      const id = requiredString(item?.id, group.name, "id");
+      if (allIds.has(id)) throw new Error(`Duplicate catalogue ID: ${id}`);
+      allIds.add(id);
+      requiredString(item.public_path, id, "public_path");
+      if (!new RegExp(`^/${group.name}/[a-z0-9-]+/$`, "i").test(item.public_path) ||
+          allRoutes.has(item.public_path)) {
+        throw new Error(`Invalid catalogue record ${id}: public_path (${item.public_path})`);
+      }
+      allRoutes.add(item.public_path);
+      validateSourcePath(item.source_path, id, "source_path", assetExists);
+      const label = item.menu_title || item.name;
+      requiredString(label, id, "menu_title/name");
+      requiredString(item.directory_description, id, "directory_description");
+      validateSourcePath(item.open_graph?.image_path, id, "open_graph.image_path", assetExists);
+      requiredString(item.open_graph?.image_alt, id, "open_graph.image_alt");
+      if (!Number.isInteger(item.open_graph?.width) || !Number.isInteger(item.open_graph?.height) ||
+          item.open_graph.width <= 0 || item.open_graph.height <= 0) {
+        throw new Error(`Invalid catalogue record ${id}: open_graph.width/height`);
+      }
+      if (item.dataset_note !== undefined) requiredString(item.dataset_note, id, "dataset_note");
+    }
+  }
+
+  const demosById = new Map(records.demos.map((item) => [item.id, item]));
+  const studiesById = new Map(records.studies.map((item) => [item.id, item]));
+  function validateReferences(ids, available, source, field) {
+    if (ids === undefined) return;
+    if (!Array.isArray(ids)) throw new Error(`Invalid catalogue reference list ${source}.${field}`);
+    for (const id of ids ?? []) {
+      if (!available.has(id)) throw new Error(`Invalid catalogue reference ${source}.${field}: ${id}`);
+    }
+  }
+  validateReferences(atlas.applied_project?.related_demos, demosById, "applied_project", "related_demos");
+  for (const demo of records.demos) {
+    validateReferences(demo.builds_on === undefined ? [] :
+      Array.isArray(demo.builds_on) ? demo.builds_on : [demo.builds_on], demosById, demo.id, "builds_on");
+    validateReferences(demo.study_id ? [demo.study_id] : [], studiesById, demo.id, "study_id");
+  }
+  for (const study of records.studies) {
+    validateReferences(study.related_demos, demosById, study.id, "related_demos");
+  }
+
   const pages = {};
   let menu = "";
-  for (const [group, items] of Object.entries(groups)) {
-    const title = group === "demos" ? "Demos" : "Studies";
-    const seen = new Set();
+  for (const group of directoryGroups) {
+    const overview = overviews[group.name];
+    const items = records[group.name];
     const cards = items.map((item) => {
-      if (!item.public_path.startsWith(`/${group}/`) || seen.has(item.public_path) ||
-          !assetExists(item.demo_path) || !assetExists(item.open_graph.image_path)) {
-        throw new Error(`Check record ${item.id}`);
-      }
-      seen.add(item.public_path);
-      return `<a href="${escapeHtml(item.public_path)}"><img loading="lazy" src="/assets/data_atlas/${escapeHtml(item.open_graph.image_path)}" alt=""><h2>${escapeHtml(item.menu_title || item.name)}</h2><p>${escapeHtml(item.directory_description || item.seo.description)}</p>${item.dataset_note ? `<small>${escapeHtml(item.dataset_note)}</small>` : ""}</a>`;
+      return `<a href="${escapeHtml(item.public_path)}" data-id="${escapeHtml(item.id)}"><img loading="lazy" decoding="async" src="/assets/data_atlas/${escapeHtml(item.open_graph.image_path)}" alt="${escapeHtml(item.open_graph.image_alt)}" width="${item.open_graph.width}" height="${item.open_graph.height}"><h2>${escapeHtml(item.menu_title || item.name)}</h2><p>${escapeHtml(item.directory_description)}</p>${item.dataset_note ? `<small>${escapeHtml(item.dataset_note)}</small>` : ""}</a>`;
     }).join("\n");
-    if (!cards) throw new Error(`Empty ${title}`);
-    pages[group] = `---\ntitle: ${title}\npage-layout: full\n---\n\n\`\`\`{=html}\n<style>${cardCss}</style>\n<div class="atlas-cards">${cards}</div>\n\`\`\`\n`;
-    menu += `      - text: ${title}\n        menu:\n`;
-    if (group !== "demos") menu += `          - href: ${group}/index.qmd\n            text: All ${group}\n`;
+    if (!cards) throw new Error(`Empty ${overview.title}`);
+    const template = templates[group.name] ?? readFileSync(`${group.name}/index.qmd`, "utf8");
+    pages[group.name] = renderDirectoryTemplate(
+      template,
+      group.name,
+      overview,
+      `<div class="atlas-cards atlas-cards-${group.name}" data-atlas-directory="${group.name}">\n${cards}\n</div>`,
+    );
+    menu += `      - text: ${JSON.stringify(overview.menu_title)}\n        menu:\n`;
+    menu += `          - href: ${JSON.stringify(overview.public_path)}\n            text: ${JSON.stringify(overview.overview_label)}\n`;
     for (const item of items) {
       menu += `          - href: ${JSON.stringify(item.public_path)}\n            text: ${JSON.stringify(item.menu_title || item.name)}\n`;
     }
@@ -53,6 +189,8 @@ export function buildDirectories(atlas, config, assetExists) {
   if (!block.test(config)) throw new Error("Missing Atlas directory menu markers in _quarto.yml");
   const toolsBlock = [
     "      # BEGIN ATLAS TOOLS", "      - text: Tools", "        menu:",
+    `          - href: ${JSON.stringify(`/data-atlas/${toolsChapter.landing}/`)}`,
+    `            text: ${JSON.stringify(toolsChapter.name)}`,
     ...atlas.site_tools_menu.flatMap((entry) => [
       `          - href: ${JSON.stringify(`/data-atlas/${entry.target}/`)}`,
       `            text: ${JSON.stringify(entry.label)}`,
@@ -73,9 +211,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const config = readFileSync("_quarto.yml", "utf8");
   const output = buildDirectories(atlas, config, (path) => existsSync(root + path));
   for (const [group, content] of Object.entries(output.pages)) {
-    mkdirSync(group, { recursive: true });
     const path = `${group}/index.qmd`;
-    if (!existsSync(path) || readFileSync(path, "utf8") !== content) writeFileSync(path, content);
+    if (readFileSync(path, "utf8") !== content) writeFileSync(path, content);
   }
   if (output.config !== config) writeFileSync("_quarto.yml", output.config);
 }

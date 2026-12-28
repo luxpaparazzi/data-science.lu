@@ -71,7 +71,7 @@ def check_dates(page, catalog):
     actual = page.locator('.diagramChoices a').evaluate_all(
         'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.hash.slice(1),a.lastChild.textContent])')
     require(not actual and not expected, 'Unexpected diagram cards')
-    demo_paths = {d["id"]: d["demo_path"] for d in [catalog["applied_project"]["demo_page"],*catalog["demo_pages"]]}
+    demo_paths = {d["id"]: d["source_path"] for d in catalog["demo_pages"]}
     links, demos = [], []
     for key, row in topics([catalog["root_pages"], catalog["chapters"]]):
         for body in (row, row.get("worked_example",{})):

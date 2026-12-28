@@ -14,8 +14,18 @@ project:
     - atlas/validate-seo.ts
     - atlas/build-jupyterlite.ts
   resources:
+    - assets/Data-Science-Navy.svg
+    - assets/home-business-intelligence.svg
+    - assets/home-data-analysis.svg
+    - assets/home-statistics.svg
+    - assets/home-machine-learning.svg
+    - assets/home-feeds.svg
+    - assets/home-visualisations.js
     - assets/home-data-wave.svg
     - assets/home-icons.svg
+    - assets/flag-en.svg
+    - assets/flag-fr.svg
+    - assets/flag-de.svg
     - assets/home-disciplines.svg
     - assets/home-navigation-icons.svg
     - assets/site-navigation.js
@@ -58,7 +68,7 @@ website:
   navbar:
     title: false
     pinned: true
-    logo: assets/data_atlas/data-science-lu-horizontal.svg
+    logo: assets/Data-Science-Navy.svg
     left:
       - text: "The data atlas"
         menu:
@@ -81,6 +91,8 @@ website:
       # BEGIN ATLAS TOOLS
       - text: Tools
         menu:
+          - href: "/data-atlas/tools-overview/"
+            text: "Tools"
           - href: "/data-atlas/python-overview/"
             text: "Python"
           - href: "/data-atlas/sql-overview/"
@@ -97,18 +109,20 @@ website:
             text: "Tool Directory"
       # END ATLAS TOOLS
       # BEGIN ATLAS DIRECTORIES
-      - text: Demos
+      - text: "Demos"
         menu:
+          - href: "/demos/"
+            text: "All demos"
           - href: "/demos/luxembourg-population/"
             text: "BI Dashboard Publishing"
           - href: "/demos/luxembourg-population-ds-ml/"
             text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
             text: "Data Exploration Tools"
-      - text: Studies
+      - text: "Studies"
         menu:
-          - href: studies/index.qmd
-            text: All studies
+          - href: "/studies/"
+            text: "All studies"
           - href: "/studies/luxembourg-population/"
             text: "Luxembourg Population"
       # END ATLAS DIRECTORIES

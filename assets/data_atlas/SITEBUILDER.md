@@ -1,18 +1,87 @@
-# Atlas v300 · Website integration supplement
+# Atlas v301 · Demos and Studies catalogue migration
 
-Use the website repository’s root AGENTS.md as the permanent baseline. This supplement covers the Atlas changes only. Work from the read-only assets/data_atlas/ directory. Preserve newer website fixes. If v299 is already integrated, verify its behaviour and apply only missing changes.
+Read the repository-root AGENTS.md first. The sitebuilder owns the Quarto site, production styling, main navigation, generator, runtime and tests. Work from the read-only assets/data_atlas/ directory. Preserve uncommitted changes and newer fixes. This is a schema migration for existing pages. No new public routes, editorial revisions, blog entries, publication date changes or IndexNow submissions are requested.
 
-## This update
+## Owner-approved change to the website baseline
 
-1. Read infographics.json and refresh the affected static pages, client data, highlighted snippets, runnable flags and results together. Keep the existing IDs, original indices, anchors, URLs, dates and blog eligibility. Do not repair supplied code or expected results locally. Report the example ID, runtime, expected and actual output together if they disagree.
-2. Check the revised STATEC diagnostics, Pandas pivot and melt, PyArrow, Polars scan, DuckDB Parquet totals and updated saved results. Check newly enabled Python examples through the website worker, including PyArrow, Seaborn, statsmodels and pytest. Preserve the existing package loader, exact file paths, assertion strength and browser load consent. Regenerate stale caches from current sources. The catalogue now uses Pyodide output for the fixed-split XGBoost result.
-3. Use the existing consolidated integration workflow once. Test each new or changed runnable example through the website. Include affected dependants of a shared change. Reuse valid results for unchanged inputs. Retry only the affected scope after a fix. Follow the root manual for progress, manual preview and commit readiness. Leave Git operations to the owner.
+The old sitebuilder rule to combine applied_project.demo_page with demo_pages applied through catalogue schema 48. With schema 49 the owner has moved BI into demo_pages. Update that single standing rule in the website's root AGENTS.md to read “Use demo_pages for all Demos, study_pages for all Studies and directory_pages for overview metadata. Generate navigation and cards from the same ordered records. Resolve project references by ID.” Retain other project rules. Keep release instructions out of that file.
 
-## Navigation and import boundaries
+## How to read infographics.json
 
-The sitebuilder owns the main navigation, responsive behaviour, homepage, directory cards and Quarto templates. Use the existing site generator. Catalogue fields site_atlas_menu and site_tools_menu supply Atlas destinations. Preserve unrelated host links. Never overwrite the entire menu or require supplier markers. Use reading_order and tools_navigation for the Atlas sidebar, including Tools. Keep subordinate entries there. Use short menu_title labels with name as fallback. Retain descriptive seo.title values.
+Load assets/data_atlas/infographics.json once in the existing pre-render workflow. For each directory, use the same validated array for the generated menu, directory cards and route checks. Do not separately insert BI or sort by name. Do not parse the sample HTML to discover content.
 
-Combine applied_project.demo_page with demo_pages once by ID for both the Demos menu and overview. Use study_pages for Studies. Verify the following links in the rendered desktop and phone navigation.
+| Overview | Metadata object | Records in display order | Public route |
+| --- | --- | --- | --- |
+| Demos | directory_pages.demos | demo_pages | /demos/ |
+| Studies | directory_pages.studies | study_pages | /studies/ |
+
+### Directory metadata
+
+- id is the stable overview identifier. title supplies the H1. menu_title supplies the top-level label. overview_label labels the first dropdown entry, for example “All demos”.
+- public_path is the overview route. source_path identifies the private local overview relative to the Atlas directory. Never replace the public Quarto overview with this file.
+- collection is the exact top-level key to read. Accept demo_pages for demos and study_pages for studies. Fail on missing arrays or an unexpected pairing.
+- seo.title, seo.description and seo.canonical_url supply the English head. Keep the existing site-owned social cards, translations, language fallbacks and alternate URLs for the overview pages. Overview metadata is separate from individual entries.
+
+### Shared card and page fields
+
+| Field | Website use |
+| --- | --- |
+| id | Stable key for lookup, dependencies, tests and deduplication checks. Never derive it from a label. |
+| name | Full human-readable item name. Use as fallback only when reading a legacy entry without menu_title. |
+| menu_title | Short visible title for the dropdown and card H2. It may differ from the detail page headline. |
+| directory_description | Required short card paragraph. Preserve punctuation and numbers. Do not substitute SEO text in schema 49. |
+| dataset_note | Optional supporting line. Omit the element and its reserved space when absent. Preserve data credits and fictional-data notices. |
+| public_path | Public directory-style URL for navigation, cards and shared destinations. Resolve through the existing base-path and locale helper, including localhost. |
+| source_path | Relative local entry point for offline links and host integration. Replaces demo_path on both record types. Never expose it as the public route. |
+| open_graph.image_path | Preview file relative to assets/data_atlas/. For example png/luxembourg_population_social.png resolves through the publisher to /assets/data_atlas/png/luxembourg_population_social.png on the current site. Check the actual emitted file. |
+| open_graph.image_alt, width, height | Image alternative text and intrinsic size, currently 1200 × 630. Preserve the full aspect ratio. |
+| seo | Detail page title, description, canonical URL and keywords. Keep these separate from menu and overview labels. |
+| open_graph, twitter, pinterest, sharing | Detail-page metadata, social assets and sharing defaults. Use the existing publishing and share adapters. Do not use Pinterest as the visible card image or preload it. |
+
+Treat labels, descriptions, footer text and alt text as plain text. Escape attributes and HTML text exactly once. Use semantic links, headings and keyboard focus. A complete card is one anchor containing an image, H2, paragraph and optional small footer. Keep rendering and CSS shared. The surrounding layout may differ by section. Preserve legitimate page-level introductions, host-only menu items such as Testing, translations and unrelated edits.
+
+### Reference logic for the site-owned generator
+
+```js
+const seenIds = new Set()
+const seenPaths = new Set()
+for (const [section, key] of [['demos', 'demo_pages'], ['studies', 'study_pages']]) {
+  const overview = catalogue.directory_pages[section]
+  if (overview.collection !== key || !Array.isArray(catalogue[key])) {
+    throw new Error('Invalid collection for ' + section)
+  }
+  const entries = catalogue[key].map(item => {
+    if (!item.id || seenIds.has(item.id) || seenPaths.has(item.public_path)) {
+      throw new Error('Duplicate or missing entry ' + item.id)
+    }
+    seenIds.add(item.id)
+    seenPaths.add(item.public_path)
+    return {
+      id: item.id, label: item.menu_title, href: item.public_path,
+      description: item.directory_description, note: item.dataset_note,
+      image: item.open_graph.image_path, alt: item.open_graph.image_alt,
+      width: item.open_graph.width, height: item.open_graph.height
+    }
+  })
+  // Pass overview and entries to the existing menu and card templates.
+  // Apply site-specific URL resolution and escaping at output time.
+}
+```
+
+Validate required strings, source files, images, destination prefixes and references before writing outputs. Report record ID and offending field on failure. Never silently drop an invalid row. For older inputs only, normalise the legacy project record and demo_path once at the input boundary if backwards compatibility is needed. Never concatenate a legacy BI record into schema 49.
+
+### Relationships and detail pages
+
+- applied_project retains its educational stages and files. Its related_demos lists the two population demo IDs. A study's related_demos resolves against the same demo index. Neither list defines directory membership.
+- Resolve demo study_id against study_pages and builds_on against demo_pages when present. Resolve contextual page_id links by ID, preserving query settings and fragments. The project ID and BI demo ID are different.
+- Preserve optional demo asset_path, default_mode, modes, workflow, notebook and tool_guides. Mode values may be paths or structured guide settings. Keep the study method and related links. The catalogue supplies routes, metadata and source references. Detail-page bodies, executable reports and their assets remain in the referenced directories.
+- Search the maintained generator, runtime adapters, static and dynamic link resolvers, metadata generators, tests and fixtures for the old nested access, demo_path and positional assumptions such as demo_pages[0] being DS/ML. Use stable IDs for item-specific lookups. Keep original settings, public URLs, redirects and saved views.
+
+### Private HTML examples and acceptance
+
+Open quality-checks/directory-examples/Demos.html and Studies.html locally for visual inspiration. They demonstrate the shared data mapping using the approved Navy layout. Both are generated snapshots with embedded images and links to public pages. The separate demos/index.html and studies/index.html provide local offline links. Do not publish these reference files, copy their header or import author scripts. The production implementation belongs in the existing site workflow.
+
+Generate before Quarto reads its navigation configuration. Update only the generated regions or use the existing template hooks. Do not overwrite entire index.qmd files. Verify a temporary fixture with a renamed, reordered, added and removed item updates both menu and cards without editing either overview manually. Check the absence of a footer on the study, distinct SEO and card titles, local image loading, keyboard, mobile, localised routes and return links. Use the consolidated site validation once. Verify these entries in order on desktop and phone.
 
 | Menu | Label | Public route |
 | --- | --- | --- |
@@ -25,13 +94,19 @@ Integrate all three demos inside the main website shell with working navigation 
 
 Apply the root import rules to rendered output too. Use catalogue and metadata inputs, educational assets, data, approved demos, studies, labs, licences and their dependencies. Exclude root reader, blog and comparison files, author scripts, instructions, internal previews, templates/, website-changes/, quality-checks/ and release-history/ from automatic publication. Match root exclusions only at the root. Review demo assets selectively. Trace existing consumers before replacing dependencies. Never bulk-copy the Atlas or install supplied patches. Keep production CSS, JavaScript, components and tests site-owned. Leave the offline reader and supplier QA to the author.
 
-## Existing integration requirements from v299
+## Existing integration behaviour to preserve
 
 - Use example_placement and worked_example.display. Keep inline illustrations inline and narrative cases in the shared presenter. Show Behind Data-Science.lu directly. Use chapter_end with one collapsed formula recap where applicable and study_topics on the final Time Series topic. Keep one closed External resources disclosure per supplementary subject.
 - Resolve supplementary_routes before retired subjects in both resolvers. Preserve fragments and further_aliases. Keep project-or-direct examples available from old links, gallery and project. Reveal ancestors before focus or scrolling. Preserve stagePanel0 through stagePanel7, stage selection on return, browser history and all original example anchors.
 - Render tool_overview_html links through the normal resolver. Preserve the four chart tasks, three libraries per task and source URLs. Use one native selector for many choices, inline links for up to three code destinations and a closed list for larger groups.
 - Style benchmark and lab summaries like other closed examples. Render the inline_links method anchor to parquet_dashboard_performance exactly once. Keep the publishing overview link, size confirmation, viewer ID and data-viewer. Remove dangling separators. Keep the viewer unloaded until requested.
 - Check affected routes, redirects, project links, gallery and responsive layout against the catalogue. Never give visitors downloadable code samples, bundles or companion SQL. Preserve inline source, Copy, explorer links, runtime files and approved image sharing.
+
+## Earlier runtime changes if still outstanding
+
+1. Read infographics.json and refresh the affected static pages, client data, highlighted snippets, runnable flags and results together. Keep the existing IDs, original indices, anchors, URLs, dates and blog eligibility. Do not repair supplied code or expected results locally. Report the example ID, runtime, expected and actual output together if they disagree.
+2. Check the revised STATEC diagnostics, Pandas pivot and melt, PyArrow, Polars scan, DuckDB Parquet totals and updated saved results. Check newly enabled Python examples through the website worker, including PyArrow, Seaborn, statsmodels and pytest. Preserve the existing package loader, exact file paths, assertion strength and browser load consent. Regenerate stale caches from current sources. The catalogue now uses Pyodide output for the fixed-split XGBoost result.
+3. Include these checks in the same consolidated integration workflow. Test each new or changed runnable example through the website. Include affected dependants of a shared change. Reuse valid results for unchanged inputs. Retry only the affected scope after a fix. Follow the root manual for progress, manual preview and commit readiness. Leave Git operations to the owner.
 
 ## Technical reference for affected components
 
@@ -96,7 +171,7 @@ Use one collapsible sidebar for each population demo. Keep report and editor at 
 
 In methods 02–05, keep Code and results in the wrapper. Bind Full report, Source files, Code editor and Report SQL to the existing frame. Preserve `view=examples`, `view=result`, `view=code` and `view=both`, keyboard support, filters and separate drafts. Keep generated example sections out of the report template. Test two edited files, method switching, Run, Reset file, Reset all files and Reset filters independently. SQL source views remain read-only. Retain Copy and manual text selection on clipboard failure. Omit download buttons.
 
-**Reciprocal links.** Synchronise atlasGuides in demo.js with implementation_guides.bi and .ds. Update #tip documentation at load and on method or SQL status changes. Keep the desktop title shortcut, mobile Guide, measure and analysis shortcuts aligned with the active report. Resolve public links through public_path plus settings, offline links through demo_path plus settings. Preserve topic anchors, including Further Reading. Open Atlas links in a new tab with noopener and keep the original frame mounted. Check the density ratio, decline threshold and correlation targets, the DuckDB link before and after activation, and returns to `?topic=groups#compare-parquet` and `?topic=forecast#present`.
+**Reciprocal links.** Synchronise atlasGuides in demo.js with implementation_guides.bi and .ds. Update #tip documentation at load and on method or SQL status changes. Keep the desktop title shortcut, mobile Guide, measure and analysis shortcuts aligned with the active report. Resolve public links through public_path plus settings, offline links through source_path plus settings. Preserve topic anchors, including Further Reading. Open Atlas links in a new tab with noopener and keep the original frame mounted. Check the density ratio, decline threshold and correlation targets, the DuckDB link before and after activation, and returns to `?topic=groups#compare-parquet` and `?topic=forecast#present`.
 
 ### JupyterLite when affected
 

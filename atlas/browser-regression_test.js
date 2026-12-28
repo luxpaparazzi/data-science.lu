@@ -117,6 +117,289 @@ test("global footer retains preferences and sharing without the Atlas directory 
   });
 });
 
+for (const name of ["chromium", "firefox"]) {
+  test(`${name}: About and Blog keep their responsive content and filters`, async () => {
+    for (const width of [390, 1280]) {
+      await withPage(name, { width, height: 900 }, async (page) => {
+        await page.goto(`${origin}/about.html`, { waitUntil: "domcontentloaded" });
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        const sections = await page.locator(".about-page > .about-section").evaluateAll((items) =>
+          items.slice(0, 2).map((item) => item.getBoundingClientRect().toJSON()));
+        assert.equal(sections.length, 2);
+        assert.equal(Math.abs(sections[0].top - sections[1].top) < 2, width > 720,
+          `About sections should ${width > 720 ? "share a row" : "stack"}`);
+
+        await page.evaluate(() => document.fonts.ready);
+        await page.goto(`${origin}/blog.html`, { waitUntil: "domcontentloaded" });
+        await page.locator(".blog-active-filters").waitFor({ state: "attached" });
+        const category = page.locator("#listing-data-blog .blog-post .blog-meta [data-blog-filter]").first();
+        const value = await category.getAttribute("data-value");
+        await category.click();
+        assert.equal(new URL(page.url()).hash, `#category=${encodeURIComponent(value)}`);
+        assert.ok(await page.locator(".blog-active-filters button").isVisible());
+      });
+    }
+  });
+
+  test(`${name}: compact header keeps its controls beside the logo`, async () => {
+    await withPage(name, { width: 740, height: 600 }, async (page) => {
+      for (const path of ["/", "/fr/", "/de/", "/demos/", "/data-atlas/python-overview/"]) {
+        const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
+        assert.equal(response.status(), 200);
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        for (const width of [320, 390, 740, 761, 992]) {
+          await page.setViewportSize({ width, height: 600 });
+          const layout = await page.evaluate(() => {
+            const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+            const language = document.querySelector("#quarto-header .language-selector");
+            const nav = [...document.querySelectorAll("#quarto-header .navbar-nav.me-auto > .nav-item")];
+            return {
+              logo: rect("#quarto-header .navbar-logo").toJSON(),
+              language: language.getBoundingClientRect().toJSON(),
+              languageVisible: getComputedStyle(language).display !== "none",
+              share: rect("#quarto-header .site-share-item").toJSON(),
+              search: rect("#quarto-header #quarto-search").toJSON(),
+              navTops: nav.map((item) => Math.round(item.getBoundingClientRect().top)),
+              splitTops: nav.map((item) => [...item.querySelectorAll(":scope > a.nav-link")]
+                .map((link) => Math.round(link.getBoundingClientRect().top))),
+            };
+          });
+          const firstControl = layout.languageVisible ? layout.language : layout.share;
+          assert.ok(layout.logo.right <= firstControl.left + 1, `${path} at ${width}px: logo overlaps controls`);
+          assert.ok(layout.share.right <= layout.search.left + 1, `${path} at ${width}px: share overlaps search`);
+          if (layout.languageVisible) {
+            assert.ok(layout.language.right <= layout.share.left + 1, `${path} at ${width}px: languages overlap share`);
+            assert.ok(Math.abs(layout.language.top - layout.share.top) < 2, `${path} at ${width}px: controls wrap`);
+          }
+          if (width >= 740) {
+            assert.equal(new Set(layout.navTops).size, 1, `${path} at ${width}px: navigation should fit one row`);
+          }
+          assert.ok(layout.splitTops.every((tops) => new Set(tops).size <= 1),
+            `${path} at ${width}px: heading links and their dropdown controls stay together`);
+          if (width === 320 || width === 390) {
+            assert.ok(Math.abs(layout.logo.width - width * 0.51) < 3,
+              `${path} at ${width}px: logo follows the reference size`);
+          }
+        }
+      }
+    });
+  });
+
+  test(`${name}: homepage remains readable with a larger default font`, async () => {
+    await withPage(name, { width: 320, height: 700 }, async (page) => {
+      await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+      const description = page.locator(".navy-discipline p").first();
+      const initialSize = await description.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+      await page.addStyleTag({ content: "html { font-size: 24px !important; }" });
+      const layout = await page.evaluate(() => {
+        const logo = document.querySelector("#quarto-header .navbar-logo").getBoundingClientRect();
+        const language = document.querySelector("#quarto-header .language-selector").getBoundingClientRect();
+        return {
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          overlap: logo.right - language.left,
+        };
+      });
+      const enlargedSize = await description.evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+      assert.ok(enlargedSize > initialSize * 1.3, "Homepage text respects larger default fonts");
+      assert.ok(layout.overflow <= 1, "The enlarged homepage must not overflow horizontally");
+      assert.ok(layout.overlap <= 1, "The logo must not overlap language controls");
+    });
+  });
+
+  test(`${name}: homepage layout and dropdown caret render at desktop and mobile widths`, async () => {
+    for (const viewport of [{ width: 1920, height: 1080 }, { width: 1498, height: 768 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
+      await withPage(name, viewport, async (page) => {
+        for (const path of ["/", "/fr/", "/de/"]) {
+          const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
+          assert.equal(response.status(), 200);
+          const consent = page.locator("#termsfeed-com---nb");
+          if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+          const layout = await page.evaluate(() => {
+            const home = document.querySelector(".navy-home");
+            const heading = home?.querySelector("h1");
+            const caret = getComputedStyle(document.querySelector("#quarto-header .dropdown-toggle"), "::after");
+            const prompt = document.querySelector(".navy-atlas-search input");
+            return {
+              homeWidth: home?.getBoundingClientRect().width || 0,
+              headingWidth: heading?.getBoundingClientRect().width || 0,
+              bandWidth: document.querySelector(".navy-explore")?.getBoundingClientRect().width || 0,
+              chartRowWidth: document.querySelector(".navy-disciplines")?.getBoundingClientRect().width || 0,
+              caret: { top: caret.borderTopWidth, right: caret.borderRightStyle, bottom: caret.borderBottomStyle,
+                width: parseFloat(caret.width), height: parseFloat(caret.height), transform: caret.transform },
+              prompt: prompt?.placeholder,
+              promptDisplay: prompt && getComputedStyle(prompt).display,
+            };
+          });
+          assert.ok(layout.homeWidth > viewport.width * 0.95, `Homepage width at ${viewport.width}px`);
+          assert.ok(layout.headingWidth > viewport.width * 0.5, `Homepage heading width at ${viewport.width}px`);
+          if (viewport.width > 650) {
+            assert.ok(layout.bandWidth > viewport.width * 0.95, `Homepage band width at ${viewport.width}px`);
+          } else {
+            const destinations = await page.locator(".navy-atlas-band, .navy-demo, .navy-study").evaluateAll((links) =>
+              links.map((link) => Math.round(link.getBoundingClientRect().top)));
+            assert.ok(Math.max(...destinations) - Math.min(...destinations) < 2, "Phone destinations share a row");
+            const header = await page.evaluate(() => ({
+              brand: document.querySelector("#quarto-header .navbar-brand-container").getBoundingClientRect().top,
+              languages: document.querySelector("#quarto-header .language-selector").getBoundingClientRect().top,
+            }));
+            assert.ok(Math.abs(header.brand - header.languages) < 2, "Phone languages remain alongside the logo");
+          }
+          if (viewport.width === 1175) {
+            assert.ok(layout.chartRowWidth > 840, "The desktop chart row retains the example's width");
+          }
+          assert.equal(layout.caret.top, "0px", "Dropdown chevron has no top stroke");
+          assert.equal(layout.caret.right, "solid", "Dropdown chevron has a visible right stroke");
+          assert.equal(layout.caret.bottom, "solid", "Dropdown chevron has a visible bottom stroke");
+          assert.ok(layout.caret.width >= 5 && layout.caret.height >= 5 && layout.caret.transform !== "none",
+            "Dropdown chevron has the reference size and angle");
+          assert.notEqual(layout.promptDisplay, "none", `${path}: search prompt must be visible`);
+          assert.match(layout.prompt, path === "/fr/" ? /Rechercher/ : path === "/de/" ? /suchen/ : /Search/);
+          assert.equal(await page.locator("main main").count(), 0, `${path}: no nested main landmark`);
+          if (viewport.width >= 1498) {
+            const headerHeight = await page.locator("#quarto-header .navbar").evaluate((el) => el.getBoundingClientRect().height);
+            assert.ok(Math.abs(headerHeight - 69) < 2, `Desktop header height: ${headerHeight}px`);
+          }
+          const iconReferences = await page.locator(".navy-tools svg use").evaluateAll((icons) =>
+            icons.map((icon) => icon.getAttribute("href")));
+          assert.equal(new Set(iconReferences).size, iconReferences.length, "Tool icons are distinct");
+          if (viewport.width === 1920) {
+            assert.ok(await page.locator(".navy-tools").evaluate((element) =>
+              element.getBoundingClientRect().bottom <= window.innerHeight + 1),
+            `${path}: homepage navigation fits a large viewport`);
+          }
+
+          const charts = page.locator(".navy-chart");
+          assert.equal(await charts.count(), 4);
+          await charts.first().waitFor({ state: "visible" });
+          await page.waitForFunction(() => [...document.querySelectorAll(".navy-chart")].every((chart) => !chart.disabled));
+          assert.deepEqual(await page.locator(".navy-chart svg").evaluateAll((svgs) =>
+            svgs.map((svg) => svg.querySelectorAll(":scope > circle").length)), [96, 96, 96, 96]);
+          const plots = await page.locator(".navy-chart svg").evaluateAll((svgs) => svgs.map((svg) => {
+            const box = svg.getBoundingClientRect();
+            return { ratio: box.width / box.height, fill: svg.querySelector(':scope > circle[fill="#216489"], :scope > circle[fill="#346a87"]')?.getAttribute("fill") };
+          }));
+          assert.ok(plots.every(({ ratio }) => Math.abs(ratio - 164 / 138) < 0.02), "Charts retain the example's aspect ratio");
+          assert.equal(plots[1].fill, "#216489");
+          assert.equal(plots[2].fill, "#346a87");
+          assert.ok(await charts.nth(1).locator("svg").evaluate((svg) => {
+            const children = [...svg.children];
+            return children.indexOf(svg.querySelector('path[stroke="#104573"]')) >
+              children.indexOf(svg.querySelector(":scope > circle:last-of-type"));
+          }), "The fitted line is drawn over the observations as in the example");
+          const feeds = page.locator(".navy-feeds:visible");
+          assert.equal(await feeds.count(), 1);
+          assert.equal(await feeds.locator("path").count(), viewport.width <= 650 ? 2 : 4);
+          await page.waitForFunction(() => {
+            const svg = [...document.querySelectorAll(".navy-feeds")].find((item) => item.getBoundingClientRect().width);
+            return svg && Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width) < 1;
+          });
+          if (viewport.width === 1175 && path === "/") {
+            const title = page.locator(".navy-discipline a").first();
+            assert.ok(await title.evaluate((element) =>
+              element.getBoundingClientRect().height <= parseFloat(getComputedStyle(element).lineHeight) + 1),
+            "Business Intelligence fits on one line at the reference viewport");
+          }
+          await charts.first().focus();
+          await page.keyboard.press("ArrowRight");
+          assert.deepEqual(await page.locator(".navy-home .trace").evaluateAll((layers) =>
+            layers.map((layer) => layer.dataset.observation)), Array(6).fill("0"));
+          await page.keyboard.press("ArrowRight");
+          assert.deepEqual(await page.locator(".navy-home .trace").evaluateAll((layers) =>
+            layers.map((layer) => layer.dataset.observation)), Array(6).fill("1"));
+          await page.keyboard.press("Escape");
+          assert.equal(await page.locator(".navy-home .trace[data-observation]").count(), 0);
+          await charts.first().locator("circle").first().click();
+          assert.deepEqual(await page.locator(".navy-home .trace").evaluateAll((layers) =>
+            layers.map((layer) => layer.dataset.observation)), Array(6).fill("0"));
+          if (path === "/") {
+            await page.keyboard.press("Escape");
+            await charts.nth(1).locator("circle").nth(20).hover();
+            assert.deepEqual(await page.locator(".navy-home .trace").evaluateAll((layers) =>
+              layers.map((layer) => layer.dataset.observation)), Array(6).fill("20"));
+            const strip = page.locator(".navy-foundation-before");
+            assert.equal(await strip.locator(":scope > circle").nth(20).getAttribute("fill"), "#dda957");
+            const highlight = await strip.locator(".trace circle").first().evaluate((circle) => {
+              const box = circle.getBoundingClientRect();
+              return { width: box.width, height: box.height };
+            });
+            assert.ok(Math.abs(highlight.width - highlight.height) < 1, "Engineering highlights remain round");
+            if (viewport.width === 1498) {
+              await charts.nth(1).locator("circle").nth(20).click();
+              await page.setViewportSize({ width: 390, height: 844 });
+              await page.waitForFunction(() => {
+                const svg = document.querySelector(".navy-foundation-before");
+                const point = svg.querySelectorAll(":scope > circle")[20];
+                const ring = svg.querySelector(".trace circle");
+                return Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width) < 1 &&
+                  ring?.getAttribute("cx") === point.getAttribute("cx");
+              });
+              await page.setViewportSize(viewport);
+            }
+          }
+          const inlineSearch = page.locator(".navy-atlas-search input");
+          if (viewport.width === 390 || (viewport.width === 1498 && path === "/")) {
+            await inlineSearch.fill("Data Science");
+            const result = page.locator(".navy-search-results a").first();
+            await result.waitFor({ state: "visible" });
+            assert.equal(new URL(await result.getAttribute("href")).searchParams.get("q"), "Data Science");
+            await page.keyboard.press("ArrowDown");
+            assert.ok(await result.evaluate((link) => document.activeElement === link), "Arrow Down focuses a result");
+            await page.keyboard.press("Escape");
+            assert.ok(await page.locator(".navy-search-results").isHidden());
+          }
+          await page.locator("#quarto-header #quarto-search .aa-DetachedSearchButton").click();
+          assert.ok(await page.locator(".aa-DetachedOverlay .aa-Input").isVisible(), `${path}: header search opens`);
+          await page.keyboard.press("Escape");
+          assert.equal(await page.locator("#quarto-header #quarto-search .aa-DetachedSearchButton").count(), 1,
+            `${path}: site search remains in the header`);
+        }
+      });
+    }
+  });
+}
+
+test("homepage graphics and language flags are served as SVG", async () => {
+  await withPage("chromium", { width: 390, height: 844 }, async (page) => {
+    for (const name of ["home-icons.svg", "home-feeds.svg", "flag-en.svg", "flag-fr.svg", "flag-de.svg"]) {
+      const response = await page.request.get(`${origin}/assets/${name}`);
+      assert.equal(response.status(), 200, name);
+      assert.match(response.headers()["content-type"], /image\/svg\+xml/, name);
+    }
+  });
+});
+
+test("schema-49 Demos and Studies cards follow the catalogue and link without nested heading anchors", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    for (const [directory, records] of [
+      ["demos", catalog.demo_pages],
+      ["studies", catalog.study_pages],
+    ]) {
+      const response = await page.goto(`${origin}/${directory}/`, { waitUntil: "domcontentloaded" });
+      assert.equal(response.status(), 200, `/${directory}/ must render`);
+      const cards = await page.locator(`.atlas-cards[data-atlas-directory="${directory}"] > a`).evaluateAll((anchors) =>
+        anchors.map((anchor) => ({
+          id: anchor.dataset.id,
+          path: new URL(anchor.getAttribute("href"), location.href).pathname,
+          hasTitle: Boolean(anchor.querySelector("h2")?.textContent.trim()),
+          hasDescription: Boolean(anchor.querySelector("p")?.textContent.trim()),
+          hasImageAlt: Boolean(anchor.querySelector("img")?.alt),
+          nestedHeadingLinks: anchor.querySelectorAll("h2 a").length,
+        })));
+      assert.deepEqual(cards.map(({ id, path }) => ({ id, path })),
+        records.map((record) => ({ id: record.id, path: new URL(record.public_path, origin).pathname })));
+      assert.ok(cards.every((card) => card.hasTitle && card.hasDescription && card.hasImageAlt));
+      assert.ok(cards.every((card) => card.nestedHeadingLinks === 0), "Card titles must not create nested links");
+      for (const { public_path } of records) {
+        const route = await page.goto(new URL(public_path, origin).href, { waitUntil: "domcontentloaded" });
+        assert.equal(route.status(), 200, `${public_path} must render`);
+      }
+    }
+  });
+});
+
 test("risk-group selection updates code, saved results, copy and reset", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
@@ -148,12 +431,54 @@ test("editable examples distinguish syntax before and after editing", async () =
     await editor.waitFor({ state: "visible" });
     assert.equal(await editor.getAttribute("readonly"), null);
     const wrapper = snippet.locator(".atlas-editor-wrapper");
-    assert.notEqual(await wrapper.evaluate((element) => getComputedStyle(element).borderTopWidth), "0px");
+    await editor.focus();
+    assert.notEqual(await wrapper.evaluate((element) => getComputedStyle(element).outlineStyle), "none",
+      "the editor must have a visible focus indicator");
+    const surface = await snippet.locator(".atlas-editor-highlight").evaluate((element) => {
+      const { backgroundColor, color } = getComputedStyle(element);
+      return { backgroundColor, color };
+    });
+    assert.notEqual(surface.backgroundColor, surface.color, "code text must contrast with its background");
     const color = (selector) => snippet.locator(selector).first().evaluate((element) => getComputedStyle(element).color);
     assert.notEqual(await color(".atlas-editor-highlight .c1"), await color(".atlas-editor-highlight .s2"));
     await editor.fill('# A comment\nvalue = "text"\n');
     await snippet.locator(".atlas-editor-highlight .hljs-string").waitFor();
     assert.notEqual(await color(".atlas-editor-highlight .hljs-comment"), await color(".atlas-editor-highlight .hljs-string"));
+    await page.emulateMedia({ forcedColors: "active" });
+    assert.equal(await snippet.locator(".atlas-editor-highlight").evaluate((element) => getComputedStyle(element).visibility),
+      "hidden", "forced colors must show the native editor rather than the highlighted overlay");
+    assert.match(await editor.evaluate((element) => getComputedStyle(element).backgroundColor), /^rgb\(/,
+      "the native editor needs an opaque forced-colors background");
+  });
+});
+
+test("split editor layers stay aligned in implementation examples", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/web_api_data_import/");
+    const snippet = page.locator(".snippet#api-response");
+    const editor = snippet.locator("textarea.atlas-code-editor");
+    await editor.waitFor({ state: "visible" });
+    const checkLayers = async () => {
+      const layers = await snippet.evaluate((element) => {
+        const highlight = element.querySelector("pre.atlas-editor-highlight");
+        const code = highlight.querySelector("code");
+        const input = element.querySelector("textarea.atlas-code-editor");
+        const styles = [highlight, input].map((node) => {
+          const style = getComputedStyle(node);
+          return { font: style.font, padding: style.padding, whiteSpace: style.whiteSpace };
+        });
+        return { styles, codePadding: getComputedStyle(code).padding, codeWhiteSpace: getComputedStyle(code).whiteSpace };
+      });
+      assert.deepEqual(layers.styles[0], layers.styles[1], "the highlighted code must align with editable text");
+      assert.equal(layers.codePadding, "0px", "nested code must not offset the highlighted text");
+      assert.equal(layers.codeWhiteSpace, layers.styles[1].whiteSpace, "both layers must wrap identically");
+    };
+    await checkLayers();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await checkLayers();
+    await snippet.getByRole("button", { name: "Full screen" }).click();
+    await checkLayers();
+    await page.keyboard.press("Escape");
   });
 });
 
@@ -245,6 +570,10 @@ for (const [label, viewport] of [
         const recap = page.locator(`[data-atlas-topic="${ending.id}"] .atlasEnding`);
         const expected = ending.study_topics || ending.gap.topics;
         assert.equal(await recap.count(), 1);
+        const headingWeights = await recap.locator(":scope > h2").evaluateAll((headings) =>
+          headings.map((heading) => getComputedStyle(heading).fontWeight));
+        assert.ok(headingWeights.length > 0 && headingWeights.every((weight) => Number(weight) === 400),
+          `${ending.id}: recap section headings must use normal weight`);
         assert.equal(await recap.locator(".recapTopic").count(), expected.length);
         const resources = recap.locator(".recapTopic > details[data-tech='External resources']");
         assert.equal(await resources.count(), expected.length);
@@ -288,9 +617,8 @@ test("project stages restore direct examples and browser history", async () => {
 for (const name of ["chromium", "firefox"]) {
   test(`${name}: catalogue demo labels survive language preferences`, async () => {
     const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
-    const labels = [catalog.applied_project.demo_page, ...catalog.demo_pages]
-      .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
-      .map((item) => item.menu_title || item.name);
+    const labels = [catalog.directory_pages.demos.overview_label,
+      ...catalog.demo_pages.map((item) => item.menu_title || item.name)];
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       for (const language of ["en", "fr", "de"]) {
         await withPage(name, viewport, async (page) => {
@@ -344,10 +672,47 @@ for (const name of ["chromium", "firefox"]) {
           `${label} layout must not overflow the viewport`);
         if (label === "mobile") await page.locator("#menu").click();
         assert.ok(await page.locator("#panel").isVisible());
+        assert.ok(await page.locator(".tools-home-link").evaluate((link) => link.classList.contains("active")));
+        assert.ok(await page.locator("#nav-menu-tools").evaluate((link) => link.classList.contains("active")));
+        assert.equal(await page.locator(".atlas-home-link").evaluate((link) => link.classList.contains("active")), false);
+        const sidebar = await page.locator("#tree").evaluate((tree) => {
+          const active = tree.querySelector('[aria-current="page"]').getBoundingClientRect();
+          const bounds = tree.getBoundingClientRect();
+          const top = active.top - bounds.top;
+          tree.scrollTop = tree.scrollHeight;
+          return {
+            top, height: tree.clientHeight,
+            bottomSpace: bounds.bottom - tree.lastElementChild.getBoundingClientRect().bottom,
+            panelBottom: tree.parentElement.getBoundingClientRect().bottom,
+            treeBottom: bounds.bottom,
+          };
+        });
+        assert.ok(Math.abs(sidebar.top) <= 2, "active topic should be at the top of the sidebar");
+        assert.ok(sidebar.bottomSpace >= viewport.height * 0.3, "the sidebar should have space below the Tools section");
+        assert.ok(sidebar.treeBottom <= sidebar.panelBottom + 2, "sidebar scrolling must remain within its panel");
         assert.equal(new URL(await page.locator(".atlas-sidebar-header h1 a").getAttribute("href"), origin).pathname,
           "/data-atlas/data_fundamentals/");
+        await page.mouse.move(0, 0);
+        const sidebarColors = await page.locator(".atlas-sidebar-header").evaluate((header) => ({
+          background: getComputedStyle(header).backgroundColor,
+          accent: getComputedStyle(header).borderBottomColor,
+          title: getComputedStyle(header.querySelector("h1 a")).color,
+          arrows: getComputedStyle(header.querySelector("#toggle")).color,
+        }));
+        assert.deepEqual(sidebarColors, {
+          background: "rgb(25, 60, 82)", accent: "rgb(101, 205, 187)",
+          title: "rgb(255, 255, 255)", arrows: "rgb(128, 231, 213)",
+        });
+        if (label === "desktop") {
+          await page.locator(".atlas-sidebar-header h1 a").hover();
+          assert.equal(await page.locator(".atlas-sidebar-header h1 a").evaluate((link) => getComputedStyle(link).color),
+            "rgb(128, 231, 213)");
+        }
         const ids = await page.locator("#tree a[data-nav-id]").evaluateAll((links) => links.map((link) => link.dataset.navId));
         assert.equal(new Set(ids).size, ids.length, "each topic must have one sidebar entry");
+        const chapterWeight = await page.locator('#tree a[data-nav-id="data_science_introduction"]')
+          .evaluate((link) => Number(getComputedStyle(link).fontWeight));
+        assert.ok(chapterWeight <= 600, "sidebar chapter links should not be excessively bold");
         const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
         assert.deepEqual(ids, catalog.reading_order, "sidebar order must match the complete catalogue reading order");
         const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
@@ -357,10 +722,23 @@ for (const name of ["chromium", "firefox"]) {
         const indent = await page.locator('#tree a[data-nav-id="data_disciplines"], #tree a[data-nav-id="computing_disciplines"]')
           .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft)));
         assert.ok(Math.abs(indent[0] - indent[1]) < 1, "Overview must align with the other chapter links");
-        await page.locator('#tree a[data-nav-id="python_basics"]').click();
+        const sidebarLink = page.locator('#tree a[data-nav-id="python_basics"]');
+        await sidebarLink.scrollIntoViewIfNeeded();
+        const sidebarScroll = await page.locator("#tree").evaluate((tree) => tree.scrollTop);
+        await page.locator("#tree").evaluate((tree) => {
+          tree.addEventListener("click", () => { tree.dataset.clickScroll = String(tree.scrollTop); }, { capture: true, once: true });
+        });
+        await sidebarLink.click();
         await page.waitForURL("**/data-atlas/python_basics/**");
         await graphic(page, "python_basics", label === "mobile" ? "portrait" : "original",
           label === "mobile" ? "/portrait/python_basics.svg" : "/tools-graphs/python_basics.svg");
+        if (label === "mobile") await page.locator("#menu").click();
+        await page.waitForFunction(() => document.querySelector('#tree [aria-current="page"]')?.dataset.navId === "python_basics");
+        const { sidebarScrollAfter, clickScroll } = await page.locator("#tree").evaluate((tree) =>
+          ({ sidebarScrollAfter: tree.scrollTop, clickScroll: Number(tree.dataset.clickScroll) }));
+        assert.ok(Math.abs(sidebarScrollAfter - clickScroll) <= 2,
+          `sidebar navigation must preserve the sidebar scroll position: before=${sidebarScroll}, click=${clickScroll}, after=${sidebarScrollAfter}`);
+        if (label === "mobile") await page.locator(".atlas-close").click();
         const toggle = page.locator(".navbar-toggler");
         if (await toggle.isVisible()) await toggle.click();
         await page.locator("#nav-menu-the-data-atlas").click();
@@ -372,9 +750,10 @@ for (const name of ["chromium", "firefox"]) {
         await page.locator("#nav-menu-demos").click();
         const demos = await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item")
           .evaluateAll((links) => links.map((link) => [link.textContent.trim(), new URL(link.href).pathname]));
-        assert.deepEqual(demos, [catalog.applied_project.demo_page, ...catalog.demo_pages]
-          .filter((item, index, items) => items.findIndex((other) => other.id === item.id) === index)
-          .map((item) => [item.menu_title || item.name, item.public_path]));
+        assert.deepEqual(demos, [
+          [catalog.directory_pages.demos.overview_label, catalog.directory_pages.demos.public_path],
+          ...catalog.demo_pages.map((item) => [item.menu_title || item.name, item.public_path]),
+        ]);
         assert.ok(await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
         await page.locator('nav[aria-label="Site"] a[href*="/demos/luxembourg-population/"]').first().click();
         await page.waitForURL("**/demos/luxembourg-population/**");
@@ -388,9 +767,189 @@ for (const name of ["chromium", "firefox"]) {
         assert.ok(await page.locator("#nav-menu-tools").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
         await page.locator('nav[aria-label="Site"] a[href*="/data-atlas/python-overview/"]').first().click();
         await page.waitForURL("**/data-atlas/python-overview/**");
+        if (label === "mobile") await page.locator("#menu").click();
+        await page.waitForFunction(() => {
+          const tree = document.querySelector("#tree");
+          const active = tree.querySelector('[aria-current="page"]');
+          return active?.dataset.navId === "python-overview" &&
+            Math.abs(active.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2;
+        });
       });
     });
   }
+
+  test(`${name}: opening Atlas topics aligns their sidebar entry`, async () => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      for (const id of ["data_visualization_principles", catalog.reading_order.at(-1)]) {
+        await open(page, `/data-atlas/${id}/`);
+        await page.waitForFunction((id) => {
+          const tree = document.querySelector("#tree");
+          const active = tree.querySelector('[aria-current="page"]');
+          const target = active?.closest("summary") || active;
+          return active?.dataset.navId === id &&
+            Math.abs(target.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2;
+        }, id);
+      }
+      for (const { landing } of catalog.tools_navigation) {
+        await open(page, `/data-atlas/${landing}/`);
+        await page.waitForFunction((id) => {
+          const tree = document.querySelector("#tree");
+          const active = tree.querySelector('[aria-current="page"]');
+          const heading = tree.querySelector(`[data-tree-group="tools-${id}"] > summary`);
+          const content = document.querySelector("#content");
+          const section = content.querySelector(`:scope > section[data-atlas-topic="${id}"]`);
+          return active?.dataset.navId === id && heading &&
+            Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
+            active.getBoundingClientRect().top >= tree.getBoundingClientRect().top &&
+            section && Math.abs(section.getBoundingClientRect().top - content.getBoundingClientRect().top) <= 2;
+        }, landing);
+        const indents = await page.locator(`#tree [data-tree-group="tools-${landing}"]`).evaluate((cluster) => {
+          const children = [...cluster.children].filter((child) => child.matches("a, details"));
+          children.filter((child) => child.matches("details")).forEach((child) => { child.open = true; });
+          const textLeft = (link) => link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft);
+          return {
+            siblings: children.map((child) => textLeft(child.matches("a") ? child : child.querySelector(":scope > summary > a"))),
+            descendants: [...cluster.querySelectorAll('a[data-nav-level="4"]')].map(textLeft),
+            step: parseFloat(getComputedStyle(cluster.querySelector(":scope > summary"), "::before").width),
+          };
+        });
+        assert.ok(indents.siblings.every((left) => Math.abs(left - indents.siblings[0]) < 1),
+          "sibling tool links must have matching indentation");
+        assert.ok(indents.step > 0 && indents.descendants.every((left) =>
+          Math.abs(left - indents.siblings[0] - indents.step) < 1),
+          "nested tool links must be indented one level");
+      }
+    });
+  });
+
+  test(`${name}: parent links show their heading and first topic`, async () => {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      await withPage(name, viewport, async (page) => {
+        for (const path of ["/", "/fr/", "/de/"]) {
+          await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
+          const consent = page.locator("#termsfeed-com---nb");
+          if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+          await page.locator(".navy-atlas-band").click();
+          await page.waitForURL("**/data-atlas/");
+          await page.waitForFunction(() => document.querySelector("#position")?.textContent.includes("/"));
+          if (viewport.width < 1200) await page.locator("#menu").click();
+          const state = await page.locator("#tree").evaluate((tree) => {
+            const heading = tree.querySelector(".atlas-tree-group");
+            const active = tree.querySelector('[aria-current="page"]');
+            return {
+              headingTop: heading.getBoundingClientRect().top - tree.getBoundingClientRect().top,
+              headingTarget: heading.querySelector("a").pathname,
+              activeTarget: active.pathname,
+              activeId: active.dataset.navId,
+              contentId: document.querySelector("#content > section")?.dataset.atlasTopic,
+            };
+          });
+          assert.ok(Math.abs(state.headingTop) <= 2, `${path}: first parent heading must be visible at the top`);
+          assert.equal(state.headingTarget, state.activeTarget);
+          assert.equal(state.activeId, state.contentId);
+        }
+      });
+    }
+
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/");
+      const links = await page.locator("#tree > .atlas-tree-group > a").evaluateAll((anchors) =>
+        anchors.map((anchor) => anchor.pathname));
+      for (const path of links) {
+        await open(page, path);
+        await page.waitForFunction((target) => {
+          const tree = document.querySelector("#tree");
+          const heading = [...tree.querySelectorAll(":scope > .atlas-tree-group")]
+            .find((group) => group.querySelector(":scope > a")?.pathname === target);
+          const active = tree.querySelector('[aria-current="page"]');
+          const section = [...document.querySelectorAll("#content > section")]
+            .find((element) => element.dataset.atlasTopic === active?.dataset.navId);
+          const content = document.querySelector("#content");
+          return heading && active?.pathname === target && section?.dataset.atlasTopic === active.dataset.navId &&
+            Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
+            active.getBoundingClientRect().top >= tree.getBoundingClientRect().top &&
+            Math.abs(section.getBoundingClientRect().top - content.getBoundingClientRect().top) <= 2;
+        }, path);
+      }
+    });
+  });
+
+  test(`${name}: Tools heading, menu highlight and split-button styling`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const landing = catalog.chapters.find((chapter) => chapter.id === "tools").landing;
+      await open(page, "/data-atlas/data_fundamentals/");
+      for (const width of [1285, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        const logoWidth = await page.locator("#quarto-header .navbar-logo:visible").evaluate((element) => element.getBoundingClientRect().width);
+        assert.ok(Math.abs(logoWidth - Math.min(width * 0.215, 280)) < 2,
+          `Desktop logo follows the prototype at ${width}px`);
+      }
+      const toolsHome = page.locator(".tools-home-link");
+      assert.equal(new URL(await toolsHome.getAttribute("href"), origin).pathname, `/data-atlas/${landing}/`);
+      assert.equal(await toolsHome.evaluate((link) => link.classList.contains("active")), false);
+      assert.ok(await page.locator(".atlas-home-link").evaluate((link) => link.classList.contains("active")));
+      await page.locator("#nav-menu-tools").hover();
+      await page.waitForFunction(() => [...document.querySelectorAll(".tools-nav > .nav-link")]
+        .every((link) => getComputedStyle(link).backgroundColor === "rgb(0, 107, 102)"));
+      const hoverColors = await page.locator(".tools-nav > .nav-link").evaluateAll((links) =>
+        links.map((link) => getComputedStyle(link).backgroundColor));
+      assert.equal(hoverColors[0], hoverColors[1], "the heading and dropdown form one highlighted control");
+      assert.notEqual(hoverColors[0], "rgba(0, 0, 0, 0)");
+      const dropdownItem = page.locator(".tools-nav .dropdown-item").first();
+      const dropdownState = await page.locator(".tools-nav").evaluate((menu) => ({
+        expanded: menu.querySelector(".dropdown-toggle").getAttribute("aria-expanded"),
+        shown: menu.querySelector(".dropdown-menu").classList.contains("show"),
+        hovered: menu.matches(":hover"),
+        focused: menu.contains(document.activeElement),
+      }));
+      assert.equal(dropdownState.expanded, "true", `Tools menu should open on hover: ${JSON.stringify(dropdownState)}`);
+      await dropdownItem.hover();
+      const [foreground, background] = await dropdownItem.evaluate((item) => {
+        const style = getComputedStyle(item);
+        return [style.color, style.backgroundColor].map((color) => {
+          const channels = color.match(/\d+/g).slice(0, 3).map((value) => {
+            const channel = Number(value) / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        });
+      });
+      assert.ok(foreground > background && (foreground + 0.05) / (background + 0.05) >= 4.5,
+        "hovered dropdown text must be light and have sufficient contrast");
+      await page.mouse.move(0, 0);
+      for (const [heading, toggle] of [
+        [".atlas-home-link", "#nav-menu-the-data-atlas"],
+        [".tools-home-link", "#nav-menu-tools"],
+      ]) {
+        const corners = await page.evaluate(([a, b]) => {
+          const left = getComputedStyle(document.querySelector(a));
+          const right = getComputedStyle(document.querySelector(b));
+          return [left.borderTopRightRadius, left.borderBottomRightRadius, right.borderTopLeftRadius, right.borderBottomLeftRadius];
+        }, [heading, toggle]);
+        assert.deepEqual(corners, ["0px", "0px", "0px", "0px"]);
+      }
+      await toolsHome.click();
+      await page.waitForURL(`**/data-atlas/${landing}/**`, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => document.querySelector(".tools-home-link")?.classList.contains("active"));
+      assert.ok(await toolsHome.evaluate((link) => link.classList.contains("active")));
+      assert.equal(await page.locator(".atlas-home-link").evaluate((link) => link.classList.contains("active")), false);
+      const previous = catalog.reading_order[catalog.reading_order.indexOf(landing) - 1];
+      await page.locator("#prev").click();
+      await page.waitForURL(`**/data-atlas/${previous}/**`, { waitUntil: "domcontentloaded" });
+      assert.ok(await page.locator(".atlas-home-link").evaluate((link) => link.classList.contains("active")));
+      assert.equal(await toolsHome.evaluate((link) => link.classList.contains("active")), false);
+      await page.locator("#next").click();
+      await page.waitForURL(`**/data-atlas/${landing}/**`, { waitUntil: "domcontentloaded" });
+      assert.ok(await toolsHome.evaluate((link) => link.classList.contains("active")));
+      await page.locator(".atlas-home-link").click();
+      await page.waitForURL("**/data-atlas/data_fundamentals/**", { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(() => document.querySelector(".atlas-home-link")?.classList.contains("active"));
+      assert.ok(await page.locator(".atlas-home-link").evaluate((link) => link.classList.contains("active")));
+      assert.equal(await toolsHome.evaluate((link) => link.classList.contains("active")), false);
+    });
+  });
 
   test(`${name}: catalogue Tools groups and legacy links`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
@@ -500,6 +1059,9 @@ for (const name of ["chromium", "firefox"]) {
   test(`${name}: a pinned heading stays while content remains and gives way near the next heading`, async () => {
     await withPage(name, { width: 1600, height: 900 }, async (page) => {
       await open(page, "/data-atlas/bi_overview/");
+      await page.waitForLoadState("load");
+      const consent = page.locator("#termsfeed-com---nb");
+      if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
       const current = page.locator('[data-atlas-topic="bi_overview"]');
       const next = page.locator('[data-atlas-topic="business_intelligence_introduction"]');
       if (!await next.count()) await page.locator("#load-after").click();
@@ -578,6 +1140,82 @@ for (const name of ["chromium", "firefox"]) {
     });
   });
 
+  test(`${name}: Atlas navigation button stays available and the logo also restores navigation`, async () => {
+    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+      await withPage(name, viewport, async (page) => {
+        await open(page, "/data-atlas/python-overview/");
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        const toggle = page.locator("#atlas-bars-toggle");
+        await toggle.click();
+        assert.ok(await page.locator("#quarto-header").isHidden());
+        assert.ok(await toggle.isVisible());
+        assert.equal(await toggle.getAttribute("aria-label"), "Show navigation");
+        assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+        await toggle.click();
+        assert.ok(await page.locator("#quarto-header").isVisible());
+        await toggle.click();
+        await page.locator(".prototype-restore").click();
+        assert.ok(await page.locator("#quarto-header").isVisible());
+        await toggle.click();
+        await page.keyboard.press("Escape");
+        assert.ok(await page.locator("#quarto-header").isVisible());
+        assert.ok(await toggle.evaluate((button) => document.activeElement === button));
+      });
+    }
+  });
+
+  test(`${name}: saved notebook code is dark and readable`, async () => {
+    await withPage(name, { width: 390, height: 844 }, async (page) => {
+      await open(page, "/data-atlas/python-overview/");
+      const notebook = page.locator(".atlasNotebook");
+      const colors = await notebook.locator(".nbLine pre:not(.stdout)").evaluateAll((cells) => {
+        const luminance = (color) => {
+          const channels = color.match(/\d+/g).slice(0, 3).map((value) => {
+            const channel = Number(value) / 255;
+            return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+        };
+        return cells.map((cell) => {
+          const background = luminance(getComputedStyle(cell).backgroundColor);
+          const contrast = [cell, ...cell.querySelectorAll("span")]
+            .filter((element) => element.textContent.trim())
+            .map((element) => {
+              const text = luminance(getComputedStyle(element).color);
+              return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05);
+            });
+          return { background, contrast };
+        });
+      });
+      assert.ok(colors.length > 0 && colors.every((cell) =>
+        cell.background < 0.1 && cell.contrast.every((ratio) => ratio >= 4.5)));
+      assert.match(await notebook.locator(".stdout").first().innerText(), /1600 annual records/);
+    });
+  });
+
+  test(`${name}: demos and studies can hide and restore site navigation`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      for (const route of ["/demos/", "/studies/", "/demos/luxembourg-population/", "/studies/luxembourg-population/"]) {
+        const response = await page.goto(`${origin}${route}`, { waitUntil: "domcontentloaded" });
+        assert.equal(response.status(), 200);
+        const toggle = page.locator(".atlas-bars-toggle");
+        await toggle.waitFor({ state: "visible" });
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+        await toggle.click();
+        assert.ok(await page.locator("#quarto-header").isHidden());
+        assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+        assert.equal(await page.locator("body").evaluate((body) => getComputedStyle(body).paddingTop), "0px");
+        await page.keyboard.press("Escape");
+        assert.ok(await page.locator("#quarto-header").isVisible());
+        assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+        assert.ok(await toggle.evaluate((button) => document.activeElement === button));
+      }
+    });
+  });
+
   for (const [label, viewport] of [
     ["desktop", { width: 1440, height: 900 }],
     ["mobile", { width: 390, height: 844 }],
@@ -620,6 +1258,37 @@ for (const name of ["chromium", "firefox"]) {
                 assert.equal(await gate.count(), 0, "The BI JavaScript report has no load gate");
               }
               await frame.locator("#result").waitFor({ state: "visible" });
+              await frame.locator("#examplesView").click();
+              const exampleCode = frame.locator(".matchResult:visible .paneCode pre").first();
+              const codeColors = await exampleCode.evaluate((pre) => {
+                const luminance = (color) => {
+                  const channels = color.match(/\d+/g).slice(0, 3).map((value) => {
+                    const channel = Number(value) / 255;
+                    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+                  });
+                  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+                };
+                const background = luminance(getComputedStyle(pre).backgroundColor);
+                const text = [pre.querySelector("code"), ...pre.querySelectorAll("code span")]
+                  .map((element) => luminance(getComputedStyle(element).color));
+                return { background, contrast: text.map((value) => (value + 0.05) / (background + 0.05)) };
+              });
+              assert.ok(codeColors.background < 0.1 && codeColors.contrast.every((ratio) => ratio >= 4.5),
+                "demo example code must have a dark background with readable syntax");
+              const exampleGrip = frame.locator(".matchResult .splitGrip:visible").first();
+              await exampleGrip.waitFor({ state: "visible" });
+              const gripStyle = await exampleGrip.evaluate((grip) => ({
+                padding: getComputedStyle(grip).padding,
+                thumbWidth: parseFloat(getComputedStyle(grip, "::after").width),
+                thumbHeight: parseFloat(getComputedStyle(grip, "::after").height),
+              }));
+              assert.equal(gripStyle.padding, "0px", "the example splitter must not inherit result-pane padding");
+              assert.ok(gripStyle.thumbWidth > 0 && gripStyle.thumbHeight > 0, "the splitter handle must remain visible");
+              const examplePosition = await exampleGrip.getAttribute("aria-valuenow");
+              await exampleGrip.focus();
+              await exampleGrip.press(label === "mobile" ? "ArrowDown" : "ArrowRight");
+              assert.notEqual(await exampleGrip.getAttribute("aria-valuenow"), examplePosition);
+              await frame.locator("#liveView").click();
               const separator = frame.getByRole("separator", { name: "Resize source and report" });
               await separator.focus();
               const before = await separator.getAttribute("aria-valuenow");
@@ -657,6 +1326,18 @@ for (const name of ["chromium", "firefox"]) {
       await page.waitForFunction(() => document.querySelector('atlas-tool-block[data-mode="d3"]')?.shadowRoot
         ?.querySelector("textarea.editorMain")?.value.length > 0, null, { timeout: 30000 });
       assert.ok((await editor.inputValue()).length > 0);
+      const original = await editor.inputValue();
+      await editor.focus();
+      await editor.press("Control+End");
+      await page.keyboard.type("/sf");
+      assert.equal(await editor.inputValue(), `${original}/sf`, "search shortcuts must remain editable code");
+      assert.equal(await page.locator(".aa-DetachedContainer").isVisible(), false,
+        "typing in a shadow editor must not open site search");
+      await d3.getByRole("button", { name: "Reset example" }).click();
+      await page.locator("#content").focus();
+      await page.keyboard.press("/");
+      await page.locator(".aa-DetachedContainer").waitFor({ state: "visible" });
+      await page.keyboard.press("Escape");
       await d3.getByRole("button", { name: "Run", exact: true }).click();
       await d3.locator(".status").getByText("Chart updated.").waitFor({ timeout: 30000 });
       await d3.getByRole("button", { name: "Reset example" }).click();

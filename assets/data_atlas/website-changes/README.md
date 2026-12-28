@@ -1,4 +1,8 @@
-## v298 · Current integration
+## Historical references only
+
+Use the root SITEBUILDER.md for current integration. This directory contains older examples and superseded migration notes. Do not apply historical patches or import these templates, generated listings, scripts or tests.
+
+## v298 · Historical integration
 
 Follow the root [SITEBUILDER.md](../SITEBUILDER.md) for the shared presentation module, examples, menu regeneration, sidebar and rendered checks. The notes below are historical.
 

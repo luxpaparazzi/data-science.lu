@@ -208,6 +208,10 @@ type Topic = {
   editorial: Editorial & { blog_status: "new" | "updated" | "excluded" };
   twitter: { card: string; title: string; description: string; image: string; image_alt: string };
 };
+type DirectoryOverview = {
+  public_path: string;
+  seo: { title: string; description: string; canonical_url: string };
+};
 const topics: Topic[] = catalogTopics<Topic>(catalog).map(({ topic, chapter }) =>
   chapter ? { ...topic, c: chapter } : topic
 );
@@ -692,7 +696,7 @@ await publishFiles(
   "_site/assets/data_atlas/Demo-Luxembourg-Population",
 );
 const selfServiceDemo = (catalog.demo_pages ?? []).find((page: { id: string }) => page.id === "self_service_bi_demo");
-if (!selfServiceDemo || selfServiceDemo.demo_path !== "demos/self-service-bi/index.html" ||
+if (!selfServiceDemo || selfServiceDemo.source_path !== "demos/self-service-bi/index.html" ||
     selfServiceDemo.public_path !== "/demos/self-service-bi/") {
   throw new Error("Missing or invalid Self-Service BI demo paths");
 }
@@ -759,9 +763,10 @@ for (const directory of ["templates", "website-changes", "quality-checks", "rele
   }
 }
 
-const demoPage = catalog.applied_project.demo_page;
-const populationPages = [demoPage, ...(catalog.demo_pages ?? []), ...(catalog.study_pages ?? [])];
-for (const page of populationPages) {
+const populationDemo = (catalog.demo_pages ?? []).find((page: { id: string }) => page.id === "luxembourg_population");
+if (!populationDemo) throw new Error("Missing Luxembourg population demo");
+const directoryRecords = [...(catalog.demo_pages ?? []), ...(catalog.study_pages ?? [])];
+for (const page of directoryRecords) {
   if (!page?.seo?.title || !page.seo.description || !Array.isArray(page.seo.keywords) ||
       !page.open_graph || !page.twitter || !page.pinterest?.title?.trim() ||
       !page.pinterest?.description?.trim() || !page.sharing?.text) {
@@ -789,7 +794,7 @@ for (const page of populationPages) {
 await Deno.stat(`_site${reader}`);
 await Deno.stat(`_site${suppliedReader}`);
 
-const demoUrl = `${site}/demos/luxembourg-population/`;
+const demoUrl = new URL(populationDemo.public_path, site).href;
 const publishedDemo = "_site/assets/data_atlas/Demo-Luxembourg-Population";
 const canonicalPattern = /(<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
 const openGraphPattern = /(<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*\bcontent=["'])https:\/\/www\.data-science\.lu\/demos\/luxembourg-population\/?(["'])/i;
@@ -839,8 +844,14 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
       url.pathname.startsWith("/retired-code-snippets")) return "";
   if (url.href === `${site}/index.html`) url.pathname = "/";
   const untranslatedPath = url.pathname.replace(/^\/(?:fr|de)\//, "/");
-  if (populationPages.some((page) => `${page.public_path}index.html` === untranslatedPath)) {
-    url.pathname = url.pathname.slice(0, -"index.html".length);
+  const localePrefix = url.pathname.match(/^\/(?:fr|de)(?=\/)/)?.[0] ?? "";
+  const directoryRecord = directoryRecords.find((page) => `${page.public_path}index.html` === untranslatedPath);
+  const directoryOverview = Object.values(catalog.directory_pages ?? {}).find((page: DirectoryOverview) =>
+    `${page.public_path}index.html` === untranslatedPath);
+  if (directoryRecord) {
+    url.pathname = `${localePrefix}${directoryRecord.public_path}`;
+  } else if (directoryOverview) {
+    url.pathname = `${localePrefix}${directoryOverview.public_path}`;
   }
   return entry.replace(value, url.href.replaceAll("&", "&amp;")).replace(/\s*<lastmod>[^<]*<\/lastmod>/gi, "");
 });
@@ -867,16 +878,21 @@ const sitemapPaths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
 const siteUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)]) {
   const url = new URL(urlString);
-  const populationPath = url.pathname.replace(/^\/(?:fr|de)\//, "/");
-  const populationPage = populationPages.find((page) => page.public_path.replace(/\/?$/, "/") === populationPath);
+  const populationPath = url.pathname.replace(/^\/(?:fr|de)(?=\/)/, "");
+  const populationPage = directoryRecords.find((page) => page.public_path === populationPath);
   const isPopulation = Boolean(populationPage);
-  if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") && !isPopulation) continue;
+  const overview = Object.values(catalog.directory_pages ?? {}).find((page: DirectoryOverview) =>
+    page.public_path === populationPath);
+  const isDirectoryOverview = Boolean(overview);
+  if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") &&
+      !isPopulation && !isDirectoryOverview) continue;
   const pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" :
-    url.pathname === atlas ? `${atlas}index.html` : isPopulation ? `${url.pathname}index.html` : url.pathname);
+    url.pathname === atlas ? `${atlas}index.html` :
+      isPopulation || isDirectoryOverview ? `${url.pathname.replace(/\/?$/, "/")}index.html` : url.pathname);
   const social = siteSocial[pathname] ?? (populationPage ? {
     title: populationPage.seo.title, description: populationPage.seo.description,
     image: "home-share.png", image_alt: populationPage.open_graph.image_alt,
-  } : undefined);
+  } : overview ? siteSocial[`${overview.public_path}index.html`] : undefined);
   if (!social || [social.title, social.description, social.image_alt].some(
     (value) => typeof value !== "string" || !value.trim(),
   ) || typeof social.image !== "string" || !/^[a-z0-9-]+\.png$/.test(social.image)) {
@@ -905,9 +921,12 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const canonicalTag = html.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i)?.[0];
   const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
   if (canonicalTag && !canonicalHref) throw new Error(`Invalid canonical URL in ${pathname}`);
-  const canonical = isPopulation ? url.href : pathname === "/index.html" ? `${site}/` :
-    pathname === `${atlas}index.html` ? `${site}${atlas}` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
-  if (canonicalTag && (isPopulation || pathname === "/index.html" || pathname === `${atlas}index.html`)) {
+  const isEnglishOverview = isDirectoryOverview && !/^\/(?:fr|de)\//.test(url.pathname);
+  const canonical = isPopulation ? url.href : overview && isEnglishOverview ? overview.seo.canonical_url :
+    pathname === "/index.html" ? `${site}/` :
+      pathname === `${atlas}index.html` ? `${site}${atlas}` : canonicalHref ?? url.href.replaceAll("&", "&amp;");
+  if (canonicalTag && (isPopulation || isEnglishOverview || pathname === "/index.html" ||
+      pathname === `${atlas}index.html`)) {
     html = html.replace(canonicalTag, `<link rel="canonical" href="${canonical}">`);
   } else if (!canonicalTag) {
     html = html.replace("</head>", `<link rel="canonical" href="${canonical}">\n</head>`);
@@ -935,7 +954,18 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     },
   ));
   const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? "en";
-  const title = isPopulation || shared.title.includes("Data-Science.lu") ? shared.title : `${shared.title} | Data-Science.lu`;
+  const currentTitle = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim();
+  const currentDescription = html.match(/<meta\b(?=[^>]*\bname=["']description["'])[^>]*\bcontent=["']([^"']*)["']/i)?.[1];
+  const localizedOverview = isDirectoryOverview && language.split("-")[0] !== "en";
+  const title = overview
+    ? localizedOverview ? decodeHtml(currentTitle || overview.seo.title) : overview.seo.title
+    : isPopulation || shared.title.includes("Data-Science.lu") ? shared.title : `${shared.title} | Data-Science.lu`;
+  const socialTitle = overview
+    ? social.title.includes("Data-Science.lu") ? social.title : `${social.title} | Data-Science.lu`
+    : title;
+  const pageDescription = overview
+    ? localizedOverview ? decodeHtml(currentDescription || overview.seo.description) : overview.seo.description
+    : isPopulation ? shared.description : social.description;
   html = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   if (/^\/(?:fr\/|de\/)?index\.html$/.test(pathname)) {
     html = html.replace(/<header id="title-block-header"[\s\S]*?<\/header>\s*/i, "");
@@ -966,7 +996,8 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     }
   }
   const isAbout = /\/about\.html$/.test(pathname);
-  const isCollection = /\/(?:blog|experiments)\.html$/.test(pathname) || pathname === `${atlas}index.html`;
+  const isCollection = /\/(?:blog|experiments)\.html$/.test(pathname) || pathname === `${atlas}index.html` ||
+    isDirectoryOverview;
   const isNotebook = /\/(?:Analysis|Data preparations)\/[^/]+_notebook\.html$/.test(pathname);
   const isDemo = demos.includes(pathname);
   if (isDemo) {
@@ -974,7 +1005,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   }
   const page: Record<string, unknown> = {
     "@type": isAbout ? "AboutPage" : isCollection ? "CollectionPage" : "WebPage",
-    "@id": pageUrl, url: pageUrl, name: title, description: isPopulation ? shared.description : social.description,
+    "@id": pageUrl, url: pageUrl, name: title, description: pageDescription,
     inLanguage: language, isPartOf: { "@id": websiteId }, publisher: { "@id": publisherId },
   };
   const graph: Record<string, unknown>[] = [page, publisher, website];
@@ -1009,7 +1040,8 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   );
   if (isPopulation) html = html.replace(/<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi, "");
   html = html.replace(/<link\b(?=[^>]*\bdata-site-hreflang(?:\s|=|>))[^>]*>\s*/gi, "");
-  const basePath = (isPopulation ? url.pathname : pathname).replace(/^\/(?:fr|de)\//, "/");
+  const basePath = overview ? overview.public_path :
+    (isPopulation ? url.pathname : pathname).replace(/^\/(?:fr|de)\//, "/");
   const alternates = [
     { lang: "en", path: basePath === "/index.html" ? "/" : basePath },
     { lang: "fr", path: `/fr${basePath}` },
@@ -1021,14 +1053,14 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
     : [];
   const locale = ({ en: "en_GB", fr: "fr_FR", de: "de_DE" } as Record<string, string>)[language.split("-")[0]];
   const socialTags = [
-    tag("description", isPopulation ? shared.description : social.description, "name"),
+    tag("description", pageDescription, "name"),
     ...(isPopulation ? [tag("keywords", populationPage.seo.keywords.join(", "), "name")] : []),
     tag("og:type", isNotebook || url.pathname.startsWith("/studies/") ? "article" : "website"), `<meta property="og:url" content="${canonical}">`,
-    tag("og:site_name", "Data-Science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", title),
+    tag("og:site_name", "Data-Science.lu"), ...(locale ? [tag("og:locale", locale)] : []), tag("og:title", socialTitle),
     tag("og:description", shared.description), tag("og:image", imageUrl),
     tag("og:image:type", "image/png"), tag("og:image:width", width), tag("og:image:height", height),
     tag("og:image:alt", shared.image_alt), tag("twitter:card", "summary_large_image", "name"),
-    tag("twitter:title", isPopulation ? populationPage.twitter.title : title, "name"), tag("twitter:description", isPopulation ? populationPage.twitter.description : shared.description, "name"),
+    tag("twitter:title", isPopulation ? populationPage.twitter.title : socialTitle, "name"), tag("twitter:description", isPopulation ? populationPage.twitter.description : shared.description, "name"),
     tag("twitter:image", isPopulation
       ? populationPage.twitter.image ?? `${site}/data-atlas/${populationPage.twitter.image_path}`
       : imageUrl, "name"),

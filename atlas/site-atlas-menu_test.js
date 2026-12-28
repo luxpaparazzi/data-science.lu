@@ -1,7 +1,20 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 import { buildDirectories } from "./build-directories.mjs";
+
+const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+test("deployment generates directories with the site-owned generator before rendering", () => {
+  const workflow = readFileSync(resolve(root, ".github/workflows/static.yml"), "utf8");
+  const generator = workflow.indexOf("run: node atlas/build-directories.mjs");
+  const render = workflow.indexOf("run: quarto render");
+  assert.ok(generator >= 0 && render > generator);
+  assert.doesNotMatch(workflow, /node\s+assets\/data_atlas\/website-changes\/\S*build-directories\.mjs/);
+});
 
 test("the Atlas menu follows catalogue order and first targets without changing other menus", () => {
   const config = '      - text: "The data atlas"\n        menu:\n          - href: /old/\n            text: Old\n      # BEGIN ATLAS TOOLS\n      - text: Tools\n        menu:\n';
@@ -29,36 +42,152 @@ test("Tools destinations are unique, valid and independent of sidebar groups", (
   assert.throws(() => validateSiteToolsMenu(config.replace("# END ATLAS TOOLS", "# END OTHER"), ["visualisation", "extra"]), /marked Tools menu/);
 });
 
-test("directory generation uses the catalogue for all site menus", () => {
+test("directory menus and overview cards share validated catalogue records", () => {
   const tools = '      # BEGIN ATLAS TOOLS\n      - text: Tools\n        menu:\n          - href: /data-atlas/one/\n            text: First\n          - href: /data-atlas/two/\n            text: Second\n      # END ATLAS TOOLS\n';
   const config = `      - text: "The data atlas"\n        menu:\n          - href: /old/\n            text: Old\n${tools}      # BEGIN ATLAS DIRECTORIES\nold\n      # END ATLAS DIRECTORIES\n`;
-  const item = (id, group) => ({
-    id, public_path: `/${group}/${id}/`, demo_path: `${group}/${id}/index.html`,
-    name: id, seo: { description: "Description" }, open_graph: { image_path: `${id}.png` },
+  const item = (id, group, overrides = {}) => ({
+    id,
+    public_path: `/${group}/${id}/`,
+    source_path: `${group}/${id}/index.html`,
+    name: id,
+    menu_title: id,
+    directory_description: `Card description ${id}`,
+    seo: { title: `SEO ${id}`, description: `SEO description ${id}`, canonical_url: `https://www.data-science.lu/${group}/${id}/` },
+    open_graph: { image_path: `png/${id}.png`, image_alt: `Image alt ${id}`, width: 1200, height: 630 },
+    ...overrides,
   });
-  const atlas = {
-    reading_order: ["one", "two"], site_atlas_menu: [{ label: "Atlas Two", targets: ["two"] }],
-    site_tools_menu: [{ label: "One", target: "one" }],
-    applied_project: { demo_page: { ...item("demo", "demos"), study_id: "study" } },
-    demo_pages: [item("demo", "demos"), { ...item("other", "demos"), menu_title: "Other demo" }],
-    study_pages: [item("study", "studies")],
+
+  test("the schema-49 catalogue supplies every demo and study to its menus and cards", () => {
+    const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));
+    const config = readFileSync(resolve(root, "_quarto.yml"), "utf8");
+    const result = buildDirectories(catalog, config,
+      (path) => existsSync(resolve(root, "assets/data_atlas", path)), {
+        demos: readFileSync(resolve(root, "demos/index.qmd"), "utf8"),
+        studies: readFileSync(resolve(root, "studies/index.qmd"), "utf8"),
+      });
+
+    for (const [section, overview, records] of [
+      ["demos", catalog.directory_pages.demos, catalog.demo_pages],
+      ["studies", catalog.directory_pages.studies, catalog.study_pages],
+    ]) {
+      const cards = [...result.pages[section].matchAll(/<a href="([^"]+)" data-id="([^"]+)"/g)];
+      assert.deepEqual(cards.map(([, href, id]) => [href, id]),
+        records.map((record) => [record.public_path, record.id]));
+      assert.ok(result.pages[section].includes(
+        `title: "${overview.title}" # ATLAS_DIRECTORY_TITLE`));
+      const menuStart = result.config.indexOf(`text: "${overview.menu_title}"\n        menu:`);
+      const menuEnd = result.config.indexOf("# END ATLAS DIRECTORIES", menuStart);
+      const menu = result.config.slice(menuStart, menuEnd);
+      assert.ok(menu.includes(`href: "${overview.public_path}"`));
+      for (const record of records) {
+        assert.ok(menu.includes(`href: "${record.public_path}"`));
+        assert.ok(result.pages[section].includes(`data-id="${record.id}"`));
+      }
+    }
+  });
+  const overview = (group, collection) => ({
+    id: `${group}_directory`,
+    title: group === "demos" ? "Demos" : "Studies",
+    menu_title: group === "demos" ? "Demos" : "Studies",
+    overview_label: `All ${group}`,
+    public_path: `/${group}/`,
+    source_path: `${group}/index.html`,
+    collection,
+    seo: {
+      title: `${group} | Data-Science.lu`,
+      description: `${group} overview`,
+      canonical_url: `https://www.data-science.lu/${group}/`,
+    },
+  });
+  const directoryTemplate = (title, group) =>
+    `---\ntitle: "${title}" # ATLAS_DIRECTORY_TITLE\n# BEGIN ATLAS DIRECTORY SEO\npagetitle: "Old title"\ndescription: "Old description"\ncanonical-url: "https://www.data-science.lu/${group}/"\n# END ATLAS DIRECTORY SEO\n---\n\n<!-- Keep this intro -->\n\`\`\`{=html}\n<!-- BEGIN ATLAS DIRECTORY CARDS -->\n<!-- END ATLAS DIRECTORY CARDS -->\n\`\`\`\n`;
+  const templates = {
+    demos: directoryTemplate("Demos", "demos"),
+    studies: directoryTemplate("Studies", "studies"),
   };
-  const result = buildDirectories(atlas, config, () => true);
+  const demo = item("demo", "demos", { study_id: "study" });
+  const otherDemo = item("other", "demos", { menu_title: "Other demo" });
+  const atlas = {
+    reading_order: ["overview", "one", "two"], chapters: [{ id: "tools", name: "Tools", landing: "overview" }],
+    site_atlas_menu: [{ label: "Atlas Two", targets: ["two"] }],
+    site_tools_menu: [{ label: "One", target: "one" }],
+    applied_project: { related_demos: ["demo", "other"] },
+    directory_pages: {
+      demos: overview("demos", "demo_pages"),
+      studies: overview("studies", "study_pages"),
+    },
+    demo_pages: [demo, otherDemo],
+    study_pages: [item("study", "studies", { related_demos: ["demo", "other"] })],
+  };
+  const result = buildDirectories(atlas, config, () => true, templates);
   assert.match(result.config, /href: \/data-atlas\/two\/\n\s+text: "Atlas Two"/);
   assert.match(result.config, /href: "\/data-atlas\/one\/"\n\s+text: "One"/);
+  assert.match(result.config, /href: "\/data-atlas\/overview\/"\n\s+text: "Tools"/);
   assert.doesNotMatch(result.config, /\/old\/|text: Second/);
-  assert.match(result.pages.demos, /href="\/demos\/demo\/"/);
-  assert.match(result.pages.demos, /href="\/demos\/other\/"/);
-  assert.equal((result.pages.demos.match(/href="\/demos\/demo\/"/g) || []).length, 1);
+  assert.match(result.pages.demos, /Keep this intro/);
+  assert.match(result.pages.demos, /pagetitle: "demos \| Data-Science\.lu"/);
+  assert.match(result.pages.demos, /description: "demos overview"/);
+  assert.match(result.pages.demos, /<!-- BEGIN ATLAS DIRECTORY CARDS -->[\s\S]*<!-- END ATLAS DIRECTORY CARDS -->/);
+  const demoCards = [...result.pages.demos.matchAll(/<a href="([^"]+)" data-id="([^"]+)"/g)];
+  assert.deepEqual(demoCards.map(([, href, id]) => [href, id]), [
+    ["/demos/demo/", "demo"],
+    ["/demos/other/", "other"],
+  ]);
+  assert.match(result.pages.demos, /alt="Image alt demo" width="1200" height="630"/);
+  assert.match(result.pages.demos, /Card description demo/);
+  assert.equal((result.pages.demos.match(/data-id="demo"/g) || []).length, 1);
   assert.equal((result.config.match(/href: "\/demos\/demo\/"/g) || []).length, 1);
   assert.match(result.config, /href: "\/demos\/other\/"\n\s+text: "Other demo"/);
-  assert.doesNotMatch(result.config, /All demos|experiments\.qmd/);
+  assert.match(result.config, /href: "\/demos\/"\n\s+text: "All demos"/);
+  assert.doesNotMatch(result.config, /experiments\.qmd/);
   assert.ok(result.config.indexOf('href: "/demos/demo/"') < result.config.indexOf('href: "/demos/other/"'));
+  const studiesMenu = result.config.match(/- text: "Studies"([\s\S]*?)# END ATLAS DIRECTORIES/)?.[1] ?? "";
+  assert.match(studiesMenu, /href: "\/studies\/"\n\s+text: "All studies"/);
   assert.match(result.config, /href: "\/studies\/study\/"/);
+
+  const changedAtlas = {
+    ...atlas,
+    demo_pages: [
+      otherDemo,
+      item("new-demo", "demos", { menu_title: "New label", dataset_note: "New dataset" }),
+    ],
+  };
+  changedAtlas.applied_project = { related_demos: ["other", "new-demo"] };
+  changedAtlas.study_pages = [item("new-study", "studies", { related_demos: ["new-demo"] })];
+  const changed = buildDirectories(changedAtlas, config, () => true, templates);
+  const changedCardIds = [...changed.pages.demos.matchAll(/data-id="([^"]+)"/g)].map(([, id]) => id);
+  const changedDemoMenu = changed.config.match(/- text: "Demos"([\s\S]*?)(?=      - text: "Studies")/)?.[1] ?? "";
+  const changedMenuPaths = [...changedDemoMenu.matchAll(/href: "([^"]+)"/g)].map(([, href]) => href);
+  assert.deepEqual(changedCardIds, ["other", "new-demo"]);
+  assert.deepEqual(changedMenuPaths, ["/demos/", "/demos/other/", "/demos/new-demo/"]);
+  assert.match(changed.pages.demos, /New label/);
+  assert.match(changed.pages.demos, /New dataset/);
+  assert.doesNotMatch(changed.pages.demos, /data-id="demo"/);
+
   assert.throws(() => buildDirectories({ ...atlas, site_tools_menu: [
     { label: "One", target: "one" }, { label: "Again", target: "one" },
-  ] }, config, () => true), /Duplicate catalogue Tools/);
+  ] }, config, () => true, templates), /Duplicate catalogue Tools/);
   assert.throws(() => buildDirectories({ ...atlas, site_tools_menu: [
     { label: "Invalid", target: "missing" },
-  ] }, config, () => true), /Invalid catalogue Tools/);
+  ] }, config, () => true, templates), /Invalid catalogue Tools/);
+  assert.throws(() => buildDirectories({ ...atlas, chapters: [] }, config, () => true, templates),
+    /Invalid catalogue Tools chapter landing/);
+  assert.throws(() => buildDirectories({ ...atlas, site_tools_menu: [
+    { label: "Overview", target: "overview" },
+  ] }, config, () => true, templates), /Duplicate catalogue Tools/);
+  assert.throws(() => buildDirectories({
+    ...atlas,
+    demo_pages: [{ ...demo, source_path: "demos/missing.html" }, otherDemo],
+  }, config, (path) => path !== "demos/missing.html", templates), /demo: source_path/);
+  assert.throws(() => buildDirectories({
+    ...atlas,
+    applied_project: { related_demos: ["missing-demo"] },
+  }, config, () => true, templates), /applied_project\.related_demos: missing-demo/);
+  assert.throws(() => buildDirectories({
+    ...atlas,
+    directory_pages: {
+      ...atlas.directory_pages,
+      demos: { ...atlas.directory_pages.demos, collection: "study_pages" },
+    },
+  }, config, () => true, templates), /Invalid directory collection/);
 });

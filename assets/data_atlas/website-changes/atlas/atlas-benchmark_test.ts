@@ -48,8 +48,8 @@ Deno.test("publishing demo and related topics embed the clinic viewer and preser
   }
   has(html, '<details class="projectFiles extraExamples">');
   for (const file of demo.files) {
-    const page = [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages]
-      .find((item) => item.demo_path === file.path);
+    const page = [...catalog.demo_pages, ...catalog.study_pages]
+      .find((item) => item.source_path === file.path);
     const published = page ? page.public_path.replace(/\/?$/, "/") :
       file.path.startsWith("sample_data/") ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
     if (file.path === "sample_data/clinic_benchmark.html") checkInlineViewer(html, file.path);

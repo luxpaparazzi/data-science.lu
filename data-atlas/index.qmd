@@ -255,6 +255,10 @@ format:
         }
         event.preventDefault();
         event.stopPropagation();
+      } else if (event.key === "Escape" && document.body.classList.contains("atlas-navigation-hidden") &&
+          !doc.fullscreenElement && !document.fullscreenElement) {
+        toggleNavigation();
+        event.preventDefault();
       }
     }, true);
     doc.addEventListener("click", (event) => {
@@ -421,12 +425,18 @@ format:
       bars.setAttribute("aria-label", label);
       bars.setAttribute("title", label);
       bars.setAttribute("aria-expanded", String(!hidden));
-      bars.hidden = hidden;
-      (hidden ? restoreNavigation : bars).focus();
+      bars.focus();
       restoreAfterReflow(hash, fraction, position.hash === hash ? position.anchor : null);
     };
     bars.addEventListener("click", toggleNavigation);
     restoreNavigation.addEventListener("click", toggleNavigation);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("atlas-navigation-hidden") &&
+          !doc.fullscreenElement && !document.fullscreenElement) {
+        toggleNavigation();
+        event.preventDefault();
+      }
+    });
     bars.hidden = false;
     restoreAfterReflow(initialHash, 0);
   }, { once: true });

@@ -43,8 +43,8 @@ globalThis.groupAtlasExamples = function groupAtlasExamples(catalog, page) {
 // Use the original IDs in all routes. Only the displayed headings change.
 globalThis.AtlasPresentation=(()=>{
  const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- function context(catalog, path=(id)=>'#'+id, demo=(item)=>item.demo_path) {
-  const demos=new Map([catalog.applied_project.demo_page,...catalog.demo_pages].map(v=>[v.id,v]));
+ function context(catalog, path=(id)=>'#'+id, demo=(item)=>item.source_path) {
+  const demos=new Map(catalog.demo_pages.map(v=>[v.id,v]));
   const anchor=(url,text,external=false)=>'<a href="'+escape(url)+'"'+(external?' target="_blank" rel="noopener"':'')+'>'+escape(text)+'</a>';
   const render=parts=>parts.map(t=>{
    if(typeof t==='string')return escape(t);

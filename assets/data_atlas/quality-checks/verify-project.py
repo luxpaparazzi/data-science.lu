@@ -103,7 +103,7 @@ def catalogue(data, nodes):
     files = set()
     links = 0
     for r in nodes:
-        for field in ("path", "share_path", "png_path", "image_path", "asset_path", "demo_path",
+        for field in ("path", "share_path", "png_path", "image_path", "asset_path", "source_path",
                       "public_path", "saved_plot"):
             if r.get(field):
                 files.add(local(r[field]))
@@ -375,12 +375,15 @@ if __name__ == "__main__":
             check_handoff(package.namelist(), "Release ZIP")
     print("Verified single root SITEBUILDER.md" + (" in tree and archive" if args.archive else ""))
     data = json.loads(local("infographics.json").read_text(encoding="utf-8"))
+    from directories import render
+    for path, contents in render(data):
+        require(path.read_text(encoding="utf-8")==contents, "Stale directory output "+path.name)
     nodes = list(records(data))
     page_ids = catalogue(data, nodes)
-    for section, items in [('demos',[data['applied_project']['demo_page'],*data['demo_pages']]),('studies',data['study_pages'])]:
+    for section, items in [('demos',data['demo_pages']),('studies',data['study_pages'])]:
         landing = local(section+'/index.html').read_text(encoding='utf-8')
         for item in items:
-            require(landing.count('href="../'+item['demo_path']+'"')==1, 'Missing or duplicate entry '+item['id'])
+            require(landing.count('href="../'+item['source_path']+'"')==1, 'Missing or duplicate entry '+item['id'])
     for page in nodes:
         for ref in page.get('inline_links', []):
             require(ref['target'] in page_ids and (ref['target']!=page.get('id') or ref.get('anchor') in {s['anchor'] for s in page.get('implementation_sections',[]) if s.get('anchor')}), 'Broken prose link '+ref['target'])

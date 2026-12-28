@@ -8,59 +8,40 @@ format:
     toc: false
 ---
 
-::::: {.home-page}
-
-:::: {.home-hero}
-
-::: {.home-hero-copy}
-
-# Die Datenwelt, [anschaulich erklärt.]{.home-heading-accent}
-
-Entdecken Sie, wie Daten gesammelt, aufbereitet und analysiert werden, um konkrete Fragen zu beantworten.
-
-Erkunden Sie die Konzepte, sehen Sie sich den Code an und verfolgen Sie praktische Untersuchungen.
-
-:::
-
 ```{=html}
-<nav class="home-art" aria-label="Zusammenhängende Datendisziplinen im Atlas erkunden (auf Englisch)">
-  <img src="../assets/home-disciplines.svg" alt="">
-  <a class="home-map-link home-map-engineering" href="../data-atlas/data_engineering_introduction/" hreflang="en"><span>Data<br>Engineering</span></a>
-  <a class="home-map-link home-map-bi" href="../data-atlas/bi_overview/" hreflang="en"><span>Business<br>Intelligence</span></a>
-  <a class="home-map-link home-map-statistics" href="../data-atlas/statistics_overview/" hreflang="en"><span>Statistik</span></a>
-  <a class="home-map-link home-map-science" href="../data-atlas/data_science_introduction/" hreflang="en"><span>Data Science</span></a>
-  <a class="home-map-link home-map-analysis" href="../data-atlas/analysis_overview/" hreflang="en"><span>Datenanalyse</span></a>
-  <a class="home-map-link home-map-ml" href="../data-atlas/ai_ml_hierarchy/" hreflang="en"><span>Maschinelles<br>Lernen</span></a>
-</nav>
+<div class="navy-home" aria-labelledby="navy-home-title">
+  <section class="navy-home-head">
+    <h1 id="navy-home-title"><a href="/data-atlas/data_science_introduction/" hreflang="en">Data Science</a>, <span>anschaulich erklärt.</span></h1>
+    <p class="navy-home-motto">Ich suchte eine Karte der Datenwelt. Am Ende habe ich selbst eine erstellt.</p>
+  </section>
+  <section class="navy-disciplines" aria-label="Datendisziplinen erkunden: dieselben 96 beispielhaften Beobachtungen in vier Ansichten">
+    <span id="navy-chart-help" class="visually-hidden">Wählen Sie einen Punkt, um ihn in allen vier Ansichten hervorzuheben. Mit den Pfeiltasten wechseln Sie die Beobachtung; Escape löscht die Auswahl.</span>
+    <article class="navy-discipline"><button class="navy-chart" type="button" aria-label="Business Intelligence: Ergebnisse im Vergleich zum Ziel" aria-describedby="navy-chart-help" disabled><img class="navy-discipline-chart" src="/assets/home-business-intelligence.svg" alt=""></button><a href="/data-atlas/bi_overview/" hreflang="en">Business Intelligence</a><p>Ergebnisse mit Zielen vergleichen</p></article>
+    <article class="navy-discipline"><button class="navy-chart" type="button" aria-label="Datenanalyse: Streudiagramm mit Regressionsgerade" aria-describedby="navy-chart-help" disabled><img class="navy-discipline-chart" src="/assets/home-data-analysis.svg" alt=""></button><a href="/data-atlas/analysis_overview/" hreflang="en">Datenanalyse</a><p>Zusammenhänge erkunden</p></article>
+    <article class="navy-discipline"><button class="navy-chart" type="button" aria-label="Statistik: Verteilung mit Glockenkurve" aria-describedby="navy-chart-help" disabled><img class="navy-discipline-chart" src="/assets/home-statistics.svg" alt=""></button><a href="/data-atlas/statistics_overview/" hreflang="en">Statistik</a><p>Streuung verstehen</p></article>
+    <article class="navy-discipline"><button class="navy-chart" type="button" aria-label="Maschinelles Lernen: zwei durch eine Grenze getrennte Gruppen" aria-describedby="navy-chart-help" disabled><img class="navy-discipline-chart" src="/assets/home-machine-learning.svg" alt=""></button><a href="/data-atlas/ai_ml_hierarchy/" hreflang="en">Maschinelles Lernen</a><p>Neue Beobachtungen klassifizieren</p></article>
+  </section>
+  <a class="navy-foundation" href="/data-atlas/data_engineering_introduction/" hreflang="en" aria-label="Data Engineering: Daten sammeln, transformieren und bereitstellen">
+    <svg class="navy-foundation-before" viewBox="0 0 220 54" aria-hidden="true"><g fill="none" stroke="#B8CFD8" stroke-dasharray="2 5"><path d="M5 8C50 8 80 27 105 27M5 27H105M5 46C50 46 80 27 105 27"/></g><g fill="#71E1CF"><circle cx="10" cy="8" r="2"/><circle cx="10" cy="27" r="2"/><circle cx="10" cy="46" r="2"/></g></svg>
+    <span><strong>Data Engineering</strong><small>Daten sammeln, transformieren und bereitstellen</small></span>
+    <svg class="navy-foundation-after" viewBox="0 0 220 54" aria-hidden="true"><path d="M0 27H220" fill="none" stroke="#B8CFD8" stroke-dasharray="2 5"/><g fill="#006E68"><circle cx="15" cy="27" r="2"/><circle cx="35" cy="27" r="2"/><circle cx="55" cy="27" r="2"/><circle cx="75" cy="27" r="2"/><circle cx="95" cy="27" r="2"/><circle cx="115" cy="27" r="2"/><circle cx="135" cy="27" r="2"/><circle cx="155" cy="27" r="2"/><circle cx="175" cy="27" r="2"/><circle cx="195" cy="27" r="2"/></g></svg>
+  </a>
+  <section class="navy-explore" aria-label="Data-Science.lu erkunden">
+    <a class="navy-atlas-band" href="/data-atlas/" hreflang="en"><svg viewBox="0 0 112 81" aria-hidden="true"><use href="/assets/home-icons.svg#navy-atlas"/></svg><span><strong>Der Datenatlas <b aria-hidden="true">→</b></strong><small>Entdecken Sie Verbindungen zwischen Konzepten.</small></span></a>
+    <form class="navy-atlas-search" role="search" aria-label="Website und Datenatlas durchsuchen">
+      <label class="visually-hidden" for="navy-search">Konzepte, Methoden und Werkzeuge suchen</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="navy-search" type="search" autocomplete="off" placeholder="Konzepte, Methoden und Werkzeuge suchen…" aria-controls="navy-search-results">
+      <div id="navy-search-results" class="navy-search-results" hidden></div>
+      <span class="navy-search-status visually-hidden" aria-live="polite"></span>
+    </form>
+  </section>
+  <nav class="navy-shortcuts" aria-label="Demos und Studien">
+    <a class="navy-demo" href="/demos/" hreflang="en"><svg viewBox="0 0 100 72" aria-hidden="true"><use href="/assets/home-icons.svg#navy-demo"/></svg><span><strong>Demos <b aria-hidden="true">→</b></strong><small>Interaktive Methoden ausprobieren.</small></span></a>
+    <a class="navy-study" href="/studies/" hreflang="en"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="/assets/home-icons.svg#navy-study"/></svg><span><strong>Studien <b aria-hidden="true">→</b></strong><small>Erkenntnisse aus der Praxis erkunden.</small></span></a>
+  </nav>
+  <nav class="navy-tools" aria-label="Werkzeuge"></nav>
+  <p id="navy-selection-status" class="visually-hidden" aria-live="polite"></p>
+</div>
+<script src="/assets/home-visualisations.js" defer></script>
 ```
-
-::::
-
-```{=html}
-<nav class="home-grid" aria-label="Die Website erkunden">
-  <a class="home-card" href="../data-atlas/data_disciplines/">
-    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#atlas"></use></svg>
-    <span><strong>Datenatlas</strong><span>Entdecken Sie Konzepte und Zusammenhänge zwischen Disziplinen (auf Englisch).</span></span>
-  </a>
-  <a class="home-card" href="../data-atlas/tools-overview/">
-    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#tools"></use></svg>
-    <span><strong>Werkzeuge</strong><span>Entdecken Sie Python, SQL und Git mit praktischen Beispielen (auf Englisch).</span></span>
-  </a>
-  <a class="home-card" href="experiments.html">
-    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#experiments"></use></svg>
-    <span><strong>Experimente</strong><span>Verfolgen Sie praktische Untersuchungen und Ideen für weitere Arbeit.</span></span>
-  </a>
-  <a class="home-card" href="Analysis/salary_evolution_notebook.html">
-    <svg aria-hidden="true"><use href="../assets/home-navigation-icons.svg#analysis"></use></svg>
-    <span><strong>Analyse</strong><span>Entdecken Sie eine Untersuchung realer Luxemburger Gehaltsdaten.</span></span>
-  </a>
-</nav>
-```
-
-::: {.home-share}
-### Entdeckungen teilen
-
-Nutzen Sie die Teilen-Schaltfläche in der oberen Leiste, wann immer Sie möchten. Im [Datenatlas](../data-atlas/data_disciplines/) (auf Englisch) können Sie damit auch Infografiken zum Teilen als PNG oder SVG öffnen.
-:::
-
-:::::

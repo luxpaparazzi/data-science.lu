@@ -31,7 +31,9 @@ export async function waitForPreview(origin, {
 const connectionError = /^(?:net::ERR_(?:CONNECTION_(?:FAILED|CLOSED|RESET|REFUSED|TIMED_OUT)|TIMED_OUT|ADDRESS_UNREACHABLE)|NS_ERROR_(?:NET_RESET|CONNECTION_REFUSED|NET_TIMEOUT))$/;
 
 export function isTransientPreviewFailure({ error, requests, pageErrors, consoleErrors, origin }) {
-  if (error?.code === "ERR_ASSERTION" || pageErrors.length) return false;
+  const workerStartupAssertion = error?.code === "ERR_ASSERTION" &&
+    /Python runtime failed: worker could not start/.test(error.message ?? "");
+  if ((error?.code === "ERR_ASSERTION" && !workerStartupAssertion) || pageErrors.length) return false;
   const failed = requests.some((request) =>
     request.url.startsWith(`${origin}/`) && connectionError.test(request.error));
   return failed && consoleErrors.every((message) =>

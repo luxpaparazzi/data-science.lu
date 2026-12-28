@@ -46,6 +46,10 @@ test("browser retry is limited to one local connection failure, not functional e
   };
   assert.equal(isTransientPreviewFailure(failure), true);
   assert.equal(isTransientPreviewFailure({ ...failure, error: new assert.AssertionError({ message: "wrong result" }) }), false);
+  assert.equal(isTransientPreviewFailure({
+    ...failure,
+    error: new assert.AssertionError({ message: "expected output, got Python runtime failed: worker could not start" }),
+  }), true);
   assert.equal(isTransientPreviewFailure({ ...failure, pageErrors: ["JavaScript error"] }), false);
   assert.equal(isTransientPreviewFailure({ ...failure, requests: [{ url: "https://example.com/a.js", error: "net::ERR_CONNECTION_FAILED" }] }), false);
   assert.equal(isTransientPreviewFailure({ ...failure, requests: [{ ...failure.requests[0], error: "net::ERR_ABORTED" }] }), false);

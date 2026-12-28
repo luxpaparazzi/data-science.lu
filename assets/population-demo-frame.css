@@ -4,6 +4,28 @@ body:not(.demoShell) #tip:not([hidden]) + #work {
   --pane: min(var(--population-viewport-height), max(570px, calc(var(--population-viewport-height) - 154px)));
 }
 
+.matchResult > .splitGrip {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+}
+
+.matchResult .paneCode pre {
+  background: #102e46;
+  color: #f5faff;
+}
+
+.matchResult .paneCode pre code {
+  background: transparent;
+  color: inherit;
+}
+
+.matchResult .paneCode pre .keyword { color: #66d9ef; }
+.matchResult .paneCode pre .comment { color: #b7c8c9; }
+.matchResult .paneCode pre .string { color: #e6db74; }
+.matchResult .paneCode pre .numeric { color: #d7b6ff; }
+.matchResult .paneCode pre .method { color: #bde67c; }
+
 main#quarto-document-content {
   grid-column: page-start / body-content-end !important;
   min-width: 0;

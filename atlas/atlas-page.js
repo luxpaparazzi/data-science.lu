@@ -11,6 +11,14 @@ const sharedData = /*ATLAS_SHARED_DATA*/ null;
 if (!sharedData) throw new Error("Missing built Atlas navigation data");
 const { config, topics, navigation, names } = sharedData;
 const content = document.querySelector("#content");
+const searchOptions = document.querySelector("#quarto-search-options");
+const searchShortcuts = searchOptions ? JSON.parse(searchOptions.textContent)["keyboard-shortcut"] || [] : [];
+content.addEventListener("keyup", (event) => {
+  const origin = event.composedPath()[0];
+  if (origin !== event.target && origin instanceof HTMLElement &&
+      (origin.matches("input, textarea, select") || origin.isContentEditable) &&
+      searchShortcuts.includes(event.key)) event.stopPropagation();
+});
 const before = document.querySelector("#load-before");
 const after = document.querySelector("#load-after");
 const cookieFooter = document.querySelector(".cookie-consent-footer");
@@ -103,6 +111,8 @@ const searchPanel = document.querySelector("#prototype-search-panel");
 const searchInput = document.querySelector("#prototype-search");
 const searchStatus = document.querySelector("#prototype-search-status");
 const navigationState = { roots: new Map(), chapters: new Map(), groups: new Map() };
+let revealActiveWhenOpened = false;
+let sidebarScrollWhenOpened;
 const searchState = { roots: new Map(), chapters: new Map(), groups: new Map() };
 const choices = document.querySelector("#choices");
 const technologies = new Set([...choices.querySelectorAll("input")].map((input) => input.value));
@@ -230,8 +240,32 @@ function drawNavigation() {
     searching = Boolean(query);
   }
   if (query && !searchIndex) return;
+  const scrollTop = tree.scrollTop;
   tree.innerHTML = renderAtlasNavigation(navigation, topics[current].id, prototypeIds, query,
     searchIndex, query ? searchState : navigationState);
+  tree.scrollTop = scrollTop;
+}
+
+function revealActiveTopic() {
+  if (!tree.clientHeight) {
+    revealActiveWhenOpened = true;
+    return;
+  }
+  revealActiveWhenOpened = false;
+  const active = tree.querySelector('[aria-current="page"]');
+  if (!active?.getClientRects().length) return;
+  let target = active;
+  for (let branch = active.closest("details"); branch && tree.contains(branch);
+    branch = branch.parentElement.closest("details")) {
+    const summary = branch.querySelector(":scope > summary");
+    if (summary?.querySelector(":scope > a")?.href === active.href) target = summary;
+  }
+  let entry = active;
+  while (entry.parentElement !== tree) entry = entry.parentElement;
+  const heading = entry.previousElementSibling;
+  if (heading?.classList.contains("atlas-tree-group") &&
+      heading.querySelector(":scope > a")?.href === active.href) target = heading;
+  tree.scrollTop += target.getBoundingClientRect().top - tree.getBoundingClientRect().top;
 }
 
 function closeSearch(restoreFocus) {
@@ -426,6 +460,7 @@ async function initializeTopic(index, section) {
 
 function update(index, offset = 0) {
   if (index !== current) {
+    revealActiveWhenOpened = false;
     share.close();
     siteShare?.close();
   }
@@ -435,6 +470,9 @@ function update(index, offset = 0) {
   recordPageview(`/data-atlas/${topics[index].id}/`, topics[index].title);
   document.querySelector("#position").textContent = `${index + 1} / ${topics.length}`;
   drawNavigation();
+  document.dispatchEvent(new CustomEvent("atlas:topicchange", {
+    detail: { chapter: navigation.pages[index].chapter },
+  }));
   const crumb = document.querySelector("#crumb");
   crumb.replaceChildren();
   atlasBreadcrumb(navigation, topics[index].id).forEach((item, position) => {
@@ -589,8 +627,9 @@ function showExample(index, hash) {
   return true;
 }
 
-async function go(index, push, offset = 0, hash = "") {
+async function go(index, push, offset = 0, hash = "", revealInSidebar = false) {
   if (index < 0 || index >= topics.length) return;
+  revealActiveWhenOpened = false;
   clearTimeout(positionTimer);
   positionTimer = undefined;
   if (push && !navigating) savePosition();
@@ -617,13 +656,14 @@ async function go(index, push, offset = 0, hash = "") {
     content.scrollTop = sections.get(index).offsetTop + offset;
     if (hash && showExample(index, hash)) offset = Math.max(0, content.scrollTop - sections.get(index).offsetTop);
     update(index, offset);
+    if (revealInSidebar) revealActiveTopic();
     retryNavigation = undefined;
   } catch (error) {
     console.error(`Could not navigate to ${topics[index].name}`, error);
     const button = index < first ? before : after;
     button.hidden = false;
     button.textContent = `Could not load ${topics[index].name}. Retry`;
-    retryNavigation = { button, index, push, offset, hash };
+    retryNavigation = { button, index, push, offset, hash, revealInSidebar };
   } finally {
     if (request === navigationId) {
       navigating = false;
@@ -647,8 +687,8 @@ observer.observe(after);
 for (const [button, direction] of [[before, -1], [after, 1]]) {
   button.addEventListener("click", () => {
     if (retryNavigation?.button === button) {
-      const { index, push, offset, hash } = retryNavigation;
-      go(index, push, offset, hash);
+      const { index, push, offset, hash, revealInSidebar } = retryNavigation;
+      go(index, push, offset, hash, revealInSidebar);
     } else load(direction).catch(() => {});
   });
 }
@@ -668,10 +708,12 @@ document.addEventListener("click", (event) => {
       url.pathname === `/data-atlas/${topic.id}/`));
   if (index < 0) return;
   event.preventDefault();
+  const sidebarScroll = tree.contains(link) && tree.clientHeight ? tree.scrollTop : undefined;
   closeSearch(false);
   panel.classList.remove("show");
   menu.setAttribute("aria-expanded", "false");
-  go(index, true, 0, url.hash);
+  sidebarScrollWhenOpened = !tree.clientHeight ? sidebarScroll : undefined;
+  go(index, true, 0, url.hash, Boolean(link.closest("#quarto-header")));
 });
 content.addEventListener("scroll", () => {
   scheduleHeadingUpdate();
@@ -807,9 +849,11 @@ function toggleNavigation() {
   siteShare?.close();
   panel.classList.remove("show");
   menu.setAttribute("aria-expanded", "false");
-  bars.hidden = hidden;
   bars.setAttribute("aria-expanded", String(!hidden));
-  (hidden ? restore : bars).focus();
+  const label = hidden ? "Show navigation" : "Hide navigation";
+  bars.setAttribute("aria-label", label);
+  bars.title = label;
+  bars.focus();
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (current === index) content.scrollTop = section.offsetTop + fraction * section.offsetHeight;
   }));
@@ -819,6 +863,11 @@ restore.addEventListener("click", toggleNavigation);
 menu.addEventListener("click", () => {
   panel.classList.toggle("show");
   menu.setAttribute("aria-expanded", String(panel.classList.contains("show")));
+  if (panel.classList.contains("show")) {
+    if (revealActiveWhenOpened) revealActiveTopic();
+    else if (sidebarScrollWhenOpened !== undefined) tree.scrollTop = sidebarScrollWhenOpened;
+    sidebarScrollWhenOpened = undefined;
+  }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !searchPanel.hidden) {
@@ -830,6 +879,12 @@ document.addEventListener("keydown", (event) => {
     panel.classList.remove("show");
     menu.setAttribute("aria-expanded", "false");
     menu.focus();
+    return;
+  }
+  if (event.key === "Escape" && document.body.classList.contains("atlas-navigation-hidden") &&
+      !document.fullscreenElement) {
+    toggleNavigation();
+    event.preventDefault();
     return;
   }
   if (event.target.closest("input,textarea,select,summary,button,[contenteditable]") ||
@@ -852,10 +907,11 @@ new ResizeObserver(() => {
 refreshBoundaries();
 content.scrollTop = sections.get(initial).offsetTop;
 update(initial);
+revealActiveTopic();
 decorateTopic(initial, sections.get(initial));
 const aliasedInitial = resolveSectionAlias(initial, location.hash);
-if (aliasedInitial !== initial) go(aliasedInitial, false, 0, location.hash);
-else if (legacyIndex >= 0 && legacyIndex !== initial) go(legacyIndex, false);
+if (aliasedInitial !== initial) go(aliasedInitial, false, 0, location.hash, true);
+else if (legacyIndex >= 0 && legacyIndex !== initial) go(legacyIndex, false, 0, "", true);
 else if (showExample(initial, location.hash)) {
   const offset = Math.max(0, content.scrollTop - sections.get(initial).offsetTop);
   update(initial, offset);

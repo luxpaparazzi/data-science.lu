@@ -42,8 +42,8 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   }
   has(html, '<details class="projectFiles extraExamples">');
   for (const file of demo.files) {
-    const page = [catalog.applied_project.demo_page, ...catalog.demo_pages, ...catalog.study_pages]
-      .find((item) => item.demo_path === file.path);
+    const page = [...catalog.demo_pages, ...catalog.study_pages]
+      .find((item) => item.source_path === file.path);
     const published = page ? page.public_path.replace(/\/?$/, "/") :
       file.path.startsWith("sample_data/") ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
     has(html, `href="${published}">${esc(file.name)}</a>`);

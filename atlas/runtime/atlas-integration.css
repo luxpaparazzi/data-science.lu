@@ -8,9 +8,12 @@
       aside.show { display: flex; }
       .atlas-sidebar-header { display: flex; flex: none;
         align-items: center; min-height: 52px; padding: 0 8px 0 14px;
-        background: linear-gradient(120deg, #12344a, #145d61); border-bottom: 3px solid #65cdbb; }
+        background: #193c52; border-bottom: 3px solid #65cdbb; }
       .atlas-sidebar-header h1 { flex: 1; min-width: 0; margin: 0; color: white;
         font-size: 1.17rem; font-weight: 750; line-height: 1.2; letter-spacing: -.02em; }
+      .atlas-sidebar-header h1 a { color: #fff; }
+      .atlas-sidebar-header h1 a:hover, .atlas-sidebar-header h1 a:focus-visible,
+      .atlas-sidebar-header h1 a:active { color: #80e7d5; }
       #prefs { position: relative; display: block;
         margin: 8px 8px 3px; padding: 3px 4px; gap: 4px;
         background: #edf6f4; border: 1px solid #d4e8e4; border-radius: 14px;
@@ -35,8 +38,9 @@
       #choices label:focus-within { outline: 2px solid #16877e; outline-offset: 2px; }
       #choices input { flex: 0 0 14px; width: 14px; height: 14px; margin: 0; accent-color: #14766f; }
       #panel > #tree { flex: 1; min-height: 0; overflow-y: auto;
-        overscroll-behavior: contain; padding: 0 8px 8px;
+        overscroll-behavior: contain; padding: 0 8px;
         scrollbar-width: thin; scrollbar-color: #b6cccb transparent; }
+      #panel > #tree::after { content: ""; display: block; height: 100dvh; }
       #tree > details { margin: 0; }
       #tree .atlas-tree-group { margin: 10px 4px 4px; padding: 8px 8px 5px; color: #557078;
         font-size: .69rem; font-weight: 800; letter-spacing: .075em; text-transform: uppercase;
@@ -52,7 +56,7 @@
         font-size: 14px; line-height: 18px; font-weight: 800;
       }
       #tree > a.atlas-direct-chapter { margin: 2px 0; padding: 8px 9px 8px 24px; color: #164e57;
-        font-size: 14px; font-weight: 750; }
+        font-size: 14px; font-weight: 600; }
       #tree summary { display: flex; align-items: center; position: relative; border-radius: 8px; min-height: 34px; padding: 0; list-style: none; }
       #tree summary::-webkit-details-marker { display: none; }
       #tree summary::marker { display: none; }
@@ -61,7 +65,7 @@
         color: #5d8d89; font-size: 16px; }
       #tree details[open] > summary::before { content: "▾"; }
       #tree > a, #tree > details > summary a {
-        color: #164e57; font-size: 14px; font-weight: 750; line-height: 1.28;
+        color: #164e57; font-size: 14px; font-weight: 600; line-height: 1.28;
         text-decoration: none; }
       #tree a { border-radius: 8px; color: #315d68; text-decoration: none; }
       #tree > a, #tree summary a { padding: 6px 7px; }
@@ -86,20 +90,19 @@
       #tree .atlas-tools-tree > details > a[data-nav-level="3"] { margin-left: 0; padding: 5px 7px 5px 39px;
         background: transparent; box-shadow: none; }
       #tree details details > summary a, #tree .atlas-tools-tree > details > summary a { color: #245c65; font-weight: 600; }
-      #tree summary a[data-nav-level="2"] { padding-left: 7px; }
-      #tree summary a[data-nav-level="3"] { padding-left: 39px; }
+      #tree summary a[data-nav-level="2"], #tree summary a[data-nav-level="3"] { padding-left: 7px; }
       #tree .atlas-tool-cluster > a[data-nav-level="3"] { padding-left: 39px; }
       #tree .atlas-tool-cluster > details > summary { padding-left: 16px; }
-      #tree .atlas-tool-cluster a[data-nav-level="4"] { padding-left: 71px; }
+      #tree .atlas-tool-cluster a[data-nav-level="4"] { margin-left: 0; padding-left: 55px; }
       #tree summary:hover, #tree a:hover { background: #eaf5f2; }
       #tree > details > summary a[aria-current="page"] {
-        background: transparent; box-shadow: none; color: #164e57; font-weight: 800; }
+        background: transparent; box-shadow: none; color: #164e57; font-weight: 700; }
       #tree a[aria-current="page"] { color: #07535a; background: linear-gradient(90deg, #d0eee5, #e8f7f2);
         box-shadow: inset 3px 0 #16877e; font-weight: 700; }
       #tree a:focus-visible, #tree summary:focus-visible { outline: 2px solid #16877e; outline-offset: -2px; }
       #toggle { display: inline-flex; align-items: center; justify-content: center;
-        width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #e4f8f4; }
-      #toggle:hover, #toggle:focus-visible { background: #ffffff24; color: white; }
+        width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #80e7d5; }
+      #toggle:hover, #toggle:focus-visible { background: #ffffff24; color: #80e7d5; }
       #toggle:focus-visible, .atlas-close:focus-visible { outline: 2px solid white; outline-offset: -3px; }
       #menu { display: inline-flex; align-items: center; justify-content: center;
         min-width: 44px; min-height: 44px; border: 0; background: transparent; font-size: 20px; }
@@ -138,8 +141,8 @@
       .atlas-cookie-footer button { border: 0; background: transparent; color: #526b79;
         text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .atlas-close { display: block; min-width: 44px; min-height: 44px;
-        border: 0; background: transparent; color: #e4f8f4; font-size: 24px; line-height: 1; }
-      .atlas-close:hover, .atlas-close:focus-visible { background: #ffffff24; color: white; }
+        border: 0; background: transparent; color: #80e7d5; font-size: 24px; line-height: 1; }
+      .atlas-close:hover, .atlas-close:focus-visible { background: #ffffff24; color: #80e7d5; }
       @media (min-width: 1200px) {
         main { grid-template-columns: 275px minmax(0, 1fr); }
         aside, aside.show { display: flex; position: static; width: auto; box-shadow: none; }
@@ -176,3 +179,113 @@
 .diagramChoices>a b{display:block;color:var(--ink);margin-bottom:.42em}
 .diagramChoices>a strong{display:block;margin-bottom:.3em}
 .diagramChoices>a:hover,.diagramChoices>a:focus-visible{text-decoration:underline;outline-color:var(--ink)}
+
+/* Navy Atlas integration */
+.atlas-view {
+  --navy-night:#163B54;
+  --navy-mint:#71E1CF;
+  --navy-ink:#0D2C44;
+  --navy-muted:#39576A;
+  --navy-teal:#006E68;
+  --navy-border:#C2D5DF;
+  background:#F0F5F8;
+}
+.atlas-view article>header,
+.atlas-view .atlas-sidebar-header {
+  min-height:50px;
+  height:50px;
+  background:var(--navy-night);
+  border:0;
+  border-bottom:3px solid var(--navy-mint);
+  color:#fff;
+  padding-inline:16px;
+}
+.atlas-view aside,
+.atlas-view #panel {
+  background:#E2EEF2;
+  border-right:1px solid #C6DDE5;
+}
+.atlas-view #prefs {
+  background:#fff;
+  border:1px solid var(--navy-border);
+  border-radius:12px;
+  box-shadow:0 2px 8px #163B5410;
+  margin:8px;
+  padding:6px;
+}
+.atlas-view #tree .atlas-tree-group {
+  background:#C9DFE8;
+  border:0;
+  border-radius:6px;
+  color:var(--navy-ink);
+  margin:8px 4px 4px;
+  padding:8px;
+}
+.atlas-view #tree details[open]>summary {
+  background:#CEEAE6;
+  color:var(--navy-ink);
+  border-radius:8px;
+}
+.atlas-view #tree a[aria-current="page"],
+.atlas-view #tree > details > summary a[aria-current="page"] {
+  background:var(--navy-teal);
+  box-shadow:none;
+  color:#fff;
+}
+.atlas-view #crumb,
+.atlas-view #crumb a {
+  color:#fff;
+}
+.atlas-view #crumb a:last-child {
+  color:var(--navy-mint);
+}
+.atlas-view .bar button,
+.atlas-view #menu,
+.atlas-view #toggle,
+.atlas-view .atlas-close {
+  color:var(--navy-mint);
+}
+.atlas-view #content {
+  background:#F0F5F8;
+}
+.atlas-view #content>section,
+.atlas-view #content .more,
+.atlas-view #content .subject {
+  background:#fff;
+  border:1px solid var(--navy-border);
+  border-radius:12px;
+  box-shadow:0 3px 10px #163B5409;
+}
+.atlas-view #content .subject {
+  border-width:0 0 1px;
+  border-radius:0;
+  box-shadow:none;
+}
+.atlas-view #content .subject h1 {
+  color:var(--navy-ink);
+}
+.atlas-view #content .subject p,
+.atlas-view #content .subject .atlas-date {
+  color:var(--navy-muted);
+}
+.atlas-view #content details>summary,
+.atlas-view #content details.atlasBenchmark>summary {
+  background:#D7E8F3;
+  color:var(--navy-ink);
+  border-radius:8px;
+}
+.atlas-view #content details[open]>summary,
+.atlas-view #content details.atlasBenchmark[open]>summary {
+  background:#163B54;
+  color:#fff;
+}
+.atlas-view #content .codeHeader,
+.atlas-view #content .atlas-code-header {
+  background:#103450;
+  color:#fff;
+}
+.atlas-view #content .codePair button,
+.atlas-view #content .atlas-code-controls button {
+  background:#D6F7ED;
+  color:var(--navy-ink);
+}

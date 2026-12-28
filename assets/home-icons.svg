@@ -1,4 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="navy-atlas" viewBox="0 0 112 81">
+    <path d="M11 45 35 14 64 42 88 13M11 45 47 67 64 42 99 64M35 14 88 13 99 64" fill="none" stroke="#a1f3df" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#104350" stroke-width="3">
+      <circle cx="11" cy="45" r="7" stroke="#83f0d7"/><circle cx="35" cy="14" r="7" stroke="#efa51b"/>
+      <circle cx="64" cy="42" r="10" stroke="#83f0d7"/><circle cx="88" cy="13" r="7" stroke="#83f0d7"/>
+      <circle cx="47" cy="67" r="7" stroke="#efa51b"/><circle cx="99" cy="64" r="7" stroke="#83f0d7"/>
+    </g>
+    <g fill="#83f0d7"><circle cx="11" cy="45" r="3.4"/><circle cx="64" cy="42" r="5"/><circle cx="88" cy="13" r="3.4"/><circle cx="99" cy="64" r="3.4"/></g>
+    <g fill="#efa51b"><circle cx="35" cy="14" r="3.4"/><circle cx="47" cy="67" r="3.4"/></g>
+  </symbol>
+  <symbol id="navy-demo" viewBox="0 0 100 72">
+    <rect x="3" y="4" width="82" height="57" rx="5" fill="#eff7fa" stroke="#19577e" stroke-width="2"/>
+    <path d="M4 15h80" fill="none" stroke="#19577e" stroke-width="2"/>
+    <g fill="#19577e"><circle cx="12" cy="10" r="1.6"/><circle cx="19" cy="10" r="1.6"/><circle cx="26" cy="10" r="1.6"/></g>
+    <path d="M9 49 21 41 33 45 46 29 59 34 73 22 82 26V56H9Z" fill="#d4efeb"/>
+    <path d="M9 49 21 41 33 45 46 29 59 34 73 22 82 26" fill="none" stroke="#19577e" stroke-width="2.5"/>
+    <g fill="#efa51b"><circle cx="46" cy="29" r="3.5"/><circle cx="73" cy="22" r="3.5"/></g>
+    <circle cx="82" cy="54" r="15" fill="#eff7fa" stroke="#006e68" stroke-width="3"/>
+    <path d="m79 47 10 7-10 7Z" fill="none" stroke="#006e68" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="navy-study" viewBox="0 0 80 80">
+    <rect x="8" y="8" width="49" height="64" rx="3" fill="#eaf7f2" stroke="#006e68" stroke-width="2"/>
+    <rect x="13" y="4" width="49" height="64" rx="3" fill="#eaf7f2" stroke="#006e68" stroke-width="2"/>
+    <g fill="#007e78"><rect x="20" y="12" width="23" height="3" rx="1"/><rect x="20" y="53" width="5" height="10"/><rect x="28" y="45" width="5" height="18"/><rect x="36" y="50" width="5" height="13"/><rect x="52" y="32" width="5" height="31"/></g>
+    <g fill="#b3dfdb"><rect x="20" y="20" width="35" height="2" rx="1"/><rect x="20" y="26" width="27" height="2" rx="1"/></g>
+    <rect x="44" y="39" width="5" height="24" fill="#efa51b"/>
+    <circle cx="56" cy="48" r="16" fill="none" stroke="#006e68" stroke-width="4"/><path d="m68 60 8 9" fill="none" stroke="#006e68" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="python-overview" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol>
+  <symbol id="sql-overview" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5M3 12A9 3 0 0 0 21 12"/></symbol>
+  <symbol id="javascript_visualisation" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l5-6 4 3 5-8M7 20v-1M12 20v-5M17 20v-3"/></symbol>
+  <symbol id="git-overview" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></symbol>
+  <symbol id="publishing-overview" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+  <symbol id="home_assistant" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3zM12 21v-9m0 5-5-4m5 4 5-4"/></symbol>
+  <symbol id="other-tools" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
   <symbol id="atlas" viewBox="0 0 64 64">
     <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
       <path d="M5 19 32 6l27 13-27 13L5 19Zm0 11 27 13 27-13M5 41l27 13 27-13"/>

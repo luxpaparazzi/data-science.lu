@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 40" preserveAspectRatio="none">
+  <style>
+    .small { display: none; }
+    @media (max-width: 650px) { .large { display: none; } .small { display: inline; } }
+  </style>
+  <g class="large" fill="none" stroke="#74b9b3" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round">
+    <path d="M160 1C160 22 450 16 450 39"/>
+    <path d="M487 1C487 22 575 16 575 39"/>
+    <path d="M813 1C813 22 725 16 725 39"/>
+    <path d="M1140 1C1140 22 850 16 850 39"/>
+  </g>
+  <g class="large" fill="#007e78">
+    <circle cx="160" cy="2" r="3"/><circle cx="487" cy="2" r="3"/>
+    <circle cx="813" cy="2" r="3"/><circle cx="1140" cy="2" r="3"/>
+    <circle cx="450" cy="38" r="2"/><circle cx="575" cy="38" r="2"/>
+    <circle cx="725" cy="38" r="2"/><circle cx="850" cy="38" r="2"/>
+  </g>
+  <g class="small" fill="none" stroke="#74b9b3" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round">
+    <path d="M325 1C325 22 500 16 500 39"/>
+    <path d="M975 1C975 22 800 16 800 39"/>
+  </g>
+  <g class="small" fill="#007e78">
+    <circle cx="325" cy="2" r="4"/><circle cx="975" cy="2" r="4"/>
+    <circle cx="500" cy="38" r="3"/><circle cx="800" cy="38" r="3"/>
+  </g>
+</svg>

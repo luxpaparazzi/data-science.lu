@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 138" role="img" aria-labelledby="title">
+  <title id="title">Distribution of observations with a bell curve</title>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.8" fill="#19577e"/></pattern>
+    <pattern id="tails" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.8" fill="#efa51b"/></pattern>
+    <clipPath id="distribution"><path d="M5 122C35 122 47 108 57 77 66 49 70 11 82 11s16 38 25 66c10 31 22 45 52 45Z"/></clipPath>
+  </defs>
+  <path d="M5 122C35 122 47 108 57 77 66 49 70 11 82 11s16 38 25 66c10 31 22 45 52 45Z" fill="#e7f3f5"/>
+  <g clip-path="url(#distribution)">
+    <path d="M5 11h154v111H5z" fill="url(#dots)"/>
+    <path d="M5 11h31v111H5zm123 0h31v111h-31z" fill="url(#tails)"/>
+  </g>
+  <path d="M5 122C35 122 47 108 57 77 66 49 70 11 82 11s16 38 25 66c10 31 22 45 52 45" fill="none" stroke="#103752" stroke-width="2"/>
+  <path d="M4 128h156" stroke="#9acbc8" stroke-width="1.25"/>
+</svg>

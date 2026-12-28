@@ -9,7 +9,7 @@ def txt(x,y,t,z,c=navy,b=False):
 def rect(x,y,w,h,c,r=0):
  return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
 def write(i,pin):
- item=[D['applied_project']['demo_page'],D['demo_pages'][0]][i]
+ item=next(x for x in D['demo_pages'] if x['id']==('luxembourg_population','luxembourg_population_ds_ml')[i])
  w,h=(1000,1500) if pin else (1200,630)
  labels=['Three-year average','Linear regression','Ridge regression','Nearest neighbours','Random forest','Decision tree','Previous year'] if i else ['Luxembourg','Esch-sur-Alzette','Pétange','Schifflange','Differdange']
  vals=[1.213,1.243,1.250,1.277,1.285,1.292,1.415] if i else [2675,2667,1785,1514,1417]

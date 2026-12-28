@@ -49,7 +49,8 @@ Before rendering:
 * atlas\validate-site.ts runs the site-owned directory generator and refreshes
   the Data Atlas dropdown from the catalogue before Quarto reads its
   configuration. The generator updates the catalogue-driven Tools, Demos and
-  Studies menus and overview pages, validating unique Tools destinations.
+  Studies menus and overview pages, validating unique Tools destinations. The
+  Tools heading links to its catalogue-provided chapter landing.
   Quarto also runs it during pre-render.
 * After rendering, the validator runs atlas\check-rendered-menus.py against
   the published English home, Demos and Studies navigation.
@@ -82,7 +83,9 @@ After rendering:
   corresponding catalogue records. New pages fall back to English.
   Self-Service BI uses a Quarto page and the supplied editor assets; the offline
   demo index never replaces the public route. Chart tools load their packaged
-  controller only on Atlas topics that contain those controls.
+  controller only on Atlas topics that contain those controls. Their editors
+  retain typing shortcuts without opening site search. Demos and Studies offer
+  a navigation toggle; Escape restores the header when the page has focus.
   New menu headings without their own page link to the first menu item; their
   separate dropdown controls remain accessible.
 * atlas\build-sharing.ts bundles the website's sharing code. Opening the share
@@ -138,7 +141,9 @@ browser test.
   older links and redirects, and language versions or English fallbacks.
   Tools must remain a separate top-level sidebar entry derived from the
   catalogue, outside the collapsible Data Disciplines branch. It must stay
-  visible when Data Disciplines is collapsed and on mobile.
+  visible when Data Disciplines is collapsed and on mobile. Opening a topic
+  from the main navigation positions its sidebar entry at the top; navigating
+  within the sidebar preserves its scroll position.
   Directory URLs must end in a slash, including redirect targets: GitHub Pages
   can otherwise serve a same-named .html file instead of the directory.
 * For demo changes, check the relevant modes, report and source selections,

@@ -1,5 +1,5 @@
 {
-  "schema_version": 48,
+  "schema_version": 49,
   "site": "Data-Science.lu",
   "path_base": "Relative to this JSON file",
   "ordering": "Use reading_order for the sidebar, continuous reader and sequential links. The root overview belongs only under Data Disciplines after History. Resolve each ID once from root_pages and chapters. Follow each landing_page, then infographics or each group with its landing_page, infographics and optional further. Finish with formula_summary, then further or other_tools. Within a subject render heading, optional lead, artwork, explanation, study topics, example, code, optional stack_comparison and nonempty sections in catalogue order. Data Visualization, Data Engineering and Machine Learning use ordered groups. When include_landing_in_list is true, show the first lesson under the group toggle. Render a group with one lesson and no further page as a direct link. Render the lesson once. Show navigation_group as a heading before the first chapter of each group. On the discipline map, orientation links to the five introductions in order. Render method_links as linked subject names and applications below the explanation. Under Data Analysis & Business Analytics, lesson_groups organises consecutive lesson IDs. Use one navigation entry per lesson and link to it from shortcuts. Further Reading topics in further_topics retain their own anchors.",
@@ -162670,11 +162670,57 @@
     "sql_script": "sample_data/population.sql",
     "annual_file": "sample_data/population_annual.csv",
     "data_note": "Use one row per municipality and year. The prepared files contain 100 municipalities on 16 reference dates from 2011 to 2026. The original STATEC file also contains canton and national totals. Never add those totals to the municipal rows.",
-    "demo_page": {
+    "lifecycle_notebook": "Demo-Luxembourg-Population/lifecycle/analyse.html",
+    "related_demos": [
+      "luxembourg_population",
+      "luxembourg_population_ds_ml"
+    ]
+  },
+  "reference_policy": {
+    "sites": "external_reference_sites",
+    "books": [
+      "Beaulieu · Learning SQL (3rd ed.)",
+      "Bird, Klein & Loper · Natural Language Processing with Python",
+      "Chacon & Straub · Pro Git (2nd ed.)",
+      "Chacon & Straub · Pro Git (2nd ed., Clemson PDF)",
+      "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
+      "Goodfellow, Bengio & Courville · Deep Learning",
+      "Hillard · Publishing Python Packages (2023)",
+      "James et al. · An Introduction to Statistical Learning with Applications in Python",
+      "Jurafsky & Martin · Speech and Language Processing (January 2025 draft)",
+      "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
+      "Kleppmann · Designing Data-Intensive Applications (1st ed.)",
+      "Leskovec, Rajaraman & Ullman · Mining of Massive Datasets",
+      "M. van Steen & A. S. Tanenbaum · Distributed Systems, 4th edition",
+      "Manning, Raghavan & Schütze · Introduction to Information Retrieval",
+      "Matthes · Python Crash Course (3rd ed.)",
+      "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
+      "Pierson · Data Science For Dummies (3rd ed.)",
+      "Rad · Pro Power BI Architecture (2018)",
+      "Raschka, Liu & Mirjalili · Machine Learning with PyTorch and Scikit-Learn",
+      "Raschka, Liu & Mirjalili · Machine Learning with PyTorch and Scikit-Learn (2022)",
+      "Rumsey · Statistics All-in-One For Dummies (1st ed.)",
+      "Sutton & Barto · Reinforcement Learning: An Introduction (2nd ed.)",
+      "VanderPlas · Python Data Science Handbook (2nd ed.)",
+      "Ward, Grinstein & Keim · Interactive Data Visualization (2nd ed.)",
+      "Wilke · Fundamentals of Data Visualization (2019)",
+      "Wickham, Çetinkaya-Rundel & Grolemund · R for Data Science (2nd ed.)"
+    ],
+    "encyclopedia": "English Wikipedia",
+    "guidance": "Check the named sites, book editions and Wikipedia for direct coverage. Cite verified sections. Prefer locally runnable open-source tools and include managed alternatives when they add a distinct capability. A free tutorial may require paid infrastructure. Include all distinct resources that deepen the subject, without per-source quotas. Check relevant book chapters, Wikipedia articles, partner materials and official tutorials for local and managed alternatives.",
+    "placement": "Attach the source to its statement once. Keep distinct historical context and attributed definitions together with their links. Avoid editorial rationale and generic advice.",
+    "credits": "Credit books by author and title. For LinkedIn Learning include the instructor, course and relevant lesson link. Do not infer completion from an appearance in the catalogue.",
+    "evidence": "Use a single checked verbatim passage per citation. Italicise the quotation and the adjacent linked credit. Give the author, work and locator. Keep Atlas interpretation, examples, practical links and independent readings separate."
+  },
+  "demo_pages": [
+    {
       "id": "luxembourg_population",
-      "menu_title": "BI Dashboard Publishing",
       "name": "BI Dashboard Publishing",
-      "demo_path": "demos/luxembourg-population/index.html",
+      "menu_title": "BI Dashboard Publishing",
+      "directory_description": "Filter a map, compare measures and drill into a single municipality. Switch reporting technologies without losing your selection.",
+      "dataset_note": "Luxembourg population · STATEC",
+      "public_path": "/demos/luxembourg-population/",
+      "source_path": "demos/luxembourg-population/index.html",
       "seo": {
         "title": "BI Dashboard Publishing",
         "description": "Check population growth and density in Python and Quarto. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.",
@@ -162683,7 +162729,8 @@
           "business intelligence",
           "municipal dashboards",
           "STATEC"
-        ]
+        ],
+        "canonical_url": "https://www.data-science.lu/demos/luxembourg-population/"
       },
       "open_graph": {
         "title": "BI Dashboard Publishing",
@@ -162798,7 +162845,6 @@
           }
         }
       },
-      "public_path": "/demos/luxembourg-population/",
       "default_mode": "present",
       "asset_path": "Demo-Luxembourg-Population/",
       "modes": {
@@ -162849,54 +162895,16 @@
             "automated_reporting"
           ]
         }
-      ],
-      "directory_description": "Filter a map, compare measures and drill into a single municipality. Switch reporting technologies without losing your selection.",
-      "dataset_note": "Luxembourg population · STATEC"
+      ]
     },
-    "lifecycle_notebook": "Demo-Luxembourg-Population/lifecycle/analyse.html"
-  },
-  "reference_policy": {
-    "sites": "external_reference_sites",
-    "books": [
-      "Beaulieu · Learning SQL (3rd ed.)",
-      "Bird, Klein & Loper · Natural Language Processing with Python",
-      "Chacon & Straub · Pro Git (2nd ed.)",
-      "Chacon & Straub · Pro Git (2nd ed., Clemson PDF)",
-      "Deisenroth, Faisal & Ong · Mathematics for Machine Learning (Cambridge, 2020)",
-      "Goodfellow, Bengio & Courville · Deep Learning",
-      "Hillard · Publishing Python Packages (2023)",
-      "James et al. · An Introduction to Statistical Learning with Applications in Python",
-      "Jurafsky & Martin · Speech and Language Processing (January 2025 draft)",
-      "Kimball & Ross · The Data Warehouse Toolkit (3rd ed.)",
-      "Kleppmann · Designing Data-Intensive Applications (1st ed.)",
-      "Leskovec, Rajaraman & Ullman · Mining of Massive Datasets",
-      "M. van Steen & A. S. Tanenbaum · Distributed Systems, 4th edition",
-      "Manning, Raghavan & Schütze · Introduction to Information Retrieval",
-      "Matthes · Python Crash Course (3rd ed.)",
-      "Papp et al. · Handbuch Data Science und KI (3. Auflage, 2025)",
-      "Pierson · Data Science For Dummies (3rd ed.)",
-      "Rad · Pro Power BI Architecture (2018)",
-      "Raschka, Liu & Mirjalili · Machine Learning with PyTorch and Scikit-Learn",
-      "Raschka, Liu & Mirjalili · Machine Learning with PyTorch and Scikit-Learn (2022)",
-      "Rumsey · Statistics All-in-One For Dummies (1st ed.)",
-      "Sutton & Barto · Reinforcement Learning: An Introduction (2nd ed.)",
-      "VanderPlas · Python Data Science Handbook (2nd ed.)",
-      "Ward, Grinstein & Keim · Interactive Data Visualization (2nd ed.)",
-      "Wilke · Fundamentals of Data Visualization (2019)",
-      "Wickham, Çetinkaya-Rundel & Grolemund · R for Data Science (2nd ed.)"
-    ],
-    "encyclopedia": "English Wikipedia",
-    "guidance": "Check the named sites, book editions and Wikipedia for direct coverage. Cite verified sections. Prefer locally runnable open-source tools and include managed alternatives when they add a distinct capability. A free tutorial may require paid infrastructure. Include all distinct resources that deepen the subject, without per-source quotas. Check relevant book chapters, Wikipedia articles, partner materials and official tutorials for local and managed alternatives.",
-    "placement": "Attach the source to its statement once. Keep distinct historical context and attributed definitions together with their links. Avoid editorial rationale and generic advice.",
-    "credits": "Credit books by author and title. For LinkedIn Learning include the instructor, course and relevant lesson link. Do not infer completion from an appearance in the catalogue.",
-    "evidence": "Use a single checked verbatim passage per citation. Italicise the quotation and the adjacent linked credit. Give the author, work and locator. Keep Atlas interpretation, examples, practical links and independent readings separate."
-  },
-  "demo_pages": [
     {
       "id": "luxembourg_population_ds_ml",
-      "menu_title": "ML Forecasting & Validation",
       "name": "ML Forecasting & Validation",
-      "demo_path": "demos/luxembourg-population-ds-ml/index.html",
+      "menu_title": "ML Forecasting & Validation",
+      "directory_description": "Compare model predictions with observed values and inspect forecast errors on held-out years.",
+      "dataset_note": "Luxembourg population · STATEC",
+      "public_path": "/demos/luxembourg-population-ds-ml/",
+      "source_path": "demos/luxembourg-population-ds-ml/index.html",
       "seo": {
         "title": "ML Forecasting & Validation",
         "description": "Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.",
@@ -162905,7 +162913,8 @@
           "growth forecasting",
           "clustering",
           "model evaluation"
-        ]
+        ],
+        "canonical_url": "https://www.data-science.lu/demos/luxembourg-population-ds-ml/"
       },
       "open_graph": {
         "title": "ML Forecasting & Validation",
@@ -163020,7 +163029,6 @@
           }
         }
       },
-      "public_path": "/demos/luxembourg-population-ds-ml/",
       "default_mode": "present",
       "builds_on": "luxembourg_population",
       "asset_path": "Demo-Luxembourg-Population/ds/",
@@ -163077,11 +163085,30 @@
             "scientific_evaluation_interpretation"
           ]
         }
-      ],
-      "directory_description": "Compare model predictions with observed values and inspect forecast errors on held-out years.",
-      "dataset_note": "Luxembourg population · STATEC"
+      ]
     },
     {
+      "id": "self_service_bi_demo",
+      "name": "Data Exploration Tools",
+      "menu_title": "Data Exploration Tools",
+      "directory_description": "Explore the same data files in three browser tools. Build a chart in Graphic Walker, inspect grouped rows in Perspective or create a pivot table in Huey.",
+      "dataset_note": "Multiple Atlas datasets · Fictional data labelled by table",
+      "public_path": "/demos/self-service-bi/",
+      "source_path": "demos/self-service-bi/index.html",
+      "seo": {
+        "title": "Data Exploration Tools | Data-Science.lu",
+        "description": "Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser.",
+        "keywords": [
+          "Self-Service BI",
+          "Graphic Walker",
+          "Perspective",
+          "Huey",
+          "pivot tables",
+          "visual analytics",
+          "DuckDB-Wasm"
+        ],
+        "canonical_url": "https://www.data-science.lu/demos/self-service-bi/"
+      },
       "open_graph": {
         "title": "Data Exploration Tools",
         "description": "Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser.",
@@ -163106,7 +163133,9 @@
           "DuckDB-Wasm"
         ],
         "source_subject": "self_service_bi",
-        "author": "https://www.data-science.lu/about.html"
+        "author": "https://www.data-science.lu/about.html",
+        "width": 1200,
+        "height": 630
       },
       "twitter": {
         "card": "summary_large_image",
@@ -163125,46 +163154,6 @@
         "url": "https://www.data-science.lu/demos/self-service-bi/",
         "title": "Data Exploration Tools",
         "description": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
-      },
-      "id": "self_service_bi_demo",
-      "menu_title": "Data Exploration Tools",
-      "name": "Data Exploration Tools",
-      "demo_path": "demos/self-service-bi/index.html",
-      "public_path": "/demos/self-service-bi/",
-      "default_mode": "graphic-walker",
-      "modes": {
-        "graphic-walker": {
-          "name": "Graphic Walker",
-          "settings": "?tool=graphic-walker",
-          "lesson_id": "self_service_bi",
-          "anchor": "bi-graphic-walker"
-        },
-        "perspective": {
-          "name": "Perspective",
-          "settings": "?tool=perspective",
-          "lesson_id": "self_service_bi",
-          "anchor": "bi-perspective"
-        },
-        "huey": {
-          "name": "Huey",
-          "settings": "?tool=huey",
-          "lesson_id": "self_service_bi",
-          "anchor": "bi-huey"
-        }
-      },
-      "seo": {
-        "title": "Data Exploration Tools | Data-Science.lu",
-        "description": "Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser.",
-        "keywords": [
-          "Self-Service BI",
-          "Graphic Walker",
-          "Perspective",
-          "Huey",
-          "pivot tables",
-          "visual analytics",
-          "DuckDB-Wasm"
-        ],
-        "canonical_url": "https://www.data-science.lu/demos/self-service-bi/"
       },
       "sharing": {
         "url_path": "/demos/self-service-bi/",
@@ -163260,6 +163249,27 @@
           }
         }
       },
+      "default_mode": "graphic-walker",
+      "modes": {
+        "graphic-walker": {
+          "name": "Graphic Walker",
+          "settings": "?tool=graphic-walker",
+          "lesson_id": "self_service_bi",
+          "anchor": "bi-graphic-walker"
+        },
+        "perspective": {
+          "name": "Perspective",
+          "settings": "?tool=perspective",
+          "lesson_id": "self_service_bi",
+          "anchor": "bi-perspective"
+        },
+        "huey": {
+          "name": "Huey",
+          "settings": "?tool=huey",
+          "lesson_id": "self_service_bi",
+          "anchor": "bi-huey"
+        }
+      },
       "tool_guides": [
         {
           "subject": "self_service_bi",
@@ -163276,16 +163286,17 @@
           "anchor": "bi-huey",
           "settings": "?tool=huey"
         }
-      ],
-      "directory_description": "Explore the same data files in three browser tools. Build a chart in Graphic Walker, inspect grouped rows in Perspective or create a pivot table in Huey.",
-      "dataset_note": "Multiple Atlas datasets · Fictional data labelled by table"
+      ]
     }
   ],
   "study_pages": [
     {
       "id": "luxembourg_population_study",
       "name": "Luxembourg Population",
-      "demo_path": "studies/luxembourg-population/index.html",
+      "menu_title": "Luxembourg Population",
+      "directory_description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
+      "public_path": "/studies/luxembourg-population/",
+      "source_path": "studies/luxembourg-population/index.html",
       "seo": {
         "title": "Where is Luxembourg growing?",
         "description": "The 50 less densely populated municipalities in 2011 grew by 37.3% on average through 2026, compared with 32.2% in the denser half. Find your municipality.",
@@ -163296,7 +163307,8 @@
           "population growth",
           "STATEC",
           "2026"
-        ]
+        ],
+        "canonical_url": "https://www.data-science.lu/studies/luxembourg-population/"
       },
       "open_graph": {
         "title": "Where is Luxembourg growing?",
@@ -163410,7 +163422,6 @@
           }
         }
       },
-      "public_path": "/studies/luxembourg-population/",
       "method": "JavaScript",
       "related_demos": [
         "luxembourg_population",
@@ -165532,6 +165543,36 @@
       "source": "publishing-further",
       "destination": "embedded_bi",
       "fragment": ""
+    }
+  },
+  "directory_pages": {
+    "demos": {
+      "id": "demos_directory",
+      "title": "Demos",
+      "menu_title": "Demos",
+      "overview_label": "All demos",
+      "public_path": "/demos/",
+      "source_path": "demos/index.html",
+      "collection": "demo_pages",
+      "seo": {
+        "title": "Demos | Data-Science.lu",
+        "description": "Explore interactive demonstrations of dashboard publishing, forecasting and data exploration tools.",
+        "canonical_url": "https://www.data-science.lu/demos/"
+      }
+    },
+    "studies": {
+      "id": "studies_directory",
+      "title": "Studies",
+      "menu_title": "Studies",
+      "overview_label": "All studies",
+      "public_path": "/studies/",
+      "source_path": "studies/index.html",
+      "collection": "study_pages",
+      "seo": {
+        "title": "Studies | Data-Science.lu",
+        "description": "Explore real-world findings from data studies, including population change across Luxembourg’s municipalities.",
+        "canonical_url": "https://www.data-science.lu/studies/"
+      }
     }
   }
 }

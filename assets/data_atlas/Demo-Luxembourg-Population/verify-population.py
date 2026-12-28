@@ -103,9 +103,9 @@ for base in [here,ds,here/'lifecycle']:
     assert not any(o['output_type']=='error' for c in code for o in c['outputs'])
 print('Verified scoring, prediction files, embedded results and saved notebook status.')
 catalogue = load(atlas/'infographics.json')
-pages = [catalogue['applied_project']['demo_page'],*catalogue['demo_pages'],*catalogue['study_pages']]
+pages = [*catalogue['demo_pages'],*catalogue['study_pages']]
 for record in pages:
-    assert (atlas/record['demo_path']).exists()
+    assert (atlas/record['source_path']).exists()
     for path in record.get('modes',{}).values():
         if isinstance(path,dict):
             assert path['lesson_id'] == 'self_service_bi'
@@ -113,7 +113,7 @@ for record in pages:
             assert path['settings'][6:] in record['modes']
         else:
             assert (atlas/path).exists()
-    source=read(atlas/record['demo_path'])
+    source=read(atlas/record['source_path'])
     assert 'https://www.data-science.lu'+record['public_path']+'"' in source
     assert json.loads(re.search(r'<script id="demoSharing" type="application/json">(.*?)</script>',source,re.S)[1]) == record['sharing']
 print('Checked canonical routes, mode files and all sharing records.')

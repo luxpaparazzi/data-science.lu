@@ -119,6 +119,24 @@ export async function movedDestinations(site, deleted, current) {
       if (error.code === "ENOENT" || error.code === "ENOTDIR") continue;
       throw error;
     }
+    const document = parse(html, { scriptingEnabled: false });
+    const aliasTarget = pathname.endsWith("/index.html") ? new URL(".", url).href : null;
+    if (aliasTarget && Object.hasOwn(current.pages, aliasTarget)) {
+      const canonicals = [];
+      let refresh = false;
+      function inspectAlias(node) {
+        const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+        if (node.tagName === "link" && attrs.rel?.toLowerCase() === "canonical") canonicals.push(new URL(attrs.href, url).href);
+        if (node.tagName === "meta" && attrs["http-equiv"]?.toLowerCase() === "refresh") refresh = true;
+        for (const child of node.childNodes ?? []) inspectAlias(child);
+      }
+      inspectAlias(document);
+      // Both URLs resolve to the same index file; verify its published canonical.
+      if (!refresh && canonicals.length === 1 && canonicals[0] === aliasTarget) {
+        targets.add(aliasTarget);
+        continue;
+      }
+    }
     const targetsFound = [];
     const canonicals = [];
     function inspect(node) {
@@ -137,7 +155,7 @@ export async function movedDestinations(site, deleted, current) {
       }
       for (const child of node.childNodes ?? []) inspect(child);
     }
-    inspect(parse(html, { scriptingEnabled: false }));
+    inspect(document);
     if (!targetsFound.length && canonicals.every((value) => value === url)) continue;
     if (!targetsFound.length || canonicals.length > 1 || new Set(targetsFound).size !== 1 ||
         (canonicals.length && canonicals[0] !== targetsFound[0]) || !Object.hasOwn(current.pages, targetsFound[0])) {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 138" role="img" aria-labelledby="title">
+  <title id="title">Results compared with a target</title>
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#007e78"/></pattern>
+    <pattern id="above" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3" fill="#efa51b"/></pattern>
+  </defs>
+  <path d="M6 128H158" stroke="#9acbc8" stroke-width="1.25"/>
+  <path d="M6 37H158" stroke="#103752" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <path d="M10 88h15v40H10zm26-25h15v65H36zm26 17h15v48H62zm26-40h15v88H88zm26 22h15v66h-15zm26-48h15v114h-15z" fill="url(#dots)"/>
+  <path d="M140 14h15v23h-15z" fill="url(#above)"/>
+</svg>

@@ -23,7 +23,7 @@ jobs:
           cache: pip
           cache-dependency-path: atlas/jupyterlite-requirements.txt
       - run: python -m pip install -r atlas/jupyterlite-requirements.txt
-      - run: node assets/data_atlas/website-changes/atlas/build-directories.mjs
+      - run: node atlas/build-directories.mjs
       - name: Render the site
         run: quarto render
       - run: npm ci --prefix atlas/indexnow

@@ -65,7 +65,7 @@ def check(file, base, expected):
 if __name__ == '__main__':
     root = Path(sys.argv[1] if len(sys.argv)>1 else '_site')
     data = json.loads(Path('assets/data_atlas/infographics.json').read_text(encoding='utf-8'))
-    demos = [data['applied_project']['demo_page'], *data['demo_pages']]
+    demos = data['demo_pages']
     expected = {
         'Tools': [(item['label'], '/data-atlas/'+item['target']) for item in data['site_tools_menu']],
         'Demos': [('All demos','/demos/')] + [(item.get('menu_title') or item['name'], item['public_path']) for item in demos] + [('Testing','/experiments.html')],

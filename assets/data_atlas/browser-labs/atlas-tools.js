@@ -214,6 +214,8 @@ function mount(k,example){
  show();
 }
 if(example)mount(k,example);
+const chooser=root.querySelector('.taskChoice');
+if(chooser)chooser.onchange=()=>root.querySelectorAll('.task').forEach(t=>t.hidden=t.id!=='task'+chooser.value);
 root.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{
  root.querySelectorAll("[data-task]").forEach(t=>t.setAttribute("aria-pressed",String(t===b)));
  root.querySelectorAll(".task").forEach(t=>t.hidden=t.id!=="task"+b.dataset.task)

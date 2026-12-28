@@ -4,5 +4,6 @@
 <p>The sorted values become 2, 4, 5, 7, 8, 34. Their absolute distances from 6 are 4, 2, 1, 1, 2, 28. Sorting those distances places 2 in both middle positions, so the median absolute deviation is 2.</p>
 <p>The upper fence stays at 13 because this change leaves both <a href="https://www.data-science.lu/data-atlas/descriptive_statistics/">interpolated quartiles</a> unchanged. The new value crosses the fence. Check how it was recorded before deciding whether to exclude it.</p>
 <p>The <a href="https://www.data-science.lu/data-atlas/distribution_shape/">shape calculation</a> divided by the SD of all six values. A sample z-score uses s, with n − 1 in the variance denominator. Check which convention produced a flagged distance.</p>
+<p>For the values 2, 4, 5, 7, 8 and 34, the upper box-plot fence is 13. The value 34 exceeds that fence but lies only about 2.01 sample standard deviations above the mean because it also increases the spread. A three-standard-deviation rule would miss it, so inspect the original record.</p>
 
 <p class="demoContext">The <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=size#compare-js">municipal growth example</a> flags rates beyond the interquartile fences for review. A flag alone gives no reason to discard a value.</p>

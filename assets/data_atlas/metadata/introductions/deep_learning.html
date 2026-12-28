@@ -4,4 +4,6 @@
 <p>The four columns of pixels switch from dark to bright at one boundary. Slide the first <a href="https://www.data-science.lu/data-atlas/computer_vision_cnn/">filter across the image</a> to see where it responds.</p>
 <p>A second filter reads those responses. Its output depends on a larger region of the original image, even with a small filter.</p>
 <p>For label 1, the predicted probability 0.731 gives a cross-entropy loss of −ln(0.731) ≈ 0.313. Backpropagation passes the error through the output layer to the filters. An optimiser uses these <a href="https://www.data-science.lu/data-atlas/generalization_optimization/">gradients</a> to update the trainable weights.</p>
+<p>PyTorch accumulates gradients across backward passes. Clearing them before an independent update prevents the previous batch from contributing twice.</p>
+<p>A 4 × 4 image changes from dark to bright between its middle columns. After a 2 × 2 filter detects the edge, another 2 × 2 filter averages responses of 0, 2, 0 and 2 to give 1. That final value draws on a 3 × 3 patch of the original image.</p>
 

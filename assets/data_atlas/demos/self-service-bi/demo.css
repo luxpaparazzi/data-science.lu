@@ -176,3 +176,5 @@ body.bi-offline{margin:0;background:#f4f8fa}
 #atlas-bi-demo .enginePreview tr>:last-child{text-align:right;font-variant-numeric:tabular-nums}
 #atlas-bi-demo .enginePreview button{margin:18px auto 6px;background:#006e65;color:white;padding:11px 18px;font-size:16px}
 #atlas-bi-demo .enginePreview small{display:block;color:#475f72;font-size:13px}
+
+.toolbar{flex-wrap:wrap}.toolbar label{font-weight:600}.toolbar select{font:inherit;padding:.35rem;color:inherit;background:white;border:1px solid #aac6cb;border-radius:4px}

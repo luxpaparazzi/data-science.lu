@@ -60,8 +60,11 @@ Deno.test("publishing demo and related topics embed the clinic viewer and preser
   const related = found.filter((item) => item.benchmark_link);
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
-    has(output, link(item.benchmark_link.target, item.benchmark_link.label));
-    checkInlineViewer(output, item.benchmark_link.viewer);
+    const related = item.benchmark_link;
+    has(output, `data-viewer="/${related.viewer}"`);
+    has(output, esc(related.summary));
+    if (output.includes("<a ") || output.includes(" · <details")) throw new Error("Redundant related benchmark prompt");
+    if (!item.inline_links.some((r: any) => r.target === related.target && r.text === related.label)) throw new Error("Missing contextual methodology link");
     if (!(await Deno.stat(`assets/data_atlas/${item.benchmark_link.viewer}`)).isFile) throw new Error("Missing benchmark viewer");
   }
   if (benchmarkMarkup({}, link) !== "") throw new Error("Unexpected empty topic output");

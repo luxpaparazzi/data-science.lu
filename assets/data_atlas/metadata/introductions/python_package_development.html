@@ -2,7 +2,8 @@
 <small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
 <p>An import from the project directory can accidentally use local source files. Test the installed distribution before publishing.</p>
 <p>For a randomised function, test properties that the result must satisfy. A <a href="https://www.data-science.lu/data-atlas/sampling_methods/">sample without replacement</a> must contain unique row identifiers. Also test what happens when the request exceeds the available rows.</p>
-<p>A <a href="https://www.data-science.lu/data-atlas/python-further/#python-further--environments">virtual environment</a> isolates a project’s dependencies.</p>
+<p>A virtual environment isolates a project’s dependencies.</p>
 <p>Testing the installed wheel in a clean environment outside the source directory reveals packaging errors. The imported module’s __file__ path should point into that environment, and a known input should give the expected result.</p>
+<p>A unit test checks a percentage calculation. An integration test reads and joins two files. A previously duplicated municipality makes a useful regression case for the join.</p>
+<p>A package exposes mean_days. It should return 4 for stays of 2, 4 and 6 days and reject an empty sample. Install the built wheel in a clean environment. From a different directory, import the public function and run both checks. A test inside the project directory might load local source files. This test checks the installed package.</p>
 
-<details class="caseFold"><summary>Examples · Packaging a reusable summary function</summary><p>The final test is whether the installed package works away from the source directory.</p><p>Build a wheel, install it in a clean virtual environment and start Python in a different folder. Import the function by its public name and run a known input. A successful import in the project directory alone could be loading the source files.</p><p>Keep the distribution name, import name and supported Python versions explicit. Declare the dependencies needed at runtime and keep credentials out of the release.</p></details>

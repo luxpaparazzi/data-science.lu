@@ -107,7 +107,7 @@ function openData(i,empty=false){
  $('topic').textContent=({g:'Graphic Walker · JavaScript',p:'Perspective · WebAssembly',h:'Huey · DuckDB-Wasm'})[mode]
  try{const u=new URL(location.href);u.searchParams.set('tool',keys[mode]);u.searchParams.set('dataset',i);history.replaceState(history.state,'',u)}catch{}
  index=i;const d=tables[i];active={...d,empty}
- root.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===mode)))
+ root.querySelector('#editorChoice').value=mode
  $('activeEditor').textContent=$('topic').textContent+' · '+d.title+' · '+d.origin
  $('name').textContent=d.title+' · '+d.origin;$('size').textContent=fmt(d.rows.length)+' rows'
  const exercise={
@@ -149,7 +149,7 @@ function openData(i,empty=false){
  $('state').textContent='Loading…';$('wait').hidden=false;$('wait').textContent='Opening '+names[mode]+'…'
  clearTimeout(timer);timer=setTimeout(()=>failure('The editor did not start in 45 seconds'),45000);launch(mode,d).catch(e=>failure(e.message))
 }
-root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.k){mode=b.dataset.k;openData(index)}})
+root.querySelector('#editorChoice').onchange=e=>{mode=e.target.value;openData(index)}
 $('biSearch').oninput=$('chooser').onchange=render
 const expand=root.querySelector('[data-bi-action="expand"]')
 function focusEditor(on){
@@ -169,7 +169,7 @@ for(const button of root.querySelectorAll('[data-bi-action]')){
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&root.classList.contains('focus'))focusEditor(false)
 })
-const readyControls=root.querySelectorAll('[data-k],[data-bi-action="rows"],[data-bi-action="pick"],[data-bi-action="checks"]')
+const readyControls=root.querySelectorAll('#editorChoice,[data-bi-action="rows"],[data-bi-action="pick"],[data-bi-action="checks"]')
 readyControls.forEach(b=>b.disabled=true)
 ;(async()=>{
  tables=JSON.parse(await (await raw('tables')).text());$('lic').textContent=await (await raw('lic')).text()

@@ -15,7 +15,12 @@ $engine
       The map shows one year. The model comparison can pool three test years.
       Classification always uses all 300 test forecasts.
     </p>
-    <div class="sections" role="group" aria-label="Analyses">
+    <label class="analysisChoice">Analysis <select id="analysisChoice">
+      <option value="forecast">Model errors</option>
+      <option value="groups">Clustering</option>
+      <option value="size">Correlation</option>
+      <option value="risk">Classification</option>
+    </select></label><div class="sections" hidden>
       <button value="forecast">Model errors</button>
       <button value="groups">Clustering</button>
       <button value="size">Correlation</button>

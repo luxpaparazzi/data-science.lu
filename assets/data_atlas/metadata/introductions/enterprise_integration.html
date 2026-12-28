@@ -1,5 +1,6 @@
 <h1>Enterprise Integration and Authentication</h1>
 
 <p>A hidden control cannot enforce access. No response should contain a record outside the requesting user’s permissions.</p>
+<p>Keycloak can identify the signed-in user and supply roles. The application still has to enforce which records each role may access.</p>
 
-<details class="caseFold"><summary>Examples · Comparing an owner’s access with a studio manager’s</summary><p>Sign-in establishes identity. The reporting service must also decide which rows the user can receive.</p><p>Compare the owner’s €900 in revenue with the North manager’s €300. After switching accounts, try the same direct link, cached view and export. Verify that no South rows reach the restricted account.</p><p>Now remove the test account from the North managers’ group and sign in again. Check the report and export to confirm the account has lost access to North’s rows.</p><p>Limit the allowed host sites, keep access tokens short-lived and check permissions on each request. A hidden filter alone cannot enforce access.</p></details>
+<details class="caseFold"><summary>Examples · Comparing an owner’s access with a studio manager’s</summary><p>A report owner can see €900 across both studio branches. A North manager can see €300.</p><p>In a test environment, open the report as the owner, then repeat as the manager. Withdraw the manager’s access and check again.</p><p>The expected results are €900, €300 and denial. Repeat for exports to check whether the same permissions apply there.</p></details>

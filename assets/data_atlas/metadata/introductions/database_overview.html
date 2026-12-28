@@ -2,5 +2,6 @@
 <small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
 <p>Updating a record can erase the previous value. To report on changes, save the events as they occur or retain <a href="https://www.data-science.lu/data-atlas/historical_data_change_management/">dated versions of the record</a>.</p>
 <p>A copy of the latest records can help a service recover from a failure. It may still lack the history a report needs. Two changes between daily snapshots can leave the end-of-day value exactly where it started.</p>
+<p>Full-text search can rank documents by matches to indexed terms. It differs from looking up an exact identifier, where there should be just one match.</p>
+<p>Alex books the morning slot, cancels it and Sam books it again. The current record shows one occupied slot and no vacancy, while the history records two bookings and one cancellation. The clinic needs the event history to count cancellations even on a fully booked morning.</p>
 
-<details class="caseFold"><summary>Examples · Can a fully booked clinic still have cancellations?</summary><p>At the end of the morning the slot is booked. The event history also shows one cancellation. Counting free slots would miss it entirely.</p></details>

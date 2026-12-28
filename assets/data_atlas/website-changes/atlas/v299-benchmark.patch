@@ -1,0 +1,11 @@
+--- a/atlas/runtime/atlas-benchmark.js
++++ b/atlas/runtime/atlas-benchmark.js
+@@ -83,7 +83,7 @@
+   const sections = [];
+   const related = topic.benchmark_link;
+   if (related) {
+-    sections.push(`<div class="atlas-benchmark-related">${topicLink(related.target, related.label)} · <details class="atlasBenchmark" data-viewer="/${related.viewer}"><summary>Interactive benchmark — Three million simulated visits</summary></details></div>`);
++    sections.push(`<div class="atlas-benchmark-related"><details class="fold atlasBenchmark" data-viewer="/${related.viewer}"><summary>${esc(related.summary)}</summary><p>${esc(related.explanation)}</p></details></div>`);
+   }
+   const b = topic.benchmark;
+   if (b) {

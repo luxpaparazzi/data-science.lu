@@ -21,10 +21,10 @@ for(const page of pages.values()){
  if(page.examples?.length)view.code(page,(entry,index)=>{assert.equal(page.examples[index],entry);examples++;return ''});
 }
 assert.equal(pages.size,221);
-assert.equal(stories,15);
-assert.equal(examples,441);
+assert.equal(stories,71);
+assert.equal(examples,462);
 assert.equal(html.match(/class="more atlasEnding/g).length,14);
-assert.equal(html.match(/<article /g).length,174);
+assert.equal(html.match(/<article /g).length,69);
 assert.equal(new Set([...html.matchAll(/<tr id="([^"]+)"/g)].map(m=>m[1])).size,188);
 assert.doesNotMatch(html,/undefined|href="#|<details open/);
 console.log('Static chapter endings, narratives, routes and example indices OK');

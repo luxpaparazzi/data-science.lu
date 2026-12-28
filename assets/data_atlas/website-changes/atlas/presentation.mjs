@@ -8,8 +8,8 @@ export function presentationFor(catalog, resolveTopic, resolveDemo = page=>page.
   code(page,renderSnippet){
    return globalThis.groupAtlasExamples(catalog,page).map(group=>{
     const label=group.label.replaceAll('&','&amp;').replaceAll('<','&lt;');
-    return '<details class="fold exampleCode" data-section="'+group.section+'"><summary>'+label+'</summary>'+
-     group.list.map(({e,k})=>renderSnippet(e,k,group)).join('')+'</details>';
+    return '<details class="fold exampleCode" data-section="'+group.section+'"'+(group.list.every(({e})=>e.visibility)?' hidden':'')+'><summary>'+label+'</summary>'+
+     group.list.map(({e,k})=>e.visibility==='project-or-direct'?'<div class="directSample" hidden>'+renderSnippet(e,k,group)+'</div>':renderSnippet(e,k,group)).join('')+'</details>';
    }).join('');
   }
  };

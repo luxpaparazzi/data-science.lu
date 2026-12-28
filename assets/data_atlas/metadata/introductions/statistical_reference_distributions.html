@@ -3,4 +3,5 @@
 <p>Why does one cutoff use the 97.5th percentile and the others use the 95th?</p>
 <p>A two-sided 5% test splits the error probability equally between the tails. For eight independent normal observations, estimating the population SD leaves seven degrees of freedom. The 2.5th and 97.5th percentiles are −2.365 and +2.365.</p>
 <p>In the two other examples, large discrepancies count against the null. The <a href="https://www.data-science.lu/data-atlas/chi_square_tests/">2 × 2 independence test</a> uses one degree of freedom. <a href="https://www.data-science.lu/data-atlas/anova/">ANOVA</a> with three groups and twelve observations uses two and nine.</p>
+<p>A two-sided t-test on eight independent observations allows a total of 5% in the rejection regions. Splitting that allowance equally leaves 2.5% above the upper cutoff, so it lies at the 97.5th percentile. An upper-tail chi-square test puts all 5% above its cutoff and uses the 95th percentile.</p>
 

@@ -5,7 +5,8 @@
 <p>For a server query, check the <a href="https://www.data-science.lu/data-atlas/automated_reporting/">last successful source refresh</a> and when the service replaces cached answers. A live connection to an imported model can only see the last version loaded into that model.</p>
 <p>When a published file changes, use a versioned file name or a suitable cache policy so readers receive the new version.</p>
 <p>A year selector changes the report’s filter state. Each dependent view must read that same year.</p>
-<p>A report’s <a href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--freshness">data cut-off</a> can precede its refresh time.</p>
+<p>A report’s data cut-off can precede its refresh time.</p>
+<p>A saved dashboard contains population figures for 2025 and 2026. Switching years changes the displayed total from 681,973 to 690,959 using the downloaded records. A correction to the original source will appear only after the dashboard receives updated data.</p>
+<p>Embedding a report adds display work after the query. The <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">benchmark method</a> distinguishes a browser update from an initial page load.</p>
 
-<details class="caseFold"><summary>Examples · Changing the year on the Luxembourg Population dashboard</summary><p>If the dashboard queried a server instead, a new request could retrieve the correction as soon as the source and any cached result were up to date.</p></details>
 <details class="fold demoCase"><summary>Examples · Luxembourg population</summary><p class="demoContext">The <a href="https://www.data-science.lu/demos/luxembourg-population/?view=result#present">population report</a> and <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?view=result#present">forecast report</a> illustrate which views remain available in the published documents.</p></details>

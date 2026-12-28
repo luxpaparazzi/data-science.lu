@@ -327,3 +327,5 @@ nav button.on { background: #007069; color: #fff; }
   }
   #activate { min-height: 34px; }
 }
+
+#tabs button{background:transparent;color:#194358;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.4rem .6rem}#tabs button:is(.on,.active,[aria-selected=true],[aria-pressed=true],[aria-current=true]){color:#006d65;border-color:currentColor}

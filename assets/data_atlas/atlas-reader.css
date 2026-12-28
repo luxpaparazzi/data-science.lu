@@ -763,14 +763,7 @@ nav a:hover{background:#edf7f7}nav a{overflow-wrap:anywhere}
 #content .benchCard .bLinks{gap:.55rem 1.15rem;align-items:baseline}
 #content .benchCard .bLinks>a,#content .relatedBench .studyLinks a{color:#006962;font-weight:600;text-decoration:underline;text-underline-offset:.18rem;padding:.2rem 0;background:none;border:0;overflow-wrap:anywhere}
 #content .benchCard .bLinks>a:hover{color:#12354c}
-#content details.atlasBenchmark{display:block;width:100%;min-width:0;flex:1 0 100%;margin:.85rem 0;padding:0;border:1px solid #c3dedb;border-radius:.42rem;background:white;color:#15394f;font-style:normal}
-#content details.atlasBenchmark>summary{display:flex;align-items:center;gap:.7em;list-style:none;padding:.78rem .98rem;cursor:pointer;background:#e4f4f1;color:#075e59;font-size:1rem;font-weight:650;line-height:1.45;border-radius:.36rem;overflow-wrap:anywhere}
-#content details.atlasBenchmark>summary:hover{background:#d6eeeb}
-#content details.atlasBenchmark>summary:focus-visible{outline:2px solid #007069;outline-offset:-3px}
 #content details.atlasBenchmark iframe{display:block;width:100%;height:72vh;border:0}
-#content details.atlasBenchmark>summary::-webkit-details-marker{display:none}
-#content details.atlasBenchmark>summary::before{content:"";flex:none;width:.44em;height:.44em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
-#content details.atlasBenchmark[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
 
 #content .claims>div{padding:1em 1.15em .25em;background:#f6fafb;color:#163849}
 #content .claims>div>strong{font-size:1.08em}
@@ -1177,3 +1170,10 @@ atlas-plot-gallery:focus-visible{outline:2px solid #00766c;outline-offset:1px}
 @media(max-width:600px){#content .atlasEnding .nextstudy article.recapTopic{margin-left:0}#content .caseRates>div{font-size:.8rem}#content .atlasEnding .nextstudy .studyGroup{font-size:1.14rem}}
 #content .exampleCode,#content .exampleCode .splitControls,#content .exampleCode .plotBack a{font-style:normal}
 #content .exampleCode .plotBack a{font-size:.87rem;font-weight:400}
+
+#content .compactStage{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}
+#content .compactStage select,#content .compactStage button{background:white;color:#17445b;border:1px solid #b8ced5;border-radius:4px;padding:.4rem .65rem;font:inherit}
+#content .compactStage button[aria-disabled=true]{opacity:.48}
+#content .quietCode{font-size:.92rem;margin:.5rem 0}
+#content details.atlasBenchmark>p{margin:.75rem 1rem}
+#content .relatedBench{width:100%;margin:0;padding:0}

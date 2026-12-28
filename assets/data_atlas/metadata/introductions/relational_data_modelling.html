@@ -3,7 +3,8 @@
 <p>Define what counts as a duplicate before choosing a key. A generated ID makes each row unique, but the same event can still appear twice.</p>
 <p>A candidate key is a minimal set of columns guaranteed to distinguish rows. A query can reveal duplicates or missing values in the current data. Check the rules that govern future records before declaring a key.</p>
 <p>Keep each shared description in one table. Other tables refer to it by key. A join retrieves the description when needed, so a correction requires one edit.</p>
-<p><a href="https://www.data-science.lu/data-atlas/data-modelling-further/#data-modelling-further--functional-dependencies-and-candidate-keys">Functional dependencies</a> help identify which columns can uniquely determine a row.</p>
+<p>Functional dependencies help identify which columns can uniquely determine a row.</p>
 <p><a href="https://www.data-science.lu/data-atlas/data-modelling-further/#data-modelling-further--normalisation">Normalisation</a> reduces the need to update the same fact in several places.</p>
+<p>A department code determines its name if one code always identifies one department name. This functional dependency can hold even when the code repeats across employees.</p>
+<p>Orders 101, 102 and 103 each have a line 1, and order 101 also has a line 2. A second line 1 for order 101 would repeat the pair (101, 1) even if the database assigned a new row ID. A uniqueness rule on the pair blocks the duplicate.</p>
 
-<details class="caseFold"><summary>Examples · Why three orders need four order lines</summary><p>The composite key blocks a second line 1 on order 101. If you switch to a generated ID, keep a uniqueness constraint on the order and line pair. Store the name of product P1 once so a single edit corrects both orders that reference it.</p></details>

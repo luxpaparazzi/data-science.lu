@@ -8,6 +8,7 @@
 <p>Recursive   ŷₜ₊₂ = f(ŷₜ₊₁, yₜ, …) · Direct   ŷₜ₊₂ = f₂(yₜ, yₜ₋₁, …). If a recursive one-step model is f(x) = 0.8x + 10, starting from 100 gives 90 and then 82. Supplying the actual next value of 95 instead gives 86, a revised forecast.</p>
 <p>When comparing methods, keep the <a href="https://www.data-science.lu/data-atlas/temporal_backtesting/">same origins and horizons</a>. A two-step recursive forecast cannot use the observed first-step outcome.</p>
 <p>For the Luxembourg study, several municipalities supply training rows for a shared growth model. Testing future years measures performance for those municipalities. New municipalities require a different test.</p>
-<p><a href="https://www.data-science.lu/data-atlas/data-analysis-further/#data-analysis-further--hierarchical-forecasting-and-reconciliation">Forecast reconciliation</a> keeps regional predictions consistent with their national total.</p>
+<p><a href="https://www.data-science.lu/data-atlas/time_series_anomalies/#data-analysis-further--hierarchical-forecasting-and-reconciliation">Forecast reconciliation</a> keeps regional predictions consistent with their national total.</p>
+<p>A model multiplies the latest value by 0.8 and adds 10. Starting at 100, it predicts 90 and then 82. Suppose the first outcome is 95. Updating with that observation gives 86 for the second period. The original two-step forecast remains 82. The 86 is a revised forecast issued one period later.</p>
 
 <p class="demoContext">In the <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=7#analyse">population forecast</a>, the target is next year’s growth rate. The forecast can use only information available at the time.</p>

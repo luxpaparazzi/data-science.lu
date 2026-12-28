@@ -1,7 +1,8 @@
 <h1>Modern Data Stacks</h1>
 
 <p>Follow one stack from <a href="https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/">ingestion</a> to reporting, then compare the tools at each layer. Storage holds the data, a query engine reads it, and the <a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/">reporting model</a> determines how the result is calculated.</p>
-<p>A <a href="https://www.data-science.lu/data-atlas/data-engineering-further/#data-engineering-further--data-mesh-architecture">data mesh</a> assigns responsibility for published datasets to domain teams.</p>
+<p>A data mesh assigns responsibility for published datasets to domain teams.</p>
 <p>A <a href="https://www.data-science.lu/data-atlas/data-engineering-further/#data-engineering-further--data-contracts">data contract</a> records which fields and guarantees downstream users can rely on.</p>
+<p>In a data mesh, a domain team owns a data product. An explicit owner for a shared identifier makes clear who fixes a late or incompatible delivery.</p>
+<p>Two reporting systems start with the same 1,002 discharge rows and remove two exact duplicates. Each should show 120 returns in 1,000 stays overall and 55 in 500 after filtering to Ward A. If both agree on 12% overall but disagree on the ward’s 11%, compare which stays each filter includes.</p>
 
-<details class="caseFold"><summary>Examples · Check that two stacks produce the same result</summary><p>If the two totals differ, compare the input files, the accepted record IDs and then the filter rules. Stop at the first difference.</p></details>

@@ -8,4 +8,5 @@
 <p>ℓₜ = ℓₜ₋₁ + α(yₜ − ℓₜ₋₁). Starting at 100 with an observation of 120, α = 0.2 updates the level to 104. With α = 0.8 it reaches 116. If the next observation is 100, both levels return to 103.2.</p>
 <p>A larger α reacts faster in both directions. A smoother fitted curve can still yield worse forecasts after a persistent change.</p>
 <p>For a sudden surge in orders, a responsive setting may reduce underestimation if the surge persists. Compare errors following isolated spikes and sustained changes separately.</p>
+<p>Starting from 100, a reading of 120 moves a smoothed level to 104 with α = 0.2 and to 116 with α = 0.8. A next reading of 100 takes both to 103.2. A second 120 takes them to 107.2 and 119.2. A larger smoothing weight responds faster to sustained change and reacts more to a temporary spike.</p>
 

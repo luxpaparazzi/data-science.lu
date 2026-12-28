@@ -4,4 +4,5 @@
 <p>Start with scan_csv when a file feeds several operations. Polars can move filters and <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">column selection</a> towards the scan. Use an eager DataFrame when you need the intermediate rows immediately.</p>
 <p>The plan below needs year for filtering, canton for grouping and residents for the sum. Reading three fields from a CSV still involves parsing rows. The plan alone cannot tell you how many bytes the operation saves.</p>
 <p>To check whether the optimisation changes the result, compare all twelve canton totals with those from the same calculation in Pandas.</p>
+<p>The annual file contains five columns. A report needs 2026 population totals by canton. The query plan uses year, canton and residents. Collecting the result yields twelve canton totals that add up to 690,959. The plan shows which columns the query needs. Compare the returned total with the published figure to check the calculation.</p>
 

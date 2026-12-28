@@ -1,6 +1,6 @@
 <h1>Comparing Two Means</h1>
 
 <p>Pairing must follow from the <a href="https://www.data-science.lu/data-atlas/experimental_design/">study design</a>. Aligning two unrelated samples by row can give a misleading <a href="https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/">standard error</a>.</p>
-<p><a href="https://www.data-science.lu/data-atlas/stat-further/#stat-further--jasp">JASP</a> offers classical and Bayesian comparisons of two means.</p>
+<p>JASP offers classical and Bayesian comparisons of two means.</p>
+<p>JASP offers paired and independent comparisons. Two readings per participant call for analysing paired differences when the same people contribute both measurements.</p>
 
-<details class="caseFold"><summary>Examples · The same values analysed as independent groups and pairs</summary><p>For two independent groups, Welch’s test uses both sample variances. It gives a standard error of 2.097 days and a two-sided p-value of 0.438.</p><p>Suppose four participants were measured twice. Match the first column with participant P1, the second with P2, then P3 and P4. Their differences are 1, 2, 1 and 3 days. The standard error of paired differences is about 0.479 days, giving p ≈ 0.035. This analysis requires genuine matching by design.</p><p>In both designs, the mean for B is 1.75 days higher than the mean for A. Report the difference with a confidence interval calculated for the study design.</p></details>

@@ -2,7 +2,9 @@
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>A fast-forward moves a branch name along the same line of history. A merge commit can combine two diverging histories and records both parent commits.</p>
 <p>A merge preserves both branch histories. Rebasing private work replays those changes on a new base and produces new commit IDs. Check the resulting files and run the same tests either way.</p>
-<p>Review shared changes on the hosting platform. Integrate the branch, run the checks and <a href="https://www.data-science.lu/data-atlas/git-further/#git-further--git-tags-and-releases">tag the verified revision</a>. Avoid rewriting history that collaborators already use. For repeatable deployment, the container examples follow the release checks.</p>
+<p>Review shared changes on the hosting platform. Integrate the branch, run the checks and <a href="https://www.data-science.lu/data-atlas/git_fundamentals/">tag the verified revision</a>. Avoid rewriting history that collaborators already use. For repeatable deployment, the container examples follow the release checks.</p>
 <p><a href="https://www.data-science.lu/data-atlas/git-further/#git-further--continuous-integration-ci">Continuous integration</a> reruns checks when a change is proposed.</p>
-<p><a href="https://www.data-science.lu/data-atlas/git-further/#git-further--software-tests">Regression tests</a> protect behaviour that an earlier change fixed.</p>
+<p><a href="https://www.data-science.lu/data-atlas/python_package_development/">Regression tests</a> protect behaviour that an earlier change fixed.</p>
+<p>A continuous integration workflow can run a row-count check on each proposed change. Passing that check does not itself publish the report.</p>
+<p>Suppose one branch updates the calculation to 2026 while another edits a caption still referring to 2025. Git can merge the changes cleanly. The report could then label the 2026 total of 690,959 as a 2025 result. Compare the caption with the query year. The 2025 total should be 681,973.</p>
 

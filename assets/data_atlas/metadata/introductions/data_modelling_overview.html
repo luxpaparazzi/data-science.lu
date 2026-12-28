@@ -3,5 +3,5 @@
 <p>Before and after a join, compare the number of records, distinct identifiers and relevant totals. An increase can be expected, but it should follow from the intended relationship.</p>
 <p>Define what each row represents and which keys connect the tables.</p>
 <p>Here, modelling means organising data into records, keys and relationships. Analysts can use those records to fit a <a href="https://www.data-science.lu/data-atlas/statistical_modelling_intro/">statistical model</a> or train a <a href="https://www.data-science.lu/data-atlas/ds_machine_learning/">machine learning model</a>.</p>
+<p>Suppose order 101 has two product lines and a single €6 delivery fee. Joining the order to its lines puts €6 on each row, so summing the joined column gives €12. Count the delivery fee once per order to recover the actual €6 charge.</p>
 
-<details class="caseFold"><summary>Examples · Counting customers, orders and individual order lines</summary><p>Summing an order-level delivery charge after joining to lines can count it several times. Check what each row represents before summing.</p></details>

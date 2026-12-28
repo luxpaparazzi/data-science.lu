@@ -334,6 +334,11 @@ async function draw() {
     if (mine !== ticket || !results) return;
   }
   el('cluster').replaceChildren(dot(p), p.cluster);
+  const picker = document.getElementById('analysisChoice');
+  if (picker) {
+    picker.value = topic;
+    picker.onchange = () => document.querySelector('.sections button[value="'+picker.value+'"]').click();
+  }
   for (const btn of document.querySelectorAll('.sections button')) {
     btn.setAttribute('aria-pressed', String(btn.value === topic));
     el(btn.value).hidden = btn.value !== topic;

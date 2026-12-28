@@ -8,4 +8,5 @@
 <p>yₜ = 0.8 yₜ₋₁ + εₜ. With zero conditional mean innovations, a current value of 10 implies a next-step expectation of 8. Two steps ahead the expectation is 6.4. The influence of that starting value decays as 0.8 raised to the horizon.</p>
 <p>Shuffling the series preserves the observed distribution of individual values but disrupts <a href="https://www.data-science.lu/data-atlas/autocorrelation_pacf/">lag relationships</a>. A histogram alone cannot diagnose persistence.</p>
 <p>After an interruption, a backlog may take several days to clear. Persistence in daily counts affects how quickly a staffing forecast should return to its usual level.</p>
+<p>Start two zero-intercept AR(1) processes at 10 with mean-zero innovations. With a coefficient of 0.8 the first two expected values are 8 and 6.4. With −0.8 they are −8 and 6.4. Both responses decay at the same rate. The negative coefficient makes the expected response alternate in sign.</p>
 

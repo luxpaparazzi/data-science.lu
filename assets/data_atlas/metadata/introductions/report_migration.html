@@ -2,6 +2,7 @@
 
 <p>A matching overall total can conceal a <a href="https://www.data-science.lu/data-atlas/dimensions_measures_calculation_context/">wrong subtotal</a> or <a href="https://www.data-science.lu/data-atlas/bi_governance_security/">unauthorised detail</a>. Test each selection and role separately.</p>
 <p>List each page that embeds the report. Record which filters it passes to the report and which rows each role may see. Repeat those checks on every page after migration.</p>
-<p><a href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--reconcile">Report acceptance tests</a> compare totals and permissions before switching systems.</p>
+<p>Report acceptance tests compare totals and permissions before switching systems.</p>
+<p>A container image packages the report environment. Running the image still requires access to the matching data snapshot.</p>
 
-<details class="caseFold"><summary>Examples · Reconciling a migrated report with its source</summary><p>Before switching reports, compare the same extract, date, role, branch and measure in both versions.</p><p>In the clinic example, verify the 26.5-minute overall mean and the 30-minute mean at B. Check filters, subtotals, exports and drill-through records for each authorised role.</p><p>Keep the previous version available during rollout. If an unauthorised row appears or a fixed total changes without explanation, restore the previous route, investigate the difference and repeat the acceptance checks.</p></details>
+<details class="caseFold"><summary>Examples · Reconciling a migrated report with its source</summary><p>Both clinic dashboards show an average wait of 26.5 minutes overall and 30 minutes at clinic B.</p><p>Suppose the new dashboard still shows 30 after selecting April. The 16 April visits at B average 38 minutes.</p><p>Hold the release and inspect the filtered records. A correct overall mean can hide a broken month filter.</p></details>

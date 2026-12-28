@@ -9,4 +9,5 @@
 <p>Run a cutoff test. Replace every observation released after June with missing values and recompute the August inputs. They should remain identical.</p>
 <p>For a staffing plan prepared two months ahead, a published holiday schedule can be used. Actual absence counts for the target month would leak future information.</p>
 <p>In <a href="https://www.data-science.lu/data-atlas/time_series_anomalies/#time_series_regression">time series regression</a>, each predictor must be available at the forecast date.</p>
+<p>A forecast for August is issued at the end of June. April, May and June recorded 130, 140 and 150. Their mean is 140. Using the three months immediately before August would include July. Even once July is known, it must stay out of any replay of the June forecast.</p>
 

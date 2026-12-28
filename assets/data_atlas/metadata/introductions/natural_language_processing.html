@@ -4,5 +4,7 @@
 <p>Both messages contain “train”. With unsmoothed inverse document frequency that shared word gets zero weight. “Late” and “full” distinguish the two messages.</p>
 <p>A count of “coach” is the same in “train coach” and “football coach”. Surrounding tokens distinguish a carriage from an instructor. Attention lets the representation of “coach” use these clues.</p>
 <p>Tokenisation splits text into units such as words or punctuation. Splitting only at spaces keeps punctuation attached. <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/">Apply the same rules to training and incoming text</a>. Term frequency–inverse document frequency (TF–IDF) weights the resulting terms using their frequency in a document and their rarity across documents.</p>
-<p><a href="https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--naive-bayes-classification">Naive Bayes</a> combines word evidence under a conditional independence assumption.</p>
+<p>Naive Bayes combines word evidence under a conditional independence assumption.</p>
+<p>Multinomial naive Bayes combines word counts with class frequencies. Its conditional independence assumption can make repeated, related terms count as stronger evidence than they deserve.</p>
+<p>The messages “train late” and “train full” each contain the word “train”. With the unsmoothed formula shown here, “train” receives a weight of ln(2 ÷ 2) = 0 and “late” receives ln(2 ÷ 1) ≈ 0.693. The rarer word helps distinguish the messages, though library defaults can assign different weights.</p>
 

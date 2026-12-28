@@ -4,5 +4,7 @@
 <p>Edit a file, stage it and make a second edit. Run git diff to see the second edit in the working tree. Run git diff --cached to see the first edit queued for the next commit.</p>
 <p>A local commit is still on one device. Push reviewed revisions to a suitable remote for collaboration. Exclude credentials and generated data that should stay private.</p>
 <p>Before <a href="https://www.data-science.lu/data-atlas/git_intermediate/">merging branches</a>, check whether a collaborator has changed the same lines.</p>
-<p>A <a href="https://www.data-science.lu/data-atlas/git-further/#git-further--git-tags-and-releases">release tag</a> identifies the commit behind a published result.</p>
+<p>A release tag identifies the commit behind a published result.</p>
+<p>A release tag identifies the code revision. Recreating a published result also requires the input edition and the environment.</p>
+<p>A report originally shows 2024. Change it to 2025 and stage the file. Then edit it to 2026 without staging again. The staged diff shows 2024 changing to 2025. The working diff shows 2025 changing to 2026. A normal commit records 2025. The edit to 2026 stays in the working tree.</p>
 

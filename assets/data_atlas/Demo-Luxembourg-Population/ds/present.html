@@ -285,7 +285,12 @@ body, button, select {
       The map shows one year. The model comparison can pool three test years.
       Classification always uses all 300 test forecasts.
     </p>
-    <div class="sections" role="group" aria-label="Analyses">
+    <label class="analysisChoice">Analysis <select id="analysisChoice">
+      <option value="forecast">Model errors</option>
+      <option value="groups">Clustering</option>
+      <option value="size">Correlation</option>
+      <option value="risk">Classification</option>
+    </select></label><div class="sections" hidden>
       <button value="forecast">Model errors</button>
       <button value="groups">Clustering</button>
       <button value="size">Correlation</button>
@@ -915,6 +920,11 @@ async function draw() {
     if (mine !== ticket || !results) return;
   }
   el('cluster').replaceChildren(dot(p), p.cluster);
+  const picker = document.getElementById('analysisChoice');
+  if (picker) {
+    picker.value = topic;
+    picker.onchange = () => document.querySelector('.sections button[value="'+picker.value+'"]').click();
+  }
   for (const btn of document.querySelectorAll('.sections button')) {
     btn.setAttribute('aria-pressed', String(btn.value === topic));
     el(btn.value).hidden = btn.value !== topic;

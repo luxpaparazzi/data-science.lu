@@ -6,7 +6,8 @@
 <p>To look for patterns involving several conditions at once, search for <a href="https://www.data-science.lu/data-atlas/data_mining/">recurring combinations</a> and verify them on independent data.</p>
 <p>An unusually long stay, such as 20 days, can be genuine. Check the original record and unit before deciding whether to exclude it.</p>
 <p>A dataset of surviving firms can hide <a href="https://www.data-science.lu/data-atlas/data-preparation-further/#data-preparation-further--survivorship-and-self-selection-bias">selection bias</a> before any chart is drawn.</p>
-<p><a href="https://www.data-science.lu/data-atlas/data-preparation-further/#data-preparation-further--automated-data-profiling">Automated profiling</a> flags unusual ranges for closer inspection.</p>
+<p>Automated profiling flags unusual ranges for closer inspection.</p>
+<p>An automated profile can reveal a sudden increase in missing codes. Only checking the source definition can establish whether the change is an error.</p>
+<p>Six verified hospital stays lasted 2, 3, 4, 5, 6 and 20 days. The median is 4.5 days and the mean is about 6.7 days because one stay accounts for half of all 40 bed-days. The median describes a typical visit, while planning bed capacity must also account for long stays.</p>
 
 <p class="demoContext">A municipality can appear exceptional in counts and ordinary in rates. The <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=size#compare-js">population comparison</a> shows both measures.</p>
-<details class="caseFold"><summary>Examples · Should a 20-day hospital stay be removed?</summary><p>The box plot marks 20 as unusually high. If the values are days in hospital, check the admission date, discharge date and visit identifier before changing the record.</p><p>A duplicate visit and a genuine long stay can occur together. Remove a confirmed copy, retain the valid stay and compare the mean and median to see how strongly the long stay affects the summary.</p></details>

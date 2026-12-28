@@ -4,6 +4,6 @@
 <p>For a classification decision, the <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/">cutoff</a> determines which probabilities become positive labels. A useful cutoff depends on the consequences of missed events and false alarms.</p>
 <p>A <a href="https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--support-vector-machines-svms">support vector machine</a> learns a boundary by maximising a margin subject to constraints.</p>
 <p>A <a href="https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--recommender-systems">recommender</a> retrieves candidates before a model scores them.</p>
-<p>In <a href="https://www.data-science.lu/data-atlas/machine-learning-further/#machine-learning-further--business">personalised ranking</a>, a model score determines the order in which candidates appear.</p>
+<p>In personalised ranking, a model score determines the order in which candidates appear.</p>
+<p>Suppose a model predicts a five-day stay at admission and the patient leaves after seven days. At discharge a second model flags a possible return within 30 days, but the patient never returns during that period. The first error is two days and the second is a false alarm.</p>
 
-<details class="caseFold"><summary>Examples · Predicting a return or the length of a stay</summary><p>The same record can support different prediction tasks. Define the outcome and the prediction time before deciding how to score a model.</p></details>

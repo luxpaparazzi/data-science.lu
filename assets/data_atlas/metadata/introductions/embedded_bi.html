@@ -1,8 +1,9 @@
 <h1>Embedded Business Intelligence</h1>
 
 <p>Embedded reporting displays a report inside another application. The host selects the report and its initial filters. The reporting service enforces permissions. Clearing a branch filter may broaden the view only within the records the reader can access.</p>
-<p><a href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--audiences">Publishing one measure to different audiences</a> requires checking both definitions and access rights.</p>
-<p><a href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--keycloak">Keycloak</a> issues identity tokens.</p>
-<p><a href="https://www.data-science.lu/data-atlas/publishing-further/#publishing-further--reconcile">Report acceptance tests</a> compare totals and permissions before switching systems.</p>
+<p>Publishing one measure to different audiences requires checking both definitions and access rights.</p>
+<p><a href="https://www.data-science.lu/data-atlas/enterprise_integration/">Keycloak</a> issues identity tokens.</p>
+<p><a href="https://www.data-science.lu/data-atlas/report_migration/">Report acceptance tests</a> compare totals and permissions before switching systems.</p>
+<p>A public embed exposes the report to anyone with access to the link. A restricted report must check permissions even when embedded in an authenticated site.</p>
 
-<details class="caseFold"><summary>Examples · Comparing studio occupancy with and without a filter</summary><p>Try clearing the branch selection. Authorised access must remain the same in both views.</p></details>
+<details class="caseFold"><summary>Examples · Comparing studio occupancy with and without a filter</summary><p>A North manager opens the studio report directly and inside the company portal. The account is restricted to North.</p><p>Clearing the visible filter should still show 30 of 50 places sold, or 60%, in both views.</p><p>Seeing the combined 90 of 125, or 72%, in the embedded view would warrant checking which rows the service returned.</p></details>

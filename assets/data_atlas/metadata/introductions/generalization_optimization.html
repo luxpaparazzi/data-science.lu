@@ -8,5 +8,8 @@
 <p>Hyperparameter tuning compares settings such as the learning rate or <a href="https://www.data-science.lu/data-atlas/decision_trees_ensemble/">tree depth</a>. Manual search tests chosen settings. Grid search tests every listed combination. Random search samples candidates. Bayesian optimisation uses earlier evaluations to guide the next trial.</p>
 <p>For a fair comparison, fix the validation folds, score and evaluation budget in advance. Count one model fit per candidate per fold. Report any final refit separately. Automated model comparison uses the same validation rules.</p>
 <p>The cost of each type of error informs the <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/">classification threshold</a>.</p>
+<p>Elastic net combines the penalties used by ridge and lasso. Validation folds select their mixture and overall strength before the final test.</p>
+<p>Individual conditional expectation curves vary one input for each record. Opposite responses can cancel in the average, and some constructed combinations may be unrealistic.</p>
+<p>Five trees of different depths use municipal data through 2024 to predict growth in 2025. Mean absolute error is lowest at depth 5, about 1.10 percentage points, then rises to about 1.22 at depth 8. Depth 5 wins on this validation year, leaving the 2026 test as a separate check.</p>
 
 <p class="demoContext">The <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=forecast#present">later-year forecasts</a> show how well the fitted models generalise beyond their training period.</p>

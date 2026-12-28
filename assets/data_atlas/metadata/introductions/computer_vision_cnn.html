@@ -5,4 +5,4 @@
 <p>Use the size formula separately for height and width. It assumes the filter uses neighbouring pixels without gaps and the same padding on opposite sides.</p>
 <p>When testing a classifier on new patients, keep all images of each patient in the <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">same data split</a>. A near duplicate of a training image in the test set can inflate the reported accuracy.</p>
 
-<details class="caseFold"><summary>Examples · Finding a change in brightness and checking the output size</summary><p>Max pooling operates on the resulting maps. A 2 × 2 window with values 1, 4, 2 and 0 keeps 4. A stride of 2 reduces a 4 × 4 map to 2 × 2 without padding.</p></details>
+<details class="caseFold"><summary>Examples · Finding a change in brightness and checking the output size</summary><p>A 3 × 3 filter moves two pixels at a time across a 5 × 5 image.</p><p>It fits at two positions along each side, or three if a one-pixel border surrounds the image.</p><p>Padding changes the output from 2 × 2 to 3 × 3 because more windows fit near the edges.</p></details>

@@ -7,6 +7,9 @@ import { PassThrough } from "node:stream";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { runMonitored } from "./validation-process.js";
+import {
+  isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
+} from "./preview-validation.js";
 
 function capture() {
   const stream = new PassThrough();
@@ -14,6 +17,61 @@ function capture() {
   stream.on("data", (chunk) => { text += chunk; });
   return { stream, text: () => text };
 }
+
+test("preview readiness waits for both routes and reports an unavailable preview", async () => {
+  const calls = [], messages = [];
+  await waitForPreview("http://127.0.0.1:18765", {
+    timeoutMs: 200, intervalMs: 1, log: (message) => messages.push(message),
+    fetchImpl: async (url) => {
+      calls.push(url);
+      return new Response(null, { status: calls.length === 1 ? 503 : 200 });
+    },
+  });
+  assert.deepEqual(calls, [
+    "http://127.0.0.1:18765/", "http://127.0.0.1:18765/",
+    "http://127.0.0.1:18765/data-atlas/python-overview/",
+  ]);
+  assert.match(messages[0], /HTTP 503/);
+  await assert.rejects(waitForPreview("http://127.0.0.1:18765", {
+    timeoutMs: 20, intervalMs: 1, log: () => {},
+    fetchImpl: async () => { throw new Error("connection refused"); },
+  }), (error) => /not ready/.test(error.message) && error.cause.message === "connection refused");
+});
+
+test("browser retry is limited to one local connection failure, not functional errors", async () => {
+  const failure = {
+    origin: "http://127.0.0.1:18765", error: new Error("timed out"),
+    requests: [{ url: "http://127.0.0.1:18765/assets/population-demo.js", error: "net::ERR_CONNECTION_FAILED" }],
+    pageErrors: [], consoleErrors: ["Failed to load resource: net::ERR_CONNECTION_FAILED"],
+  };
+  assert.equal(isTransientPreviewFailure(failure), true);
+  assert.equal(isTransientPreviewFailure({ ...failure, error: new assert.AssertionError({ message: "wrong result" }) }), false);
+  assert.equal(isTransientPreviewFailure({ ...failure, pageErrors: ["JavaScript error"] }), false);
+  assert.equal(isTransientPreviewFailure({ ...failure, requests: [{ url: "https://example.com/a.js", error: "net::ERR_CONNECTION_FAILED" }] }), false);
+  assert.equal(isTransientPreviewFailure({ ...failure, requests: [{ ...failure.requests[0], error: "net::ERR_ABORTED" }] }), false);
+
+  let attempts = 0;
+  const messages = [];
+  assert.equal(await retryPreviewConnection(async () => {
+    attempts++;
+    if (attempts === 1) throw new TransientPreviewError("script connection failed");
+    return "passed";
+  }, (message) => messages.push(message)), "passed");
+  assert.equal(attempts, 2);
+  assert.match(messages[0], /script connection failed/);
+  attempts = 0;
+  await assert.rejects(retryPreviewConnection(async () => {
+    attempts++;
+    throw new TransientPreviewError("still unavailable");
+  }, () => {}), /still unavailable/);
+  assert.equal(attempts, 2);
+  attempts = 0;
+  await assert.rejects(retryPreviewConnection(async () => {
+    attempts++;
+    assert.fail("functional assertion");
+  }, () => {}), /functional assertion/);
+  assert.equal(attempts, 1);
+});
 
 test("monitor streams output and reports the exit code", async () => {
   const stdout = capture(), stderr = capture();

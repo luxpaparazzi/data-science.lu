@@ -287,8 +287,16 @@ def render_evidence(row):
    body=worked['explanation']
    inline.append('<section class="workedExample"><h2>'+esc(worked['name'])+'</h2>'+''.join('<p>'+linked_passage(worked,p)+'</p>' for p in [body['summary'],*body.get('paragraphs',[])])+'</section>')
    if worked.get('display')=='collapsed':inline[-1]='<details class="caseFold"><summary>Examples · '+esc(worked['name'])+'</summary>'+inline[-1].split('</h2>',1)[1].replace('</section>','</details>')
+ cases=[]
  for prompt in row.get('demo_context',[]):
-  inline.append('<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>')
+  para='<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>'
+  if prompt['placement']=='prose':
+   pos=next((i for i,t in enumerate(inline) if t.startswith(('<details','<section','<div class="diagramChoices'))),len(inline))
+   inline.insert(pos,para)
+  else:cases.append(para)
+ if cases:
+  label='Compare three data exploration tools' if row['id']=='self_service_bi' else 'Luxembourg population'
+  inline.append('<details class="fold demoCase"><summary>Examples · '+label+'</summary>'+''.join(cases)+'</details>')
  if row['id']=='time_series_analysis':
   inline.append('<section><h2>Contributions by discipline</h2><dl>'+''.join('<dt>'+subject(x['target'],x['label'])+'</dt><dd>'+esc(x['text'])+'</dd>' for x in row['purposes'])+'</dl></section>')
  if row.get('reference_table'):
@@ -299,7 +307,7 @@ def render_evidence(row):
   inline.append('<section id="'+esc(key)+'"><h2>'+esc(g['name'])+'</h2><ol>'+''.join('<li>'+subject(t,byid[t].get('menu_title',byid[t]['name']))+'</li>'for t in [*g['lessons'],*g.get('shortcuts',[])])+'</ol></section>')
  for t in row.get('study_topics',[]):
   links=''.join('<li><a rel="noopener noreferrer" href="'+esc(r['url'])+'">'+esc(r['name'])+'</a> <small>('+esc(r['provider'])+')</small></li>'for r in t['readings'])
-  inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+'</p>'+('<ul class="studyReadings">'+links+'</ul>' if links else '')+'</section>')
+  inline.append('<section id="'+esc(t['id'])+'"><h2>'+esc(t['title'])+'</h2><p>'+esc(t['body'])+'</p>'+('<details class="fold"><summary>External resources</summary><ul class="studyReadings">'+links+'</ul></details>' if links else '')+'</section>')
  for key in row.get('study_links',[]):
   owner,t=next((v,t)for v,_ in pages for t in v.get('study_topics',[])if t['id']==key)
   inline.append('<p><a href="'+esc(owner['seo']['canonical_url']+'#'+key)+'">'+esc(t['title'])+'</a></p>')
@@ -312,7 +320,7 @@ for record,_ in pages:
  seo=record['seo']
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
- assert seo['primary_topic']==terms[0] and (terms[0].casefold() in seo['h1'].casefold() or (k=='javascript_visualisation' and seo['h1']=='JS for Visualisation' and seo['title'].startswith('JavaScript for Data Visualisation'))) and seo['title'].strip(),k
+ assert seo['primary_topic']==terms[0] and (terms[0].casefold() in seo['h1'].casefold() or (k=='javascript_visualisation' and seo['h1']=='JS for Data Visualisation' and seo['title'].startswith('JavaScript for Data Visualisation'))) and seo['title'].strip(),k
  intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n'
  for text in record.get('lead',[]):intro+='<p>'+linked_passage(record,text)+'</p>\n'
  if not record.get('explanation'):intro+='<p>'+esc(seo['description'])+'</p>\n'

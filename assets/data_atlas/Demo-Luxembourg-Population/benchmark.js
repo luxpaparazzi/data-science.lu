@@ -226,10 +226,7 @@ if (typeof DecompressionStream !== 'function') {
         option.disabled = !data.some((row) => row.kind === option.value);
       $('kind').value = days.length ? 'day' : 'distinct';
       chooseKind();
-      $('download').href = URL.createObjectURL(
-        new Blob([JSON.stringify(r, null, 2)], { type: 'application/json' }),
-      );
-      $('download').hidden = false;
+      
       $('status').textContent =
         'All results matched. Charts now show this device. Reset to restore saved runs.';
     } catch (e) {

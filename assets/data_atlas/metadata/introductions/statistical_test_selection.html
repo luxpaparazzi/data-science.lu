@@ -1,4 +1,6 @@
 <h1>Statistical Test Selection</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
 <p>Matching changes the unit of analysis. With <a href="https://www.data-science.lu/data-atlas/comparing_two_means/">paired observations</a>, each pair contributes one difference or one joint outcome. A test for independent groups would lose that information.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/experimental_design/"><b>Experimental Design<span aria-hidden="true"> →</span></b>Are the observations independent or paired?</a><a href="https://www.data-science.lu/data-atlas/testing_intro/"><b>Hypothesis tests<span aria-hidden="true"> →</span></b>What does the p-value tell you once you have chosen a test?</a></div>
+<p><a href="https://www.data-science.lu/data-atlas/stat-further/#stat-further--multiple-comparisons-and-post-hoc-tests">Multiple-comparison procedures</a> account for the number of contrasts examined.</p>
+
+<details class="caseFold"><summary>Examples · The same measurement, three different comparisons</summary><p>The two-group and paired designs can each have two columns of numbers. Identify whom each row represents before deciding which test fits.</p><p>Plan the primary comparison in advance. If several tests form one family, a Bonferroni correction compares each p-value with α ÷ m, where m is the number of tests.</p></details>

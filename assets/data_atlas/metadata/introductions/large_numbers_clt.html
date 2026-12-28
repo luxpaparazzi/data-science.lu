@@ -2,4 +2,5 @@
 
 <p>The average can move further from the true mean on the next observation. Over many large samples, the averages can look nearly normal even if the original values are <a href="https://www.data-science.lu/data-atlas/distribution_shape/">strongly skewed</a>.</p>
 <p>The standard error measures the spread of sample means. Multiplying the sample size by four halves that spread. Strong skew can require much larger samples for a good normal approximation.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/"><b>Sampling and standard error<span aria-hidden="true"> →</span></b>How does the spread of sample means change as the sample grows?</a></div>
+
+<details class="caseFold"><summary>Examples · Averaging independent exponential waiting times</summary><p>Which quantity is being averaged in each plot?</p><p>Individual exponential waits have mean and SD of 10 minutes. A running average can temporarily move away from 10 as new waits arrive. The law of large numbers describes its long-run behaviour.</p><p>The CLT concerns the standardised mean across repetitions. For 25 independent waits, the standard error is 10 ÷ √25 = 2 minutes. The right-hand plot uses standardised units, so its centre is zero. Individual waits remain skewed.</p></details>

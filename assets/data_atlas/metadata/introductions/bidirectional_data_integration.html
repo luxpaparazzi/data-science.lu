@@ -3,3 +3,4 @@
 <p>A scale records a measurement at a particular instant. A training calendar may keep one value per day. Read the destination first, review the proposed change and check the result after sending.</p>
 <p>The <a href="https://www.data-science.lu/data-atlas/wearables_fitness_data/">Withings example</a> supplies a measurement. The Intervals.icu example checks whether the selected day already has a value and <a href="https://www.data-science.lu/data-atlas/web_api_data_import/">prepares a request</a> for review.</p>
 
+<details class="caseFold"><summary>Examples · Repeatable workout synchronisation</summary><p>A synthetic source sends activity A17 at revision 1 (12,000 m), then revision 2 (12,100 m). Replaying revision 1 must not create another record or overwrite revision 2.</p><p>The outbound plan is a separate synthetic calendar event with a stable external ID. The code creates a request envelope but never sends it.</p></details>

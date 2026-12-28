@@ -8,8 +8,8 @@ with sync_playwright() as pw:
         p=b.new_page(viewport=dict(width=width,height=920))
         errors=[]
         p.on('pageerror',lambda e: errors.append(str(e)))
-        p.goto((root/'index.html').as_uri()+'#integrating_sensor_data')
-        c=p.locator('section[data-subject=integrating_sensor_data]')
+        p.goto((root/'index.html').as_uri()+'#home_assistant')
+        c=p.locator('section[data-subject=home_assistant]')
         c.locator('.haChapter').first.wait_for()
         assert c.locator('.haChapter').count()==14
         assert c.locator('.snippet').count()==9

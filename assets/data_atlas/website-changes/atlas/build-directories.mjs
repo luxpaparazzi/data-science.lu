@@ -21,16 +21,26 @@ for(const [group,items] of Object.entries(groups)){
  const body='<style>'+css+'</style>\n<div class="atlas-cards">'+html+'</div>';
  const base=local?'':process.argv.includes('--prepare')?'website-changes/':'';
  mkdirSync(base+group,{recursive:true});
+ if(local)writeFileSync('website-changes/'+group+'/index.qmd','---\ntitle: '+title+'\npage-layout: full\n---\n\n```{=html}\n'+body.replaceAll(/href="\.\.\/((?:studies|demos)\/[^"]+?)\/index.html"/g,'href="/$1/"').replaceAll('src="../png/','src="/assets/data_atlas/png/')+'\n```\n');
  if(local)writeFileSync(group+'/index.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' | Data-Science.lu</title><style>body{margin:4vw auto;max-width:1220px;padding:0 4vw;background:#f4f8fa;color:#14364b;font:17px/1.45 system-ui}nav a{margin-right:1em;color:#006e66}h1{font-size:2.4em}</style><nav><a href="../index.html">Data Atlas</a><a href="../demos/index.html">Demos</a><a href="../studies/index.html">Studies</a></nav><main><h1>'+title+'</h1>'+body+'</main></html>');
  else writeFileSync(base+group+'/index.qmd','---\ntitle: '+title+'\npage-layout: full\n---\n\n```{=html}\n'+body+'\n```\n');
  menu+='      - text: '+title+'\n        menu:\n          - href: '+group+'/index.qmd\n            text: All '+group+'\n';
  for(const d of items)menu+='          - href: '+JSON.stringify(d.public_path)+'\n            text: '+JSON.stringify(d.menu_title || d.name)+'\n';
  if(group==='demos')menu+='          - href: experiments.qmd\n            text: Testing\n';
 }
+const tools=atlas.site_tools_menu;
+if(tools.length!==7 || new Set(tools.map(x=>x.target)).size!==7 || tools.some(x=>!atlas.reading_order.includes(x.target))) throw Error('Invalid Tools menu');
+const toolsBlock=['      # BEGIN ATLAS TOOLS','      - text: Tools','        menu:',...tools.flatMap(x=>['          - href: "/data-atlas/'+x.target+'/"','            text: '+JSON.stringify(x.label)]),'      # END ATLAS TOOLS'].join('\n');
+if(local){
+ writeFileSync('website-changes/atlas/tools-menu.yml',toolsBlock+'\n');
+ writeFileSync('website-changes/atlas/directories.yml','      # BEGIN ATLAS DIRECTORIES\n'+menu+'      # END ATLAS DIRECTORIES\n');
+}
 if(!local){
  const file='_quarto.yml',src=readFileSync(file,'utf8');
  const block=/^      # BEGIN ATLAS DIRECTORIES\r?\n[\s\S]*?^      # END ATLAS DIRECTORIES/m;
  if(!block.test(src))throw Error('Apply the navigation patch first.');
- const next=src.replace(block,()=>'      # BEGIN ATLAS DIRECTORIES\n'+menu+'      # END ATLAS DIRECTORIES');
+ const toolsRE=/^      # BEGIN ATLAS TOOLS\r?\n[\s\S]*?^      # END ATLAS TOOLS/m;
+ if(!toolsRE.test(src))throw Error('Replace the existing Tools entry with tools-menu.yml first.');
+ const next=src.replace(toolsRE,()=>toolsBlock).replace(block,()=>'      # BEGIN ATLAS DIRECTORIES\n'+menu+'      # END ATLAS DIRECTORIES');
  if(next!==src)writeFileSync(file,next);
 }

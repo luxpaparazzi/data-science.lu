@@ -203,7 +203,7 @@ function describeImplementation(mode, title, tip) {
   methodLesson.dataset.label = topic[1];
   methodLesson.title = 'Data Atlas · ' + topic[1] + ' (opens in a new tab)';
   methodLesson.setAttribute('aria-label', methodLesson.title);
-  methodLesson.textContent = phone.matches ? 'Atlas' : 'Atlas · ' + topic[1];
+  methodLesson.textContent = 'Atlas · ' + topic[1];
   const reference = document.createElement('a');
   reference.href = atlasLink(topic[0]);
   reference.target = '_blank';
@@ -542,7 +542,6 @@ let mode,
   selected,
   active = false,
   live = {},
-  blob,
   state,
   drafts = {},
   serial = 0;
@@ -681,14 +680,12 @@ copy.id = 'copyExample';
 copy.type = 'button';
 copy.textContent = 'Copy';
 copy.title = 'Copy the runnable example with its data and helpers';
-$('raw').after(copy);
+$('copySlot').replaceWith(copy);
 let example, runnable;
 
 function showInputs(key) {
   setupBox.hidden = !example;
-  copy.hidden = !example;
-  $('raw').hidden = editable(key) && !example;
-  $('raw').textContent = example ? 'Save example' : 'Save code';
+  copy.hidden = false;
   $('run').disabled = editable(key) && !example;
   if (!example) return;
   const { name, rows, sample = rows[0], setup, call, helpers = [] } = example;
@@ -714,6 +711,11 @@ function exampleCode(text) {
   return sources.join('\n') + '\n\nconst ' + name + ' = [\n' + input + '\n];\n' +
     (setup ? setup + '\n' : '') + 'const result = ' + call + ';\n';
 }
+function manualCopy(container,text){
+  let box=container.querySelector('textarea.manualCopy');
+  if(!box){box=document.createElement('textarea');box.className='manualCopy';box.readOnly=true;box.setAttribute('aria-label','Select source to copy manually');container.append(box)}
+  box.value=text;box.select();
+}
 copy.onclick = async () => {
   try {
     await navigator.clipboard.writeText(runnable);
@@ -721,7 +723,7 @@ copy.onclick = async () => {
     setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
   } catch {
     $('out').hidden = false;
-    $('out').textContent = 'Clipboard unavailable. Save example includes all inputs and helpers.';
+    manualCopy($('out'),runnable);
   }
 };
 function paint(text) {
@@ -749,11 +751,7 @@ function paint(text) {
   target.append(text.slice(start));
   // Preserve the last empty line when a draft ends in a newline.
   if (text.endsWith('\n')) target.append('\u200b');
-  if (blob) URL.revokeObjectURL(blob);
   runnable = example ? exampleCode(text) + 'console.log(result);\n' : text;
-  blob = URL.createObjectURL(new Blob([runnable], { type: 'text/plain;charset=utf-8' }));
-  $('raw').href = blob;
-  $('raw').download = fileName(selected);
 }
 function scrollEditor() {
   $('paint').scrollTop = $('edit').scrollTop;
@@ -945,12 +943,8 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       await navigator.clipboard.writeText(source);
       button.textContent = 'Copied';
     } catch {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([source], {type: 'text/javascript'}));
-      link.download = file;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-      button.textContent = 'Saved example';
+      manualCopy(button.parentElement,source);
+      button.textContent = 'Select text to copy';
     }
     setTimeout(() => { button.textContent = 'Copy complete example'; }, 1800);
   };
@@ -991,11 +985,15 @@ expand.onclick=async()=>{
  if(document.fullscreenElement===workPane){await document.exitFullscreen();return}
  if(workPane.hasAttribute('data-max')){restorePane();return}
  workPane.setAttribute('data-max','');expand.title='Exit full screen';expand.setAttribute('aria-label',expand.title);
- try{await workPane.requestFullscreen()}catch{}
+ try{
+   await workPane.requestFullscreen();
+   if(!workPane.hasAttribute('data-max')&&document.fullscreenElement===workPane)await document.exitFullscreen();
+ }catch{}
 };
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)restorePane()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&workPane.hasAttribute('data-max')){if(document.fullscreenElement===workPane)document.exitFullscreen().catch(restorePane);else restorePane()}});
 let showExamples = true;
+let workspaceChosen = false;
 let sectionGeneration = 0;
 const originalSQL = document.querySelector('[data-examples=explore]').innerHTML;
 function startSection(previous) {
@@ -1003,6 +1001,10 @@ function startSection(previous) {
   const linked = initial.size > 0 && !previous;
   if (!previous) showExamples = requested === 'examples' || (!preferred && !linked);
   if (previous === 'analyse' && !preferred && !initial.size) showExamples = true;
+  if (mode.startsWith('compare-') && !requested &&
+      ((!previous && !linked) || (previous && !workspaceChosen && !preferred))) {
+    preferred='both'; showExamples=false;
+  }
   if (mode === 'present' && (initial.has('file') || initial.has('section'))) {
     showExamples = false;
     preferred = compact.matches ? 'code' : 'both';
@@ -1030,6 +1032,7 @@ function displaySection(view) {
     $(id).setAttribute('aria-pressed', String(chosen === id));
 }
 function chooseSection(view) {
+  workspaceChosen = true;
   showExamples = view === 'examples';
   preferred = showExamples ? null : view;
   layout();
@@ -1037,7 +1040,7 @@ function chooseSection(view) {
 $('examplesView').onclick = () => chooseSection('examples');
 $('reportView').onclick = () => chooseSection('result');
 $('sourceView').onclick = () =>
-  chooseSection(mode === 'present' && !compact.matches ? 'both' : 'code');
+  chooseSection('code');
 
 // Same-origin children accept only names in the fixed query registry.
 function resultCells(key, rows) {
@@ -1096,6 +1099,7 @@ function layout() {
       : preferred || 'result';
   $('work').dataset.view = view;
   displaySection(view);
+  railState(view);
   $('work').className = report ? 'report' : '';
   $('divider').hidden = notebook;dragBar.hidden=view!=='both';dragBar.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');
   $('codePanel').hidden = notebook || report || view === 'result';
@@ -1432,7 +1436,7 @@ function display() {
   delete $('work').dataset.exercise;
   delete $('work').dataset.section;
   delete $('work').dataset.session;
-  picker.value = mode;
+
   const [title, tip, route, download, label, files, links] = pages[mode];
   for (const a of document.querySelectorAll('nav a')) {
     if (a.hash === '#' + mode) a.setAttribute('aria-current', 'page');
@@ -1445,9 +1449,6 @@ function display() {
 
   $('rightTools').hidden = !!files.length;
   if (mode === 'present') showSource('present.qmd');
-  $('downloads').hidden = !files.length || !download;
-  $('download').href = download || '';
-  $('download').textContent = label || '';
 
   $('match').hidden = true;
   $('documentPanel').hidden = true;
@@ -1457,6 +1458,7 @@ function display() {
   $('documentSource').removeAttribute('src');
   $('result').onload = null;
   startSection(previous);
+  updateReader();
   layout();
   $('steps').replaceChildren();
   live = {};
@@ -1500,7 +1502,7 @@ function display() {
     }
     $('steps').append(row);
   }
-  if (files.length) showCode(lastFile.get(mode) || files[0]);
+  if (files.length) showCode(lastFile.get(mode) || (mode.startsWith('compare-') ? (ds ? 'score.js' : 'measure.js') : files[0]));
   $('links').replaceChildren();
   for (const i of links) {
     const [path, action, why] = topics[i];
@@ -1532,10 +1534,11 @@ function display() {
     frame.removeAttribute('src');frame.hidden=true;
     const button=document.createElement('button');
     button.className='reportGate';button.textContent='Load full demo ('+sizes[mode]+' MB)';
-    button.onclick=()=>{loadedReports.add(mode);button.remove();frame.hidden=false;frame.src=url};
+    button.onclick=()=>{loadedReports.add(mode);button.remove();$('railFull').disabled=false;frame.hidden=false;frame.src=url};
     button.hidden=showExamples&&mode!=='analyse';
     $('work').before(button);
   }else frame.src=url;
+  railState(workPane.dataset.view);
 }
 // Changing the code example never reloads the report or clears the filters.
 window.addEventListener('message', (e) => {
@@ -1590,51 +1593,107 @@ if (ds)
     if (offline)
       offlineFilters = publicFields(new URLSearchParams(e.data.settings)).toString();
   });
-// The phone picker uses the same fragment routes as the wider navigation.
-const phone = matchMedia('(max-width:980px)');
-const picker = document.createElement('select');
-picker.id = 'methodPicker';
-picker.setAttribute('aria-label', 'Report method');
-for (const link of document.querySelectorAll('nav a')) {
-  const name = link.textContent.trim().replace(/^\d+\s*/, '');
-  const shortName = name.replace(' (DuckDB-Wasm)', '');
-  const option = new Option(shortName, link.hash.slice(1));
-  option.title = name;
-  picker.add(option);
-}
-picker.onchange = () => {
-  location.hash = picker.value;
-};
+const phone = compact;
 const guide = document.querySelector('.workflow');
 const quickLinks = document.querySelector('header .cross');
-const titleLine = quickLinks.parentElement;
+
 const methodLesson = quickLinks.querySelector('[data-lesson]');
 methodLesson.id = 'atlasMethod';
-const guideSummary = guide.querySelector('summary');
-const methodBar = document.createElement('div');
-methodBar.id = 'methodBar';
-guide.before(methodBar);
-function placeControls() {
-  if (phone.matches) {
-    titleLine.append(methodLesson);
-    methodLesson.textContent = 'Atlas';
-    methodBar.append(picker, guide, $('shareDemo'));
-    guideSummary.after(quickLinks, $('match'));
-    guideSummary.querySelector('b').textContent = 'Guide';
-    guideSummary.setAttribute('aria-label', 'Workflow, related pages and report shortcuts');
-  } else {
-    quickLinks.prepend(methodLesson);
-    if (methodLesson.dataset.label)
-      methodLesson.textContent = 'Atlas · ' + methodLesson.dataset.label;
-    titleLine.append(quickLinks, $('match'));
-    methodBar.after(guide);
-    $('dash').append($('shareDemo'));
-    guideSummary.querySelector('b').textContent = 'Workflow & Data Atlas';
-    guideSummary.removeAttribute('aria-label');
-  }
+
+
+// One set of native controls for both population demos. Keep the report frame mounted.
+const rail=document.createElement('aside');
+rail.id='demoRail';
+rail.setAttribute('aria-label','Demo controls');
+rail.innerHTML=`
+ <button id="railToggle" type="button" aria-controls="demoRail" aria-label="Toggle sidebar" title="Toggle sidebar"><svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="20" height="16" rx="3"/><path d="M8 3V17"/></svg><b>Data-Science.lu</b></button>
+ <h1>${ds?'ML Forecasting &amp; Validation':'BI Dashboard Publishing'}</h1>
+ <small>Luxembourg Population</small>
+ <h2>Publishing method</h2><div id="methodSlot"></div>
+ <div id="viewSlot"><h2>Workspace</h2></div>
+ <div id="railEnd"></div>`;
+document.body.prepend(rail);
+document.body.classList.add('demoShell');
+const drawer=document.createElement('dialog');
+drawer.id='demoInfo';
+drawer.innerHTML='<button id="infoClose" type="button">Close ×</button><h2 id="infoName">How it works</h2>';
+drawer.setAttribute('aria-labelledby','infoName');
+document.body.append(drawer);
+$('infoClose').onclick=()=>drawer.close();
+const nav=document.querySelector('nav');
+$('methodSlot').append(nav);
+for(const a of nav.querySelectorAll('a')){
+ const name=a.textContent.trim().replace(/^\d+\s*/,'').trim();
+ a.title=name;a.setAttribute('aria-label',name);
+ const label=document.createElement('strong');
+ label.textContent=name.replace(' (DuckDB-Wasm)','');
+ a.replaceChildren(a.querySelector('span'),label);
 }
-phone.addEventListener('change', placeControls);
-placeControls();
+const group=$('views').querySelector('[role=group]');
+const liveButton=document.createElement('button');
+liveButton.id='liveView';liveButton.textContent='Code and results';liveButton.onclick=()=>chooseSection('both');
+group.prepend(liveButton);
+$('examplesView').textContent='Examples';
+$('viewSlot').append($('views'));
+$('pairs').before($('runPairs'));
+const exitNotebook=document.createElement('button');
+exitNotebook.type='button';
+exitNotebook.id='exitNotebook';
+exitNotebook.textContent='Exit full screen';
+exitNotebook.onclick=()=>expand.click();
+workPane.append(exitNotebook);
+const guideParts=[$('heading'),document.querySelector('.dataset-context'),$('tip'),guide,quickLinks,$('learn'),$('scale')].filter(Boolean);
+drawer.append(...guideParts);
+guide.open=true;
+$('railEnd').before($('match'));
+function railAction(id,label,action){
+ const button=document.createElement('button');button.type='button';button.id=id;button.textContent=label;button.onclick=action;
+ $('railEnd').append(button);return button;
+}
+railAction('guideOpen','How it works',()=>{drawer.showModal();drawer.scrollTop=0});
+function updateReader(){
+ const input=document.querySelector('#pairs [data-examples="'+mode+'"] .reader');
+ const box=$('inputSlot');box.replaceChildren();
+ if(input)box.append(input.cloneNode(true));
+ $('inputOpen').hidden=!input;
+ if(input)box.firstChild.open=true;
+}
+const sourceBox=document.createElement('dialog');
+sourceBox.id='demoInputs';sourceBox.setAttribute('aria-label','Source data');
+sourceBox.innerHTML='<form method="dialog"><button>Close ×</button></form><div id="inputSlot"></div>';
+document.body.append(sourceBox);
+railAction('inputOpen','Source data',()=>sourceBox.showModal());
+$('railEnd').append($('shareDemo'));
+railAction('railFull','Full screen',()=>{
+ if(!workPane.hidden){expand.click();return}
+ const split=document.querySelector('#pairs [data-examples]:not([hidden]) .splitControls button:last-child');
+ if(split)split.click();
+});
+function labelControl(button,icon){
+ button.dataset.glyph=icon;button.title=button.textContent.trim();button.setAttribute('aria-label',button.title);
+}
+function railState(view){
+ $('viewSlot').hidden=mode==='analyse';
+ for(const id of ['liveView','examplesView','reportView','sourceView']){
+  const b=$(id);
+  if(id==='sourceView'&&mode==='present')b.textContent='Source files';
+  labelControl(b,({liveView:'◫',reportView:'▤',sourceView:'‹›',examplesView:'≡'})[id]);
+  b.setAttribute('aria-pressed',String(id===(showExamples?'examplesView':view==='result'?'reportView':view==='both'?'liveView':'sourceView')));
+ }
+ $('railFull').disabled=!!document.querySelector('.reportGate:not([hidden])');
+}
+['guideOpen','inputOpen','shareDemo','railFull'].forEach((id,i)=>labelControl($(id),['?','{}','↗','⛶'][i]));
+function foldRail(fold){
+ document.body.classList.toggle('folded',fold);
+ $('railToggle').setAttribute('aria-expanded',String(!fold));
+}
+$('railToggle').onclick=()=>foldRail(!document.body.classList.contains('folded'));
+rail.addEventListener('click',e=>{if(phone.matches&&e.target.closest('button,a')&&!e.target.closest('#railToggle'))foldRail(true)});
+document.querySelector('main').addEventListener('pointerdown',()=>{if(phone.matches)foldRail(true)});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&phone.matches)foldRail(true)});
+phone.addEventListener('change',()=>foldRail(phone.matches));
+foldRail(phone.matches);
+
 window.addEventListener('hashchange', display);
 display();
 

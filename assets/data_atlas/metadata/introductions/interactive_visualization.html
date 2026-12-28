@@ -1,5 +1,6 @@
 <h1>Interactive Visualization</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>Show whether a percentage refers to the full dataset or <a href="https://www.data-science.lu/data-atlas/dimensions_measures_calculation_context/">only to the selected records</a>. Keep active filters visible and give readers a way to restore the original view.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/dashboard_apps/"><b>Dashboards and data applications<span aria-hidden="true"> →</span></b>How can one selection update several charts together?</a></div>
-<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population/?view=result#compare-js">Change the selection on the Luxembourg population map</a> and see which views update together.</p>
+
+<p class="demoContext">In the <a href="https://www.data-science.lu/demos/luxembourg-population/?view=result#compare-js">population map</a>, selecting a municipality updates the linked views.</p>
+<details class="caseFold"><summary>Examples · Highlighting a clinic versus filtering its visits</summary><p>Highlighting changes emphasis. Filtering changes the records used in the calculation.</p><p>Highlighting B leaves all 200 visits in the summary. Filtering to B leaves 80 visits. The mean for B itself remains 30 minutes in both views.</p><p>The change from 26.5 to 30 minutes reflects the selection. It says nothing about whether waiting times have risen over time.</p><p>Try both actions below. Each uses the same four clinic totals. Reset restores the full selection, the denominator and the overall mean.</p></details>

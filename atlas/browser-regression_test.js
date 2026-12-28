@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
+import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
+import {
+  isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
+} from "./preview-validation.js";
 
 const origin = "http://127.0.0.1:18765";
 const browsers = new Map();
@@ -12,6 +16,8 @@ before(async () => {
   } catch (error) {
     throw new Error("Browser tests require the project dependencies. Run npm install once.", { cause: error });
   }
+  console.log(`Waiting for the existing preview at ${origin}...`);
+  await waitForPreview(origin);
   let response;
   try {
     response = await fetch(`${origin}/data-atlas/python-overview/`, { cache: "no-store" });
@@ -37,23 +43,46 @@ after(async () => {
 });
 
 async function withPage(name, viewport, run) {
-  const context = await browsers.get(name).newContext({ viewport });
-  const page = await context.newPage();
-  const errors = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+  return await retryPreviewConnection(async () => {
+    const context = await browsers.get(name).newContext({ viewport });
+    const page = await context.newPage();
+    const pageErrors = [], consoleErrors = [], failedRequests = [];
+    page.on("requestfailed", (request) => failedRequests.push({
+      url: request.url(), error: request.failure()?.errorText,
+    }));
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error") consoleErrors.push(`${page.url()}: ${message.text()}`);
+    });
+    let failure;
+    try {
+      try {
+        await run(page);
+      } catch (error) {
+        failure = error;
+      }
+      const errors = [...pageErrors, ...consoleErrors];
+      if (failure || errors.length) {
+        const diagnostics = `${name} test failure:\n${failure?.stack || failure || "(console errors)"}\n` +
+          `Page errors:\n${errors.join("\n")}\nFailed requests:\n${
+          failedRequests.map((request) => `${request.url}: ${request.error}`).join("\n")}`;
+        console.error(diagnostics);
+        if (isTransientPreviewFailure({
+          error: failure, requests: failedRequests, pageErrors, consoleErrors, origin,
+        })) {
+          throw new TransientPreviewError(diagnostics, { cause: failure });
+        }
+        if (failure) throw failure;
+        assert.deepEqual(errors, [], `JavaScript errors in ${name}`);
+      }
+    } finally {
+      await context.close();
+    }
   });
-  try {
-    await run(page);
-    assert.deepEqual(errors, [], `JavaScript errors in ${name}`);
-  } finally {
-    if (errors.length) console.error(`${name} page errors:\n${errors.join("\n")}`);
-    await context.close();
-  }
 }
 
 async function open(page, path) {
+  if (page.url() !== "about:blank") await page.waitForLoadState("networkidle");
   const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
   assert.equal(response.status(), 200, `${path} must return HTTP 200`);
   await page.waitForFunction(() => document.querySelector("#position")?.textContent.includes("/"));
@@ -70,6 +99,96 @@ async function graphic(page, topic, layout, path) {
       svg?.localName === "svg" && svg.querySelector("path,rect,text,image,polygon,circle,ellipse,line,polyline") &&
       box?.width > 0 && box?.height > 0 && getComputedStyle(object).visibility === "visible";
   }, { topic, layout, path }, { timeout: 15000 });
+}
+
+test("global footer retains preferences and sharing without the Atlas directory link", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    for (const path of ["/", "/fr/", "/de/"]) {
+      const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
+      assert.equal(response.status(), 200, `${path} must return HTTP 200`);
+      const footer = page.locator("footer.footer");
+      assert.equal(await footer.locator('a[href*="atlas-topics.html"]').count(), 0, path);
+      assert.equal(await footer.locator("#open_preferences_center").count(), 1, path);
+      assert.equal(await footer.locator('a[href$="/sharable-pages.html"]').count(), 1, path);
+      assert.equal(await footer.locator(".nav-footer-center > p:empty").count(), 0, path);
+    }
+    const response = await page.goto(`${origin}/atlas-topics.html`, { waitUntil: "domcontentloaded" });
+    assert.equal(response.status(), 200, "The Atlas topic directory must remain available");
+  });
+});
+
+test("risk-group selection updates code, saved results, copy and reset", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const topic = atlasPages(catalog).find((entry) => entry.id === "ds_machine_learning");
+    const example = topic.examples.find((entry) => entry.risk_groups);
+    await open(page, `/data-atlas/${topic.id}/#${example.example_anchor}`);
+    const snippet = page.locator(`#${example.example_anchor}`);
+    const selector = snippet.locator("select.riskGroups");
+    await selector.waitFor({ state: "visible" });
+    await selector.selectOption("2");
+    assert.equal(await snippet.locator("textarea.atlas-code-editor").inputValue(), example.risk_groups["2"].code);
+    assert.ok(await snippet.locator(".savedOutput svg").isVisible());
+    await snippet.locator(".copycode").click();
+    await snippet.getByRole("button", { name: "Copied" }).waitFor();
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n");
+    assert.ok(copied.endsWith(example.risk_groups["2"].code));
+    await snippet.locator(".atlas-reset-example").click();
+    assert.equal(await selector.inputValue(), "4");
+    assert.equal(await snippet.locator("textarea.atlas-code-editor").inputValue(), example.code);
+  });
+});
+
+test("editable examples distinguish syntax before and after editing", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/bi_stack/#code-lu-bi-stack-3");
+    const snippet = page.locator("#code-lu-bi-stack-3");
+    const editor = snippet.locator("textarea.atlas-code-editor");
+    await editor.waitFor({ state: "visible" });
+    assert.equal(await editor.getAttribute("readonly"), null);
+    const wrapper = snippet.locator(".atlas-editor-wrapper");
+    assert.notEqual(await wrapper.evaluate((element) => getComputedStyle(element).borderTopWidth), "0px");
+    const color = (selector) => snippet.locator(selector).first().evaluate((element) => getComputedStyle(element).color);
+    assert.notEqual(await color(".atlas-editor-highlight .c1"), await color(".atlas-editor-highlight .s2"));
+    await editor.fill('# A comment\nvalue = "text"\n');
+    await snippet.locator(".atlas-editor-highlight .hljs-string").waitFor();
+    assert.notEqual(await color(".atlas-editor-highlight .hljs-comment"), await color(".atlas-editor-highlight .hljs-string"));
+  });
+});
+
+for (const [label, viewport] of [
+  ["desktop", { width: 1440, height: 900 }],
+  ["mobile", { width: 390, height: 844 }],
+]) {
+  test(`chapter endings and examples render on ${label} and client navigation`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const pages = atlasPages(catalog);
+      const ending = pages.find((entry) => entry.id === "data-science-further");
+      await open(page, `/data-atlas/${ending.id}/`);
+      const recap = page.locator(`[data-atlas-topic="${ending.id}"] .atlasEnding`);
+      assert.equal(await recap.count(), 1);
+      assert.equal(await recap.locator(".recapTopic").count(), ending.gap.topics.length);
+      assert.equal(await recap.locator(".recap tbody tr").count(), ending.chapter_end.formula_numbers.length);
+      assert.equal(await recap.locator(".recap").evaluate((element) => element.open), false);
+
+      const hospital = pages.find((entry) => entry.id === "data_disciplines");
+      await open(page, `/data-atlas/${hospital.id}/`);
+      const worked = page.locator(`[data-atlas-topic="${hospital.id}"] details.workedExample`);
+      await worked.locator(":scope > summary").click();
+      assert.equal(await worked.locator(".atlasCase .caseRates > div").count(),
+        hospital.worked_example.comparison.rows.length);
+      assert.ok(await worked.locator(".atlasCase .caseRates").isVisible());
+
+      const id = "time_series_anomalies";
+      const previous = catalog.reading_order[catalog.reading_order.indexOf(id) - 1];
+      await open(page, `/data-atlas/${previous}/`);
+      await page.locator("#next").click();
+      await page.waitForURL(`**/data-atlas/${id}/`);
+      assert.equal(await page.locator(`[data-atlas-topic="${id}"] .atlasEnding`).count(), 1);
+    });
+  });
 }
 
 for (const name of ["chromium", "firefox"]) {
@@ -133,11 +252,79 @@ for (const name of ["chromium", "firefox"]) {
         await page.frameLocator('iframe[title="Luxembourg Population demo"]').locator("body").waitFor();
         if (await toggle.isVisible()) await toggle.click();
         await page.locator("#nav-menu-tools").click();
+        const tools = await page.locator("#nav-menu-tools").locator("..").locator(".dropdown-menu a.dropdown-item")
+          .evaluateAll((links) => links.map((link) => [link.textContent.trim(), new URL(link.href).pathname]));
+        assert.deepEqual(tools, [
+          ["Python", "/data-atlas/python-overview/"],
+          ["Databases", "/data-atlas/sql-overview/"],
+          ["JS for dataviz", "/data-atlas/javascript_visualisation/"],
+          ["Git", "/data-atlas/git-overview/"],
+          ["Web Publishing", "/data-atlas/publishing-overview/"],
+          ["Home Assistant", "/data-atlas/home_assistant/"],
+          ["Tool Directory", "/data-atlas/other-tools/"],
+        ]);
         await page.locator('nav[aria-label="Site"] a[href*="/data-atlas/python-overview/"]').first().click();
         await page.waitForURL("**/data-atlas/python-overview/**");
       });
     });
   }
+
+  test(`${name}: catalogue Tools groups and legacy links`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      await open(page, "/data-atlas/python-overview/");
+      for (const group of catalog.tools_navigation) {
+        const cluster = page.locator(`details[data-tree-group="tools-${group.landing}"]`);
+        const summary = cluster.locator(":scope > summary");
+        assert.equal(await summary.locator("a").innerText(), group.label);
+        assert.equal(new URL(await summary.locator("a").getAttribute("href"), origin).pathname,
+          `/data-atlas/${group.landing}/`);
+        if (await cluster.evaluate((element) => element.open)) await summary.click({ position: { x: 5, y: 8 } });
+        assert.equal(await cluster.evaluate((element) => element.open), false);
+        await summary.click({ position: { x: 5, y: 8 } });
+        assert.equal(await cluster.evaluate((element) => element.open), true);
+        for (const child of group.children) {
+          assert.equal(await cluster.locator(`a[data-nav-id="${child.id}"]`).count(), 1);
+        }
+      }
+      await page.waitForLoadState("networkidle");
+      await page.goto(`${origin}/data-atlas/integrating_sensor_data/?source=bookmark#ha-interfaces`);
+      await page.waitForURL("**/data-atlas/home_assistant/?source=bookmark#ha-interfaces");
+      await page.locator("#ha-interfaces").waitFor({ state: "attached" });
+
+      const pages = atlasPages(catalog);
+      for (const source of pages.filter((entry) => entry.section_topic_aliases?.length)) {
+        for (const fragment of source.section_topic_aliases) {
+          const owner = pages.find((entry) => entry.study_topics?.some((topic) => topic.id === fragment));
+          assert.ok(owner, `Missing owner for ${fragment}`);
+          await page.waitForLoadState("networkidle");
+          await page.goto(`${origin}/data-atlas/${source.id}/?source=bookmark#${fragment}`);
+          await page.waitForURL(`**/data-atlas/${owner.id}/?source=bookmark#${fragment}`);
+          const article = page.locator(`article#${fragment}`);
+          await article.waitFor({ state: "visible" });
+          assert.equal(await article.locator(':scope > details > summary:text-is("External resources")').count(), 1);
+          assert.equal(await article.locator(":scope > details").evaluate((element) => element.open), false);
+        }
+      }
+    });
+  });
+
+  test(`${name}: formula recap opens for a direct row link`, async () => {
+    await withPage(name, { width: 1440, height: 900 }, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const chapter = catalog.chapters.find((entry) => entry.formula_summary);
+      const target = chapter.formula_summary.after_subject;
+      const fragment = `formula-${chapter.id}-1`;
+      await open(page, `/data-atlas/${target}/`);
+      assert.equal(await page.locator(".recap").first().evaluate((element) => element.open), false);
+      await page.goto(`${origin}/data-atlas/${target}/#${fragment}`);
+      await page.waitForLoadState("networkidle");
+      const response = await page.reload({ waitUntil: "domcontentloaded" });
+      assert.equal(response.status(), 200);
+      await page.waitForFunction((id) => document.getElementById(id)?.closest("details")?.open, fragment);
+      assert.ok(await page.locator(`#${fragment} th a`).isVisible());
+    });
+  });
 
   test(`${name}: topic context remains visible while scrolling`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
@@ -173,30 +360,39 @@ for (const name of ["chromium", "firefox"]) {
     });
   });
 
-  test(`${name}: a pinned heading gives way when the next heading appears`, async () => {
+  test(`${name}: a pinned heading stays while content remains and gives way near the next heading`, async () => {
     await withPage(name, { width: 1600, height: 900 }, async (page) => {
-      await open(page, "/data-atlas/data_disciplines/");
-      const current = page.locator('[data-atlas-topic="data_disciplines"]');
-      const next = page.locator('[data-atlas-topic="computing_disciplines"]');
+      await open(page, "/data-atlas/bi_overview/");
+      const current = page.locator('[data-atlas-topic="bi_overview"]');
+      const next = page.locator('[data-atlas-topic="business_intelligence_introduction"]');
       if (!await next.count()) await page.locator("#load-after").click();
       await next.waitFor({ state: "attached" });
       await page.locator("#content").evaluate((pane) => {
-        const section = pane.querySelector('[data-atlas-topic="data_disciplines"]');
+        const section = pane.querySelector('[data-atlas-topic="bi_overview"]');
         pane.scrollTop = section.offsetTop + 200;
       });
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-atlas-topic="data_disciplines"] .subject')).position === "sticky");
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-atlas-topic="bi_overview"] .subject')).position === "sticky");
       await page.locator("#content").evaluate((pane) => {
-        const next = pane.querySelector('[data-atlas-topic="computing_disciplines"]');
+        const next = pane.querySelector('[data-atlas-topic="business_intelligence_introduction"]');
         pane.scrollTop = next.offsetTop - pane.clientHeight * 0.65;
       });
       await page.waitForFunction(() => {
         const pane = document.querySelector("#content").getBoundingClientRect();
-        const first = document.querySelector('[data-atlas-topic="data_disciplines"] .subject');
-        const next = document.querySelector('[data-atlas-topic="computing_disciplines"] .subject');
+        const first = document.querySelector('[data-atlas-topic="bi_overview"] .subject');
+        const next = document.querySelector('[data-atlas-topic="business_intelligence_introduction"] .subject');
         const box = next.getBoundingClientRect();
         return box.top < pane.bottom && box.bottom > pane.top &&
-          getComputedStyle(first).position !== "sticky" && box.top > pane.top;
+          getComputedStyle(first).position === "sticky" && box.top > pane.top + first.getBoundingClientRect().height;
       });
+      await page.locator("#content").evaluate((pane) => {
+        const first = pane.querySelector('[data-atlas-topic="bi_overview"] .subject');
+        const next = pane.querySelector('[data-atlas-topic="business_intelligence_introduction"] .subject');
+        const top = pane.getBoundingClientRect().top + parseFloat(getComputedStyle(pane).paddingTop);
+        pane.scrollTop += next.getBoundingClientRect().top - top - first.getBoundingClientRect().height -
+          parseFloat(getComputedStyle(pane).fontSize);
+      });
+      await page.waitForFunction(() =>
+        getComputedStyle(document.querySelector('[data-atlas-topic="bi_overview"] .subject')).position === "relative");
       assert.equal(await current.locator(".subject").evaluate((heading) => getComputedStyle(heading).position), "relative");
     });
   });
@@ -244,6 +440,73 @@ for (const name of ["chromium", "firefox"]) {
       assert.ok(requests.some((url) => new URL(url).pathname.endsWith("/pyodide.html")));
     });
   });
+
+  for (const [label, viewport] of [
+    ["desktop", { width: 1440, height: 900 }],
+    ["mobile", { width: 390, height: 844 }],
+  ]) {
+    test(`${name}: ${label} population demo sidebars and methods`, async () => {
+      await withPage(name, viewport, async (page) => {
+        for (const route of ["/demos/luxembourg-population/", "/demos/luxembourg-population-ds-ml/"]) {
+          const response = await page.goto(`${origin}${route}`, { waitUntil: "domcontentloaded" });
+          assert.equal(response.status(), 200);
+          const consent = page.locator("#termsfeed-com---nb");
+          if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+          const frame = page.frameLocator(".population-demo-frame");
+          const rail = frame.locator("#demoRail");
+          await rail.waitFor({ state: "visible", timeout: 30000 });
+          assert.equal(await frame.locator("#demoRail").count(), 1);
+          assert.ok(await frame.locator("body > header").isHidden());
+          assert.ok(await page.locator("#quarto-header").isVisible());
+          const bounds = await page.locator(".population-demo-frame").boundingBox();
+          const header = await page.locator("#quarto-header").boundingBox();
+          assert.ok(Math.abs(bounds.height - (viewport.height - header.height)) <= 2,
+            "the demo frame must fill the viewport below the site header");
+
+          const toggle = rail.locator("#railToggle");
+          const initiallyExpanded = await toggle.getAttribute("aria-expanded");
+          await toggle.click();
+          assert.notEqual(await toggle.getAttribute("aria-expanded"), initiallyExpanded);
+          if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+
+          for (const method of ["analyse", "present", "compare-js", "compare-parquet", "explore"]) {
+            if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+            await rail.locator(`nav a[href$="#${method}"]`).click();
+            await page.waitForURL(`**/${route.slice(1)}#${method}`);
+            await frame.locator(`nav a[href$="#${method}"][aria-current]`).waitFor();
+            if (method === "compare-js") {
+              const gate = frame.locator(".reportGate:not([hidden])");
+              if (route.includes("-ds-ml")) {
+                await gate.waitFor({ state: "visible", timeout: 30000 });
+                await gate.click();
+              } else {
+                assert.equal(await gate.count(), 0, "The BI JavaScript report has no load gate");
+              }
+              await frame.locator("#result").waitFor({ state: "visible" });
+              const separator = frame.getByRole("separator", { name: "Resize source and report" });
+              await separator.focus();
+              const before = await separator.getAttribute("aria-valuenow");
+              await separator.press(label === "mobile" ? "ArrowDown" : "ArrowRight");
+              assert.notEqual(await separator.getAttribute("aria-valuenow"), before);
+              if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+              await rail.locator("#railFull").click();
+              await frame.locator("#work[data-max]").waitFor({ state: "visible" });
+              await page.keyboard.press("Escape");
+              await frame.locator("#work[data-max]").waitFor({ state: "hidden" });
+            }
+          }
+          await page.setViewportSize({ width: viewport.width, height: viewport.height - 100 });
+          await page.waitForFunction(() => {
+            const frame = document.querySelector(".population-demo-frame");
+            const header = document.querySelector("#quarto-header");
+            return Math.abs(frame.getBoundingClientRect().height -
+              (window.innerHeight - header.getBoundingClientRect().height)) <= 2;
+          });
+          await page.setViewportSize(viewport);
+        }
+      });
+    });
+  }
 
   test(`${name}: chart tools and Self-Service BI use the integrated site`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {

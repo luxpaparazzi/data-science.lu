@@ -296,25 +296,7 @@ document.onclick = (e) => {
     draw();
   }
 };
-$('csv').onclick = () => {
-  const cols = columns();
-  const lines = [Object.values(cols).join(',')];
-  for (const row of visible) {
-    const values = [];
-    for (const key of Object.keys(cols)) {
-      if (key === 'growth') values.push(row.growth?.toFixed(4) ?? 'Unavailable');
-      else values.push(row[key]);
-    }
-    lines.push(values.join(','));
-  }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(
-    new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' }),
-  );
-  a.download = 'population-' + $('year').value + '.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+
 $('place').onchange = () => ($('place').value ? selectPlace($('place').value) : draw(''));
 $('year').onchange = $('rank').onchange = () => draw();
 $('cant').onchange = () => draw('');

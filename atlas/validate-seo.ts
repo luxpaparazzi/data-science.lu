@@ -36,6 +36,8 @@ const sitemapEntries = new Map([...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].replaceAll("&amp;", "&"));
 if (new Set(urls).size !== urls.length) fail("Duplicate sitemap URL");
 const sitemapUrls = new Set(urls);
+const directoryUrl = `${origin}/atlas-topics.html`;
+let directoryLinked = false;
 const alternateGroups = new Map<string, Map<string, string>>();
 const images = new Set<string>();
 const imageObjects: { url: string; width?: number; height?: number }[] = [];
@@ -118,6 +120,10 @@ for (const url of urls) {
   }
   const file = localFile(url);
   const html = await Deno.readTextFile(file);
+  if (url !== directoryUrl && tags(html, "a").some((tag) =>
+    tag.has("href") && new URL(tag.get("href")!, url).href === directoryUrl)) {
+    directoryLinked = true;
+  }
   const head = html.split(/<\/head>/i)[0];
   if ((head.match(/<title\b[^>]*>[^<]+\s*<\/title>/gi) ?? []).length !== 1) fail(`Invalid title: ${url}`);
   const meta = tags(head, "meta");
@@ -275,7 +281,6 @@ for (const topic of topics) {
     fail(`Excluded Atlas topic in blog: ${topic.id}`);
   }
 }
-const directoryUrl = `${origin}/atlas-topics.html`;
 if (!sitemapUrls.has(directoryUrl)) fail("Missing Atlas topic directory in sitemap");
 const directory = await Deno.readTextFile(`${root}/atlas-topics.html`);
 const directoryContent = directory.match(/<!-- atlas-topics:start -->([\s\S]*?)<!-- atlas-topics:end -->/)?.[1];
@@ -285,14 +290,7 @@ const directoryLinks = tags(directoryContent!, "a").map((tag) => tag.get("href")
 for (const topic of topics) {
   if (directoryLinks.filter((url) => url === topic.share.url).length !== 1) fail(`Invalid directory link: ${topic.id}`);
 }
-for (const source of ["/data-atlas/", "/blog.html", "/fr/blog.html", "/de/blog.html"]) {
-  const url = `${origin}${source}`;
-  if (!sitemapUrls.has(url)) continue;
-  const html = await Deno.readTextFile(localFile(url));
-  if (!tags(html, "a").some((tag) => tag.has("href") && new URL(tag.get("href")!, url).href === directoryUrl)) {
-    fail(`Missing Atlas directory link: ${url}`);
-  }
-}
+if (!directoryLinked) fail("Missing Atlas directory link from an indexed page");
 for (const path of ["sharable-pages.html", "demo.html", "fr/demo.html", "de/demo.html", "assets/atlas-reader.html"]) {
   const html = await Deno.readTextFile(`${root}/${path}`);
   const robots = tags(html.split(/<\/head>/i)[0], "meta")

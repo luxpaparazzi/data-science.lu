@@ -14,7 +14,7 @@ function element(tag='div'){
 global.document={currentScript:{src:'https://example.test/atlas/atlas-explorers.js'},createElement:element};
 require('../atlas-explorers.js');
 const c=JSON.parse(fs.readFileSync(path.join(__dirname,'../infographics.json')));
-const topic=c.chapters.flatMap(x=>x.groups||[]).map(g=>g.landing_page).find(p=>p?.id==='integrating_sensor_data');
+const topic=c.chapters.flatMap(x=>x.groups||[]).map(g=>g.landing_page).find(p=>p?.id==='home_assistant');
 function mount(kind){
  const config=topic.implementation_sections.find(s=>s.explorer?.kind===kind).explorer;
  const actions=element(),snap=element(),status=element(),display=element();

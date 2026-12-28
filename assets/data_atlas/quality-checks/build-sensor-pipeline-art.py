@@ -5,9 +5,9 @@ A=runpy.run_path(str(Path(__file__).with_name("build-iot-art.py")))
 Art,save,boxrel=A["Art"],A["save"],A["boxrel"]
 R=A["R"]; NAVY,BLUE,TEAL,AMBER,PALE,MINT,GREY,EDGE=[A[k] for k in ("NAVY","BLUE","TEAL","AMBER","PALE","MINT","GREY","EDGE")]
 PURPLE="#654e93"
-TITLE="Integrating Sensor Data"
-ALT="Home Assistant architecture. An integration connects a device to an entity. Core holds its current state and publishes changes. Dashboards show the state, Recorder stores history and automations can call actions through integrations."
-ROWS=[("Device",["A sensor detects motion.","A lamp can receive commands."],NAVY,"sensor_iot_data"),
+TITLE="Home Assistant"
+ALT="Home Assistant architecture. An integration connects a device to an entity. Core holds its current state and publishes changes. Dashboards show the latest reading. Recorder stores the history for analysis."
+ROWS=[("Device",["An energy meter reports","a total of 12,450.65 kWh."],NAVY,"sensor_iot_data"),
       ("Integration",["Speaks the device protocol","and exposes entities."],BLUE,"bidirectional_data_integration"),
       ("State machine",["Holds the current state","of each entity."],TEAL,"data_engineering_architecture"),
       ("Event bus",["Delivers state changes","to subscribers."],PURPLE,"batch_streaming_incremental_processing")]
@@ -19,12 +19,12 @@ def draw(a,y,narrow=False):
             top=y+60+i*113
             a.card(12,top,376,90,h,ls,c,15,18,t)
             if i<3:a.arrow(200,top+92,200,top+110)
-        a.banner(12,y+507,376,93,["Dashboards show current states.","Recorder keeps history.","Automations can call actions."],15)
+        a.banner(12,y+507,376,93,["Dashboards show current states.","Recorder keeps history.","Analysiss can call actions."],15)
         return
     gap=32
     cw=(w-36-3*gap)/4
     fs,hs=(20,25) if w>1400 else (16,20)
-    a.banner(18,y,w-36,53,["Home Assistant architecture   /   From device updates to actions"],fs+3)
+    a.banner(18,y,w-36,53,["Home Assistant   /   From meter readings to history"],fs+3)
     y+=70
     for i,(h,ls,c,t) in enumerate(ROWS):
         x=18+i*(cw+gap)
@@ -33,17 +33,17 @@ def draw(a,y,narrow=False):
     y+=146
     a.t(18,y+20,"Three uses of the same state change",fs+2,NAVY,True)
     y+=39
-    for i,(h,ls,c) in enumerate([("Dashboard",["Shows motion in the hall","on a phone or web browser."],BLUE),("Recorder",["Saves the change in its database","for later history requests."],TEAL),("Automation",["Checks whether it is dark and calls","the lamp integration to switch on."],PURPLE)]):
+    for i,(h,ls,c) in enumerate([("Dashboard",["Shows the latest reading","on a phone or web browser."],BLUE),("Recorder",["Saves the change in its database","for later history requests."],TEAL),("Analysis",["Subtracts consecutive readings","to find energy use over time."],PURPLE)]):
         cw=(w-36-2*gap)/3
         a.card(18+i*(cw+gap),y,cw,123,h,ls,c,fs,hs)
 def generate():
-    topic="integrating_sensor_data"
+    topic="home_assistant"
     path=f"tools-graphs/{topic}.svg"; pp=f"portrait/{topic}.svg"
     a=Art(1600,430,TITLE,ALT);draw(a,12);save(a,path)
     b=Art(400,630,TITLE,ALT);draw(b,12,True);save(b,pp)
-    c=Art(1600,570,TITLE,ALT);draw(c,c.header(TITLE,"Home Assistant • Devices, states and actions","share"));save(c,"sharable-infographs/"+path)
-    social=Art(1200,630,TITLE,ALT);draw(social,social.header(TITLE,"Home Assistant • Devices, states and actions","social"));save(social,f"sharing-artwork/{topic}_social.svg")
-    pin=Art(1000,1500,TITLE,ALT);y=pin.header(TITLE,"Home Assistant • Devices, states and actions","pin")
+    c=Art(1600,570,TITLE,ALT);draw(c,c.header(TITLE,"From meter readings to hourly energy use","share"));save(c,"sharable-infographs/"+path)
+    social=Art(1200,630,TITLE,ALT);draw(social,social.header(TITLE,"From meter readings to hourly energy use","social"));save(social,f"sharing-artwork/{topic}_social.svg")
+    pin=Art(1000,1500,TITLE,ALT);y=pin.header(TITLE,"From meter readings to hourly energy use","pin")
     content=Art(400,630,TITLE,ALT);draw(content,12,True)
     scale=min(940/400,(1500-y-40)/630)
     pin.parts.append(f'<g transform="translate({(1000-400*scale)/2:.2f} {y+6}) scale({scale:.4f})">'+''.join(content.parts[1:])+'</g>')

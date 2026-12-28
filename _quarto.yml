@@ -3,7 +3,7 @@ project:
   pre-render:
     - _translations/build-notebooks.ts
     - atlas/build-blog.ts
-    - node assets/data_atlas/website-changes/atlas/build-directories.mjs
+    - node atlas/build-directories.mjs
     - node atlas/build-atlas-examples.js
     - node atlas/build-atlas-sql.js
   post-render:
@@ -54,7 +54,7 @@ website:
   cookie-consent:
     type: express
   page-footer:
-    center: "[All Atlas topics](/atlas-topics.html)"
+    center: "<!-- Keep Quarto's consent footer. -->"
   navbar:
     title: false
     pinned: true
@@ -78,24 +78,24 @@ website:
             text: "Machine Learning"
           - href: /data-atlas/data_sources_preparation_exploration/
             text: "Shared methods"
+      # BEGIN ATLAS TOOLS
       - text: Tools
         menu:
-          - href: /data-atlas/python-overview/
+          - href: "/data-atlas/python-overview/"
             text: "Python"
-          - href: /data-atlas/sql-overview/
-            text: "SQL"
-          - href: /data-atlas/duckdb/
-            text: "DuckDB"
-          - href: /data-atlas/javascript_visualisation/
-            text: "JS for Visualisation"
-          - href: /data-atlas/self_service_bi/
-            text: "Visual Data Exploration Tools"
-          - href: /data-atlas/git-overview/
+          - href: "/data-atlas/sql-overview/"
+            text: "Databases"
+          - href: "/data-atlas/javascript_visualisation/"
+            text: "JS for dataviz"
+          - href: "/data-atlas/git-overview/"
             text: "Git"
-          - href: /data-atlas/publishing-overview/
+          - href: "/data-atlas/publishing-overview/"
             text: "Web Publishing"
-          - href: /data-atlas/other-tools/
-            text: "Tool directory"
+          - href: "/data-atlas/home_assistant/"
+            text: "Home Assistant"
+          - href: "/data-atlas/other-tools/"
+            text: "Tool Directory"
+      # END ATLAS TOOLS
       # BEGIN ATLAS DIRECTORIES
       - text: Demos
         menu:
@@ -106,7 +106,7 @@ website:
           - href: "/demos/luxembourg-population-ds-ml/"
             text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
-            text: "Self-Service BI Tools"
+            text: "Data Exploration Tools"
           - href: experiments.qmd
             text: Testing
       - text: Studies

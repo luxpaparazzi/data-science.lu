@@ -60,16 +60,16 @@ SENSOR_ALT='A measurement flows from a connected device through acquisition and 
 INTEGRATE_ALT='Home Assistant and openHAB expose state and history; MQTT publishes messages. Pull history or subscribe to changes, retain source identity and timestamp, convert 420 W to 0.42 kW and store in analytical files or databases.'
 STUDY_ALT='For one simulated UTC hour, meter readings of 1204.50 and 1205.41 kWh give 0.91 kWh; join 1.5 degrees Celsius and 0.24 euro per kWh for the same hour, giving 0.22 euro variable cost. Missing the 18:00 boundary leaves two hour allocations unknown.'
 TOOLS_ALT='Seven tools areas: Python, SQL, DuckDB, JavaScript visualisation, Git, publishing and sensor integration, with a link to the tool directory.'
-titles={'sensor_iot_data':'Sensor and IoT Data','integrating_sensor_data':'Integrating Sensor Data','smart_building_study':'Smart Building Analytics','tools-overview':'Tools'}
-subs={'sensor_iot_data':'From physical measurements to data','integrating_sensor_data':'Extract, normalise and retain observations','smart_building_study':'One building, one UTC hour','tools-overview':'From data acquisition to a published report'}
-alts={'sensor_iot_data':SENSOR_ALT,'integrating_sensor_data':INTEGRATE_ALT,'smart_building_study':STUDY_ALT,'tools-overview':TOOLS_ALT}
+titles={'sensor_iot_data':'Sensor and IoT Data','home_assistant':'Home Assistant','smart_building_study':'Smart Building Analytics','tools-overview':'Tools'}
+subs={'sensor_iot_data':'From physical measurements to data','home_assistant':'Extract, normalise and retain observations','smart_building_study':'One building, one UTC hour','tools-overview':'From data acquisition to a published report'}
+alts={'sensor_iot_data':SENSOR_ALT,'home_assistant':INTEGRATE_ALT,'smart_building_study':STUDY_ALT,'tools-overview':TOOLS_ALT}
 # Native diagrams at reader scale. Landscape visual teaches a mechanism; narrow view reflows it.
 def sensor(a,y,narrow=False,compact=False):
  w=a.w
  if narrow:
   x=12;cw=w-24;fs=14;hs=17
   a.banner(x,y,cw,62,['A sensor observation needs a source,','time, unit and quality.'],fs);y+=74
-  items=[('Physical sources',['Meter · temperature · water meter','Levels, rates, counters and events.'],NAVY,'planning_data_collection'),('Acquisition',['Periodic sampling or state changes','Platform API or direct messaging.'],BLUE,'integrating_sensor_data'),('Normalised record',['grid_power  |  06:00 UTC','0.42 kW  |  valid'],TEAL,'data_quality_integration_harmonization'),('Analysis',['Monitoring, statistics and forecasts','Preserve the observation grain.'], '#53689a','time_series_preparation')]
+  items=[('Physical sources',['Meter · temperature · water meter','Levels, rates, counters and events.'],NAVY,'planning_data_collection'),('Acquisition',['Periodic sampling or state changes','Platform API or direct messaging.'],BLUE,'home_assistant'),('Normalised record',['grid_power  |  06:00 UTC','0.42 kW  |  valid'],TEAL,'data_quality_integration_harmonization'),('Analysis',['Monitoring, statistics and forecasts','Preserve the observation grain.'], '#53689a','time_series_preparation')]
   for i,(h,ls,c,t) in enumerate(items):
    a.card(x,y,cw,94,h,ls,c,fs,hs,t)
    if i<3:a.arrow(w/2,y+97,w/2,y+113)
@@ -81,7 +81,7 @@ def sensor(a,y,narrow=False,compact=False):
  else:
   x=18;cw=(w-36-3*30)/4
   a.banner(x,y,w-36,60,['A measurement becomes useful data when its source, time, unit and quality are known.'], 25 if w>=1400 else 21);y+=74
-  items=[('Physical sources',['Power · temperature','Water flow · events'],NAVY,'planning_data_collection'),('Acquisition',['Periodic sampling','State changes / events'],BLUE,'integrating_sensor_data'),('Analytical records',['grid_power, 06:00 UTC','0.42 kW · valid'],TEAL,'data_quality_integration_harmonization'),('Analysis',['Monitoring, statistics','Forecasts and anomalies'],'#53689a','time_series_preparation')]
+  items=[('Physical sources',['Power · temperature','Water flow · events'],NAVY,'planning_data_collection'),('Acquisition',['Periodic sampling','State changes / events'],BLUE,'home_assistant'),('Analytical records',['grid_power, 06:00 UTC','0.42 kW · valid'],TEAL,'data_quality_integration_harmonization'),('Analysis',['Monitoring, statistics','Forecasts and anomalies'],'#53689a','time_series_preparation')]
   for i,(h,ls,c,t) in enumerate(items):
    bx=x+i*(cw+30)
    a.card(bx,y,cw,146,h,ls,c,22 if w>=1400 else 17,26 if w>=1400 else 21,t)
@@ -152,7 +152,7 @@ TOOL_ROWS=[
  ('JavaScript',['Update an interactive chart','D3.js · Chart.js · Plotly.js'],'javascript_visualisation',BLUE),
  ('Git',['Save a code revision','git commit'],'git-overview','#654e93'),
  ('Publishing',['Render a report','Quarto · HTML'],'publishing-overview',TEAL),
- ('Sensor data integration',['Collect and normalise measurements','API · MQTT · state history'],'integrating_sensor_data',NAVY)]
+ ('Sensor data integration',['Collect and normalise measurements','API · MQTT · state history'],'home_assistant',NAVY)]
 def tools(a,y,narrow=False,compact=False):
  w=a.w
  if narrow:
@@ -167,9 +167,9 @@ def tools(a,y,narrow=False,compact=False):
    ww=cw if i!=6 else cw*2+12
    a.card(bx,by,ww,142,h,ls,c,fs,hs,t)
   a.banner(x,y+310,w-36,50,['Tool directory · compare platforms, applications and licences'],fs);a.mark('other-tools',x,y+310,w-36,50)
-DRAW={'sensor_iot_data':sensor,'integrating_sensor_data':integrating,'smart_building_study':building,'tools-overview':tools}
-PATHS={'sensor_iot_data':'data-preparation-graphs/sensor_iot_data.svg','integrating_sensor_data':'tools-graphs/integrating_sensor_data.svg','smart_building_study':'studies/smart-building/overview.svg','tools-overview':'tools-graphs/tools-overview.svg'}
-dims={'sensor_iot_data':(1600,545,400,810),'integrating_sensor_data':(1600,535,400,727),'smart_building_study':(1600,487,400,680),'tools-overview':(1600,385,400,825)}
+DRAW={'sensor_iot_data':sensor,'home_assistant':integrating,'smart_building_study':building,'tools-overview':tools}
+PATHS={'sensor_iot_data':'data-preparation-graphs/sensor_iot_data.svg','home_assistant':'tools-graphs/home_assistant.svg','smart_building_study':'studies/smart-building/overview.svg','tools-overview':'tools-graphs/tools-overview.svg'}
+dims={'sensor_iot_data':(1600,545,400,810),'home_assistant':(1600,535,400,727),'smart_building_study':(1600,487,400,680),'tools-overview':(1600,385,400,825)}
 # Standalone art uses the landscape body (with an independent branded header).
 def generate():
  meta={}

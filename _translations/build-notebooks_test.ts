@@ -9,6 +9,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   }
   const catalog: {
     site_atlas_menu: { targets: string[] }[];
+    site_tools_menu: { target: string }[];
     chapters: {
       id: string;
       landing_page: { id: string };
@@ -19,12 +20,11 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
   const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: Demos/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");
-  const targets = (menu: string) => [...menu.matchAll(/href:\s*\/data-atlas\/([^/\s]+)\//g)]
+  const targets = (menu: string) => [...menu.matchAll(/href:\s*"?\/data-atlas\/([^/\s]+)\//g)]
     .map((match) => match[1]);
   const chapters = catalog.chapters.filter((chapter) => chapter.id !== "tools");
   const expectedAtlas = catalog.site_atlas_menu.map((entry) => entry.targets[0]);
-  const expectedTools = ["python-overview", "sql-overview", "duckdb", "javascript_visualisation", "self_service_bi", "git-overview",
-    "publishing-overview", "other-tools"];
+  const expectedTools = catalog.site_tools_menu.map((entry) => entry.target);
   if (JSON.stringify(targets(atlasMenu)) !== JSON.stringify(expectedAtlas) ||
       JSON.stringify(targets(toolsMenu)) !== JSON.stringify(expectedTools)) {
     throw new Error("Existing website navigation must remain intact");

@@ -3,4 +3,6 @@
 <p>A fast-forward moves a branch name along the same line of history. A merge commit can combine two diverging histories and records both parent commits.</p>
 <p>A merge preserves both branch histories. Rebasing private work replays those changes on a new base and produces new commit IDs. Check the resulting files and run the same tests either way.</p>
 <p>Review shared changes on the hosting platform. Integrate the branch, run the checks and <a href="https://www.data-science.lu/data-atlas/git-further/#git-further--git-tags-and-releases">tag the verified revision</a>. Avoid rewriting history that collaborators already use. For repeatable deployment, the container examples follow the release checks.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/git-further/#git-further--git-merge-and-rebase"><b>Merge and rebase<span aria-hidden="true"> →</span></b>Should you preserve the branch history or replay commits on a new base?</a></div>
+<p><a href="https://www.data-science.lu/data-atlas/git-further/#git-further--continuous-integration-ci">Continuous integration</a> reruns checks when a change is proposed.</p>
+<p><a href="https://www.data-science.lu/data-atlas/git-further/#git-further--software-tests">Regression tests</a> protect behaviour that an earlier change fixed.</p>
+

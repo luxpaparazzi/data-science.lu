@@ -70,7 +70,7 @@ def check_dates(page, catalog):
             expected.append([key,a.get('anchor',a['target']),a['question']])
     actual = page.locator('.diagramChoices a').evaluate_all(
         'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.hash.slice(1),a.lastChild.textContent])')
-    require(sorted(actual)==sorted(expected) and bool(expected), 'Missing or misplaced diagram choices')
+    require(not actual and not expected, 'Unexpected diagram cards')
     demo_paths = {d["id"]: d["demo_path"] for d in [catalog["applied_project"]["demo_page"],*catalog["demo_pages"]]}
     links, demos = [], []
     for key, row in topics([catalog["root_pages"], catalog["chapters"]]):
@@ -83,8 +83,13 @@ def check_dates(page, catalog):
     def rendered(selector):
         return page.locator(selector).evaluate_all(
             'links=>links.map(a=>[a.closest("[data-subject]").dataset.subject,a.textContent,a.getAttribute("href")])')
-    require(links and sorted(rendered(".topic-explanation p>a,.lessonLead p>a,.introCopy>a"))==sorted(links), "Contextual topic links")
+    require(links and sorted(rendered(".topic-explanation p>a:not([data-demo]),.lessonLead p>a,.introCopy>a"))==sorted(links), "Contextual topic links")
     require(demos and sorted(rendered(".demoContext a"))==sorted(demos), "Contextual demo links")
+    require(len(demos)==page.locator('.topic-explanation .demoContext a,.caseFold .demoContext a,.intro>.demoContext a').count(),'Detached demos')
+    subjects=sum(len(v.get("gap",{}).get("topics",[]))+len(v.get("study_topics",[])) for _,v in topics([catalog["root_pages"], catalog["chapters"]]))
+    cards=page.locator('.nextstudy article')
+    require(cards.count()==subjects and cards.evaluate_all('''rows=>rows.every(r=>r.querySelectorAll('details').length===1 && r.querySelector('summary')?.innerText.trim()==='External resources' && !r.querySelector('details').open && r.querySelector('details a[href^="http"]'))'''), 'Further Reading resources')
+    require(page.locator('.recap tbody tr a').count()==sum(len(c.get("formula_summary",{}).get("rows",[])) for c in catalog['chapters']) and not page.locator('.recap[open]').count(), 'Formula recap links and defaults')
     print(f"Checked {len(links)} inline links, {len(expected)} diagram choices and {len(demos)} demo links")
 
 
@@ -109,12 +114,12 @@ def check_examples(page, expected):
     for pos, draft in enumerate(("Python edit", "Query edit")):
         groups.nth(pos).evaluate("group => {group.open = true}")
         box = boxes.nth(pos)
-        box.locator(".editSnippet").click()
+        topic.locator(".editSnippet").nth(pos).click()
         box.locator(":scope > textarea").fill(draft)
-    boxes.nth(1).locator(".resetSnippet").click()
+    topic.locator(".resetSnippet").nth(1).click()
     first = boxes.first.locator(":scope > textarea")
     require(first.input_value() == "Python edit", "Reset affected the other example")
-    boxes.first.locator(".resetSnippet").click()
+    topic.locator(".resetSnippet").first.click()
     print(f"Checked {checked} examples and independent reset at {page.viewport_size['width']} px")
 
 

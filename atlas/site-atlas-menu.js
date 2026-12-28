@@ -8,23 +8,22 @@ export function updateSiteAtlasMenu(config, entries) {
 
     return `          - href: /data-atlas/${targets[0]}/\n            text: ${JSON.stringify(label)}\n`;
   }).join("");
-  const pattern = /(      - text: "The data atlas"\r?\n        menu:\r?\n)[\s\S]*?(?=      - text: Tools\r?\n)/;
+  const pattern = /(      - text: "The data atlas"\r?\n        menu:\r?\n)[\s\S]*?(?=      # BEGIN ATLAS TOOLS\r?\n)/;
   if (!pattern.test(config)) throw new Error("Missing Data Atlas menu in _quarto.yml");
   return config.replace(pattern, (_, heading) => heading.replaceAll("\r\n", "\n") + items);
 }
 
-export function updateSiteToolsMenu(config, chapters) {
-  const tools = chapters.find((chapter) => chapter.id === "tools");
-  if (!tools?.groups) throw new Error("Missing Tools groups in the Atlas catalogue");
-  const labels = new Map(tools.groups.map((group) => [group.landing, group.name]));
-  if (tools.other_tools) labels.set(tools.other_tools.id, tools.other_tools.menu_title || tools.other_tools.name);
-  const pattern = /(      - text: Tools\r?\n        menu:\r?\n)([\s\S]*?)(?=      # BEGIN ATLAS DIRECTORIES)/;
-  if (!pattern.test(config)) throw new Error("Missing Tools menu in _quarto.yml");
-  return config.replace(pattern, (_, heading, body) => heading + body.replace(
-    /(          - href: \/data-atlas\/([a-z0-9_-]+)\/\r?\n            text: )[^\r\n]+/gi,
-    (match, prefix, id) => {
-      if (!labels.has(id)) throw new Error(`Unknown Tools menu page: ${id}`);
-      return prefix + JSON.stringify(labels.get(id));
-    },
-  ));
+export function validateSiteToolsMenu(config, readingOrder) {
+  const blocks = [...config.matchAll(/^      # BEGIN ATLAS TOOLS\r?\n([\s\S]*?)^      # END ATLAS TOOLS\r?$/gm)];
+  if (blocks.length !== 1) throw new Error("Expected one marked Tools menu in _quarto.yml");
+  if (!Array.isArray(readingOrder) || !readingOrder.length) throw new Error("Missing catalogue reading_order");
+  const lines = blocks[0][1].split(/\r?\n/).filter((line) => /^\s*- href:/.test(line));
+  if (!lines.length) throw new Error("The Tools menu has no destinations");
+  const targets = new Set();
+  for (const line of lines) {
+    const match = line.match(/^\s*- href: ["']?\/data-atlas\/([a-z0-9_-]+)\/["']?\s*$/i);
+    if (!match || !readingOrder.includes(match[1])) throw new Error(`Invalid Tools menu destination: ${line.trim()}`);
+    if (targets.has(match[1])) throw new Error(`Duplicate Tools menu destination: ${match[1]}`);
+    targets.add(match[1]);
+  }
 }

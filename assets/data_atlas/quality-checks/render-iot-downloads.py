@@ -11,7 +11,7 @@ def records(n):
         for v in n.values():yield from records(v)
     elif isinstance(n,list):
         for v in n:yield from records(v)
-ids={'sensor_iot_data','integrating_sensor_data','tools-overview'}
+ids={'sensor_iot_data','home_assistant','tools-overview'}
 paths=[(p['share_path'],p['png_path']) for p in records(C) if p.get('id') in ids and p.get('share_path')]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))

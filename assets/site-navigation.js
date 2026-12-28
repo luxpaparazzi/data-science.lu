@@ -82,6 +82,9 @@
   const atlasMenuLabels = {
     "Introduction & History": ["Introduction & History", "Introduction et histoire", "Einführung und Geschichte"],
     "Shared methods": ["Shared methods", "Méthodes communes", "Gemeinsame Methoden"],
+    "Databases": ["Databases", "Bases de données", "Datenbanken"],
+    "JS for dataviz": ["JS for dataviz", "JS pour la visualisation", "JS für Datenvisualisierung"],
+    "Web Publishing": ["Web Publishing", "Publication web", "Web-Publishing"],
   };
   document.querySelectorAll("a.data-disciplines-overview-link").forEach((link) => {
     link.href = new URL(`${atlasPath}data_disciplines/`, root).href;
@@ -100,7 +103,7 @@
     if (target.pathname.startsWith(atlasRoot)) {
       const id = target.pathname.slice(atlasRoot.length).replace(/\/$/, "") || target.hash.slice(1);
       const text = link.querySelector(".menu-text, .dropdown-text");
-      const translations = atlasMenuLabels[text?.textContent?.trim()] || atlasLabels[id];
+      const translations = atlasMenuLabels[text?.textContent?.trim()] || (active === "en" ? null : atlasLabels[id]);
       if (translations && text) text.textContent = translations[["en", "fr", "de"].indexOf(active)];
       return;
     }

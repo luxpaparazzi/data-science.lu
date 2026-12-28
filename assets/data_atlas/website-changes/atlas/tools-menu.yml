@@ -1,0 +1,18 @@
+      # BEGIN ATLAS TOOLS
+      - text: Tools
+        menu:
+          - href: "/data-atlas/python-overview/"
+            text: "Python"
+          - href: "/data-atlas/sql-overview/"
+            text: "Databases"
+          - href: "/data-atlas/javascript_visualisation/"
+            text: "JS for dataviz"
+          - href: "/data-atlas/git-overview/"
+            text: "Git"
+          - href: "/data-atlas/publishing-overview/"
+            text: "Web Publishing"
+          - href: "/data-atlas/home_assistant/"
+            text: "Home Assistant"
+          - href: "/data-atlas/other-tools/"
+            text: "Tool Directory"
+      # END ATLAS TOOLS

@@ -46,13 +46,16 @@ function scheduleHeadingUpdate() {
   headingUpdateFrame = requestAnimationFrame(() => {
     headingUpdateFrame = undefined;
     const pane = content.getBoundingClientRect();
-    const headings = [...content.querySelectorAll(":scope > section[data-atlas-topic]")].map((section) => ({
-      section, heading: section.querySelector(".subject"), top: section.getBoundingClientRect().top,
-    })).filter((entry) => entry.heading);
-    const visible = headings.filter(({ top, heading }) =>
-      top < pane.bottom && top + heading.getBoundingClientRect().height > pane.top);
-    for (const { heading } of headings) {
-      heading.classList.toggle("atlas-heading-unpinned", visible.some((entry) => entry.heading !== heading));
+    const top = pane.top + parseFloat(getComputedStyle(content).paddingTop);
+    const minimumReadingSpace = 2 * parseFloat(getComputedStyle(content).fontSize);
+    for (const section of content.querySelectorAll(":scope > section[data-atlas-topic]")) {
+      const heading = section.querySelector(".subject");
+      if (!heading) continue;
+      const bounds = section.getBoundingClientRect();
+      const height = heading.getBoundingClientRect().height;
+      heading.classList.toggle("atlas-heading-unpinned",
+        (bounds.top < top && bounds.bottom < top + height + minimumReadingSpace) ||
+        content.clientHeight - height < 3 * minimumReadingSpace);
     }
     updateScrollPadding();
   });
@@ -118,6 +121,23 @@ let searching = false;
 const byId = new Map(Object.entries(names).map(([id, name]) => [id, { name }]));
 const fragmentOwners = new Map(navigation.pages.flatMap((page) =>
   (page.fragments || []).map((fragment) => [fragment.id, page.id])));
+const sectionAliases = new Map(navigation.pages.flatMap((page) =>
+  (page.section_topic_aliases || []).map((fragment) => {
+    const owner = fragmentOwners.get(fragment);
+    if (!owner) throw new Error(`Missing study topic for section alias ${fragment}`);
+    return [`${page.id}\0${fragment}`, owner];
+  })));
+function resolveSectionAlias(index, hash) {
+  let fragment;
+  try { fragment = decodeURIComponent(hash.slice(1)); }
+  catch { return index; }
+  const owner = sectionAliases.get(`${topics[index].id}\0${fragment}`);
+  if (!owner) return index;
+  const target = topics.findIndex((topic) => topic.id === owner);
+  if (target < 0) throw new Error(`Missing study topic owner ${owner}`);
+  history.replaceState(history.state, "", paths[target] + location.search + hash);
+  return target;
+}
 const { art } = createAtlasArt({
   catalog: { url: new URL("/assets/data_atlas/infographics.json", location.href).href },
   byId, topicUrl: (id) => fragmentOwners.has(id)
@@ -289,6 +309,7 @@ function decorateTopic(index, section) {
   headingResizeObserver.observe(section);
   scheduleHeadingUpdate();
   updateArt(index, section);
+  globalThis.AtlasPresentation.orderPanels(section, { example_groups: config.exampleGroups });
   if (section.querySelector("atlas-tool-block") && !document.querySelector('script[data-atlas-tool-blocks]')) {
     const script = document.createElement("script");
     script.dataset.atlasToolBlocks = "";
@@ -663,12 +684,16 @@ content.addEventListener("click", async (event) => {
   setTimeout(() => { copy.textContent = "Copy"; }, 2000);
 });
 window.addEventListener("popstate", (event) => {
-  const index = location.pathname === "/data-atlas/" ? initial : paths.indexOf(location.pathname);
+  let index = location.pathname === "/data-atlas/" ? initial : paths.indexOf(location.pathname);
+  if (index >= 0) index = resolveSectionAlias(index, location.hash);
   if (index >= 0) go(index, false, event.state?.index === index ? event.state.offset : 0, location.hash);
 });
 window.addEventListener("hashchange", () => {
   const index = location.pathname === "/data-atlas/" ? initial : paths.indexOf(location.pathname);
-  if (index >= 0) showExample(index, location.hash);
+  if (index < 0) return;
+  const target = resolveSectionAlias(index, location.hash);
+  if (target !== index) go(target, false, 0, location.hash);
+  else showExample(index, location.hash);
 });
 function move(direction) {
   go((current + direction + topics.length) % topics.length, true);
@@ -797,7 +822,9 @@ refreshBoundaries();
 content.scrollTop = sections.get(initial).offsetTop;
 update(initial);
 decorateTopic(initial, sections.get(initial));
-if (legacyIndex >= 0 && legacyIndex !== initial) go(legacyIndex, false);
+const aliasedInitial = resolveSectionAlias(initial, location.hash);
+if (aliasedInitial !== initial) go(aliasedInitial, false, 0, location.hash);
+else if (legacyIndex >= 0 && legacyIndex !== initial) go(legacyIndex, false);
 else if (showExample(initial, location.hash)) {
   const offset = Math.max(0, content.scrollTop - sections.get(initial).offsetTop);
   update(initial, offset);

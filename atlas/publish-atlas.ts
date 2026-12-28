@@ -655,7 +655,9 @@ if (implementationStart < 0 || furtherStart < 0 || wearableStart < 0) {
   throw new Error("Missing supplied implementation stylesheet sections");
 }
 const implementationCss = (suppliedCss.slice(implementationStart, furtherStart) +
-  suppliedCss.slice(wearableStart)).replaceAll("[data-subject=", "[data-atlas-topic=");
+  suppliedCss.slice(wearableStart))
+  .replaceAll("[data-subject=", "[data-atlas-topic=")
+  .replace(/,\s*#content \.snippet:not\(\.du-editor\) pre code span(?=\s*\{)/g, "");
 await Deno.writeTextFile("_site/assets/atlas-implementation.css", implementationCss +
   `
 #content .implementationUnit pre:has(code){background:#102e46;color:#f5faff}
@@ -694,12 +696,13 @@ if (!selfServiceDemo || selfServiceDemo.demo_path !== "demos/self-service-bi/ind
     selfServiceDemo.public_path !== "/demos/self-service-bi/") {
   throw new Error("Missing or invalid Self-Service BI demo paths");
 }
-const retiredSmartBuildingDestination = "/data-atlas/integrating_sensor_data/";
+const retiredSmartBuildingDestination = `/data-atlas/${catalog.page_aliases?.integrating_sensor_data ?? "integrating_sensor_data"}/`;
 await Deno.mkdir("_site/studies/smart-building", { recursive: true });
 await Deno.writeTextFile("_site/studies/smart-building/index.html",
   `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
   `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${site}${retiredSmartBuildingDestination}">` +
-  `<meta http-equiv="refresh" content="0;url=${retiredSmartBuildingDestination}">` +
+  `<script>location.replace(${JSON.stringify(retiredSmartBuildingDestination)}+location.search+location.hash)</script>` +
+  `<noscript><meta http-equiv="refresh" content="0;url=${retiredSmartBuildingDestination}"></noscript>` +
   `<title>Moved to the Data Atlas</title></head><body>` +
   `<a href="${retiredSmartBuildingDestination}">Explore Integrating Sensor Data</a></body></html>`);
 async function noindexAssetHtml(directory: string): Promise<void> {

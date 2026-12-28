@@ -1,5 +1,5 @@
 ---
-title: "Self-Service BI & Visual Exploration"
+title: "Data Exploration Tools"
 description: "Graphic Walker builds charts, Perspective groups records in an interactive grid and Huey creates pivot tables with DuckDB. Compare all three in your browser."
 page-layout: full
 toc: false
@@ -9,7 +9,7 @@ toc: false
 <link rel="stylesheet" href="/assets/data_atlas/demos/self-service-bi/demo.css">
 <div id="atlas-bi-demo">
 <header><div class="intro">
-<p>Compare a chart, an expandable grid and a pivot table using the same data in your browser.</p></div>
+<p>Explore the same Atlas data files with three tools in your browser. Build charts in Graphic Walker, expand groups in Perspective or create pivot tables in Huey.</p></div>
 <div class="bi-nav"><button type="button" data-bi-action="help">About this demo</button></div></header>
 <section class="selector" aria-label="Compare editors">
 <div class="tabs" role="group" aria-label="Choose a tool">
@@ -86,7 +86,7 @@ toc: false
       ]
     },
     "reddit": {
-      "title": "Self-Service BI & Visual Exploration",
+      "title": "Data Exploration Tools",
       "body": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "hashtags": [
         "SelfServiceBI",
@@ -121,7 +121,7 @@ toc: false
       ]
     },
     "pinterest": {
-      "title": "Self-Service BI & Visual Exploration",
+      "title": "Data Exploration Tools",
       "description": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors.",
       "media": "https://www.data-science.lu/data-atlas/png/self_service_bi_demo_pinterest.png"
     },
@@ -132,11 +132,11 @@ toc: false
       "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     },
     "email": {
-      "subject": "Self-Service BI & Visual Exploration",
+      "subject": "Data Exploration Tools",
       "body": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     },
     "native": {
-      "title": "Self-Service BI & Visual Exploration",
+      "title": "Data Exploration Tools",
       "text": "Build a chart, inspect a grouped grid and create a pivot table in three browser editors."
     }
   }

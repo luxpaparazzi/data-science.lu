@@ -1,5 +1,5 @@
 <h1>A/B Testing — From Assignment to Decision</h1>
 
 <p>An A/B test compares two versions using a common outcome. Define the smallest worthwhile gain before assigning users to versions. An <a href="https://www.data-science.lu/data-atlas/bootstrapping_confidence_intervals/">interval entirely above zero</a> supports an improvement. If the whole interval also exceeds the target, the evidence supports an improvement large enough to matter.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/experimental_design/"><b>Experimental Design<span aria-hidden="true"> →</span></b>How should participants be assigned to A and B?</a><a href="https://www.data-science.lu/data-atlas/comparing_proportions/"><b>Comparing Proportions<span aria-hidden="true"> →</span></b>How large is the difference between the two conversion rates?</a></div>
+
 <details class="caseFold"><summary>Examples · Testing a booking page redesign</summary><p>The interval excludes zero but includes gains below five percentage points. There is evidence that B improves completion. The size of that improvement remains uncertain.</p><p>The two-sided pooled z-test of equal completion rates gives p ≈ 0.0337. This test compares the gain with zero. The interval shown uses each group’s own estimated variance.</p></details>

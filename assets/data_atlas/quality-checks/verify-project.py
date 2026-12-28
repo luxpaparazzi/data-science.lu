@@ -34,6 +34,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def check_handoff(names, origin):
+    guides = sorted(name for name in names
+                    if name.replace(chr(92), "/").rsplit("/", 1)[-1].casefold() == "sitebuilder.md")
+    require(guides == ["SITEBUILDER.md"],
+            f"{origin} requires exactly one root SITEBUILDER.md. Found {guides!r}")
+
+
 def records(obj):
     if isinstance(obj, dict):
         yield obj
@@ -359,7 +366,14 @@ def browsers(pages):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--browser", action="store_true", help="Run offline reader and local demo checks")
+    cli.add_argument("--archive", type=Path, help="Also check the integration guide in the release ZIP")
     args = cli.parse_args()
+    check_handoff((p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
+                   if p.is_file()), "Atlas tree")
+    if args.archive:
+        with zipfile.ZipFile(args.archive) as package:
+            check_handoff(package.namelist(), "Release ZIP")
+    print("Verified single root SITEBUILDER.md" + (" in tree and archive" if args.archive else ""))
     data = json.loads(local("infographics.json").read_text(encoding="utf-8"))
     nodes = list(records(data))
     page_ids = catalogue(data, nodes)

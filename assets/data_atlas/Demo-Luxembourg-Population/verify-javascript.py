@@ -70,14 +70,13 @@ def run(page, name):
 
 
 def exported(page, name):
-    """The actual download must run in a fresh process with no report globals."""
-    with page.expect_download() as downloaded:
-        page.locator("#raw").click()
-    item = downloaded.value
-    assert item.suggested_filename == name + ".js"
-    source = item.path().read_text(encoding="utf-8")
+    """Run the copied example in a fresh process with no report globals."""
+    assert not page.locator("#raw, #bar [download]").count()
+    page.evaluate("window.copied = null")
     page.locator("#copyExample").click()
-    assert page.evaluate("window.copied") == source
+    page.wait_for_function("typeof window.copied === 'string' && window.copied.length > 0")
+    source = page.evaluate("window.copied")
+    assert page.locator("#edit").input_value().strip() in source
     result = subprocess.run(
         ["node", "--input-type=commonjs"], input=source, text=True,
         check=True, capture_output=True, timeout=10,
@@ -218,7 +217,7 @@ def main():
                     print(urlsplit(base).scheme, "DS/ML" if ds else "BI", "passed")
             browser.close()
         server.shutdown()
-    print("Verified 28 JavaScript runs and downloads, data sources, input guards and resets.")
+    print("Verified 28 JavaScript runs and clipboard exports, data sources, input guards and resets.")
 
 
 if __name__ == "__main__":

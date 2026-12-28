@@ -1,4 +1,4 @@
-import "../assets/data_atlas/example-groups.js";
+import { presentationFor } from "./presentation.mjs";
 import { contextualAtlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
 import { formatted } from "./runtime/atlas-code-format.js";
@@ -29,10 +29,11 @@ export function createStaticAtlasRenderer(catalog) {
     `<a data-atlas-example href="${escape(topicUrl(topic.id))}#${escape(encodeURIComponent(id))}">${escape(label)}</a>`;
   const artTopicUrl = id => fragmentOwners.has(id)
     ? `${topicUrl(fragmentOwners.get(id).id)}#${encodeURIComponent(id)}` : topicUrl(id);
+  const presentation = presentationFor(catalog, artTopicUrl);
   const { art } = createAtlasArt({ catalog, byId, topicUrl: artTopicUrl, eager: true });
   const renderer = createAtlasRenderParts({
     catalog, all: pages, wanted: new Set(), link, exampleLink, formatted, toolTable, art,
-    edition: topic => topic, experimentMarkup: topic => experimentMarkup(topic) + seriesMarkup(topic), benchmarkMarkup,
+    edition: topic => topic, experimentMarkup: topic => experimentMarkup(topic) + seriesMarkup(topic), benchmarkMarkup, presentation,
   });
   return {
     pages,

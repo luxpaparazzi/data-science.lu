@@ -1,4 +1,5 @@
 <h1>Architecture and storage formats</h1>
 
 <p>Measure the rows and columns requested, the bytes read and the time spent waiting. These checks show whether a better layout could help before you add more machines.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/data_engineering_architecture/"><b>Data Engineering Architecture<span aria-hidden="true"> →</span></b>Where does processing happen between source and report?</a><a href="https://www.data-science.lu/data-atlas/oltp_vs_olap/"><b>OLTP vs. OLAP<span aria-hidden="true"> →</span></b>Does the workload update single rows or summarise many?</a><a href="https://www.data-science.lu/data-atlas/data_structures_storage_formats/"><b>Data Structures and Storage Formats<span aria-hidden="true"> →</span></b>How should the records be laid out on disk?</a></div>
+
+<details class="caseFold"><summary>Examples · Updating a stay and reading a ward summary</summary><p>The update and the summary access the same records in different ways. That difference influences the storage layout.</p></details>

@@ -4,17 +4,17 @@ Maintain the multilingual Quarto website and its integration with the supplied D
 
 ## Routine update
 
-1. Briefly state what you are updating. Read the current request, `assets/data_atlas/infographics.json`, `assets/data_atlas/SITEBUILDER.md`, the applicable demo instructions and `website-changes/README.md` where supplied. Identify additions, changes and removals. Check for local work before editing.
+1. Briefly state what you are updating. Read the current request, `assets/data_atlas/infographics.json`, the sole Atlas integration guide `assets/data_atlas/SITEBUILDER.md`, its applicable demo sections and `website-changes/README.md` where supplied. Identify additions, changes and removals. Check for local work before editing.
 
 2. Apply the relevant changes to site-owned source. Use the existing update workflow and applicable supplied patches once, preserving newer work. Refresh affected links and resources. Keep the supplied package read-only unless explicitly authorised.
 
-3. Ensure the existing preview at `http://127.0.0.1:18765/` is serving `_site`, then run the following command from the repository root **once per integrated build**. It performs the full render and regression tests, including browser checks after publication. Do not precede it with a separate Quarto render or repeat included tests.
+3. Complete related implementation changes and select validation based on the actual changes. When an update affects rendered content or website functionality, ensure the existing preview at `http://127.0.0.1:18765/` is serving `_site`, then run the following command from the repository root **once per completed update**. It performs the full render and regression tests, including browser checks after publication. Do not precede it with a separate Quarto render or independently repeat included tests.
 
 ```powershell
 quarto run atlas/validate-site.ts --no-execute
 ```
 
-4. Wait for publication and the automated browser checks to finish. Refresh the existing preview at `http://127.0.0.1:18765/` and check changed content and routes not covered by the suite. A refresh alone cannot publish changes.
+4. For validation-only or documentation-only changes, do not rebuild unchanged website content; run only checks affected by the changes. For changes to the shared browser testing workflow, run `node --test atlas\browser-regression_test.js` once against the existing rendered website and preview, together with any necessary focused workflow tests. For rendered updates, wait for publication and automated browser checks to finish. Refresh the existing preview at `http://127.0.0.1:18765/` and check changed content and routes only where the suite does not cover them. A refresh alone cannot publish changes.
 
 5. When integration is stable and the initial browser checks pass, send the message below with the actual preview link and what to try. Say which checks are still running. Never announce readiness while files are being replaced.
 
@@ -24,7 +24,7 @@ Ready for manual testing
 ********************************
 ```
 
-6. Finish the required checks. Summarise changes, passes, failures, limitations, skipped checks and unrelated worktree changes. Explicitly say whether the intended changes are ready to commit and push. If required checks are outstanding, say what remains. Commit or push only on explicit request.
+6. Report the completed validation once, including passes, failures, limitations, skipped checks and unrelated worktree changes. Explicitly say whether the intended changes are ready to commit and push. If required checks are outstanding, say what remains. Commit or push only on explicit request.
 
 ## Autonomy, permissions and conflicts
 
@@ -36,7 +36,7 @@ Ready for manual testing
 
 - For a small CSS issue, reproduce at the affected viewport, inspect computed styles and the winning rule, make the smallest shared fix, then check the original case and adjacent layouts. Avoid unrelated refactors and repeated full builds during diagnosis.
 
-- This root file governs website work. The supplied SITEBUILDER guide describes the current release. The package AGENTS file documents Atlas authoring and design conventions. Consult it and the offline reader for relevant reference behaviour. Do not adopt authoring tasks or run package preparation simply because those files exist.
+- Maintain permanent project rules exclusively in this root file and use the supplied SITEBUILDER guide for Atlas integration requirements. Do not use Copilot Memory to store, update or vote on repository instructions. The package AGENTS file documents Atlas authoring and design conventions. Do not adopt authoring tasks or run package preparation simply because those files exist.
 
 - Apply explicit owner decisions. Keep public demos integrated even when the offline source includes its own index. If requirements genuinely conflict or a missing decision affects behaviour, explain the options and recommendation once. Pause only the affected work. Preserve existing behaviour elsewhere. Never overwrite unrelated changes or delete originals.
 
@@ -44,9 +44,14 @@ Ready for manual testing
 
 ## Integration and source ownership
 
+- The offline Atlas reader belongs exclusively to the Atlas author. Do not test, validate, maintain or modify it, compare the integrated website against it during routine validation, or execute supplier quality-check scripts for offline content. Do not report missing offline-reader validation as a limitation. Consult the offline reader only when an implementation requirement is genuinely unclear.
+
+- The production website is authoritative for HTML, CSS, JavaScript, navigation and rendering behaviour. Validate the integrated Quarto website using `assets/data_atlas/infographics.json`, `assets/data_atlas/SITEBUILDER.md` and the website's own regression tests.
+
 - The Data Atlas is published at `/data-atlas/` and as direct, indexable `/data-atlas/<topic>/` pages generated from `assets/data_atlas/infographics.json`. Site-owned sources, builds and tests live in `atlas/`. Post-render publication uses `data-atlas/index.qmd` as the Quarto site shell. Preserve legacy fragments, topic links and browser history.
+- The site-owned `atlas/build-directories.mjs` generates the marked Tools, Demos and Studies menus and overview cards from the catalogue. Keep subordinate Tools topics in the Atlas sidebar and validate unique destinations.
 - Follow the catalogue's `reading_order` for the sidebar and continuous scrolling, with every page represented once. Derive short Tools and Demo labels from catalogue fields without replacing descriptive SEO titles.
-- On wide screens, pin a topic heading only while no other topic heading is visible; let it scroll away when the next heading appears.
+- On wide screens, keep a topic heading pinned while meaningful content and comfortable reading space remain, even if the next heading is visible. Release it as the section ends or space becomes cramped; use breadcrumbs on smaller screens.
 - Use the supplied shared split controls for code and result panes, including read-only examples. Require an explicit size-labelled load action for downloads covered by `browser_load_policy`, including direct links.
 
 - Reuse the existing catalogue, renderer, styles and example controller before introducing any topic-specific or platform-specific implementation.
@@ -78,7 +83,7 @@ Ready for manual testing
 
 - Use the supplied horizontal logo in both orientations, including the fullscreen navigation control.
 
-- The integrated Atlas selects graphics automatically. Keep orientation changes, horizontal graphic panels and the current reading position working on direct topic pages. Image downloads in the sharing panel always use the landscape SVG or PNG regardless of display orientation. Portrait PNGs are not required, even if the supplied catalogue or Atlas instructions mention them. Topic search is accessible from the Atlas toolbar. Preserve the supplied files unchanged unless explicitly authorised. Layout comparison is for testing only.
+- The integrated Atlas selects graphics automatically. Keep orientation changes, horizontal graphic panels and the current reading position working on direct topic pages. Image downloads in the sharing panel always use the landscape SVG or PNG regardless of display orientation. Portrait PNGs are not required, even if the supplied catalogue or Atlas instructions mention them. Topic search is accessible from the Atlas toolbar. Preserve the supplied files unchanged unless explicitly authorised.
 
 - Preserve existing Atlas controls and behaviour unless explicitly instructed otherwise. Do not add separate SVG or PNG toolbar buttons. Keep those downloads in the sharing panel. Check automatic orientation during rapid navigation in Firefox as well as the site preview.
 
@@ -218,13 +223,13 @@ Ready for manual testing
 
 - Retain the site’s regression suite. Before retiring a supplied check, identify any unique website assertions and cover them in the host suite. Leave offline-reader QA, input recomputation and artwork generation with the Atlas author. Do not routinely run package quality-check scripts. Verify the integrated output using known results.
 
-- Every update, compare the catalogue against published pages, menus, examples, controls, assets, downloads, redirects and links. Verify CSS, keyboard access, contrast, desktop and narrow layouts, history, deep links, sharing, demos, reports, interactive graphics and gallery behaviour in the built website. Include new release-specific checks.
+- Keep testing proportional to the change. Verify affected published content, routes, controls and layouts, including accessibility, contrast, desktop and narrow screens, history and deep links where relevant. Preserve meaningful regression coverage; do not create release-specific tests for ordinary content changes or add test frameworks, scripts or dependencies without need.
 
-- Test each runnable example individually through the real browser interface in an automated batch. Isolate state and verify actual output, tables or charts. A saved result is insufficient proof of live execution. Exercise the affected editors, Setup, Copy, Run, Reset, Run All, cancellation and errors. Verify unsupported examples display the correct explanation. Check dialects on their intended engine and report any untested target.
+- For changes affecting example execution, test affected runnable examples through the real browser interface with isolated state and verify actual output, tables or charts. A saved result is insufficient proof of live execution. Exercise affected editors, Setup, Copy, Run, Reset, Run All, cancellation and errors as applicable. Verify unsupported examples display the correct explanation, check affected dialects on their intended engine and report untested targets.
 
-- Establish a complete baseline and run the complete browser suite before release. During fixes rerun new, changed and affected examples, including dependencies on setup, files, packages, adapters, workers and shared JavaScript. Retest the affected group when IDs are missing or ambiguous. Run all when scope is uncertain. Keep full build-time generation intact. For CSS-only iterations focus on layout and interactions.
+- Keep a record of completed tests. During debugging run only affected tests; identify and correct the cause before retrying. After two unsuccessful correction attempts, stop repeating that approach and explain the underlying problem. Never repeat successful tests unless relevant source, dependencies or build outputs changed. Do not run further validation after a successful complete run unless a relevant change or previously uncovered issue justifies it.
 
-- Run the maintained Playwright browser suite through the standard validator. It uses the existing preview, verifies the served build, and checks Chromium and Firefox, desktop and mobile navigation, loaded orientation-specific SVGs, rapid navigation, a live SQL example and demo integration. Extend this suite for recurring checks rather than creating temporary inline browser scripts. It does not replace the complete example and release-specific checks above. Report missing coverage honestly; check the separate Pillow social-card test when applicable.
+- Run the maintained Playwright browser suite through the standard validator. It waits for the existing preview to serve the homepage and an Atlas topic, verifies the served build, and checks Chromium and Firefox, desktop and mobile navigation, loaded orientation-specific SVGs, rapid navigation, a live SQL example and demo integration. A failed browser case may retry once for a diagnosed transient preview connection error, retaining its diagnostics; never automatically retry functional assertions. Extend existing generic checks when genuinely useful rather than creating temporary inline browser scripts. Do not independently repeat covered browser tests; report missing coverage honestly and check the separate Pillow social-card test only when applicable.
 
 - Keep the shared browser preview in landscape orientation. Restore it after any portrait testing.
 

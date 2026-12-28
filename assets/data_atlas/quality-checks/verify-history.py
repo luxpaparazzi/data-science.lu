@@ -78,11 +78,13 @@ def check_data(baseline):
     recommendations = {k: row["next_step"] for k, row in pages.items() if row.get("next_step")}
     with (ROOT / "release-history/v271-links.csv").open(encoding="utf-8-sig") as file:
         audit = list(csv.DictReader(file))
-    # The Self-Service BI chapter was added after the original v271 audit.
-    with (ROOT / "release-history/v284-links-addendum.csv").open(encoding="utf-8-sig") as file:
-        audit.extend(dict(source=r["source"], v271_target=r["target"], purpose=r["purpose"]) for r in csv.DictReader(file))
-    with (ROOT / "release-history/v291-links-addendum.csv").open(encoding="utf-8-sig") as file:
-        audit.extend(dict(source=r["source"], v271_target=r["target"], purpose=r["purpose"]) for r in csv.DictReader(file))
+    for addendum in sorted((ROOT / "release-history").glob("v[0-9]*-links-addendum.csv")):
+        with addendum.open(encoding="utf-8-sig") as file:
+            audit.extend(dict(source=r["source"], v271_target=r["target"], purpose=r["purpose"]) for r in csv.DictReader(file))
+    # Resolve approved slug migrations without rewriting the audit fixtures.
+    for row in audit:
+        for field in ("source", "v271_target"):
+            row[field] = data.get("page_aliases", {}).get(row[field],row[field])
     require(len(recommendations) == len(audit), "Review each stored recommendation")
     require({r["source"] for r in audit} == recommendations.keys(), "Missing link review")
     for row in audit:

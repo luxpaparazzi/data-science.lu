@@ -398,14 +398,17 @@
           header.insertBefore(error, copy);
           continue;
         }
-        const files = doc.createElement("a");
-        const sample = file.path.startsWith("sample_data/");
-        const name = sample ? file.path.slice("sample_data/".length) : file.path.split("/").at(-1);
-        files.className = "atlas-download";
-        files.href = sample ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
-        files.setAttribute("download", name.split("/").at(-1));
-        files.textContent = `Download ${name}`;
-        header.insertBefore(files, copy);
+      }
+      const sources=doc.createElement("footer");
+      sources.className="exampleSources";
+      for(const view of example.explorer_views || []) {
+        const a=doc.createElement("a");
+        a.className="exampleInput";
+        a.href="/demos/self-service-bi/?tool=perspective&dataset="+view.id;
+        a.textContent=view.label;
+        a.target="_blank";
+        a.rel="noopener";
+        sources.append(a);
       }
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       const panel = doc.createElement("div");
@@ -413,28 +416,37 @@
       const output = doc.createElement("div");
       output.setAttribute("role", "status");
       output.setAttribute("aria-live", "polite");
-      const fullscreen = doc.createElement("button");
-      fullscreen.type = "button";
-      fullscreen.textContent = "⛶";
-      fullscreen.setAttribute("aria-label", "Expand code and output");
-      fullscreen.title = "Expand code and output";
-      header.append(fullscreen);
-      fullscreen.addEventListener("click", async () => {
-        try {
-          if (doc.fullscreenElement === snippet) await doc.exitFullscreen();
-          else await snippet.requestFullscreen();
-        } catch (error) {
-          console.error("Could not expand example", error);
-          const notice = doc.createElement("p");
-          notice.textContent = `Could not expand example: ${error}`;
-          output.append(notice);
+      function mount() {
+        const split = doc.defaultView?.atlasSplit || window.atlasSplit;
+        const present = doc.defaultView?.AtlasPresentation || window.AtlasPresentation;
+        if (!panel.contains(output)) panel.append(output);
+        const outer = snippet.closest(".atlasSplit");
+        if (outer || !split) {
+          snippet.append(panel);
+          if (!outer) console.warn("Load split-view.js before atlas-examples.js");
+        } else {
+          const left = doc.createElement("div"), pair = doc.createElement("div");
+          const guide = snippet.querySelector(":scope > .exampleGuide");
+          if (guide) snippet.before(guide);
+          for (const child of [...snippet.children]) if (child !== header) left.append(child);
+          pair.append(left,panel);
+          snippet.append(pair);
+          split.attach(pair,left,panel,snippet);
+          snippet.classList.add("sampleEditor");
+          snippet.querySelector(".splitControls").prepend(header);
         }
-      });
-      doc.addEventListener("fullscreenchange", () => {
-        const label = doc.fullscreenElement === snippet ? "Exit fullscreen" : "Expand code and output";
-        fullscreen.setAttribute("aria-label", label);
-        fullscreen.title = label;
-      });
+        if (sources.childElementCount) snippet.append(sources);
+        if (example.risk_groups && present) {
+          output.classList.add("savedOutput");
+          if (!panel.querySelector(".interpretation") && example.interpretation) {
+            const note=doc.createElement("p");
+            note.className="interpretation";
+            note.textContent=example.interpretation;
+            panel.append(note);
+          }
+          present.installGroups(header,example);
+        }
+      }
 
       if (language === "Python") {
         const runnable = snippet.dataset.browserRunnable === "true" && !externalRuntime;
@@ -490,7 +502,7 @@
           : example.browser_reason
           ? example.browser_reason
           : example.required_files?.length
-          ? "This example cannot run in the browser. Download the sample files and run it locally."
+          ? "This example cannot run in the browser. The saved output remains available."
           : "This example cannot run in the browser. Run it locally.";
         if (!runnable) {
           run.className = "atlas-run-unavailable";
@@ -613,7 +625,7 @@
             ? `SQLite examples could not be loaded: ${sql.error}`
             : "Pre-rendered SQLite output is unavailable or out of date.";
           panel.append(output);
-          snippet.append(panel);
+          mount();
           return;
         }
 
@@ -642,7 +654,7 @@
         if (database !== example.database || !/^sample_data\/(?:[a-z0-9_]+|wearables\/activity_samples)\.sqlite$/.test(database)) {
           output.textContent = "The sample database does not match the pre-rendered example.";
           panel.append(output);
-          snippet.append(panel);
+          mount();
           return;
         }
         snippet.querySelector(":scope > details.inputs")?.remove();
@@ -653,12 +665,6 @@
             (error) => { output.textContent = error; });
           header.insertBefore(setupControl.details, copy);
         }
-        const download = doc.createElement("a");
-        download.className = "atlas-download";
-        download.href = `/${database}`;
-        download.textContent = "Download data";
-        download.setAttribute("download", "");
-        header.insertBefore(download, copy);
         header.querySelector("b").textContent = `${title} · SQLite`;
 
         const main = makeSqlEditor(code.parentElement, result.code, `Editable SQLite query: ${title}`,
@@ -792,7 +798,7 @@
         }
         panel.append(output);
       }
-      snippet.append(panel);
+      mount();
     });
   };
   window.createAtlasExamplesController = createController;

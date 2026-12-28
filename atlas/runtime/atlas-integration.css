@@ -88,6 +88,9 @@
       #tree details details > summary a, #tree .atlas-tools-tree > details > summary a { color: #245c65; font-weight: 600; }
       #tree summary a[data-nav-level="2"] { padding-left: 7px; }
       #tree summary a[data-nav-level="3"] { padding-left: 39px; }
+      #tree .atlas-tool-cluster > a[data-nav-level="3"] { padding-left: 39px; }
+      #tree .atlas-tool-cluster > details > summary { padding-left: 16px; }
+      #tree .atlas-tool-cluster a[data-nav-level="4"] { padding-left: 71px; }
       #tree summary:hover, #tree a:hover { background: #eaf5f2; }
       #tree > details > summary a[aria-current="page"] {
         background: transparent; box-shadow: none; color: #164e57; font-weight: 800; }

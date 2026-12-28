@@ -3,4 +3,5 @@
 <p>The target helps the model learn. For a new observation, the model must make its prediction before that target is known.</p>
 <p>For a forecast, use only features <a href="https://www.data-science.lu/data-atlas/temporal_features/">available at the forecast origin</a>, even when later values are already in the training file.</p>
 
-<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=7#analyse">Inspect the training rows for Luxembourg population forecasts</a> and distinguish the three input rates from the growth rate being predicted.</p>
+<p class="demoContext">Each <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=7#analyse">training row</a> pairs three earlier growth rates with the later rate the model predicts.</p>
+<details class="caseFold"><summary>Examples · Fitting a line to age and blood pressure</summary><p>A line that fits the training measurements more closely still needs an independent check.</p><p>Mean squared error is the average squared gap between observed and fitted blood pressure. It falls from 27.67 to 2.00 mmHg² for these three training records.</p><p>At age 55, the fitted line gives 85 + 0.9 × 55 = 134.5 mmHg. Keep the line fixed and compare with a new measurement. If the measured value is 137, the prediction misses by 2.5 mmHg.</p></details>

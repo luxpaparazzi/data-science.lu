@@ -25,6 +25,7 @@ for (const page of lessons(catalog)) {
       for (const row of group.list) {
         assert.equal(row.e, page.examples[row.k]);
         assert.equal(row.e.section, group.section);
+        assert.equal(row.e.panel_label,group.label);
         indexes.push(row.k);
       }
     }
@@ -32,7 +33,7 @@ for (const page of lessons(catalog)) {
     for (const project of [true, false]) {
       const keys = groups.filter(g => g.project === project).map(g => g.section);
       if (keys.includes('plot') && keys.includes('python')) {
-        assert.ok(keys.indexOf('python') < keys.indexOf('plot'));
+        assert.ok(keys.indexOf('plot') < keys.indexOf('python'));
       }
     }
   });

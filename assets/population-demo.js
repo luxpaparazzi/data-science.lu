@@ -62,7 +62,7 @@
           return;
         }
       }
-      const link = event.target.closest("nav[aria-label='Five ways to explore the same data'] a[href]");
+      const link = event.target.closest("#demoRail nav a[href], nav[aria-label='Report method'] a[href], nav[aria-label='Five ways to explore the same data'] a[href]");
       if (!link || !link.hash || link.target || link.hasAttribute("download")) return;
       const method = new URL(link.href);
       const current = frame.contentWindow.location;
@@ -149,7 +149,8 @@
     update = () => {
       const availableHeight = Math.max(1, window.innerHeight - (header?.getBoundingClientRect().height ?? 0));
       doc.documentElement.style.setProperty("--population-viewport-height", `${availableHeight}px`);
-      frame.style.height = `${Math.ceil(doc.body.getBoundingClientRect().height)}px`;
+      const rail = doc.getElementById("demoRail");
+      frame.style.height = `${rail ? Math.floor(availableHeight) : Math.ceil(doc.body.getBoundingClientRect().height)}px`;
     };
     observer = new ResizeObserver(update);
     observer.observe(doc.body);

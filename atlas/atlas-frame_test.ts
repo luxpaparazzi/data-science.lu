@@ -565,8 +565,8 @@ Deno.test("catalogue explanations are rendered and searchable", async () => {
       render.explanation({}) !== "" ||
       !render.matchesTopic(topic, "find <summary>") || !render.matchesTopic(topic, "searchable metadata") ||
       render.matchesTopic(topic, "not present") ||
-      !reader.includes("const intro=explanation(v)+(example?'':context)") ||
-      !reader.includes("+intro+followUp(v)+lessonContext(v)+(benchmarkMarkup?.") ||
+      !reader.includes("const intro=explanation(v)+demoContext(v,'prose')") ||
+      !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||
       !reader.includes("projectBlock(v)+projectFiles(v)") ||
       !reader.includes("+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
@@ -733,22 +733,15 @@ Deno.test("breadcrumbs include a group's landing lesson when it appears in the l
   }
 });
 
-Deno.test("website Tools menu preserves its existing links", async () => {
+Deno.test("website Tools menu follows the catalogue", async () => {
   const config = await Deno.readTextFile("_quarto.yml");
   const tools = config.match(/      - text: Tools\r?\n        menu:\r?\n([\s\S]*?)(?=^      - (?:text|href):)/m)?.[1];
   if (!tools) throw new Error("Missing Tools menu");
-  const links = [...tools.matchAll(/href: \/data-atlas\/([^/\s]+)\/\s+text: ([^\r\n]+)/g)]
+  const links = [...tools.matchAll(/href: "?\/data-atlas\/([^/\s]+)\/"?\s+text: ([^\r\n]+)/g)]
     .map((match) => ({ id: match[1], name: match[2].startsWith('"') ? JSON.parse(match[2]) : match[2] }));
-  const expected = [
-    { id: "python-overview", name: "Python" },
-    { id: "sql-overview", name: "SQL" },
-    { id: "duckdb", name: "DuckDB" },
-    { id: "javascript_visualisation", name: "JS for Visualisation" },
-    { id: "self_service_bi", name: "Visual Data Exploration Tools" },
-    { id: "git-overview", name: "Git" },
-    { id: "publishing-overview", name: "Web Publishing" },
-    { id: "other-tools", name: "Tool directory" },
-  ];
+  const catalog: { site_tools_menu: { target: string; label: string }[] } =
+    JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const expected = catalog.site_tools_menu.map(({ target, label }) => ({ id: target, name: label }));
   if (JSON.stringify(links) !== JSON.stringify(expected)) {
     throw new Error(`Unexpected Tools menu: ${JSON.stringify(links)}`);
   }
@@ -873,6 +866,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const topicLinks = () => "";
     const notesFor = () => "", lessonContext = () => "", followUp = () => "";
     const exampleLinks = () => "", targetLink = () => "", gallerySlot = () => "", galleryOwner = null;
+    const supplements = () => "", additionalDemoLinks = () => "";
     const stepMap = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
@@ -976,6 +970,7 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const byId = new Map(pages.map(v => [v.id, v]));
     const link = (v, label) => '<a href="#' + v.id + '">' + esc(label ?? v.name) + '</a>';
+    const targetLink = (id, label) => '<a href="#' + id + '">' + esc(label) + '</a>';
     ${functions}
     return { headline, recap };
   `)(pages);
@@ -990,11 +985,13 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
   for (const chapter of catalog.chapters) {
     const summary = chapter.formula_summary;
     if (!summary) continue;
-    if (!pages.some((page: { id: string }) => page.id === summary.after_subject)) {
+    if (summary.after_subject && !pages.some((page: { id: string }) => page.id === summary.after_subject)) {
       throw new Error(`Missing recap insertion target for ${chapter.id}`);
     }
     const html = render.recap(chapter);
-    if ((html.match(/scope="row"/g) ?? []).length !== summary.rows.length ||
+    if (!html.startsWith('<details class="recap"><summary>') ||
+        (html.match(/id="formula-/g) ?? []).length !== summary.rows.length ||
+        (html.match(/scope="row"/g) ?? []).length !== summary.rows.length ||
         !summary.columns.every((column: string) => html.includes(`>${column}</th>`)) ||
         !summary.columns.every((column: string) =>
           (html.match(new RegExp(`data-label="${column}"`, "g")) ?? []).length === summary.rows.length) ||

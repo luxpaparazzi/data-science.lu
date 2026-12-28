@@ -99,6 +99,7 @@ yarn-error.log*
 /test-results/
 /blob-report/
 /coverage/
+/demo designs/
 
 # ============================================================
 # Local environment variables and credentials

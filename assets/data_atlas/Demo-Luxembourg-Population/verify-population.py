@@ -1,7 +1,7 @@
 """Verify the frozen public release and all three publication paths locally.
 
 Run after both notebooks and the reports have been rebuilt. This checks stored
-values independently of a running web server. See SITEBUILDER.md for UI checks.
+values independently of a running web server. See ../SITEBUILDER.md for UI checks.
 """
 from pathlib import Path
 from report_checks import check_all

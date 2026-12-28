@@ -477,17 +477,7 @@ async function initialisePopulationMap() {
       window.scrollTo(0, 0);
     }
   });
-  $('export').onclick = () => {
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(
-      new Blob(['\ufeff' + exportRows.map((r) => r.join(',')).join('\r\n')], {
-        type: 'text/csv',
-      }),
-    );
-    link.download = 'selection.csv';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  };
+  
 
   const mb = (n) => (n / 1e6).toFixed(2) + ' MB';
   function update({ phase, done, size, seconds }) {

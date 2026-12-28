@@ -1,8 +1,6 @@
-## v293 · Current integration
+## v298 · Current integration
 
-Follow the root SITEBUILDER.md. Use the catalogue reading order, short navigation titles and generated demo directory. Merge the shared split controls, download prompts and optional example disclosures. Compare the host with the extracted reader on desktop and phone. Preserve the latest host fixes and avoid applying archived navigation patches over current work.
-
-## Historical implementation notes
+Follow the root [SITEBUILDER.md](../SITEBUILDER.md) for the shared presentation module, examples, menu regeneration, sidebar and rendered checks. The notes below are historical.
 
 ## v291 · Tools and navigation
 
@@ -222,7 +220,7 @@ Python computes BI indicators and rankings, DS/ML scores, residuals, cluster sum
 
 Keep the method explanation in the outer demo page. Show saved rows for 05 before activation. Publish all 35 source previews with the regenerated reports and refresh the browser cache. Verify the DS/ML 15% threshold and the BI map for a matching year and municipality.
 
-Use this checklist together with [the demo and JupyterLite checklist](../Demo-Luxembourg-Population/SITEBUILDER.md). The standalone Atlas opens directly from the ZIP’s root `index.html`. The website has a separate static renderer, workers, cache and notebook distribution. Rebuild all of them from the same release.
+Use this checklist together with [the demo and JupyterLite checklist](../SITEBUILDER.md#population-demos-and-study). The standalone Atlas opens directly from the ZIP’s root `index.html`. The website has a separate static renderer, workers, cache and notebook distribution. Rebuild all of them from the same release.
 
 ## Install the content and website changes
 

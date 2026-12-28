@@ -7,5 +7,6 @@
 <p>A high R² can coexist with a curved pattern in the residuals. Look for unexplained structure before relying on the fit, then evaluate predictions on fresh cases.</p>
 <p>The 44.1% describes the reduction in squared error on A–F. To assess future predictions, <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">measure errors on new observations</a>.</p>
 <p>For ordinary least squares, the observed response equals the fitted value plus its residual. A negative residual means the model overestimated that observation. A prediction for a new record has no observed residual until its outcome is known.</p>
+<p><a href="https://www.data-science.lu/data-atlas/stat-further/#stat-further--glm">Generalised linear models</a> extend regression to binary outcomes and counts.</p>
 
-<p class="demoContext"><a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=forecast#present">Inspect forecast errors for Luxembourg municipalities</a> and look for places where predictions repeatedly fall above or below the observed growth rate.</p>
+<p class="demoContext">A run of errors in the same direction in the <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=forecast#present">municipal forecasts</a> would suggest systematic bias.</p>

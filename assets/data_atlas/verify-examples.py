@@ -148,7 +148,7 @@ def main():
     sections = {s["id"] for s in catalog["sections"] if s.get("technology")}
     for role in (True, False):
         group = [g["section"] for g in catalog["example_groups"] if g["project"] is role]
-        require(group == ["python", "sql", "plot"], "Reader", "Check calculation and plot order")
+        require(group == ["plot", "python", "sql"], "Reader", "Check calculation and plot order")
     counts = Counter()
     guides = set()
     lessons = set()

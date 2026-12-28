@@ -1,6 +1,8 @@
 <h1>Scientific Problem Formulation</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>Ask what observation would change your conclusion. If no possible result could count against the claim, refine the question before <a href="https://www.data-science.lu/data-atlas/planning_data_collection/">gathering more data</a>.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/experimental_design/"><b>Experimental Design<span aria-hidden="true"> →</span></b>How could you assign the groups so that the comparison answers your question?</a></div>
+<p>A hospital wants to know whether offering a follow-up call reduces returns within 30 days. The question specifies who qualifies, what counts as a return and which groups to compare.</p>
+<p>The <a href="https://www.data-science.lu/data-atlas/experimental_design/">experimental design</a> determines how patients are assigned to those groups. If assignment depends on illness severity, differences in recovery may reflect who received the offer.</p>
+<p>A booking is only a <a href="https://www.data-science.lu/data-atlas/data-science-further/#data-science-further--proxy-variables-and-surrogate-outcomes">proxy</a> for attendance. A patient may book a visit and never arrive. Deciding who may reuse patient records also raises questions of <a href="https://www.data-science.lu/data-atlas/data-science-further/#data-science-further--ethics">data ethics</a>.</p>
+
 <details class="caseFold"><summary>Examples · Designing a follow-up trial</summary><p>The study estimates the effect of offering a call, including cases where nobody answers.</p></details>
-<p class="demoContext">In the Luxembourg population notebook, <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?exercise=7#analyse">identify the forecast target</a> and decide what information a forecaster could have known a year earlier.</p>

@@ -205,9 +205,9 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("Self-Service BI must retain its Quarto page and supplied assets");
     }
     const retiredStudy = await Deno.readTextFile(`${root}/_site/studies/smart-building/index.html`);
-    if (!retiredStudy.includes("/data-atlas/integrating_sensor_data/") ||
+    if (!retiredStudy.includes(`/data-atlas/${source.page_aliases.integrating_sensor_data}/`) ||
         (await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes("/studies/smart-building/")) {
-      throw new Error("Smart Building must redirect to Integrating Sensor Data and leave the sitemap");
+      throw new Error("Smart Building must redirect to the current sensor topic and leave the sitemap");
     }
     for (const page of [source.applied_project.demo_page, ...source.demo_pages, ...source.study_pages]) {
       const html = await Deno.readTextFile(`${root}/_site${page.public_path}index.html`);
@@ -291,9 +291,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("The Atlas stylesheet was not published");
     }
     const implementationCss = await Deno.readTextFile(`${root}/_site/assets/atlas-implementation.css`);
-    if (!implementationCss.includes("[data-atlas-topic=integrating_sensor_data]") ||
+    if (!implementationCss.includes(`[data-atlas-topic=${source.page_aliases.integrating_sensor_data}]`) ||
         !implementationCss.includes(".wearMatrix") || !implementationCss.includes(".wearCode pre code")) {
       throw new Error("The supplied implementation styles were not adapted for the site");
+    }
+    if (implementationCss.includes("#content .snippet:not(.du-editor) pre code span")) {
+      throw new Error("The supplied base colour must not override site syntax highlighting");
     }
     if (await Deno.readTextFile(`${root}/_site/sample_data/example.csv`) !== "id\n1\n") {
       throw new Error("The supplied sample data was not published at the domain root");

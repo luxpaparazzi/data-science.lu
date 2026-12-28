@@ -1,9 +1,9 @@
 # Sensor integration: local Python examples
 
-The **Integrating Sensor Data** Tools topic uses this bundle to teach a repeatable
+The **Home Assistant** Tools topic uses this bundle to teach a repeatable
 pipeline. All shipped records are synthetic; no default command contacts
 an external provider. The 42-day dataset is distinct from the existing
-one-day fictional meter and tariff exercise in Integrating Sensor Data.
+one-day fictional meter and tariff exercise in Home Assistant.
 
 ## Run locally (Python 3.11+)
 

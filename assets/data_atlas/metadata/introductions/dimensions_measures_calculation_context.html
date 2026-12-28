@@ -2,4 +2,5 @@
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>A row calculation uses fields from one source record. A measure uses the set of records selected for a report cell.</p>
 <p>The current record supplies the row context. The filters active together supply the filter context. To check a result, list the records included in that cell and apply the formula to them. A share of the overall total may deliberately remove a group filter from its denominator.</p>
-<div class="diagramChoices"><a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/"><b>Dimensional and semantic models<span aria-hidden="true"> →</span></b>Which tables supply the categories and the facts?</a><a href="https://www.data-science.lu/data-atlas/measure_additivity/"><b>Measure Additivity<span aria-hidden="true"> →</span></b>Can the measure be summed across dates as well as categories?</a></div>
+
+<details class="caseFold"><summary>Examples · How product and month filters change the profit calculation</summary><p>The first monitor line has €200 revenue and €140 cost. Its €60 profit is a row calculation. Selecting monitors and January leaves that one line in the measure.</p></details>

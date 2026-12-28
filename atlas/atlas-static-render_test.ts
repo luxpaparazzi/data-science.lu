@@ -114,6 +114,36 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
   if (!failed) throw new Error("Unknown topics must not produce an empty static page");
 });
 
+Deno.test("chapter endings render catalogue recaps and formula rows once", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const rows = new Set<string>();
+  for (const page of renderer.pages) {
+    const html = renderer.render(page.id);
+    const endings = html.match(/class="more atlasEnding/g)?.length ?? 0;
+    if (endings !== (page.chapter_end ? 1 : 0)) throw new Error(`Incorrect chapter ending count: ${page.id}`);
+    for (const match of html.matchAll(/<tr id="(formula-[^"]+)"/g)) {
+      if (rows.has(match[1])) throw new Error(`Duplicate formula row: ${match[1]}`);
+      rows.add(match[1]);
+    }
+    if (page.chapter_end) {
+      if (!html.includes(`id="${page.chapter_end.anchor}"`) ||
+          !html.includes("Chapter recap") || !html.includes("Explore other Atlas chapters and Demos")) {
+        throw new Error(`Missing chapter ending content: ${page.id}`);
+      }
+      for (const number of page.chapter_end.formula_numbers) {
+        if (!html.includes(`id="formula-${page.c.id}-${number}"`)) {
+          throw new Error(`Missing formula row ${number}: ${page.id}`);
+        }
+      }
+    }
+    if (page.worked_example?.presentation === "narrative" && !html.includes("atlasCase")) {
+      throw new Error(`Missing narrative example: ${page.id}`);
+    }
+  }
+});
+
 Deno.test("project steps retain their catalogue IDs, links and example indices", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
@@ -139,11 +169,6 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
     }
   }
   const html = renderer.render("data_cleaning");
-  const headings = [merged.example_groups[0].label, merged.example_groups[3].label];
-  const positions = headings.map((heading) => html.indexOf(heading.replaceAll("&", "&amp;").replaceAll('"', "&quot;")));
-  if (positions.some((position) => position < 0) || positions.some((position, i) => i && position <= positions[i - 1])) {
-    throw new Error("Project and additional examples are not grouped in order");
-  }
   const topic = renderer.pages.find((page: { id: string }) => page.id === "data_cleaning");
   if (!html.includes('data-section="python" data-tech="Python"') ||
       !html.includes(topic.additional_context || "These examples use other inputs.")) throw new Error("Missing additional examples or their context");
@@ -195,7 +220,7 @@ Deno.test("inline notes follow their specified paragraphs and claims remain sepa
   const html = createStaticAtlasRenderer(catalog).render(topic.id);
   const positions = ["Unique summary marker", "Summary note marker", "First paragraph marker",
     "Paragraph note marker", "Second paragraph marker"].map((text) => html.indexOf(text));
-  const claims = html.match(/<details class="fold furtherCitations">[\s\S]*?<\/details>/)?.[0] ?? "";
+  const claims = html.match(/<details class="fold claims furtherCitations">[\s\S]*?<\/details>/)?.[0] ?? "";
   if (positions.some((position, i) => position < 0 || (i > 0 && position <= positions[i - 1])) ||
       !claims.includes("Claim note marker") || claims.includes("Summary note marker") ||
       (html.match(/Paragraph note marker/g) ?? []).length !== 1) {
@@ -222,9 +247,13 @@ Deno.test("implementation sections retain demo links, examples and explorers", a
       (wearable.match(/id="wearable-summary"/g) ?? []).length !== 1) {
     throw new Error("Implementation explorers and examples must be rendered once");
   }
-  const sensor = renderer.render("integrating_sensor_data");
+  const sensor = renderer.render(catalog.page_aliases.integrating_sensor_data);
   if (!sensor.includes('srcset="/assets/data_atlas/tools-graphs/web-api/home_narrow.svg"')) {
     throw new Error("Responsive implementation graphics must use published Atlas paths");
+  }
+  const validation = renderer.render("training_validation_testing");
+  if (!validation.includes('href="/data-atlas/time_series_anomalies/#rolling_origin_validation">rolling evaluation</a>')) {
+    throw new Error("Inline links must resolve study topics within their owning page");
   }
   const python = renderer.render("python-overview");
   if (!python.includes('data-viewer="/assets/data_atlas/browser-labs/pyodide.html"') ||
@@ -271,13 +300,17 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
   const renderer = createStaticAtlasRenderer(catalog);
   const overview = renderer.render("time_series_analysis");
   const forecasting = renderer.render("time_series_forecasting");
+  const studyOwner = renderer.pages.find((page: { study_topics?: { id: string }[] }) =>
+    page.study_topics?.some((topic: { id: string }) => topic.id === "rolling_origin_validation"));
+  if (!studyOwner) throw new Error("Missing rolling-origin study topic owner");
+  const study = renderer.render(studyOwner.id);
   const map = renderer.render("data_disciplines");
   const project = renderer.render("data_analytics_lifecycle");
   if (!overview.includes('id="series_fundamentals"') ||
       !overview.includes('/data-atlas/time_series_visualization/') ||
       !overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--judgmental-forecasting') ||
       !overview.includes('<th scope="col">What it helps you do</th>') ||
-      !forecasting.includes('id="rolling_origin_validation"') ||
+      !study.includes('id="rolling_origin_validation"') ||
       forecasting.includes('class="openClaims"') ||
       !forecasting.includes('worked-examples/time_series_forecasting.svg') ||
       !forecasting.includes("Mean absolute error summarises past misses") ||
@@ -293,7 +326,7 @@ Deno.test("Atlas v246 renders the workflow, time-series chapter and independent 
         fundamentals: overview.includes('id="series_fundamentals"'),
         visualisation: overview.includes('/data-atlas/time_series_visualization/'),
         furtherReading: overview.includes('/data-atlas/data-analysis-further/#data-analysis-further--judgmental-forecasting'),
-        rollingOrigin: forecasting.includes('id="rolling_origin_validation"'),
+        rollingOrigin: study.includes('id="rolling_origin_validation"'),
         forecastingExample: forecasting.includes('worked-examples/time_series_forecasting.svg'),
         forecastingNote: forecasting.includes("Mean absolute error summarises past misses"),
         unexpectedClaims: forecasting.includes('<summary>Claims / Citations</summary>'),

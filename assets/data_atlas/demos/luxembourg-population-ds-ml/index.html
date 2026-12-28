@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Machine Learning &amp; Forecasting</title>
+    <title>ML Forecasting &amp; Validation</title>
     <base href="../../Demo-Luxembourg-Population/ds/">
     <script>
       if(location.protocol!=='file:' && !location.pathname.endsWith('/') && !location.pathname.endsWith('index.html'))
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Data-Science.lu">
     <meta property="og:locale" content="en_GB">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Machine Learning &amp; Forecasting">
+    <meta property="og:title" content="ML Forecasting &amp; Validation">
     <meta property="og:description" content="Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.">
     <meta property="og:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta property="og:image:secure_url" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
@@ -24,7 +24,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Machine Learning &amp; Forecasting">
+    <meta name="twitter:title" content="ML Forecasting &amp; Validation">
     <meta name="twitter:description" content="Train models in Python and check 300 Luxembourg forecasts. Compare JavaScript on JSON or Parquet with SQL on Parquet using DuckDB-Wasm.">
     <meta name="twitter:image" content="https://www.data-science.lu/data-atlas/png/luxembourg_population_ds_ml_social.png">
     <meta name="twitter:image:alt" content="Seven growth forecasts ranked by mean absolute error across 300 municipality-years in 2024–26. The three-year average leads at 1.213 percentage points, followed by linear regression at 1.243.">
@@ -125,7 +125,7 @@
     </script>
   </head>
   <body>
-    <header><div class="wrap"><div class="line"><h1>Machine Learning &amp; Forecasting</h1>
+    <header><div class="wrap"><div class="line"><h1>ML Forecasting &amp; Validation</h1>
           <div class="cross"><a data-lesson="data_analytics_lifecycle" href="https://www.data-science.lu/data-atlas/data_analytics_lifecycle/" target="_blank" rel="noopener">Data Atlas</a><a data-route="/demos/luxembourg-population/" href="../../demos/luxembourg-population/index.html" target="_top">← BI workflow</a><a data-route="/studies/luxembourg-population/" href="../../studies/luxembourg-population/index.html" target="_top">Read the public study</a></div>
           <div id="match" class="tools" hidden></div></div></div></header>
     <main>
@@ -137,7 +137,7 @@
       </details>
       <div class="line" id="dash">
         <h2 id="heading"></h2>
-        <div id="downloads" hidden><a id="download" download></a></div>
+        
         <button id="shareDemo" type="button" title="Share this view with its current settings">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M8 11l8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
@@ -310,7 +310,7 @@ console.log(alerts);</code></pre><details><summary>Inputs and source</summary>Ea
           <div id="bar" class="line">
             <strong id="filename"></strong>
             <div class="tools">
-              <a id="raw" download>Save code</a>
+              <span id="copySlot"></span>
               <button id="resetEdit" hidden>Reset</button>
               <button id="run" hidden>Run</button>
             </div>
@@ -373,7 +373,7 @@ console.log(alerts);</code></pre><details><summary>Inputs and source</summary>Ea
         <h2>Dataset coverage and model limitations</h2>
         <p>Annual counts support comparisons, growth distributions, unusual changes, correlations, clustering, dimensionality reduction, regression and decline classification. The full history describes profiles. Only information available at forecast time enters a predictive model.</p>
         <p>There are 100 municipalities but just 15 annual changes per place. Neighbouring areas can share shocks. Three held-out years reveal little about long-term stability. A population total cannot identify age, nationality, migration, causes, service use or the effect of a policy. Those questions require additional records or a suitable study design.</p>
-        <small>Source · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC DF_X021</a> · <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">ACT boundaries</a>. <a href="places.json" download>100 local profiles</a> · <a href="backtest.json" download>500 predictions</a> · <a href="summary.json" download>Model summaries</a></small>
+        <small>Source · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC DF_X021</a> · <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">ACT boundaries</a>. <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=11">100 municipal profiles</a> · <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=10">500 forecast records</a> · <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=123">Model summaries</a></small>
       </details>
       <section id="learn">
         <h2>Related implementation techniques</h2>

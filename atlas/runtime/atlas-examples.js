@@ -390,14 +390,17 @@
           header.insertBefore(error, copy);
           continue;
         }
-        const files = doc.createElement("a");
-        const sample = file.path.startsWith("sample_data/");
-        const name = sample ? file.path.slice("sample_data/".length) : file.path.split("/").at(-1);
-        files.className = "atlas-download";
-        files.href = sample ? `/${file.path}` : `/assets/data_atlas/${file.path}`;
-        files.setAttribute("download", name.split("/").at(-1));
-        files.textContent = `Download ${name}`;
-        header.insertBefore(files, copy);
+      }
+      const sources = doc.createElement("footer");
+      sources.className = "exampleSources";
+      for (const view of example.explorer_views || []) {
+        const link = doc.createElement("a");
+        link.className = "exampleInput";
+        link.href = `/demos/self-service-bi/?tool=perspective&dataset=${encodeURIComponent(view.id)}`;
+        link.textContent = view.label;
+        link.target = "_blank";
+        link.rel = "noopener";
+        sources.append(link);
       }
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
       const panel = doc.createElement("div");
@@ -407,10 +410,24 @@
         if (!split) throw new Error("Atlas split-view controls are unavailable");
         const body = doc.createElement("div");
         const left = doc.createElement("div");
+        const guide = snippet.querySelector(":scope > .exampleGuide");
+        if (guide) snippet.before(guide);
+        const interpretation = snippet.nextElementSibling;
+        if (interpretation?.classList.contains("interpretation")) panel.append(interpretation);
         while (header.nextElementSibling) left.append(header.nextElementSibling);
         body.append(left, panel);
         snippet.append(body);
         split.attach(body, left, panel, snippet);
+        fullscreen.remove();
+        snippet.classList.add("sampleEditor");
+        snippet.querySelector(".splitControls").prepend(header);
+        if (sources.childElementCount) snippet.append(sources);
+        if (example.risk_groups) {
+          output.classList.add("savedOutput");
+          const presentation = doc.defaultView?.AtlasPresentation;
+          if (!presentation) throw new Error("Atlas presentation controls are unavailable");
+          presentation.installGroups(header, example);
+        }
       };
       const output = doc.createElement("div");
       output.setAttribute("role", "status");
@@ -656,7 +673,7 @@
         codeSizeObserver.observe(wrapper);
         const entry = { id: editors.length, revision: 0, editor, code, wrapper };
         editors.push(entry);
-        if (extra || displayed !== source) highlight(entry);
+        if (extra || displayed !== source || !code.querySelector("span")) highlight(entry);
         editor.addEventListener("input", () => {
           highlight(entry);
           if (!externalRuntime) output.textContent = "Code changed; output is out of date.";

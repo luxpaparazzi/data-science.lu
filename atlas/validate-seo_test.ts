@@ -69,6 +69,12 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
       "Disallow: /jupyterlite/\n");
     const valid = await run();
     if (!valid.success) throw new Error(valid.error);
+    await write("_site/blog.html", blog.replace('<a href="/atlas-topics.html">Topics</a>', ""));
+    const unlinkedDirectory = await run();
+    if (unlinkedDirectory.success || !unlinkedDirectory.error.includes("Missing Atlas directory link from an indexed page")) {
+      throw new Error(`Failed to detect unlinked Atlas directory: ${unlinkedDirectory.error}`);
+    }
+    await write("_site/blog.html", blog);
     await write("_site/probe/index.html", "<html></html>");
     await write("_site/old-probe.html",
       '<meta http-equiv="refresh" content="1;url=/probe"><script>location.replace("/probe/")</script>');

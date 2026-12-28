@@ -1,4 +1,6 @@
 <h1>Distributed Data Processing</h1>
 <small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
 <p>Combine totals before dividing. <a href="https://www.data-science.lu/data-atlas/measure_additivity/">Averaging partial rates</a> gives every subset equal weight even when their sizes differ.</p>
+<p><a href="https://www.data-science.lu/data-atlas/python-further/#python-further--out-of-core-processing">Out-of-core processing</a> handles inputs larger than working memory.</p>
 
+<details class="caseFold"><summary>Examples · Combining readmission counts and rates across wards</summary><p>Workers can count locally before sending subtotals to the worker responsible for each ward.</p><p>Each partition holds stays from both wards. Grouping by ward brings three subtotals together for A and three for B. This exchange is called a shuffle.</p><p>Ward A has 55 returns and Ward B has 65. Add counts to get 120. To combine rates, divide total returns by total discharges so larger wards carry the right weight.</p><p>Now change the ward sizes. With 55 of 250 in A and 65 of 750 in B, their rates are 22% and about 8.67%. The simple mean is about 15.33%, yet the pooled rate is still 120 ÷ 1,000 = 12%. Send each ward’s count and denominator through the shuffle.</p></details>

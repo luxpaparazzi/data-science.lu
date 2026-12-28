@@ -77,7 +77,7 @@ function installDuckLab(root){
 // Mirror only the editable text. The textarea is the sole scrolling and input layer.
 function highlightDuckDraft(field, language) {
   const box=field.closest('.snippet');
-  if(!box.closest('.du-unit'))return;
+  if(!box.closest('.du-unit,.duckExamples'))return;
   const mirror=document.createElement('pre');
   mirror.className='draftMirror';
   mirror.setAttribute('aria-hidden','true');

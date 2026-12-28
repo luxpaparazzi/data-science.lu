@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import "../assets/data_atlas/example-groups.js";
 
-test("example groups retain catalogue indexes and Python before plots", async () => {
+test("example groups retain catalogue indexes and plots before Python", async () => {
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   for (const page of atlasPages(catalog).filter((item) => item.examples?.length)) {
     const groups = globalThis.groupAtlasExamples(catalog, page);
@@ -15,6 +15,7 @@ test("example groups retain catalogue indexes and Python before plots", async ()
       for (const row of group.list) {
         assert.equal(row.e, page.examples[row.k], page.id);
         assert.equal(row.e.section, group.section, page.id);
+        assert.equal(row.e.panel_label, group.label, page.id);
         indexes.push(row.k);
       }
     }
@@ -22,7 +23,7 @@ test("example groups retain catalogue indexes and Python before plots", async ()
     for (const project of [true, false]) {
       const sections = groups.filter((group) => group.project === project).map((group) => group.section);
       if (sections.includes("plot") && sections.includes("python")) {
-        assert.ok(sections.indexOf("python") < sections.indexOf("plot"), page.id);
+        assert.ok(sections.indexOf("plot") < sections.indexOf("python"), page.id);
       }
     }
   }

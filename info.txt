@@ -8,9 +8,10 @@ project scripts and checks that still need human attention. It is not a record
 of a particular release. Not every check applies to every update.
 
 The supplied Atlas files are source material. Do not edit them unless their
-owner explicitly authorizes it. Read the latest instructions, especially
-assets\data_atlas\Demo-Luxembourg-Population\SITEBUILDER.md, before integrating
-an update. Preserve unrelated work and do not deploy without authorization.
+owner explicitly authorizes it. Read the sole Atlas integration guide,
+assets\data_atlas\SITEBUILDER.md, including its applicable demo sections,
+before integrating an update. Preserve unrelated work and do not deploy without
+authorization.
 
 1. What happens when an update arrives
 -------------------------------------
@@ -43,10 +44,15 @@ The deployment workflow currently uses "quarto render" without that option.
 ------------------------------------
 Before rendering:
 
-* atlas\validate-site.ts runs the supplied directory generator and refreshes
-  the Data Atlas and Tools dropdown labels from the catalogue before Quarto
-  reads its configuration. The directory generator updates Demos and Studies
-  menus and overview pages.
+* atlas\validate-site.ts checks that the Atlas contains exactly one
+  SITEBUILDER.md, at its root.
+* atlas\validate-site.ts runs the site-owned directory generator and refreshes
+  the Data Atlas dropdown from the catalogue before Quarto reads its
+  configuration. The generator updates the catalogue-driven Tools, Demos and
+  Studies menus and overview pages, validating unique Tools destinations.
+  Quarto also runs it during pre-render.
+* After rendering, the validator runs atlas\check-rendered-menus.py against
+  the published English home, Demos and Studies navigation.
 * _translations\build-notebooks.ts prepares localization information and
   generated notebook translations, using English when translations are absent.
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
@@ -65,8 +71,8 @@ After rendering:
   URLs in generated standalone files and both published catalogues without
   changing the supplied source files.
   It publishes the catalogue demo pages and keeps Luxembourg Population as the
-  only public study. The retired Smart Building route redirects to Integrating
-  Sensor Data; it is excluded from generated listings, feeds and sitemap.
+  only public study. The retired Smart Building route redirects to the current
+  Home Assistant topic; it is excluded from generated listings, feeds and sitemap.
   It adapts the supplied implementation-section styles for the site's direct
   pages and standalone reader, including responsive tables and dark code.
   The catalogue also supplies example deep links, the sampling explorer and
@@ -142,8 +148,10 @@ browser test.
   affected. Compare landscape and portrait artwork when either changes.
 * Inspect the worktree and whitespace. Never discard unrelated changes.
 
-The standard local build and focused tests can be run together from the
-repository root on Windows with:
+Complete related changes first and match validation to the actual changes.
+For updates affecting rendered content or website functionality, run the
+standard validation once per completed update from the repository root on
+Windows:
 
   quarto run atlas\validate-site.ts --no-execute
 
@@ -155,8 +163,22 @@ orientation, rapid navigation, a live SQL example and the population demo in
 Chromium and Firefox. Install project dependencies with npm install and the
 browser binaries once with npx playwright install --only-shell chromium firefox. Start the
 existing preview before validation; the validator reports missing prerequisites
-and never installs them. CI renders the locally validated site without repeating
+and never installs them. Before browser tests it waits for the preview homepage
+and an Atlas topic. An individual browser case retries once for a transient local
+connection error, retaining diagnostics; functional assertions are not retried.
+CI renders the locally validated site without repeating
 the full regression or browser suites; it retains the IndexNow safety checks.
+For validation-only or documentation-only changes, do not rebuild unchanged
+content; run only affected checks. For changes to the shared browser workflow,
+run node --test atlas\browser-regression_test.js against the existing preview,
+plus any necessary focused workflow tests.
+During debugging run only affected tests, correct failures before retrying, and
+stop repeating the same approach after two unsuccessful corrections. Keep a
+record of completed tests; do not repeat successful or validator-covered tests
+unless relevant files, dependencies or build output changed. After a successful
+complete run, validate further only for a relevant change or uncovered issue.
+Report passes, failures and skipped checks together.
+
 Every validation process reports elapsed
 time and no-output warnings; per-step timeouts terminate only that step's
 process tree. AGENTS.md lists the timeout and progress environment variables.

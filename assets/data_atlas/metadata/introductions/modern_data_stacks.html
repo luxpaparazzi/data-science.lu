@@ -1,4 +1,7 @@
 <h1>Modern Data Stacks</h1>
 
 <p>Follow one stack from <a href="https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/">ingestion</a> to reporting, then compare the tools at each layer. Storage holds the data, a query engine reads it, and the <a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/">reporting model</a> determines how the result is calculated.</p>
+<p>A <a href="https://www.data-science.lu/data-atlas/data-engineering-further/#data-engineering-further--data-mesh-architecture">data mesh</a> assigns responsibility for published datasets to domain teams.</p>
+<p>A <a href="https://www.data-science.lu/data-atlas/data-engineering-further/#data-engineering-further--data-contracts">data contract</a> records which fields and guarantees downstream users can rely on.</p>
 
+<details class="caseFold"><summary>Examples · Check that two stacks produce the same result</summary><p>If the two totals differ, compare the input files, the accepted record IDs and then the filter rules. Stop at the first difference.</p></details>

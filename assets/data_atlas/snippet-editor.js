@@ -1,6 +1,7 @@
 // Explicitly enabled examples use a fresh, time-limited browser worker.
 // Each example owns its draft. The catalogue remains the original source.
 function installSnippetEditors(reader, pages) {
+  const controls=box=>box.closest(".atlasSplit")||box;
   function notify(box, message) {
     const status = box.querySelector('.snippetStatus');
     status.hidden = !message;
@@ -27,16 +28,16 @@ function installSnippetEditors(reader, pages) {
       block.hidden = true;
       block.after(editor);
     }
-    if (box.closest('.du-unit')) box.querySelectorAll('textarea').forEach(field=>highlightDuckDraft(field,source.language));
-    box.querySelector('.editSnippet').hidden = true;
-    box.querySelector('.resetSnippet').hidden = false;
+    if (box.closest('.du-unit,.duckExamples')) box.querySelectorAll('textarea').forEach(field=>highlightDuckDraft(field,source.language));
+    controls(box).querySelector('.editSnippet').hidden = true;
+    controls(box).querySelector('.resetSnippet').hidden = false;
     notify(box, 'Edits stay on this page. Copy includes Setup when present.');
     box.querySelector(':scope > textarea').focus({preventScroll: true});
   }
 
   function stopLocal(box){
     box.cancelRun?.();
-    const run=box.querySelector('.runLocal');
+    const run=controls(box).querySelector('.runLocal');
     if(run){run.disabled=false;box.parentElement.querySelector(".resultPane").querySelector('.localResult').textContent=''}
   }
   function reset(box) {
@@ -48,8 +49,8 @@ function installSnippetEditors(reader, pages) {
     box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden = false;
     const output = box.parentElement.querySelector(".resultPane").querySelector('.savedOutput');
     if (output) output.hidden = false;
-    box.querySelector('.resetSnippet').hidden = true;
-    const edit = box.querySelector('.editSnippet');
+    controls(box).querySelector('.resetSnippet').hidden = true;
+    const edit = controls(box).querySelector('.editSnippet');
     edit.hidden = false;
     edit.focus({preventScroll: true});
     notify(box, 'Original example restored.');
@@ -57,7 +58,7 @@ function installSnippetEditors(reader, pages) {
 
   async function copy(box, source) {
     const setup = box.querySelector('.inputs textarea')?.value ?? source.setup;
-    const main = box.querySelector(':scope > textarea')?.value ?? source.code;
+    const main = box.querySelector(':scope > textarea')?.value ?? box.selectedCode ?? source.code;
     const text = [setup, main].filter(Boolean).join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -78,7 +79,7 @@ function installSnippetEditors(reader, pages) {
     const button = event.target.closest('.codehead button');
     if (!button) return;
     const header = button.closest('.codehead');
-    const box = header.closest('.snippet');
+    const box = header.closest('.snippet') || header.closest('.atlasSplit')?.querySelector('.snippet');
     const example = pages[header.dataset.page]?.examples?.[header.dataset.code];
     if (!example || !box) return;
     if(button.matches('.runLocal')&&example.browser_runnable&&example.local_worker){
@@ -86,7 +87,7 @@ function installSnippetEditors(reader, pages) {
       const code=box.querySelector(':scope > textarea')?.value??example.code;
       stopLocal(box);button.disabled=true;
       box.parentElement.querySelector(".resultPane").querySelector(".originalResult").hidden=true;
-      box.querySelector('.resetSnippet').hidden=false;
+      controls(box).querySelector('.resetSnippet').hidden=false;
       notify(box,'Starting Python locally…');
       atlasPython(box,{pkg:example.local_worker,code:setup+'\n'+code,year:2026,area:'All'},({result,error})=>{
         button.disabled=false;

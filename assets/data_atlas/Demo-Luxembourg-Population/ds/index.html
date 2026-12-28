@@ -132,7 +132,7 @@
       </details>
       <div class="line" id="dash">
         <h2 id="heading"></h2>
-        <div id="downloads" hidden><a id="download" download></a></div>
+        
         <button id="shareDemo" type="button" title="Share this view with its current settings">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M8 11l8-5M8 13l8 5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
@@ -305,7 +305,7 @@ console.log(alerts);</code></pre><details><summary>Inputs and source</summary>Ea
           <div id="bar" class="line">
             <strong id="filename"></strong>
             <div class="tools">
-              <a id="raw" download>Save code</a>
+              <span id="copySlot"></span>
               <button id="resetEdit" hidden>Reset</button>
               <button id="run" hidden>Run</button>
             </div>
@@ -368,7 +368,7 @@ console.log(alerts);</code></pre><details><summary>Inputs and source</summary>Ea
         <h2>Dataset coverage and model limitations</h2>
         <p>Annual counts support comparisons, growth distributions, unusual changes, correlations, clustering, dimensionality reduction, regression and decline classification. The full history describes profiles. Only information available at forecast time enters a predictive model.</p>
         <p>There are 100 municipalities but just 15 annual changes per place. Neighbouring areas can share shocks. Three held-out years reveal little about long-term stability. A population total cannot identify age, nationality, migration, causes, service use or the effect of a policy. Those questions require additional records or a suitable study design.</p>
-        <small>Source · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC DF_X021</a> · <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">ACT boundaries</a>. <a href="places.json" download>100 local profiles</a> · <a href="backtest.json" download>500 predictions</a> · <a href="summary.json" download>Model summaries</a></small>
+        <small>Source · <a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile">STATEC DF_X021</a> · <a href="https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/">ACT boundaries</a>. <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=11">100 municipal profiles</a> · <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=10">500 forecast records</a> · <a target="_blank" rel="noopener" href="../../demos/self-service-bi/index.html?tool=perspective&amp;dataset=123">Model summaries</a></small>
       </details>
       <section id="learn">
         <h2>Related implementation techniques</h2>

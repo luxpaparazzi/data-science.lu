@@ -289,7 +289,7 @@ object.atlas.atlas-panel-image{position:absolute;left:0;height:auto}
 #content .subject a{color:inherit;text-decoration:underline}
 #content .more>summary{cursor:pointer}
 #content .recap{margin:2rem auto 1rem}
-#content .recap h2{color:#153952;font-size:1.28rem}
+#content .recap summary{color:#153952;font-size:1.28rem;font-weight:700;cursor:pointer}
 #content .recap-scroll{overflow-x:auto;overscroll-behavior-x:contain}
 #content .recap table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:34rem;text-align:left;font:.94rem/1.45 system-ui,sans-serif;color:#183748}
 #content .recap td,#content .recap th{padding:.65rem;border-bottom:1px solid #cedfe7;vertical-align:top;overflow-wrap:anywhere}

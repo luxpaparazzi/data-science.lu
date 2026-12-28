@@ -1,8 +1,12 @@
-import { updateSiteAtlasMenu, updateSiteToolsMenu } from "./site-atlas-menu.js";
+import { updateSiteAtlasMenu } from "./site-atlas-menu.js";
+import { validateSitebuilderGuide } from "./validate-sitebuilder.ts";
 
 if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
   throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
 }
+
+await validateSitebuilderGuide("assets/data_atlas");
+console.log("[OK] The Atlas contains one authoritative SITEBUILDER.md");
 
 function seconds(name: string, fallback: number): number {
   const value = Deno.env.get(name);
@@ -88,10 +92,12 @@ const steps = [
     timeout: "ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
   { name: "Generate Atlas directories", command: "node",
-    args: ["assets/data_atlas/website-changes/atlas/build-directories.mjs"],
+    args: ["atlas/build-directories.mjs"],
     timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
   { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args],
     timeout: "ATLAS_VALIDATE_RENDER_TIMEOUT_SECONDS", defaultTimeout: 3600 },
+  { name: "Rendered menu validation", command: "python", args: ["-B", "atlas/check-rendered-menus.py", "_site"],
+    timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
   {
     name: "Atlas publication tests",
     command: Deno.execPath(),
@@ -102,7 +108,7 @@ const steps = [
       "atlas/atlas-frame_test.ts", "atlas/atlas-pageviews_test.ts", "atlas/atlas-python-worker_test.ts",
       "atlas/atlas-tools_test.ts",
       "atlas/build-atlas-pages_test.ts", "atlas/atlas-static-render_test.ts", "atlas/build-blog_test.ts", "atlas/fix-blog-feed_test.ts",
-      "atlas/publish-atlas_test.ts", "atlas/validate-seo_test.ts",
+      "atlas/publish-atlas_test.ts", "atlas/validate-seo_test.ts", "atlas/validate-sitebuilder_test.ts",
     ],
     timeout: "ATLAS_VALIDATE_PUBLICATION_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
@@ -120,7 +126,7 @@ try {
     if (step.name === "Quarto render") {
       const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
       const config = await Deno.readTextFile("_quarto.yml");
-      const updated = updateSiteToolsMenu(updateSiteAtlasMenu(config, catalog.site_atlas_menu), catalog.chapters);
+      const updated = updateSiteAtlasMenu(config, catalog.site_atlas_menu);
       if (updated !== config) await Deno.writeTextFile("_quarto.yml", updated);
     }
     const result = await runStep(step);

@@ -8,9 +8,10 @@ async () => {
   const boxes = [...document.querySelectorAll('.snippet')];
 
   for (const box of boxes) {
-    const button = name => box.querySelector('.' + name + 'Snippet');
+    const host = box.closest('.atlasSplit') || box;
+    const button = name => host.querySelector('.' + name + 'Snippet');
     const expect = (condition, detail) => {
-      if (!condition) throw Error(box.querySelector('.codehead b').textContent + ' · ' + detail);
+      if (!condition) throw Error(host.querySelector('.codehead b').textContent + ' · ' + detail);
     };
     const source = box.querySelector(':scope > pre code').textContent.trimEnd();
     const setup = box.querySelector('.inputs pre code')?.textContent.trimEnd();

@@ -185,10 +185,14 @@ export async function buildAtlasPages(output: string, production = false) {
     new URL("./runtime/atlas-integration.css", import.meta.url),
   ))
     .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
+  const presentationCss = await Deno.readTextFile(
+    new URL("./runtime/atlas-presentation.css", import.meta.url),
+  );
   const escape = (value: string) =>
     value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   const navigation = {
+    tools_navigation: catalog.tools_navigation ?? [],
     chapters: catalog.chapters.map((
       chapter: {
         id: string;
@@ -230,6 +234,9 @@ export async function buildAtlasPages(output: string, production = false) {
         g?: { landing: string };
         gap?: { topics?: { id: string; title: string }[] };
         study_topics?: { id: string; title: string; menu_title?: string }[];
+        section_topic_aliases?: string[];
+        duckdb_sections?: { anchor?: string; menu_title?: string }[];
+        implementation_sections?: { anchor?: string; menu_title?: string }[];
         plot_gallery?: { role: string; anchor: string; title: string };
       },
     ) => ({
@@ -240,6 +247,10 @@ export async function buildAtlasPages(output: string, production = false) {
       group: page.g?.landing,
       gap: Boolean(page.gap),
       fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
+      section_topic_aliases: page.section_topic_aliases ?? [],
+      sections: [...(page.duckdb_sections ?? []), ...(page.implementation_sections ?? [])]
+        .filter((section) => section.anchor && section.menu_title)
+        .map((section) => ({ anchor: section.anchor, title: section.menu_title })),
       plot_gallery: page.plot_gallery,
     })),
   };
@@ -353,6 +364,7 @@ export async function buildAtlasPages(output: string, production = false) {
     benchmarkCss,
     duckCss,
     integrationCss,
+    presentationCss,
   ]));
   const versionDigest = await crypto.subtle.digest("SHA-256", versionBytes);
   const assetVersion = [...new Uint8Array(versionDigest)].map((byte) =>
@@ -369,6 +381,7 @@ export async function buildAtlasPages(output: string, production = false) {
       assetVersion,
       aliases: catalog.page_aliases ?? {},
       browserLoadPolicy: catalog.browser_load_policy,
+      exampleGroups: catalog.example_groups,
     },
     topics: topics.map(({ id, name }: { id: string; name: string }) => ({ id, name })),
     navigation,
@@ -397,7 +410,7 @@ export async function buildAtlasPages(output: string, production = false) {
   );
   await Deno.writeTextFile(
     new URL("atlas-page-reader.css", root),
-    `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${duckCss}\n${readerCss}\n${integrationCss}\n}\n`,
+    `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${duckCss}\n${readerCss}\n${integrationCss}\n${presentationCss}\n}\n`,
   );
   for (const [index, topic] of topics.entries()) {
     const examples = renderer.pages[index].examples ?? [];
@@ -544,6 +557,7 @@ ${
 ${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
 <link rel="stylesheet" href="/assets/atlas-implementation.css">
 <script src="/assets/data_atlas/atlas-explorers.js" defer></script>
+<script src="/assets/data_atlas/example-groups.js" defer></script>
 <script src="/assets/data_atlas/split-view.js" defer></script>
 <script src="/assets/atlas-examples.js?v=${assetVersion}" defer></script>
 ${

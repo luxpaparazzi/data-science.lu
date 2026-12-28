@@ -1,7 +1,7 @@
 {
   "version": 2,
   "pages": {
-    "https://www.data-science.lu/studies/index.html": null,
+    "https://www.data-science.lu/studies/": null,
     "https://www.data-science.lu/fr/index.html": null,
     "https://www.data-science.lu/fr/demos/luxembourg-population/": null,
     "https://www.data-science.lu/fr/about.html": null,
@@ -14,7 +14,7 @@
     "https://www.data-science.lu/de/about.html": null,
     "https://www.data-science.lu/de/demos/luxembourg-population/": null,
     "https://www.data-science.lu/de/index.html": null,
-    "https://www.data-science.lu/demos/index.html": null,
+    "https://www.data-science.lu/demos/": null,
     "https://www.data-science.lu/demos/luxembourg-population/": null,
     "https://www.data-science.lu/fr/blog.html": null,
     "https://www.data-science.lu/": null,
@@ -261,7 +261,7 @@
     "commit": "e3a92f0084564a812e710ca1ecd77b5533a0a8f8"
   },
   "deployment": {
-    "marker": "52212367450-1",
-    "commit": "a66359919477242d7a4c70eb9010e5c55ca86e3f"
+    "marker": "52372729534-1",
+    "commit": "acbc725734e6e956edf7ca6e9b1a554e6eef8f00"
   }
 }

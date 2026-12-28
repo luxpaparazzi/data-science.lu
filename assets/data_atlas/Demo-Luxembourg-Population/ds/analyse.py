@@ -2,7 +2,7 @@
 # # Machine learning pipeline with Python
 # **Machine Learning & Forecasting** · 100 municipalities · annual counts on 1 January, 2011–2026
 #
-# Start with the reconciled municipal series from [Interactive Dashboards & Reporting](https://www.data-science.lu/demos/luxembourg-population). Use pandas to prepare features and scikit-learn to standardise data, cluster municipalities and train regression and classification models. Evaluate predictions on later years.
+# Start with the reconciled municipal series from [Interactive Dashboards & Reporting](https://www.data-science.lu/demos/business_intelligence/). Use pandas to prepare features and scikit-learn to standardise data, cluster municipalities and train regression and classification models. Evaluate predictions on later years.
 #
 # Run from the ds folder with the rest of the demo in place. Start from the first cell with the supplied BI export. Each later example uses the results above. The final cell builds an interactive dashboard from the saved forecasts.
 #

@@ -3,9 +3,9 @@
         menu:
           - href: demos/index.qmd
             text: All demos
-          - href: "/demos/luxembourg-population/"
+          - href: "/demos/business_intelligence/"
             text: "BI Dashboard Publishing"
-          - href: "/demos/luxembourg-population-ds-ml/"
+          - href: "/demos/machine_learning/"
             text: "ML Forecasting & Validation"
           - href: "/demos/self-service-bi/"
             text: "Data Exploration Tools"

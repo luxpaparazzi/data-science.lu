@@ -258,9 +258,17 @@ customElements.define('atlas-tool-block',class extends HTMLElement{
   const demo=root.querySelector('.innerdemo'),gate=document.createElement('div');
   gate.style.cssText='padding:20px;background:#eee9f7;border-radius:10px';
   const btn=document.createElement('button');btn.type='button';btn.className='primary';
-  btn.textContent='Load full demo (1.50 MB)';
+  const image=document.createElement('img')
+  image.src=new URL('plot-saved.png',base).href
+  image.alt='Saved Plotly result for all cantons in 2026'
+  image.style.cssText='max-width:100%;height:auto;display:block;margin:auto'
+  const caption=document.createElement('p');caption.textContent='Saved chart · 2026 · All cantons'
+  gate.append(caption,image)
+  btn.textContent='Start Plotly (1.50 MB)';
   gate.append(btn,'  Load Plotly.js and the local data to edit the chart and select points.');demo.before(gate);demo.hidden=true;
-  btn.onclick=()=>{btn.disabled=true;gate.remove();demo.hidden=false;window.atlasSplit?.scan(root);lazy.observe(this)};
+  btn.onclick=()=>{btn.disabled=true;demo.hidden=false;
+   const done=new MutationObserver(()=>{if(demo.querySelector('.viz iframe:not(.candidate)')){done.disconnect();gate.remove()}})
+   done.observe(demo,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});window.atlasSplit?.scan(root);lazy.observe(this)};
  }else if(['d3','chart'].includes(k))lazy.observe(this);
  else charts(root,k)
  })}

@@ -277,7 +277,7 @@ def reader_links(browser, pages):
         else:
             path = local(href)
             anchor = unquote(urlsplit(href).fragment)
-            if anchor and path.parent.name in ("luxembourg-population", "luxembourg-population-ds-ml"):
+            if anchor and path.parent.name in ("business_intelligence", "machine_learning"):
                 require(path.parent.parent.name != "demos" or anchor in DEMO_REPORTS,
                         f"Unknown report destination {href}")
             paths += 1
@@ -298,6 +298,36 @@ class Handler(SimpleHTTPRequestHandler):
             pass  # Browsers cancel pending resources between report tabs.
 
 
+def demo_routes(browser, base):
+    """Check public paths, metadata and redirects independently of the card renderer."""
+    data = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
+    demos = {demo["id"]: demo for demo in data["demo_pages"]}
+    checks = [
+        ("luxembourg_population", "business_intelligence", "luxembourg-population"),
+        ("luxembourg_population_ds_ml", "machine_learning", "luxembourg-population-ds-ml"),
+    ]
+    state = "?view=result&focusPlace=0204&focusYear=2026#compare-parquet"
+    pg = browser.new_page()
+    pg.set_default_timeout(12000)
+    for key, slug, old in checks:
+        demo = demos[key]
+        route = f"/demos/{slug}/"
+        canonical = "https://www.data-science.lu" + route
+        require(demo["public_path"] == route and demo["source_path"] == route[1:] + "index.html"
+                and demo["seo"]["canonical_url"] == canonical, "Inconsistent demo route " + key)
+        sources = [old + "/", old + "/index.html"]
+        if slug == "business_intelligence":
+            sources.append(old + ".html")
+        for source in sources:
+            pg.goto(base + "demos/" + source + state, wait_until="commit")
+            pg.wait_for_url(base.rstrip("/") + route + state, wait_until="domcontentloaded")
+            require(pg.locator('link[rel="canonical"]').get_attribute("href") == canonical, "Demo canonical URL")
+        pg.goto((ROOT / "demos" / old / "index.html").as_uri() + state, wait_until="commit")
+        pg.wait_for_url((ROOT / demo["source_path"]).as_uri() + state, wait_until="domcontentloaded")
+    pg.close()
+    print("Both demo routes, five HTTP bookmarks and two offline bookmarks preserved query and fragment.")
+
+
 def population(browser, base):
     from playwright.sync_api import expect
 
@@ -309,15 +339,13 @@ def population(browser, base):
         pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
         pg.on("pageerror", lambda e: failures.append(str(e)))
         pg.on("response", lambda r: failures.append(f"{r.status} {r.url}") if r.status >= 400 else None)
-        for suffix in ("", "-ds-ml"):
-            directory = "Demo-Luxembourg-Population/" + ("ds/" if suffix else "")
+        for demo in ("business_intelligence", "machine_learning"):
+            directory = "Demo-Luxembourg-Population/" + ("ds/" if demo == "machine_learning" else "")
             for report in DEMO_REPORTS:
-                url = (base + f"demos/luxembourg-population{suffix}/"
+                url = (base + f"demos/{demo}/"
                        + "?lens=density&focusPlace=0204&focusYear=2026#" + report)
                 pg.goto(url, wait_until="domcontentloaded")
-                if pg.locator(".reportGate").count():
-                    require(not pg.locator("#result").get_attribute("src"), "Report started without consent")
-                    pg.locator(".reportGate").click()
+                require(not pg.locator(".reportGate").count(), "Saved publication blocked")
                 frame = pg.frame_locator("#result")
                 if report == "explore":
                     expect(frame.locator("#density-comparison")).to_be_hidden()
@@ -355,6 +383,7 @@ def browsers(pages):
                 thread = threading.Thread(target=server.serve_forever, daemon=True)
                 thread.start()
                 try:
+                    demo_routes(browser, f"http://127.0.0.1:{server.server_port}/")
                     population(browser, f"http://127.0.0.1:{server.server_port}/")
                 finally:
                     server.shutdown()

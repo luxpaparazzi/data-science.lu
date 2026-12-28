@@ -1,5 +1,5 @@
 <h1>Probability Distribution Functions</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
 <p>The cumulative distribution function (CDF) gives the probability of a value at or below a cutoff. The survival function gives the probability above it. For a discrete variable, the probability mass function gives the probability of one exact value.</p>
 <p>Write F(x) for the probability that X is at or below x. For two cutoffs a &lt; b, the probability that X is above a and at or below b is F(b) − F(a).</p>
 <p>Let X count the heads in ten independent tosses of a fair coin. The probability mass function gives P(X = 5) ≈ 24.61%. The cumulative distribution function adds all counts through five, giving 62.30%. The survival function gives the remaining 37.70% above five.</p>
@@ -8,4 +8,6 @@
 <p>For the standard normal curve, about 84.13% of the area lies to the left of z = 1. Entering 0.8413 into the inverse CDF returns approximately one standard deviation above the mean. The same operation on a <a href="https://www.data-science.lu/data-atlas/statistical_reference_distributions/">t distribution</a> supplies a <a href="https://www.data-science.lu/data-atlas/bootstrapping_confidence_intervals/">confidence interval</a>’s critical value.</p>
 <p>For a continuous variable, integrating the density gives the probability of an interval.</p>
 <p>Among Luxembourg’s 100 municipalities in 2026, 61 have at most 5,000 residents. To find the smallest cutoff covering 80%, sort the counts and take the 80th value, 7,398 residents. The alternative “higher” interpolation returns 7,449, covering 81%, so the convention matters when a precise coverage threshold is required.</p>
+<p>The probability mass function gives P(X = x) for a discrete variable. For a continuous variable, a density is a height. Integrate over an interval to obtain its probability.</p>
+<p>For any distribution, F(b) − F(a) gives P(a &lt; X ≤ b). The survival function gives P(X &gt; b). A quantile is the first value whose cumulative probability reaches the chosen level. With ten fair tosses, the 60th percentile is five heads.</p>
 

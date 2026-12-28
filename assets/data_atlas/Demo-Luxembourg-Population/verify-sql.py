@@ -113,7 +113,7 @@ def check_ds(page, js):
     assert page.locator("#scores button").count() == 7
     assert "1.213" in page.locator("#scores button").first.inner_text()
     assert "1.243" in page.locator("#scores button").nth(1).inner_text()
-    page.locator("button[value=risk]").click()
+    page.locator("#analysisChoice").select_option("risk")
     page.locator("#cutoff").fill("40")
     page.wait_for_function("document.querySelector('#cut').textContent === '40%'")
     assert "declineProbability" in take_queries(page, 1)[0]
@@ -121,7 +121,7 @@ def check_ds(page, js):
     page.locator("#cutoff").fill("15")
     page.wait_for_function("document.querySelector('#cut').textContent === '15%'")
     take_queries(page, 0)
-    page.locator("button[value=forecast]").click()
+    page.locator("#analysisChoice").select_option("forecast")
     page.locator("#period").select_option("2025")
     page.wait_for_function("document.querySelector('#focus').textContent.includes('2025')")
     take_queries(page, 2)
@@ -176,7 +176,7 @@ def test(browser, url, ds):
     for base in (ROOT.as_uri() + "/", url):
         page.goto(base + path + "explore.html")
         page.wait_for_function("typeof window.activateSQL === 'function'")
-        assert page.locator("#firstView").is_visible()
+        assert page.locator("#firstView").is_visible() and page.locator("#saved-output").is_visible()
         assert not page.locator("#density-comparison").is_visible()
         assert page.locator("#activate").is_visible() == (base == url)
         assert not any("/vendor/" in r or r.endswith(("query.js", ".parquet", "rows.json"))
@@ -185,12 +185,12 @@ def test(browser, url, ds):
     page.route("**/engine.json", lambda route: route.fulfill(status=503), times=1)
     page.locator("#activate").click()
     page.wait_for_function("document.querySelector('#activate').textContent === 'Retry SQL'")
-    assert page.locator("#firstView").is_visible()
+    assert page.locator("#firstView").is_visible() and page.locator("#saved-output").is_visible()
     assert page.evaluate(
         "async () => { const a=activateSQL(), b=activateSQL(); await a; return a === b; }"
     )
     assert page.locator("#density-comparison").is_visible()
-    assert not page.locator("#firstView").is_visible()
+    assert not page.locator("#firstView").is_visible() and not page.locator("#saved-output").count()
     assert sum(r.endswith(".worker.js") for r in requests) == 1
     activation = take_queries(page, 6 if ds else 5)
     assert sum("municipal_facts" in sql for sql in activation) == 1

@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "history_of_data"
+PROJECT = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))["project_order"][0]
 NAME = "A brief history of data"
 URL = "https://www.data-science.lu/data-atlas/history_of_data/"
 
@@ -45,12 +46,13 @@ def check_data(baseline):
     payload = mirror.split("window.atlasOffline = ", 1)[1].strip().removesuffix(";")
     require(json.loads(payload) == data, "Offline and HTTP catalogues differ")
     chapters = data["chapters"]
-    first, history, third = chapters[:3]
+    first, history, projects, disciplines = chapters[:4]
     require([c["order"] for c in chapters] == list(range(len(chapters))), "Chapter order")
-    require([c["landing"] for c in chapters[:4]] ==
-            ["data_fundamentals", KEY, "computing_disciplines", "data_science_introduction"], "Opening chapters")
-    require(first["navigation_group"] == history["navigation_group"] ==
-            "Introduction to the world of Data" and third["navigation_group"] == "Data Disciplines", "Incorrect introduction or disciplines group")
+    require([c["landing"] for c in chapters[:5]] ==
+            ["data_fundamentals", KEY, data["project_order"][0], "computing_disciplines", "data_science_introduction"], "Opening chapters")
+    require(first["navigation_group"] == history["navigation_group"] == projects["navigation_group"] ==
+            "Introduction to the world of Data" and disciplines["navigation_group"] == "Data Disciplines", "Incorrect introduction or disciplines group")
+    require(data["reading_order"][2:2+len(data["project_order"])] == data["project_order"], "Projects after History")
     topic = history["landing_page"]
     require(history["id"] == "history-of-data" and history["name"] == NAME, "Chapter label")
     require(topic["id"] == KEY and topic["name"] == NAME and
@@ -87,21 +89,36 @@ def check_data(baseline):
             row[field] = data.get("page_aliases", {}).get(row[field],row[field])
     require(len(recommendations) == len(audit), "Review each stored recommendation")
     require({r["source"] for r in audit} == recommendations.keys(), "Missing link review")
+    # Several reviewed Further Reading destinations were folded into the
+    # source itself. Check both migration records and treat these references
+    # as terminal only when the old, independently audited target matches.
+    edges = {}
+    merged = set()
     for row in audit:
         key = row["source"]
+        old = row["v271_target"]
+        target = data["further_aliases"].get(old, old)
+        if key == target:
+            route = data["supplementary_routes"][old]
+            require(old != key and route["destination"] == key and not route["fragment"],
+                    f"Unapproved self reference {key}")
+            merged.add(key)
+        else:
+            edges[key] = target
         choice = recommendations[key]
-        require(choice["target"] == row["v271_target"] and choice["purpose"] == row["purpose"],
+        require(choice["target"] == target and choice["purpose"] == row["purpose"],
                 f"Recommendation differs from the review for {key}")
+    for key in edges:
         visited = set()
-        while key in recommendations:
+        while key in edges:
             require(key not in visited, f"Circular recommendation from {key}")
             visited.add(key)
-            key = recommendations[key]["target"]
+            key = edges[key]
     for first_id, second_id in [("data_disciplines", "data_fundamentals"),
                                 ("data_fundamentals", KEY), (KEY, "data_science_introduction")]:
         require(recommendations[first_id]["target"] == second_id, "Opening reading order")
     require("sql_basics" not in str(pages["data_fundamentals"]), "Unexpected SQL shortcut")
-    print(f"All {len(audit)} recommendations checked against the review. No circular paths.")
+    print(f"{len(audit)} reviewed records, {len(merged)} merged targets, no cycles between distinct topics.")
     if baseline:
         old = catalogue(baseline)
         original = [t for t in topics(old) if t["id"] == KEY]
@@ -153,9 +170,15 @@ def check_reader(browser, base, width, height, topic):
         require(menu_link.count() == 1 and menu_link.get_attribute("aria-current") == "page"
                 and menu_link.evaluate("e => e.matches('#tree > .singleChapter > a')"),
                 "Expected one active top-level History link")
-        require(page.locator("#save").get_attribute("href") == topic["share_path"] and
-                page.locator("#png").get_attribute("href") == topic["png_path"],
-                "History download destinations")
+        # Downloads live in the host Share panel. The standalone reader must
+        # retain its export sources without separate toolbar shortcuts.
+        require(page.locator("#save, #png").count() == 0, "Duplicate download controls")
+        for field in ("share_path", "png_path"):
+            asset = ROOT / topic[field]
+            require(asset.stat().st_size > 0, "Missing export " + topic[field])
+            if base.startswith("http"):
+                response = page.request.get(base.rsplit("/", 1)[0] + "/" + topic[field])
+                require(response.ok and response.body() == asset.read_bytes(), "Wrong " + field)
         layout = "portrait" if width < height else "original"
         source = topic["portrait"] if layout == "portrait" else topic
         require(history.locator(".conceptFigure object").get_attribute("data-file") ==
@@ -166,6 +189,7 @@ def check_reader(browser, base, width, height, topic):
 
     page.goto(base + "#" + KEY)
     check_chapter()
+    require(page.locator("#content .nextStep").count() == 0, "Obsolete recommendations rendered")
     page.reload()
     check_chapter()
     page.locator("#prev").click()
@@ -185,11 +209,11 @@ def check_reader(browser, base, width, height, topic):
     if page.locator("#menu").is_visible():
         search.press("Escape")
     page.locator("#next").click()
-    current("computing_disciplines")
+    current(PROJECT)
     page.go_back()
     check_chapter()
     page.go_forward()
-    current("computing_disciplines")
+    current(PROJECT)
     page.locator("#prev").click()
     check_chapter()
     pane = page.locator("#content")

@@ -147,7 +147,7 @@ function downloads(v){
   if(link)link.id=id;
  }
 }
-function imageFiles(){return ''}
+function imageFiles(v){return v?.pinterest?'<p><a href="'+esc(v.pinterest.image_path)+'" target="_blank">Pinterest image</a></p>':''}
 function locationTag(v){
  return v.environment?'<small class="where '+v.environment+'">'+(v.environment==='local'?'Local':'Cloud')+'</small>':''
 }
@@ -336,7 +336,7 @@ function installBenchmarks(){
    if(cost&&!details.dataset.allowed){
     if(details.querySelector('.loadDemo'))return;
     const button=document.createElement('button');button.className='loadDemo';
-    button.textContent='Load full demo ('+cost.toFixed(2)+' MB)';
+    button.textContent='Start interactive lab ('+cost.toFixed(2)+' MB)';
     button.onclick=()=>{details.dataset.allowed=1;button.remove();details.dispatchEvent(new Event('toggle'))};
     details.append(button);return;
    }
@@ -407,6 +407,18 @@ function benchBlock(v){
  showClinic()+'<details class="topicFiles"><summary>Benchmark method and measurements</summary><p>Use the original measurements to inspect individual runs. Browser and server results cover different execution environments.</p>'+action(b.browser_file,'Browser timings (CSV)',true)+' · '+action(b.server_file,'Server query timings (CSV)',true)+'</details>'+
  '<h3>Browser response · median milliseconds</h3><picture><source media="(max-width:760px)" srcset="'+esc(b.charts.portrait)+'"><img style="display:block;width:100%" src="'+esc(b.charts.browser)+'" alt="Uncached first view, CSV 350 ms, Parquet 66.7 ms. Cached answers take about 33 ms."></picture><details><summary>Exact browser timings</summary>'+table(b.browser_rows,'Time in milliseconds without / with cache')+'</details><h3>Stored size · decimal MB</h3><img style="width:100%;max-width:650px" src="'+esc(b.charts.storage)+'" alt="JSON Lines 172.85 MB, SQLite 105.12 MB, CSV 43.85 MB, sorted Parquet 9.35 MB, unsorted Parquet 8.21 MB, DuckDB 6.57 MB.">'+'<p class="bNote">'+esc(b.browser_note)+'</p><h3>Query and JSON encoding · median milliseconds</h3><p>Without result cache</p>'+table(b.query_rows,'Server query time without result cache, in milliseconds')+'<p class="bNote">'+esc(b.query_note)+'</p><aside>'+esc(b.takeaway)+'</aside><details><summary>Test method, cache and limitations</summary>'+[b.method,b.cache,b.version,b.limits].map(x=>'<p>'+esc(x)+'</p>').join('')+'</details></div>'
 }
+function sampleAction(e){
+ const a=e.browser_action;
+ if(!a)return '';
+ if(a.mode==='example'){
+  const target=all.flatMap(v=>v.examples||[]).find(x=>x.id===a.destination);
+  return '<p><a href="#'+esc(target.example_anchor)+'">'+esc(a.label)+'</a></p>';
+ }
+ const href=esc(a.destination);
+ if(e.git_lab)return '<details class="fold fixedPreview gitPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open Git lab in a new tab</a></p><iframe title="Git lab · '+esc(e.title)+'" width="100%" height="790" data-preview="'+href+'"></iframe></details>';
+ if(a.mode==='embed')return '<details class="fold fixedPreview"><summary>'+esc(a.label)+'</summary><p><a href="'+href+'" target="_blank" rel="noopener">Open dashboard in a new tab</a></p><iframe title="Luxembourg municipal population" width="100%" height="740" data-preview="'+href+'"></iframe></details>';
+ return '<p><a target="_blank" rel="noopener" href="'+href+'">'+esc(a.label)+'</a></p>';
+}
 function examples(v,i,ids){
  const seenDocs=new Set();
  function documented(e){
@@ -436,8 +448,10 @@ function examples(v,i,ids){
    <div ${e.example_anchor?'id="'+esc(e.example_anchor)+'" tabindex="-1" ':''}class="snippet${plot ? ' withFigure' : ''}"${allowRun}>
     <div class="codehead" data-page="${i}" data-code="${k}">
      <b>${language}</b>
-     ${e.duckdb_demo?'<button type="button" class="runDuck" data-demo="'+esc(e.duckdb_demo)+'">Load full demo ('+({csv:'13.54',parquet:'13.50',patients:'13.48',check:'13.56'}[e.duckdb_demo])+' MB) · Run SQL</button>':''}
-     ${e.local_worker&&e.browser_runnable?'<button type="button" class="runLocal">Load full demo ('+(catalog.browser_load_policy.local_mb[e.local_worker]||18.53).toFixed(2)+' MB) · Run Python</button>':''}
+     ${e.duckdb_demo?'<button type="button" class="runDuck" data-demo="'+esc(e.duckdb_demo)+'">Start DuckDB ('+({csv:'13.54',parquet:'13.50',patients:'13.48',check:'13.56'}[e.duckdb_demo])+' MB) · Run SQL</button>':''}
+     ${e.runner==='duckdb-register-csv'?'<button type="button" class="runDuck" data-demo="csv" data-check="'+esc(e.registration_check)+'">Register CSV and check rows</button>':''}
+     ${e.reader_python?'<button type="button" class="runLocal">Run Python</button>':''}
+     ${e.local_worker&&e.browser_runnable?'<button type="button" class="runLocal">Start Python ('+(catalog.browser_load_policy.local_mb[e.local_worker]||18.53).toFixed(2)+' MB) · Run Python</button>':''}
      <button type="button" class="editSnippet">Edit</button>
      <button type="button" class="resetSnippet" hidden>Reset example</button>
      <button type="button" class="copySnippet">Copy</button>
@@ -445,9 +459,9 @@ function examples(v,i,ids){
     ${(e.id==="api-weather-live" || (e.inline_docs&&!e.browser_runnable&&e.browser_reason))?'<p class="exampleGuide"><b>Local execution only.</b> '+esc(e.browser_reason)+'</p>':""}
     ${ruleTable(e.rule_table)}
     ${setup}<pre><code>${formatted(e.code, e.highlighted)}</code></pre>
-    ${e.duckdb_demo?'<div class="liveDuck" aria-live="polite"></div>':''}
+    ${(e.duckdb_demo||e.registration_check)?'<div class="liveDuck" aria-live="polite"></div>':''}
     <div class="snippetStatus" role="status" hidden></div>
-    ${e.local_worker?'<output style="white-space:pre-wrap;display:block;overflow-wrap:anywhere" class="localResult"></output>':''}
+    ${(e.local_worker||e.reader_python)?'<output style="white-space:pre-wrap;display:block;overflow-wrap:anywhere" class="localResult"></output>':''}
    </div>
    <div class="resultPane">${plot}<div class="originalResult">
     ${e.saved_rows?duckResult(e.saved_rows,'Saved result').outerHTML:''}
@@ -457,9 +471,26 @@ function examples(v,i,ids){
    </div></div>
    ${e.requirements ? '<p class="interpretation">' + esc(e.requirements) + '</p>' : ''}
    ${e.dialect_note ? '<p class="interpretation"><b>Dialect note</b> · ' + esc(e.dialect_note) + '</p>' : ''}
-   ${documented(e)}${methodLinks(e)}
+   ${sampleAction(e)}${documented(e)}${methodLinks(e)}
    ${e.gallery?'<div class="plotBack"><a href="#'+galleryAnchor+'" data-gallery-key="'+esc(e.id)+'">Plot gallery</a></div>':''}`;
  };
+ if(v.example_boxes){
+  const entries=new Map(groups.flatMap(g=>g.list.map(row=>[row.e.id,row])));
+  return v.example_boxes.map(box=>{
+   const body=box.problems.map(q=>{
+    const code=q.groups.map(g=>{
+     const list=g.example_ids.map(id=>entries.get(id)).filter(Boolean);
+     if(!list.length)return '';
+     const label=g.section==='plot'?'Plots':list[0].e.language;
+     return fold(label+' · '+list.length,list.map(row=>snippet(row).replace('<div class="sampleIntro"><b>'+esc(row.e.task_label||row.e.title)+'</b><p>'+esc(row.e.guide)+'</p></div>',row.e.title===q.title&&row.e.guide===q.intro?'':'<p>'+esc(row.e.guide)+'</p>')).join(''),label).replace('class="fold"','class="fold exampleCode" data-section="'+esc(g.section)+'"')
+    }).join('');
+    return code?'<div class="problem"><h4>'+esc(q.title)+'</h4>'+(q.intro?'<p>'+esc(q.intro)+'</p>':'')+code+'</div>':''
+   }).join('');
+   if(!body)return '';
+   const label=box.project_id?'<a href="#'+box.project_id+'">'+esc(box.title)+'</a>':esc(box.title);
+   return '<fieldset class="projectSamples"><legend>'+label+'</legend>'+(box.intro?'<p>'+esc(box.intro)+'</p>':'')+body+'</fieldset>'
+  }).join('')
+ }
  let contextAdded=false;
  return groups.map(({section: id, project: isProject, label, technology, list}) => {
   const contextual=!contextAdded&&list.some(o=>!o.projectStep);
@@ -616,6 +647,12 @@ function toolTable(v,full){
 }
 function directory(v){return toolTable(v,true)+fold('External resources',directoryReferences(),'External resources')}
 function toolSection(v){
+ if(v.tool_introductions&&!v.tools)return fold('Tool overview',Object.entries(v.tool_introductions).map(([id,line])=>'<p><b>'+esc(catalog.tool_catalogue[id]?.name)+'</b> '+esc(line)+'</p>').join(''),'Tools');
+ if(v.tools?.columns){
+ const defs=Object.entries(v.tools.parent_introductions||{}).map(([id,line])=>'<p><b>'+esc(catalog.tool_catalogue[id]?.name)+'</b> '+esc(line)+'</p>').join('');
+ const body=v.tools.items.map((t,i)=>{const tool=catalog.tool_catalogue[t.tool_id];return (t.group_title&&v.tools.items[i-1]?.group_title!==t.group_title?'<tr><th colspan="4">'+esc(t.group_title)+'</th></tr>':'')+'<tr><th><a href="'+esc(t.reference_url)+'">'+esc(t.display_name)+'</a>'+(t.display_name!==tool.name?'<br><small>'+esc(tool.name)+'</small>':'')+'</th><td>'+esc(t.application)+'</td>'+(v.tools.columns.length>3?'<td>'+esc(t.choose_when)+'</td>':'')+'<td>'+esc(tool.licence||tool.group)+'</td></tr>'}).join('');
+ return fold('Tools','<p>'+esc(v.tools.intro)+'</p>'+defs+'<table><thead><tr>'+v.tools.columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>','Tools')
+ }
  if(v.method_tools)return fold('Tools',v.method_tools.map(m=>'<p><a target="_blank" rel="noopener" href="'+esc(m.url)+'">'+esc(m.name)+'</a></p><pre><code>'+esc(m.code)+'</code></pre><p>'+esc(m.note)+'</p>').join(''),'Tools');
  return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(v,false),'Tools'):''}
 function filterTools(e){
@@ -842,8 +879,29 @@ function exampleLinks(v){
  const links=v.example_links.map(r=>'<a href="#'+esc(r.anchor)+'">'+esc(r.label)+'</a>');
  return links.length<4?'<p class="quietCode">Python '+(links.length===1?'example':'examples')+' · '+links.join(' · ')+'</p>':'<details class="fold quietCode"><summary>Python examples ('+links.length+')</summary><ul>'+links.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'
 }
+function projectGuide(v){
+ if(!v.project_sections)return '';
+ const flow=v.project_sections.map(s=>'<h2>'+esc(s.title)+'</h2>'+s.paragraphs.map(p=>{
+  let body=esc(p.text);
+  for(const a of p.links){
+   let href=a.url;
+   if(href.startsWith('https://www.data-science.lu/data-atlas/'))href='#'+href.split('/data-atlas/')[1].split('/')[0];
+   body=body.replace(esc(a.label),'<a href="'+esc(href)+'">'+esc(a.label)+'</a>')
+  }
+  return '<p>'+body+'</p>'
+ }).join('')).join('');
+ const demo=v.dashboard?'<p><a href="'+v.dashboard+'" target="_blank">Open Luxembourg Weather Analytics</a></p><details class="fold" ontoggle="if(this.open&&!this.firstElementChild.nextElementSibling.src)this.firstElementChild.nextElementSibling.src=this.firstElementChild.nextElementSibling.dataset.path"><summary>Explore weather observations</summary><iframe width="100%" height="760" title="Luxembourg Weather" data-path="'+v.dashboard+'"></iframe></details>':'';
+ const downloads=fold('Data files · '+v.downloads.length,v.downloads.map(path=>'<p><a download href="'+esc(path)+'">'+esc(path)+'</a></p>').join(''));
+ return flow+demo+downloads+'<h2>Examples by chapter</h2>'+v.chapter_examples.map(ref=>{
+ const chapter=byId.get(ref.chapter_id);
+ if(!chapter)return '';
+ return fold(chapter.name+' · '+ref.example_ids.length,ref.example_ids.map(id=>{
+ const e=chapter.examples.find(x=>x.id===id);
+ return '<p><a href="#'+esc(e.example_anchor)+'">'+esc(e.title)+'</a> · '+esc(e.language)+'</p>'
+ }).join(''))}).join('')
+}
 function afterGraphic(v){
- return seriesDetail(v)+explanation(v)+explorer(v)+exampleLinks(v)+lessonContext(v);
+ return (v.concept_intro?'<p>'+esc(v.concept_intro)+'</p>':'')+seriesDetail(v)+explanation(v)+projectGuide(v)+(v.concept_figure?'<figure class="conceptFigure">'+art(edition(v.concept_figure))+'</figure>':'')+explorer(v)+exampleLinks(v)+lessonContext(v);
 }
 function directoryJump(){
  return '<button type="button" class="toFilter" data-back-filter>↑ Back to filters</button>'
@@ -1068,10 +1126,16 @@ function lessonExample(v,i,exercise='',ids){
  const story=e?.presentation==='narrative'?presentation.narrative(e):detail;
  const caseBody=applied?story+projectPanel:story+(e?demos:'');
  const lead=collapsed?'<details class="fold caseFold"><summary>'+(applied?'Project':'Examples')+' · '+esc(e.name)+'</summary>'+caseBody+'</details>':'';
- return (!e?demos:'')+lead+worked((collapsed?'':caseBody)+widgets+exercise+
+ const rendered=(!e?demos:'')+lead+worked((collapsed?'':caseBody)+widgets+exercise+
   (v.id==='tools-overview'&&v.reading_hint?'<p>'+esc(v.reading_hint)+'</p>':'')+
   architectureBlock(v)+benchBlock(v)+
-  experiment(v)+stackTable(v),'Examples',collapsed?'':e?.name,collapsed?'':options)+demoPanel+examples(v,i,ids)
+  experiment(v)+stackTable(v),'Examples',collapsed?'':e?.name,collapsed?'':options)+demoPanel;
+ const code=examples(v,i,ids);
+ if(e?.project_id&&rendered){
+ const tag='<a href="#'+e.project_id+'">Project: '+esc(byId.get(e.project_id).name)+'</a></legend>';
+ return code.includes(tag)?code.replace(tag,()=>tag+rendered):'<fieldset><legend>'+tag+rendered+'</fieldset>'+code
+ }
+ return rendered+code
 }
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
@@ -1089,7 +1153,7 @@ for(const [i,v] of all.entries()){
  if(v.gap){
  page.className='further';
  page.innerHTML=v.id==='other-tools'?headline(v)+directory(v):chapterEnd(v);
- page.innerHTML+=supplements(v);
+ page.innerHTML+=supplements(v)+examples(v,i);
  page.insertAdjacentHTML('beforeend',imageFiles(v));
  pane.append(page);continue
  }
@@ -1224,7 +1288,14 @@ function addAtlasExercises(){
 addAtlasExercises();
 installApiComparison();
 installSnippetEditors(pane, all);
-installDuckLab(pane.querySelector('[data-subject="duckdb"]'));
+installDuckLab(pane);
+pane.addEventListener('toggle',event=>{
+ const preview=event.target;
+ if(!preview.matches('details.fixedPreview'))return;
+ if(!preview.open){if(preview.matches('.gitPreview'))preview.querySelector('iframe').removeAttribute('src');return}
+ const frame=preview.querySelector('iframe[data-preview]');
+ if(!frame.hasAttribute('src'))frame.src=frame.dataset.preview;
+},true);
 pane.querySelectorAll('[data-lab]').forEach(el=>{drawLab(el);el.addEventListener('input',()=>drawLab(el))});
 watchArt();
 function active(i){

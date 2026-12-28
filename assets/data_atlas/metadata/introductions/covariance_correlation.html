@@ -1,10 +1,12 @@
 <h1>Covariance and Correlation</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-20">20.12.2026</time></small>
+<small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
 <p>Covariance records whether two measurements tend to fall on the same side of their respective means. Correlation puts that pattern on a scale from −1 to +1.</p>
 <p>At A and B, both values fall below their means. At E and F, both lie above. Each pair contributes a positive product. At C and D, one value is above its mean and the other below, so each product is negative.</p>
 <p>The signed products sum to 18. Estimating the means leaves five freely varying deviations per variable, since each set must sum to zero. Sample covariance is 18 ÷ 5 = 3.6 in X-units times Y-units.</p>
 <p>Divide by the two <a href="https://www.data-science.lu/data-atlas/descriptive_statistics/">sample standard deviations</a> to cancel the units. The resulting r ≈ 0.664 describes a positive linear association. A curved pattern can still have r near zero.</p>
 <p>The matrix adds Z. Its correlation with X is about −0.93. When X rises, Z usually falls. <a href="https://www.data-science.lu/data-atlas/multiple_linear_regression/">A regression containing both predictors</a> then has little independent variation with which to estimate their separate slopes.</p>
 <p>For Luxembourg’s 100 municipalities, compare population in 2025 with growth over the following year. The correlation is about 0.902 for residents gained and 0.014 for percentage growth. Dividing each gain by its own starting population changes the question, whereas expressing all gains in thousands leaves correlation unchanged.</p>
+<p>For n independent pairs from a bivariate normal population, test zero Pearson correlation using t = r√((n − 2)/(1 − r²)) with n − 2 degrees of freedom. Inspect the scatterplot for influential points and curvature.</p>
+<p>Spearman correlation measures monotone association through ranks. A permutation test can assess independence when pairings are exchangeable under the null.</p>
 
-<p class="demoContext">In the <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=size#compare-js">municipal comparison</a>, the association with starting size can change when growth is measured as a percentage.</p>
+<p class="demoContext">In the <a href="https://www.data-science.lu/demos/machine_learning/?topic=size#compare-js">municipal comparison</a>, the association with starting size can change when growth is measured as a percentage.</p>

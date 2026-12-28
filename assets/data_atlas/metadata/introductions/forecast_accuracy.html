@@ -9,5 +9,5 @@
 <p>A MASE below 1 means the test MAE is below the training scale. It does not establish that the model beat the naïve forecasts on those same test dates.</p>
 <p>Score interpretation. MAE and RMSE retain the units of the target. For a growth rate expressed in percent, both are reported in percentage points. A MASE of 0.8 is relative to the training benchmark.</p>
 
-<p class="demoContext">The <a href="https://www.data-science.lu/demos/luxembourg-population-ds-ml/?topic=forecast#present">growth forecast errors</a> use percentage points so the differences have a common unit.</p>
+<p class="demoContext">The <a href="https://www.data-science.lu/demos/machine_learning/?topic=forecast#present">growth forecast errors</a> use percentage points so the differences have a common unit.</p>
 <details class="caseFold"><summary>Examples · Luxembourg Population · 100 municipalities</summary><p>For municipal growth, linear regression beats a three-year mean on validation with mean absolute errors of 1.154 and 1.290 percentage points.</p><p>On the same 300 later predictions the ordering reverses. Regression scores 1.243 and the three-year mean scores 1.213.</p><p>Selecting the average after seeing the test results would require a fresh period to evaluate that decision.</p></details>

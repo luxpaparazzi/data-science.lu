@@ -42,7 +42,7 @@ function installDuckLab(root){
       return;
     }
     const field=box.querySelector(':scope > textarea');
-    const sql=field?.value??box.querySelector(':scope > pre code').textContent;
+    const sql=event.target.dataset.check??field?.value??box.querySelector(':scope > pre code').textContent;
     if(!sql.trim()){status.textContent='Enter a SQL query.';return;}
     busy=true;
     clear(box);

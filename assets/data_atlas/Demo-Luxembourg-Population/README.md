@@ -16,12 +16,12 @@ The package contains two teaching workflows and a public article. The official s
 
 ## Open the pages
 
-- [Interactive Dashboards & Reporting](../demos/luxembourg-population/index.html) follows the source through validation, dimensional modelling, KPIs, ranking, drill-down, reporting and publication.
-- [Machine Learning & Forecasting](../demos/luxembourg-population-ds-ml/index.html) starts with the municipal records from BI. Compare growth profiles, unusual changes, one-year forecasts and warnings of population decline.
+- [Interactive Dashboards & Reporting](../demos/business_intelligence/index.html) follows the source through validation, dimensional modelling, KPIs, ranking, drill-down, reporting and publication.
+- [Machine Learning & Forecasting](../demos/machine_learning/index.html) starts with the municipal records from BI. Compare growth profiles, unusual changes, one-year forecasts and warnings of population decline.
 - [Where is Luxembourg growing?](../studies/luxembourg-population/index.html) is the reader-facing study with a map and municipal histories.
 - [Full Atlas walkthrough](lifecycle/analyse.html) preserves all 36 original examples. The two shorter notebooks have their own numbered steps.
 
-Open the extracted files directly. The five tabs display saved or interactive results. SQL execution, a live notebook and the browser benchmark require hosting. For a local SQL test run `python -m http.server 8000 --bind 127.0.0.1` from the **package root**, then open [the BI demo](http://127.0.0.1:8000/demos/luxembourg-population/) or [the DS/ML demo](http://127.0.0.1:8000/demos/luxembourg-population-ds-ml/). SQL activates only after the visitor requests it. No build is needed for reading.
+Open the extracted files directly. The five tabs display saved or interactive results. SQL execution, a live notebook and the browser benchmark require hosting. For a local SQL test run `python -m http.server 8000 --bind 127.0.0.1` from the **package root**, then open [the BI demo](http://127.0.0.1:8000/demos/business_intelligence/) or [the DS/ML demo](http://127.0.0.1:8000/demos/machine_learning/). SQL activates only after the visitor requests it. No build is needed for reading.
 
 ## Reading or rerunning the notebooks
 
@@ -101,3 +101,7 @@ The activation handlers in explore.js and ds/engine.js each issue one density qu
 Keep each startup call in its source file. The panel publisher replaces the marked dashboard block and leaves the controller untouched. It runs `report_checks.py` on both sources and all ten proposed reports before writing the eight dashboard updates. Run `python -B report_checks.py` on its own for a quick check of the saved reports and wrappers. When adding a method, extend these checks and the isolated rebuild test.
 
 The published study and demos contain only public data. None of their filters restrict access.
+
+## Saved reports
+
+Serve the selected notebook and published reports directly. The SQL reports show the saved default state before DuckDB is activated. After changing report inputs or presentation, publish both reports, then run `python -B build-saved-sql.py` with Playwright and Chromium. This captures the default report and map from each actual SQL run into its local saved-sql.js. Use `CHROMIUM` to select the browser executable. Check the saved and live states with verify-sql.py, which uses `CHROMIUM_PATH`. The output is bundled data for this demo only.

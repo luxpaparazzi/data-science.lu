@@ -31,6 +31,9 @@ with sync_playwright() as pw:
     last=i;
    }
  }
+ for(const group of q('.projectSamples details.exampleCode')){
+   check(group.closest('.problem')&&group.querySelector('.snippet')&&group.querySelector('summary').textContent.trim().endsWith('· '+q('.snippet',group).length),'problem grouping');
+ }
  const ends=q('.atlasEnding');
  for(const e of ends){
    check(e.querySelector('header').textContent.startsWith('Recap of '),e.id);
@@ -50,9 +53,9 @@ with sync_playwright() as pw:
  return [bad,[pages.length,ends.length,q('.recapTopic').length,q('.snippet').length,q('.atlasCase').length,q('.atlasEnding>p a').length,q('.exampleCode').length,q('.caseFold').length]]
  }""",labels)
  print(results)
- assert not results[0] and results[1][:5]==[221,14,69,462,71]
+ assert not results[0] and results[1][:5]==[226,14,69,586,71]
  p.set_default_timeout(7000)
- p.locator('[data-subject=ds_machine_learning] details[data-section=plot]>summary').click()
+ p.locator('[data-subject=ds_machine_learning] details[data-section=plot]:has(.riskGroups)>summary').click()
  box=p.locator('.atlasSplit:has(.riskGroups)')
  grip=box.locator('.splitGrip')
  grip.press('ArrowRight')

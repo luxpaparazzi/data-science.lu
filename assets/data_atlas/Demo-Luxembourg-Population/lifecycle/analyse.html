@@ -242,11 +242,15 @@ Municipalities losing residents: 17</pre>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Areas:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Reference years:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'First and last years'</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span><span class="n">df</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'National observations'</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'T'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </code></pre>
           <pre class="result" tabindex="0">Dataflow: [&#39;LU1:DF_X021(1.1)&#39;]
 Areas: 113
 Reference years: 60
-Rows: 6780</pre>
+Rows: 6780
+First and last years 1821 2026
+National observations 60</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — 113 area codes cover 100 municipalities, 12 cantons and one total. The 60 dates are unevenly spaced before 1983.</p>
 </section>
@@ -286,6 +290,8 @@ Rows: 6780</pre>
 <span class="n">series</span><span class="p">[</span><span class="s2">"OBS_STATUS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">series</span><span class="p">[</span><span class="s2">"OBS_STATUS"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"unflagged"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Annual national counts and flags:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">series</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2023</span><span class="p">,</span><span class="mi">2024</span><span class="p">,</span><span class="mi">2025</span><span class="p">]</span> <span class="ow">and</span> <span class="n">series</span><span class="o">.</span><span class="n">FREQ</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">series</span><span class="o">.</span><span class="n">population</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 </code></pre>
           <pre class="result" tabindex="0">Annual national counts and flags:
 FREQ area  year  population OBS_STATUS
@@ -522,9 +528,11 @@ Complete 2010 total available: False</pre>
 <span class="n">fact</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"population"</span><span class="p">]]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Areas, years and facts:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">areas</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">fact</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Duplicate keys:"</span><span class="p">,</span> <span class="n">fact</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Missing measures'</span><span class="p">,</span><span class="n">fact</span><span class="o">.</span><span class="n">population</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </code></pre>
           <pre class="result" tabindex="0">Areas, years and facts: 100 60 6000
-Duplicate keys: 0</pre>
+Duplicate keys: 0
+Missing measures 1</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — Each area-year pair identifies one snapshot. One missing measure still has a row.</p>
 </section>
@@ -558,9 +566,12 @@ Duplicate keys: 0</pre>
 <span class="n">joined</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">areas</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"area"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Rows before and after:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"National records:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">joined</span><span class="o">.</span><span class="n">national</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">areas</span><span class="p">,</span> <span class="n">areas</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">1</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Extra rows after duplicating one key'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">bad</span><span class="p">,</span><span class="n">on</span><span class="o">=</span><span class="s1">'area'</span><span class="p">))</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
 </code></pre>
           <pre class="result" tabindex="0">Rows before and after: 6780 6780
-National records: 60</pre>
+National records: 60
+Extra rows after duplicating one key 60</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — A unique area lookup preserves the 6,780 fact rows. Duplicate keys in the lookup would cause validation to fail.</p>
 </section>
@@ -910,7 +921,7 @@ Lost residents: 17</pre>
     <section class="prose"><p><strong>Interpretation</strong> — 42 municipalities gained fewer residents than before. Another 17 lost residents. These groups measure absolute changes.</p>
 </section>
     <section class="prose"><h3 id="step-18">18 · Plot annual population gains</h3>
-<p>Transfer the same encoding rule to municipalities. Compare positions on a shared scale and keep the units visible.</p>
+<p>Transfer the same encoding rule to municipalities.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/visual_encoding/#population-visual-encoding">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 19">
@@ -1092,7 +1103,7 @@ Above fence: 7</pre>
     <section class="prose"><p><strong>Interpretation</strong> — Seven municipalities exceed the threshold of 12,123 residents. Check these observations before considering any exclusion.</p>
 </section>
     <section class="prose"><h3 id="step-22">22 · Standardise municipality sizes</h3>
-<p>Measure each municipality’s distance from the 2026 mean in standard deviations. Use ddof=0 because the calculation covers all 100 municipalities.</p>
+<p>Measure each municipality’s distance from the 2026 mean in standard deviations.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/robust_statistics/#population-robust-statistics-z">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 23">
@@ -1167,9 +1178,11 @@ Name: 2026, dtype: float64</pre>
 <span class="n">size</span> <span class="o">=</span> <span class="n">municipal</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">2025</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Size and absolute gain:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">size</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">gain</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Size and relative gain:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">size</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">gain</span> <span class="o">/</span> <span class="n">size</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Change in association'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">size</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">gain</span><span class="p">)</span><span class="o">-</span><span class="n">size</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">gain</span><span class="o">/</span><span class="n">size</span><span class="p">),</span><span class="mi">3</span><span class="p">))</span>
 </code></pre>
           <pre class="result" tabindex="0">Size and absolute gain: 0.902
-Size and relative gain: 0.014</pre>
+Size and relative gain: 0.014
+Change in association 0.888</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — Changing from headcounts to rates changes the association. Inspect influential areas before interpreting either coefficient.</p>
 </section>
@@ -1252,9 +1265,11 @@ Full mean: 6909.59</pre>
 <span class="c1"># The spread of the sample means estimates the standard error.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Mean across samples:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">means</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Simulated standard error:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">means</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Finite population standard error'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">sizes</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="mi">1</span><span class="o">-</span><span class="mi">20</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">sizes</span><span class="p">))</span><span class="o">/</span><span class="mi">20</span><span class="p">),</span><span class="mi">2</span><span class="p">))</span>
 </code></pre>
           <pre class="result" tabindex="0">Mean across samples: 6901.84
-Simulated standard error: 2942.89</pre>
+Simulated standard error: 2942.89
+Finite population standard error 2897.31</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — The standard deviation of these means estimates the standard error in residents. Compare their centre with the known mean of 6,909.59 residents.</p>
 </section>
@@ -1409,7 +1424,7 @@ Observed target: 1.11</pre>
     <section class="prose"><p><strong>Interpretation</strong> — Each row contains three prior annual growth rates. The target is the rate for the following year, measured in percent.</p>
 </section>
     <section class="prose"><h3 id="step-29">29 · Chronological split by target year for all municipalities</h3>
-<p>Use three previous annual growth rates for each forecast. Group the 1,200 eligible rows by target year and keep the last three years for the test.</p>
+<p>Use three previous annual growth rates for each forecast.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/training_validation_testing/#population-training-validation-testing">Atlas example</a></p>
 </section>
     <section class="input" aria-label="Python cell 30">
@@ -1603,9 +1618,12 @@ Intercept: 1.563</pre>
     <span class="s2">"Validation MAE:"</span><span class="p">,</span>
     <span class="nb">round</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span> <span class="n">tree</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">valid</span><span class="p">])),</span> <span class="mi">3</span><span class="p">),</span>
 <span class="p">)</span>
+<span class="n">baseline</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">valid</span><span class="p">,</span><span class="s1">'lag1'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Last observed growth MAE'</span><span class="p">,</span><span class="nb">round</span><span class="p">(</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">valid</span><span class="p">],</span><span class="n">baseline</span><span class="p">),</span><span class="mi">3</span><span class="p">))</span>
 </code></pre>
           <pre class="result" tabindex="0">Leaves: 8
-Validation MAE: 1.181</pre>
+Validation MAE: 1.181
+Last observed growth MAE 1.403</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — The depth-three tree misses by 1.181 percentage points on validation. Compare with simple forecasts before adding complexity.</p>
 </section>

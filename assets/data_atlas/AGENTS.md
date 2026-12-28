@@ -4,11 +4,40 @@
 
 The owner's current project instructions take priority. Read the latest approved Atlas manual before starting. Audit first. Create a release only on request.
 
+### Standing project and publishing decisions · schema 50
+
+These rules supersede older grouping and image discovery conventions below. Audit the latest complete package first. New projects, articles and integrations need the owner's agreement. Carry decisions forward in the catalogue, reader and checks together. For a multi-stage release give an initial estimate, report completed checks and revise the ETA when the evidence changes.
+
+- Keep Example Projects within Introduction to the world of Data, after Data Fundamentals and A brief history of data. Maintain five linked workflows in project_order. Healthcare combines clinic waiting times and hospital readmissions while distinguishing units and files. Keep retail and studio illustrations local. Projects introduce data, limitations, methods in context, downstream results and links back to chapter examples. Demos and Studies keep their own directories.
+- In chapters, put the case inside a bordered box with one linked green “Project: …” heading. Describe the problem once. Group alternatives under the problem, then Plots, Python, SQL and any other relevant technology. Derive counts. Keep generic examples in their own section. Preserve IDs and old deep links. Link one canonical sample from multiple contexts. Place incidental imports in collapsed Setup and keep inputs downloadable. Compare code with real output side by side where space permits. Stack on mobile. Keep interpretation short, including what changes if an assumption changes.
+- Every illustrated calculation needs reproducible parameters and a matching output. Pair a plot with its calculation. Check probability mass, density, inclusive boundaries, units, denominators, quantiles and tail conventions. Explain pairing, independence, assumptions and effect sizes before test selection. Keep teaching assumptions separate from observed data. Preserve source periods and coverage checks. Never merge synthetic Open-Meteo responses with station observations.
+- Select a tool only for an intended, specialised use. Generic AI help with a subject does not qualify. Discuss general assistants in LLM and generative AI topics. Apply this to all vendors. Introduce the parent product before naming a feature. Give the practical operation and decision a reader can try. Avoid duplicate directory entries and empty panels.
+- Apply resource decisions to each placement separately. Keep relevant chapters, sections, author and edition information. Give a specific reason to open the source, prefer free options and check book, video and course links in context. Keep claim evidence separate.
+- Keep publication history stable for navigation, resource, SEO and implementation edits. Generate one image sitemap association per canonical page from its Pinterest record. Use that image in WebPage.primaryImageOfPage, retain social images for OG/Twitter and provide a crawlable link without requesting the PNG until the reader asks. Never reset IndexNow state.
+- Verify every catalogue example resolves once in its owning chapter and every project index resolves to those IDs. Test all browser candidates with their actual data and worker, check saved outputs and charts, and verify navigation, downloads, the gallery, deep links, mobile behaviour and zero unsolicited Pinterest transfers. Report inspection separately from execution. Keep the independent reader private. Preserve the builder’s own root manual and newer fixes.
+
+### Browser examples and handoff
+
+- Audit the actual operation. Count editable runs, fixed checks, packaged previews and local sources separately. A link, saved timing or embedded page is never a successful execution. Keep Git shell sources and editable browser labs distinct. Maintain git_lab.commands and its captured output in infographics.json. Regenerate exercises.js and test every operation using the packaged isomorphic-git engine, both over HTTP and offline. Preserve IDs and original shell listings. Use per-exercise memory only. Limit commands to supported forms. Never invoke a shell or use real remotes. Keep the simulated transport label on all three remote exercises. Verify both conflict resolutions and rejected fast-forwards.
+- Preserve full local examples and stable anchors. If a smaller calculation teaches a useful part of a task, give it its own ID and companion_to, put it before the source in the same problem and state what remains local. Reuse an existing exercise by ID where possible. Label supplied inputs, tiny test sets, fixtures and recorded measurements honestly.
+- Use only declared browser_action destinations. Resolve example IDs via example_anchor. Open fixed local resources on demand. Never execute arbitrary edited JavaScript, HTML or shell commands under the site origin. Make fixed checks unavailable while editing and restore them on Reset.
+- Check every changed run against its saved output in the actual browser engine, including binary file staging and package loading. Record the runtime and distinguish mirrored tests from deployed-site results. Ship third-party notices with dependencies. Exercise errors, retry, reset, links, nested group membership and narrow views. Verify the archive after extraction.
+- Keep SITEBUILDER.md concise and self-contained. Describe the supplied catalogue and the host work in one handoff without release comparisons or internal version names. Leave website fixes and the host manual intact.
+
 ### Separate the two instruction files
 
 This AGENTS.md is for the Atlas author. The website repository has its own permanent root AGENTS.md. Never replace that file with this one. The only Atlas instructions for the sitebuilder are in the single root SITEBUILDER.md. Read the current website baseline when available, record only additional integration requirements and preserve existing technical contracts. Keep past decisions outside active instructions. A handoff describes desired behaviour, affected catalogue fields, dependencies and acceptance checks. Never require blanket imports, installer runs, patch application, menu markers or a second validation workflow.
 
 The sitebuilder reads assets/data_atlas/ directly and owns production HTML, CSS, JavaScript, Quarto, navigation, templates and rendering. Treat the live site as the reference. Before a styled preview or visual proposal retrieve the relevant live HTML, CSS and JavaScript. Reuse existing components, isolate experiments, distinguish proposed changes, report discrepancies and deliver approved behaviour through SITEBUILDER.md. Supply no production overrides unless expressly requested. Keep the independent reader, author checks and experimental files private. Infographics remain editorial.
+
+### Cross-check the integration guide before delivery
+
+Compare the single SITEBUILDER.md against the latest available website root AGENTS.md and the final catalogue. Identify which baseline was available. If unavailable, disclose that limitation. Resolve ambiguities in the supplement, preserve host policy and refer genuine unresolved decisions to the owner. Never edit the host manual during an Atlas release. Keep temporary tasks and changing counts out of both permanent manuals.
+
+- Trace every changed field to its consumer in the static page, client renderer, menu, card, download, worker or metadata generator. Document nesting, ordering, ID resolution and behaviour for missing, false and null values wherever these affect implementation. Keep project navigation, guided walkthroughs and demo/study directories independent. Check labels against actual records.
+- Derive mutually exclusive inventory totals from unique example IDs. Reconcile them with the complete catalogue and separately count optional actions. Specify language and runner defaults. Distinguish editable runs, trusted fixed operations, browser demonstrations, saved results, packaged previews, Git labs and local-only listings. A missing flag never authorises arbitrary code execution. Test every permitted execution path.
+- State when saved content appears, which assets need activation and which source wins if a fallback exists. Preserve complete supplied results before host fallbacks. Separate downloadable inputs and report viewers from source code. Specify where live requests are permitted. Scope network assertions to the relevant routes and interactions, including image discovery, Blog thumbnails and sharing controls.
+- Compare the last supplied integration baseline with the final tree. Identify obsolete paths, new dependencies and acceptance checks. Carry forward still-relevant requirements once. Reuse approved components and host fixes. Keep author verification separate from the host’s focused checks and single final validation. Avoid prescribing additional renders. Check that the handoff is actionable using the supplied directory alone.
 
 ### Mandatory checks before every ZIP
 
@@ -43,7 +72,7 @@ Use **Recap of <chapter name> and new adventures** at the end of each establishe
 
 For narrative cases use the actual inputs, method, result and limits. Retain the contextual destinations on short phrases. Do not reproduce the old diagram as a row of linked headings or full-card targets. Preserve the hospital comparison, hospital trial denominators and uncertainty. Keep the population project calculations and all eight stages accessible.
 
-Group samples by `example_groups`, preserving stable IDs and original indices. Show the question and short explanation above the light code and result panes. Use one compact toolbar, draggable and keyboard-adjustable divider, independent pane controls and full screen. Keep Setup closed, display the interpretation with the output and put unobtrusive data explorer references below. Keep files available to the runtime without download controls. Label saved outputs accurately. Never run a heavy engine merely by expanding a panel.
+Group samples by `example_boxes`, preserving stable IDs and original indices. Show the question and short explanation above the light code and result panes. Use one compact toolbar, draggable and keyboard-adjustable divider, independent pane controls and full screen. Keep Setup closed, display the interpretation with the output and put unobtrusive data explorer references below. Keep files available to the runtime without download controls. Label saved outputs accurately. Never run a heavy engine merely by expanding a panel.
 
 
 ## Population demo sidebar
@@ -195,7 +224,7 @@ Preserve stable snake_case file and subject IDs, public URLs, directory layout, 
 
 Read `reading_order` and resolve records from `root_pages` and `chapters`, with `landing_page`, groups, `infographics`, optional `further`, `other_tools` and `formula_summary` as applicable. Derive navigation and counts from current records. Do not copy an old list or release total. Use `show_groups`, `navigation_group`, `lesson_groups` and `heading_target` where supplied. The learning path may suggest a route without defining duplicate menu homes. An approved introduction may be a group's only landing record with no child infographics.
 
-Keep one menu home per topic. Use `also_in` and purposeful crosslinks for shared material. Follow the same depth in breadcrumbs, menus and print navigation when printed. In the sidebar, group Data Fundamentals and A brief history of data under **Introduction to the world of Data**. Then show **Data Disciplines**, with **Overview** as the first entry and Comparing CS, DS and DE next. Link each category heading to its first page. Highlight the active child entry. Preserve permanent URLs. Keep other level-one headings visually consistent and highlight only the current destination. Data Analytics has the same chapter treatment without an expansion control. Keep short chapters flat. Use catalogue subgroup introductions only where provided.
+Keep one menu home per topic. Use `also_in` and purposeful crosslinks for shared material. Follow the same depth in breadcrumbs, menus and print navigation when printed. In the sidebar, group Data Fundamentals, A brief history of data and Example Projects under **Introduction to the world of Data**. Then show **Data Disciplines**, with **Overview** as the first entry and Comparing CS, DS and DE next. Link each category heading to its first page. Highlight the active child entry. Preserve permanent URLs. Keep other level-one headings visually consistent and highlight only the current destination. Data Analytics has the same chapter treatment without an expansion control. Keep short chapters flat. Use catalogue subgroup introductions only where provided.
 
 ### Reading flow and links
 
@@ -291,7 +320,9 @@ State the shared goal once. Compare what actually runs, the necessary inputs, ou
 
 If `tools.comparison` is present, follow `tools.intro` with the optional `tools.check`. Use the supplied comparison headings between Tool and the final availability or Licence column. Show the linked name, `application`, `choose_when` and `availability` or catalogue licence. Keep column labels visible on phones. Omit generic descriptions from this view. Respect `feature_group` in licence filtering and `tool_groups` as the available groups.
 
-Require **Load full demo (xx MB)** before loading a demo or code dependency set of 1 MB or more, even on direct links, scroll, expansion or reload. Keep the introduction, source and small examples available. Show the total file size for the selected package in decimal MB before HTTP compression. Recalculate after asset changes. Never preload, prefetch or precache these packages. Verify requests in a fresh browser before and after the click.
+Show the complete saved example as soon as its report or section is selected, regardless of saved file size. Include the full output, figures and tables. Do not truncate to a handful of groups or put a second load button in front of a saved document. Keep these results available during live startup and on failure. Mark the default filter state. Rebuild saved output from the actual calculation when inputs change.
+
+Apply the 1 MB threshold only to optional runtime, live editor or recomputation dependencies. Name the action and engine. Show decimal MB before HTTP compression for the selected dependency set. Recalculate after asset changes. Never preload, prefetch or precache these runtimes. Verify a fresh load, scrolling, direct links, activation, failure and retry. A saved notebook must open without launching JupyterLite. Verify both population demos and regenerate SQL snapshots using build-saved-sql.py when the underlying reports change.
 
 Teach with free tools and verified examples. Where a skill transfers to a commercial product, identify the reusable technique, the application-specific integration and any access limits. Link to official documentation. Distinguish built-in components, custom extensions and hosting. Keep commercial references neutral and brief, and keep Atlas examples usable without a paid licence.
 
@@ -400,7 +431,7 @@ Derive the gallery from the catalogue’s Python examples with `section="plot"`.
 
 ### Grouping, editing and documentation
 
-Use `example_groups` in catalogue order through the shared `example-groups.js`. Keep project plots before project Python and More plots before More Python examples. Both SQL groups follow these. Match other sections by ID and omit empty groups. Preserve project role, label, original catalogue index and example ID. Open only the chosen technology or linked example. Keep Setup closed until requested.
+Use `example_boxes` for display, resolving problems, groups and `example_ids` in their declared order. Keep plot, Python and SQL alternatives together under their problem. Use the legacy `example_groups` helper only as a fallback for records without boxes. Omit empty groups. Preserve project role, label, original catalogue index and example ID. Open only the chosen technology or linked example. Keep Setup closed until requested.
 
 Separate HTML templates, CSS, JavaScript, Python, SQL, shell, Git and HTTP in their own files or labelled disclosures. Store reusable markup, styles and scripts in companion files. Use named JavaScript functions and small steps for filtering, calculation and ranking. Explain the inclusion rule. Prefer an explicit record copy to dense syntax or nested callbacks. Keep third-party bundles intact.
 
@@ -542,17 +573,32 @@ A bare `python -B metadata_release.py` checks a packaged rebuild. Complete the p
 
 ### Final quality audit
 
-Run the project-wide checks after the edits. Use the appropriate release-specific check alongside the standing checks. Keep earlier release tests in the development archive. Treat fixed counts as expectations for their documented baseline. Derive new counts from approved records and explain any difference. Preserve regression coverage when updating an intentionally superseded assertion.
+Run the complete applicable editorial suite against the release. Change tests in the same revision as their data model, renderer or navigation contract. Reproduce failures before editing. Distinguish stale assertions, broken inputs and genuine regressions. Fix the cause and preserve or strengthen each meaningful assertion. Never relabel a failure as a legacy diagnostic, exclude a failing record, lower coverage or change approved expectations simply to get a pass. Replace a retired test only after proving equivalent or stronger coverage. Retain negative cases. Derive changing totals from independent catalogue fields and verify IDs, membership, ordering and content so a missing record cannot silently pass.
+
+Run the following checks from the package root. Use the actual archive path with verify-project.py for the clean extraction. The population, runtime, metadata and additional checks below are also required where applicable.
 
 ```sh
-python -B quality-checks/verify-project.py
+python -B quality-checks/verify-project.py --browser
 python -B verify-examples.py
 node --test website-changes/atlas/example-groups_test.mjs
+node website-changes/atlas/presentation_test.mjs
 python -B quality-checks/verify-outputs.py
+python -B quality-checks/verify-example-projects.py
+python -B quality-checks/verify-browser-actions.py
+python -B quality-checks/verify-git-labs.py
+python -B quality-checks/verify-saved-reports.py
 python -B quality-checks/verify-reader.py
+python -B quality-checks/verify-home-reader.py
+python -B quality-checks/verify-presentation.py
+python -B quality-checks/verify-bi-inputs.py
+python -B metadata_release.py
 ```
 
-- Run `python -B quality-checks/verify-project.py --browser` for the integrated reader and local demos. Keep release-specific Python checks matching `verify-v*.py` outside the delivery ZIP. Retain the reusable project, output and editor checks. Run reader checks with Playwright and Chromium. Inspect desktop, tablet and phone layouts, the first screen of each changed chapter, both display orientations, downloads, social and Pinterest art, keyboard interaction, focus, touch, search, navigation, history, sharing, disclosure behaviour, editor isolation, copied code, output and reset. Test file previews and locally served pages. Record the scope actually seen.
+- Validate the example lookup against original indices. Check the actual reader against ordered example_boxes, project IDs, problems, technology groups and explicit implementation sections. Test exact saved text, plots, tables, cache hits, fallbacks, draft isolation and Reset. Verify Git listings, action destinations, lazy mounting and cleanup independently of shell eligibility. Test packaged weather inputs against their SQLite sources. Check project downloads separately from the demo selector.
+- Synchronise affected notebooks and saved views when shared examples change. Verify exact code, Setup, links and saved outputs against the catalogue and rebuild shipped reports reproducibly. Keep the tests for directory generation, metadata, sample projects, calculations, explorers and local service fixtures. Never make real external writes.
+- All applicable checks must pass before normal delivery. After a fix rerun affected checks and any dependent stages. Verify archive integrity, extract to a clean directory and confirm the tested files match the delivered bytes. Report each suite, environment, counts, failures, retries and limits separately. Keep detailed evidence outside the public package. Host-only tests requiring production sources remain with the sitebuilder. Never report them as editorial passes or use that boundary to dismiss failures in shipped material.
+
+- Keep release-specific Python checks matching `verify-v*.py` outside the delivery ZIP. Retain the reusable project, output and editor checks. Run reader checks with Playwright and Chromium. Inspect desktop, tablet and phone layouts, the first screen of each changed chapter, both display orientations, downloads, social and Pinterest art, keyboard interaction, focus, touch, search, navigation, history, sharing, disclosure behaviour, editor isolation, copied code, output and reset. Test file previews and locally served pages. Record the scope actually seen.
 - Validate catalogue structure, unique IDs, canonical routes, aliases, local files with case-sensitive paths, flags, fragments, redirects, crosslinks, contextual stage references, downloads, offline equality and generated content. Compare introductions, structured data, blog inclusion, category, sort, search, pagination, sitemap, dates and media. Check the instructional content of linked evidence separately from URL availability. Document redirects, gated material and unverified sources.
 - Reconcile explanations, diagrams, methods, calculations, result caches, notebook outputs, formula summaries, explanations of limits and any refreshed print pages. Test representative edge cases, including missing municipal observations, current and prior year-to-date periods, numeric filters and comparison groups. A green validator alone cannot certify scientific meaning or usefulness.
 - From the population demo folder use `python -B verify-notebooks.py`, `python -B verify-population.py` and `python -B verify-rebuild.py --check-shipped` for those components. Run `node verify-map.cjs`, `python -B verify-javascript.py` and `python -B verify-sql.py` after publication. From the package root run `python -B quality-checks/verify-history.py --browser` and the release-specific wrapper checks. Preserve the v261 link review in release history. Check all methods, final dashboards, reloaded links, saved and live paths, staging, clean and edited workspaces, compact reports and narrow layouts when affected. Distinguish checks possible in the package from host-only tests.
@@ -569,6 +615,12 @@ Apply these production checks when the owner requests a print refresh or the app
 5. Compose A4 in reading order with a page count divisible by four. Reflow short pages and index rows. Avoid clipped diagrams, overlap, stranded headings, missing final rows and excessive gaps. Confirm all page numbers, internal links, QR codes, chapter order, index coverage, tool coverage and exclusions after pagination. Distinguish a targeted check of corrected pages from a complete print rebuild.
 
 ### Handoff
+
+For every delivery give the owner two separate, short, ready-to-copy blocks in the reply. Both cover the cumulative change since the last Atlas delivery the owner confirmed sending to the sitebuilder. A generated release or download alone never advances that baseline. Check the conversation and supplied evidence first. If uncertain, state the last confirmed baseline outside the blocks and ask only if the uncertainty changes the handoff. Keep the delivery record outside permanent instructions.
+
+1. Address the sitebuilder in a few lines. Refer to the supplied directory, the repository AGENTS.md and SITEBUILDER.md. Include only additional owner decisions or actions not covered there. Keep versions, archive names, repeated implementation lists and validation checklists out of this block. Do not send it yourself.
+2. Provide a short Git commit subject and, if needed, up to three short body lines covering all significant cumulative changes. Use a proposed message appropriate for the completed integration. Do not claim unverified deployment or tests.
+
 
 Maintain exactly one `SITEBUILDER.md`, with that exact spelling, at the Atlas package root. This is the sole integration guide for the host, demos, studies, templates and future projects. Merge new instructions into its relevant section. Reconcile conflicting rules against the owner’s latest decisions, preserve unique checks and replace obsolete instructions in place. Local READMEs may document source builds and link to the root guide using a correct relative path. Do not create, copy, generate or retain a second guide, including case variants, in any subdirectory or starter template.
 

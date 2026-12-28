@@ -101,7 +101,7 @@ globalThis.AtlasPresentation=(()=>{
  // Merge repeated groups only within one lesson. Original example anchors move with their code.
  function orderPanels(page,catalog){
   const first=new Map();
-  for(const panel of [...page.querySelectorAll('details.exampleCode')]){
+  for(const panel of [...page.querySelectorAll('details.exampleCode:not(.projectSamples details)')]){
    if(panel.closest('.du-unit'))panel.classList.add('duckExamples');
    const key=panel.querySelector('summary').textContent.trim();
    if(!first.has(key)){first.set(key,panel);page.append(panel);continue}

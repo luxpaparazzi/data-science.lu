@@ -951,7 +951,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 }
 
 // Fixed examples live in the wrapper. Selecting a view never rebuilds the report.
-const loadedReports=new Set();
+
 const workPane=$('work'),divider=$('divider');
 const dragBar=document.createElement('div');
 dragBar.className='sizeHandle';dragBar.tabIndex=0;
@@ -1015,7 +1015,7 @@ function startSection(previous) {
   window.atlasSplit?.scan($('pairs'));
   $('pairButton').hidden = offline;
   $('pairButton').disabled = false;
-  $('pairButton').textContent = 'Load full demo ('+(ds?'13.56':'13.51')+' MB) · Run SQL';
+  $('pairButton').textContent = 'Start DuckDB ('+(ds?'13.56':'13.51')+' MB) · Run SQL';
   $('pairStatus').textContent = offline ? 'Saved results only' : '';
 }
 function displaySection(view) {
@@ -1025,8 +1025,6 @@ function displaySection(view) {
   $('work').hidden = !notebook && showExamples;
   $('runPairs').hidden = !showExamples || mode !== 'explore';
   $('sourceView').textContent = mode === 'present' ? 'Source files' : mode === 'explore' ? 'Report SQL' : 'Code editor';
-  const gate=document.querySelector('.reportGate');
-  if(gate)gate.hidden=showExamples&&!notebook;
   const chosen = showExamples ? 'examplesView' : view === 'result' ? 'reportView' : 'sourceView';
   for (const id of ['examplesView', 'reportView', 'sourceView'])
     $(id).setAttribute('aria-pressed', String(chosen === id));
@@ -1527,17 +1525,9 @@ function display() {
   const url=offline&&mode==='analyse'&&Number.isInteger(step)&&step>0&&step<=lastStep
     ?route+'#step-'+String(step).padStart(2,'0'):route+(filters.size?'#'+filters:'');
   if(url.includes('#step-'))$('work').dataset.exercise=step;
-  const sizes=ds?{present:'2.15',analyse:'1.73','compare-js':'1.10','compare-parquet':'1.08'}:{present:'1.56',analyse:'1.29'};
-  document.querySelector('.reportGate')?.remove();
+  // The selected publication is already rendered. Live engines have separate controls.
   frame.hidden=false;
-  if(sizes[mode]&&!loadedReports.has(mode)){
-    frame.removeAttribute('src');frame.hidden=true;
-    const button=document.createElement('button');
-    button.className='reportGate';button.textContent='Load full demo ('+sizes[mode]+' MB)';
-    button.onclick=()=>{loadedReports.add(mode);button.remove();$('railFull').disabled=false;frame.hidden=false;frame.src=url};
-    button.hidden=showExamples&&mode!=='analyse';
-    $('work').before(button);
-  }else frame.src=url;
+  frame.src=url;
   railState(workPane.dataset.view);
 }
 // Changing the code example never reloads the report or clears the filters.
@@ -1680,7 +1670,7 @@ function railState(view){
   labelControl(b,({liveView:'◫',reportView:'▤',sourceView:'‹›',examplesView:'≡'})[id]);
   b.setAttribute('aria-pressed',String(id===(showExamples?'examplesView':view==='result'?'reportView':view==='both'?'liveView':'sourceView')));
  }
- $('railFull').disabled=!!document.querySelector('.reportGate:not([hidden])');
+ $('railFull').disabled=false;
 }
 ['guideOpen','inputOpen','shareDemo','railFull'].forEach((id,i)=>labelControl($(id),['?','{}','↗','⛶'][i]));
 function foldRail(fold){

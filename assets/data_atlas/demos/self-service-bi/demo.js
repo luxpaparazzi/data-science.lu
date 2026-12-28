@@ -127,23 +127,23 @@ function openData(i,empty=false){
   $('box').replaceChildren()
   $('state').textContent='Editor ready to load'
   const gate=document.createElement('div'),b=document.createElement('button'),note=document.createElement('p')
-  b.type='button';b.textContent='Load full demo ('+sizes[mode].toFixed(2)+' MB)'
+  b.type='button';b.textContent='Start '+names[mode]+' ('+sizes[mode].toFixed(2)+' MB)'
   b.onclick=()=>{accepted.add(mode);openData(index,empty)}
   gate.className='enginePreview'
   const title=document.createElement('strong'),sample=document.createElement('table')
   title.textContent=names[mode]+' · '+d.title
-  note.textContent='Preview of grouped totals from the prepared table'
+  note.textContent='All grouped totals from the prepared table'
   const head=sample.createTHead().insertRow()
   for(const name of [d.x,'Sum of '+d.y]){
    const th=document.createElement('th');th.textContent=name;th.scope='col';head.append(th)
   }
   const body=sample.createTBody()
-  for(const [key,value] of Object.entries(d.ref).slice(0,3)){
+  for(const [key,value] of Object.entries(d.ref)){
     const row=body.insertRow();row.insertCell().textContent=key;row.insertCell().textContent=fmt(value)
   }
   const size=document.createElement('small')
   size.textContent='Editor files before network compression'
-  gate.append(title,note,sample,b,size);$('wait').replaceChildren(gate);$('wait').hidden=false
+  gate.append(title,b,size,note,sample);$('wait').replaceChildren(gate);$('wait').hidden=false
   return
  }
  $('state').textContent='Loading…';$('wait').hidden=false;$('wait').textContent='Opening '+names[mode]+'…'

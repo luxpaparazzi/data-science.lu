@@ -20,9 +20,12 @@ for(const page of pages.values()){
  }
  if(page.examples?.length)view.code(page,(entry,index)=>{assert.equal(page.examples[index],entry);examples++;return ''});
 }
-assert.equal(pages.size,221);
+assert.deepEqual(new Set(pages.keys()),new Set(catalog.reading_order));
+assert.equal(pages.size,catalog.reading_order.length);
 assert.equal(stories,71);
-assert.equal(examples,462);
+const grouped = [...pages.values()].flatMap(p=>(p.example_boxes||[]).flatMap(box=>box.problems.flatMap(problem=>problem.groups.flatMap(g=>g.example_ids))));
+assert.equal(new Set(grouped).size, grouped.length);
+assert.equal(examples,grouped.length);
 assert.equal(html.match(/class="more atlasEnding/g).length,14);
 assert.equal(html.match(/<article /g).length,69);
 assert.equal(new Set([...html.matchAll(/<tr id="([^"]+)"/g)].map(m=>m[1])).size,188);

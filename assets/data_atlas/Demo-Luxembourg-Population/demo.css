@@ -707,7 +707,6 @@ header .wrap { padding-block: 3px; }
 #work .sizeHandle:focus-visible{outline:3px solid #e8ad35}
 #work[data-max]{position:fixed;inset:0;z-index:99999;background:white;width:100vw;height:100dvh;--pane:100dvh}
 #work #divider button{min-width:26px;max-width:100%;padding:3px}
-.reportGate{margin:.5rem 0;padding:.6rem 1rem;background:#006f66;color:white;border:0;border-radius:6px}
 @media(max-width:980px){
 #work[data-view=both]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,var(--first)) 36px minmax(0,var(--second));height:90dvh}
 #work[data-view=both]>section,#work[data-view=both] #codePanel{min-height:0;overflow:auto}
@@ -727,7 +726,6 @@ header .wrap { padding-block: 3px; }
 .demoShell #work[data-view=result]{grid-template-columns:minmax(0,1fr)}
 .demoShell #work[data-view=code]{grid-template-columns:minmax(0,1fr)}
 .demoShell #work:not([data-view=both]) #divider{display:none}
-.demoShell .reportGate{align-self:center;max-width:95%}
 .demoShell #match:not([hidden]){padding:5px 10px;display:flex;flex-wrap:wrap;background:#eef5f7;gap:4px}
 .demoShell #pairs{padding:0 10px}
 #demoRail{background:#102f44;color:#f5fbff;display:flex;flex-direction:column;grid-column:1;grid-row:1;min-width:0;padding:14px 12px;overflow:auto;overflow-wrap:anywhere;box-sizing:border-box;height:100dvh;gap:3px}

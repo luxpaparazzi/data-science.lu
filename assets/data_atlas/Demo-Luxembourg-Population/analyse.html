@@ -247,11 +247,15 @@ Municipalities losing residents: 17</pre>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Areas:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"area"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Reference years:"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"year"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Rows:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'First and last years'</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span><span class="n">df</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'National observations'</span><span class="p">,</span><span class="n">df</span><span class="o">.</span><span class="n">area</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'T'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </code></pre>
           <pre class="result" tabindex="0">Dataflow: [&#39;LU1:DF_X021(1.1)&#39;]
 Areas: 113
 Reference years: 60
-Rows: 6780</pre>
+Rows: 6780
+First and last years 1821 2026
+National observations 60</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — 113 area codes cover 100 municipalities, 12 cantons and one total. The 60 dates are unevenly spaced before 1983.</p>
 </section>
@@ -292,6 +296,8 @@ Rows: 6780</pre>
 <span class="n">series</span><span class="p">[</span><span class="s2">"OBS_STATUS"</span><span class="p">]</span> <span class="o">=</span> <span class="n">series</span><span class="p">[</span><span class="s2">"OBS_STATUS"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"unflagged"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Annual national counts and flags:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">series</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">series</span><span class="o">.</span><span class="n">year</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="mi">2023</span><span class="p">,</span><span class="mi">2024</span><span class="p">,</span><span class="mi">2025</span><span class="p">]</span> <span class="ow">and</span> <span class="n">series</span><span class="o">.</span><span class="n">FREQ</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s1">'A'</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">series</span><span class="o">.</span><span class="n">population</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
 </code></pre>
           <pre class="result" tabindex="0">Annual national counts and flags:
 FREQ area  year  population OBS_STATUS
@@ -533,9 +539,11 @@ Complete 2010 total available: False</pre>
 <span class="n">fact</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">,</span> <span class="s2">"population"</span><span class="p">]]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Areas, years and facts:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">areas</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">fact</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Duplicate keys:"</span><span class="p">,</span> <span class="n">fact</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"year"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Missing measures'</span><span class="p">,</span><span class="n">fact</span><span class="o">.</span><span class="n">population</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </code></pre>
           <pre class="result" tabindex="0">Areas, years and facts: 100 60 6000
-Duplicate keys: 0</pre>
+Duplicate keys: 0
+Missing measures 1</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — Each area-year pair identifies one snapshot. One missing measure still has a row.</p>
 </section>
@@ -570,9 +578,12 @@ Duplicate keys: 0</pre>
 <span class="n">joined</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">areas</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"area"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Rows before and after:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">joined</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"National records:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">joined</span><span class="o">.</span><span class="n">national</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="n">bad</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">areas</span><span class="p">,</span> <span class="n">areas</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">1</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Extra rows after duplicating one key'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">bad</span><span class="p">,</span><span class="n">on</span><span class="o">=</span><span class="s1">'area'</span><span class="p">))</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span>
 </code></pre>
           <pre class="result" tabindex="0">Rows before and after: 6780 6780
-National records: 60</pre>
+National records: 60
+Extra rows after duplicating one key 60</pre>
     </section>
     <section class="prose"><p><strong>Interpretation</strong> — A unique area lookup preserves the 6,780 fact rows. Duplicate keys in the lookup would cause validation to fail.</p>
 </section>
@@ -930,7 +941,7 @@ Lost residents: 17</pre>
     <section class="prose"><p><strong>Interpretation</strong> — 42 municipalities gained fewer residents than before. Another 17 lost residents. These groups measure absolute changes.</p>
 </section>
     <section class="prose"><h3 id="step-18">18 · Plot annual population gains</h3>
-<p>Transfer the same encoding rule to municipalities. Compare positions on a shared scale and keep the units visible.</p>
+<p>Transfer the same encoding rule to municipalities.</p>
 <p>Subtract successive January counts and draw each difference from zero. The height measures residents added during the year, even when the population itself is much larger.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/visual_encoding/#population-visual-encoding">Atlas example</a></p>
 </section>
@@ -15688,7 +15699,7 @@ Residents, net change, up, down, unchanged
 Annual observations: 1600
 Next review: reconcile the new release and recheck boundaries and codes.</pre>
     </section>
-    <section class="prose"><p><strong>Continue with the checked data</strong> — <a target="_blank" rel="noopener" href="../demos/luxembourg-population-ds-ml/index.html">Machine Learning &amp; Forecasting</a> starts with the 100 municipal histories in <code>data/rows.json</code>. Compare growth patterns and test whether earlier years can predict later changes.</p>
+    <section class="prose"><p><strong>Continue with the checked data</strong> — <a target="_blank" rel="noopener" href="../demos/machine_learning/index.html">Machine Learning &amp; Forecasting</a> starts with the 100 municipal histories in <code>data/rows.json</code>. Compare growth patterns and test whether earlier years can predict later changes.</p>
 <p><a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/notebook_publication/">Review the notebook before publishing</a> · <a target="_blank" rel="noopener" href="https://www.data-science.lu/data-atlas/scientific_publishing/">Publish a reproducible report</a></p>
 </section>
     <section class="prose"><h2>From the calculations to the dashboard</h2>

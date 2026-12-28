@@ -177,7 +177,7 @@ def sections(ds):
   </div>
   <div id="runPairs" hidden>
     <span id="pairStatus" role="status"></span>
-    <button id="pairButton" type="button">Load full demo ({'13.56' if ds else '13.51'} MB) · Run SQL</button>
+    <button id="pairButton" type="button">Start DuckDB ({'13.56' if ds else '13.51'} MB) · Run SQL</button>
   </div>
 </div>
 <div id="pairs" hidden>
@@ -193,7 +193,7 @@ def sections(ds):
 for ds in (False, True):
     markup = sections(ds)
     local = root / "ds" if ds else root
-    public = root.parent / "demos" / ("luxembourg-population-ds-ml" if ds else "luxembourg-population")
+    public = root.parent / "demos" / ("machine_learning" if ds else "business_intelligence")
     for folder in (local, public):
         path = folder / "index.html"
         html = path.read_text(encoding="utf-8")

@@ -63,12 +63,24 @@ def group(p):
  return other
 # The full walkthrough has its own export with wider integer storage.
 # Verify every value and keep the original dataset URL indices unchanged.
+# Project downloads are separate from the self-service BI selector. Check their
+# integrity independently and retain the full comparison for every demo input.
+project_files = {s/'density.csv', *(s/'weather'/name for name in
+    ('findel_daily.csv','asta_oct.csv','weather.sqlite','weather_response.json'))}
+assert all(path.is_file() for path in project_files)
+pd.testing.assert_frame_equal(pd.read_csv(s/'density.csv'),pd.read_csv(l/'data/density/validation.csv'),check_exact=True)
+with sqlite3.connect((s/'weather/weather.sqlite').as_uri()+'?mode=ro', uri=True) as weather:
+ for table in ('findel_daily','asta_oct'):
+  rows=pd.read_sql_query('select * from '+table,weather)
+  assert len(rows)>0 and not rows.duplicated().any()
+  pd.testing.assert_frame_equal(rows,pd.read_csv(s/'weather'/(table+'.csv')),check_dtype=False,rtol=1e-12,atol=1e-12)
+assert json.loads((s/'weather/weather_response.json').read_text())['hourly']==json.loads((s/'web_api/data/weather_response.json').read_text())['hourly']
 canonical=l/'municipalities.parquet'
 walkthrough=l/'lifecycle/municipalities.parquet'
 pd.testing.assert_frame_equal(pd.read_parquet(canonical),pd.read_parquet(walkthrough),
                               check_dtype=False,check_exact=True)
 for path in sorted([*s.rglob('*.csv'),*s.rglob('*.parquet'),*l.rglob('*.csv'),*l.rglob('*.parquet'),root/'browser-labs/population/population.csv']):
- if path==walkthrough:continue
+ if path==walkthrough or path in project_files:continue
  f=pd.read_parquet(path) if path.suffix=='.parquet' else pd.read_csv(path,dtype={'code':str,'CANTON':str,'LAU2':str},keep_default_na=False,na_values=[''])
  title={'data':'Patient stays' if 'web_api' not in str(path) else 'Meter reading','luxembourg_population':'STATEC · historical observations','DF_X010':'STATEC · territorial divisions','DF_X020':'STATEC · population density','facts':'Density · source facts','validation':'Density · validation','medians':'Wearable storage medians','population':'Population · wide table','recording':'Running · per-sample readings','power_minute':'Power · minute readings','source':'Source records','meter_missing':'Meter · missing reading','ml_discharges':'Readmissions · simulated'}.get(path.stem,label(path.stem))
  if path.name=='population_annual.csv':continue
@@ -91,6 +103,7 @@ for path in sorted([*s.rglob('*.csv'),*s.rglob('*.parquet'),*l.rglob('*.csv'),*l
 for path in sorted(s.rglob('*.jsonl')):
  add(perf,'Wearable trials · '+path.stem,pd.read_json(path,lines=True),path,'mode','Records')
 for path in sorted(s.rglob('*.sqlite')):
+ if path in project_files:continue
  con=sqlite3.connect(path)
  for (tab,) in con.execute("select name from sqlite_master where type='table' and name not like 'sqlite_%'"):
   f=pd.read_sql_query(f'SELECT * FROM "{tab}"',con)
@@ -98,7 +111,7 @@ for path in sorted(s.rglob('*.sqlite')):
  con.close()
 for path in sorted([*s.rglob('*.json'),*l.glob('data/rows.json')]):
  j=json.loads(path.read_text())
- if path.name=='model_metadata.json':continue
+ if path.name=='model_metadata.json' or path in project_files:continue
  if path.name=='checked.json':j=[dict(year=y,canton=c,residents=n) for y,t in j.items() for c,n in t.items()]
  if path.stem in ('api_fixtures','workflow_responses','runtime_trials'):
   for nm,obj in j.items():

@@ -578,7 +578,7 @@ $('clear').onclick = () => {
   $('status').textContent = 'Original data restored.';
   $('load').focus();
 };
-setLayer('browser');
+setLayer(location.hash==='#server'?'server':'browser');
 
 // Inline viewers inherit the Atlas heading. Keep standalone pages independent.
 if (window.parent !== window && new URLSearchParams(location.search).get('embed') === 'atlas') {

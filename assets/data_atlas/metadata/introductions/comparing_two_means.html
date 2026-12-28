@@ -1,6 +1,8 @@
 <h1>Comparing Two Means</h1>
-
+<small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
 <p>Pairing must follow from the <a href="https://www.data-science.lu/data-atlas/experimental_design/">study design</a>. Aligning two unrelated samples by row can give a misleading <a href="https://www.data-science.lu/data-atlas/sampling_distributions_standard_error/">standard error</a>.</p>
 <p>JASP offers classical and Bayesian comparisons of two means.</p>
 <p>JASP offers paired and independent comparisons. Two readings per participant call for analysing paired differences when the same people contribute both measurements.</p>
+<p>Use a two-sample Z statistic only when both population spreads are known. With estimated spreads, Welch’s t test allows unequal variances. A pooled t test requires a defensible common variance.</p>
+<p>For two measurements on each unit, use the within-unit differences. Their variability determines the standard error. Choose the design before calculating p-values.</p>
 

@@ -158,7 +158,7 @@ for v,parents in pages:
  pin=v['pinterest'];assert pin['image_path']==f'png/{k}_pinterest.png' and pin['url']==url and pin['image_url']==urljoin(base,pin['image_path'])
  with (root/pin['image_path']).open('rb') as f:assert struct.unpack('>II',f.read(24)[16:24])==(1000,1500)==(pin['image_width'],pin['image_height'])
  ld=s['json_ld'];page,trail,obj=ld['@graph']
- assert page['url']==obj['mainEntityOfPage']['@id']==trail['itemListElement'][-1]['item']==url and page['primaryImageOfPage']['url']==obj['image']==o['image_url'],k
+ assert page['url']==obj['mainEntityOfPage']['@id']==trail['itemListElement'][-1]['item']==url and page['primaryImageOfPage']['url']==obj['image']==pin['image_url'],k
  assert obj['headline']==o['title'] and obj['description']==page['description']==s['description'] and o['article_tags']==s['keywords']==obj['keywords'],k
  def tag(name,val,key='property'):
   return f'<meta {key}="{name}" content="{esc(str(val))}">'
@@ -180,6 +180,9 @@ for v,parents in pages:
  (heads/(k+'.html')).write_text('\n'.join(lines)+'\n',encoding='utf-8')
  entry=ET.SubElement(xml,'url')
  ET.SubElement(entry,'loc').text=url
+ ET.register_namespace('image','http://www.google.com/schemas/sitemap-image/1.1')
+ image_tag='{http://www.google.com/schemas/sitemap-image/1.1}'
+ ET.SubElement(ET.SubElement(entry,image_tag+'image'),image_tag+'loc').text=pin['image_url']
  lastmod=v['editorial'].get('sitemap_lastmod_on',o.get('modified_time'))
  if lastmod:ET.SubElement(entry,'lastmod').text=lastmod
  img='../'+o['image_path'];label=' '.join('#'+x for x in tags)

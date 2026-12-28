@@ -108,8 +108,8 @@ def check_sources():
     for folder in (
         ROOT,
         ROOT / "ds",
-        ROOT.parent / "demos/luxembourg-population",
-        ROOT.parent / "demos/luxembourg-population-ds-ml",
+        ROOT.parent / "demos/business_intelligence",
+        ROOT.parent / "demos/machine_learning",
     ):
         entry = folder / "index.html"
         scripts = inspect_scripts(entry, read(entry))

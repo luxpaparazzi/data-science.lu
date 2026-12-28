@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git in the browser · Data Atlas</title><link rel="stylesheet" href="lab.css"></head>
+<body><main>
+<header><b>Data Atlas &nbsp; / &nbsp; Git lab</b><label>Exercise <select id="exercise"></select></label></header>
+<h1 id="heading"></h1><p id="guide"></p>
+<p id="transfer" hidden>Simulated remote · Two temporary repositories exchange Git objects in memory. No account or real push.</p>
+<label id="variant" hidden>Starting history <select id="history"><option>Ready to fast-forward</option><option>Local main also advanced</option></select></label>
+<div class="controls"><button id="step">Step</button><button id="run">Run all</button><button id="reset">Reset</button><button id="copy">Copy</button><small id="status" role="status"></small></div>
+<div class="split">
+<section><h2><label for="commands">Commands · editable</label></h2><textarea id="commands" spellcheck="false" maxlength="4000" wrap="soft"></textarea></section>
+<section><h2>Results · <span id="branch"></span></h2><pre id="result" tabindex="0" aria-label="Command results"></pre></section>
+</div>
+<p id="next"></p>
+<h2>Repository state</h2>
+<table><thead><tr><th>File</th><th>Working file</th><th>Staged index</th><th>HEAD</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="peers" hidden></p>
+<h2>Commit history · newest first</h2><div id="graph"></div>
+<p id="meaning" hidden></p>
+<details><summary>Command help</summary>
+<p>Step executes the next non-comment line. Run all starts from the initial files. Edit a future line to continue, or change an earlier command to restart. Reset restores the supplied commands and repository.</p>
+<p>Use the shown forms of git init -b, config user.name or user.email, status, add, restore --staged, commit -m, diff, log --oneline, show HEAD, switch, branch, merge and check-ignore. For example, try <code>git status</code> or <code>echo "year = 2027" &gt; analysis.py</code>. Only the lab filenames are available. Remote labs also support the displayed origin commands.</p>
+<p>Output is condensed. In short status the first column compares the index with HEAD. The second compares the working file with the index. M means modified, A means added and ?? means untracked. Diffs show small file snapshots. A dash in the state table means absent.</p>
+<p>This is a limited command interpreter. It cannot run arbitrary shell scripts. All files disappear when the lab closes. Avoid personal information.</p></details>
+<details><summary>Original example for a local shell</summary><p>These are separate local instructions. Read them first and use a disposable repository. Remote commands can publish changes to a configured host.</p><pre id="source"></pre></details>
+<details><summary>How the Git demos work</summary><p><a href="https://isomorphic-git.org/" target="_blank" rel="noopener">isomorphic-git</a> implements Git in JavaScript. These demos use it to create real commits in temporary browser memory. A web-based editor could store a data dictionary in a persistent browser filesystem, compare edits offline and restore the last reviewed definition. Sharing it with a team requires a reachable service with suitable permissions.</p><p>isomorphic-git 1.27.1 · <a href="LICENSE.txt" id="license">MIT licence</a></p></details>
+</main><script src="exercises.js"></script><script src="lab.js"></script></body></html>

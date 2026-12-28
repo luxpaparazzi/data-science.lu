@@ -77,9 +77,9 @@
       if (!notebook || !notebookWindow) return;
       notebook.querySelectorAll("a[href]").forEach((anchor) => {
         const target = new URL(anchor.href);
-        const match = target.pathname.match(/\/(demos|studies)\/(luxembourg-population(?:-ds-ml)?)\/index\.html$/);
+        const match = target.pathname.match(/\/(demos\/(?:business_intelligence|machine_learning)|studies\/luxembourg-population)\/index\.html$/);
         if (match && target.origin === frame.contentWindow.location.origin) {
-          anchor.href = `/${match[1]}/${match[2]}/${target.search}${target.hash}`;
+          anchor.href = `/${match[1]}/${target.search}${target.hash}`;
           anchor.target = "_top";
         }
       });

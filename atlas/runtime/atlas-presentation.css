@@ -17,9 +17,12 @@
 #content .rateTrack span { background: #146583; }
 #content .caseRates > div:last-child .rateTrack span { background: #078578; }
 #content .exampleCode, #content .exampleCode .splitControls { font-style: normal; }
-#content .projectExampleBox { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #c9dfe0; border-radius: .6rem; }
-#content .projectLegend, #content .projectLegend a { color: #17684f; }
-#content .projectLegend { margin: .15rem 0 .55rem; font-size: 1.12rem; }
+#content .projectExampleBox { min-width: 0; margin: 1rem 0; padding: .5rem 1rem .8rem; border: 1px solid #c9dfe0; border-radius: .6rem; }
+#content .projectLegend { float: none; width: auto; margin: 0; padding: .2rem .65rem; border: 1px solid #569e8f; border-radius: .5rem; background: #e7f5ec; color: #17684f; font-size: 1rem; font-weight: 650; line-height: 1.3; }
+#content .projectLegend a { color: inherit; }
+#content .projectLegend a:focus-visible { outline: 2px solid #075c53; outline-offset: 3px; }
+#content .projectProblem > h3 { font-size: 1.05rem; margin: .8rem 0 .4rem; }
+#content .topic-explanation.project-introduction { padding-inline: 0; }
 #content .sampleEditor .splitControls, #content .sampleEditor .splitControls .codehead { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; background: #edf5f6; color: #14374e; padding: .4rem; border: 0; }
 #content .sampleEditor .splitControls .codehead { flex: auto; padding: 0; }
 #content .sampleEditor .codehead b { flex: 1 1 11rem; overflow-wrap: anywhere; }

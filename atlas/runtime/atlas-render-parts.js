@@ -247,7 +247,9 @@ function exampleSnippet(v,i,e,k,problemIntro=''){
    .replace(' data-atlas-example','')
    .replace('<a ','<a data-gallery-key="'+esc(e.id)+'" ')
    .replace(/href="(\/[^"#]*)#/,`href="$1?plot=${encodeURIComponent(e.id)}#`)+'</div>':'';
-  return `${projectNav(v,e)}${legacyAnchor}<div class="snippet"${id?` id="${esc(id)}" tabindex="-1"`:''}${size?` data-runtime-size="${esc(size)}"`:''}${e.language==='Python'?` data-browser-runnable="${e.browser_runnable===true}" data-browser-blockers="${esc(JSON.stringify(e.browser_blockers||[]))}"${e.browser_reason?` data-browser-reason="${esc(e.browser_reason)}"`:''}`:''}><div class="codehead"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.guide&&e.guide!==problemIntro?'<p class="exampleGuide">'+esc(e.guide)+'</p>':''}${rule}${e.setup?.trim()?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${formatted(e.code,e.highlighted)}</code></pre>${saved}${browserAction(e)}</div>${e.interpretation?'<p class="interpretation"><b>Interpretation:</b> '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="dialect-note">'+esc(e.dialect_note)+'</p>':''}${documentation(e)}${methods}${gallery}${topicLinks(e.also_used_in,'Also used in')}`;
+  const git=e.runner==='isomorphic-git'&&e.git_lab;
+  const localSource=git&&e.local_source?'<details class="atlasLocalSource"><summary>Local shell script</summary><pre><code>'+esc(e.local_source)+'</code></pre></details>':'';
+  return `${projectNav(v,e)}${legacyAnchor}<div class="snippet"${id?` id="${esc(id)}" tabindex="-1"`:''}${size?` data-runtime-size="${esc(size)}"`:''}${e.language==='Python'?` data-browser-runnable="${e.browser_runnable===true}" data-browser-blockers="${esc(JSON.stringify(e.browser_blockers||[]))}"${e.browser_reason?` data-browser-reason="${esc(e.browser_reason)}"`:''}`:''}><div class="codehead"><b>${esc(e.title)} · ${esc(e.dialect||e.language)}</b><button class="copycode" type="button" aria-live="polite" data-page="${i}" data-code="${k}">Copy</button></div>${e.guide&&e.guide!==problemIntro?'<p class="exampleGuide">'+esc(e.guide)+'</p>':''}${rule}${e.setup?.trim()?'<details class="inputs"><summary>Example setup · included when copied</summary><pre><code>'+formatted(e.setup,e.setuphtml)+'</code></pre></details>':''}<pre><code>${git?esc(e.git_lab.commands):formatted(e.code,e.highlighted)}</code></pre>${saved}${localSource}${browserAction(e)}</div>${e.interpretation?'<p class="interpretation"><b>Interpretation:</b> '+esc(e.interpretation)+'</p>':''}${e.requirements?'<p class="interpretation">'+esc(e.requirements)+'</p>':''}${e.dialect_note?'<p class="dialect-note">'+esc(e.dialect_note)+'</p>':''}${documentation(e)}${methods}${gallery}${topicLinks(e.also_used_in,'Also used in')}`;
 }
 function examplesForIds(v,i,ids,problemIntro=''){
  if(!ids?.length)return '';
@@ -299,7 +301,7 @@ function exampleBoxes(v,i,workedContent){
   if(box.count!==undefined&&box.count!==count)throw new Error(`Incorrect boxed example count in ${v.id}: ${box.title}`);
   const additional=!contextShown&&v.additional_context&&box.problems?.some(problem=>problem.groups?.some(group=>group.example_ids?.some(id=>v.examples?.some(e=>e.id===id&&e.demo_role==='additional'))));
   if(additional)contextShown=true;
-  return '<section class="projectExampleBox"><h2 class="projectLegend">'+legend+'</h2>'+(box.intro?'<p>'+esc(box.intro)+'</p>':'')+(additional&&v.additional_context!==box.intro?'<p>'+esc(v.additional_context)+'</p>':'')+(index===workedIndex?workedContent:'')+problems+'</section>';
+  return '<fieldset class="projectExampleBox"><legend class="projectLegend">'+legend+'</legend>'+(box.intro?'<p>'+esc(box.intro)+'</p>':'')+(additional&&v.additional_context!==box.intro?'<p>'+esc(v.additional_context)+'</p>':'')+(index===workedIndex?workedContent:'')+problems+'</fieldset>';
  }).join('');
  return {html:html?'<div class="projectSamples">'+html+'</div>':'',ids,hasWorked:workedIndex>=0};
 }
@@ -328,8 +330,9 @@ function linkedProse(v,text){
   if(!target||pos<0||target===v)continue;
   const passages=[...(v.lead||[]),v.explanation?.summary,...(v.explanation?.paragraphs||[])];
   if(passages.find(t=>t?.includes(ref.text))!==text)continue;
-  if(ref.anchor&&furtherById.get(ref.anchor)?.page!==target&&studyById.get(ref.anchor)?.page!==target&&sectionOwners.get(ref.anchor)!==target)throw new Error('Invalid inline destination in '+v.id);
-  found.push({pos,end:pos+ref.text.length,html:link(target,ref.text,ref.anchor)});
+  const example=ref.anchor&&(target.examples||[]).find(item=>item.example_anchor===ref.anchor||item.id===ref.anchor);
+  if(ref.anchor&&!example&&furtherById.get(ref.anchor)?.page!==target&&studyById.get(ref.anchor)?.page!==target&&sectionOwners.get(ref.anchor)!==target)throw new Error('Invalid inline destination in '+v.id+': '+ref.target+'#'+ref.anchor);
+  found.push({pos,end:pos+ref.text.length,html:example?exampleLink(target,example.example_anchor||example.id,ref.text):link(target,ref.text,ref.anchor)});
  }
  let html='',start=0;
  for(const part of found.sort((a,b)=>a.pos-b.pos)){
@@ -385,12 +388,12 @@ function explanation(v){
  if(!x)return diagramChoices(v);
  const context=v.lesson_context?.embedded_in_svg?v.lesson_context:null;
  const embedded=new Set(context?[context.technical_objective,context.business_question,context.example_data].filter(Boolean):[]);
- const summary=(embedded.has(x.summary)?'':'<p class="concept-summary">'+linkedProse(v,x.summary)+'</p>')+notesFor(v,false,-1);
+ const summary=(!x.summary||embedded.has(x.summary)?'':'<p class="concept-summary">'+linkedProse(v,x.summary)+'</p>')+notesFor(v,false,-1);
  const paragraphs=(x.paragraphs||[]).map((p,i)=>(embedded.has(p)?'':'<p>'+linkedProse(v,p)+'</p>')+notesFor(v,false,i));
  const choices=diagramChoices(v);
  if(choices&&v.choices_after===0&&paragraphs.length)paragraphs[0]+=choices;
  const body=summary+paragraphs.join('');
- return (body?'<div class="topic-explanation">'+body+'</div>':'')+(v.choices_after===0&&paragraphs.length?'':choices);
+ return (body?'<div class="topic-explanation'+(v.project_sections?.length?' project-introduction':'')+'">'+body+'</div>':'')+(v.choices_after===0&&paragraphs.length?'':choices);
 }
 function notesFor(v,allNotes=false,after){
  const notes=v.notes||[];
@@ -453,7 +456,10 @@ function references(v,direct=false){
  return direct?body:body?fold(catalog.sections.find(s=>s.id==='resources').label,body,'External resources'):''
 }
 function toolSection(v){
- return v.tools?.items.length?fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,v,false,link),'Tools'):''
+ const hasIntroductions=Object.keys(v.tool_introductions||{}).length||Object.keys(v.tools?.parent_introductions||{}).length;
+ if(!v.tools?.items?.length&&!hasIntroductions)return '';
+ const topic=v.tools?{...v,tools:{...v.tools,items:v.tools.items||[]}}:{...v,tools:{items:[]}};
+ return fold(catalog.sections.find(s=>s.id==='tools').label,toolTable(catalog,all,topic,false,link),'Tools');
 }
 function assetUrl(path){
  const publicUrl=publicUrlForSourcePath(path);
@@ -512,18 +518,7 @@ function projectResources(v){
   const html=/\.html?(?:[?#]|$)/i.test(path);
   return '<a href="'+esc(asset(path))+'"'+(html?' target="_blank" rel="noopener noreferrer"':' download')+'>'+esc(path.split('/').at(-1))+'</a>';
  }).join('');
- const chapters=(v.chapter_examples||[]).map(group=>{
-  const page=byId.get(group.chapter_id);
-  if(!page)throw new Error(`Unknown project chapter ${group.chapter_id} in ${v.id}`);
-  const examples=group.example_ids.map(id=>{
-   const example=page.examples?.find(item=>item.id===id);
-   if(!example)throw new Error(`Unknown project example ${group.chapter_id}#${id} in ${v.id}`);
-   return '<li>'+exampleLink(page,example.example_anchor||id,example.title)+'</li>';
-  }).join('');
-  return '<section><h3>'+link(page,page.name)+'</h3><ul>'+examples+'</ul></section>';
- }).join('');
- return dashboard+(downloads?'<section class="projectFiles"><h2>Data files</h2><div class="projectFileGrid">'+downloads+'</div></section>':'')+
-  (chapters?'<section class="projectExamples"><h2>Examples by chapter</h2>'+chapters+'</section>':'');
+ return dashboard+(downloads?'<section class="projectFiles"><h2>Data files</h2><div class="projectFileGrid">'+downloads+'</div></section>':'');
 }
 function projectFiles(v){
  const p=v.project_files;

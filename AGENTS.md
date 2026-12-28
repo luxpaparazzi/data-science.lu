@@ -15,7 +15,7 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 
 1. State the scope, inspect local changes and identify affected components, dependencies, additions, removals and routes. Never overwrite unrelated changes or delete originals. Preserve newer corrections. Resolve routine implementation choices autonomously. For substantial work estimate duration and update it when circumstances change materially. Clearly announce major steps and provide regular progress updates describing completed work, current work, remaining work and blockers.
 2. Use built-in VS Code workspace tools to read, search and edit actual sources, source-control views for inspection and built-in browser tools where available. Never inspect ordinary sources through shell commands, inline scripts, history, logs, hidden exports, generated substitutes or guessed paths.
-3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Immediately before each command, briefly explain what it does and why it is needed. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval.
+3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Never run repository Git commands automatically; perform only the specific Git operations explicitly requested by the owner. Immediately before each command, briefly explain what it does and why it is needed. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval.
 4. Limit reviews and changes to the request and its dependencies. Use descriptive names, separate responsibilities and comment non-obvious decisions. Avoid unrelated audits, refactoring, unnecessary dependencies and parallel implementations.
 
 Give explicit explanations of findings, failures and status, including what happened and why.
@@ -45,7 +45,7 @@ Use CSS, not JavaScript, for presentation that CSS can handle directly, includin
 For a completed rendered or functional update, ensure `http://127.0.0.1:18765/` serves `_site`. From the repository root run the following **once**. It includes rendering, local publication and regression tests. Never precede it with a separate full render.
 
 ```powershell
-quarto run atlas/validate-site.ts --no-execute
+$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
 ```
 
 After publication finishes and files stabilise, refresh the existing preview. Refreshing alone cannot publish changes. Once the completed update is available on the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
@@ -156,7 +156,7 @@ Preserve stable IDs, descriptions and related links. Verify formulae, examples, 
 Refresh static pages, client data, highlighted source, runnable flags and results together. Apply `atlas/runtime/atlas-catalog-deltas.js` only against matching upstream inputs. Match illustrative Git fallbacks in `atlas/runtime/atlas-git-output.json` to exact upstream source. Respect supplied saved results and optional browser actions independently of local execution eligibility. Never change supplied code, expected results, assertions or flags to pass tests. Correct host defects and report editorial discrepancies with route, example ID, runtime, expected and actual output.
 
 - Quarto pre-render processes examples even with `--no-execute`. Provide Node.js and Pyodide package access. Reuse valid unchanged results. Refresh stale results on declared engines only. Identify non-runnable examples and report unsupported packages, missing inputs and errors. PyTorch and Dash need separate runtimes. PySpark requires local execution without a browser result pane.
-- When a reader opens an example, display its complete saved output without starting optional engines. Keep it available while loading and after runtime failures. Require explicit size-labelled activation under `browser_load_policy`, including direct links. Use shared split controls for editable and read-only pairs. Share one lazy reusable iframe Setup editor. Copy and Run combine edited catalogue Setup and code, including sample inputs. Never invent substitute Setup.
+- When a reader opens an example, display its complete saved output without starting optional engines. Keep it available while loading and after runtime failures. Require explicit activation under `browser_load_policy`, including direct links. Show download sizes and missing packages in accessible pre-activation information rather than on compact Run buttons. Use shared split controls for editable and read-only pairs. Share one lazy reusable iframe Setup editor. Copy and Run combine edited catalogue Setup and code, including sample inputs. Never invent substitute Setup.
 - Offer Python Run only for catalogue-eligible snippets through the on-demand Pyodide `python_browser_runtime` worker. Load `required_packages` before Setup and stage `required_files` at exact paths. Highlight edits via highlight.js from jsDelivr. Install Seaborn and Plotly on demand via micropip from PyPI.
 - Publish `assets/data_atlas/sample_data/` unchanged at `/sample_data/`. Block both paths in robots.txt. Use fresh Python file copies and downloaded sample responses without authentication headers. Never execute URL-supplied code, live collectors or credential prompts.
 - Use sql.js with a fresh in-memory copy of the named SQLite database per run. Keep runtime database URLs reachable and catalogue Setup editable. Use DuckDB-Wasm for its declared runner. Preserve worker isolation, consent and installed loaders. Keep inline source, Copy, runtime requests and approved image downloads. Never offer companion SQL, source bundles or code downloads.
@@ -196,8 +196,7 @@ Use `_translations/analytics.html` with Quarto express consent. Block Google Ana
 
 Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
-At the end it checks Git status and staged/unstaged whitespace, then reports the latest main-branch GitHub deployment and confirmed IndexNow submissions.
-When the owner prohibits Git commands, set `ATLAS_VALIDATE_NO_GIT=1` for the validator. It skips Git diagnostics and reports them as skipped; all other validation remains enabled.
+The validator defaults to `ATLAS_VALIDATE_NO_GIT=1`, skips repository Git diagnostics and reports them as skipped. Explicitly set the variable before every full validation; do not unset it during that run. Verify the default by source inspection or an isolated test that cannot execute actual Git commands. The validator reports the latest main-branch GitHub deployment and confirmed IndexNow submissions when available. Run only Git operations explicitly requested by the owner.
 
 Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access. Without it the report explicitly says the submission details are unavailable.
 
@@ -254,6 +253,8 @@ import functools
 import http.server
 
 class PreviewHandler(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs': 'text/javascript'}
+
     def send_head(self):
         if 'If-Modified-Since' in self.headers:
             del self.headers['If-Modified-Since']

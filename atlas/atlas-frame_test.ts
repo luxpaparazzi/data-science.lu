@@ -540,7 +540,8 @@ Deno.test("catalogue explanations are rendered", async () => {
   ];
   const graphics = topics.filter((topic) => topic.path);
   if (!graphics.length || graphics.some((topic) =>
-    !topic.explanation?.summary || !Array.isArray(topic.explanation.paragraphs) ||
+    typeof topic.explanation?.summary !== "string" || !Array.isArray(topic.explanation.paragraphs) ||
+    (!topic.explanation.summary.trim() && !topic.explanation.paragraphs.some((paragraph) => paragraph.trim())) ||
     !topic.seo?.title || !topic.seo.description)) {
     throw new Error("A catalogue graphic is missing its explanation or search metadata");
   }
@@ -564,8 +565,10 @@ Deno.test("catalogue explanations are rendered", async () => {
     seo: { description: "Searchable metadata" },
   };
   const html = render.explanation(topic);
+  const withoutSummary = render.explanation({ explanation: { summary: "", paragraphs: ["Project introduction"] } });
   if (html.includes("<h2") || !html.includes("Find &lt;summary&gt;") ||
       !html.includes("First &amp; second") || html.indexOf("First &amp; second") > html.indexOf("Last paragraph") ||
+      !withoutSummary.includes("Project introduction") || withoutSummary.includes("concept-summary") ||
       render.explanation({}) !== "" ||
       !reader.includes("const intro=concept+explanation(v)+demoContext(v,'prose')") ||
       !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||

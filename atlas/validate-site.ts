@@ -18,7 +18,7 @@ function seconds(name: string, fallback: number): number {
 type Step = { name: string; command: string; args: string[]; timeout: string; defaultTimeout: number };
 const progressMs = seconds("ATLAS_VALIDATE_PROGRESS_SECONDS", 30) * 1000;
 const stallMs = seconds("ATLAS_VALIDATE_STALL_SECONDS", 120) * 1000;
-const noGit = Deno.env.get("ATLAS_VALIDATE_NO_GIT") === "1";
+Deno.env.set("ATLAS_VALIDATE_NO_GIT", "1");
 
 async function runStep(step: Step, capture = false): Promise<Deno.CommandOutput> {
   const options = {
@@ -77,8 +77,7 @@ console.log(`[OK] Deno version: ${Deno.version.deno}`);
 await checkEnvironment("Node.js", "node", ["--version"]);
 await checkEnvironment("Python", "python", ["--version"]);
 await checkEnvironment("JupyterLite", "jupyter-lite", ["--version"]);
-if (noGit) console.log("[SKIPPED] Git diagnostics (ATLAS_VALIDATE_NO_GIT=1)");
-else await checkEnvironment("Git", "git", ["--version"]);
+console.log("[SKIPPED] Git diagnostics (ATLAS_VALIDATE_NO_GIT=1)");
 
 console.log("=== Environment checks completed ===\n");
 
@@ -137,29 +136,15 @@ try {
   }
 } finally {
   if (!Deno.env.get("GITHUB_ACTIONS")) {
+    console.log("\nRepository Git diagnostics: skipped (ATLAS_VALIDATE_NO_GIT=1)");
     for (const check of [
-      { name: "Git status", command: "git", args: ["--no-pager", "status", "--short"] },
-      { name: "Git unstaged whitespace check", command: "git", args: ["--no-pager", "-c", "core.safecrlf=false", "diff", "--check"] },
-      { name: "Git staged whitespace check", command: "git", args: ["--no-pager", "-c", "core.safecrlf=false", "diff", "--cached", "--check"] },
       { name: "Latest GitHub IndexNow report", command: "node", args: ["atlas/indexnow/last-deployment.js"] },
     ]) {
-      if (noGit && check.command === "git") {
-        console.log(`\n${check.name}: skipped (ATLAS_VALIDATE_NO_GIT=1)`);
-        continue;
-      }
       console.log(`\n${check.name}`);
       try {
         const result = await runStep({
           ...check, timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30,
-        }, check.command === "git");
-        if (check.command === "git") {
-          const lines = new TextDecoder().decode(result.stdout).trimEnd().split(/\r?\n/).filter(Boolean);
-          for (const line of lines.slice(0, 20)) {
-            const safe = line.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "?");
-            console.log(safe.length > 300 ? `${safe.slice(0, 300)}... [line truncated]` : safe);
-          }
-          if (lines.length > 20) console.log(`[${lines.length - 20} additional lines omitted]`);
-        }
+        });
         if (!result.success) console.error(`${check.name} failed (${result.code}); review the output above.`);
       } catch (error) {
         console.error(`${check.name} could not run: ${error}`);

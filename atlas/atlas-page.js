@@ -473,6 +473,7 @@ async function initializeTopic(index, section) {
 
 function update(index, offset = 0) {
   if (index !== current) {
+    document.dispatchEvent(new Event("atlas-navigation"));
     revealActiveWhenOpened = false;
     share.close();
     siteShare?.close();
@@ -642,6 +643,7 @@ function showExample(index, hash) {
 
 async function go(index, push, offset = 0, hash = "", revealInSidebar = false) {
   if (index < 0 || index >= topics.length) return;
+  document.dispatchEvent(new Event("atlas-navigation"));
   revealActiveWhenOpened = false;
   clearTimeout(positionTimer);
   positionTimer = undefined;

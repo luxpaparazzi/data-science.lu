@@ -165,14 +165,18 @@ For updates affecting rendered content or website functionality, run the
 standard validation once per completed update from the repository root on
 Windows:
 
-  quarto run atlas\validate-site.ts --no-execute
+  $env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
 
-If the owner prohibits Git commands, set ATLAS_VALIDATE_NO_GIT=1 for the
-validator. It skips and reports the Git diagnostics without skipping tests.
+The validator sets ATLAS_VALIDATE_NO_GIT=1 by default and reports repository
+Git diagnostics as skipped without skipping tests. Explicitly set it before
+every full validation and do not unset it during the run. Check the default
+through source inspection or an isolated test that cannot execute Git. Run only
+the specific Git operations explicitly requested by the owner.
 
 This runs the Node regression tests, a full render, the Atlas publication tests,
 and Playwright browser checks against the existing preview at
-http://127.0.0.1:18765/. It stops on failure and does not deploy. The browser suite
+http://127.0.0.1:18765/. It stops on failure and does not deploy. The documented
+non-caching preview serves .mjs as text/javascript. The browser suite
 checks the served build, desktop and mobile navigation, actual SVG loading,
 orientation, rapid navigation, a live SQL example and the population demo in
 Chromium and Firefox. Install project dependencies with npm install and the

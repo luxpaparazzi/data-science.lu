@@ -4,6 +4,8 @@ const ready = Promise.all([
   initSqlJs({ locateFile: (file) => new URL(file, self.location.href).href }),
   import("./atlas-sql-runtime.js"),
 ]);
+ready.then(() => self.postMessage({ type: "ready" }), (error) =>
+  self.postMessage({ type: "startup-error", error: String(error) }));
 
 const databases = new Map();
 

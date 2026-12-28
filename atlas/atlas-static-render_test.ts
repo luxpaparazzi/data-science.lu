@@ -132,7 +132,7 @@ Deno.test("external resources use only educational categories across the Atlas",
   if (!resourceCount) throw new Error("No external resources were rendered");
 });
 
-Deno.test("project pages preserve sections, input links and chapter examples", async () => {
+Deno.test("project pages preserve sections and input links without a reverse-index directory", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
@@ -153,16 +153,7 @@ Deno.test("project pages preserve sections, input links and chapter examples", a
         `https://www.data-science.lu/assets/data_atlas/${path}`;
       if (!html.includes(`href="${expected}"`)) throw new Error(`Missing project input ${id}: ${path}`);
     }
-    for (const group of page.chapter_examples ?? []) {
-      const chapter = renderer.pages.find((entry: { id: string }) => entry.id === group.chapter_id);
-      for (const exampleId of group.example_ids) {
-        const example = chapter?.examples?.find((entry: { id: string }) => entry.id === exampleId);
-        const anchor = example?.example_anchor || exampleId;
-        if (!html.includes(`href="/data-atlas/${group.chapter_id}/#${encodeURIComponent(anchor)}"`)) {
-          throw new Error(`Missing project example ${id}: ${group.chapter_id}#${exampleId}`);
-        }
-      }
-    }
+    if (html.includes("Examples by chapter")) throw new Error(`Unexpected reverse index on ${id}`);
   }
 });
 
@@ -219,6 +210,9 @@ Deno.test("example boxes preserve catalogue order and example anchors", async ()
     const html = renderer.render(page.id);
     let position = 0;
     for (const box of page.example_boxes) {
+      if (!html.includes('<fieldset class="projectExampleBox"><legend class="projectLegend">')) {
+        throw new Error(`Missing project fieldset and legend: ${page.id}`);
+      }
       const boxPosition = html.indexOf(box.title.replaceAll("&", "&amp;"), position);
       if (boxPosition < position) throw new Error(`Missing or misplaced box ${page.id}: ${box.title}`);
       position = boxPosition + box.title.length;
@@ -261,22 +255,22 @@ Deno.test("concept introductions and diagrams remain visible", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
-  let diagrams = 0;
+  let introductions = 0;
   for (const page of renderer.pages) {
     if (!page.concept_intro && !page.concept_figure) continue;
     const html = renderer.render(page.id);
     if (page.concept_intro && !html.includes(page.concept_intro.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"))) {
       throw new Error(`Missing concept introduction: ${page.id}`);
     }
+    if (page.concept_intro) introductions++;
     if (page.concept_figure) {
       if (!html.includes(page.concept_figure.path)) throw new Error(`Missing concept diagram: ${page.id}`);
       for (const hotspot of page.concept_figure.hotspots ?? []) {
         if (!html.includes(`/data-atlas/${hotspot.target}/`)) throw new Error(`Missing concept link: ${page.id}#${hotspot.target}`);
       }
-      diagrams++;
     }
   }
-  if (!diagrams) throw new Error("No concept diagrams were checked");
+  if (!introductions) throw new Error("No concept introductions were checked");
 });
 
 Deno.test("Git labs retain saved output and on-demand destinations", async () => {
@@ -289,10 +283,11 @@ Deno.test("Git labs retain saved output and on-demand destinations", async () =>
       if (!example.git_lab) continue;
       const html = renderer.render(page.id);
       const destination = `/${example.browser_action.destination}`;
-      if (example.browser_runnable !== false || !example.saved_text ||
+      if (example.browser_runnable !== true || example.code !== example.git_lab.commands || !example.saved_text ||
           !html.includes(`href="${destination}"`) ||
           !html.includes(example.saved_text.split("\n")[0]) ||
-          !html.includes('class="atlasBrowserAction atlasBrowserEmbed"')) {
+          !html.includes('class="atlasBrowserAction atlasBrowserEmbed"') ||
+          !html.includes("Local shell script")) {
         throw new Error(`Missing saved Git lab or action: ${page.id}#${example.id}`);
       }
       labs++;

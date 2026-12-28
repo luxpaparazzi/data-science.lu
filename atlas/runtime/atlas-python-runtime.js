@@ -1,6 +1,6 @@
 import { installSampleFiles, needsSampleFiles } from "./atlas-python-samples.js";
 
-export async function executePython(ready, code, sampleFiles, requiredFiles = [], requiredPackages = []) {
+export async function executePython(ready, code, sampleFiles, requiredFiles = [], requiredPackages = [], onPackagesReady = () => {}) {
   const stdout = [];
   const stderr = [];
   let globals;
@@ -54,6 +54,7 @@ __atlas_plotly_module__.BaseFigure.show = __atlas_capture_plotly__
       await pyodide.loadPackage("micropip");
       await pyodide.runPythonAsync('import micropip\nawait micropip.install("seaborn==0.13.2")');
     }
+    onPackagesReady([...new Set([...Object.keys(pyodide.loadedPackages || {}), ...requiredPackages])]);
     if (needsMatplotlib) {
       pyodide.runPython('import matplotlib\nmatplotlib.rcdefaults()\nmatplotlib.rcParams["figure.figsize"] = (4, 2.4)\nmatplotlib.rcParams["figure.autolayout"] = True');
     }

@@ -3,7 +3,7 @@ export function isSampleDatabasePath(path) {
     /^sample_data\/(?:[a-z0-9_]+\/)*[a-z0-9_]+\.sqlite$/.test(path);
 }
 
-export function executeSql(SQL, setup, code, database) {
+export function executeSql(SQL, setup, code, database, maxRows = 1000) {
   const db = database ? new SQL.Database(Uint8Array.from(database)) : new SQL.Database();
   try {
     db.create_function("sqrt", (value) => value === null || value < 0 ? null : Math.sqrt(value));
@@ -15,7 +15,7 @@ export function executeSql(SQL, setup, code, database) {
       let truncated = false;
       while (statement.step()) {
         if (columns.length) {
-          if (values.length === 1000) {
+          if (maxRows !== null && values.length === maxRows) {
             truncated = true;
             break;
           }

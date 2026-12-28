@@ -52,8 +52,13 @@ test("Git outputs merge only into matching catalogue examples", async () => {
   for (const page of git) {
     for (const example of page.examples) {
       const expected = deltas[page.id]?.[example.title];
-      assert.equal(example.site.output, expected?.output);
-      if (expected) assert.match(example.site.output, /Illustrative/i);
+      if (expected && example.runner === "isomorphic-git") {
+        assert.equal(example.site.output, undefined);
+        assert.equal(expected.source, example.local_source);
+      } else {
+        assert.equal(example.site.output, expected?.output);
+        if (expected) assert.match(example.site.output, /Illustrative/i);
+      }
     }
   }
 

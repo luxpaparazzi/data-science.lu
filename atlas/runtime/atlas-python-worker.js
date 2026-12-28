@@ -3,6 +3,8 @@ import { executePython } from "./atlas-python-runtime.js";
 import { needsSampleFiles, sampleFileNames } from "./atlas-python-samples.js";
 
 const ready = loadPyodide();
+ready.then(() => self.postMessage({ type: "ready" }), (error) =>
+  self.postMessage({ type: "startup-error", error: String(error) }));
 const sampleFiles = {};
 let manifest;
 
@@ -25,7 +27,8 @@ self.onmessage = async ({ data: { code, requiredFiles = [], requiredPackages = [
       }));
       files = Object.fromEntries(names.map((name) => [name, sampleFiles[name]]));
     }
-    self.postMessage(await executePython(ready, code, files, requiredFiles, requiredPackages));
+    self.postMessage(await executePython(ready, code, files, requiredFiles, requiredPackages,
+      (packages) => self.postMessage({ type: "packages", packages })));
   } catch (error) {
     self.postMessage({ stdout: [], stderr: [], value: "", figures: [], error: `Sample files failed to load: ${error}` });
   }

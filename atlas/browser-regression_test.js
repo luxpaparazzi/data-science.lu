@@ -101,8 +101,12 @@ async function withPage(name, viewport, run) {
 
 async function open(page, path) {
   if (page.url() !== "about:blank") await page.waitForLoadState("networkidle");
+  const previous = new URL(page.url());
+  const destination = new URL(path, origin);
   const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
-  assert.equal(response.status(), 200, `${path} must return HTTP 200`);
+  if (response) assert.equal(response.status(), 200, `${path} must return HTTP 200`);
+  else assert.equal(`${previous.origin}${previous.pathname}${previous.search}`,
+    `${destination.origin}${destination.pathname}${destination.search}`, `${path} must be a same-document navigation`);
   await page.waitForFunction(() => document.querySelector("#position")?.textContent.includes("/"));
 }
 
@@ -148,7 +152,10 @@ test("nested SQLite examples execute against their declared databases", async ()
           if (parent instanceof HTMLDetailsElement) parent.open = true;
         }
       });
-      await snippet.getByRole("button", { name: /^Run(?: ·|$)/ }).click();
+      const run = snippet.getByRole("button", { name: /^Run SQLite example:/ });
+      await run.click();
+      await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
+      assert.match(await snippet.locator(".atlas-run-notice").innerText(), /Execution complete/);
       const output = snippet.locator(".atlas-example-output");
       await output.locator("table").first().waitFor({ state: "visible", timeout: 30000 });
       const actual = await output.locator("table").evaluateAll((tables) =>
@@ -267,7 +274,7 @@ test("Git lab opens on demand and is removed when closed", async () => {
     const snippet = page.locator("#code-lu-git-fundamentals-1");
     const lab = snippet.locator("details.atlasBrowserEmbed");
     await lab.waitFor({ state: "attached" });
-    assert.match(await snippet.innerText(), /Saved Git lab result/);
+    assert.match(await snippet.locator(".atlas-example-output").innerText(), /Population change/);
     assert.equal(await lab.locator("iframe").count(), 0);
     const link = lab.locator("a");
     assert.equal(await link.getAttribute("href"), "/sample_data/git-lab/index.html#lu-git-fundamentals-1");
@@ -278,6 +285,79 @@ test("Git lab opens on demand and is removed when closed", async () => {
     assert.equal(await frame.getAttribute("src"), `${origin}/sample_data/git-lab/index.html#lu-git-fundamentals-1`);
     await lab.locator("summary").click();
     await frame.waitFor({ state: "detached" });
+  });
+});
+
+test("restricted Git examples execute their editable catalogue commands", { timeout: 180000 }, async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const examples = atlasPages(catalog).flatMap((topic) =>
+    (topic.examples || []).filter((example) => example.runner === "isomorphic-git")
+      .map((example) => ({ topic, example })));
+  assert.equal(examples.length, 13);
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    for (const { topic, example } of examples) {
+      await open(page, `/data-atlas/${topic.id}/#${example.example_anchor}`);
+      const snippet = page.locator(`#${example.example_anchor}`);
+      const editor = snippet.locator("textarea.atlas-code-editor");
+      await editor.waitFor({ state: "visible" });
+      assert.equal(await editor.inputValue(), example.git_lab.commands);
+      const output = snippet.locator(".atlas-example-output > div[role=status]");
+      assert.equal(await output.innerText(), example.saved_text);
+      if (example.git_lab.transfer === "simulated") {
+        assert.match(await snippet.innerText(), /Remote operations are simulated/);
+      }
+      const run = snippet.getByRole("button", { name: /^Run Git commands:/ });
+      await run.click();
+      await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
+      assert.equal(await output.innerText(), example.git_lab.output.filter(Boolean).join("\n"), example.id);
+    }
+    const example = examples[0].example;
+    await open(page, `/data-atlas/${examples[0].topic.id}/#${example.example_anchor}`);
+    const snippet = page.locator(`#${example.example_anchor}`);
+    const editor = snippet.locator("textarea.atlas-code-editor");
+    const output = snippet.locator(".atlas-example-output > div[role=status]");
+    await editor.fill("git unsupported-command");
+    const run = snippet.getByRole("button", { name: /^Run Git commands:/ });
+    await run.click();
+    await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
+    assert.match(await snippet.locator(".atlas-example-output").innerText(), /instruction rejected.*git unsupported-command/i);
+    assert.equal(await output.innerText(), example.saved_text);
+    await snippet.getByRole("button", { name: "Reset example" }).click();
+    assert.equal(await editor.inputValue(), example.git_lab.commands);
+
+    const remote = examples.find((entry) => entry.example.git_lab.number === 12);
+    assert.ok(remote);
+    await open(page, `/data-atlas/${remote.topic.id}/#${remote.example.example_anchor}`);
+    const remoteSnippet = page.locator(`#${remote.example.example_anchor}`);
+    await remoteSnippet.locator("textarea.atlas-code-editor").fill(
+      'echo "Local change" > notes.txt\ngit add notes.txt\ngit commit -m "Local"\ngit fetch origin\ngit merge --ff-only origin/main',
+    );
+    const remoteRun = remoteSnippet.getByRole("button", { name: /^Run Git commands:/ });
+    await remoteRun.click();
+    await page.waitForFunction((button) => !button.disabled, await remoteRun.elementHandle(), { timeout: 30000 });
+    assert.match(await remoteSnippet.locator(".atlas-example-output").innerText(), /Fast-forward refused/);
+  });
+});
+
+test("SQLite download hints follow worker readiness and preserve the saved result", async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    const requests = [];
+    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+    await open(page, "/data-atlas/sql_basics/#code-lu-sql-basics-1");
+    const snippet = page.locator("#code-lu-sql-basics-1");
+    const run = snippet.getByRole("button", { name: /^Run SQLite example:/ });
+    const info = snippet.getByRole("button", { name: "Download information" });
+    await info.click();
+    assert.match(await snippet.getByRole("tooltip").innerText(), /SQLite.*MB/);
+    assert.ok(!requests.some((path) => path.endsWith("/sql-wasm.wasm")));
+    const saved = await snippet.locator(".atlas-example-output table").innerText();
+    await snippet.locator("textarea.atlas-code-editor").fill("SELECT missing_column FROM no_such_table;");
+    await run.click();
+    await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
+    assert.match(await snippet.locator(".atlas-run-notice").innerText(), /no such table/i);
+    assert.equal(await snippet.locator(".atlas-example-output table").innerText(), saved);
+    assert.ok(await info.isHidden());
+    await snippet.getByRole("button", { name: "Reset example" }).click();
   });
 });
 
@@ -665,6 +745,20 @@ test("the DuckDB registration listing highlights JavaScript edits", async () => 
   });
 });
 
+test("the DuckDB CSV registration check returns the published totals", { timeout: 180000 }, async () => {
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/duckdb/#code-duckdb-registration");
+    const snippet = page.locator("#code-duckdb-registration");
+    const run = snippet.getByRole("button", { name: "Register CSV and check rows" });
+    await run.click();
+    await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 150000 });
+    assert.equal(await snippet.locator(".snippetStatus").innerText(), "Query complete.");
+    const result = await snippet.locator(".liveDuck").innerText();
+    assert.match(result, /\b1[,.]?600\b/);
+    assert.match(result, /\b690[,.]?959\b/);
+  });
+});
+
 test("split editor layers stay aligned in implementation examples", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/web_api_data_import/#code-api-response");
@@ -718,9 +812,10 @@ test("browser Python examples execute with their declared packages and files", {
           const disclosure = ancestors.nth(i);
           if (!await disclosure.evaluate((element) => element.open)) await disclosure.locator(":scope > summary").click();
         }
-        const run = snippet.getByRole("button", { name: /^Run(?: ·|$)/ });
+        const run = snippet.getByRole("button", { name: /^Run Python example:/ });
         await run.click();
         await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 140000 });
+        assert.match(await snippet.locator(".atlas-run-notice").innerText(), /Execution complete/);
         const result = built[atlasExampleResultKey(topic, example, index)];
         assert.ok(result && !result.error, `${topic.id}: ${example.title}: no successful build result`);
         const output = snippet.locator(".atlas-example-output");
@@ -1331,7 +1426,10 @@ for (const name of ["chromium", "firefox"]) {
       await snippet.getByRole("button", { name: "Show both" }).click();
       assert.ok(await snippet.locator(".atlas-example-output").isVisible());
       await editor.fill("SELECT 7 AS browser_regression;");
-      await snippet.getByRole("button", { name: /^Run(?: ·|$)/ }).click();
+      const run = snippet.getByRole("button", { name: /^Run SQLite example:/ });
+      await run.click();
+      await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
+      assert.match(await snippet.locator(".atlas-run-notice").innerText(), /Execution complete/);
       await snippet.locator(".atlas-example-output td").first().waitFor({ state: "visible", timeout: 30000 });
       await page.waitForFunction(() => document.querySelector("#code-lu-sql-basics-1 .atlas-example-output")?.textContent.includes("browser_regression"));
       assert.match(await snippet.locator(".atlas-example-output").innerText(), /\b7\b/);

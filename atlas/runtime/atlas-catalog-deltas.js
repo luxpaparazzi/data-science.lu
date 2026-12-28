@@ -48,7 +48,10 @@ export function mergeAtlasDeltas(catalog, gitOutputs) {
         site.sqliteCode = example.dialect === "SQLite" ? example.code : undefined;
       }
       const git = gitOutputs[page.id]?.[example.title];
-      if (git && git.source === example.code) {
+      if (git && example.runner === "isomorphic-git" && example.browser_runnable === true &&
+          example.code === example.git_lab?.commands && git.source === example.local_source) {
+        pending.delete(`${page.id}\0${example.title}`);
+      } else if (git && git.source === example.code) {
         site.output = git.output;
         pending.delete(`${page.id}\0${example.title}`);
       }

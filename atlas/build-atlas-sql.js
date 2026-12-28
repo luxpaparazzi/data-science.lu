@@ -28,7 +28,7 @@ for (const topic of atlasPages(catalogue)) {
     if (!databases.has(example.database)) {
       databases.set(example.database, await readFile(`assets/data_atlas/${example.database}`));
     }
-    const result = executeSql(SQL, setup || "", code, databases.get(example.database));
+    const result = executeSql(SQL, setup || "", code, databases.get(example.database), null);
     if (result.error) {
       failed++;
       console.error(`SQLite example failed: ${topic.name}: ${example.title}\n${result.error}`);

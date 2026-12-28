@@ -15,7 +15,17 @@
       .atlas-simulation-label { color: #153952; font-size: 11px; }
       .snippet .atlas-run-reason { grid-column: 1 / -1; margin: .5rem 1rem; color: #503c22; }
       .atlasBrowserAction { margin: .6rem; }
-      .atlasBrowserEmbed iframe { display: block; width: 100%; min-height: 32rem; border: 1px solid #d5e2e8; }
+      .atlasBrowserEmbed iframe { display: block; width: 100%; min-height: max(75vh, 40rem); border: 1px solid #d5e2e8; }
+      .atlas-run-hint { position: relative; display: inline-flex; }
+      .atlas-run-hint[hidden] { display: none; }
+      .atlas-run-tooltip { display: none; position: absolute; z-index: 20; top: 100%; right: 0;
+        width: max-content; max-width: min(20rem, 80vw); padding: .5rem; border-radius: .3rem;
+        background: #15394f; color: white; font-size: .85rem; }
+      .atlas-run-hint:focus-within .atlas-run-tooltip,
+      .atlas-run-hint:hover .atlas-run-tooltip,
+      .atlas-run-hint:has(.atlas-run-info[aria-expanded="true"]) .atlas-run-tooltip,
+      button:focus-visible + .atlas-run-hint .atlas-run-tooltip,
+      button:hover + .atlas-run-hint .atlas-run-tooltip { display: block; }
 
 .snippet .codehead .atlas-reset-example {
   color: #68390d;

@@ -42,13 +42,44 @@ Deno.test("tool tables use catalogue order, applications and directory reference
       !directory.includes('href="#data_analytics_introduction"') ||
       !directory.includes('data-field="query"') || !directory.includes('data-field="provider"') ||
       !catalog.tool_directory.columns.every((column: string) => directory.includes(`data-label="${escape(column)}"`)) ||
-      !catalog.tool_directory.local_columns.every((column: string) => local.includes(`data-label="${escape(column)}"`))) {
+      !(topic.tools.columns || catalog.tool_directory.local_columns).every((column: string) => local.includes(`data-label="${escape(column)}"`))) {
     throw new Error("Tool directory is missing entries, alphabetical order, or topic links");
   }
   const unsafe = { ...topic, tools: { intro: "<intro>", items: [{ tool_id: "excel", application: "<task>" }] } };
   const escaped = toolTable(catalog, pages, unsafe, false, topicLink);
   if (!escaped.includes("&lt;intro&gt;") || !escaped.includes("&lt;task&gt;")) {
     throw new Error("Tool table must escape catalogue text");
+  }
+});
+
+Deno.test("local tool tables retain feature names, groups and application guidance", () => {
+  const topic = pages.find((page: { id: string }) => page.id === "generalization_optimization");
+  const html = toolTable(catalog, pages, topic, false, routedTopicLink);
+  for (const item of topic.tools.items) {
+    if (!html.includes(item.display_name) || !html.includes(item.choose_when)) {
+      throw new Error(`Missing feature name or guidance: ${item.tool_id}`);
+    }
+  }
+  if (!html.includes('class="toolGroup"') || !html.includes(topic.tools.columns[2])) {
+    throw new Error("Missing catalogue group or application column");
+  }
+  const noGuidance = { ...topic, tools: { ...topic.tools,
+    items: topic.tools.items.map((item: object) => ({ ...item, choose_when: undefined })) } };
+  if (toolTable(catalog, pages, noGuidance, false, routedTopicLink).includes(`data-label="${topic.tools.columns[2]}"`)) {
+    throw new Error("An empty application column must be omitted");
+  }
+});
+
+Deno.test("standalone tool introductions remain visible without a table", () => {
+  const renderer = createStaticAtlasRenderer({
+    ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
+  });
+  const topic = pages.find((page: { id: string }) => page.id === "pipelines_overview");
+  const html = renderer.render(topic.id);
+  for (const text of Object.values<string>(topic.tool_introductions)) {
+    if (!html.includes(text) && !html.includes(text.slice(text.indexOf(" ") + 1))) {
+      throw new Error(`Missing tool introduction: ${text}`);
+    }
   }
 });
 

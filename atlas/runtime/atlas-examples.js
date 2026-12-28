@@ -10,6 +10,12 @@
   let activeSql;
   let duckLab;
   let activeDuck;
+  let activeGit;
+  let pythonReady = false;
+  let sqliteReady = false;
+  const pythonPackages = new Set();
+  const hintUpdates = new Set();
+  const updateHints = () => hintUpdates.forEach((update) => update());
   let highlighter;
   let highlightingFailed = false;
   let plotlyReady;
@@ -123,9 +129,16 @@
 
   const finish = (message) => {
     if (!active) return;
-    const { output, run, cancel, timer } = active;
+    const { output, run, cancel, timer, notice } = active;
     clearTimeout(timer);
-    showResult(output, message);
+    if (message.error) {
+      notice.textContent = message.error;
+      notice.hidden = false;
+    } else {
+      showResult(output, message);
+      notice.textContent = "Execution complete.";
+      notice.hidden = false;
+    }
     run.disabled = false;
     cancel.hidden = true;
     active = undefined;
@@ -134,10 +147,44 @@
   const stop = (error) => {
     if (worker) worker.terminate();
     worker = undefined;
+    pythonReady = false;
+    pythonPackages.clear();
+    updateHints();
     finish({ stdout: [], stderr: [], value: "", figures: [], error });
   };
 
   const createController = (doc) => {
+    let hintId = 0;
+    const addRunHint = (header, run, getHint) => {
+      const wrapper = doc.createElement("span");
+      wrapper.className = "atlas-run-hint";
+      const info = doc.createElement("button");
+      info.type = "button";
+      info.className = "atlas-run-info";
+      info.textContent = "i";
+      info.setAttribute("aria-label", "Download information");
+      info.setAttribute("aria-expanded", "false");
+      const tooltip = doc.createElement("span");
+      tooltip.className = "atlas-run-tooltip";
+      tooltip.id = `atlas-run-hint-${++hintId}`;
+      tooltip.setAttribute("role", "tooltip");
+      run.setAttribute("aria-describedby", tooltip.id);
+      info.setAttribute("aria-describedby", tooltip.id);
+      info.addEventListener("click", () => {
+        info.setAttribute("aria-expanded", String(info.getAttribute("aria-expanded") !== "true"));
+      });
+      wrapper.append(info, tooltip);
+      header.insertBefore(wrapper, run.nextSibling);
+      const update = () => {
+        if (!header.isConnected) { hintUpdates.delete(update); return; }
+        const text = getHint();
+        tooltip.textContent = text;
+        wrapper.hidden = !text;
+        if (!text) info.setAttribute("aria-expanded", "false");
+      };
+      hintUpdates.add(update);
+      update();
+    };
     const editorResizers = new WeakMap();
     const codeSizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -337,8 +384,13 @@
         reset.hidden = !changed;
         if (!cancel.hidden) {
           cancel.click();
-          if (changed) header.closest(".snippet").querySelector('[role="status"]').textContent =
-            "Code changed during the run. Run again for the new result.";
+          if (changed) {
+            const notice = header.closest(".snippet").querySelector(".atlas-run-notice");
+            if (notice) {
+              notice.hidden = false;
+              notice.textContent = "Code changed during the run. Run again for the new result.";
+            }
+          }
         }
         if (!changed) restoreOutput();
       };
@@ -382,6 +434,7 @@
       const savedOutput = snippet.querySelector(":scope > .savedOutput");
       savedOutput?.remove();
       const browserEmbed = snippet.querySelector(":scope > .atlasBrowserEmbed");
+      const localSource = snippet.querySelector(":scope > .atlasLocalSource");
       if (browserEmbed) {
         const link = browserEmbed.querySelector("a");
         browserEmbed.addEventListener("toggle", () => {
@@ -427,6 +480,8 @@
         if (guide) snippet.before(guide);
         const interpretation = snippet.nextElementSibling;
         if (interpretation?.classList.contains("interpretation")) panel.append(interpretation);
+        browserEmbed?.remove();
+        localSource?.remove();
         while (header.nextElementSibling) left.append(header.nextElementSibling);
         body.append(left, panel);
         snippet.append(body);
@@ -435,6 +490,8 @@
         snippet.classList.add("sampleEditor");
         snippet.querySelector(".splitControls").prepend(header);
         if (sources.childElementCount) snippet.append(sources);
+        if (localSource) snippet.append(localSource);
+        if (browserEmbed) snippet.append(browserEmbed);
         if (example.risk_groups) {
           output.classList.add("savedOutput");
           const presentation = doc.defaultView?.AtlasPresentation;
@@ -445,6 +502,10 @@
       const output = doc.createElement("div");
       output.setAttribute("role", "status");
       output.setAttribute("aria-live", "polite");
+      const runNotice = doc.createElement("p");
+      runNotice.className = "atlas-run-notice";
+      runNotice.setAttribute("role", "status");
+      runNotice.hidden = true;
       const fullscreen = doc.createElement("button");
       fullscreen.type = "button";
       fullscreen.textContent = "⛶";
@@ -516,8 +577,9 @@
         const run = doc.createElement("button");
         run.type = "button";
         run.className = "runDuck";
-        const runLabel = registration ? "Register CSV and check rows" : "Run SQL";
-        run.textContent = snippet.dataset.runtimeSize ? `${runLabel} · DuckDB ${snippet.dataset.runtimeSize} MB` : runLabel;
+        const runLabel = registration ? "Register CSV and check rows" : "▶ Run";
+        run.textContent = runLabel;
+        run.setAttribute("aria-label", registration ? runLabel : `Run DuckDB SQL: ${title}`);
         run.dataset.demo = registration ? "csv" : example.duckdb_demo;
         const reset = doc.createElement("button");
         reset.type = "button";
@@ -525,6 +587,8 @@
         reset.textContent = "Reset example";
         reset.hidden = true;
         header.insertBefore(run, fullscreen);
+        addRunHint(header, run, () => !duckLab && snippet.dataset.runtimeSize
+          ? `Download DuckDB: ${snippet.dataset.runtimeSize} MB.` : "");
         header.insertBefore(reset, run);
         panel.append(live, status);
         const showRows = (rows) => {
@@ -653,6 +717,7 @@
                   run: runSql,
                   stop: () => { try { con.close(); } catch {} worker.terminate(); },
                 };
+                updateHints();
               } catch (error) {
                 worker.terminate();
                 throw error;
@@ -668,6 +733,7 @@
           } catch (error) {
             if (duckLab) { try { duckLab.stop(); } catch {} }
             duckLab = undefined;
+            updateHints();
             status.textContent = `Query failed. ${error.message || error} · Edit or reset the SQL and retry.`;
           } finally {
             activeDuck = false;
@@ -684,8 +750,8 @@
         let setupControl;
         if (setup?.trim()) {
           setupControl = setupDisclosure("Setup", setup, "python", !runnable,
-            () => { if (!externalRuntime) output.textContent = "Setup changed; output is out of date."; },
-            (error) => { output.textContent = error; });
+            () => { if (!externalRuntime) { runNotice.textContent = "Setup changed; output is out of date."; runNotice.hidden = false; } },
+            (error) => { runNotice.textContent = error; runNotice.hidden = false; });
           header.insertBefore(setupControl.details, copy);
         }
         const editor = doc.createElement("textarea");
@@ -712,12 +778,13 @@
         if (extra || displayed !== source || !code.querySelector("span")) highlight(entry);
         editor.addEventListener("input", () => {
           highlight(entry);
-          if (!externalRuntime) output.textContent = "Code changed; output is out of date.";
+          if (!externalRuntime) { runNotice.textContent = "Code changed; output is out of date."; runNotice.hidden = false; }
         });
         const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
         const run = doc.createElement("button");
         run.type = "button";
-        run.textContent = snippet.dataset.runtimeSize ? `Run · Python ${snippet.dataset.runtimeSize} MB plus packages` : "Run";
+        run.textContent = "▶ Run";
+        run.setAttribute("aria-label", `Run Python example: ${example.title}`);
         const cancel = doc.createElement("button");
         cancel.type = "button";
         cancel.textContent = "Stop";
@@ -736,6 +803,11 @@
           header.insertAdjacentElement("afterend", reason);
         } else {
           header.append(run);
+          addRunHint(header, run, () => {
+            const missing = (example.required_packages || []).filter((name) => !pythonPackages.has(name.toLowerCase()));
+            const engine = !pythonReady && snippet.dataset.runtimeSize ? `Python: ${snippet.dataset.runtimeSize} MB` : "";
+            return [engine, missing.length ? `Packages: ${missing.join(", ")}` : ""].filter(Boolean).join("; ");
+          });
           header.append(cancel);
         }
         function restoreOriginal() {
@@ -757,6 +829,8 @@
             const text = doc.createElement("pre");
             text.textContent = example.saved_text;
             output.replaceChildren(text);
+          } else if (savedOutput) {
+            output.replaceChildren(savedOutput.cloneNode(true));
           } else if (!runnable && (!result || result.error)) {
             output.replaceChildren();
           } else if (built.error) {
@@ -773,14 +847,15 @@
         } else {
           restoreOriginal();
         }
-        if (!externalRuntime) panel.append(output);
+        if (!externalRuntime) panel.append(output, runNotice);
         run.addEventListener("click", () => {
           if (!runnable) {
             output.textContent = unavailableReason;
             return;
           }
           if (active) {
-            output.textContent = "Another example is running. Stop it or wait for it to finish.";
+            runNotice.textContent = "Another example is running. Stop it or wait for it to finish.";
+            runNotice.hidden = false;
             return;
           }
           if (!worker) {
@@ -788,17 +863,26 @@
               worker = new Worker(workerUrl, { type: "module" });
             } catch (error) {
               console.error("Could not start Python runtime", error);
-              output.textContent = `Python runtime failed: ${error}`;
+              runNotice.textContent = `Python runtime failed: ${error}`;
+              runNotice.hidden = false;
               return;
             }
-            worker.onmessage = ({ data }) => finish(data);
+            worker.onmessage = ({ data }) => {
+              if (data.type === "ready") { pythonReady = true; updateHints(); }
+              else if (data.type === "packages") {
+                data.packages.forEach((name) => pythonPackages.add(name.toLowerCase()));
+                updateHints();
+              } else if (data.type === "startup-error") stop(`Python runtime failed: ${data.error}`);
+              else finish(data);
+            };
             worker.onerror = (event) => stop(`Python runtime failed: ${event.message || "worker could not start"}`);
           }
           run.disabled = true;
           cancel.hidden = false;
-          output.textContent = "Loading Python and running the example...";
+          runNotice.textContent = "Loading Python and running the example...";
+          runNotice.hidden = false;
           active = {
-            output, run, cancel,
+            output, run, cancel, notice: runNotice,
             timer: setTimeout(() => stop("Execution stopped after 120 seconds."), 120000),
           };
           const unchanged = (!setupControl || setupControl.value === setup) && editor.value === displayed;
@@ -817,15 +901,145 @@
             copy.textContent = "Copied";
           } catch (error) {
             console.error("Could not copy edited Python code", error);
-            output.textContent = `Could not copy setup and code: ${error}`;
+            runNotice.textContent = `Could not copy setup and code: ${error}`;
+            runNotice.hidden = false;
             copy.textContent = "Copy failed";
           }
           setTimeout(() => { copy.textContent = "Copy"; }, 2000);
         });
         if (runnable) {
-          attachReset(header, editor, setupControl, run, cancel, restoreOriginal);
+          attachReset(header, editor, setupControl, run, cancel, () => {
+            restoreOriginal();
+            runNotice.hidden = true;
+          });
         }
         if (externalRuntime) return;
+      } else if (example.language === "Git" && example.runner === "isomorphic-git" &&
+                 example.browser_runnable === true && example.git_lab &&
+                 example.code === example.git_lab.commands) {
+        const editor = doc.createElement("textarea");
+        editor.className = "atlas-code-editor";
+        editor.value = example.git_lab.commands;
+        editor.setAttribute("aria-label", `Editable Git commands: ${example.title}`);
+        editor.setAttribute("spellcheck", "false");
+        const pre = code.parentElement;
+        pre.className = "atlas-editor-highlight";
+        pre.setAttribute("aria-hidden", "true");
+        const wrapper = doc.createElement("div");
+        wrapper.className = "atlas-editor-wrapper atlas-highlight-unavailable";
+        pre.replaceWith(wrapper);
+        wrapper.append(pre, editor);
+        installLineNumbers(snippet, wrapper, editor, pre);
+        codeSizeObserver.observe(wrapper);
+        const run = doc.createElement("button");
+        run.type = "button";
+        run.textContent = "▶ Run";
+        run.setAttribute("aria-label", `Run Git commands: ${example.title}`);
+        const cancel = doc.createElement("button");
+        cancel.type = "button";
+        cancel.textContent = "Stop";
+        cancel.hidden = true;
+        const edit = doc.createElement("button");
+        edit.type = "button";
+        edit.textContent = "Edit";
+        edit.addEventListener("click", () => editor.focus());
+        header.insertBefore(edit, copy);
+        header.append(run, cancel);
+        if (example.git_lab.transfer === "simulated") {
+          const label = doc.createElement("span");
+          label.className = "atlas-simulation-label";
+          label.textContent = "Remote operations are simulated.";
+          header.append(label);
+        }
+        const restoreOriginal = () => {
+          const text = doc.createElement("pre");
+          text.textContent = example.saved_text || "";
+          output.replaceChildren(text);
+        };
+        restoreOriginal();
+        panel.append(output);
+        const stopGit = (message) => {
+          if (!activeGit || activeGit.run !== run) return;
+          clearTimeout(activeGit.timer);
+          activeGit.worker.terminate();
+          activeGit = undefined;
+          run.disabled = false;
+          cancel.hidden = true;
+          if (message) {
+            notice.textContent = message;
+            notice.hidden = false;
+          }
+        };
+        const notice = doc.createElement("p");
+        notice.setAttribute("role", "status");
+        notice.hidden = true;
+        panel.append(notice);
+        run.addEventListener("click", () => {
+          if (activeGit) {
+            notice.textContent = "Another Git example is running. Stop it or wait for it to finish.";
+            notice.hidden = false;
+            return;
+          }
+          const commands = editor.value.split(/\r?\n/).map((line) => line.trim())
+            .filter((line) => line && !line.startsWith("#"));
+          let gitWorker;
+          try {
+            gitWorker = new Worker(new URL("/sample_data/git-lab/worker.js", doc.location.href));
+          } catch (error) {
+            notice.textContent = `Git workspace could not start: ${error}`;
+            notice.hidden = false;
+            return;
+          }
+          const results = [];
+          let index = 0;
+          let currentCommand = "";
+          run.disabled = true;
+          cancel.hidden = false;
+          notice.textContent = "Starting the Git workspace...";
+          notice.hidden = false;
+          activeGit = { worker: gitWorker, run, timer: setTimeout(() => stopGit("Git execution stopped after 30 seconds."), 30000) };
+          gitWorker.onmessage = ({ data }) => {
+            if (!activeGit || activeGit.worker !== gitWorker) return;
+            if (data.error) {
+              stopGit(`Git instruction rejected${currentCommand ? ` (${currentCommand})` : ""}: ${data.error}`);
+              return;
+            }
+            if (currentCommand && data.output) results.push(data.output);
+            if (index < commands.length) {
+              currentCommand = commands[index++];
+              notice.textContent = "Running Git commands...";
+              gitWorker.postMessage({ cmd: currentCommand });
+              return;
+            }
+            const text = doc.createElement("pre");
+            text.textContent = results.join("\n") || "Completed without text output.";
+            output.replaceChildren(text);
+            stopGit();
+            notice.hidden = true;
+          };
+          gitWorker.onerror = (event) => stopGit(`Git workspace failed: ${event.message || "worker could not start"}`);
+          gitWorker.postMessage({ init: example.git_lab.number, diverged: false });
+        });
+        cancel.addEventListener("click", () => stopGit("Git execution stopped."));
+        doc.defaultView.addEventListener("pagehide", () => stopGit(), { once: true });
+        doc.addEventListener("atlas-navigation", () => stopGit());
+        attachReset(header, editor, undefined, run, cancel, () => {
+          restoreOriginal();
+          notice.hidden = true;
+        });
+        copy.addEventListener("click", async (event) => {
+          event.stopPropagation();
+          try {
+            await navigator.clipboard.writeText(editor.value);
+            copy.textContent = "Copied";
+          } catch (error) {
+            console.error("Could not copy edited Git commands", error);
+            notice.textContent = `Could not copy Git commands: ${error}`;
+            notice.hidden = false;
+            copy.textContent = "Copy failed";
+          }
+          setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+        });
       } else if (example.language === "SQL" && example.dialect === "SQLite" && example.browser_runnable !== false) {
         const result = sql.results?.examples?.[example.site?.resultKey];
         const setup = example.setup?.trim() ? example.setup : undefined;
@@ -872,8 +1086,8 @@
         let setupControl;
         if (setup) {
           setupControl = setupDisclosure("Setup", setup, "sql", false,
-            () => { output.textContent = "Setup changed; output is out of date."; },
-            (error) => { output.textContent = error; });
+            () => { runNotice.textContent = "Setup changed; output is out of date."; runNotice.hidden = false; },
+            (error) => { runNotice.textContent = error; runNotice.hidden = false; });
           header.insertBefore(setupControl.details, copy);
         }
         const download = doc.createElement("a");
@@ -886,7 +1100,7 @@
         header.querySelector("b").textContent = `${title} · SQLite`;
 
         const main = makeSqlEditor(code.parentElement, result.code, `Editable SQLite query: ${title}`,
-          () => { output.textContent = "Query changed; output is out of date."; });
+          () => { runNotice.textContent = "Query changed; output is out of date."; runNotice.hidden = false; });
         codeSizeObserver.observe(main.wrapper);
         const showSqlResult = (message) => {
           output.replaceChildren();
@@ -940,31 +1154,44 @@
         };
         const run = doc.createElement("button");
         run.type = "button";
-        run.textContent = snippet.dataset.runtimeSize ? `Run · SQLite ${snippet.dataset.runtimeSize} MB` : "Run";
+        run.textContent = "▶ Run";
+        run.setAttribute("aria-label", `Run SQLite example: ${title}`);
         const cancel = doc.createElement("button");
         cancel.type = "button";
         cancel.textContent = "Stop";
         cancel.hidden = true;
         header.append(run, cancel);
+        addRunHint(header, run, () => !sqliteReady && snippet.dataset.runtimeSize
+          ? `Download SQLite: ${snippet.dataset.runtimeSize} MB.` : "");
         const finishSql = (message) => {
           if (!activeSql) return;
           const current = activeSql;
           activeSql = undefined;
           clearTimeout(current.timer);
-          current.show(message);
+          if (message.error) {
+            current.notice.textContent = message.error;
+            current.notice.hidden = false;
+          } else {
+            current.show(message);
+            current.notice.textContent = "Execution complete.";
+            current.notice.hidden = false;
+          }
           current.run.disabled = false;
           current.cancel.hidden = true;
         };
         const stopSql = (message) => {
           if (sqlWorker) sqlWorker.terminate();
           sqlWorker = undefined;
+          sqliteReady = false;
+          updateHints();
           finishSql({ tables: [], error: message });
         };
         showSqlResult(result);
-        panel.append(output);
+        panel.append(output, runNotice);
         run.addEventListener("click", () => {
           if (activeSql) {
-            output.textContent = "Another SQL example is running. Stop it or wait for it to finish.";
+            runNotice.textContent = "Another SQL example is running. Stop it or wait for it to finish.";
+            runNotice.hidden = false;
             return;
           }
           if (!sqlWorker) {
@@ -972,21 +1199,30 @@
               sqlWorker = new Worker(sqlWorkerUrl);
             } catch (error) {
               console.error("Could not start SQLite", error);
-              output.textContent = `SQLite could not start: ${error}`;
+              runNotice.textContent = `SQLite could not start: ${error}`;
+              runNotice.hidden = false;
               return;
             }
-            sqlWorker.onmessage = ({ data }) => finishSql(data);
+            sqlWorker.onmessage = ({ data }) => {
+              if (data.type === "ready") { sqliteReady = true; updateHints(); }
+              else if (data.type === "startup-error") stopSql(`SQLite failed: ${data.error}`);
+              else finishSql(data);
+            };
             sqlWorker.onerror = (event) => stopSql(`SQLite failed: ${event.message || "worker could not start"}`);
           }
           run.disabled = true;
           cancel.hidden = false;
-          output.textContent = "Running the SQLite example...";
-          activeSql = { run, cancel, show: showSqlResult,
+          runNotice.textContent = "Running the SQLite example...";
+          runNotice.hidden = false;
+          activeSql = { run, cancel, show: showSqlResult, notice: runNotice,
             timer: setTimeout(() => stopSql("Execution stopped after 30 seconds."), 30000) };
           sqlWorker.postMessage({ setup: setupControl?.value || "", code: main.editor.value, database });
         });
         cancel.addEventListener("click", () => stopSql("Execution stopped."));
-        attachReset(header, main.editor, setupControl, run, cancel, () => showSqlResult(result));
+        attachReset(header, main.editor, setupControl, run, cancel, () => {
+          showSqlResult(result);
+          runNotice.hidden = true;
+        });
         copy.addEventListener("click", async (event) => {
           event.stopPropagation();
           try {
@@ -995,7 +1231,8 @@
           } catch (error) {
             console.error("Could not copy edited SQLite code", error);
             if (setupControl?.value) {
-              output.textContent = `Could not copy setup and query: ${error}`;
+              runNotice.textContent = `Could not copy setup and query: ${error}`;
+              runNotice.hidden = false;
               copy.textContent = "Copy failed";
             } else {
               main.editor.focus();
@@ -1010,6 +1247,8 @@
           const text = doc.createElement("pre");
           text.textContent = example.saved_text || example.site.output;
           output.append(text);
+        } else if (savedOutput) {
+          output.append(savedOutput);
         } else {
           output.textContent = example.browser_reason || "The result of this file or command depends on your local environment.";
         }

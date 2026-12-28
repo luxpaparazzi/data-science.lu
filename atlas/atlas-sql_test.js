@@ -109,6 +109,15 @@ test("large result sets are capped and clearly marked", () => {
   assert.equal(result.tables[0].truncated, true);
 });
 
+test("saved result generation retains every row", () => {
+  const result = executeSql(SQL, "", `
+    WITH RECURSIVE numbers(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM numbers WHERE n < 1100)
+    SELECT n FROM numbers;
+  `, undefined, null);
+  assert.equal(result.tables[0].values.length, 1100);
+  assert.equal(result.tables[0].truncated, undefined);
+});
+
 test("archived SQLite adaptations keep sample statistics and date comparisons meaningful", () => {
   const statistics = executeSql(SQL, sqlSetup, sqliteCode("Mean, median, variance and standard deviation", ""));
   assert.equal(statistics.tables[0].values[0][0], 5.4);

@@ -116,6 +116,197 @@ export function initializeExperiments(root, topics) {
   });
 }
 
+export function initializeIntegratedArticleControls(root, topic) {
+  const filter = root.querySelector(".integratedUnit #method52");
+  if (filter) {
+    const count = root.querySelector(".integratedUnit #count52");
+    const methods = [...root.querySelectorAll(".integratedUnit .get52")];
+    if (!count || !methods.length || methods.some((method) => !method.dataset.route)) {
+      throw new Error("Incomplete integrated article method filter");
+    }
+    const update = () => {
+      let visible = 0;
+      for (const method of methods) {
+        method.hidden = Boolean(filter.value) && !method.dataset.route.split(/\s+/).includes(filter.value);
+        if (!method.hidden) visible++;
+      }
+      count.textContent = `${visible} of ${methods.length}`;
+    };
+    filter.addEventListener("change", update);
+    update();
+  }
+
+  const tolerance = root.querySelector(".integratedUnit #tol");
+  if (tolerance) {
+    const result = root.querySelector(".integratedUnit #rt");
+    const temperatures = topic.temperature_series;
+    if (!result || !Array.isArray(temperatures) || temperatures.length <= 15) {
+      throw new Error("Incomplete integrated article temperature series");
+    }
+    const update = () => {
+      const value = Number(tolerance.value);
+      const index = temperatures.findIndex((temperature, i) => i >= 15 &&
+        Math.abs(Math.round(temperature * 100) - Math.round(temperatures[9] * 100)) <= Math.round(value * 100));
+      result.textContent = `${value.toFixed(1)} °C · ${index < 0 ? "not observed" : `${index - 15} min, at 09:${String(index).padStart(2, "0")} UTC`}`;
+    };
+    tolerance.addEventListener("input", update);
+    update();
+  }
+
+  const missingReading = root.querySelector(".integratedUnit #gap");
+  if (missingReading) {
+    const cost = root.querySelector(".integratedUnit #cost");
+    const diagram = root.querySelector('.integratedUnit [data-visual71="ha7-4"]');
+    if (!cost || !diagram) throw new Error("Incomplete integrated article meter comparison");
+    const update = () => {
+      const gap = missingReading.checked;
+      cost.textContent = gap ? "3.56 kWh · exact cost unknown · €0.8544 to €1.2104"
+        : "1.46 + 2.10 = 3.56 kWh · €0.3504 + €0.7140 = €1.0644";
+      const labels = {
+        boundary: gap ? "Reading missing" : "1,212.59 kWh",
+        first: gap ? "Unknown × €0.24" : "1.46 kWh × €0.24",
+        second: gap ? "Unknown × €0.34" : "2.10 kWh × €0.34",
+        sum: gap ? "3.56 kWh over two hours · hourly split unknown" : "3.56 kWh over two hours · €1.0644 before rounding",
+      };
+      for (const element of diagram.querySelectorAll("[data-cost83]")) {
+        const key = element.dataset.cost83;
+        if (!(key in labels)) throw new Error(`Unknown meter diagram label: ${key}`);
+        element.textContent = element.closest(".small83") && key === "sum"
+          ? gap ? "Possible range · €0.8544 to €1.2104" : "€0.3504 + €0.7140 = €1.0644"
+          : labels[key];
+      }
+      const description = gap
+        ? "3.56 kWh over two hours. The exact cost is unknown because the reading at the tariff change is missing."
+        : "1.46 kWh at €0.24 and 2.10 kWh at €0.34 per kWh. The total is €1.0644 before rounding.";
+      for (const graphic of diagram.querySelectorAll('svg[role="img"]')) {
+        const desc = graphic.querySelector("desc");
+        if (!desc) throw new Error("Meter diagram is missing its description");
+        graphic.setAttribute("aria-label", description);
+        desc.textContent = description;
+      }
+    };
+    missingReading.addEventListener("change", update);
+    update();
+  }
+
+  const routeButtons = root.querySelector(".integratedUnit #routebuttons");
+  if (routeButtons) {
+    const paths = [...root.querySelectorAll(".integratedUnit .path5")];
+    if (!paths.length || paths.some((path) => !path.dataset.name)) {
+      throw new Error("Incomplete integrated article route choices");
+    }
+    const buttons = paths.map((path, index) => {
+      const button = root.ownerDocument.createElement("button");
+      button.type = "button";
+      button.textContent = path.dataset.name;
+      button.addEventListener("click", () => choose(index));
+      routeButtons.append(button);
+      return button;
+    });
+    const choose = (selected) => {
+      paths.forEach((path, index) => {
+        path.hidden = index !== selected;
+        buttons[index].setAttribute("aria-pressed", String(index === selected));
+      });
+    };
+    choose(0);
+  }
+
+  const product = root.querySelector(".integratedUnit #prod5");
+  if (product) {
+    const platform = root.querySelector(".integratedUnit #platform5");
+    const pair = root.querySelector(".integratedUnit #pair61");
+    const verdict = root.querySelector(".integratedUnit #verdict5");
+    const path = root.querySelector(".integratedUnit #path5");
+    const history = root.querySelector(".integratedUnit #history5");
+    const sources = root.querySelector(".integratedUnit #sources62");
+    const disclosure = root.querySelector(".integratedUnit #check63");
+    const cells = [...root.querySelectorAll(".integratedUnit .c62")];
+    const matrix = topic.compatibility_matrix;
+    const fields = ["verdict612", "routes62", "tips612", "proof62"];
+    const size = product.options.length * (platform?.options.length || 0);
+    if (!platform || !pair || !verdict || !path || !history || !sources || !disclosure ||
+        !size || cells.length !== size || fields.some((field) => !Array.isArray(matrix?.[field]) || matrix[field].length !== size)) {
+      throw new Error("Incomplete integrated article compatibility matrix");
+    }
+    const update = () => {
+      const index = product.selectedIndex * platform.options.length + platform.selectedIndex;
+      if (index < 0 || index >= size) throw new Error("Invalid compatibility matrix selection");
+      pair.textContent = `${product.options[product.selectedIndex].text} → ${platform.options[platform.selectedIndex].text}`;
+      verdict.textContent = matrix.verdict612[index];
+      path.textContent = matrix.routes62[index];
+      history.textContent = `For your server · ${matrix.tips612[index]}`;
+      sources.innerHTML = `Check the device and integration requirements<br>${matrix.proof62[index]}`;
+      for (const reference of sources.querySelectorAll(".external6[data-address]")) {
+        const url = new URL(reference.dataset.address);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error("Invalid compatibility source URL");
+        const anchor = reference.ownerDocument.createElement("a");
+        anchor.className = reference.className;
+        anchor.href = url.href;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.append(...reference.childNodes);
+        reference.replaceWith(anchor);
+      }
+      cells.forEach((cell) => cell.setAttribute("aria-pressed", String(Number(cell.dataset.i) === index)));
+    };
+    for (const cell of cells) {
+      const index = Number(cell.dataset.i);
+      if (!Number.isInteger(index) || index < 0 || index >= size) throw new Error("Invalid compatibility matrix cell");
+      cell.addEventListener("click", () => {
+        product.selectedIndex = Math.floor(index / platform.options.length);
+        platform.selectedIndex = index % platform.options.length;
+        update();
+        disclosure.open = true;
+        const summary = disclosure.querySelector("summary");
+        if (!summary) throw new Error("Compatibility details are missing their summary");
+        summary.focus({ preventScroll: true });
+        disclosure.scrollIntoView({ block: "start" });
+      });
+    }
+    product.addEventListener("change", update);
+    platform.addEventListener("change", update);
+    update();
+  }
+
+  const api = root.querySelector(".integratedUnit #apiCompare");
+  if (api) {
+    const method = root.querySelector(".integratedUnit #apiMethod612");
+    const gap = root.querySelector(".integratedUnit #apiGap612");
+    const mode = api.querySelector(".mode"), middle = api.querySelector(".middle"), why = api.querySelector(".why");
+    const comparisons = topic.transport_comparison;
+    if (!method || !gap || !mode || !middle || !why || !Array.isArray(comparisons)) {
+      throw new Error("Incomplete integrated article API comparison");
+    }
+    const update = () => {
+      const entry = comparisons[method.selectedIndex];
+      if (!Array.isArray(entry) || entry.length !== 2) throw new Error("Invalid API comparison selection");
+      mode.textContent = entry[0];
+      middle.textContent = gap.checked ? "Missing" : "ON";
+      why.textContent = gap.checked ? entry[1] : "All three reports reach the receiver in this simulation.";
+    };
+    method.addEventListener("change", update);
+    gap.addEventListener("change", update);
+    update();
+  }
+
+  const calculator = root.querySelector(".integratedUnit #calc613");
+  if (calculator) {
+    const inputs = [...calculator.querySelectorAll("input")];
+    const output = calculator.querySelector("output");
+    if (inputs.length !== 4 || !output) throw new Error("Incomplete integrated article plug calculator");
+    const update = () => {
+      const [start, end, hours, rate] = inputs.map((input) => input.valueAsNumber);
+      output.textContent = ![start, end, hours, rate].every(Number.isFinite) || Math.min(start, end, rate) < 0 || hours <= 0
+        ? "Enter non-negative values and a positive duration."
+        : end < start ? "Counter decreased. Check for a reset or another plug."
+        : `${((end - start) / 1000).toFixed(3)} kWh · ${((end - start) / hours).toFixed(1)} W average · €${((end - start) * rate / 1000).toFixed(3)}`;
+    };
+    calculator.addEventListener("input", update);
+    update();
+  }
+}
+
 export function seriesMarkup(topic, wrapSimulation = true) {
   const table = topic.reference_table;
   const reference = table ? `<div class="atlasWorkflow"><table><caption>${esc(table.title)}</caption><thead><tr>${

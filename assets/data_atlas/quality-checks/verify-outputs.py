@@ -201,7 +201,7 @@ def check(page, base, entries, cached):
             continue;
           }
           const values=[...panel.querySelectorAll('tbody tr')].map(tr=>[...tr.cells].map(td=>td.textContent));
-          if(JSON.stringify(values)!==JSON.stringify(entry.testTables[0].values.map(row=>row.map(String)))) throw Error(entry.title+' '+panel.textContent.slice(0,120));
+          if(JSON.stringify(values)!==JSON.stringify(entry.testTables[0].values.map(row=>row.map(value=>String(value??"NULL"))))) throw Error(entry.title+' '+panel.textContent.slice(0,120));
         } else if (entry.saved_text && panel.textContent.trimEnd() !== entry.saved_text) throw Error(entry.title);
         for (const image of images) await image.decode();
         const editor = box.querySelector(".atlas-code-editor");

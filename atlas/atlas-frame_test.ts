@@ -523,7 +523,7 @@ Deno.test("integrated atlas keeps topic navigation and browser history in sync",
 });
 
 Deno.test("catalogue explanations are rendered", async () => {
-  type Topic = { id: string; name: string; path?: string; explanation?: { summary: string; paragraphs: string[] }; seo?: { title: string; description: string } };
+  type Topic = { id: string; name: string; path?: string; integrated_article?: boolean; explanation?: { summary: string; paragraphs: string[] }; seo?: { title: string; description: string } };
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; further?: Topic; infographics?: Topic[]; groups?: Group[] };
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } =
@@ -539,11 +539,13 @@ Deno.test("catalogue explanations are rendered", async () => {
     ]),
   ];
   const graphics = topics.filter((topic) => topic.path);
-  if (!graphics.length || graphics.some((topic) =>
-    typeof topic.explanation?.summary !== "string" || !Array.isArray(topic.explanation.paragraphs) ||
-    (!topic.explanation.summary.trim() && !topic.explanation.paragraphs.some((paragraph) => paragraph.trim())) ||
-    !topic.seo?.title || !topic.seo.description)) {
-    throw new Error("A catalogue graphic is missing its explanation or search metadata");
+  const missing = graphics.filter((topic) =>
+    !topic.seo?.title || !topic.seo.description ||
+    (!(topic.integrated_article && !topic.explanation) &&
+      (typeof topic.explanation?.summary !== "string" || !Array.isArray(topic.explanation.paragraphs) ||
+       (!topic.explanation.summary.trim() && !topic.explanation.paragraphs.some((paragraph) => paragraph.trim())))));
+  if (!graphics.length || missing.length) {
+    throw new Error(`Catalogue graphics missing explanation or search metadata: ${missing.map((topic) => `${topic.id} (integrated=${topic.integrated_article === true})`).join(", ")}`);
   }
   const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
   const functions = ["notesFor", "linkedProse", "explanation"].map((name) => {
@@ -889,7 +891,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const exampleLinks = () => "", targetLink = () => "", gallerySlot = () => "", galleryOwner = null;
     const browserAction = () => "";
     const supplements = () => "", additionalDemoLinks = () => "";
-    const stepMap = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
+    const stepMap = new Map(), sectionOwners = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
   `)() as {

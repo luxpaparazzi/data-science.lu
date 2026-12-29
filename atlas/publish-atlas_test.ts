@@ -15,9 +15,6 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       `${root}/assets/data_atlas/atlas-reader.css`);
     await Deno.copyFile(new URL("../assets/data_atlas/index.html", import.meta.url),
       `${root}/assets/data_atlas/index.html`);
-    await Deno.mkdir(`${root}/assets/data_atlas/metadata`, { recursive: true });
-    await Deno.copyFile(new URL("../assets/data_atlas/metadata/sitemap-atlas.xml", import.meta.url),
-      `${root}/assets/data_atlas/metadata/sitemap-atlas.xml`);
     const source = JSON.parse(await Deno.readTextFile(catalog));
     const populationDemo = source.demo_pages.find((page: { id: string }) => page.id === "luxembourg_population");
     if (!populationDemo) throw new Error("Missing Luxembourg population demo fixture");
@@ -59,6 +56,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/assets/data_atlas/metadata/heads/publishing-overview.html", "generated head");
     await write("_site/assets/data_atlas/templates/full-demo/index.html", "template");
     await write("_site/assets/data_atlas/website-changes/README.md", "integration source");
+    await write("_site/assets/data_atlas/demos/index.html", "stale private demo directory");
     await write("_site/assets/data_atlas/blog.html", "supplier blog");
     await write("_site/assets/data_atlas/blog.css", "supplier blog styles");
     await write("_site/assets/data_atlas/blog.js", "supplier blog script");
@@ -109,6 +107,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       `${root}/_site/assets/data_atlas/demos/self-service-bi/demo.js`,
     );
     await write("_site/assets/data_atlas/infographics.json", JSON.stringify(source));
+    const privateDemo = source.demo_pages.find((page: { publication_status?: string }) =>
+      page.publication_status === "private_evaluation");
+    if (!privateDemo) throw new Error("Missing private demo fixture");
+    await write(`_site/assets/data_atlas/${privateDemo.source_path}`, "stale private guest");
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
     await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
@@ -215,9 +217,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       <url><loc>https://www.data-science.lu/demos/business_intelligence/index.html</loc></url>
       <url><loc>https://www.data-science.lu/fr/demos/business_intelligence/index.html</loc></url>
       <url><loc>https://www.data-science.lu/de/demos/business_intelligence/index.html</loc></url>
-      <url><loc>https://www.data-science.lu/demos/machine_learning/index.html</loc></url>
-      <url><loc>https://www.data-science.lu/demos/self-service-bi/index.html</loc></url>
-      <url><loc>https://www.data-science.lu/studies/luxembourg-population/index.html</loc></url>
+      ${[...source.demo_pages, ...source.study_pages]
+        .filter((page: { public_path: string }) => page.public_path !== "/demos/business_intelligence/")
+        .map((page: { public_path: string }) =>
+          `<url><loc>https://www.data-science.lu${page.public_path}index.html</loc></url>`).join("\n")}
+      <url><loc>https://www.data-science.lu${privateDemo.public_path.slice(0, -1)}</loc></url>
       <url><loc>https://www.data-science.lu/demos/index.html</loc></url>
       <url><loc>https://www.data-science.lu/studies/index.html</loc></url>
       <url><loc>https://www.data-science.lu/atlas-topics.html</loc></url>
@@ -256,7 +260,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         (await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes("/studies/smart-building/")) {
       throw new Error("Smart Building must redirect to the current sensor topic and leave the sitemap");
     }
-    for (const page of [...source.demo_pages, ...source.study_pages]) {
+    for (const page of [...source.demo_pages, ...source.study_pages].filter((item) =>
+      item.publication_status !== "private_evaluation")) {
       const html = await Deno.readTextFile(`${root}/_site${page.public_path}index.html`);
       const canonical = `https://www.data-science.lu${page.public_path}`;
       const platforms = JSON.stringify(page.sharing.platforms).replaceAll("&", "&amp;").replaceAll('"', "&quot;")
@@ -297,6 +302,32 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       }
     }
 
+    const publishedCatalog = await Deno.readTextFile(`${root}/_site/assets/data_atlas/infographics.json`);
+    if (publishedCatalog.includes(privateDemo.id) || publishedCatalog.includes(privateDemo.source_path) ||
+        publishedCatalog.includes(privateDemo.public_path)) {
+      throw new Error("The published catalogue must exclude private demo references");
+    }
+    if ((await Deno.readTextFile(`${root}/_site/sitemap.xml`)).includes(privateDemo.public_path.slice(0, -1)) ||
+        (await Deno.readTextFile(`${root}/_site/search.json`)).includes(privateDemo.public_path.slice(1))) {
+      throw new Error("Private demos must not appear in sitemap or search");
+    }
+    try {
+      await Deno.stat(`${root}/_site/assets/data_atlas/${privateDemo.source_path}`);
+      throw new Error("A stale private guest remains in publication output");
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+    try {
+      await Deno.stat(`${root}/_site${privateDemo.public_path}index.html`);
+      throw new Error("A stale private demo route remains in publication output");
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+    const demosRedirect = await Deno.readTextFile(`${root}/_site/assets/data_atlas/demos/index.html`);
+    if (!demosRedirect.includes('location.replace("/demos/"+location.search+location.hash)') ||
+        demosRedirect.includes("private demo")) {
+      throw new Error("The supplied demos directory must redirect without retaining private entries");
+    }
     const readerRedirect = await Deno.readTextFile(`${root}/_site/assets/data_atlas/index.html`);
     const readerScript = readerRedirect.match(/<script>([\s\S]*?)<\/script>/)?.[1];
     const readerLocation = { search: "?source=bookmark", hash: "#measure_additivity", target: "",
@@ -613,8 +644,17 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           !share.includes('<nav aria-label="Breadcrumb">') || !share.includes('<html lang="en-GB">')) {
         throw new Error(`Incorrect structured data or breadcrumbs for ${topic.id}`);
       }
-      if (topic.path && !JSON.stringify(structured).includes(`https://www.data-science.lu/data-atlas/${topic.path}`)) {
-        throw new Error(`Incorrect structured graphic URL for ${topic.id}`);
+      const sourceImages = structuredClone(sourcePage.hasPart);
+      for (const image of sourceImages ?? []) {
+        const graphic = image.contentUrl === `https://www.data-science.lu/data-atlas/${topic.path}` ? topic :
+          image.contentUrl === `https://www.data-science.lu/data-atlas/${topic.portrait?.path}` ? topic.portrait : undefined;
+        if (graphic) {
+          image.width = graphic.width;
+          image.height = graphic.height;
+        }
+      }
+      if (JSON.stringify(webPage.hasPart) !== JSON.stringify(sourceImages)) {
+        throw new Error(`Incorrect structured graphic metadata for ${topic.id}`);
       }
       for (const item of topic.gap?.topics ?? []) {
         if (!share.includes(escape(item.title)) || !share.includes(escape(item.body))) {
@@ -709,8 +749,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
         throw new Error(`Topic missing or duplicated in sitemap: ${topic.id}`);
       }
       const entry = sitemap.match(new RegExp(`<url><loc>https://www\\.data-science\\.lu${topic.share.url_path}</loc>(.*?)</url>`))?.[1];
-      if (!entry?.includes(`<image:image><image:loc>${topic.pinterest.image_url}</image:loc></image:image>`)) {
-        throw new Error(`Missing sitemap image for ${topic.id}`);
+      if (entry === undefined) throw new Error(`Missing sitemap entry for ${topic.id}`);
+      const images = [...entry.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g)]
+        .map((match) => match[1]);
+      if (JSON.stringify(images) !== JSON.stringify([topic.pinterest.image_url])) {
+        throw new Error(`Incorrect sitemap images for ${topic.id}: ${images.join(", ")}`);
       }
       const modified = topic.editorial.sitemap_lastmod_on === undefined
         ? topic.editorial.last_major_update_on ?? undefined : topic.editorial.sitemap_lastmod_on ?? undefined;
@@ -779,6 +822,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("Atlas search entries are missing or duplicated");
     }
     for (const topic of topics) {
+      const entry = search.find((item: { href: string }) => item.href === topic.share.url_path.slice(1));
+      const title = topic.seo.title.replace(/ \| (?:The Data Atlas|Data-Science\.lu)$/, "");
+      if (entry?.title !== title || !entry.text.includes(topic.seo.h1)) {
+        throw new Error(`Incorrect search title or heading for ${topic.id}`);
+      }
       if (republishedSitemap.split(`<loc>https://www.data-science.lu${topic.share.url_path}</loc>`).length !== 2) {
         throw new Error(`Republishing duplicated or removed topic ${topic.id}`);
       }

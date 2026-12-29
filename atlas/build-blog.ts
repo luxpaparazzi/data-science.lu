@@ -1,9 +1,9 @@
-import { catalogTopics } from "./catalog-topics.ts";
+import { atlasDisplayTitle, catalogTopics } from "./catalog-topics.ts";
 
 type Topic = {
   id: string;
   blog_category: string;
-  seo: { h1: string; primary_topic: string; keywords: string[] };
+  seo: { title: string; primary_topic: string; keywords: string[] };
   pinterest: { image_path: string; image_alt: string };
   share: { url: string; url_path: string; hashtags: string[] };
   editorial: {
@@ -17,7 +17,7 @@ type Topic = {
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const policy = catalog.blog_policy;
-if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.h1", "editorial.blog_excerpt"]) ||
+if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.title", "editorial.blog_excerpt"]) ||
     policy.card.max_keywords !== 0 || policy.card.max_hashtags !== 0 ||
     policy.card.show_image !== false || policy.card.show_status !== false ||
     JSON.stringify(policy.include_statuses) !== JSON.stringify(["new", "updated"])) {
@@ -31,14 +31,12 @@ for (const topic of topics) {
     throw new Error(`Invalid Atlas blog status for ${id}`);
   }
   if (!policy.include_statuses.includes(editorial.blog_status)) continue;
-  const date = editorial?.sitemap_lastmod_on
-    ?? editorial?.last_major_update_on
-    ?? editorial?.created_on;
+  const date = editorial?.last_major_update_on ?? editorial?.created_on;
   const validStrings = (items: unknown) => Array.isArray(items) && items.length > 0 &&
     items.every((value) => typeof value === "string" && value.trim());
   if (!/^[a-z0-9_-]+$/.test(id) || share?.url_path !== `/data-atlas/${id}/` ||
       share.url !== `https://www.data-science.lu${share.url_path}` ||
-      !topic.blog_category?.trim() || !seo?.h1?.trim() || !seo.primary_topic?.trim() ||
+      !topic.blog_category?.trim() || !seo?.title?.trim() || !seo.primary_topic?.trim() ||
       !/^png\/[a-z0-9_-]+_pinterest\.png$/.test(pinterest?.image_path ?? "") ||
       !pinterest?.image_alt?.trim() ||
       !validStrings(seo.keywords) ||
@@ -52,7 +50,7 @@ for (const topic of topics) {
     throw new Error(`Invalid Atlas blog image for ${id}`);
   }
   entries.push({
-    title: seo.h1, path: share.url_path, date, description: editorial.blog_excerpt,
+    title: atlasDisplayTitle(seo.title), path: share.url_path, date, description: editorial.blog_excerpt,
     "atlas-date-label": editorial.date_label,
     "atlas-image": `/data-atlas/${pinterest.image_path}`, "atlas-image-alt": pinterest.image_alt,
     categories: [topic.blog_category],

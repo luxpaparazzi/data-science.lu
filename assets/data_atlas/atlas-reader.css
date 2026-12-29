@@ -1206,3 +1206,35 @@ atlas-plot-gallery:focus-visible{outline:2px solid #00766c;outline-offset:1px}
 #content .projectSamples .fold>summary:hover{background:#dceef0}
 #content .shareImages{position:relative;float:right;margin:.35rem;background:#fff;color:#075d58;padding:.25rem .7rem;border-radius:.5rem;cursor:pointer;z-index:2}
 #content .shareImages a{display:block;color:#075d58;text-decoration:underline}
+
+/* Private reader – technical articles */
+.integratedUnit{container-type:inline-size;min-width:0;overflow-wrap:anywhere}
+.integratedUnit .sr6{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.integratedUnit :is(.scroll,.tableWrap,.matrix,.tablewrap){overflow:auto;max-width:100%}
+.integratedUnit :is(pre,table){max-width:100%;overflow:auto}
+.integratedUnit table{border-collapse:collapse;font-size:.95em}
+.integratedUnit :is(td,th){border:1px solid #b5cdd1;text-align:left;vertical-align:top;padding:.55em}
+.integratedUnit th{background:#e2f1f1}
+.integratedUnit :is(.get52,.path5,.calc613,.guide62,.line71,.articleExample,.articleInputs,.apiCompare){border:1px solid #bdd4d6;background:#fff;margin:.8rem 0;padding:.85rem;border-radius:.65rem}
+.integratedUnit :is(select,input,button){max-width:100%;font:inherit}
+.integratedUnit :is(.c62,#routebuttons button){background:#fff;border:1px solid #7fa8aa;padding:.5rem;border-radius:.4rem;color:#134c53;cursor:pointer}
+.integratedUnit :is(.c62,#routebuttons button)[aria-pressed=true]{background:#006c64;color:white}
+.integratedUnit [hidden]{display:none!important}
+.integratedUnit figure{margin:.75rem 0}
+.integratedUnit :is(figure svg,img,.review83 svg){max-width:100%;height:auto}
+.integratedUnit .review83 svg{display:block;width:100%}
+.integratedUnit .review83 .small83{display:none}
+.integratedUnit figcaption,.integratedUnit .source612{font-size:.92em;color:#364f5c}
+.integratedUnit summary{cursor:pointer}
+.integratedUnit .ref610{font-size:.8em;white-space:nowrap}
+.integratedUnit .external6{overflow-wrap:anywhere}
+.integratedUnit .outside6{font-size:.8em}
+.integratedUnit .topic8 .inner{margin:0;padding:0}
+.integratedUnit :is(.source612,.shops){margin:.65rem 0}
+@container(max-width:680px){
+.integratedUnit .review83 .land83{display:none}
+.integratedUnit .review83 .small83{display:block}
+.integratedUnit table{display:block;overflow:auto;word-break:normal;overflow-wrap:normal}
+.integratedUnit :is(td,th){min-width:7rem}
+}
+.integratedUnit{overflow-x:auto}.integratedUnit .articleInputs pre{white-space:pre-wrap}

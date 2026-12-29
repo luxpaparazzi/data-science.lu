@@ -1,8 +1,0 @@
-<h1>Recurrent Neural Networks</h1>
-
-<p>Two identical observations can produce different predictions if they follow different sequences. The stored state determines which earlier information still influences the result.</p>
-<p>The first input contributes 1, then 0.5, then 0.25 to the forward state. The backward gradient describes how sensitive a later state is to a change in an earlier one. In this linear update both use the same multiplier, 0.5 per step. After three steps the sensitivity is 0.125.</p>
-<p>Real networks learn these updates. Gated units can retain signals for longer, while attention can connect distant positions directly.</p>
-<p>When forecasting, end each <a href="https://www.data-science.lu/data-atlas/sequence_forecasting/">input window</a> at the latest observation available when the forecast is made.</p>
-<p>Start at zero and add each new input to half the previous state. The sequence 1, 0, 0 ends at 0.25, while 0, 1, 0 ends at 0.5. Both sequences end with zero as input, but the later arrival of the 1 leaves a stronger trace.</p>
-

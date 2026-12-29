@@ -1,6 +1,0 @@
-<h1>Data Warehouses, Data Lakes and Lakehouses</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
-<p><a href="https://www.data-science.lu/data-atlas/oltp_vs_olap/">OLTP and OLAP</a> describe the work being done. A warehouse, lake or lakehouse describes how data for analysis is stored and managed.</p>
-<p>These designs can coexist. Files can land in a lake before selected records are <a href="https://www.data-science.lu/data-atlas/etl_elt_data_pipelines/">loaded into a warehouse</a>. A lakehouse can expose versioned tables directly over the files. A separate analytical copy is only as current as its last successful refresh.</p>
-<p>A hospital keeps both the original discharge file and its replacement for audit. A warehouse can update the matching row, a lake reader can select the replacement file and a lakehouse reader can select the corrected table version. Reading both files together would count a single discharge twice.</p>
-

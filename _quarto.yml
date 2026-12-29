@@ -44,7 +44,16 @@ project:
     - assets/data_atlas/data-preparation-graphs
     - assets/data_atlas/data-science-graphs
     - assets/data_atlas/data-visualization-graphs
-    - assets/data_atlas/demos
+    - assets/data_atlas/demos/business_intelligence
+    - assets/data_atlas/demos/commuting-map
+    - assets/data_atlas/demos/compose-generator
+    - assets/data_atlas/demos/directional-flows
+    - assets/data_atlas/demos/luxembourg-population
+    - assets/data_atlas/demos/luxembourg-population-ds-ml
+    - assets/data_atlas/demos/machine_learning
+    - assets/data_atlas/demos/self-service-bi
+    - assets/data_atlas/demos/sqlrooms
+    - assets/data_atlas/demos/luxembourg-population.html
     - assets/data_atlas/duckdb
     - assets/data_atlas/fundamentals-graphs
     - assets/data_atlas/machine-learning-graphs
@@ -66,8 +75,6 @@ project:
     - assets/data_atlas/data_disciplines.svg
     - assets/data_atlas/Data_Atlas_Print.pdf
     - assets/data_atlas/infograph.css
-    # Temporary compatibility dependency: the site reader consumes the catalogue.
-    - assets/data_atlas/infographics.json
     - assets/social
     - BingSiteAuth.xml
     - ads.txt

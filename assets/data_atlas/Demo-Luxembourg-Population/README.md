@@ -1,6 +1,6 @@
 # Luxembourg Population
 
-Open **Code and results** for the fixed examples. The inputs stay fixed when the full report changes. **Full report** keeps the selection when you open **Code editor**, **Report SQL** or **Source files**. The report controls can cover a different scope from the national map.
+Open **Code and results** to compare a calculation with its report. In the Quarto BI view use **Jump to section** above the workspace to align ranking or municipality details with Python. **Full report** keeps the selection when you open **Code editor**, **Report SQL** or **Source files**. The report controls can cover a different scope from the national map.
 
 The script build-sections.py builds the saved SQL rows with SQLite using the published values. Browser checks run the same four queries on Parquet in DuckDB-Wasm. The two JavaScript methods share the calculation functions. Use Copy complete example to include the data and helpers. For DS/ML, separate the 2026 error over 100 forecasts from 300 test outcomes over 2024–26.
 
@@ -8,7 +8,7 @@ For the additional release checks, set CHROMIUM and CHROMIUM_PATH to the Chromiu
 
 ## Quarto publication
 
-Python computes BI indicators and rankings, DS/ML scores, residuals, cluster summaries and all 18 alert thresholds, plus the maps in both reports. JS selects, formats and draws saved results. New options require a Python rebuild. Keep both QMD sources, indicators.py, ds/evaluation.py, quarto_metrics.py, the publishers and the shared dashboard in sync. From Demo-Luxembourg-Population run `python -B publish-density.py` and `python -B verify-rebuild.py --check-shipped` for source changes. The supplied HTML is ready to serve.
+Python computes BI indicators and rankings, DS/ML scores, residuals, cluster summaries and all 18 alert thresholds, plus the maps in both reports. JS selects, formats and draws saved results. New published options require a rebuild. For a temporary calculation over HTTP, choose Edit Python, edit the BI ranking limits or the ML score calculation and press Run. A worker runs the supplied source and data locally. Reset restores the saved tables. Edit report layout opens an isolated HTML, CSS and JavaScript preview with saved data. Neither action recompiles Quarto, changes the narrative or retrains a model. Keep both QMD sources, indicators.py, ds/evaluation.py, quarto_metrics.py, the publishers and the shared dashboard in sync. From Demo-Luxembourg-Population run `python -B publish-density.py` and `python -B verify-rebuild.py --check-shipped` for source changes. The supplied HTML is ready to serve.
 
 Keep the method explanation in the outer demo page. Show saved rows for 05 before activation. Publish all 35 source previews with the regenerated reports and refresh the browser cache. Verify the DS/ML 15% threshold and the BI map for a matching year and municipality.
 

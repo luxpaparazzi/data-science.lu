@@ -794,3 +794,20 @@ header .wrap { padding-block: 3px; }
 #demoRail #match:not([hidden]){flex-direction:column;align-items:stretch}
 #demoRail #match button{white-space:normal}
 #demoRail #railEnd{padding-bottom:6px}
+
+.demoShell main #match:not([hidden]){display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border-bottom:1px solid #b4ced1;color:#14384c}
+.demoShell main #match label{font-weight:600;min-width:0}
+.demoShell main #match select,.demoShell main #match button,.calculationPanel button{max-width:100%;padding:.4rem .65rem;background:white;color:#0f4653;border:1px solid #88a6ab;border-radius:.35rem;font:inherit;cursor:pointer}
+.demoShell main #match output{color:#184459;overflow-wrap:anywhere}
+.calculationPanel{padding:.75rem;background:#fff;color:#123447}
+.calculationPanel textarea{display:block;width:100%;height:28vh;min-height:140px;font:14px/1.5 monospace;padding:.6rem;background:#f7fbfc;color:#16354c;margin:.6rem 0;white-space:pre}
+.calculationPanel label{font-weight:bold}.calculationPanel p{margin:.25rem 0}
+.calculationPanel #runPython{background:#006b60;color:white}
+.webDraft{width:96vw;height:93dvh;padding:1rem;background:#fff;color:#14384c;border:1px solid #6a9b9d;border-radius:.7rem}
+.webDraft[open]{display:flex;flex-direction:column}
+.webDraft::backdrop{background:#102e40aa}
+.webDraft :is(select,button){padding:.4rem;background:#eef7f7;color:#123447;border:1px solid #7d999d;border-radius:.4rem}
+.webDraft .draftPanes{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;min-height:0;flex:1}
+.webDraft :is(textarea,iframe){min-width:0;width:100%;height:100%;background:#fff;color:#123447;border:1px solid #a6c1ca}
+.webDraft textarea{font:14px/1.5 monospace;padding:.6rem;resize:none}
+@media(max-width:850px){.webDraft .draftPanes{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}

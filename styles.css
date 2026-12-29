@@ -1750,7 +1750,7 @@ body.home-landing #quarto-content {
 }
 
 .navy-home-head h1 {
-	font-size: clamp(1.5rem, 4.35vw, 3rem);
+	font-size: clamp(1.5rem, min(4.35vw, 5.5dvh), 3rem);
 	font-weight: 800;
 	line-height: 1.08;
 	margin: 0;
@@ -1771,7 +1771,7 @@ body.home-landing #quarto-content {
 	color: var(--navy-muted);
 	font-size: clamp(.9rem, 1.8vw, 1.1rem);
 	font-style: italic;
-	margin: 12px 0 0;
+	margin: clamp(0.25rem, 1dvh, 0.75rem) 0 0;
 }
 
 .navy-disciplines {
@@ -1779,7 +1779,7 @@ body.home-landing #quarto-content {
 	flex: 1 0 auto;
 	gap: min(18px, 2.56dvh, 1.3vw);
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin: clamp(12px, 4.3dvh, 32px) auto 0;
+	margin: clamp(0.75rem, 2dvh, 2rem) auto 0;
 	width: var(--home-content-width);
 }
 
@@ -1816,7 +1816,7 @@ body.home-landing #quarto-content {
 	display: block;
 	margin-bottom: clamp(5px, 1dvh, 11px);
 	/* Leave room for the heading and navigation on shorter screens. */
-	max-width: clamp(17dvh, calc(50dvh - 16rem), 30dvh);
+	max-width: clamp(14dvh, calc(50dvh - 16rem), 30dvh);
 	padding: 0;
 	width: 90%;
 }
@@ -1850,7 +1850,7 @@ body.home-landing #quarto-content {
 	color: var(--navy-teal);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-	margin: clamp(30px, 5.7dvh, 51px) auto 28px;
+	margin: clamp(1.5rem, 4.35dvh, 3.1875rem) auto clamp(0.75rem, 2.4dvh, 1.75rem);
 	position: relative;
 	text-align: center;
 	text-decoration: none;
@@ -1920,7 +1920,7 @@ body.home-landing #quarto-content {
 	border-bottom: 3px solid var(--navy-mint);
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	min-height: clamp(69px, 11.4dvh, 98px);
+	min-height: clamp(3.75rem, 9.5dvh, 6.125rem);
 	padding-inline: max(1rem, calc((100% - var(--home-content-width)) / 2));
 }
 
@@ -1934,9 +1934,9 @@ body.home-landing #quarto-content {
 }
 
 .navy-atlas-band svg {
-	flex: 0 0 min(8.65vw, 99px);
+	flex: 0 0 min(8.65vw, 10dvh, 99px);
 	height: auto;
-	width: min(8.65vw, 99px);
+	width: min(8.65vw, 10dvh, 99px);
 }
 
 .navy-atlas-band strong {
@@ -2025,7 +2025,7 @@ body.home-landing #quarto-content {
 	display: flex;
 	gap: 14px;
 	justify-content: center;
-	min-height: clamp(57px, 9.4dvh, 84px);
+	min-height: clamp(3.25rem, 8.5dvh, 5.25rem);
 	padding: 6px 32px;
 	text-decoration: none;
 }
@@ -2043,11 +2043,11 @@ body.home-landing #quarto-content {
 
 .navy-shortcuts svg {
 	fill: none;
-	flex: 0 0 min(7vw, 80px);
+	flex: 0 0 min(7vw, 8dvh, 80px);
 	height: auto;
 	stroke: currentColor;
 	stroke-width: 2;
-	width: min(7vw, 80px);
+	width: min(7vw, 8dvh, 80px);
 }
 
 .navy-shortcuts strong {

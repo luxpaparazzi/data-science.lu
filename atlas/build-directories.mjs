@@ -25,6 +25,15 @@ function validateSourcePath(path, id, field, assetExists) {
   }
 }
 
+function imageDimensions(image, id) {
+  const width = image?.width ?? image?.image_width;
+  const height = image?.height ?? image?.image_height;
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
+    throw new Error(`Invalid catalogue record ${id}: open_graph dimensions`);
+  }
+  return { width, height };
+}
+
 function replaceMarkedRegion(template, group, begin, end, content) {
   if (template.split(begin).length !== 2 || template.split(end).length !== 2) {
     throw new Error(`Expected one ${begin} and ${end} marker in ${group}/index.qmd`);
@@ -57,7 +66,7 @@ function renderDirectoryTemplate(template, group, overview, cards) {
   );
 }
 
-export function buildDirectories(atlas, config, assetExists, templates = {}) {
+export function buildDirectories(atlas, config, assetExists, templates = {}, { includePrivate = false } = {}) {
   if (!Array.isArray(atlas.site_tools_menu) || !atlas.site_tools_menu.length) {
     throw new Error("Missing catalogue site_tools_menu");
   }
@@ -136,10 +145,7 @@ export function buildDirectories(atlas, config, assetExists, templates = {}) {
       requiredString(item.directory_description, id, "directory_description");
       validateSourcePath(item.open_graph?.image_path, id, "open_graph.image_path", assetExists);
       requiredString(item.open_graph?.image_alt, id, "open_graph.image_alt");
-      if (!Number.isInteger(item.open_graph?.width) || !Number.isInteger(item.open_graph?.height) ||
-          item.open_graph.width <= 0 || item.open_graph.height <= 0) {
-        throw new Error(`Invalid catalogue record ${id}: open_graph.width/height`);
-      }
+      imageDimensions(item.open_graph, id);
       if (item.dataset_note !== undefined) requiredString(item.dataset_note, id, "dataset_note");
     }
   }
@@ -167,9 +173,11 @@ export function buildDirectories(atlas, config, assetExists, templates = {}) {
   let menu = "";
   for (const group of directoryGroups) {
     const overview = overviews[group.name];
-    const items = records[group.name];
+    const items = records[group.name].filter((item) =>
+      includePrivate || item.publication_status !== "private_evaluation");
     const cards = items.map((item) => {
-      return `<a href="${escapeHtml(item.public_path)}" data-id="${escapeHtml(item.id)}"><img loading="lazy" decoding="async" src="/assets/data_atlas/${escapeHtml(item.open_graph.image_path)}" alt="${escapeHtml(item.open_graph.image_alt)}" width="${item.open_graph.width}" height="${item.open_graph.height}"><h2>${escapeHtml(item.menu_title || item.name)}</h2><p>${escapeHtml(item.directory_description)}</p>${item.dataset_note ? `<small>${escapeHtml(item.dataset_note)}</small>` : ""}</a>`;
+      const { width, height } = imageDimensions(item.open_graph, item.id);
+      return `<a href="${escapeHtml(item.public_path)}" data-id="${escapeHtml(item.id)}"><img loading="lazy" decoding="async" src="/assets/data_atlas/${escapeHtml(item.open_graph.image_path)}" alt="${escapeHtml(item.open_graph.image_alt)}" width="${width}" height="${height}"><h2>${escapeHtml(item.menu_title || item.name)}</h2><p>${escapeHtml(item.directory_description)}</p>${item.dataset_note ? `<small>${escapeHtml(item.dataset_note)}</small>` : ""}</a>`;
     }).join("\n");
     if (!cards) throw new Error(`Empty ${overview.title}`);
     const template = templates[group.name] ?? readFileSync(`${group.name}/index.qmd`, "utf8");

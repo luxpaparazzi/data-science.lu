@@ -1,9 +1,0 @@
-<h1>Relationships and Cardinality</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
-<p>Count distinct identifiers when counting entities. For shared amounts, check that allocation weights sum to one per record.</p>
-<p>Compare totals before and after the join to spot <a href="https://www.data-science.lu/data-atlas/measure_additivity/">double counting</a>.</p>
-<p>A bridge table records each valid pair in a many-to-many relationship.</p>
-<p>When queries follow chains of relationships, a <a href="https://www.data-science.lu/data-atlas/data-modelling-further/#data-modelling-further--graph-data-modelling">graph model</a> can make each connection explicit.</p>
-
-<p class="problemLead">A €300 monitor sale qualifies for Spring and Loyalty, while a €100 keyboard sale qualifies only for Loyalty.</p><details class="caseFold"><summary>Numerical example · Counting orders and allocating revenue across offers</summary><p>Eligible sales total €300 for Spring and €400 for Loyalty, although customers spent just €400.</p><p>If the shop splits shared credit equally, Spring gets €150 and Loyalty gets €250, preserving total revenue.</p></details>
-<p class="demoContext">The <a href="https://www.data-science.lu/demos/business_intelligence/?exercise=9#analyse">area code lookup</a> needs one match per code to avoid multiplying population records.</p>

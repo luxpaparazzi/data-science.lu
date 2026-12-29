@@ -1,8 +1,0 @@
-<h1>Business Intelligence Technology Stack</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-23">23.12.2026</time></small>
-<p>If a report looks wrong, trace the request backwards. Check the filter, the <a href="https://www.data-science.lu/data-atlas/business_intelligence_introduction/">measure definition</a> and the <a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">last successful data load</a>.</p>
-<p>Compare the times for source preparation, model refresh, report rendering and delivery to locate the delay.</p>
-<p><a href="https://www.data-science.lu/data-atlas/business-intelligence-further/#business-intelligence-further--bi-deployment-pipelines">Deployment pipelines</a> separate testing a report from releasing it.</p>
-<p>In Power BI, one change to a shared measure can change several reports. Checking downstream reports before publishing exposes unintended changes.</p>
-<p>A reader selects 2026 on a population dashboard, but no canton bars appear. The chart requests 2026 from the database, where the latest successful import ends in 2025. Changing the filter cannot load a new release, so the first place to investigate is the import.</p>
-

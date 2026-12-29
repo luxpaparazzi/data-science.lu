@@ -957,7 +957,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&workPane.hasAttribute('data-max')){if(document.fullscreenElement===workPane)document.exitFullscreen().catch(restorePane);else restorePane()}});
 function startSection(previous) {
   if (mode === 'present' && (initial.has('file') || initial.has('section')))
-    preferred = compact.matches ? 'code' : 'both';
+    preferred = compact.matches && !initial.has('section') ? 'code' : 'both';
   else if (!previous && requested === 'examples') preferred = 'both';
   else if (!preferred && (!initial.size || previous || ![...initial.keys()].some(k=>k!=='mode')))
     preferred = 'both';
@@ -1047,7 +1047,139 @@ function showSource(name) {
     $('otherSource').src = folder + file + '.html';
   }
 }
-for (const button of fileButtons) button.onclick = () => showSource(button.dataset.file);
+for (const button of fileButtons) button.onclick = () => {
+  delete $('work').dataset.section;
+  if($('reportSection'))$('reportSection').selectedIndex=-1;
+  showSource(button.dataset.file);
+};
+function webPreview(bar,target){
+  const button=document.createElement('button');
+  button.id='webPreview';button.textContent='Edit report layout';
+  bar.append(button);
+  button.onclick=async()=>{
+    button.disabled=true;
+    const dialog=document.createElement('dialog');
+    dialog.className='webDraft';
+    dialog.setAttribute('aria-label','Report layout preview');
+    dialog.innerHTML='<div><label>Source <select><option>HTML</option><option>CSS</option><option>JavaScript</option></select></label> <button data-apply>Preview</button> <button data-clear>Reset</button> <button data-close>Close</button></div><p role="status">Reading the saved report…</p><div class="draftPanes"><textarea aria-label="Layout source" spellcheck="false"></textarea><iframe sandbox="allow-scripts" title="Isolated report preview"></iframe></div>';
+    document.body.append(dialog);
+    dialog.onclose=()=>{dialog.remove();button.disabled=false};
+    dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+    dialog.showModal();
+    const text=dialog.querySelector('textarea'),view=dialog.querySelector('iframe'),select=dialog.querySelector('select'),note=dialog.querySelector('p');
+    try{
+      const response=await fetch('present.html');
+      if(!response.ok)throw Error('Missing published report');
+      const saved=await response.text();
+      if(!dialog.open)return;
+      const style=saved.match(/<style>([\s\S]*?)<\/style>/);
+      const start=style.index+style[0].length;
+      const end=saved.indexOf('<script',start);
+      const code=saved.match(/<script>([\s\S]*?)<\/script>/);
+      const token='<!-- embedded report data -->';
+      const markup=saved.slice(start,end),data=markup.match(/<div id="snapshot"[^>]*><\/div>/);
+      const original={HTML:data?markup.replace(data[0],token):markup,CSS:style[1],JavaScript:code[1]};
+      let files={...original};
+      const read=()=>{text.value=files[select.value]};
+      text.oninput=()=>{files[select.value]=text.value};
+      select.onchange=read;
+      function preview(){
+        const hash=JSON.stringify(target.location.hash).replaceAll('<','\\u003c');
+        const js=files.JavaScript.replaceAll('location.hash.slice(1)',hash+'.slice(1)').replace(/history\.replaceState\([^;]+;/g,'');
+        const rest=saved.slice(end).replace(code[0],()=>'<script>'+js+'<\/script>').replaceAll('parent.postMessage(', '(() => {})(');
+        const body=data?files.HTML.replace(token,()=>data[0]):files.HTML;
+        note.textContent='Independent preview using saved data. Keep embedded data markers intact. Close discards your layout edits.';
+        view.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; form-action \'none\'; base-uri \'none\'"><style>'+files.CSS+'</style><body>'+body+rest;
+      }
+      dialog.querySelector('[data-apply]').onclick=preview;
+      dialog.querySelector('[data-clear]').onclick=()=>{files={...original};read();preview()};
+      read();preview();
+    }catch(error){note.textContent=error.message}
+  };
+}
+
+let endCalculation;
+function calculationEditor(bar, target) {
+  const name=ds?'evaluation.py':'indicators.py';
+  const open=document.createElement('button');
+  open.textContent='Edit Python';
+  open.id='editPython';
+  open.setAttribute('aria-expanded','false');
+  const panel=document.createElement('section');
+  panel.className='calculationPanel';
+  panel.id='calculationPanel';panel.hidden=true;
+  open.setAttribute('aria-controls',panel.id);
+  panel.innerHTML='<label for="draftPython"></label><p></p><textarea id="draftPython" spellcheck="false" autocapitalize="off"></textarea><button type="button" id="runPython">Run</button> <button type="button" id="resetPython">Reset</button>';
+  const status=document.createElement('output');
+  status.id='pythonState';status.setAttribute('role','status');
+  const draft=panel.querySelector('textarea'),run=panel.querySelector('#runPython'),reset=panel.querySelector('#resetPython');
+  panel.querySelector('label').textContent=name+' · Local draft';
+  panel.querySelector('p').textContent=(ds?'Try rounding mean(errors) to one decimal in period_results.':'Try changing the four [:10] ranking limits to [:5].')+' Run updates the interactive report only. The first run downloads Python. The published files stay unchanged.';
+  bar.append(open,status);bar.after(panel);
+  const controller=new AbortController();
+  let original=null,worker=null,timer,seq=0,applied=false;
+  async function asset(path){
+    const r=await fetch(path,{signal:controller.signal});
+    if(!r.ok)throw Error(path+' returned '+r.status);
+    const text=await r.text();
+    if(/^\s*<(?:!doctype|html)/i.test(text))throw Error('Missing input '+path);
+    return text;
+  }
+  open.onclick=async()=>{
+    panel.hidden=!panel.hidden;
+    open.setAttribute('aria-expanded',String(!panel.hidden));
+    open.textContent=panel.hidden?'Edit Python':'Close editor';
+    if(panel.hidden)return;
+    if(original===null){
+      run.disabled=reset.disabled=draft.disabled=true;
+      try{original=await asset(name);draft.value=original;status.textContent='Saved report';}
+      catch(e){status.textContent=e.message;return}
+      run.disabled=reset.disabled=draft.disabled=false;
+    }
+    draft.focus();
+  };
+  function stop(){
+    ++seq;clearTimeout(timer);worker?.terminate();worker=null;
+    run.disabled=draft.disabled=false;
+  }
+  endCalculation=()=>{stop();controller.abort();panel.remove()};
+  reset.onclick=async()=>{
+    stop();draft.value=original;
+    await target.applyCalculation(null);applied=false;
+    status.textContent='Saved report restored';
+  };
+  draft.oninput=()=>{status.textContent='Draft changed · Run to apply'};
+  run.title='Loads Python in your browser on first use';
+  run.onclick=async()=>{
+    stop();const current=seq;
+    run.disabled=draft.disabled=true;
+    const fail=msg=>{if(current===seq){stop();status.textContent=msg+' · '+(applied?'Previous result retained':'Saved report retained')}};
+    try{
+      status.textContent='Loading report inputs…';
+      const files=ds?['places.json','backtest.json','summary.json']:['municipalities.json','data/rows.json'];
+      const inputs=await Promise.all(files.map(async f=>[f,await asset(f)]));
+      if(current!==seq)return;
+      worker=new Worker((ds?'../':'')+'calculation-worker.js',{type:'module'});
+      status.textContent='Running Python…';
+      timer=setTimeout(()=>fail('Calculation timed out'),90000);
+      worker.onerror=e=>fail(e.message||'Python could not load');
+      worker.onmessage=async({data})=>{
+        if(current!==seq)return;
+        if(data.error)return fail(data.error);
+        try{
+          if(typeof data.result!=='string')throw Error('Missing result');
+          await target.applyCalculation(JSON.parse(data.result));
+          if(current!==seq)return;
+          applied=true;stop();run.removeAttribute('title');
+          status.textContent='Local Python result · Reset restores saved values';
+          if($('work').dataset.view==='code')chooseSection(compact.matches?'result':'both');
+        }catch(e){fail(e.message)}
+      };
+      worker.postMessage({ds,inputs,code:draft.value});
+    }catch(e){fail(e.message)}
+  };
+}
+
 function setupDocuments(download) {
   const notebook = mode === 'analyse',
     left = $('documentSource'),
@@ -1059,6 +1191,7 @@ function setupDocuments(download) {
   left.title = 'present.qmd';
 
   const bar = $('match');
+  if(notebook)$('railEnd').before(bar);else $('work').before(bar);
   bar.replaceChildren();
   let ready = notebook ? 1 : 0;
   async function loaded() {
@@ -1128,35 +1261,37 @@ function setupDocuments(download) {
       });
       const n = Number(initial.get('exercise'));
       if (Number.isInteger(n) && n >= 1 && n <= result.length) step(n - 1);
-    } else if (!ds) {
-      for (const [id, title] of [
-        ['rank', 'Ranking'],
-        ['place', 'Drill-down'],
-      ]) {
-        const jump = button(title, () => {
-          chooseSection(compact.matches ? 'code' : 'both');
+    } else {
+      if(!ds){
+        const label=document.createElement('label');
+        label.textContent='Jump to section ';
+        const select=document.createElement('select');select.id='reportSection';
+        select.add(new Option('Report introduction',''));
+        select.add(new Option('Municipality ranking and filtering','rank'));
+        select.add(new Option('Municipality details and trends','place'));
+        label.append(select);bar.append(label);
+        select.onchange=()=>{
+          const id=select.value;
+          if(!id){
+            showSource('present.qmd');
+            delete $('work').dataset.section;
+            src.defaultView.scrollTo(0,0);res.defaultView.scrollTo(0,0);
+            return;
+          }
+          chooseSection('both');
           showSource('indicators.py');
-          $('otherSource').onload = () => {
-            pair(
-              $('otherSource').contentDocument?.getElementById(id),
-              res.getElementById(
-                id === 'rank'
-                  ? 'interactive-ranking-and-filtering'
-                  : 'municipality-drill-down',
-              ),
-            );
+          $('otherSource').onload=()=>{
+            if(mode!=='present'||select.value!==id)return;
+            pair($('otherSource').contentDocument?.getElementById(id),
+              res.getElementById(id==='rank'?'interactive-ranking-and-filtering':'municipality-drill-down'));
           };
-          $('work').dataset.section = id;
-        });
-        jump.title = 'Show the Python calculation and matching report section';
-        if (initial.get('section') === id) jump.click();
+          $('work').dataset.section=id;
+        };
+        if(['rank','place'].includes(initial.get('section'))){
+          select.value=initial.get('section');select.onchange();
+        }
       }
-      button('Top', () => {
-        showSource('present.qmd');
-        delete $('work').dataset.section;
-        src.defaultView.scrollTo(0, 0);
-        res.defaultView.scrollTo(0, 0);
-      });
+      calculationEditor(bar,right.contentWindow);webPreview(bar,right.contentWindow);
     }
     if (!notebook && initial.has('file') && !initial.has('section'))
       showSource(initial.get('file'));
@@ -1281,6 +1416,7 @@ window.demoShareState = () => {
   return { mode, params: state.toString() };
 };
 function display() {
+  endCalculation?.();endCalculation=null;
   const previous = mode;
   if (previous && previous !== 'analyse') {
     try {

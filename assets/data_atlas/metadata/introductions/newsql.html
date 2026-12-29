@@ -1,8 +1,0 @@
-<h1>NewSQL</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
-<p>A NewSQL database can spread rows across servers while the application still queries one table. A transaction can update several of those rows as a single operation.</p>
-<p>Traditional <a href="https://www.data-science.lu/data-atlas/database_overview/">relational databases</a> also support transactions. NewSQL aims to keep those guarantees as demand grows. Distributed systems such as Spanner and TiDB can coordinate one transaction across several servers.</p>
-<p>The guarantees are often called ACID. Atomicity keeps the changes together. Consistency preserves declared rules. Isolation controls how concurrent transactions interact. Durability keeps committed changes after a failure.</p>
-<p>Some <a href="https://www.data-science.lu/data-atlas/nosql/">NoSQL systems</a> also support transactions. Compare the data model, the operations that must succeed together and the cost of coordinating them.</p>
-<p>A clinic needs a room and a clinician for the same appointment, with their records stored on different servers. If both are free, the transaction reserves both, while a prior booking for the clinician leaves the room free. Saving only the room reservation would block another appointment unnecessarily.</p>
-

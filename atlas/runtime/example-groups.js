@@ -46,7 +46,10 @@ globalThis.AtlasPresentation=(()=>{
    if(typeof t==='string')return escape(t);
    if(t.literal)return '<code>'+escape(t.literal)+'</code>';
    if(t.topic)return anchor(path(t.topic),t.text);
-   return anchor(demo(demos.get(t.demo_id))+t.settings,t.text,true);
+   const page=demos.get(t.demo_id);
+   if(!page)throw new Error('Unknown demo '+t.demo_id);
+   if(page.publication_status==='private_evaluation'&&catalog.sitebuilder_include_private_evaluation!==true)return escape(t.text);
+   return anchor(demo(page)+t.settings,t.text,true);
   }).join('');
   function ending(v,chapter,resources){
    const end=v.chapter_end,f=chapter.formula_summary,items=v.study_topics||v.gap.topics;

@@ -1,9 +1,0 @@
-<h1>OLTP vs. OLAP</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>A cube is optional for OLAP. What makes drilling possible is a hierarchy that connects a total to the groups behind it. The measure stays the same as the level of detail changes.</p>
-<p>To build a cube in SQL Server Analysis Services, <a href="https://www.data-science.lu/data-atlas/dimensional_semantic_data_modelling/">connect a table of events to date and location tables</a>. Define a count of events and a date hierarchy. Deploy and process the model. An Excel PivotTable can then show the count at each level.</p>
-<p>Power BI can offer the same navigation with a tabular model. Put Year, Quarter and Month on the rows of a matrix and a measure in Values. For a direct query, <a href="https://www.data-science.lu/data-atlas/duckdb/">DuckDB</a> can calculate subtotals with GROUP BY ROLLUP.</p>
-<p>One database can handle both workloads. Row storage often suits requests for a complete record. <a href="https://www.data-science.lu/data-atlas/apache_arrow_pyarrow_parquet/">Column storage</a> lets an analytical query scan only the fields it needs. A separate reporting copy can isolate large queries, but changes appear only after a refresh.</p>
-<p>An OLAP cube lets a reader aggregate a measure along several dimensions.</p>
-<p>A ward has 35 January discharges, 40 in February and 44 in March. After a clerk records one more March discharge and the report refreshes, March rises to 45 and the quarter rises from 119 to 120. Adding the 120 to its three months would count every discharge twice.</p>
-

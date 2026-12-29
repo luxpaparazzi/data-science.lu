@@ -1,7 +1,0 @@
-<h1>Machine Learning Technology Stack</h1>
-
-<p>A classification service must apply the same preparation rules as training. Changing the order or scale of the inputs can change a prediction even when the model stays the same.</p>
-<p>Keep <a href="https://www.data-science.lu/data-atlas/mlops_lifecycle/">each version of the model</a> with its preparation steps, input fields and decision rule. Record the data and code used for training. Check a known record before release and compare the prepared values, score and final decision.</p>
-<p>A saved rule must see the same inputs and units at scoring time as it did during training. The clinical values below are illustrative.</p>
-
-<p class="problemLead">An eight-day stay has a standardised value of 2 using the saved mean of 4 and standard deviation of 2.</p><details class="caseFold"><summary>Example · Scoring an eight-day stay with a saved rule</summary><p>The illustrative score 0.1 + 0.3 × 2 = 0.70 triggers a flag at 0.60, while using a mean of 5 gives 0.55.</p><p>The flag disappears even though the model weights stay fixed.</p></details>

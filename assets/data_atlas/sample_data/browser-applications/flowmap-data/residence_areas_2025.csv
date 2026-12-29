@@ -1,0 +1,79 @@
+id,area,region,country,commuters_2025
+FR010,Thionville,Lorraine (Grand Est),FR,60460
+FR075,Val-de-Briey,Grand Est,FR,31000
+FR011,Metz,Lorraine (Grand Est),FR,19110
+BE065,Arlon,Wallonie,BE,18010
+DE027,Trier-Saarburg,Rheinland-Pfalz,DE,16360
+DE025,Eifelkreis Bitburg-Prüm,Rheinland-Pfalz,DE,11020
+BE069,Virton,Wallonie,BE,8500
+DE023,Trier,Rheinland-Pfalz,DE,8480
+DE049,Merzig-Wadern,Saarland,DE,7400
+BE066,Bastogne,Wallonie,BE,7370
+BE073,DG Belgien,DG Belgien,BE,4680
+FR005,Forbach-Boulay-Moselle,Lorraine (Grand Est),FR,4090
+BE068,Neufchâteau,Wallonie,BE,4070
+FR007,Verdun,Lorraine (Grand Est),FR,2440
+DE051,Saarlouis,Saarland,DE,2130
+BE074,Verviers - communes francophones,Wallonie,BE,2000
+DE024,Bernkastel-Wittlich,Rheinland-Pfalz,DE,1710
+BE063,Liège,Wallonie,BE,1470
+FR076,Nancy,Grand Est,FR,1350
+BE067,Marche-en-Famenne,Wallonie,BE,960
+DE048,Regionalverband Saarbücken,Saarland,DE,800
+BE070,Dinant,Wallonie,BE,560
+BE071,Namur,Wallonie,BE,440
+BE054,Nivelles,Wallonie,BE,340
+FR009,Sarreguemines,Lorraine (Grand Est),FR,330
+BE062,Huy,Wallonie,BE,310
+DE026,Vulkaneifel,Rheinland-Pfalz,DE,280
+DE050,Neunkirchen,Saarland,DE,260
+DE053,St. Wendel,Saarland,DE,220
+FR008,Sarrebourg-Château-Salins,Lorraine (Grand Est),FR,200
+FR077,Toul,Grand Est,FR,170
+BE056,Charleroi,Wallonie,BE,120
+BE064,Waremme,Wallonie,BE,120
+DE052,Saarpfalz-Kreis,Saarland,DE,110
+DE017,Cochem-Zell,Rheinland-Pfalz,DE,90
+FR002,Épinal,Lorraine (Grand Est),FR,80
+DE016,Birkenfeld,Rheinland-Pfalz,DE,80
+DE018,Mayen-Koblenz,Rheinland-Pfalz,DE,70
+FR003,Commercy,Lorraine (Grand Est),FR,60
+BE072,Philippeville,Wallonie,BE,60
+FR078,Lunéville,Grand Est,FR,60
+BE059,Thuin,Wallonie,BE,50
+FR001,Bar-le-Duc,Lorraine (Grand Est),FR,40
+FR006,St. Dié-des-Vosges,Lorraine (Grand Est),FR,40
+BE057,Mons,Wallonie,BE,40
+BE058,Soignies,Wallonie,BE,40
+BE061,La Louvière,Wallonie,BE,40
+FR004,Neufchâteau,Lorraine (Grand Est),FR,30
+DE020,Rhein-Hunsrück-Kreis,Rheinland-Pfalz,DE,30
+DE021,Rhein-Lahn-Kreis,Rheinland-Pfalz,DE,30
+DE033,Pirmasens,Rheinland-Pfalz,DE,30
+BE055,Ath,Wallonie,BE,30
+BE060,Tournai-Mouscron,Wallonie,BE,30
+DE012,Koblenz,Rheinland-Pfalz,DE,20
+DE015,Bad Kreuznach,Rheinland-Pfalz,DE,20
+DE019,Neuwied,Rheinland-Pfalz,DE,20
+DE029,KS Kaiserslautern,Rheinland-Pfalz,DE,20
+DE041,LK Kaiserslautern,Rheinland-Pfalz,DE,20
+DE042,Kusel,Rheinland-Pfalz,DE,20
+DE013,Ahrweiler,Rheinland-Pfalz,DE,10
+DE014,Altenkirchen (Westerwald),Rheinland-Pfalz,DE,10
+DE022,Westerwaldkreis,Rheinland-Pfalz,DE,10
+DE030,Ludwigshafen am Rhein.,Rheinland-Pfalz,DE,10
+DE034,Speyer,Rheinland-Pfalz,DE,10
+DE031,Mainz,Rheinland-Pfalz,DE,10
+DE036,Zweibrücken,Rheinland-Pfalz,DE,10
+DE037,Alzey-Worms,Rheinland-Pfalz,DE,10
+DE038,Bad Dürkheim,Rheinland-Pfalz,DE,10
+DE044,Südliche Weinstraße,Rheinland-Pfalz,DE,10
+DE046,Mainz-Bingen,Rheinland-Pfalz,DE,10
+DE047,Südwestpfalz,Rheinland-Pfalz,DE,10
+DE028,Frankenthal (Pfalz),Rheinland-Pfalz,DE,0
+DE032,Neustadt an der Weinstraße,Rheinland-Pfalz,DE,0
+DE035,Worms,Rheinland-Pfalz,DE,0
+DE039,Donnersbergkreis,Rheinland-Pfalz,DE,0
+DE040,Germersheim,Rheinland-Pfalz,DE,0
+DE043,Landau in der Pfalz,Rheinland-Pfalz,DE,0
+DE045,Rhein-Pfalz-Kreis,Rheinland-Pfalz,DE,0

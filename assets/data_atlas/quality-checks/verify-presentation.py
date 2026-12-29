@@ -57,7 +57,7 @@ with sync_playwright() as pw:
  return [bad,[pages.length,ends.length,q('.recapTopic').length,q('.snippet').length,q('.atlasCase').length,q('.atlasEnding>p a').length,q('.exampleCode').length,q('.caseFold').length]]
  }""",labels)
  print(results)
- assert not results[0] and results[1][:5]==[226,14,69,586,71]
+ assert not results[0] and results[1][:5]==[247,14,69,674,71]
  p.set_default_timeout(7000)
  p.locator('[data-subject=ds_machine_learning] details[data-section=plot]:has(.riskGroups)>summary').click()
  box=p.locator('.atlasSplit:has(.riskGroups)')

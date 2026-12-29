@@ -73,9 +73,11 @@ if __name__ == '__main__':
         'Tools': [(tools_chapter['name'], '/data-atlas/'+tools_chapter['landing'])] +
                  [(item['label'], '/data-atlas/'+item['target']) for item in data['site_tools_menu']],
         'Demos': [(demos_overview['overview_label'], demos_overview['public_path'])] +
-                 [(item.get('menu_title') or item['name'], item['public_path']) for item in data['demo_pages']],
+                 [(item.get('menu_title') or item['name'], item['public_path']) for item in data['demo_pages']
+                  if item.get('publication_status') != 'private_evaluation'],
         'Studies': [(studies_overview['overview_label'], studies_overview['public_path'])] +
-                   [(item.get('menu_title') or item['name'], item['public_path']) for item in data['study_pages']]
+                   [(item.get('menu_title') or item['name'], item['public_path']) for item in data['study_pages']
+                    if item.get('publication_status') != 'private_evaluation']
     }
     for path in ('index.html','demos/index.html','studies/index.html'):
         check(root/path, '/'+path, expected)

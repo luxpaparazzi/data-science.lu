@@ -1,9 +1,0 @@
-<h1>Advanced Pandas</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Compare the key set and values before and after a reshape. Equal row counts alone can conceal <a href="https://www.data-science.lu/data-atlas/data_quality_integration_harmonization/">missing or duplicated records</a>.</p>
-<p>Use str.fullmatch to validate an entire value and str.contains to find a pattern within a string. When several patterns match, np.select assigns the first matching label. Count overlaps before choosing a rule order.</p>
-<p>An aggregation produces one value per group. transform repeats the result at each original row, so fillna can <a href="https://www.data-science.lu/data-atlas/data_cleaning/">replace missing values</a> without a separate join.</p>
-<p>A multi-level index identifies a value by a combination of keys.</p>
-<p><a href="https://www.data-science.lu/data-atlas/python-further/#python-further--out-of-core-processing">Out-of-core processing</a> handles inputs larger than working memory.</p>
-<p>A table with 1,600 municipality-year records is reshaped to 100 rows by 16 years and then back. Suppose Dippach’s 4,721 and Garnich’s 2,421 residents are swapped for 2026. The row count and national total still agree. Compare the values by municipality code and year. That check identifies both wrong records.</p>
-

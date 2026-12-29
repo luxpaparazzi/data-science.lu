@@ -1,7 +1,0 @@
-<h1>Statsmodels</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Fitting an ordinary least squares model produces coefficient estimates in params. The intercept and the predictor values determine each fitted value. A slope measures the association with one predictor while the other included predictors stay fixed.</p>
-<p>For each fitted row, resid equals the observation minus fittedvalues. A negative residual means the model overestimated that observation. Use predict with new rows to estimate their responses. Residuals require observed responses.</p>
-<p><a href="https://www.data-science.lu/data-atlas/stat-further/#stat-further--glm">Generalised linear models</a> extend regression to binary outcomes and counts.</p>
-
-<p class="problemLead">Across municipalities, 1,000 additional starting residents correspond to about 11.5 more residents gained in the fitted model.</p><p class="problemLead">Does that association persist after allowing each canton its own intercept? A separate binary model estimates the probability of decline.</p><details class="caseFold"><summary>Numerical example · Comparing population slopes with and without canton terms</summary><p>Allowing each canton its own intercept changes that figure to about 11.0. Changing only the standard-error estimator leaves the fitted slope unchanged.</p><p>The model describes an association. Its precision and its interpretation depend on different assumptions.</p></details>

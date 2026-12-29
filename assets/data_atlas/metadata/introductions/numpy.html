@@ -1,9 +1,0 @@
-<h1>NumPy</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Axis 0 combines entries down each column. Axis 1 combines entries across each row. Retaining a dimension of length one lets the result line up with the original array for further calculations.</p>
-<p>Check the array’s shape, data type and ordering before reducing an axis. Positions alone cannot tell you whether dates are equally spaced or measurements use the same unit.</p>
-<p>For <a href="https://www.data-science.lu/data-atlas/sampling_methods/">random sampling</a>, create a generator with default_rng and call choice on the candidate values. The size argument sets the number of draws, replace controls repetition and p supplies probabilities in candidate order.</p>
-<p>Vectorisation shifts repeated operations from Python loops to array operations.</p>
-<p>A NumPy slice can share storage with its source. Updating a view can change the original array, while an explicit copy isolates the change.</p>
-<p>The array has 100 municipal rows and 16 annual columns. Taking differences along axis 1 gives 100 × 15 annual changes. Axis 0 gives 99 × 16 differences between neighbouring rows. Reorder the municipalities. Each place’s annual changes survive, while the differences between neighbours can change.</p>
-

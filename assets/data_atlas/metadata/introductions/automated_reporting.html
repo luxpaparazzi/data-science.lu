@@ -1,9 +1,0 @@
-<h1>Automated Reporting</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
-<p>Automated reporting uses a schedule or an event to generate or send a report. A person defines the measure, who may receive it and what to do if a run fails.</p>
-<p>In Power BI, check the last successful data refresh separately from the delivery time. A subscription can send a report before its data has been refreshed. If a required input is missing, hold the report and alert the owner. Before retrying, check the last confirmed delivery for that period, version and recipient.</p>
-<p>A static PDF can arrive automatically each morning. An <a href="https://www.data-science.lu/data-atlas/reports_dashboards_analytical_exploration/">interactive dashboard</a> can require a manual refresh. The format and the automation are separate choices.</p>
-<p>If the <a href="https://www.data-science.lu/data-atlas/pipeline_orchestration_reliability/">scheduled refresh</a> fails, alert the report owner before sending figures that may be out of date.</p>
-<p>The daily report covers 120 visits at North and 100 at South on 23 December. The first run produces a report for 220 visits, and a second run using the same log finds that report already generated. The delivery count is still zero, so a separate check must confirm whether anyone received it.</p>
-<p>A scheduled report may use a cached result. The <a href="https://www.data-science.lu/data-atlas/parquet_dashboard_performance/">cache comparison</a> measures how much time is saved when the same result is requested again.</p>
-

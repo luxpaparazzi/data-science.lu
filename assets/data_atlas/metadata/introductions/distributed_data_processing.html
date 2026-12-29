@@ -1,7 +1,0 @@
-<h1>Distributed Data Processing</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>Combine totals before dividing. <a href="https://www.data-science.lu/data-atlas/measure_additivity/">Averaging partial rates</a> gives every subset equal weight even when their sizes differ.</p>
-<p><a href="https://www.data-science.lu/data-atlas/python-further/#python-further--out-of-core-processing">Out-of-core processing</a> handles inputs larger than working memory.</p>
-<p>A PySpark transformation builds a plan. An action such as counting the groups requests its execution across partitions.</p>
-
-<p class="problemLead">Suppose the same 55 and 65 returns came from wards with 250 and 750 discharges respectively.</p><details class="caseFold"><summary>Numerical example · Combining readmission counts and rates across wards</summary><p>Averaging the two ward rates gives 15.33%, while combining 120 returns across 1,000 discharges gives 12%.</p><p>Each worker must send both counts so the final calculation gives every discharge equal weight.</p></details>

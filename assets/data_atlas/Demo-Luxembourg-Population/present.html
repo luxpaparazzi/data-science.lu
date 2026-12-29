@@ -360,8 +360,8 @@ function initialiseReport() {
   const number = (n) => n.toLocaleString('en-GB');
   const signed = (n) => n.toLocaleString('en-GB', { signDisplay: 'exceptZero' });
   const percent = (n) => (n > 0 ? '+' : '') + n.toFixed(2) + '%';
-  const { places, reports, years } = JSON.parse(get('snapshot').dataset.json);
-  const byCode = new Map(places.map((row) => [row.code, row]));
+  let { places, reports, years } = JSON.parse(get('snapshot').dataset.json);
+  let byCode = new Map(places.map((row) => [row.code, row]));
   const state = new URLSearchParams(location.hash.slice(1));
   const yearMenu = get('year'),
     cantonMenu = get('canton'),
@@ -384,6 +384,15 @@ function initialiseReport() {
     for (const p of available) placeMenu.add(new Option(p.municipality, p.code));
     if (available.some((p) => p.code === selected)) placeMenu.value = selected;
   }
+  const saved={places,reports,years};
+  window.applyCalculation=value=>{
+    const before={places,reports,years};
+    const apply=snapshot=>{
+      ({places,reports,years}=snapshot);
+      byCode=new Map(places.map(r=>[r.code,r]));draw();
+    };
+    try{apply(value??saved)}catch(e){apply(before);throw e}
+  };
   resetPlaces(state.get('place') || '0302');
 
   function draw() {

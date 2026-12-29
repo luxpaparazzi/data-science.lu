@@ -1,4 +1,4 @@
-import { experimentMarkup, experimentResult, initializeExperiments, initializeSeriesLabs, seriesMarkup, seriesResult } from "./runtime/atlas-experiments.js";
+import { experimentMarkup, experimentResult, initializeExperiments, initializeIntegratedArticleControls, initializeSeriesLabs, seriesMarkup, seriesResult } from "./runtime/atlas-experiments.js";
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const topics = [...(catalog.root_pages ?? []), ...catalog.chapters.flatMap((chapter: {
@@ -15,6 +15,189 @@ const catalogTopic = (id: string) => {
   if (!found) throw new Error(`Missing topic ${id}`);
   return found;
 };
+
+Deno.test("integrated method filtering updates visible records and count", () => {
+  let change = () => {};
+  const filter = {
+    value: "",
+    addEventListener: (_type: string, handler: () => void) => { change = handler; },
+  };
+  const count = { textContent: "" };
+  const rows = [
+    { dataset: { route: "cloud local" }, hidden: false },
+    { dataset: { route: "local" }, hidden: false },
+    { dataset: { route: "cloud" }, hidden: false },
+  ];
+  const root = {
+    querySelector: (selector: string) => selector.endsWith("#method52") ? filter
+      : selector.endsWith("#count52") ? count : null,
+    querySelectorAll: () => rows,
+  };
+  initializeIntegratedArticleControls(root, {});
+  if (count.textContent !== "3 of 3" || rows.some((row) => row.hidden)) throw new Error("All methods must be visible initially");
+  filter.value = "local";
+  change();
+  if (String(count.textContent) !== "2 of 3" || rows.map((row) => row.hidden).join() !== "false,false,true") {
+    throw new Error("The selected method must filter the matching routes");
+  }
+  filter.value = "";
+  change();
+  if (String(count.textContent) !== "3 of 3" || rows.some((row) => row.hidden)) throw new Error("Clearing the filter must restore all methods");
+});
+
+Deno.test("integrated temperature recovery uses the catalogue observations", () => {
+  let input = () => {};
+  const tolerance = { value: "0.5", addEventListener: (_type: string, handler: () => void) => { input = handler; } };
+  const result = { textContent: "" };
+  const root = {
+    querySelector: (selector: string) => selector.endsWith("#tol") ? tolerance
+      : selector.endsWith("#rt") ? result : null,
+  };
+  initializeIntegratedArticleControls(root, catalogTopic("raspberry_pi"));
+  if (!result.textContent.includes("09:23 UTC")) throw new Error(`Incorrect recovery: ${result.textContent}`);
+  tolerance.value = "0";
+  input();
+  if (!result.textContent.startsWith("0.0 °C")) throw new Error("Temperature tolerance must update");
+});
+
+Deno.test("integrated meter retains total energy when the tariff boundary is missing", () => {
+  let change = () => {};
+  const gap = { checked: false, addEventListener: (_type: string, handler: () => void) => { change = handler; } };
+  const cost = { textContent: "" };
+  const labels = ["boundary", "first", "second", "sum"].map((key) => ({
+    dataset: { cost83: key }, textContent: "", closest: () => false,
+  }));
+  const desc = { textContent: "" }, attributes: Record<string, string> = {};
+  const graphic = { querySelector: () => desc, setAttribute: (name: string, value: string) => { attributes[name] = value; } };
+  const diagram = { querySelectorAll: (selector: string) => selector === "[data-cost83]" ? labels : [graphic] };
+  const root = { querySelector: (selector: string) => selector.endsWith("#gap") ? gap
+    : selector.endsWith("#cost") ? cost : selector.includes("data-visual71") ? diagram : null };
+  initializeIntegratedArticleControls(root, {});
+  if (!cost.textContent.includes("€1.0644")) throw new Error("The known cost is missing");
+  gap.checked = true;
+  change();
+  if (!cost.textContent.includes("3.56 kWh") || !cost.textContent.includes("€0.8544 to €1.2104") ||
+      labels[0].textContent !== "Reading missing" || !attributes["aria-label"].includes("exact cost is unknown")) {
+    throw new Error("Missing tariff reading must retain the total and explain its cost range");
+  }
+});
+
+Deno.test("integrated route choices switch the visible path", () => {
+  const paths = [{ dataset: { name: "One" }, hidden: false }, { dataset: { name: "Two" }, hidden: false }];
+  const buttons: { textContent: string; pressed: string; click: () => void }[] = [];
+  const root = {
+    ownerDocument: { createElement: () => {
+      const button = {
+        type: "", textContent: "", pressed: "", click: () => {},
+        addEventListener: (_type: string, handler: () => void) => { button.click = handler; },
+        setAttribute: (_name: string, value: string) => { button.pressed = value; },
+      };
+      return button;
+    } },
+    querySelector: (selector: string) => selector.endsWith("#routebuttons")
+      ? { append: (button: typeof buttons[number]) => buttons.push(button) } : null,
+    querySelectorAll: () => paths,
+  };
+  initializeIntegratedArticleControls(root, {});
+  if (paths[0].hidden || !paths[1].hidden || buttons[0].pressed !== "true") throw new Error("The first route must be selected");
+  buttons[1].click();
+  if (!paths[0].hidden || paths[1].hidden || buttons[1].pressed !== "true") throw new Error("Selecting a route must update both paths");
+});
+
+Deno.test("integrated compatibility matrix uses the selected catalogue entry", () => {
+  const callbacks: Record<string, () => void> = {};
+  const select = (name: string, count: number) => ({
+    selectedIndex: 0,
+    options: Array.from({ length: count }, (_, index) => ({ text: `${name} ${index}` })),
+    addEventListener: (_type: string, handler: () => void) => { callbacks[name] = handler; },
+  });
+  const product = select("product", 4), platform = select("platform", 6);
+  const pair = { textContent: "" }, verdict = { textContent: "" }, path = { textContent: "" }, history = { textContent: "" };
+  let link = { href: "", target: "", rel: "", className: "", append: (..._children: unknown[]) => {} };
+  const reference = {
+    dataset: { address: "https://example.test/requirements" }, className: "ref610 external6",
+    childNodes: ["Requirements"],
+    ownerDocument: { createElement: () => {
+      link = { href: "", target: "", rel: "", className: "", append: (..._children: unknown[]) => {} };
+      return link;
+    } },
+    replaceWith: (_anchor: typeof link) => {},
+  };
+  const sources = { innerHTML: "", querySelectorAll: () => [reference] };
+  let focused = false, scrolled = false;
+  const disclosure = {
+    open: false, querySelector: () => ({ focus: () => { focused = true; } }),
+    scrollIntoView: () => { scrolled = true; },
+  };
+  const cells = Array.from({ length: 24 }, (_, index) => ({
+    dataset: { i: String(index) }, pressed: "",
+    setAttribute(_name: string, value: string) { this.pressed = value; },
+    addEventListener(_type: string, handler: () => void) { callbacks[`cell${index}`] = handler; },
+  }));
+  const elements: Record<string, object> = {
+    prod5: product, platform5: platform, pair61: pair, verdict5: verdict,
+    path5: path, history5: history, sources62: sources, check63: disclosure,
+  };
+  const root = {
+    querySelector: (selector: string) => elements[selector.split("#")[1]] ?? null,
+    querySelectorAll: () => cells,
+  };
+  const matrix = catalogTopic("smart_home_platforms").compatibility_matrix;
+  initializeIntegratedArticleControls(root, { compatibility_matrix: matrix });
+  product.selectedIndex = 1;
+  platform.selectedIndex = 2;
+  callbacks.platform();
+  if (verdict.textContent !== matrix.verdict612[8] || path.textContent !== matrix.routes62[8] ||
+      !history.textContent.includes(matrix.tips612[8]) || !sources.innerHTML.includes(matrix.proof62[8]) ||
+      cells[8].pressed !== "true" || link.href !== "https://example.test/requirements" ||
+      link.target !== "_blank" || link.rel !== "noopener noreferrer") {
+    throw new Error("Dropdown selection must show the matching catalogue values and usable source links");
+  }
+  callbacks.cell17();
+  if (product.selectedIndex !== 2 || platform.selectedIndex !== 5 || !disclosure.open || !focused || !scrolled ||
+      verdict.textContent !== matrix.verdict612[17]) throw new Error("Matrix selection must open and focus the matching details");
+});
+
+Deno.test("integrated API comparison reflects the selected method and missing report", () => {
+  const listeners: Record<string, () => void> = {};
+  const method = { selectedIndex: 0, addEventListener: (_type: string, handler: () => void) => { listeners.method = handler; } };
+  const gap = { checked: false, addEventListener: (_type: string, handler: () => void) => { listeners.gap = handler; } };
+  const mode = { textContent: "" }, middle = { textContent: "" }, why = { textContent: "" };
+  const panel = { querySelector: (selector: string) => ({ ".mode": mode, ".middle": middle, ".why": why })[selector] };
+  const root = { querySelector: (selector: string) => selector.endsWith("#apiCompare") ? panel
+    : selector.endsWith("#apiMethod612") ? method : selector.endsWith("#apiGap612") ? gap : null };
+  const topic = catalogTopic("web_api_data_import");
+  initializeIntegratedArticleControls(root, topic);
+  if (middle.textContent !== "ON") throw new Error("All reports should arrive without a gap");
+  method.selectedIndex = 3;
+  gap.checked = true;
+  listeners.method();
+  if (String(middle.textContent) !== "Missing" || mode.textContent !== topic.transport_comparison[3][0] ||
+      why.textContent !== topic.transport_comparison[3][1]) throw new Error("The selected API comparison was not shown");
+  gap.checked = false;
+  listeners.gap();
+  if (String(middle.textContent) !== "ON") throw new Error("Clearing the gap must restore the received report");
+});
+
+Deno.test("integrated plug calculator reports energy, power, cost and invalid readings", () => {
+  let input = () => {};
+  const values = [12400, 12640, 2, 0.24].map((valueAsNumber) => ({ valueAsNumber }));
+  const output = { textContent: "" };
+  const panel = {
+    querySelectorAll: () => values,
+    querySelector: () => output,
+    addEventListener: (_type: string, handler: () => void) => { input = handler; },
+  };
+  initializeIntegratedArticleControls({ querySelector: (selector: string) =>
+    selector.endsWith("#calc613") ? panel : null }, {});
+  if (output.textContent !== "0.240 kWh · 120.0 W average · €0.058") throw new Error(`Incorrect calculation: ${output.textContent}`);
+  values[1].valueAsNumber = 12000;
+  input();
+  if (!output.textContent.startsWith("Counter decreased")) throw new Error("A counter reset must be reported");
+  values[2].valueAsNumber = 0;
+  input();
+  if (!output.textContent.startsWith("Enter non-negative values")) throw new Error("A zero duration must be rejected");
+});
 
 Deno.test("density experiment uses radius-major runs and marks their points", () => {
   const e = topic("density_based_clustering").experiment;

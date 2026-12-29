@@ -108,6 +108,10 @@ for record in pages:
     assert (atlas/record['source_path']).exists()
     for path in record.get('modes',{}).values():
         if isinstance(path,dict):
+            if record['id'] != 'self_service_bi_demo':
+                assert record['default_mode']=='main' and list(record['modes'])==['main']
+                assert path == {'name':record['name'], 'settings':''}
+                continue
             assert path['lesson_id'] == 'self_service_bi'
             assert path['anchor'].startswith('bi-') and path['settings'].startswith('?tool=')
             assert path['settings'][6:] in record['modes']

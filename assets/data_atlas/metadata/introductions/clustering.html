@@ -1,9 +1,0 @@
-<h1>Clustering</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Clustering looks for groups whose members resemble one another. The result depends on the features, <a href="https://www.data-science.lu/data-atlas/feature_preparation/">their scale</a> and the <a href="https://www.data-science.lu/data-atlas/distance_measures_knn/">definition of similarity</a>. K-means favours compact groups. Long, curved groups may be split across several centres. Inspect the shape of the data before interpreting the clusters as meaningful segments.</p>
-<p>For k-means, inertia is the sum of squared distances to the assigned centres. Adding centres can reduce it even when the new groups have little meaning. Check whether groups persist across runs.</p>
-<p>Gaussian mixtures assign membership probabilities when clusters overlap.</p>
-<p>A Gaussian mixture assigns probabilities to component membership. A record split 51% to 49% is much less clearly assigned than one split 99% to 1%.</p>
-
-<p class="problemLead">The eight points start with centres at (1, 1) and (2, 2), with both ties assigned to the first centre.</p><details class="caseFold"><summary>Numerical example · Following eight patients through two cluster assignments</summary><p>After averaging each group, the centres move to about (1.33, 1.33) and (4, 4).</p><p>The point at (2, 2) switches to the first group because its original centre has moved farther away.</p></details>
-<p class="demoContext">The <a href="https://www.data-science.lu/demos/machine_learning/?topic=groups#compare-parquet">growth profiles</a> compare three K-means groups with Ward’s grouping of the same municipalities.</p>

@@ -1,6 +1,10 @@
 type Chapter = { id: string; name: string };
 type Catalog = { root_pages: unknown; chapters: Chapter[] };
 
+export function atlasDisplayTitle(title: string): string {
+  return title.replace(/ \| (?:The Data Atlas|Data-Science\.lu)$/, "");
+}
+
 export type Editorial = {
   created_on: string;
   creation_basis: string;

@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-LANGUAGES = {
+LANGUAGES = { "configuration":"Configuration",
     "python": "Python", "plot": "Python", "sql": "SQL", "git": "Git",
     "shell": "Shell", "html": "HTML", "css": "CSS", "javascript": "JavaScript",
     "http": "HTTP",

@@ -67,11 +67,11 @@ function searchTerms(value){
 }
 function tree(){let q=searchTerms($('search').value.trim());let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.search_aliases,v.example_boxes?.map(b=>[b.introduction,b.groups.map(g=>g.description)]),v.plot_gallery?.title,v.implementation_sections?.map(t=>t.title),v.duckdb_sections?.map(t=>t.title),v.diagram_choices?.map(t=>t.question),v.demo_context?.map(t=>t.text),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.example_anchor?[e.title,e.docs?.map(d=>d.name)]:e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
+ if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.seo.title,v.seo.h1,v.search_aliases,v.example_boxes?.map(b=>[b.introduction,b.groups.map(g=>g.description)]),v.plot_gallery?.title,v.implementation_sections?.map(t=>t.title),v.duckdb_sections?.map(t=>t.title),v.diagram_choices?.map(t=>t.question),v.demo_context?.map(t=>t.text),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.example_anchor?[e.title,e.docs?.map(d=>d.name)]:e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
  return q==='ols'?/\bols\b|ordinary least squares/.test(indexed.get(v)):indexed.get(v).includes(q)
 };const hits=q?[...subjects.values()].filter(t=>q==='ols'?/\bols\b|ordinary least squares/.test(searchTerms(t.title)):searchTerms(t.title).includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Additional subjects</small>'+esc(t.title)+'</a>').join(''):'';
 const galleryHit=q&&searchTerms(galleryOwner.plot_gallery.title).includes(q)?'<a class="cardHit" href="#'+galleryAnchor+'"><small>Data Visualization Principles</small>'+esc(galleryOwner.plot_gallery.title)+'</a>':'';
-const item=(v,label=v.chapter_end&&v.gap?v.menu_title:v.name,active=true)=>`<a href="#${v.id}" ${active&&v===current?'aria-current="page"':''}>${esc(label)}</a>`;
+const item=(v,label=v.chapter_end&&v.gap?v.menu_title:v.name,active=true)=>`<a href="#${v.id}" ${active&&v===current?'aria-current="page"':''}>${esc(q?v.seo.title.replace(/ \| The Data Atlas$/,''):label)}</a>`;
 const heading=(label,id)=>'<div class="navCategory" role="heading" aria-level="1">'+item(all.find(p=>p.id===id),label,false)+'</div>';
 const overview='<div class="singleChapter">'+item(byId.get('data_disciplines'),'Overview')+'</div>';
 $('tree').innerHTML=galleryHit+hits+(q?(match(byId.get('data_disciplines'))||'overview'.includes(q)?overview:''):heading(catalog.chapters[0].navigation_group,catalog.chapters[0].landing))+catalog.chapters.map((c,i)=>{
@@ -428,8 +428,8 @@ function projectLink(id){
  const pulse=id==='project_healthcare'?'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M1 12h6l3-9 5 18 2-9h6" stroke="currentColor" fill="none" stroke-width="2"/></svg> ':'';
  return '<a href="#'+esc(id)+'">'+pulse+'Project: '+esc(byId.get(id).name)+'</a>'
 }
-function examples(v,i,sectionIndex){
- const boxes=(v.example_boxes||[]).filter(box=>box.section_index===sectionIndex);
+function examples(v,i,sectionIndex,slotId){
+ const boxes=(v.example_boxes||[]).filter(box=>box.section_index===sectionIndex && (!slotId||box.groups[0].example_ids?.[0]===slotId));
  if(!boxes.length)return '';
  const entries=new Map((v.examples||[]).map((e,k)=>[e.id,{e,k}]));
  const seenDocs=new Set();
@@ -533,7 +533,7 @@ function demoContext(v,placement){
 function explanation(v){
 
  const x=v.explanation;
- if(!x)return '';
+ if(!x)return demoContext(v,'prose');
  const paragraphs=(x.paragraphs||[]).filter(p=>p&&p!==x.summary);
  const lead=x.summary&&!v.lead?.includes(x.summary)?'<p class="concept-summary">'+linkedProse(v,x.summary)+inlineEvidence(v,-1)+'</p>':'';
  const split=v.lead&&v.path&&paragraphs.length>=4;
@@ -910,6 +910,7 @@ function directoryJump(){
  return '<button type="button" class="toFilter" data-back-filter>↑ Back to filters</button>'
 }
 function reveal(element){
+ if(element?.closest('.get52[hidden]')){const f=document.querySelector('#method52'); f.value='';f.dispatchEvent(new Event('change'))}
  for(let a=element?.parentElement;a&&a!==pane;a=a.parentElement)if(a.matches('details,.directSample')){a.hidden=false;if(a.matches('details'))a.open=true;}
 }
 function jumpTo(element,top=true){
@@ -1069,7 +1070,7 @@ if(tasks){
   cell.prepend(label)
  }
 }
-const panel=document.querySelector('#apiCompare');
+const panel=document.querySelector('#apiCompare:not(.integratedUnit *)');
 if(!panel)return;
 const select=panel.querySelector('select');
 const overview=document.createElement('div');
@@ -1110,6 +1111,7 @@ renderComparison();
 
 }
 function implementations(v,i){
+ if(v.integrated_article)return v.implementation_sections.map((s,n)=>'<div class="implementationUnit integratedUnit">'+(s.title?'<h2 id="'+esc(s.anchor)+'" tabindex="-1">'+esc(s.title)+'</h2>':s.anchor?'<span id="'+esc(s.anchor)+'"></span>':'')+s.body.replace(/<span data-atlas-box="([^"]+)"><\/span>/g,(_,id)=>examples(v,i,n,id))+'</div>').join('');
  return (v.implementation_sections||[]).map((s,n)=>s.collapsed?'<details class="fold caseFold"><summary>'+caption(s.label,s.description)+'</summary><div class="implementationUnit">'+s.body+'</div></details>':'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+s.body+(s.comparison||'')+exampleLinks(s)+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+examples(v,i,n)+'</div>').join('');
 }
 function lessonExample(v,i,exercise=''){
@@ -1141,13 +1143,62 @@ for(const [i,v] of all.entries()){
  pane.append(page);continue
  }
  page.innerHTML=headline(v)+(v.lead?'<div class="lessonLead">'+v.lead.map(t=>'<p>'+linkedProse(v,t)+'</p>').join('')+'</div>':'')+'<figure class="conceptFigure'+(v.id===flow.source?' opening':'')+'">'+mainArt(v)+'</figure>'+
-  afterGraphic(v)+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):'')+(v.tools_before_implementations?toolSection(v):'')+implementations(v,i)+lessonExample(v,i)+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+(v.tools_before_implementations?'':toolSection(v))+references(v);
+  (v.article_revision?explanation(v):afterGraphic(v))+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):'')+(v.tools_before_implementations?toolSection(v):'')+implementations(v,i)+lessonExample(v,i)+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+(v.tools_before_implementations?'':toolSection(v))+references(v);
  page.innerHTML+=supplements(v)+followUp(v);
  
 
  pane.append(page)
 }
 
+;(()=>{
+const $=q=>document.querySelector('.integratedUnit '+q), all=q=>[...document.querySelectorAll('.integratedUnit '+q)];
+function filter52(){let n=0;all('.get52').forEach(t=>{t.hidden=!!$('#method52').value&&!t.dataset.route.split(' ').includes($('#method52').value);if(!t.hidden)n++});$('#count52').textContent=n+' of '+all('.get52').length}
+$('#method52').onchange=filter52;filter52()
+const temps=byId.get('raspberry_pi').temperature_series;
+function rec(){let v=+$('#tol').value,i=temps.findIndex((t,k)=>k>=15&&Math.abs(Math.round(t*100)-Math.round(temps[9]*100))<=Math.round(v*100));$('#rt').textContent=v.toFixed(1)+' °C · '+(i<0?'not observed':(i-15)+' min, at 09:'+i+' UTC')}
+$('#tol').oninput=rec;rec();
+function meter(){let gap=$('#gap').checked;$('#cost').textContent=gap?'3.56 kWh · exact cost unknown · €0.8544 to €1.2104':'1.46 + 2.10 = 3.56 kWh · €0.3504 + €0.7140 = €1.0644';const board=$('[data-visual71="ha7-4"]'), labels={
+ boundary:gap?'Reading missing':'1,212.59 kWh',
+ first:gap?'Unknown × €0.24':'1.46 kWh × €0.24',
+ second:gap?'Unknown × €0.34':'2.10 kWh × €0.34',
+ sum:gap?'3.56 kWh over two hours · hourly split unknown':'3.56 kWh over two hours · €1.0644 before rounding'
+};
+ for (let el of board.querySelectorAll('[data-cost83]')){
+   const mobile=el.closest('.small83'),key=el.dataset.cost83;
+   el.textContent=(mobile&&key==='sum')?(gap?'Possible range · €0.8544 to €1.2104':'€0.3504 + €0.7140 = €1.0644'):labels[key]
+ }
+ for(let graph of board.querySelectorAll('svg[role=img]')){
+   const txt=gap?'3.56 kWh over two hours. The exact cost is unknown because the reading at the tariff change is missing.':'1.46 kWh at €0.24 and 2.10 kWh at €0.34 per kWh. The total is €1.0644 before rounding.';
+   graph.setAttribute('aria-label',txt);graph.querySelector('desc').textContent=txt;
+ }
+}
+$('#gap').onchange=meter;meter();
+
+const routes5=all('.path5')
+function choose5(j){routes5.forEach((v,i)=>{v.hidden=i!==j;$('#routebuttons').children[i].setAttribute('aria-pressed',j===i)})}
+routes5.forEach((v,j)=>{let b=document.createElement('button');b.textContent=v.dataset.name;b.onclick=()=>choose5(j);$('#routebuttons').append(b)})
+choose5(0)
+
+const {verdict612,routes62,tips612,proof62}=byId.get('smart_home_platforms').compatibility_matrix;
+function match5(){
+ const d=$('#prod5').selectedIndex,p=$('#platform5').selectedIndex,i=d*6+p;
+ $('#pair61').textContent=$('#prod5').options[d].text+' → '+$('#platform5').options[p].text;
+ $('#verdict5').textContent=verdict612[i];
+ $('#path5').textContent=routes62[i];
+ $('#history5').textContent='For your server · '+tips612[i];
+ $('#sources62').innerHTML='Check the device and integration requirements<br>'+proof62[i];
+ all('.c62').forEach(t=>t.setAttribute('aria-pressed',String(+t.dataset.i===i)));
+}
+all('.c62').forEach(t=>t.onclick=()=>{let i=+t.dataset.i;$('#prod5').selectedIndex=Math.floor(i/6);$('#platform5').selectedIndex=i%6;match5();const panel=$('#check63');panel.open=true;panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'start'})});
+$('#prod5').onchange=match5;$('#platform5').onchange=match5;match5();;
+
+(()=>{const panel=document.getElementById("apiCompare"),m=document.getElementById("apiMethod612"),gap=document.getElementById("apiGap612");
+const methods=byId.get('web_api_data_import').transport_comparison;
+function render(){const [how,why]=methods[m.selectedIndex];panel.querySelector(".mode").textContent=how;panel.querySelector(".middle").textContent=gap.checked?"Missing":"ON";panel.querySelector(".why").textContent=gap.checked?why:"All three reports reach the receiver in this simulation."}
+m.onchange=gap.onchange=render;render()})();
+;
+(()=>{const box=document.querySelector('#calc613');function update(){const [a,b,h,r]=[...box.querySelectorAll('input')].map(e=>e.valueAsNumber);box.querySelector('output').textContent=![a,b,h,r].every(Number.isFinite)||Math.min(a,b,r)<0||h<=0?'Enter non-negative values and a positive duration.':b<a?'Counter decreased. Check for a reset or another plug.':((b-a)/1000).toFixed(3)+' kWh · '+((b-a)/h).toFixed(1)+' W average · €'+((b-a)*r/1000).toFixed(3)}box.oninput=update;update()})();
+})();
 for(const page of pages){
  const disclosure=page.querySelector('details.simulation');
  if(disclosure){
@@ -1382,6 +1433,7 @@ function openApiSection(id,push){
  if(!heading)return;
  if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  go(all.indexOf(apiOwners.get(id)),false);
+ reveal(heading);
  heading.focus({preventScroll:true});
  pane.scrollTop+=heading.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
  rememberPosition()

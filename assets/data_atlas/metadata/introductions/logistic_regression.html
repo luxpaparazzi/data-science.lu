@@ -1,7 +1,0 @@
-<h1>Logistic Regression</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>The score can be any number. The probability lies between zero and one. A threshold turns the probability into a <a href="https://www.data-science.lu/data-atlas/supervised_overview/">class label</a>. Moving the threshold changes the rule while leaving the model’s estimates in place.</p>
-<p>The odds of class 1 are p ÷ (1 − p). The model’s score is the natural logarithm of these odds. With the other features fixed, a one-unit increase in a feature with coefficient β multiplies the odds by exp(β). The change in probability depends on the starting probability.</p>
-<p>In the illustrative model, a six-day stay gives a score of −3 + 0.5 × 6 = 0 and an estimated return probability of 0.50. A rule that flags probabilities at or above 0.50 flags this stay, while raising the cutoff to 0.60 clears the flag. The estimated probability stays at 0.50.</p>
-
-<p class="demoContext">The <a href="https://www.data-science.lu/demos/machine_learning/?topic=risk#explore">decline probability</a> becomes a warning only when it crosses a chosen threshold.</p>

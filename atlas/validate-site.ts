@@ -1,6 +1,8 @@
 import { validateSitebuilderGuide } from "./validate-sitebuilder.ts";
 
-if (Deno.args.length > 0) throw new Error("Usage: quarto run atlas/validate-site.ts");
+if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
+  throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
+}
 
 await validateSitebuilderGuide("assets/data_atlas");
 console.log("[OK] The Atlas contains one authoritative SITEBUILDER.md");

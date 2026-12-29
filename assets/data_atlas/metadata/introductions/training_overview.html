@@ -1,7 +1,0 @@
-<h1>Training and validation</h1>
-
-<p>Repeatedly consulting the test score while tuning turns the <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">test set</a> into another source of <a href="https://www.data-science.lu/data-atlas/generalization_optimization/">model selection</a>.</p>
-<p>Fit preprocessing steps on training data before applying them to validation cases.</p>
-<p>Define the time of prediction first. A field recorded only after the outcome would give the model information it cannot use in production.</p>
-<p>Suppose a model estimates the chance of a return within 30 days of discharge. The completed length of stay is known at discharge, while a return in the next 30 days is recorded later. Using that later outcome as an input would give the model advance knowledge unavailable when the prediction is needed.</p>
-

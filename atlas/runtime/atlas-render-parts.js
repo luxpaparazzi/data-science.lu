@@ -20,6 +20,13 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
    sectionOwners.set(anchor,previous===undefined||previous===page?page:null);
   }
  }
+ const exampleOwners=new Map();
+ for(const page of all)for(const example of page.examples||[]){
+  for(const anchor of [example.id,example.example_anchor].filter(Boolean)){
+   const previous=exampleOwners.get(anchor);
+   exampleOwners.set(anchor,previous===undefined||previous===page?page:null);
+  }
+ }
  const furtherById=new Map(all.flatMap(page=>(page.gap?.topics||[]).map(topic=>[topic.id,{page,topic}])));
  const studyById=new Map(all.flatMap(page=>(page.study_topics||[]).map(topic=>[topic.id,{page,topic}])));
  const demoPages=catalog.demo_pages||[];
@@ -27,6 +34,7 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  const directoryPages=[...demoPages,...studyPages];
  const demosById=new Map(demoPages.map(page=>[page.id,page]));
  const directoryPagesById=new Map(directoryPages.map(page=>[page.id,page]));
+ const visiblePage=page=>page.publication_status!=='private_evaluation'||catalog.sitebuilder_include_private_evaluation===true;
  const pageForSourcePath=path=>directoryPages.find(page=>path===page.source_path||
   path.startsWith(page.source_path+'?')||path.startsWith(page.source_path+'#'));
  const publicUrlForSourcePath=path=>{
@@ -166,16 +174,29 @@ function fold(label,body,tech=''){
  const title=esc(label);
  return '<details class="fold" '+(tech?'data-tech="'+esc(tech)+'" ':'')+(wanted.has(tech)?'open':'')+'><summary>'+title+'</summary>'+body+'</details>'
 }
-function sanitizeDuckBody(body){
+function sanitizeDuckBody(body,topic){
  if(!body)return '';
  let value=String(body)
   .replace(/<\/?(?:script|iframe|object|embed)\b[^>]*>/gi,'')
   .replace(/\s(?:on[a-z]+|style)\s*=\s*(["']).*?\1/gi,'')
   .replace(/(?:href|src)\s*=\s*(["'])javascript:[\s\S]*?\1/gi,'');
+ value=value.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi,(match,attributes,content)=>{
+  const href=attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2]?.replaceAll('&amp;','&');
+  if(!href)return match;
+  const base=new URL(catalog.url||'https://www.data-science.lu/assets/data_atlas/infographics.json');
+  const destination=new URL(href,base);
+  const sameSite=destination.origin===base.origin||destination.origin==='https://www.data-science.lu';
+  const page=pageForSourcePath(href)||(sameSite&&directoryPages.find(item=>
+   destination.pathname===`/assets/data_atlas/${item.source_path}`||
+   destination.pathname===item.public_path||destination.pathname===`${item.public_path}index.html`));
+  return page&&!visiblePage(page)?content:match;
+ });
  value=value.replace(/href=["']#([a-z0-9_-]+)["']/gi,(match,id)=>{
   if(new RegExp(`\\bid=["']${id}["']`,'i').test(body))return match;
   const page=byId.get(id);
-  const owner=sectionOwners.get(id)||furtherById.get(id)?.page||studyById.get(id)?.page;
+  const example=topic?.examples?.find(item=>item.id===id||item.example_anchor===id);
+  if(example)return match;
+  const owner=sectionOwners.get(id)||furtherById.get(id)?.page||studyById.get(id)?.page||exampleOwners.get(id);
   return page?.share?.url_path ? `href="${esc(page.share.url_path)}"` :
    owner?.share?.url_path ? `href="${esc(owner.share.url_path)}#${esc(id)}"` : match;
  });
@@ -199,20 +220,32 @@ function implementationSections(v,i,excluded,examplesById,exampleIndices,boxesAt
  const panel=(path,label)=>`<details class="fold atlasBenchmark" data-viewer="${esc(assetUrl(path).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,''))}"><summary>${esc(label)}</summary></details>`;
  const sections=v.implementation_sections||[];
  const body=sections.map((section,sectionIndex)=>{
-  const anchor=section.anchor?` id="${esc(section.anchor)}" tabindex="-1"`:'';
+  const integrated=v.integrated_article&&v.article_revision==='8.3';
+  const anchor=section.anchor&&!(section.body||'').includes(`id="${section.anchor}"`)&&
+   !(section.body||'').includes(`id='${section.anchor}'`)
+   ?` id="${esc(section.anchor)}" tabindex="-1"`:'';
   const graphic=section.graphic?`<figure class="conceptFigure">${art(edition(section.graphic))}</figure>`:'';
   const explorer=section.explorer?`<atlas-explorer data-kind="${esc(section.explorer.kind)}" data-config="${esc(JSON.stringify(section.explorer))}"></atlas-explorer>`:'';
-  const body=sanitizeDuckBody(section.body);
+  let body=sanitizeDuckBody(section.body,v);
+  if(integrated){
+   body=body.replace(/<p\b[^>]*\bclass=["'][^"']*\bexampleGuide\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi,'');
+   body=body.replace(/<span\s+data-atlas-box=(["'])([^"']+)\1\s*>\s*<\/span>/gi,(_match,_quote,id)=>
+    boxesAt.take('implementation',sectionIndex,id));
+   if(boxesAt.has('implementation',sectionIndex))
+    throw new Error(`Missing implementation example placeholder in ${v.id} section ${sectionIndex}`);
+  }
   const sources=(section.source_files||[]).map(path=>({path,url:path.startsWith('sample_data/')?sampleUrl(path):assetUrl(path)}))
    .filter(file=>!body.includes(esc(file.url)))
    .map(file=>`<a href="${esc(file.url)}" download>${esc(file.path.split('/').at(-1))}</a>`).join(' · ');
   const examples=examplesForIds(v,i,(section.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices);
-  const content=`<h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sources?`<p>Source files: ${sources}</p>`:''}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
+  const heading=section.title?`<h2${anchor}>${esc(section.title)}</h2>`:anchor?`<span${anchor}></span>`:'';
+  const content=`${heading}${graphic}${body}${sources?`<p>Source files: ${sources}</p>`:''}${sanitizeDuckBody(section.comparison,v)}${explorer}${exampleLinks(section)}`+
    (section.panel?panel(section.panel,section.label||section.title):'')+
    (section.additional_panels||[]).map(item=>panel(item.path,item.label)).join('')+examples;
+  const classes='implementationUnit'+(integrated?' integratedUnit':'');
   return (boxesAt?.('implementation',sectionIndex)||'')+(section.collapsed
-   ?`<details class="fold implementationUnit"><summary>${section.label&&section.description?atlasExampleCaption(section.label,section.description):esc(section.title)}</summary>${content}</details>`
-   :`<div class="implementationUnit">${content}</div>`);
+   ?`<details class="fold ${classes}"><summary>${section.label&&section.description?atlasExampleCaption(section.label,section.description):esc(section.title)}</summary>${content}</details>`
+   :`<div class="${classes}">${content}</div>`);
  }).join('');
  return body+(boxesAt?.('implementation',sections.length)||'');
 }
@@ -221,7 +254,7 @@ function duckChapter(v,i,excluded,examplesById,exampleIndices,boxesAt){
  const benchmark=v.duckdb_benchmark;
  const sections=v.duckdb_sections||[];
  const body=sections.map((part,sectionIndex)=>{
-  const partBody=sanitizeDuckBody(part.body);
+  const partBody=sanitizeDuckBody(part.body,v);
   const anchor=part.anchor?` id="${esc(part.anchor)}"`:'';
   const examples=examplesForIds(v,i,(part.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices);
   return (boxesAt?.('duckdb',sectionIndex)||'')+`<div class="du-unit"${anchor}><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${examples}</div>`;
@@ -250,7 +283,8 @@ function exampleSnippet(v,i,e,k,multiple=false){
    e.saved_text?'<div class="savedOutput"><pre>'+esc(e.saved_text)+'</pre></div>':
    e.saved_rows?.length?'<div class="savedOutput"><b>Saved result</b><table><thead><tr>'+Object.keys(e.saved_rows[0]).map(key=>'<th scope="col">'+esc(key)+'</th>').join('')+'</tr></thead><tbody>'+e.saved_rows.map(row=>'<tr>'+Object.keys(row).map(key=>'<td>'+esc(row[key])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
   const id=e.example_anchor||(e.id&&!stepMap.has(v.id+'\0'+e.id)?e.id:'');
-  const legacyAnchor=e.id&&e.id!==id&&!stepMap.has(v.id+'\0'+e.id)?'<span id="'+esc(e.id)+'" tabindex="-1"></span>':'';
+  const legacyAnchor=e.id&&e.id!==id&&!stepMap.has(v.id+'\0'+e.id)&&sectionOwners.get(e.id)!==v
+   ?'<span id="'+esc(e.id)+'" tabindex="-1"></span>':'';
   const size=e.language==='Python'?catalog.browser_load_policy?.local_mb?.python:
    e.runner?.startsWith('duckdb-')?catalog.browser_load_policy?.local_mb?.duckdb:
    e.dialect==='SQLite'?catalog.browser_load_policy?.panel_mb?.['sqlite.html']:undefined;
@@ -360,13 +394,22 @@ function exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarku
   if(Object.hasOwn(box,'section_index')){
    const target=sectionKindFor(box),slots=indexed[target.kind];
    if(!slots.has(box.section_index))slots.set(box.section_index,[]);
-   slots.get(box.section_index).push(markup);
+   slots.get(box.section_index).push({id:box.groups?.[0]?.example_ids?.[0],markup});
   }else normal.push(markup);
  }
  if(workedCase&&workedCount!==1)throw new Error(`Expected one worked-example group in ${v.id}, got ${workedCount}`);
  if(!workedCase&&workedCount)throw new Error(`Unexpected worked-example group in ${v.id}`);
  const wrap=items=>items.length?'<div class="projectSamples">'+items.join('')+'</div>':'';
- return {html:wrap(normal),ids,indexed,hasSimulation:simulationCount>0,at:(kind,index)=>wrap(indexed[kind].get(index)||[])};
+ const at=(kind,index)=>wrap((indexed[kind].get(index)||[]).map(item=>item.markup));
+ at.has=(kind,index)=>(indexed[kind].get(index)||[]).length>0;
+ at.take=(kind,index,id)=>{
+  const slots=indexed[kind].get(index)||[];
+  const matches=slots.filter(item=>item.id===id);
+  if(matches.length!==1)throw new Error(`Invalid example placeholder ${id} in ${v.id} section ${index}`);
+  slots.splice(slots.indexOf(matches[0]),1);
+  return wrap([matches[0].markup]);
+ };
+ return {html:wrap(normal),ids,indexed,hasSimulation:simulationCount>0,at};
 }
 function headline(v,tag='div'){
  const h=v.heading;
@@ -422,7 +465,8 @@ function demoContext(v,placement){
    const page=demosById.get(ref.page_id);
    const pos=row.text.indexOf(ref.text);
    if(!page||!ref.text||pos<0)throw new Error('Invalid contextual demo in '+v.id);
-   return {pos,end:pos+ref.text.length,html:'<a href="'+esc(publicPageUrl(page)+(ref.settings||''))+'" target="_blank" rel="noopener">'+esc(ref.text)+'</a>'};
+   return {pos,end:pos+ref.text.length,html:visiblePage(page)
+    ?'<a href="'+esc(publicPageUrl(page)+(ref.settings||''))+'" target="_blank" rel="noopener">'+esc(ref.text)+'</a>':esc(ref.text)};
   });
   let html='',start=0;
   for(const part of parts.sort((a,b)=>a.pos-b.pos)){
@@ -696,9 +740,9 @@ function renderTopic(v,i){
  const files=applied?'':projectFiles(v);
  const concept=(v.concept_intro?'<p>'+esc(v.concept_intro)+'</p>':'')+
   (v.concept_figure?.path?'<figure class="conceptFigure">'+art(edition(v.concept_figure))+'</figure>':'');
- const intro=concept+explanation(v)+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html):'')+projectSections(v)+projectResources(v);
+ const intro=concept+explanation(v)+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html,v):'')+projectSections(v)+projectResources(v);
  const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup);
- const boxesAt=(kind,index)=>boxed.at(kind,index);
+ const boxesAt=boxed.at;
  const remainingExperiment=boxed.hasSimulation||v.intro||v.gap?'':experimentMarkup(v);
  const relatedDemos=!worked&&exampleContext?'<details class="fold relatedDemos"><summary>Related demos</summary>'+exampleContext+'</details>':'';
  const practice=boxed.html+relatedDemos+((v.example_placement==='inline'||v.example_placement==='link')?'':supplements(v))+projectContent;

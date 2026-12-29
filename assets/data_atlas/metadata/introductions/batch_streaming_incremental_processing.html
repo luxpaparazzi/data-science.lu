@@ -1,8 +1,0 @@
-<h1>Batch Processing, Stream Processing and Incremental Loads</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-19">19.12.2026</time></small>
-<p>A scheduled batch can process just the changes. Track when each change became available so a correction to an older event reaches the next update.</p>
-<p>Before grouping records by day, <a href="https://www.data-science.lu/data-atlas/time_series_preparation/">align the timestamps</a> and check for gaps in the series.</p>
-<p><a href="https://www.data-science.lu/data-atlas/data-engineering-further/#data-engineering-further--event-time-processing-time-and-watermarks">Watermarks</a> help determine when a time window is ready to report.</p>
-<p>A late event can change a real-time total for an earlier window.</p>
-<p>A nightly job has processed changes through ID 992 and the new release ends at 1,000. It reads 993 through 996, then 997 through 1,000, saving progress after each successful write. All eight changes arrive once in these batches, including any correction with a new change ID and an older discharge date.</p>
-

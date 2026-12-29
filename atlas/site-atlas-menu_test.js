@@ -5,8 +5,28 @@ import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 import { buildDirectories } from "./build-directories.mjs";
+import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+test("the public catalogue removes private demo destinations without changing the source", () => {
+  const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));
+  const privateDemo = catalog.demo_pages.find((page) => page.publication_status === "private_evaluation");
+  assert.ok(privateDemo);
+  const result = publicAtlasCatalog(catalog);
+  assert.ok(catalog.demo_pages.includes(privateDemo));
+  assert.ok(!result.demo_pages.some((page) => page.id === privateDemo.id));
+  assert.deepEqual(result.demo_pages.map((page) => page.id),
+    catalog.demo_pages.filter((page) => page !== privateDemo).map((page) => page.id));
+  const serialized = JSON.stringify(result);
+  for (const value of [privateDemo.id, privateDemo.source_path, privateDemo.public_path]) {
+    assert.ok(!serialized.includes(value), `private reference remains: ${value}`);
+  }
+  assert.match(serialized, /container image demo/);
+  assert.throws(() => publicAtlasCatalog({
+    demo_pages: [{ ...privateDemo, source_path: "../outside/index.html" }],
+  }), /Invalid private demo record/);
+});
 
 test("deployment generates directories with the site-owned generator before rendering", () => {
   const workflow = readFileSync(resolve(root, ".github/workflows/static.yml"), "utf8");
@@ -70,18 +90,23 @@ test("directory menus and overview cards share validated catalogue records", () 
       ["demos", catalog.directory_pages.demos, catalog.demo_pages],
       ["studies", catalog.directory_pages.studies, catalog.study_pages],
     ]) {
+      const publicRecords = records.filter((record) => record.publication_status !== "private_evaluation");
       const cards = [...result.pages[section].matchAll(/<a href="([^"]+)" data-id="([^"]+)"/g)];
       assert.deepEqual(cards.map(([, href, id]) => [href, id]),
-        records.map((record) => [record.public_path, record.id]));
+        publicRecords.map((record) => [record.public_path, record.id]));
       assert.ok(result.pages[section].includes(
         `title: "${overview.title}" # ATLAS_DIRECTORY_TITLE`));
       const menuStart = result.config.indexOf(`text: "${overview.menu_title}"\n        menu:`);
       const menuEnd = result.config.indexOf("# END ATLAS DIRECTORIES", menuStart);
       const menu = result.config.slice(menuStart, menuEnd);
       assert.ok(menu.includes(`href: "${overview.public_path}"`));
-      for (const record of records) {
+      for (const record of publicRecords) {
         assert.ok(menu.includes(`href: "${record.public_path}"`));
         assert.ok(result.pages[section].includes(`data-id="${record.id}"`));
+      }
+      for (const record of records.filter((item) => item.publication_status === "private_evaluation")) {
+        assert.ok(!menu.includes(`href: "${record.public_path}"`));
+        assert.ok(!result.pages[section].includes(`data-id="${record.id}"`));
       }
     }
   });
@@ -106,7 +131,11 @@ test("directory menus and overview cards share validated catalogue records", () 
     studies: directoryTemplate("Studies", "studies"),
   };
   const demo = item("demo", "demos", { study_id: "study" });
-  const otherDemo = item("other", "demos", { menu_title: "Other demo" });
+  const otherDemo = item("other", "demos", {
+    menu_title: "Other demo",
+    open_graph: { image_path: "png/other.png", image_alt: "Image alt other", image_width: 1200, image_height: 630 },
+  });
+  const privateDemo = item("private", "demos", { publication_status: "private_evaluation" });
   const atlas = {
     reading_order: ["overview", "one", "two"], chapters: [{ id: "tools", name: "Tools", landing: "overview" }],
     site_atlas_menu: [{ label: "Atlas Two", targets: ["two"] }],
@@ -116,7 +145,7 @@ test("directory menus and overview cards share validated catalogue records", () 
       demos: overview("demos", "demo_pages"),
       studies: overview("studies", "study_pages"),
     },
-    demo_pages: [demo, otherDemo],
+    demo_pages: [demo, otherDemo, privateDemo],
     study_pages: [item("study", "studies", { related_demos: ["demo", "other"] })],
   };
   const result = buildDirectories(atlas, config, () => true, templates);
@@ -134,10 +163,16 @@ test("directory menus and overview cards share validated catalogue records", () 
     ["/demos/other/", "other"],
   ]);
   assert.match(result.pages.demos, /alt="Image alt demo" width="1200" height="630"/);
+  assert.match(result.pages.demos, /alt="Image alt other" width="1200" height="630"/);
   assert.match(result.pages.demos, /Card description demo/);
   assert.equal((result.pages.demos.match(/data-id="demo"/g) || []).length, 1);
   assert.equal((result.config.match(/href: "\/demos\/demo\/"/g) || []).length, 1);
   assert.match(result.config, /href: "\/demos\/other\/"\n\s+text: "Other demo"/);
+  assert.doesNotMatch(result.config, /\/demos\/private\//);
+  assert.doesNotMatch(result.pages.demos, /data-id="private"/);
+  const local = buildDirectories(atlas, config, () => true, templates, { includePrivate: true });
+  assert.match(local.config, /\/demos\/private\//);
+  assert.match(local.pages.demos, /data-id="private"/);
   assert.match(result.config, /href: "\/demos\/"\n\s+text: "All demos"/);
   assert.doesNotMatch(result.config, /experiments\.qmd/);
   assert.ok(result.config.indexOf('href: "/demos/demo/"') < result.config.indexOf('href: "/demos/other/"'));

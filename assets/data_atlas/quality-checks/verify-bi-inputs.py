@@ -79,7 +79,23 @@ canonical=l/'municipalities.parquet'
 walkthrough=l/'lifecycle/municipalities.parquet'
 pd.testing.assert_frame_equal(pd.read_parquet(canonical),pd.read_parquet(walkthrough),
                               check_dtype=False,check_exact=True)
+# Application bundles are separate sources. Check their files independently
+# without renumbering the saved Data Exploration Tools dataset keys.
+apps=s/'browser-applications'
+flow=apps/'flowmap-data'
+flows=pd.read_csv(flow/'flows.csv')
+locs=pd.read_csv(flow/'locations.csv')
+assert len(locs)==72 and locs.id.is_unique and len(flows)==71
+assert set(flows.origin)|set(flows.dest) <= set(locs.id)
+assert (flows['count']>0).all()
+assert len(pd.read_csv(flow/'residence_areas_2025.csv'))==78
+assert len(pd.read_csv(flow/'resident_shares_2021.csv'))==102
+pd.testing.assert_frame_equal(pd.read_csv(apps/'source/full.csv'),pd.read_csv(s/'population_annual.csv'))
+pkg=json.loads((apps/'source/package.json').read_text())
+lock=json.loads((apps/'source/package-lock.json').read_text())
+assert pkg['dependencies']==lock['packages']['']['dependencies']
 for path in sorted([*s.rglob('*.csv'),*s.rglob('*.parquet'),*l.rglob('*.csv'),*l.rglob('*.parquet'),root/'browser-labs/population/population.csv']):
+ if path.is_relative_to(apps):continue
  if path==walkthrough or path in project_files:continue
  f=pd.read_parquet(path) if path.suffix=='.parquet' else pd.read_csv(path,dtype={'code':str,'CANTON':str,'LAU2':str},keep_default_na=False,na_values=[''])
  title={'data':'Patient stays' if 'web_api' not in str(path) else 'Meter reading','luxembourg_population':'STATEC · historical observations','DF_X010':'STATEC · territorial divisions','DF_X020':'STATEC · population density','facts':'Density · source facts','validation':'Density · validation','medians':'Wearable storage medians','population':'Population · wide table','recording':'Running · per-sample readings','power_minute':'Power · minute readings','source':'Source records','meter_missing':'Meter · missing reading','ml_discharges':'Readmissions · simulated'}.get(path.stem,label(path.stem))
@@ -110,6 +126,7 @@ for path in sorted(s.rglob('*.sqlite')):
   add(group(path),label(path.stem)+' · '+tab.replace('_',' '),f,src(path)+' / '+tab)
  con.close()
 for path in sorted([*s.rglob('*.json'),*l.glob('data/rows.json')]):
+ if path.is_relative_to(apps):continue
  j=json.loads(path.read_text())
  if path.name=='model_metadata.json' or path in project_files:continue
  if path.name=='checked.json':j=[dict(year=y,canton=c,residents=n) for y,t in j.items() for c,n in t.items()]

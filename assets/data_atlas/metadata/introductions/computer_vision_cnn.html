@@ -1,8 +1,0 @@
-<h1>Computer Vision and CNNs</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-24">24.12.2026</time></small>
-<p>One filter produces one feature map. Reusing the same weights across the image lets the network recognise a pattern wherever it appears.</p>
-<p>An RGB image stores red, green and blue values at each pixel. A standard 3 × 3 filter, also called a kernel, uses 27 weights across these three channels and may add one bias. <a href="https://www.data-science.lu/data-atlas/neural_networks/">Training adjusts the weights</a> to improve the predictions.</p>
-<p>Use the size formula separately for height and width. It assumes the filter uses neighbouring pixels without gaps and the same padding on opposite sides.</p>
-<p>When testing a classifier on new patients, keep all images of each patient in the <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">same data split</a>. A near duplicate of a training image in the test set can inflate the reported accuracy.</p>
-
-<p class="problemLead">A 3 × 3 filter moves two pixels at a time across a 5 × 5 image.</p><details class="caseFold"><summary>Numerical example · Finding a change in brightness and checking the output size</summary><p>It fits at two positions along each side, or three if a one-pixel border surrounds the image.</p><p>Padding changes the output from 2 × 2 to 3 × 3 because more windows fit near the edges.</p></details>

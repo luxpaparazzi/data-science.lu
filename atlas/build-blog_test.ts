@@ -1,6 +1,16 @@
-import { catalogTopics, editorialDates } from "./catalog-topics.ts";
+import { atlasDisplayTitle, catalogTopics, editorialDates } from "./catalog-topics.ts";
 
 const generator = new URL("./build-blog.ts", import.meta.url);
+
+Deno.test("Atlas display titles remove only recognised terminal branding", () => {
+  for (const [source, expected] of [
+    ["Weather | A practical example | The Data Atlas", "Weather | A practical example"],
+    ["Weather | Data-Science.lu", "Weather"],
+    ["Weather | Another site", "Weather | Another site"],
+  ]) {
+    if (atlasDisplayTitle(source) !== expected) throw new Error(`Incorrect display title: ${source}`);
+  }
+});
 
 Deno.test("editorial dates use only documented publication and major updates", () => {
   const editorial = { created_on: "2025-01-02", creation_basis: "first_recorded",
@@ -53,7 +63,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
     open_graph: { image_url: `https://www.data-science.lu/data-atlas/png/${id}.png`, image_path: `png/${id}.png`, image_alt: `Image ${id}` },
     pinterest: { image_url: `https://www.data-science.lu/data-atlas/png/${id}_pinterest.png`,
       image_path: `png/${id}_pinterest.png`, image_alt: `Pinterest ${id}` },
-    seo: { h1: `Title ${id}`, primary_topic: "Data", keywords: ["Data", "Analysis", "Data"] },
+    seo: { title: `Title ${id} | The Data Atlas`, h1: `Heading ${id}`, primary_topic: "Data", keywords: ["Data", "Analysis", "Data"] },
     share: { url: `https://www.data-science.lu/data-atlas/${id}/`, url_path: `/data-atlas/${id}/`, hashtags: ["DataScienceLU", "Data"] },
     editorial: {
       created_on: "2025-01-02", creation_basis: "first_recorded", last_major_update_on: updated,
@@ -66,11 +76,14 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
     differentStatus.editorial.blog_status = "updated";
     await write("assets/data_atlas/infographics.json", JSON.stringify({
       blog_policy: { include_statuses: ["new", "updated"], card: {
-        fields: ["blog_category", "sitemap_lastmod", "seo.h1", "editorial.blog_excerpt"],
+        fields: ["blog_category", "sitemap_lastmod", "seo.title", "editorial.blog_excerpt"],
         max_keywords: 0, max_hashtags: 0, show_image: false, show_status: false,
       } },
       root_pages: [topic("new", null), { id: "excluded", share: {}, editorial: { blog_status: "excluded" } }],
-      chapters: [{ groups: [{ infographics: [topic("updated", "2026-03-04"), differentStatus] }] }],
+      chapters: [{ groups: [{ infographics: [{
+        ...topic("updated", "2026-03-04"),
+        editorial: { ...topic("updated", "2026-03-04").editorial, sitemap_lastmod_on: "2025-02-01" },
+      }, differentStatus] }] }],
     }));
     for (const id of ["new", "updated", "relabelled"]) {
       await write(`assets/data_atlas/png/${id}.png`, "image");

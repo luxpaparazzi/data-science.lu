@@ -554,7 +554,7 @@ for (const name of ["chromium", "firefox"]) {
   });
 
   test(`${name}: homepage layout and dropdown caret render at desktop and mobile widths`, async () => {
-    for (const viewport of [{ width: 2373, height: 1152 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 2373, height: 1152 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1224, height: 714 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
       await withPage(name, viewport, async (page) => {
         for (const path of ["/", "/fr/", "/de/"]) {
           const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
@@ -577,6 +577,7 @@ for (const name of ["chromium", "firefox"]) {
                 home.querySelector(".navy-foundation").getBoundingClientRect().bottom,
               remainingSpace: document.querySelector("#quarto-document-content").getBoundingClientRect().bottom -
                 home.getBoundingClientRect().bottom,
+              verticalOverflow: document.documentElement.scrollHeight - document.documentElement.clientHeight,
               chartWidth: home.querySelector(".navy-chart").getBoundingClientRect().width,
               cardWidth: home.querySelector(".navy-discipline").getBoundingClientRect().width,
               caret: { top: caret.borderTopWidth, right: caret.borderRightStyle, bottom: caret.borderBottomStyle,
@@ -610,6 +611,9 @@ for (const name of ["chromium", "firefox"]) {
             assert.ok(layout.headingGap <= 33, `${path}: excess space above the chart row`);
             assert.ok(layout.foundationGap <= 29, `${path}: excess space below Data Engineering`);
             assert.ok(layout.remainingSpace <= 2, `${path}: unused space below the homepage`);
+          }
+          if (viewport.width === 1224) {
+            assert.ok(layout.verticalOverflow <= 1, `${path}: homepage overflows a short desktop viewport by ${layout.verticalOverflow}px`);
           }
           if (viewport.width === 2373) {
             assert.ok(layout.chartWidth > layout.cardWidth * 0.7,
@@ -740,8 +744,8 @@ test("schema-49 Demos and Studies cards follow the catalogue and link without ne
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     for (const [directory, records] of [
-      ["demos", catalog.demo_pages],
-      ["studies", catalog.study_pages],
+      ["demos", catalog.demo_pages.filter((record) => record.publication_status !== "private_evaluation")],
+      ["studies", catalog.study_pages.filter((record) => record.publication_status !== "private_evaluation")],
     ]) {
       const response = await page.goto(`${origin}/${directory}/`, { waitUntil: "domcontentloaded" });
       assert.equal(response.status(), 200, `/${directory}/ must render`);
@@ -762,6 +766,22 @@ test("schema-49 Demos and Studies cards follow the catalogue and link without ne
         const route = await page.goto(new URL(public_path, origin).href, { waitUntil: "domcontentloaded" });
         assert.equal(route.status(), 200, `${public_path} must render`);
       }
+    }
+  });
+});
+
+test("private evaluation demos are not publicly reachable or listed", async (t) => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const privateDemos = catalog.demo_pages.filter((page) => page.publication_status === "private_evaluation");
+  if (!privateDemos.length) return t.skip("No private-evaluation demos in this catalogue");
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await page.goto(`${origin}/demos/`, { waitUntil: "domcontentloaded" });
+    const publishedCatalog = await (await page.request.get(`${origin}/assets/data_atlas/infographics.json`)).text();
+    for (const demo of privateDemos) {
+      assert.equal(await page.locator(`.atlas-cards a[data-id="${demo.id}"]`).count(), 0);
+      assert.equal((await page.request.get(new URL(demo.public_path, origin).href)).status(), 404, demo.public_path);
+      assert.equal((await page.request.get(`${origin}/assets/data_atlas/${demo.source_path}`)).status(), 404, demo.source_path);
+      for (const value of [demo.id, demo.public_path, demo.source_path]) assert.ok(!publishedCatalog.includes(value));
     }
   });
 });
@@ -1174,7 +1194,8 @@ for (const name of ["chromium", "firefox"]) {
   test(`${name}: catalogue demo labels survive language preferences`, async () => {
     const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
     const labels = [catalog.directory_pages.demos.overview_label,
-      ...catalog.demo_pages.map((item) => item.menu_title || item.name)];
+      ...catalog.demo_pages.filter((item) => item.publication_status !== "private_evaluation")
+        .map((item) => item.menu_title || item.name)];
     for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
       for (const language of ["en", "fr", "de"]) {
         await withPage(name, viewport, async (page) => {
@@ -1383,7 +1404,8 @@ for (const name of ["chromium", "firefox"]) {
           .evaluateAll((links) => links.map((link) => [link.textContent.trim(), new URL(link.href).pathname]));
         assert.deepEqual(demos, [
           [catalog.directory_pages.demos.overview_label, catalog.directory_pages.demos.public_path],
-          ...catalog.demo_pages.map((item) => [item.menu_title || item.name, item.public_path]),
+          ...catalog.demo_pages.filter((item) => item.publication_status !== "private_evaluation")
+            .map((item) => [item.menu_title || item.name, item.public_path]),
         ]);
         assert.ok(await page.locator("#nav-menu-demos").locator("..").locator(".dropdown-menu a.dropdown-item").first().isVisible());
         await page.locator('nav[aria-label="Site"] a[href*="/demos/business_intelligence/"]').first().click();

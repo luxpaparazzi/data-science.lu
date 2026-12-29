@@ -1,9 +1,0 @@
-<h1>Pandas DataFrames and Sampling</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Pandas stores labelled columns in a DataFrame. Select rows, group measurements and check the result after each transformation.</p>
-<p>A DataFrame stores rows and named columns. Filter rows with a Boolean mask, then use groupby to define a <a href="https://www.data-science.lu/data-atlas/sampling_methods/">separate sampling frame for each group</a>. Calling sample on the whole table instead gives one draw across all rows.</p>
-<p>Use n for a fixed count or frac for a fraction of each group. Compare value_counts(normalize=True) before and after the draw to check group proportions. Proportional allocation can depart from the original shares when small group counts are rounded.</p>
-<p>The annual population file contains one municipality per date. <a href="https://www.data-science.lu/data-atlas/measure_additivity/">Filter to a single year before adding populations</a>. Read codes as text to preserve leading zeros, such as 0101 for Dippach.</p>
-<p><a href="https://www.data-science.lu/data-atlas/time_series_preparation/">Time-based aggregation</a> groups observations into calendar intervals.</p>
-
-<p class="problemLead">Choosing one municipality at random in each canton gives every canton a place in the sample. How do selection probabilities change with canton size, population weights or a systematic interval?</p><details class="caseFold"><summary>Numerical example · Drawing one municipality per canton</summary><p>A municipality in Vianden has a 1 in 3 chance of selection. In Diekirch it has a 1 in 10 chance.</p><p>To estimate the mean across municipalities, weight each selected place by the number it represents. Check the estimate against the complete table.</p></details>

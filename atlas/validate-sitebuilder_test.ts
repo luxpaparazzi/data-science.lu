@@ -26,3 +26,28 @@ Deno.test("the Atlas rejects missing and nested sitebuilder guides", async () =>
     await Deno.remove(root, { recursive: true });
   }
 });
+
+Deno.test("the validator accepts its explicit no-execute option without starting a build", async () => {
+  const root = await Deno.makeTempDir({ prefix: "atlas-validator-args-" });
+  try {
+    await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
+    await Deno.writeTextFile(`${root}/assets/data_atlas/SITEBUILDER.md`, "guide");
+    for (const args of [[], ["--no-execute"], ["--invalid"]]) {
+      const result = await new Deno.Command(Deno.execPath(), {
+        args: ["run", "--quiet", "--allow-read", "--allow-env",
+          new URL("./validate-site.ts", import.meta.url).href, ...args],
+        cwd: root,
+        env: { ATLAS_VALIDATE_PROGRESS_SECONDS: "0" },
+      }).output();
+      const stderr = new TextDecoder().decode(result.stderr);
+      const expected = args[0] === "--invalid"
+        ? "Usage: quarto run atlas/validate-site.ts [--no-execute]"
+        : "ATLAS_VALIDATE_PROGRESS_SECONDS must be a positive number of seconds";
+      if (result.success || !stderr.includes(expected)) {
+        throw new Error(`Unexpected validator result for ${args}: ${stderr}`);
+      }
+    }
+  } finally {
+    await Deno.remove(root, { recursive: true });
+  }
+});

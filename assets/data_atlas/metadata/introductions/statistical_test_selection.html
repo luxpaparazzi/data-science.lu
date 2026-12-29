@@ -1,9 +1,0 @@
-<h1>Statistical Test Selection</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-28">28.12.2026</time></small>
-<p>Matching changes the unit of analysis. With <a href="https://www.data-science.lu/data-atlas/comparing_two_means/">paired observations</a>, each pair contributes one difference or one joint outcome. A test for independent groups would lose that information.</p>
-<p><a href="https://www.data-science.lu/data-atlas/stat-further/#stat-further--multiple-comparisons-and-post-hoc-tests">Multiple-comparison procedures</a> account for the number of contrasts examined.</p>
-<p>Two spreadsheet columns show waiting times for visits A and B. If each row contains two visits by the same person, calculate a difference for each patient and consider a paired test. If the columns represent unrelated patients, an independent comparison such as Welch’s test is more appropriate for their means.</p>
-<p>Start with the quantity being compared and identify the independent units. For independent numeric groups compare two means with Welch’s test or several means with an appropriate ANOVA. A matched design needs a paired analysis.</p>
-<p>For paired binary outcomes use McNemar’s test on discordant pairs. For one categorical sample use goodness of fit. For two categorical variables on independent units consider chi-square independence.</p>
-<p>Rank tests have their own assumptions. Mann–Whitney compares independent distributions. Wilcoxon signed-rank relies on symmetric differences for a location interpretation. The sign test uses only directions. Kruskal–Wallis compares several independent groups through ranks.</p>
-

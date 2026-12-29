@@ -1,9 +1,0 @@
-<h1>Segmentation and Cohort Analysis</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-21">21.12.2026</time></small>
-<p>A <a href="https://www.data-science.lu/data-atlas/data_cleaning/">missing future observation</a> is different from an observed zero. Compare only periods available for both cohorts.</p>
-<p>Align cohorts by time since entry. A change in the <a href="https://www.data-science.lu/data-atlas/group_comparisons_reverse/">group mix</a> can move the overall rate even when every cohort improves.</p>
-<p>Customer lifetime value compares segments over a common time horizon.</p>
-<p>Customer lifetime value discounts expected future net contributions. Comparing cohorts requires the same follow-up horizon, or older cohorts have more time to accumulate purchases.</p>
-
-<p class="problemLead">In October and November, 40 customers each month bought their first pass.</p><details class="caseFold"><summary>Numerical example · First purchases and subsequent renewals</summary><p>One month later, 30 October starters had renewed, compared with 20 November starters, giving 75% and 50% respectively.</p><p>At the end of December, the December starters have yet to reach that point, so their one-month rate remains blank.</p></details>
-<p class="demoContext">The <a href="https://www.data-science.lu/demos/machine_learning/?topic=groups#compare-parquet">growth segments</a> group municipalities by their trajectories. A cohort would instead need a shared starting event.</p>

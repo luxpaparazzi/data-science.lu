@@ -1,8 +1,0 @@
-<h1>DuckDB</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-26">26.12.2026</time></small>
-<p>DuckDB is an open-source database for analytical SQL. It runs inside your Python script or browser dashboard, so you can explore files without setting up a database server.</p>
-<p>A file on disk and a <a href="https://www.data-science.lu/data-atlas/pandas_sampling/">DataFrame</a> in memory can share one query. Let DuckDB do the <a href="https://www.data-science.lu/data-atlas/relationships_cardinality/">join</a> and bring just the result back to Pandas.</p>
-<p>Keep a quick analysis in memory or connect to a .duckdb file to save tables for next time. Querying an external file directly leaves the original in place.</p>
-<p>The 2026 CSV and Parquet tables each contain 100 municipalities. Match the records by code and compare the two population counts. Then switch only the CSV selection to 2025. The row counts still agree but the values differ. Resolve year and value mismatches before comparing query speed.</p>
-
-<p class="demoContext">DuckDB-Wasm queries <a href="https://www.data-science.lu/demos/business_intelligence/#explore">population counts</a> and <a href="https://www.data-science.lu/demos/machine_learning/#explore">forecast results</a> in the browser. <a href="https://www.data-science.lu/demos/self-service-bi/?tool=huey">Huey</a> exposes a pivot interface over DuckDB.</p>

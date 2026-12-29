@@ -2,7 +2,7 @@ import { createAtlasArt } from "/assets/atlas-art.js";
 import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
 import { createAtlasPageviews } from "./atlas-pageviews.js";
 import { enableToolFilters } from "/assets/atlas-tools.js";
-import { initializeExperiments, initializeSeriesLabs } from "/assets/atlas-experiments.js";
+import { initializeExperiments, initializeIntegratedArticleControls, initializeSeriesLabs } from "/assets/atlas-experiments.js";
 import { enableProjectTabs, initializeProjectStages, showProjectStage } from "/assets/atlas-project-tabs.js";
 import { installBenchmarks } from "/assets/atlas-benchmark.js";
 import { initializeAtlasGallery } from "/assets/atlas-gallery.js";
@@ -433,6 +433,7 @@ function decorateTopic(index, section) {
   if (heading.tagName === "SUMMARY") heading.insertAdjacentElement("afterend", button);
   else heading.append(button);
   initializeSeriesLabs(section);
+  initializeIntegratedArticleControls(section, topics[index]);
   topicInitializations.set(index, initializeTopic(index, section));
   installBenchmarks(section, config.browserLoadPolicy);
   initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), galleryPages,

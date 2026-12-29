@@ -112,6 +112,9 @@ export async function buildAtlasPages(output: string, production = false) {
       worked_example?: unknown;
       example_boxes?: unknown[];
       supporting_case?: unknown;
+      temperature_series?: number[];
+      transport_comparison?: string[][];
+      compatibility_matrix?: unknown;
       open_graph: unknown;
       twitter: unknown;
       pinterest: unknown;
@@ -135,6 +138,9 @@ export async function buildAtlasPages(output: string, production = false) {
       worked_example: topic.worked_example,
       example_boxes: topic.example_boxes ?? [],
       supporting_case: topic.supporting_case,
+      temperature_series: topic.temperature_series,
+      transport_comparison: topic.transport_comparison,
+      compatibility_matrix: topic.compatibility_matrix,
       share_path: topic.share_path,
       open_graph: topic.open_graph,
       twitter: topic.twitter,

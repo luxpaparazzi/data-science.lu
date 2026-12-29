@@ -1,8 +1,17 @@
 # Data-Science.lu · Data Atlas editorial manual
 
 ## Author responsibilities and release checks
+ 
+Run `python -B quality-checks/verify-live-reports.py` for population report changes. This browser test serves the bundle over local HTTP. Use PYODIDE_DIR for a local mirror of the pinned runtime when needed.
 
 The owner's current project instructions take priority. Read the latest approved Atlas manual before starting. Audit first. Create a release only on request.
+
+### Integrated technical articles and demos
+
+- Check parallel archives and approved previews for differences before merging. Retain the last accepted complete release as the baseline. Record the previews used and verify all IDs, existing routes and anchors. Keep the teaching material in Atlas and interactive applications in demo_pages. A multi-part demonstration does not automatically warrant multiple routes.
+- Keep the article body, ordered sections, compatibility data, numerical series and control scenarios in infographics.json. Give every indexed box in an integrated article one matching data-atlas-box slot keyed by its first example ID. Retain the original examples array indices. Validate slot ownership, visible order, unique deep links, compact introductions and saved output in both layouts.
+- Avoid duplicate introductions, illustrations and resource lists when importing reviews. Retain the existing visual identity and test narrow diagrams, interaction states and text contrast. Distinguish simulated measurements, real runtime execution, file generation and remote deployment. Use offline sample inputs by default. Keep secrets out of the catalogue and downloadable data. Provide complete local scripts and adjacent SQL files.
+- Keep private evaluation components distinctly marked in demo_pages. Record source and notice requirements in SITEBUILDER.md and exclude restricted assets from public distribution until cleared. Check the actual guest, query modes, YAML and map controls before handoff. Preserve production ownership and published routes.
 
 ### Standing project and publishing decisions · schema 52
 
@@ -315,7 +324,7 @@ Keep Data Exploration Tools at `self_service_bi` as one Tools entry with three d
 
 Use the catalogue’s `tools_navigation` to group existing records. In Tools, keep Overview, Python, Databases, JS for Data Visualisation, Git, Web Publishing, Home Assistant and Tool directory in that order. Databases opens `sql-overview` and contains SQL with its subtree, then DuckDB with its sections. JS for Data Visualisation opens `javascript_visualisation` and contains Intro (the same page), D3.js, Chart.js and Plotly.js, then Data Exploration Tools. Preserve section anchors. Render each page once. Group labels navigate and separate chevrons expand children.
 
-Keep the Demos menu and cards in sync with `menu_title`. Use BI Dashboard Publishing, ML Forecasting & Validation and Data Exploration Tools. Keep the underlying demo paths and settings. Name the dataset on the page. Home Assistant uses `home_assistant` and demonstrates data collection, measurement units, missing observations and analysis. Name verified products with links to their technical documentation. Label simulated readings.
+Keep the Demos menu and cards in sync with `menu_title`. Read all eight catalogue records, preserve existing methods and respect private_evaluation for the Linux guest. Keep the underlying demo paths and settings. Name the dataset on the page. Home Assistant uses `home_assistant` and demonstrates data collection, measurement units, missing observations and analysis. Name verified products with links to their technical documentation. Label simulated readings.
 
 Use `inline_links` on relevant phrases, including a target chapter with a subject anchor. Distinguish `demo_context.placement` values. Place `prose` inside the technical explanation before any case. Group `example` links in the relevant optional case with descriptive text. Preserve every query string and fragment. Keep any `supplementary_examples` in the owning main chapter, never under a Further Reading subject. Show essential formulas inline. Close every formula recap by default and link each row label to its source. A direct row link opens its recap.
 
@@ -527,6 +536,12 @@ Before adding a record to `study_pages`, verify the question, real data source, 
 
 Distinguish the nine-stage discipline map from the eight-stage, 36-example reference lifecycle. Keep its full notebook and inputs under `Demo-Luxembourg-Population/lifecycle/`. Read `applied_project` in order. Resolve `project_files` from its overview. Place all stage links under Calculations and code in catalogue order. Use the real example fragment. Confirm the selected example opens. Generate shared cells from the catalogue with preparation identified. Keep the project name inside its example.
 
+### Browser editing and report navigation
+
+Keep saved outputs complete on first paint. Quarto builds at publication time. A live calculation runs only after a deliberate action in a browser worker. Keep the report, its selections and the original source intact. Refresh only the data-backed views. Preserve the last successful result on failure. Reset must restore the original inputs and results. Do not promise arbitrary QMD compilation, model training or server execution. Preview layout edits in an isolated frame using the saved data. Never publish visitor edits or persist them in URLs.
+
+For multi-section reports, put a descriptive section selector above the work area. Keep legacy deep links and align the source and result together. Test both population reports on desktop and phone, including changed Python, missing runtime, invalid edits, reset, filters, source navigation and isolated layout previews. Rebuild the saved reports and notebook outputs from the catalogue. Check the shipped files against a clean rebuild.
+
 ### Population comparison
 
 - Preserve the population article’s reference dates, meaningful comparisons and practical local lookup.
@@ -578,12 +593,15 @@ Use `blog_policy` and the existing catalogue. Keep one public entry per eligible
 | new | An independently useful new subject. Check previous releases, aliases, redirects and pre-existing material first. |
 | updated | A major teaching revision or an approved split with a demonstrable new learning outcome. For a split record `split_from` and the learning gain. |
 
-For blog tie-breaking only, traverse `root_pages` and then `chapters`. Select eligible statuses before calculating counts, filters, order and pagination. Sort descending by major update or creation and preserve traversal order for ties. Use `blog.html` and `blog_policy.card` as references. Link `seo.h1` to `share.url`. Give the reader one sentence in `editorial.blog_excerpt` and a quiet line for the category and evidenced sitemap date when present. Omit chips, badges, hashtags, photos and disclaimers from the list. Keep one established `blog_category` per page. The overview uses Data Atlas. Map the current Tools groups to Tools. Take topic filters from `seo.keywords`. Never create a competing blog catalogue.
+For blog tie-breaking only, traverse `root_pages` and then `chapters`. Select eligible statuses before calculating counts, filters, order and pagination. Sort descending by major update or creation and preserve traversal order for ties. Use `blog.html` and `blog_policy.card` as references. Link the standalone title derived from `seo.title` to `share.url`. Remove only the final site suffix for the link. Give the reader one sentence in `editorial.blog_excerpt` and a quiet line for the category and evidenced sitemap date when present. Omit chips, badges, hashtags, photos and disclaimers from the list. Keep one established `blog_category` per page. The overview uses Data Atlas. Map the current Tools groups to Tools. Take topic filters from `seo.keywords`. Never create a competing blog catalogue.
 
 ### Search and sharing metadata
 
 - Write for a first-time learner and a returning reader looking up a specific term. Lead search titles with a recognisable concept and distinguish an overview from its methods and examples. In the description give a concrete calculation, choice or observation the reader can reproduce. Mention software, downloadable data, runnable code and interactions only after checking that exact page. Avoid ranking claims, repetitive hooks and lists of keywords.
-- Edit seo.title and seo.description independently of visible headings, introductions, social previews and sharing drafts. Keep WebPage and Article descriptions aligned with the search description. Keep the social and X descriptions aligned with each other. Matching copy is acceptable where it serves both audiences. Never use SEO text as new teaching content.
+- Maintain two title purposes within the existing schema. Use short contextual names and headings for navigation and reading. Keep existing menu overrides and distinct recap headings. Prefix the five project page headings with “Project: ” while retaining the short project names for menus and legends. An introduction must identify the project and its recurring teaching purpose. Avoid implying it is a weather service or a standalone study.
+- Write one descriptive standalone title per destination in seo.title. Test it without a category, image or excerpt. Keep an existing specific search title if it serves that purpose. Include exactly one terminal “ | The Data Atlas” on Atlas HTML titles. For blog links, search result labels, Open Graph, Twitter, WebPage.name and Article.headline, reuse the unbranded wording. Strip only a known terminal brand string. Directory pages may use “ | Data-Science.lu”. Never create editorial.blog_title. Preserve schema compatibility by generating required channel fields from the authoritative values. Leave image metadata and platform-specific post copy distinct.
+- Use one accurate seo.description for the page head, WebPage and Article descriptions, Open Graph and Twitter. Retain the blog excerpt when it supplies a different useful teaching point. Replace maintenance announcements with the learning benefit. Validate all records including entries outside the blog. Keep dates, eligibility, anchors, canonical URLs and the IndexNow baseline unchanged for editorial maintenance. Check one visible topic H1 per hosted page, with the sidebar brand rendered as a link.
+
 - Audit by stable topic and URL. Separate site-wide queries from page performance. Check protocol variants, country, device, position and sample size before drawing conclusions. A missing row does not establish missing indexing. Review similar topics together before proposing any new destination.
 - For search-only edits, compare the catalogue against the prior release excluding only authorised search fields. Verify unchanged editorial records, blog inputs, visible introductions, canonical routes, sitemap and teaching content. Expect no publication or IndexNow events. Keep unrelated pending production changes intact.
 - Give every page a specific title, summary, visible heading, language, HTTPS canonical URL, robots policy and internal links. Use the main learning subject as `seo.primary_topic` and the first keyword. Select further phrases only for substantial co-topics. Synchronise Open Graph article tags and JSON-LD keywords. Keep them distinct from social hashtags.

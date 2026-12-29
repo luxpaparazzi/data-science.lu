@@ -1,0 +1,1 @@
+SELECT * FROM obs ORDER BY t

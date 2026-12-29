@@ -50,7 +50,8 @@ Before rendering:
   the Data Atlas dropdown from the catalogue before Quarto reads its
   configuration. The generator updates the catalogue-driven Tools, Demos and
   Studies menus and overview pages, validating unique Tools destinations. The
-  Tools heading links to its catalogue-provided chapter landing.
+  Tools heading links to its catalogue-provided chapter landing. Public menus
+  and cards exclude records marked private_evaluation.
   Quarto also runs it during pre-render.
 * After rendering, the validator runs atlas\check-rendered-menus.py against
   the published English home, Demos and Studies navigation.
@@ -59,6 +60,8 @@ Before rendering:
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
   blog listings. The site displays Pinterest thumbnails on eligible Atlas
   entries, overriding the supplied catalogue's image-free card presentation.
+  Blog and search titles use the catalogue SEO title without a recognised
+  terminal site suffix; blog ordering uses the major update date or creation date.
 * atlas\build-atlas-examples.js runs applicable Python examples, stores results
   and reports failures or examples needing another runtime.
 * atlas\build-atlas-sql.js runs the SQLite examples and stores their results.
@@ -68,7 +71,13 @@ After rendering:
 
 * atlas\publish-atlas.ts reads the catalogue and prepares Atlas pages, sharing
   and SEO metadata, image paths, redirects, search entries, sitemap entries
-  and demo integration resources. It corrects the population demo's directory
+  and demo integration resources. Atlas sitemap images and editorial dates are
+  generated from the catalogue; no supplier metadata directory is required.
+  The published catalogue is derived from the supplied catalogue and excludes
+  private-evaluation demo records and their destinations. The publisher removes
+  stale private demo routes and assets from generated output and excludes those
+  routes from search and the sitemap.
+  It corrects the population demo's directory
   URLs in generated standalone files without changing the supplied source files.
   The former supplier-reader URL redirects known topic bookmarks to their
   direct Atlas pages, preserving queries and fragments. Unknown fragments fall
@@ -162,9 +171,10 @@ browser test.
 
 ### Validation
 
-Run `quarto run atlas\validate-site.ts` when rendered output or site behavior
-changes. It performs the consolidated render and tests and starts or reuses the
-static preview. See `AGENTS.md` for the validation workflow.
+Run `$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute`
+when rendered output or site behavior changes. It performs the consolidated
+render and tests and starts or reuses the static preview. See `AGENTS.md` for
+the validation workflow.
 
 6. Images and small updates
 ---------------------------

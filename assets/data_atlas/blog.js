@@ -7,7 +7,8 @@ loadAtlas((catalog,pages)=>{
   main.replaceChildren();
   for(const t of posts){
    const {seo,editorial,blog_category}=t;
-   if(![seo.h1,blog_category,editorial.blog_excerpt,...seo.keywords,...t.share.hashtags].join(' ').toLowerCase().includes(input.value.trim().replace(/^#/,'').toLowerCase()))continue;
+   const displayTitle=seo.title.replace(/ \| (?:The Data Atlas|Data-Science\.lu)$/,'');
+   if(![displayTitle,seo.h1,blog_category,editorial.blog_excerpt,...seo.keywords,...t.share.hashtags].join(' ').toLowerCase().includes(input.value.trim().replace(/^#/,'').toLowerCase()))continue;
    const entry=document.createElement('article');
    entry.innerHTML='<small><strong></strong></small><h2><a></a></h2><p></p>';
    const el=s=>entry.querySelector(s);
@@ -19,7 +20,7 @@ loadAtlas((catalog,pages)=>{
      time.textContent='Last updated: '+day.split('-').reverse().join('.');
      el('small').append(' · ',time);
    }
-   el('a').textContent=seo.h1;el('a').href=t.share.url;el('p').textContent=editorial.blog_excerpt;
+   el('a').textContent=displayTitle;el('a').href=t.share.url;el('p').textContent=editorial.blog_excerpt;
    main.append(entry);
   }
   if(!main.children.length)main.textContent='No matching topics. Try another search.';

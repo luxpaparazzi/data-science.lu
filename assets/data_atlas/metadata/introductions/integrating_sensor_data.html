@@ -1,7 +1,0 @@
-<h1>Integrating Sensor Data</h1>
-<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
-<p>Home Assistant brings compatible devices into one dashboard. You can dim lights, adjust heating, monitor solar production or automate a response when a sensor changes. Home Assistant Core runs on a private host such as a Raspberry Pi or mini-PC.</p>
-<p>A device can expose several entities. Each entity represents one measurement or control. Core holds its latest state and publishes changes to the event bus.</p>
-<p>The dashboard displays current states. Recorder can keep their history. Automations can call actions through an integration. A separate Python client can <a href="https://www.data-science.lu/data-atlas/web_api_data_import/">request selected readings</a> for analysis.</p>
-<p>Check for <a href="https://www.data-science.lu/data-atlas/time_series_preparation/">missing hours</a> before comparing a reading with the one taken 24 hours earlier. Count back 24 rows only on a complete hourly grid in UTC.</p>
-

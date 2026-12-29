@@ -100,7 +100,7 @@ test('Complete schema 52 inventory including independent cases',()=>{
   }
   assert.equal(catalog.schema_version,52);
   const all=[...boxes(catalog)],rows=all.flatMap(b=>b.groups);
-  assert.equal(all.length,316);
-  assert.deepEqual(['implementation','worked_example','simulation'].map(k=>rows.filter(r=>r.kind===k).length),[538,71,5]);
-  assert.equal(keys.length,586);
+  assert.equal(all.length,404);
+  assert.deepEqual(['implementation','worked_example','simulation'].map(k=>rows.filter(r=>r.kind===k).length),[626,71,5]);
+  assert.equal(keys.length,674);
 });

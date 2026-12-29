@@ -679,7 +679,7 @@ const read = (id) => JSON.parse(el(id).textContent);
 const summary = read('summary');
 const shapes = read('geometry');
 const method = el('lab').dataset.mode;
-const published = method === 'present' ? read('published') : null;
+let published = method === 'present' ? read('published') : null;
 const params = new URLSearchParams(location.hash.slice(1));
 let places,
   cases,
@@ -1140,6 +1140,14 @@ function prepareReport() {
     return tableRow(method.label, ...errors.map((value) => value.toFixed(3)));
   });
   el('history').replaceChildren(...history);
+}
+if(published){
+  const saved=published;
+  window.applyCalculation=async value=>{
+    const before=published;
+    try{published=value??saved;await draw()}
+    catch(e){published=before;await draw();throw e}
+  };
 }
 start().catch(reportError);
 

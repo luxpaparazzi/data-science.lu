@@ -1,8 +1,0 @@
-<h1>Report Migration and Deployment</h1>
-
-<p>A matching overall total can conceal a <a href="https://www.data-science.lu/data-atlas/dimensions_measures_calculation_context/">wrong subtotal</a> or <a href="https://www.data-science.lu/data-atlas/bi_governance_security/">unauthorised detail</a>. Test each selection and role separately.</p>
-<p>List each page that embeds the report. Record which filters it passes to the report and which rows each role may see. Repeat those checks on every page after migration.</p>
-<p>Report acceptance tests compare totals and permissions before switching systems.</p>
-<p>A container image packages the report environment. Running the image still requires access to the matching data snapshot.</p>
-
-<p class="problemLead">Both clinic dashboards show an average wait of 26.5 minutes overall and 30 minutes at clinic B. Would those totals reveal a missing month filter? Comparing the same selections before and after migration exposes the difference.</p><details class="caseFold"><summary>Numerical example · Reconciling a migrated report with its source</summary><p>Suppose the new dashboard still shows 30 after selecting April. The 16 April visits at B average 38 minutes.</p><p>Hold the release and inspect the filtered records. A correct overall mean can hide a broken month filter.</p></details>

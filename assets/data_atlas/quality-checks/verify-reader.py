@@ -53,7 +53,7 @@ def check_dates(page, catalog):
     print(f"Checked {len(dates)} reader dates and {len(lastmods)-len(dates)} omissions")
     require(page.locator('.flowToggle,.flowWindow').count()==0, 'Legacy workflow menu')
     require(not page.locator('.contextWorkflow,.projectLinks,.methodList,.connections,.nextStep').count(), 'Detached navigation')
-    require(not page.get_by_role('button',name='Explanation',exact=True,include_hidden=True).count(), 'Explanation shortcut')
+    require(not page.locator("button").evaluate_all("bs=>bs.filter(b=>(b.getAttribute('aria-label')||b.textContent).trim()==='Explanation').length"), 'Explanation shortcut')
     def topics(tree):
         if isinstance(tree,list):
             for item in tree:
@@ -87,6 +87,7 @@ def check_dates(page, catalog):
     require(demos and sorted(rendered(".demoContext a"))==sorted(demos), "Contextual demo links")
     require(len(demos)==page.locator('.topic-explanation .demoContext a,.caseFold .demoContext a,.intro>.demoContext a,section[data-subject]>.demoContext a').count(),'Detached demos')
     subjects=sum(len(v.get("gap",{}).get("topics",[]))+len(v.get("study_topics",[])) for _,v in topics([catalog["root_pages"], catalog["chapters"]]))
+    subjects += sum(s['body'].count('class="devopsReference"') for _,t in topics([catalog['root_pages'],catalog['chapters']]) for s in t.get('implementation_sections',[]))
     cards=page.locator('.nextstudy article')
     require(cards.count()==subjects and cards.evaluate_all('''rows=>rows.every(r=>r.querySelectorAll('details').length===1 && r.querySelector('summary')?.innerText.trim()==='External resources' && !r.querySelector('details').open && r.querySelector('details a[href^="http"]'))'''), 'Further Reading resources')
     require(page.locator('.recap tbody tr a').count()==sum(len(c.get("formula_summary",{}).get("rows",[])) for c in catalog['chapters']) and not page.locator('.recap[open]').count(), 'Formula recap links and defaults')
@@ -159,7 +160,7 @@ def check_blog(page, catalog):
             visible=e.get("sitemap_lastmod_on",e["last_major_update_on"])
             display="Last updated: "+".".join(reversed(visible.split("-"))) if visible else None
             expected.append([record["share"]["url"], e["last_major_update_on"] or e["created_on"],
-                             visible, display, record["seo"]["h1"], e["blog_excerpt"]])
+                             visible, display, record["seo"]["title"].removesuffix(" | The Data Atlas").removesuffix(" | Data-Science.lu"), e["blog_excerpt"]])
     expected.sort(key=lambda card: card[1], reverse=True)
     expected = [item[:1]+item[2:] for item in expected]
     page.goto((ROOT / "blog.html").as_uri())

@@ -140,7 +140,9 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
   }
   const toolsChapter = catalog.chapters.find((chapter: { id: string }) => chapter.id === "tools");
   for (const group of toolsChapter.groups) {
-    if (!html.includes(`data-nav-id="${group.landing}"`) || !html.includes(`>${group.name}</a>`)) {
+    const label = group.name.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    if (!html.includes(`data-nav-id="${group.landing}"`) || !html.includes(`>${label}</a>`)) {
       throw new Error(`Missing Tools group ${group.name}`);
     }
   }

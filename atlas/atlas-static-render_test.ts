@@ -297,11 +297,22 @@ Deno.test("schema 52 example boxes preserve introductions, group order and ancho
       }
     }
   }
-  if (boxCount !== 316 || implementationCount !== 538 || workedCount !== 71 ||
-      simulationCount !== 5 || referenceCount !== 586 || introductionCount !== 343 || indexedCount !== 32) {
-    throw new Error(`Unexpected schema 52 inventory: ${JSON.stringify({
-      boxCount, implementationCount, workedCount, simulationCount, referenceCount, introductionCount, indexedCount,
-    })}`);
+  const expected = { boxCount: 0, implementationCount: 0, workedCount: 0, simulationCount: 0,
+    referenceCount: 0, introductionCount: 0, indexedCount: 0 };
+  for (const page of renderer.pages) for (const box of page.example_boxes ?? []) {
+    expected.boxCount++;
+    expected.introductionCount += box.introduction.length;
+    if (Object.hasOwn(box, "section_index")) expected.indexedCount++;
+    for (const group of box.groups) {
+      if (group.kind === "implementation") expected.implementationCount++;
+      else if (group.kind === "worked_example") expected.workedCount++;
+      else if (group.kind === "simulation") expected.simulationCount++;
+      expected.referenceCount += group.example_ids?.length ?? 0;
+    }
+  }
+  const actual = { boxCount, implementationCount, workedCount, simulationCount, referenceCount, introductionCount, indexedCount };
+  if (!boxCount || JSON.stringify(actual) !== JSON.stringify(expected)) {
+    throw new Error(`Incorrect schema 52 inventory: ${JSON.stringify({ actual, expected })}`);
   }
 });
 
@@ -317,6 +328,41 @@ Deno.test("topic fragments omit Pinterest footers and eager image requests", asy
       throw new Error(`Pinterest footer or eager image loading remains: ${page.id}`);
     }
   }
+});
+
+Deno.test("integrated article boxes replace their authored placeholders in order", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  let placeholders = 0;
+  for (const page of renderer.pages.filter((topic: { integrated_article?: boolean; article_revision?: string }) =>
+    topic.integrated_article && topic.article_revision === "8.3")) {
+    const html = renderer.render(page.id);
+    if (/data-atlas-box=|class="exampleGuide"/.test(html)) {
+      throw new Error(`Unresolved example placeholder or guide in ${page.id}`);
+    }
+    const wrappers = [...html.matchAll(/<(div|details) class="(?:fold )?implementationUnit integratedUnit">/g)];
+    if (wrappers.length !== (page.implementation_sections ?? []).length) {
+      throw new Error(`Missing integrated article sections in ${page.id}`);
+    }
+    let previous = -1;
+    for (const [sectionIndex, section] of (page.implementation_sections ?? []).entries()) {
+      const wrapper = wrappers[sectionIndex];
+      const sectionEnd = elementEnd(html, wrapper.index!, wrapper[1]);
+      for (const [, , id] of (section.body ?? "").matchAll(/<span\s+data-atlas-box=(["'])([^"']+)\1\s*>\s*<\/span>/gi)) {
+        const matches = (page.example_boxes ?? []).flatMap((box: { section_index?: number; groups: { example_ids?: string[] }[] }, index: number) =>
+          box.section_index === sectionIndex && box.groups[0]?.example_ids?.[0] === id ? [index] : []);
+        if (matches.length !== 1) throw new Error(`Ambiguous placeholder ${page.id}#${id}`);
+        const position = html.indexOf(`data-example-box="${matches[0]}"`);
+        if (position <= previous || position < wrapper.index! || position >= sectionEnd) {
+          throw new Error(`Example placeholder is outside its authored section or out of order: ${page.id}#${id}`);
+        }
+        previous = position;
+        placeholders++;
+      }
+    }
+  }
+  if (!placeholders) throw new Error("No integrated article placeholders were checked");
 });
 
 Deno.test("concept introductions and diagrams remain visible", async () => {
@@ -449,6 +495,38 @@ Deno.test("inline notes follow their specified paragraphs and claims remain sepa
   }
 });
 
+Deno.test("private demo links retain their text without exposing the public route", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const privateDemo = catalog.demo_pages.find((page: { publication_status?: string }) =>
+    page.publication_status === "private_evaluation");
+  if (!privateDemo) throw new Error("Missing private demo fixture");
+  const contextual = renderer.pages.filter((topic: { demo_context?: { links?: { page_id: string }[] }[] }) =>
+    topic.demo_context?.some((entry) => entry.links?.some((link) => link.page_id === privateDemo.id)));
+  if (!contextual.length) throw new Error("Missing private contextual demo references");
+  for (const topic of contextual) {
+    const html = renderer.render(topic.id);
+    for (const entry of topic.demo_context) for (const link of entry.links ?? []) {
+      if (link.page_id === privateDemo.id && !html.includes(link.text)) throw new Error(`Missing contextual text on ${topic.id}`);
+    }
+    if (html.includes(`href="${privateDemo.public_path}`)) throw new Error(`Private demo linked on ${topic.id}`);
+  }
+  const sectionOwner = renderer.pages.find((topic: { implementation_sections?: { body?: string }[] }) =>
+    topic.implementation_sections?.some((section) => section.body?.includes(privateDemo.source_path)));
+  if (!sectionOwner) throw new Error("Missing private demo article link fixture");
+  sectionOwner.implementation_sections[0].body += `<p><a href="https://www.data-science.lu${privateDemo.public_path}?view=local#image">Private example</a></p>`;
+  const html = renderer.render(sectionOwner.id);
+  if (html.includes(`href="${privateDemo.public_path}`) || html.includes(`href="https://www.data-science.lu${privateDemo.public_path}`) ||
+      !html.includes("container image demo") || !html.includes("Private example")) {
+    throw new Error("Private article links must preserve their label without a destination");
+  }
+  const local = createStaticAtlasRenderer({ ...catalog, sitebuilder_include_private_evaluation: true });
+  if (!local.render(contextual[0].id).includes(`href="${privateDemo.public_path}`)) {
+    throw new Error("Explicit local evaluation must retain private contextual links");
+  }
+});
+
 Deno.test("implementation sections retain demo links, examples and explorers", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
@@ -468,8 +546,10 @@ Deno.test("implementation sections retain demo links, examples and explorers", a
       (wearable.match(/id="wearable-summary"/g) ?? []).length !== 1) {
     throw new Error("Implementation explorers and examples must be rendered once");
   }
-  const sensor = renderer.render(catalog.page_aliases.integrating_sensor_data);
-  if (!sensor.includes('srcset="/assets/data_atlas/tools-graphs/web-api/home_narrow.svg"')) {
+  const sensorTopic = renderer.pages.find((page: { id: string }) => page.id === catalog.page_aliases.integrating_sensor_data);
+  const sensor = renderer.render(sensorTopic.id);
+  if (sensorTopic.article_revision !== "8.3" &&
+      !sensor.includes('srcset="/assets/data_atlas/tools-graphs/web-api/home_narrow.svg"')) {
     throw new Error("Responsive implementation graphics must use published Atlas paths");
   }
   const validation = renderer.render("training_validation_testing");

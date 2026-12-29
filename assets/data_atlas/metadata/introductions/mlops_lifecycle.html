@@ -1,7 +1,0 @@
-<h1>MLOps and the Model Lifecycle</h1>
-
-<p>A more accurate model may take longer to respond. Compare the cost of errors with the cost of delay and keep a rollback option. Trace each prediction to the exact version that produced it. Before releasing an update, check that you can restore the previous version and the <a href="https://www.data-science.lu/data-atlas/machine_learning_pipelines_data_leakage/">input preparation rules</a> it needs.</p>
-<p>Identify who can approve or reverse a release and which monitoring signals require a review.</p>
-<p><a href="https://www.data-science.lu/data-atlas/report_migration/">Containers</a> package runtime dependencies alongside an application.</p>
-
-<p class="problemLead">Suppose a missed return costs ten review minutes and a false alarm one, with a 200 ms response limit.</p><details class="caseFold"><summary>Numerical example · Choosing between two models under a latency limit</summary><p>A misses eight returns and B misses seven, each with 20 false alarms, so B saves ten minutes.</p><p>B takes 240 ms against A’s 160, leaving only A within the response limit.</p></details>

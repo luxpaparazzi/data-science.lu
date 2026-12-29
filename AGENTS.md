@@ -15,11 +15,12 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 ## Working method
 
 1. State the scope, inspect local changes and identify affected components, dependencies, additions, removals and routes. Never overwrite unrelated changes or delete originals. Preserve newer corrections. Resolve routine implementation choices autonomously. For substantial work estimate duration and update it when circumstances change materially. Clearly announce major steps and provide regular progress updates describing completed work, current work, remaining work and blockers.
-2. Use built-in VS Code workspace tools to read, search and edit actual sources, source-control views for inspection and built-in browser tools where available. Never inspect ordinary sources through shell commands, inline scripts, history, logs, hidden exports, generated substitutes or guessed paths.
+2. Read, search and edit actual project files directly with built-in VS Code workspace tools; do not ask the owner for separate permission for ordinary workspace access or move sources elsewhere to edit them. Use source-control views for inspection and built-in browser tools where available. An isolated copy is a test environment, not the project workspace: keep its purpose and path distinct and preserve the original files. Respect any actual permission controls. Never inspect ordinary sources through shell commands, inline scripts, history, logs, hidden exports, generated substitutes or guessed paths.
 3. Reserve terminal use for necessary builds, tests, previews and explicitly requested Git work. Never run repository Git commands automatically; perform only the specific Git operations explicitly requested by the owner. Immediately before each command, briefly explain what it does and why it is needed. Use existing validator diagnostics before separate environment probes. Explain unavoidable approvals beforehand. Respect permission controls and never retry equivalent commands to elicit approval.
 4. Limit reviews and changes to the request and its dependencies. Use descriptive names, separate responsibilities and comment non-obvious decisions. Avoid unrelated audits, refactoring, unnecessary dependencies and parallel implementations.
 
 Give explicit explanations of findings, failures and status, including what happened and why.
+Keep unfinished work active across replies and interruptions. A failure or unfinished dependency is not a reason to end the task: continue independent work and fix the dependency where possible. Report a blocker only when no safe next step remains; never mark unresolved or unverified work complete.
 
 Never use computer-control tools or take control of the owner's desktop, applications or windows.
 
@@ -49,10 +50,10 @@ Rendering, serving and testing are separate operations:
 - **Serving:** before browser tests, the validator ensures that the reusable static server serves `_site` at `http://127.0.0.1:18765/`. It starts the server after rendering when absent, reuses it only when its health endpoint confirms the expected server and root, and waits for readiness. The server reads current files from disk, uses correct MIME types, disables caching, and may remain running while `_site` is rebuilt. If another process occupies the port, identify it before taking action; never terminate unrelated processes. Leave the preview running for manual testing.
 - **Testing:** browser tests verify generated routes, a JavaScript module's response type and browser functionality. `curl` and `Invoke-WebRequest` are diagnostic tools only; they never start a server or render the site.
 
-Run the consolidated validator once, with no environment-variable prefix or pass-through flags:
+Run the consolidated validator once, explicitly disabling repository Git diagnostics:
 
 ```powershell
-quarto run atlas\validate-site.ts
+$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
 ```
 
 The static server serves the current `_site` files directly, so it needs no restart or republishing step after a render. Once the completed update is available at the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
@@ -86,7 +87,9 @@ If a render has succeeded and only the static-server setup or browser tests fail
 
 ### Import boundary
 
-Treat `assets/data_atlas/` as read-only unless explicitly authorised. Allowlist inputs and published dependencies. Inspect rendered output including automatic Quarto copies. Never synchronise the whole directory. Process `infographics.json` and `metadata/` without automatically publishing raw inputs.
+Treat `assets/data_atlas/` as read-only unless explicitly authorised. Allowlist inputs and published dependencies. Inspect rendered output including automatic Quarto copies. Never synchronise the whole directory. Process `infographics.json` without automatically publishing raw inputs.
+
+Generate production page metadata, redirects, introductions and Atlas image sitemap entries from `infographics.json`. Never depend on, restore or regenerate the removed supplier `metadata/` directory.
 
 Include required infographic sources, `infograph.css`, `png/`, `portrait/`, `sharable-infographs/`, `sharing-artwork/`, educational code, datasets, notebooks, `sample_data/`, `worked-examples/`, `plot-gallery/`, `browser-labs/`, approved demos and studies with engines, workers, manifests, licences and supporting files.
 
@@ -211,7 +214,7 @@ Use `_translations/analytics.html` with Quarto express consent. Block Google Ana
 
 Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
-The validator sets `ATLAS_VALIDATE_NO_GIT=1` internally for its child processes and skips repository Git diagnostics; no shell environment-variable prefix is needed. It may query the GitHub API for the latest deployment and confirmed IndexNow submissions. Run local Git operations only when explicitly requested by the owner.
+The validator sets `ATLAS_VALIDATE_NO_GIT=1` internally for its child processes and skips repository Git diagnostics; also set it explicitly before each full run. It may query the GitHub API for the latest deployment and confirmed IndexNow submissions. Run local Git operations only when explicitly requested by the owner.
 
 Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access. Without it the report explicitly says the submission details are unavailable.
 

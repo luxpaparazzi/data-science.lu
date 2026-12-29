@@ -87,6 +87,8 @@ Keep the old URLs as redirect-only entries through the existing publisher, inclu
 
 ## Image discovery
 
+Sync revised SVG and PNG assets even when catalogue paths and dates are unchanged. Preserve authored colours and check the rendered Data Engineering steps, arrows and comparison strip on desktop, plus white step labels on mobile. Check the DuckDB diagram and prediction interval legend in the existing browser pass. Keep the contrast checker private. Avoid blanket colour substitutions during optimisation or theming.
+
 Use the supplied primary ImageObject. Merge metadata/sitemap-atlas.xml image entries by seo.canonical_url into the public sitemap while keeping other URLs. Preserve social cards. Keep /data-atlas/png/ publicly accessible. Link pinterest.image_url inside Share with a crawlable anchor and disable prefetch. Assign preview src only on request. The network check applies to Atlas topic pages, including in-reader navigation. Retain the Blog’s required thumbnails and explicit sharing-directory image controls. Verify all 226 image associations and zero Pinterest PNG requests on load, scroll or resize before explicit action with cache disabled. Confirm that activating a link fetches the correct PNG. Preserve publication dates, blog history and incremental IndexNow state.
 
 

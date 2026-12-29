@@ -375,6 +375,8 @@ Show Videos, Readings and Courses in one responsive row, stacked on narrow scree
 
 ## 6. Art direction, downloads and sharing
 
+After colour or style changes run `python -B quality-checks/verify-contrast.py` with Playwright Chromium (optional CHROMIUM executable path). Review every finding against the rendered artwork. Aim for 4.5:1 for labels and 3:1 for meaningful arrows, icons and boundaries. Inspect gradient areas and narrow marks by eye. Check computed fills, including inline overrides on white labels. Keep dark foregrounds and pale backgrounds separate when changing palettes. Regenerate matching PNGs at their original sizes and compare actual exports. Preserve editorial dates for colour-only changes.
+
 ### Enjoyable, adult visual explanations
 
 Make a point easier to see or let the reader discover a result. Use direct language, small surprises in the data and restrained wit when it helps understanding. Keep headings technical. Avoid character mascots, cartoon ducks, decorative emoji, mock window controls, forced jokes, celebration effects and filler icons. Keep the approved site branding. Preserve source titles and credits. A concise neutral display name may accompany a verbatim source_title in the catalogue.

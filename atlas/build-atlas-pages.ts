@@ -2,6 +2,7 @@ import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import {
   atlasBreadcrumb,
   normalizeAtlasSearch,
+  renderAtlasDirectoryLink,
   renderAtlasNavigation,
 } from "./atlas-navigation.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
@@ -567,7 +568,7 @@ ${
     }</div></div>
 <nav id="tree" aria-label="Atlas topics">${
       renderAtlasNavigation(navigation, topic.id, prototypeIds)
-    }</nav><p><a href="/atlas-topics.html">All Atlas topics</a></p></aside>
+    }</nav>${renderAtlasDirectoryLink(catalog.atlas_version)}</aside>
 <article><header><button class="prototype-restore" type="button" aria-label="Show navigation" title="Show navigation">
 <img src="/assets/data_atlas/data-science-lu-horizontal.svg" alt=""></button>
 <button id="menu" type="button" aria-controls="panel" aria-expanded="false" aria-label="Atlas topics">☰</button><div id="crumb">${

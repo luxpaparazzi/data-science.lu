@@ -195,11 +195,14 @@ Deno.test("generated Atlas HTML and dynamic fragments match all catalogue exampl
         const boxPosition = fragment.indexOf(`data-example-box="${boxIndex}"`);
         const index = box.section_index;
         const target = sections[index];
-        if (page.integrated_article && page.article_revision === "8.3") {
-          const id = box.groups?.[0]?.example_ids?.[0];
-          const placeholder = `<span data-atlas-box="${id}"></span>`;
-          if (!target?.body?.includes(placeholder) || boxPosition < 0 ||
-              fragment.includes(placeholder)) {
+        const id = box.groups?.[0]?.example_ids?.[0];
+        const placeholder = `<span data-atlas-box="${id}"></span>`;
+        if (target?.body?.includes(placeholder) || (page.integrated_article && page.article_revision === "8.3")) {
+          const wrappers = [...fragment.matchAll(/<(div|details) class="(?:fold )?implementationUnit(?: integratedUnit)?">/g)];
+          const wrapper = wrappers[index];
+          const end = wrapper ? elementEnd(fragment, wrapper.index!, wrapper[1]) : -1;
+          if (!target?.body?.includes(placeholder) || !wrapper || boxPosition < wrapper.index! ||
+              boxPosition >= end || fragment.includes(placeholder)) {
             throw new Error(`Indexed box does not replace its authored placeholder: ${page.id}#${boxIndex}`);
           }
           continue;
@@ -208,7 +211,9 @@ Deno.test("generated Atlas HTML and dynamic fragments match all catalogue exampl
         const followingTitle = target?.title;
         const followingPosition = followingAnchor
           ? fragment.indexOf(`id="${escapeHtml(followingAnchor)}"`)
-          : fragment.indexOf(`<h2>${escapeHtml(followingTitle)}</h2>`);
+          : followingTitle
+          ? fragment.indexOf(`<h2>${escapeHtml(followingTitle)}</h2>`)
+          : [...fragment.matchAll(/<(?:div|details) class="(?:fold )?implementationUnit">/g)][index]?.index ?? -1;
         if (boxPosition < 0 || (target && (followingPosition < 0 || boxPosition > followingPosition))) {
           throw new Error(`Indexed box is not before its catalogue section: ${page.id}#${boxIndex}`);
         }

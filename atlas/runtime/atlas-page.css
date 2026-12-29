@@ -13,6 +13,8 @@ body.data-atlas-page { padding-top: 0 !important; }
 }
 #content > button { display: block; margin: 1rem auto; }
 #content > section:nth-last-child(2) { min-height: 100%; }
+.atlas-directory-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
+.atlas-version { margin-inline-start: auto; color: #526b79; font-size: .85em; }
 #content .cookie-consent-footer { padding: 24px; text-align: center; }
 #content .cookie-consent-footer a { color: #526b79; text-decoration: underline; text-underline-offset: 3px; }
 .atlas-view .bar #atlas-share-toggle { display: inline-flex; }

@@ -439,6 +439,35 @@ test("global footer retains preferences and sharing without the Atlas directory 
   });
 });
 
+test("Atlas sidebar shows the supplied release after client navigation and resizing", async () => {
+  const { atlas_version: version } = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+    await open(page, "/data-atlas/data_disciplines/");
+    const row = page.locator(".atlas-directory-link");
+    const indicator = row.locator(".atlas-version");
+    assert.equal(await row.locator('a[href="/atlas-topics.html"]').count(), 1);
+    if (version === undefined) {
+      assert.equal(await indicator.count(), 0);
+      return;
+    }
+    assert.equal(await indicator.getAttribute("title"), `Data Atlas version ${version}`);
+    assert.equal(await indicator.locator('[aria-hidden="true"]').innerText(), `v${version}`);
+    assert.equal(await indicator.locator(".visually-hidden").textContent(), `Data Atlas version ${version}`);
+    const consent = page.locator("#termsfeed-com---nb");
+    if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+    await page.locator('#tree a[data-nav-id="bi_overview"]').click();
+    await page.waitForURL(/\/data-atlas\/bi_overview\/?$/);
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.locator("#menu").click();
+    const dimensions = await row.evaluate((element) => ({
+      width: element.clientWidth,
+      contentWidth: element.scrollWidth,
+    }));
+    assert.ok(dimensions.contentWidth <= dimensions.width, "Release row must fit on a narrow screen");
+    assert.equal(await indicator.locator('[aria-hidden="true"]').innerText(), `v${version}`);
+  });
+});
+
 test("the footer remains below the advertisement on desktop and mobile", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });

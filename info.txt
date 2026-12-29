@@ -18,8 +18,10 @@ authorization.
 Review the supplied instructions and changes, not just the pictures. Compare
 the catalogue and supplied files with the previous version: new, changed and
 removed topics, paths, topic IDs, links, examples, data, demo files, metadata
-and artwork. Check that the supplied offline catalogue and JSON agree. Which
-checks are needed depends on what changed.
+and artwork. Check installation integrity, including the offline catalogue,
+with python -B assets\data_atlas\quality-checks\verify-delivery.py. This is
+the only permitted supplier-side quality check; do not pass an archive. Other
+checks depend on what changed.
 
 If the supplied version introduces a new requirement or changes an existing
 interface, update the site's own integration where necessary. Examples include

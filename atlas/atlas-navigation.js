@@ -8,6 +8,16 @@ export function normalizeAtlasSearch(value) {
     .replace(/\bneighbour/g, "neighbor").replace(/\bcolour/g, "color");
 }
 
+export function renderAtlasDirectoryLink(version) {
+  if (version !== undefined && (!Number.isSafeInteger(version) || version < 1)) {
+    throw new Error("Invalid atlas_version");
+  }
+  const label = version === undefined ? "" : `Data Atlas version ${version}`;
+  return `<p class="atlas-directory-link"><a href="/atlas-topics.html">All Atlas topics</a>${
+    label ? `<span class="atlas-version" title="${escape(label)}"><span class="visually-hidden">${escape(label)}</span><span aria-hidden="true">v${version}</span></span>` : ""
+  }</p>`;
+}
+
 export function atlasBreadcrumb(data, id) {
   const page = data.pages.find((entry) => entry.id === id);
   if (!page) throw new Error(`Unknown breadcrumb topic: ${id}`);

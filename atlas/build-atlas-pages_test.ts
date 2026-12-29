@@ -1,5 +1,5 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasNavigation } from "./atlas-navigation.js";
+import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasDirectoryLink, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages, exampleTechnologies, galleryIndexPages } from "./build-atlas-pages.ts";
 
@@ -31,6 +31,20 @@ Deno.test("Atlas search normalizes spelling and box-plot variants", () => {
   for (const [left, right] of [["Boxplot", "box plots"], ["modelling", "modeling"], ["colour", "color"],
     ["visualisation", "visualization"], ["neighbourhood", "neighborhood"]]) {
     if (normalizeAtlasSearch(left) !== normalizeAtlasSearch(right)) throw new Error(`Search mismatch: ${left}, ${right}`);
+  }
+});
+
+Deno.test("Atlas directory link displays only the supplied release version", () => {
+  const html = renderAtlasDirectoryLink(318);
+  if (!html.includes('href="/atlas-topics.html"') || !html.includes('title="Data Atlas version 318"') ||
+      !html.includes('aria-hidden="true">v318</span>') || renderAtlasDirectoryLink(undefined).includes("atlas-version")) {
+    throw new Error("The release indicator must preserve the directory link and use the supplied version");
+  }
+  try {
+    renderAtlasDirectoryLink("54");
+    throw new Error("Invalid release metadata must fail");
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "Invalid atlas_version") throw error;
   }
 });
 

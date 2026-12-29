@@ -234,6 +234,8 @@ function implementationSections(v,i,excluded,examplesById,exampleIndices,boxesAt
   let body=sanitizeDuckBody(section.body,v);
   if(integrated){
    body=body.replace(/<p\b[^>]*\bclass=["'][^"']*\bexampleGuide\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi,'');
+  }
+  if(integrated||/<span\s+data-atlas-box=/i.test(body)){
    body=body.replace(/<span\s+data-atlas-box=(["'])([^"']+)\1\s*>\s*<\/span>/gi,(_match,_quote,id)=>
     boxesAt.take('implementation',sectionIndex,id));
    if(boxesAt.has('implementation',sectionIndex))

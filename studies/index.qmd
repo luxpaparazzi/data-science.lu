@@ -1,7 +1,7 @@
 ---
 title: "Studies" # ATLAS_DIRECTORY_TITLE
 # BEGIN ATLAS DIRECTORY SEO
-pagetitle: "Studies | Data-Science.lu"
+pagetitle: "Data Studies and Real-World Findings | Data-Science.lu"
 description: "Explore real-world findings from data studies, including population change across Luxembourg’s municipalities."
 canonical-url: "https://www.data-science.lu/studies/"
 # END ATLAS DIRECTORY SEO

@@ -118,6 +118,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       await write(`_site/assets/data_atlas/${artwork}`, "stale private artwork");
     }
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
+    await write("_site/assets/data_atlas/atlas-manifest.json", "private delivery manifest");
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
     await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
     await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/nested.js", "worker");
@@ -377,7 +378,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     } catch (error) {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
     }
-    for (const path of ["blog.html", "blog.css", "blog.js",
+    for (const path of ["atlas-manifest.json", "blog.html", "blog.css", "blog.js",
       "atlas.js", "atlas-offline.js", "atlas-reader.css", "atlas-reader.js", "snippet-editor.js",
       "compare.html", "compare.css", "compare.js",
       "Data_Atlas_v253_Changes.pdf", "Data_Atlas_v254_Changes.pdf"]) {

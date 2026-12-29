@@ -870,7 +870,7 @@ for (const directory of ["templates", "website-changes", "quality-checks", "rele
   }
 }
 for (const path of [
-  "AGENTS.md", "SITEBUILDER.md", "editorial_checks.py", "metadata_release.py", "render_share.py",
+  "AGENTS.md", "SITEBUILDER.md", "atlas-manifest.json", "editorial_checks.py", "metadata_release.py", "render_share.py",
   "verify-examples.py", "blog.html", "blog.css", "blog.js",
   "atlas.js", "atlas-offline.js", "atlas-reader.css", "atlas-reader.js", "snippet-editor.js",
   "compare.html", "compare.css", "compare.js",

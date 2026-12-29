@@ -387,6 +387,32 @@ Deno.test("indexed example boxes reject a section index beyond the last section"
   }
 });
 
+Deno.test("non-8.3 sections replace authored example slots in place", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const page = renderer.pages.find((entry: { article_revision?: string; implementation_sections?: { body?: string }[] }) =>
+    entry.article_revision !== "8.3" && entry.implementation_sections?.some((section) => section.body?.includes("data-atlas-box=")));
+  if (!page) throw new Error("Missing non-8.3 example-slot fixture");
+  const html = renderer.render(page.id);
+  const wrappers = [...html.matchAll(/<(div|details) class="(?:fold )?implementationUnit">/g)];
+  for (const [sectionIndex, section] of page.implementation_sections.entries()) {
+    const wrapper = wrappers[sectionIndex];
+    const end = wrapper ? elementEnd(html, wrapper.index!, wrapper[1]) : -1;
+    let previous = -1;
+    for (const [, , id] of (section.body ?? "").matchAll(/<span\s+data-atlas-box=(["'])([^"']+)\1\s*>\s*<\/span>/gi)) {
+      const boxIndex = page.example_boxes.findIndex((box: { section_index?: number; groups: { example_ids?: string[] }[] }) =>
+        box.section_index === sectionIndex && box.groups[0]?.example_ids?.[0] === id);
+      const position = html.indexOf(`data-example-box="${boxIndex}"`);
+      if (boxIndex < 0 || !wrapper || position < wrapper.index! || position >= end ||
+          position <= previous || html.includes(`data-atlas-box="${id}"`)) {
+        throw new Error(`Example slot was not replaced in order: ${page.id}#${id}`);
+      }
+      previous = position;
+    }
+  }
+});
+
 Deno.test("topic fragments omit Pinterest footers and eager image requests", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";

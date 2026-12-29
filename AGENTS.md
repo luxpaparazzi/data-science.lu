@@ -98,14 +98,14 @@ Include required infographic sources, `infograph.css`, `png/`, `portrait/`, `sha
 **Exclude from automatic import and publication** at the Atlas root. Exclude the listed directories with their contents. Match individual filenames only at root, preserving legitimate namesakes in approved components.
 
 - `website-changes/`, `templates/`, `quality-checks/` and `release-history/`.
-- `AGENTS.md`, `SITEBUILDER.md`, `index.html`, `atlas.js`, `atlas-offline.js`, `atlas-reader.css` and `atlas-reader.js`.
+- `AGENTS.md`, `SITEBUILDER.md`, `atlas-manifest.json`, `index.html`, `atlas.js`, `atlas-offline.js`, `atlas-reader.css` and `atlas-reader.js`.
 - `blog.html`, `blog.css`, `blog.js`, `compare.html`, `compare.css` and `compare.js`.
 - `editorial_checks.py`, `metadata_release.py`, `render_share.py` and `verify-examples.py`.
 - Editorial audit reports, internal previews, historical patches, implementation proposals and draft templates. Keep the design reference directory private too.
 
 Review root `atlas-explorers.js`, `atlas-explorers.css`, `split-view.js`, `split-view.css`, `snippet-editor.js` and `example-groups.js` selectively. Never overwrite maintained implementations automatically. Trace consumers before replacing dependencies. Keep working assets until equivalents and public URLs pass rendered checks. Record exceptions by path, consumer and reason. Report unknown dependencies. Review incoming demo and study HTML, CSS and JavaScript selectively. Preserve educational behaviour, state and newer fixes. Never drop functionality to satisfy an exclusion.
 
-Consult `website-changes/` only for clarification. Never apply supplied patches or installers. Leave offline reader maintenance, validation, input recomputation, editorial checks and artwork generation to the author. Do not use the offline reader for routine comparison or report omitted author tests as limitations.
+Consult `website-changes/` only for clarification. Never apply supplied patches or installers. The sole permitted supplier-side quality check is `python -B assets\data_atlas\quality-checks\verify-delivery.py`, for installation integrity of the extracted directory only, without archive arguments or source modifications. Do not execute other supplier-side quality checks. Leave offline reader maintenance, validation, input recomputation, editorial checks and artwork generation to the author. Do not use the offline reader for routine comparison or report omitted author tests as limitations.
 
 ### Generation and routing
 

@@ -18,12 +18,18 @@ for(const page of pages.values()){
  if(page.worked_example?.presentation==='narrative'){
   assert.match(view.narrative(page.worked_example),/atlasCase/);stories++;
  }
- if(page.examples?.length)view.code(page,(entry,index)=>{assert.equal(page.examples[index],entry);examples++;return ''});
+ for(const box of view.boxes(page)){
+  assert.ok(box.introduction.length>0);
+  for(const g of box.groups){
+   assert.equal(g.summary,g.label+' · '+g.description);
+   for(const {e,k} of g.samples){assert.equal(page.examples[k],e);examples++}
+  }
+ }
 }
 assert.deepEqual(new Set(pages.keys()),new Set(catalog.reading_order));
 assert.equal(pages.size,catalog.reading_order.length);
 assert.equal(stories,71);
-const grouped = [...pages.values()].flatMap(p=>(p.example_boxes||[]).flatMap(box=>box.problems.flatMap(problem=>problem.groups.flatMap(g=>g.example_ids))));
+const grouped = [...pages.values()].flatMap(p=>(p.example_boxes||[]).flatMap(box=>box.groups.flatMap(g=>g.example_ids||[])));
 assert.equal(new Set(grouped).size, grouped.length);
 assert.equal(examples,grouped.length);
 assert.equal(html.match(/class="more atlasEnding/g).length,14);

@@ -29,8 +29,8 @@ for k, page in pages.items():
         assert (root / path).is_file(), path
     rendered = []
     for box in page.get('example_boxes', []):
-        ids = [sample for problem in box['problems'] for group in problem['groups'] for sample in group['example_ids']]
-        assert len(ids) == box['count']
+        ids = [sample for group in box['groups'] for sample in group.get('example_ids',[])]
+        assert box['groups'] and box['introduction'] and all(s.strip() for s in box['introduction'])
         for identity in ids:
             assert identity not in owners, identity
             owners[identity] = (k, box['project_id'])

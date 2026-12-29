@@ -85,7 +85,7 @@ globalThis.AtlasPresentation=(()=>{
     }
     const c=e.comparison;
     const plot=c&&i+1===c.after?'<figure class="caseRates"><figcaption>'+escape(c.caption)+'</figcaption>'+c.rows.map(([label,count,n])=>'<div><span>'+escape(label)+'</span><span class="rateTrack"><span style="width:'+100*count/n+'%"></span></span><b>'+count+' of '+n+'</b></div>').join('')+'</figure>':'';
-    return '<p>'+out+escape(p.slice(at))+'</p>'+plot;
+    return (p?'<p>'+out+escape(p.slice(at))+'</p>':'')+plot;
    }).join('')+'</div>';
   }
   return {ending,narrative,render};

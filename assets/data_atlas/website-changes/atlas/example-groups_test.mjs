@@ -40,13 +40,21 @@ function checkPage(page) {
   for (const box of page.example_boxes) {
     assert.ok(box.project_id === null || catalog.project_order.includes(box.project_id),
       'Unknown project ' + box.project_id);
-    const start = indices.length;
-    for (const problem of box.problems) {
-      assert.ok(problem.title && problem.groups.length, 'Empty problem');
-      const sections = problem.groups.map(g => g.section);
-      const ordered = ['plot', 'python', 'sql'].filter(s => sections.includes(s));
-      assert.deepEqual(sections.filter(s => ordered.includes(s)), ordered, 'Technology order');
-      for (const group of problem.groups) {
+    assert.ok(!('problems' in box || 'intro' in box || 'count' in box));
+    assert.ok(box.introduction.length && box.introduction.every(t=>t.trim()));
+    assert.equal(new Set(box.introduction).size,box.introduction.length);
+    assert.ok(box.groups.length);
+    if(box.section_index !== undefined) {
+      const section=(page.duckdb_sections||page.implementation_sections)[box.section_index];
+      assert.ok(Number.isInteger(box.section_index) && section && !section.collapsed);
+    }
+    for (const group of box.groups) {
+        assert.ok(group.label.trim() && group.description.trim());
+        assert.ok(['implementation','worked_example','simulation'].includes(group.kind));
+        if(group.kind!=='implementation'){
+          assert.ok(!group.example_ids && (group.kind!=='worked_example'||page.worked_example));
+          continue;
+        }
         const languages = new Set();
         for (const id of group.example_ids) {
           assert.ok(entries.has(id), 'Unknown example ' + id);
@@ -58,28 +66,41 @@ function checkPage(page) {
           indices.push(k);
         }
         assert.equal(languages.size, 1, 'Empty or mixed group');
-      }
     }
-    assert.equal(indices.length - start, box.count, 'Incorrect box count');
   }
   assert.deepEqual(indices.sort((a,b) => a-b), page.examples.map((_, i) => i),
     'Each original index must appear exactly once');
 }
 for (const page of pages) test(page.id, () => checkPage(page));
 
-test('Reject broken group references, duplicate membership and wrong totals', () => {
-  const source = pages.find(p => p.example_boxes[0].problems[0].groups[0].example_ids.length > 1);
+test('Reject broken group references, duplicate membership and obsolete fields and missing text', () => {
+  const source = pages.find(p => p.example_boxes[0].groups[0].example_ids?.length > 1);
   assert.ok(source);
   for (const mutate of [
     (box, ids) => { ids[0] = 'missing-id'; },
     (box, ids) => { ids[0] = ids[1]; },
-    box => { box.count++; },
+    box => { box.count = 0; },
+    box => { box.introduction = []; },
+    box => { box.groups[0].description = ''; },
     box => { box.project_id = 'missing-project'; },
-    box => { box.problems[0].groups[0].section = 'missing-section'; },
+    box => { box.groups[0].section = 'missing-section'; },
   ]) {
     const page = structuredClone(source);
     const box = page.example_boxes[0];
-    mutate(box, box.problems[0].groups[0].example_ids);
+    mutate(box, box.groups[0].example_ids);
     assert.throws(() => checkPage(page), assert.AssertionError);
   }
+});
+
+test('Complete schema 52 inventory including independent cases',()=>{
+  function* boxes(v){
+    if (!v || typeof v!=='object')return;
+    if(v.example_boxes)yield* v.example_boxes;
+    for(const child of Object.values(v))yield* boxes(child);
+  }
+  assert.equal(catalog.schema_version,52);
+  const all=[...boxes(catalog)],rows=all.flatMap(b=>b.groups);
+  assert.equal(all.length,316);
+  assert.deepEqual(['implementation','worked_example','simulation'].map(k=>rows.filter(r=>r.kind===k).length),[538,71,5]);
+  assert.equal(keys.length,586);
 });

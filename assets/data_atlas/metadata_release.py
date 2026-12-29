@@ -118,6 +118,9 @@ for row,_ in pages:
     found.update(matches)
   assert found==classes,(name,classes-found)
   block=marker+'\n'+'\n'.join(lines)+'\n</style>'
+  # Preserve the approved high-contrast ink in this landscape drawing on rebuild.
+  if name == 'data-visualization-graphs/data_visualization_principles.svg':
+   block = block.replace('.t135 { fill: #157C81; }', '.t135 { fill: #086267; }')
   if sync:
    raw=re.sub(re.escape(marker)+'.*?</style>','',source,flags=re.S)
    if link not in raw:
@@ -158,6 +161,12 @@ for v,parents in pages:
  pin=v['pinterest'];assert pin['image_path']==f'png/{k}_pinterest.png' and pin['url']==url and pin['image_url']==urljoin(base,pin['image_path'])
  with (root/pin['image_path']).open('rb') as f:assert struct.unpack('>II',f.read(24)[16:24])==(1000,1500)==(pin['image_width'],pin['image_height'])
  ld=s['json_ld'];page,trail,obj=ld['@graph']
+ primary=page['primaryImageOfPage']
+ assert primary['@type']=='ImageObject' and primary['contentUrl']==pin['image_url'],k
+ assert primary['encodingFormat']==pin['image_type']=='image/png',k
+ for field,key in [('name','title'),('description','description')]:
+  assert pin[key].strip() and primary[field]==pin[key],(k,field)
+ assert (primary['width'],primary['height'])==(pin['image_width'],pin['image_height']),k
  assert page['url']==obj['mainEntityOfPage']['@id']==trail['itemListElement'][-1]['item']==url and page['primaryImageOfPage']['url']==obj['image']==pin['image_url'],k
  assert obj['headline']==o['title'] and obj['description']==page['description']==s['description'] and o['article_tags']==s['keywords']==obj['keywords'],k
  def tag(name,val,key='property'):
@@ -284,16 +293,16 @@ def render_evidence(row):
   if claims:
    inline.append('<details class="fold claims"><summary>Claims / Citations</summary><div><strong>'+esc(row['claims_heading'])+'</strong>'+('<div class="claimsContext">'+esc(row['claims_context'])+'</div>' if row.get('claims_context') else '')+''.join('<p>'+evidence(n)+'</p>' for n in claims)+'</div></details>')
   worked=row.get('worked_example',{})
-  if worked.get('inline_links') or (worked.get('display')=='collapsed' and worked.get('explanation')):
-   body=worked['explanation']
-   inline.append('<section class="workedExample"><h2>'+esc(worked['name'])+'</h2>'+''.join('<p>'+linked_passage(worked,p)+'</p>' for p in [body['summary'],*body.get('paragraphs',[])])+'</section>')
-   if worked.get('display')=='collapsed':
-    intro=linked_passage(worked,worked['lead'])
-    rest=''.join('<p>'+linked_passage(worked,p)+'</p>' for p in body.get('paragraphs',[]))
-    c=worked.get('comparison')
-    if c:
-     rest+='<table><caption>'+esc(c['caption'])+'</caption><tbody>'+''.join('<tr><th scope="row">'+esc(label)+'</th><td>'+str(n)+' of '+str(total)+'</td></tr>' for label,n,total in c['rows'])+'</tbody></table>'
-    inline[-1]='<p class="problemLead">'+intro+'</p><details class="caseFold"><summary>'+esc(worked['label'])+' · '+esc(worked['description'])+'</summary>'+rest+'</details>'
+  if worked:
+   (box,group),=[(b,g) for b in row['example_boxes'] for g in b['groups'] if g['kind']=='worked_example']
+   intro=''.join('<p class="problemLead">'+linked_passage(worked,p)+'</p>' for p in box['introduction'])
+   c=worked.get('comparison')
+   content=[]
+   for n,p in enumerate(worked['explanation']['paragraphs'],2):
+    content.append('<p>'+linked_passage(worked,p)+'</p>')
+    if c and c['after']==n:
+     content.append('<table><caption>'+esc(c['caption'])+'</caption><tbody>'+''.join('<tr><th scope="row">'+esc(label)+'</th><td>'+str(n)+' of '+str(total)+'</td></tr>' for label,n,total in c['rows'])+'</tbody></table>')
+   inline.append(intro+'<details class="caseFold"><summary>'+esc(group['label'])+' · '+esc(group['description'])+'</summary>'+''.join(content)+'</details>')
  cases=[]
  for prompt in row.get('demo_context',[]):
   para='<p class="demoContext">'+linked_passage(prompt,prompt['text'])+'</p>'

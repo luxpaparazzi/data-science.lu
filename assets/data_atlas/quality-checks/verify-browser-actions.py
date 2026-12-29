@@ -22,10 +22,10 @@ for key, (page, e) in samples.items():
         companions += 1
         parent = e['companion_to']
         assert samples[parent][0] is page and e['browser_runnable'] and e['saved_text'], key
-        problems = [problem for box in page['example_boxes'] for problem in box['problems']
-                    if any(key in g['example_ids'] for g in problem['groups'])]
-        assert len(problems) == 1, key
-        order = [i for g in problems[0]['groups'] for i in g['example_ids']]
+        boxes = [box for box in page['example_boxes']
+                    if any(key in g.get('example_ids',[]) for g in box['groups'])]
+        assert len(boxes) == 1, key
+        order = [i for g in boxes[0]['groups'] for i in g.get('example_ids',[])]
         assert order.index(key) < order.index(parent), key
     if e.get('registration_check'):
         assert e['runner'] == 'duckdb-register-csv' and key == 'duckdb-registration'

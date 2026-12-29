@@ -5,12 +5,19 @@ export function presentationFor(catalog, resolveTopic, resolveDemo = page=>page.
  const shared=globalThis.AtlasPresentation;
  const ctx=shared.context(catalog,resolveTopic,resolveDemo);
  return {...ctx,order:page=>shared.orderPanels(page,catalog),installGroups:shared.installGroups,
-  code(page,renderSnippet){
-   return globalThis.groupAtlasExamples(catalog,page).map(group=>{
-    const label=group.label.replaceAll('&','&amp;').replaceAll('<','&lt;');
-    return '<details class="fold exampleCode" data-section="'+group.section+'"'+(group.list.every(({e})=>e.visibility)?' hidden':'')+'><summary>'+label+'</summary>'+
-     group.list.map(({e,k})=>e.visibility==='project-or-direct'?'<div class="directSample" hidden>'+renderSnippet(e,k,group)+'</div>':renderSnippet(e,k,group)).join('')+'</details>';
-   }).join('');
+  // Reference data adapter only. Host markup and editor controls stay with the site.
+  boxes(page) {
+   const entries=new Map((page.examples||[]).map((e,k)=>[e.id,{e,k}]));
+   return (page.example_boxes||[]).map(box=>({
+    ...box,
+    groups:box.groups.map(g=>({
+     ...g,summary:g.label+' · '+g.description,
+     samples:(g.example_ids||[]).map(id=>{
+      if(!entries.has(id))throw Error('Missing example '+id+' in '+page.id);
+      return entries.get(id)
+     })
+    }))
+   }));
   }
  };
 }

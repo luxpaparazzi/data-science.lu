@@ -41,23 +41,15 @@ def check_reader(browser, base, chapters):
     assert len(items) == sum(len(c["examples"]) for c in chapters)
     expected = []
     for c in chapters:
-        # Dedicated implementation sections may interleave boxes with diagrams.
-        parts = c.get("duckdb_sections") or c.get("implementation_sections") or []
-        placements = [set(section["example_ids"]) for section in parts if section.get("example_ids")]
-        if placements and not c.get("duckdb_sections"):
-            placements.append({e["id"] for e in c["examples"]}.difference(*placements))
-        for allowed in placements or [None]:
-            for box in c["example_boxes"]:
-                for q in box["problems"]:
-                    for g in q["groups"]:
-                        ids = [k for k in g["example_ids"] if allowed is None or k in allowed]
-                        if ids:
-                            expected.append([c["id"], box["project_id"], q["lead"], g["label"]+" · "+g["description"], g["section"],
-                                             [items[k]["example_anchor"] for k in ids]])
+        for box in c["example_boxes"]:
+            for g in box["groups"]:
+                if g["kind"] == "implementation":
+                    expected.append([c["id"], box["project_id"], box["introduction"], g["label"]+" · "+g["description"], g["section"],
+                                     [items[k]["example_anchor"] for k in g["example_ids"]]])
     groups = page.evaluate("""() => [...document.querySelectorAll('.projectSamples .exampleCode')].map(g => [
       g.closest('[data-subject]').dataset.subject,
-      g.closest('fieldset').querySelector('legend a')?.hash.slice(1) ?? null,
-      g.closest('.problem').querySelector('.problemLead').textContent, g.querySelector('summary').textContent.trim(), g.dataset.section,
+      g.closest('.projectSamples').querySelector('legend a')?.hash.slice(1) ?? null,
+      [...g.closest('.problem').querySelectorAll(':scope>.problemLead')].map(p=>p.textContent), g.querySelector('summary').textContent.trim(), g.dataset.section,
       [...g.querySelectorAll('.snippet')].map(s=>s.id)])""")
     # Chapter order in the JSON tree differs from reading_order.
     assert sorted(groups, key=lambda g:g[0]) == sorted(expected, key=lambda g:g[0]), "Group order or membership"

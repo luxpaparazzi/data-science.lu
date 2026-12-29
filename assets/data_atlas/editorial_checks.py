@@ -149,3 +149,100 @@ def preflight(root, current, walk):
         raise SystemExit(0)
     verify_review(set(delta), args.review)
     print(f'Compared {len(previous)} previous pages. Reviewed {len(delta)} decisions.')
+
+
+def verify_image_metadata(root, catalogue):
+    """Check declared JSON-LD images against local artwork, including nested hasPart."""
+    import re
+    import struct
+    from collections import Counter
+    from urllib.parse import urljoin
+
+    def records(value):
+        if isinstance(value, dict):
+            yield value
+            for child in value.values():
+                yield from records(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from records(child)
+
+    def dimensions(file):
+        if file.suffix == '.png':
+            with file.open('rb') as stream:
+                header = stream.read(24)
+            if header[:16] != b'\x89PNG\r\n\x1a\n\0\0\0\rIHDR':
+                raise ValueError(f'Invalid PNG header in {file}')
+            return struct.unpack('>II', header[16:24])
+        if file.suffix != '.svg':
+            raise ValueError(f'Unsupported image {file}')
+        svg = ElementTree.parse(file).getroot()
+        box = svg.get('viewBox')
+        if box:
+            x, y, w, h = map(float, re.split(r'[,\s]+', box.strip()))
+        result = []
+        for field in ('width', 'height'):
+            value = svg.get(field, '').strip()
+            if re.fullmatch(r'(?:\d+(?:\.\d*)?|\.\d+)(?:px)?', value):
+                result.append(float(value.removesuffix('px')))
+            elif box and value in ('', '100%'):
+                result.append(w if field == 'width' else h)
+            else:
+                raise ValueError(f'Unresolved {field} in {file}')
+        return tuple(result)
+
+    counts = Counter()
+    failures = []
+    for topic in records(catalogue):
+        graph = topic.get('seo', {}).get('json_ld')
+        if not graph:
+            continue
+        key = topic['id']
+        pin = topic.get('pinterest', {})
+        base = 'https://www.data-science.lu/data-atlas/'
+        sources = {}
+        for role, entry, path_key, mime in [
+            ('landscape', topic, 'path', 'image/svg+xml'),
+            ('portrait', topic.get('portrait') or {}, 'path', 'image/svg+xml'),
+            ('primary', pin, 'image_path', 'image/png')
+        ]:
+            if entry.get(path_key):
+                name = entry[path_key]
+                sources[urljoin(base, name)] = (role, entry, name, mime)
+        for obj in records(graph):
+            if obj.get('@type') != 'ImageObject':
+                continue
+            url = obj.get('contentUrl')
+            if url not in sources:
+                failures.append(f'{key}: unknown image URL {url}')
+                continue
+            role, entry, name, mime = sources[url]
+            counts[role] += 1
+            file = (root / name).resolve()
+            if not file.is_relative_to(root.resolve()) or not file.is_file():
+                failures.append(f'{key}: missing image {name}')
+                continue
+            size = dimensions(file)
+            prefix = 'image_' if role == 'primary' else ''
+            declared = (obj.get('width'), obj.get('height'))
+            source = (entry.get(prefix+'width'), entry.get(prefix+'height'))
+            if declared != size or source != size or min(size) <= 0:
+                failures.append(f'{key} {name}: JSON-LD {declared}, catalogue {source}, artwork {size}')
+            if (obj.get('url', url) != url or obj.get('encodingFormat') != mime
+                    or not str(obj.get('name') or '').strip()):
+                failures.append(f'{key}: inconsistent image identity for {name}')
+        for node in graph.get('@graph', []):
+            if node.get('@type') != 'WebPage':
+                continue
+            primary = node.get('primaryImageOfPage') or {}
+            if primary.get('@type') != 'ImageObject' or primary.get('contentUrl') != pin.get('image_url'):
+                failures.append(f'{key}: invalid primaryImageOfPage')
+            if 'hasPart' in node:
+                parts = node['hasPart']
+                urls = [part.get('contentUrl') for part in parts if part.get('@type') == 'ImageObject']
+                expected = [u for u, item in sources.items() if item[0] != 'primary']
+                if len(urls) != 2 or set(urls) != set(expected):
+                    failures.append(f'{key}: incomplete or duplicate hasPart image pair')
+    if failures:
+        raise ValueError(f'{len(failures)} image metadata errors\n'+'\n'.join(failures[:10]))
+    return dict(counts)

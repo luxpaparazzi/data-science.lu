@@ -1,6 +1,6 @@
 // Generated from infographics.json for offline viewing.
 window.atlasOffline = {
-  "atlas_version": 318,
+  "atlas_version": 319,
   "schema_version": 54,
   "site": "Data-Science.lu",
   "path_base": "Relative to this JSON file",
@@ -1314,8 +1314,8 @@ window.atlasOffline = {
                     "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/project_luxembourg_population.svg",
                     "name": "Luxembourg Population · Landscape",
                     "encodingFormat": "image/svg+xml",
-                    "width": 1600,
-                    "height": 280,
+                    "width": 1200,
+                    "height": 186,
                     "@type": "ImageObject"
                   },
                   {
@@ -1323,7 +1323,7 @@ window.atlasOffline = {
                     "name": "Luxembourg Population · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400,
-                    "height": 484,
+                    "height": 282,
                     "@type": "ImageObject"
                   }
                 ],
@@ -2694,8 +2694,8 @@ window.atlasOffline = {
                       "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/project_luxembourg_weather.svg",
                       "name": "Luxembourg Weather · Landscape",
                       "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 280,
+                      "width": 1200,
+                      "height": 186,
                       "@type": "ImageObject"
                     },
                     {
@@ -2703,7 +2703,7 @@ window.atlasOffline = {
                       "name": "Luxembourg Weather · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 484,
+                      "height": 282,
                       "@type": "ImageObject"
                     }
                   ],
@@ -3200,8 +3200,8 @@ window.atlasOffline = {
                       "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/project_healthcare.svg",
                       "name": "Healthcare · Landscape",
                       "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 280,
+                      "width": 1200,
+                      "height": 186,
                       "@type": "ImageObject"
                     },
                     {
@@ -3209,7 +3209,7 @@ window.atlasOffline = {
                       "name": "Healthcare · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 484,
+                      "height": 282,
                       "@type": "ImageObject"
                     }
                   ],
@@ -4106,8 +4106,8 @@ window.atlasOffline = {
                       "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/project_smart_home_energy.svg",
                       "name": "Smart Home & Energy Consumption · Landscape",
                       "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 280,
+                      "width": 1200,
+                      "height": 186,
                       "@type": "ImageObject"
                     },
                     {
@@ -4115,7 +4115,7 @@ window.atlasOffline = {
                       "name": "Smart Home & Energy Consumption · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 484,
+                      "height": 282,
                       "@type": "ImageObject"
                     }
                   ],
@@ -4669,8 +4669,8 @@ window.atlasOffline = {
                       "contentUrl": "https://www.data-science.lu/data-atlas/fundamentals-graphs/project_wearables_fitness.svg",
                       "name": "Wearables & Fitness · Landscape",
                       "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 280,
+                      "width": 1200,
+                      "height": 186,
                       "@type": "ImageObject"
                     },
                     {
@@ -4678,7 +4678,7 @@ window.atlasOffline = {
                       "name": "Wearables & Fitness · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 484,
+                      "height": 282,
                       "@type": "ImageObject"
                     }
                   ],
@@ -6013,7 +6013,7 @@ window.atlasOffline = {
                     "name": "Data Science · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600.0,
-                    "height": 1545.0
+                    "height": 1469.0
                   },
                   {
                     "@type": "ImageObject",
@@ -6021,7 +6021,7 @@ window.atlasOffline = {
                     "name": "Data Science · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400.0,
-                    "height": 3156.0
+                    "height": 3054.0
                   }
                 ],
                 "relatedLink": [
@@ -8039,7 +8039,7 @@ window.atlasOffline = {
                       "name": "Scientific Problem Formulation · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 570.0
+                      "height": 508.0
                     },
                     {
                       "@type": "ImageObject",
@@ -8047,7 +8047,7 @@ window.atlasOffline = {
                       "name": "Scientific Problem Formulation · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 874.0
+                      "height": 834.0
                     }
                   ],
                   "relatedLink": [
@@ -8534,7 +8534,7 @@ window.atlasOffline = {
                       "name": "Scientific Investigation · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 478
+                      "height": 408.0
                     },
                     {
                       "@type": "ImageObject",
@@ -8542,7 +8542,7 @@ window.atlasOffline = {
                       "name": "Scientific Investigation · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 814
+                      "height": 670.0
                     }
                   ],
                   "relatedLink": [
@@ -9258,7 +9258,7 @@ window.atlasOffline = {
                       "name": "Data Mining · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 536
+                      "height": 440.0
                     },
                     {
                       "@type": "ImageObject",
@@ -9266,7 +9266,7 @@ window.atlasOffline = {
                       "name": "Data Mining · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 875
+                      "height": 713.0
                     }
                   ],
                   "relatedLink": [
@@ -10231,7 +10231,7 @@ window.atlasOffline = {
                       "name": "Machine Learning in Data Science · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 510
+                      "height": 440.0
                     },
                     {
                       "@type": "ImageObject",
@@ -10239,7 +10239,7 @@ window.atlasOffline = {
                       "name": "Machine Learning in Data Science · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 836
+                      "height": 692.0
                     }
                   ],
                   "relatedLink": [
@@ -10907,7 +10907,7 @@ window.atlasOffline = {
                       "name": "Scientific Evaluation and Interpretation · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 510
+                      "height": 440.0
                     },
                     {
                       "@type": "ImageObject",
@@ -10915,7 +10915,7 @@ window.atlasOffline = {
                       "name": "Scientific Evaluation and Interpretation · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 792
+                      "height": 648.0
                     }
                   ],
                   "relatedLink": [
@@ -13771,7 +13771,7 @@ window.atlasOffline = {
                       "name": "Shared Metric Definitions · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 653.0
+                      "height": 591.0
                     },
                     {
                       "@type": "ImageObject",
@@ -13779,7 +13779,7 @@ window.atlasOffline = {
                       "name": "Shared Metric Definitions · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 1091.0
+                      "height": 971.0
                     }
                   ],
                   "relatedLink": [
@@ -14700,7 +14700,7 @@ window.atlasOffline = {
                       "name": "KPIs and Performance Measurement · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 570.0
+                      "height": 508.0
                     },
                     {
                       "@type": "ImageObject",
@@ -14708,7 +14708,7 @@ window.atlasOffline = {
                       "name": "KPIs and Performance Measurement · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 874.0
+                      "height": 834.0
                     }
                   ],
                   "relatedLink": [
@@ -15625,7 +15625,7 @@ window.atlasOffline = {
                       "name": "Reports, Dashboards and Analytical Exploration · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 599.0
+                      "height": 537.0
                     },
                     {
                       "@type": "ImageObject",
@@ -15633,7 +15633,7 @@ window.atlasOffline = {
                       "name": "Reports, Dashboards and Analytical Exploration · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 954.0
+                      "height": 914.0
                     }
                   ],
                   "relatedLink": [
@@ -17078,7 +17078,7 @@ window.atlasOffline = {
                       "name": "BI Governance and Security · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 478
+                      "height": 408.0
                     },
                     {
                       "@type": "ImageObject",
@@ -17086,7 +17086,7 @@ window.atlasOffline = {
                       "name": "BI Governance and Security · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 675
+                      "height": 627.0
                     }
                   ],
                   "relatedLink": [
@@ -17911,7 +17911,7 @@ window.atlasOffline = {
                       "name": "Business Intelligence Technology Stack · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 504
+                      "height": 408.0
                     },
                     {
                       "@type": "ImageObject",
@@ -17919,7 +17919,7 @@ window.atlasOffline = {
                       "name": "Business Intelligence Technology Stack · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 829
+                      "height": 649.0
                     }
                   ],
                   "relatedLink": [
@@ -19806,7 +19806,7 @@ window.atlasOffline = {
                       "name": "Performance Variance Analysis · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 504
+                      "height": 408.0
                     },
                     {
                       "@type": "ImageObject",
@@ -19814,7 +19814,7 @@ window.atlasOffline = {
                       "name": "Performance Variance Analysis · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 814
+                      "height": 670.0
                     }
                   ],
                   "relatedLink": [
@@ -20533,7 +20533,7 @@ window.atlasOffline = {
                       "name": "Decision Criteria and Measurement · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 570.0
+                      "height": 508.0
                     },
                     {
                       "@type": "ImageObject",
@@ -20541,7 +20541,7 @@ window.atlasOffline = {
                       "name": "Decision Criteria and Measurement · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 915.0
+                      "height": 795.0
                     }
                   ],
                   "relatedLink": [
@@ -21379,7 +21379,7 @@ window.atlasOffline = {
                       "name": "Comparative Analysis and Benchmarking · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 570.0
+                      "height": 508.0
                     },
                     {
                       "@type": "ImageObject",
@@ -21387,7 +21387,7 @@ window.atlasOffline = {
                       "name": "Comparative Analysis and Benchmarking · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 976.0
+                      "height": 856.0
                     }
                   ],
                   "relatedLink": [
@@ -25591,7 +25591,7 @@ window.atlasOffline = {
                     "name": "Data Engineering · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600.0,
-                    "height": 1215.0
+                    "height": 1139.0
                   },
                   {
                     "@type": "ImageObject",
@@ -25599,7 +25599,7 @@ window.atlasOffline = {
                     "name": "Data Engineering · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400.0,
-                    "height": 2845.0
+                    "height": 2641.0
                   }
                 ],
                 "relatedLink": [
@@ -27021,7 +27021,7 @@ window.atlasOffline = {
                         "name": "Architecture and storage formats · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 599.0,
+                        "height": 537.0,
                         "@type": "ImageObject"
                       },
                       {
@@ -27029,7 +27029,7 @@ window.atlasOffline = {
                         "name": "Architecture and storage formats · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400.0,
-                        "height": 1034.0,
+                        "height": 914.0,
                         "@type": "ImageObject"
                       }
                     ],
@@ -28260,7 +28260,7 @@ window.atlasOffline = {
                           "name": "OLTP vs. OLAP · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 871.0
+                          "height": 807.13
                         },
                         {
                           "@type": "ImageObject",
@@ -28268,7 +28268,7 @@ window.atlasOffline = {
                           "name": "OLTP vs. OLAP · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1143.0
+                          "height": 1019.595
                         }
                       ],
                       "relatedLink": [
@@ -30424,7 +30424,7 @@ window.atlasOffline = {
                           "name": "Big Data · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 926.0
+                          "height": 864.0
                         },
                         {
                           "@type": "ImageObject",
@@ -30432,7 +30432,7 @@ window.atlasOffline = {
                           "name": "Big Data · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1062.0
+                          "height": 982.0
                         }
                       ],
                       "relatedLink": [
@@ -32760,7 +32760,7 @@ window.atlasOffline = {
                           "name": "NewSQL · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 892.0
+                          "height": 828.89
                         },
                         {
                           "@type": "ImageObject",
@@ -32768,7 +32768,7 @@ window.atlasOffline = {
                           "name": "NewSQL · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 921.0
+                          "height": 838.52
                         }
                       ],
                       "relatedLink": [
@@ -33196,7 +33196,7 @@ window.atlasOffline = {
                           "name": "Data Warehouses, Data Lakes and Lakehouses · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 861.0
+                          "height": 797.55
                         },
                         {
                           "@type": "ImageObject",
@@ -33204,7 +33204,7 @@ window.atlasOffline = {
                           "name": "Data Warehouses, Data Lakes and Lakehouses · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 927.0
+                          "height": 803.715
                         }
                       ],
                       "relatedLink": [
@@ -34585,7 +34585,7 @@ window.atlasOffline = {
                           "name": "ETL, ELT and Data Pipelines · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 644.0
+                          "height": 582.0
                         },
                         {
                           "@type": "ImageObject",
@@ -34593,7 +34593,7 @@ window.atlasOffline = {
                           "name": "ETL, ELT and Data Pipelines · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 979.0
+                          "height": 899.0
                         }
                       ],
                       "relatedLink": [
@@ -35412,7 +35412,7 @@ window.atlasOffline = {
                           "name": "Importing SDMX with Python · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 806.0
+                          "height": 744.0
                         },
                         {
                           "@type": "ImageObject",
@@ -35420,7 +35420,7 @@ window.atlasOffline = {
                           "name": "Importing SDMX with Python · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 977.0
+                          "height": 857.0
                         }
                       ],
                       "relatedLink": [
@@ -43266,7 +43266,7 @@ window.atlasOffline = {
                       "name": "Open Data and SDMX · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 825.0
+                      "height": 763.0
                     },
                     {
                       "@type": "ImageObject",
@@ -43274,7 +43274,7 @@ window.atlasOffline = {
                       "name": "Open Data and SDMX · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 862.0
+                      "height": 782.0
                     }
                   ],
                   "relatedLink": [
@@ -44697,16 +44697,16 @@ window.atlasOffline = {
                       "contentUrl": "https://www.data-science.lu/data-atlas/data-preparation-graphs/sensor_iot_data.svg",
                       "name": "Sensor and IoT Data · Landscape",
                       "encodingFormat": "image/svg+xml",
-                      "width": 1600,
-                      "height": 545
+                      "width": 1140.0,
+                      "height": 382.0
                     },
                     {
                       "@type": "ImageObject",
                       "contentUrl": "https://www.data-science.lu/data-atlas/portrait/sensor_iot_data.svg",
                       "name": "Sensor and IoT Data · Portrait",
                       "encodingFormat": "image/svg+xml",
-                      "width": 400,
-                      "height": 810
+                      "width": 400.0,
+                      "height": 379.0
                     }
                   ],
                   "relatedLink": [
@@ -46753,7 +46753,7 @@ window.atlasOffline = {
                       "name": "Data Quality, Integration and Harmonization · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 599.0
+                      "height": 537.0
                     },
                     {
                       "@type": "ImageObject",
@@ -46761,7 +46761,7 @@ window.atlasOffline = {
                       "name": "Data Quality, Integration and Harmonization · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 931.0
+                      "height": 891.0
                     }
                   ],
                   "relatedLink": [
@@ -47713,7 +47713,7 @@ window.atlasOffline = {
                       "name": "Data Cleaning · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 478
+                      "height": 408.0
                     },
                     {
                       "@type": "ImageObject",
@@ -47721,7 +47721,7 @@ window.atlasOffline = {
                       "name": "Data Cleaning · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 723
+                      "height": 627.0
                     }
                   ],
                   "relatedLink": [
@@ -48685,7 +48685,7 @@ window.atlasOffline = {
                       "name": "Feature Engineering · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 443
+                      "height": 373.0
                     },
                     {
                       "@type": "ImageObject",
@@ -48693,7 +48693,7 @@ window.atlasOffline = {
                       "name": "Feature Engineering · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 744
+                      "height": 648.0
                     }
                   ],
                   "relatedLink": [
@@ -49620,7 +49620,7 @@ window.atlasOffline = {
                       "name": "Feature Preparation and Transformation · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 599.0
+                      "height": 537.0
                     },
                     {
                       "@type": "ImageObject",
@@ -49628,7 +49628,7 @@ window.atlasOffline = {
                       "name": "Feature Preparation and Transformation · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 994.0
+                      "height": 914.0
                     }
                   ],
                   "relatedLink": [
@@ -50757,7 +50757,7 @@ window.atlasOffline = {
                       "name": "Exploratory Data Analysis (EDA) · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 1101.0
+                      "height": 1025.0
                     },
                     {
                       "@type": "ImageObject",
@@ -50765,7 +50765,7 @@ window.atlasOffline = {
                       "name": "Exploratory Data Analysis (EDA) · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 2737.0
+                      "height": 2584.0
                     }
                   ],
                   "relatedLink": [
@@ -52731,7 +52731,7 @@ window.atlasOffline = {
                     "name": "Data Modelling · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600.0,
-                    "height": 686.0,
+                    "height": 624.0,
                     "@type": "ImageObject"
                   },
                   {
@@ -52739,7 +52739,7 @@ window.atlasOffline = {
                     "name": "Data Modelling · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400.0,
-                    "height": 1034.0,
+                    "height": 914.0,
                     "@type": "ImageObject"
                   }
                 ],
@@ -53354,7 +53354,7 @@ window.atlasOffline = {
                       "name": "Relational Data Modelling · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 770.0
+                      "height": 706.4
                     },
                     {
                       "@type": "ImageObject",
@@ -53362,7 +53362,7 @@ window.atlasOffline = {
                       "name": "Relational Data Modelling · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 944.0
+                      "height": 820.23
                     }
                   ],
                   "relatedLink": [
@@ -54073,7 +54073,7 @@ window.atlasOffline = {
                       "name": "Relationships and Cardinality · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600,
-                      "height": 475
+                      "height": 405.0
                     },
                     {
                       "@type": "ImageObject",
@@ -54081,7 +54081,7 @@ window.atlasOffline = {
                       "name": "Relationships and Cardinality · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400,
-                      "height": 744
+                      "height": 648.0
                     }
                   ],
                   "relatedLink": [
@@ -54863,7 +54863,7 @@ window.atlasOffline = {
                       "name": "Dimensional and Semantic Data Modelling · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 686.0
+                      "height": 624.0
                     },
                     {
                       "@type": "ImageObject",
@@ -54871,7 +54871,7 @@ window.atlasOffline = {
                       "name": "Dimensional and Semantic Data Modelling · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 1052.0
+                      "height": 972.0
                     }
                   ],
                   "relatedLink": [
@@ -55676,7 +55676,7 @@ window.atlasOffline = {
                       "name": "Dimensions, Measures and Calculation Context · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 739.0
+                      "height": 675.42
                     },
                     {
                       "@type": "ImageObject",
@@ -55684,7 +55684,7 @@ window.atlasOffline = {
                       "name": "Dimensions, Measures and Calculation Context · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 836.0
+                      "height": 753.26
                     }
                   ],
                   "relatedLink": [
@@ -56658,7 +56658,7 @@ window.atlasOffline = {
                       "name": "Measure Additivity · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 657.0
+                      "height": 595.0
                     },
                     {
                       "@type": "ImageObject",
@@ -56666,7 +56666,7 @@ window.atlasOffline = {
                       "name": "Measure Additivity · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 1052.0
+                      "height": 932.0
                     }
                   ],
                   "relatedLink": [
@@ -57575,7 +57575,7 @@ window.atlasOffline = {
                       "name": "Historical Data and Change Management · Landscape",
                       "encodingFormat": "image/svg+xml",
                       "width": 1600.0,
-                      "height": 628.0
+                      "height": 566.0
                     },
                     {
                       "@type": "ImageObject",
@@ -57583,7 +57583,7 @@ window.atlasOffline = {
                       "name": "Historical Data and Change Management · Portrait",
                       "encodingFormat": "image/svg+xml",
                       "width": 400.0,
-                      "height": 973.0
+                      "height": 933.0
                     }
                   ],
                   "relatedLink": [
@@ -61076,7 +61076,7 @@ window.atlasOffline = {
                           "name": "Descriptive Statistics, Position and Dispersion · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 1752.0
+                          "height": 1574.0
                         },
                         {
                           "@type": "ImageObject",
@@ -61084,7 +61084,7 @@ window.atlasOffline = {
                           "name": "Descriptive Statistics, Position and Dispersion · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 2842.0
+                          "height": 2371.0
                         }
                       ],
                       "relatedLink": [
@@ -63321,7 +63321,7 @@ window.atlasOffline = {
                           "name": "Covariance and Correlation · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 1608.5
+                          "height": 2115.0
                         }
                       ],
                       "relatedLink": [
@@ -65139,7 +65139,7 @@ window.atlasOffline = {
                           "name": "Joint, Marginal and Conditional Probability · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 570.0
+                          "height": 508.0
                         },
                         {
                           "@type": "ImageObject",
@@ -65147,7 +65147,7 @@ window.atlasOffline = {
                           "name": "Joint, Marginal and Conditional Probability · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 917.0
+                          "height": 877.0
                         }
                       ],
                       "relatedLink": [
@@ -65765,7 +65765,7 @@ window.atlasOffline = {
                           "name": "Bayes’ Theorem · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 864.0
+                          "height": 795.66
                         },
                         {
                           "@type": "ImageObject",
@@ -65773,7 +65773,7 @@ window.atlasOffline = {
                           "name": "Bayes’ Theorem · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 813.0
+                          "height": 771.0
                         }
                       ],
                       "relatedLink": [
@@ -69733,7 +69733,7 @@ window.atlasOffline = {
                         "name": "Sampling and Statistical Inference · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 863.0
+                        "height": 794.5
                       },
                       {
                         "@type": "ImageObject",
@@ -69741,7 +69741,7 @@ window.atlasOffline = {
                         "name": "Sampling and Statistical Inference · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400.0,
-                        "height": 828.0
+                        "height": 786.0
                       }
                     ],
                     "relatedLink": [
@@ -70413,7 +70413,7 @@ window.atlasOffline = {
                           "name": "Sampling Methods · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 912.0
+                          "height": 844.0
                         },
                         {
                           "@type": "ImageObject",
@@ -70421,7 +70421,7 @@ window.atlasOffline = {
                           "name": "Sampling Methods · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 772.0
+                          "height": 730.0
                         }
                       ],
                       "relatedLink": [
@@ -72667,7 +72667,7 @@ window.atlasOffline = {
                           "name": "Population, Sampling Distributions and Standard Error · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 810.0
+                          "height": 742.0
                         },
                         {
                           "@type": "ImageObject",
@@ -72675,7 +72675,7 @@ window.atlasOffline = {
                           "name": "Population, Sampling Distributions and Standard Error · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 700.0
+                          "height": 658.0
                         }
                       ],
                       "relatedLink": [
@@ -73372,7 +73372,7 @@ window.atlasOffline = {
                           "name": "Law of Large Numbers and Central Limit Theorem · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 575.0
+                          "height": 513.0
                         },
                         {
                           "@type": "ImageObject",
@@ -73380,7 +73380,7 @@ window.atlasOffline = {
                           "name": "Law of Large Numbers and Central Limit Theorem · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 908.0
+                          "height": 868.0
                         }
                       ],
                       "relatedLink": [
@@ -74081,7 +74081,7 @@ window.atlasOffline = {
                           "name": "Bootstrapping and Confidence Intervals · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 748.0
+                          "height": 680.0
                         },
                         {
                           "@type": "ImageObject",
@@ -74089,7 +74089,7 @@ window.atlasOffline = {
                           "name": "Bootstrapping and Confidence Intervals · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 682.0
+                          "height": 640.0
                         }
                       ],
                       "relatedLink": [
@@ -74680,7 +74680,7 @@ window.atlasOffline = {
                         "name": "Hypothesis Testing and Experimental Design · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 570.0
+                        "height": 508.0
                       },
                       {
                         "@type": "ImageObject",
@@ -74688,7 +74688,7 @@ window.atlasOffline = {
                         "name": "Hypothesis Testing and Experimental Design · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400.0,
-                        "height": 991.0
+                        "height": 871.0
                       }
                     ],
                     "relatedLink": [
@@ -75331,7 +75331,7 @@ window.atlasOffline = {
                           "name": "Hypothesis Testing — One-Sample Mean · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 653.0
+                          "height": 591.0
                         },
                         {
                           "@type": "ImageObject",
@@ -75339,7 +75339,7 @@ window.atlasOffline = {
                           "name": "Hypothesis Testing — One-Sample Mean · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1230.0
+                          "height": 1110.0
                         }
                       ],
                       "relatedLink": [
@@ -77017,7 +77017,7 @@ window.atlasOffline = {
                           "name": "Experimental Design · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 711.0
+                          "height": 649.0
                         },
                         {
                           "@type": "ImageObject",
@@ -77025,7 +77025,7 @@ window.atlasOffline = {
                           "name": "Experimental Design · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1190.0
+                          "height": 1110.0
                         }
                       ],
                       "relatedLink": [
@@ -79702,7 +79702,7 @@ window.atlasOffline = {
                           "name": "One-Way Analysis of Variance (ANOVA) · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 686.0
+                          "height": 624.0
                         },
                         {
                           "@type": "ImageObject",
@@ -79710,7 +79710,7 @@ window.atlasOffline = {
                           "name": "One-Way Analysis of Variance (ANOVA) · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1030.0
+                          "height": 990.0
                         }
                       ],
                       "relatedLink": [
@@ -80379,7 +80379,7 @@ window.atlasOffline = {
                           "name": "Non-Parametric Tests — Comparing Ranks · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 516.0
+                          "height": 454.0
                         },
                         {
                           "@type": "ImageObject",
@@ -80387,7 +80387,7 @@ window.atlasOffline = {
                           "name": "Non-Parametric Tests — Comparing Ranks · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 717.0
+                          "height": 677.0
                         }
                       ],
                       "relatedLink": [
@@ -81009,7 +81009,7 @@ window.atlasOffline = {
                           "name": "A/B Testing — From Assignment to Decision · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 884.0
+                          "height": 816.0
                         },
                         {
                           "@type": "ImageObject",
@@ -81017,7 +81017,7 @@ window.atlasOffline = {
                           "name": "A/B Testing — From Assignment to Decision · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 663.0
+                          "height": 621.0
                         }
                       ],
                       "relatedLink": [
@@ -81762,7 +81762,7 @@ window.atlasOffline = {
                           "name": "Statistical Test Selection · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1035.0
+                          "height": 967.0
                         },
                         {
                           "@type": "ImageObject",
@@ -81770,7 +81770,7 @@ window.atlasOffline = {
                           "name": "Statistical Test Selection · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 930.0
+                          "height": 888.0
                         }
                       ],
                       "relatedLink": [
@@ -83049,7 +83049,7 @@ window.atlasOffline = {
                           "name": "Simple Linear Regression · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 1151.25
+                          "height": 1848.2102161100195
                         }
                       ],
                       "relatedLink": [
@@ -85257,7 +85257,7 @@ window.atlasOffline = {
                           "name": "Multiple Linear Regression · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1102.0
+                          "height": 1038.41
                         },
                         {
                           "@type": "ImageObject",
@@ -85265,7 +85265,7 @@ window.atlasOffline = {
                           "name": "Multiple Linear Regression · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1306.0
+                          "height": 1223.465
                         }
                       ],
                       "relatedLink": [
@@ -86546,7 +86546,7 @@ window.atlasOffline = {
                     "name": "Data Visualization Principles · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600.0,
-                    "height": 1162.0
+                    "height": 1086.0
                   },
                   {
                     "@type": "ImageObject",
@@ -86554,7 +86554,7 @@ window.atlasOffline = {
                     "name": "Data Visualization Principles · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400.0,
-                    "height": 1541.0
+                    "height": 1388.0
                   }
                 ],
                 "relatedLink": [
@@ -88480,7 +88480,7 @@ window.atlasOffline = {
                           "name": "Visual Encoding · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 443
+                          "height": 373.0
                         },
                         {
                           "@type": "ImageObject",
@@ -88488,7 +88488,7 @@ window.atlasOffline = {
                           "name": "Visual Encoding · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 723
+                          "height": 627.0
                         }
                       ],
                       "relatedLink": [
@@ -89812,7 +89812,7 @@ window.atlasOffline = {
                           "name": "Colour and Accessibility · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 478
+                          "height": 408.0
                         },
                         {
                           "@type": "ImageObject",
@@ -89820,7 +89820,7 @@ window.atlasOffline = {
                           "name": "Colour and Accessibility · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 675
+                          "height": 627.0
                         }
                       ],
                       "relatedLink": [
@@ -90459,7 +90459,7 @@ window.atlasOffline = {
                           "name": "Misleading Visualizations · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 653.0
+                          "height": 591.0
                         },
                         {
                           "@type": "ImageObject",
@@ -90467,7 +90467,7 @@ window.atlasOffline = {
                           "name": "Misleading Visualizations · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1150.0
+                          "height": 1110.0
                         }
                       ],
                       "relatedLink": [
@@ -91049,7 +91049,7 @@ window.atlasOffline = {
                         "name": "Choosing a specialised chart · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400,
-                        "height": 792,
+                        "height": 988,
                         "@type": "ImageObject"
                       }
                     ],
@@ -91629,7 +91629,7 @@ window.atlasOffline = {
                           "name": "Multivariate Visualization · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 443
+                          "height": 373.0
                         },
                         {
                           "@type": "ImageObject",
@@ -91637,7 +91637,7 @@ window.atlasOffline = {
                           "name": "Multivariate Visualization · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 696
+                          "height": 648.0
                         }
                       ],
                       "relatedLink": [
@@ -92514,7 +92514,7 @@ window.atlasOffline = {
                           "name": "Visualizing Uncertainty · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 478
+                          "height": 408.0
                         },
                         {
                           "@type": "ImageObject",
@@ -92522,7 +92522,7 @@ window.atlasOffline = {
                           "name": "Visualizing Uncertainty · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 718
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -95408,7 +95408,7 @@ window.atlasOffline = {
                           "name": "Data Visualization Technology Stack · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 682.0
+                          "height": 620.0
                         },
                         {
                           "@type": "ImageObject",
@@ -95416,7 +95416,7 @@ window.atlasOffline = {
                           "name": "Data Visualization Technology Stack · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1230.0
+                          "height": 1110.0
                         }
                       ],
                       "relatedLink": [
@@ -96285,7 +96285,7 @@ window.atlasOffline = {
                           "name": "Interactive Visualization · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 682.0
+                          "height": 620.0
                         },
                         {
                           "@type": "ImageObject",
@@ -96293,7 +96293,7 @@ window.atlasOffline = {
                           "name": "Interactive Visualization · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1112.0
+                          "height": 1072.0
                         }
                       ],
                       "relatedLink": [
@@ -97218,7 +97218,7 @@ window.atlasOffline = {
                           "name": "Interactive Dashboards and Data Applications · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 599.0
+                          "height": 537.0
                         },
                         {
                           "@type": "ImageObject",
@@ -97226,7 +97226,7 @@ window.atlasOffline = {
                           "name": "Interactive Dashboards and Data Applications · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 933.0
+                          "height": 853.0
                         }
                       ],
                       "relatedLink": [
@@ -98083,7 +98083,7 @@ window.atlasOffline = {
                           "name": "Visual Communication and Storytelling · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 570.0
+                          "height": 508.0
                         },
                         {
                           "@type": "ImageObject",
@@ -98091,7 +98091,7 @@ window.atlasOffline = {
                           "name": "Visual Communication and Storytelling · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 854.0
+                          "height": 814.0
                         }
                       ],
                       "relatedLink": [
@@ -98856,7 +98856,7 @@ window.atlasOffline = {
                     "name": "Artificial Intelligence and Machine Learning · Landscape",
                     "encodingFormat": "image/svg+xml",
                     "width": 1600.0,
-                    "height": 1180.0
+                    "height": 1104.0
                   },
                   {
                     "@type": "ImageObject",
@@ -98864,7 +98864,7 @@ window.atlasOffline = {
                     "name": "Artificial Intelligence and Machine Learning · Portrait",
                     "encodingFormat": "image/svg+xml",
                     "width": 400.0,
-                    "height": 2157.0
+                    "height": 1953.0
                   }
                 ],
                 "relatedLink": [
@@ -102238,7 +102238,7 @@ window.atlasOffline = {
                           "name": "Training, Validation and Testing · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 504
+                          "height": 408.0
                         },
                         {
                           "@type": "ImageObject",
@@ -102246,7 +102246,7 @@ window.atlasOffline = {
                           "name": "Training, Validation and Testing · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 793
+                          "height": 649.0
                         }
                       ],
                       "relatedLink": [
@@ -103111,7 +103111,7 @@ window.atlasOffline = {
                           "name": "ML Pipelines and Data Leakage · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 851.0
+                          "height": 787.23
                         },
                         {
                           "@type": "ImageObject",
@@ -103119,7 +103119,7 @@ window.atlasOffline = {
                           "name": "ML Pipelines and Data Leakage · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 975.0
+                          "height": 851.955
                         }
                       ],
                       "relatedLink": [
@@ -103714,7 +103714,7 @@ window.atlasOffline = {
                         "name": "Supervised learning · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 516.0,
+                        "height": 454.0,
                         "@type": "ImageObject"
                       },
                       {
@@ -103722,7 +103722,7 @@ window.atlasOffline = {
                         "name": "Supervised learning · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400.0,
-                        "height": 819.0,
+                        "height": 699.0,
                         "@type": "ImageObject"
                       }
                     ],
@@ -104375,7 +104375,7 @@ window.atlasOffline = {
                           "name": "Logistic Regression · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 898.0
+                          "height": 830.0
                         },
                         {
                           "@type": "ImageObject",
@@ -104383,7 +104383,7 @@ window.atlasOffline = {
                           "name": "Logistic Regression · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 868.0
+                          "height": 825.8
                         }
                       ],
                       "relatedLink": [
@@ -105117,7 +105117,7 @@ window.atlasOffline = {
                           "name": "Distance Measures and K-Nearest Neighbors · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -105125,7 +105125,7 @@ window.atlasOffline = {
                           "name": "Distance Measures and K-Nearest Neighbors · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 744
+                          "height": 648.0
                         }
                       ],
                       "relatedLink": [
@@ -106030,7 +106030,7 @@ window.atlasOffline = {
                           "name": "Decision Trees and Ensemble Learning · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 487.0
+                          "height": 425.0
                         },
                         {
                           "@type": "ImageObject",
@@ -106038,7 +106038,7 @@ window.atlasOffline = {
                           "name": "Decision Trees and Ensemble Learning · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 758.0
+                          "height": 718.0
                         }
                       ],
                       "relatedLink": [
@@ -107533,7 +107533,7 @@ window.atlasOffline = {
                           "name": "Model Evaluation and Performance Metrics · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 590.0
+                          "height": 528.0
                         },
                         {
                           "@type": "ImageObject",
@@ -107541,7 +107541,7 @@ window.atlasOffline = {
                           "name": "Model Evaluation and Performance Metrics · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 956.0
+                          "height": 916.0
                         }
                       ],
                       "relatedLink": [
@@ -108702,7 +108702,7 @@ window.atlasOffline = {
                           "name": "Classification Thresholds and ROC Curves · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 854.0
+                          "height": 786.0
                         },
                         {
                           "@type": "ImageObject",
@@ -108710,7 +108710,7 @@ window.atlasOffline = {
                           "name": "Classification Thresholds and ROC Curves · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 875.0
+                          "height": 832.4
                         }
                       ],
                       "relatedLink": [
@@ -111178,7 +111178,7 @@ window.atlasOffline = {
                           "name": "Clustering · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 545.0
+                          "height": 483.0
                         },
                         {
                           "@type": "ImageObject",
@@ -111186,7 +111186,7 @@ window.atlasOffline = {
                           "name": "Clustering · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 836.0
+                          "height": 756.0
                         }
                       ],
                       "relatedLink": [
@@ -112189,7 +112189,7 @@ window.atlasOffline = {
                           "name": "Density-Based Clustering · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1162.0
+                          "height": 1076.0
                         },
                         {
                           "@type": "ImageObject",
@@ -112197,7 +112197,7 @@ window.atlasOffline = {
                           "name": "Density-Based Clustering · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1198.0
+                          "height": 1103.0
                         }
                       ],
                       "relatedLink": [
@@ -113313,7 +113313,7 @@ window.atlasOffline = {
                           "name": "Hierarchical Clustering · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1162.0
+                          "height": 1076.0
                         },
                         {
                           "@type": "ImageObject",
@@ -113321,7 +113321,7 @@ window.atlasOffline = {
                           "name": "Hierarchical Clustering · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1198.0
+                          "height": 1103.0
                         }
                       ],
                       "relatedLink": [
@@ -114034,7 +114034,7 @@ window.atlasOffline = {
                           "name": "Dimensionality Reduction: PCA and NMF · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 604.0
+                          "height": 542.0
                         },
                         {
                           "@type": "ImageObject",
@@ -114042,7 +114042,7 @@ window.atlasOffline = {
                           "name": "Dimensionality Reduction: PCA and NMF · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 891.0
+                          "height": 811.0
                         }
                       ],
                       "relatedLink": [
@@ -115066,7 +115066,7 @@ window.atlasOffline = {
                           "name": "Nonlinear Dimensionality Reduction · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -115074,7 +115074,7 @@ window.atlasOffline = {
                           "name": "Nonlinear Dimensionality Reduction · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 766
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -119962,7 +119962,7 @@ window.atlasOffline = {
                         "name": "Reinforcement Learning (RL) · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 831.0
+                        "height": 762.01
                       },
                       {
                         "@type": "ImageObject",
@@ -119970,7 +119970,7 @@ window.atlasOffline = {
                         "name": "Reinforcement Learning (RL) · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400.0,
-                        "height": 791.0
+                        "height": 749.0
                       }
                     ],
                     "relatedLink": [
@@ -121146,7 +121146,7 @@ window.atlasOffline = {
                           "name": "Neural Networks · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1485.0
+                          "height": 1417.0
                         },
                         {
                           "@type": "ImageObject",
@@ -121154,7 +121154,7 @@ window.atlasOffline = {
                           "name": "Neural Networks · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1512.0
+                          "height": 1424.0
                         }
                       ],
                       "relatedLink": [
@@ -121973,7 +121973,7 @@ window.atlasOffline = {
                           "name": "Deep Learning · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1290.0
+                          "height": 1222.0
                         },
                         {
                           "@type": "ImageObject",
@@ -121981,7 +121981,7 @@ window.atlasOffline = {
                           "name": "Deep Learning · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1440.0
+                          "height": 1352.0
                         }
                       ],
                       "relatedLink": [
@@ -122638,7 +122638,7 @@ window.atlasOffline = {
                           "name": "Computer Vision and CNNs · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 944.0
+                          "height": 880.88
                         },
                         {
                           "@type": "ImageObject",
@@ -122646,7 +122646,7 @@ window.atlasOffline = {
                           "name": "Computer Vision and CNNs · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1024.0
+                          "height": 941.885
                         }
                       ],
                       "relatedLink": [
@@ -123361,7 +123361,7 @@ window.atlasOffline = {
                           "name": "Recurrent Neural Networks · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1162.0
+                          "height": 1076.0
                         },
                         {
                           "@type": "ImageObject",
@@ -123369,7 +123369,7 @@ window.atlasOffline = {
                           "name": "Recurrent Neural Networks · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1176.0
+                          "height": 1081.0
                         }
                       ],
                       "relatedLink": [
@@ -123859,7 +123859,7 @@ window.atlasOffline = {
                         "name": "Large Language Models (LLMs) and generative AI · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600.0,
-                        "height": 1112.0,
+                        "height": 1036.0,
                         "@type": "ImageObject"
                       },
                       {
@@ -123867,7 +123867,7 @@ window.atlasOffline = {
                         "name": "Large Language Models (LLMs) and generative AI · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 550.0,
-                        "height": 2125.5,
+                        "height": 2055.375,
                         "@type": "ImageObject"
                       }
                     ],
@@ -124593,7 +124593,7 @@ window.atlasOffline = {
                           "name": "Natural Language Processing (NLP) · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1162.0
+                          "height": 1076.0
                         },
                         {
                           "@type": "ImageObject",
@@ -124601,7 +124601,7 @@ window.atlasOffline = {
                           "name": "Natural Language Processing (NLP) · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1198.0
+                          "height": 1103.0
                         }
                       ],
                       "relatedLink": [
@@ -125458,7 +125458,7 @@ window.atlasOffline = {
                           "name": "Transformers · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 599.0
+                          "height": 537.0
                         },
                         {
                           "@type": "ImageObject",
@@ -125466,7 +125466,7 @@ window.atlasOffline = {
                           "name": "Transformers · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1015.0
+                          "height": 895.0
                         }
                       ],
                       "relatedLink": [
@@ -126510,7 +126510,7 @@ window.atlasOffline = {
                           "name": "Large Language Models (LLMs) · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1260.0
+                          "height": 1174.0
                         },
                         {
                           "@type": "ImageObject",
@@ -126518,7 +126518,7 @@ window.atlasOffline = {
                           "name": "Large Language Models (LLMs) · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1290.0
+                          "height": 1195.0
                         }
                       ],
                       "relatedLink": [
@@ -127220,7 +127220,7 @@ window.atlasOffline = {
                           "name": "Generative AI · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1162.0
+                          "height": 1076.0
                         },
                         {
                           "@type": "ImageObject",
@@ -127228,7 +127228,7 @@ window.atlasOffline = {
                           "name": "Generative AI · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1198.0
+                          "height": 1103.0
                         }
                       ],
                       "relatedLink": [
@@ -127815,7 +127815,7 @@ window.atlasOffline = {
                           "name": "Conversational AI and Large Language Models (LLMs) · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 742.0
+                          "height": 680.0
                         },
                         {
                           "@type": "ImageObject",
@@ -127823,7 +127823,7 @@ window.atlasOffline = {
                           "name": "Conversational AI and Large Language Models (LLMs) · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1044.0
+                          "height": 924.0
                         }
                       ],
                       "relatedLink": [
@@ -128539,7 +128539,7 @@ window.atlasOffline = {
                           "name": "Testing Intent Classification · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 536
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -128547,7 +128547,7 @@ window.atlasOffline = {
                           "name": "Testing Intent Classification · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 832
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -129393,7 +129393,7 @@ window.atlasOffline = {
                           "name": "Pretrained Models and the Hugging Face Ecosystem · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1132.0
+                          "height": 997.0
                         },
                         {
                           "@type": "ImageObject",
@@ -129401,7 +129401,7 @@ window.atlasOffline = {
                           "name": "Pretrained Models and the Hugging Face Ecosystem · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1094.0
+                          "height": 1010.0
                         }
                       ],
                       "relatedLink": [
@@ -130734,7 +130734,7 @@ window.atlasOffline = {
                           "name": "Machine Learning Technology Stack · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 815.0
+                          "height": 751.55
                         },
                         {
                           "@type": "ImageObject",
@@ -130742,7 +130742,7 @@ window.atlasOffline = {
                           "name": "Machine Learning Technology Stack · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 950.0
+                          "height": 867.16
                         }
                       ],
                       "relatedLink": [
@@ -131587,7 +131587,7 @@ window.atlasOffline = {
                           "name": "MLOps and the Model Lifecycle · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 570.0
+                          "height": 508.0
                         },
                         {
                           "@type": "ImageObject",
@@ -131595,7 +131595,7 @@ window.atlasOffline = {
                           "name": "MLOps and the Model Lifecycle · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 934.0
+                          "height": 854.0
                         }
                       ],
                       "relatedLink": [
@@ -144952,7 +144952,7 @@ window.atlasOffline = {
                           "name": "Python Basics · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 879.0
+                          "height": 817.0
                         },
                         {
                           "@type": "ImageObject",
@@ -144960,7 +144960,7 @@ window.atlasOffline = {
                           "name": "Python Basics · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1066.0
+                          "height": 946.0
                         }
                       ],
                       "relatedLink": [
@@ -145765,7 +145765,7 @@ window.atlasOffline = {
                           "name": "Python Advanced · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 814.0
+                          "height": 752.0
                         },
                         {
                           "@type": "ImageObject",
@@ -145773,7 +145773,7 @@ window.atlasOffline = {
                           "name": "Python Advanced · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1012.0
+                          "height": 892.0
                         }
                       ],
                       "relatedLink": [
@@ -149460,7 +149460,7 @@ window.atlasOffline = {
                           "name": "Pandas Advanced · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -149468,7 +149468,7 @@ window.atlasOffline = {
                           "name": "Pandas Advanced · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 718
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -151504,15 +151504,15 @@ window.atlasOffline = {
                           "name": "Web & API Data Import · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 540
                         },
                         {
                           "@type": "ImageObject",
                           "contentUrl": "https://www.data-science.lu/data-atlas/portrait/web_api_data_import.svg",
                           "name": "Web & API Data Import · Portrait",
                           "encodingFormat": "image/svg+xml",
-                          "width": 400,
-                          "height": 766
+                          "width": 440,
+                          "height": 630
                         }
                       ],
                       "relatedLink": [
@@ -153560,7 +153560,7 @@ window.atlasOffline = {
                           "name": "Matplotlib & Seaborn · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -153568,7 +153568,7 @@ window.atlasOffline = {
                           "name": "Matplotlib & Seaborn · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 787
+                          "height": 691.0
                         }
                       ],
                       "relatedLink": [
@@ -154752,7 +154752,7 @@ window.atlasOffline = {
                           "name": "SciPy · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 510.0
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -154760,7 +154760,7 @@ window.atlasOffline = {
                           "name": "SciPy · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 814.0
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -155786,7 +155786,7 @@ window.atlasOffline = {
                           "name": "Statsmodels · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -155794,7 +155794,7 @@ window.atlasOffline = {
                           "name": "Statsmodels · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 814
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -156976,7 +156976,7 @@ window.atlasOffline = {
                           "name": "Scikit-learn · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 536
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -156984,7 +156984,7 @@ window.atlasOffline = {
                           "name": "Scikit-learn · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 814
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -160558,7 +160558,7 @@ window.atlasOffline = {
                           "name": "SQL Basics · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 732.0
+                          "height": 670.0
                         },
                         {
                           "@type": "ImageObject",
@@ -160566,7 +160566,7 @@ window.atlasOffline = {
                           "name": "SQL Basics · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1232.0
+                          "height": 1192.0
                         }
                       ],
                       "relatedLink": [
@@ -162410,7 +162410,7 @@ window.atlasOffline = {
                         "name": "SQL · Landscape",
                         "encodingFormat": "image/svg+xml",
                         "width": 1600,
-                        "height": 510,
+                        "height": 440.0,
                         "@type": "ImageObject"
                       },
                       {
@@ -162418,7 +162418,7 @@ window.atlasOffline = {
                         "name": "SQL · Portrait",
                         "encodingFormat": "image/svg+xml",
                         "width": 400,
-                        "height": 814,
+                        "height": 670.0,
                         "@type": "ImageObject"
                       }
                     ],
@@ -163859,16 +163859,16 @@ window.atlasOffline = {
                         "contentUrl": "https://www.data-science.lu/data-atlas/tools-graphs/duckdb.svg",
                         "name": "DuckDB · Landscape",
                         "encodingFormat": "image/svg+xml",
-                        "width": 1540,
-                        "height": 526
+                        "width": 1500,
+                        "height": 570
                       },
                       {
                         "@type": "ImageObject",
                         "contentUrl": "https://www.data-science.lu/data-atlas/portrait/duckdb.svg",
                         "name": "DuckDB · Portrait",
                         "encodingFormat": "image/svg+xml",
-                        "width": 400,
-                        "height": 717
+                        "width": 500,
+                        "height": 1400
                       }
                     ],
                     "relatedLink": [
@@ -166908,15 +166908,15 @@ window.atlasOffline = {
                           "name": "Git · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 900,
+                          "height": 699,
                           "@type": "ImageObject"
                         },
                         {
                           "contentUrl": "https://www.data-science.lu/data-atlas/portrait/git-overview.svg",
                           "name": "Git · Portrait",
                           "encodingFormat": "image/svg+xml",
-                          "width": 550,
-                          "height": 2250,
+                          "width": 400,
+                          "height": 1220,
                           "@type": "ImageObject"
                         }
                       ],
@@ -168845,7 +168845,7 @@ window.atlasOffline = {
                           "name": "Intermediate Git · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 1715.0
+                          "height": 1639.0
                         },
                         {
                           "@type": "ImageObject",
@@ -168853,7 +168853,7 @@ window.atlasOffline = {
                           "name": "Intermediate Git · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 1689.0
+                          "height": 1638.0
                         }
                       ],
                       "relatedLink": [
@@ -177688,7 +177688,7 @@ window.atlasOffline = {
                           "name": "From Notebook to Web Publication · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 778
+                          "height": 733
                         },
                         {
                           "@type": "ImageObject",
@@ -177696,7 +177696,7 @@ window.atlasOffline = {
                           "name": "From Notebook to Web Publication · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 1492
+                          "height": 1220
                         }
                       ],
                       "relatedLink": [
@@ -179692,7 +179692,7 @@ window.atlasOffline = {
                           "name": "Integrating Static and Dynamic Reports · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 862.0
+                          "height": 798.38
                         },
                         {
                           "@type": "ImageObject",
@@ -179700,7 +179700,7 @@ window.atlasOffline = {
                           "name": "Integrating Static and Dynamic Reports · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 996.0
+                          "height": 831.935
                         }
                       ],
                       "relatedLink": [
@@ -181678,7 +181678,7 @@ window.atlasOffline = {
                           "name": "Parquet and Dashboard Performance · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -181686,7 +181686,7 @@ window.atlasOffline = {
                           "name": "Parquet and Dashboard Performance · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 814
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -182366,7 +182366,7 @@ window.atlasOffline = {
                           "name": "Embedded Business Intelligence · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600.0,
-                          "height": 478.0
+                          "height": 408.0
                         },
                         {
                           "@type": "ImageObject",
@@ -182374,7 +182374,7 @@ window.atlasOffline = {
                           "name": "Embedded Business Intelligence · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400.0,
-                          "height": 814.0
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -183118,7 +183118,7 @@ window.atlasOffline = {
                           "name": "Enterprise Integration and Authentication · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 478
+                          "height": 408.0
                         },
                         {
                           "@type": "ImageObject",
@@ -183126,7 +183126,7 @@ window.atlasOffline = {
                           "name": "Enterprise Integration and Authentication · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 814
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -183989,7 +183989,7 @@ window.atlasOffline = {
                           "name": "Report Migration and Deployment · Landscape",
                           "encodingFormat": "image/svg+xml",
                           "width": 1600,
-                          "height": 510
+                          "height": 440.0
                         },
                         {
                           "@type": "ImageObject",
@@ -183997,7 +183997,7 @@ window.atlasOffline = {
                           "name": "Report Migration and Deployment · Portrait",
                           "encodingFormat": "image/svg+xml",
                           "width": 400,
-                          "height": 814
+                          "height": 670.0
                         }
                       ],
                       "relatedLink": [
@@ -191125,16 +191125,16 @@ window.atlasOffline = {
                           "contentUrl": "https://www.data-science.lu/data-atlas/tools-graphs/home_assistant.svg",
                           "name": "Home Assistant · Landscape",
                           "encodingFormat": "image/svg+xml",
-                          "width": 1600,
-                          "height": 535
+                          "width": 1140.0,
+                          "height": 382.0
                         },
                         {
                           "@type": "ImageObject",
                           "contentUrl": "https://www.data-science.lu/data-atlas/portrait/home_assistant.svg",
                           "name": "Home Assistant · Portrait",
                           "encodingFormat": "image/svg+xml",
-                          "width": 400,
-                          "height": 727
+                          "width": 400.0,
+                          "height": 372.0
                         }
                       ],
                       "relatedLink": [

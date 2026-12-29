@@ -1,7 +1,7 @@
 """Validate the complete Atlas catalogue and verify temporary static metadata exports. Python 3."""
 if not __debug__:
     raise RuntimeError('Run metadata checks without -O')
-from editorial_checks import preflight, check_outputs, date_line
+from editorial_checks import preflight, check_outputs, date_line, verify_image_metadata
 import html,json,re,struct,csv
 from pathlib import Path
 from urllib.parse import urljoin
@@ -25,6 +25,7 @@ pages=list(walk(D['root_pages']))+list(walk(D['chapters']))
 byid={v['id']:v for v,_ in pages}
 assert len(byid)==len(pages)
 preflight(root, byid, walk)
+print("Verified JSON-LD images", verify_image_metadata(root, D))
 # A demo uses the same destination fields as an Atlas lesson, even with one mode.
 def validate_demo(document, folder):
     sharing = document['sharing']

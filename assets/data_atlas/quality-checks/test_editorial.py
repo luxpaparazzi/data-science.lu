@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from editorial_checks import changes, validate_record, verify_review
+from editorial_checks import changes, validate_record, verify_review, verify_image_metadata
 
 
 class EditorialTests(unittest.TestCase):
@@ -69,6 +69,48 @@ class EditorialTests(unittest.TestCase):
         for layout, image in zip((page, page['portrait']), page['seo']['json_ld']['@graph'][0]['hasPart']):
             self.assertEqual([a['target'] for a in layout['hotspots']], page['map_links'])
             self.assertEqual((layout['width'], layout['height']), (image['width'], image['height']))
+
+    def test_all_structured_images(self):
+        counts = verify_image_metadata(ROOT, self.data)
+        self.assertEqual(counts['primary'], len(self.data['reading_order']))
+        self.assertGreater(counts['landscape'], 0)
+        self.assertEqual(counts['landscape'], counts['portrait'])
+
+    def test_reject_bad_structured_images(self):
+        def find(node, key):
+            if isinstance(node, dict):
+                if node.get('id') == key and 'seo' in node:
+                    yield node
+                for child in node.values():
+                    yield from find(child, key)
+            elif isinstance(node, list):
+                for child in node:
+                    yield from find(child, key)
+        for key in ('project_luxembourg_population', 'home_assistant'):
+            topic, = find(self.data, key)
+            for field in ('landscape', 'portrait', 'primary', 'duplicate', 'missing', 'mime', 'wrong_source'):
+                with self.subTest(topic=key, field=field):
+                    t = copy.deepcopy(topic)
+                    page = t['seo']['json_ld']['@graph'][0]
+                    parts = page['hasPart']
+                    if field == 'landscape':
+                        parts[0].update(width=1600, height=280)
+                    elif field == 'portrait':
+                        parts[1]['height'] += 1
+                    elif field == 'primary':
+                        page['primaryImageOfPage']['width'] -= 1
+                    elif field == 'duplicate':
+                        parts[1] = parts[0]
+                    elif field == 'missing':
+                        parts.pop()
+                    elif field == 'mime':
+                        parts[0]['encodingFormat'] = 'image/png'
+                    else:
+                        # Both metadata copies agree, but the file is different.
+                        t['width'] += 1
+                        parts[0]['width'] = t['width']
+                    with self.assertRaisesRegex(ValueError, key):
+                        verify_image_metadata(ROOT, t)
 
     def test_equivalent_edit(self):
         self.candidate['name'] += ' '

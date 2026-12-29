@@ -9,6 +9,125 @@ import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 
 const SQL = await initSqlJs();
 
+test("example toolbar keeps interpretations and runtime hints with saved and live results", async () => {
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const controller = await readFile("atlas/runtime/atlas-examples.js", "utf8");
+    const split = await readFile("atlas/runtime/split-view.js", "utf8");
+    await page.route("https://atlas.invalid/atlas-examples.js", (route) =>
+      route.fulfill({ contentType: "text/javascript", body: controller }));
+    await page.setContent(`<div class="atlas-view"><div id="content">
+      <div><div class="snippet" data-browser-runnable="true" data-runtime-size="12">
+        <div class="codehead"><b>Python sample</b><button class="copycode" data-code="0">Copy</button></div>
+        <pre><code>print(1)</code></pre><div class="savedOutput"><pre>saved</pre></div>
+        </div><p class="interpretation">Python interpretation</p></div>
+      <div><div class="snippet"><div class="codehead"><b>Listing</b>
+        <button class="copycode" data-code="1">Copy</button></div><pre><code>text</code></pre>
+        <pre class="registration-check"><code>SELECT COUNT(*) FROM registered_data;</code></pre>
+        <div class="atlas-example-result"><div class="savedOutput"><pre>listing saved</pre></div>
+        <p class="interpretation">Listing interpretation</p></div></div></div>
+      <div><div class="snippet"><div class="codehead"><b>Local</b>
+        <button class="copycode" data-code="2">Copy</button></div><pre><code>local</code></pre></div>
+        <p class="interpretation">Local requirements</p></div>
+      <div><div class="snippet" data-browser-runnable="true" data-runtime-size="12">
+        <div class="codehead"><b>Second Python</b><button class="copycode" data-code="3">Copy</button></div>
+        <pre><code>print(3)</code></pre><div class="savedOutput"><pre>second saved</pre></div></div></div>
+      <div><div class="snippet" data-runtime-size="20">
+        <div class="codehead"><b>Registration</b><button class="copycode" data-code="4">Copy</button></div>
+        <pre><code>registerFile()</code></pre><pre class="registration-check"><code>SELECT COUNT(*) FROM registered_data;</code></pre>
+        <div class="atlas-example-result"><div class="savedOutput"><pre>saved rows</pre></div>
+        <p class="interpretation">Registration interpretation</p></div></div></div>
+    </div></div>`);
+    await page.addStyleTag({ content: await readFile("atlas/runtime/split-view.css", "utf8") });
+    await page.addStyleTag({ content: await readFile("atlas/runtime/atlas-presentation.css", "utf8") });
+    await page.addStyleTag({ content: await readFile("atlas/runtime/atlas-example-styles.css", "utf8") });
+    await page.evaluate(() => {
+      window.Worker = class {
+        constructor(url) { this.url = String(url); }
+        postMessage() {
+          if (!this.url.includes("python-worker")) return;
+          setTimeout(() => {
+            if (window.failNextRun) {
+              window.failNextRun = false;
+              this.onmessage({ data: { type: "startup-error", error: "test failure" } });
+              return;
+            }
+            this.onmessage({ data: { type: "ready" } });
+            this.onmessage({ data: { type: "packages", packages: ["pandas"] } });
+            this.onmessage({ data: { stdout: ["live"], stderr: [], value: "", figures: [] } });
+          }, 10);
+        }
+        terminate() {}
+      };
+    });
+    await page.addScriptTag({ content: split });
+    await page.addScriptTag({ url: "https://atlas.invalid/atlas-examples.js" });
+    await page.evaluate(() => {
+      const examples = [
+        { language: "Python", title: "Python sample", code: "print(1)", browser_runnable: true,
+          required_packages: ["pandas"], interpretation: "Python interpretation" },
+        { language: "Text", title: "Listing", code: "text", interpretation: "Listing interpretation" },
+        { language: "Text", title: "Local", code: "local", requirements: "Local requirements" },
+        { language: "Python", title: "Second Python", code: "print(3)", browser_runnable: true,
+          required_packages: ["numpy"] },
+        { language: "JavaScript", title: "Registration", id: "duckdb-registration",
+          runner: "duckdb-register-csv", browser_runnable: true, code: "registerFile()",
+          registration_check: "SELECT COUNT(*) FROM registered_data;", interpretation: "Registration interpretation" },
+      ];
+      window.createAtlasExamplesController(document)(document,
+        (copy) => examples[Number(copy.dataset.code)], { results: {} }, { results: {} });
+    });
+    const python = page.locator(".snippet").first();
+    const pane = python.locator(".paneOutput");
+    const run = python.getByRole("button", { name: "Run Python example: Python sample" });
+    const info = python.getByRole("button", { name: "Example information" });
+    assert.match(await pane.innerText(), /saved[\s\S]*Python interpretation/);
+    assert.match(await python.locator(".atlas-run-tooltip").innerText(), /Python: 12 MB; Packages: pandas/);
+    assert.equal(await run.evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 109, 104)");
+    assert.equal(await info.count(), 1);
+    const toggle = python.locator(".atlas-example-secondary > button").first();
+    assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+    await toggle.click();
+    assert.equal(await toggle.getAttribute("aria-pressed"), "false");
+    await toggle.click();
+    await run.click();
+    await page.waitForFunction(() => document.querySelector(".paneOutput")?.textContent.includes("live"));
+    assert.match(await pane.innerText(), /live[\s\S]*Python interpretation/);
+    assert.equal(await run.getAttribute("aria-describedby"), null);
+    assert.equal(await info.count(), 1);
+    assert.equal(await python.locator(".atlas-run-hint").getAttribute("data-pending"), null);
+    const second = page.locator(".snippet").nth(3);
+    assert.equal(await second.locator(".atlas-run-tooltip").textContent(), "Packages: numpy");
+    await python.locator("textarea.atlas-code-editor").fill("print(2)");
+    await python.getByRole("button", { name: "Reset example" }).click();
+    assert.match(await pane.innerText(), /saved[\s\S]*Python interpretation/);
+    await page.evaluate(() => { window.failNextRun = true; });
+    await run.click();
+    await page.waitForFunction(() => document.querySelector(".atlas-run-notice")?.textContent.includes("test failure"));
+    assert.match(await pane.innerText(), /saved[\s\S]*Python interpretation/);
+    assert.equal(await python.locator(".atlas-run-hint").getAttribute("data-pending"), "");
+    assert.match(await second.locator(".atlas-run-tooltip").textContent(), /Python: 12 MB; Packages: numpy/);
+    const listing = page.locator(".snippet").nth(1);
+    assert.match(await listing.locator(".paneOutput").innerText(), /listing saved[\s\S]*Listing interpretation/);
+    assert.equal(await listing.locator(".paneCode > .registration-check").innerText(), "SELECT COUNT(*) FROM registered_data;");
+    const registration = page.locator(".snippet").nth(4);
+    assert.equal(await registration.locator(".paneCode > .registration-check").innerText(), "SELECT COUNT(*) FROM registered_data;");
+    assert.match(await registration.locator(".paneOutput").innerText(), /saved rows[\s\S]*Registration interpretation/);
+    assert.notEqual(await registration.getByRole("button", { name: "Register CSV and check rows" })
+      .evaluate((node) => getComputedStyle(node).backgroundColor), "rgb(0, 109, 104)");
+    assert.match(await page.locator(".snippet").nth(2).locator("..").innerText(), /Local requirements/);
+    assert.equal(await page.locator(".snippet").nth(2).locator(".paneOutput .interpretation").count(), 0);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    assert.equal(await python.locator(".atlas-example-secondary").getAttribute("role"), "group");
+    assert.equal(await python.getByRole("button", { name: "Example information" }).isVisible(), true);
+    await page.close();
+  } finally {
+    await browser.close();
+  }
+});
+
 test("catalogue queries run repeatedly against fresh supplied databases", async () => {
   const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const databases = new Map();

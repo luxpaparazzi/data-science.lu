@@ -407,7 +407,7 @@ test("SQLite download hints follow worker readiness and preserve the saved resul
     await open(page, "/data-atlas/sql_basics/#code-lu-sql-basics-1");
     const snippet = page.locator("#code-lu-sql-basics-1");
     const run = snippet.getByRole("button", { name: /^Run SQLite example:/ });
-    const info = snippet.getByRole("button", { name: "Download information" });
+    const info = snippet.getByRole("button", { name: "Example information" });
     await info.click();
     assert.match(await snippet.getByRole("tooltip").innerText(), /SQLite.*MB/);
     assert.ok(!requests.some((path) => path.endsWith("/sql-wasm.wasm")));
@@ -417,7 +417,8 @@ test("SQLite download hints follow worker readiness and preserve the saved resul
     await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 30000 });
     assert.match(await snippet.locator(".atlas-run-notice").innerText(), /no such table/i);
     assert.equal(await snippet.locator(".atlas-example-output table").innerText(), saved);
-    assert.ok(await info.isHidden());
+    assert.ok(await info.isVisible());
+    assert.equal(await snippet.locator(".atlas-run-hint").getAttribute("data-pending"), null);
     await snippet.getByRole("button", { name: "Reset example" }).click();
   });
 });
@@ -553,7 +554,7 @@ for (const name of ["chromium", "firefox"]) {
   });
 
   test(`${name}: homepage layout and dropdown caret render at desktop and mobile widths`, async () => {
-    for (const viewport of [{ width: 1920, height: 1080 }, { width: 1498, height: 768 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 2373, height: 1152 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
       await withPage(name, viewport, async (page) => {
         for (const path of ["/", "/fr/", "/de/"]) {
           const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
@@ -570,6 +571,14 @@ for (const name of ["chromium", "firefox"]) {
               headingWidth: heading?.getBoundingClientRect().width || 0,
               bandWidth: document.querySelector(".navy-explore")?.getBoundingClientRect().width || 0,
               chartRowWidth: document.querySelector(".navy-disciplines")?.getBoundingClientRect().width || 0,
+              headingGap: home.querySelector(".navy-disciplines").getBoundingClientRect().top -
+                home.querySelector(".navy-home-head").getBoundingClientRect().bottom,
+              foundationGap: home.querySelector(".navy-explore").getBoundingClientRect().top -
+                home.querySelector(".navy-foundation").getBoundingClientRect().bottom,
+              remainingSpace: document.querySelector("#quarto-document-content").getBoundingClientRect().bottom -
+                home.getBoundingClientRect().bottom,
+              chartWidth: home.querySelector(".navy-chart").getBoundingClientRect().width,
+              cardWidth: home.querySelector(".navy-discipline").getBoundingClientRect().width,
               caret: { top: caret.borderTopWidth, right: caret.borderRightStyle, bottom: caret.borderBottomStyle,
                 width: parseFloat(caret.width), height: parseFloat(caret.height), transform: caret.transform },
               prompt: prompt?.placeholder,
@@ -592,6 +601,19 @@ for (const name of ["chromium", "firefox"]) {
           }
           if (viewport.width === 1175) {
             assert.ok(layout.chartRowWidth > 840, "The desktop chart row retains the example's width");
+          }
+          if (viewport.width === 1755) {
+            assert.ok(layout.chartRowWidth > viewport.width * 0.8,
+              "The chart row uses the available space at a zoomed-out desktop size");
+          }
+          if (viewport.width >= 1755) {
+            assert.ok(layout.headingGap <= 33, `${path}: excess space above the chart row`);
+            assert.ok(layout.foundationGap <= 29, `${path}: excess space below Data Engineering`);
+            assert.ok(layout.remainingSpace <= 2, `${path}: unused space below the homepage`);
+          }
+          if (viewport.width === 2373) {
+            assert.ok(layout.chartWidth > layout.cardWidth * 0.7,
+              `${path}: charts should use the extra vertical space`);
           }
           assert.equal(layout.caret.top, "0px", "Dropdown chevron has no top stroke");
           assert.equal(layout.caret.right, "solid", "Dropdown chevron has a visible right stroke");
@@ -810,6 +832,10 @@ test("the DuckDB CSV registration check returns the published totals", { timeout
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/duckdb/#code-duckdb-registration");
     const snippet = page.locator("#code-duckdb-registration");
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const registration = atlasPages(catalog).find((topic) => topic.id === "duckdb")
+      .examples.find((example) => example.id === "duckdb-registration");
+    assert.equal(await snippet.locator(".atlas-registration-check code").innerText(), registration.registration_check);
     const run = snippet.getByRole("button", { name: "Register CSV and check rows" });
     await run.click();
     await page.waitForFunction((button) => !button.disabled, await run.elementHandle(), { timeout: 150000 });
@@ -897,6 +923,106 @@ test("browser Python examples execute with their declared packages and files", {
 });
 
 for (const [label, viewport] of [
+  ["wide", { width: 1280, height: 900 }],
+  ["phone", { width: 390, height: 844 }],
+]) {
+  test(`example deep links align the box and retain focus on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const verify = async () => {
+        await page.waitForFunction(() => {
+          const sample = document.querySelector('[data-atlas-topic="data_disciplines"] #code-calc-1');
+          const box = sample?.closest(".projectExampleBox");
+          const summary = sample?.closest("details.exampleCode")?.querySelector(":scope > summary");
+          const content = document.querySelector("#content");
+          const heading = sample?.closest("section")?.querySelector(".subject");
+          if (!box || !summary || !content || !heading || document.activeElement !== summary) return false;
+          const inset = getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
+          return summary.parentElement.open &&
+            Math.abs(box.getBoundingClientRect().top - content.getBoundingClientRect().top - inset - 10) < 3;
+        });
+        assert.equal(new URL(page.url()).hash, "#code-calc-1");
+        const box = page.locator('[data-atlas-topic="data_disciplines"] #code-calc-1')
+          .locator("xpath=ancestor::*[contains(@class,'projectExampleBox')]");
+        assert.ok(await box.locator(":scope > .exampleLead").count());
+      };
+      await open(page, "/data-atlas/data_disciplines/#code-calc-1");
+      await verify();
+      const jump = page.getByRole("link", { name: "Jump to selected sample" });
+      if (await jump.count()) {
+        await jump.focus();
+        await jump.press("Enter");
+        assert.equal(await page.locator("#code-calc-1").evaluate((element) => document.activeElement === element), true);
+      }
+      await page.locator("#next").click();
+      await page.goBack();
+      await verify();
+    });
+  });
+
+  test(`Resources filter persists through reload and navigation on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      await open(page, "/data-atlas/data_disciplines/");
+      const filter = page.getByRole("checkbox", { name: "Resources", exact: true });
+      if (!await filter.isVisible()) await page.locator("#menu").click();
+      await filter.focus();
+      await filter.press("Space");
+      assert.equal(await filter.isChecked(), true);
+      assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem("dataAtlas.openExamples")).includes("External resources")));
+      await page.reload({ waitUntil: "domcontentloaded" });
+      if (!await filter.isVisible()) await page.locator("#menu").click();
+      assert.equal(await filter.isChecked(), true);
+      if (viewport.width < 600) await page.locator(".atlas-close").click();
+      await page.locator("#next").click();
+      if (!await filter.isVisible()) await page.locator("#menu").click();
+      assert.equal(await filter.isChecked(), true);
+    });
+  });
+
+  test(`authored introductions and saved probability results survive deep links on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const pages = atlasPages(catalog);
+      for (const [topicId, sampleId] of [
+        ["probability_distribution_functions", "normal-pdf-interval"],
+        ["probability_distribution_functions", "calc-49"],
+        ["browser_analytics", "lu-browser-analytics-2"],
+      ]) {
+        const topic = pages.find((item) => item.id === topicId);
+        const boxIndex = topic.example_boxes.findIndex((box) =>
+          box.groups.some((group) => group.example_ids?.includes(sampleId)));
+        const box = topic.example_boxes[boxIndex];
+        const example = topic.examples.find((item) => item.id === sampleId);
+        const previous = new URL(page.url());
+        const destination = new URL(`/data-atlas/${topicId}/#${example.example_anchor}`, origin);
+        const response = await page.goto(destination.href, { waitUntil: "domcontentloaded" });
+        if (response) assert.equal(response.status(), 200);
+        else assert.equal(previous.origin + previous.pathname + previous.search,
+          destination.origin + destination.pathname + destination.search);
+        await page.waitForFunction(() => document.querySelector("#position")?.textContent.includes("/"));
+        const snippet = page.locator(`[data-atlas-topic="${topicId}"] #${example.example_anchor}`);
+        await snippet.locator(".atlas-example-output").waitFor();
+        const rendered = page.locator(`[data-atlas-topic="${topicId}"] [data-example-box="${boxIndex}"]`);
+        assert.deepEqual((await rendered.locator(":scope > .exampleLead").allTextContents())
+          .map((text) => text.replace(/\s+/g, " ").trim()),
+        box.introduction.map((text) => text.replace(/\s+/g, " ").trim()));
+        assert.equal(await snippet.locator("xpath=ancestor::details[contains(@class,'exampleCode')]")
+          .evaluate((element) => element.open), true);
+        if (sampleId === "normal-pdf-interval") {
+          assert.match(await snippet.locator(".atlas-example-output").innerText(), /68\.27%[\s\S]*95\.45%/);
+          assert.equal(await rendered.locator("#code-normal-cdf-quantiles").count(), 1);
+        } else if (sampleId === "calc-49") {
+          assert.match(await snippet.locator(".atlas-example-output").innerText(), /24\.61%[\s\S]*62\.30%/);
+        } else {
+          assert.equal(await snippet.getByRole("button", { name: /^Run JavaScript/ }).count(), 0);
+          assert.equal((await rendered.locator(":scope > .exampleLead").allTextContents())
+            .filter((text) => text.trim() === example.guide?.trim()).length, 0);
+        }
+      }
+    });
+  });
+}
+
+for (const [label, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["mobile", { width: 390, height: 844 }],
 ]) {
@@ -923,6 +1049,7 @@ for (const [label, viewport] of [
             assert.equal(await rows.nth(row).evaluate((element) => element.open), false,
               `${id}: box ${index} row ${row} should start closed`);
           }
+
         }
         const row = section.locator("[data-example-group] > summary").first();
         await row.focus();
@@ -939,6 +1066,8 @@ for (const [label, viewport] of [
       await snippet.waitFor({ state: "visible" });
       assert.match(await snippet.innerText(), /10\.0%[\s\S]*12\.0%/);
       assert.equal(await snippet.locator("xpath=ancestor::details[contains(@class,'exampleCode')]").evaluate((element) => element.open), true);
+      const run = snippet.getByRole("button", { name: /^Run Python example:/ });
+      assert.equal(await run.evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(0, 109, 104)");
 
       const target = "probability_distribution_functions";
       const previous = catalog.reading_order[catalog.reading_order.indexOf(target) - 1];
@@ -1073,11 +1202,17 @@ for (const name of ["chromium", "firefox"]) {
         [2680, 1550, "original", "/tools-graphs/python-overview.svg"],
         [550, 900, "portrait", "/portrait/python-overview.svg"],
         [1600, 900, "original", "/tools-graphs/python-overview.svg"],
+        [550, 900, "portrait", "/portrait/python-overview.svg"],
       ]) {
         await page.setViewportSize({ width, height });
         await graphic(page, "python-overview", layout, path);
+        await page.waitForFunction(() => {
+          const section = document.querySelector('[data-atlas-topic="python-overview"]');
+          const content = document.querySelector("#content");
+          return location.pathname === "/data-atlas/python-overview/" && section && content &&
+            Math.abs(section.getBoundingClientRect().top - content.getBoundingClientRect().top) < 3;
+        });
       }
-      await page.setViewportSize({ width: 550, height: 900 });
       await page.locator("#next").click();
       await page.waitForURL("**/data-atlas/python_basics/**");
       await page.setViewportSize({ width: 1600, height: 900 });
@@ -1086,6 +1221,70 @@ for (const name of ["chromium", "firefox"]) {
       await page.waitForURL("**/data-atlas/python-overview/**");
       await graphic(page, "python-overview", "original", "/tools-graphs/python-overview.svg");
     });
+  });
+
+  test(`${name}: topic starts stay aligned while neighbouring topics load`, async () => {
+    for (const viewport of [{ width: 2373, height: 1152 }, { width: 390, height: 844 }]) {
+      await withPage(name, viewport, async (page) => {
+        await page.addInitScript(() => {
+          localStorage.setItem("dataAtlas.openExamples", JSON.stringify(["Python"]));
+          const NativeResizeObserver = window.ResizeObserver;
+          window.ResizeObserver = class extends NativeResizeObserver {
+            constructor(callback) {
+              super((entries, observer) => {
+                if (entries.some((entry) => entry.target.matches("section[data-atlas-topic]"))) {
+                  setTimeout(() => callback(entries, observer), 100);
+                } else callback(entries, observer);
+              });
+            }
+          };
+          const animationFrame = window.requestAnimationFrame;
+          window.requestAnimationFrame = (callback) => animationFrame((time) => {
+            const previous = document.querySelector('#content > section[data-atlas-topic="data_analytics_introduction"]');
+            const current = document.querySelector('#content > section[data-atlas-topic="bi_overview"]');
+            if (previous && current && !previous.dataset.testResized) {
+              const figure = previous.querySelector("figure");
+              figure.style.minHeight = `${figure.getBoundingClientRect().height + 240}px`;
+              previous.dataset.testResized = "true";
+            }
+            callback(time);
+          });
+        });
+        const aligned = async () => {
+          await page.locator('[data-atlas-topic="data_analytics_introduction"] > figure object.atlas')
+            .waitFor({ state: "attached" });
+          await page.waitForLoadState("networkidle");
+          const offset = await page.evaluate(() => {
+            const pane = document.querySelector("#content");
+            const section = pane.querySelector('[data-atlas-topic="bi_overview"]');
+            return section.getBoundingClientRect().top - pane.getBoundingClientRect().top;
+          });
+          assert.ok(Math.abs(offset) <= 2, `BI topic start moved ${offset}px beneath the toolbar`);
+        };
+        await open(page, "/data-atlas/bi_overview/");
+        await aligned();
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await aligned();
+        await open(page, "/data-atlas/data_disciplines/");
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+        if (viewport.width < 1200) await page.locator("#menu").click();
+        await page.locator('#tree a[data-nav-id="bi_overview"]').click();
+        await page.waitForURL("**/data-atlas/bi_overview/");
+        await aligned();
+        await page.locator("#content").evaluate((pane) => { pane.scrollTop += 200; });
+        await page.waitForFunction(() => history.state?.offset >= 190);
+        await page.locator("#next").click();
+        await page.waitForURL("**/data-atlas/business_intelligence_introduction/");
+        await page.goBack();
+        await page.waitForURL("**/data-atlas/bi_overview/");
+        await page.waitForFunction(() => {
+          const pane = document.querySelector("#content");
+          const section = pane.querySelector('[data-atlas-topic="bi_overview"]');
+          return section && Math.abs(pane.scrollTop - section.offsetTop - 200) <= 2;
+        });
+      });
+    }
   });
 
   for (const [label, viewport] of [
@@ -1662,6 +1861,47 @@ for (const name of ["chromium", "firefox"]) {
     ["desktop", { width: 1440, height: 900 }],
     ["mobile", { width: 390, height: 844 }],
   ]) {
+    test(`${name}: ${label} population demo divider resizes and stays aligned between methods`, async () => {
+      await withPage(name, viewport, async (page) => {
+        for (const route of ["/demos/business_intelligence/", "/demos/machine_learning/"]) {
+          await page.goto(`${origin}${route}#present`, { waitUntil: "domcontentloaded" });
+          const consent = page.locator("#termsfeed-com---nb");
+          if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
+          const frame = page.frameLocator(".population-demo-frame");
+          const rail = frame.locator("#demoRail");
+          await rail.waitFor({ state: "visible", timeout: 30000 });
+          const toggle = rail.locator("#railToggle");
+          if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+          await frame.locator("#liveView").click();
+          const grip = frame.getByRole("separator", { name: "Resize source and report" });
+          await grip.waitFor({ state: "visible" });
+          const panel = frame.locator("#documentPanel");
+          const dimension = label === "desktop" ? "width" : "height";
+          const before = await panel.evaluate((element, key) => element.getBoundingClientRect()[key], dimension);
+          const box = await grip.boundingBox();
+          const x = box.x + box.width / 2;
+          const y = box.y + box.height / 2;
+          await page.mouse.move(x, y);
+          await page.mouse.down();
+          await page.mouse.move(x + (label === "desktop" ? 120 : 0), y + (label === "mobile" ? 120 : 0), { steps: 10 });
+          await page.mouse.up();
+          const value = Number(await grip.getAttribute("aria-valuenow"));
+          const resized = await panel.evaluate((element, key) => element.getBoundingClientRect()[key], dimension);
+          assert.ok(Math.abs(resized - before) > 20, `${route}: dragging must resize the ${label} pane`);
+          assert.notEqual(value, 50, `${route}: dragging must update the separator value`);
+          if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
+          await rail.locator('nav a[href$="#compare-js"]').click();
+          await page.waitForURL(`**/${route.slice(1)}#compare-js`);
+          await frame.locator('nav a[href$="#compare-js"][aria-current]').waitFor();
+          assert.equal(Number(await grip.getAttribute("aria-valuenow")), value, `${route}: divider value after method switch`);
+          if (label === "desktop") {
+            const nextWidth = await frame.locator("#codePanel").evaluate((element) => element.getBoundingClientRect().width);
+            assert.ok(Math.abs(nextWidth - resized) < 3, `${route}: divider moved between methods`);
+          }
+        }
+      });
+    });
+
     test(`${name}: ${label} population demo sidebars and methods`, async () => {
       await withPage(name, viewport, async (page) => {
         const engineRequests = [];
@@ -1683,6 +1923,12 @@ for (const name of ["chromium", "firefox"]) {
           assert.equal(await frame.locator("#demoRail").count(), 1);
           assert.ok(await frame.locator("body > header").isHidden());
           assert.ok(await page.locator("#quarto-header").isVisible());
+          await page.waitForFunction(() => {
+            const demo = document.querySelector(".population-demo-frame");
+            const header = document.querySelector("#quarto-header");
+            return demo && header &&
+              Math.abs(demo.getBoundingClientRect().height - (innerHeight - header.getBoundingClientRect().height)) <= 2;
+          });
           const bounds = await page.locator(".population-demo-frame").boundingBox();
           const header = await page.locator("#quarto-header").boundingBox();
           assert.ok(Math.abs(bounds.height - (viewport.height - header.height)) <= 2,

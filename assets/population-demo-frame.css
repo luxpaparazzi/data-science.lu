@@ -31,6 +31,13 @@ main#quarto-document-content {
   min-width: 0;
 }
 
+@media (min-width: 981px) {
+  #work[data-view='both'],
+  #work.report[data-view='both'] {
+    grid-template-columns: minmax(0, var(--first, 50fr)) 32px minmax(0, var(--second, 50fr));
+  }
+}
+
 @media (min-width: 981px) and (max-width: 1450px) {
   body:not(.demoShell) #work,
   body:not(.demoShell) #work[data-view],

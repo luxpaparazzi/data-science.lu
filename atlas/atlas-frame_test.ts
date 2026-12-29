@@ -902,7 +902,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
   };
   const exampleRecords = [
     { id: "plot", example_anchor: "code-plot", title: "Plot", language: "Python", section: "plot", code: "plot()", guide: "Do not display this guide.", docs: [] },
-    { id: "query", example_anchor: "code-query", title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
+    { id: "query", example_anchor: "code-query", title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", saved_text: "Saved row", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
       { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
@@ -920,7 +920,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
   const documentationPositions = [...examples.matchAll(/External documentation:/g)].map((match) => match.index);
   const exampleChecks = {
     interpretation: examples.indexOf("<b>Interpretation:</b> One row") < documentationPositions[0] &&
-      examples.indexOf("Use &lt;results&gt;") < documentationPositions[1],
+      examples.indexOf("Use &lt;results&gt;") < documentationPositions[1] &&
+      examples.includes('<div class="atlas-example-result atlas-example-output"><div class="savedOutput"><pre>Saved row</pre></div><p class="interpretation"><b>Interpretation:</b> One row</p></div>'),
     documentation: (examples.match(/External documentation:/g) || []).length === 2 &&
       examples.includes("<b>External documentation:</b>"),
     runnableMetadata: examples.includes('data-browser-runnable="false"') &&

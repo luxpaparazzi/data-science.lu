@@ -1728,15 +1728,15 @@ body.home-landing #quarto-content {
 }
 
 .navy-home {
-	--home-content-width: min(96%, 143dvh, 68rem);
+	--home-content-width: min(96%, 143dvh, var(--site-layout-width));
 	container-type: inline-size;
 	background: var(--navy-background);
 	color: var(--navy-ink);
 	display: flex;
 	flex-direction: column;
+	flex: 1 0 auto;
 	font: 400 .875rem / 1.35 Arial, Helvetica, sans-serif;
 	margin: 0 auto;
-	min-height: calc(100dvh - var(--site-header-height, 4rem) - 2rem);
 	width: 100%;
 }
 
@@ -1745,7 +1745,6 @@ body.home-landing #quarto-content {
 }
 
 .navy-home-head {
-	margin-bottom: auto;
 	text-align: center;
 	padding: clamp(8px, 1.5dvh, 16px) 16px 0;
 }
@@ -1777,6 +1776,7 @@ body.home-landing #quarto-content {
 
 .navy-disciplines {
 	display: grid;
+	flex: 1 0 auto;
 	gap: min(18px, 2.56dvh, 1.3vw);
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	margin: clamp(12px, 4.3dvh, 32px) auto 0;
@@ -1791,6 +1791,7 @@ body.home-landing #quarto-content {
 	box-shadow: 0 4px 12px rgba(22, 59, 84, 0.08);
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	padding: clamp(7px, 1.65dvh, 18px) 2px;
 	text-align: center;
 	transition: box-shadow 0.16s ease;
@@ -1814,9 +1815,10 @@ body.home-landing #quarto-content {
 	cursor: crosshair;
 	display: block;
 	margin-bottom: clamp(5px, 1dvh, 11px);
-	max-width: 17dvh;
+	/* Leave room for the heading and navigation on shorter screens. */
+	max-width: clamp(17dvh, calc(50dvh - 16rem), 30dvh);
 	padding: 0;
-	width: 60%;
+	width: 90%;
 }
 
 .navy-chart:focus-visible {
@@ -1918,7 +1920,6 @@ body.home-landing #quarto-content {
 	border-bottom: 3px solid var(--navy-mint);
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	margin-top: auto;
 	min-height: clamp(69px, 11.4dvh, 98px);
 	padding-inline: max(1rem, calc((100% - var(--home-content-width)) / 2));
 }
@@ -2138,7 +2139,6 @@ body.home-landing #quarto-content {
 	}
 	.navy-home-head {
 		grid-area: head;
-		margin-bottom: 0;
 	}
 	.navy-home-head h1 {
 		font-size: clamp(1.375rem, 5.7vw, 2rem);

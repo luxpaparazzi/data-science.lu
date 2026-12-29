@@ -16,6 +16,7 @@
   const pythonPackages = new Set();
   const hintUpdates = new Set();
   const updateHints = () => hintUpdates.forEach((update) => update());
+  let hintId = 0;
   let highlighter;
   let highlightingFailed = false;
   let plotlyReady;
@@ -154,33 +155,35 @@
   };
 
   const createController = (doc) => {
-    let hintId = 0;
-    const addRunHint = (header, run, getHint) => {
+    const addRunHint = (group, run, getHint) => {
       const wrapper = doc.createElement("span");
       wrapper.className = "atlas-run-hint";
       const info = doc.createElement("button");
       info.type = "button";
       info.className = "atlas-run-info";
       info.textContent = "i";
-      info.setAttribute("aria-label", "Download information");
+      info.setAttribute("aria-label", "Example information");
+      info.title = "Example information";
       info.setAttribute("aria-expanded", "false");
       const tooltip = doc.createElement("span");
       tooltip.className = "atlas-run-tooltip";
       tooltip.id = `atlas-run-hint-${++hintId}`;
       tooltip.setAttribute("role", "tooltip");
-      run.setAttribute("aria-describedby", tooltip.id);
       info.setAttribute("aria-describedby", tooltip.id);
       info.addEventListener("click", () => {
         info.setAttribute("aria-expanded", String(info.getAttribute("aria-expanded") !== "true"));
       });
       wrapper.append(info, tooltip);
-      header.insertBefore(wrapper, run.nextSibling);
+      group.append(wrapper);
       const update = () => {
-        if (!header.isConnected) { hintUpdates.delete(update); return; }
-        const text = getHint();
-        tooltip.textContent = text;
-        wrapper.hidden = !text;
-        if (!text) info.setAttribute("aria-expanded", "false");
+        if (!group.isConnected) { hintUpdates.delete(update); return; }
+        const pending = getHint();
+        tooltip.textContent = pending || "Use the pane controls to adjust the code and results view.";
+        wrapper.toggleAttribute("data-pending", Boolean(pending));
+        if (run) {
+          if (pending) run.setAttribute("aria-describedby", tooltip.id);
+          else run.removeAttribute("aria-describedby");
+        }
       };
       hintUpdates.add(update);
       update();
@@ -231,10 +234,13 @@
       doc.addEventListener("fullscreenchange", () => { update(); sync(); });
       editorResizers.set(wrapper, sync);
     };
-    const style = doc.createElement("link");
-    style.rel = "stylesheet";
-    style.href = new URL("atlas-example-styles.css", setupEditorUrl).href;
-    doc.head.append(style);
+    if (!doc.querySelector("link[data-atlas-example-styles]")) {
+      const style = doc.createElement("link");
+      style.rel = "stylesheet";
+      style.href = new URL("atlas-example-styles.css", setupEditorUrl).href;
+      style.dataset.atlasExampleStyles = "";
+      doc.head.append(style);
+    }
 
     let popupFrame;
     let popupReady;
@@ -431,7 +437,9 @@
       }
       const language = example.language;
       snippet.dataset.outputInstalled = "true";
-      const savedOutput = snippet.querySelector(":scope > .savedOutput");
+      const savedResult = snippet.querySelector(":scope > .atlas-example-result");
+      const savedOutput = savedResult?.querySelector(":scope > .savedOutput") ||
+        snippet.querySelector(":scope > .savedOutput");
       savedOutput?.remove();
       const browserEmbed = snippet.querySelector(":scope > .atlasBrowserEmbed");
       const localSource = snippet.querySelector(":scope > .atlasLocalSource");
@@ -469,6 +477,8 @@
         sources.append(link);
       }
       const externalRuntime = language === "Python" && /\bpyspark\b/.test(`${example.setup || ""}\n${example.code}`);
+      let runControl;
+      let getRunHint = () => "";
       const panel = doc.createElement("div");
       panel.className = "atlas-example-output";
       const attachOutput = () => {
@@ -478,8 +488,10 @@
         const left = doc.createElement("div");
         const guide = snippet.querySelector(":scope > .exampleGuide");
         if (guide) snippet.before(guide);
-        const interpretation = snippet.nextElementSibling;
-        if (interpretation?.classList.contains("interpretation")) panel.append(interpretation);
+        const interpretation = savedResult?.querySelector(":scope > .interpretation") ||
+          snippet.querySelector(":scope > .interpretation") || snippet.nextElementSibling;
+        if (example.interpretation && interpretation?.classList.contains("interpretation")) panel.append(interpretation);
+        savedResult?.remove();
         browserEmbed?.remove();
         localSource?.remove();
         while (header.nextElementSibling) left.append(header.nextElementSibling);
@@ -488,7 +500,29 @@
         split.attach(body, left, panel, snippet);
         fullscreen.remove();
         snippet.classList.add("sampleEditor");
-        snippet.querySelector(".splitControls").prepend(header);
+        const toolbar = snippet.querySelector(".splitControls");
+        const [codeToggle, resultToggle, fullToggle] = toolbar.querySelectorAll("button");
+        toolbar.prepend(header);
+        const group = doc.createElement("div");
+        group.className = "atlas-example-secondary";
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-label", "Example view controls");
+        const updateToggles = () => {
+          codeToggle.setAttribute("aria-pressed", String(snippet.dataset.only !== "result"));
+          resultToggle.setAttribute("aria-pressed", String(snippet.dataset.only !== "code"));
+          codeToggle.title = codeToggle.textContent;
+          resultToggle.title = resultToggle.textContent;
+        };
+        codeToggle.addEventListener("click", updateToggles);
+        resultToggle.addEventListener("click", updateToggles);
+        updateToggles();
+        group.append(codeToggle, resultToggle);
+        const reset = header.querySelector(".atlas-reset-example");
+        if (reset) group.append(reset);
+        toolbar.append(group);
+        addRunHint(group, runControl, getRunHint);
+        fullToggle.title = "Toggle full screen";
+        group.append(fullToggle);
         if (sources.childElementCount) snippet.append(sources);
         if (localSource) snippet.append(localSource);
         if (browserEmbed) snippet.append(browserEmbed);
@@ -576,7 +610,8 @@
         }
         const run = doc.createElement("button");
         run.type = "button";
-        run.className = "runDuck";
+        run.className = `runDuck atlas-example-action${registration ? "" : " atlas-run-button"}`;
+        runControl = run;
         const runLabel = registration ? "Register CSV and check rows" : "▶ Run";
         run.textContent = runLabel;
         run.setAttribute("aria-label", registration ? runLabel : `Run DuckDB SQL: ${title}`);
@@ -587,8 +622,8 @@
         reset.textContent = "Reset example";
         reset.hidden = true;
         header.insertBefore(run, fullscreen);
-        addRunHint(header, run, () => !duckLab && snippet.dataset.runtimeSize
-          ? `Download DuckDB: ${snippet.dataset.runtimeSize} MB.` : "");
+        getRunHint = () => !duckLab && snippet.dataset.runtimeSize
+          ? `Download DuckDB: ${snippet.dataset.runtimeSize} MB.` : "";
         header.insertBefore(reset, run);
         panel.append(live, status);
         const showRows = (rows) => {
@@ -783,6 +818,7 @@
         const currentCode = () => [setupControl?.value, editor.value].filter(Boolean).join("\n\n");
         const run = doc.createElement("button");
         run.type = "button";
+        run.className = "atlas-example-action atlas-run-button";
         run.textContent = "▶ Run";
         run.setAttribute("aria-label", `Run Python example: ${example.title}`);
         const cancel = doc.createElement("button");
@@ -802,12 +838,13 @@
           reason.textContent = unavailableReason;
           header.insertAdjacentElement("afterend", reason);
         } else {
+          runControl = run;
           header.append(run);
-          addRunHint(header, run, () => {
+          getRunHint = () => {
             const missing = (example.required_packages || []).filter((name) => !pythonPackages.has(name.toLowerCase()));
             const engine = !pythonReady && snippet.dataset.runtimeSize ? `Python: ${snippet.dataset.runtimeSize} MB` : "";
             return [engine, missing.length ? `Packages: ${missing.join(", ")}` : ""].filter(Boolean).join("; ");
-          });
+          };
           header.append(cancel);
         }
         function restoreOriginal() {
@@ -933,6 +970,8 @@
         codeSizeObserver.observe(wrapper);
         const run = doc.createElement("button");
         run.type = "button";
+        run.className = "atlas-example-action atlas-run-button";
+        runControl = run;
         run.textContent = "▶ Run";
         run.setAttribute("aria-label", `Run Git commands: ${example.title}`);
         const cancel = doc.createElement("button");
@@ -1154,6 +1193,8 @@
         };
         const run = doc.createElement("button");
         run.type = "button";
+        run.className = "atlas-example-action atlas-run-button";
+        runControl = run;
         run.textContent = "▶ Run";
         run.setAttribute("aria-label", `Run SQLite example: ${title}`);
         const cancel = doc.createElement("button");
@@ -1161,8 +1202,8 @@
         cancel.textContent = "Stop";
         cancel.hidden = true;
         header.append(run, cancel);
-        addRunHint(header, run, () => !sqliteReady && snippet.dataset.runtimeSize
-          ? `Download SQLite: ${snippet.dataset.runtimeSize} MB.` : "");
+        getRunHint = () => !sqliteReady && snippet.dataset.runtimeSize
+          ? `Download SQLite: ${snippet.dataset.runtimeSize} MB.` : "";
         const finishSql = (message) => {
           if (!activeSql) return;
           const current = activeSql;

@@ -144,6 +144,9 @@ Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplica
       id === "lu-duckdb-1" ? "Parquet queries · Column selection and ranking" :
       "CSV and Parquet validation with a full outer join");
   }
+  const registration = duckdb.examples.find((example: { id: string }) => example.id === "duckdb-registration");
+  const checkText = esc(registration.registration_check).replaceAll("&#39;", "'");
+  has(html, `<div class="atlas-registration-check"><b>Read-only SQL check</b><pre><code>${checkText}</code></pre></div>`);
   has(html, 'id="benchmark"');
   has(html, 'data-viewer="/assets/data_atlas/Demo-Luxembourg-Population/benchmark.html"');
   if ((html.match(/<details class="fold"[^>]*data-section="sql"/g) ?? []).length !== 0) {

@@ -100,6 +100,13 @@
       #tree a[aria-current="page"] { color: #07535a; background: linear-gradient(90deg, #d0eee5, #e8f7f2);
         box-shadow: inset 3px 0 #16877e; font-weight: 700; }
       #tree a:focus-visible, #tree summary:focus-visible { outline: 2px solid #16877e; outline-offset: -2px; }
+      #content .atlas-example-jump { display: inline-block; margin: .25rem .75rem; text-decoration: underline; }
+      #content .atlas-example-jump:focus-visible,
+      #content .atlas-example-selected:focus-visible { outline: 2px solid #16877e; outline-offset: 2px; }
+      @media (prefers-reduced-motion: no-preference) {
+        #content .atlas-example-selected { animation: atlas-example-emphasis 1.5s ease-out; }
+        @keyframes atlas-example-emphasis { from { background-color: #b7e9dc; } to { background-color: transparent; } }
+      }
       #toggle { display: inline-flex; align-items: center; justify-content: center;
         width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #80e7d5; }
       #toggle:hover, #toggle:focus-visible { background: #ffffff24; color: #80e7d5; }

@@ -378,6 +378,8 @@ export async function buildAtlasPages(output: string, production = false) {
     "./runtime/atlas-example-caption.js",
     "./runtime/atlas-project-tabs.js",
     "./runtime/atlas-examples.js",
+    "./runtime/atlas-example-styles.css",
+    "./runtime/example-groups.js",
     "./runtime/atlas-gallery.js",
     "./runtime/atlas-render-parts.js",
     "./runtime/atlas-page.css",
@@ -518,6 +520,7 @@ ${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
   ${aliasScript}
 <link rel="stylesheet" href="${assetBase}atlas-page-reader.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/atlas-page.css?v=${assetVersion}">
+<link rel="stylesheet" href="/assets/atlas-example-styles.css?v=${assetVersion}" data-atlas-example-styles>
 </head><body class="nav-fixed data-atlas-page quarto-light">
 ${sitePaths(siteHeader)}
 ${
@@ -533,11 +536,11 @@ ${
       displayOptions.map((option) =>
         `<label><input type="checkbox" value="${escape(option)}"${
           option === "External resources"
-            ? ' aria-label="External sources"'
+            ? ' aria-label="Resources"'
             : ""
         }> ${
           escape(option === "External resources"
-            ? "Sources"
+            ? "Resources"
             : option === "JavaScript"
               ? "JS"
               : option)
@@ -589,7 +592,7 @@ ${
 ${production ? "" : '<script src="/assets/atlas-share.js" defer></script>'}
 <link rel="stylesheet" href="/assets/atlas-implementation.css">
 <script src="/assets/data_atlas/atlas-explorers.js" defer></script>
-<script src="/assets/data_atlas/example-groups.js" defer></script>
+<script src="/assets/data_atlas/example-groups.js?v=${assetVersion}" defer></script>
 <script src="/assets/data_atlas/split-view.js" defer></script>
 <script src="/assets/atlas-examples.js?v=${assetVersion}" defer></script>
 ${

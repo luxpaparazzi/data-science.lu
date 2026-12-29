@@ -122,7 +122,7 @@ globalThis.AtlasPresentation=(()=>{
   options.className='riskGroups';options.setAttribute('aria-label','Number of risk groups');
   options.innerHTML=[2,4,5].map(q=>'<option value="'+q+'">'+q+' groups</option>').join('');
   options.value='4';
-  const reset=header.querySelector('.resetSnippet,.atlas-reset-example');
+  const reset=root.querySelector('.resetSnippet,.atlas-reset-example');
   function choose(n){
    options.value=String(n);
    const item=source.risk_groups[n];
@@ -148,10 +148,8 @@ globalThis.AtlasPresentation=(()=>{
   header.querySelector('b').after(options);
   editor?.addEventListener('input',event=>{if(event.isTrusted){options.disabled=true;if(interpretation)interpretation.textContent='The text describes the saved example. Reset to restore it.'}});
   options.onchange=()=>{choose(+options.value);if(reset)reset.hidden=options.value==='4'};
-  header.addEventListener('click',e=>{
-   if(e.target.matches('.editSnippet'))options.disabled=true;
-   if(e.target===reset){options.disabled=false;choose(4)}
-  });
+  header.addEventListener('click',e=>{if(e.target.matches('.editSnippet'))options.disabled=true});
+  reset?.addEventListener('click',()=>{options.disabled=false;choose(4)});
  }
  return {context,rank,orderPanels,installGroups};
 })();

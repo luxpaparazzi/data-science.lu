@@ -46,9 +46,32 @@ let retryNavigation;
 let positionTimer;
 const pending = new Map();
 const topicRequests = new Map();
+const topicInitializations = new Map();
+let exampleAlignment = 0;
 const sections = new Map([[initial, content.querySelector("section")]]);
 let headingUpdateFrame;
-const headingResizeObserver = new ResizeObserver(() => scheduleHeadingUpdate());
+let preservingPrepend = 0;
+let readingInteraction = 0;
+const sectionHeights = new WeakMap();
+const headingResizeObserver = new ResizeObserver((entries) => {
+  const anchor = sections.get(current);
+  let shift = 0;
+  for (const { target } of entries) {
+    if (!target.isConnected) {
+      sectionHeights.delete(target);
+      continue;
+    }
+    const height = target.getBoundingClientRect().height;
+    const previous = sectionHeights.get(target);
+    sectionHeights.set(target, height);
+    if (!navigating && anchor && target !== anchor &&
+        (target.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING) && previous !== undefined) {
+      shift += height - previous;
+    }
+  }
+  if (shift) content.scrollTop += shift;
+  scheduleHeadingUpdate();
+});
 function scheduleHeadingUpdate() {
   if (headingUpdateFrame) return;
   headingUpdateFrame = requestAnimationFrame(() => {
@@ -67,6 +90,9 @@ function scheduleHeadingUpdate() {
     }
     updateScrollPadding();
   });
+}
+function positionInContent(element) {
+  return element.getBoundingClientRect().top - content.getBoundingClientRect().top;
 }
 let readingPosition;
 function rememberPosition(index, offset) {
@@ -370,7 +396,6 @@ function updateArt(index, section) {
 }
 
 function decorateTopic(index, section) {
-  headingResizeObserver.observe(section);
   scheduleHeadingUpdate();
   updateArt(index, section);
   globalThis.AtlasPresentation.orderPanels(section, { example_groups: config.exampleGroups });
@@ -408,10 +433,12 @@ function decorateTopic(index, section) {
   if (heading.tagName === "SUMMARY") heading.insertAdjacentElement("afterend", button);
   else heading.append(button);
   initializeSeriesLabs(section);
-  initializeTopic(index, section);
+  topicInitializations.set(index, initializeTopic(index, section));
   installBenchmarks(section, config.browserLoadPolicy);
   initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), galleryPages,
     new URLSearchParams(location.search).get("plot"));
+  sectionHeights.set(section, section.getBoundingClientRect().height);
+  headingResizeObserver.observe(section);
 }
 
 function rotateLayout() {
@@ -429,6 +456,9 @@ function rotateLayout() {
   const relative = offset - top;
   content.scrollTop = section.offsetTop + (!height || relative <= 0 ? offset :
     newTop + (relative >= height ? relative + newHeight - height : relative * newHeight / height));
+  for (const node of sections.values()) {
+    sectionHeights.set(node, node.getBoundingClientRect().height);
+  }
   rememberPosition(current, Math.max(0, content.scrollTop - section.offsetTop));
 }
 
@@ -444,11 +474,11 @@ async function initializeTopic(index, section) {
     const data = await getTopicData(index);
     if (experiment) initializeExperiments(section, [{ id: topics[index].id, experiment: data.experiment }]);
     const anchor = sections.get(current);
-    const top = anchor?.getBoundingClientRect().top;
+    const top = anchor && positionInContent(anchor);
     addExamples(section, (copy) => data.examples[Number(copy.dataset.code)],
       { results: data.python }, { results: { examples: data.sql } });
     exampleData.set(index, data.examples);
-    if (anchor && index < current) content.scrollTop += anchor.getBoundingClientRect().top - top;
+    if (anchor && index < current) content.scrollTop += positionInContent(anchor) - top;
     buttons.forEach((button) => { button.disabled = false; });
   } catch (error) {
     console.error("Could not initialize prototype examples", error);
@@ -560,14 +590,19 @@ async function load(direction) {
   const version = generation;
   const request = (async () => {
     button.disabled = true;
+    let preserving = false;
     try {
       const { section, fresh } = await getSection(index);
       if (version !== generation) return;
       let anchor;
       let top;
+      const interaction = readingInteraction;
+      const navigation = navigationId;
       if (direction < 0) {
         anchor = sections.get(first);
-        top = anchor.getBoundingClientRect().top;
+        top = positionInContent(anchor);
+        preservingPrepend++;
+        preserving = true;
         before.after(section);
         first = index;
       } else {
@@ -577,7 +612,16 @@ async function load(direction) {
       sections.set(index, section);
       refreshBoundaries();
       if (fresh) decorateTopic(index, section);
-      if (anchor) content.scrollTop += anchor.getBoundingClientRect().top - top;
+      if (anchor) {
+        content.scrollTop += positionInContent(anchor) - top;
+        await topicInitializations.get(index);
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (version === generation && navigation === navigationId && interaction === readingInteraction && anchor.isConnected) {
+          content.scrollTop += positionInContent(anchor) - top;
+          // The resize observer must not compensate for this same height change again.
+          sectionHeights.set(section, section.getBoundingClientRect().height);
+        }
+      }
       observer.unobserve(button);
       observer.observe(button);
     } catch (error) {
@@ -586,6 +630,7 @@ async function load(direction) {
       observer.unobserve(button);
       throw error;
     } finally {
+      if (preserving && --preservingPrepend === 0) content.dispatchEvent(new Event("scroll"));
       button.disabled = false;
       if (pending.get(index) === request) pending.delete(index);
     }
@@ -596,6 +641,8 @@ async function load(direction) {
 
 function showExample(index, hash) {
   if (!hash) return false;
+  const alignment = ++exampleAlignment;
+  const navigation = navigationId;
   const section = sections.get(index);
   let fragment;
   try { fragment = decodeURIComponent(hash.slice(1)); }
@@ -629,6 +676,43 @@ function showExample(index, hash) {
   for (let node = target.parentElement; node && node !== section; node = node.parentElement) {
     if (node.classList.contains("directSample") || node.matches("details.exampleCode")) node.hidden = false;
     if (node.tagName === "DETAILS") node.open = true;
+  }
+  const box = target.closest(".projectExampleBox");
+  const disclosure = target.closest("details.exampleCode, details.workedExample, details.simulation");
+  const summary = disclosure?.querySelector(":scope > summary");
+  if (box && summary) {
+    content.querySelectorAll(".atlas-example-jump").forEach((link) => link.remove());
+    content.querySelectorAll(".atlas-example-selected").forEach((item) => item.classList.remove("atlas-example-selected"));
+    summary.classList.add("atlas-example-selected");
+    summary.focus({ preventScroll: true });
+    const finish = async () => {
+      await topicInitializations.get(index);
+      await document.fonts.ready;
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (alignment !== exampleAlignment || navigation !== navigationId || !section.isConnected || location.hash !== hash) return;
+      const heading = section.querySelector(".subject");
+      const inset = heading && getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
+      content.scrollTop += box.getBoundingClientRect().top - content.getBoundingClientRect().top - inset - 10;
+      summary.focus({ preventScroll: true });
+      const pane = content.getBoundingClientRect();
+      const sample = target.getBoundingClientRect();
+      if (sample.top >= pane.bottom || sample.bottom <= pane.top + inset) {
+        const jump = document.createElement("a");
+        jump.className = "atlas-example-jump";
+        jump.href = `#${encodeURIComponent(id)}`;
+        jump.textContent = "Jump to selected sample";
+        jump.addEventListener("click", (event) => {
+          event.preventDefault();
+          const currentInset = heading && getComputedStyle(heading).position === "sticky"
+            ? heading.getBoundingClientRect().height : 0;
+          content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - currentInset - 10;
+          target.focus({ preventScroll: true });
+        });
+        summary.after(jump);
+      }
+    };
+    finish().catch((error) => console.error("Could not align Atlas example", error));
+    return true;
   }
   const heading = section.querySelector(".subject");
   const inset = heading && getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
@@ -728,7 +812,7 @@ document.addEventListener("click", (event) => {
 });
 content.addEventListener("scroll", () => {
   scheduleHeadingUpdate();
-  if (navigating) return;
+  if (navigating || preservingPrepend) return;
   const reference = content.scrollTop + Math.min(24, content.clientHeight * 0.1);
   let index = first;
   while (index < last && sections.get(index + 1).offsetTop <= reference) index++;
@@ -773,12 +857,16 @@ window.addEventListener("popstate", (event) => {
   if (index >= 0) go(index, false, event.state?.index === index ? event.state.offset : 0, location.hash);
 });
 window.addEventListener("hashchange", () => {
+  if (navigating) return;
   const index = location.pathname === "/data-atlas/" ? initial : paths.indexOf(location.pathname);
   if (index < 0) return;
   const target = resolveSectionAlias(index, location.hash);
   if (target !== index) go(target, false, 0, location.hash);
   else showExample(index, location.hash);
 });
+for (const event of ["pointerdown", "wheel", "touchstart", "keydown"]) {
+  content.addEventListener(event, () => { exampleAlignment++; readingInteraction++; }, { passive: true });
+}
 function move(direction) {
   go((current + direction + topics.length) % topics.length, true);
 }

@@ -4,10 +4,10 @@ import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const normalize = (value: unknown) => String(value ?? "").normalize("NFC").toLocaleLowerCase().replace(/\s+/g, " ").trim()
-  .replace(/[.!?]+$/g, "");
 const plainText = (html: string) => html.replace(/<[^>]*>/g, " ").replaceAll("&amp;", "&").replaceAll("&lt;", "<")
   .replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
+const authoredText = (html: string) => html.replace(/<[^>]*>/g, "").replaceAll("&lt;", "<")
+  .replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
 const count = (value: string, search: string) => value.split(search).length - 1;
 const elementEnd = (html: string, start: number, tag: string) => {
   const tags = new RegExp(`<\\/?${tag}\\b[^>]*>`, "g");
@@ -102,8 +102,8 @@ Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 exampl
 
       const firstGroup = box.groups.length ? boxHtml.indexOf(`data-example-group="${boxIndex}:0"`) : boxHtml.length;
       const actualIntroductions = [...boxHtml.slice(0, firstGroup).matchAll(/<p class="exampleLead">([\s\S]*?)<\/p>/g)]
-        .map((match) => normalize(plainText(match[1])));
-      const expectedIntroductions = (box.introduction ?? []).map(normalize);
+        .map((match) => authoredText(match[1]));
+      const expectedIntroductions = box.introduction ?? [];
       if (JSON.stringify(actualIntroductions) !== JSON.stringify(expectedIntroductions)) {
         throw new Error(`Box introduction text or order differs from catalogue: ${page.id}#${boxIndex}`);
       }

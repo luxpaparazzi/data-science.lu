@@ -16,7 +16,7 @@ function simulationMarkup(topic, content, wrap = true) {
 export function experimentMarkup(topic, wrapSimulation = true) {
   const e = topic.experiment;
   if (!e) return "";
-  const select = (title, values, selected) => `<label>${title} <select>${values.map((value, i) =>
+  const select = (title, values, selected, attribute = "") => `<label>${title} <select${attribute ? ` ${attribute}` : ""}>${values.map((value, i) =>
     `<option${i === selected ? " selected" : ""}>${esc(value)}</option>`).join("")}</select></label>`;
   let controls;
   if (e.kind === "density") {
@@ -24,14 +24,16 @@ export function experimentMarkup(topic, wrapSimulation = true) {
   } else if (e.kind === "tree") {
     controls = '<label>Cut height <input type="range" min="0" max="6" step=".1" value="3"></label>';
   } else if (e.kind === "projection") {
-    controls = select("Projection", Object.keys(e.views), 0);
+    const flowerCount = Math.max(...Object.values(e.views).map((view) => view.length));
+    controls = select("Projection", Object.keys(e.views), 0, "data-projection-view") +
+      `<label>Flower number <input data-flower-number type="number" min="1" max="${flowerCount}" step="1" value="1"></label>`;
   } else {
     throw new Error(`Unknown experiment ${e.kind} for ${topic.id}`);
   }
   return simulationMarkup(topic, `<div class="atlas-experiment" data-lab="${esc(topic.id)}"><div class="atlas-experiment-controls">${controls}</div><div class="atlas-experiment-result" aria-live="polite"></div></div>`, wrapSimulation);
 }
 
-export function experimentResult(e, first, second) {
+export function experimentResult(e, first, second, selectedFlower = 1) {
   const colors = ["#03766a", "#a44216", "#5541ae"];
   const dot = (x, y, color, radius = 5, fill = color) =>
     `<circle cx="${x}" cy="${y}" r="${radius}" stroke="${color}" stroke-width="2" fill="${fill}"/>`;
@@ -63,9 +65,30 @@ export function experimentResult(e, first, second) {
     });
     const unit = Math.min(560 / (bounds[0][1] - bounds[0][0]), 195 / (bounds[1][1] - bounds[1][0]));
     const center = bounds.map(([min, max]) => (min + max) / 2);
-    data.forEach(([x, y], i) => { art += dot(300 + (x - center[0]) * unit, 108 - (y - center[1]) * unit, colors[Math.floor(i / 50)], 3); });
+    const selectedIndex = Math.min(Math.max(Math.trunc(Number(selectedFlower) || 1) - 1, 0), data.length - 1);
+    const selected = data[selectedIndex];
+    const nearest = data.map((point, index) => ({
+      index,
+      distance: Math.hypot(point[0] - selected[0], point[1] - selected[1]),
+    })).filter((point) => point.index !== selectedIndex)
+      .sort((a, b) => a.distance - b.distance || a.index - b.index)
+      .slice(0, 3);
+    const highlighted = new Set([selectedIndex, ...nearest.map((point) => point.index)]);
+    const coordinates = [];
+    data.forEach(([x, y], i) => {
+      const cx = 300 + (x - center[0]) * unit, cy = 108 - (y - center[1]) * unit;
+      coordinates[i] = [cx, cy];
+      art += dot(cx, cy, colors[Math.floor(i / 50)], 3);
+    });
+    for (const index of highlighted) {
+      const [cx, cy] = coordinates[index];
+      art += `<circle class="${index === selectedIndex ? "selected-flower-ring" : "neighbour-flower-ring"}" cx="${cx}" cy="${cy}" r="${index === selectedIndex ? 11 : 9}" stroke="#142d39" stroke-width="${index === selectedIndex ? 3 : 2}" fill="none"/>`;
+    }
     e.species.forEach((species, i) => { art += dot(56 + i * 190, 240, colors[i]) + label(123 + i * 190, 246, species); });
+    const numbers = [selectedIndex + 1, ...nearest.map((point) => point.index + 1)];
     note = "Precomputed Iris projections. Colour shows species after fitting. Compare local neighbours across settings. Gaps between islands in t-SNE and UMAP can be misleading.";
+    const selectionNote = `Flower ${numbers[0]} is selected; its three closest neighbours in this projection are flowers ${numbers.slice(1).join(", ")}.`;
+    return `<svg viewBox="0 0 600 ${height}" role="img" aria-label="${esc(`${note} ${selectionNote}`)}">${art}</svg><p>${esc(note)}</p><p class="atlas-experiment-selection">${esc(selectionNote)}</p>`;
   } else {
     throw new Error(`Unknown experiment ${e.kind}`);
   }
@@ -78,10 +101,15 @@ export function initializeExperiments(root, topics) {
     const experiment = byId.get(element.dataset.lab)?.experiment;
     if (!experiment) throw new Error(`Missing experiment for ${element.dataset.lab}`);
     const [first, second] = element.querySelectorAll("select, input");
+    const flower = element.querySelector("[data-flower-number]");
     const draw = () => {
       const choice = experiment.kind === "density" ? first.selectedIndex : first.value;
+      const flowerNumber = flower
+        ? Math.min(Math.max(Math.trunc(Number(flower.value) || 1), 1), Math.max(...Object.values(experiment.views).map((view) => view.length)))
+        : 1;
+      if (flower && flower.value !== String(flowerNumber)) flower.value = String(flowerNumber);
       element.querySelector(".atlas-experiment-result").innerHTML =
-        experimentResult(experiment, choice, second?.selectedIndex);
+        experimentResult(experiment, choice, second?.selectedIndex, flowerNumber);
     };
     draw();
     element.addEventListener("input", draw);
@@ -167,7 +195,7 @@ export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 
       }
     });
     drawing += '<text x="360" y="276" text-anchor="middle">Lag</text>';
-    description = `φ = ${coefficient.toFixed(2)} · n = ${amount} · White-noise limits ±${limit.toFixed(3)} · Lag 2 ACF ${acf[2].toFixed(3)} · Lag 2 PACF ${pacf[2].toFixed(3)}.`;
+    description = `φ = ${coefficient.toFixed(2)} · n = ${amount} · White-noise limits ±${limit.toFixed(3)} · Lag 2 ACF ${acf[2].toFixed(3)} (AR(1) population φ² = ${(coefficient ** 2).toFixed(3)}) · Lag 2 PACF ${pacf[2].toFixed(3)} (AR(1) population 0.000).`;
   } else {
     throw new Error(`Unknown time-series plot ${kind}`);
   }

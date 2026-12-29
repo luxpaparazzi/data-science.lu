@@ -274,18 +274,22 @@ Deno.test("orientation changes preserve the last reading position across reflow"
   if (start < 0 || end < 0) throw new Error("Missing orientation update logic");
   let figureTop = 100;
   const figure = { offsetHeight: 1000, getBoundingClientRect: () => ({ top: figureTop }) };
-  const section = { offsetTop: 2000, querySelector: () => figure, getBoundingClientRect: () => ({ top: 0 }) };
+  const section = { offsetTop: 2000, querySelector: () => figure, getBoundingClientRect: () => ({ top: 0, height: 2500 }) };
   const content = { clientWidth: 1000, clientHeight: 500, scrollTop: 800, dataset: { layout: "" } };
   const sections = new Map([[0, section]]);
+  const sectionHeights = new WeakMap();
   const position = { index: 0, offset: 200, height: 1000, top: 100 };
   const updateArt = () => { figureTop = 80; figure.offsetHeight = 2000; };
-  const rotate = new Function("content", "wantsPortrait", "sections", "readingPosition", "updateArt", "rememberPosition",
+  const rotate = new Function("content", "wantsPortrait", "sections", "sectionHeights", "readingPosition", "updateArt", "rememberPosition",
     `let current = 0, portraitLayout = false;\n${source.slice(start, end)}\nreturn rotateLayout;`)(
-      content, () => true, sections, position, updateArt, () => {},
+      content, () => true, sections, sectionHeights, position, updateArt, () => {},
     );
   rotate();
   if (content.scrollTop !== 2280 || content.dataset.layout !== "portrait") {
     throw new Error("Reflow changed the reader's relative position in the graphic");
+  }
+  if (sectionHeights.get(section) !== 2500) {
+    throw new Error("Reflow did not update the recorded section height");
   }
 });
 
@@ -334,13 +338,15 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     const integrationCss = (await Deno.readTextFile("atlas/runtime/atlas-integration.css"))
       .replace(/^ *@import url\("atlas-share\.css"\);\s*/m, "");
     if (!readerCss.includes(integrationCss) || !firstHtml.includes("data-atlas-page quarto-light") ||
-        !firstHtml.includes('href="/assets/atlas-page.css?v=')) {
+        !firstHtml.includes('href="/assets/atlas-page.css?v=') ||
+        !firstHtml.includes('href="/assets/atlas-example-styles.css?v=') ||
+        !firstHtml.includes("data-atlas-example-styles")) {
       throw new Error("The prototype must use the existing Atlas layout without Quarto's margin-grid placement");
     }
     if (!firstHtml.includes('<span id="atlas-display-label" class="atlas-display-label">Display</span>') ||
         !firstHtml.includes('id="prefs" role="group" aria-labelledby="atlas-display-label"') ||
         !firstHtml.includes('value="Tools"> Tools</label>') ||
-        !firstHtml.includes('value="External resources" aria-label="External sources"> Sources</label>') ||
+        !firstHtml.includes('value="External resources" aria-label="Resources"> Resources</label>') ||
         firstHtml.includes('value="Publishing"> Publishing</label>') ||
         !firstHtml.includes('value="JavaScript"> JS</label>') ||
         !firstHtml.includes('value="Shell"> Shell</label>')) {

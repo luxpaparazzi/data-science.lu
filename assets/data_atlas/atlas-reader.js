@@ -226,7 +226,7 @@ const settings=catalog.display_preferences;
 const prefKey='dataAtlas.openExamples';
 let wanted=new Set(catalog.sections.find(s=>s.id==='tools').open_by_default?['Tools']:[]);
 try{wanted=new Set(JSON.parse(localStorage.getItem(prefKey)||JSON.stringify([...wanted])).filter(t=>settings.includes(t)&&t!=='External resources'))}catch{}
-$('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t)+'</label>').join('');
+$('choices').innerHTML=settings.map((t,i)=>'<label><input type="checkbox" value="'+i+'" '+(wanted.has(t)?'checked':'')+'> '+esc(t==='External resources'?'Resources':t)+'</label>').join('');
 function caption(label,description){
  const code=!['Example','Numerical example','Visualisation','Simulation'].includes(label);
  const path=code?'M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16':'M3 3v18h18M8 16v-4m5 4V5m5 11V9';
@@ -502,7 +502,7 @@ function caseRow(v,g){
  const e=v.worked_example;
  const related=v.id===project.overview?projectBlock(v):demoContext(v,'example');
  const widgets=v.chart_data||v.clinic_actions||v.model_check?'<div class="exampleChecks"></div>':'';
- return '<details class="fold caseFold" data-case="'+esc(v.id)+'"><summary>'+caption(g.label,g.description)+'</summary>'+presentation.narrative(e)+related+widgets+'</details>';
+ return '<details class="fold caseFold" data-case="'+esc(v.id)+'"><summary>'+caption(g.label,g.description)+'</summary>'+(g.label==='Visualisation'&&e.path?'<img loading="lazy" style="max-width:100%;height:auto" src="'+esc(e.path)+'" alt="'+esc(g.description)+'">':'')+presentation.narrative(e)+related+widgets+'</details>';
 }
 function headline(v){
  const h=v.heading;
@@ -567,7 +567,7 @@ function stackTable(v){
 function experiment(v){
  const e=v.experiment;if(!e)return '';
  const select=(title,values,i)=>'<label>'+title+' <select>'+values.map((s,j)=>'<option '+(i===j?'selected':'')+'>'+esc(String(s))+'</option>').join('')+'</select></label> ';
- return '<div class="experiment" data-lab="'+v.id+'" style="background:#edf6f7;padding:16px;margin-block:16px"><h3>'+esc(e.title)+'</h3>'+(e.kind==='density'?select('Radius ε',e.radii,1)+select('Minimum samples',e.minimum,1):e.kind==='tree'?'<label>Cut height <input type="range" min="0" max="6" step=".1" value="3"></label>':select('Projection',Object.keys(e.views),0))+'<div aria-live="polite"></div></div>';
+ return '<div class="experiment" data-lab="'+v.id+'" style="background:#edf6f7;padding:16px;margin-block:16px"><h3>'+esc(e.title)+'</h3>'+(e.kind==='density'?select('Radius ε',e.radii,1)+select('Minimum samples',e.minimum,1):e.kind==='tree'?'<label>Cut height <input type="range" min="0" max="6" step=".1" value="3"></label>':select('Projection',Object.keys(e.views),0)+select('Flower number',Array.from({length:150},(_,i)=>i+1),74))+'<div aria-live="polite"></div></div>';
 }
 function drawLab(el){
  const e=byId.get(el.dataset.lab).experiment,[a,b]=el.querySelectorAll('select,input'),colors=['#03766a','#a44216','#5541ae'],dot=(x,y,c,r=5,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+f+'"/>',label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="18" text-anchor="middle" fill="#153953">'+t+'</text>';
@@ -588,7 +588,12 @@ function drawLab(el){
  const center=[0,1].map(i=>{const v=data.map(p=>p[i]);return (Math.max(...v)+Math.min(...v))/2});
  data.forEach(([x,y],i)=>art+=dot(300+(x-center[0])*unit,108-(y-center[1])*unit,colors[Math.floor(i/50)],3));
  e.species.forEach((s,i)=>art+=dot(56+i*190,240,colors[i])+label(123+i*190,246,s));
- note='Precomputed Iris projections. Colour shows species after fitting. Compare local neighbours across settings. Gaps between islands in t-SNE and UMAP can be misleading.';
+ const ix=b.selectedIndex,[sx,sy]=data[ix];
+ const near=data.map(([x,y],i)=>[i,(x-sx)**2+(y-sy)**2]).filter(([i])=>i!==ix).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ for(const i of [ix,...near.map(pair=>pair[0])]){
+   const [x,y]=data[i];art+=dot(300+(x-center[0])*unit,108-(y-center[1])*unit,i===ix?'#10293b':'#9b410b',i===ix?9:6,'none');
+ }
+ note='Flower '+(ix+1)+' (dark ring). Closest in this view (orange rings): '+near.map(pair=>pair[0]+1).join(', ')+'. Precomputed Iris projections. Colour shows species after fitting. Compare local neighbours across settings. Gaps between islands in t-SNE and UMAP can be misleading.';
  }
  el.querySelector('div').innerHTML='<svg style="width:100%;max-width:760px;display:block;margin:auto" viewBox="0 0 600 '+h+'" role="img" aria-label="'+esc(note)+'">'+art+'</svg>'+esc(note);
 }
@@ -807,7 +812,7 @@ function lessonContext(v){return v.id==='time_series_analysis'?workflows(v)+grou
 function seriesDetail(v){
  const table=v.reference_table;
  const reference=table?workflowTable(table.title,table.columns,table.rows.map(row=>row.map(esc)),'acfReference'):'';
- if(v.ar_explorer)return '<div class="tsLab" data-series-plot="path"><h2>Persistence and random shocks</h2><p>Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-1" max="1" step="0.05" value="0.8"></label><label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="0"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
+ if(v.ar_explorer)return '<div class="tsLab" data-series-plot="path"><h2>Persistence and random shocks</h2><p>Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-1" max="1" step="0.05" value="0.8"></label><label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="'+v.ar_explorer.sigma+'"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
  if(table&&v.id==='autocorrelation_pacf')return reference+'<div class="tsLab" data-series-plot="acf"><h2>Sample correlations</h2><p>Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-0.95" max="0.95" step="0.05" value="0.8"></label><label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
  return reference
 }
@@ -861,7 +866,7 @@ function activateSeriesLab(el){
      s+='<path d="M'+x+' 137V'+y+'" stroke="'+color+'" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/><text text-anchor="middle" x="'+x+'" y="254">'+k+'</text>'
     }
    });
-   desc='φ = '+p.toFixed(2)+' · n = '+n+' · White-noise limits ±'+limit.toFixed(3)+' · Lag 2 ACF '+ac[2].toFixed(3)+' · Lag 2 PACF '+pa[2].toFixed(3)+'.';
+   desc='φ = '+p.toFixed(2)+' · n = '+n+' · White-noise limits ±'+limit.toFixed(3)+' · Lag 2 ACF (sample / population) '+ac[2].toFixed(3)+' / '+(p*p).toFixed(3)+' · Lag 2 PACF (sample / population) '+pa[2].toFixed(3)+' / 0'+'.';
    s+='<text x="360" y="276" text-anchor="middle">Lag</text>';
   }
   el.querySelector('.tsPlot').innerHTML='<svg role="img" aria-label="'+esc(desc)+'" viewBox="0 0 720 284" font-size="17" fill="#12354c">'+s+'</svg>';
@@ -1335,8 +1340,21 @@ function openExample(id,push){
  if(push&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  go(all.indexOf(exampleOwners.get(id)),false);
  reveal(target);
- jumpTo(target,false);
- pane.scrollTop+=target.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
+ pane.querySelectorAll('.jumpSelected').forEach(el=>el.remove());
+ const box=target.closest('.projectSamples')||target;
+ const summary=box!==target && target.closest('details.exampleCode')?.querySelector('summary');
+ jumpTo(summary||target,false);
+ pane.scrollTop+=box.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
+ if(summary){
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+     summary.animate([{backgroundColor:'#abdcd3'},{backgroundColor:'transparent'}],{duration:900});
+   if(target.getBoundingClientRect().top>pane.getBoundingClientRect().bottom-64){
+     const link=document.createElement('a');
+     link.className='jumpSelected';link.href='#'+id;link.textContent='Jump to selected sample';
+     link.onclick=ev=>{ev.preventDefault();jumpTo(target);rememberPosition()};
+     summary.after(link);
+   }
+ }
  rememberPosition()
 }
 const galleryHost=$(galleryAnchor);

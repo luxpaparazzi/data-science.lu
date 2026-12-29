@@ -4,6 +4,19 @@
   gap: .65rem;
   list-style: none;
 }
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary > svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#content .projectSamples :is(.exampleCode, .workedExample, .simulation) > summary strong {
+  color: var(--navy-teal, #006e68);
+  font-weight: 700;
+}
 #content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary::-webkit-details-marker {
   display: none;
 }

@@ -481,7 +481,9 @@ Deno.test("production publishes every topic as an indexable direct Atlas page", 
             !html.includes('id="open_preferences_center"') || !html.includes('id="quarto-search-results"') ||
             /id="(?:save|png)"/.test(html) ||
             /http-equiv="refresh"|name="robots" content="noindex/i.test(html) ||
-            data.topic.id !== topic.id || !Array.isArray(data.examples)) {
+            data.topic.id !== topic.id || !Array.isArray(data.topic.example_boxes) ||
+            JSON.stringify(data.topic.example_boxes) !== JSON.stringify(topic.example_boxes ?? []) ||
+            !Array.isArray(data.examples)) {
           throw new Error(`Invalid direct Atlas page: ${topic.id}`);
         }
         if ((html.match(/<script>const alias=/g) ?? []).length !== 1 ||

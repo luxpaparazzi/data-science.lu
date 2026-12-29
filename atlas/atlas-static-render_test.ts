@@ -5,6 +5,21 @@ import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const normalize = (value: unknown) => String(value ?? "").normalize("NFC").toLocaleLowerCase().replace(/\s+/g, " ").trim()
+  .replace(/[.!?]+$/g, "");
+const plainText = (html: string) => html.replace(/<[^>]*>/g, " ").replaceAll("&amp;", "&").replaceAll("&lt;", "<")
+  .replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
+const elementEnd = (html: string, start: number, tag: string) => {
+  const tags = new RegExp(`<\\/?${tag}\\b[^>]*>`, "g");
+  tags.lastIndex = start;
+  let depth = 0, match: RegExpExecArray | null;
+  while ((match = tags.exec(html))) {
+    if (match[0].startsWith("</")) depth--;
+    else depth++;
+    if (!depth) return tags.lastIndex;
+  }
+  return -1;
+};
 
 Deno.test("Atlas reading order follows the navigation groups without duplicate topics", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
@@ -204,63 +219,90 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
   if (endingCount !== 14 || subjectCount !== 69) throw new Error(`Unexpected chapter endings or subjects: ${endingCount}, ${subjectCount}`);
 });
 
-Deno.test("example boxes preserve catalogue order and example anchors", async () => {
+Deno.test("schema 52 example boxes preserve introductions, group order and anchors", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  if (catalog.schema_version !== 52) throw new Error(`Expected schema 52, got ${catalog.schema_version}`);
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
-  let boxCount = 0;
+  let boxCount = 0, implementationCount = 0, workedCount = 0, simulationCount = 0;
+  let referenceCount = 0, introductionCount = 0, indexedCount = 0;
   for (const page of renderer.pages) {
-    if (!page.example_boxes?.length) continue;
     const html = renderer.render(page.id);
-    let position = 0;
-    for (const box of page.example_boxes) {
+    const exampleIndices = new Map((page.examples ?? []).map((example: { id: string }, index: number) => [example.id, index]));
+    for (const [boxIndex, box] of (page.example_boxes ?? []).entries()) {
       const boxMarker = box.project_id
-        ? '<fieldset class="projectExampleBox">'
-        : '<div class="projectExampleBox nonProjectExampleBox">';
-      const boxPosition = html.indexOf(boxMarker, position);
-      if (boxPosition < position) throw new Error(`Missing or misplaced box ${page.id}: ${box.title}`);
-      position = boxPosition + boxMarker.length;
-      boxCount++;
-      if (box.project_id && !html.includes(`<legend class="projectLegend">`)) {
-        throw new Error(`Missing project legend: ${page.id} / ${box.title}`);
+        ? `<fieldset class="projectExampleBox" data-example-box="${boxIndex}">`
+        : `<div class="projectExampleBox nonProjectExampleBox" data-example-box="${boxIndex}">`;
+      const boxPosition = html.indexOf(boxMarker);
+      if (boxPosition < 0 || html.indexOf(boxMarker, boxPosition + boxMarker.length) >= 0) {
+        throw new Error(`Missing or duplicated box ${page.id}#${boxIndex}`);
       }
-      for (const problem of box.problems) {
-        if (!problem.groups.length) throw new Error(`Example problem has no groups: ${page.id} / ${problem.title}`);
-        const firstGroup = problem.groups[0];
-        const firstSummary = `<summary>${atlasExampleCaption(firstGroup.label, firstGroup.description, firstGroup.section)}</summary>`;
-        const summaryPosition = html.indexOf(firstSummary, position);
-        if (summaryPosition < position) throw new Error(`Missing example group ${page.id}: ${firstGroup.label}`);
-        if (problem.lead && !html.includes(`<p class="exampleLead">${escapeHtml(problem.lead)}</p>`)) {
-          throw new Error(`Missing problem introduction: ${page.id} / ${problem.lead}`);
+      boxCount++;
+      if (Object.hasOwn(box, "section_index")) indexedCount++;
+      const boxTag = box.project_id ? "fieldset" : "div";
+      const boxEnd = elementEnd(html, boxPosition, boxTag);
+      if (boxEnd < 0) throw new Error(`Unclosed example box ${page.id}#${boxIndex}`);
+      const boxHtml = html.slice(boxPosition, boxEnd);
+      if (boxHtml.includes('class="exampleGuide"')) {
+        throw new Error(`Example guide was rendered inside a schema 52 box: ${page.id}#${boxIndex}`);
+      }
+      if (box.project_id) {
+        const project = renderer.pages.find((topic: { id: string }) => topic.id === box.project_id);
+        if (!project?.name || !boxHtml.includes(`<legend class="projectLegend">`) ||
+            !boxHtml.includes(escapeHtml(project.name))) {
+          throw new Error(`Missing linked project legend: ${page.id}#${boxIndex}`);
         }
-        if (problem.intro && !html.includes(`<p class="exampleLead">${escapeHtml(problem.intro)}</p>`)) {
-          throw new Error(`Missing additional problem introduction: ${page.id} / ${problem.intro}`);
+      }
+      const firstGroup = box.groups.length
+        ? boxHtml.indexOf(`data-example-group="${boxIndex}:0"`)
+        : boxHtml.length;
+      const introductions = [...boxHtml.slice(0, firstGroup).matchAll(/<p class="exampleLead">([\s\S]*?)<\/p>/g)]
+        .map((match) => normalize(plainText(match[1])));
+      if (JSON.stringify(introductions) !== JSON.stringify((box.introduction ?? []).map(normalize))) {
+        throw new Error(`Box introductions are missing, reordered or duplicated: ${page.id}#${boxIndex}`);
+      }
+      introductionCount += introductions.length;
+      for (const [groupIndex, group] of box.groups.entries()) {
+        const marker = `data-example-group="${boxIndex}:${groupIndex}"`;
+        const markerPosition = boxHtml.indexOf(marker);
+        if (markerPosition < 0 || boxHtml.indexOf(marker, markerPosition + marker.length) >= 0) {
+          throw new Error(`Missing or duplicated box group: ${page.id}#${boxIndex}:${groupIndex}`);
         }
-        if (html.includes(`<h3>${escapeHtml(problem.title)}</h3>`)) {
-          throw new Error(`Obsolete problem heading: ${page.id} / ${problem.title}`);
+        const summaryStart = boxHtml.indexOf("<summary>", markerPosition);
+        const summaryEnd = boxHtml.indexOf("</summary>", summaryStart);
+        const summary = group.kind === "implementation"
+          ? atlasExampleCaption(group.label, group.description, group.section)
+          : atlasExampleCaption(group.label, group.description);
+        if (summaryStart < 0 || boxHtml.slice(summaryStart + 9, summaryEnd) !== summary) {
+          throw new Error(`Group summary does not match schema 52: ${page.id}#${boxIndex}:${groupIndex}`);
         }
-        for (const group of problem.groups) {
-          const summary = `<summary>${atlasExampleCaption(group.label, group.description, group.section)}</summary>`;
-          const summaryAt = html.indexOf(summary, position);
-          if (summaryAt < position) throw new Error(`Missing or misplaced group summary: ${page.id} / ${group.label}`);
-          const disclosureStart = html.lastIndexOf('<details class="fold exampleCode"', summaryAt);
-          if (disclosureStart < 0 || /\sopen(?:\s|>)/.test(html.slice(disclosureStart, summaryAt))) {
-            throw new Error(`Implementation disclosure should start closed: ${page.id} / ${group.label}`);
-          }
-          position = summaryAt + summary.length;
-          for (const id of group.example_ids) {
-            const index = page.examples.findIndex((example: { id: string }) => example.id === id);
-            const anchor = page.examples[index]?.example_anchor;
-            const matches = html.split(`id="${anchor}"`).length - 1;
-            if (index < 0 || !anchor || matches !== 1 || !html.includes(`data-code="${index}"`)) {
-              throw new Error(`Missing or duplicated example ${page.id}#${id}`);
-            }
+        const detailsStart = boxHtml.lastIndexOf("<details", markerPosition);
+        if (detailsStart < 0 || /\sopen(?:\s|>)/.test(boxHtml.slice(detailsStart, markerPosition))) {
+          throw new Error(`Example disclosure should start closed: ${page.id}#${boxIndex}:${groupIndex}`);
+        }
+        if (group.kind === "implementation") implementationCount++;
+        else if (group.kind === "worked_example") workedCount++;
+        else if (group.kind === "simulation") simulationCount++;
+        else throw new Error(`Unknown schema 52 group kind: ${page.id} / ${group.kind}`);
+        for (const id of group.example_ids ?? []) {
+          referenceCount++;
+          const index = exampleIndices.get(id);
+          const example = page.examples?.[index as number];
+          if (index === undefined || !example?.example_anchor ||
+              html.split(`id="${escapeHtml(example.example_anchor)}"`).length - 1 !== 1 ||
+              !boxHtml.includes(`data-code="${index}"`)) {
+            throw new Error(`Missing or duplicated example ${page.id}#${id}`);
           }
         }
       }
     }
   }
-  if (!boxCount) throw new Error("No catalogue example boxes were checked");
+  if (boxCount !== 316 || implementationCount !== 538 || workedCount !== 71 ||
+      simulationCount !== 5 || referenceCount !== 586 || introductionCount !== 343 || indexedCount !== 32) {
+    throw new Error(`Unexpected schema 52 inventory: ${JSON.stringify({
+      boxCount, implementationCount, workedCount, simulationCount, referenceCount, introductionCount, indexedCount,
+    })}`);
+  }
 });
 
 Deno.test("topic fragments omit Pinterest footers and eager image requests", async () => {
@@ -349,7 +391,7 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
   const html = renderer.render("data_cleaning");
   const topic = renderer.pages.find((page: { id: string }) => page.id === "data_cleaning");
   if (!html.includes('data-section="python" data-tech="Python"') ||
-      !html.includes(topic.example_boxes[1].title)) throw new Error("Missing additional project examples");
+      !html.includes('data-example-box="1"')) throw new Error("Missing additional project examples");
   const lesson = renderer.render("descriptive_statistics");
   if (!lesson.includes('class="savedOutput"') || !lesson.includes("lu-descriptive-statistics-2") ||
       lesson.includes("Save this plot as SVG")) {

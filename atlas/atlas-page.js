@@ -102,7 +102,7 @@ function getTopicData(index) {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (data.topic?.id !== topics[index].id || typeof data.metadata !== "string" || typeof data.fragment !== "string" ||
-          !Array.isArray(data.examples) || !data.python || !data.sql) {
+          !Array.isArray(data.topic?.example_boxes) || !Array.isArray(data.examples) || !data.python || !data.sql) {
         throw new Error(`Invalid topic data for ${topics[index].id}`);
       }
       Object.assign(topics[index], data.topic);

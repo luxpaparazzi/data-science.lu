@@ -162,6 +162,8 @@ Build on-demand JupyterLite using `atlas/jupyterlite-requirements.txt` in an iso
 
 Follow `reader_order`, `example_placement`, `worked_example.display` and applicable catalogue grouping in static and dynamic rendering. Preserve chapter endings, stages, gallery, aliases and deep links. Open ancestors before focusing. Keep interpretations beneath examples, followed by external documentation.
 
+For schema 52 example boxes, render `box.introduction` and `box.groups` in catalogue order in both static and interactive views, including generated topic data. Never display `example.guide` or rewrite catalogue text. Follow the Atlas supplement for indexed placement and group-kind rendering; report missing context as an editorial issue.
+
 Preserve stable IDs, descriptions and related links. Verify formulae, examples, units and calculations against known results. Keep examples self-contained, commented and copyable where useful. Label illustrative inputs and assumptions. Conceptual graphics need no artificial code.
 
 Refresh static pages, client data, highlighted source, runnable flags and results together. Apply `atlas/runtime/atlas-catalog-deltas.js` only against matching upstream inputs. Match illustrative Git fallbacks in `atlas/runtime/atlas-git-output.json` to exact upstream source. Respect supplied saved results and optional browser actions independently of local execution eligibility. Never change supplied code, expected results, assertions or flags to pass tests. Correct host defects and report editorial discrepancies with route, example ID, runtime, expected and actual output.

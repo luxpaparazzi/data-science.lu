@@ -4,17 +4,26 @@ import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const normalize = (value: string) => String(value ?? "").normalize("NFC").toLocaleLowerCase().replace(/\s+/g, " ").trim()
+const normalize = (value: unknown) => String(value ?? "").normalize("NFC").toLocaleLowerCase().replace(/\s+/g, " ").trim()
   .replace(/[.!?]+$/g, "");
 const plainText = (html: string) => html.replace(/<[^>]*>/g, " ").replaceAll("&amp;", "&").replaceAll("&lt;", "<")
   .replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'");
-const paragraphText = (html: string) => normalize([...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
-  .map((match) => plainText(match[1])).join(" "));
-const occurrences = (value: string, search: string) => value.split(search).length - 1;
+const count = (value: string, search: string) => value.split(search).length - 1;
+const elementEnd = (html: string, start: number, tag: string) => {
+  const tags = new RegExp(`<\\/?${tag}\\b[^>]*>`, "g");
+  tags.lastIndex = start;
+  let depth = 0, match: RegExpExecArray | null;
+  while ((match = tags.exec(html))) {
+    if (match[0].startsWith("</")) depth--;
+    else depth++;
+    if (!depth) return tags.lastIndex;
+  }
+  return -1;
+};
 
-Deno.test("published Atlas HTML and dynamic fragments match every schema 51 example record", async () => {
+Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 example boxes", async () => {
   const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  if (source.schema_version !== 51) throw new Error(`Expected schema 51, got ${source.schema_version}`);
+  if (source.schema_version !== 52) throw new Error(`Expected schema 52, got ${source.schema_version}`);
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error(`Unmatched Atlas example deltas: ${unmatched.join(", ")}`);
@@ -24,24 +33,28 @@ Deno.test("published Atlas HTML and dynamic fragments match every schema 51 exam
   const pagesById = new Map(pages.map((page: { id: string }) => [page.id, page]));
   if (pages.length !== 226) throw new Error(`Expected 226 canonical Atlas pages, got ${pages.length}`);
 
-  let boxCount = 0, problemCount = 0, groupCount = 0, referenceCount = 0, exampleCount = 0;
-  let workedCount = 0, attachedCount = 0, independentCount = 0, simulationCount = 0;
+  let boxCount = 0, introductionCount = 0, implementationCount = 0, workedCount = 0, simulationCount = 0;
+  let referenceCount = 0, indexedCount = 0, indexedTopics = 0;
   const references = new Map<string, number>();
+  const boxCounts = new Map<string, number>();
+  const groupCounts = new Map<string, number>();
 
   for (const page of pages) {
-    const path = `_site/assets/atlas-pages/data/${page.id}.json`;
-    const generated = JSON.parse(await Deno.readTextFile(path));
+    const dataPath = `_site/assets/atlas-pages/data/${page.id}.json`;
+    const generated = JSON.parse(await Deno.readTextFile(dataPath));
     const fragment = generated.fragment as string;
     const directHtml = await Deno.readTextFile(`_site/data-atlas/${page.id}/index.html`);
     if (!fragment || !directHtml.includes(fragment)) {
       throw new Error(`Static route and dynamic fragment differ: ${page.id}`);
     }
+    if (JSON.stringify(generated.topic?.example_boxes) !== JSON.stringify(page.example_boxes ?? [])) {
+      throw new Error(`Dynamic topic data omits or changes schema 52 boxes: ${page.id}`);
+    }
     const examplesById = new Map((page.examples ?? []).map((example: { id: string }, index: number) =>
       [example.id, { ...example, index }]));
     if (examplesById.size !== (page.examples ?? []).length) throw new Error(`Duplicate example ID: ${page.id}`);
-    exampleCount += examplesById.size;
     for (const example of page.examples ?? []) {
-      if (!example.example_anchor || occurrences(fragment, `id="${escapeHtml(example.example_anchor)}"`) !== 1) {
+      if (!example.example_anchor || count(fragment, `id="${escapeHtml(example.example_anchor)}"`) !== 1) {
         throw new Error(`Example anchor is missing or duplicated: ${page.id}#${example.example_anchor || example.id}`);
       }
     }
@@ -58,122 +71,103 @@ Deno.test("published Atlas HTML and dynamic fragments match every schema 51 exam
       throw new Error(`Pinterest link is missing from the initial Share menu or loads eagerly: ${page.id}`);
     }
 
-    const expectedSummaries = new Map<string, number>();
-    let boxCursor = 0;
-    let additionalContextShown = false;
-    const renderedBoxes = new Map<object, number>();
-    for (const box of page.example_boxes ?? []) {
+    const expectedBoxCount = page.example_boxes?.length ?? 0;
+    boxCounts.set(page.id, expectedBoxCount);
+    const examplesByIndex = new Map((page.examples ?? []).map((example: { id: string }, index: number) => [example.id, index]));
+    for (const [boxIndex, box] of (page.example_boxes ?? []).entries()) {
       boxCount++;
       const boxMarker = box.project_id
-        ? '<fieldset class="projectExampleBox">'
-        : '<div class="projectExampleBox nonProjectExampleBox">';
-      const boxStart = fragment.indexOf(boxMarker, boxCursor);
-      if (boxStart < boxCursor) throw new Error(`Missing or misplaced example box: ${page.id}`);
-      renderedBoxes.set(box, boxStart);
-      boxCursor = boxStart + boxMarker.length;
+        ? `<fieldset class="projectExampleBox" data-example-box="${boxIndex}">`
+        : `<div class="projectExampleBox nonProjectExampleBox" data-example-box="${boxIndex}">`;
+      const start = fragment.indexOf(boxMarker);
+      if (start < 0 || count(fragment, boxMarker) !== 1) throw new Error(`Missing or duplicated box: ${page.id}#${boxIndex}`);
+      const end = elementEnd(fragment, start, box.project_id ? "fieldset" : "div");
+      if (end < 0) throw new Error(`Unclosed box: ${page.id}#${boxIndex}`);
+      const boxHtml = fragment.slice(start, end);
+      if (boxHtml.includes('class="exampleGuide"')) {
+        throw new Error(`Example guide was rendered inside a schema 52 box: ${page.id}#${boxIndex}`);
+      }
+
       if (box.project_id) {
-        const projectPage = pagesById.get(box.project_id) as { share?: { url_path?: string } } | undefined;
-        const legend = `<legend class="projectLegend">`;
-        const legendPosition = fragment.indexOf(legend, boxStart);
-        const legendEnd = fragment.indexOf("</legend>", legendPosition);
-        if (!projectPage?.share?.url_path || legendPosition < boxStart || legendEnd < legendPosition ||
-            !fragment.slice(legendPosition, legendEnd).includes(escapeHtml(box.title)) ||
-            !fragment.slice(legendPosition, legendEnd).includes(`href="${escapeHtml(projectPage.share.url_path)}"`)) {
-          throw new Error(`Missing linked project legend: ${page.id} / ${box.title}`);
+        const project = pagesById.get(box.project_id) as { name?: string; share?: { url_path?: string } } | undefined;
+        const legend = boxHtml.match(/<legend class="projectLegend">([\s\S]*?)<\/legend>/)?.[1] ?? "";
+        if (!project?.name || !project.share?.url_path ||
+            !legend.includes(escapeHtml(`Project: ${project.name}`)) ||
+            !legend.includes(`href="${escapeHtml(project.share.url_path)}"`)) {
+          throw new Error(`Missing linked project legend: ${page.id}#${boxIndex}`);
+        }
+      } else if (boxHtml.includes("<legend")) {
+        throw new Error(`Non-project box has a project legend: ${page.id}#${boxIndex}`);
+      }
+
+      const firstGroup = box.groups.length ? boxHtml.indexOf(`data-example-group="${boxIndex}:0"`) : boxHtml.length;
+      const actualIntroductions = [...boxHtml.slice(0, firstGroup).matchAll(/<p class="exampleLead">([\s\S]*?)<\/p>/g)]
+        .map((match) => normalize(plainText(match[1])));
+      const expectedIntroductions = (box.introduction ?? []).map(normalize);
+      if (JSON.stringify(actualIntroductions) !== JSON.stringify(expectedIntroductions)) {
+        throw new Error(`Box introduction text or order differs from catalogue: ${page.id}#${boxIndex}`);
+      }
+      introductionCount += actualIntroductions.length;
+
+      let priorGroupPosition = -1;
+      let priorDisclosureEnd = -1;
+      for (const [groupIndex, group] of box.groups.entries()) {
+        const marker = `data-example-group="${boxIndex}:${groupIndex}"`;
+        const markerPosition = boxHtml.indexOf(marker);
+        if (markerPosition < 0 || count(boxHtml, marker) !== 1 || markerPosition <= priorGroupPosition) {
+          throw new Error(`Missing, duplicated or reordered group: ${page.id}#${boxIndex}:${groupIndex}`);
+        }
+        priorGroupPosition = markerPosition;
+        const summaryStart = boxHtml.indexOf("<summary>", markerPosition);
+        const summaryEnd = boxHtml.indexOf("</summary>", summaryStart);
+        const expectedCaption = group.kind === "implementation"
+          ? atlasExampleCaption(group.label, group.description, group.section)
+          : atlasExampleCaption(group.label, group.description);
+        if (summaryStart < 0 || summaryEnd < 0 ||
+            boxHtml.slice(summaryStart + "<summary>".length, summaryEnd) !== expectedCaption) {
+          throw new Error(`Group summary differs from catalogue: ${page.id}#${boxIndex}:${groupIndex}`);
+        }
+        const disclosureStart = boxHtml.lastIndexOf("<details", markerPosition);
+        const disclosureEnd = disclosureStart < 0 ? -1 : elementEnd(boxHtml, disclosureStart, "details");
+        const groupHtml = disclosureEnd < 0 ? "" : boxHtml.slice(disclosureStart, disclosureEnd);
+        if (disclosureStart < 0 || disclosureEnd < 0 || /\sopen(?:\s|>)/.test(boxHtml.slice(disclosureStart, markerPosition))) {
+          throw new Error(`Example disclosure is not initially collapsed: ${page.id}#${boxIndex}:${groupIndex}`);
+        }
+        if (priorDisclosureEnd >= 0 && boxHtml.slice(priorDisclosureEnd, disclosureStart).trim()) {
+          throw new Error(`Unexpected content between disclosures: ${page.id}#${boxIndex}:${groupIndex}`);
+        }
+        priorDisclosureEnd = disclosureEnd;
+
+        if (group.kind === "implementation") implementationCount++;
+        else if (group.kind === "worked_example") workedCount++;
+        else if (group.kind === "simulation") simulationCount++;
+        else throw new Error(`Unknown schema 52 group kind: ${page.id} / ${group.kind}`);
+        groupCounts.set(group.kind, (groupCounts.get(group.kind) ?? 0) + 1);
+        for (const id of group.example_ids ?? []) {
+          referenceCount++;
+          references.set(id, (references.get(id) ?? 0) + 1);
+          const index = examplesByIndex.get(id);
+          const example = examplesById.get(id) as { example_anchor?: string; index: number; title: string } | undefined;
+          if (index === undefined || !example?.example_anchor || !groupHtml.includes(`data-code="${index}"`)) {
+            throw new Error(`Unresolved example reference: ${page.id} / ${id}`);
+          }
+          if ((group.example_ids ?? []).length > 1 && !groupHtml.includes(`<strong>${escapeHtml(example.title)}</strong>`)) {
+            throw new Error(`Multi-sample group lacks its internal sample label: ${page.id} / ${id}`);
+          }
+        }
+        if (group.kind === "simulation" && !/atlas-experiment-controls|tsInputs/.test(groupHtml)) {
+          throw new Error(`Simulation controls are missing from their disclosure: ${page.id}#${boxIndex}:${groupIndex}`);
         }
       }
-      let problemCursor = boxCursor;
-      const additional = !additionalContextShown && page.additional_context &&
-        (box.problems ?? []).some((problem: { groups?: { example_ids?: string[] }[] }) =>
-          (problem.groups ?? []).some((group) => (group.example_ids ?? []).some((id) =>
-            (examplesById.get(id) as { demo_role?: string } | undefined)?.demo_role === "additional")));
-      if (additional) additionalContextShown = true;
-      const visibleProse = new Set([box.intro, additional ? page.additional_context : ""].map(normalize).filter(Boolean));
-      for (const problem of box.problems ?? []) {
-        problemCount++;
-        if (fragment.includes(`<h3>${escapeHtml(problem.title)}</h3>`) ||
-            fragment.includes(`class="projectProblem"`)) {
-          throw new Error(`Obsolete problem heading: ${page.id} / ${problem.title}`);
-        }
-        const firstGroup = problem.groups?.[0];
-        if (!firstGroup) throw new Error(`Problem has no implementation groups: ${page.id} / ${problem.title}`);
-        const caption = atlasExampleCaption(firstGroup.label, firstGroup.description, firstGroup.section);
-        const summary = `<summary>${caption}</summary>`;
-        const rowPosition = fragment.indexOf(summary, problemCursor);
-        if (rowPosition < problemCursor) throw new Error(`Missing first implementation row: ${page.id} / ${firstGroup.label}`);
-        const problemStart = fragment.indexOf('<div class="exampleProblem">', problemCursor);
-        if (problemStart < problemCursor) throw new Error(`Missing problem container: ${page.id} / ${problem.title}`);
-        const disclosurePosition = fragment.lastIndexOf('<details class="fold exampleCode"', rowPosition);
-        const priorProse = paragraphText(fragment.slice(boxStart, problemStart));
-        const problemProse = paragraphText(fragment.slice(problemStart, disclosurePosition));
-        for (const introduction of [problem.lead, problem.intro].filter(Boolean)) {
-          const key = normalize(String(introduction));
-          if (!problemProse.includes(key) && !priorProse.includes(key)) {
-            throw new Error(`Problem introduction is not visible above closed rows: ${page.id} / ${problem.title}`);
-          }
-          visibleProse.add(normalize(String(introduction)));
-        }
-        const workedId = page.worked_example?.before_example_id;
-        if (workedId && problem.groups.some((group: { example_ids?: string[] }) => group.example_ids?.includes(workedId))) {
-          visibleProse.add(normalize(String(page.worked_example.lead ?? "")));
-        }
-        let groupCursor = rowPosition;
-        for (const group of problem.groups ?? []) {
-          groupCount++;
-          const expected = atlasExampleCaption(group.label, group.description, group.section);
-          expectedSummaries.set(expected, (expectedSummaries.get(expected) ?? 0) + 1);
-          const groupSummary = `<summary>${expected}</summary>`;
-          const groupPosition = fragment.indexOf(groupSummary, groupCursor);
-          if (groupPosition < groupCursor) {
-            throw new Error(`Group summaries are not in catalogue order: ${page.id} / ${group.label}`);
-          }
-          groupCursor = groupPosition + groupSummary.length;
-          const sharedProse = new Set([...visibleProse, normalize(String(group.description ?? ""))]);
-          const seenGuides = new Set<string>();
-          for (const id of group.example_ids ?? []) {
-            referenceCount++;
-            references.set(id, (references.get(id) ?? 0) + 1);
-            const example = examplesById.get(id) as { example_anchor?: string; guide?: string; index: number } | undefined;
-            if (!example) throw new Error(`Unresolved example reference: ${page.id} / ${id}`);
-            const guide = String(example.guide ?? "").trim(), guideKey = normalize(guide);
-            if (guideKey && !sharedProse.has(guideKey) && !seenGuides.has(guideKey)) {
-              const guideMarkup = `<p class="exampleGuide">${escapeHtml(guide)}</p>`;
-              const guidePosition = fragment.indexOf(guideMarkup, groupPosition + groupSummary.length);
-              const copyPosition = fragment.indexOf(`data-code="${example.index}"`, groupPosition);
-              const snippetPosition = fragment.lastIndexOf('<div class="snippet"', copyPosition);
-              if (guidePosition < groupPosition + groupSummary.length || guidePosition > snippetPosition || snippetPosition < 0) {
-                throw new Error(`Example guide is missing or inside its code panel: ${page.id} / ${id}`);
-              }
-              seenGuides.add(guideKey);
-            }
-            const anchor = example.example_anchor;
-            if (!anchor || occurrences(fragment, `id="${escapeHtml(anchor)}"`) !== 1) {
-              throw new Error(`Example anchor is missing or duplicated: ${page.id}#${anchor || id}`);
-            }
-          }
-        }
-        problemCursor = groupCursor;
-      }
-      boxCursor = problemCursor;
     }
 
-    const actualSummaries = [...fragment.matchAll(/<details class="fold exampleCode"[^>]*><summary>([\s\S]*?)<\/summary>/g)]
-      .map((match) => match[1]);
-    if (actualSummaries.length !== (page.example_boxes ?? []).flatMap((box: { problems?: { groups?: unknown[] }[] }) =>
-      box.problems ?? []).reduce((count: number, problem: { groups?: unknown[] }) => count + (problem.groups?.length ?? 0), 0)) {
-      throw new Error(`Unexpected implementation disclosure count: ${page.id}`);
+    const summaries = [...fragment.matchAll(/<details class="fold exampleCode"[^>]*><summary>([\s\S]*?)<\/summary>/g)]
+      .map((match) => plainText(match[1]).trim());
+    if (summaries.some((summary) => !summary.includes(" · ") || /^[\w+#.-]+$/.test(summary))) {
+      throw new Error(`A language-only or non-descriptive implementation summary remains: ${page.id}`);
     }
-    const actualCounts = new Map<string, number>();
-    for (const summary of actualSummaries) {
-      if (!summary.includes("<strong>") || !summary.includes(" · ")) {
-        throw new Error(`Implementation summary lacks a descriptive label: ${page.id} / ${summary}`);
-      }
-      actualCounts.set(summary, (actualCounts.get(summary) ?? 0) + 1);
-    }
-    for (const [summary, count] of expectedSummaries) {
-      if (actualCounts.get(summary) !== count) {
-        throw new Error(`Rendered summary does not match the catalogue: ${page.id} / ${summary}`);
-      }
+    if (fragment.includes('class="projectProblem"') || fragment.includes('class="exampleProblem"')) {
+      throw new Error(`Obsolete standalone problem heading remains: ${page.id}`);
     }
     if (["computing_disciplines", "report_integration"].includes(page.id) &&
         [...fragment.matchAll(/<summary>([\s\S]*?)<\/summary>/g)]
@@ -181,78 +175,62 @@ Deno.test("published Atlas HTML and dynamic fragments match every schema 51 exam
       throw new Error(`Legacy generic Examples disclosure remains: ${page.id}`);
     }
 
-    if (page.worked_example) {
-      workedCount++;
-      if (page.worked_example.before_example_id) attachedCount++;
-      else independentCount++;
-      const summary = `<summary>${atlasExampleCaption(page.worked_example.label, page.worked_example.description)}</summary>`;
-      if (occurrences(fragment, summary) !== 1) {
-        throw new Error(`Worked-example caption is missing or duplicated: ${page.id}`);
-      }
-      if (page.worked_example.before_example_id) {
-        const owner = (page.example_boxes ?? []).flatMap((box: {
-          problems?: { groups?: { label: string; description: string; section: string; example_ids?: string[] }[] }[];
-        }) => (box.problems ?? []).flatMap((problem) => (problem.groups ?? []).map((group) =>
-          group.example_ids?.includes(page.worked_example.before_example_id) ? { box, group } : null)))
-          .find(Boolean) as { box: object; group: { label: string; description: string; section: string } } | undefined;
-        const casePosition = fragment.indexOf(summary);
-        const example = examplesById.get(page.worked_example.before_example_id) as { example_anchor?: string } | undefined;
-        const samplePosition = example?.example_anchor
-          ? fragment.indexOf(`id="${escapeHtml(example.example_anchor)}"`) : -1;
-        if (owner) {
-          const boxStart = renderedBoxes.get(owner.box) ?? -1;
-          const followingBoxStart = [...renderedBoxes.values()].filter((position) => position > boxStart)
-            .sort((left, right) => left - right)[0] ?? fragment.length;
-          const rowPosition = fragment.indexOf(
-            `<summary>${atlasExampleCaption(owner.group.label, owner.group.description, owner.group.section)}</summary>`,
-            boxStart,
-          );
-          if (casePosition < boxStart || casePosition >= followingBoxStart || rowPosition < 0 ||
-              casePosition > rowPosition || samplePosition < 0) {
-            throw new Error(`Worked example is outside or after its owning project box: ${page.id}`);
-          }
-        } else if (casePosition < 0 || samplePosition < 0 || casePosition > samplePosition) {
-          throw new Error(`Worked example is not before its implementation: ${page.id}`);
+    if (page.example_boxes?.some((box: { section_index?: number }) => Object.hasOwn(box, "section_index"))) {
+      indexedTopics++;
+      const kinds = ["duckdb_sections", "implementation_sections"].filter((key) => page[key]?.length);
+      if (kinds.length !== 1) throw new Error(`Indexed box destination is ambiguous: ${page.id}`);
+      const sections = page[kinds[0]];
+      for (const [boxIndex, box] of page.example_boxes.entries()) {
+        if (!Object.hasOwn(box, "section_index")) continue;
+        indexedCount++;
+        const boxPosition = fragment.indexOf(`data-example-box="${boxIndex}"`);
+        const index = box.section_index;
+        const target = sections[index];
+        const followingAnchor = target?.anchor;
+        const followingTitle = target?.title;
+        const followingPosition = followingAnchor
+          ? fragment.indexOf(`id="${escapeHtml(followingAnchor)}"`)
+          : fragment.indexOf(`<h2>${escapeHtml(followingTitle)}</h2>`);
+        if (boxPosition < 0 || (target && (followingPosition < 0 || boxPosition > followingPosition))) {
+          throw new Error(`Indexed box is not before its catalogue section: ${page.id}#${boxIndex}`);
         }
-      } else {
-        const lead = String(page.worked_example.lead ?? "").trim();
-        if (lead && !paragraphText(fragment.slice(0, fragment.indexOf(summary))).includes(normalize(lead))) {
-          throw new Error(`Independent worked-example introduction is missing: ${page.id}`);
+        if (!target && index !== sections.length) {
+          throw new Error(`Invalid terminal section index: ${page.id}#${boxIndex}`);
         }
-        if (page.worked_example.project_id) {
-          const projectPage = pagesById.get(page.worked_example.project_id) as {
-            name?: string; share?: { url_path?: string };
-          } | undefined;
-          const boxStart = fragment.indexOf('<fieldset class="projectExampleBox standaloneWorkedExample">');
-          const boxEnd = fragment.indexOf("</fieldset>", boxStart);
-          const standalone = boxStart >= 0 && boxEnd > boxStart ? fragment.slice(boxStart, boxEnd) : "";
-          if (!projectPage?.share?.url_path || !projectPage.name ||
-              !standalone.includes('<legend class="projectLegend">') ||
-              !standalone.includes(`href="${escapeHtml(projectPage.share.url_path)}"`) ||
-              !standalone.includes(escapeHtml(`Project: ${projectPage.name}`))) {
-            throw new Error(`Independent worked example lacks its project badge: ${page.id}`);
-          }
-        }
-      }
-    }
-    if (page.simulation) {
-      simulationCount++;
-      const summary = `<summary>${atlasExampleCaption(page.simulation.label, page.simulation.description)}</summary>`;
-      const casePosition = fragment.indexOf(summary);
-      const leadPosition = fragment.indexOf(`<p class="problemLead">${escapeHtml(page.simulation.lead)}</p>`);
-      if (casePosition < 0 || leadPosition < 0 || leadPosition > casePosition) {
-        throw new Error(`Simulation lead or caption is misplaced: ${page.id}`);
       }
     }
   }
 
-  if (boxCount !== 281 || problemCount !== 442 || groupCount !== 538 || referenceCount !== 586 || exampleCount !== 586 ||
-      workedCount !== 71 || attachedCount !== 61 || independentCount !== 10 || simulationCount !== 5) {
-    throw new Error(`Unexpected catalogue inventory: ${JSON.stringify({
-      boxCount, problemCount, groupCount, referenceCount, exampleCount, workedCount, attachedCount, independentCount, simulationCount,
+  for (const [topicId, requiredIds] of Object.entries({
+    data_analytics_lifecycle: ["lu-data-analytics-lifecycle-1", "calc-61"],
+    probability_distribution_functions: [
+      "lu-probability-distribution-functions-1", "lu-probability-distribution-functions-2", "calc-64",
+    ],
+    data_disciplines: ["calc-1"],
+  })) {
+    const page = pagesById.get(topicId) as { examples?: { id: string; example_anchor?: string }[] } | undefined;
+    const examples = page?.examples ?? [];
+    if (!page || requiredIds.some((id) => !examples.some((example) => example.id === id))) {
+      throw new Error(`Missing acceptance-case examples: ${topicId}`);
+    }
+    const generated = JSON.parse(await Deno.readTextFile(`_site/assets/atlas-pages/data/${topicId}.json`));
+    for (const id of requiredIds) {
+      const example = examples.find((item) => item.id === id);
+      if (!example?.example_anchor || count(generated.fragment, `id="${escapeHtml(example.example_anchor)}"`) !== 1) {
+        throw new Error(`Acceptance example anchor is not rendered once: ${topicId}#${id}`);
+      }
+    }
+  }
+
+  if (boxCount !== 316 || introductionCount !== 343 || implementationCount !== 538 ||
+      workedCount !== 71 || simulationCount !== 5 || referenceCount !== 586 || indexedCount !== 32 ||
+      indexedTopics !== 7) {
+    throw new Error(`Unexpected schema 52 inventory: ${JSON.stringify({
+      boxCount, introductionCount, implementationCount, workedCount, simulationCount, referenceCount, indexedCount, indexedTopics,
+      groupCounts: Object.fromEntries(groupCounts),
     })}`);
   }
-  if (references.size !== 586 || [...references.values()].some((count) => count !== 1)) {
-    throw new Error("The 586 example references must resolve exactly once in their own topics");
+  if (references.size !== 586 || [...references.values()].some((value) => value !== 1)) {
+    throw new Error("All 586 example references must resolve exactly once in their own topics");
   }
 });

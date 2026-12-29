@@ -110,6 +110,7 @@ export async function buildAtlasPages(output: string, production = false) {
       diagram_topic?: unknown;
       concept_figure?: unknown;
       worked_example?: unknown;
+      example_boxes?: unknown[];
       supporting_case?: unknown;
       open_graph: unknown;
       twitter: unknown;
@@ -132,6 +133,7 @@ export async function buildAtlasPages(output: string, production = false) {
       diagram_topic: topic.diagram_topic,
       concept_figure: topic.concept_figure,
       worked_example: topic.worked_example,
+      example_boxes: topic.example_boxes ?? [],
       supporting_case: topic.supporting_case,
       share_path: topic.share_path,
       open_graph: topic.open_graph,

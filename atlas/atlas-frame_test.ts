@@ -573,7 +573,9 @@ Deno.test("catalogue explanations are rendered", async () => {
       !reader.includes("const intro=concept+explanation(v)+demoContext(v,'prose')") ||
       !reader.includes("+intro+lessonContext(v)+(benchmarkMarkup?.") ||
       !reader.includes("const projectContent=applied?projectBlock(v):''") ||
-      !reader.includes("+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)")) {
+      !reader.includes("const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup)") ||
+      !reader.includes("box.introduction") ||
+      !reader.includes("+files+remainingExperiment+architecture(v)+notesFor(v,true)")) {
     throw new Error("Catalogue explanation or search metadata was not integrated correctly");
   }
 });
@@ -874,10 +876,11 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const byId = new Map([["core", { id: "core", name: "Core lesson" }]]);
     const link = (topic, label) => '<a href="#' + topic.id + '">' + (label || topic.name) + '</a>';
     const headline = () => '<h1>Tool directory</h1>';
+    const experimentMarkup = () => "";
     const demoContext = () => "";
     const projectFiles = () => "";
     const projectSections = () => "", projectResources = () => "";
-    const exampleBoxes = () => ({ html: "", ids: new Set(), hasWorked: false });
+    const exampleBoxes = () => ({ html: "", ids: new Set(), hasSimulation: false, at: () => "" });
     const explanation = () => "";
     const toolTable = () => '<table>directory</table>';
     const toolSection = () => '<details class="fold">Tools</details>';
@@ -898,7 +901,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     renderTopic: (topic: object, index: number) => { html: string };
   };
   const exampleRecords = [
-    { id: "plot", example_anchor: "code-plot", title: "Plot", language: "Python", section: "plot", code: "plot()", docs: [] },
+    { id: "plot", example_anchor: "code-plot", title: "Plot", language: "Python", section: "plot", code: "plot()", guide: "Do not display this guide.", docs: [] },
     { id: "query", example_anchor: "code-query", title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
@@ -928,6 +931,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     exampleFiles: examples.includes("<b>Example files:</b>") && examples.includes('href="/sample_data/sales.sql"'),
     dialect: examples.includes("Dialect note"),
     sampleOrder: samplePositions.every((position, index) => position >= 0 && (!index || samplePositions[index - 1] < position)),
+    guideOmitted: !examples.includes("Do not display this guide."),
     oldGitLabelRemoved: !examples.includes("Git commands"),
   };
   if (Object.values(exampleChecks).some((check) => !check)) {

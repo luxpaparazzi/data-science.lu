@@ -5,8 +5,8 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
  const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const defaultPresentation=globalThis.AtlasPresentation?.context?.(catalog);
  const renderNarrative=presentation?.narrative||defaultPresentation?.narrative;
- const workedSummary=(worked,topic)=>{
-  try{return atlasExampleCaption(worked.label,worked.description)}catch(error){
+ const workedSummary=(group,topic)=>{
+  try{return atlasExampleCaption(group.label,group.description)}catch(error){
    throw new Error(`Invalid worked-example caption in ${topic.id}`,{cause:error});
   }
  };
@@ -195,16 +195,10 @@ function sanitizeDuckBody(body){
  });
  return value;
 }
-function workedDisclosureAt(workedCase,kind,index,sharedText=[]){
- const owner=workedCase?.owner;
- if(owner?.kind!==kind||owner.sectionIndex!==index)return '';
- const seen=new Set(sharedText.map(normalizeProse));
- const leadHtml=addProse(workedCase.lead,seen);
- return leadHtml+workedCase.render([...sharedText,workedCase.lead],true);
-}
-function implementationSections(v,i,excluded,examplesById,exampleIndices,workedCase){
+function implementationSections(v,i,excluded,examplesById,exampleIndices,boxesAt){
  const panel=(path,label)=>`<details class="fold atlasBenchmark" data-viewer="${esc(assetUrl(path).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,''))}"><summary>${esc(label)}</summary></details>`;
- return (v.implementation_sections||[]).map((section,sectionIndex)=>{
+ const sections=v.implementation_sections||[];
+ const body=sections.map((section,sectionIndex)=>{
   const anchor=section.anchor?` id="${esc(section.anchor)}" tabindex="-1"`:'';
   const graphic=section.graphic?`<figure class="conceptFigure">${art(edition(section.graphic))}</figure>`:'';
   const explorer=section.explorer?`<atlas-explorer data-kind="${esc(section.explorer.kind)}" data-config="${esc(JSON.stringify(section.explorer))}"></atlas-explorer>`:'';
@@ -212,30 +206,28 @@ function implementationSections(v,i,excluded,examplesById,exampleIndices,workedC
   const sources=(section.source_files||[]).map(path=>({path,url:path.startsWith('sample_data/')?sampleUrl(path):assetUrl(path)}))
    .filter(file=>!body.includes(esc(file.url)))
    .map(file=>`<a href="${esc(file.url)}" download>${esc(file.path.split('/').at(-1))}</a>`).join(' · ');
-  const worked=workedDisclosureAt(workedCase,'implementation',sectionIndex);
-  const examples=examplesForIds(v,i,(section.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices,
-   [section.description,workedCase?.lead]);
+  const examples=examplesForIds(v,i,(section.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices);
   const content=`<h2${anchor}>${esc(section.title)}</h2>${graphic}${body}${sources?`<p>Source files: ${sources}</p>`:''}${sanitizeDuckBody(section.comparison)}${explorer}${exampleLinks(section)}`+
    (section.panel?panel(section.panel,section.label||section.title):'')+
-   (section.additional_panels||[]).map(item=>panel(item.path,item.label)).join('')+worked+examples;
-  return section.collapsed
+   (section.additional_panels||[]).map(item=>panel(item.path,item.label)).join('')+examples;
+  return (boxesAt?.('implementation',sectionIndex)||'')+(section.collapsed
    ?`<details class="fold implementationUnit"><summary>${section.label&&section.description?atlasExampleCaption(section.label,section.description):esc(section.title)}</summary>${content}</details>`
-   :`<div class="implementationUnit">${content}</div>`;
+   :`<div class="implementationUnit">${content}</div>`);
  }).join('');
+ return body+(boxesAt?.('implementation',sections.length)||'');
 }
-function duckChapter(v,i,excluded,examplesById,exampleIndices,workedCase){
+function duckChapter(v,i,excluded,examplesById,exampleIndices,boxesAt){
  // DuckDB sections, examples and benchmarks are all catalogue-controlled.
  const benchmark=v.duckdb_benchmark;
- const body=(v.duckdb_sections||[]).map((part,sectionIndex)=>{
+ const sections=v.duckdb_sections||[];
+ const body=sections.map((part,sectionIndex)=>{
   const partBody=sanitizeDuckBody(part.body);
   const anchor=part.anchor?` id="${esc(part.anchor)}"`:'';
-  const worked=workedDisclosureAt(workedCase,'duckdb',sectionIndex);
-  const examples=examplesForIds(v,i,(part.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices,
-   [part.description,workedCase?.lead]);
-  return `<div class="du-unit"${anchor}><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${worked}${examples}</div>`;
+  const examples=examplesForIds(v,i,(part.example_ids||[]).filter(id=>!excluded.has(id)),examplesById,exampleIndices);
+  return (boxesAt?.('duckdb',sectionIndex)||'')+`<div class="du-unit"${anchor}><h2>${esc(part.title)}</h2><div class="du-copy">${partBody}</div>${examples}</div>`;
  }).join('');
  const bench=benchmark?`<div class="du-unit"><h2>${esc(benchmark.title)}</h2><p>${esc(benchmark.description)}</p><p>${esc(benchmark.result)}</p><p>${esc(benchmark.method)}</p><details class="fold atlasBenchmark" id="${esc(benchmark.anchor||'benchmark')}" data-viewer="/assets/data_atlas/${esc(benchmark.path)}"><summary>${esc(benchmark.summary||benchmark.title)}</summary></details></div>`:'';
- return `<div class="du-chapter">${body}${bench}</div>`;
+ return `<div class="du-chapter">${body}${boxesAt?.('duckdb',sections.length)||''}${bench}</div>`;
 }
 function browserAction(example){
  const action=example.browser_action;
@@ -276,12 +268,6 @@ function exampleSnippet(v,i,e,k,multiple=false){
 function normalizeProse(value){
  return String(value??'').normalize('NFC').toLocaleLowerCase().replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'');
 }
-function addProse(text,seen,className='exampleLead'){
- const value=String(text??'').trim(),key=normalizeProse(value);
- if(!value||!key||seen.has(key))return '';
- seen.add(key);
- return '<p class="'+className+'">'+esc(value)+'</p>';
-}
 function exampleIndex(v){
  const examplesById=new Map((v.examples||[]).map(example=>[example.id,example]));
  const exampleIndices=new Map((v.examples||[]).map((example,index)=>[example.id,index]));
@@ -289,104 +275,95 @@ function exampleIndex(v){
   throw new Error(`Duplicate example ID in ${v.id}`);
  return {examplesById,exampleIndices};
 }
-function examplesForIds(v,i,ids,examplesById,exampleIndices,sharedText=[]){
+function examplesForIds(v,i,ids,examplesById,exampleIndices){
  if(!ids?.length)return '';
- const seenGuides=new Set();
  return ids.map(id=>{
   const example=examplesById.get(id),k=exampleIndices.get(id);
   if(!example||k===undefined)throw new Error(`Missing example ${id} in ${v.id}`);
-  const guide=String(example.guide||'').trim(),guideKey=normalizeProse(guide);
-  const guideHtml=guide&&guideKey&&!sharedText.some(text=>normalizeProse(text)===guideKey)&&!seenGuides.has(guideKey)
-   ?(seenGuides.add(guideKey),'<p class="exampleGuide">'+esc(guide)+'</p>'):'';
   const sampleLabel=ids.length>1?'<p class="exampleSampleLabel"><strong>'+esc(example.title)+'</strong></p>':'';
   const html=exampleSnippet(v,i,example,k,ids.length>1);
   const snippet=example.visibility==='project-or-direct'?'<div class="directSample" hidden>'+html+'</div>':html;
-  return guideHtml+sampleLabel+snippet;
+  return sampleLabel+snippet;
  }).join('');
 }
 function examples(v,i,excluded,examplesById,exampleIndices){
  if(!v.examples?.length)return '';
  return examplesForIds(v,i,(v.examples||[]).filter(example=>!excluded.has(example.id)).map(example=>example.id),examplesById,exampleIndices);
 }
-function findWorkedOwner(v,workedCase){
- const id=workedCase?.beforeExampleId;
- if(!id)return null;
- const boxOwners=[];
- (v.example_boxes||[]).forEach((box,boxIndex)=>(box.problems||[]).forEach((problem,problemIndex)=>
-  (problem.groups||[]).forEach((group,groupIndex)=>{
-   if((group.example_ids||[]).includes(id))boxOwners.push({kind:'box',boxIndex,problemIndex,groupIndex});
-  })));
- if(boxOwners.length>1)throw new Error(`Ambiguous worked-example box owner ${id} in ${v.id}`);
- if(boxOwners.length===1)return boxOwners[0];
- const owners=[];
- (v.implementation_sections||[]).forEach((section,sectionIndex)=>{
-  if((section.example_ids||[]).includes(id))owners.push({kind:'implementation',sectionIndex});
-  (section.groups||[]).forEach((group,groupIndex)=>{
-   if((group.example_ids||[]).includes(id))owners.push({kind:'implementation',sectionIndex,groupIndex});
-  });
- });
- (v.duckdb_sections||[]).forEach((section,sectionIndex)=>{
-  if((section.example_ids||[]).includes(id))owners.push({kind:'duckdb',sectionIndex});
-  (section.groups||[]).forEach((group,groupIndex)=>{
-   if((group.example_ids||[]).includes(id))owners.push({kind:'duckdb',sectionIndex,groupIndex});
-  });
- });
- const groupedOwners=owners.filter(owner=>owner.groupIndex!==undefined);
- const candidates=groupedOwners.length?groupedOwners:owners;
- if(candidates.length!==1)throw new Error(`${candidates.length?'Ambiguous':'Missing'} worked-example owner ${id} in ${v.id}`);
- return candidates[0];
-}
-function exampleBoxes(v,i,workedCase,examplesById,exampleIndices){
+function exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup){
  const boxes=v.example_boxes||[];
  const ids=new Set();
- let contextShown=false;
- const workedOwner=workedCase?.owner;
- const html=boxes.map((box,index)=>{
+ const normal=[];
+ const indexed={duckdb:new Map(),implementation:new Map()};
+ let workedCount=0,simulationCount=0;
+ const introWrapper=marker=>'<div class="projectExampleBox nonProjectExampleBox" '+marker+'>';
+ const sectionKindFor=box=>{
+  const targets=[];
+  if(v.duckdb_sections?.length)targets.push({kind:'duckdb',length:v.duckdb_sections.length});
+  if(v.implementation_sections?.length)targets.push({kind:'implementation',length:v.implementation_sections.length});
+  if(targets.length!==1)throw new Error(`Ambiguous indexed example-box destination in ${v.id}`);
+  const target=targets[0],index=box.section_index;
+  if(!Number.isInteger(index)||index<0||index>target.length)
+   throw new Error(`Invalid example-box section index ${index} in ${v.id}`);
+  return target;
+ };
+ const renderBox=(box,boxIndex)=>{
   const projectPage=box.project_id?byId.get(box.project_id):null;
   if(box.project_id&&!projectPage)throw new Error(`Unknown example project ${box.project_id} in ${v.id}`);
-  const legend=projectPage?'<legend class="projectLegend">'+link(projectPage,box.title)+'</legend>':'';
-  const boxIntro=String(box.intro||'').trim();
-  const seenText=new Set();
-  const boxIntroHtml=addProse(boxIntro,seenText);
-  const laterText=new Set();
-  (box.problems||[]).forEach((problem,problemIndex)=>{
-   for(const text of [problem.lead,problem.intro,
-    workedOwner?.kind==='box'&&workedOwner.boxIndex===index&&workedOwner.problemIndex===problemIndex?workedCase.lead:''])
-    if(normalizeProse(text))laterText.add(normalizeProse(text));
-  });
-  const additional=!contextShown&&v.additional_context&&box.problems?.some(problem=>
-   problem.groups?.some(group=>group.example_ids?.some(id=>examplesById.get(id)?.demo_role==='additional')));
-  if(additional)contextShown=true;
-  let count=0;
-  const problems=(box.problems||[]).map((problem,problemIndex)=>{
-   const ownsWorked=workedOwner?.kind==='box'&&workedOwner.boxIndex===index&&workedOwner.problemIndex===problemIndex;
-   const problemLead=String(problem.lead||'').trim();
-   const problemIntro=String(problem.intro||'').trim();
-   const workedLead=ownsWorked?String(workedCase.lead||'').trim():'';
-   const leadHtml=addProse(problemLead,seenText)+addProse(problemIntro,seenText)+addProse(workedLead,seenText);
-   const sharedText=[boxIntro,additional?v.additional_context:'',problemLead,problemIntro,workedLead];
-   const workedContent=ownsWorked?workedCase.render(sharedText,true):'';
-   const groups=(problem.groups||[]).map((group,groupIndex)=>{
+  if(projectPage&&!projectPage.name)throw new Error(`Missing example project name ${box.project_id} in ${v.id}`);
+  const legend=projectPage?'<legend class="projectLegend">'+link(projectPage,'Project: '+projectPage.name)+'</legend>':'';
+  if(!Array.isArray(box.introduction)||!Array.isArray(box.groups))
+   throw new Error(`Invalid schema 52 example box in ${v.id}`);
+  if(box.introduction.some(text=>typeof text!=='string'))
+   throw new Error(`Invalid example-box introduction in ${v.id}`);
+  const sharedText=box.introduction;
+  const introduction=sharedText.map(text=>'<p class="exampleLead">'+linkedProse(v,text)+'</p>').join('');
+  const groups=box.groups.map((group,groupIndex)=>{
+   const groupMarker=`data-example-group="${boxIndex}:${groupIndex}"`;
+   if(group.kind==='implementation'){
     const section=catalog.sections.find(item=>item.id===group.section);
     if(!section?.technology)throw new Error(`Unknown example section ${group.section} in ${v.id}`);
-    for(const id of group.example_ids||[]){
+    if(!Array.isArray(group.example_ids)||!group.example_ids.length)
+     throw new Error(`Implementation group has no examples in ${v.id}`);
+    for(const id of group.example_ids){
      if(ids.has(id))throw new Error(`Duplicate boxed example ${id} in ${v.id}`);
-     ids.add(id);count++;
+     ids.add(id);
     }
-    const samples=examplesForIds(v,i,group.example_ids,examplesById,exampleIndices,[...sharedText,group.description]);
-    const ownsWorkedHere=ownsWorked&&groupIndex===0;
-    return (ownsWorkedHere?workedContent:'')+'<details class="fold exampleCode" data-section="'+esc(group.section)+'" data-tech="'+esc(section.technology)+'"'+(wanted.has(section.technology)?' open':'')+'><summary>'+atlasExampleCaption(group.label,group.description,group.section)+'</summary>'+samples+'</details>';
-   }).join('');
-   return '<div class="exampleProblem">'+leadHtml+(ownsWorked&&workedOwner.groupIndex===undefined?workedContent:'')+groups+'</div>';
+    const samples=examplesForIds(v,i,group.example_ids,examplesById,exampleIndices);
+    return '<details class="fold exampleCode" '+groupMarker+' data-section="'+esc(group.section)+'" data-tech="'+esc(section.technology)+'"'+
+     (wanted.has(section.technology)?' open':'')+'><summary>'+atlasExampleCaption(group.label,group.description,group.section)+'</summary>'+samples+'</details>';
+   }
+   if(group.kind==='worked_example'){
+    if(!workedCase)throw new Error(`Missing worked-example body in ${v.id}`);
+    workedCount++;
+    return workedCase.render(group,sharedText,groupMarker);
+   }
+   if(group.kind==='simulation'){
+    if(!experimentMarkup)throw new Error(`Missing simulation renderer in ${v.id}`);
+    simulationCount++;
+    const body=experimentMarkup(v);
+    if(!body)throw new Error(`Simulation lab is empty in ${v.id}`);
+    return '<details class="fold simulation" '+groupMarker+'><summary>'+atlasExampleCaption(group.label,group.description)+
+     '</summary>'+body+'</details>';
+   }
+   throw new Error(`Unknown example group kind ${group.kind} in ${v.id}`);
   }).join('');
-  if(box.count!==undefined&&box.count!==count)throw new Error(`Incorrect boxed example count in ${v.id}: ${box.title}`);
-  const additionalHtml=additional&&v.additional_context!==box.intro&&
-   !laterText.has(normalizeProse(v.additional_context))?addProse(v.additional_context,seenText):'';
-  const body=boxIntroHtml+additionalHtml+problems;
-  return projectPage?'<fieldset class="projectExampleBox">'+legend+body+'</fieldset>':
-   '<div class="projectExampleBox nonProjectExampleBox">'+body+'</div>';
- }).join('');
- return {html:html?'<div class="projectSamples">'+html+'</div>':'',ids,hasWorked:workedOwner?.kind==='box',workedOwner};
+  const boxMarker=`data-example-box="${boxIndex}"`;
+  return (projectPage?'<fieldset class="projectExampleBox" '+boxMarker+'>'+legend:introWrapper(boxMarker))+
+   introduction+groups+(projectPage?'</fieldset>':'</div>');
+ };
+ for(const [boxIndex,box] of boxes.entries()){
+  const markup=renderBox(box,boxIndex);
+  if(Object.hasOwn(box,'section_index')){
+   const target=sectionKindFor(box),slots=indexed[target.kind];
+   if(!slots.has(box.section_index))slots.set(box.section_index,[]);
+   slots.get(box.section_index).push(markup);
+  }else normal.push(markup);
+ }
+ if(workedCase&&workedCount!==1)throw new Error(`Expected one worked-example group in ${v.id}, got ${workedCount}`);
+ if(!workedCase&&workedCount)throw new Error(`Unexpected worked-example group in ${v.id}`);
+ const wrap=items=>items.length?'<div class="projectSamples">'+items.join('')+'</div>':'';
+ return {html:wrap(normal),ids,indexed,hasSimulation:simulationCount>0,at:(kind,index)=>wrap(indexed[kind].get(index)||[])};
 }
 function headline(v,tag='div'){
  const h=v.heading;
@@ -411,7 +388,8 @@ function linkedProse(v,text){
   const target=byId.get(ref.target);
   const pos=text.indexOf(ref.text);
   if(!target||pos<0||target===v)continue;
-  const passages=[...(v.lead||[]),v.explanation?.summary,...(v.explanation?.paragraphs||[])];
+  const passages=[...(v.lead||[]),v.explanation?.summary,...(v.explanation?.paragraphs||[]),
+   ...(v.example_boxes||[]).flatMap(box=>box.introduction||[])];
   if(passages.find(t=>t?.includes(ref.text))!==text)continue;
   const example=ref.anchor&&(target.examples||[]).find(item=>item.example_anchor===ref.anchor||item.id===ref.anchor);
   if(ref.anchor&&!example&&furtherById.get(ref.anchor)?.page!==target&&studyById.get(ref.anchor)?.page!==target&&sectionOwners.get(ref.anchor)!==target)throw new Error('Invalid inline destination in '+v.id+': '+ref.target+'#'+ref.anchor);
@@ -692,53 +670,40 @@ function renderTopic(v,i){
  let className='',html;
  const {examplesById,exampleIndices}=exampleIndex(v);
  const lead=v.lead?.length?'<div class="lessonLead">'+v.lead.map(text=>'<p>'+linkedProse(v,text)+'</p>').join('')+'</div>':'';
- const worked=(!v.example_placement||v.example_placement==='case')?v.worked_example:undefined;
+ const worked=v.worked_example;
  const narrative=worked?.presentation==='narrative';
  const figure=worked?.path&&!narrative?'<figure class="exampleFigure">'+art(edition(worked))+'</figure>':'';
  const applied=v.id===project?.overview;
  const projectContent=applied?projectBlock(v):'';
  const exampleContext=demoContext(v,'example')+additionalDemoLinks(v);
  const workedCase=worked?{
-  beforeExampleId:worked.before_example_id,
-  projectId:worked.project_id,
-  lead:worked.lead,
-  owner:findWorkedOwner(v,{beforeExampleId:worked.before_example_id}),
-  render(sharedText=[],attached){
+  render(group,sharedText=[],groupMarker){
    const repeatedSummary=worked.explanation?.summary&&
     (normalizeProse(worked.explanation.summary)===normalizeProse(worked.description)||
-     sharedText.some(text=>normalizeProse(text)===normalizeProse(worked.explanation.summary)));
+     [...sharedText,group.description].some(text=>normalizeProse(text)===normalizeProse(worked.explanation.summary)));
    let explanationHtml='';
    if(narrative){
     if(!renderNarrative)throw new Error(`Narrative renderer is unavailable for ${v.id}`);
     explanationHtml=renderNarrative(worked,{omitSummary:Boolean(repeatedSummary)});
    }else explanationHtml=explanation(worked,Boolean(repeatedSummary));
    const body=figure+explanationHtml+exampleContext;
-   const summary=workedSummary(worked,v);
-   return '<details class="fold workedExample"'+(!attached&&worked.display!=='collapsed'?' open':'')+'><summary>'+summary+'</summary>'+body+'</details>';
+   return '<details class="fold workedExample" '+groupMarker+'><summary>'+workedSummary(group,v)+'</summary>'+body+'</details>';
   },
  }:null;
  const files=applied?'':projectFiles(v);
  const concept=(v.concept_intro?'<p>'+esc(v.concept_intro)+'</p>':'')+
   (v.concept_figure?.path?'<figure class="conceptFigure">'+art(edition(v.concept_figure))+'</figure>':'');
  const intro=concept+explanation(v)+demoContext(v,'prose')+(v.tool_overview_html?sanitizeDuckBody(v.tool_overview_html):'')+projectSections(v)+projectResources(v);
- const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices);
- const standalone=workedCase&&!workedCase.beforeExampleId?(()=>{
-  const projectPage=workedCase.projectId?byId.get(workedCase.projectId):null;
-  if(workedCase.projectId&&!projectPage)throw new Error(`Unknown worked-example project ${workedCase.projectId} in ${v.id}`);
-  const sharedLead=String(workedCase.lead||'').trim(),seen=new Set();
-  const leadHtml=addProse(sharedLead,seen);
-  const content=workedCase.render([sharedLead],false);
-  return projectPage
-   ?'<fieldset class="projectExampleBox standaloneWorkedExample"><legend class="projectLegend">'+link(projectPage,'Project: '+projectPage.name)+'</legend>'+leadHtml+content+'</fieldset>'
-   :'<div class="standaloneExample">'+leadHtml+content+'</div>';
- })():'';
+ const boxed=exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarkup);
+ const boxesAt=(kind,index)=>boxed.at(kind,index);
+ const remainingExperiment=boxed.hasSimulation||v.intro||v.gap?'':experimentMarkup(v);
  const relatedDemos=!worked&&exampleContext?'<details class="fold relatedDemos"><summary>Related demos</summary>'+exampleContext+'</details>':'';
- const practice=(boxed.hasWorked?'':standalone)+boxed.html+relatedDemos+((v.example_placement==='inline'||v.example_placement==='link')?'':supplements(v))+projectContent;
+ const practice=boxed.html+relatedDemos+((v.example_placement==='inline'||v.example_placement==='link')?'':supplements(v))+projectContent;
  if(v.intro){
   className='intro';
   const topics=v.g?all.filter(x=>x.g===v.g&&x!==v):all.filter(x=>x.c===v.c&&x.g&&x.id===x.g.landing);
   const distinct=v.path&&[v.explanation?.summary,...(v.explanation?.paragraphs||[])].includes(v.intro)?'':'<p>'+esc(v.intro)+'</p>';
-  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:'')+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i,boxed.ids,examplesById,exampleIndices,workedCase)+practice+files+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
+  html=headline(v)+lead+(v.path?`<figure>${art(edition(v))}</figure>`+intro:'')+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+implementationSections(v,i,boxed.ids,examplesById,exampleIndices,boxesAt)+practice+files+publishingDemo(v)+architecture(v)+distinct+(v.g?`<h2>${esc(v.exercise_title)}</h2><p>${esc(v.exercise)}</p><h2>Topics</h2><ol>${topics.map(x=>`<li>${link(x)}</li>`).join('')}</ol>`:`<h2>${esc(v.project_title)}</h2><div class="toolcards">${topics.map(x=>`<div class="guide"><h2>${link(x)}</h2>${esc(x.exercise)}</div>`).join('')}</div>`);
   if(v.c.other_tools&&!v.g)html+='<p>'+link(byId.get(v.c.other_tools.id))+'</p>';
   html+=notesFor(v,true)+toolSection(v)+references(v);
  }else if(v.gap){
@@ -755,13 +720,13 @@ function renderTopic(v,i){
  }else{
   html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+intro+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+exampleLinks(v)+(v.explorer?`<atlas-explorer data-kind="${esc(v.explorer.kind)}" data-config="${esc(JSON.stringify(v.explorer))}"></atlas-explorer>`:'')+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):v.plot_gallery?.role==='gallery'?'<p class="galleryShortcut">'+link(v,v.plot_gallery.title,v.plot_gallery.anchor)+'</p>':'');
   if(v.tools_before_implementations)html+=toolSection(v);
-  html+=implementationSections(v,i,boxed.ids,examplesById,exampleIndices,workedCase);
+  html+=implementationSections(v,i,boxed.ids,examplesById,exampleIndices,boxesAt);
   const sectionExamples=new Set([
    ...(v.implementation_sections||[]).flatMap(section=>section.example_ids||[]),
    ...(v.duckdb_sections||[]).flatMap(section=>section.example_ids||[]),
   ]);
-  if(v.duckdb_sections) html+=practice+duckChapter(v,i,boxed.ids,examplesById,exampleIndices,workedCase)+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
-  else html+=practice+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+files+experimentMarkup(v)+architecture(v)+notesFor(v,true)+(v.tools_before_implementations?'':toolSection(v))+topicLinks(v.further_links,'Further Reading')+examples(v,i,new Set([...sectionExamples,...boxed.ids]),examplesById,exampleIndices)+references(v);
+  if(v.duckdb_sections) html+=practice+duckChapter(v,i,boxed.ids,examplesById,exampleIndices,boxesAt)+files+remainingExperiment+architecture(v)+notesFor(v,true)+toolSection(v)+topicLinks(v.further_links,'Further Reading')+references(v);
+  else html+=practice+(v.plot_gallery?.role==='gallery'?gallerySlot(v):'')+files+remainingExperiment+architecture(v)+notesFor(v,true)+(v.tools_before_implementations?'':toolSection(v))+topicLinks(v.further_links,'Further Reading')+examples(v,i,new Set([...sectionExamples,...boxed.ids]),examplesById,exampleIndices)+references(v);
  }
  html+=v.chapter_end&&v.study_topics?presentation.ending(v,v.c,topic=>references(topic,true)):followUp(v);
  if(v.c?.formula_summary?.after_subject===v.id&&!all.some(page=>page.c===v.c&&page.chapter_end))html+=recap(v.c);

@@ -75,18 +75,14 @@ Deno.test("experiments render escaped controls and update on input", () => {
   if (!initial || result.innerHTML === initial) throw new Error("Experiment did not update");
 });
 
-Deno.test("all catalogue simulations use their supplied introduction and caption", () => {
-  const simulations = topics.filter((item: { simulation?: object }) => item.simulation);
+Deno.test("all catalogue simulation labs can render without a second disclosure", () => {
+  const simulations = topics.filter((item: { example_boxes?: { groups?: { kind: string }[] }[] }) =>
+    item.example_boxes?.some((box) => box.groups?.some((group) => group.kind === "simulation")));
   if (simulations.length !== 5) throw new Error(`Expected five simulations, got ${simulations.length}`);
   for (const item of simulations) {
-    const { label, description, lead } = item.simulation;
-    const html = experimentMarkup(item) + seriesMarkup(item);
-    const summary = `<strong>${String(label).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")}</strong> · ${String(description).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")}`;
-    const leadIndex = html.indexOf(String(lead));
-    const disclosureIndex = html.indexOf('<details class="fold simulation">');
-    if (!html.includes(summary) || leadIndex < 0 || disclosureIndex < 0 || leadIndex > disclosureIndex ||
-        !/atlas-experiment-controls|tsInputs/.test(html)) {
-      throw new Error(`Incorrect simulation rendering: ${item.id}`);
+    const raw = experimentMarkup(item, false) + seriesMarkup(item, false);
+    if (raw.includes('<details class="fold simulation"') || !/atlas-experiment-controls|tsInputs/.test(raw)) {
+      throw new Error(`Simulation lab cannot be composed into its schema 52 disclosure: ${item.id}`);
     }
   }
 });

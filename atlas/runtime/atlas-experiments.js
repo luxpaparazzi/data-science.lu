@@ -3,9 +3,9 @@ import { atlasExampleCaption } from "./atlas-example-caption.js";
 const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-function simulationMarkup(topic, content) {
+function simulationMarkup(topic, content, wrap = true) {
   const simulation = topic.simulation;
-  if (!simulation) return content;
+  if (!simulation || !wrap) return content;
   const label = String(simulation.label ?? "").trim();
   const description = String(simulation.description ?? "").trim();
   const lead = String(simulation.lead ?? "").trim();
@@ -13,7 +13,7 @@ function simulationMarkup(topic, content) {
   return `<div class="projectSamples"><div class="problem"><p class="problemLead">${esc(lead)}</p><details class="fold simulation"><summary>${atlasExampleCaption(label, description)}</summary>${content}</details></div></div>`;
 }
 
-export function experimentMarkup(topic) {
+export function experimentMarkup(topic, wrapSimulation = true) {
   const e = topic.experiment;
   if (!e) return "";
   const select = (title, values, selected) => `<label>${title} <select>${values.map((value, i) =>
@@ -28,7 +28,7 @@ export function experimentMarkup(topic) {
   } else {
     throw new Error(`Unknown experiment ${e.kind} for ${topic.id}`);
   }
-  return simulationMarkup(topic, `<div class="atlas-experiment" data-lab="${esc(topic.id)}"><div class="atlas-experiment-controls">${controls}</div><div class="atlas-experiment-result" aria-live="polite"></div></div>`);
+  return simulationMarkup(topic, `<div class="atlas-experiment" data-lab="${esc(topic.id)}"><div class="atlas-experiment-controls">${controls}</div><div class="atlas-experiment-result" aria-live="polite"></div></div>`, wrapSimulation);
 }
 
 export function experimentResult(e, first, second) {
@@ -88,7 +88,7 @@ export function initializeExperiments(root, topics) {
   });
 }
 
-export function seriesMarkup(topic) {
+export function seriesMarkup(topic, wrapSimulation = true) {
   const table = topic.reference_table;
   const reference = table ? `<div class="atlasWorkflow"><table><caption>${esc(table.title)}</caption><thead><tr>${
     table.columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("")
@@ -107,7 +107,7 @@ export function seriesMarkup(topic) {
     (path
       ? `<label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="${esc(path.sigma)}"></label>`
       : '<label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label>') +
-    '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>');
+    '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>', wrapSimulation);
 }
 
 export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 20) {

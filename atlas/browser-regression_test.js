@@ -132,19 +132,33 @@ async function open(page, path) {
 }
 
 async function waitForSidebarL1AtTop(page, id) {
-  await page.waitForFunction((id) => {
-    const tree = document.querySelector("#tree");
-    const active = tree.querySelector('[aria-current="page"]');
-    if (!active) return false;
-    let branch = active;
-    while (branch.parentElement !== tree) branch = branch.parentElement;
-    let heading = branch.previousElementSibling;
-    while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
-    return active.dataset.navId === id && heading?.getAttribute("role") === "heading" &&
-      heading.getAttribute("aria-level") === "1" &&
-      Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
-      active.getBoundingClientRect().top > heading.getBoundingClientRect().top + 2;
-  }, id);
+  try {
+    await page.waitForFunction((id) => {
+      const tree = document.querySelector("#tree");
+      const active = tree.querySelector('[aria-current="page"]');
+      if (!active) return false;
+      let branch = active;
+      while (branch.parentElement !== tree) branch = branch.parentElement;
+      let heading = branch.previousElementSibling;
+      while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
+      return active.dataset.navId === id && heading?.getAttribute("role") === "heading" &&
+        heading.getAttribute("aria-level") === "1" &&
+        Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
+        active.getBoundingClientRect().top > heading.getBoundingClientRect().top + 2;
+    }, id);
+  } catch (error) {
+    const state = await page.locator("#tree").evaluate((tree) => {
+      const active = tree.querySelector('[aria-current="page"]');
+      let branch = active;
+      while (branch && branch.parentElement !== tree) branch = branch.parentElement;
+      let heading = branch?.previousElementSibling;
+      while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
+      return { active: active?.dataset.navId, heading: heading?.innerText, scrollTop: tree.scrollTop,
+        headingTop: heading?.getBoundingClientRect().top - tree.getBoundingClientRect().top,
+        activeTop: active?.getBoundingClientRect().top - tree.getBoundingClientRect().top };
+    });
+    throw new Error(`Sidebar alignment failed for ${id}: ${JSON.stringify(state)}`, { cause: error });
+  }
 }
 
 async function graphic(page, topic, layout, path) {
@@ -886,6 +900,59 @@ for (const [label, viewport] of [
   ["desktop", { width: 1440, height: 900 }],
   ["mobile", { width: 390, height: 844 }],
 ]) {
+  test(`schema 52 acceptance examples on ${label}`, async () => {
+    await withPage("chromium", viewport, async (page) => {
+      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const pages = atlasPages(catalog);
+      for (const id of ["data_disciplines", "data_analytics_lifecycle", "probability_distribution_functions"]) {
+        const topic = pages.find((item) => item.id === id);
+        assert.ok(topic, `Missing catalogue topic ${id}`);
+        await open(page, `/data-atlas/${id}/`);
+        const section = page.locator(`[data-atlas-topic="${id}"]`);
+        for (const [index, box] of topic.example_boxes.entries()) {
+          const rendered = section.locator(`[data-example-box="${index}"]`);
+          assert.equal(await rendered.count(), 1, `${id}: box ${index}`);
+          const introductions = await rendered.locator(":scope > .exampleLead").allTextContents();
+          assert.deepEqual(introductions.map((text) => text.replace(/\s+/g, " ").trim()),
+            box.introduction.map((text) => text.replace(/\s+/g, " ").trim()), `${id}: box ${index} introduction`);
+          const rows = rendered.locator(":scope > details");
+          const captions = await rows.locator(":scope > summary").allTextContents();
+          assert.deepEqual(captions.map((text) => text.replace(/\s+/g, " ").trim()),
+            box.groups.map((group) => `${group.label} · ${group.description}`), `${id}: box ${index} rows`);
+          for (let row = 0; row < await rows.count(); row++) {
+            assert.equal(await rows.nth(row).evaluate((element) => element.open), false,
+              `${id}: box ${index} row ${row} should start closed`);
+          }
+        }
+        const row = section.locator("[data-example-group] > summary").first();
+        await row.focus();
+        await row.press("Enter");
+        assert.equal(await row.locator("..").evaluate((element) => element.open), true, `${id}: keyboard disclosure`);
+        await row.press("Enter");
+        assert.equal(await row.locator("..").evaluate((element) => element.open), false, `${id}: keyboard collapse`);
+        const overflow = await page.locator("#content").evaluate((content) => content.scrollWidth - content.clientWidth);
+        assert.ok(overflow <= 2, `${id}: content overflows by ${overflow}px`);
+      }
+
+      await open(page, "/data-atlas/data_disciplines/#code-calc-1");
+      const snippet = page.locator('[data-atlas-topic="data_disciplines"] #code-calc-1');
+      await snippet.waitFor({ state: "visible" });
+      assert.match(await snippet.innerText(), /10\.0%[\s\S]*12\.0%/);
+      assert.equal(await snippet.locator("xpath=ancestor::details[contains(@class,'exampleCode')]").evaluate((element) => element.open), true);
+
+      const target = "probability_distribution_functions";
+      const previous = catalog.reading_order[catalog.reading_order.indexOf(target) - 1];
+      await open(page, `/data-atlas/${previous}/`);
+      await page.locator("#next").click();
+      await page.waitForURL(`**/data-atlas/${target}/`);
+      const topic = pages.find((item) => item.id === target);
+      const lastBox = topic.example_boxes.length - 1;
+      const labels = await page.locator(`[data-atlas-topic="${target}"] [data-example-box="${lastBox}"] > details > summary`).allTextContents();
+      assert.deepEqual(labels.map((text) => text.replace(/\s+/g, " ").trim()),
+        topic.example_boxes[lastBox].groups.map((group) => `${group.label} · ${group.description}`));
+    });
+  });
+
   test(`chapter endings and examples render on ${label} and client navigation`, async () => {
     await withPage("chromium", viewport, async (page) => {
       const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
@@ -1163,7 +1230,12 @@ for (const name of ["chromium", "firefox"]) {
           const tree = document.querySelector("#tree");
           const active = tree.querySelector('[aria-current="page"]');
           const heading = tree.querySelector(`[data-tree-group="tools-${id}"] > summary`);
-          const groupHeading = tree.querySelector(".atlas-tree-group");
+          let branch = active;
+          while (branch && branch.parentElement !== tree) branch = branch.parentElement;
+          let groupHeading = branch?.previousElementSibling;
+          while (groupHeading && !groupHeading.classList.contains("atlas-tree-group")) {
+            groupHeading = groupHeading.previousElementSibling;
+          }
           const content = document.querySelector("#content");
           const section = content.querySelector(`:scope > section[data-atlas-topic="${id}"]`);
           return active?.dataset.navId === id && heading && groupHeading &&
@@ -1682,8 +1754,10 @@ for (const name of ["chromium", "firefox"]) {
               const gate = frame.locator(".reportGate:not([hidden])");
               assert.equal(await gate.count(), 0, "Saved JavaScript reports have no load gate");
               await frame.locator("#result").waitFor({ state: "visible" });
-              await frame.locator("#examplesView").click();
-              const exampleCode = frame.locator(".matchResult:visible .paneCode pre").first();
+              assert.equal(await frame.locator("#examplesView").count(), 0, "The obsolete Examples workspace must not be present");
+              await frame.locator("#liveView").click();
+              const exampleCode = frame.locator("#paint");
+              await exampleCode.waitFor({ state: "visible" });
               const codeColors = await exampleCode.evaluate((pre) => {
                 const luminance = (color) => {
                   const channels = color.match(/\d+/g).slice(0, 3).map((value) => {
@@ -1695,24 +1769,11 @@ for (const name of ["chromium", "firefox"]) {
                 const background = luminance(getComputedStyle(pre).backgroundColor);
                 const text = [pre.querySelector("code"), ...pre.querySelectorAll("code span")]
                   .map((element) => luminance(getComputedStyle(element).color));
-                return { background, contrast: text.map((value) => (value + 0.05) / (background + 0.05)) };
+                return text.map((value) =>
+                  (Math.max(value, background) + 0.05) / (Math.min(value, background) + 0.05));
               });
-              assert.ok(codeColors.background < 0.1 && codeColors.contrast.every((ratio) => ratio >= 4.5),
-                "demo example code must have a dark background with readable syntax");
-              const exampleGrip = frame.locator(".matchResult .splitGrip:visible").first();
-              await exampleGrip.waitFor({ state: "visible" });
-              const gripStyle = await exampleGrip.evaluate((grip) => ({
-                padding: getComputedStyle(grip).padding,
-                thumbWidth: parseFloat(getComputedStyle(grip, "::after").width),
-                thumbHeight: parseFloat(getComputedStyle(grip, "::after").height),
-              }));
-              assert.equal(gripStyle.padding, "0px", "the example splitter must not inherit result-pane padding");
-              assert.ok(gripStyle.thumbWidth > 0 && gripStyle.thumbHeight > 0, "the splitter handle must remain visible");
-              const examplePosition = await exampleGrip.getAttribute("aria-valuenow");
-              await exampleGrip.focus();
-              await exampleGrip.press(label === "mobile" ? "ArrowDown" : "ArrowRight");
-              assert.notEqual(await exampleGrip.getAttribute("aria-valuenow"), examplePosition);
-              await frame.locator("#liveView").click();
+              assert.ok(codeColors.every((ratio) => ratio >= 4.5),
+                `demo editor syntax must have readable contrast: ${codeColors.join(", ")}`);
               const separator = frame.getByRole("separator", { name: "Resize source and report" });
               await separator.focus();
               const before = await separator.getAttribute("aria-valuenow");

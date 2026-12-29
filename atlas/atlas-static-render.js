@@ -38,7 +38,7 @@ export function createStaticAtlasRenderer(catalog) {
   const { art } = createAtlasArt({ catalog, byId, topicUrl: artTopicUrl, eager: true });
   const renderer = createAtlasRenderParts({
     catalog, all: pages, wanted: new Set(), link, exampleLink, formatted, toolTable, art,
-    edition: topic => topic, experimentMarkup: topic => experimentMarkup(topic) + seriesMarkup(topic), benchmarkMarkup, presentation,
+    edition: topic => topic, experimentMarkup: topic => experimentMarkup(topic, false) + seriesMarkup(topic, false), benchmarkMarkup, presentation,
   });
   return {
     pages,

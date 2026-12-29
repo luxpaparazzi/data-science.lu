@@ -199,6 +199,11 @@
       a.href=asset(url);
       if(download)a.download='';
       else {a.target='_blank'; a.rel='noopener noreferrer';}
+      if(!download&&config.reference_languages?.[url]){
+        import(new URL('../atlas-reference-links.js',css).href).then(({appendReferenceAlternatives})=>{
+          if(a.isConnected)appendReferenceAlternatives(a,config.reference_languages,url);
+        }).catch(error=>console.error('Could not render reference languages',error));
+      }
     }
     if(config.kind==='wearable_sources') {
       const providers=config.providers;

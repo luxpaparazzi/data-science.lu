@@ -1,4 +1,4 @@
-"""Validate the complete Atlas catalogue and regenerate static metadata deliverables. Python 3."""
+"""Validate the complete Atlas catalogue and verify temporary static metadata exports. Python 3."""
 if not __debug__:
     raise RuntimeError('Run metadata checks without -O')
 from editorial_checks import preflight, check_outputs, date_line
@@ -133,7 +133,14 @@ for row,_ in pages:
   assert link in source and source.count(marker)==1 and block in source, name+' needs --sync-svg-styles'
   count+=1
 print(count,'viewer SVGs with shared text classes verified')
-out=root/'metadata';heads=out/'heads';heads.mkdir(exist_ok=True,parents=True)
+import tempfile, os
+scratch=tempfile.TemporaryDirectory(prefix='atlas-review-')
+review_root=Path(os.environ.get('ATLAS_INTERNAL_REVIEW_DIR') or scratch.name).resolve()
+if review_root==root or root in review_root.parents:
+ raise ValueError('Keep metadata outside the Atlas package.')
+out=review_root/'metadata'
+if out.exists():raise FileExistsError(out)
+heads=out/'heads';heads.mkdir(exist_ok=True,parents=True)
 esc=html.escape
 seen={}
 def unique(field,value):
@@ -337,13 +344,12 @@ for record,_ in pages:
  terms=seo['keywords']
  assert record['blog_category'].strip() and len(terms)==len(set(t.casefold() for t in terms)),k
  assert seo['primary_topic']==terms[0] and (terms[0].casefold() in seo['h1'].casefold() or (k=='javascript_visualisation' and seo['h1']=='JS for Data Visualisation' and seo['title'].startswith('JavaScript for Data Visualisation'))) and seo['title'].strip(),k
- intro='<h1>'+esc(record['heading']['title'] if record.get('gap') and record['id']!='other-tools' else seo['h1'])+'</h1>\n'+date_line(record['editorial'])+'\n'
+ intro='<h1>'+esc(record['heading']['title'])+'</h1>\n'+date_line(record['editorial'])+'\n'
  for text in record.get('lead',[]):intro+='<p>'+linked_passage(record,text)+'</p>\n'
- if not record.get('explanation'):intro+='<p>'+esc(seo['description'])+'</p>\n'
  intro+=render_evidence(record)
  (intro_dir/(k+'.html')).write_text(intro,encoding='utf-8')
 
-check_outputs(root, byid)
+check_outputs(review_root, byid)
 print('Verified all introductions, head dates, JSON-LD and sitemap entries.')
 
 # Host fallback for previous canonical paths. Use server redirects when available.

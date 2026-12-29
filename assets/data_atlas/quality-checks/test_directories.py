@@ -15,6 +15,25 @@ class Directories(unittest.TestCase):
             with self.assertRaises(ValueError):validate({**self.c,key:self.c[key]*2})
         self.c['applied_project']['related_demos'].append('missing')
         with self.assertRaises(ValueError):validate(self.c)
+    def test_public_gate(self):
+        before = deepcopy(self.c)
+        private = [x for x in self.c['demo_pages'] if x.get('publication_status') == 'private_evaluation']
+        self.assertTrue(private)
+        for public in (False, True):
+            html = next(s for p,s in render(self.c,public=public) if p.stem=='Demos')
+            rows = [x for x in self.c['demo_pages'] if not public or x not in private]
+            from html import escape
+            import re
+            self.assertEqual(re.findall(r'data-id="([^"]+)"',html),[x['id'] for x in rows])
+            for row in rows:
+                self.assertIn('alt="' + escape(row['open_graph']['image_alt']) + '"',html)
+            if public:
+                for page,body in render(self.c,public=True):
+                    for row in private:
+                        for value in (row['public_path'],row['source_path'],row['menu_title']):
+                            self.assertNotIn(value,body,page)
+        self.assertEqual(before,self.c)
+
     def test_dynamic(self):
         for group,meta in self.c['directory_pages'].items():
             rows=self.c[meta['collection']]

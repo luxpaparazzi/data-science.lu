@@ -3,10 +3,12 @@ import requests
 from datetime import date
 
 
-def update(day, expected, proposed, *, send=False):
+def update(day, expected, proposed, *, send=False, check=False):
     day = date.fromisoformat(day).isoformat()
     url = f"https://intervals.icu/api/v1/athlete/0/wellness/{day}"
-    if not send:
+    if check and send:
+        raise ValueError("Choose check or send")
+    if not (send or check):
         return "Preview", url, "weight", proposed
 
     auth = ("API_KEY", os.environ["INTERVALS_API_KEY"])
@@ -17,6 +19,8 @@ def update(day, expected, proposed, *, send=False):
         return reply.json()["weight"]
 
     current = read()
+    if check:
+        return "Matches" if current == expected else "Changed"
     if current == proposed:
         return "Already applied"
     if current != expected:

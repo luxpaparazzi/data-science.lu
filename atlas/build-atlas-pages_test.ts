@@ -117,6 +117,21 @@ Deno.test("Tools keeps its catalogue groups when disciplines are collapsed or se
   }
 });
 
+Deno.test("topic search displays the authored title without changing navigation labels", () => {
+  const data = {
+    chapters: [{ id: "chapter", name: "Chapter", landing: "first", groups: [] }],
+    pages: [
+      { id: "first", name: "First", chapter: "chapter", display_title: "First display" },
+      { id: "second", name: "Menu label", chapter: "chapter", display_title: "Authored & exact | title" },
+    ],
+  };
+  const normal = renderAtlasNavigation(data, "first", new Set());
+  const search = renderAtlasNavigation(data, "first", new Set(), "match", { second: "match" });
+  if (!normal.includes(">Menu label</a>") || !search.includes(">Authored &amp; exact | title</a>")) {
+    throw new Error("Search results must use the authored display title without changing the normal menu");
+  }
+});
+
 Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   const renderer = createStaticAtlasRenderer(catalog);

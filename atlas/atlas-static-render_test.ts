@@ -2,6 +2,7 @@ import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
 import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
+import { referenceLanguagesFor, renderReferenceAlternatives } from "./runtime/atlas-reference-links.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -20,6 +21,59 @@ const elementEnd = (html: string, start: number, tag: string) => {
   }
   return -1;
 };
+
+Deno.test("example group captions retain authored labels and descriptions", () => {
+  const html = atlasExampleCaption("Visualisation & Python ", " Description <verbatim> ");
+  if (!html.includes("<strong>Visualisation &amp; Python </strong> ·  Description &lt;verbatim&gt; ")) {
+    throw new Error("Example captions must preserve and escape the supplied text");
+  }
+});
+
+Deno.test("reference alternatives preserve exact addresses, order and primary links", () => {
+  const url = "https://example.test/article?a=1&b=2#section";
+  const map = { [url]: {
+    fr: "https://example.test/fr", lb: "https://example.test/lb", de: "https://example.test/de",
+  } };
+  const input = '<p><a href="https://example.test/article?a=1&amp;b=2#section">Source</a> (Provider)</p>';
+  const html = renderReferenceAlternatives(input, map);
+  if (!html.startsWith('<p><a href="https://example.test/article?a=1&amp;b=2#section">Source</a>') ||
+      !/hreflang="de"[\s\S]*hreflang="lb"[\s\S]*hreflang="fr"[\s\S]*\(Provider\)/.test(html) ||
+      !html.includes('aria-label="German version of Source"')) {
+    throw new Error(`Incorrect reference alternatives: ${html}`);
+  }
+  if (Object.keys(referenceLanguagesFor(map, { link: url })).length !== 1 ||
+      Object.keys(referenceLanguagesFor(map, { link: "https://example.test/other" })).length !== 0 ||
+      renderReferenceAlternatives('<code>&lt;a href="https://example.test/de"&gt;</code>', map).includes('hreflang=')) {
+    throw new Error("Reference alternatives must retain only used addresses and leave code alone");
+  }
+});
+
+Deno.test("catalogue references retain translations and German access labels", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const url = "https://en.wikipedia.org/wiki/Statistics";
+  const statistics = renderer.render("statistics_overview");
+  const reference = statistics.slice(statistics.indexOf(`href="${url}"`));
+  const expected = catalog.reference_languages[url];
+  if (!reference.startsWith(`href="${url}"`) ||
+      !["de", "lb", "fr"].every((language) => reference.includes(`href="${escapeHtml(expected[language])}" hreflang="${language}"`))) {
+    throw new Error("Statistics reference is missing its authored language alternatives");
+  }
+  for (const [address, provider] of [
+    ["https://www.heise.de/hintergrund/Aus-Softwarefehlern-lernen-Teil-1-Einheiten-Wenn-Zahlen-irrefuehrend-werden-10667236.html", "Heise"],
+    ["https://www.heise.de/hintergrund/Gruene-Rechenzentren-Mit-Kennzahlen-Energie-und-Ressourceneffizienz-messen-7143611.html", "Heise+"],
+  ]) {
+    const page = renderer.pages.find((item: object) => JSON.stringify({ ...item, c: undefined, g: undefined }).includes(address));
+    const html = page && renderer.render(page.id);
+    const start = html?.indexOf(`href="${address}"`) ?? -1;
+    const end = html?.indexOf("</li>", start) ?? -1;
+    const entry = html?.slice(start, end);
+    if (start < 0 || !entry?.includes('[DE]') || !entry.includes(`(${provider})`)) {
+      throw new Error(`Missing German reference or provider: ${address}`);
+    }
+  }
+});
 
 Deno.test("Atlas reading order follows the navigation groups without duplicate topics", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
@@ -219,9 +273,9 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
   if (endingCount !== 14 || subjectCount !== 69) throw new Error(`Unexpected chapter endings or subjects: ${endingCount}, ${subjectCount}`);
 });
 
-Deno.test("schema 52 example boxes preserve introductions, group order and anchors", async () => {
+Deno.test("catalogue example boxes preserve introductions, group order and anchors", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  if (catalog.schema_version !== 52) throw new Error(`Expected schema 52, got ${catalog.schema_version}`);
+  if (catalog.schema_version < 52) throw new Error(`Unsupported example-box schema: ${catalog.schema_version}`);
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
   let boxCount = 0, implementationCount = 0, workedCount = 0, simulationCount = 0;
@@ -248,8 +302,8 @@ Deno.test("schema 52 example boxes preserve introductions, group order and ancho
       }
       if (box.project_id) {
         const project = renderer.pages.find((topic: { id: string }) => topic.id === box.project_id);
-        if (!project?.name || !boxHtml.includes(`<legend class="projectLegend">`) ||
-            !boxHtml.includes(escapeHtml(project.name))) {
+        if (!project?.legend_label || !boxHtml.includes(`<legend class="projectLegend">`) ||
+            !boxHtml.includes(escapeHtml(project.legend_label))) {
           throw new Error(`Missing linked project legend: ${page.id}#${boxIndex}`);
         }
       }
@@ -313,6 +367,23 @@ Deno.test("schema 52 example boxes preserve introductions, group order and ancho
   const actual = { boxCount, implementationCount, workedCount, simulationCount, referenceCount, introductionCount, indexedCount };
   if (!boxCount || JSON.stringify(actual) !== JSON.stringify(expected)) {
     throw new Error(`Incorrect schema 52 inventory: ${JSON.stringify({ actual, expected })}`);
+  }
+});
+
+Deno.test("indexed example boxes reject a section index beyond the last section", async () => {
+  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const renderer = createStaticAtlasRenderer(catalog);
+  const page = renderer.pages.find((entry: { example_boxes?: { section_index?: number }[] }) =>
+    entry.example_boxes?.some((box) => Object.hasOwn(box, "section_index")));
+  if (!page) throw new Error("Missing indexed example-box fixture");
+  const box = page.example_boxes.find((entry: { section_index?: number }) => Object.hasOwn(entry, "section_index"));
+  box.section_index = (page.duckdb_sections ?? page.implementation_sections).length;
+  try {
+    renderer.render(page.id);
+    throw new Error("An out-of-range section index must fail");
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.includes(`Invalid example-box section index ${box.section_index} in ${page.id}`)) throw error;
   }
 });
 

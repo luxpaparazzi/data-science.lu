@@ -1,6 +1,7 @@
 // Generated from infographics.json for offline viewing.
 window.atlasOffline = {
-  "schema_version": 52,
+  "atlas_version": 318,
+  "schema_version": 54,
   "site": "Data-Science.lu",
   "path_base": "Relative to this JSON file",
   "ordering": "Use reading_order for the sidebar, continuous reader and sequential links. The root overview belongs only under Data Disciplines after History. Resolve each ID once from root_pages and chapters. Follow each landing_page, then infographics or each group with its landing_page, infographics and optional further. Finish with formula_summary, then further or other_tools. Within a subject render heading, optional lead, artwork, explanation, study topics, example, code, optional stack_comparison and nonempty sections in catalogue order. Data Visualization, Data Engineering and Machine Learning use ordered groups. When include_landing_in_list is true, show the first lesson under the group toggle. Render a group with one lesson and no further page as a direct link. Render the lesson once. Show navigation_group as a heading before the first chapter of each group. On the discipline map, orientation links to the five introductions in order. Render method_links as linked subject names and applications below the explanation. Under Data Analysis & Business Analytics, lesson_groups organises consecutive lesson IDs. Use one navigation entry per lesson and link to it from shortcuts. Further Reading topics in further_topics retain their own anchors. For schema 50 use project_order, then each page’s example_boxes in order. Resolve sample IDs once from examples. Preserve the chapter navigation_group.",
@@ -164,7 +165,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "A beginner’s guide to data",
-          "h1": "A beginner’s guide to data"
+          "h1": "A beginner’s guide to data",
+          "display_title": "A beginner’s guide to data"
         },
         "open_graph": {
           "title": "A beginner’s guide to data",
@@ -523,7 +525,17 @@ window.atlasOffline = {
           "canonical": "https://www.data-science.lu/data-atlas/data_fundamentals/",
           "content_url": "https://www.data-science.lu/data-atlas/png/data_fundamentals_pinterest.png",
           "alt": "A beginner’s guide to data. A sensor measures the air temperature at noon. A row pairs the reading with the time it was taken. One table holds 18 °C at 08:00, 23 °C at noon and 21 °C at 16:00. Of these three readings, the highest was 5 °C above the lowest."
-        }
+        },
+        "readings": [
+          {
+            "name": "Aus Softwarefehlern lernen – Teil 1: Einheiten. Wenn Zahlen irreführend werden",
+            "url": "https://www.heise.de/hintergrund/Aus-Softwarefehlern-lernen-Teil-1-Einheiten-Wenn-Zahlen-irrefuehrend-werden-10667236.html",
+            "free": true,
+            "reason": "See how a missing or misread unit can turn a valid measurement into a misleading number.",
+            "provider": "Heise",
+            "language": "de"
+          }
+        ]
       },
       "infographics": [],
       "hashtags": [
@@ -727,7 +739,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "A brief history of data",
-          "h1": "A brief history of data"
+          "h1": "A brief history of data",
+          "display_title": "A brief history of data"
         },
         "open_graph": {
           "title": "A brief history of data",
@@ -1230,6 +1243,14 @@ window.atlasOffline = {
             "free": true,
             "reason": "The 2017 paper introduced the transformer. Its first diagram shows the architecture behind a major change in language modelling.",
             "provider": "Google Research"
+          },
+          {
+            "name": "Zahlen, bitte! Die Lochkarte: 80 Zeichen wegweisend in die EDV",
+            "url": "https://www.heise.de/hintergrund/Zahlen-bitte-Die-Lochkarte-80-Zeichen-wegweisend-in-die-EDV-10730377.html",
+            "free": true,
+            "reason": "See how the layout of punched cards influenced the way computers stored and processed records.",
+            "provider": "Heise",
+            "language": "de"
           }
         ],
         "image_search": {
@@ -1395,7 +1416,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Luxembourg Population",
-          "h1": "Project: Luxembourg Population"
+          "h1": "Project: Luxembourg Population",
+          "display_title": "Luxembourg Population: A Data Science Example Project"
         },
         "open_graph": {
           "title": "Luxembourg Population: A Data Science Example Project",
@@ -2625,7 +2647,8 @@ window.atlasOffline = {
               "38,275"
             ]
           ]
-        }
+        },
+        "legend_label": "Project: Luxembourg Population"
       },
       "infographics": [
         {
@@ -2773,7 +2796,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Luxembourg Weather",
-            "h1": "Project: Luxembourg Weather"
+            "h1": "Project: Luxembourg Weather",
+            "display_title": "Luxembourg Weather: A Data Science Example Project"
           },
           "open_graph": {
             "title": "Luxembourg Weather: A Data Science Example Project",
@@ -3130,7 +3154,8 @@ window.atlasOffline = {
                 "−0.4 °C"
               ]
             ]
-          }
+          },
+          "legend_label": "Project: Luxembourg Weather"
         },
         {
           "seo": {
@@ -3277,7 +3302,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Healthcare",
-            "h1": "Project: Healthcare"
+            "h1": "Project: Healthcare",
+            "display_title": "Healthcare: A Data Science Example Project"
           },
           "open_graph": {
             "title": "Healthcare: A Data Science Example Project",
@@ -4034,7 +4060,8 @@ window.atlasOffline = {
                 "18 min"
               ]
             ]
-          }
+          },
+          "legend_label": "Project: Healthcare"
         },
         {
           "seo": {
@@ -4181,7 +4208,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Smart Home & Energy Consumption",
-            "h1": "Project: Smart Home & Energy Consumption"
+            "h1": "Project: Smart Home & Energy Consumption",
+            "display_title": "Smart Home & Energy Consumption: A Data Science Example Project"
           },
           "open_graph": {
             "title": "Smart Home & Energy Consumption: A Data Science Example Project",
@@ -4595,7 +4623,8 @@ window.atlasOffline = {
                 "1,214.69"
               ]
             ]
-          }
+          },
+          "legend_label": "Project: Smart Home & Energy Consumption"
         },
         {
           "seo": {
@@ -4742,7 +4771,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Wearables & Fitness",
-            "h1": "Project: Wearables & Fitness"
+            "h1": "Project: Wearables & Fitness",
+            "display_title": "Wearables & Fitness: A Data Science Example Project"
           },
           "open_graph": {
             "title": "Wearables & Fitness: A Data Science Example Project",
@@ -5078,7 +5108,8 @@ window.atlasOffline = {
                 "80.45 min"
               ]
             ]
-          }
+          },
+          "legend_label": "Project: Wearables & Fitness"
         }
       ],
       "hashtags": [
@@ -5231,7 +5262,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Computer Science",
-          "h1": "Comparing Computer Science, Data Science and Data Engineering"
+          "h1": "Comparing Computer Science, Data Science and Data Engineering",
+          "display_title": "Comparing Computer Science, Data Science and Data Engineering"
         },
         "open_graph": {
           "title": "Comparing Computer Science, Data Science and Data Engineering",
@@ -6098,7 +6130,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Science",
-          "h1": "Data Science"
+          "h1": "Data Science",
+          "display_title": "Data Science"
         },
         "open_graph": {
           "title": "Data Science",
@@ -7088,7 +7121,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "The Data Science Workflow",
-            "h1": "The Data Science Workflow"
+            "h1": "The Data Science Workflow",
+            "display_title": "The Data Science Workflow"
           },
           "open_graph": {
             "title": "The Data Science Workflow",
@@ -8112,7 +8146,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Scientific Problem Formulation",
-            "h1": "Scientific Problem Formulation"
+            "h1": "Scientific Problem Formulation",
+            "display_title": "Scientific Problem Formulation"
           },
           "open_graph": {
             "title": "Scientific Problem Formulation",
@@ -8604,7 +8639,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Scientific Investigation",
-            "h1": "Scientific Investigation"
+            "h1": "Scientific Investigation",
+            "display_title": "Scientific Investigation"
           },
           "open_graph": {
             "title": "Scientific Investigation",
@@ -9358,7 +9394,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Data Mining",
-            "h1": "Data Mining"
+            "h1": "Data Mining",
+            "display_title": "Data Mining"
           },
           "open_graph": {
             "title": "Data Mining",
@@ -9701,6 +9738,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "Orange Data Mining"
+            },
+            {
+              "name": "Data Science: Warenkorbanalyse in 30 Minuten",
+              "url": "https://www.heise.de/ratgeber/Data-Science-Warenkorbanalyse-in-30-Minuten-4425737.html",
+              "free": true,
+              "reason": "Find products that customers often buy together. The association rules still apply, although the software examples date from 2019.",
+              "provider": "Heise",
+              "language": "de"
             }
           ],
           "books": [
@@ -10299,7 +10344,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Machine Learning in Data Science",
-            "h1": "Machine Learning in Data Science"
+            "h1": "Machine Learning in Data Science",
+            "display_title": "Machine Learning in Data Science"
           },
           "open_graph": {
             "title": "Machine Learning in Data Science",
@@ -10976,7 +11022,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Scientific Evaluation",
-            "h1": "Scientific Evaluation and Interpretation"
+            "h1": "Scientific Evaluation and Interpretation",
+            "display_title": "Scientific Evaluation and Interpretation"
           },
           "open_graph": {
             "title": "Scientific Evaluation and Interpretation",
@@ -11809,7 +11856,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Causal inference, networks and threat detection",
-          "h1": "Causal inference, networks and threat detection"
+          "h1": "Causal inference, networks and threat detection",
+          "display_title": "Causal inference, networks and threat detection"
         },
         "open_graph": {
           "title": "Causal inference, networks and threat detection",
@@ -12459,7 +12507,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Analytics",
-          "h1": "Data Analytics"
+          "h1": "Data Analytics",
+          "display_title": "Data Analytics: Four Ways to Analyse the Same Records"
         },
         "open_graph": {
           "title": "Data Analytics: Four Ways to Analyse the Same Records",
@@ -13091,7 +13140,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Business Intelligence",
-          "h1": "Business Intelligence"
+          "h1": "Business Intelligence",
+          "display_title": "Business Intelligence"
         },
         "open_graph": {
           "title": "Business Intelligence",
@@ -13837,7 +13887,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Shared Metric Definitions",
-            "h1": "Shared Metric Definitions"
+            "h1": "Shared Metric Definitions",
+            "display_title": "Shared Metric Definitions"
           },
           "open_graph": {
             "title": "Shared Metric Definitions",
@@ -14766,7 +14817,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "KPIs",
-            "h1": "KPIs and Performance Measurement"
+            "h1": "KPIs and Performance Measurement",
+            "display_title": "KPIs and Performance Measurement"
           },
           "open_graph": {
             "title": "KPIs and Performance Measurement",
@@ -15077,6 +15129,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "Microsoft Learn"
+            },
+            {
+              "name": "Grüne Rechenzentren: Mit Kennzahlen Energie- und Ressourceneffizienz messen",
+              "url": "https://www.heise.de/hintergrund/Gruene-Rechenzentren-Mit-Kennzahlen-Energie-und-Ressourceneffizienz-messen-7143611.html",
+              "free": false,
+              "reason": "Compare a data centre’s energy efficiency ratio with measures of its wider environmental impact.",
+              "provider": "Heise+",
+              "language": "de"
             }
           ],
           "courses": [
@@ -15681,7 +15741,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Dashboards",
-            "h1": "Reports, Dashboards and Analytical Exploration"
+            "h1": "Reports, Dashboards and Analytical Exploration",
+            "display_title": "Reports, Dashboards and Analytical Exploration"
           },
           "open_graph": {
             "title": "Reports, Dashboards and Analytical Exploration",
@@ -16623,7 +16684,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Automated Reporting",
-            "h1": "Automated Reporting"
+            "h1": "Automated Reporting",
+            "display_title": "Automated Reporting"
           },
           "open_graph": {
             "title": "Automated Reporting",
@@ -17124,7 +17186,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "BI Governance",
-            "h1": "BI Governance and Security"
+            "h1": "BI Governance and Security",
+            "display_title": "BI Governance: Access Rules vs Dashboard Filters"
           },
           "open_graph": {
             "title": "BI Governance: Access Rules vs Dashboard Filters",
@@ -17956,7 +18019,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Business Intelligence Technology Stack",
-            "h1": "Business Intelligence Technology Stack"
+            "h1": "Business Intelligence Technology Stack",
+            "display_title": "BI Technology Stack: From Source Data to Reports"
           },
           "open_graph": {
             "title": "BI Technology Stack: From Source Data to Reports",
@@ -18691,7 +18755,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Publishing and distributing BI reports",
-          "h1": "Publishing and distributing BI reports"
+          "h1": "Publishing and distributing BI reports",
+          "display_title": "Publishing and distributing BI reports"
         },
         "open_graph": {
           "title": "Publishing and distributing BI reports",
@@ -19231,7 +19296,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Analysis & Business Analytics",
-          "h1": "Data Analysis & Business Analytics"
+          "h1": "Data Analysis & Business Analytics",
+          "display_title": "Data Analysis & Business Analytics"
         },
         "open_graph": {
           "title": "Data Analysis & Business Analytics",
@@ -19851,7 +19917,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Performance Variance Analysis",
-            "h1": "Performance Variance Analysis"
+            "h1": "Performance Variance Analysis",
+            "display_title": "Performance Variance: Actual Results vs Targets"
           },
           "open_graph": {
             "title": "Performance Variance: Actual Results vs Targets",
@@ -20581,7 +20648,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Decision Criteria and Measurement",
-            "h1": "Decision Criteria and Measurement"
+            "h1": "Decision Criteria and Measurement",
+            "display_title": "Setting Decision Criteria for Business Analysis"
           },
           "open_graph": {
             "title": "Setting Decision Criteria for Business Analysis",
@@ -21425,7 +21493,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Comparative Analysis",
-            "h1": "Comparative Analysis and Benchmarking"
+            "h1": "Comparative Analysis and Benchmarking",
+            "display_title": "Benchmarking Analysis: Targets, Peers and Past Results"
           },
           "open_graph": {
             "title": "Benchmarking Analysis: Targets, Peers and Past Results",
@@ -22373,7 +22442,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Cohort Analysis",
-            "h1": "Segmentation and Cohort Analysis"
+            "h1": "Segmentation and Cohort Analysis",
+            "display_title": "Segmentation and Cohort Analysis"
           },
           "open_graph": {
             "title": "Segmentation and Cohort Analysis",
@@ -23258,7 +23328,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Diagnostic Analysis",
-            "h1": "Diagnostic Analysis and Business Drivers"
+            "h1": "Diagnostic Analysis and Business Drivers",
+            "display_title": "Diagnostic Analysis and Business Drivers"
           },
           "open_graph": {
             "title": "Diagnostic Analysis and Business Drivers",
@@ -24034,7 +24105,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Decision Analysis",
-            "h1": "Decision Analysis and Business Cases"
+            "h1": "Decision Analysis and Business Cases",
+            "display_title": "Decision Analysis and Business Cases"
           },
           "open_graph": {
             "title": "Decision Analysis and Business Cases",
@@ -24598,11 +24670,76 @@ window.atlasOffline = {
               "directory_tool_ids": [],
               "readings": [
                 {
-                  "url": "https://developers.google.com/optimization/lp/lp_example",
-                  "name": "Solving an LP Problem | OR-Tools | Google for Developers",
-                  "provider": "developers.google.com",
+                  "name": "Solve a linear programming example with SciPy",
+                  "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html#linear-programming-example",
                   "free": true,
-                  "reason": "The OR-Tools example shows how two decision variables, an objective and constraints fit together."
+                  "reason": "",
+                  "provider": "SciPy"
+                },
+                {
+                  "name": "Linear Optimization",
+                  "url": "https://developers.google.com/optimization/lp",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Google for Developers"
+                },
+                {
+                  "name": "Solving a linear program in OR-Tools",
+                  "url": "https://developers.google.com/optimization/lp/lp_example",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Google for Developers"
+                },
+                {
+                  "name": "Diet optimisation with nutrient constraints",
+                  "url": "https://developers.google.com/optimization/lp/stigler_diet",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Google for Developers"
+                },
+                {
+                  "name": "Model a diet problem in Python and add new constraints",
+                  "url": "https://docs.gurobi.com/projects/examples/en/current/examples/python/diet.html",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Gurobi"
+                },
+                {
+                  "name": "Set decision cells, constraints and the Simplex LP method in Excel",
+                  "url": "https://support.microsoft.com/en-us/office/define-and-solve-a-problem-by-using-solver-5d1a388f-079d-43ac-a7eb-f63e45925040",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Microsoft Support"
+                },
+                {
+                  "name": "Linear programming",
+                  "url": "https://en.wikipedia.org/wiki/Linear_programming",
+                  "free": true,
+                  "reason": "",
+                  "provider": "Wikipedia"
+                }
+              ],
+              "courses": [
+                {
+                  "name": "Supply Chain Analytics in Python · Optimisation with PuLP",
+                  "url": "https://www.datacamp.com/courses/supply-chain-analytics-in-python",
+                  "free": false,
+                  "reason": "",
+                  "provider": "DataCamp"
+                },
+                {
+                  "name": "Curt Frye · Mathematica 14 Essential Training · Optimize linear programming problems",
+                  "url": "https://www.linkedin.com/learning/mathematica-14-essential-training/optimize-linear-programming-problems",
+                  "free": false,
+                  "reason": "",
+                  "provider": "LinkedIn Learning"
+                },
+                {
+                  "name": "Introduction to Optimization in Python",
+                  "url": "https://www.datacamp.com/courses/introduction-to-optimization-in-python",
+                  "free": false,
+                  "reason": "",
+                  "provider": "DataCamp"
                 }
               ]
             },
@@ -24791,7 +24928,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Forecasting and business decisions",
-          "h1": "Forecasting and business decisions"
+          "h1": "Forecasting and business decisions",
+          "display_title": "Forecasting and business decisions"
         },
         "open_graph": {
           "title": "Forecasting and business decisions",
@@ -25040,80 +25178,6 @@ window.atlasOffline = {
         ],
         "inline_links": [],
         "example_placement": "link",
-        "readings": [
-          {
-            "name": "Solve a linear programming example with SciPy",
-            "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html#linear-programming-example",
-            "free": true,
-            "reason": "",
-            "provider": "SciPy"
-          },
-          {
-            "name": "Linear Optimization",
-            "url": "https://developers.google.com/optimization/lp",
-            "free": true,
-            "reason": "",
-            "provider": "Google for Developers"
-          },
-          {
-            "name": "Solving a linear program in OR-Tools",
-            "url": "https://developers.google.com/optimization/lp/lp_example",
-            "free": true,
-            "reason": "",
-            "provider": "Google for Developers"
-          },
-          {
-            "name": "Diet optimisation with nutrient constraints",
-            "url": "https://developers.google.com/optimization/lp/stigler_diet",
-            "free": true,
-            "reason": "",
-            "provider": "Google for Developers"
-          },
-          {
-            "name": "Model a diet problem in Python and add new constraints",
-            "url": "https://docs.gurobi.com/projects/examples/en/current/examples/python/diet.html",
-            "free": true,
-            "reason": "",
-            "provider": "Gurobi"
-          },
-          {
-            "name": "Set decision cells, constraints and the Simplex LP method in Excel",
-            "url": "https://support.microsoft.com/en-us/office/define-and-solve-a-problem-by-using-solver-5d1a388f-079d-43ac-a7eb-f63e45925040",
-            "free": true,
-            "reason": "",
-            "provider": "Microsoft Support"
-          },
-          {
-            "name": "Linear programming",
-            "url": "https://en.wikipedia.org/wiki/Linear_programming",
-            "free": true,
-            "reason": "",
-            "provider": "Wikipedia"
-          }
-        ],
-        "courses": [
-          {
-            "name": "Supply Chain Analytics in Python · Optimisation with PuLP",
-            "url": "https://www.datacamp.com/courses/supply-chain-analytics-in-python",
-            "free": false,
-            "reason": "",
-            "provider": "DataCamp"
-          },
-          {
-            "name": "Curt Frye · Mathematica 14 Essential Training · Optimize linear programming problems",
-            "url": "https://www.linkedin.com/learning/mathematica-14-essential-training/optimize-linear-programming-problems",
-            "free": false,
-            "reason": "",
-            "provider": "LinkedIn Learning"
-          },
-          {
-            "name": "Introduction to Optimization in Python",
-            "url": "https://www.datacamp.com/courses/introduction-to-optimization-in-python",
-            "free": false,
-            "reason": "",
-            "provider": "DataCamp"
-          }
-        ],
         "image_search": {
           "canonical": "https://www.data-science.lu/data-atlas/data-analysis-further/",
           "content_url": "https://www.data-science.lu/data-atlas/png/data-analysis-further_pinterest.png",
@@ -25647,7 +25711,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Engineering",
-          "h1": "Data Engineering"
+          "h1": "Data Engineering",
+          "display_title": "What Is Data Engineering? From Sources to Reliable Data"
         },
         "open_graph": {
           "title": "What Is Data Engineering? From Sources to Reliable Data",
@@ -26104,6 +26169,14 @@ window.atlasOffline = {
                   "free": true,
                   "reason": "",
                   "provider": "Wikipedia"
+                },
+                {
+                  "name": "Data Mesh: Daten verantwortungsvoll dezentralisieren",
+                  "url": "https://www.heise.de/hintergrund/Data-Mesh-Daten-verantwortungsvoll-dezentralisieren-6064467.html",
+                  "free": true,
+                  "reason": "See how data contracts help domain teams describe what they publish and what other teams can rely on.",
+                  "provider": "Heise",
+                  "language": "de"
                 }
               ],
               "courses": [
@@ -26568,7 +26641,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data reliability and cloud costs",
-          "h1": "Data reliability and cloud costs"
+          "h1": "Data reliability and cloud costs",
+          "display_title": "Data reliability and cloud costs"
         },
         "open_graph": {
           "title": "Data reliability and cloud costs",
@@ -27056,7 +27130,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Architecture and storage formats",
-              "h1": "Architecture and storage formats"
+              "h1": "Architecture and storage formats",
+              "display_title": "Data Storage: How Many Rows and Columns Must You Read?"
             },
             "open_graph": {
               "title": "Data Storage: How Many Rows and Columns Must You Read?",
@@ -27715,7 +27790,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Engineering Architecture",
-                "h1": "Data Engineering Architecture"
+                "h1": "Data Engineering Architecture",
+                "display_title": "Data Engineering Architecture"
               },
               "open_graph": {
                 "title": "Data Engineering Architecture",
@@ -28302,7 +28378,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "OLTP",
-                "h1": "OLTP vs. OLAP"
+                "h1": "OLTP vs. OLAP",
+                "display_title": "OLTP vs. OLAP"
               },
               "open_graph": {
                 "title": "OLTP vs. OLAP",
@@ -29019,7 +29096,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Storage Formats",
-                "h1": "Data Structures and Storage Formats"
+                "h1": "Data Structures and Storage Formats",
+                "display_title": "Data Structures and Storage Formats"
               },
               "open_graph": {
                 "title": "Data Structures and Storage Formats",
@@ -29748,7 +29826,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Apache Arrow",
-                "h1": "Apache Arrow, PyArrow and Parquet"
+                "h1": "Apache Arrow, PyArrow and Parquet",
+                "display_title": "Apache Arrow, PyArrow and Parquet"
               },
               "open_graph": {
                 "title": "Apache Arrow, PyArrow and Parquet",
@@ -30473,7 +30552,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Big Data",
-                "h1": "Big Data"
+                "h1": "Big Data",
+                "display_title": "Big Data"
               },
               "open_graph": {
                 "title": "Big Data",
@@ -31037,7 +31117,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Databases and analytical storage",
-              "h1": "Databases and analytical storage"
+              "h1": "Databases and analytical storage",
+              "display_title": "Databases and analytical storage"
             },
             "open_graph": {
               "title": "Databases and analytical storage",
@@ -31674,7 +31755,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "NoSQL",
-                "h1": "NoSQL"
+                "h1": "NoSQL",
+                "display_title": "NoSQL"
               },
               "open_graph": {
                 "title": "NoSQL",
@@ -32217,7 +32299,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "CAP Theorem",
-                "h1": "CAP Theorem"
+                "h1": "CAP Theorem",
+                "display_title": "CAP Theorem"
               },
               "open_graph": {
                 "title": "CAP Theorem",
@@ -32791,7 +32874,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "NewSQL",
-                "h1": "NewSQL"
+                "h1": "NewSQL",
+                "display_title": "NewSQL"
               },
               "open_graph": {
                 "title": "NewSQL",
@@ -33245,7 +33329,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Warehouses",
-                "h1": "Data Warehouses, Data Lakes and Lakehouses"
+                "h1": "Data Warehouses, Data Lakes and Lakehouses",
+                "display_title": "Data Warehouses, Data Lakes and Lakehouses"
               },
               "open_graph": {
                 "title": "Data Warehouses, Data Lakes and Lakehouses",
@@ -33906,7 +33991,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Pipelines and distributed processing",
-              "h1": "Pipelines and distributed processing"
+              "h1": "Pipelines and distributed processing",
+              "display_title": "Data Pipelines and Distributed Processing"
             },
             "open_graph": {
               "title": "Data Pipelines and Distributed Processing",
@@ -34626,7 +34712,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Pipelines",
-                "h1": "ETL, ELT and Data Pipelines"
+                "h1": "ETL, ELT and Data Pipelines",
+                "display_title": "ETL, ELT and Data Pipelines"
               },
               "open_graph": {
                 "title": "ETL, ELT and Data Pipelines",
@@ -35437,7 +35524,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Importing SDMX with Python",
-                "h1": "Importing SDMX with Python"
+                "h1": "Importing SDMX with Python",
+                "display_title": "Importing SDMX with Python"
               },
               "open_graph": {
                 "title": "Importing SDMX with Python",
@@ -36086,7 +36174,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Batch Processing",
-                "h1": "Batch Processing, Stream Processing and Incremental Loads"
+                "h1": "Batch Processing, Stream Processing and Incremental Loads",
+                "display_title": "Batch vs Streaming and Full vs Incremental Loads"
               },
               "open_graph": {
                 "title": "Batch vs Streaming and Full vs Incremental Loads",
@@ -37154,7 +37243,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Bidirectional Data Integration",
-                "h1": "Bidirectional Data Integration"
+                "h1": "Bidirectional Data Integration",
+                "display_title": "Bidirectional Data Integration"
               },
               "open_graph": {
                 "title": "Bidirectional Data Integration",
@@ -37750,7 +37840,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Distributed Data Processing",
-                "h1": "Distributed Data Processing"
+                "h1": "Distributed Data Processing",
+                "display_title": "Distributed Data Processing: Combining Partial Results"
               },
               "open_graph": {
                 "title": "Distributed Data Processing: Combining Partial Results",
@@ -38565,7 +38656,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Pipeline Orchestration",
-                "h1": "Pipeline Orchestration and Reliability"
+                "h1": "Pipeline Orchestration and Reliability",
+                "display_title": "Pipeline Orchestration and Reliability"
               },
               "open_graph": {
                 "title": "Pipeline Orchestration and Reliability",
@@ -39280,7 +39372,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Governance, performance and platform design",
-              "h1": "Governance, performance and platform design"
+              "h1": "Governance, performance and platform design",
+              "display_title": "Data Platform Design, Governance and Query Performance"
             },
             "open_graph": {
               "title": "Data Platform Design, Governance and Query Performance",
@@ -39799,7 +39892,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Governance",
-                "h1": "Data Governance, Metadata and Lineage"
+                "h1": "Data Governance, Metadata and Lineage",
+                "display_title": "Data Governance and Lineage: Tracing a Report to Source"
               },
               "open_graph": {
                 "title": "Data Governance and Lineage: Tracing a Report to Source",
@@ -40480,7 +40574,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Cached, live and hybrid queries",
-                "h1": "Cached, live and hybrid queries"
+                "h1": "Cached, live and hybrid queries",
+                "display_title": "Cached, Live and Hybrid Queries in Analytical Reports"
               },
               "open_graph": {
                 "title": "Cached, Live and Hybrid Queries in Analytical Reports",
@@ -41557,7 +41652,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Modern Data Stacks",
-                "h1": "Modern Data Stacks"
+                "h1": "Modern Data Stacks",
+                "display_title": "Modern Data Stacks"
               },
               "open_graph": {
                 "title": "Modern Data Stacks",
@@ -42567,7 +42663,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Sources, Preparation & Exploration",
-          "h1": "Data Sources, Preparation & Exploration"
+          "h1": "Data Sources, Preparation & Exploration",
+          "display_title": "Data Sources, Preparation & Exploration"
         },
         "open_graph": {
           "title": "Data Sources, Preparation & Exploration",
@@ -43280,7 +43377,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Open Data and SDMX",
-            "h1": "Open Data and SDMX"
+            "h1": "Open Data and SDMX",
+            "display_title": "Open Data and SDMX"
           },
           "open_graph": {
             "title": "Open Data and SDMX",
@@ -43594,6 +43692,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "Wikipedia"
+            },
+            {
+              "name": "Analyse von Open Data mit Pandas",
+              "url": "https://www.heise.de/hintergrund/Analyse-von-Open-Data-mit-Pandas-5049049.html",
+              "free": true,
+              "reason": "Follow a public dataset from import to analysis in pandas, then compare the steps with the STATEC example.",
+              "provider": "Heise",
+              "language": "de"
             }
           ],
           "tools": {
@@ -43974,7 +44080,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Planning Data Collection",
-            "h1": "Planning Data Collection"
+            "h1": "Planning Data Collection",
+            "display_title": "Planning Data Collection"
           },
           "open_graph": {
             "title": "Planning Data Collection",
@@ -44710,7 +44817,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Sensor and IoT Data",
-            "h1": "Sensor and IoT Data"
+            "h1": "Sensor and IoT Data",
+            "display_title": "Sensor and IoT Data"
           },
           "open_graph": {
             "title": "Sensor and IoT Data",
@@ -45915,7 +46023,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Wearables & Fitness Data",
-            "h1": "Wearables & Fitness Data"
+            "h1": "Wearables & Fitness Data",
+            "display_title": "Wearables & Fitness Data"
           },
           "open_graph": {
             "title": "Wearables & Fitness Data",
@@ -46130,6 +46239,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "Wahoo"
+            },
+            {
+              "name": "FAQ: Sport- und Fitnessdaten von Wearables",
+              "url": "https://www.heise.de/ratgeber/FAQ-Sport-und-Fitnessdaten-von-Wearables-4886593.html",
+              "free": true,
+              "reason": "Distinguish sensor measurements from estimates such as calories burned. Device features have changed since this 2020 overview.",
+              "provider": "Heise",
+              "language": "de"
             }
           ],
           "tools": {
@@ -46758,7 +46875,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Data Quality",
-            "h1": "Data Quality, Integration and Harmonization"
+            "h1": "Data Quality, Integration and Harmonization",
+            "display_title": "Data Quality and Integration: Joins and Unit Checks"
           },
           "open_graph": {
             "title": "Data Quality and Integration: Joins and Unit Checks",
@@ -47095,6 +47213,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "UK Government"
+            },
+            {
+              "name": "Datenqualität mit der Python-Bibliothek Great Expectations sichern",
+              "url": "https://www.heise.de/ratgeber/Datenqualitaet-mit-der-Python-Bibliothek-Great-Expectations-sichern-7392844.html",
+              "free": false,
+              "reason": "Turn assumptions about missing values and valid ranges into repeatable tests. Check the current Great Expectations syntax before using the examples.",
+              "provider": "Heise+",
+              "language": "de"
             }
           ],
           "books": [
@@ -47698,7 +47824,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Data Cleaning",
-            "h1": "Data Cleaning"
+            "h1": "Data Cleaning",
+            "display_title": "Data Cleaning"
           },
           "open_graph": {
             "title": "Data Cleaning",
@@ -48669,7 +48796,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Feature Engineering",
-            "h1": "Feature Engineering"
+            "h1": "Feature Engineering",
+            "display_title": "Feature Engineering"
           },
           "open_graph": {
             "title": "Feature Engineering",
@@ -49614,7 +49742,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Feature Preparation",
-            "h1": "Feature Preparation and Transformation"
+            "h1": "Feature Preparation and Transformation",
+            "display_title": "Feature Preparation and Transformation"
           },
           "open_graph": {
             "title": "Feature Preparation and Transformation",
@@ -50742,7 +50871,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Exploratory Data Analysis",
-            "h1": "Exploratory Data Analysis (EDA)"
+            "h1": "Exploratory Data Analysis (EDA)",
+            "display_title": "Exploratory Data Analysis (EDA)"
           },
           "open_graph": {
             "title": "Exploratory Data Analysis (EDA)",
@@ -51500,7 +51630,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "When Group Comparisons Reverse",
-            "h1": "When Group Comparisons Reverse"
+            "h1": "When Group Comparisons Reverse",
+            "display_title": "When Group Comparisons Reverse: Simpson’s Paradox"
           },
           "open_graph": {
             "title": "When Group Comparisons Reverse: Simpson’s Paradox",
@@ -52172,7 +52303,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Selection bias, record linkage and missing data",
-          "h1": "Selection bias, record linkage and missing data"
+          "h1": "Selection bias, record linkage and missing data",
+          "display_title": "Selection bias, record linkage and missing data"
         },
         "open_graph": {
           "title": "Selection bias, record linkage and missing data",
@@ -52699,7 +52831,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Modelling",
-          "h1": "Data Modelling"
+          "h1": "Data Modelling",
+          "display_title": "Data Modelling"
         },
         "open_graph": {
           "title": "Data Modelling",
@@ -53336,7 +53469,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Relational Data Modelling",
-            "h1": "Relational Data Modelling"
+            "h1": "Relational Data Modelling",
+            "display_title": "Relational Data Modelling"
           },
           "open_graph": {
             "title": "Relational Data Modelling",
@@ -54049,7 +54183,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Cardinality",
-            "h1": "Relationships and Cardinality"
+            "h1": "Relationships and Cardinality",
+            "display_title": "Relationship Cardinality: Why Joins Duplicate Rows"
           },
           "open_graph": {
             "title": "Relationship Cardinality: Why Joins Duplicate Rows",
@@ -54843,7 +54978,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Dimensional Modelling",
-            "h1": "Dimensional Modelling and Semantic Modelling"
+            "h1": "Dimensional Modelling and Semantic Modelling",
+            "display_title": "Dimensional and Semantic Data Modelling"
           },
           "open_graph": {
             "title": "Dimensional and Semantic Data Modelling",
@@ -55662,7 +55798,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Dimensions",
-            "h1": "Dimensions, Measures and Calculation Context"
+            "h1": "Dimensions, Measures and Calculation Context",
+            "display_title": "Dimensions, Measures and Calculation Context"
           },
           "open_graph": {
             "title": "Dimensions, Measures and Calculation Context",
@@ -56636,7 +56773,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Measure Additivity",
-            "h1": "Measure Additivity"
+            "h1": "Measure Additivity",
+            "display_title": "Which Measures Can You Add Across Groups and Time?"
           },
           "open_graph": {
             "title": "Which Measures Can You Add Across Groups and Time?",
@@ -57552,7 +57690,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Historical Data",
-            "h1": "Historical Data and Change Management"
+            "h1": "Historical Data and Change Management",
+            "display_title": "Tracking Changes to Historical Data in Reports"
           },
           "open_graph": {
             "title": "Tracking Changes to Historical Data in Reports",
@@ -58261,7 +58400,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Keys, relationships and process histories",
-          "h1": "Keys, relationships and process histories"
+          "h1": "Keys, relationships and process histories",
+          "display_title": "Keys, relationships and process histories"
         },
         "open_graph": {
           "title": "Keys, relationships and process histories",
@@ -58793,7 +58933,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Statistics",
-          "h1": "Statistics"
+          "h1": "Statistics",
+          "display_title": "Statistics"
         },
         "open_graph": {
           "title": "Statistics",
@@ -59754,7 +59895,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Estimation, group comparisons and event data",
-          "h1": "Estimation, group comparisons and event data"
+          "h1": "Estimation, group comparisons and event data",
+          "display_title": "Estimation, group comparisons and event data"
         },
         "open_graph": {
           "title": "Estimation, group comparisons and event data",
@@ -60334,7 +60476,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Descriptive Statistics",
-              "h1": "Descriptive Statistics"
+              "h1": "Descriptive Statistics",
+              "display_title": "Descriptive Statistics: Mean, Median and Range"
             },
             "open_graph": {
               "title": "Descriptive Statistics: Mean, Median and Range",
@@ -61037,7 +61180,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Descriptive Statistics",
-                "h1": "Descriptive Statistics, Position and Dispersion"
+                "h1": "Descriptive Statistics, Position and Dispersion",
+                "display_title": "Descriptive Statistics: Boxplots, Quartiles and IQR"
               },
               "open_graph": {
                 "title": "Descriptive Statistics: Boxplots, Quartiles and IQR",
@@ -61772,7 +61916,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Distribution Shape",
-                "h1": "Distribution Shape — Skewness and Kurtosis"
+                "h1": "Distribution Shape — Skewness and Kurtosis",
+                "display_title": "Distribution Shape — Skewness and Kurtosis"
               },
               "open_graph": {
                 "title": "Distribution Shape — Skewness and Kurtosis",
@@ -62456,7 +62601,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Robust Statistics",
-                "h1": "Standardisation, Outliers and Robust Statistics"
+                "h1": "Standardisation, Outliers and Robust Statistics",
+                "display_title": "Standardisation, Outliers and Robust Statistics"
               },
               "open_graph": {
                 "title": "Standardisation, Outliers and Robust Statistics",
@@ -63280,7 +63426,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Covariance",
-                "h1": "Covariance and Correlation"
+                "h1": "Covariance and Correlation",
+                "display_title": "Covariance and Correlation Compared"
               },
               "open_graph": {
                 "title": "Covariance and Correlation Compared",
@@ -63847,7 +63994,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Probability",
-              "h1": "Probability and Distributions"
+              "h1": "Probability and Distributions",
+              "display_title": "Probability and Distributions: From Outcomes to Models"
             },
             "open_graph": {
               "title": "Probability and Distributions: From Outcomes to Models",
@@ -64415,7 +64563,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Probability",
-                "h1": "Probability Fundamentals"
+                "h1": "Probability Fundamentals",
+                "display_title": "Probability Basics: Events and Outcomes"
               },
               "open_graph": {
                 "title": "Probability Basics: Events and Outcomes",
@@ -65111,7 +65260,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Conditional Probability",
-                "h1": "Joint, Marginal and Conditional Probability"
+                "h1": "Joint, Marginal and Conditional Probability",
+                "display_title": "Joint, Marginal and Conditional Probability"
               },
               "open_graph": {
                 "title": "Joint, Marginal and Conditional Probability",
@@ -65726,7 +65876,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Bayes’ Theorem",
-                "h1": "Bayes’ Theorem"
+                "h1": "Bayes’ Theorem",
+                "display_title": "Bayes’ Theorem"
               },
               "open_graph": {
                 "title": "Bayes’ Theorem",
@@ -66324,7 +66475,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Random Variables",
-                "h1": "Random Variables and Expected Value"
+                "h1": "Random Variables and Expected Value",
+                "display_title": "Random Variables and Expected Value"
               },
               "open_graph": {
                 "title": "Random Variables and Expected Value",
@@ -67270,7 +67422,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Probability Distribution Functions",
-                "h1": "Probability Distribution Functions"
+                "h1": "Probability Distribution Functions",
+                "display_title": "PMF, PDF and CDF: Which Function Answers Which Question?"
               },
               "open_graph": {
                 "title": "PMF, PDF and CDF: Which Function Answers Which Question?",
@@ -68376,7 +68529,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Probability Distributions",
-                "h1": "Probability Distributions"
+                "h1": "Probability Distributions",
+                "display_title": "Probability Distributions: Binomial, Poisson and Normal"
               },
               "open_graph": {
                 "title": "Probability Distributions: Binomial, Poisson and Normal",
@@ -69136,7 +69290,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Statistical Reference Distributions",
-                "h1": "Statistical Reference Distributions"
+                "h1": "Statistical Reference Distributions",
+                "display_title": "Statistical Reference Distributions"
               },
               "open_graph": {
                 "title": "Statistical Reference Distributions",
@@ -69684,7 +69839,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Statistical Inference",
-              "h1": "Sampling and Statistical Inference"
+              "h1": "Sampling and Statistical Inference",
+              "display_title": "Sampling and Statistical Inference"
             },
             "open_graph": {
               "title": "Sampling and Statistical Inference",
@@ -70384,7 +70540,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Sampling Methods",
-                "h1": "Sampling Methods"
+                "h1": "Sampling Methods",
+                "display_title": "Sampling Methods"
               },
               "open_graph": {
                 "title": "Sampling Methods",
@@ -72628,7 +72785,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Sampling Distributions",
-                "h1": "Population, Sampling Distributions and Standard Error"
+                "h1": "Population, Sampling Distributions and Standard Error",
+                "display_title": "Population, Sampling Distributions and Standard Error"
               },
               "open_graph": {
                 "title": "Population, Sampling Distributions and Standard Error",
@@ -73328,7 +73486,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Law of Large Numbers",
-                "h1": "Law of Large Numbers and Central Limit Theorem"
+                "h1": "Law of Large Numbers and Central Limit Theorem",
+                "display_title": "Law of Large Numbers and Central Limit Theorem"
               },
               "open_graph": {
                 "title": "Law of Large Numbers and Central Limit Theorem",
@@ -74044,7 +74203,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Bootstrapping",
-                "h1": "Bootstrapping and Confidence Intervals"
+                "h1": "Bootstrapping and Confidence Intervals",
+                "display_title": "Bootstrapping and Confidence Intervals"
               },
               "open_graph": {
                 "title": "Bootstrapping and Confidence Intervals",
@@ -74636,7 +74796,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Hypothesis Testing",
-              "h1": "Hypothesis Testing and Experimental Design"
+              "h1": "Hypothesis Testing and Experimental Design",
+              "display_title": "Hypothesis Testing and Experiment Design"
             },
             "open_graph": {
               "title": "Hypothesis Testing and Experiment Design",
@@ -75284,7 +75445,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Hypothesis Testing",
-                "h1": "Hypothesis Testing — One-Sample Mean"
+                "h1": "Hypothesis Testing — One-Sample Mean",
+                "display_title": "One-Sample t-Test: Comparing a Mean With a Reference"
               },
               "open_graph": {
                 "title": "One-Sample t-Test: Comparing a Mean With a Reference",
@@ -75606,6 +75768,14 @@ window.atlasOffline = {
                   "free": true,
                   "reason": "The one-sample case compares a sample average with a fixed reference. Other versions of the t-test answer different questions about pairs or groups.",
                   "provider": "Wikipedia"
+                },
+                {
+                  "name": "Elf tote Forscher, ein vermeintliches Muster: Was die Statistik dazu sagt",
+                  "url": "https://www.heise.de/hintergrund/Elf-tote-Forscher-ein-vermeintliches-Muster-Was-die-Statistik-dazu-sagt-11288293.html",
+                  "free": true,
+                  "reason": "See why a pattern noticed after examining the data needs a different test from a prediction made in advance.",
+                  "provider": "Heise",
+                  "language": "de"
                 }
               ],
               "books": [
@@ -76184,7 +76354,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Statistical Power",
-                "h1": "Statistical Power and Effect Size"
+                "h1": "Statistical Power and Effect Size",
+                "display_title": "Statistical Power and Effect Size"
               },
               "open_graph": {
                 "title": "Statistical Power and Effect Size",
@@ -76968,7 +77139,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Experimental Design",
-                "h1": "Experimental Design"
+                "h1": "Experimental Design",
+                "display_title": "Experimental Design"
               },
               "open_graph": {
                 "title": "Experimental Design",
@@ -77700,7 +77872,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Comparing Two Means",
-                "h1": "Comparing Two Means"
+                "h1": "Comparing Two Means",
+                "display_title": "Comparing Two Means: Paired or Independent Samples?"
               },
               "open_graph": {
                 "title": "Comparing Two Means: Paired or Independent Samples?",
@@ -78344,7 +78517,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Comparing Proportions",
-                "h1": "Comparing Proportions"
+                "h1": "Comparing Proportions",
+                "display_title": "Comparing Two Proportions: Groups and Outcome Rates"
               },
               "open_graph": {
                 "title": "Comparing Two Proportions: Groups and Outcome Rates",
@@ -78973,7 +79147,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Chi-Square Tests",
-                "h1": "Chi-Square Tests"
+                "h1": "Chi-Square Tests",
+                "display_title": "Chi-Square Tests"
               },
               "open_graph": {
                 "title": "Chi-Square Tests",
@@ -79640,7 +79815,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "One-Way Analysis of Variance (ANOVA)",
-                "h1": "One-Way Analysis of Variance (ANOVA)"
+                "h1": "One-Way Analysis of Variance (ANOVA)",
+                "display_title": "One-Way ANOVA: The F-Test and Its Assumptions"
               },
               "open_graph": {
                 "title": "One-Way ANOVA: The F-Test and Its Assumptions",
@@ -80313,7 +80489,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Non-Parametric Tests",
-                "h1": "Non-Parametric Tests — Comparing Ranks"
+                "h1": "Non-Parametric Tests — Comparing Ranks",
+                "display_title": "Non-Parametric Tests — Comparing Ranks"
               },
               "open_graph": {
                 "title": "Non-Parametric Tests — Comparing Ranks",
@@ -80942,7 +81119,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "A/B Testing",
-                "h1": "A/B Testing — From Assignment to Decision"
+                "h1": "A/B Testing — From Assignment to Decision",
+                "display_title": "A/B Testing — From Assignment to Decision"
               },
               "open_graph": {
                 "title": "A/B Testing — From Assignment to Decision",
@@ -81698,7 +81876,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Statistical Test Selection",
-                "h1": "Statistical Test Selection"
+                "h1": "Statistical Test Selection",
+                "display_title": "Statistical Test Selection"
               },
               "open_graph": {
                 "title": "Statistical Test Selection",
@@ -82227,7 +82406,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Statistical Modelling",
-              "h1": "Statistical Modelling"
+              "h1": "Statistical Modelling",
+              "display_title": "Statistical Modelling: Patterns, Errors and Baselines"
             },
             "open_graph": {
               "title": "Statistical Modelling: Patterns, Errors and Baselines",
@@ -82958,7 +83138,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Simple Linear Regression",
-                "h1": "Simple Linear Regression"
+                "h1": "Simple Linear Regression",
+                "display_title": "Simple Linear Regression and the Line of Best Fit"
               },
               "open_graph": {
                 "title": "Simple Linear Regression and the Line of Best Fit",
@@ -83609,7 +83790,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Regression Inference",
-                "h1": "Regression Inference and Assumptions"
+                "h1": "Regression Inference and Assumptions",
+                "display_title": "Regression Inference and Assumptions"
               },
               "open_graph": {
                 "title": "Regression Inference and Assumptions",
@@ -84353,7 +84535,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Regression Diagnostics",
-                "h1": "Regression Diagnostics and Model Fit"
+                "h1": "Regression Diagnostics and Model Fit",
+                "display_title": "Regression Diagnostics and Model Fit"
               },
               "open_graph": {
                 "title": "Regression Diagnostics and Model Fit",
@@ -85188,7 +85371,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Multiple Linear Regression",
-                "h1": "Multiple Linear Regression"
+                "h1": "Multiple Linear Regression",
+                "display_title": "Multiple Linear Regression"
               },
               "open_graph": {
                 "title": "Multiple Linear Regression",
@@ -86474,7 +86658,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Visualization",
-          "h1": "Data Visualization Principles"
+          "h1": "Data Visualization Principles",
+          "display_title": "Data Visualization Principles"
         },
         "open_graph": {
           "title": "Data Visualization Principles",
@@ -87253,7 +87438,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Visualising distributions, flows and geography",
-          "h1": "Visualising distributions, flows and geography"
+          "h1": "Visualising distributions, flows and geography",
+          "display_title": "Visualising distributions, flows and geography"
         },
         "open_graph": {
           "title": "Visualising distributions, flows and geography",
@@ -87810,7 +87996,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Visual design and accessibility",
-              "h1": "Visual design and accessibility"
+              "h1": "Visual design and accessibility",
+              "display_title": "Designing Accessible Charts"
             },
             "open_graph": {
               "title": "Designing Accessible Charts",
@@ -88399,7 +88586,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Visual Encoding",
-                "h1": "Visual Encoding"
+                "h1": "Visual Encoding",
+                "display_title": "Visual Encoding: Position, Length, Area and Colour"
               },
               "open_graph": {
                 "title": "Visual Encoding: Position, Length, Area and Colour",
@@ -89127,7 +89315,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Scales and Axes",
-                "h1": "Scales and Axes"
+                "h1": "Scales and Axes",
+                "display_title": "Scales and Axes"
               },
               "open_graph": {
                 "title": "Scales and Axes",
@@ -89736,7 +89925,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Colour",
-                "h1": "Colour and Accessibility"
+                "h1": "Colour and Accessibility",
+                "display_title": "Colour and Accessibility"
               },
               "open_graph": {
                 "title": "Colour and Accessibility",
@@ -90034,6 +90224,14 @@ window.atlasOffline = {
                   "free": true,
                   "reason": "",
                   "provider": "Wikipedia"
+                },
+                {
+                  "name": "Barrierefreie Datenvisualisierungen: Geht das?",
+                  "url": "https://www.heise.de/hintergrund/Barrierefreie-Datenvisualisierungen-Geht-das-9845557.html",
+                  "free": true,
+                  "reason": "See how screen-reader users can access the information conveyed by a chart.",
+                  "provider": "Heise",
+                  "language": "de"
                 }
               ],
               "books": [
@@ -90378,7 +90576,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Misleading Visualizations",
-                "h1": "Misleading Visualizations"
+                "h1": "Misleading Visualizations",
+                "display_title": "Misleading Visualizations"
               },
               "open_graph": {
                 "title": "Misleading Visualizations",
@@ -90943,7 +91142,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Choosing a specialised chart",
-              "h1": "Choosing a specialised chart"
+              "h1": "Choosing a specialised chart",
+              "display_title": "Choosing a specialised chart"
             },
             "open_graph": {
               "title": "Choosing a specialised chart",
@@ -91541,7 +91741,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Multivariate Visualization",
-                "h1": "Multivariate Visualization"
+                "h1": "Multivariate Visualization",
+                "display_title": "Multivariate Visualization"
               },
               "open_graph": {
                 "title": "Multivariate Visualization",
@@ -92425,7 +92626,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Visualizing Uncertainty",
-                "h1": "Visualizing Uncertainty"
+                "h1": "Visualizing Uncertainty",
+                "display_title": "Visualizing Uncertainty"
               },
               "open_graph": {
                 "title": "Visualizing Uncertainty",
@@ -93338,7 +93540,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Geographical Visualization",
-                "h1": "Geographical Visualization"
+                "h1": "Geographical Visualization",
+                "display_title": "Geographical Visualization: Mapping Counts and Rates"
               },
               "open_graph": {
                 "title": "Geographical Visualization: Mapping Counts and Rates",
@@ -94175,7 +94378,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Temporal visualisation",
-                "h1": "Temporal visualisation"
+                "h1": "Temporal visualisation",
+                "display_title": "Visualising Change Over Time"
               },
               "share": {
                 "url_path": "/data-atlas/time_series_visualization/",
@@ -94606,7 +94810,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Interactive tools, dashboards and storytelling",
-              "h1": "Interactive tools, dashboards and storytelling"
+              "h1": "Interactive tools, dashboards and storytelling",
+              "display_title": "Interactive Charts, Dashboards and Data Storytelling"
             },
             "open_graph": {
               "title": "Interactive Charts, Dashboards and Data Storytelling",
@@ -95327,7 +95532,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Visualization Technology Stack",
-                "h1": "Data Visualization Technology Stack"
+                "h1": "Data Visualization Technology Stack",
+                "display_title": "Data Visualization Technology Stack"
               },
               "open_graph": {
                 "title": "Data Visualization Technology Stack",
@@ -96201,7 +96407,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Interactive Visualization",
-                "h1": "Interactive Visualization"
+                "h1": "Interactive Visualization",
+                "display_title": "Interactive Visualization"
               },
               "open_graph": {
                 "title": "Interactive Visualization",
@@ -97134,7 +97341,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Interactive Dashboards",
-                "h1": "Interactive Dashboards and Data Applications"
+                "h1": "Interactive Dashboards and Data Applications",
+                "display_title": "Interactive Dashboards and Data Applications"
               },
               "open_graph": {
                 "title": "Interactive Dashboards and Data Applications",
@@ -97994,7 +98202,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Visual Storytelling",
-                "h1": "Visual Storytelling and Communication"
+                "h1": "Visual Storytelling and Communication",
+                "display_title": "Visual Communication and Storytelling"
               },
               "open_graph": {
                 "title": "Visual Communication and Storytelling",
@@ -98762,7 +98971,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Machine Learning",
-          "h1": "Artificial Intelligence and Machine Learning"
+          "h1": "Artificial Intelligence and Machine Learning",
+          "display_title": "AI and Machine Learning: Rules, Labels and Rewards"
         },
         "open_graph": {
           "title": "AI and Machine Learning: Rules, Labels and Rewards",
@@ -99804,7 +100014,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Classification, clustering and model interpretation",
-          "h1": "Classification, clustering and model interpretation"
+          "h1": "Classification, clustering and model interpretation",
+          "display_title": "Classification, clustering and model interpretation"
         },
         "open_graph": {
           "title": "Classification, clustering and model interpretation",
@@ -100593,7 +100804,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Training and validation",
-              "h1": "Training and validation"
+              "h1": "Training and validation",
+              "display_title": "How Machine Learning Models Are Trained and Validated"
             },
             "open_graph": {
               "title": "How Machine Learning Models Are Trained and Validated",
@@ -101278,7 +101490,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Model Training",
-                "h1": "Features, Targets and Model Training"
+                "h1": "Features, Targets and Model Training",
+                "display_title": "Features, Targets and Model Training"
               },
               "open_graph": {
                 "title": "Features, Targets and Model Training",
@@ -102140,7 +102353,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Training",
-                "h1": "Training, Validation and Testing"
+                "h1": "Training, Validation and Testing",
+                "display_title": "Training, Validation and Test Sets: How to Split Data"
               },
               "open_graph": {
                 "title": "Training, Validation and Test Sets: How to Split Data",
@@ -103021,7 +103235,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data Leakage",
-                "h1": "ML Pipelines and Data Leakage"
+                "h1": "ML Pipelines and Data Leakage",
+                "display_title": "ML Pipelines and Data Leakage"
               },
               "open_graph": {
                 "title": "ML Pipelines and Data Leakage",
@@ -103601,7 +103816,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Supervised learning",
-              "h1": "Supervised learning"
+              "h1": "Supervised learning",
+              "display_title": "Supervised learning"
             },
             "open_graph": {
               "title": "Supervised learning",
@@ -104274,7 +104490,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Logistic Regression",
-                "h1": "Logistic Regression"
+                "h1": "Logistic Regression",
+                "display_title": "Logistic Regression"
               },
               "open_graph": {
                 "title": "Logistic Regression",
@@ -105018,7 +105235,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "K-Nearest Neighbors",
-                "h1": "Distance Measures and K-Nearest Neighbors"
+                "h1": "Distance Measures and K-Nearest Neighbors",
+                "display_title": "Distance Measures and K-Nearest Neighbors"
               },
               "open_graph": {
                 "title": "Distance Measures and K-Nearest Neighbors",
@@ -105933,7 +106151,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Decision Trees",
-                "h1": "Decision Trees and Ensemble Learning"
+                "h1": "Decision Trees and Ensemble Learning",
+                "display_title": "Decision Trees and Ensemble Learning"
               },
               "open_graph": {
                 "title": "Decision Trees and Ensemble Learning",
@@ -106682,7 +106901,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Evaluation and optimisation",
-              "h1": "Evaluation and optimisation"
+              "h1": "Evaluation and optimisation",
+              "display_title": "Evaluating and Optimising Machine Learning Models"
             },
             "open_graph": {
               "title": "Evaluating and Optimising Machine Learning Models",
@@ -107450,7 +107670,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Model Evaluation",
-                "h1": "Model Evaluation and Performance Metrics"
+                "h1": "Model Evaluation and Performance Metrics",
+                "display_title": "Model Evaluation and Performance Metrics"
               },
               "open_graph": {
                 "title": "Model Evaluation and Performance Metrics",
@@ -108603,7 +108824,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Classification Thresholds",
-                "h1": "Classification Thresholds and ROC Curves"
+                "h1": "Classification Thresholds and ROC Curves",
+                "display_title": "Classification Thresholds and ROC Curves"
               },
               "open_graph": {
                 "title": "Classification Thresholds and ROC Curves",
@@ -109488,7 +109710,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Generalization",
-                "h1": "Generalization and Model Optimization"
+                "h1": "Generalization and Model Optimization",
+                "display_title": "Model Generalisation: Using Validation to Spot Overfitting"
               },
               "open_graph": {
                 "title": "Model Generalisation: Using Validation to Spot Overfitting",
@@ -110264,7 +110487,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Unsupervised learning",
-              "h1": "Unsupervised learning"
+              "h1": "Unsupervised learning",
+              "display_title": "Unsupervised learning"
             },
             "open_graph": {
               "title": "Unsupervised learning",
@@ -111071,7 +111295,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Clustering",
-                "h1": "Clustering"
+                "h1": "Clustering",
+                "display_title": "Clustering: How Features and Scale Change the Groups"
               },
               "open_graph": {
                 "title": "Clustering: How Features and Scale Change the Groups",
@@ -112079,7 +112304,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Density-Based Clustering",
-                "h1": "Density-Based Clustering"
+                "h1": "Density-Based Clustering",
+                "display_title": "Density-Based Clustering"
               },
               "open_graph": {
                 "title": "Density-Based Clustering",
@@ -113197,7 +113423,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Hierarchical Clustering",
-                "h1": "Hierarchical Clustering"
+                "h1": "Hierarchical Clustering",
+                "display_title": "Hierarchical Clustering"
               },
               "open_graph": {
                 "title": "Hierarchical Clustering",
@@ -113930,7 +114157,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Dimensionality Reduction",
-                "h1": "Dimensionality Reduction: PCA and NMF"
+                "h1": "Dimensionality Reduction: PCA and NMF",
+                "display_title": "Dimensionality Reduction: PCA and NMF"
               },
               "open_graph": {
                 "title": "Dimensionality Reduction: PCA and NMF",
@@ -114954,7 +115182,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Nonlinear Dimensionality Reduction",
-                "h1": "Nonlinear Dimensionality Reduction"
+                "h1": "Nonlinear Dimensionality Reduction",
+                "display_title": "Nonlinear Dimensionality Reduction"
               },
               "open_graph": {
                 "title": "Nonlinear Dimensionality Reduction",
@@ -119853,7 +120082,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Reinforcement Learning (RL)",
-              "h1": "Reinforcement Learning (RL)"
+              "h1": "Reinforcement Learning (RL)",
+              "display_title": "Reinforcement Learning (RL)"
             },
             "open_graph": {
               "title": "Reinforcement Learning (RL)",
@@ -120349,7 +120579,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Neural networks and deep learning",
-              "h1": "Neural networks and deep learning"
+              "h1": "Neural networks and deep learning",
+              "display_title": "Neural networks and deep learning"
             },
             "open_graph": {
               "title": "Neural networks and deep learning",
@@ -121025,7 +121256,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Neural Networks",
-                "h1": "Neural Networks"
+                "h1": "Neural Networks",
+                "display_title": "Neural Networks"
               },
               "open_graph": {
                 "title": "Neural Networks",
@@ -121847,7 +122079,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Deep Learning",
-                "h1": "Deep Learning"
+                "h1": "Deep Learning",
+                "display_title": "Deep Learning"
               },
               "open_graph": {
                 "title": "Deep Learning",
@@ -122540,7 +122773,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Computer Vision",
-                "h1": "Computer Vision and CNNs"
+                "h1": "Computer Vision and CNNs",
+                "display_title": "Computer Vision and CNNs"
               },
               "open_graph": {
                 "title": "Computer Vision and CNNs",
@@ -123231,7 +123465,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Recurrent Neural Networks",
-                "h1": "Recurrent Neural Networks"
+                "h1": "Recurrent Neural Networks",
+                "display_title": "Recurrent Neural Networks"
               },
               "open_graph": {
                 "title": "Recurrent Neural Networks",
@@ -123726,7 +123961,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Large Language Models (LLMs) and generative AI",
-              "h1": "Large Language Models (LLMs) and generative AI"
+              "h1": "Large Language Models (LLMs) and generative AI",
+              "display_title": "Large Language Models (LLMs) and generative AI"
             },
             "open_graph": {
               "title": "Large Language Models (LLMs) and generative AI",
@@ -124469,7 +124705,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Natural Language Processing (NLP)",
-                "h1": "Natural Language Processing (NLP)"
+                "h1": "Natural Language Processing (NLP)",
+                "display_title": "Natural Language Processing: From Words to Meaning"
               },
               "open_graph": {
                 "title": "Natural Language Processing: From Words to Meaning",
@@ -125349,7 +125586,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Transformers",
-                "h1": "Transformers"
+                "h1": "Transformers",
+                "display_title": "Transformer Models and Attention"
               },
               "open_graph": {
                 "title": "Transformer Models and Attention",
@@ -126385,7 +126623,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Large Language Models (LLMs)",
-                "h1": "Large Language Models (LLMs)"
+                "h1": "Large Language Models (LLMs)",
+                "display_title": "Large Language Models (LLMs)"
               },
               "open_graph": {
                 "title": "Large Language Models (LLMs)",
@@ -127091,7 +127330,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Generative AI",
-                "h1": "Generative AI"
+                "h1": "Generative AI",
+                "display_title": "Generative AI"
               },
               "open_graph": {
                 "title": "Generative AI",
@@ -127711,7 +127951,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Conversational AI",
-                "h1": "Conversational AI and Large Language Models (LLMs)"
+                "h1": "Conversational AI and Large Language Models (LLMs)",
+                "display_title": "Conversational AI and Large Language Models (LLMs)"
               },
               "open_graph": {
                 "title": "Conversational AI and Large Language Models (LLMs)",
@@ -128416,7 +128657,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "intent classification",
-                "h1": "Testing Intent Classification"
+                "h1": "Testing Intent Classification",
+                "display_title": "Testing Intent Classification"
               },
               "open_graph": {
                 "title": "Testing Intent Classification",
@@ -129268,7 +129510,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Hugging Face",
-                "h1": "Pretrained Models and the Hugging Face Ecosystem"
+                "h1": "Pretrained Models and the Hugging Face Ecosystem",
+                "display_title": "Pretrained Models and the Hugging Face Ecosystem"
               },
               "open_graph": {
                 "title": "Pretrained Models and the Hugging Face Ecosystem",
@@ -129848,7 +130091,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "ML systems and MLOps",
-              "h1": "ML systems and MLOps"
+              "h1": "ML systems and MLOps",
+              "display_title": "ML systems and MLOps"
             },
             "open_graph": {
               "title": "ML systems and MLOps",
@@ -130607,7 +130851,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Machine Learning Technology Stack",
-                "h1": "Machine Learning Technology Stack"
+                "h1": "Machine Learning Technology Stack",
+                "display_title": "Machine Learning Tech Stack: Training to Prediction"
               },
               "open_graph": {
                 "title": "Machine Learning Tech Stack: Training to Prediction",
@@ -131463,7 +131708,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "MLOps",
-                "h1": "MLOps and the Model Lifecycle"
+                "h1": "MLOps and the Model Lifecycle",
+                "display_title": "MLOps and the Model Lifecycle"
               },
               "open_graph": {
                 "title": "MLOps and the Model Lifecycle",
@@ -131782,6 +132028,14 @@ window.atlasOffline = {
                   "free": true,
                   "reason": "",
                   "provider": "MLflow"
+                },
+                {
+                  "name": "Wie Semantik-Drift ML-Vorhersagen zerstört",
+                  "url": "https://www.heise.de/hintergrund/Wie-Semantik-Drift-ML-Vorhersagen-zerstoert-11240931.html",
+                  "free": false,
+                  "reason": "See why changing how a value is measured can undermine a model even when its inputs look familiar.",
+                  "provider": "Heise+",
+                  "language": "de"
                 }
               ],
               "books": [
@@ -132271,7 +132525,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Time Series Analysis & Forecasting",
-          "h1": "Time Series Analysis & Forecasting"
+          "h1": "Time Series Analysis & Forecasting",
+          "display_title": "Time Series Analysis & Forecasting"
         },
         "share": {
           "url_path": "/data-atlas/time_series_analysis/",
@@ -133258,7 +133513,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Time Intelligence",
-            "h1": "Time Intelligence: MTD, QTD and YTD"
+            "h1": "Time Intelligence: MTD, QTD and YTD",
+            "display_title": "MTD, QTD and YTD: Comparing Matching Periods"
           },
           "open_graph": {
             "title": "MTD, QTD and YTD: Comparing Matching Periods",
@@ -134169,7 +134425,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Trends, seasonality and cycles",
-            "h1": "Trends, seasonality and cycles"
+            "h1": "Trends, seasonality and cycles",
+            "display_title": "Time Series Analysis: Trend, Seasonality and Cycles"
           },
           "open_graph": {
             "title": "Time Series Analysis: Trend, Seasonality and Cycles",
@@ -135023,7 +135280,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Time series preparation",
-            "h1": "Time series preparation"
+            "h1": "Time series preparation",
+            "display_title": "Time series preparation"
           },
           "share": {
             "url_path": "/data-atlas/time_series_preparation/",
@@ -135604,7 +135862,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Stochastic processes and temporal dependence",
-            "h1": "Stochastic processes and temporal dependence"
+            "h1": "Stochastic processes and temporal dependence",
+            "display_title": "Stochastic processes and temporal dependence"
           },
           "share": {
             "url_path": "/data-atlas/temporal_dependence/",
@@ -135744,7 +136003,26 @@ window.atlasOffline = {
             "coefficient": 0.8,
             "horizon": 20,
             "sigma": 1,
-            "initial": 10
+            "initial": 10,
+            "title": "Persistence and random shocks",
+            "introduction": "Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting.",
+            "seed": 714,
+            "controls": [
+              {
+                "field": "coefficient",
+                "label": "Coefficient φ",
+                "min": -1.0,
+                "max": 1.0,
+                "step": 0.05
+              },
+              {
+                "field": "sigma",
+                "label": "Innovation SD",
+                "min": 0.0,
+                "max": 3.0,
+                "step": 0.25
+              }
+            ]
           },
           "lead": [
             "In an AR(1) process, the previous value carries forward with weight φ. With a zero intercept and mean-zero innovations, the expected path from 10 is 10 × φʰ at horizon h."
@@ -136172,7 +136450,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Stationarity and differencing",
-            "h1": "Stationarity and differencing"
+            "h1": "Stationarity and differencing",
+            "display_title": "Stationarity and differencing"
           },
           "share": {
             "url_path": "/data-atlas/stationarity_differencing/",
@@ -136707,7 +136986,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Autocorrelation and partial autocorrelation",
-            "h1": "Autocorrelation and partial autocorrelation"
+            "h1": "Autocorrelation and partial autocorrelation",
+            "display_title": "Autocorrelation and partial autocorrelation"
           },
           "share": {
             "url_path": "/data-atlas/autocorrelation_pacf/",
@@ -136982,7 +137262,32 @@ window.atlasOffline = {
                 }
               ]
             }
-          ]
+          ],
+          "acf_explorer": {
+            "coefficient": 0.8,
+            "sample_size": 200,
+            "burn_in": 200,
+            "max_lag": 12,
+            "title": "Sample correlations",
+            "introduction": "Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.",
+            "seed": 714,
+            "controls": [
+              {
+                "field": "coefficient",
+                "label": "Coefficient φ",
+                "min": -0.95,
+                "max": 0.95,
+                "step": 0.05
+              },
+              {
+                "field": "sample_size",
+                "label": "Sample size",
+                "min": 50.0,
+                "max": 1000.0,
+                "step": 50.0
+              }
+            ]
+          }
         },
         {
           "id": "time_series_decomposition",
@@ -137330,7 +137635,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Time series decomposition",
-            "h1": "Time series decomposition"
+            "h1": "Time series decomposition",
+            "display_title": "Time series decomposition"
           },
           "share": {
             "url_path": "/data-atlas/time_series_decomposition/",
@@ -137917,7 +138223,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Forecasting principles and baselines",
-            "h1": "Forecasting principles and baselines"
+            "h1": "Forecasting principles and baselines",
+            "display_title": "Forecasting principles and baselines"
           },
           "open_graph": {
             "title": "Forecasting principles and baselines",
@@ -138725,7 +139032,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Moving averages and exponential smoothing",
-            "h1": "Moving averages and exponential smoothing"
+            "h1": "Moving averages and exponential smoothing",
+            "display_title": "Moving averages and exponential smoothing"
           },
           "share": {
             "url_path": "/data-atlas/exponential_smoothing/",
@@ -138937,6 +139245,16 @@ window.atlasOffline = {
                   "description": "Compare two smoothing rates"
                 }
               ]
+            }
+          ],
+          "readings": [
+            {
+              "name": "Datenanalyse: Python für die Zeitreihenvorhersage nutzen",
+              "url": "https://www.heise.de/ratgeber/Datenanalyse-Python-fuer-die-Zeitreihenvorhersage-nutzen-7491558.html",
+              "free": false,
+              "reason": "Follow a time series from cleaning to a forecast with exponential smoothing.",
+              "provider": "Heise+",
+              "language": "de"
             }
           ]
         },
@@ -139254,7 +139572,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Autoregressive models and ARIMA",
-            "h1": "Autoregressive models and ARIMA"
+            "h1": "Autoregressive models and ARIMA",
+            "display_title": "Autoregressive models and ARIMA"
           },
           "share": {
             "url_path": "/data-atlas/arima_models/",
@@ -139813,7 +140132,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Forecast distributions and prediction intervals",
-            "h1": "Forecast distributions and prediction intervals"
+            "h1": "Forecast distributions and prediction intervals",
+            "display_title": "Forecast distributions and prediction intervals"
           },
           "share": {
             "url_path": "/data-atlas/prediction_intervals/",
@@ -140370,7 +140690,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Time series feature engineering",
-            "h1": "Time series feature engineering"
+            "h1": "Time series feature engineering",
+            "display_title": "Time series feature engineering"
           },
           "share": {
             "url_path": "/data-atlas/temporal_features/",
@@ -140874,7 +141195,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Machine learning forecasting",
-            "h1": "Machine learning forecasting"
+            "h1": "Machine learning forecasting",
+            "display_title": "Machine learning forecasting"
           },
           "share": {
             "url_path": "/data-atlas/ml_forecasting/",
@@ -141400,7 +141722,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Deep learning for sequential data",
-            "h1": "Deep learning for sequential data"
+            "h1": "Deep learning for sequential data",
+            "display_title": "Deep learning for sequential data"
           },
           "share": {
             "url_path": "/data-atlas/sequence_forecasting/",
@@ -141935,7 +142258,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Backtesting and temporal validation",
-            "h1": "Backtesting and temporal validation"
+            "h1": "Backtesting and temporal validation",
+            "display_title": "Backtesting and temporal validation"
           },
           "share": {
             "url_path": "/data-atlas/temporal_backtesting/",
@@ -142525,7 +142849,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Forecast accuracy and benchmarking",
-            "h1": "Forecast accuracy and benchmarking"
+            "h1": "Forecast accuracy and benchmarking",
+            "display_title": "Forecast accuracy and benchmarking"
           },
           "share": {
             "url_path": "/data-atlas/forecast_accuracy/",
@@ -143194,7 +143519,8 @@ window.atlasOffline = {
               ]
             },
             "primary_topic": "Anomaly detection and structural breaks",
-            "h1": "Anomaly detection and structural breaks"
+            "h1": "Anomaly detection and structural breaks",
+            "display_title": "Anomaly detection and structural breaks"
           },
           "share": {
             "url_path": "/data-atlas/time_series_anomalies/",
@@ -143542,6 +143868,14 @@ window.atlasOffline = {
               "free": true,
               "reason": "",
               "provider": "AWS"
+            },
+            {
+              "name": "Datenanalyse mit Python: Wie man Ausreißer in Zeitreihen verlässlich erkennt",
+              "url": "https://www.heise.de/ratgeber/Datenanalyse-mit-Python-Wie-man-Ausreisser-in-Zeitreihen-verlaesslich-erkennt-10373388.html",
+              "free": false,
+              "reason": "Find readings that look ordinary in the full series but unusual for that time of day.",
+              "provider": "Heise+",
+              "language": "de"
             }
           ],
           "youtube": [
@@ -143876,7 +144210,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Python versions and environments with pyenv",
-                "h1": "Python versions and environments with pyenv"
+                "h1": "Python versions and environments with pyenv",
+                "display_title": "Python versions and environments with pyenv"
               },
               "open_graph": {
                 "title": "Python versions and environments with pyenv",
@@ -144735,7 +145070,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Python Basics",
-                "h1": "Python Basics"
+                "h1": "Python Basics",
+                "display_title": "Python Basics"
               },
               "open_graph": {
                 "title": "Python Basics",
@@ -145546,7 +145882,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Advanced Python",
-                "h1": "Advanced Python"
+                "h1": "Advanced Python",
+                "display_title": "Python Advanced"
               },
               "open_graph": {
                 "title": "Python Advanced",
@@ -146505,7 +146842,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "NumPy",
-                "h1": "NumPy"
+                "h1": "NumPy",
+                "display_title": "Numerical Computing with NumPy"
               },
               "open_graph": {
                 "title": "Numerical Computing with NumPy",
@@ -147822,7 +148160,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Pandas",
-                "h1": "Pandas DataFrames and Sampling"
+                "h1": "Pandas DataFrames and Sampling",
+                "display_title": "Pandas DataFrames and Sampling"
               },
               "open_graph": {
                 "title": "Pandas DataFrames and Sampling",
@@ -149236,7 +149575,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Advanced Pandas",
-                "h1": "Advanced Pandas"
+                "h1": "Advanced Pandas",
+                "display_title": "Pandas Advanced"
               },
               "open_graph": {
                 "title": "Pandas Advanced",
@@ -150009,7 +150349,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Polars",
-                "h1": "Polars"
+                "h1": "Polars",
+                "display_title": "Processing DataFrames with Polars"
               },
               "share": {
                 "url_path": "/data-atlas/polars/",
@@ -151283,7 +151624,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "API Data Import",
-                "h1": "Web & API Data Import"
+                "h1": "Web & API Data Import",
+                "display_title": "Web & API Data Import"
               },
               "open_graph": {
                 "title": "Web & API Data Import",
@@ -153336,7 +153678,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Matplotlib",
-                "h1": "Matplotlib & Seaborn"
+                "h1": "Matplotlib & Seaborn",
+                "display_title": "Matplotlib & Seaborn"
               },
               "open_graph": {
                 "title": "Matplotlib & Seaborn",
@@ -154522,7 +154865,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "SciPy",
-                "h1": "SciPy"
+                "h1": "SciPy",
+                "display_title": "Scientific Computing with SciPy"
               },
               "open_graph": {
                 "title": "Scientific Computing with SciPy",
@@ -155556,7 +155900,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Statsmodels",
-                "h1": "Statsmodels"
+                "h1": "Statsmodels",
+                "display_title": "Statistical Modelling with statsmodels"
               },
               "open_graph": {
                 "title": "Statistical Modelling with statsmodels",
@@ -156744,7 +157089,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Scikit-learn",
-                "h1": "Scikit-learn"
+                "h1": "Scikit-learn",
+                "display_title": "Machine Learning with scikit-learn"
               },
               "open_graph": {
                 "title": "Machine Learning with scikit-learn",
@@ -157698,7 +158044,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Python Package Development",
-                "h1": "Python Package Development"
+                "h1": "Python Package Development",
+                "display_title": "Python Package Development"
               },
               "open_graph": {
                 "title": "Python Package Development",
@@ -158245,7 +158592,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Python",
-              "h1": "Python"
+              "h1": "Python",
+              "display_title": "Python for Data Analysis and Automation"
             },
             "open_graph": {
               "title": "Python for Data Analysis and Automation",
@@ -159442,7 +159790,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Python for text, large datasets and scheduled jobs",
-              "h1": "Python for text, large datasets and scheduled jobs"
+              "h1": "Python for text, large datasets and scheduled jobs",
+              "display_title": "Python for text, large datasets and scheduled jobs"
             },
             "open_graph": {
               "title": "Python for text, large datasets and scheduled jobs",
@@ -160337,7 +160686,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "SQL Basics",
-                "h1": "SQL Basics"
+                "h1": "SQL Basics",
+                "display_title": "SQL Basics"
               },
               "open_graph": {
                 "title": "SQL Basics",
@@ -161474,7 +161824,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Advanced SQL",
-                "h1": "Advanced SQL"
+                "h1": "Advanced SQL",
+                "display_title": "SQL Advanced"
               },
               "open_graph": {
                 "title": "SQL Advanced",
@@ -162165,7 +162516,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "SQL",
-              "h1": "SQL"
+              "h1": "SQL",
+              "display_title": "Querying Relational Data with SQL"
             },
             "open_graph": {
               "title": "Querying Relational Data with SQL",
@@ -162933,7 +163285,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "SQL for transactions, hierarchies, maps and text",
-              "h1": "SQL for transactions, hierarchies, maps and text"
+              "h1": "SQL for transactions, hierarchies, maps and text",
+              "display_title": "SQL for transactions, hierarchies, maps and text"
             },
             "open_graph": {
               "title": "SQL for transactions, hierarchies, maps and text",
@@ -163634,7 +163987,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "DuckDB",
-              "h1": "DuckDB"
+              "h1": "DuckDB",
+              "display_title": "DuckDB: SQL on Files and Pandas DataFrames"
             },
             "open_graph": {
               "title": "DuckDB: SQL on Files and Pandas DataFrames",
@@ -164559,7 +164913,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "JavaScript",
-              "h1": "JS for Data Visualisation"
+              "h1": "JS for Data Visualisation",
+              "display_title": "JavaScript for Data Visualisation"
             },
             "share": {
               "url_path": "/data-atlas/javascript_visualisation/",
@@ -165104,7 +165459,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "D3.js, Chart.js and Plotly.js",
-              "h1": "D3.js, Chart.js and Plotly.js"
+              "h1": "D3.js, Chart.js and Plotly.js",
+              "display_title": "D3.js, Chart.js and Plotly.js"
             },
             "share": {
               "url_path": "/data-atlas/javascript_chart_libraries/",
@@ -165683,7 +166039,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Data Exploration Tools",
-              "h1": "Data Exploration Tools"
+              "h1": "Data Exploration Tools",
+              "display_title": "Data Exploration Tools with Graphic Walker, Perspective and Huey"
             },
             "share": {
               "url_path": "/data-atlas/self_service_bi/",
@@ -166359,7 +166716,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Introduction to DevOps",
-              "h1": "Introduction to DevOps"
+              "h1": "Introduction to DevOps",
+              "display_title": "Introduction to DevOps"
             },
             "open_graph": {
               "title": "Introduction to DevOps",
@@ -166651,7 +167009,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Git",
-                "h1": "Git"
+                "h1": "Git",
+                "display_title": "Git Version Control: Commits, History and Collaboration"
               },
               "open_graph": {
                 "title": "Git Version Control: Commits, History and Collaboration",
@@ -167520,7 +167879,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Git Fundamentals",
-                "h1": "Git Fundamentals"
+                "h1": "Git Fundamentals",
+                "display_title": "Git Fundamentals"
               },
               "open_graph": {
                 "title": "Git Fundamentals",
@@ -168590,7 +168950,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Intermediate Git",
-                "h1": "Intermediate Git"
+                "h1": "Intermediate Git",
+                "display_title": "Intermediate Git"
               },
               "open_graph": {
                 "title": "Intermediate Git",
@@ -169438,7 +169799,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Git releases, automated testing and containers",
-                "h1": "Git releases, automated testing and containers"
+                "h1": "Git releases, automated testing and containers",
+                "display_title": "Git releases, automated testing and containers"
               },
               "open_graph": {
                 "title": "Git releases, automated testing and containers",
@@ -169943,7 +170305,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Docker Fundamentals",
-                "h1": "Docker Fundamentals"
+                "h1": "Docker Fundamentals",
+                "display_title": "Docker Fundamentals"
               },
               "open_graph": {
                 "title": "Docker Fundamentals",
@@ -170554,7 +170917,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Linux and Docker on Windows",
-                "h1": "Linux and Docker on Windows"
+                "h1": "Linux and Docker on Windows",
+                "display_title": "Linux and Docker on Windows"
               },
               "open_graph": {
                 "title": "Linux and Docker on Windows",
@@ -171057,7 +171421,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Docker Deployment & Compose",
-                "h1": "Docker Deployment & Compose"
+                "h1": "Docker Deployment & Compose",
+                "display_title": "Docker Deployment & Compose"
               },
               "open_graph": {
                 "title": "Docker Deployment & Compose",
@@ -171789,7 +172154,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "CI/CD & Workflow Automation",
-                "h1": "CI/CD & Workflow Automation"
+                "h1": "CI/CD & Workflow Automation",
+                "display_title": "CI/CD & Workflow Automation"
               },
               "open_graph": {
                 "title": "CI/CD & Workflow Automation",
@@ -172792,7 +173158,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Monitoring with Prometheus & Grafana",
-                "h1": "Monitoring with Prometheus & Grafana"
+                "h1": "Monitoring with Prometheus & Grafana",
+                "display_title": "Monitoring with Prometheus & Grafana"
               },
               "open_graph": {
                 "title": "Monitoring with Prometheus & Grafana",
@@ -173535,7 +173902,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Container Orchestration with Kubernetes",
-                "h1": "Container Orchestration with Kubernetes"
+                "h1": "Container Orchestration with Kubernetes",
+                "display_title": "Container Orchestration with Kubernetes"
               },
               "open_graph": {
                 "title": "Container Orchestration with Kubernetes",
@@ -174144,7 +174512,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Recap of DevOps and new adventures",
-                "h1": "Recap of DevOps and new adventures"
+                "h1": "Recap of DevOps and new adventures",
+                "display_title": "DevOps Recap: From Git Commit to Running Service"
               },
               "open_graph": {
                 "title": "DevOps Recap: From Git Commit to Running Service",
@@ -174516,7 +174885,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Portable applications & container images",
-              "h1": "Portable applications & container images"
+              "h1": "Portable applications & container images",
+              "display_title": "Portable applications & container images"
             },
             "open_graph": {
               "title": "Portable applications & container images",
@@ -174938,7 +175308,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Linux and WebAssembly in the browser",
-                "h1": "Linux and WebAssembly in the browser"
+                "h1": "Linux and WebAssembly in the browser",
+                "display_title": "Linux and WebAssembly in the browser"
               },
               "open_graph": {
                 "title": "Linux and WebAssembly in the browser",
@@ -175352,7 +175723,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Data access in browser-based Linux",
-                "h1": "Data access in browser-based Linux"
+                "h1": "Data access in browser-based Linux",
+                "display_title": "Data access in browser-based Linux"
               },
               "open_graph": {
                 "title": "Data access in browser-based Linux",
@@ -175745,7 +176117,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Portable data-processing pipelines",
-                "h1": "Portable data-processing pipelines"
+                "h1": "Portable data-processing pipelines",
+                "display_title": "Portable data-processing pipelines"
               },
               "open_graph": {
                 "title": "Portable data-processing pipelines",
@@ -176131,7 +176504,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "AI agent sandboxes for data review",
-                "h1": "AI agent sandboxes for data review"
+                "h1": "AI agent sandboxes for data review",
+                "display_title": "AI agent sandboxes for data review"
               },
               "open_graph": {
                 "title": "AI agent sandboxes for data review",
@@ -176510,7 +176884,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Flow maps & Flowmap City",
-              "h1": "Flow maps & Flowmap City"
+              "h1": "Flow maps & Flowmap City",
+              "display_title": "Flow maps & Flowmap City"
             },
             "open_graph": {
               "title": "Flow maps & Flowmap City",
@@ -176921,7 +177296,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Analytical workspaces with SQLRooms",
-                "h1": "Analytical workspaces with SQLRooms"
+                "h1": "Analytical workspaces with SQLRooms",
+                "display_title": "Analytical workspaces with SQLRooms"
               },
               "open_graph": {
                 "title": "Analytical workspaces with SQLRooms",
@@ -177415,7 +177791,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "From Notebook to Web Publication"
               },
               "open_graph": {
                 "title": "From Notebook to Web Publication",
@@ -178138,7 +178515,8 @@ window.atlasOffline = {
                       "dateModified": "2026-12-26"
                     }
                   ]
-                }
+                },
+                "display_title": "Scientific Publishing with Quarto"
               },
               "open_graph": {
                 "title": "Scientific Publishing with Quarto",
@@ -178831,7 +179209,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "CMS and Web Publishing Architectures"
               },
               "open_graph": {
                 "title": "CMS and Web Publishing Architectures",
@@ -179434,7 +179813,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Integrating Static and Dynamic Reports"
               },
               "open_graph": {
                 "title": "Integrating Static and Dynamic Reports",
@@ -180208,7 +180588,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Browser-Based Analytical Applications"
               },
               "open_graph": {
                 "title": "Browser-Based Analytical Applications",
@@ -181417,7 +181798,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Parquet and Dashboard Performance"
               },
               "open_graph": {
                 "title": "Parquet and Dashboard Performance",
@@ -182106,7 +182488,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Embedded Business Intelligence"
               },
               "open_graph": {
                 "title": "Embedded Business Intelligence",
@@ -182856,7 +183239,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Authentication and Access Control for Enterprise Reports"
               },
               "open_graph": {
                 "title": "Authentication and Access Control for Enterprise Reports",
@@ -183727,7 +184111,8 @@ window.atlasOffline = {
                       ]
                     }
                   ]
-                }
+                },
+                "display_title": "Report Migration and Deployment"
               },
               "open_graph": {
                 "title": "Report Migration and Deployment",
@@ -184512,7 +184897,8 @@ window.atlasOffline = {
                     ]
                   }
                 ]
-              }
+              },
+              "display_title": "Web Publishing for Data Reports and CMS Integration"
             },
             "open_graph": {
               "title": "Web Publishing for Data Reports and CMS Integration",
@@ -185075,7 +185461,8 @@ window.atlasOffline = {
                     ]
                   }
                 ]
-              }
+              },
+              "display_title": "Publishing reports securely across websites and portals"
             },
             "open_graph": {
               "title": "Publishing reports securely across websites and portals",
@@ -185586,7 +185973,8 @@ window.atlasOffline = {
                 ]
               },
               "primary_topic": "Smart Home & IoT",
-              "h1": "Smart Home & IoT"
+              "h1": "Smart Home & IoT",
+              "display_title": "Collecting Smart Home and IoT Data with Python"
             },
             "open_graph": {
               "title": "Collecting Smart Home and IoT Data with Python",
@@ -186004,7 +186392,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Platforms & Compatibility",
-                "h1": "Platforms & Compatibility"
+                "h1": "Platforms & Compatibility",
+                "display_title": "Smart Home Platforms and Device Compatibility"
               },
               "open_graph": {
                 "title": "Smart Home Platforms and Device Compatibility",
@@ -186561,7 +186950,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Device & Cloud APIs",
-                "h1": "Device & Cloud APIs"
+                "h1": "Device & Cloud APIs",
+                "display_title": "Local and Cloud APIs for IoT Devices"
               },
               "open_graph": {
                 "title": "Local and Cloud APIs for IoT Devices",
@@ -189038,7 +189428,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Raspberry Pi",
-                "h1": "Raspberry Pi"
+                "h1": "Raspberry Pi",
+                "display_title": "Collecting Sensor Data with Raspberry Pi, Pico and ESP32"
               },
               "open_graph": {
                 "title": "Collecting Sensor Data with Raspberry Pi, Pico and ESP32",
@@ -190859,7 +191250,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "Home Assistant",
-                "h1": "Home Assistant"
+                "h1": "Home Assistant",
+                "display_title": "Home Assistant for Sensor Data Collection and Time Series Analysis"
               },
               "open_graph": {
                 "title": "Home Assistant for Sensor Data Collection and Time Series Analysis",
@@ -191858,7 +192250,8 @@ window.atlasOffline = {
                   ]
                 },
                 "primary_topic": "IoT Data Pipelines",
-                "h1": "IoT Data Pipelines"
+                "h1": "IoT Data Pipelines",
+                "display_title": "IoT Data Pipelines"
               },
               "open_graph": {
                 "title": "IoT Data Pipelines",
@@ -192228,7 +192621,17 @@ window.atlasOffline = {
                 }
               ],
               "integrated_article": true,
-              "order": 5
+              "order": 5,
+              "readings": [
+                {
+                  "name": "Messdaten sammeln und auswerten per MQTT, Node-Red, Influx, Grafana",
+                  "url": "https://www.heise.de/hintergrund/Messdaten-sammeln-und-auswerten-per-MQTT-Node-Red-Influx-Grafana-10003084.html",
+                  "free": false,
+                  "reason": "Trace a sensor reading from a microcontroller through MQTT and Node-RED to storage and a Grafana dashboard.",
+                  "provider": "Heise+",
+                  "language": "de"
+                }
+              ]
             }
           ],
           "hashtags": [
@@ -192406,7 +192809,8 @@ window.atlasOffline = {
                 "dateModified": "2026-12-22"
               }
             ]
-          }
+          },
+          "display_title": "Choosing Tools for Data Science and Reporting"
         },
         "open_graph": {
           "title": "Choosing Tools for Data Science and Reporting",
@@ -192984,7 +193388,8 @@ window.atlasOffline = {
             ]
           },
           "primary_topic": "Data Tools Directory",
-          "h1": "Data Tools Directory by Task and Licence"
+          "h1": "Data Tools Directory by Task and Licence",
+          "display_title": "Data Tools Directory by Task and Licence"
         },
         "open_graph": {
           "title": "Data Tools Directory by Task and Licence",
@@ -194354,7 +194759,8 @@ window.atlasOffline = {
           ]
         },
         "primary_topic": "Data Disciplines",
-        "h1": "Data Disciplines in action"
+        "h1": "Data Disciplines in action",
+        "display_title": "How Data Disciplines Work Together"
       },
       "open_graph": {
         "title": "How Data Disciplines Work Together",
@@ -198330,7 +198736,7 @@ window.atlasOffline = {
       "fields": [
         "blog_category",
         "sitemap_lastmod",
-        "seo.title",
+        "seo.display_title",
         "editorial.blog_excerpt"
       ],
       "max_keywords": 0,
@@ -198671,7 +199077,8 @@ window.atlasOffline = {
           "municipal dashboards",
           "STATEC"
         ],
-        "canonical_url": "https://www.data-science.lu/demos/business_intelligence/"
+        "canonical_url": "https://www.data-science.lu/demos/business_intelligence/",
+        "display_title": "BI Dashboard Publishing"
       },
       "open_graph": {
         "title": "BI Dashboard Publishing",
@@ -198867,7 +199274,8 @@ window.atlasOffline = {
           "clustering",
           "model evaluation"
         ],
-        "canonical_url": "https://www.data-science.lu/demos/machine_learning/"
+        "canonical_url": "https://www.data-science.lu/demos/machine_learning/",
+        "display_title": "ML Forecasting & Validation"
       },
       "open_graph": {
         "title": "ML Forecasting & Validation",
@@ -199072,7 +199480,8 @@ window.atlasOffline = {
           "visual analytics",
           "DuckDB-Wasm"
         ],
-        "canonical_url": "https://www.data-science.lu/demos/self-service-bi/"
+        "canonical_url": "https://www.data-science.lu/demos/self-service-bi/",
+        "display_title": "Data Exploration Tools"
       },
       "open_graph": {
         "title": "Data Exploration Tools",
@@ -199268,7 +199677,8 @@ window.atlasOffline = {
         "keywords": [
           "Linux in the browser",
           "WebAssembly"
-        ]
+        ],
+        "display_title": "Linux in the browser"
       },
       "open_graph": {
         "image_path": "png/linux_browser_demo_social.png",
@@ -199425,7 +199835,8 @@ window.atlasOffline = {
         "keywords": [
           "Docker Compose generator",
           "Docker"
-        ]
+        ],
+        "display_title": "Docker Compose generator"
       },
       "open_graph": {
         "image_path": "png/compose_generator_demo_social.png",
@@ -199581,7 +199992,8 @@ window.atlasOffline = {
         "keywords": [
           "Directional flow maps",
           "DataVisualisation"
-        ]
+        ],
+        "display_title": "Directional flow maps"
       },
       "open_graph": {
         "image_path": "png/directional_flows_demo_social.png",
@@ -199737,7 +200149,8 @@ window.atlasOffline = {
         "keywords": [
           "Cross-border commuting",
           "FlowMaps"
-        ]
+        ],
+        "display_title": "Cross-border commuting"
       },
       "open_graph": {
         "image_path": "png/commuting_map_demo_social.png",
@@ -199893,7 +200306,8 @@ window.atlasOffline = {
         "keywords": [
           "SQLRooms and browser analytics",
           "SQLRooms"
-        ]
+        ],
+        "display_title": "SQLRooms and browser analytics"
       },
       "open_graph": {
         "image_path": "png/sqlrooms_demo_social.png",
@@ -200054,7 +200468,8 @@ window.atlasOffline = {
           "STATEC",
           "2026"
         ],
-        "canonical_url": "https://www.data-science.lu/studies/luxembourg-population/"
+        "canonical_url": "https://www.data-science.lu/studies/luxembourg-population/",
+        "display_title": "Where is Luxembourg growing?"
       },
       "open_graph": {
         "title": "Where is Luxembourg growing?",
@@ -201699,7 +202114,7 @@ window.atlasOffline = {
   "source_previews": {
     "sample_data/clinic_benchmark.css": "* {\n  box-sizing: border-box\n}\n\n:root {\n  --ink: #122f43;\n  --muted: #496172;\n  --teal: #00756f;\n  --blue: #245690;\n  --orange: #a24619;\n  --rule: #d8e2e4;\n  --paper: #f4f7f6;\n  --tint: #e5f4f0;\n  --soft: #edf2f5\n}\n\nbody {\n  margin: 0;\n  color: var(--ink);\n  font: 16px/1.48 system-ui, sans-serif;\n  background: var(--paper);\n  font-variant-numeric: tabular-nums\n}\n\nheader {\n  background: var(--ink);\n  color: #fff\n}\n\nmain,\n.wrap {\n  width: min(1130px, 93%);\n  margin: auto\n}\n\n.wrap,\n.line,\n.legend,\n.controls {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap\n}\n\n.wrap,\n.line {\n  justify-content: space-between\n}\n\n.wrap {\n  padding: 14px 0\n}\n\n.brand {\n  font-weight: 750;\n  display: flex;\n  gap: 10px;\n  align-items: center\n}\n\n.logo {\n  width: 24px;\n  height: 20px;\n  display: inline-block;\n  background: linear-gradient(#66dac6, #66dac6) 0 100%/6px 40%, linear-gradient(#66dac6, #66dac6) 50% 100%/6px 100%, linear-gradient(#66dac6, #66dac6) 100% 100%/6px 70%;\n  background-repeat: no-repeat\n}\n\nheader small {\n  color: #c6e7e6;\n  font-weight: 600\n}\n\nh1,\nh2,\nh3,\np {\n  margin: 0\n}\n\nh1 {\n  font-size: clamp(28px, 4vw, 40px);\n  line-height: 1.13;\n  letter-spacing: -.037em;\n  margin: 28px 0 8px\n}\n\nh2 {\n  font-size: 20px;\n  letter-spacing: -.02em\n}\n\nh3 {\n  font-size: 17px\n}\n\np,\n.hint,\nfooter {\n  color: var(--muted)\n}\n\nsmall,\n.hint {\n  font-size: 13px\n}\n\na {\n  color: var(--blue);\n  text-underline-offset: 3px;\n  text-decoration-thickness: 1px\n}\n\na:hover {\n  text-decoration-thickness: 2px\n}\n\n:focus-visible {\n  outline: 3px solid #105cbe;\n  outline-offset: 3px\n}\n\nbutton,\nselect {\n  font: 600 14px/1.25 system-ui, sans-serif;\n  cursor: pointer;\n  background: white;\n  color: var(--ink);\n  border: 1px solid #adbec6;\n  border-radius: 7px;\n  min-height: 44px;\n  padding: 10px 14px\n}\n\nbutton:hover,\nselect:hover {\n  border-color: var(--teal);\n  color: var(--teal)\n}\n\n.controls {\n  justify-content: space-between;\n  margin: 22px 0 15px\n}\n\n.group {\n  display: flex;\n  gap: 3px;\n  background: #dfe9ea;\n  padding: 4px;\n  border-radius: 10px\n}\n\n.group button {\n  background: transparent;\n  border: 0;\n  min-width: 100px;\n  padding: 11px 8px\n}\n\n.group button[aria-pressed=true] {\n  background: var(--ink);\n  color: white\n}\n\n#layers button[aria-pressed=true] {\n  background: var(--teal)\n}\n\n.choice {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  font-size: 14px;\n  font-weight: 650\n}\n\n.panel {\n  padding: 23px;\n  background: white;\n  border: 1px solid var(--rule);\n  border-radius: 11px;\n  min-width: 0\n}\n\n.grid {\n  display: grid;\n  grid-template-columns: 2.22fr 1fr;\n  gap: 16px\n}\n\n.aside {\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  gap: 18px\n}\n\n.sub {\n  margin: 5px 0 0;\n  font-size: 14px\n}\n\n.tag {\n  font-size: 12px;\n  letter-spacing: .085em;\n  text-transform: uppercase;\n  font-weight: 750;\n  color: var(--teal);\n  margin-bottom: 5px\n}\n\n.stats {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 12px;\n  border-top: 1px solid var(--rule);\n  padding-top: 16px\n}\n\n.stats strong {\n  font-size: 25px;\n  line-height: 1.3;\n  letter-spacing: -.02em;\n  display: block\n}\n\n.stats span {\n  font-size: 13px;\n  color: var(--muted);\n  font-weight: 580\n}\n\n.note {\n  border-left: 3px solid var(--teal);\n  background: #eff8f5;\n  padding: 13px 15px;\n  border-radius: 2px 6px 6px 2px;\n  color: var(--ink);\n  font-size: 14px\n}\n\n.legend {\n  gap: 16px;\n  margin-top: 12px;\n  color: var(--muted);\n  font-size: 13px\n}\n\n.legend span {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px\n}\n\n.legend i {\n  width: 15px;\n  height: 9px;\n  background: var(--teal);\n  border-radius: 2px\n}\n\n.legend .compare {\n  background: var(--orange)\n}\n\n.focusparquet {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  cursor: pointer;\n  margin-left: auto;\n  color: var(--ink);\n  font-weight: 600;\n  min-height: 26px\n}\n\n.focusparquet input {\n  width: 17px;\n  height: 17px;\n  accent-color: var(--teal);\n  margin: 0\n}\n\n#plot {\n  --label: clamp(112px, 13vw, 162px);\n  --value: 100px;\n  display: grid;\n  grid-template-columns: var(--label) minmax(0, 1fr) var(--value);\n  align-items: center;\n  gap: 0 12px;\n  margin: 16px 0 0\n}\n\n#plot .axis {\n  grid-column: 2;\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n  color: var(--muted);\n  padding-bottom: 8px;\n  line-height: 1.2\n}\n\n#plot .axis span {\n  display: inline-block;\n  width: 0;\n  white-space: nowrap;\n  display: flex;\n  justify-content: center\n}\n\n#plot .name {\n  font-weight: 650;\n  font-size: 14px;\n  overflow-wrap: anywhere;\n  line-height: 1.18\n}\n\n.plotcell {\n  background: repeating-linear-gradient(to right, #e3ebeb 0px, #e3ebeb 1px, transparent 1px, transparent 25%);\n  border-right: 1px solid #e3ebeb;\n  border-left: 1px solid #acbdbe;\n  padding: 12px 0;\n  display: grid;\n  gap: 5px\n}\n\n.track {\n  height: 19px;\n  display: flex;\n  align-items: center\n}\n\n.bar {\n  height: 16px;\n  border-radius: 0 4px 4px 0;\n  background: var(--teal)\n}\n\n.bar.usr {\n  background: var(--orange)\n}\n\n.vals {\n  display: grid;\n  gap: 5px\n}\n\n.val {\n  font-size: 14px;\n  line-height: 19px;\n  text-align: right;\n  font-weight: 660;\n  color: var(--teal);\n  white-space: nowrap\n}\n\n.val.usr {\n  color: var(--orange)\n}\n\n#finding {\n  font-size: 14px;\n  color: var(--ink);\n  padding-top: 15px;\n  border-top: 1px solid var(--rule);\n  margin-top: 14px\n}\n\n#methods,\n#precise,\n#rawpanel {\n  margin-top: 16px\n}\n\n.tablewrap {\n  overflow-x: auto;\n  margin-top: 15px;\n  border-radius: 7px;\n  border: 1px solid var(--rule)\n}\n\ntable {\n  border-collapse: separate;\n  border-spacing: 0;\n  font-size: 14px;\n  text-align: right;\n  width: 100%;\n  white-space: nowrap\n}\n\nth,\ntd {\n  padding: 11px 12px;\n  border-bottom: 1px solid var(--rule)\n}\n\nthead th {\n  background: var(--soft);\n  font-size: 13px;\n  line-height: 1.25\n}\n\ntr>*:first-child {\n  text-align: left;\n  position: sticky;\n  left: 0;\n  background: #fff;\n  box-shadow: 1px 0 var(--rule)\n}\n\nthead tr>*:first-child {\n  background: var(--soft)\n}\n\ntbody tr:last-child>* {\n  border-bottom: 0\n}\n\ntd.pick,\nth.pick {\n  background: var(--tint);\n  font-weight: 670;\n  color: #075c55\n}\n\ntbody tr:hover>* {\n  background: #f2f8f6\n}\n\n.muted {\n  color: var(--muted);\n  font-size: 13px;\n  font-weight: 500;\n  display: block\n}\n\nsummary {\n  cursor: pointer;\n  font-weight: 700;\n  font-size: 17px\n}\n\nsummary:hover {\n  color: var(--teal)\n}\n\ndetails[open] summary {\n  margin-bottom: 12px\n}\n\n#rawpanel .line {\n  margin: 14px 0 0\n}\n\n.columns {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 22px;\n  margin-top: 16px\n}\n\n.columns h3 {\n  margin-bottom: 6px\n}\n\n.columns p {\n  font-size: 14px\n}\n\n.direct {\n  margin-top: 18px;\n  border-top: 1px solid var(--rule);\n  padding-top: 16px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  align-items: center;\n  justify-content: space-between\n}\n\n#status {\n  margin-top: 12px;\n  font-size: 14px\n}\n\n.danger {\n  color: #9e342b\n}\n\n#clear {\n  color: var(--orange)\n}\n\n.smallline {\n  color: var(--muted);\n  font-size: 14px;\n  line-height: 1.4;\n  margin-top: 4px\n}\n\nfooter {\n  padding: 20px 2px 32px;\n  font-size: 13px\n}\n\n[hidden] {\n  display: none !important\n}\n\n.only {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap\n}\n\n@media(max-width:910px) {\n  .grid {\n    grid-template-columns: 1fr\n  }\n\n  .aside {\n    display: grid;\n    grid-template-columns: 1.4fr 1fr;\n    align-items: center\n  }\n\n  .stats {\n    padding: 0 0 0 19px;\n    border: 0;\n    border-left: 1px solid var(--rule)\n  }\n\n  .note {\n    grid-column: 1/-1\n  }\n\n  .panel {\n    padding: 19px\n  }\n\n  .columns {\n    gap: 13px\n  }\n}\n\n@media(max-width:660px) {\n  body {\n    font-size: 15px\n  }\n\n  .panel {\n    padding: 16px\n  }\n\n  .group,\n  .controls .choice {\n    width: 100%\n  }\n\n  .group button {\n    flex: 1;\n    min-width: 0\n  }\n\n  .controls select {\n    flex: 1\n  }\n\n  .controls {\n    gap: 10px\n  }\n\n  .wrap {\n    gap: 5px;\n    padding: 13px 0\n  }\n\n  header small {\n    font-size: 12px\n  }\n\n  #plot {\n    grid-template-columns: 1fr 80px;\n    gap: 0 8px\n  }\n\n  .focusparquet {\n    margin-left: 0\n  }\n\n  #plot .axis {\n    grid-column: 1;\n    padding: 2px 0 0;\n    font-size: 11px\n  }\n\n  #plot .name {\n    grid-column: 1/-1;\n    font-size: 14px;\n    margin-top: 13px\n  }\n\n  .plotcell {\n    padding: 5px 0\n  }\n\n  .val {\n    font-size: 13px\n  }\n\n  .bar {\n    height: 15px\n  }\n\n  .columns,\n  .aside {\n    grid-template-columns: 1fr\n  }\n\n  .stats {\n    padding: 12px 0 0;\n    border-left: 0;\n    border-top: 1px solid var(--rule)\n  }\n\n  .legend {\n    font-size: 12px;\n    gap: 8px\n  }\n\n  .columns {\n    gap: 17px\n  }\n\n  .stats strong {\n    font-size: 23px\n  }\n\n  h1 {\n    margin-top: 21px\n  }\n\n  .tablewrap {\n    font-size: 13px\n  }\n\n  th,\n  td {\n    font-size: 13px;\n    padding: 10px\n  }\n\n  .choice select {\n    max-width: 100%;\n    min-width: 0\n  }\n\n  .choice {\n    max-width: 100%\n  }\n\n  th[scope=row] {\n    max-width: 140px;\n    white-space: normal;\n    overflow-wrap: anywhere\n  }\n\n  #rawpanel label {\n    flex-wrap: wrap\n  }\n\n  #rawpanel select {\n    max-width: 240px\n  }\n}\n\n@media print {\n  body {\n    background: white\n  }\n\n  header {\n    color: var(--ink);\n    background: white\n  }\n\n  .group button:not([aria-pressed=true]),\n  .direct,\n  #status,\n  #rawpanel {\n    display: none\n  }\n\n  .tablewrap {\n    overflow: visible\n  }\n\n  table,\n  th,\n  td,\n  thead th {\n    font-size: 10px;\n    padding: 4px\n  }\n\n  .grid {\n    grid-template-columns: 1fr\n  }\n\n  .panel {\n    break-inside: avoid\n  }\n\n  * {\n    print-color-adjust: exact\n  }\n}\n\n#units {\n  margin-top: 10px\n}\n\n.environment {\n  margin-top: 20px\n}\n\n.atlasEmbedded body{display:flow-root;background:white}\n.atlasEmbedded body>header,.atlasEmbedded main>h1{display:none}\n.atlasEmbedded main{max-width:none;padding:clamp(7px,1.3vw,16px);margin:0}\n.atlasEmbedded section{min-width:0;max-width:100%}\n.atlasEmbedded body{overflow-wrap:anywhere}\n@media(max-width:550px){.atlasEmbedded section{padding:10px}.atlasEmbedded body{font-size:14px}}\n",
     "sample_data/clinic_benchmark.html": "<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'\">\n<title>Clinic dashboard benchmark · The Data Atlas</title>\n<link rel=\"stylesheet\" href=\"clinic_benchmark.css\">\n</head>\n<body>\n<header><div class=\"wrap\"><span class=\"brand\"><i class=\"logo\" aria-hidden=\"true\"></i>The Data Atlas</span><small>Data publishing · Performance lab</small></div></header>\n<main>\n<h1>Clinic dashboard benchmark</h1>\n<p id=\"lead\"></p>\n<noscript>Enable JavaScript to explore the measurements or open clinic_benchmark_results.csv in a spreadsheet.</noscript>\n<section class=\"controls\" aria-label=\"Benchmark controls\">\n  <div class=\"group\" role=\"group\" id=\"layers\" aria-label=\"Measurement layer\">\n    <button type=\"button\" aria-pressed=\"true\" data-layer=\"browser\">Browser</button>\n    <button type=\"button\" aria-pressed=\"false\" data-layer=\"server\">Server</button>\n  </div>\n  <div class=\"group\" role=\"group\" aria-label=\"Dashboard action\">\n    <button type=\"button\" aria-pressed=\"true\" data-action=\"Open\">Open</button>\n    <button type=\"button\" aria-pressed=\"false\" data-action=\"Filter\">Filter</button>\n    <button type=\"button\" aria-pressed=\"false\" data-action=\"Drill\">Drill</button>\n  </div>\n  <label class=\"choice\">Measure <select id=\"metric\">\n    <option value=\"no_cache_ms\">No result cache · ms</option>\n    <option value=\"cached_ms\">Cached response · ms</option>\n    <option value=\"bytes\" hidden disabled>Source size · MB</option>\n    <option value=\"setup_ms\" hidden disabled>Source setup · ms</option>\n  </select></label>\n</section>\n<section class=\"grid\">\n <div class=\"panel\">\n  <h2 id=\"charttitle\"></h2>\n  <p id=\"subtitle\" class=\"sub\"></p>\n  <div class=\"legend\"><span><i></i>Original measurements</span><span id=\"localkey\" hidden><i class=\"compare\"></i>Local rerun</span><label class=\"focusparquet\"><input id=\"focus\" type=\"checkbox\">Compare Parquet only</label></div>\n  <div id=\"plot\" role=\"img\"></div>\n  <p id=\"finding\" aria-live=\"polite\"></p>\n </div>\n <aside class=\"panel aside\">\n  <div><div class=\"tag\" id=\"step\"></div><h2 id=\"task\"></h2><p id=\"actiontext\" class=\"sub\"></p></div>\n  <div class=\"stats\"><div><strong id=\"outrows\"></strong><span>rows returned</span></div><div><strong id=\"outsize\"></strong><span>JSON response</span></div></div>\n  <p class=\"note\" id=\"actionnote\"></p>\n </aside>\n</section>\n<details class=\"panel\" id=\"precise\"><summary>Show exact measurements</summary>\n  <div class=\"line\"><h2>Exact measurements</h2><label class=\"choice\" id=\"tablepick\" hidden>Dataset <select id=\"dataset\"><option value=\"0\">Original</option><option value=\"1\">Local rerun</option></select></label></div>\n  <p id=\"precision\" class=\"sub\"></p>\n  <div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Median measurements by source, scroll for all columns\"><table id=\"exact\"></table></div>\n  <p id=\"units\" class=\"hint\">1 millisecond = 1,000,000 nanoseconds. Source size uses decimal megabytes. Size and setup describe the whole source.</p>\n</details>\n<details class=\"panel\" id=\"rawpanel\"><summary>Inspect individual runs</summary>\n  <div class=\"line\"><p class=\"sub\" id=\"runinfo\"></p><label class=\"choice\">Source <select id=\"source\"></select></label></div>\n  <div class=\"tablewrap\" tabindex=\"0\" role=\"region\" aria-label=\"Individual run results\"><table id=\"raw\"></table></div>\n</details>\n<section id=\"methods\" class=\"panel\">\n  <h2>How to read the benchmark</h2>\n  <div class=\"columns\">\n   <div><h3>What the timer includes</h3><p>Opening the dashboard includes the connection. Filter and drill use an existing connection. Every uncached request measures the query and JSON encoding. The operating system or database may already have data in memory.</p></div>\n   <div><h3>What a cache hit means</h3><p>The server already holds the encoded answer. The server trial averages 100,000 in-process lookups per run. In the browser trial a hit still requires a local HTTP request, JSON decoding, chart updates and the two-frame wait.</p></div>\n   <div><h3>What a reader experiences</h3><p>The browser test runs on the same machine as the server. It excludes sign-in, remote network latency and loading the page itself. The two trials ran separately. Subtracting their timings cannot isolate rendering time.</p></div>\n  </div>\n  <details class=\"environment\"><summary>Data layout and test environment</summary>\n   <div class=\"columns\">\n    <div><h3>Three million visits</h3><p>We repeated 200 fictional visits 15,000 times and varied the waiting times while preserving the original means. Each request returned identical results across sources, including a 38-minute mean for April at clinic B.</p></div>\n    <div><h3>Storage choices</h3><p>Rows are ordered by clinic, month and visit ID. The unsorted Parquet control uses visit ID alone. Both Parquet files use Zstandard and 65,536-row groups. SQLite has a covering index on clinic, month, visit ID and wait time.</p></div>\n    <div><h3>One local machine</h3><p>Linux x86-64, Python 3.12.16, DuckDB 2.0.1 with one thread, SQLite 3.55.0 and Chromium 158. DuckDB also reads the text and Parquet files. Setup measures writes and index creation, excluding shared data generation and sorting.</p></div>\n   </div>\n  </details>\n  <div class=\"direct\">\n   <div><h3>Compare a local rerun</h3><p class=\"smallline\">Choose either results CSV from the same benchmark. The file stays on this device.</p></div>\n   <div class=\"line\"><button type=\"button\" id=\"load\">Choose a CSV</button><button type=\"button\" id=\"clear\" hidden>Remove rerun</button><input id=\"file\" type=\"file\" accept=\".csv,text/csv\" hidden></div>\n  </div>\n  <div id=\"status\" role=\"status\"></div>\n</section>\n<footer>Source · Synthetic clinic visits, Data-Science.lu. Download the original measurements for the <a id=\"webdownload\" download=\"clinic_browser_results.csv\" href=\"data:text/csv;base64,c291cmNlLGFjdGlvbixydW4sbm9fY2FjaGVfbXMsY2FjaGVkX21zClBhcnF1ZXQgdW5zb3J0ZWQsT3BlbiwxLDQ5LjgwMCwzMy4zMDAKUGFycXVldCB1bnNvcnRlZCxGaWx0ZXIsMSwzMy4yMDAsMzMuNTAwClBhcnF1ZXQgdW5zb3J0ZWQsRHJpbGwsMSwzMy4zMDAsMzMuNDAwCkNTVixPcGVuLDEsMzE2LjQwMCwzMy41MDAKQ1NWLEZpbHRlciwxLDI4My4zMDAsMzMuMzAwCkNTVixEcmlsbCwxLDMxOS45MDAsMzAuMTAwClBhcnF1ZXQsT3BlbiwxLDY2LjcwMCwzMy42MDAKUGFycXVldCxGaWx0ZXIsMSwzMy41MDAsMzUuNTAwClBhcnF1ZXQsRHJpbGwsMSwzMy41MDAsMzMuMDAwClNRTGl0ZSBTUUwsT3BlbiwxLDIxNi4yMDAsMzMuNDAwClNRTGl0ZSBTUUwsRmlsdGVyLDEsOTkuODAwLDMzLjcwMApTUUxpdGUgU1FMLERyaWxsLDEsMzIuOTAwLDMzLjIwMApEdWNrREIgU1FMLE9wZW4sMSw2Ni43MDAsMzMuMTAwCkR1Y2tEQiBTUUwsRmlsdGVyLDEsMzMuMjAwLDMzLjQwMApEdWNrREIgU1FMLERyaWxsLDEsMzMuMTAwLDMzLjMwMApKU09OIExpbmVzLE9wZW4sMSw0ODMuNDAwLDMzLjQwMApKU09OIExpbmVzLEZpbHRlciwxLDQ4My4yMDAsMzMuNDAwCkpTT04gTGluZXMsRHJpbGwsMSw0OTkuNzAwLDM1LjQwMApTUUxpdGUgU1FMLE9wZW4sMiwyMTYuOTAwLDMyLjkwMApTUUxpdGUgU1FMLEZpbHRlciwyLDExNy4wMDAsMzMuMTAwClNRTGl0ZSBTUUwsRHJpbGwsMiwzMy4yMDAsMzMuMzAwClBhcnF1ZXQsT3BlbiwyLDM1LjcwMCwzMS4xMDAKUGFycXVldCxGaWx0ZXIsMiwzMy40MDAsMzMuMjAwClBhcnF1ZXQsRHJpbGwsMiwzMy40MDAsMzMuMzAwCkpTT04gTGluZXMsT3BlbiwyLDUxNi42MDAsMzMuMzAwCkpTT04gTGluZXMsRmlsdGVyLDIsNTk5LjkwMCwzMy4zMDAKSlNPTiBMaW5lcyxEcmlsbCwyLDQ4My4zMDAsMzMuMzAwCkNTVixPcGVuLDIsNDQ5LjkwMCwzMy4yMDAKQ1NWLEZpbHRlciwyLDI5OS45MDAsMzMuNTAwCkNTVixEcmlsbCwyLDMzNi40MDAsMzAuODAwCkR1Y2tEQiBTUUwsT3BlbiwyLDY2LjIwMCwzMy4zMDAKRHVja0RCIFNRTCxGaWx0ZXIsMiwzMy40MDAsMzMuMzAwCkR1Y2tEQiBTUUwsRHJpbGwsMiwzMy4zMDAsMzMuMDAwClBhcnF1ZXQgdW5zb3J0ZWQsT3BlbiwyLDEwMi40MDAsMzMuNzAwClBhcnF1ZXQgdW5zb3J0ZWQsRmlsdGVyLDIsMzMuNjAwLDMzLjIwMApQYXJxdWV0IHVuc29ydGVkLERyaWxsLDIsMzEuMjAwLDMzLjIwMApKU09OIExpbmVzLE9wZW4sMyw0OTkuOTAwLDMzLjQwMApKU09OIExpbmVzLEZpbHRlciwzLDQ1MC4wMDAsMzMuNDAwCkpTT04gTGluZXMsRHJpbGwsMyw0ODMuMDAwLDMzLjQwMApTUUxpdGUgU1FMLE9wZW4sMywyODMuNzAwLDMzLjEwMApTUUxpdGUgU1FMLEZpbHRlciwzLDExNi40MDAsMzMuNTAwClNRTGl0ZSBTUUwsRHJpbGwsMywzMy4yMDAsMzMuMjAwCkR1Y2tEQiBTUUwsT3BlbiwzLDY2LjYwMCwzMy40MDAKRHVja0RCIFNRTCxGaWx0ZXIsMywzMy42MDAsMzMuMjAwCkR1Y2tEQiBTUUwsRHJpbGwsMywzMy40MDAsMzMuMTAwCkNTVixPcGVuLDMsMzQ5LjgwMCwzMy40MDAKQ1NWLEZpbHRlciwzLDMxNi42MDAsMzMuNDAwCkNTVixEcmlsbCwzLDMxNi44MDAsMzIuNjAwClBhcnF1ZXQsT3BlbiwzLDY2LjgwMCwzMy4yMDAKUGFycXVldCxGaWx0ZXIsMywzMy4zMDAsMzMuMzAwClBhcnF1ZXQsRHJpbGwsMyw0MC4xMDAsMjYuMjAwClBhcnF1ZXQgdW5zb3J0ZWQsT3BlbiwzLDY2LjYwMCwzMy4xMDAKUGFycXVldCB1bnNvcnRlZCxGaWx0ZXIsMywzMy41MDAsMzMuMzAwClBhcnF1ZXQgdW5zb3J0ZWQsRHJpbGwsMywzMy4yMDAsMzMuMjAwCkNTVixPcGVuLDQsMzUwLjAwMCwzMy4zMDAKQ1NWLEZpbHRlciw0LDMwMC4yMDAsMzMuMTAwCkNTVixEcmlsbCw0LDMzMy4zMDAsMzMuMzAwClBhcnF1ZXQgdW5zb3J0ZWQsT3Blbiw0LDY2LjcwMCwzMy4yMDAKUGFycXVldCB1bnNvcnRlZCxGaWx0ZXIsNCwzMy44MDAsMzIuODAwClBhcnF1ZXQgdW5zb3J0ZWQsRHJpbGwsNCwzMy41MDAsMzMuMzAwCkpTT04gTGluZXMsT3Blbiw0LDQ2Ni42MDAsMzMuNDAwCkpTT04gTGluZXMsRmlsdGVyLDQsNDY2LjQwMCwzMy4zMDAKSlNPTiBMaW5lcyxEcmlsbCw0LDQ4My4zMDAsMzMuNDAwCkR1Y2tEQiBTUUwsT3Blbiw0LDY2LjcwMCwzMy4zMDAKRHVja0RCIFNRTCxGaWx0ZXIsNCwzMy4zMDAsMzMuNDAwCkR1Y2tEQiBTUUwsRHJpbGwsNCwzMy4yMDAsMzMuMzAwClBhcnF1ZXQsT3Blbiw0LDY2LjcwMCwzMy40MDAKUGFycXVldCxGaWx0ZXIsNCwzMy41MDAsMzMuNDAwClBhcnF1ZXQsRHJpbGwsNCwzMy4zMDAsMzMuMjAwClNRTGl0ZSBTUUwsT3Blbiw0LDI1MC40MDAsMzIuOTAwClNRTGl0ZSBTUUwsRmlsdGVyLDQsMTAwLjMwMCwzMi45MDAKU1FMaXRlIFNRTCxEcmlsbCw0LDMzLjIwMCwzMy40MDAKSlNPTiBMaW5lcyxPcGVuLDUsNDUwLjAwMCwzMy44MDAKSlNPTiBMaW5lcyxGaWx0ZXIsNSw0NjYuNTAwLDMzLjQwMApKU09OIExpbmVzLERyaWxsLDUsNDk5LjkwMCwzMy40MDAKUGFycXVldCB1bnNvcnRlZCxPcGVuLDUsNjYuODAwLDMzLjIwMApQYXJxdWV0IHVuc29ydGVkLEZpbHRlciw1LDY2LjgwMCwzMy4zMDAKUGFycXVldCB1bnNvcnRlZCxEcmlsbCw1LDMzLjUwMCwzMy4zMDAKUGFycXVldCxPcGVuLDUsNjYuNjAwLDMzLjIwMApQYXJxdWV0LEZpbHRlciw1LDMzLjMwMCwzMy40MDAKUGFycXVldCxEcmlsbCw1LDMzLjEwMCwzMy4yMDAKU1FMaXRlIFNRTCxPcGVuLDUsMjE2LjQwMCwzMy41MDAKU1FMaXRlIFNRTCxGaWx0ZXIsNSwxMDAuMDAwLDMzLjQwMApTUUxpdGUgU1FMLERyaWxsLDUsMzMuNDAwLDMzLjEwMApDU1YsT3Blbiw1LDM4My4yMDAsMzMuMjAwCkNTVixGaWx0ZXIsNSwzMTYuNjAwLDMzLjMwMApDU1YsRHJpbGwsNSwzMTYuNTAwLDMzLjcwMApEdWNrREIgU1FMLE9wZW4sNSw2Ni42MDAsMzMuNDAwCkR1Y2tEQiBTUUwsRmlsdGVyLDUsMzMuMDAwLDMzLjIwMApEdWNrREIgU1FMLERyaWxsLDUsMzMuNDAwLDMzLjIwMAo=\">browser (CSV)</a> or <a id=\"download\" download=\"clinic_benchmark_results.csv\" href=\"data:text/csv;base64,c291cmNlLGFjdGlvbixyb3dzLGJ5dGVzLHNldHVwX21zLHJ1bixub19jYWNoZV9tcyxjYWNoZWRfbXMscmVzdWx0X3Jvd3MscmVzcG9uc2VfYnl0ZXMNClBhcnF1ZXQgdW5zb3J0ZWQsT3BlbiwzMDAwMDAwLDgyMDU5NzEsMjM0LjIyNiwxLDM3LjYzMDIwOSwzLjE1MDdlLTA1LDQsNzQNClBhcnF1ZXQgdW5zb3J0ZWQsRmlsdGVyLDMwMDAwMDAsODIwNTk3MSwyMzQuMjI2LDEsMTguMzI1NjE0LDIuNzA2NmUtMDUsNSw4MQ0KUGFycXVldCB1bnNvcnRlZCxEcmlsbCwzMDAwMDAwLDgyMDU5NzEsMjM0LjIyNiwxLDQuODM2MTI3LDIuOTU3ZS0wNSwyMCwxODENCkNTVixPcGVuLDMwMDAwMDAsNDM4NTI5MjcsNTE3LjI2LDEsNDIzLjQ4ODM0MywyLjk2NDFlLTA1LDQsNzQNCkNTVixGaWx0ZXIsMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsMSwyNzMuMTUxNzU4LDIuNjQ3MmUtMDUsNSw4MQ0KQ1NWLERyaWxsLDMwMDAwMDAsNDM4NTI5MjcsNTE3LjI2LDEsMjgwLjA5NzgzOSwyLjcyNTRlLTA1LDIwLDE4MQ0KUGFycXVldCxPcGVuLDMwMDAwMDAsOTM0Njg3NywyMjguNTE4LDEsMjUuNjgyNDYsMi42NjM3ZS0wNSw0LDc0DQpQYXJxdWV0LEZpbHRlciwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwxLDcuMjIyNTEyLDIuODIwN2UtMDUsNSw4MQ0KUGFycXVldCxEcmlsbCwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwxLDQuOTU3MTkxLDIuODMzNGUtMDUsMjAsMTgxDQpTUUxpdGUgU1FMLE9wZW4sMzAwMDAwMCwxMDUxMjM4NDAsNDE2MC45MTYsMSwxODcuMjE4MDMzLDIuODYyM2UtMDUsNCw3NA0KU1FMaXRlIFNRTCxGaWx0ZXIsMzAwMDAwMCwxMDUxMjM4NDAsNDE2MC45MTYsMSw4Mi43MDc4ODIsMi43NDY0ZS0wNSw1LDgxDQpTUUxpdGUgU1FMLERyaWxsLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDEsMC4xMTgxNCwyLjg1ZS0wNSwyMCwxODENCkR1Y2tEQiBTUUwsT3BlbiwzMDAwMDAwLDY1NjU4ODgsNDA1LjI3NywxLDI1Ljc0NDUwNCwzLjAyMDVlLTA1LDQsNzQNCkR1Y2tEQiBTUUwsRmlsdGVyLDMwMDAwMDAsNjU2NTg4OCw0MDUuMjc3LDEsNS4zMjA1NTQsMi42NTM0ZS0wNSw1LDgxDQpEdWNrREIgU1FMLERyaWxsLDMwMDAwMDAsNjU2NTg4OCw0MDUuMjc3LDEsMi41NTI5NjksMy4wMDI5ZS0wNSwyMCwxODENCkpTT04gTGluZXMsT3BlbiwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDEsNDcwLjg1NjY5NiwyLjc4MDdlLTA1LDQsNzQNCkpTT04gTGluZXMsRmlsdGVyLDMwMDAwMDAsMTcyODUyODk2LDYwMi4wOTcsMSw1NjAuNDQ3OTkyLDIuNzEwOWUtMDUsNSw4MQ0KSlNPTiBMaW5lcyxEcmlsbCwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDEsNDQ0LjM0OTU4NSwyLjgwNjNlLTA1LDIwLDE4MQ0KU1FMaXRlIFNRTCxPcGVuLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDIsMTg5Ljk3MzM5NSwyLjc1NTRlLTA1LDQsNzQNClNRTGl0ZSBTUUwsRmlsdGVyLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDIsODIuNjE4OTA4LDIuODY3N2UtMDUsNSw4MQ0KU1FMaXRlIFNRTCxEcmlsbCwzMDAwMDAwLDEwNTEyMzg0MCw0MTYwLjkxNiwyLDAuMTQ2MDg5LDIuNzgwNWUtMDUsMjAsMTgxDQpQYXJxdWV0LE9wZW4sMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsMiwyNy4zNzQ5NTgsMi45ODI0ZS0wNSw0LDc0DQpQYXJxdWV0LEZpbHRlciwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwyLDcuNzQ0NDQ4LDMuNDU1MWUtMDUsNSw4MQ0KUGFycXVldCxEcmlsbCwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwyLDUuMjI3NDEyLDMuMzMxOGUtMDUsMjAsMTgxDQpKU09OIExpbmVzLE9wZW4sMzAwMDAwMCwxNzI4NTI4OTYsNjAyLjA5NywyLDQzNy40MzExMTEsMi42ODVlLTA1LDQsNzQNCkpTT04gTGluZXMsRmlsdGVyLDMwMDAwMDAsMTcyODUyODk2LDYwMi4wOTcsMiw0MDguNzYxNTEyLDIuNjc1OGUtMDUsNSw4MQ0KSlNPTiBMaW5lcyxEcmlsbCwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDIsNDg4LjYyNjIxNiwyLjY3NjllLTA1LDIwLDE4MQ0KQ1NWLE9wZW4sMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsMiwyOTYuNjA5MDI1LDIuNjk3NWUtMDUsNCw3NA0KQ1NWLEZpbHRlciwzMDAwMDAwLDQzODUyOTI3LDUxNy4yNiwyLDI3OS4xMzU3NDEsMy4wNjgxZS0wNSw1LDgxDQpDU1YsRHJpbGwsMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsMiwyOTcuNTY3OTc0LDIuNjg2N2UtMDUsMjAsMTgxDQpEdWNrREIgU1FMLE9wZW4sMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsMiwyNC4xOTkzNjYsMi44Njk1ZS0wNSw0LDc0DQpEdWNrREIgU1FMLEZpbHRlciwzMDAwMDAwLDY1NjU4ODgsNDA1LjI3NywyLDUuMzE1NjU3LDIuOTM5N2UtMDUsNSw4MQ0KRHVja0RCIFNRTCxEcmlsbCwzMDAwMDAwLDY1NjU4ODgsNDA1LjI3NywyLDIuMjMzOTI5LDIuNzI2OGUtMDUsMjAsMTgxDQpQYXJxdWV0IHVuc29ydGVkLE9wZW4sMzAwMDAwMCw4MjA1OTcxLDIzNC4yMjYsMiwyOS43NzE4MDQsMi43OGUtMDUsNCw3NA0KUGFycXVldCB1bnNvcnRlZCxGaWx0ZXIsMzAwMDAwMCw4MjA1OTcxLDIzNC4yMjYsMiwxNi41NzM5MDUsMy4wMjA4ZS0wNSw1LDgxDQpQYXJxdWV0IHVuc29ydGVkLERyaWxsLDMwMDAwMDAsODIwNTk3MSwyMzQuMjI2LDIsNC41ODQzMDUsMi45MDk2ZS0wNSwyMCwxODENCkpTT04gTGluZXMsT3BlbiwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDMsNDM3LjM4NjA2MSwyLjg5ODhlLTA1LDQsNzQNCkpTT04gTGluZXMsRmlsdGVyLDMwMDAwMDAsMTcyODUyODk2LDYwMi4wOTcsMyw0OTIuNTYyMjc1LDIuNzQ0MmUtMDUsNSw4MQ0KSlNPTiBMaW5lcyxEcmlsbCwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDMsNDY5LjAzNTA1LDIuNjMzNWUtMDUsMjAsMTgxDQpTUUxpdGUgU1FMLE9wZW4sMzAwMDAwMCwxMDUxMjM4NDAsNDE2MC45MTYsMywxODcuMTA5MjY0LDIuNjYyZS0wNSw0LDc0DQpTUUxpdGUgU1FMLEZpbHRlciwzMDAwMDAwLDEwNTEyMzg0MCw0MTYwLjkxNiwzLDc4LjM1OTM4NSwyLjc3MjRlLTA1LDUsODENClNRTGl0ZSBTUUwsRHJpbGwsMzAwMDAwMCwxMDUxMjM4NDAsNDE2MC45MTYsMywwLjEyMTU1NCwyLjY1NzdlLTA1LDIwLDE4MQ0KRHVja0RCIFNRTCxPcGVuLDMwMDAwMDAsNjU2NTg4OCw0MDUuMjc3LDMsMjQuODI3NjMzLDIuNzA5NWUtMDUsNCw3NA0KRHVja0RCIFNRTCxGaWx0ZXIsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsMyw1LjI2MjgyNiwyLjY4MDFlLTA1LDUsODENCkR1Y2tEQiBTUUwsRHJpbGwsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsMywyLjU4NzcwNywyLjcxMjRlLTA1LDIwLDE4MQ0KQ1NWLE9wZW4sMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsMywyOTUuODQzNTExLDIuODk4OGUtMDUsNCw3NA0KQ1NWLEZpbHRlciwzMDAwMDAwLDQzODUyOTI3LDUxNy4yNiwzLDI1MS4yOTQyMTQsMi43MjYyZS0wNSw1LDgxDQpDU1YsRHJpbGwsMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsMywyNzcuNTUwODkxLDIuNjg4MmUtMDUsMjAsMTgxDQpQYXJxdWV0LE9wZW4sMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsMywyNS40ODUyNjMsMy4wNTMyZS0wNSw0LDc0DQpQYXJxdWV0LEZpbHRlciwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwzLDYuODc1NTE5LDMuMTY5NmUtMDUsNSw4MQ0KUGFycXVldCxEcmlsbCwzMDAwMDAwLDkzNDY4NzcsMjI4LjUxOCwzLDUuOTA5ODQyLDIuNzUzZS0wNSwyMCwxODENClBhcnF1ZXQgdW5zb3J0ZWQsT3BlbiwzMDAwMDAwLDgyMDU5NzEsMjM0LjIyNiwzLDMwLjM1MTM2NywyLjk0NzhlLTA1LDQsNzQNClBhcnF1ZXQgdW5zb3J0ZWQsRmlsdGVyLDMwMDAwMDAsODIwNTk3MSwyMzQuMjI2LDMsMTYuNzgwOTIsMi45ODIzZS0wNSw1LDgxDQpQYXJxdWV0IHVuc29ydGVkLERyaWxsLDMwMDAwMDAsODIwNTk3MSwyMzQuMjI2LDMsMy44NzExNTksMi43MTg5ZS0wNSwyMCwxODENCkNTVixPcGVuLDMwMDAwMDAsNDM4NTI5MjcsNTE3LjI2LDQsMzg1Ljk1MjcyMSwyLjkzMTRlLTA1LDQsNzQNCkNTVixGaWx0ZXIsMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsNCwyNjQuNjQ3NjA5LDMuMTU5NmUtMDUsNSw4MQ0KQ1NWLERyaWxsLDMwMDAwMDAsNDM4NTI5MjcsNTE3LjI2LDQsMjkwLjk1MjU3LDIuODAzNmUtMDUsMjAsMTgxDQpQYXJxdWV0IHVuc29ydGVkLE9wZW4sMzAwMDAwMCw4MjA1OTcxLDIzNC4yMjYsNCwzNS4wNDcyMiwyLjk0NzJlLTA1LDQsNzQNClBhcnF1ZXQgdW5zb3J0ZWQsRmlsdGVyLDMwMDAwMDAsODIwNTk3MSwyMzQuMjI2LDQsMTcuMjgzMTA0LDIuODk1NGUtMDUsNSw4MQ0KUGFycXVldCB1bnNvcnRlZCxEcmlsbCwzMDAwMDAwLDgyMDU5NzEsMjM0LjIyNiw0LDQuOTI0ODAzLDIuODI4M2UtMDUsMjAsMTgxDQpKU09OIExpbmVzLE9wZW4sMzAwMDAwMCwxNzI4NTI4OTYsNjAyLjA5Nyw0LDQ0OC45MzYzODgsMi45MjY3ZS0wNSw0LDc0DQpKU09OIExpbmVzLEZpbHRlciwzMDAwMDAwLDE3Mjg1Mjg5Niw2MDIuMDk3LDQsNDM0LjY5ODQ3NywyLjg0MTdlLTA1LDUsODENCkpTT04gTGluZXMsRHJpbGwsMzAwMDAwMCwxNzI4NTI4OTYsNjAyLjA5Nyw0LDY2Ny45NDI2NTQsMi43NTIyZS0wNSwyMCwxODENCkR1Y2tEQiBTUUwsT3BlbiwzMDAwMDAwLDY1NjU4ODgsNDA1LjI3Nyw0LDQ3Ljc1MDY1LDMuNDY3OGUtMDUsNCw3NA0KRHVja0RCIFNRTCxGaWx0ZXIsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsNCw4Ljg4OTkyMiwzLjY0ODFlLTA1LDUsODENCkR1Y2tEQiBTUUwsRHJpbGwsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsNCw0LjYyMjY0NCw0Ljk5NzNlLTA1LDIwLDE4MQ0KUGFycXVldCxPcGVuLDMwMDAwMDAsOTM0Njg3NywyMjguNTE4LDQsMzEuODQ0MDg1LDMuOTE1NmUtMDUsNCw3NA0KUGFycXVldCxGaWx0ZXIsMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsNCw4LjA4Njc2NywzLjE1MzVlLTA1LDUsODENClBhcnF1ZXQsRHJpbGwsMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsNCw2LjU1OTk3NiwyLjk5MzZlLTA1LDIwLDE4MQ0KU1FMaXRlIFNRTCxPcGVuLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDQsMjAyLjg0NDAzNCwzLjIwODJlLTA1LDQsNzQNClNRTGl0ZSBTUUwsRmlsdGVyLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDQsOTEuMjc0NDYyLDMuMjY0NGUtMDUsNSw4MQ0KU1FMaXRlIFNRTCxEcmlsbCwzMDAwMDAwLDEwNTEyMzg0MCw0MTYwLjkxNiw0LDAuMTI1MDgsMi45NzFlLTA1LDIwLDE4MQ0KSlNPTiBMaW5lcyxPcGVuLDMwMDAwMDAsMTcyODUyODk2LDYwMi4wOTcsNSw0NzUuMTgxNTEyLDIuNjcxNGUtMDUsNCw3NA0KSlNPTiBMaW5lcyxGaWx0ZXIsMzAwMDAwMCwxNzI4NTI4OTYsNjAyLjA5Nyw1LDQ3Mi4zMjQyOTksNC42Mzc0ZS0wNSw1LDgxDQpKU09OIExpbmVzLERyaWxsLDMwMDAwMDAsMTcyODUyODk2LDYwMi4wOTcsNSw1MjIuNTA1OTI3LDIuNzU4OWUtMDUsMjAsMTgxDQpQYXJxdWV0IHVuc29ydGVkLE9wZW4sMzAwMDAwMCw4MjA1OTcxLDIzNC4yMjYsNSwzNi4wODAyNjgsMi44MzMzZS0wNSw0LDc0DQpQYXJxdWV0IHVuc29ydGVkLEZpbHRlciwzMDAwMDAwLDgyMDU5NzEsMjM0LjIyNiw1LDE3LjMzODg4NywyLjkzMTNlLTA1LDUsODENClBhcnF1ZXQgdW5zb3J0ZWQsRHJpbGwsMzAwMDAwMCw4MjA1OTcxLDIzNC4yMjYsNSw0LjU4NDQ5MiwyLjc2ODZlLTA1LDIwLDE4MQ0KUGFycXVldCxPcGVuLDMwMDAwMDAsOTM0Njg3NywyMjguNTE4LDUsMjQuNDgyODMyLDIuODQ5MmUtMDUsNCw3NA0KUGFycXVldCxGaWx0ZXIsMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsNSw3LjE1Nzc3NSwyLjczNzdlLTA1LDUsODENClBhcnF1ZXQsRHJpbGwsMzAwMDAwMCw5MzQ2ODc3LDIyOC41MTgsNSw0Ljc2OTUwMywzLjIzOTllLTA1LDIwLDE4MQ0KU1FMaXRlIFNRTCxPcGVuLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDUsMTg4LjkyNzMzNywyLjc2OTRlLTA1LDQsNzQNClNRTGl0ZSBTUUwsRmlsdGVyLDMwMDAwMDAsMTA1MTIzODQwLDQxNjAuOTE2LDUsODUuNDg2NDAyLDIuNzA0OWUtMDUsNSw4MQ0KU1FMaXRlIFNRTCxEcmlsbCwzMDAwMDAwLDEwNTEyMzg0MCw0MTYwLjkxNiw1LDAuMTE0ODM1LDIuNjY5NmUtMDUsMjAsMTgxDQpDU1YsT3BlbiwzMDAwMDAwLDQzODUyOTI3LDUxNy4yNiw1LDQ0My44MTI0NTgsMi42NTkyZS0wNSw0LDc0DQpDU1YsRmlsdGVyLDMwMDAwMDAsNDM4NTI5MjcsNTE3LjI2LDUsMjYyLjU3MTA4NCwyLjcyZS0wNSw1LDgxDQpDU1YsRHJpbGwsMzAwMDAwMCw0Mzg1MjkyNyw1MTcuMjYsNSwyOTQuMTQ4NDgsMi42OTdlLTA1LDIwLDE4MQ0KRHVja0RCIFNRTCxPcGVuLDMwMDAwMDAsNjU2NTg4OCw0MDUuMjc3LDUsMjUuNjI0NTA4LDMuMDM4NWUtMDUsNCw3NA0KRHVja0RCIFNRTCxGaWx0ZXIsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsNSw1LjY0MzcwMywyLjk4MjVlLTA1LDUsODENCkR1Y2tEQiBTUUwsRHJpbGwsMzAwMDAwMCw2NTY1ODg4LDQwNS4yNzcsNSwyLjMyMDMzOCwyLjgzNGUtMDUsMjAsMTgxDQo=\">server (CSV)</a>. All charts and source measurements are included in this file.</footer>\n</main>\n<script src=\"clinic_benchmark.js\"></script>\n</body>\n</html>\n",
-    "sample_data/clinic_benchmark.js": "'use strict';\nconst $ = (id) => document.getElementById(id);\nconst fmt = (n, d = 12) => n.toLocaleString('en-GB', {\n  maximumFractionDigits: d\n});\nconst short = (n) =>\n  n === 0 ? '0' : n.toLocaleString('en-GB', {\n    maximumSignificantDigits: 4\n  });\nconst serverFields =\n  'source,action,rows,bytes,setup_ms,run,no_cache_ms,cached_ms,result_rows,response_bytes'.split(\n    ',',\n  );\nconst tasks = {\n  Open: [\n    'Clinic overview',\n    'Show the mean waiting time and number of visits for each of the four clinics.',\n    'Time the first request separately. It includes the cost of opening a connection, even if the operating system already holds the data in memory.',\n  ],\n  Filter: [\n    'Clinic B by month',\n    'Select clinic B and group its visits by month. Return visit counts and mean waits for the five months.',\n    'A small response can still require a large scan. Compare the time here with the time to open all four clinics.',\n  ],\n  Drill: [\n    'April visit details',\n    'Open 20 April visits at clinic B, ordered by visit ID. The result is a page of records for inspection.',\n    'A selective lookup and a full summary can favour different storage layouts. Check how the ranking changes from Open to Drill.',\n  ],\n};\nconst options = {\n  no_cache_ms: [\n    'Server time',\n    'ms',\n    1,\n    'Median query and encoding time without a saved answer. Shorter bars are faster.',\n  ],\n  cached_ms: [\n    'Result cache lookup',\n    'ns',\n    1000000,\n    'Median time per lookup of an encoded answer. Each run averages a batch of hits.',\n  ],\n  bytes: [\n    'Stored source size',\n    'MB',\n    1 / 1000000,\n    'Size on disk, including the structures in each file. The action does not change this measure.',\n  ],\n  setup_ms: [\n    'Source setup time',\n    'ms',\n    1,\n    'Time to prepare the stored source. This cost is separate from dashboard requests.',\n  ],\n};\n\nfunction make(tag, content, cls) {\n  const node = document.createElement(tag);\n  if (content !== undefined) node.textContent = content;\n  if (cls) node.className = cls;\n  return node;\n}\n\nfunction parse(text) {\n  const browserFields = ['source', 'action', 'run', 'no_cache_ms', 'cached_ms'];\n  const rows = [];\n  let row = [],\n    field = '',\n    q = false;\n  text = text.replace(/^\\uFEFF/, '') + '\\n';\n  for (let i = 0; i < text.length; i++) {\n    const c = text[i];\n    if (c === '\"') {\n      if (q && text[i + 1] === '\"') {\n        field += '\"';\n        i++;\n      } else q = !q;\n    } else if (!q && c === ',') {\n      row.push(field.trim());\n      field = '';\n    } else if (!q && (c === '\\n' || c === '\\r')) {\n      row.push(field.trim());\n      if (row.some(Boolean)) rows.push(row);\n      row = [];\n      field = '';\n    } else field += c;\n  }\n  if (q || rows.length < 2)\n    throw Error('Choose a complete results CSV with a header and measurements.');\n  const header = rows.shift(),\n    web = !header.includes('rows') && header.length === browserFields.length,\n    fields = web ? browserFields : serverFields,\n    idx = fields.map((k) => header.indexOf(k));\n  if (idx.includes(-1))\n    throw Error('Missing columns. Use the same header as the original results CSV.');\n  const sources = new Map(),\n    counts = new Set(),\n    sizes = new Set();\n  for (const arr of rows) {\n    const rec = {};\n    fields.forEach((f, i) => {\n      const x = arr[idx[i]];\n      if (!x || arr.length !== header.length)\n        throw Error('A row is incomplete or has a different number of fields.');\n      if (i < 2) rec[f] = x;\n      else {\n        const n = Number(x);\n        if (\n          !Number.isFinite(n) ||\n          n < 0 ||\n          (!f.endsWith('_ms') && !Number.isSafeInteger(n))\n        )\n          throw Error('Invalid numeric value in ' + f + '.');\n        rec[f] = n;\n      }\n    });\n    if (web) rec.rows = 3000000;\n    if (!Object.hasOwn(tasks, rec.action) || rec.source.length > 64 || !rec.rows)\n      throw Error('Check the action, source name and row count.');\n    if (!sources.has(rec.source))\n      sources.set(rec.source, {\n        Open: [],\n        Filter: [],\n        Drill: []\n      });\n    const list = sources.get(rec.source)[rec.action];\n    if (list.some((v) => v.run === rec.run))\n      throw Error('Each source and action must have unique run numbers.');\n    list.push(rec);\n    sizes.add(rec.rows);\n  }\n  if (sources.size > 40 || sizes.size !== 1)\n    throw Error('Use up to 40 sources with the same input row count.');\n  for (const v of sources.values())\n    for (const k of Object.keys(tasks)) {\n      counts.add(v[k].length);\n      v[k].sort((a, b) => a.run - b.run);\n    }\n  if (counts.size !== 1 || counts.has(0))\n    throw Error('Include equally many runs of Open, Filter and Drill for every source.');\n  return {\n    sources,\n    n: Array.from(counts)[0],\n    size: Array.from(sizes)[0],\n    scope: web ? 'browser' : 'server',\n  };\n}\n\nfunction median(rows, column) {\n  const values = [];\n  for (const row of rows) values.push(row[column]);\n  values.sort(function ascending(a, b) {\n    return a - b;\n  });\n  const middle = Math.floor(values.length / 2);\n  if (values.length % 2 === 1) return values[middle];\n  return (values[middle - 1] + values[middle]) / 2;\n}\nconst embedded = (id) =>\n  parse(\n    new TextDecoder().decode(\n      Uint8Array.from(atob($(id).href.split(',')[1]), (c) => c.charCodeAt(0)),\n    ),\n  );\nconst baselines = {\n  browser: embedded('webdownload'),\n  server: embedded('download')\n};\nconst comparisons = {\n  browser: null,\n  server: null\n};\nconst browserOptions = {\n  no_cache_ms: [\n    'Browser response',\n    'ms',\n    1,\n    'Median time for a query, local HTTP transfer, JSON decoding, a table and bars, then two animation frames.',\n  ],\n  cached_ms: [\n    'Browser response with cached data',\n    'ms',\n    1,\n    'The server reuses the result. The browser still requests, decodes and displays it.',\n  ],\n};\nlet layer = 'browser',\n  original = baselines.browser,\n  rerun = null,\n  action = 'Open';\n\nfunction setLayer(name) {\n  layer = name;\n  original = baselines[name];\n  rerun = comparisons[layer];\n  $('dataset').value = rerun ? '1' : '0';\n  document\n    .querySelectorAll('[data-layer]')\n    .forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.layer === layer)));\n  const web = layer === 'browser',\n    m = $('metric');\n  if (web && !Object.hasOwn(browserOptions, m.value)) m.value = 'no_cache_ms';\n  m.options[1].text = web ? 'Cached response · ms' : 'Cache lookup · ns';\n  for (const item of [m.options[2], m.options[3]]) {\n    item.hidden = web;\n    item.disabled = web;\n  }\n  $('units').textContent = web ?\n    'Both browser measurements include two animation frames. The original server trial ran separately.' :\n    '1 ms = 1,000,000 ns. Select Cache lookup for nanoseconds. The table retains milliseconds from the CSV. Size and setup describe the whole source.';\n  $('status').className = '';\n  $('status').textContent = rerun ?\n    rerun.filename +\n    ' · ' +\n    rerun.sources.size +\n    ' sources, ' +\n    rerun.n +\n    ' runs per action. The orange bars above show this rerun. Check that the input and query definitions match.' :\n    '';\n  refresh();\n}\n\nfunction active() {\n  return rerun && $('dataset').value === '1' ? rerun : original;\n}\n\nfunction list(dataset, metric) {\n  const results = [];\n  for (const [name, trials] of dataset.sources) {\n    const rows = trials[action];\n    results.push({\n      name,\n      value: median(rows, metric),\n      rows\n    });\n  }\n\n  function fastestFirst(a, b) {\n    if (a.value === b.value) return a.name.localeCompare(b.name);\n    return a.value - b.value;\n  }\n  return results.sort(fastestFirst);\n}\n\nfunction ceiling(n) {\n  if (!n) return 1;\n  const order = Math.pow(10, Math.floor(Math.log10(n)));\n  return [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 5, 6, 8, 10].find((x) => x * order >= n) * order;\n}\n\nfunction range(rows, column) {\n  let low = Infinity;\n  let high = -Infinity;\n  for (const row of rows) {\n    low = Math.min(low, row[column]);\n    high = Math.max(high, row[column]);\n  }\n  if (low === high) return fmt(low);\n  return fmt(low) + '–' + fmt(high);\n}\n\nfunction updateChart() {\n  const web = layer === 'browser',\n    k = $('metric').value,\n    [label, u, factor, sub] = (web ? browserOptions : options)[k];\n  const focus = $('focus').checked;\n  const series = [original];\n  if (rerun) series.push(rerun);\n  const items = [];\n  const names = [];\n  let largest = 0;\n  for (const dataset of series) {\n    const visible = [];\n    for (const entry of list(dataset, k)) {\n      if (focus && entry.name !== 'Parquet' && entry.name !== 'Parquet unsorted') continue;\n      visible.push(entry);\n      if (!names.includes(entry.name)) names.push(entry.name);\n      largest = Math.max(largest, entry.value * factor);\n    }\n    items.push(visible);\n  }\n  const max = ceiling(largest);\n  $('charttitle').textContent = (focus ? 'Parquet · ' : '') + label + ' (' + u + ')';\n  $('subtitle').textContent = sub;\n  $('lead').textContent =\n    fmt(original.size) +\n    ' synthetic visits · ' +\n    original.sources.size +\n    ' sources · ' +\n    original.n +\n    ' runs per action. Select an action to compare the same request across sources.';\n  const [title, desc, tip] = tasks[action];\n  $('step').textContent = 'Original workload · ' + action;\n  $('task').textContent = title;\n  $('actiontext').textContent = desc;\n  const group = list(baselines.server, 'no_cache_ms').flatMap((e) => e.rows);\n  $('outrows').textContent = range(group, 'result_rows');\n  $('outsize').textContent = range(group, 'response_bytes') + ' B';\n  $('actionnote').textContent = web ?\n    'Waiting for two animation frames creates an apparent floor near 33 ms on this machine. ' +\n    (action === 'Open' ?\n      'Open measures the first data view after the page loads.' :\n      'Treat differences of a few tenths of a millisecond near that floor with caution.') :\n    tip;\n  const plot = $('plot');\n  plot.replaceChildren();\n  let aria = label + ' for ' + action + '. ' + u + '. ';\n  const axis = make('div', undefined, 'axis');\n  for (let i = 0; i <= 4; i++) axis.append(make('span', short((max * i) / 4)));\n  plot.append(axis, make('span'));\n  for (const name of names) {\n    const grid = make('div', undefined, 'plotcell'),\n      vals = make('div', undefined, 'vals');\n    let txt = name + '. ';\n    items.forEach((a, i) => {\n      const x = a.find((e) => e.name === name);\n      const slot = make('div', undefined, 'track'),\n        v = x ? x.value * factor : null;\n      const bar = make('div', undefined, 'bar' + (i ? ' usr' : ''));\n      if (v !== null) bar.style.width = (100 * v) / max + '%';\n      const val = make('div', v === null ? '—' : short(v), 'val' + (i ? ' usr' : ''));\n      txt +=\n        (i ? 'Rerun ' : 'Original ') +\n        (v === null ? 'unavailable' : fmt(v) + ' ' + u) +\n        '. ';\n      slot.append(bar);\n      grid.append(slot);\n      vals.append(val);\n    });\n    aria += txt;\n    grid.title = txt;\n    vals.title = txt;\n    plot.append(make('div', name, 'name'), grid, vals);\n  }\n  plot.setAttribute('aria-label', aria);\n  const first = items[0][0],\n    last = items[0].at(-1);\n  let msg =\n    first.name +\n    ' recorded the lowest original ' +\n    label.toLowerCase() +\n    ' at ' +\n    short(first.value * factor) +\n    ' ' +\n    u +\n    '.';\n  if (web && k === 'cached_ms')\n    msg =\n    'The browser medians cluster near the two-frame wait. Switch to Server to isolate the cache lookup in nanoseconds.';\n  else if (web && k === 'no_cache_ms' && !focus) {\n    const value = (n) => items[0].find((x) => x.name === n)?.value;\n    msg =\n      action === 'Open' ?\n      'The first view took ' +\n      short(value('Parquet')) +\n      ' ms with Parquet and ' +\n      short(value('CSV')) +\n      ' ms with CSV. Compare the next two actions before choosing a storage format.' :\n      action === 'Filter' ?\n      'The two Parquet layouts look similar in the browser. Switch to Server to see the effect of clustering rows by clinic and month.' :\n      'Several sources reach the two-frame floor. Switch to Server to see how quickly the SQLite index can locate 20 visits.';\n  } else if (k === 'cached_ms')\n    msg =\n    'A hit reuses the saved response. The source engine does no query work during this lookup.';\n  else if (k === 'bytes')\n    msg =\n    'Smaller files can reduce transfer and storage. Measure the actual query plan to judge response time.';\n  else if (k === 'setup_ms')\n    msg =\n    'Setup is a preparation cost. For repeated use, compare it with the time saved across many requests.';\n  else if (first.value === last.value)\n    msg = 'The original measurements have equal medians for this action.';\n  else if (first.value > 0 && last.value / first.value >= 1.05)\n    msg += ' ' + last.name + ' took ' + short(last.value / first.value) + ' times as long.';\n  if (focus) {\n    const val = (n) => items[0].find((x) => x.name === n).value * factor;\n    const cmp =\n      'By clinic and month, ' +\n      short(val('Parquet')) +\n      ' ' +\n      u +\n      '. By visit ID, ' +\n      short(val('Parquet unsorted')) +\n      ' ' +\n      u +\n      '. ';\n    const note =\n      k === 'cached_ms' ?\n      'Cache hits reuse the saved responses, so the file layout is no longer involved.' :\n      k === 'bytes' ?\n      'The smaller file may still read more data when a filter matches every row group.' :\n      k === 'setup_ms' ?\n      'File creation excludes the shared sort. Consider the sorting cost when planning a rebuild.' :\n      web ?\n      'The two-frame wait can hide differences in query time. Compare the Server view.' :\n      action === 'Filter' ?\n      'Grouping visits by clinic can let the query skip entire row groups for other clinics.' :\n      action === 'Drill' ?\n      'This lookup favoured the visit ID order. It only requests the first 20 results.' :\n      'The opening summary uses all clinics. Compare Filter to see how data order affects a more selective query.';\n    msg = cmp + note;\n  }\n  if (rerun)\n    msg +=\n    ' The bars share one scale. A dash means that the source is missing from one dataset.';\n  $('finding').textContent = msg;\n}\n\nfunction table(id, labels, records, index = -1) {\n  const el = $(id);\n  el.replaceChildren();\n  const head = el.createTHead(),\n    body = el.createTBody(),\n    tr = head.insertRow();\n  labels.forEach((s, j) => {\n    const cell = make('th', s, j === index ? 'pick' : '');\n    cell.scope = 'col';\n    tr.append(cell);\n  });\n  for (const row of records) {\n    const r = body.insertRow();\n    row.forEach((v, j) => {\n      const e = make(j ? 'td' : 'th', String(v), index === j ? 'pick' : '');\n      if (!j) e.scope = 'row';\n      r.append(e);\n    });\n  }\n}\n\nfunction updateTable() {\n  const d = active(),\n    k = $('metric').value;\n  const a = list(d, k);\n  $('precision').textContent =\n    (d === original ? 'Original' : 'Local rerun') +\n    ' · ' +\n    action +\n    ' · ' +\n    fmt(d.size) +\n    ' input rows · Median of ' +\n    d.n +\n    ' runs per source. Timings in this table use milliseconds.';\n  if (layer === 'browser') {\n    table(\n      'exact',\n      ['Source', 'No cache (ms)', 'Cached (ms)'],\n      a.map((e) => [\n        e.name,\n        fmt(median(e.rows, 'no_cache_ms')),\n        fmt(median(e.rows, 'cached_ms')),\n      ]),\n      k === 'cached_ms' ? 2 : 1,\n    );\n  } else {\n    const cols = [\n      'Source',\n      'No cache (ms)',\n      'Cache hit (ms)',\n      'Source (bytes)',\n      'Setup (ms)',\n      'Result rows',\n      'JSON (bytes)',\n    ];\n    const summaries = [];\n    const metrics = ['no_cache_ms', 'cached_ms', 'bytes', 'setup_ms'];\n    for (const entry of a) {\n      const summary = [entry.name];\n      for (const metric of metrics) summary.push(fmt(median(entry.rows, metric)));\n      summary.push(range(entry.rows, 'result_rows'), range(entry.rows, 'response_bytes'));\n      summaries.push(summary);\n    }\n    table('exact', cols, summaries, metrics.indexOf(k) + 1);\n  }\n  const sel = $('source'),\n    prev = sel.value;\n  sel.replaceChildren();\n  for (const name of d.sources.keys()) sel.add(new Option(name, name));\n  if (d.sources.has(prev)) sel.value = prev;\n  updateRuns();\n}\n\nfunction updateRuns() {\n  const d = active(),\n    name = $('source').value,\n    a = d.sources.get(name);\n  $('runinfo').textContent =\n    (d === original ? 'Original' : 'Local rerun') +\n    ' · ' +\n    fmt(d.size) +\n    ' visits · Timings in milliseconds.';\n  const rows = [];\n  for (const task of Object.keys(tasks)) {\n    for (const trial of a[task]) {\n      const row = [task + ' ' + trial.run, fmt(trial.no_cache_ms), fmt(trial.cached_ms)];\n      if (layer === 'server')\n        row.push(\n          fmt(trial.bytes),\n          fmt(trial.setup_ms),\n          fmt(trial.result_rows),\n          fmt(trial.response_bytes),\n        );\n      rows.push(row);\n    }\n  }\n  if (layer === 'browser')\n    table(\n      'raw',\n      ['Action & run', 'No cache (ms)', 'Cached (ms)'],\n      rows.map((r) => r.slice(0, 3)),\n    );\n  else\n    table(\n      'raw',\n      [\n        'Action & run',\n        'No cache (ms)',\n        'Cache hit (ms)',\n        'Source (bytes)',\n        'Setup (ms)',\n        'Result rows',\n        'JSON (bytes)',\n      ],\n      rows,\n    );\n}\n\nfunction refresh() {\n  $('clear').hidden = $('tablepick').hidden = $('localkey').hidden = !rerun;\n  updateChart();\n  updateTable();\n}\ndocument.querySelectorAll('[data-action]').forEach(\n  (b) =>\n  (b.onclick = () => {\n    action = b.dataset.action;\n    document\n      .querySelectorAll('[data-action]')\n      .forEach((t) => t.setAttribute('aria-pressed', String(t === b)));\n    refresh();\n  }),\n);\ndocument\n  .querySelectorAll('[data-layer]')\n  .forEach((b) => (b.onclick = () => setLayer(b.dataset.layer)));\n$('focus').onchange = updateChart;\n$('metric').onchange = refresh;\n$('source').onchange = updateRuns;\n$('dataset').onchange = updateTable;\n$('load').onclick = () => $('file').click();\n$('file').onchange = async (e) => {\n  const file = e.target.files[0];\n  if (!file) return;\n  try {\n    if (file.size > 3000000) throw Error('Choose a benchmark CSV smaller than 3 MB.');\n    const local = parse(await file.text());\n    if (local.size !== baselines[local.scope].size)\n      throw Error(\n        'This run has ' +\n        fmt(local.size) +\n        ' visits. Compare a rerun with ' +\n        fmt(original.size) +\n        ' visits for the same workload.',\n      );\n    local.filename = file.name;\n    comparisons[local.scope] = local;\n    setLayer(local.scope);\n    $('metric').focus();\n  } catch (err) {\n    $('status').textContent = err.message;\n    $('status').className = 'danger';\n  }\n  e.target.value = '';\n};\n$('clear').onclick = () => {\n  comparisons[layer] = null;\n  setLayer(layer);\n  $('status').textContent = 'Original data restored.';\n  $('load').focus();\n};\nsetLayer('browser');\n\n// Inline viewers inherit the Atlas heading. Keep standalone pages independent.\nif (window.parent !== window && new URLSearchParams(location.search).get('embed') === 'atlas') {\n  document.documentElement.classList.add('atlasEmbedded');\n  for (const a of document.querySelectorAll('a[href]:not([download])')) {\n    if (a.getAttribute('href').startsWith('#')) continue;\n    a.target = '_blank';\n    a.rel = 'noopener noreferrer';\n  }\n}\n",
+    "sample_data/clinic_benchmark.js": "'use strict';\nconst $ = (id) => document.getElementById(id);\nconst fmt = (n, d = 12) => n.toLocaleString('en-GB', {\n  maximumFractionDigits: d\n});\nconst short = (n) =>\n  n === 0 ? '0' : n.toLocaleString('en-GB', {\n    maximumSignificantDigits: 4\n  });\nconst serverFields =\n  'source,action,rows,bytes,setup_ms,run,no_cache_ms,cached_ms,result_rows,response_bytes'.split(\n    ',',\n  );\nconst tasks = {\n  Open: [\n    'Clinic overview',\n    'Show the mean waiting time and number of visits for each of the four clinics.',\n    'Time the first request separately. It includes the cost of opening a connection, even if the operating system already holds the data in memory.',\n  ],\n  Filter: [\n    'Clinic B by month',\n    'Select clinic B and group its visits by month. Return visit counts and mean waits for the five months.',\n    'A small response can still require a large scan. Compare the time here with the time to open all four clinics.',\n  ],\n  Drill: [\n    'April visit details',\n    'Open 20 April visits at clinic B, ordered by visit ID. The result is a page of records for inspection.',\n    'A selective lookup and a full summary can favour different storage layouts. Check how the ranking changes from Open to Drill.',\n  ],\n};\nconst options = {\n  no_cache_ms: [\n    'Server time',\n    'ms',\n    1,\n    'Median query and encoding time without a saved answer. Shorter bars are faster.',\n  ],\n  cached_ms: [\n    'Result cache lookup',\n    'ns',\n    1000000,\n    'Median time per lookup of an encoded answer. Each run averages a batch of hits.',\n  ],\n  bytes: [\n    'Stored source size',\n    'MB',\n    1 / 1000000,\n    'Size on disk, including the structures in each file. The action does not change this measure.',\n  ],\n  setup_ms: [\n    'Source setup time',\n    'ms',\n    1,\n    'Time to prepare the stored source. This cost is separate from dashboard requests.',\n  ],\n};\n\nfunction make(tag, content, cls) {\n  const node = document.createElement(tag);\n  if (content !== undefined) node.textContent = content;\n  if (cls) node.className = cls;\n  return node;\n}\n\nfunction parse(text) {\n  const browserFields = ['source', 'action', 'run', 'no_cache_ms', 'cached_ms'];\n  const rows = [];\n  let row = [],\n    field = '',\n    q = false;\n  text = text.replace(/^\\uFEFF/, '') + '\\n';\n  for (let i = 0; i < text.length; i++) {\n    const c = text[i];\n    if (c === '\"') {\n      if (q && text[i + 1] === '\"') {\n        field += '\"';\n        i++;\n      } else q = !q;\n    } else if (!q && c === ',') {\n      row.push(field.trim());\n      field = '';\n    } else if (!q && (c === '\\n' || c === '\\r')) {\n      row.push(field.trim());\n      if (row.some(Boolean)) rows.push(row);\n      row = [];\n      field = '';\n    } else field += c;\n  }\n  if (q || rows.length < 2)\n    throw Error('Choose a complete results CSV with a header and measurements.');\n  const header = rows.shift(),\n    web = !header.includes('rows') && header.length === browserFields.length,\n    fields = web ? browserFields : serverFields,\n    idx = fields.map((k) => header.indexOf(k));\n  if (idx.includes(-1))\n    throw Error('Missing columns. Use the same header as the original results CSV.');\n  const sources = new Map(),\n    counts = new Set(),\n    sizes = new Set();\n  for (const arr of rows) {\n    const rec = {};\n    fields.forEach((f, i) => {\n      const x = arr[idx[i]];\n      if (!x || arr.length !== header.length)\n        throw Error('A row is incomplete or has a different number of fields.');\n      if (i < 2) rec[f] = x;\n      else {\n        const n = Number(x);\n        if (\n          !Number.isFinite(n) ||\n          n < 0 ||\n          (!f.endsWith('_ms') && !Number.isSafeInteger(n))\n        )\n          throw Error('Invalid numeric value in ' + f + '.');\n        rec[f] = n;\n      }\n    });\n    if (web) rec.rows = 3000000;\n    if (!Object.hasOwn(tasks, rec.action) || rec.source.length > 64 || !rec.rows)\n      throw Error('Check the action, source name and row count.');\n    if (!sources.has(rec.source))\n      sources.set(rec.source, {\n        Open: [],\n        Filter: [],\n        Drill: []\n      });\n    const list = sources.get(rec.source)[rec.action];\n    if (list.some((v) => v.run === rec.run))\n      throw Error('Each source and action must have unique run numbers.');\n    list.push(rec);\n    sizes.add(rec.rows);\n  }\n  if (sources.size > 40 || sizes.size !== 1)\n    throw Error('Use up to 40 sources with the same input row count.');\n  for (const v of sources.values())\n    for (const k of Object.keys(tasks)) {\n      counts.add(v[k].length);\n      v[k].sort((a, b) => a.run - b.run);\n    }\n  if (counts.size !== 1 || counts.has(0))\n    throw Error('Include equally many runs of Open, Filter and Drill for every source.');\n  return {\n    sources,\n    n: Array.from(counts)[0],\n    size: Array.from(sizes)[0],\n    scope: web ? 'browser' : 'server',\n  };\n}\n\nfunction median(rows, column) {\n  const values = [];\n  for (const row of rows) values.push(row[column]);\n  values.sort(function ascending(a, b) {\n    return a - b;\n  });\n  const middle = Math.floor(values.length / 2);\n  if (values.length % 2 === 1) return values[middle];\n  return (values[middle - 1] + values[middle]) / 2;\n}\nconst embedded = (id) =>\n  parse(\n    new TextDecoder().decode(\n      Uint8Array.from(atob($(id).href.split(',')[1]), (c) => c.charCodeAt(0)),\n    ),\n  );\nconst baselines = {\n  browser: embedded('webdownload'),\n  server: embedded('download')\n};\nconst comparisons = {\n  browser: null,\n  server: null\n};\nconst browserOptions = {\n  no_cache_ms: [\n    'Browser response',\n    'ms',\n    1,\n    'Median time for a query, local HTTP transfer, JSON decoding, a table and bars, then two animation frames.',\n  ],\n  cached_ms: [\n    'Browser response with cached data',\n    'ms',\n    1,\n    'The server reuses the result. The browser still requests, decodes and displays it.',\n  ],\n};\nlet layer = 'browser',\n  original = baselines.browser,\n  rerun = null,\n  action = 'Open';\n\nfunction setLayer(name) {\n  layer = name;\n  original = baselines[name];\n  rerun = comparisons[layer];\n  $('dataset').value = rerun ? '1' : '0';\n  document\n    .querySelectorAll('[data-layer]')\n    .forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.layer === layer)));\n  const web = layer === 'browser',\n    m = $('metric');\n  if (web && !Object.hasOwn(browserOptions, m.value)) m.value = 'no_cache_ms';\n  m.options[1].text = web ? 'Cached response · ms' : 'Cache lookup · ns';\n  for (const item of [m.options[2], m.options[3]]) {\n    item.hidden = web;\n    item.disabled = web;\n  }\n  $('units').textContent = web ?\n    'Both browser measurements include two animation frames. The original server trial ran separately.' :\n    '1 ms = 1,000,000 ns. Select Cache lookup for nanoseconds. The table retains milliseconds from the CSV. Size and setup describe the whole source.';\n  $('status').className = '';\n  $('status').textContent = rerun ?\n    rerun.filename +\n    ' · ' +\n    rerun.sources.size +\n    ' sources, ' +\n    rerun.n +\n    ' runs per action. The orange bars above show this rerun. Check that the input and query definitions match.' :\n    '';\n  refresh();\n}\n\nfunction active() {\n  return rerun && $('dataset').value === '1' ? rerun : original;\n}\n\nfunction list(dataset, metric) {\n  const results = [];\n  for (const [name, trials] of dataset.sources) {\n    const rows = trials[action];\n    results.push({\n      name,\n      value: median(rows, metric),\n      rows\n    });\n  }\n\n  function fastestFirst(a, b) {\n    if (a.value === b.value) return a.name.localeCompare(b.name);\n    return a.value - b.value;\n  }\n  return results.sort(fastestFirst);\n}\n\nfunction ceiling(n) {\n  if (!n) return 1;\n  const order = Math.pow(10, Math.floor(Math.log10(n)));\n  return [1, 1.2, 1.6, 2, 2.4, 3.2, 4, 5, 6, 8, 10].find((x) => x * order >= n) * order;\n}\n\nfunction range(rows, column) {\n  let low = Infinity;\n  let high = -Infinity;\n  for (const row of rows) {\n    low = Math.min(low, row[column]);\n    high = Math.max(high, row[column]);\n  }\n  if (low === high) return fmt(low);\n  return fmt(low) + '–' + fmt(high);\n}\n\nfunction updateChart() {\n  const web = layer === 'browser',\n    k = $('metric').value,\n    [label, u, factor, sub] = (web ? browserOptions : options)[k];\n  const focus = $('focus').checked;\n  const series = [original];\n  if (rerun) series.push(rerun);\n  const items = [];\n  const names = [];\n  let largest = 0;\n  for (const dataset of series) {\n    const visible = [];\n    for (const entry of list(dataset, k)) {\n      if (focus && entry.name !== 'Parquet' && entry.name !== 'Parquet unsorted') continue;\n      visible.push(entry);\n      if (!names.includes(entry.name)) names.push(entry.name);\n      largest = Math.max(largest, entry.value * factor);\n    }\n    items.push(visible);\n  }\n  const max = ceiling(largest);\n  $('charttitle').textContent = (focus ? 'Parquet · ' : '') + label + ' (' + u + ')';\n  $('subtitle').textContent = sub;\n  $('lead').textContent =\n    fmt(original.size) +\n    ' synthetic visits · ' +\n    original.sources.size +\n    ' sources · ' +\n    original.n +\n    ' runs per action. Select an action to compare the same request across sources.';\n  const [title, desc, tip] = tasks[action];\n  $('step').textContent = 'Original workload · ' + action;\n  $('task').textContent = title;\n  $('actiontext').textContent = desc;\n  const group = list(baselines.server, 'no_cache_ms').flatMap((e) => e.rows);\n  $('outrows').textContent = range(group, 'result_rows');\n  $('outsize').textContent = range(group, 'response_bytes') + ' B';\n  $('actionnote').textContent = web ?\n    'Waiting for two animation frames creates an apparent floor near 33 ms on this machine. ' +\n    (action === 'Open' ?\n      'Open measures the first data view after the page loads.' :\n      'Treat differences of a few tenths of a millisecond near that floor with caution.') :\n    tip;\n  const plot = $('plot');\n  plot.replaceChildren();\n  let aria = label + ' for ' + action + '. ' + u + '. ';\n  const axis = make('div', undefined, 'axis');\n  for (let i = 0; i <= 4; i++) axis.append(make('span', short((max * i) / 4)));\n  plot.append(axis, make('span'));\n  for (const name of names) {\n    const grid = make('div', undefined, 'plotcell'),\n      vals = make('div', undefined, 'vals');\n    let txt = name + '. ';\n    items.forEach((a, i) => {\n      const x = a.find((e) => e.name === name);\n      const slot = make('div', undefined, 'track'),\n        v = x ? x.value * factor : null;\n      const bar = make('div', undefined, 'bar' + (i ? ' usr' : ''));\n      if (v !== null) bar.style.width = (100 * v) / max + '%';\n      const val = make('div', v === null ? '—' : short(v), 'val' + (i ? ' usr' : ''));\n      txt +=\n        (i ? 'Rerun ' : 'Original ') +\n        (v === null ? 'unavailable' : fmt(v) + ' ' + u) +\n        '. ';\n      slot.append(bar);\n      grid.append(slot);\n      vals.append(val);\n    });\n    aria += txt;\n    grid.title = txt;\n    vals.title = txt;\n    plot.append(make('div', name, 'name'), grid, vals);\n  }\n  plot.setAttribute('aria-label', aria);\n  const first = items[0][0],\n    last = items[0].at(-1);\n  let msg =\n    first.name +\n    ' recorded the lowest original ' +\n    label.toLowerCase() +\n    ' at ' +\n    short(first.value * factor) +\n    ' ' +\n    u +\n    '.';\n  if (web && k === 'cached_ms')\n    msg =\n    'The browser medians cluster near the two-frame wait. Switch to Server to isolate the cache lookup in nanoseconds.';\n  else if (web && k === 'no_cache_ms' && !focus) {\n    const value = (n) => items[0].find((x) => x.name === n)?.value;\n    msg =\n      action === 'Open' ?\n      'The first view took ' +\n      short(value('Parquet')) +\n      ' ms with Parquet and ' +\n      short(value('CSV')) +\n      ' ms with CSV. Compare the next two actions before choosing a storage format.' :\n      action === 'Filter' ?\n      'The two Parquet layouts look similar in the browser. Switch to Server to see the effect of clustering rows by clinic and month.' :\n      'Several sources reach the two-frame floor. Switch to Server to see how quickly the SQLite index can locate 20 visits.';\n  } else if (k === 'cached_ms')\n    msg =\n    'A hit reuses the saved response. The source engine does no query work during this lookup.';\n  else if (k === 'bytes')\n    msg =\n    'Smaller files can reduce transfer and storage. Measure the actual query plan to judge response time.';\n  else if (k === 'setup_ms')\n    msg =\n    'Setup is a preparation cost. For repeated use, compare it with the time saved across many requests.';\n  else if (first.value === last.value)\n    msg = 'The original measurements have equal medians for this action.';\n  else if (first.value > 0 && last.value / first.value >= 1.05)\n    msg += ' ' + last.name + ' took ' + short(last.value / first.value) + ' times as long.';\n  if (focus) {\n    const val = (n) => items[0].find((x) => x.name === n).value * factor;\n    const cmp =\n      'By clinic and month, ' +\n      short(val('Parquet')) +\n      ' ' +\n      u +\n      '. By visit ID, ' +\n      short(val('Parquet unsorted')) +\n      ' ' +\n      u +\n      '. ';\n    const note =\n      k === 'cached_ms' ?\n      'Cache hits reuse the saved responses, so the file layout is no longer involved.' :\n      k === 'bytes' ?\n      'The smaller file may still read more data when a filter matches every row group.' :\n      k === 'setup_ms' ?\n      'File creation excludes the shared sort. Consider the sorting cost when planning a rebuild.' :\n      web ?\n      'The two-frame wait can hide differences in query time. Compare the Server view.' :\n      action === 'Filter' ?\n      'Grouping visits by clinic can let the query skip entire row groups for other clinics.' :\n      action === 'Drill' ?\n      'This lookup favoured the visit ID order. It only requests the first 20 results.' :\n      'The opening summary uses all clinics. Compare Filter to see how data order affects a more selective query.';\n    msg = cmp + note;\n  }\n  if (rerun)\n    msg +=\n    ' The bars share one scale. A dash means that the source is missing from one dataset.';\n  $('finding').textContent = msg;\n}\n\nfunction table(id, labels, records, index = -1) {\n  const el = $(id);\n  el.replaceChildren();\n  const head = el.createTHead(),\n    body = el.createTBody(),\n    tr = head.insertRow();\n  labels.forEach((s, j) => {\n    const cell = make('th', s, j === index ? 'pick' : '');\n    cell.scope = 'col';\n    tr.append(cell);\n  });\n  for (const row of records) {\n    const r = body.insertRow();\n    row.forEach((v, j) => {\n      const e = make(j ? 'td' : 'th', String(v), index === j ? 'pick' : '');\n      if (!j) e.scope = 'row';\n      r.append(e);\n    });\n  }\n}\n\nfunction updateTable() {\n  const d = active(),\n    k = $('metric').value;\n  const a = list(d, k);\n  $('precision').textContent =\n    (d === original ? 'Original' : 'Local rerun') +\n    ' · ' +\n    action +\n    ' · ' +\n    fmt(d.size) +\n    ' input rows · Median of ' +\n    d.n +\n    ' runs per source. Timings in this table use milliseconds.';\n  if (layer === 'browser') {\n    table(\n      'exact',\n      ['Source', 'No cache (ms)', 'Cached (ms)'],\n      a.map((e) => [\n        e.name,\n        fmt(median(e.rows, 'no_cache_ms')),\n        fmt(median(e.rows, 'cached_ms')),\n      ]),\n      k === 'cached_ms' ? 2 : 1,\n    );\n  } else {\n    const cols = [\n      'Source',\n      'No cache (ms)',\n      'Cache hit (ms)',\n      'Source (bytes)',\n      'Setup (ms)',\n      'Result rows',\n      'JSON (bytes)',\n    ];\n    const summaries = [];\n    const metrics = ['no_cache_ms', 'cached_ms', 'bytes', 'setup_ms'];\n    for (const entry of a) {\n      const summary = [entry.name];\n      for (const metric of metrics) summary.push(fmt(median(entry.rows, metric)));\n      summary.push(range(entry.rows, 'result_rows'), range(entry.rows, 'response_bytes'));\n      summaries.push(summary);\n    }\n    table('exact', cols, summaries, metrics.indexOf(k) + 1);\n  }\n  const sel = $('source'),\n    prev = sel.value;\n  sel.replaceChildren();\n  for (const name of d.sources.keys()) sel.add(new Option(name, name));\n  if (d.sources.has(prev)) sel.value = prev;\n  updateRuns();\n}\n\nfunction updateRuns() {\n  const d = active(),\n    name = $('source').value,\n    a = d.sources.get(name);\n  $('runinfo').textContent =\n    (d === original ? 'Original' : 'Local rerun') +\n    ' · ' +\n    fmt(d.size) +\n    ' visits · Timings in milliseconds.';\n  const rows = [];\n  for (const task of Object.keys(tasks)) {\n    for (const trial of a[task]) {\n      const row = [task + ' ' + trial.run, fmt(trial.no_cache_ms), fmt(trial.cached_ms)];\n      if (layer === 'server')\n        row.push(\n          fmt(trial.bytes),\n          fmt(trial.setup_ms),\n          fmt(trial.result_rows),\n          fmt(trial.response_bytes),\n        );\n      rows.push(row);\n    }\n  }\n  if (layer === 'browser')\n    table(\n      'raw',\n      ['Action & run', 'No cache (ms)', 'Cached (ms)'],\n      rows.map((r) => r.slice(0, 3)),\n    );\n  else\n    table(\n      'raw',\n      [\n        'Action & run',\n        'No cache (ms)',\n        'Cache hit (ms)',\n        'Source (bytes)',\n        'Setup (ms)',\n        'Result rows',\n        'JSON (bytes)',\n      ],\n      rows,\n    );\n}\n\nfunction refresh() {\n  $('clear').hidden = $('tablepick').hidden = $('localkey').hidden = !rerun;\n  updateChart();\n  updateTable();\n}\ndocument.querySelectorAll('[data-action]').forEach(\n  (b) =>\n  (b.onclick = () => {\n    action = b.dataset.action;\n    document\n      .querySelectorAll('[data-action]')\n      .forEach((t) => t.setAttribute('aria-pressed', String(t === b)));\n    refresh();\n  }),\n);\ndocument\n  .querySelectorAll('[data-layer]')\n  .forEach((b) => (b.onclick = () => setLayer(b.dataset.layer)));\n$('focus').onchange = updateChart;\n$('metric').onchange = refresh;\n$('source').onchange = updateRuns;\n$('dataset').onchange = updateTable;\n$('load').onclick = () => $('file').click();\n$('file').onchange = async (e) => {\n  const file = e.target.files[0];\n  if (!file) return;\n  try {\n    if (file.size > 3000000) throw Error('Choose a benchmark CSV smaller than 3 MB.');\n    const local = parse(await file.text());\n    if (local.size !== baselines[local.scope].size)\n      throw Error(\n        'This run has ' +\n        fmt(local.size) +\n        ' visits. Compare a rerun with ' +\n        fmt(original.size) +\n        ' visits for the same workload.',\n      );\n    local.filename = file.name;\n    comparisons[local.scope] = local;\n    setLayer(local.scope);\n    $('metric').focus();\n  } catch (err) {\n    $('status').textContent = err.message;\n    $('status').className = 'danger';\n  }\n  e.target.value = '';\n};\n$('clear').onclick = () => {\n  comparisons[layer] = null;\n  setLayer(layer);\n  $('status').textContent = 'Original data restored.';\n  $('load').focus();\n};\nsetLayer(location.hash==='#server'?'server':'browser');\n\n// Inline viewers inherit the Atlas heading. Keep standalone pages independent.\nif (window.parent !== window && new URLSearchParams(location.search).get('embed') === 'atlas') {\n  document.documentElement.classList.add('atlasEmbedded');\n  for (const a of document.querySelectorAll('a[href]:not([download])')) {\n    if (a.getAttribute('href').startsWith('#')) continue;\n    a.target = '_blank';\n    a.rel = 'noopener noreferrer';\n  }\n}\n",
     "sample_data/clinic_benchmark.py": "\"\"\"Reproduce the Atlas clinic benchmark. Only simulated records are used.\n\nFrom the extracted Atlas root:\n    python -m pip install duckdb\n    python sample_data/clinic_benchmark.py\n\nThe default run creates temporary files for three million rows and writes\nclinic_benchmark_run.csv to the working directory. Allow 2 GB of free space.\nUse --copies 500 --runs 3 for a quick 100,000-row check. Run on a local disk.\n\"\"\"\n\nimport argparse\nimport csv\nimport json\nimport platform\nimport random\nimport sqlite3\nimport tempfile\nfrom pathlib import Path\nfrom statistics import median\nfrom time import perf_counter_ns\n\nimport duckdb\n\nINPUT = Path(__file__).with_name(\"clinic_visits.csv\")\nSOURCES = (\n    \"CSV\",\n    \"JSON Lines\",\n    \"Parquet\",\n    \"DuckDB SQL\",\n    \"SQLite SQL\",\n    \"Parquet unsorted\",\n)\n# Load named statements once, outside the code being timed.\ndef read_statements():\n    statements = {}\n    sql = INPUT.with_name(\"clinic_benchmark.sql\").read_text(encoding=\"utf-8\")\n    for section in sql.split(\"-- name: \")[1:]:\n        name, statement = section.split(\"\\n\", 1)\n        statements[name.strip()] = statement.strip().rstrip(\";\")\n    return statements\n\n\nSQL = read_statements()\nQUERIES = {action: SQL[action] for action in (\"Open\", \"Filter\", \"Drill\")}\nTYPES = \"{'visit_id':'INTEGER','month':'INTEGER','clinic':'VARCHAR','wait_min':'INTEGER'}\"\nFIELDS = (\n    \"source\",\n    \"action\",\n    \"rows\",\n    \"bytes\",\n    \"setup_ms\",\n    \"run\",\n    \"no_cache_ms\",\n    \"cached_ms\",\n    \"result_rows\",\n    \"response_bytes\",\n)\n\n\ndef quoted(path):\n    return \"'\" + str(path).replace(\"'\", \"''\") + \"'\"\n\n\ndef elapsed(start):\n    return (perf_counter_ns() - start) / 1_000_000\n\n\ndef engine(path=\":memory:\", readonly=False):\n    return duckdb.connect(str(path), read_only=readonly, config={\"threads\": 1})\n\n\ndef prepare(folder, copies):\n    # The five offsets sum to zero. Each original mean stays unchanged.\n    with engine() as con:\n        con.execute(SQL[\"CreateSample\"].format(copies=copies, file=quoted(INPUT)))\n        count, total = con.execute(\n            SQL[\"Totals\"]\n        ).fetchone()\n        assert (count, total) == (200 * copies, 5300 * copies)\n        con.execute(\n            SQL[\"Sort\"]\n        )\n        # All sources except the control use the same order. Common preparation\n        # and sorting are excluded from setup_ms. It measures writing each format.\n        paths = {}\n        for name, file, relation, options in [\n            (\"CSV\", \"visits.csv\", \"ordered\", \"FORMAT CSV, HEADER\"),\n            (\"JSON Lines\", \"visits.jsonl\", \"ordered\", \"FORMAT JSON, ARRAY FALSE\"),\n            (\n                \"Parquet\",\n                \"visits.parquet\",\n                \"ordered\",\n                \"FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536\",\n            ),\n            (\n                \"Parquet unsorted\",\n                \"unsorted.parquet\",\n                \"raw\",\n                \"FORMAT PARQUET, COMPRESSION ZSTD, ROW_GROUP_SIZE 65536\",\n            ),\n        ]:\n            path = folder / file\n            start = perf_counter_ns()\n            con.execute(SQL[\"Export\"].format(relation=relation, file=quoted(path), options=options))\n            paths[name] = (path, elapsed(start))\n        path = folder / \"visits.duckdb\"\n        start = perf_counter_ns()\n        con.execute(SQL[\"Attach\"].format(file=quoted(path)))\n        con.execute(SQL[\"CreateTable\"])\n        con.execute(SQL[\"Detach\"])\n        paths[\"DuckDB SQL\"] = (path, elapsed(start))\n        path = folder / \"visits.sqlite\"\n        start = perf_counter_ns()\n        db = sqlite3.connect(path)\n        try:\n            db.execute(\n                SQL[\"SQLiteSchema\"]\n            )\n            result = con.execute(SQL[\"Rows\"])\n            while chunk := result.fetchmany(50000):\n                db.executemany(SQL[\"Insert\"], chunk)\n            db.execute(\n                SQL[\"Index\"]\n            )\n            db.commit()\n        finally:\n            db.close()\n        paths[\"SQLite SQL\"] = (path, elapsed(start))\n    return paths\n\n\ndef connect(name, path):\n    if name == \"DuckDB SQL\":\n        return engine(path, True), \"visits\"\n    if name == \"SQLite SQL\":\n        return sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True), \"visits\"\n    if name == \"CSV\":\n        reader = f\"read_csv({quoted(path)}, header=true, auto_detect=false, columns={TYPES})\"\n    elif name == \"JSON Lines\":\n        reader = f\"read_json({quoted(path)}, format='newline_delimited', columns={TYPES})\"\n    else:\n        reader = f\"read_parquet({quoted(path)})\"\n    return engine(), reader\n\n\ndef response(db, source, action):\n    rows = db.execute(QUERIES[action].format(source=source)).fetchall()\n    if action != \"Drill\":\n        rows = [(label, n, round(total / n, 2)) for label, n, total in rows]\n    return json.dumps(rows, separators=(\",\", \":\")).encode(\"utf-8\")\n\n\ndef run(paths, copies, runs):\n    expected = {}\n    timings = []\n    rng = random.Random(177)\n    for run_id in range(1, runs + 1):\n        order = list(SOURCES)\n        rng.shuffle(order)\n        for name in order:\n            path, setup = paths[name]\n            start = perf_counter_ns()\n            db, source = connect(name, path)\n            try:\n                for action in QUERIES:\n                    # Opening a new connection is part of \"Open\" only.\n                    if action != \"Open\":\n                        start = perf_counter_ns()\n                    payload = response(db, source, action)\n                    uncached = elapsed(start)\n                    rows = json.loads(payload)\n                    if payload != expected.setdefault(action, payload):\n                        raise ValueError(\n                            f\"{name} returned a different {action} result\"\n                        )\n                    if action == \"Open\":\n                        assert sum(r[1] for r in rows) == 200 * copies\n                        assert rows[1] == [\"B\", 80 * copies, 30.0]\n                    elif action == \"Filter\":\n                        assert rows[3] == [4, 16 * copies, 38.0]\n                    else:\n                        assert len(rows) == 20\n                    # Fixed public dataset. Real keys must include the verified\n                    # permission scope, data revision and all filter values.\n                    key = (name, action, copies, \"public-demo-v1\")\n                    cache = {key: payload}\n                    loops = 100000\n                    start_hit = perf_counter_ns()\n                    for _ in range(loops):\n                        hit = cache[key]\n                    cached = elapsed(start_hit) / loops\n                    assert hit == payload\n                    timings.append(\n                        [\n                            name,\n                            action,\n                            copies * 200,\n                            path.stat().st_size,\n                            round(setup, 3),\n                            run_id,\n                            round(uncached, 6),\n                            round(cached, 9),\n                            len(rows),\n                            len(payload),\n                        ]\n                    )\n            finally:\n                db.close()\n        print(f\"Verified round {run_id} of {runs}\", flush=True)\n    return timings\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"--copies\", type=int, default=15000)\n    parser.add_argument(\"--runs\", type=int, default=5)\n    parser.add_argument(\n        \"--output\", type=Path, default=Path(\"clinic_benchmark_run.csv\")\n    )\n    args = parser.parse_args()\n    if not (\n        5 <= args.copies <= 1000000 and args.copies % 5 == 0 and args.runs > 0\n    ):\n        parser.error(\n            \"Use a positive run count and a multiple of five copies from 5 to 1000000.\"\n        )\n    if args.output.suffix.lower() != \".csv\" or args.output.exists():\n        parser.error(\n            \"Choose a new CSV filename with --output. Existing files are preserved.\"\n        )\n    print(\n        \"Python\",\n        platform.python_version(),\n        \"DuckDB\",\n        duckdb.__version__,\n        \"SQLite\",\n        sqlite3.sqlite_version,\n        platform.system(),\n        platform.machine(),\n    )\n    with tempfile.TemporaryDirectory(dir=Path.cwd()) as temp:\n        data = prepare(Path(temp), args.copies)\n        values = run(data, args.copies, args.runs)\n    with args.output.open(\"x\", encoding=\"utf-8\", newline=\"\") as out:\n        writer = csv.writer(out)\n        writer.writerow(FIELDS)\n        writer.writerows(values)\n    print(\n        \"Median elapsed milliseconds. Cache hits exclude transport and rendering.\"\n    )\n    for name in SOURCES:\n        for action in QUERIES:\n            group = [r for r in values if r[0] == name and r[1] == action]\n            print(\n                name,\n                action,\n                \"no result cache\",\n                round(median(r[6] for r in group), 3),\n                \"cache hit\",\n                round(median(r[7] for r in group), 7),\n            )\n    print(\"Saved the individual measurements to\", args.output)\n\n\nif __name__ == \"__main__\":\n    main()\n",
     "sample_data/clinic_benchmark.sql": "-- Use clinic_benchmark.py to supply the fixed source, file and format parameters.\n\n-- name: Open\nSELECT clinic, COUNT(*) AS visits, SUM(wait_min) AS minutes\nFROM {source}\nGROUP BY clinic\nORDER BY clinic;\n\n-- name: Filter\nSELECT month, COUNT(*) AS visits, SUM(wait_min) AS minutes\nFROM {source}\nWHERE clinic = 'B'\nGROUP BY month\nORDER BY month;\n\n-- name: Drill\nSELECT visit_id, wait_min\nFROM {source}\nWHERE clinic = 'B' AND month = 4\nORDER BY visit_id\nLIMIT 20;\n\n-- name: CreateSample\nCREATE TABLE raw AS\nSELECT (200 * i + visit_id)::INTEGER AS visit_id,\n       month::INTEGER AS month, clinic,\n       (wait_min + (i % 5) - 2)::INTEGER AS wait_min\nFROM range({copies}) AS series(i)\nCROSS JOIN read_csv({file}, header=true)\nORDER BY visit_id;\n\n-- name: Totals\nSELECT COUNT(*), SUM(wait_min) FROM raw;\n\n-- name: Sort\nCREATE TABLE ordered AS SELECT * FROM raw ORDER BY clinic, month, visit_id;\n\n-- name: CreateTable\nCREATE TABLE saved.visits AS SELECT * FROM ordered;\n\n-- name: SQLiteSchema\nCREATE TABLE visits (visit_id INTEGER, month INTEGER, clinic TEXT, wait_min INTEGER);\n\n-- name: Rows\nSELECT * FROM ordered;\n\n-- name: Insert\nINSERT INTO visits VALUES (?,?,?,?);\n\n-- name: Index\nCREATE INDEX clinic_lookup ON visits(clinic, month, visit_id, wait_min);\n\n-- name: Detach\nDETACH saved;\n\n-- name: Export\nCOPY {relation} TO {file} ({options});\n\n-- name: Attach\nATTACH {file} AS saved;\n",
     "sample_data/clinic_benchmark_web.css": "* {\n  box-sizing: border-box\n}\n\nbody {\n  max-width: 880px;\n  margin: auto;\n  padding: 20px;\n  color: #143550;\n  font: 16px/1.5 system-ui, sans-serif\n}\n\nh1 {\n  font-size: clamp(24px, 4vw, 36px);\n  line-height: 1.15\n}\n\nh2 {\n  font-size: 20px\n}\n\na,\nbutton {\n  padding: .75em 1em;\n  color: white;\n  background: #06716c;\n  border: 0;\n  border-radius: 8px;\n  font: inherit;\n  font-weight: 650\n}\n\nbutton:disabled {\n  background: #687b86\n}\n\nth,\ntd {\n  text-align: left;\n  padding: .35em;\n  border-bottom: 1px solid #d5e5e9\n}\n\ntable {\n  width: 100%;\n  border-collapse: collapse;\n  font-variant-numeric: tabular-nums\n}\n\ntd:last-child {\n  width: 40%\n}\n\ni {\n  display: block;\n  height: .5em;\n  background: #10847e\n}\n\nsmall {\n  font-size: 14px;\n  color: #425969\n}\n\nb {\n  color: #05756f\n}\n\nprogress {\n  width: 100%;\n  accent-color: #077972\n}\n\n#chart progress {\n  accent-color: #10847e;\n  width: 100%;\n  height: .65rem;\n}\n",
@@ -202350,7 +202765,8 @@ window.atlasOffline = {
       "seo": {
         "title": "Interactive Data Science and BI Demos | Data-Science.lu",
         "description": "Explore dashboards, data analysis, Linux, deployment and flow maps with interactive browser demonstrations.",
-        "canonical_url": "https://www.data-science.lu/demos/"
+        "canonical_url": "https://www.data-science.lu/demos/",
+        "display_title": "Interactive Data Science and BI Demos"
       }
     },
     "studies": {
@@ -202364,7 +202780,8 @@ window.atlasOffline = {
       "seo": {
         "title": "Data Studies and Real-World Findings | Data-Science.lu",
         "description": "Explore real-world findings from data studies, including population change across Luxembourg’s municipalities.",
-        "canonical_url": "https://www.data-science.lu/studies/"
+        "canonical_url": "https://www.data-science.lu/studies/",
+        "display_title": "Data Studies and Real-World Findings"
       }
     }
   },
@@ -202374,5 +202791,2868 @@ window.atlasOffline = {
     "project_healthcare",
     "project_smart_home_energy",
     "project_wearables_fitness"
-  ]
+  ],
+  "reference_languages": {
+    "https://en.wikipedia.org/wiki/Statistics": {
+      "de": "https://de.wikipedia.org/wiki/Statistik",
+      "lb": "https://lb.wikipedia.org/wiki/Statistik",
+      "fr": "https://fr.wikipedia.org/wiki/Statistique"
+    },
+    "https://en.wikipedia.org/wiki/Descriptive_statistics": {
+      "de": "https://de.wikipedia.org/wiki/Deskriptive_Statistik",
+      "lb": "https://lb.wikipedia.org/wiki/Deskriptiv_Statistik",
+      "fr": "https://fr.wikipedia.org/wiki/Statistique_descriptive"
+    },
+    "https://en.wikipedia.org/wiki/Probability": {
+      "de": "https://de.wikipedia.org/wiki/Wahrscheinlichkeit",
+      "lb": "https://lb.wikipedia.org/wiki/Warscheinlechkeet",
+      "fr": "https://fr.wikipedia.org/wiki/Probabilit%C3%A9"
+    },
+    "https://en.wikipedia.org/wiki/Map_projection": {
+      "de": "https://de.wikipedia.org/wiki/Kartennetzentwurf",
+      "lb": "https://lb.wikipedia.org/wiki/Projektiounsmodell",
+      "fr": "https://fr.wikipedia.org/wiki/Projection_cartographique"
+    },
+    "https://en.wikipedia.org/wiki/Data_science": {
+      "de": "https://de.wikipedia.org/wiki/Data_Science",
+      "fr": "https://fr.wikipedia.org/wiki/Science_des_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Research_question": {
+      "de": "https://de.wikipedia.org/wiki/Forschungsfrage"
+    },
+    "https://en.wikipedia.org/wiki/Scientific_method": {
+      "fr": "https://fr.wikipedia.org/wiki/M%C3%A9thode_scientifique"
+    },
+    "https://en.wikipedia.org/wiki/Association_rule_learning": {
+      "de": "https://de.wikipedia.org/wiki/Assoziationsanalyse",
+      "fr": "https://fr.wikipedia.org/wiki/R%C3%A8gle_d%27association"
+    },
+    "https://en.wikipedia.org/wiki/Data_mining": {
+      "de": "https://de.wikipedia.org/wiki/Data-Mining",
+      "fr": "https://fr.wikipedia.org/wiki/Exploration_de_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Anomaly_detection": {
+      "fr": "https://fr.wikipedia.org/wiki/D%C3%A9tection_d%27anomalies"
+    },
+    "https://en.wikipedia.org/wiki/Machine_learning": {
+      "de": "https://de.wikipedia.org/wiki/Maschinelles_Lernen",
+      "fr": "https://fr.wikipedia.org/wiki/Apprentissage_automatique"
+    },
+    "https://en.wikipedia.org/wiki/Proxy_(statistics)": {
+      "de": "https://de.wikipedia.org/wiki/Proxy-Variable",
+      "fr": "https://fr.wikipedia.org/wiki/Proxy_(variable)"
+    },
+    "https://en.wikipedia.org/wiki/Monte_Carlo_method": {
+      "de": "https://de.wikipedia.org/wiki/Monte-Carlo-Simulation",
+      "fr": "https://fr.wikipedia.org/wiki/M%C3%A9thode_de_Monte-Carlo"
+    },
+    "https://en.wikipedia.org/wiki/Business_intelligence": {
+      "de": "https://de.wikipedia.org/wiki/Business_Intelligence",
+      "fr": "https://fr.wikipedia.org/wiki/Informatique_d%C3%A9cisionnelle"
+    },
+    "https://en.wikipedia.org/wiki/Performance_indicator#Identifying_indicators": {
+      "de": "https://de.wikipedia.org/wiki/Key-Performance-Indicator",
+      "fr": "https://fr.wikipedia.org/wiki/Indicateur_cl%C3%A9_de_performance#M%C3%A9thodologie_de_s%C3%A9lection_des_KPI"
+    },
+    "https://en.wikipedia.org/wiki/Dashboard_(computing)#Types_of_dashboards": {
+      "de": "https://de.wikipedia.org/wiki/Dashboard"
+    },
+    "https://en.wikipedia.org/wiki/Role-based_access_control": {
+      "de": "https://de.wikipedia.org/wiki/Role_Based_Access_Control",
+      "fr": "https://fr.wikipedia.org/wiki/Contr%C3%B4le_d%27acc%C3%A8s_%C3%A0_base_de_r%C3%B4les"
+    },
+    "https://en.wikipedia.org/wiki/Business_analytics": {
+      "fr": "https://fr.wikipedia.org/wiki/Business_analytics"
+    },
+    "https://en.wikipedia.org/wiki/Benchmarking": {
+      "de": "https://de.wikipedia.org/wiki/Benchmark",
+      "fr": "https://fr.wikipedia.org/wiki/Benchmarking"
+    },
+    "https://en.wikipedia.org/wiki/Root_cause_analysis#Cause-and-effect_analysis": {
+      "de": "https://de.wikipedia.org/wiki/Fehler-Ursachen-Analyse",
+      "fr": "https://fr.wikipedia.org/wiki/Analyse_de_cause_racine"
+    },
+    "https://en.wikipedia.org/wiki/Influence_diagram": {
+      "fr": "https://fr.wikipedia.org/wiki/Diagramme_d%27influence"
+    },
+    "https://en.wikipedia.org/wiki/Sensitivity_analysis": {
+      "de": "https://de.wikipedia.org/wiki/Sensitivit%C3%A4tsanalyse",
+      "fr": "https://fr.wikipedia.org/wiki/Analyse_de_sensibilit%C3%A9"
+    },
+    "https://en.wikipedia.org/wiki/Linear_programming": {
+      "de": "https://de.wikipedia.org/wiki/Lineare_Optimierung",
+      "fr": "https://fr.wikipedia.org/wiki/Optimisation_lin%C3%A9aire"
+    },
+    "https://en.wikipedia.org/wiki/Differential_privacy": {
+      "de": "https://de.wikipedia.org/wiki/Differential_Privacy",
+      "fr": "https://fr.wikipedia.org/wiki/Confidentialit%C3%A9_diff%C3%A9rentielle"
+    },
+    "https://en.wikipedia.org/wiki/Column-oriented_DBMS#Tradeoff": {
+      "de": "https://de.wikipedia.org/wiki/Spaltenorientierte_Datenbank#Vor-_und_Nachteile",
+      "fr": "https://fr.wikipedia.org/wiki/Base_de_donn%C3%A9es_orient%C3%A9e_colonnes"
+    },
+    "https://en.wikipedia.org/wiki/Data_architecture": {
+      "de": "https://de.wikipedia.org/wiki/Datenarchitektur",
+      "fr": "https://fr.wikipedia.org/wiki/Architecture_de_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/OLAP_cube": {
+      "de": "https://de.wikipedia.org/wiki/OLAP-W%C3%BCrfel"
+    },
+    "https://en.wikipedia.org/wiki/Online_analytical_processing": {
+      "de": "https://de.wikipedia.org/wiki/Online_Analytical_Processing",
+      "fr": "https://fr.wikipedia.org/wiki/Traitement_analytique_en_ligne"
+    },
+    "https://en.wikipedia.org/wiki/Data_serialization": {
+      "de": "https://de.wikipedia.org/wiki/Serialisierung",
+      "fr": "https://fr.wikipedia.org/wiki/S%C3%A9rialisation"
+    },
+    "https://en.wikipedia.org/wiki/Big_data": {
+      "de": "https://de.wikipedia.org/wiki/Big_Data",
+      "fr": "https://fr.wikipedia.org/wiki/Big_data"
+    },
+    "https://en.wikipedia.org/wiki/NoSQL": {
+      "de": "https://de.wikipedia.org/wiki/NoSQL",
+      "fr": "https://fr.wikipedia.org/wiki/NoSQL"
+    },
+    "https://en.wikipedia.org/wiki/CAP_theorem": {
+      "de": "https://de.wikipedia.org/wiki/CAP-Theorem",
+      "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_CAP"
+    },
+    "https://en.wikipedia.org/wiki/NewSQL": {
+      "de": "https://de.wikipedia.org/wiki/NewSQL",
+      "fr": "https://fr.wikipedia.org/wiki/NewSQL"
+    },
+    "https://en.wikipedia.org/wiki/Extract,_transform,_load": {
+      "de": "https://de.wikipedia.org/wiki/ETL-Prozess",
+      "fr": "https://fr.wikipedia.org/wiki/Extract-transform-load"
+    },
+    "https://en.wikipedia.org/wiki/SDMX": {
+      "fr": "https://fr.wikipedia.org/wiki/Statistical_data_and_metadata_exchange"
+    },
+    "https://en.wikipedia.org/wiki/Data_stream_management_system": {
+      "de": "https://de.wikipedia.org/wiki/Data_Stream_Management_System",
+      "fr": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_de_gestion_de_flux_de_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/MapReduce": {
+      "de": "https://de.wikipedia.org/wiki/MapReduce",
+      "fr": "https://fr.wikipedia.org/wiki/MapReduce"
+    },
+    "https://en.wikipedia.org/wiki/Workflow_management_system": {
+      "de": "https://de.wikipedia.org/wiki/Workflow-Management-System"
+    },
+    "https://en.wikipedia.org/wiki/Data_governance": {
+      "fr": "https://fr.wikipedia.org/wiki/Gouvernance_des_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Data_lineage": {
+      "de": "https://de.wikipedia.org/wiki/Data-Lineage",
+      "fr": "https://fr.wikipedia.org/wiki/Data_lineage"
+    },
+    "https://en.wikipedia.org/wiki/Data_mesh": {
+      "de": "https://de.wikipedia.org/wiki/Data_Mesh"
+    },
+    "https://en.wikipedia.org/wiki/Open_data": {
+      "de": "https://de.wikipedia.org/wiki/Open_Data",
+      "fr": "https://fr.wikipedia.org/wiki/Donn%C3%A9es_ouvertes"
+    },
+    "https://en.wikipedia.org/wiki/Data_quality": {
+      "fr": "https://fr.wikipedia.org/wiki/Qualit%C3%A9_des_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Data_cleansing": {
+      "de": "https://de.wikipedia.org/wiki/Datenbereinigung",
+      "fr": "https://fr.wikipedia.org/wiki/Nettoyage_de_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Imputation_(statistics)": {
+      "de": "https://de.wikipedia.org/wiki/Imputation_(Statistik)",
+      "fr": "https://fr.wikipedia.org/wiki/Imputation_(statistique)"
+    },
+    "https://en.wikipedia.org/wiki/Feature_engineering": {
+      "de": "https://de.wikipedia.org/wiki/Feature-Engineering",
+      "fr": "https://fr.wikipedia.org/wiki/Ing%C3%A9nierie_des_caract%C3%A9ristiques"
+    },
+    "https://en.wikipedia.org/wiki/Survivorship_bias": {
+      "de": "https://de.wikipedia.org/wiki/Survivorship_Bias",
+      "fr": "https://fr.wikipedia.org/wiki/Biais_des_survivants"
+    },
+    "https://en.wikipedia.org/wiki/Missing_data": {
+      "fr": "https://fr.wikipedia.org/wiki/Donn%C3%A9es_manquantes"
+    },
+    "https://en.wikipedia.org/wiki/Record_linkage": {
+      "de": "https://de.wikipedia.org/wiki/Datenlinkage"
+    },
+    "https://en.wikipedia.org/wiki/Data_modeling": {
+      "de": "https://de.wikipedia.org/wiki/Datenmodellierung",
+      "fr": "https://fr.wikipedia.org/wiki/Mod%C3%A9lisation_des_donn%C3%A9es"
+    },
+    "https://en.wikipedia.org/wiki/Relational_model": {
+      "fr": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_relationnel"
+    },
+    "https://en.wikipedia.org/wiki/Functional_dependency": {
+      "de": "https://de.wikipedia.org/wiki/Funktionale_Abh%C3%A4ngigkeit",
+      "fr": "https://fr.wikipedia.org/wiki/D%C3%A9pendance_fonctionnelle"
+    },
+    "https://en.wikipedia.org/wiki/Cardinality_(data_modeling)": {
+      "de": "https://de.wikipedia.org/wiki/Kardinalit%C3%A4t_(Datenbankmodellierung)"
+    },
+    "https://en.wikipedia.org/wiki/Slowly_changing_dimension": {
+      "de": "https://de.wikipedia.org/wiki/Slowly_Changing_Dimensions",
+      "fr": "https://fr.wikipedia.org/wiki/Dimension_%C3%A0_%C3%A9volution_lente"
+    },
+    "https://en.wikipedia.org/wiki/Graph_database": {
+      "de": "https://de.wikipedia.org/wiki/Graphdatenbank",
+      "fr": "https://fr.wikipedia.org/wiki/Base_de_donn%C3%A9es_orient%C3%A9e_graphe"
+    },
+    "https://en.wikipedia.org/wiki/Maximum_likelihood_estimation": {
+      "de": "https://de.wikipedia.org/wiki/Maximum-Likelihood-Methode",
+      "fr": "https://fr.wikipedia.org/wiki/Maximum_de_vraisemblance"
+    },
+    "https://en.wikipedia.org/wiki/Beta-binomial_distribution": {
+      "de": "https://de.wikipedia.org/wiki/Beta-Binomialverteilung",
+      "fr": "https://fr.wikipedia.org/wiki/Loi_b%C3%AAta-binomiale"
+    },
+    "https://en.wikipedia.org/wiki/Multiple_comparisons_problem": {
+      "de": "https://de.wikipedia.org/wiki/Alphafehler-Kumulierung"
+    },
+    "https://en.wikipedia.org/wiki/Survival_analysis": {
+      "de": "https://de.wikipedia.org/wiki/Ereigniszeitanalyse",
+      "fr": "https://fr.wikipedia.org/wiki/Analyse_de_survie"
+    },
+    "https://en.wikipedia.org/wiki/Statistical_dispersion": {
+      "de": "https://de.wikipedia.org/wiki/Streuungsma%C3%9F_(Statistik)",
+      "fr": "https://fr.wikipedia.org/wiki/Indicateur_de_dispersion"
+    },
+    "https://en.wikipedia.org/wiki/Skewness": {
+      "de": "https://de.wikipedia.org/wiki/Schiefe_(Statistik)",
+      "fr": "https://fr.wikipedia.org/wiki/Asym%C3%A9trie_(statistiques)"
+    },
+    "https://en.wikipedia.org/wiki/Robust_statistics": {
+      "fr": "https://fr.wikipedia.org/wiki/Robustesse_(statistiques)"
+    },
+    "https://en.wikipedia.org/wiki/Pearson_correlation_coefficient": {
+      "de": "https://de.wikipedia.org/wiki/Korrelationskoeffizient_nach_Bravais-Pearson"
+    },
+    "https://en.wikipedia.org/wiki/Probability_theory": {
+      "de": "https://de.wikipedia.org/wiki/Wahrscheinlichkeitstheorie",
+      "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_probabilit%C3%A9s"
+    },
+    "https://en.wikipedia.org/wiki/Combinatorics": {
+      "de": "https://de.wikipedia.org/wiki/Kombinatorik",
+      "fr": "https://fr.wikipedia.org/wiki/Combinatoire"
+    },
+    "https://en.wikipedia.org/wiki/Contingency_table": {
+      "de": "https://de.wikipedia.org/wiki/Kontingenztafel",
+      "fr": "https://fr.wikipedia.org/wiki/Tableau_de_contingence"
+    },
+    "https://en.wikipedia.org/wiki/Conditional_probability": {
+      "de": "https://de.wikipedia.org/wiki/Bedingte_Wahrscheinlichkeit",
+      "fr": "https://fr.wikipedia.org/wiki/Probabilit%C3%A9_conditionnelle"
+    },
+    "https://en.wikipedia.org/wiki/Bayes%27_theorem": {
+      "de": "https://de.wikipedia.org/wiki/Satz_von_Bayes",
+      "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Bayes"
+    },
+    "https://en.wikipedia.org/wiki/Expected_value": {
+      "de": "https://de.wikipedia.org/wiki/Erwartungswert",
+      "fr": "https://fr.wikipedia.org/wiki/Esp%C3%A9rance_math%C3%A9matique"
+    },
+    "https://en.wikipedia.org/wiki/Cumulative_distribution_function": {
+      "de": "https://de.wikipedia.org/wiki/Verteilungsfunktion",
+      "fr": "https://fr.wikipedia.org/wiki/Fonction_de_r%C3%A9partition"
+    },
+    "https://en.wikipedia.org/wiki/Probability_density_function": {
+      "de": "https://de.wikipedia.org/wiki/Wahrscheinlichkeitsdichtefunktion"
+    },
+    "https://en.wikipedia.org/wiki/Probability_distribution": {
+      "fr": "https://fr.wikipedia.org/wiki/Loi_de_probabilit%C3%A9"
+    },
+    "https://en.wikipedia.org/wiki/Statistical_inference": {
+      "de": "https://de.wikipedia.org/wiki/Statistische_Inferenz",
+      "fr": "https://fr.wikipedia.org/wiki/Inf%C3%A9rence_statistique"
+    },
+    "https://en.wikipedia.org/wiki/Sampling_(statistics)": {
+      "fr": "https://fr.wikipedia.org/wiki/%C3%89chantillonnage_(statistiques)"
+    },
+    "https://en.wikipedia.org/wiki/Standard_error": {
+      "de": "https://de.wikipedia.org/wiki/Standardfehler",
+      "fr": "https://fr.wikipedia.org/wiki/Erreur_type"
+    },
+    "https://en.wikipedia.org/wiki/Law_of_large_numbers": {
+      "de": "https://de.wikipedia.org/wiki/Gesetz_der_gro%C3%9Fen_Zahlen",
+      "fr": "https://fr.wikipedia.org/wiki/Loi_des_grands_nombres"
+    },
+    "https://en.wikipedia.org/wiki/Central_limit_theorem": {
+      "de": "https://de.wikipedia.org/wiki/Zentraler_Grenzwertsatz",
+      "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_central_limite"
+    },
+    "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)": {
+      "de": "https://de.wikipedia.org/wiki/Bootstrapping-Verfahren",
+      "fr": "https://fr.wikipedia.org/wiki/Bootstrap_(statistiques)"
+    },
+    "https://en.wikipedia.org/wiki/Statistical_hypothesis_test": {
+      "de": "https://de.wikipedia.org/wiki/Statistischer_Test",
+      "fr": "https://fr.wikipedia.org/wiki/Test_statistique"
+    },
+    "https://en.wikipedia.org/wiki/Student%27s_t-test": {
+      "de": "https://de.wikipedia.org/wiki/T-Test",
+      "fr": "https://fr.wikipedia.org/wiki/Test_de_Student"
+    },
+    "https://en.wikipedia.org/wiki/Design_of_experiments": {
+      "de": "https://de.wikipedia.org/wiki/Statistische_Versuchsplanung",
+      "fr": "https://fr.wikipedia.org/wiki/Plan_d%27exp%C3%A9riences"
+    },
+    "https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test": {
+      "fr": "https://fr.wikipedia.org/wiki/Test_du_%CF%87%C2%B2_de_Pearson"
+    },
+    "https://en.wikipedia.org/wiki/A/B_testing": {
+      "de": "https://de.wikipedia.org/wiki/A/B-Test",
+      "fr": "https://fr.wikipedia.org/wiki/Test_A/B"
+    },
+    "https://en.wikipedia.org/wiki/Statistical_model": {
+      "de": "https://de.wikipedia.org/wiki/Statistisches_Modell",
+      "fr": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_statistique"
+    },
+    "https://en.wikipedia.org/wiki/Poisson_regression": {
+      "de": "https://de.wikipedia.org/wiki/Poisson-Regression",
+      "fr": "https://fr.wikipedia.org/wiki/R%C3%A9gression_de_Poisson"
+    },
+    "https://en.wikipedia.org/wiki/Ordinary_least_squares": {
+      "fr": "https://fr.wikipedia.org/wiki/M%C3%A9thode_des_moindres_carr%C3%A9s_ordinaire"
+    },
+    "https://en.wikipedia.org/wiki/Regression_diagnostic": {
+      "de": "https://de.wikipedia.org/wiki/Regressionsdiagnostik"
+    },
+    "https://en.wikipedia.org/wiki/Sankey_diagram": {
+      "de": "https://de.wikipedia.org/wiki/Sankey-Diagramm",
+      "fr": "https://fr.wikipedia.org/wiki/Diagramme_de_Sankey"
+    },
+    "https://en.wikipedia.org/wiki/Graph_drawing": {
+      "de": "https://de.wikipedia.org/wiki/Graphzeichnen",
+      "fr": "https://fr.wikipedia.org/wiki/Trac%C3%A9_de_graphes"
+    },
+    "https://en.wikipedia.org/wiki/Logarithmic_scale": {
+      "de": "https://de.wikipedia.org/wiki/Logarithmische_Darstellung",
+      "fr": "https://fr.wikipedia.org/wiki/%C3%89chelle_logarithmique"
+    },
+    "https://en.wikipedia.org/wiki/Contour_line": {
+      "de": "https://de.wikipedia.org/wiki/Isolinie",
+      "fr": "https://fr.wikipedia.org/wiki/Isopl%C3%A8the"
+    },
+    "https://en.wikipedia.org/wiki/Treemapping": {
+      "de": "https://de.wikipedia.org/wiki/Tree_Map",
+      "fr": "https://fr.wikipedia.org/wiki/Treemap"
+    },
+    "https://en.wikipedia.org/wiki/Parallel_coordinates": {
+      "de": "https://de.wikipedia.org/wiki/Parallele_Koordinaten",
+      "fr": "https://fr.wikipedia.org/wiki/Coordonn%C3%A9es_parall%C3%A8les"
+    },
+    "https://en.wikipedia.org/wiki/Violin_plot": {
+      "fr": "https://fr.wikipedia.org/wiki/Diagramme_en_violon"
+    },
+    "https://en.wikipedia.org/wiki/Thematic_map": {
+      "de": "https://de.wikipedia.org/wiki/Thematische_Karte",
+      "fr": "https://fr.wikipedia.org/wiki/Carte_th%C3%A9matique"
+    },
+    "https://en.wikipedia.org/wiki/Visual_analytics": {
+      "de": "https://de.wikipedia.org/wiki/Visual_Analytics"
+    },
+    "https://en.wikipedia.org/wiki/Shapley_value": {
+      "de": "https://de.wikipedia.org/wiki/Shapley-Wert",
+      "fr": "https://fr.wikipedia.org/wiki/Valeur_de_Shapley"
+    },
+    "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets": {
+      "de": "https://de.wikipedia.org/wiki/Trainings-,_Validierungs-_und_Testdatensatz",
+      "fr": "https://fr.wikipedia.org/wiki/Jeux_d%27entrainement,_de_validation_et_de_test"
+    },
+    "https://en.wikipedia.org/wiki/Statistical_learning_theory": {
+      "de": "https://de.wikipedia.org/wiki/Statistische_Lerntheorie",
+      "fr": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_l%27apprentissage_statistique"
+    },
+    "https://en.wikipedia.org/wiki/Hyperparameter_optimization": {
+      "de": "https://de.wikipedia.org/wiki/Hyperparameteroptimierung"
+    },
+    "https://en.wikipedia.org/wiki/Precision_and_recall": {
+      "fr": "https://fr.wikipedia.org/wiki/Pr%C3%A9cision_et_rappel"
+    },
+    "https://en.wikipedia.org/wiki/Unsupervised_learning": {
+      "de": "https://de.wikipedia.org/wiki/Un%C3%BCberwachtes_Lernen",
+      "fr": "https://fr.wikipedia.org/wiki/Apprentissage_non_supervis%C3%A9"
+    },
+    "https://en.wikipedia.org/wiki/Mixture_model": {
+      "fr": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_de_m%C3%A9lange"
+    },
+    "https://en.wikipedia.org/wiki/Linear_map": {
+      "de": "https://de.wikipedia.org/wiki/Lineare_Abbildung",
+      "fr": "https://fr.wikipedia.org/wiki/Application_lin%C3%A9aire"
+    },
+    "https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding": {
+      "fr": "https://fr.wikipedia.org/wiki/Algorithme_t-SNE"
+    },
+    "https://en.wikipedia.org/wiki/Reinforcement_learning": {
+      "de": "https://de.wikipedia.org/wiki/Best%C3%A4rkendes_Lernen",
+      "fr": "https://fr.wikipedia.org/wiki/Apprentissage_par_renforcement"
+    },
+    "https://en.wikipedia.org/wiki/Artificial_neural_network": {
+      "de": "https://de.wikipedia.org/wiki/K%C3%BCnstliches_neuronales_Netz",
+      "fr": "https://fr.wikipedia.org/wiki/R%C3%A9seau_de_neurones_artificiels"
+    },
+    "https://en.wikipedia.org/wiki/Backpropagation": {
+      "de": "https://de.wikipedia.org/wiki/Backpropagation",
+      "fr": "https://fr.wikipedia.org/wiki/R%C3%A9tropropagation_du_gradient"
+    },
+    "https://en.wikipedia.org/wiki/Deep_learning": {
+      "de": "https://de.wikipedia.org/wiki/Deep_Learning",
+      "fr": "https://fr.wikipedia.org/wiki/Apprentissage_profond"
+    },
+    "https://en.wikipedia.org/wiki/Language_model": {
+      "de": "https://de.wikipedia.org/wiki/Sprachmodell",
+      "fr": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_de_langage"
+    },
+    "https://en.wikipedia.org/wiki/Generative_artificial_intelligence": {
+      "fr": "https://fr.wikipedia.org/wiki/Intelligence_artificielle_g%C3%A9n%C3%A9rative"
+    },
+    "https://en.wikipedia.org/wiki/Chatbot": {
+      "de": "https://de.wikipedia.org/wiki/Chatbot",
+      "fr": "https://fr.wikipedia.org/wiki/Agent_conversationnel"
+    },
+    "https://en.wikipedia.org/wiki/Document_classification": {
+      "fr": "https://fr.wikipedia.org/wiki/Classification_et_cat%C3%A9gorisation_de_documents"
+    },
+    "https://en.wikipedia.org/wiki/Transfer_learning": {
+      "de": "https://de.wikipedia.org/wiki/Transfer_Learning",
+      "fr": "https://fr.wikipedia.org/wiki/Apprentissage_par_transfert"
+    },
+    "https://en.wikipedia.org/wiki/MLOps": {
+      "de": "https://de.wikipedia.org/wiki/MLOps",
+      "fr": "https://fr.wikipedia.org/wiki/MLOps"
+    },
+    "https://en.wikipedia.org/wiki/Year-to-date": {
+      "de": "https://de.wikipedia.org/wiki/Year-to-date",
+      "fr": "https://fr.wikipedia.org/wiki/Cumul_annuel_jusqu%27%C3%A0_ce_jour"
+    },
+    "https://en.wikipedia.org/wiki/Regular_expression": {
+      "de": "https://de.wikipedia.org/wiki/Regul%C3%A4rer_Ausdruck",
+      "fr": "https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re"
+    },
+    "https://en.wikipedia.org/wiki/Web_API": {
+      "fr": "https://fr.wikipedia.org/wiki/API_Web"
+    },
+    "https://en.wikipedia.org/wiki/SciPy#Components": {
+      "de": "https://de.wikipedia.org/wiki/SciPy",
+      "fr": "https://fr.wikipedia.org/wiki/SciPy#Sous-modules"
+    },
+    "https://en.wikipedia.org/wiki/Scikit-learn": {
+      "de": "https://de.wikipedia.org/wiki/Scikit-learn",
+      "fr": "https://fr.wikipedia.org/wiki/Scikit-learn"
+    },
+    "https://en.wikipedia.org/wiki/Python_Package_Index": {
+      "fr": "https://fr.wikipedia.org/wiki/Python_Package_Index"
+    },
+    "https://en.wikipedia.org/wiki/Python_(programming_language)": {
+      "de": "https://de.wikipedia.org/wiki/Python_(Programmiersprache)",
+      "fr": "https://fr.wikipedia.org/wiki/Python_(langage)"
+    },
+    "https://en.wikipedia.org/wiki/Profiling_(computer_programming)": {
+      "de": "https://de.wikipedia.org/wiki/Profiler_(Programmierung)",
+      "fr": "https://fr.wikipedia.org/wiki/Profilage_(programmation)"
+    },
+    "https://en.wikipedia.org/wiki/External_memory_algorithm": {
+      "de": "https://de.wikipedia.org/wiki/External_Memory_Algorithmus"
+    },
+    "https://en.wikipedia.org/wiki/Isolation_(database_systems)": {
+      "de": "https://de.wikipedia.org/wiki/Isolation_(Datenbank)",
+      "fr": "https://fr.wikipedia.org/wiki/Isolation_(informatique)"
+    },
+    "https://en.wikipedia.org/wiki/Window_function_(SQL)": {
+      "de": "https://de.wikipedia.org/wiki/Fensterfunktion_(SQL)",
+      "fr": "https://fr.wikipedia.org/wiki/Fonction_de_fen%C3%AAtrage_(SQL)"
+    },
+    "https://en.wikipedia.org/wiki/SQL": {
+      "de": "https://de.wikipedia.org/wiki/SQL",
+      "fr": "https://fr.wikipedia.org/wiki/Structured_Query_Language"
+    },
+    "https://en.wikipedia.org/wiki/Git": {
+      "de": "https://de.wikipedia.org/wiki/Git",
+      "fr": "https://fr.wikipedia.org/wiki/Git"
+    },
+    "https://en.wikipedia.org/wiki/Content_management_system": {
+      "de": "https://de.wikipedia.org/wiki/Content-Management-System",
+      "fr": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_de_gestion_de_contenu"
+    },
+    "https://en.wikipedia.org/wiki/Web_cache": {
+      "fr": "https://fr.wikipedia.org/wiki/Cache_web"
+    },
+    "https://en.wikipedia.org/wiki/WebAssembly": {
+      "de": "https://de.wikipedia.org/wiki/WebAssembly",
+      "fr": "https://fr.wikipedia.org/wiki/WebAssembly"
+    },
+    "https://en.wikipedia.org/wiki/Apache_Parquet": {
+      "de": "https://de.wikipedia.org/wiki/Apache_Parquet",
+      "fr": "https://fr.wikipedia.org/wiki/Apache_Parquet"
+    },
+    "https://en.wikipedia.org/wiki/Data_science#Data_science_and_data_analysis": {
+      "de": "https://de.wikipedia.org/wiki/Data_Science",
+      "fr": "https://fr.wikipedia.org/wiki/Science_des_donn%C3%A9es"
+    },
+    "https://home.cern/science/computing/the-birth-of-the-web/": {
+      "fr": "https://home.cern/fr/science/computing/birth-web/"
+    },
+    "https://data.public.lu/en/datasets/daily-meteorological-parameters-luxembourg-findel-airport-wmo-id-06590/": {
+      "fr": "https://data.public.lu/fr/datasets/daily-meteorological-parameters-luxembourg-findel-airport-wmo-id-06590/"
+    },
+    "https://www.ibm.com/think/topics/data-science": {
+      "de": "https://www.ibm.com/de-de/think/topics/data-science",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/data-science"
+    },
+    "https://campus.datacamp.com/courses/understanding-data-science/introduction-to-data-science-1?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-data-science/introduction-to-data-science-1?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-data-science/introduction-to-data-science-1?ex=1"
+    },
+    "https://developers.google.com/machine-learning/managing-ml-projects/success": {
+      "de": "https://developers.google.com/machine-learning/managing-ml-projects/success?hl=de",
+      "fr": "https://developers.google.com/machine-learning/managing-ml-projects/success?hl=fr"
+    },
+    "https://www.datacamp.com/tutorial/propensity-score": {
+      "de": "https://www.datacamp.com/de/tutorial/propensity-score",
+      "fr": "https://www.datacamp.com/fr/tutorial/propensity-score"
+    },
+    "https://www.ibm.com/think/topics/data-mining": {
+      "de": "https://www.ibm.com/de-de/think/topics/data-mining",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/data-mining"
+    },
+    "https://docs.snowflake.com/en/user-guide/ml-functions/anomaly-detection": {
+      "de": "https://docs.snowflake.com/de/user-guide/ml-functions/anomaly-detection",
+      "fr": "https://docs.snowflake.com/fr/user-guide/ml-functions/anomaly-detection"
+    },
+    "https://docs.snowflake.com/en/sql-reference/classes/anomaly_detection": {
+      "de": "https://docs.snowflake.com/de/sql-reference/classes/anomaly_detection",
+      "fr": "https://docs.snowflake.com/fr/sql-reference/classes/anomaly_detection"
+    },
+    "https://www.datacamp.com/courses/anomaly-detection-in-python": {
+      "de": "https://www.datacamp.com/de/courses/anomaly-detection-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/anomaly-detection-in-python"
+    },
+    "https://www.datacamp.com/courses/introduction-to-knime": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-knime",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-knime"
+    },
+    "https://developers.google.com/machine-learning/managing-ml-projects/feasibility": {
+      "de": "https://developers.google.com/machine-learning/managing-ml-projects/feasibility?hl=de",
+      "fr": "https://developers.google.com/machine-learning/managing-ml-projects/feasibility?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/problem-framing/ml-framing": {
+      "de": "https://developers.google.com/machine-learning/problem-framing/ml-framing?hl=de",
+      "fr": "https://developers.google.com/machine-learning/problem-framing/ml-framing?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/understanding-machine-learning/what-is-machine-learning?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-machine-learning/what-is-machine-learning?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-machine-learning/what-is-machine-learning?ex=8"
+    },
+    "https://developers.google.com/machine-learning/guides/data-traps/quality#sampling_survivorship_bias_and_the_surrogate_endpoint_problem": {
+      "de": "https://developers.google.com/machine-learning/guides/data-traps/quality?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/data-traps/quality?hl=fr"
+    },
+    "https://www.datacamp.com/courses/monte-carlo-simulations-in-python": {
+      "de": "https://www.datacamp.com/de/courses/monte-carlo-simulations-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/monte-carlo-simulations-in-python"
+    },
+    "https://www.ibm.com/think/topics/self-service-analytics": {
+      "de": "https://www.ibm.com/de-de/think/topics/self-service-analytics",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/self-service-analytics"
+    },
+    "https://aws.amazon.com/what-is/data-analytics/": {
+      "de": "https://aws.amazon.com/de/what-is/data-analytics/",
+      "fr": "https://aws.amazon.com/fr/what-is/data-analytics/"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-literacy/working-with-and-analyzing-data?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-literacy/working-with-and-analyzing-data?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-literacy/working-with-and-analyzing-data?ex=1"
+    },
+    "https://www.microsoft.com/en-us/microsoft-365/excel": {
+      "de": "https://www.microsoft.com/de-at/microsoft-365/excel",
+      "fr": "https://www.microsoft.com/fr/microsoft-365/excel"
+    },
+    "https://www.microsoft.com/en-us/microsoft-fabric/features/power-bi/": {
+      "de": "https://www.microsoft.com/de-at/microsoft-fabric/features/power-bi",
+      "fr": "https://www.microsoft.com/fr/microsoft-fabric/features/power-bi"
+    },
+    "https://www.ibm.com/think/topics/business-analytics": {
+      "de": "https://www.ibm.com/de-de/think/topics/business-analytics",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/business-analytics"
+    },
+    "https://aws.amazon.com/what-is/business-analytics/": {
+      "de": "https://aws.amazon.com/de/what-is/business-analytics/",
+      "fr": "https://aws.amazon.com/fr/what-is/business-analytics/"
+    },
+    "https://www.databricks.com/blog/business-intelligence-vs-analytics": {
+      "de": "https://www.databricks.com/de/blog/business-intelligence-vs-analytics",
+      "fr": "https://www.databricks.com/fr/blog/business-intelligence-vs-analytics"
+    },
+    "https://aws.amazon.com/quick/quicksight/pricing/": {
+      "de": "https://aws.amazon.com/de/quick/quicksight/pricing/",
+      "fr": "https://aws.amazon.com/fr/quick/quicksight/pricing/"
+    },
+    "https://cloud.google.com/data-studio": {
+      "de": "https://cloud.google.com/data-studio?hl=de",
+      "fr": "https://cloud.google.com/data-studio?hl=fr"
+    },
+    "https://cloud.google.com/looker": {
+      "de": "https://cloud.google.com/looker?hl=de",
+      "fr": "https://cloud.google.com/looker?hl=fr"
+    },
+    "https://www.qlik.com/us/products/qlik-sense": {
+      "de": "https://www.qlik.com/de-de/da/products/qlik-sense",
+      "fr": "https://www.qlik.com/fr-fr/da/products/qlik-sense"
+    },
+    "https://www.tableau.com/products/desktop": {
+      "de": "https://www.tableau.com/de-de/products/desktop",
+      "fr": "https://www.tableau.com/fr-fr/products/desktop"
+    },
+    "https://learn.microsoft.com/en-us/dax/divide-function-dax": {
+      "de": "https://learn.microsoft.com/de-de/dax/divide-function-dax",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/divide-function-dax"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/nullif-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/language-elements/nullif-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/language-elements/nullif-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/functions/sum-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/functions/sum-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/functions/sum-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/sample-retail-analysis",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/sample-retail-analysis"
+    },
+    "https://learn.microsoft.com/en-gb/power-bi/create-reports/sample-supplier-quality": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/sample-supplier-quality",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/sample-supplier-quality"
+    },
+    "https://campus.datacamp.com/courses/dashboard-design-concepts/the-building-blocks-1?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/dashboard-design-concepts/the-building-blocks-1?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/dashboard-design-concepts/the-building-blocks-1?ex=4"
+    },
+    "https://help.qlik.com/en-US/sense/May2025/Subsystems/Hub/Content/Sense_Hub/Selections/associative-selection-model.htm": {
+      "de": "https://help.qlik.com/de-DE/sense/May2025/Subsystems/Hub/Content/Sense_Hub/Selections/associative-selection-model.htm",
+      "fr": "https://help.qlik.com/fr-FR/sense/May2025/Subsystems/Hub/Content/Sense_Hub/Selections/associative-selection-model.htm"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-report-builder-power-bi": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/paginated-reports/paginated-reports-report-builder-power-bi",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/paginated-reports/paginated-reports-report-builder-power-bi"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/paginated-reports/paginated-reports-quickstart-aw": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/paginated-reports/paginated-reports-quickstart-aw",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/paginated-reports/paginated-reports-quickstart-aw"
+    },
+    "https://learn.microsoft.com/en-us/sql/reporting-services/tutorial-creating-a-basic-table-report-report-builder?view=sql-server-ver16": {
+      "de": "https://learn.microsoft.com/de-de/sql/reporting-services/tutorial-creating-a-basic-table-report-report-builder?view=sql-server-ver16",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/reporting-services/tutorial-creating-a-basic-table-report-report-builder?view=sql-server-ver16"
+    },
+    "https://www.datacamp.com/tutorial/power-bi-paginated-reports": {
+      "de": "https://www.datacamp.com/de/tutorial/power-bi-paginated-reports",
+      "fr": "https://www.datacamp.com/fr/tutorial/power-bi-paginated-reports"
+    },
+    "https://help.tableau.com/current/pro/desktop/en-us/dashboards_create.htm": {
+      "de": "https://help.tableau.com/current/pro/desktop/de-de/dashboards_create.htm",
+      "fr": "https://help.tableau.com/current/pro/desktop/fr-fr/dashboards_create.htm"
+    },
+    "https://campus.datacamp.com/courses/dashboard-design-concepts/visual-analytics-components?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/dashboard-design-concepts/visual-analytics-components?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/dashboard-design-concepts/visual-analytics-components?ex=1"
+    },
+    "https://www.datacamp.com/courses/introduction-to-tableau": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-tableau",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-tableau"
+    },
+    "https://www.datacamp.com/courses/creating-dashboards-in-tableau": {
+      "de": "https://www.datacamp.com/de/courses/creating-dashboards-in-tableau",
+      "fr": "https://www.datacamp.com/fr/courses/creating-dashboards-in-tableau"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-drillthrough",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/desktop-drillthrough"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/consumer/end-user-subscribe": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/consumer/end-user-subscribe",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/consumer/end-user-subscribe"
+    },
+    "https://learn.microsoft.com/en-gb/power-bi/connect-data/refresh-data/": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/connect-data/refresh-data/",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/connect-data/refresh-data/"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/end-user-subscribe",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/collaborate-share/end-user-subscribe"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-endorsement-overview": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-endorsement-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/collaborate-share/service-endorsement-overview"
+    },
+    "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security": {
+      "de": "https://learn.microsoft.com/de-de/fabric/security/service-admin-row-level-security",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/security/service-admin-row-level-security"
+    },
+    "https://campus.datacamp.com/courses/intermediate-dax-in-power-bi/row-level-security?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-dax-in-power-bi/row-level-security?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-dax-in-power-bi/row-level-security?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/star-schema",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema"
+    },
+    "https://learn.microsoft.com/power-bi/create-reports/sample-financial-download": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/sample-financial-download",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/sample-financial-download"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-excel-stunning-report": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-excel-stunning-report",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/desktop-excel-stunning-report"
+    },
+    "https://learn.microsoft.com/training/modules/get-started-with-power-bi/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/get-started-with-power-bi/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/get-started-with-power-bi/"
+    },
+    "https://www.datacamp.com/courses/introduction-to-power-bi": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-power-bi",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-power-bi"
+    },
+    "https://www.microsoft.com/en-us/microsoft-fabric": {
+      "de": "https://www.microsoft.com/de-at/microsoft-fabric",
+      "fr": "https://www.microsoft.com/fr/microsoft-fabric"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-usage-scenario-managed-self-service-bi": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/powerbi-implementation-planning-usage-scenario-managed-self-service-bi",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/powerbi-implementation-planning-usage-scenario-managed-self-service-bi"
+    },
+    "https://help.tableau.com/current/blueprint/en-us/bp_governance_models.htm": {
+      "de": "https://help.tableau.com/current/blueprint/de-de/bp_governance_models.htm",
+      "fr": "https://help.tableau.com/current/blueprint/fr-fr/bp_governance_models.htm"
+    },
+    "https://learn.microsoft.com/en-gb/power-bi/connect-data/service-datasets-discover-across-workspaces": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-datasets-discover-across-workspaces",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/connect-data/service-datasets-discover-across-workspaces"
+    },
+    "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines": {
+      "de": "https://learn.microsoft.com/de-de/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines"
+    },
+    "https://learn.microsoft.com/en-us/training/modules/power-bi-deployment-pipelines/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/power-bi-deployment-pipelines/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/power-bi-deployment-pipelines/"
+    },
+    "https://www.datacamp.com/blog/what-is-data-analysis-expert-guide": {
+      "de": "https://www.datacamp.com/de/blog/what-is-data-analysis-expert-guide",
+      "fr": "https://www.datacamp.com/fr/blog/what-is-data-analysis-expert-guide"
+    },
+    "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data": {
+      "de": "https://support.microsoft.com/de-de/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+      "fr": "https://support.microsoft.com/fr-fr/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+    },
+    "https://www.datacamp.com/courses/data-analysis-in-excel": {
+      "de": "https://www.datacamp.com/de/courses/data-analysis-in-excel",
+      "fr": "https://www.datacamp.com/fr/courses/data-analysis-in-excel"
+    },
+    "https://developers.google.com/machine-learning/guides/good-data-analysis": {
+      "de": "https://developers.google.com/machine-learning/guides/good-data-analysis?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/good-data-analysis?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/forming-analytical-questions/impactful-solutions-need-the-right-questions?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/forming-analytical-questions/impactful-solutions-need-the-right-questions?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/forming-analytical-questions/impactful-solutions-need-the-right-questions?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-group-by-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/queries/select-group-by-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/queries/select-group-by-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/functions/count-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/functions/count-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/functions/count-transact-sql"
+    },
+    "https://campus.datacamp.com/courses/customer-segmentation-in-python/cohort-analysis?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/customer-segmentation-in-python/cohort-analysis?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/customer-segmentation-in-python/cohort-analysis?ex=1"
+    },
+    "https://www.datacamp.com/courses/machine-learning-for-marketing-in-python": {
+      "de": "https://www.datacamp.com/de/courses/machine-learning-for-marketing-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/machine-learning-for-marketing-in-python"
+    },
+    "https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations": {
+      "fr": "https://docs.python.org/fr/3/reference/expressions.html"
+    },
+    "https://developers.google.com/machine-learning/guides/data-traps": {
+      "de": "https://developers.google.com/machine-learning/guides/data-traps?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/data-traps?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/forming-analytical-questions/analytical-questions-in-action?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/forming-analytical-questions/analytical-questions-in-action?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/forming-analytical-questions/analytical-questions-in-action?ex=4"
+    },
+    "https://docs.python.org/3/reference/expressions.html#conditional-expressions": {
+      "fr": "https://docs.python.org/fr/3/reference/expressions.html"
+    },
+    "https://www.ibm.com/think/topics/prescriptive-analytics": {
+      "de": "https://www.ibm.com/de-de/think/topics/prescriptive-analytics",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/prescriptive-analytics"
+    },
+    "https://developers.google.com/optimization/scheduling/employee_scheduling": {
+      "de": "https://developers.google.com/optimization/scheduling/employee_scheduling?hl=de",
+      "fr": "https://developers.google.com/optimization/scheduling/employee_scheduling?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/decoding-decision-modeling/techniques-and-tools-for-decision-modeling?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/decoding-decision-modeling/techniques-and-tools-for-decision-modeling?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/decoding-decision-modeling/techniques-and-tools-for-decision-modeling?ex=1"
+    },
+    "https://developers.google.com/optimization/lp/lp_example": {
+      "de": "https://developers.google.com/optimization/lp/lp_example?hl=de",
+      "fr": "https://developers.google.com/optimization/lp/lp_example?hl=fr"
+    },
+    "https://developers.google.com/optimization/lp": {
+      "de": "https://developers.google.com/optimization/lp?hl=de",
+      "fr": "https://developers.google.com/optimization/lp?hl=fr"
+    },
+    "https://developers.google.com/optimization/lp/stigler_diet": {
+      "de": "https://developers.google.com/optimization/lp/stigler_diet?hl=de",
+      "fr": "https://developers.google.com/optimization/lp/stigler_diet?hl=fr"
+    },
+    "https://www.datacamp.com/courses/supply-chain-analytics-in-python": {
+      "de": "https://www.datacamp.com/de/courses/supply-chain-analytics-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/supply-chain-analytics-in-python"
+    },
+    "https://www.datacamp.com/courses/introduction-to-optimization-in-python": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-optimization-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-optimization-in-python"
+    },
+    "https://www.databricks.com/blog/what-is-data-engineering": {
+      "de": "https://www.databricks.com/de/blog/what-is-data-engineering",
+      "fr": "https://www.databricks.com/fr/blog/what-is-data-engineering"
+    },
+    "https://www.ibm.com/think/topics/data-engineering": {
+      "de": "https://www.ibm.com/de-de/think/topics/data-engineering",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/data-engineering"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-engineering/introduction-to-data-engineering?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-engineering/introduction-to-data-engineering?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-engineering/introduction-to-data-engineering?ex=5"
+    },
+    "https://aws.amazon.com/glue/": {
+      "de": "https://aws.amazon.com/de/glue/",
+      "fr": "https://aws.amazon.com/fr/glue/"
+    },
+    "https://azure.microsoft.com/en-us/products/data-factory/": {
+      "de": "https://azure.microsoft.com/de-de/products/data-factory/",
+      "fr": "https://azure.microsoft.com/fr-fr/products/data-factory/"
+    },
+    "https://docs.databricks.com/aws/en/ldp/expectations": {
+      "fr": "https://docs.databricks.com/aws/fr/ldp/expectations"
+    },
+    "https://docs.databricks.com/aws/en/structured-streaming/watermarks": {
+      "fr": "https://docs.databricks.com/aws/fr/structured-streaming/watermarks"
+    },
+    "https://cloud.google.com/dataflow/docs/concepts/streaming-pipelines": {
+      "de": "https://cloud.google.com/dataflow/docs/concepts/streaming-pipelines?hl=de"
+    },
+    "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery": {
+      "de": "https://learn.microsoft.com/de-de/azure/well-architected/reliability/disaster-recovery",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/well-architected/reliability/disaster-recovery"
+    },
+    "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model": {
+      "de": "https://learn.microsoft.com/de-de/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model"
+    },
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html": {
+      "de": "https://docs.aws.amazon.com/de_de/AmazonRDS/latest/UserGuide/USER_PIT.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/UserGuide/USER_PIT.html"
+    },
+    "https://cloud.google.com/bigquery/docs/differential-privacy": {
+      "de": "https://cloud.google.com/bigquery/docs/differential-privacy?hl=de",
+      "fr": "https://cloud.google.com/bigquery/docs/differential-privacy?hl=fr"
+    },
+    "https://docs.aws.amazon.com/clean-rooms/latest/userguide/differential-privacy.html": {
+      "de": "https://docs.aws.amazon.com/de_de/clean-rooms/latest/userguide/differential-privacy.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/clean-rooms/latest/userguide/differential-privacy.html"
+    },
+    "https://docs.aws.amazon.com/clean-rooms/latest/userguide/dp-settings.html": {
+      "de": "https://docs.aws.amazon.com/de_de/clean-rooms/latest/userguide/dp-settings.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/clean-rooms/latest/userguide/dp-settings.html"
+    },
+    "https://codelabs.developers.google.com/codelabs/compute-private-statistics-with-pipelinedp": {
+      "de": "https://codelabs.developers.google.com/codelabs/compute-private-statistics-with-pipelinedp?hl=de",
+      "fr": "https://codelabs.developers.google.com/codelabs/compute-private-statistics-with-pipelinedp?hl=fr"
+    },
+    "https://www.datacamp.com/courses/data-privacy-and-anonymization-in-python": {
+      "de": "https://www.datacamp.com/de/courses/data-privacy-and-anonymization-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/data-privacy-and-anonymization-in-python"
+    },
+    "https://learn.microsoft.com/en-us/azure/search/search-get-started-vector": {
+      "de": "https://learn.microsoft.com/de-de/azure/search/search-get-started-vector",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/search/search-get-started-vector"
+    },
+    "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/big-data": {
+      "de": "https://learn.microsoft.com/de-de/azure/architecture/guide/architecture-styles/big-data",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/architecture/guide/architecture-styles/big-data"
+    },
+    "https://campus.datacamp.com/courses/understanding-modern-data-architecture/introduction-to-modern-data-architecture?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-modern-data-architecture/introduction-to-modern-data-architecture?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-modern-data-architecture/introduction-to-modern-data-architecture?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/analysis-services/comparing-tabular-and-multidimensional-solutions-ssas": {
+      "de": "https://learn.microsoft.com/de-de/analysis-services/comparing-tabular-and-multidimensional-solutions-ssas",
+      "fr": "https://learn.microsoft.com/fr-fr/analysis-services/comparing-tabular-and-multidimensional-solutions-ssas"
+    },
+    "https://learn.microsoft.com/en-us/analysis-services/multidimensional-models/cubes-in-multidimensional-models": {
+      "de": "https://learn.microsoft.com/de-de/analysis-services/multidimensional-models/cubes-in-multidimensional-models",
+      "fr": "https://learn.microsoft.com/fr-fr/analysis-services/multidimensional-models/cubes-in-multidimensional-models"
+    },
+    "https://www.datacamp.com/tutorial/what-is-olap": {
+      "de": "https://www.datacamp.com/de/tutorial/what-is-olap",
+      "fr": "https://www.datacamp.com/fr/tutorial/what-is-olap"
+    },
+    "https://campus.datacamp.com/courses/database-design/processing-storing-and-organizing-data?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/database-design/processing-storing-and-organizing-data?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/database-design/processing-storing-and-organizing-data?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/analysis-services/": {
+      "de": "https://learn.microsoft.com/de-de/analysis-services/",
+      "fr": "https://learn.microsoft.com/fr-fr/analysis-services/"
+    },
+    "https://docs.databricks.com/aws/en/getting-started/free-edition": {
+      "fr": "https://docs.databricks.com/aws/fr/getting-started/free-edition"
+    },
+    "https://docs.databricks.com/aws/en/getting-started/quick-start": {
+      "fr": "https://docs.databricks.com/aws/fr/getting-started/quick-start"
+    },
+    "https://docs.databricks.com/aws/en/getting-started/import-visualize-data": {
+      "fr": "https://docs.databricks.com/aws/fr/getting-started/import-visualize-data"
+    },
+    "https://www.datacamp.com/courses/introduction-to-databricks": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-databricks",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-databricks"
+    },
+    "https://aws.amazon.com/emr/": {
+      "de": "https://aws.amazon.com/de/emr/",
+      "fr": "https://aws.amazon.com/fr/emr/"
+    },
+    "https://www.databricks.com/": {
+      "de": "https://www.databricks.com/de",
+      "fr": "https://www.databricks.com/fr"
+    },
+    "https://learn.microsoft.com/azure/architecture/data-guide/technology-choices/understand-data-store-models": {
+      "de": "https://learn.microsoft.com/de-de/azure/architecture/data-guide/technology-choices/understand-data-store-models",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+    },
+    "https://learn.microsoft.com/en-us/sql/relational-databases/search/query-with-full-text-search": {
+      "de": "https://learn.microsoft.com/de-de/sql/relational-databases/search/query-with-full-text-search",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/relational-databases/search/query-with-full-text-search"
+    },
+    "https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/relational-databases/system-functions/containstable-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/relational-databases/system-functions/containstable-transact-sql"
+    },
+    "https://www.mongodb.com/resources/basics/databases/nosql-explained": {
+      "de": "https://www.mongodb.com/de-de/resources/basics/databases/nosql-explained",
+      "fr": "https://www.mongodb.com/fr-fr/resources/basics/databases/nosql-explained"
+    },
+    "https://www.datacamp.com/tutorial/neo4j-tutorial": {
+      "de": "https://www.datacamp.com/de/tutorial/neo4j-tutorial",
+      "fr": "https://www.datacamp.com/fr/tutorial/neo4j-tutorial"
+    },
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html": {
+      "de": "https://docs.aws.amazon.com/de_de/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/amazondynamodb/latest/developerguide/Query.KeyConditionExpressions.html"
+    },
+    "https://www.mongodb.com/products/self-managed/community-edition": {
+      "de": "https://www.mongodb.com/de-de/products/self-managed/community-edition",
+      "fr": "https://www.mongodb.com/fr-fr/products/self-managed/community-edition"
+    },
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.html": {
+      "de": "https://docs.aws.amazon.com/de_de/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/UserGuide/USER_PostgreSQL.Replication.ReadReplicas.html"
+    },
+    "https://aws.amazon.com/rds/aurora/dsql/": {
+      "de": "https://aws.amazon.com/de/rds/aurora/dsql/",
+      "fr": "https://aws.amazon.com/fr/rds/aurora/dsql/"
+    },
+    "https://cloud.google.com/spanner": {
+      "de": "https://cloud.google.com/spanner?hl=de",
+      "fr": "https://cloud.google.com/spanner?hl=fr"
+    },
+    "https://learn.microsoft.com/en-gb/fabric/data-engineering/tutorial-build-lakehouse": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-engineering/tutorial-build-lakehouse",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-engineering/tutorial-build-lakehouse"
+    },
+    "https://learn.microsoft.com/en-gb/fabric/data-engineering/lakehouse-notebook-load-data": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-notebook-load-data",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-engineering/lakehouse-notebook-load-data"
+    },
+    "https://learn.microsoft.com/fabric/data-engineering/lakehouse-notebook-explore": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-engineering/lakehouse-notebook-explore",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-engineering/lakehouse-notebook-explore"
+    },
+    "https://campus.datacamp.com/courses/databricks-concepts/welcome-to-databricks?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/databricks-concepts/welcome-to-databricks?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/databricks-concepts/welcome-to-databricks?ex=1"
+    },
+    "https://www.datacamp.com/courses/introduction-to-microsoft-fabric": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-microsoft-fabric",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-microsoft-fabric"
+    },
+    "https://aws.amazon.com/redshift/": {
+      "fr": "https://aws.amazon.com/fr/redshift/"
+    },
+    "https://aws.amazon.com/s3/": {
+      "de": "https://aws.amazon.com/de/s3/",
+      "fr": "https://aws.amazon.com/fr/s3/"
+    },
+    "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction": {
+      "de": "https://learn.microsoft.com/de-de/azure/storage/blobs/data-lake-storage-introduction",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/storage/blobs/data-lake-storage-introduction"
+    },
+    "https://cloud.google.com/bigquery": {
+      "de": "https://cloud.google.com/bigquery?hl=de",
+      "fr": "https://cloud.google.com/bigquery?hl=fr"
+    },
+    "https://docs.python.org/3/library/sqlite3.html#sqlite3.connect": {
+      "fr": "https://docs.python.org/fr/3/library/sqlite3.html"
+    },
+    "https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.total_changes": {
+      "fr": "https://docs.python.org/fr/3/library/sqlite3.html"
+    },
+    "https://docs.databricks.com/aws/en/getting-started/etl-quick-start": {
+      "fr": "https://docs.databricks.com/aws/fr/getting-started/etl-quick-start"
+    },
+    "https://docs.aws.amazon.com/us_en/glue/latest/dg/edit-nodes-chapter.html": {
+      "de": "https://docs.aws.amazon.com/de_de/glue/latest/dg/edit-nodes-chapter.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/glue/latest/dg/edit-nodes-chapter.html"
+    },
+    "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-data-flow": {
+      "de": "https://learn.microsoft.com/de-de/azure/data-factory/tutorial-data-flow",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/data-factory/tutorial-data-flow"
+    },
+    "https://learn.microsoft.com/en-gb/power-query/combine-files-overview": {
+      "de": "https://learn.microsoft.com/de-de/power-query/combine-files-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/combine-files-overview"
+    },
+    "https://learn.microsoft.com/en-us/power-query/power-query-ui": {
+      "de": "https://learn.microsoft.com/de-de/power-query/power-query-ui",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/power-query-ui"
+    },
+    "https://campus.datacamp.com/courses/data-warehousing-concepts/implementation-and-data-prep?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/data-warehousing-concepts/implementation-and-data-prep?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/data-warehousing-concepts/implementation-and-data-prep?ex=1"
+    },
+    "https://www.datacamp.com/courses/introduction-to-power-query-in-excel": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-power-query-in-excel",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-power-query-in-excel"
+    },
+    "https://www.datacamp.com/courses/introduction-to-dbt": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-dbt",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-dbt"
+    },
+    "https://help.qlik.com/talend/en-US/studio-user-guide/8.0-R2025-12/what-is-talend-studio": {
+      "fr": "https://help.qlik.com/talend/fr-FR/studio-user-guide/8.0-R2025-12/what-is-talend-studio"
+    },
+    "https://data.public.lu/en/datasets/statistiques-par-niveau-geographique-communes-population/": {
+      "fr": "https://data.public.lu/fr/datasets/statistiques-par-niveau-geographique-communes-population/"
+    },
+    "https://data.public.lu/en/datasets/api-de-la-base-de-donnees-lustat/": {
+      "fr": "https://data.public.lu/fr/datasets/api-de-la-base-de-donnees-lustat/"
+    },
+    "https://campus.datacamp.com/courses/streaming-data-with-aws-kinesis-and-lambda/streaming-in-the-cloud?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/streaming-data-with-aws-kinesis-and-lambda/streaming-in-the-cloud?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/streaming-data-with-aws-kinesis-and-lambda/streaming-in-the-cloud?ex=1"
+    },
+    "https://aws.amazon.com/kinesis/data-streams/": {
+      "fr": "https://aws.amazon.com/fr/kinesis/data-streams/"
+    },
+    "https://cloud.google.com/pubsub": {
+      "de": "https://cloud.google.com/pubsub?hl=de",
+      "fr": "https://cloud.google.com/pubsub?hl=fr"
+    },
+    "https://developer.apple.com/documentation/Xcode/configuring-healthkit-access": {
+      "de": "https://developer.apple.com/de/documentation/xcode/configuring-healthkit-access",
+      "fr": "https://developer.apple.com/fr/documentation/xcode/configuring-healthkit-access"
+    },
+    "https://developer.android.com/health-and-fitness/health-connect/get-started": {
+      "de": "https://developer.android.com/health-and-fitness/health-connect/get-started?hl=de",
+      "fr": "https://developer.android.com/health-and-fitness/health-connect/get-started?hl=fr"
+    },
+    "https://docs.databricks.com/aws/en/pyspark/basics": {
+      "fr": "https://docs.databricks.com/aws/fr/pyspark/basics"
+    },
+    "https://campus.datacamp.com/courses/big-data-fundamentals-with-pyspark/introduction-to-big-data-analysis-with-spark?ex=3": {
+      "de": "https://campus.datacamp.com/de/courses/big-data-fundamentals-with-pyspark/introduction-to-big-data-analysis-with-spark?ex=3",
+      "fr": "https://campus.datacamp.com/fr/courses/big-data-fundamentals-with-pyspark/introduction-to-big-data-analysis-with-spark?ex=3"
+    },
+    "https://www.datacamp.com/courses/introduction-to-pyspark": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-pyspark",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-pyspark"
+    },
+    "https://docs.python.org/3/library/csv.html#csv.DictReader": {
+      "fr": "https://docs.python.org/fr/3/library/csv.html"
+    },
+    "https://docs.databricks.com/aws/en/jobs/create-run-jobs": {
+      "fr": "https://docs.databricks.com/aws/fr/jobs/"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-engineering/data-engineering-toolbox?ex=14": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-engineering/data-engineering-toolbox?ex=14",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-engineering/data-engineering-toolbox?ex=14"
+    },
+    "https://www.datacamp.com/courses/introduction-to-apache-airflow-in-python": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-apache-airflow-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-apache-airflow-in-python"
+    },
+    "https://aws.amazon.com/step-functions/": {
+      "de": "https://aws.amazon.com/de/step-functions/",
+      "fr": "https://aws.amazon.com/fr/step-functions/"
+    },
+    "https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework": {
+      "de": "https://learn.microsoft.com/de-de/azure/well-architected/what-is-well-architected-framework",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/well-architected/what-is-well-architected-framework"
+    },
+    "https://www.ibm.com/think/topics/data-stewardship": {
+      "de": "https://www.ibm.com/de-de/think/topics/data-stewardship",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/data-stewardship"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-quality/data-quality-processes-and-components?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-quality/data-quality-processes-and-components?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-quality/data-quality-processes-and-components?ex=7"
+    },
+    "https://aws.amazon.com/lake-formation/": {
+      "fr": "https://aws.amazon.com/fr/lake-formation/"
+    },
+    "https://clickhouse.com/docs/concepts/best-practices/use-materialized-views": {
+      "fr": "https://clickhouse.com/docs/fr/concepts/best-practices/use-materialized-views"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/connect-data/service-live-connect-dq-datasets": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-live-connect-dq-datasets",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/connect-data/service-live-connect-dq-datasets"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-storage-mode",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/transform-model/desktop-storage-mode"
+    },
+    "https://docs.databricks.com/aws/en/admin/system-tables/billing": {
+      "fr": "https://docs.databricks.com/aws/fr/admin/system-tables/billing"
+    },
+    "https://docs.aws.amazon.com/cur/latest/userguide/cur-query-athena.html": {
+      "de": "https://docs.aws.amazon.com/de_de/cur/latest/userguide/cur-query-athena.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/cur/latest/userguide/cur-query-athena.html"
+    },
+    "https://docs.databricks.com/aws/en/admin/usage/system-tables": {
+      "fr": "https://docs.databricks.com/aws/fr/admin/usage/system-tables"
+    },
+    "https://docs.aws.amazon.com/athena/latest/ug/getting-started.html": {
+      "de": "https://docs.aws.amazon.com/de_de/athena/latest/ug/getting-started.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/athena/latest/ug/getting-started.html"
+    },
+    "https://docs.aws.amazon.com/athena/latest/ug/ctas-examples.html": {
+      "de": "https://docs.aws.amazon.com/de_de/athena/latest/ug/ctas-examples.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/athena/latest/ug/ctas-examples.html"
+    },
+    "https://www.datacamp.com/tutorial/aws-athena": {
+      "de": "https://www.datacamp.com/de/tutorial/aws-athena",
+      "fr": "https://www.datacamp.com/fr/tutorial/aws-athena"
+    },
+    "https://docs.cloud.google.com/bigquery/docs/sandbox": {
+      "de": "https://docs.cloud.google.com/bigquery/docs/sandbox?hl=de",
+      "fr": "https://docs.cloud.google.com/bigquery/docs/sandbox?hl=fr"
+    },
+    "https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console": {
+      "de": "https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console?hl=de",
+      "fr": "https://docs.cloud.google.com/bigquery/docs/quickstarts/load-data-console?hl=fr"
+    },
+    "https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes": {
+      "de": "https://docs.snowflake.com/de/user-guide/tutorials/snowflake-in-20minutes",
+      "fr": "https://docs.snowflake.com/fr/user-guide/tutorials/snowflake-in-20minutes"
+    },
+    "https://docs.snowflake.com/en/user-guide/tutorials/data-load-external-tutorial": {
+      "de": "https://docs.snowflake.com/de/user-guide/tutorials/data-load-external-tutorial",
+      "fr": "https://docs.snowflake.com/fr/user-guide/tutorials/data-load-external-tutorial"
+    },
+    "https://www.datacamp.com/courses/aws-security-and-cost-management": {
+      "de": "https://www.datacamp.com/de/courses/aws-security-and-cost-management",
+      "fr": "https://www.datacamp.com/fr/courses/aws-security-and-cost-management"
+    },
+    "https://www.datacamp.com/courses/introduction-to-bigquery": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-bigquery",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-bigquery"
+    },
+    "https://www.datacamp.com/courses/introduction-to-snowflake-sql/": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-snowflake-sql",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-snowflake-sql"
+    },
+    "https://aws.amazon.com/athena/": {
+      "de": "https://aws.amazon.com/de/athena/",
+      "fr": "https://aws.amazon.com/fr/athena/"
+    },
+    "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview": {
+      "de": "https://learn.microsoft.com/de-de/fabric/fundamentals/direct-lake-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/fundamentals/direct-lake-overview"
+    },
+    "https://learn.microsoft.com/en-us/purview/unified-catalog-governance-domains-create-manage": {
+      "de": "https://learn.microsoft.com/de-de/purview/unified-catalog-governance-domains-create-manage",
+      "fr": "https://learn.microsoft.com/fr-fr/purview/unified-catalog-governance-domains-create-manage"
+    },
+    "https://www.datacamp.com/courses/understanding-modern-data-architecture": {
+      "de": "https://www.datacamp.com/de/courses/understanding-modern-data-architecture",
+      "fr": "https://www.datacamp.com/fr/courses/understanding-modern-data-architecture"
+    },
+    "https://learn.microsoft.com/en-us/fabric/data-factory/": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-factory/",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-factory/"
+    },
+    "https://opendatahandbook.org/guide/en/what-is-open-data/": {
+      "de": "https://opendatahandbook.org/guide/de/what-is-open-data/",
+      "fr": "https://opendatahandbook.org/guide/fr/what-is-open-data/"
+    },
+    "https://data.public.lu/en/": {
+      "fr": "https://data.public.lu/fr/"
+    },
+    "https://data.europa.eu/en": {
+      "de": "https://data.europa.eu/de",
+      "fr": "https://data.europa.eu/fr"
+    },
+    "https://developers.google.com/search/docs/appearance/structured-data/dataset": {
+      "de": "https://developers.google.com/search/docs/appearance/structured-data/dataset?hl=de",
+      "fr": "https://developers.google.com/search/docs/appearance/structured-data/dataset?hl=fr"
+    },
+    "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-eng.pdf#page=74": {
+      "fr": "https://www150.statcan.gc.ca/n1/pub/12-587-x/12-587-x2003001-fra.pdf#page=82"
+    },
+    "https://docs.python.org/3/library/sqlite3.html#transaction-control": {
+      "fr": "https://docs.python.org/fr/3/library/sqlite3.html"
+    },
+    "https://developers.google.com/health/data-types": {
+      "de": "https://developers.google.com/health/data-types?hl=de",
+      "fr": "https://developers.google.com/health/data-types?hl=fr"
+    },
+    "https://developers.google.com/health/about": {
+      "de": "https://developers.google.com/health/about?hl=de",
+      "fr": "https://developers.google.com/health/about?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/data-management-concepts/pillars-of-data-management?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/data-management-concepts/pillars-of-data-management?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/data-management-concepts/pillars-of-data-management?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/power-query/merge-queries-overview": {
+      "de": "https://learn.microsoft.com/de-de/power-query/merge-queries-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/merge-queries-overview"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/scrubbing?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/exploratory-data-analysis-in-python/data-cleaning-and-imputation?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/exploratory-data-analysis-in-python/data-cleaning-and-imputation?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/exploratory-data-analysis-in-python/data-cleaning-and-imputation?ex=1"
+    },
+    "https://www.datacamp.com/courses/dealing-with-missing-data-in-python": {
+      "de": "https://www.datacamp.com/de/courses/dealing-with-missing-data-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/dealing-with-missing-data-in-python"
+    },
+    "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses": {
+      "de": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-crosses?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises": {
+      "de": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/categorical-data/feature-cross-exercises?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/feature-engineering-for-machine-learning-in-python/creating-features?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/feature-engineering-for-machine-learning-in-python/creating-features?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/feature-engineering-for-machine-learning-in-python/creating-features?ex=1"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/normalization?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/binning": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/binning?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/binning?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/categorical-data/one-hot-encoding": {
+      "de": "https://developers.google.com/machine-learning/crash-course/categorical-data/one-hot-encoding?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/categorical-data/one-hot-encoding?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/programming-exercises?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=8"
+    },
+    "https://www.datacamp.com/courses/winning-a-kaggle-competition-in-python": {
+      "de": "https://www.datacamp.com/de/courses/winning-a-kaggle-competition-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/winning-a-kaggle-competition-in-python"
+    },
+    "https://campus.datacamp.com/courses/practicing-machine-learning-interview-questions-in-python/model-selection-and-evaluation-4?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/practicing-machine-learning-interview-questions-in-python/model-selection-and-evaluation-4?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/practicing-machine-learning-interview-questions-in-python/model-selection-and-evaluation-4?ex=8"
+    },
+    "https://www.ibm.com/think/topics/exploratory-data-analysis": {
+      "de": "https://www.ibm.com/de-de/think/topics/exploratory-data-analysis",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/exploratory-data-analysis"
+    },
+    "https://campus.datacamp.com/courses/exploratory-data-analysis-in-python/getting-to-know-a-dataset?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/exploratory-data-analysis-in-python/getting-to-know-a-dataset?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/exploratory-data-analysis-in-python/getting-to-know-a-dataset?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/power-query/merge-queries-fuzzy-match": {
+      "de": "https://learn.microsoft.com/de-de/power-query/merge-queries-fuzzy-match",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/merge-queries-fuzzy-match"
+    },
+    "https://campus.datacamp.com/courses/cleaning-data-in-python/record-linkage-4?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/cleaning-data-in-python/record-linkage-4?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/cleaning-data-in-python/record-linkage-4?ex=5"
+    },
+    "https://www.mysql.com/products/community/": {
+      "de": "https://www.mysql.com/de/products/community/",
+      "fr": "https://www.mysql.com/fr/products/community/"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/relationships-many-to-many",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/relationships-many-to-many"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-relational-databases-in-sql/glue-together-tables-with-foreign-keys?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-relational-databases-in-sql/glue-together-tables-with-foreign-keys?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-relational-databases-in-sql/glue-together-tables-with-foreign-keys?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema#factless-fact-tables": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/star-schema",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/star-schema"
+    },
+    "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-fact-tables",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-warehouse/dimensional-modeling-fact-tables"
+    },
+    "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-load-tables": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-load-tables",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-warehouse/dimensional-modeling-load-tables"
+    },
+    "https://campus.datacamp.com/courses/data-modeling-in-power-bi/star-and-snowflake-schemas?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/data-modeling-in-power-bi/star-and-snowflake-schemas?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/data-modeling-in-power-bi/star-and-snowflake-schemas?ex=1"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/transform-model/desktop-relationships-understand",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/transform-model/desktop-relationships-understand"
+    },
+    "https://learn.microsoft.com/en-us/dax/dax-overview#context": {
+      "de": "https://learn.microsoft.com/de-de/dax/dax-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/dax-overview"
+    },
+    "https://learn.microsoft.com/en-us/dax/calculate-function-dax": {
+      "de": "https://learn.microsoft.com/de-de/dax/calculate-function-dax",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/calculate-function-dax"
+    },
+    "https://learn.microsoft.com/en-us/dax/removefilters-function-dax": {
+      "de": "https://learn.microsoft.com/de-de/dax/removefilters-function-dax",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/removefilters-function-dax"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/queries/where-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/queries/where-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/queries/where-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/queries/select-over-clause-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/queries/select-over-clause-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/functions/lead-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/functions/lead-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/functions/lead-transact-sql"
+    },
+    "https://campus.datacamp.com/courses/data-warehousing-concepts/data-warehouse-data-modeling?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/data-warehousing-concepts/data-warehouse-data-modeling?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/data-warehousing-concepts/data-warehouse-data-modeling?ex=9"
+    },
+    "https://support.microsoft.com/en-us/access/database-design-basics": {
+      "de": "https://support.microsoft.com/de-de/access/database-design-basics",
+      "fr": "https://support.microsoft.com/fr-fr/access/database-design-basics"
+    },
+    "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables#conformed-dimensions": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-warehouse/dimensional-modeling-dimension-tables",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+    },
+    "https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-sample": {
+      "de": "https://learn.microsoft.com/de-de/sql/relational-databases/graphs/sql-graph-sample",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/relational-databases/graphs/sql-graph-sample"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/queries/match-sql-graph",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/queries/match-sql-graph"
+    },
+    "https://www.ibm.com/products/spss-statistics": {
+      "de": "https://www.ibm.com/de-de/products/spss-statistics",
+      "fr": "https://www.ibm.com/fr-fr/products/spss-statistics"
+    },
+    "https://www.datacamp.com/courses/experimental-design-in-python": {
+      "de": "https://www.datacamp.com/de/courses/experimental-design-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/experimental-design-in-python"
+    },
+    "https://www.datacamp.com/courses/survival-analysis-in-python": {
+      "de": "https://www.datacamp.com/de/courses/survival-analysis-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/survival-analysis-in-python"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-statistics-in-python/summary-statistics-1?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-statistics-in-python/summary-statistics-1?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-statistics-in-python/summary-statistics-1?ex=4"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-statistics-in-python/correlation-and-experimental-design-4?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-statistics-in-python/correlation-and-experimental-design-4?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-statistics-in-python/correlation-and-experimental-design-4?ex=1"
+    },
+    "https://docs.python.org/3/library/itertools.html": {
+      "fr": "https://docs.python.org/fr/3/library/itertools.html"
+    },
+    "https://docs.python.org/3/library/itertools.html#itertools.combinations": {
+      "fr": "https://docs.python.org/fr/3/library/itertools.html"
+    },
+    "https://www.datacamp.com/tutorial/statistics-python-tutorial-probability-1": {
+      "de": "https://www.datacamp.com/de/tutorial/statistics-python-tutorial-probability-1",
+      "fr": "https://www.datacamp.com/fr/tutorial/statistics-python-tutorial-probability-1"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=9"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=13": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=13",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-statistics-in-python/random-numbers-and-probability-2?ex=13"
+    },
+    "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch6/5214809-eng.htm": {
+      "fr": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch6/5214809-fra.htm"
+    },
+    "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm": {
+      "fr": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-fra.htm"
+    },
+    "https://campus.datacamp.com/courses/sampling-in-python/sampling-methods?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/sampling-in-python/sampling-methods?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/sampling-in-python/sampling-methods?ex=1"
+    },
+    "https://campus.datacamp.com/courses/sampling-in-python/sampling-distributions?ex=11": {
+      "de": "https://campus.datacamp.com/de/courses/sampling-in-python/sampling-distributions?ex=11",
+      "fr": "https://campus.datacamp.com/fr/courses/sampling-in-python/sampling-distributions?ex=11"
+    },
+    "https://campus.datacamp.com/courses/sampling-in-python/bootstrap-distributions-4?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/sampling-in-python/bootstrap-distributions-4?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/sampling-in-python/bootstrap-distributions-4?ex=1"
+    },
+    "https://campus.datacamp.com/courses/hypothesis-testing-in-python/hypothesis-testing-fundamentals?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/hypothesis-testing-in-python/hypothesis-testing-fundamentals?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/hypothesis-testing-in-python/hypothesis-testing-fundamentals?ex=9"
+    },
+    "https://campus.datacamp.com/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=13": {
+      "de": "https://campus.datacamp.com/de/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=13",
+      "fr": "https://campus.datacamp.com/fr/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=13"
+    },
+    "https://campus.datacamp.com/courses/experimental-design-in-python/experimental-design-preliminaries?ex=3": {
+      "de": "https://campus.datacamp.com/de/courses/experimental-design-in-python/experimental-design-preliminaries?ex=3",
+      "fr": "https://campus.datacamp.com/fr/courses/experimental-design-in-python/experimental-design-preliminaries?ex=3"
+    },
+    "https://campus.datacamp.com/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/experimental-design-in-python/analyzing-experimental-data-statistical-tests-and-power?ex=1"
+    },
+    "https://www.datacamp.com/courses/generalized-linear-models-in-python": {
+      "de": "https://www.datacamp.com/de/courses/generalized-linear-models-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/generalized-linear-models-in-python"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/parameters-exercise": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/parameters-exercise?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/parameters-exercise?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/loss": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/programming-exercise?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-regression-with-statsmodels-in-python/simple-linear-regression-modeling?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-regression-with-statsmodels-in-python/simple-linear-regression-modeling?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-regression-with-statsmodels-in-python/simple-linear-regression-modeling?ex=4"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-regression-with-statsmodels-in-python/assessing-model-fit-62b0db97-0b13-41cc-ab8d-38679c53b8c3?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-regression-with-statsmodels-in-python/assessing-model-fit-62b0db97-0b13-41cc-ab8d-38679c53b8c3?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-regression-with-statsmodels-in-python/assessing-model-fit-62b0db97-0b13-41cc-ab8d-38679c53b8c3?ex=4"
+    },
+    "https://campus.datacamp.com/courses/intermediate-regression-with-statsmodels-in-python/multiple-linear-regression-3?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-regression-with-statsmodels-in-python/multiple-linear-regression-3?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-regression-with-statsmodels-in-python/multiple-linear-regression-3?ex=1"
+    },
+    "https://campus.datacamp.com/courses/data-visualization-in-tableau/best-practices-in-data-visualization?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/data-visualization-in-tableau/best-practices-in-data-visualization?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/data-visualization-in-tableau/best-practices-in-data-visualization?ex=1"
+    },
+    "https://www.qgistutorials.com/en/docs/3/working_with_projections.html": {
+      "de": "https://www.qgistutorials.com/de/docs/3/working_with_projections.html"
+    },
+    "https://campus.datacamp.com/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=2": {
+      "de": "https://campus.datacamp.com/de/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=2",
+      "fr": "https://campus.datacamp.com/fr/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=2"
+    },
+    "https://campus.datacamp.com/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=4"
+    },
+    "https://campus.datacamp.com/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/working-with-geospatial-data-in-python/projecting-and-transforming-geometries?ex=7"
+    },
+    "https://www.datacamp.com/tutorial/sankey-diagram": {
+      "de": "https://www.datacamp.com/de/tutorial/sankey-diagram",
+      "fr": "https://www.datacamp.com/fr/tutorial/sankey-diagram"
+    },
+    "https://www.datacamp.com/courses/introduction-to-network-analysis-in-python": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-network-analysis-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-network-analysis-in-python"
+    },
+    "https://www.qgistutorials.com/en/docs/3/performing_spatial_joins.html": {
+      "de": "https://www.qgistutorials.com/de/docs/3/performing_spatial_joins.html"
+    },
+    "https://www.qgistutorials.com/en/docs/3/service_area_analysis.html": {
+      "de": "https://www.qgistutorials.com/de/docs/3/service_area_analysis.html"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-the-tidyverse/data-visualization?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-the-tidyverse/data-visualization?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-the-tidyverse/data-visualization?ex=8"
+    },
+    "https://campus.datacamp.com/courses/understanding-data-visualization/99-problems-but-a-plot-aint-one-of-them?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-data-visualization/99-problems-but-a-plot-aint-one-of-them?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-data-visualization/99-problems-but-a-plot-aint-one-of-them?ex=4"
+    },
+    "https://campus.datacamp.com/courses/improving-your-data-visualizations-in-python/using-color-in-your-visualizations?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/improving-your-data-visualizations-in-python/using-color-in-your-visualizations?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/improving-your-data-visualizations-in-python/using-color-in-your-visualizations?ex=1"
+    },
+    "https://campus.datacamp.com/courses/intermediate-data-visualization-with-ggplot2/best-practices-4?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-data-visualization-with-ggplot2/best-practices-4?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-data-visualization-with-ggplot2/best-practices-4?ex=9"
+    },
+    "https://help.tableau.com/current/pro/desktop/en-us/buildexamples_treemap.htm": {
+      "de": "https://help.tableau.com/current/pro/desktop/de-de/buildexamples_treemap.htm",
+      "fr": "https://help.tableau.com/current/pro/desktop/fr-fr/buildexamples_treemap.htm"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-treemaps": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/visuals/power-bi-visualization-treemaps",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/visuals/power-bi-visualization-treemaps"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-the-tidyverse/data-visualization?ex=11": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-the-tidyverse/data-visualization?ex=11",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-the-tidyverse/data-visualization?ex=11"
+    },
+    "https://campus.datacamp.com/courses/market-basket-analysis-in-python/visualizing-rules?ex=10": {
+      "de": "https://campus.datacamp.com/de/courses/market-basket-analysis-in-python/visualizing-rules?ex=10",
+      "fr": "https://campus.datacamp.com/fr/courses/market-basket-analysis-in-python/visualizing-rules?ex=10"
+    },
+    "https://www.qgistutorials.com/en/docs/3/basic_vector_styling.html": {
+      "de": "https://www.qgistutorials.com/de/docs/3/basic_vector_styling.html"
+    },
+    "https://www.qgistutorials.com/en/docs/3/making_a_map.html": {
+      "de": "https://www.qgistutorials.com/de/docs/3/making_a_map.html"
+    },
+    "https://campus.datacamp.com/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=11": {
+      "de": "https://campus.datacamp.com/de/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=11",
+      "fr": "https://campus.datacamp.com/fr/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=11"
+    },
+    "https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm": {
+      "de": "https://help.tableau.com/current/pro/desktop/de-de/dashboards_best_practices.htm",
+      "fr": "https://help.tableau.com/current/pro/desktop/fr-fr/dashboards_best_practices.htm"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-interactions": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/explore-reports/end-user-interactions",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/explore-reports/end-user-interactions"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-tableau/building-and-customizing-visualizations?ex=3": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-tableau/building-and-customizing-visualizations?ex=3",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-tableau/building-and-customizing-visualizations?ex=3"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/service-reports-visual-interactions",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/service-reports-visual-interactions"
+    },
+    "https://help.tableau.com/current/pro/desktop/en-us/actions_filter.htm": {
+      "de": "https://help.tableau.com/current/pro/desktop/de-de/actions_filter.htm",
+      "fr": "https://help.tableau.com/current/pro/desktop/fr-fr/actions_filter.htm"
+    },
+    "https://web.dev/articles/optimize-inp": {
+      "de": "https://web.dev/articles/optimize-inp?hl=de",
+      "fr": "https://web.dev/articles/optimize-inp?hl=fr"
+    },
+    "https://www.datacamp.com/tutorial/streamlit": {
+      "de": "https://www.datacamp.com/de/tutorial/streamlit",
+      "fr": "https://www.datacamp.com/fr/tutorial/streamlit"
+    },
+    "https://www.datacamp.com/tutorial/snowflake-streamlit-complete-guide": {
+      "de": "https://www.datacamp.com/de/tutorial/snowflake-streamlit-complete-guide",
+      "fr": "https://www.datacamp.com/fr/tutorial/snowflake-streamlit-complete-guide"
+    },
+    "https://huggingface.co/docs/hub/spaces-sdks-gradio": {
+      "fr": "https://huggingface.co/docs/hub/fr/spaces-sdks-gradio"
+    },
+    "https://www.datacamp.com/tutorial/gradio-python-tutorial": {
+      "de": "https://www.datacamp.com/de/tutorial/gradio-python-tutorial",
+      "fr": "https://www.datacamp.com/fr/tutorial/gradio-python-tutorial"
+    },
+    "https://www.datacamp.com/tutorial/llama-gradio-app": {
+      "de": "https://www.datacamp.com/de/tutorial/llama-gradio-app",
+      "fr": "https://www.datacamp.com/fr/tutorial/llama-gradio-app"
+    },
+    "https://www.datacamp.com/courses/building-dashboards-with-dash-and-plotly": {
+      "de": "https://www.datacamp.com/de/courses/building-dashboards-with-dash-and-plotly",
+      "fr": "https://www.datacamp.com/fr/courses/building-dashboards-with-dash-and-plotly"
+    },
+    "https://campus.datacamp.com/courses/data-communication-concepts/storytelling-with-data?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/data-communication-concepts/storytelling-with-data?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/data-communication-concepts/storytelling-with-data?ex=1"
+    },
+    "https://aws.amazon.com/what-is/machine-learning/": {
+      "de": "https://aws.amazon.com/de/what-is/machine-learning/",
+      "fr": "https://aws.amazon.com/fr/what-is/machine-learning/"
+    },
+    "https://campus.datacamp.com/courses/understanding-machine-learning/what-is-machine-learning?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-machine-learning/what-is-machine-learning?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-machine-learning/what-is-machine-learning?ex=1"
+    },
+    "https://www.tensorflow.org/": {
+      "fr": "https://www.tensorflow.org/?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity": {
+      "de": "https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias": {
+      "de": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/fairness/evaluating-for-bias?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise": {
+      "de": "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/fairness/programming-exercise?hl=fr"
+    },
+    "https://www.datacamp.com/courses/linear-classifiers-in-python": {
+      "de": "https://www.datacamp.com/de/courses/linear-classifiers-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/linear-classifiers-in-python"
+    },
+    "https://campus.datacamp.com/courses/linear-classifiers-in-python/support-vector-machines?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/linear-classifiers-in-python/support-vector-machines?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/linear-classifiers-in-python/support-vector-machines?ex=1"
+    },
+    "https://docs.snowflake.com/en/developer-guide/snowflake-ml/model-registry/model-explainability": {
+      "de": "https://docs.snowflake.com/de/developer-guide/snowflake-ml/model-registry/model-explainability",
+      "fr": "https://docs.snowflake.com/fr/developer-guide/snowflake-ml/model-registry/model-explainability"
+    },
+    "https://www.datacamp.com/courses/explainable-ai-in-python": {
+      "de": "https://www.datacamp.com/de/courses/explainable-ai-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/explainable-ai-in-python"
+    },
+    "https://developers.google.com/machine-learning/recommendation/overview/types": {
+      "de": "https://developers.google.com/machine-learning/recommendation/overview/types?hl=de",
+      "fr": "https://developers.google.com/machine-learning/recommendation/overview/types?hl=fr"
+    },
+    "https://www.tensorflow.org/recommenders/examples/basic_retrieval": {
+      "fr": "https://www.tensorflow.org/recommenders/examples/basic_retrieval?hl=fr"
+    },
+    "https://www.tensorflow.org/recommenders/examples/basic_ranking": {
+      "fr": "https://www.tensorflow.org/recommenders/examples/basic_ranking?hl=fr"
+    },
+    "https://docs.cloud.google.com/bigquery/docs/bigqueryml-mf-explicit-tutorial": {
+      "de": "https://docs.cloud.google.com/bigquery/docs/bigqueryml-mf-explicit-tutorial?hl=de",
+      "fr": "https://docs.cloud.google.com/bigquery/docs/bigqueryml-mf-explicit-tutorial?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/recommendation/content-based/basics": {
+      "de": "https://developers.google.com/machine-learning/recommendation/content-based/basics?hl=de",
+      "fr": "https://developers.google.com/machine-learning/recommendation/content-based/basics?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/recommendation/collaborative/matrix": {
+      "de": "https://developers.google.com/machine-learning/recommendation/collaborative/matrix?hl=de",
+      "fr": "https://developers.google.com/machine-learning/recommendation/collaborative/matrix?hl=fr"
+    },
+    "https://huggingface.co/docs/transformers/model_doc/rag": {
+      "fr": "https://huggingface.co/docs/transformers/fr/model_doc/rag"
+    },
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-create.html": {
+      "de": "https://docs.aws.amazon.com/de_de/bedrock/latest/userguide/knowledge-base-create.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/bedrock/latest/userguide/knowledge-base-create.html"
+    },
+    "https://learn.microsoft.com/en-us/training/modules/aaai-implement-advanced-rag-azure-ai-search/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/aaai-implement-advanced-rag-azure-ai-search/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/aaai-implement-advanced-rag-azure-ai-search/"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/interpreting-loss-curves?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent-exercise?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features": {
+      "de": "https://developers.google.com/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/numerical-data/qualities-of-good-numerical-features?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/understanding-machine-learning/machine-learning-models?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/understanding-machine-learning/machine-learning-models?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/understanding-machine-learning/machine-learning-models?ex=1"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/data-characteristics?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/classification-1?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/classification-1?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/classification-1?ex=7"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/transforming-data": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/transforming-data?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/transforming-data?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/preprocessing-and-pipelines-4?ex=1"
+    },
+    "https://developers.google.com/machine-learning/intro-to-ml/supervised": {
+      "de": "https://developers.google.com/machine-learning/intro-to-ml/supervised?hl=de",
+      "fr": "https://developers.google.com/machine-learning/intro-to-ml/supervised?hl=fr"
+    },
+    "https://help.netflix.com/en/node/100639/": {
+      "de": "https://help.netflix.com/de/node/100639",
+      "fr": "https://help.netflix.com/fr/node/100639"
+    },
+    "https://aws.amazon.com/solutions/case-studies/pomelo-case-study/": {
+      "fr": "https://aws.amazon.com/fr/solutions/case-studies/pomelo-case-study/"
+    },
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function": {
+      "de": "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization": {
+      "de": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/linear-classifiers-in-python/logistic-regression-3?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/linear-classifiers-in-python/logistic-regression-3?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/linear-classifiers-in-python/logistic-regression-3?ex=5"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/classification-1?ex=4": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/classification-1?ex=4",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/classification-1?ex=4"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/binary-classification": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/binary-classification?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/binary-classification?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/out-of-bag": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/out-of-bag?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/out-of-bag?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/overfitting-and-pruning?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/overfitting-gbdt": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/overfitting-gbdt?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/overfitting-gbdt?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/practice": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/practice?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/practice?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/decision-forests/random-forests": {
+      "de": "https://developers.google.com/machine-learning/decision-forests/random-forests?hl=de",
+      "fr": "https://developers.google.com/machine-learning/decision-forests/random-forests?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/machine-learning-with-tree-based-models-in-python/classification-and-regression-trees?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/machine-learning-with-tree-based-models-in-python/classification-and-regression-trees?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/machine-learning-with-tree-based-models-in-python/classification-and-regression-trees?ex=9"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall": {
+      "de": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/classification/prediction-bias": {
+      "de": "https://developers.google.com/machine-learning/crash-course/classification/prediction-bias?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/classification/prediction-bias?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/model-validation-in-python/validation-basics?ex=9": {
+      "de": "https://campus.datacamp.com/de/courses/model-validation-in-python/validation-basics?ex=9",
+      "fr": "https://campus.datacamp.com/fr/courses/model-validation-in-python/validation-basics?ex=9"
+    },
+    "https://campus.datacamp.com/courses/explainable-ai-in-python/model-agnostic-explainability?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/explainable-ai-in-python/model-agnostic-explainability?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/explainable-ai-in-python/model-agnostic-explainability?ex=1"
+    },
+    "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc": {
+      "de": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/classification/thresholding": {
+      "de": "https://developers.google.com/machine-learning/crash-course/classification/thresholding?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/classification/thresholding?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise": {
+      "de": "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/classification/programming-exercise?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent": {
+      "de": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook": {
+      "de": "https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/deep-learning-tuning-playbook?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/overfitting/regularization": {
+      "de": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/fine-tuning-your-model-3?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/fine-tuning-your-model-3?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/fine-tuning-your-model-3?ex=8"
+    },
+    "https://developers.google.com/machine-learning/clustering/kmeans/evaluate-results": {
+      "de": "https://developers.google.com/machine-learning/clustering/kmeans/evaluate-results?hl=de",
+      "fr": "https://developers.google.com/machine-learning/clustering/kmeans/evaluate-results?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/clustering/prepare-data": {
+      "de": "https://developers.google.com/machine-learning/clustering/prepare-data?hl=de",
+      "fr": "https://developers.google.com/machine-learning/clustering/prepare-data?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/unsupervised-learning-in-python/clustering-for-dataset-exploration?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/unsupervised-learning-in-python/clustering-for-dataset-exploration?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/unsupervised-learning-in-python/clustering-for-dataset-exploration?ex=5"
+    },
+    "https://campus.datacamp.com/courses/preprocessing-for-machine-learning-in-python/selecting-features-for-modeling?ex=11": {
+      "de": "https://campus.datacamp.com/de/courses/preprocessing-for-machine-learning-in-python/selecting-features-for-modeling?ex=11",
+      "fr": "https://campus.datacamp.com/fr/courses/preprocessing-for-machine-learning-in-python/selecting-features-for-modeling?ex=11"
+    },
+    "https://developers.google.com/machine-learning/crash-course/neural-networks": {
+      "de": "https://developers.google.com/machine-learning/crash-course/neural-networks?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/neural-networks?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers": {
+      "de": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers?hl=fr"
+    },
+    "https://www.tensorflow.org/guide/autodiff": {
+      "fr": "https://www.tensorflow.org/guide/autodiff?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions": {
+      "de": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises": {
+      "de": "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/neural-networks/interactive-exercises?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation": {
+      "de": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation?hl=fr"
+    },
+    "https://www.datacamp.com/courses/introduction-to-deep-learning-with-pytorch": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-deep-learning-with-pytorch",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-deep-learning-with-pytorch"
+    },
+    "https://developers.google.com/machine-learning/crash-course/llm": {
+      "de": "https://developers.google.com/machine-learning/crash-course/llm?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/llm?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification/step-2": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification/step-2?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification/step-2?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space": {
+      "de": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises": {
+      "de": "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/embeddings/interactive-exercises?hl=fr"
+    },
+    "https://huggingface.co/docs/transformers/en/tasks/token_classification": {
+      "fr": "https://huggingface.co/docs/transformers/fr/tasks/token_classification"
+    },
+    "https://huggingface.co/learn/llm-course/chapter1/6": {
+      "de": "https://huggingface.co/learn/llm-course/de/chapter1/6",
+      "fr": "https://huggingface.co/learn/llm-course/fr/chapter1/6"
+    },
+    "https://developers.google.com/machine-learning/crash-course/llm/transformers": {
+      "de": "https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/llm/transformers?hl=fr"
+    },
+    "https://huggingface.co/docs/transformers/en/main_classes/output": {
+      "fr": "https://huggingface.co/docs/transformers/fr/main_classes/output"
+    },
+    "https://huggingface.co/docs/transformers/en/index": {
+      "fr": "https://huggingface.co/docs/transformers/fr/index"
+    },
+    "https://huggingface.co/docs/diffusers/en/index": {
+      "fr": "https://huggingface.co/docs/diffusers/fr/index"
+    },
+    "https://developers.google.com/machine-learning/gan": {
+      "de": "https://developers.google.com/machine-learning/gan?hl=de",
+      "fr": "https://developers.google.com/machine-learning/gan?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/gan/gan_structure": {
+      "de": "https://developers.google.com/machine-learning/gan/gan_structure?hl=de",
+      "fr": "https://developers.google.com/machine-learning/gan/gan_structure?hl=fr"
+    },
+    "https://huggingface.co/docs/diffusers/en/using-diffusers/reusing_seeds": {
+      "fr": "https://huggingface.co/docs/diffusers/fr/using-diffusers/reusing_seeds"
+    },
+    "https://huggingface.co/docs/transformers/en/main_classes/text_generation": {
+      "fr": "https://huggingface.co/docs/transformers/fr/main_classes/text_generation"
+    },
+    "https://docs.python.org/3/tutorial/datastructures.html#dictionaries": {
+      "fr": "https://docs.python.org/fr/3/tutorial/datastructures.html"
+    },
+    "https://huggingface.co/learn/agents-course/unit1/tools": {
+      "fr": "https://huggingface.co/learn/agents-course/fr/unit1/tools"
+    },
+    "https://aws.amazon.com/lex/": {
+      "de": "https://aws.amazon.com/de/lex/",
+      "fr": "https://aws.amazon.com/fr/lex/"
+    },
+    "https://cloud.google.com/dialogflow/cx/docs": {
+      "fr": "https://cloud.google.com/dialogflow/cx/docs?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification/step-3": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification/step-3?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification/step-3?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification/step-5": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification/step-5?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification/step-5?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification/step-2-5": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification/step-2-5?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification/step-2-5?hl=fr"
+    },
+    "https://docs.python.org/3/library/re.html#re.search": {
+      "fr": "https://docs.python.org/fr/3/library/re.html"
+    },
+    "https://huggingface.co/docs/hub/en/model-cards": {
+      "fr": "https://huggingface.co/docs/hub/fr/model-cards"
+    },
+    "https://huggingface.co/docs/transformers/en/pipeline_tutorial": {
+      "fr": "https://huggingface.co/docs/transformers/fr/pipeline_tutorial"
+    },
+    "https://huggingface.co/learn/llm-course/chapter2/2?fw=pt": {
+      "fr": "https://huggingface.co/learn/llm-course/fr/chapter2/2"
+    },
+    "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings": {
+      "de": "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings?hl=fr"
+    },
+    "https://huggingface.co/docs/hub/en/spaces-overview": {
+      "fr": "https://huggingface.co/docs/hub/fr/spaces-overview"
+    },
+    "https://huggingface.co/docs/hub/model-cards": {
+      "fr": "https://huggingface.co/docs/hub/fr/model-cards"
+    },
+    "https://huggingface.co/docs/transformers/en/model_doc/auto": {
+      "fr": "https://huggingface.co/docs/transformers/fr/model_doc/auto"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems?hl=fr"
+    },
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html": {
+      "de": "https://docs.aws.amazon.com/de_de/sagemaker/latest/dg/model-monitor-model-quality.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/sagemaker/latest/dg/model-monitor-model-quality.html"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference?hl=fr"
+    },
+    "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/": {
+      "de": "https://kubernetes.io/de/docs/concepts/workloads/controllers/deployment/",
+      "fr": "https://kubernetes.io/fr/docs/concepts/workloads/controllers/deployment/"
+    },
+    "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning": {
+      "de": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=de",
+      "fr": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/automl/benefits-limitations": {
+      "de": "https://developers.google.com/machine-learning/crash-course/automl/benefits-limitations?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/automl/benefits-limitations?hl=fr"
+    },
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html": {
+      "de": "https://docs.aws.amazon.com/de_de/sagemaker/latest/dg/realtime-endpoints.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/sagemaker/latest/dg/realtime-endpoints.html"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/rules-of-ml": {
+      "de": "https://developers.google.com/machine-learning/guides/rules-of-ml?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/rules-of-ml?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/guides/text-classification/step-6": {
+      "de": "https://developers.google.com/machine-learning/guides/text-classification/step-6?hl=de",
+      "fr": "https://developers.google.com/machine-learning/guides/text-classification/step-6?hl=fr"
+    },
+    "https://docs.databricks.com/aws/en/mlflow/tracking": {
+      "fr": "https://docs.databricks.com/aws/fr/mlflow/tracking"
+    },
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-approve.html": {
+      "de": "https://docs.aws.amazon.com/de_de/sagemaker/latest/dg/model-registry-approve.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/sagemaker/latest/dg/model-registry-approve.html"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-training?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/transforming-data": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/transforming-data?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/transforming-data?hl=fr"
+    },
+    "https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing": {
+      "de": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing?hl=de",
+      "fr": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing?hl=fr"
+    },
+    "https://www.datacamp.com/courses/introduction-to-mlflow": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-mlflow",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-mlflow"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/case-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/language-elements/case-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/language-elements/case-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/dax/datesytd-function-dax": {
+      "de": "https://learn.microsoft.com/de-de/dax/datesytd-function-dax",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/datesytd-function-dax"
+    },
+    "https://learn.microsoft.com/en-us/dax/totalytd-function-dax": {
+      "de": "https://learn.microsoft.com/de-de/dax/totalytd-function-dax",
+      "fr": "https://learn.microsoft.com/fr-fr/dax/totalytd-function-dax"
+    },
+    "https://campus.datacamp.com/courses/intermediate-dax-in-power-bi/time-intelligence-functions?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-dax-in-power-bi/time-intelligence-functions?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-dax-in-power-bi/time-intelligence-functions?ex=1"
+    },
+    "https://www.tensorflow.org/tutorials/structured_data/time_series": {
+      "fr": "https://www.tensorflow.org/tutorials/structured_data/time_series?hl=fr"
+    },
+    "https://docs.python.org/3/using/cmdline.html#cmdoption-V": {
+      "fr": "https://docs.python.org/fr/3/using/cmdline.html"
+    },
+    "https://docs.python.org/3/using/windows.html#basic-use": {
+      "fr": "https://docs.python.org/fr/3/using/windows.html"
+    },
+    "https://docs.python.org/3/tutorial/venv.html": {
+      "fr": "https://docs.python.org/fr/3/tutorial/venv.html"
+    },
+    "https://docs.python.org/3/tutorial/introduction.html": {
+      "fr": "https://docs.python.org/fr/3/tutorial/introduction.html"
+    },
+    "https://docs.python.org/3/tutorial/controlflow.html": {
+      "fr": "https://docs.python.org/fr/3/tutorial/controlflow.html"
+    },
+    "https://campus.datacamp.com/courses/intro-to-python-for-data-science/chapter-2-python-lists?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/intro-to-python-for-data-science/chapter-2-python-lists?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/intro-to-python-for-data-science/chapter-2-python-lists?ex=1"
+    },
+    "https://www.datacamp.com/tutorial/type-checking-in-python": {
+      "de": "https://www.datacamp.com/de/tutorial/type-checking-in-python",
+      "fr": "https://www.datacamp.com/fr/tutorial/type-checking-in-python"
+    },
+    "https://www.datacamp.com/tutorial/pyright": {
+      "de": "https://www.datacamp.com/de/tutorial/pyright",
+      "fr": "https://www.datacamp.com/fr/tutorial/pyright"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-functions-in-python/writing-your-own-functions?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-functions-in-python/writing-your-own-functions?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-functions-in-python/writing-your-own-functions?ex=1"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-numpy/understanding-numpy-arrays?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-numpy/understanding-numpy-arrays?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-numpy/understanding-numpy-arrays?ex=1"
+    },
+    "https://docs.python.org/3/library/random.html#random.sample": {
+      "fr": "https://docs.python.org/fr/3/library/random.html"
+    },
+    "https://docs.python.org/3/library/itertools.html#itertools.product": {
+      "fr": "https://docs.python.org/fr/3/library/itertools.html"
+    },
+    "https://docs.python.org/3/library/re.html#regular-expression-syntax": {
+      "fr": "https://docs.python.org/fr/3/library/re.html"
+    },
+    "https://docs.python.org/3/howto/regex.html": {
+      "fr": "https://docs.python.org/fr/3/howto/regex.html"
+    },
+    "https://www.datacamp.com/tutorial/pandas-multi-index": {
+      "de": "https://www.datacamp.com/de/tutorial/pandas-multi-index",
+      "fr": "https://www.datacamp.com/fr/tutorial/pandas-multi-index"
+    },
+    "https://campus.datacamp.com/courses/data-manipulation-with-pandas/aggregating-dataframes?ex=13": {
+      "de": "https://campus.datacamp.com/de/courses/data-manipulation-with-pandas/aggregating-dataframes?ex=13",
+      "fr": "https://campus.datacamp.com/fr/courses/data-manipulation-with-pandas/aggregating-dataframes?ex=13"
+    },
+    "https://www.datacamp.com/courses/regular-expressions-in-python": {
+      "de": "https://www.datacamp.com/de/courses/regular-expressions-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/regular-expressions-in-python"
+    },
+    "https://www.datacamp.com/courses/reshaping-data-with-pandas": {
+      "de": "https://www.datacamp.com/de/courses/reshaping-data-with-pandas",
+      "fr": "https://www.datacamp.com/fr/courses/reshaping-data-with-pandas"
+    },
+    "https://www.datacamp.com/courses/introduction-to-polars": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-polars",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-polars"
+    },
+    "https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager": {
+      "fr": "https://docs.python.org/fr/3/library/sqlite3.html"
+    },
+    "https://docs.python.org/3/library/html.parser.html#html.parser.HTMLParser": {
+      "fr": "https://docs.python.org/fr/3/library/html.parser.html"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTTP/Reference/Status/429",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/429"
+    },
+    "https://docs.github.com/en/webhooks/about-webhooks": {
+      "de": "https://docs.github.com/de/webhooks/about-webhooks",
+      "fr": "https://docs.github.com/fr/webhooks/about-webhooks"
+    },
+    "https://campus.datacamp.com/courses/intermediate-importing-data-in-python/interacting-with-apis-to-import-data-from-the-web-2?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-importing-data-in-python/interacting-with-apis-to-import-data-from-the-web-2?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-importing-data-in-python/interacting-with-apis-to-import-data-from-the-web-2?ex=1"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-visualization-with-seaborn/introduction-to-seaborn?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-visualization-with-seaborn/introduction-to-seaborn?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-visualization-with-seaborn/introduction-to-seaborn?ex=1"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-data-visualization-with-seaborn/visualizing-two-quantitative-variables?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-data-visualization-with-seaborn/visualizing-two-quantitative-variables?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-data-visualization-with-seaborn/visualizing-two-quantitative-variables?ex=7"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-statistics-in-python/more-distributions-and-the-central-limit-theorem-3?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-statistics-in-python/more-distributions-and-the-central-limit-theorem-3?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-statistics-in-python/more-distributions-and-the-central-limit-theorem-3?ex=1"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-regression-with-statsmodels-in-python/predictions-and-model-objects-2?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-regression-with-statsmodels-in-python/predictions-and-model-objects-2?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-regression-with-statsmodels-in-python/predictions-and-model-objects-2?ex=5"
+    },
+    "https://campus.datacamp.com/courses/supervised-learning-with-scikit-learn/classification-1?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/supervised-learning-with-scikit-learn/classification-1?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/supervised-learning-with-scikit-learn/classification-1?ex=1"
+    },
+    "https://docs.python.org/3/library/pathlib.html#pathlib.Path.mkdir": {
+      "fr": "https://docs.python.org/fr/3/library/pathlib.html"
+    },
+    "https://docs.python.org/3/tutorial/modules.html#intra-package-references": {
+      "fr": "https://docs.python.org/fr/3/tutorial/modules.html"
+    },
+    "https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement": {
+      "fr": "https://docs.python.org/fr/3/reference/simple_stmts.html"
+    },
+    "https://docs.python.org/3/library/unittest.html": {
+      "fr": "https://docs.python.org/fr/3/library/unittest.html"
+    },
+    "https://campus.datacamp.com/courses/software-engineering-principles-in-python/writing-a-python-module?ex=1": {
+      "de": "https://campus.datacamp.com/de/courses/software-engineering-principles-in-python/writing-a-python-module?ex=1",
+      "fr": "https://campus.datacamp.com/fr/courses/software-engineering-principles-in-python/writing-a-python-module?ex=1"
+    },
+    "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts": {
+      "de": "https://developer.mozilla.org/de/docs/WebAssembly/Guides/Concepts",
+      "fr": "https://developer.mozilla.org/fr/docs/WebAssembly/Guides/Concepts"
+    },
+    "https://docs.python.org/3/tutorial/interpreter.html": {
+      "fr": "https://docs.python.org/fr/3/tutorial/interpreter.html"
+    },
+    "https://docs.python.org/3/glossary.html#term-bytecode": {
+      "fr": "https://docs.python.org/fr/3/glossary.html"
+    },
+    "https://docs.python.org/3/using/cmdline.html": {
+      "fr": "https://docs.python.org/fr/3/using/cmdline.html"
+    },
+    "https://docs.python.org/3/library/logging.html": {
+      "fr": "https://docs.python.org/fr/3/library/logging.html"
+    },
+    "https://docs.python.org/3/howto/logging-cookbook.html": {
+      "fr": "https://docs.python.org/fr/3/howto/logging-cookbook.html"
+    },
+    "https://www.datacamp.com/tutorial/logging-in-python": {
+      "de": "https://www.datacamp.com/de/tutorial/logging-in-python",
+      "fr": "https://www.datacamp.com/fr/tutorial/logging-in-python"
+    },
+    "https://www.datacamp.com/tutorial/loguru-python-logging-tutorial": {
+      "de": "https://www.datacamp.com/de/tutorial/loguru-python-logging-tutorial",
+      "fr": "https://www.datacamp.com/fr/tutorial/loguru-python-logging-tutorial"
+    },
+    "https://www.datacamp.com/courses/writing-efficient-python-code": {
+      "de": "https://www.datacamp.com/de/courses/writing-efficient-python-code",
+      "fr": "https://www.datacamp.com/fr/courses/writing-efficient-python-code"
+    },
+    "https://docs.databricks.com/aws/en/pyspark": {
+      "fr": "https://docs.databricks.com/aws/fr/pyspark/"
+    },
+    "https://www.datacamp.com/courses/parallel-programming-with-dask-in-python": {
+      "de": "https://www.datacamp.com/de/courses/parallel-programming-with-dask-in-python",
+      "fr": "https://www.datacamp.com/fr/courses/parallel-programming-with-dask-in-python"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/statements/set-transaction-isolation-level-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/transaction-isolation-levels?view=sql-server-ver17": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/language-elements/transaction-isolation-levels?view=sql-server-ver17",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/language-elements/transaction-isolation-levels?view=sql-server-ver17"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-sql/querying?ex=5": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-sql/querying?ex=5",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-sql/querying?ex=5"
+    },
+    "https://www.datacamp.com/courses/transactions-and-error-handling-in-postgresql": {
+      "de": "https://www.datacamp.com/de/courses/transactions-and-error-handling-in-postgresql",
+      "fr": "https://www.datacamp.com/fr/courses/transactions-and-error-handling-in-postgresql"
+    },
+    "https://docs.databricks.com/aws/en/ldp/dbsql/materialized": {
+      "fr": "https://docs.databricks.com/aws/fr/sql/mv-st/materialized"
+    },
+    "https://docs.cloud.google.com/bigquery/docs/materialized-views-create": {
+      "de": "https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=de",
+      "fr": "https://docs.cloud.google.com/bigquery/docs/materialized-views-create?hl=fr"
+    },
+    "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-create-sql-command.html": {
+      "de": "https://docs.aws.amazon.com/de_de/redshift/latest/dg/materialized-view-create-sql-command.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/redshift/latest/dg/materialized-view-create-sql-command.html"
+    },
+    "https://developers.google.com/analytics/bigquery/basic-queries": {
+      "de": "https://developers.google.com/analytics/bigquery/basic-queries?hl=de",
+      "fr": "https://developers.google.com/analytics/bigquery/basic-queries?hl=fr"
+    },
+    "https://docs.cloud.google.com/bigquery/docs/data-canvas": {
+      "de": "https://docs.cloud.google.com/bigquery/docs/data-canvas?hl=de",
+      "fr": "https://docs.cloud.google.com/bigquery/docs/data-canvas?hl=fr"
+    },
+    "https://campus.datacamp.com/courses/intermediate-sql-server/window-functions?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-sql-server/window-functions?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-sql-server/window-functions?ex=8"
+    },
+    "https://www.microsoft.com/en-us/sql-server/sql-server-downloads": {
+      "de": "https://www.microsoft.com/de-at/sql-server/sql-server-downloads",
+      "fr": "https://www.microsoft.com/fr/sql-server/sql-server-downloads"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/rollback-transaction-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/language-elements/rollback-transaction-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/language-elements/rollback-transaction-transact-sql"
+    },
+    "https://www.datacamp.com/courses/transactions-and-error-handling-in-sql-server": {
+      "de": "https://www.datacamp.com/de/courses/transactions-and-error-handling-in-sql-server",
+      "fr": "https://www.datacamp.com/fr/courses/transactions-and-error-handling-in-sql-server"
+    },
+    "https://learn.microsoft.com/en-us/sql/t-sql/queries/recursive-common-table-expression-transact-sql": {
+      "de": "https://learn.microsoft.com/de-de/sql/t-sql/queries/recursive-common-table-expression-transact-sql",
+      "fr": "https://learn.microsoft.com/fr-fr/sql/t-sql/queries/recursive-common-table-expression-transact-sql"
+    },
+    "https://docs.snowflake.com/en/user-guide/queries-cte": {
+      "de": "https://docs.snowflake.com/de/user-guide/queries-cte",
+      "fr": "https://docs.snowflake.com/fr/user-guide/queries-cte"
+    },
+    "https://www.datacamp.com/courses/hierarchical-and-recursive-queries-in-sql-server": {
+      "de": "https://www.datacamp.com/de/courses/hierarchical-and-recursive-queries-in-sql-server",
+      "fr": "https://www.datacamp.com/fr/courses/hierarchical-and-recursive-queries-in-sql-server"
+    },
+    "https://campus.datacamp.com/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/working-with-geospatial-data-in-python/spatial-relationships?ex=7"
+    },
+    "https://www.datacamp.com/code-along/introduction-to-duckdb-sql": {
+      "de": "https://www.datacamp.com/de/code-along/introduction-to-duckdb-sql",
+      "fr": "https://www.datacamp.com/fr/code-along/introduction-to-duckdb-sql"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Range_requests": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTTP/Guides/Range_requests",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Range_requests"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter": {
+      "de": "https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/environment-setup": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/environment-setup",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/environment-setup"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/adding-external-libraries": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/adding-external-libraries",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/adding-external-libraries"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/capabilities": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/capabilities",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/capabilities"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/visual-api": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/visual-api",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/visual-api"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/selection-api": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/selection-api",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/selection-api"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/package-visual": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/package-visual",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/package-visual"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/import-visual": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/import-visual",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/import-visual"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/developer/visuals/create-bar-chart": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/developer/visuals/create-bar-chart",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/developer/visuals/create-bar-chart"
+    },
+    "https://help.tableau.com/current/pro/desktop/en-us/public_faq.htm": {
+      "de": "https://help.tableau.com/current/pro/desktop/de-de/public_faq.htm",
+      "fr": "https://help.tableau.com/current/pro/desktop/fr-fr/public_faq.htm"
+    },
+    "https://docs.cloud.google.com/looker/docs/about-custom-viz-builder-legacy-page": {
+      "de": "https://docs.cloud.google.com/looker/docs/about-custom-viz-builder-legacy-page?hl=de",
+      "fr": "https://docs.cloud.google.com/looker/docs/about-custom-viz-builder-legacy-page?hl=fr"
+    },
+    "https://docs.cloud.google.com/looker/docs/custom-vis-getting-started": {
+      "de": "https://docs.cloud.google.com/looker/docs/custom-vis-getting-started?hl=de",
+      "fr": "https://docs.cloud.google.com/looker/docs/custom-vis-getting-started?hl=fr"
+    },
+    "https://docs.databricks.com/aws/en/dev-tools/databricks-apps": {
+      "fr": "https://docs.databricks.com/aws/fr/dev-tools/databricks-apps/"
+    },
+    "https://learn.microsoft.com/en-us/training/modules/introduction-to-devops/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/introduction-to-devops/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/introduction-to-devops/"
+    },
+    "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control": {
+      "de": "https://git-scm.com/book/de/v2/Erste-Schritte-Was-ist-Versionsverwaltung%3F",
+      "fr": "https://git-scm.com/book/fr/v2/D%c3%a9marrage-rapide-%c3%80-propos-de-la-gestion-de-version"
+    },
+    "https://docs.github.com/en/desktop": {
+      "de": "https://docs.github.com/de/desktop",
+      "fr": "https://docs.github.com/fr/desktop"
+    },
+    "https://git-scm.com/docs/git-diff": {
+      "fr": "https://git-scm.com/docs/git-diff/fr"
+    },
+    "https://git-scm.com/docs/git-config": {
+      "fr": "https://git-scm.com/docs/git-config/fr"
+    },
+    "https://git-scm.com/docs/git-status": {
+      "fr": "https://git-scm.com/docs/git-status/fr"
+    },
+    "https://git-scm.com/docs/git-add": {
+      "fr": "https://git-scm.com/docs/git-add/fr"
+    },
+    "https://git-scm.com/docs/git-commit": {
+      "fr": "https://git-scm.com/docs/git-commit/fr"
+    },
+    "https://git-scm.com/docs/git-log": {
+      "fr": "https://git-scm.com/docs/git-log/fr"
+    },
+    "https://git-scm.com/docs/git-show": {
+      "fr": "https://git-scm.com/docs/git-show/fr"
+    },
+    "https://git-scm.com/docs/git-restore": {
+      "fr": "https://git-scm.com/docs/git-restore/fr"
+    },
+    "https://git-scm.com/docs/git-revert": {
+      "fr": "https://git-scm.com/docs/git-revert/fr"
+    },
+    "https://git-scm.com/docs/git-reset": {
+      "fr": "https://git-scm.com/docs/git-reset/fr"
+    },
+    "https://git-scm.com/docs/gitignore": {
+      "fr": "https://git-scm.com/docs/gitignore/fr"
+    },
+    "https://git-scm.com/docs/git-check-ignore": {
+      "fr": "https://git-scm.com/docs/git-check-ignore/fr"
+    },
+    "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases": {
+      "de": "https://docs.github.com/de/repositories/releasing-projects-on-github/about-releases",
+      "fr": "https://docs.github.com/fr/repositories/releasing-projects-on-github/about-releases"
+    },
+    "https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop": {
+      "de": "https://docs.github.com/de/desktop/overview/creating-your-first-repository-using-github-desktop",
+      "fr": "https://docs.github.com/fr/desktop/overview/creating-your-first-repository-using-github-desktop"
+    },
+    "https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop": {
+      "de": "https://docs.github.com/de/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop",
+      "fr": "https://docs.github.com/fr/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop"
+    },
+    "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository": {
+      "de": "https://git-scm.com/book/de/v2/Git-Grundlagen-%c3%84nderungen-nachverfolgen-und-im-Repository-speichern",
+      "fr": "https://git-scm.com/book/fr/v2/Les-bases-de-Git-Enregistrer-des-modifications-dans-le-d%c3%a9p%c3%b4t"
+    },
+    "https://git-scm.com/book/en/v2/Git-Basics-Tagging": {
+      "de": "https://git-scm.com/book/de/v2/Git-Grundlagen-Taggen",
+      "fr": "https://git-scm.com/book/fr/v2/Les-bases-de-Git-%c3%89tiquetage"
+    },
+    "https://campus.datacamp.com/courses/introduction-to-git/introduction-to-git-1?ex=7": {
+      "de": "https://campus.datacamp.com/de/courses/introduction-to-git/introduction-to-git-1?ex=7",
+      "fr": "https://campus.datacamp.com/fr/courses/introduction-to-git/introduction-to-git-1?ex=7"
+    },
+    "https://git-scm.com/docs/git-switch": {
+      "fr": "https://git-scm.com/docs/git-switch/fr"
+    },
+    "https://git-scm.com/docs/git-branch": {
+      "fr": "https://git-scm.com/docs/git-branch/fr"
+    },
+    "https://git-scm.com/docs/git-merge": {
+      "fr": "https://git-scm.com/docs/git-merge/fr"
+    },
+    "https://git-scm.com/docs/git-clone": {
+      "fr": "https://git-scm.com/docs/git-clone/fr"
+    },
+    "https://git-scm.com/docs/git-remote": {
+      "fr": "https://git-scm.com/docs/git-remote/fr"
+    },
+    "https://git-scm.com/docs/git-push": {
+      "fr": "https://git-scm.com/docs/git-push/fr"
+    },
+    "https://git-scm.com/docs/git-fetch": {
+      "fr": "https://git-scm.com/docs/git-fetch/fr"
+    },
+    "https://git-scm.com/docs/git-pull": {
+      "fr": "https://git-scm.com/docs/git-pull/fr"
+    },
+    "https://www.atlassian.com/git/tutorials/merging-vs-rebasing": {
+      "de": "https://www.atlassian.com/de/git/tutorials/merging-vs-rebasing",
+      "fr": "https://www.atlassian.com/fr/git/tutorials/merging-vs-rebasing"
+    },
+    "https://git-scm.com/book/en/v2/Git-Branching-Rebasing": {
+      "de": "https://git-scm.com/book/de/v2/Git-Branching-Rebasing",
+      "fr": "https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Rebaser-Rebasing"
+    },
+    "https://campus.datacamp.com/courses/intermediate-git/working-with-branches-1?ex=8": {
+      "de": "https://campus.datacamp.com/de/courses/intermediate-git/working-with-branches-1?ex=8",
+      "fr": "https://campus.datacamp.com/fr/courses/intermediate-git/working-with-branches-1?ex=8"
+    },
+    "https://www.datacamp.com/courses/intermediate-git": {
+      "de": "https://www.datacamp.com/de/courses/intermediate-git",
+      "fr": "https://www.datacamp.com/fr/courses/intermediate-git"
+    },
+    "https://www.datacamp.com/courses/advanced-git": {
+      "de": "https://www.datacamp.com/de/courses/advanced-git",
+      "fr": "https://www.datacamp.com/fr/courses/advanced-git"
+    },
+    "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests": {
+      "de": "https://docs.github.com/de/pull-requests/reference/pull-requests",
+      "fr": "https://docs.github.com/fr/pull-requests/reference/pull-requests"
+    },
+    "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python": {
+      "de": "https://docs.github.com/de/actions/tutorials/build-and-test-code/python",
+      "fr": "https://docs.github.com/fr/actions/tutorials/build-and-test-code/python"
+    },
+    "https://docs.github.com/en/actions/get-started/continuous-integration": {
+      "de": "https://docs.github.com/de/actions/get-started/continuous-integration",
+      "fr": "https://docs.github.com/fr/actions/get-started/continuous-integration"
+    },
+    "https://docs.github.com/en/actions/tutorials/build-and-test-code/python": {
+      "de": "https://docs.github.com/de/actions/tutorials/build-and-test-code/python",
+      "fr": "https://docs.github.com/fr/actions/tutorials/build-and-test-code/python"
+    },
+    "https://learn.microsoft.com/en-us/training/modules/github-actions-ci/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/github-actions-ci/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/github-actions-ci/"
+    },
+    "https://www.datacamp.com/courses/cicd-for-machine-learning": {
+      "de": "https://www.datacamp.com/de/courses/cicd-for-machine-learning",
+      "fr": "https://www.datacamp.com/fr/courses/cicd-for-machine-learning"
+    },
+    "https://git-scm.com/docs/git-bisect": {
+      "fr": "https://git-scm.com/docs/git-bisect/fr"
+    },
+    "https://git-scm.com/book/en/v2/Git-Tools-Debugging-with-Git": {
+      "de": "https://git-scm.com/book/de/v2/Git-Tools-Debuggen-mit-Git",
+      "fr": "https://git-scm.com/book/fr/v2/Utilitaires-Git-D%c3%a9boguer-avec-Git"
+    },
+    "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage": {
+      "de": "https://docs.github.com/de/repositories/working-with-files/managing-large-files/about-git-large-file-storage",
+      "fr": "https://docs.github.com/fr/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+    },
+    "https://docs.python.org/3/library/http.server.html": {
+      "fr": "https://docs.python.org/fr/3/library/http.server.html"
+    },
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-content": {
+      "de": "https://learn.microsoft.com/de-de/powershell/module/microsoft.powershell.management/set-content",
+      "fr": "https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.management/set-content"
+    },
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/resolve-path": {
+      "de": "https://learn.microsoft.com/de-de/powershell/module/microsoft.powershell.management/resolve-path",
+      "fr": "https://learn.microsoft.com/fr-fr/powershell/module/microsoft.powershell.management/resolve-path"
+    },
+    "https://learn.microsoft.com/en-us/windows/wsl/install": {
+      "de": "https://learn.microsoft.com/de-de/windows/wsl/install",
+      "fr": "https://learn.microsoft.com/fr-fr/windows/wsl/install"
+    },
+    "https://learn.microsoft.com/en-us/windows/wsl/filesystems": {
+      "de": "https://learn.microsoft.com/de-de/windows/wsl/filesystems",
+      "fr": "https://learn.microsoft.com/fr-fr/windows/wsl/filesystems"
+    },
+    "https://git-scm.com/docs/git-rev-parse": {
+      "fr": "https://git-scm.com/docs/git-rev-parse/fr"
+    },
+    "https://docs.python.org/3/library/unittest.html#command-line-interface": {
+      "fr": "https://docs.python.org/fr/3/library/unittest.html"
+    },
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax": {
+      "de": "https://docs.github.com/de/actions/reference/workflows-and-actions/workflow-syntax",
+      "fr": "https://docs.github.com/fr/actions/reference/workflows-and-actions/workflow-syntax"
+    },
+    "https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images": {
+      "de": "https://docs.github.com/de/actions/tutorials/publish-packages/publish-docker-images",
+      "fr": "https://docs.github.com/fr/actions/tutorials/publish-packages/publish-docker-images"
+    },
+    "https://docs.github.com/en/billing/concepts/product-billing/github-actions": {
+      "de": "https://docs.github.com/de/billing/concepts/product-billing/github-actions",
+      "fr": "https://docs.github.com/fr/billing/concepts/product-billing/github-actions"
+    },
+    "https://kubernetes.io/docs/concepts/services-networking/service/": {
+      "de": "https://kubernetes.io/de/docs/concepts/services-networking/service/",
+      "fr": "https://kubernetes.io/fr/docs/concepts/services-networking/service/"
+    },
+    "https://kubernetes.io/docs/tutorials/kubernetes-basics/": {
+      "de": "https://kubernetes.io/de/docs/tutorials/kubernetes-basics/",
+      "fr": "https://kubernetes.io/fr/docs/tutorials/kubernetes-basics/"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch": {
+      "de": "https://developer.mozilla.org/de/docs/Web/API/Fetch_API/Using_Fetch",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    "https://learn.microsoft.com/en-us/graph/api/driveitem-get-content?view=graph-rest-1.0": {
+      "de": "https://learn.microsoft.com/de-de/graph/api/driveitem-get-content?view=graph-rest-1.0",
+      "fr": "https://learn.microsoft.com/fr-fr/graph/api/driveitem-get-content?view=graph-rest-1.0"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/API/File_System_API": {
+      "de": "https://developer.mozilla.org/de/docs/Web/API/File_System_API",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/API/File_System_API"
+    },
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets": {
+      "de": "https://docs.github.com/de/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+      "fr": "https://docs.github.com/fr/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/a",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/a"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/iframe",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTML/Reference/Elements/iframe"
+    },
+    "https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration": {
+      "de": "https://www.microsoft.com/de-at/microsoft-365/sharepoint/collaboration",
+      "fr": "https://www.microsoft.com/fr/microsoft-365/sharepoint/collaboration"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTTP/Reference/Headers/Cache-Control",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Cache-Control"
+    },
+    "https://web.dev/articles/embed-best-practices": {
+      "de": "https://web.dev/articles/embed-best-practices?hl=de",
+      "fr": "https://web.dev/articles/embed-best-practices?hl=fr"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTTP/Guides/Caching",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Caching"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/API/Cache": {
+      "de": "https://developer.mozilla.org/de/docs/Web/API/Cache",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/API/Cache"
+    },
+    "https://docs.python.org/3/library/pathlib.html#pathlib.Path.stat": {
+      "fr": "https://docs.python.org/fr/3/library/pathlib.html"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/performance-analyzer": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/performance-analyzer",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/performance-analyzer"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/connect-data/service-dataset-modes-understand",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/connect-data/service-dataset-modes-understand"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/directquery-model-guidance": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/directquery-model-guidance",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/directquery-model-guidance"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/create-reports/desktop-performance-analyzer",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/create-reports/desktop-performance-analyzer"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-embed-secure": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-embed-secure",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/collaborate-share/service-embed-secure"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-publish-to-web",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/collaborate-share/service-publish-to-web"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/enterprise/service-admin-rls",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/enterprise/service-admin-rls"
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors": {
+      "de": "https://developer.mozilla.org/de/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors",
+      "fr": "https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors"
+    },
+    "https://docs.cloud.google.com/looker/docs/security-best-practices-embedded-analytics": {
+      "de": "https://docs.cloud.google.com/looker/docs/security-best-practices-embedded-analytics?hl=de",
+      "fr": "https://docs.cloud.google.com/looker/docs/security-best-practices-embedded-analytics?hl=fr"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-validate": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-validate",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-validate"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-deploy": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-deploy",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/guidance/powerbi-implementation-planning-content-lifecycle-management-deploy"
+    },
+    "https://learn.microsoft.com/en-us/training/modules/intro-to-containers/": {
+      "de": "https://learn.microsoft.com/de-de/training/modules/intro-to-containers/",
+      "fr": "https://learn.microsoft.com/fr-fr/training/modules/intro-to-containers/"
+    },
+    "https://www.datacamp.com/courses/introduction-to-docker": {
+      "de": "https://www.datacamp.com/de/courses/introduction-to-docker",
+      "fr": "https://www.datacamp.com/fr/courses/introduction-to-docker"
+    },
+    "https://support.switch-bot.com/hc/en-us/articles/360037754574-How-Long-Will-My-SwitchBot-Meter-Meter-Plus-Battery-Life-Last": {
+      "de": "https://support.switch-bot.com/hc/de/articles/360037754574-Wie-Lange-H%C3%A4lt-Die-Batterie-Meines-SwitchBot-Meter-Meter-Plus"
+    },
+    "https://support.apple.com/en-gb/102078": {
+      "de": "https://support.apple.com/de-at/102078",
+      "fr": "https://support.apple.com/fr-sn/102078"
+    },
+    "https://support.apple.com/en-gb/guide/icloud/mm46097bf3b2/icloud": {
+      "de": "https://support.apple.com/de-at/guide/icloud/mm46097bf3b2/icloud",
+      "fr": "https://support.apple.com/fr-sn/guide/icloud/mm46097bf3b2/icloud"
+    },
+    "https://developers.home.google.com/cloud-to-cloud": {
+      "de": "https://developers.home.google.com/cloud-to-cloud?hl=de",
+      "fr": "https://developers.home.google.com/cloud-to-cloud?hl=fr"
+    },
+    "https://homey.app/en-de/": {
+      "de": "https://homey.app/de-at/",
+      "fr": "https://homey.app/fr-be/"
+    },
+    "https://docs.python.org/3/library/sqlite3.html": {
+      "fr": "https://docs.python.org/fr/3/library/sqlite3.html"
+    },
+    "https://www.evehome.com/en/eve-weather": {
+      "de": "https://www.evehome.com/de/eve-weather",
+      "fr": "https://www.evehome.com/fr/eve-weather"
+    },
+    "https://support.apple.com/en-ca/102557": {
+      "de": "https://support.apple.com/de-at/102557",
+      "fr": "https://support.apple.com/fr-sn/102557"
+    },
+    "https://developers.google.com/nest/device-access/reference/errors/authorization": {
+      "de": "https://developers.google.com/nest/device-access/reference/errors/authorization?hl=de",
+      "fr": "https://developers.google.com/nest/device-access/reference/errors/authorization?hl=fr"
+    },
+    "https://developers.google.com/nest/device-access/api/thermostat": {
+      "de": "https://developers.google.com/nest/device-access/api/thermostat?hl=de",
+      "fr": "https://developers.google.com/nest/device-access/api/thermostat?hl=fr"
+    },
+    "https://developers.google.com/nest/device-access/authorize": {
+      "de": "https://developers.google.com/nest/device-access/authorize?hl=de",
+      "fr": "https://developers.google.com/nest/device-access/authorize?hl=fr"
+    },
+    "https://developers.google.com/nest/device-access/traits/device/temperature": {
+      "de": "https://developers.google.com/nest/device-access/traits/device/temperature?hl=de",
+      "fr": "https://developers.google.com/nest/device-access/traits/device/temperature?hl=fr"
+    },
+    "https://developers.google.com/nest/device-access/project/modify": {
+      "de": "https://developers.google.com/nest/device-access/project/modify?hl=de",
+      "fr": "https://developers.google.com/nest/device-access/project/modify?hl=fr"
+    },
+    "https://homey.app/en-lu/app/com.xiaomi-mi/": {
+      "de": "https://homey.app/de-de/app/com.xiaomi-mi/",
+      "fr": "https://homey.app/fr-fr/app/com.xiaomi-mi/"
+    },
+    "https://docs.python.org/3/library/time.html#time.monotonic": {
+      "fr": "https://docs.python.org/fr/3/library/time.html"
+    },
+    "https://docs.python.org/3/library/string.html#format-specification-mini-language": {
+      "fr": "https://docs.python.org/fr/3/library/string.html"
+    },
+    "https://docs.python.org/3/library/pathlib.html#pathlib.Path.read_text": {
+      "fr": "https://docs.python.org/fr/3/library/pathlib.html"
+    },
+    "https://www.airthings.com/wave-plus": {
+      "fr": "https://www.airthings.com/fr-ca/wave-plus"
+    },
+    "https://www.ibm.com/think/topics/data-science-vs-data-analytics": {
+      "de": "https://www.ibm.com/de-de/think/topics/data-science-vs-data-analytics",
+      "fr": "https://www.ibm.com/fr-fr/think/topics/data-science-vs-data-analytics"
+    },
+    "https://help.qlik.com/talend/en-US/studio-user-guide/8.0/tmap-operation": {
+      "fr": "https://help.qlik.com/talend/fr-FR/studio-user-guide/8.0-R2026-11/tmap-operation"
+    },
+    "https://learn.microsoft.com/en-us/power-query/merge-queries-overview#join-kinds": {
+      "de": "https://learn.microsoft.com/de-de/power-query/merge-queries-overview",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/merge-queries-overview"
+    },
+    "https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query": {
+      "de": "https://learn.microsoft.com/de-de/power-query/power-query-what-is-power-query",
+      "fr": "https://learn.microsoft.com/fr-fr/power-query/power-query-what-is-power-query"
+    },
+    "https://www.databricks.com/learn/free-edition": {
+      "de": "https://www.databricks.com/de/learn/free-edition",
+      "fr": "https://www.databricks.com/fr/learn/free-edition"
+    },
+    "https://learn.microsoft.com/en-us/azure/data-factory/introduction": {
+      "de": "https://learn.microsoft.com/de-de/azure/data-factory/introduction",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/data-factory/introduction"
+    },
+    "https://docs.snowflake.com/en/user-guide/intro-key-concepts": {
+      "de": "https://docs.snowflake.com/de/user-guide/intro-key-concepts",
+      "fr": "https://docs.snowflake.com/fr/user-guide/intro-key-concepts"
+    },
+    "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-lakehouse-warehouse": {
+      "de": "https://learn.microsoft.com/de-de/fabric/fundamentals/decision-guide-lakehouse-warehouse",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/fundamentals/decision-guide-lakehouse-warehouse"
+    },
+    "https://learn.microsoft.com/en-us/fabric/data-factory/compare-fabric-data-factory-and-azure-data-factory": {
+      "de": "https://learn.microsoft.com/de-de/fabric/data-factory/compare-fabric-data-factory-and-azure-data-factory",
+      "fr": "https://learn.microsoft.com/fr-fr/fabric/data-factory/compare-fabric-data-factory-and-azure-data-factory"
+    },
+    "https://aws.amazon.com/dynamodb/": {
+      "de": "https://aws.amazon.com/de/dynamodb/",
+      "fr": "https://aws.amazon.com/fr/dynamodb/"
+    },
+    "https://huggingface.co/docs/hub/en/index": {
+      "fr": "https://huggingface.co/docs/hub/fr/index"
+    },
+    "https://docs.aws.amazon.com/lexv2/latest/dg/how-it-works.html": {
+      "de": "https://docs.aws.amazon.com/de_de/lexv2/latest/dg/how-it-works.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/lexv2/latest/dg/how-it-works.html"
+    },
+    "https://cloud.google.com/dialogflow/cx/docs/basics": {
+      "fr": "https://cloud.google.com/dialogflow/cx/docs/basics?hl=fr"
+    },
+    "https://kubernetes.io/": {
+      "de": "https://kubernetes.io/de/",
+      "fr": "https://kubernetes.io/fr/"
+    },
+    "https://kubernetes.io/docs/concepts/overview/": {
+      "de": "https://kubernetes.io/de/docs/concepts/overview/",
+      "fr": "https://kubernetes.io/fr/docs/concepts/overview/"
+    },
+    "https://aws.amazon.com/sagemaker/": {
+      "de": "https://aws.amazon.com/de/sagemaker/",
+      "fr": "https://aws.amazon.com/fr/sagemaker/"
+    },
+    "https://aws.amazon.com/clean-rooms/": {
+      "de": "https://aws.amazon.com/de/clean-rooms/",
+      "fr": "https://aws.amazon.com/fr/clean-rooms/"
+    },
+    "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search": {
+      "de": "https://learn.microsoft.com/de-de/azure/search/search-what-is-azure-search",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/search/search-what-is-azure-search"
+    },
+    "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview": {
+      "de": "https://www.esri.com/de-de/arcgis/products/arcgis-pro/overview",
+      "fr": "https://www.esri.com/fr-fr/arcgis/products/arcgis-pro/overview"
+    },
+    "https://aws.amazon.com/neptune/": {
+      "de": "https://aws.amazon.com/de/neptune/",
+      "fr": "https://aws.amazon.com/fr/neptune/"
+    },
+    "https://docs.aws.amazon.com/neptune/latest/userguide/graph-get-started.html": {
+      "de": "https://docs.aws.amazon.com/de_de/neptune/latest/userguide/graph-get-started.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/neptune/latest/userguide/graph-get-started.html"
+    },
+    "https://aws.amazon.com/bedrock/": {
+      "de": "https://aws.amazon.com/de/bedrock/",
+      "fr": "https://aws.amazon.com/fr/bedrock/"
+    },
+    "https://www.jetbrains.com/pycharm/": {
+      "de": "https://www.jetbrains.com/de-de/pycharm/",
+      "fr": "https://www.jetbrains.com/fr-fr/pycharm/"
+    },
+    "https://learn.microsoft.com/en-us/power-bi/paginated-reports/report-builder-power-bi": {
+      "de": "https://learn.microsoft.com/de-de/power-bi/paginated-reports/report-builder-power-bi",
+      "fr": "https://learn.microsoft.com/fr-fr/power-bi/paginated-reports/report-builder-power-bi"
+    },
+    "https://developers.google.com/optimization": {
+      "de": "https://developers.google.com/optimization?hl=de",
+      "fr": "https://developers.google.com/optimization?hl=fr"
+    },
+    "https://aws.amazon.com/rds/postgresql/": {
+      "fr": "https://aws.amazon.com/fr/rds/postgresql/"
+    },
+    "https://www.tensorflow.org/recommenders": {
+      "fr": "https://www.tensorflow.org/recommenders?hl=fr"
+    },
+    "https://github.com/": {
+      "de": "https://github.com?locale=de-de",
+      "fr": "https://github.com?locale=fr-fr"
+    },
+    "https://docs.github.com/en/repositories/releasing-projects-on-github": {
+      "de": "https://docs.github.com/de/repositories/releasing-projects-on-github",
+      "fr": "https://docs.github.com/fr/repositories/releasing-projects-on-github"
+    },
+    "https://docs.github.com/en/actions": {
+      "de": "https://docs.github.com/de/actions",
+      "fr": "https://docs.github.com/fr/actions"
+    },
+    "https://learn.microsoft.com/en-us/azure/aks/learn/quick-kubernetes-deploy-cli": {
+      "de": "https://learn.microsoft.com/de-de/azure/aks/learn/quick-kubernetes-deploy-cli",
+      "fr": "https://learn.microsoft.com/fr-fr/azure/aks/learn/quick-kubernetes-deploy-cli"
+    },
+    "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster": {
+      "de": "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster?hl=de",
+      "fr": "https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster?hl=fr"
+    },
+    "https://aws.amazon.com/eks/": {
+      "de": "https://aws.amazon.com/de/eks/",
+      "fr": "https://aws.amazon.com/fr/eks/"
+    },
+    "https://docs.aws.amazon.com/eks/latest/userguide/sample-deployment.html": {
+      "de": "https://docs.aws.amazon.com/de_de/eks/latest/userguide/sample-deployment.html",
+      "fr": "https://docs.aws.amazon.com/fr_fr/eks/latest/userguide/sample-deployment.html"
+    },
+    "https://docs.cloud.google.com/data-studio/welcome": {
+      "de": "https://docs.cloud.google.com/data-studio/welcome?hl=de",
+      "fr": "https://docs.cloud.google.com/data-studio/welcome?hl=fr"
+    },
+    "https://learn.microsoft.com/windows/wsl/": {
+      "de": "https://learn.microsoft.com/de-de/windows/wsl/",
+      "fr": "https://learn.microsoft.com/fr-fr/windows/wsl/"
+    },
+    "https://developers.google.com/health/scopes": {
+      "de": "https://developers.google.com/health/scopes?hl=de",
+      "fr": "https://developers.google.com/health/scopes?hl=fr"
+    },
+    "https://www.berrybase.de/en/sonoff-snzb-04p-door-window-sensor-tuer-und-fensterkontakt-zigbee": {
+      "de": "https://www.berrybase.de/sonoff-snzb-04p-door-window-sensor-tuer-und-fensterkontakt-zigbee"
+    }
+  }
 };

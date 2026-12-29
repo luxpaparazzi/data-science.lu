@@ -232,6 +232,7 @@
         if(p.guide)link(links,p.guideLabel,p.guide);
         if(item.docs!==p.url)link(links,p.reference,p.url);
         if(p.policy)link(links,'API usage policy',p.policy);
+        links.dispatchEvent(new CustomEvent('atlas-reference-update',{bubbles:true,composed:true}));
         ref.textContent=p.lookup;
         state.textContent='';
       }

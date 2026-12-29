@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from temporary_metadata import metadata
 
 from playwright.sync_api import sync_playwright
 
@@ -40,7 +41,7 @@ def check_dates(page, catalog):
 
     from xml.etree import ElementTree
     lastmods = {node.findtext('{*}loc'): node.findtext('{*}lastmod')
-                for node in ElementTree.parse(ROOT / 'metadata/sitemap-atlas.xml').getroot()}
+                for node in ElementTree.parse(metadata() / 'sitemap-atlas.xml').getroot()}
     expected = {}
     for key, item in records([catalog["root_pages"], catalog["chapters"]]):
         day = item.get('sitemap_lastmod_on', item['last_major_update_on'])
@@ -160,7 +161,7 @@ def check_blog(page, catalog):
             visible=e.get("sitemap_lastmod_on",e["last_major_update_on"])
             display="Last updated: "+".".join(reversed(visible.split("-"))) if visible else None
             expected.append([record["share"]["url"], e["last_major_update_on"] or e["created_on"],
-                             visible, display, record["seo"]["title"].removesuffix(" | The Data Atlas").removesuffix(" | Data-Science.lu"), e["blog_excerpt"]])
+                             visible, display, record["seo"]["display_title"], e["blog_excerpt"]])
     expected.sort(key=lambda card: card[1], reverse=True)
     expected = [item[:1]+item[2:] for item in expected]
     page.goto((ROOT / "blog.html").as_uri())

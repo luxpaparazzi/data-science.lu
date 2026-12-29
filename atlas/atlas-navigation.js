@@ -32,6 +32,7 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
   const isOpen = (kind, id, active) => state[kind]?.has(id) ? state[kind].get(id) : Boolean(query) || active;
   const item = (page, label = page.name, className = "", level = 2) => {
     const url = prototypeIds.has(page.id) ? `/__atlas-prototype/${page.id}/` : `/data-atlas/${page.id}/`;
+    if (query && page.display_title) label = page.display_title;
     return `<a${className ? ` class="${className}"` : ""} data-nav-level="${level}" href="${escape(url)}" data-nav-id="${escape(page.id)}"${page.id === activeId ? ' aria-current="page"' : ""}>${escape(label)}</a>`;
   };
   const fragment = (id) => {

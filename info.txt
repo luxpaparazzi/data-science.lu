@@ -60,8 +60,8 @@ Before rendering:
 * atlas\build-blog.ts reads Atlas editorial metadata and updates the localized
   blog listings. The site displays Pinterest thumbnails on eligible Atlas
   entries, overriding the supplied catalogue's image-free card presentation.
-  Blog and search titles use the catalogue SEO title without a recognised
-  terminal site suffix; blog ordering uses the major update date or creation date.
+  Blog and search titles use the catalogue's seo.display_title unchanged; blog
+  ordering uses the major update date or creation date.
 * atlas\build-atlas-examples.js runs applicable Python examples, stores results
   and reports failures or examples needing another runtime.
 * atlas\build-atlas-sql.js runs the SQLite examples and stores their results.
@@ -76,7 +76,8 @@ After rendering:
   The published catalogue is derived from the supplied catalogue and excludes
   private-evaluation demo records and their destinations. The publisher removes
   stale private demo routes and assets from generated output and excludes those
-  routes from search and the sitemap.
+  routes from search and the sitemap. Private-only social and Pinterest images
+  and their corresponding sharing artwork are also excluded from publication.
   It corrects the population demo's directory
   URLs in generated standalone files without changing the supplied source files.
   The former supplier-reader URL redirects known topic bookmarks to their

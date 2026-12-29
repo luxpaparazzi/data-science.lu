@@ -7,7 +7,7 @@ loadAtlas((catalog,pages)=>{
   main.replaceChildren();
   for(const t of posts){
    const {seo,editorial,blog_category}=t;
-   const displayTitle=seo.title.replace(/ \| (?:The Data Atlas|Data-Science\.lu)$/,'');
+   const displayTitle=seo.display_title;
    if(![displayTitle,seo.h1,blog_category,editorial.blog_excerpt,...seo.keywords,...t.share.hashtags].join(' ').toLowerCase().includes(input.value.trim().replace(/^#/,'').toLowerCase()))continue;
    const entry=document.createElement('article');
    entry.innerHTML='<small><strong></strong></small><h2><a></a></h2><p></p>';

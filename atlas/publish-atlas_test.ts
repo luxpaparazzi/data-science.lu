@@ -111,6 +111,12 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       page.publication_status === "private_evaluation");
     if (!privateDemo) throw new Error("Missing private demo fixture");
     await write(`_site/assets/data_atlas/${privateDemo.source_path}`, "stale private guest");
+    for (const path of [privateDemo.open_graph.image_path, privateDemo.pinterest.image_path]) {
+      await write(`_site/assets/data_atlas/${path}`, "stale private image");
+      await write(`_site/data-atlas/${path}`, "stale private image");
+      const artwork = path.replace(/^png\//, "sharing-artwork/").replace(/\.png$/, ".svg");
+      await write(`_site/assets/data_atlas/${artwork}`, "stale private artwork");
+    }
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
     await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
@@ -199,6 +205,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await write("_site/search.json", JSON.stringify([
       { objectID: "existing", href: "existing.html", title: "Existing", section: "", text: "" },
       { objectID: "data-atlas/index.html", href: "data-atlas/index.html", title: "The Data Atlas", section: "", text: "" },
+      { objectID: "demos/index.html", href: "demos/index.html", title: "Directory", section: "", text: "Existing directory text" },
       ...["", "fr/", "de/"].map((prefix) => ({
         objectID: `${prefix}demos/luxembourg-population/index.html#compare-js`,
         href: `${prefix}demos/luxembourg-population/index.html#compare-js`,
@@ -322,6 +329,23 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       throw new Error("A stale private demo route remains in publication output");
     } catch (error) {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+    for (const path of [privateDemo.open_graph.image_path, privateDemo.pinterest.image_path]) {
+      for (const base of ["_site/assets/data_atlas", "_site/data-atlas"]) {
+        try {
+          await Deno.stat(`${root}/${base}/${path}`);
+          throw new Error(`A private demo image remains in publication output: ${base}/${path}`);
+        } catch (error) {
+          if (!(error instanceof Deno.errors.NotFound)) throw error;
+        }
+        const artwork = path.replace(/^png\//, "sharing-artwork/").replace(/\.png$/, ".svg");
+        try {
+          await Deno.stat(`${root}/_site/assets/data_atlas/${artwork}`);
+          throw new Error(`Private demo artwork remains in publication output: ${artwork}`);
+        } catch (error) {
+          if (!(error instanceof Deno.errors.NotFound)) throw error;
+        }
+      }
     }
     const demosRedirect = await Deno.readTextFile(`${root}/_site/assets/data_atlas/demos/index.html`);
     if (!demosRedirect.includes('location.replace("/demos/"+location.search+location.hash)') ||
@@ -623,12 +647,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       const structured = JSON.parse(share.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
       const webPage = structured?.["@graph"]?.find((node: { "@type": string }) => node["@type"] === "WebPage");
       const lesson = structured?.["@graph"]?.find((node: { "@type": string[] }) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource"));
-      const publisher = structured?.["@graph"]?.find((node: { "@type": string }) => node["@type"] === "Organization");
       const breadcrumbs = structured?.["@graph"]?.find((node: { "@type": string }) => node["@type"] === "BreadcrumbList");
       const sourcePage = topic.seo.json_ld["@graph"].find((node: { "@type": string }) => node["@type"] === "WebPage");
-      if (webPage?.url !== url || JSON.stringify(webPage.primaryImageOfPage) !== JSON.stringify(sourcePage.primaryImageOfPage) ||
-          webPage.isPartOf?.["@id"] !== "https://www.data-science.lu/#website" ||
-          lesson?.publisher?.["@id"] !== "https://www.data-science.lu/#publisher" ||
+      if (JSON.stringify(structured) !== JSON.stringify(topic.seo.json_ld) ||
+          webPage?.url !== url || JSON.stringify(webPage.primaryImageOfPage) !== JSON.stringify(sourcePage.primaryImageOfPage) ||
           lesson?.author?.["@id"] !== "https://www.data-science.lu/about.html#person" ||
           lesson?.author?.name !== topic.seo.json_ld["@graph"].find((node: { "@type": string[] }) =>
             Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")).author.name ||
@@ -638,22 +660,13 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
             ? !share.includes(`property="article:published_time" content="${topic.editorial.published_on}"`)
             : share.includes('property="article:published_time"')) ||
           lesson?.dateModified !== (topic.editorial.last_major_update_on ?? undefined) ||
-          !publisher?.sameAs?.includes("https://mastodon.social/@datascience_lu") ||
-          breadcrumbs?.itemListElement?.[0]?.item !== "https://www.data-science.lu/data-atlas/" ||
+          breadcrumbs?.itemListElement?.[0]?.item !== topic.seo.json_ld["@graph"].find(
+            (node: { "@type": string }) => node["@type"] === "BreadcrumbList").itemListElement[0].item ||
           !share.includes('name="fediverse:creator" content="@datascience_lu@mastodon.social"') ||
           !share.includes('<nav aria-label="Breadcrumb">') || !share.includes('<html lang="en-GB">')) {
         throw new Error(`Incorrect structured data or breadcrumbs for ${topic.id}`);
       }
-      const sourceImages = structuredClone(sourcePage.hasPart);
-      for (const image of sourceImages ?? []) {
-        const graphic = image.contentUrl === `https://www.data-science.lu/data-atlas/${topic.path}` ? topic :
-          image.contentUrl === `https://www.data-science.lu/data-atlas/${topic.portrait?.path}` ? topic.portrait : undefined;
-        if (graphic) {
-          image.width = graphic.width;
-          image.height = graphic.height;
-        }
-      }
-      if (JSON.stringify(webPage.hasPart) !== JSON.stringify(sourceImages)) {
+      if (JSON.stringify(webPage.hasPart) !== JSON.stringify(sourcePage.hasPart)) {
         throw new Error(`Incorrect structured graphic metadata for ${topic.id}`);
       }
       for (const item of topic.gap?.topics ?? []) {
@@ -813,7 +826,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     if (!again.success) throw new Error(decoder.decode(again.stderr));
     const republishedSitemap = await Deno.readTextFile(`${root}/_site/sitemap.xml`);
     const search = JSON.parse(await Deno.readTextFile(`${root}/_site/search.json`));
-    if (search.length !== topics.length + 5 ||
+    if (search.length !== topics.length + 6 ||
         search.filter((entry: { href: string; objectID: string }) =>
           entry.href === "data-atlas/" && entry.objectID === "data-atlas/").length !== 1 ||
         search.filter((entry: { href: string }) => entry.href === "data-atlas/data_disciplines/").length !== 1 ||
@@ -821,9 +834,14 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
           entry.href === `${prefix}demos/business_intelligence/#compare-js` && entry.objectID === entry.href))) {
       throw new Error("Atlas search entries are missing or duplicated");
     }
+    const directoryEntry = search.find((entry: { href: string }) => entry.href === "demos/index.html");
+    if (directoryEntry?.title !== source.directory_pages.demos.seo.display_title ||
+        !directoryEntry.text.includes("Existing directory text")) {
+      throw new Error("Directory search must retain its text and use the authored display title");
+    }
     for (const topic of topics) {
       const entry = search.find((item: { href: string }) => item.href === topic.share.url_path.slice(1));
-      const title = topic.seo.title.replace(/ \| (?:The Data Atlas|Data-Science\.lu)$/, "");
+      const title = topic.seo.display_title;
       if (entry?.title !== title || !entry.text.includes(topic.seo.h1)) {
         throw new Error(`Incorrect search title or heading for ${topic.id}`);
       }

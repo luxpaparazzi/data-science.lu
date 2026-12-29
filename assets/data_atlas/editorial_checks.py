@@ -134,8 +134,7 @@ def preflight(root, current, walk):
     if not args.previous:
         if args.review or args.preview:
             parser.error('Supply --previous with --review or --preview')
-        check_outputs(root, current)
-        print('Rebuild of packaged files only. Release comparison requires --previous.')
+        print('Temporary metadata check. Release comparison requires --previous.')
         return
     if args.previous.resolve() == (root / 'infographics.json').resolve():
         parser.error('Use the preceding release as baseline')

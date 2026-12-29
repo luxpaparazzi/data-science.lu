@@ -199,7 +199,7 @@ type Topic = {
   tools?: { intro: string; items: { tool_id: string; application: string }[] };
   c?: { id: string; name: string };
   blog_category: string;
-  seo: { title: string; h1: string; primary_topic: string; description: string; keywords: string[]; canonical_url: string;
+  seo: { title: string; display_title?: string; h1: string; primary_topic: string; description: string; keywords: string[]; canonical_url: string;
     language: string; robots: string; json_ld: { "@graph": {
       "@type": string | string[];
       itemListElement?: { name: string; item: string; position: number }[];
@@ -471,18 +471,14 @@ for (const topic of topics) {
   const webPage = graph.find((item) => item["@type"] === "WebPage");
   const lesson = graph.find((item) => Array.isArray(item["@type"]) && item["@type"].includes("LearningResource"));
   if (!webPage || !lesson) throw new Error(`Missing structured page or lesson for ${topic.id}`);
-  for (const image of Array.isArray(webPage.hasPart) ? webPage.hasPart : []) {
+  for (const [index, image] of (Array.isArray(webPage.hasPart) ? webPage.hasPart : []).entries()) {
     const dimensions = image.contentUrl === `${site}/data-atlas/${topic.path}` ? topic :
       image.contentUrl === `${site}/data-atlas/${topic.portrait?.path}` ? topic.portrait : undefined;
     if (dimensions && (image.width !== dimensions.width || image.height !== dimensions.height)) {
-      console.warn(`Correcting structured image dimensions from the Atlas graphic record: ${topic.id}`);
-      image.width = dimensions.width;
-      image.height = dimensions.height;
+      console.warn(`${topic.id} seo.json_ld.@graph.WebPage.hasPart[${index}]: ` +
+        `${image.width}x${image.height} differs from graphic record ${dimensions.width}x${dimensions.height}`);
     }
   }
-  webPage.isPartOf = { "@id": websiteId };
-  webPage.publisher = { "@id": publisherId };
-  lesson.publisher = { "@id": publisherId };
   const dates = editorialDates(topic.editorial, topic.id);
   const author = lesson.author as { "@id"?: string; name?: string; url?: string } | undefined;
   if (lesson.datePublished !== dates.published || lesson.dateModified !== dates.modified ||
@@ -490,7 +486,6 @@ for (const topic of topics) {
       author.url !== og.author || !lesson.educationalUse || !Array.isArray(lesson.teaches) || !lesson.teaches.length) {
     throw new Error(`Inconsistent author or modification date for ${topic.id}`);
   }
-  graph.push(publisher, website);
   if (topic.twitter?.image !== imageUrl || !topic.twitter.card || !topic.twitter.title ||
       !topic.twitter.description || !topic.twitter.image_alt) {
     throw new Error(`Invalid Twitter metadata for ${topic.id}`);
@@ -499,9 +494,8 @@ for (const topic of topics) {
   if (!crumbs?.length || crumbs[crumbs.length - 1].item !== shareUrl) {
     throw new Error(`Invalid breadcrumbs for ${topic.id}`);
   }
-  for (const crumb of crumbs) if (crumb.item === `${site}/data-atlas.html`) crumb.item = `${site}${atlas}`;
   const breadcrumbs = crumbs.map((crumb, index) => {
-    const url = new URL(crumb.item);
+    const url = new URL(crumb.item === `${site}/data-atlas.html` ? `${site}${atlas}` : crumb.item);
     if (url.origin !== site || !crumb.name || crumb.position !== index + 1) {
       throw new Error(`Invalid breadcrumb for ${topic.id}`);
     }
@@ -666,16 +660,38 @@ const canonicalSearchPath = (path: string) => {
   }
   return path.replace(/^data-atlas\/index\.html(?=$|#)/, "data-atlas/");
 };
+type DirectorySearchEntry = {
+  id: string;
+  name?: string;
+  directory_description?: string;
+  public_path: string;
+  seo: { display_title: string; description: string };
+};
+const directorySearchEntries: DirectorySearchEntry[] = [
+  ...Object.values(publicCatalog.directory_pages ?? {}),
+  ...(publicCatalog.demo_pages ?? []),
+  ...(publicCatalog.study_pages ?? []),
+];
 const otherDocs = searchDocs.filter((doc) =>
-  !atlasUrls.has(doc.href) && !privateRoute(new URL(doc.href, `${site}/`).pathname)).map((doc) => ({
-  ...doc,
-  href: canonicalSearchPath(doc.href),
-  objectID: canonicalSearchPath(doc.objectID),
-}));
+  !atlasUrls.has(doc.href) && !privateRoute(new URL(doc.href, `${site}/`).pathname)).map((doc) => {
+  const href = canonicalSearchPath(doc.href);
+  const url = new URL(href, `${site}/`);
+  const route = url.pathname.replace(/^\/(?:fr|de)\//, "/").replace(/index\.html$/, "");
+  const entry = !url.hash && directorySearchEntries.find((page) => page.public_path === route);
+  return {
+    ...doc,
+    href,
+    objectID: canonicalSearchPath(doc.objectID),
+    ...(entry ? {
+      title: atlasDisplayTitle(entry.seo.display_title, entry.id),
+      text: [doc.text, entry.name, entry.directory_description, entry.seo.description].filter(Boolean).join("\n"),
+    } : {}),
+  };
+});
 const atlasDocs = topics.map((topic) => ({
   objectID: topic.share.url_path.slice(1),
   href: topic.share.url_path.slice(1),
-  title: atlasDisplayTitle(topic.seo.title),
+  title: atlasDisplayTitle(topic.seo.display_title, topic.id),
   section: topic.seo.primary_topic,
   text: [topic.name, topic.seo.h1, topic.seo.keywords.join(" · "), topic.blog_category, topic.seo.description,
     topic.explanation?.summary, ...(topic.explanation?.paragraphs ?? [])].filter(Boolean).join("\n"),
@@ -686,6 +702,7 @@ await Deno.writeTextFile(searchPath, JSON.stringify([...otherDocs, ...atlasDocs]
 await Deno.mkdir("_site/assets", { recursive: true });
 await Deno.mkdir("_site/assets/data_atlas", { recursive: true });
 await Deno.writeTextFile("_site/assets/data_atlas/infographics.json", JSON.stringify(publicCatalog) + "\n");
+const publicCatalogText = JSON.stringify(publicCatalog);
 for (const page of privateDemoPages) {
   const match = /^demos\/([a-z0-9_-]+)\/index\.html$/i.exec(page.source_path);
   const route = /^\/demos\/([a-z0-9_-]+)\/$/i.exec(page.public_path);
@@ -701,6 +718,24 @@ for (const page of privateDemoPages) {
       await Deno.remove(path, { recursive: true });
     } catch (error) {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
+  for (const imagePath of new Set<string>([page.open_graph?.image_path, page.pinterest?.image_path].filter(
+    (path: unknown): path is string => typeof path === "string" && Boolean(path),
+  ))) {
+    if (!/^png\/[a-z0-9_-]+\.png$/i.test(imagePath)) {
+      throw new Error(`Invalid private demo image path: ${page.id} ${imagePath}`);
+    }
+    if (publicCatalogText.includes(imagePath)) continue;
+    const artworkPath = imagePath.replace(/^png\//, "sharing-artwork/").replace(/\.png$/i, ".svg");
+    for (const path of [imagePath, ...(publicCatalogText.includes(artworkPath) ? [] : [artworkPath])]) {
+      for (const root of ["_site/assets/data_atlas", "_site/data-atlas"]) {
+        try {
+          await Deno.remove(`${root}/${path}`);
+        } catch (error) {
+          if (!(error instanceof Deno.errors.NotFound)) throw error;
+        }
+      }
     }
   }
 }
@@ -910,7 +945,7 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
   const untranslatedPath = url.pathname.replace(/^\/(?:fr|de)\//, "/");
   const localePrefix = url.pathname.match(/^\/(?:fr|de)(?=\/)/)?.[0] ?? "";
   const directoryRecord = directoryRecords.find((page) => `${page.public_path}index.html` === untranslatedPath);
-  const directoryOverview = Object.values(catalog.directory_pages ?? {}).find((page: DirectoryOverview) =>
+  const directoryOverview = Object.values<DirectoryOverview>(catalog.directory_pages ?? {}).find((page) =>
     `${page.public_path}index.html` === untranslatedPath);
   if (directoryRecord) {
     url.pathname = `${localePrefix}${directoryRecord.public_path}`;
@@ -946,7 +981,7 @@ for (const urlString of [...siteUrls, ...demos.map((path) => `${site}${path}`)])
   const populationPath = url.pathname.replace(/^\/(?:fr|de)(?=\/)/, "");
   const populationPage = directoryRecords.find((page) => page.public_path === populationPath);
   const isPopulation = Boolean(populationPage);
-  const overview = Object.values(catalog.directory_pages ?? {}).find((page: DirectoryOverview) =>
+  const overview = Object.values<DirectoryOverview>(catalog.directory_pages ?? {}).find((page) =>
     page.public_path === populationPath);
   const isDirectoryOverview = Boolean(overview);
   if (url.pathname !== "/" && url.pathname !== atlas && !url.pathname.endsWith(".html") &&

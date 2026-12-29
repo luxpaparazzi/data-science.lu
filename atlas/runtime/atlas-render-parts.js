@@ -1,4 +1,5 @@
 import { atlasExampleCaption } from "./atlas-example-caption.js";
+import { referenceLanguagesFor, renderReferenceAlternatives } from "./atlas-reference-links.js";
 
 export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=undefined, formatted, toolTable, art, edition, experimentMarkup, benchmarkMarkup=undefined, presentation=undefined}) {
  // Escape all catalogue-provided text at the HTML boundary.
@@ -114,7 +115,7 @@ export function createAtlasRenderParts({catalog, all, wanted, link, exampleLink=
   ].filter(Boolean).join(' · ')+'</div></div>';
  }
 function resources(v,small=false){
- const link=(r,source='',label=r.name)=>'<li><a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+(r.reason?'<p>'+esc(r.reason)+'</p>':'')+'</li>';
+ const link=(r,source='',label=r.name)=>'<li><a href="'+esc(r.url)+'"'+(r.language==='de'?' data-reference-language="de"':'')+' target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(r.language==='de'?' <span lang="de">[DE]</span>':'')+(source?' <span>('+esc(source)+')</span>':'')+(r.reason?'<p>'+esc(r.reason)+'</p>':'')+'</li>';
  const author=r=>Array.isArray(r.authors)?r.authors.join(', '):r.authors||r.author||r.instructor;
  const readingName=r=>author(r)&&r.book_title?[author(r),r.book_title,r.name].filter(Boolean).join(' · '):r.name;
  const books=free=>{
@@ -216,6 +217,10 @@ function sanitizeDuckBody(body,topic){
  });
  return value;
 }
+function explorerMarkup(explorer){
+ const config={...explorer,reference_languages:referenceLanguagesFor(catalog.reference_languages,explorer)};
+ return `<atlas-explorer data-kind="${esc(explorer.kind)}" data-config="${esc(JSON.stringify(config))}"></atlas-explorer>`;
+}
 function implementationSections(v,i,excluded,examplesById,exampleIndices,boxesAt){
  const panel=(path,label)=>`<details class="fold atlasBenchmark" data-viewer="${esc(assetUrl(path).replace(/^https:\/\/www\.data-science\.lu(?=\/assets\/data_atlas\/)/,''))}"><summary>${esc(label)}</summary></details>`;
  const sections=v.implementation_sections||[];
@@ -225,7 +230,7 @@ function implementationSections(v,i,excluded,examplesById,exampleIndices,boxesAt
    !(section.body||'').includes(`id='${section.anchor}'`)
    ?` id="${esc(section.anchor)}" tabindex="-1"`:'';
   const graphic=section.graphic?`<figure class="conceptFigure">${art(edition(section.graphic))}</figure>`:'';
-  const explorer=section.explorer?`<atlas-explorer data-kind="${esc(section.explorer.kind)}" data-config="${esc(JSON.stringify(section.explorer))}"></atlas-explorer>`:'';
+  const explorer=section.explorer?explorerMarkup(section.explorer):'';
   let body=sanitizeDuckBody(section.body,v);
   if(integrated){
    body=body.replace(/<p\b[^>]*\bclass=["'][^"']*\bexampleGuide\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi,'');
@@ -340,15 +345,16 @@ function exampleBoxes(v,i,workedCase,examplesById,exampleIndices,experimentMarku
   if(v.implementation_sections?.length)targets.push({kind:'implementation',length:v.implementation_sections.length});
   if(targets.length!==1)throw new Error(`Ambiguous indexed example-box destination in ${v.id}`);
   const target=targets[0],index=box.section_index;
-  if(!Number.isInteger(index)||index<0||index>target.length)
+  if(!Number.isInteger(index)||index<0||index>=target.length)
    throw new Error(`Invalid example-box section index ${index} in ${v.id}`);
   return target;
  };
  const renderBox=(box,boxIndex)=>{
   const projectPage=box.project_id?byId.get(box.project_id):null;
   if(box.project_id&&!projectPage)throw new Error(`Unknown example project ${box.project_id} in ${v.id}`);
-  if(projectPage&&!projectPage.name)throw new Error(`Missing example project name ${box.project_id} in ${v.id}`);
-  const legend=projectPage?'<legend class="projectLegend">'+link(projectPage,'Project: '+projectPage.name)+'</legend>':'';
+  if(projectPage&&(typeof projectPage.legend_label!=='string'||!projectPage.legend_label.trim()))
+   throw new Error(`Missing ${box.project_id} legend_label referenced by ${v.id}`);
+  const legend=projectPage?'<legend class="projectLegend">'+link(projectPage,projectPage.legend_label)+'</legend>':'';
   if(!Array.isArray(box.introduction)||!Array.isArray(box.groups))
    throw new Error(`Invalid schema 52 example box in ${v.id}`);
   if(box.introduction.some(text=>typeof text!=='string'))
@@ -765,7 +771,7 @@ function renderTopic(v,i){
   }
   if(boxed.html)html+=practice;
  }else{
-  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+intro+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+exampleLinks(v)+(v.explorer?`<atlas-explorer data-kind="${esc(v.explorer.kind)}" data-config="${esc(JSON.stringify(v.explorer))}"></atlas-explorer>`:'')+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):v.plot_gallery?.role==='gallery'?'<p class="galleryShortcut">'+link(v,v.plot_gallery.title,v.plot_gallery.anchor)+'</p>':'');
+  html=headline(v)+lead+`<figure>${art(edition(v))}</figure>`+intro+lessonContext(v)+(benchmarkMarkup?.(v,(id,label)=>link(byId.get(id),label))||'')+exampleLinks(v)+(v.explorer?explorerMarkup(v.explorer):'')+(v.plot_gallery?.role==='shortcut'?gallerySlot(v):v.plot_gallery?.role==='gallery'?'<p class="galleryShortcut">'+link(v,v.plot_gallery.title,v.plot_gallery.anchor)+'</p>':'');
   if(v.tools_before_implementations)html+=toolSection(v);
   html+=implementationSections(v,i,boxed.ids,examplesById,exampleIndices,boxesAt);
   const sectionExamples=new Set([
@@ -777,7 +783,7 @@ function renderTopic(v,i){
  }
  html+=v.chapter_end&&v.study_topics?presentation.ending(v,v.c,topic=>references(topic,true)):followUp(v);
  if(v.c?.formula_summary?.after_subject===v.id&&!all.some(page=>page.c===v.c&&page.chapter_end))html+=recap(v.c);
- return {className,html};
+ return {className,html:renderReferenceAlternatives(html,catalog.reference_languages)};
 }
 return {renderTopic,resources,documentation,fold,examples,headline,recap,linkedProse,explanation,references,toolSection,furtherCards};
 }

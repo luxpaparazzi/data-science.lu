@@ -3,7 +3,7 @@ import { atlasDisplayTitle, catalogTopics } from "./catalog-topics.ts";
 type Topic = {
   id: string;
   blog_category: string;
-  seo: { title: string; primary_topic: string; keywords: string[] };
+  seo: { title: string; display_title: string; primary_topic: string; keywords: string[] };
   pinterest: { image_path: string; image_alt: string };
   share: { url: string; url_path: string; hashtags: string[] };
   editorial: {
@@ -17,7 +17,7 @@ type Topic = {
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
 const policy = catalog.blog_policy;
-if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.title", "editorial.blog_excerpt"]) ||
+if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.display_title", "editorial.blog_excerpt"]) ||
     policy.card.max_keywords !== 0 || policy.card.max_hashtags !== 0 ||
     policy.card.show_image !== false || policy.card.show_status !== false ||
     JSON.stringify(policy.include_statuses) !== JSON.stringify(["new", "updated"])) {
@@ -50,7 +50,7 @@ for (const topic of topics) {
     throw new Error(`Invalid Atlas blog image for ${id}`);
   }
   entries.push({
-    title: atlasDisplayTitle(seo.title), path: share.url_path, date, description: editorial.blog_excerpt,
+    title: atlasDisplayTitle(seo.display_title, id), path: share.url_path, date, description: editorial.blog_excerpt,
     "atlas-date-label": editorial.date_label,
     "atlas-image": `/data-atlas/${pinterest.image_path}`, "atlas-image-alt": pinterest.image_alt,
     categories: [topic.blog_category],

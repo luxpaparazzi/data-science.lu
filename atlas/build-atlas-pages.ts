@@ -4,8 +4,11 @@ import {
   normalizeAtlasSearch,
   renderAtlasNavigation,
 } from "./atlas-navigation.js";
-import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { toolItems } from "./runtime/atlas-tools.js";
+import { referenceLanguagesFor } from "./runtime/atlas-reference-links.js";
+import { atlasDisplayTitle } from "./catalog-topics.ts";
+import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 
 export function exampleTechnologies(
   sections: { id: string; technology?: string | null }[],
@@ -78,6 +81,9 @@ export async function buildAtlasPages(output: string, production = false) {
   );
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error("Atlas example deltas need review");
+  const publicPages = new Map(atlasPages(publicAtlasCatalog(source)).map(
+    (page: { id: string }) => [page.id, page],
+  ));
   catalog.url = production
     ? "https://www.data-science.lu/assets/data_atlas/infographics.json"
     : "http://127.0.0.1:18766/assets/data_atlas/infographics.json";
@@ -147,7 +153,8 @@ export async function buildAtlasPages(output: string, production = false) {
       pinterest: topic.pinterest,
       share: topic.share,
       seo: topic.seo,
-      title: topic.seo.title,
+      reference_languages: referenceLanguagesFor(catalog.reference_languages, { ...topic, c: undefined, g: undefined }),
+      documentTitle: topic.seo.title,
     }),
   );
   const names = Object.fromEntries(
@@ -265,6 +272,7 @@ export async function buildAtlasPages(output: string, production = false) {
       page: {
         id: string;
         name: string;
+        seo: { display_title: string };
         menu_title?: string;
         c?: { id: string };
         g?: { landing: string };
@@ -278,6 +286,7 @@ export async function buildAtlasPages(output: string, production = false) {
     ) => ({
       id: page.id,
       name: page.name,
+      display_title: atlasDisplayTitle(page.seo.display_title, page.id),
       menu_title: page.menu_title,
       chapter: page.c?.id,
       group: page.g?.landing,
@@ -388,6 +397,7 @@ export async function buildAtlasPages(output: string, production = false) {
     "./runtime/example-groups.js",
     "./runtime/atlas-gallery.js",
     "./runtime/atlas-render-parts.js",
+    "./runtime/atlas-reference-links.js",
     "./runtime/atlas-page.css",
   ].map((file) => Deno.readTextFile(new URL(file, import.meta.url))));
   const versionBytes = new TextEncoder().encode(JSON.stringify([
@@ -453,6 +463,8 @@ export async function buildAtlasPages(output: string, production = false) {
     `.atlas-view {\n${toolsCss}\n${experimentsCss}\n${benchmarkCss}\n${duckCss}\n${readerCss}\n${integrationCss}\n${presentationCss}\n}\n`,
   );
   for (const [index, topic] of topics.entries()) {
+    const publicTopic = publicPages.get(topic.id);
+    if (!publicTopic) throw new Error(`Missing public catalogue topic ${topic.id}`);
     const examples = renderer.pages[index].examples ?? [];
     const results = (source: Record<string, unknown>) =>
       Object.fromEntries(
@@ -495,7 +507,7 @@ export async function buildAtlasPages(output: string, production = false) {
     await Deno.writeTextFile(
       new URL(`data/${topic.id}.json`, root),
       JSON.stringify({
-        topic,
+        topic: { ...topic, ...publicTopic, documentTitle: topic.documentTitle, reference_languages: topic.reference_languages },
         metadata,
         fragment,
         examples,
@@ -508,10 +520,10 @@ export async function buildAtlasPages(output: string, production = false) {
       await Deno.mkdir(new URL(`${topic.id}/`, root), { recursive: true });
     }
     const head = production
-      ? `${sharedHead}\n<title>${escape(topic.title)}</title>\n${metadata}`
+      ? `${sharedHead}\n<title>${escape(topic.documentTitle)}</title>\n${metadata}`
       : `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${
-        escape(topic.title)
+        escape(topic.documentTitle)
       }</title>
 ${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/assets/atlas-share.css">`;

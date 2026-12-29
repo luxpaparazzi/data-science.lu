@@ -502,8 +502,10 @@ body.site-navigation-hidden #quarto-header {
 
 @media (min-width: 992px) {
 	.home-landing {
+		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
+		min-height: 100vh;
 		min-height: 100dvh;
 	}
 
@@ -1728,7 +1730,7 @@ body.home-landing #quarto-content {
 }
 
 .navy-home {
-	--home-content-width: min(96%, 143dvh, var(--site-layout-width));
+	--home-content-width: min(96%, var(--site-layout-width));
 	container-type: inline-size;
 	background: var(--navy-background);
 	color: var(--navy-ink);

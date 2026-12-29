@@ -14,9 +14,25 @@ function element(tag='div'){
 global.document={currentScript:{src:'https://example.test/atlas/atlas-explorers.js'},createElement:element};
 require('../atlas-explorers.js');
 const c=JSON.parse(fs.readFileSync(path.join(__dirname,'../infographics.json')));
-const topic=c.chapters.flatMap(x=>x.groups||[]).map(g=>g.landing_page).find(p=>p?.id==='home_assistant');
+function* topics(x) {
+ if(!x || typeof x!=='object')return;
+ if(x.integrated_article)yield x;
+ for(const child of Object.values(x))yield* topics(child);
+}
 function mount(kind){
- const config=topic.implementation_sections.find(s=>s.explorer?.kind===kind).explorer;
+ const owner=kind==='sensor_volume'?'iot_data_pipelines':'home_assistant';
+ const configs=[];
+ for(const topic of topics(c)) for(const section of topic.implementation_sections) {
+  for(const match of section.body.matchAll(/<atlas-explorer\b[^>]*?\bdata-config=(["'])(.*?)\1/gs)){
+   const raw=match[2].replace(/&(?:quot|apos|amp|lt|gt|#39|#x27);/g,m=>({
+    '&quot;':'"','&apos;':"'",'&#39;':"'",'&#x27;':"'",'&amp;':'&','&lt;':'<','&gt;':'>'
+   })[m]);
+   const item=JSON.parse(raw);
+   if(item.kind===kind){assert.equal(topic.id,owner);configs.push(item);}
+  }
+ }
+ assert.equal(configs.length,1,kind);
+ const [config]=configs;
  const actions=element(),snap=element(),status=element(),display=element();
  const root={innerHTML:'',querySelector:s=>({'.sensorInputs':actions,'.choices':actions,'.snap':snap,'[role=status]':status,'.display':display})[s]};
  const component=new Component();component.getAttribute=()=>JSON.stringify(config);component.attachShadow=()=>root;component.connectedCallback();return {actions,snap,status,display};

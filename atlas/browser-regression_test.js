@@ -487,6 +487,23 @@ for (const name of ["chromium", "firefox"]) {
     }
   });
 
+  test(`${name}: blog categories use the document scroll when they do not fit`, async () => {
+    await withPage(name, { width: 1280, height: 600 }, async (page) => {
+      await page.goto(`${origin}/blog.html`, { waitUntil: "domcontentloaded" });
+      const sidebar = page.locator("#quarto-margin-sidebar");
+      await page.waitForFunction(() => document.querySelector("#quarto-margin-sidebar")?.classList.contains("blog-categories-flow"));
+      assert.deepEqual(await sidebar.evaluate((element) => ({
+        position: getComputedStyle(element).position,
+        overflow: getComputedStyle(element).overflowY,
+      })), { position: "static", overflow: "visible" });
+      await page.setViewportSize({ width: 1280, height: 1400 });
+      await page.waitForFunction(() => !document.querySelector("#quarto-margin-sidebar")?.classList.contains("blog-categories-flow"));
+      assert.equal(await sidebar.evaluate((element) => getComputedStyle(element).position), "sticky");
+      await page.locator(".blog-category-search").fill("statistics");
+      assert.ok(await page.locator(".quarto-listing-category .category:not([hidden])").count() > 0);
+    });
+  });
+
   test(`${name}: compact header keeps its controls beside the logo`, async () => {
     await withPage(name, { width: 740, height: 600 }, async (page) => {
       for (const path of ["/", "/fr/", "/de/", "/demos/", "/data-atlas/python-overview/"]) {
@@ -554,7 +571,7 @@ for (const name of ["chromium", "firefox"]) {
   });
 
   test(`${name}: homepage layout and dropdown caret render at desktop and mobile widths`, async () => {
-    for (const viewport of [{ width: 2373, height: 1152 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1224, height: 714 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
+    for (const viewport of [{ width: 2373, height: 1152 }, { width: 2048, height: 1040 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 1224, height: 714 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
       await withPage(name, viewport, async (page) => {
         for (const path of ["/", "/fr/", "/de/"]) {
           const response = await page.goto(`${origin}${path}`, { waitUntil: "domcontentloaded" });
@@ -578,6 +595,9 @@ for (const name of ["chromium", "firefox"]) {
               remainingSpace: document.querySelector("#quarto-document-content").getBoundingClientRect().bottom -
                 home.getBoundingClientRect().bottom,
               verticalOverflow: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+              footerGap: document.querySelector(".nav-footer").getBoundingClientRect().top -
+                home.querySelector(".navy-tools").getBoundingClientRect().bottom,
+              footerBottom: document.querySelector(".nav-footer").getBoundingClientRect().bottom,
               chartWidth: home.querySelector(".navy-chart").getBoundingClientRect().width,
               cardWidth: home.querySelector(".navy-discipline").getBoundingClientRect().width,
               caret: { top: caret.borderTopWidth, right: caret.borderRightStyle, bottom: caret.borderBottomStyle,
@@ -614,6 +634,11 @@ for (const name of ["chromium", "firefox"]) {
           }
           if (viewport.width === 1224) {
             assert.ok(layout.verticalOverflow <= 1, `${path}: homepage overflows a short desktop viewport by ${layout.verticalOverflow}px`);
+          }
+          if ([1280, 1366, 2048].includes(viewport.width)) {
+            assert.ok(Math.abs(layout.footerGap) <= 2, `${path}: Tools/footer gap is ${layout.footerGap}px`);
+            assert.ok(layout.footerBottom <= viewport.height + 1,
+              `${path}: footer extends ${layout.footerBottom - viewport.height}px below the viewport`);
           }
           if (viewport.width === 2373) {
             assert.ok(layout.chartWidth > layout.cardWidth * 0.7,

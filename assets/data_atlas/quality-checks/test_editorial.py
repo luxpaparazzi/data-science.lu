@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from temporary_metadata import metadata
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,12 +50,12 @@ class EditorialTests(unittest.TestCase):
             self.assertEqual(self.data['page_aliases'][old], dest)
             self.assertTrue(entry['history']['created_on'])
             self.assertTrue(entry['history']['change_summary'])
-            file = ROOT / 'metadata' / 'aliases' / (old + '.html')
+            file = metadata() / 'aliases' / (old + '.html')
             text = file.read_text(encoding='utf-8')
             self.assertIn(active[dest]['seo']['canonical_url'], text)
             self.assertIn('location.search+location.hash', text)
             for section in ['heads', 'introductions']:
-                self.assertFalse((ROOT / 'metadata' / section / (old + '.html')).exists())
+                self.assertFalse((metadata() / section / (old + '.html')).exists())
 
     def test_workflow_accessible_links(self):
         target = self.data['page_aliases']['analytical_disciplines_together']

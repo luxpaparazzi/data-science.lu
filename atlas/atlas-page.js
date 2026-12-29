@@ -508,7 +508,7 @@ function update(index, offset = 0) {
   siteShare?.refresh();
   updateScrollPadding();
   rememberPosition(index, offset);
-  recordPageview(`/data-atlas/${topics[index].id}/`, topics[index].title);
+  recordPageview(`/data-atlas/${topics[index].id}/`, topics[index].documentTitle);
   document.querySelector("#position").textContent = `${index + 1} / ${topics.length}`;
   drawNavigation();
   document.dispatchEvent(new CustomEvent("atlas:topicchange", {
@@ -525,7 +525,7 @@ function update(index, offset = 0) {
   });
   crumb.scrollLeft = crumb.scrollWidth;
   const path = location.pathname === "/data-atlas/" && index === initial && legacyIndex < 0 ? "/data-atlas/" : paths[index];
-  document.title = path === "/data-atlas/" ? rootTitle : topics[index].title;
+  document.title = path === "/data-atlas/" ? rootTitle : topics[index].documentTitle;
   if (config.topicBase === "/data-atlas/") {
     const markup = path === "/data-atlas/" ? rootMetadata : metadata.get(index);
     if (!markup) throw new Error(`Missing metadata for ${topics[index].id}`);

@@ -404,8 +404,27 @@ if __name__ == "__main__":
             check_handoff(package.namelist(), "Release ZIP")
     print("Verified single root SITEBUILDER.md" + (" in tree and archive" if args.archive else ""))
     data = json.loads(local("infographics.json").read_text(encoding="utf-8"))
-    from directories import render
+    from directories import render, DEST
     for path, contents in render(data):
+        if path.parent == DEST:
+            from html.parser import HTMLParser
+            import base64
+            cards = []
+            images = []
+            class DirectoryCheck(HTMLParser):
+                def handle_starttag(self, tag, attrs):
+                    fields = dict(attrs)
+                    if tag == 'a' and 'data-id' in fields:
+                        cards.append((fields['data-id'], fields['href']))
+                    if tag == 'img' and fields.get('src','').startswith('data:image/png;base64,'):
+                        images.append(base64.b64decode(fields['src'].split(',',1)[1], validate=True))
+            parser=DirectoryCheck()
+            parser.feed(contents)
+            parser.close()
+            entries=data[data['directory_pages'][path.stem.lower()]['collection']]
+            require(cards==[(r['id'],'https://www.data-science.lu'+r['public_path']) for r in entries], 'Directory links '+path.name)
+            require(images==[local(r['open_graph']['image_path']).read_bytes() for r in entries], 'Directory images '+path.name)
+            continue
         require(path.read_text(encoding="utf-8")==contents, "Stale directory output "+path.name)
     nodes = list(records(data))
     page_ids = catalogue(data, nodes)

@@ -92,13 +92,19 @@ test('Reject broken group references, duplicate membership and obsolete fields a
   }
 });
 
-test('Complete schema 52 inventory including independent cases',()=>{
+test('Complete catalogue inventory including independent cases',()=>{
   function* boxes(v){
     if (!v || typeof v!=='object')return;
     if(v.example_boxes)yield* v.example_boxes;
     for(const child of Object.values(v))yield* boxes(child);
   }
-  assert.equal(catalog.schema_version,52);
+  assert.equal(catalog.schema_version,54);
+  for(const page of pages){
+    assert.ok(page.seo.display_title.trim(),page.id);
+    for(const box of page.example_boxes){
+      for(const row of box.groups)assert.ok(row.label.trim() && row.description.trim(),page.id);
+    }
+  }
   const all=[...boxes(catalog)],rows=all.flatMap(b=>b.groups);
   assert.equal(all.length,404);
   assert.deepEqual(['implementation','worked_example','simulation'].map(k=>rows.filter(r=>r.kind===k).length),[626,71,5]);

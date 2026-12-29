@@ -67,11 +67,11 @@ function searchTerms(value){
 }
 function tree(){let q=searchTerms($('search').value.trim());let match=v=>{
  if(!q)return true;
- if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.seo.title,v.seo.h1,v.search_aliases,v.example_boxes?.map(b=>[b.introduction,b.groups.map(g=>g.description)]),v.plot_gallery?.title,v.implementation_sections?.map(t=>t.title),v.duckdb_sections?.map(t=>t.title),v.diagram_choices?.map(t=>t.question),v.demo_context?.map(t=>t.text),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.example_anchor?[e.title,e.docs?.map(d=>d.name)]:e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
+ if(!indexed.has(v))indexed.set(v,searchTerms(JSON.stringify([v.seo.display_title,v.seo.title,v.seo.h1,v.search_aliases,v.example_boxes?.map(b=>[b.introduction,b.groups.map(g=>g.description)]),v.plot_gallery?.title,v.implementation_sections?.map(t=>t.title),v.duckdb_sections?.map(t=>t.title),v.diagram_choices?.map(t=>t.question),v.demo_context?.map(t=>t.text),v.name,v.menu_title,v.heading,v.diagram_terms,v.notes,v.study_topics,seriesByLesson.get(v.id)?.name,v.purposes,v.workflow_example,v.supporting_case,v.id===catalog.tool_directory.subject?catalog.tool_catalogue:null,toolItems(v).map(t=>[t.name,t.application]),v.intro,v.explanation,v.worked_example?.name,v.worked_example?.explanation,v.worked_example?.diagram_terms,v.gap?.topics?.map(t=>[t.title,t.body,t.worked_example,t.applications]),v.seo?.keywords,...(v.examples||[]).map(e=>e.example_anchor?[e.title,e.docs?.map(d=>d.name)]:e.title),...[v.readings,v.courses,v.videos,v.books,v.youtube,v.datacamp,v.linkedin_learning].flat().filter(Boolean).map(r=>r.title||r.name||'')])));
  return q==='ols'?/\bols\b|ordinary least squares/.test(indexed.get(v)):indexed.get(v).includes(q)
 };const hits=q?[...subjects.values()].filter(t=>q==='ols'?/\bols\b|ordinary least squares/.test(searchTerms(t.title)):searchTerms(t.title).includes(q)).map(t=>'<a class="cardHit" href="#'+esc(t.id)+'"><small>'+esc(topicOwner.get(t.id)?.g?.name||topicOwner.get(t.id)?.c?.name)+' · Additional subjects</small>'+esc(t.title)+'</a>').join(''):'';
 const galleryHit=q&&searchTerms(galleryOwner.plot_gallery.title).includes(q)?'<a class="cardHit" href="#'+galleryAnchor+'"><small>Data Visualization Principles</small>'+esc(galleryOwner.plot_gallery.title)+'</a>':'';
-const item=(v,label=v.chapter_end&&v.gap?v.menu_title:v.name,active=true)=>`<a href="#${v.id}" ${active&&v===current?'aria-current="page"':''}>${esc(q?v.seo.title.replace(/ \| The Data Atlas$/,''):label)}</a>`;
+const item=(v,label=v.chapter_end&&v.gap?v.menu_title:v.name,active=true)=>`<a href="#${v.id}" ${active&&v===current?'aria-current="page"':''}>${esc(q?v.seo.display_title:label)}</a>`;
 const heading=(label,id)=>'<div class="navCategory" role="heading" aria-level="1">'+item(all.find(p=>p.id===id),label,false)+'</div>';
 const overview='<div class="singleChapter">'+item(byId.get('data_disciplines'),'Overview')+'</div>';
 $('tree').innerHTML=galleryHit+hits+(q?(match(byId.get('data_disciplines'))||'overview'.includes(q)?overview:''):heading(catalog.chapters[0].navigation_group,catalog.chapters[0].landing))+catalog.chapters.map((c,i)=>{
@@ -160,7 +160,7 @@ function readingTitle(r){
 }
 function resources(v,small=false){
  const benefit=r=>r.reason?'<small class="resourceBenefit">'+esc(r.reason)+'</small>':'';
- const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(source?' <span>('+esc(source)+')</span>':'')+benefit(r)+'</li>';
+ const link=(r,source='',label=r.name)=>'<li>'+locationTag(r)+'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>'+(r.language==='de'?' <span lang="de" title="German">[DE]</span>':'')+(source?' <span>('+esc(source)+')</span>':'')+benefit(r)+'</li>';
  const readingLink=r=>{
   const label=readingTitle(r);
   return label?link(r,'',label):link(r,r.provider)
@@ -251,7 +251,7 @@ const routeItems=project.stages.flatMap((stage,n)=>stage.examples.map(row=>{
 const stepMap=new Map(routeItems.map((r,i)=>[r.example,i]));
 const exampleLink=(r,label)=>'<a href="#'+r.example+'" title="'+esc(r.title)+'">'+esc(label||r.title)+'</a>';
 function stageLessons(stage,index){
- const links=routeItems.filter(r=>r.stage===index+1).map(r=>'<li>'+exampleLink(r,r.title.replace(/^Luxembourg population project · /i,''))+'</li>').join('');
+ const links=routeItems.filter(r=>r.stage===index+1).map(r=>'<li>'+exampleLink(r)+'</li>').join('');
  const format=x=>esc(x).replaceAll('&lt;b&gt;','<b>').replaceAll('&lt;/b&gt;','</b>').replaceAll('&lt;br&gt;','<br>').replaceAll('&amp;nbsp;',' ');
  return '<section class="projectStage" role="region" tabindex="0" aria-label="Project stage" id="stagePanel'+index+'"'+(index?' hidden':'')+'><h3>'+esc(stage.question)+'</h3><p>'+format(stage.concept)+'</p><p class="calculation">'+format(stage.calculation)+'</p><p>'+format(stage.interpretation)+'</p><p>Data explorer · <a target="_blank" rel="noopener" href="demos/self-service-bi/index.html?tool=perspective&amp;dataset='+stage.dataset+'">'+esc(stage.view_label)+'</a></p><details><summary>Calculations and code</summary><ol>'+links+'</ol></details></section>'
 }
@@ -426,7 +426,7 @@ function sampleAction(e){
 }
 function projectLink(id){
  const pulse=id==='project_healthcare'?'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M1 12h6l3-9 5 18 2-9h6" stroke="currentColor" fill="none" stroke-width="2"/></svg> ':'';
- return '<a href="#'+esc(id)+'">'+pulse+'Project: '+esc(byId.get(id).name)+'</a>'
+ return '<a href="#'+esc(id)+'">'+pulse+esc(byId.get(id).legend_label)+'</a>'
 }
 function examples(v,i,sectionIndex,slotId){
  const boxes=(v.example_boxes||[]).filter(box=>box.section_index===sectionIndex && (!slotId||box.groups[0].example_ids?.[0]===slotId));
@@ -812,38 +812,41 @@ function lessonContext(v){return v.id==='time_series_analysis'?workflows(v)+grou
 function seriesDetail(v){
  const table=v.reference_table;
  const reference=table?workflowTable(table.title,table.columns,table.rows.map(row=>row.map(esc)),'acfReference'):'';
- if(v.ar_explorer)return '<div class="tsLab" data-series-plot="path"><h2>Persistence and random shocks</h2><p>Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-1" max="1" step="0.05" value="0.8"></label><label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="'+v.ar_explorer.sigma+'"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
- if(table&&v.id==='autocorrelation_pacf')return reference+'<div class="tsLab" data-series-plot="acf"><h2>Sample correlations</h2><p>Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.</p><div class="tsInputs"><label>Coefficient φ <input type="range" min="-0.95" max="0.95" step="0.05" value="0.8"></label><label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label><button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
- return reference
+ const c=v.ar_explorer||v.acf_explorer;
+ if(!c)return reference;
+ const kind=v.ar_explorer?'path':'acf';
+ const controls=c.controls.map(r=>'<label>'+esc(r.label)+' <input type="range" min="'+r.min+'" max="'+r.max+'" step="'+r.step+'" value="'+c[r.field]+'"></label>').join('');
+ return reference+'<div class="tsLab" role="group" aria-label="'+esc(c.title)+'" data-series-plot="'+kind+'" data-topic-id="'+esc(v.id)+'"><p>'+esc(c.introduction)+'</p><div class="tsInputs">'+controls+'<button type="button">Reset</button></div><div class="tsPlot"></div><output></output></div>';
 }
 function activateSeriesLab(el){
+ const topic=byId.get(el.dataset.topicId),cfg=topic.ar_explorer||topic.acf_explorer;
  const [phi,amount]=el.querySelectorAll('input'),sample=el.dataset.seriesPlot==='acf';
  function draw(){
   const p=+phi.value,n=+amount.value;
-  let seed=714;
+  let seed=cfg.seed;
   function uniform(){seed=seed*16807%2147483647;return seed/2147483647}
   function shock(){return Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform())}
   const out=el.querySelector('output');
   let s='',desc='';
   if(!sample){
-   const means=[10],path=[10];
-   for(let h=1;h<=20;h++){means.push(means[h-1]*p);path.push(path[h-1]*p+n*shock())}
-   const bound=Math.max(10,Math.ceil(Math.max(...path.map(Math.abs))/5)*5);
-   const points=a=>a.map((y,i)=>(56+31*i)+','+(133-97*y/bound)).join(' ');
+   const {initial,horizon}=cfg,means=[initial],path=[initial];
+   for(let h=1;h<=horizon;h++){means.push(means[h-1]*p);path.push(path[h-1]*p+n*shock())}
+   const bound=Math.max(Math.abs(initial),1,Math.ceil(Math.max(...path.map(Math.abs))/5)*5);
+   const points=a=>a.map((y,i)=>(56+620/horizon*i)+','+(133-97*y/bound)).join(' ');
    s='<path d="M56 36V230 M56 133H676" stroke="#7191a6"/>';
    for(const v of [-bound,0,bound])s+='<text x="46" text-anchor="end" y="'+(139-97*v/bound)+'">'+v+'</text>';
-   for(let h=0;h<=20;h+=5)s+='<text x="'+(56+31*h)+'" y="252" text-anchor="middle">'+h+'</text>';
+   for(let h=0;h<=horizon;h+=5)s+='<text x="'+(56+620/horizon*h)+'" y="252" text-anchor="middle">'+h+'</text>';
    if(n)s+='<polyline stroke="#ad4926" stroke-width="3" fill="none" points="'+points(path)+'"/>';
    s+='<polyline stroke="#155984" stroke-width="4" fill="none" points="'+points(means)+'"/><text x="56" y="21" fill="#155984">Conditional mean</text><text x="420" y="21" fill="#ad4926">'+(n?'Simulated path':'No random shocks')+'</text><text x="365" y="275" text-anchor="middle">Horizon in steps</text>';
-   desc='φ = '+p.toFixed(2)+' · SD = '+n.toFixed(2)+' · At step 20 the mean is '+means[20].toFixed(2)+' and this path reaches '+path[20].toFixed(2)+'.';
+   desc='φ = '+p.toFixed(2)+' · SD = '+n.toFixed(2)+' · At step '+horizon+' the mean is '+means[horizon].toFixed(2)+' and this path reaches '+path[horizon].toFixed(2)+'.';
   }else{
    let x=0,values=[];
-   for(let i=0;i<n+200;i++){x=p*x+shock();if(i>=200)values.push(x)}
+   for(let i=0;i<n+cfg.burn_in;i++){x=p*x+shock();if(i>=cfg.burn_in)values.push(x)}
    const mean=values.reduce((a,b)=>a+b)/n,centered=values.map(v=>v-mean);
    const ac=[1],pa=[1],sum=centered.reduce((a,b)=>a+b*b,0);
    let coefs=[],variance=1;
    // Biased sample autocovariances and the Levinson-Durbin recursion.
-   for(let k=1;k<=12;k++){
+   for(let k=1;k<=cfg.max_lag;k++){
     let cross=0;
     for(let i=k;i<n;i++)cross+=centered[i]*centered[i-k];
     ac.push(cross/sum);
@@ -861,8 +864,8 @@ function activateSeriesLab(el){
      s+='<path d="M'+left+' '+y+'h300" stroke="'+(Math.abs(level)===limit?'#ad4926':'#91abba')+'" '+(Math.abs(level)===limit?'stroke-dasharray="6 3"':'')+'/>';
      if(Number.isInteger(level))s+='<text x="'+(left-6)+'" y="'+(y+6)+'" text-anchor="end">'+level+'</text>'
     }
-    for(let k=1;k<=12;k++){
-     const x=left+25*k-13,y=137-96*a[k];
+    for(let k=1;k<=cfg.max_lag;k++){
+     const x=left+300/cfg.max_lag*k-13,y=137-96*a[k];
      s+='<path d="M'+x+' 137V'+y+'" stroke="'+color+'" stroke-width="4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/><text text-anchor="middle" x="'+x+'" y="254">'+k+'</text>'
     }
    });
@@ -1122,6 +1125,25 @@ function lessonExample(v,i,exercise=''){
   architectureBlock(v)+benchBlock(v)+stackTable(v),'Example','','');
  return demos+extras+experiment(v)+examples(v,i)
 }
+function languageLinks(container){
+ const labels={de:'Deutsch',lb:'Lëtzebuergesch',fr:'Français'};
+ const index=catalog.reference_languages||{};
+ for(const a of container.querySelectorAll('a[href^="https://"]:not([hreflang])')){
+  const url=a.getAttribute('href'), links=index[url];
+  if(!links||a.nextElementSibling?.classList.contains('referenceLanguages')||a.closest('pre,code'))continue;
+  const span=document.createElement('span');span.className='referenceLanguages';
+  for(const [lang,name] of Object.entries(labels)){
+   if(!links[lang]||!links[lang].startsWith('https://'))continue;
+   const b=document.createElement('a');
+   b.href=links[lang];b.hreflang=lang;b.target='_blank';b.rel='noopener noreferrer';
+   b.textContent='['+lang.toUpperCase()+']';
+   const scope=url.includes('#')?' · linked document, section may differ':url.includes('datacamp.com/')?' · course page only':'';
+   b.title=name+scope;b.setAttribute('aria-label',name+' · '+a.textContent.trim()+scope);
+   span.append(' ',b);
+  }
+  if(span.childElementCount)a.after(span);
+ }
+}
 for(const [i,v] of all.entries()){
  const page=document.createElement('section');pages.push(page);page.setAttribute('aria-label',v.name);page.dataset.subject=v.id;
  if(v.intro){
@@ -1149,6 +1171,17 @@ for(const [i,v] of all.entries()){
 
  pane.append(page)
 }
+// The integrated articles also supply inline references as address controls.
+for(const ref of pane.querySelectorAll('span.ref610[data-address^="https://"]')){
+ if(!catalog.reference_languages?.[ref.dataset.address]||ref.closest('a,button,pre,code'))continue;
+ const primary=document.createElement('a');
+ primary.href=ref.dataset.address;primary.className=ref.className;
+ primary.target='_blank';primary.rel='noopener noreferrer';
+ primary.append(...ref.childNodes);ref.replaceWith(primary);
+}
+languageLinks(pane);
+for(const el of pane.querySelectorAll('atlas-explorer'))if(el.shadowRoot)languageLinks(el.shadowRoot);
+pane.addEventListener('atlas-reference-update',event=>languageLinks(event.composedPath()[0]));
 
 ;(()=>{
 const $=q=>document.querySelector('.integratedUnit '+q), all=q=>[...document.querySelectorAll('.integratedUnit '+q)];

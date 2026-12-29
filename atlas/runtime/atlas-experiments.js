@@ -1,4 +1,5 @@
 import { atlasExampleCaption } from "./atlas-example-caption.js";
+import { appendReferenceAlternatives } from "./atlas-reference-links.js";
 
 const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -247,6 +248,7 @@ export function initializeIntegratedArticleControls(root, topic) {
         anchor.rel = "noopener noreferrer";
         anchor.append(...reference.childNodes);
         reference.replaceWith(anchor);
+        appendReferenceAlternatives(anchor, topic.reference_languages, reference.dataset.address);
       }
       cells.forEach((cell) => cell.setAttribute("aria-pressed", String(Number(cell.dataset.i) === index)));
     };
@@ -314,23 +316,36 @@ export function seriesMarkup(topic, wrapSimulation = true) {
   }</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell, index) =>
     index ? `<td data-label="${esc(table.columns[index])}">${esc(cell)}</td>` : `<th scope="row">${esc(cell)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const path = topic.ar_explorer;
-  const sample = topic.id === "autocorrelation_pacf" && table;
-  if (!path && !sample) return reference;
-  const description = path
-    ? "Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting."
-    : "Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.";
-  return reference + simulationMarkup(topic, `<div class="tsLab" data-series-plot="${path ? "path" : "acf"}"${
-    path ? ` data-initial="${esc(path.initial)}" data-horizon="${esc(path.horizon)}"` : ""
-  }><p>${description}</p><div class="tsInputs">` +
-    `<label>Coefficient φ <input type="range" min="${path ? "-1" : "-0.95"}" max="${path ? "1" : "0.95"}" step="0.05" value="${path ? esc(path.coefficient) : "0.8"}"></label>` +
-    (path
-      ? `<label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="${esc(path.sigma)}"></label>`
-      : '<label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label>') +
+  const config = path || topic.acf_explorer;
+  if (!config) return reference;
+  const expectedFields = path ? ["coefficient", "sigma"] : ["coefficient", "sample_size"];
+  if (typeof config.title !== "string" || !config.title.trim() ||
+      typeof config.introduction !== "string" || !config.introduction.trim() ||
+      !Number.isInteger(config.seed) || config.seed <= 0 ||
+      (path ? !Number.isInteger(config.horizon) || config.horizon <= 0 || !Number.isFinite(config.initial)
+        : !Number.isInteger(config.burn_in) || config.burn_in < 0 ||
+          !Number.isInteger(config.max_lag) || config.max_lag < 2 || config.max_lag >= config.sample_size) ||
+      !Array.isArray(config.controls) || config.controls.length !== expectedFields.length ||
+      !config.controls.every((control, index) => control.field === expectedFields[index] &&
+        typeof control.label === "string" && control.label.trim() &&
+        [control.min, control.max, control.step, config[control.field]].every(Number.isFinite) &&
+        control.min < control.max && control.step > 0 &&
+        config[control.field] >= control.min && config[control.field] <= control.max)) {
+    throw new Error(`Invalid ${topic.id} ${path ? "ar_explorer" : "acf_explorer"} controls`);
+  }
+  const controls = config.controls.map((control) =>
+    `<label>${esc(control.label)} <input type="range" min="${esc(control.min)}" max="${esc(control.max)}" step="${esc(control.step)}" value="${esc(config[control.field])}"></label>`
+  ).join("");
+  return reference + simulationMarkup(topic, `<div class="tsLab" data-topic-id="${esc(topic.id)}" aria-label="${esc(config.title)}" data-series-plot="${path ? "path" : "acf"}"` +
+    ` data-seed="${esc(config.seed)}"${path
+      ? ` data-initial="${esc(path.initial)}" data-horizon="${esc(path.horizon)}"`
+      : ` data-burn-in="${esc(config.burn_in)}" data-max-lag="${esc(config.max_lag)}"`} ` +
+    `role="region"><p>${esc(config.introduction)}</p><div class="tsInputs">` + controls +
     '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>', wrapSimulation);
 }
 
-export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 20) {
-  let seed = 714;
+export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 20, settings = {}) {
+  let seed = settings.seed ?? 714;
   const uniform = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
   const shock = () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
   let drawing = "", description;
@@ -352,16 +367,17 @@ export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 
   } else if (kind === "acf") {
     const values = [];
     let value = 0;
-    for (let i = 0; i < amount + 200; i++) {
+    const burnIn = settings.burnIn ?? 200, maxLag = settings.maxLag ?? 12;
+    for (let i = 0; i < amount + burnIn; i++) {
       value = coefficient * value + shock();
-      if (i >= 200) values.push(value);
+      if (i >= burnIn) values.push(value);
     }
     const mean = values.reduce((sum, item) => sum + item, 0) / amount;
     const centered = values.map((item) => item - mean);
     const sum = centered.reduce((total, item) => total + item * item, 0);
     const acf = [1], pacf = [1];
     let coefficients = [], variance = 1;
-    for (let lag = 1; lag <= 12; lag++) {
+    for (let lag = 1; lag <= maxLag; lag++) {
       let cross = 0;
       for (let i = lag; i < amount; i++) cross += centered[i] * centered[i - lag];
       acf.push(cross / sum);
@@ -380,8 +396,8 @@ export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 
         drawing += `<path d="M${left} ${y}h300" stroke="${dashed ? "#ad4926" : "#91abba"}"${dashed ? ' stroke-dasharray="6 3"' : ""}/>`;
         if (Number.isInteger(level)) drawing += `<text x="${left - 6}" y="${y + 6}" text-anchor="end">${level}</text>`;
       }
-      for (let lag = 1; lag <= 12; lag++) {
-        const x = left + 25 * lag - 13, y = 137 - 96 * values[lag];
+      for (let lag = 1; lag <= maxLag; lag++) {
+        const x = left + 300 * (lag - 0.5) / maxLag, y = 137 - 96 * values[lag];
         drawing += `<path d="M${x} 137V${y}" stroke="${color}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="${color}"/><text text-anchor="middle" x="${x}" y="254">${lag}</text>`;
       }
     });
@@ -398,7 +414,11 @@ export function initializeSeriesLabs(root) {
     const [coefficient, amount] = element.querySelectorAll("input");
     const draw = () => {
       const result = seriesResult(element.dataset.seriesPlot, Number(coefficient.value), Number(amount.value),
-        Number(element.dataset.initial || 10), Number(element.dataset.horizon || 20));
+        Number(element.dataset.initial ?? 10), Number(element.dataset.horizon ?? 20), {
+          seed: Number(element.dataset.seed ?? 714),
+          burnIn: Number(element.dataset.burnIn ?? 200),
+          maxLag: Number(element.dataset.maxLag ?? 12),
+        });
       element.querySelector(".tsPlot").innerHTML = result.svg;
       element.querySelector("output").textContent = result.description;
     };

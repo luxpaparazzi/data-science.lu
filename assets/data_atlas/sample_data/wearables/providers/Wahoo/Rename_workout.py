@@ -2,10 +2,12 @@ import os
 import requests
 
 
-def update(workout_id, expected, proposed, *, send=False):
+def update(workout_id, expected, proposed, *, send=False, check=False):
     workout_id = int(workout_id)
     url = f"https://api.wahooligan.com/v1/workouts/{workout_id}"
-    if not send:
+    if check and send:
+        raise ValueError("Choose check or send")
+    if not (send or check):
         return "Preview", url, "name", proposed
 
     headers = {"Authorization": "Bearer " + os.environ["WAHOO_TOKEN"]}
@@ -16,6 +18,8 @@ def update(workout_id, expected, proposed, *, send=False):
         return reply.json()["name"]
 
     current = read()
+    if check:
+        return "Matches" if current == expected else "Changed"
     if current == proposed:
         return "Already applied"
     if current != expected:

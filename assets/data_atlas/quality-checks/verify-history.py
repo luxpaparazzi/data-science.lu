@@ -10,6 +10,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+from temporary_metadata import metadata
 import threading
 from xml.etree import ElementTree
 
@@ -60,7 +61,7 @@ def check_data(baseline):
     require([t for t in topics(data) if t["id"] == KEY] == [topic], "Duplicate topic")
     require(topic["share"]["url"] == topic["seo"]["canonical_url"] == URL, "Public address")
     require(KEY not in data["page_aliases"], "Existing History address became an alias")
-    locations = ElementTree.parse(ROOT / "metadata/sitemap-atlas.xml").findall(".//{*}loc")
+    locations = ElementTree.parse(metadata() / 'sitemap-atlas.xml').findall(".//{*}loc")
     require(sum(elem.text == URL for elem in locations) == 1, "History sitemap entry")
     require(KEY in first["landing_page"]["related"] and
             first["landing"] in topic["related"], "Lost reciprocal references")

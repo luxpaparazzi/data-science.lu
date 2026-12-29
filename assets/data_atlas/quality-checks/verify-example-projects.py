@@ -1,5 +1,6 @@
 """Check project ownership, sample references, downloads and image discovery."""
 from pathlib import Path
+from temporary_metadata import metadata
 import json
 from xml.etree import ElementTree
 root = Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ def records(tree):
             yield from records(item)
 pages = {p['id']: p for p in records(catalogue) if 'seo' in p and 'editorial' in p}
 assert set(pages) == set(catalogue['reading_order'])
-images = ElementTree.parse(root / 'metadata/sitemap-atlas.xml').getroot()
+images = ElementTree.parse(metadata() / 'sitemap-atlas.xml').getroot()
 lookup = {e.findtext('{*}loc'): e.findtext('{*}image/{*}loc') for e in images}
 assert len(images) == len(lookup) == len(pages)
 project_ids = catalogue['project_order']

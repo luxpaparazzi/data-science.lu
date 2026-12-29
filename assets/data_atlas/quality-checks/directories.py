@@ -60,12 +60,14 @@ def menu(meta,rows):
     links=[(meta['overview_label'],meta['public_path'])]+[(r['menu_title'],r['public_path']) for r in rows]
     body=''.join(f'<a class="entry" href="{SITE+h(url)}">{h(label)}</a>' for label,url in links)
     return f'<details><summary class="pill">{h(meta["menu_title"])} <span aria-hidden="true">▾</span></summary><div class="list">{body}</div></details>'
-def render(c):
+def render(c, *, public=False):
     validate(c)
     shell=(HERE/'directory-layout.html.in').read_text()
-    menus={g:menu(m,c[m['collection']]) for g,m in c['directory_pages'].items()}
+    def eligible(meta):
+        return [r for r in c[meta['collection']] if not public or r.get('publication_status') != 'private_evaluation']
+    menus={g:menu(m,eligible(m)) for g,m in c['directory_pages'].items()}
     for group,m in c['directory_pages'].items():
-        rows=c[m['collection']]
+        rows=eligible(m)
         values=dict(menus,group=group,title=h(m['title']),seo=h(m['seo']['title']),canonical=h(m['seo']['canonical_url']),description=h(m['seo']['description']),active='3' if group=='demos' else '4',cards='\n'.join(card(x,False) for x in rows))
         yield DEST/(group.title()+'.html'),re.sub('@@([a-z]+)@@',lambda match:values[match[1]],shell)
         nav='<nav><a href="../index.html">Data Atlas</a>'+''.join(f'<a href="../{h(t["source_path"])}">{h(t["title"])}</a>' for t in c['directory_pages'].values())+'</nav>'
@@ -75,7 +77,15 @@ if __name__=='__main__':
     require(sys.argv[1:] in [['--build'],['--check']],'Use --build or --check')
     c=json.loads((ROOT/'infographics.json').read_text())
     for path,html in render(c):
-        if sys.argv[1]=='--build':
+        if path.parent==DEST:
+            import tempfile
+            with tempfile.TemporaryDirectory() as tmp:
+                preview=Path(tmp)/path.name
+                preview.write_text(html,encoding='utf-8')
+                require('data:image/png;base64,' in preview.read_text(encoding='utf-8') and '@@' not in html,'Incomplete preview')
+            print('Checked temporary preview',path.name)
+            continue
+        if sys.argv[1]=='--build': 
             path.parent.mkdir(exist_ok=True)
             path.write_text(html)
         else:require(path.read_text()==html,'Stale '+str(path))

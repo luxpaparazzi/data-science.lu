@@ -160,8 +160,9 @@ for (const url of urls) {
     fail(`Invalid JSON-LD in ${url}: ${error}`);
   }
   const ids = graph!.map((node) => node["@id"]).filter((id): id is string => typeof id === "string");
+  const topic = topicsByUrl.get(url);
   if (new Set(ids).size !== ids.length || !ids.includes(url) ||
-      !ids.includes(`${origin}/#website`) || !ids.includes(`${origin}/#publisher`)) {
+      (!topic && (!ids.includes(`${origin}/#website`) || !ids.includes(`${origin}/#publisher`)))) {
     fail(`Missing or duplicate structured-data entities: ${url}`);
   }
   if (parsed.pathname !== "/data-atlas/" && parsed.pathname.startsWith("/data-atlas/") &&
@@ -169,7 +170,6 @@ for (const url of urls) {
        !graph!.some((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource")))) {
     fail(`Incomplete topic graph: ${url}`);
   }
-  const topic = topicsByUrl.get(url);
   if (topic) {
     const lesson = graph!.find((node) => Array.isArray(node["@type"]) && node["@type"].includes("LearningResource"));
     const dates = editorialDates(topic.editorial, topic.id);

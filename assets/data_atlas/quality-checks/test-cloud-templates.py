@@ -8,6 +8,8 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 import html
+import ast
+from html.parser import HTMLParser
 import inspect
 import json
 import os
@@ -19,10 +21,26 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "sample_data/wearables/providers"
 
 
+class Explorer(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.providers = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "atlas-explorer":
+            config = json.loads(dict(attrs)["data-config"])
+            if config["kind"] == "wearable_sources":
+                self.providers.append(config["providers"])
+
+
 def find_sources(obj):
     if isinstance(obj, dict):
-        if obj.get("kind") == "wearable_sources" and "providers" in obj:
-            yield obj["providers"]
+        if obj.get("id") == "wearables_fitness_data" and obj.get("integrated_article"):
+            reader = Explorer()
+            for section in obj["implementation_sections"]:
+                reader.feed(section["body"])
+            reader.close()
+            yield from reader.providers
         else:
             for child in obj.values():
                 yield from find_sources(child)
@@ -62,6 +80,10 @@ def check_read(fetch, file, sample):
         else:
             assert req.headers["Authorization"] == "Bearer fake"
         query = parse_qs(urlsplit(req.url).query)
+        if service == "Polar_Flow" and "POLAR_DAY" in file.read_text():
+            assert req.url.endswith("/2026-03-16")
+        if service == "Intervals_icu" and file.stem == "Streams":
+            assert query["types"] == ["heartrate", "cadence", "altitude"]
         if file.stem == "Runs":
             assert query == {"start": ["0"], "activityType": ["running"], "limit": ["20"]}
         if file.stem == "Original_recording":
@@ -117,6 +139,14 @@ def check_update(update, service):
 
     with patch.object(requests.Session, "send", transport):
         assert update(record, old, new)[0] == "Preview" and calls == []
+        assert update(record, old, new, check=True) == "Matches" and calls == ["GET"]
+        try:
+            update(record, old, new, check=True, send=True)
+        except ValueError:
+            assert calls == ["GET"]
+        else:
+            raise AssertionError("Conflicting modes must fail without a write")
+        calls.clear()
         assert update(record, old, new, send=True) == "Verified"
         assert calls == ["GET", "PUT", "GET"]
         assert update(record, old, new, send=True) == "Already applied"
@@ -139,7 +169,7 @@ def main():
     if len(sys.argv) > 1:
         providers = json.loads(Path(sys.argv[1]).read_text())
     else:
-        providers = next(find_sources(json.loads((ROOT / "infographics.json").read_text())))
+        providers, = find_sources(json.loads((ROOT / "infographics.json").read_text()))
     assert providers[0]["name"] == "Garmin Connect"
     assert providers[0]["samples"][0]["label"] == "Runs"
     assert {p["name"] for p in providers} == {
@@ -155,11 +185,20 @@ def main():
             assert file.is_relative_to(FOLDER) and file.suffix == ".py" and file not in listed
             listed.add(file)
             code = file.read_text()
-            assert html.unescape(re.sub("<[^>]+>", "", item["highlighted"])).strip() == code.strip()
+            # The article also includes an executable usage example after the module.
+            listing = html.unescape(re.sub("<[^>]+>", "", item["highlighted"])).strip()
+            tree = ast.parse(listing)
+            end = max(n.end_lineno for n in tree.body if isinstance(n, ast.FunctionDef))
+            assert "\n".join(listing.splitlines()[:end]) == code.strip(), file
+            usage = "\n".join(listing.splitlines()[end:]).strip()
+            assert usage.startswith("# Local preview" if item["method"] == "PUT" else "result = fetch(")
+            assert 'print(' in usage
+            compile(listing, str(file), "exec")
             assert item["browser_runnable"] is False and item["browser_blockers"]
             assert item["docs"].startswith("https://") and item["purpose"]
             namespace = {}
             env = {k: "fake" for k in re.findall(r'os.environ\["([^"]+)"\]', code)}
+            env["POLAR_DAY"] = "2026-03-16"
             with patch.dict(os.environ, env, clear=True), patch.object(
                     requests.Session, "send", side_effect=AssertionError("Unexpected HTTP request")):
                 exec(compile(code, str(file), "exec"), namespace)

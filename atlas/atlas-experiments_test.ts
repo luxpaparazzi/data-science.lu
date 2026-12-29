@@ -368,6 +368,19 @@ Deno.test("AR(1) labs use catalogue defaults and show lag-two population values"
       !pathMarkup.includes(`value="${dependence.ar_explorer.sigma}"`)) {
     throw new Error("AR(1) shock controls must use the supplied initial values");
   }
+  const sample = catalogTopic("autocorrelation_pacf");
+  for (const [item, field] of [[dependence, "ar_explorer"], [sample, "acf_explorer"]] as const) {
+    const config = item[field];
+    const markup = seriesMarkup(item, false);
+    if (!markup.includes(`aria-label="${config.title}"`) || !markup.includes(`<p>${config.introduction}</p>`) ||
+        !markup.includes(`data-seed="${config.seed}"`) ||
+        !config.controls.every((control: { label: string; field: string; min: number; max: number; step: number }) =>
+          markup.includes(`${control.label} <input type="range" min="${control.min}" max="${control.max}" step="${control.step}" value="${config[control.field]}"`))) {
+      throw new Error(`Missing supplied simulation settings: ${item.id}.${field}`);
+    }
+  }
+  const changedSeed = seriesResult("acf", 0.8, 200, 10, 20, { seed: 715 }).description;
+  if (changedSeed === seriesResult("acf", 0.8, 200).description) throw new Error("The authored seed must affect the sample");
   const initial = seriesResult("acf", 0.8, 200).description;
   const changed = seriesResult("acf", -0.5, 200).description;
   if (!initial.includes("Lag 2 ACF") || !initial.includes("AR(1) population φ² = 0.640") ||

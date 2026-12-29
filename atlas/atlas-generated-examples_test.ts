@@ -1,5 +1,6 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
-import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
+import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -21,9 +22,9 @@ const elementEnd = (html: string, start: number, tag: string) => {
   return -1;
 };
 
-Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 example boxes", async () => {
+Deno.test("generated Atlas HTML and dynamic fragments match all catalogue example boxes", async () => {
   const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  if (source.schema_version !== 52) throw new Error(`Expected schema 52, got ${source.schema_version}`);
+  if (source.schema_version < 52) throw new Error(`Unsupported example-box schema: ${source.schema_version}`);
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error(`Unmatched Atlas example deltas: ${unmatched.join(", ")}`);
@@ -31,6 +32,7 @@ Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 exampl
   const renderer = createStaticAtlasRenderer(catalog);
   const pages = renderer.pages;
   const pagesById = new Map(pages.map((page: { id: string }) => [page.id, page]));
+  const publicPages = new Map(atlasPages(publicAtlasCatalog(source)).map((page: { id: string }) => [page.id, page]));
   if (!pages.length || pages.length !== catalog.reading_order.length) {
     throw new Error(`Canonical Atlas pages do not match reading order: ${pages.length}`);
   }
@@ -51,6 +53,11 @@ Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 exampl
     }
     if (JSON.stringify(generated.topic?.example_boxes) !== JSON.stringify(page.example_boxes ?? [])) {
       throw new Error(`Dynamic topic data omits or changes schema 52 boxes: ${page.id}`);
+    }
+    const publicTopic = publicPages.get(page.id);
+    if (!publicTopic || Object.entries(publicTopic).some(([field, value]) =>
+      JSON.stringify(generated.topic?.[field]) !== JSON.stringify(value))) {
+      throw new Error(`Dynamic topic data omits or changes public catalogue fields: ${page.id}`);
     }
     const examplesById = new Map((page.examples ?? []).map((example: { id: string }, index: number) =>
       [example.id, { ...example, index }]));
@@ -91,10 +98,10 @@ Deno.test("generated Atlas HTML and dynamic fragments match all schema 52 exampl
       }
 
       if (box.project_id) {
-        const project = pagesById.get(box.project_id) as { name?: string; share?: { url_path?: string } } | undefined;
+        const project = pagesById.get(box.project_id) as { legend_label?: string; share?: { url_path?: string } } | undefined;
         const legend = boxHtml.match(/<legend class="projectLegend">([\s\S]*?)<\/legend>/)?.[1] ?? "";
-        if (!project?.name || !project.share?.url_path ||
-            !legend.includes(escapeHtml(`Project: ${project.name}`)) ||
+        if (!project?.legend_label || !project.share?.url_path ||
+            !legend.includes(escapeHtml(project.legend_label)) ||
             !legend.includes(`href="${escapeHtml(project.share.url_path)}"`)) {
           throw new Error(`Missing linked project legend: ${page.id}#${boxIndex}`);
         }

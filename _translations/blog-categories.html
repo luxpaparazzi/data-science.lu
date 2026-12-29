@@ -1,5 +1,7 @@
 <style>
 .blog-category-search { display: block; width: 100%; margin: .5rem 0; padding: .5rem .7rem; border: 1px solid var(--bs-border-color, #b9c9d2); border-radius: .55rem; background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #17364b); }
+#quarto-margin-sidebar:has(.quarto-listing-category) { max-height: none !important; overflow: visible; }
+#quarto-margin-sidebar.blog-categories-flow { position: static; }
 .quarto-listing-category .category[hidden] { display: none !important; }
 .quarto-listing-category .category:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .blog-mobile-categories { margin: 1rem 0; }
@@ -44,6 +46,15 @@ document.addEventListener("DOMContentLoaded", () => {
   list.setAttribute("role", "region");
   list.setAttribute("aria-label", regionLabel);
   const sidebar = list.parentElement;
+  const header = document.querySelector("#quarto-header");
+  const updateSidebarPosition = () => {
+    const availableHeight = window.innerHeight - Math.max(0, header?.getBoundingClientRect().bottom || 0);
+    sidebar.classList.toggle("blog-categories-flow", sidebar.getBoundingClientRect().height > availableHeight);
+  };
+  const sidebarObserver = new ResizeObserver(updateSidebarPosition);
+  sidebarObserver.observe(sidebar);
+  if (header) sidebarObserver.observe(header);
+  window.addEventListener("resize", updateSidebarPosition);
   const mobile = document.createElement("details");
   mobile.className = "blog-mobile-categories";
   const summary = document.createElement("summary");
@@ -58,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       sidebar.append(input, list);
       mobile.remove();
     }
+    updateSidebarPosition();
   };
   media.addEventListener("change", moveCategories);
   moveCategories();

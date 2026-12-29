@@ -829,7 +829,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
   // Every URL in this test is a reserved fixture and must not enter shipped data.
   const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js") +
     await Deno.readTextFile("atlas/runtime/atlas-code-format.js");
-  const functions = ["resources", "documentation", "fold", "formatted", "exampleSnippet", "examples", "references", "furtherCards", "renderTopic"]
+  const functions = ["resources", "documentation", "fold", "formatted", "exampleSnippet", "normalizeProse", "exampleIndex",
+    "examplesForIds", "examples", "references", "furtherCards", "renderTopic"]
     .map((name) => {
       const source = reader.match(new RegExp(`function ${name}\\([^\\n]*\\)\\{[\\s\\S]*?\\n\\}`))?.[0];
       if (!source) throw new Error(`Missing reader function ${name}`);
@@ -889,41 +890,48 @@ Deno.test("example interpretations and Go further resources are rendered directl
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
   `)() as {
-    examples: (topic: object, index: number) => string;
+    examples: (topic: object, index: number, excluded: Set<string>, examplesById: Map<string, object>,
+      exampleIndices: Map<string, number>) => string;
     references: (topic: object, direct?: boolean) => string;
     documentation: (example: object) => string;
     furtherCards: (topic: object) => string;
     renderTopic: (topic: object, index: number) => { html: string };
   };
-  const examples = render.examples({ examples: [
-    { title: "Plot", language: "Python", section: "plot", code: "plot()", docs: [] },
-    { title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
+  const exampleRecords = [
+    { id: "plot", example_anchor: "code-plot", title: "Plot", language: "Python", section: "plot", code: "plot()", docs: [] },
+    { id: "query", example_anchor: "code-query", title: "Query", language: "SQL", section: "sql", setup: " \n\t", code: "SELECT 1", interpretation: "One row", dialect_note: "Dialect note", docs: [
       { group: "SQLite", label: "SQLite SELECT", url: "https://example.com/sqlite" },
       { group: "SQL Server", label: "SELECT", url: "https://example.com/select" },
       { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
     ] },
-    { title: "Test", language: "Python", section: "python", setup: "value = 1", code: "print(value)", browser_runnable: false,
+    { id: "test", example_anchor: "code-test", title: "Test", language: "Python", section: "python", setup: "value = 1", code: "print(value)", browser_runnable: false,
       browser_reason: 'Needs "external" runtime', interpretation: "Use <results>", docs: [
       { name: "print", url: "https://example.com/print" },
     ] },
-  ] }, 0);
-  if (!examples.includes("Use &lt;results&gt;") ||
-      examples.indexOf("Use &lt;results&gt;") > examples.indexOf("External documentation:") ||
-      (examples.match(/External documentation:/g) || []).length !== 2 ||
-      !examples.includes("<b>Interpretation:</b>") ||
-      !examples.includes("<b>External documentation:</b>") ||
-      !examples.includes('data-browser-runnable="false"') ||
-      !examples.includes('data-browser-reason="Needs &quot;external&quot; runtime"') ||
-      !examples.includes("value = 1") || !examples.includes("print(value)") ||
-      (examples.match(/<details class="inputs">/g) || []).length !== 1 ||
-      !examples.includes("Query · SQL") || !examples.includes("SQLite SELECT") ||
-      !examples.includes("<b>Example files:</b>") ||
-      !examples.includes('href="/sample_data/sales.sql"') ||
-      !examples.includes("Dialect note") ||
-      !(examples.indexOf("Python coding") < examples.indexOf("Plotting with Python") &&
-        examples.indexOf("Plotting with Python") < examples.indexOf("SQL queries")) ||
-      examples.includes("Git commands")) {
-    throw new Error("Example interpretations or external documentation are missing or incorrectly ordered");
+  ];
+  const examplesById = new Map<string, object>(exampleRecords.map((example) => [example.id, example]));
+  const exampleIndices = new Map(exampleRecords.map((example, index) => [example.id, index]));
+  const examples = render.examples({ id: "topic", examples: exampleRecords }, 0, new Set(), examplesById, exampleIndices);
+  const samplePositions = ["Plot", "Query", "Test"].map((title) =>
+    examples.indexOf(`<p class="exampleSampleLabel"><strong>${title}</strong></p>`));
+  const documentationPositions = [...examples.matchAll(/External documentation:/g)].map((match) => match.index);
+  const exampleChecks = {
+    interpretation: examples.indexOf("<b>Interpretation:</b> One row") < documentationPositions[0] &&
+      examples.indexOf("Use &lt;results&gt;") < documentationPositions[1],
+    documentation: (examples.match(/External documentation:/g) || []).length === 2 &&
+      examples.includes("<b>External documentation:</b>"),
+    runnableMetadata: examples.includes('data-browser-runnable="false"') &&
+      examples.includes('data-browser-reason="Needs &quot;external&quot; runtime"'),
+    setupAndCode: examples.includes("value = 1") && examples.includes("print(value)"),
+    setupDisclosure: (examples.match(/<details class="inputs">/g) || []).length === 1,
+    sql: examples.includes("<b>SQL</b>") && examples.includes("SQLite SELECT"),
+    exampleFiles: examples.includes("<b>Example files:</b>") && examples.includes('href="/sample_data/sales.sql"'),
+    dialect: examples.includes("Dialect note"),
+    sampleOrder: samplePositions.every((position, index) => position >= 0 && (!index || samplePositions[index - 1] < position)),
+    oldGitLabelRemoved: !examples.includes("Git commands"),
+  };
+  if (Object.values(exampleChecks).some((check) => !check)) {
+    throw new Error(`Example rendering checks failed: ${JSON.stringify(exampleChecks)}`);
   }
   const filesOnly = render.documentation({ language: "SQL", docs: [
     { group: "Files", label: "sales.sql", url: "sample_data/sales.sql" },
@@ -1020,7 +1028,7 @@ Deno.test("Go Further sections start expanded and remain collapsible", async () 
     c: { name: "Data Analytics" }, gap: { topics: [] },
   };
   const render = createAtlasRenderParts({
-    catalog: { tool_directory: { subject: "other-tools" } }, all: [topic], wanted: new Set(),
+    catalog: { demo_pages: [], tool_directory: { subject: "other-tools" } }, all: [topic], wanted: new Set(),
     link: () => "", formatted: () => "", toolTable: () => "", art: () => "", edition: (value: unknown) => value,
     experimentMarkup: () => "",
   });

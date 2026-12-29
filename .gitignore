@@ -147,3 +147,5 @@ htmlcov/
 *.log
 .vscode/*.local.json
 .envrc.local
+assets/Atlas_Browser_Applications.html
+assets/SQLRooms_Luxembourg_Population.html

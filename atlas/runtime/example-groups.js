@@ -69,7 +69,7 @@ globalThis.AtlasPresentation=(()=>{
    '<h2>Explore other Atlas chapters and Demos</h2>'+end.explore.map(p=>'<p>'+render(p)+'</p>').join('')+
    '<h2>Subjects not currently covered in the DataAtlas</h2><div class="nextstudy">'+subjects+'</div></section>';
   }
-  function narrative(e){
+  function narrative(e,{omitSummary=false}={}){
    const fields=[e.explanation.summary,...e.explanation.paragraphs];
    const used=new Set();
    return '<div class="topic-explanation atlasCase">'+fields.map((p,i)=>{
@@ -81,7 +81,7 @@ globalThis.AtlasPresentation=(()=>{
     }
     const c=e.comparison;
     const plot=c&&i+1===c.after?'<figure class="caseRates"><figcaption>'+escape(c.caption)+'</figcaption>'+c.rows.map(([label,count,n])=>'<div><span>'+escape(label)+'</span><span class="rateTrack"><span style="width:'+100*count/n+'%"></span></span><b>'+count+' of '+n+'</b></div>').join('')+'</figure>':'';
-    return '<p>'+out+escape(p.slice(at))+'</p>'+plot;
+    return (omitSummary&&i===0?'':'<p>'+out+escape(p.slice(at))+'</p>')+plot;
    }).join('')+'</div>';
   }
   return {ending,narrative,render};

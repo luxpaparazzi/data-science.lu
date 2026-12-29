@@ -131,6 +131,22 @@ async function open(page, path) {
   await page.waitForFunction(() => document.querySelector("#position")?.textContent.includes("/"));
 }
 
+async function waitForSidebarL1AtTop(page, id) {
+  await page.waitForFunction((id) => {
+    const tree = document.querySelector("#tree");
+    const active = tree.querySelector('[aria-current="page"]');
+    if (!active) return false;
+    let branch = active;
+    while (branch.parentElement !== tree) branch = branch.parentElement;
+    let heading = branch.previousElementSibling;
+    while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
+    return active.dataset.navId === id && heading?.getAttribute("role") === "heading" &&
+      heading.getAttribute("aria-level") === "1" &&
+      Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
+      active.getBoundingClientRect().top > heading.getBoundingClientRect().top + 2;
+  }, id);
+}
+
 async function graphic(page, topic, layout, path) {
   await page.locator(`[data-atlas-topic="${topic}"] > figure object.atlas`).waitFor({ state: "visible" });
   await page.waitForFunction(({ topic, layout, path }) => {
@@ -263,11 +279,21 @@ test("Pinterest images load only when requested", async () => {
     await page.waitForURL("**/data-atlas/python_basics/**");
     await page.waitForLoadState("networkidle");
     assert.deepEqual(requests, [], "Pinterest images must not load before an explicit action");
-    const image = page.locator('[data-atlas-topic="python_basics"] .pinterestImageLink a');
+    await page.locator("#atlas-share-toggle").click();
+    const details = page.locator("#atlas-share-panel details.atlas-share-details");
+    const image = details.locator("[data-atlas-pinterest-source]");
     const path = await image.getAttribute("href");
     assert.ok(path?.endsWith("_pinterest.png"));
+    const imagePath = new URL(path, page.url()).pathname;
+    assert.equal(await image.getAttribute("data-no-prefetch"), "");
+    assert.deepEqual(requests, [], "Opening the Share menu must not fetch the Pinterest image");
+    const [previewResponse] = await Promise.all([
+      page.waitForResponse((response) => new URL(response.url()).pathname === imagePath),
+      details.locator(":scope > summary").click(),
+    ]);
+    assert.equal(previewResponse.status(), 200);
     const [response] = await Promise.all([
-      page.waitForResponse((response) => new URL(response.url()).pathname === path),
+      page.waitForResponse((response) => new URL(response.url()).pathname === imagePath),
       image.click(),
     ]);
     assert.equal(response.status(), 200);
@@ -1012,16 +1038,21 @@ for (const name of ["chromium", "firefox"]) {
         const sidebar = await page.locator("#tree").evaluate((tree) => {
           const active = tree.querySelector('[aria-current="page"]').getBoundingClientRect();
           const bounds = tree.getBoundingClientRect();
-          const top = active.top - bounds.top;
+          let branch = tree.querySelector('[aria-current="page"]');
+          while (branch.parentElement !== tree) branch = branch.parentElement;
+          let heading = branch.previousElementSibling;
+          while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
+          const headingTop = heading.getBoundingClientRect().top - bounds.top;
           tree.scrollTop = tree.scrollHeight;
           return {
-            top, height: tree.clientHeight,
+            headingTop, activeTop: active.top - bounds.top, height: tree.clientHeight,
             bottomSpace: bounds.bottom - tree.lastElementChild.getBoundingClientRect().bottom,
             panelBottom: tree.parentElement.getBoundingClientRect().bottom,
             treeBottom: bounds.bottom,
           };
         });
-        assert.ok(Math.abs(sidebar.top) <= 2, "active topic should be at the top of the sidebar");
+        assert.ok(Math.abs(sidebar.headingTop) <= 2, "the level-one sidebar heading should be at the top");
+        assert.ok(sidebar.activeTop > sidebar.headingTop + 2, "the selected topic must remain below its level-one heading");
         assert.ok(sidebar.bottomSpace >= viewport.height * 0.3, "the sidebar should have space below the Tools section");
         assert.ok(sidebar.treeBottom <= sidebar.panelBottom + 2, "sidebar scrolling must remain within its panel");
         assert.equal(new URL(await page.locator(".atlas-sidebar-header h1 a").getAttribute("href"), origin).pathname,
@@ -1105,8 +1136,13 @@ for (const name of ["chromium", "firefox"]) {
         await page.waitForFunction(() => {
           const tree = document.querySelector("#tree");
           const active = tree.querySelector('[aria-current="page"]');
+          let branch = active;
+          while (branch && branch.parentElement !== tree) branch = branch.parentElement;
+          let heading = branch?.previousElementSibling;
+          while (heading && !heading.classList.contains("atlas-tree-group")) heading = heading.previousElementSibling;
           return active?.dataset.navId === "python-overview" &&
-            Math.abs(active.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2;
+            Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
+            active.getBoundingClientRect().top > heading.getBoundingClientRect().top + 2;
         });
       });
     });
@@ -1115,27 +1151,23 @@ for (const name of ["chromium", "firefox"]) {
   test(`${name}: opening Atlas topics aligns their sidebar entry`, async () => {
     const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
-      for (const id of ["data_visualization_principles", catalog.reading_order.at(-1)]) {
+      for (const id of ["data_analytics_lifecycle", "data_visualization_principles",
+        catalog.reading_order.at(-1), catalog.tools_navigation[0].landing]) {
         await open(page, `/data-atlas/${id}/`);
-        await page.waitForFunction((id) => {
-          const tree = document.querySelector("#tree");
-          const active = tree.querySelector('[aria-current="page"]');
-          const target = active?.closest("summary") || active;
-          return active?.dataset.navId === id &&
-            Math.abs(target.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2;
-        }, id);
+        await waitForSidebarL1AtTop(page, id);
       }
       for (const { landing } of catalog.tools_navigation) {
         await open(page, `/data-atlas/${landing}/`);
+        await waitForSidebarL1AtTop(page, landing);
         await page.waitForFunction((id) => {
           const tree = document.querySelector("#tree");
           const active = tree.querySelector('[aria-current="page"]');
           const heading = tree.querySelector(`[data-tree-group="tools-${id}"] > summary`);
+          const groupHeading = tree.querySelector(".atlas-tree-group");
           const content = document.querySelector("#content");
           const section = content.querySelector(`:scope > section[data-atlas-topic="${id}"]`);
-          return active?.dataset.navId === id && heading &&
-            Math.abs(heading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
-            active.getBoundingClientRect().top >= tree.getBoundingClientRect().top &&
+          return active?.dataset.navId === id && heading && groupHeading &&
+            Math.abs(groupHeading.getBoundingClientRect().top - tree.getBoundingClientRect().top) <= 2 &&
             section && Math.abs(section.getBoundingClientRect().top - content.getBoundingClientRect().top) <= 2;
         }, landing);
         const indents = await page.locator(`#tree [data-tree-group="tools-${landing}"]`).evaluate((cluster) => {
@@ -1179,7 +1211,7 @@ for (const name of ["chromium", "firefox"]) {
               contentId: document.querySelector("#content > section")?.dataset.atlasTopic,
             };
           });
-          assert.ok(Math.abs(state.headingTop) <= 2, `${path}: first parent heading must be visible at the top`);
+          assert.ok(Math.abs(state.headingTop) <= 2, `${path}: level-one parent heading must be at the top`);
           assert.equal(state.headingTarget, state.activeTarget);
           assert.equal(state.activeId, state.contentId);
         }

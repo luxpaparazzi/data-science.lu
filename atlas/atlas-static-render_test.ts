@@ -1,6 +1,10 @@
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
+import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
+
+const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
 Deno.test("Atlas reading order follows the navigation groups without duplicate topics", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
@@ -210,23 +214,45 @@ Deno.test("example boxes preserve catalogue order and example anchors", async ()
     const html = renderer.render(page.id);
     let position = 0;
     for (const box of page.example_boxes) {
-      if (!html.includes('<fieldset class="projectExampleBox"><legend class="projectLegend">')) {
-        throw new Error(`Missing project fieldset and legend: ${page.id}`);
-      }
-      const boxPosition = html.indexOf(box.title.replaceAll("&", "&amp;"), position);
+      const boxMarker = box.project_id
+        ? '<fieldset class="projectExampleBox">'
+        : '<div class="projectExampleBox nonProjectExampleBox">';
+      const boxPosition = html.indexOf(boxMarker, position);
       if (boxPosition < position) throw new Error(`Missing or misplaced box ${page.id}: ${box.title}`);
-      position = boxPosition + box.title.length;
+      position = boxPosition + boxMarker.length;
       boxCount++;
+      if (box.project_id && !html.includes(`<legend class="projectLegend">`)) {
+        throw new Error(`Missing project legend: ${page.id} / ${box.title}`);
+      }
       for (const problem of box.problems) {
-        const problemPosition = html.indexOf(problem.title.replaceAll("&", "&amp;"), position);
-        if (problemPosition < position) throw new Error(`Missing or misplaced problem ${page.id}: ${problem.title}`);
-        position = problemPosition + problem.title.length;
+        if (!problem.groups.length) throw new Error(`Example problem has no groups: ${page.id} / ${problem.title}`);
+        const firstGroup = problem.groups[0];
+        const firstSummary = `<summary>${atlasExampleCaption(firstGroup.label, firstGroup.description, firstGroup.section)}</summary>`;
+        const summaryPosition = html.indexOf(firstSummary, position);
+        if (summaryPosition < position) throw new Error(`Missing example group ${page.id}: ${firstGroup.label}`);
+        if (problem.lead && !html.includes(`<p class="exampleLead">${escapeHtml(problem.lead)}</p>`)) {
+          throw new Error(`Missing problem introduction: ${page.id} / ${problem.lead}`);
+        }
+        if (problem.intro && !html.includes(`<p class="exampleLead">${escapeHtml(problem.intro)}</p>`)) {
+          throw new Error(`Missing additional problem introduction: ${page.id} / ${problem.intro}`);
+        }
+        if (html.includes(`<h3>${escapeHtml(problem.title)}</h3>`)) {
+          throw new Error(`Obsolete problem heading: ${page.id} / ${problem.title}`);
+        }
         for (const group of problem.groups) {
+          const summary = `<summary>${atlasExampleCaption(group.label, group.description, group.section)}</summary>`;
+          const summaryAt = html.indexOf(summary, position);
+          if (summaryAt < position) throw new Error(`Missing or misplaced group summary: ${page.id} / ${group.label}`);
+          const disclosureStart = html.lastIndexOf('<details class="fold exampleCode"', summaryAt);
+          if (disclosureStart < 0 || /\sopen(?:\s|>)/.test(html.slice(disclosureStart, summaryAt))) {
+            throw new Error(`Implementation disclosure should start closed: ${page.id} / ${group.label}`);
+          }
+          position = summaryAt + summary.length;
           for (const id of group.example_ids) {
             const index = page.examples.findIndex((example: { id: string }) => example.id === id);
-            const anchor = page.examples[index]?.example_anchor || id;
+            const anchor = page.examples[index]?.example_anchor;
             const matches = html.split(`id="${anchor}"`).length - 1;
-            if (index < 0 || matches !== 1 || !html.includes(`data-code="${index}"`)) {
+            if (index < 0 || !anchor || matches !== 1 || !html.includes(`data-code="${index}"`)) {
               throw new Error(`Missing or duplicated example ${page.id}#${id}`);
             }
           }
@@ -237,16 +263,16 @@ Deno.test("example boxes preserve catalogue order and example anchors", async ()
   if (!boxCount) throw new Error("No catalogue example boxes were checked");
 });
 
-Deno.test("Pinterest images have crawlable links without eager image requests", async () => {
+Deno.test("topic fragments omit Pinterest footers and eager image requests", async () => {
   const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
   catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
   const renderer = createStaticAtlasRenderer(catalog);
   for (const page of renderer.pages) {
     const path = new URL(page.pinterest.image_url).pathname;
     const html = renderer.render(page.id);
-    if (!html.includes(`href="${path}" data-no-prefetch`) ||
+    if (html.includes("pinterestImageLink") ||
         html.includes(`src="${path}"`) || html.includes(`src="${page.pinterest.image_url}"`)) {
-      throw new Error(`Pinterest image link or loading is incorrect: ${page.id}`);
+      throw new Error(`Pinterest footer or eager image loading remains: ${page.id}`);
     }
   }
 });

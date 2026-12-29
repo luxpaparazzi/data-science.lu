@@ -265,17 +265,11 @@ function revealActiveTopic() {
   revealActiveWhenOpened = false;
   const active = tree.querySelector('[aria-current="page"]');
   if (!active?.getClientRects().length) return;
-  let target = active;
-  for (let branch = active.closest("details"); branch && tree.contains(branch);
-    branch = branch.parentElement.closest("details")) {
-    const summary = branch.querySelector(":scope > summary");
-    if (summary?.querySelector(":scope > a")?.href === active.href) target = summary;
-  }
-  let entry = active;
-  while (entry.parentElement !== tree) entry = entry.parentElement;
-  const heading = entry.previousElementSibling;
-  if (heading?.classList.contains("atlas-tree-group") &&
-      heading.querySelector(":scope > a")?.href === active.href) target = heading;
+  let branch = active;
+  while (branch.parentElement !== tree) branch = branch.parentElement;
+  let target = branch.previousElementSibling;
+  while (target && !target.classList.contains("atlas-tree-group")) target = target.previousElementSibling;
+  target ||= active.closest('[data-nav-level="1"]') || active;
   tree.scrollTop += target.getBoundingClientRect().top - tree.getBoundingClientRect().top;
 }
 
@@ -479,6 +473,8 @@ function update(index, offset = 0) {
     siteShare?.close();
   }
   current = index;
+  share.refresh();
+  siteShare?.refresh();
   updateScrollPadding();
   rememberPosition(index, offset);
   recordPageview(`/data-atlas/${topics[index].id}/`, topics[index].title);

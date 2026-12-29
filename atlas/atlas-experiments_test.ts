@@ -1,10 +1,10 @@
-import { experimentMarkup, experimentResult, initializeExperiments, initializeSeriesLabs, seriesResult } from "./runtime/atlas-experiments.js";
+import { experimentMarkup, experimentResult, initializeExperiments, initializeSeriesLabs, seriesMarkup, seriesResult } from "./runtime/atlas-experiments.js";
 
 const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-const topics = catalog.chapters.flatMap((chapter: {
+const topics = [...(catalog.root_pages ?? []), ...catalog.chapters.flatMap((chapter: {
   groups?: { infographics: { experiment?: object }[] }[];
   infographics?: { experiment?: object }[];
-}) => chapter.groups ? chapter.groups.flatMap((group) => group.infographics) : chapter.infographics ?? []);
+}) => chapter.groups ? chapter.groups.flatMap((group) => group.infographics) : chapter.infographics ?? [])];
 const topic = (id: string) => {
   const found = topics.find((item: { id: string }) => item.id === id);
   if (!found?.experiment) throw new Error(`Missing experiment ${id}`);
@@ -52,8 +52,13 @@ Deno.test("projections preserve all Iris points and use equal axis scales", () =
 
 Deno.test("experiments render escaped controls and update on input", () => {
   const density = topic("density_based_clustering");
-  if (!experimentMarkup({ ...density, experiment: { ...density.experiment, title: "<test>" } }).includes("&lt;test&gt;")) {
-    throw new Error("Experiment text was not escaped");
+  const markup = experimentMarkup({
+    ...density,
+    simulation: { label: "<test>", description: "A simulation", lead: "A visible introduction" },
+  });
+  if (!markup.includes("<strong>&lt;test&gt;</strong> · A simulation") ||
+      !markup.includes('class="atlas-experiment-controls"')) {
+    throw new Error("Simulation caption or experiment controls were not rendered safely");
   }
   const first = { selectedIndex: 1 }, second = { selectedIndex: 1 }, result = { innerHTML: "" };
   let onInput = () => {};
@@ -68,6 +73,22 @@ Deno.test("experiments render escaped controls and update on input", () => {
   first.selectedIndex = 0;
   onInput();
   if (!initial || result.innerHTML === initial) throw new Error("Experiment did not update");
+});
+
+Deno.test("all catalogue simulations use their supplied introduction and caption", () => {
+  const simulations = topics.filter((item: { simulation?: object }) => item.simulation);
+  if (simulations.length !== 5) throw new Error(`Expected five simulations, got ${simulations.length}`);
+  for (const item of simulations) {
+    const { label, description, lead } = item.simulation;
+    const html = experimentMarkup(item) + seriesMarkup(item);
+    const summary = `<strong>${String(label).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")}</strong> · ${String(description).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")}`;
+    const leadIndex = html.indexOf(String(lead));
+    const disclosureIndex = html.indexOf('<details class="fold simulation">');
+    if (!html.includes(summary) || leadIndex < 0 || disclosureIndex < 0 || leadIndex > disclosureIndex ||
+        !/atlas-experiment-controls|tsInputs/.test(html)) {
+      throw new Error(`Incorrect simulation rendering: ${item.id}`);
+    }
+  }
 });
 
 Deno.test("time-series plots update independently and reset their own controls", () => {

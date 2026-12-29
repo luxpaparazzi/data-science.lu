@@ -46,10 +46,10 @@ function setup({ current = topic, navigator = {}, cookie = "", language = "en", 
   const share = window.initAtlasSharing({ doc, child, imageLinks: images,
     reader: new URL("https://preview.example/assets/atlas-reader.html"), language, onOpen() {} });
   const [social, actions, status, details] = parent.children[0].children;
-  const [, captionLabel, tagsLabel, linkLabel, preview, pin, pinMissing] = details.children;
+  const [, captionLabel, tagsLabel, linkLabel, preview, pinSourceLink, pin, pinMissing] = details.children;
   const [linkedin, facebook, reddit, x, bluesky, pinterest, mastodon, threads, whatsapp, telegram, email, copy] = social.children;
   return { share, child, doc, window, listeners, social, actions, status, details, preview, pin, pinMissing,
-    caption: captionLabel.children[0], tags: tagsLabel.children[0], link: linkLabel.children[0],
+    caption: captionLabel.children[0], tags: tagsLabel.children[0], link: linkLabel.children[0], pinSourceLink,
     linkedin, facebook, reddit, x, bluesky, pinterest, mastodon, threads, whatsapp, telegram, email, copy,
     native: actions.children[0] };
 }
@@ -188,6 +188,9 @@ test("topic changes reset the draft, images and URL", () => {
 
 test("Pinterest previews load only when sharing details are opened", () => {
   const ui = setup();
+  assert.equal(ui.pinSourceLink.href, "https://preview.example/data-atlas/png/pin.png");
+  assert.equal(ui.pinSourceLink.hidden, false);
+  assert.equal(ui.pinSourceLink.attributes["data-no-prefetch"], "");
   open(ui);
   const pinLink = ui.pin.children[0];
   const image = pinLink.children[0];
@@ -199,6 +202,22 @@ test("Pinterest previews load only when sharing details are opened", () => {
   ui.share.close();
   open(ui);
   assert.equal(image.src, undefined);
+});
+
+test("the crawlable Pinterest link follows the current Atlas topic without loading its image", () => {
+  const ui = setup();
+  assert.equal(ui.pin.children[0].children[0].src, undefined);
+  const next = {
+    ...topic,
+    id: "data_next",
+    share: { ...topic.share, url_path: "/data-atlas/data_next/", url: "https://www.data-science.lu/data-atlas/data_next/" },
+    pinterest: { ...topic.pinterest, image_url: "https://www.data-science.lu/data-atlas/png/next_pinterest.png" },
+  };
+  ui.child.atlasPages[0] = next;
+  ui.child.location.hash = "#data_next";
+  ui.share.refresh();
+  assert.equal(ui.pinSourceLink.href, "https://preview.example/data-atlas/png/next_pinterest.png");
+  assert.equal(ui.pin.children[0].children[0].src, undefined);
 });
 
 test("Pinterest uses the shared caption with consent and falls back without it", () => {

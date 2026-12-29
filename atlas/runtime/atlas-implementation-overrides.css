@@ -1,3 +1,28 @@
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  list-style: none;
+}
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary::-webkit-details-marker {
+  display: none;
+}
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary::marker {
+  content: "";
+}
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation) > summary::after {
+  content: "";
+  margin-left: auto;
+  border: solid #176d72;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  width: 8px;
+  height: 8px;
+  flex: none;
+}
+#content .projectSamples :is(.caseFold, .workedExample, .exampleCode, .simulation)[open] > summary::after {
+  transform: rotate(45deg);
+}
 #content .implementationUnit pre:has(code) { background: #102e46; color: #f5faff; }
 #content .implementationUnit .wearCode pre code { color: #f5faff; }
 #content .implementationUnit .wearCode pre :is(.k, .kn, .ow, .kc) { color: #ff95ce; }

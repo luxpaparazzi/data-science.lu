@@ -373,6 +373,7 @@ export async function buildAtlasPages(output: string, production = false) {
     "./runtime/atlas-art.js",
     "./runtime/atlas-tools.js",
     "./runtime/atlas-experiments.js",
+    "./runtime/atlas-example-caption.js",
     "./runtime/atlas-project-tabs.js",
     "./runtime/atlas-examples.js",
     "./runtime/atlas-gallery.js",
@@ -559,7 +560,9 @@ ${
     }</div><div class="bar">
 <button id="prev" type="button" aria-label="Previous topic">←</button>
 <button id="next" type="button" aria-label="Next topic">→</button><span id="position"></span>
-<div id="prototype-share"></div>
+<div id="prototype-share"><details class="atlas-share-details" data-atlas-share-details hidden><summary>Sharing details</summary><a data-atlas-pinterest-source data-no-prefetch href="${
+      escape(new URL(topic.pinterest.image_url).pathname)
+    }">Pinterest image</a></details></div>
 <button id="prototype-search-toggle" type="button" aria-expanded="false" aria-controls="prototype-search-panel" aria-label="Search the Atlas">⌕</button>
 <div id="prototype-search-panel" role="search" hidden><label for="prototype-search">Search the Atlas</label>
 <input id="prototype-search" type="search"><p id="prototype-search-status" role="status"></p></div></div></header>

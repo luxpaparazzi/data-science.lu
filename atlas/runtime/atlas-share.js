@@ -31,7 +31,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       mastodonTooLong: "Mastodon post exceeds 500 characters. Shorten the caption or hashtags.",
       xTooLong: "X post exceeds 280 characters. Shorten the caption or hashtags.",
       blueskyTooLong: "Bluesky post exceeds 300 characters. Shorten the caption or hashtags.",
-      details: "Sharing details", pinterestPreview: "Pinterest image",
+      details: "Sharing details", pinterestPreview: "Pinterest image", pinterestSource: "Open Pinterest image",
       pinterestFallback: "Pinterest image (social image fallback)", pinterestMissing: "No Pinterest image is available.",
       shortened: "The Bluesky caption was shortened to retain the complete link.",
       linkTooLong: "The complete link does not fit in a Bluesky post. Copy it instead.",
@@ -52,7 +52,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       mastodonTooLong: "La publication Mastodon dépasse 500 caractères. Raccourcissez le texte ou les hashtags.",
       xTooLong: "La publication X dépasse 280 caractères. Raccourcissez le texte ou les hashtags.",
       blueskyTooLong: "La publication Bluesky dépasse 300 caractères. Raccourcissez le texte ou les hashtags.",
-      details: "Détails du partage", pinterestPreview: "Image Pinterest",
+      details: "Détails du partage", pinterestPreview: "Image Pinterest", pinterestSource: "Ouvrir l’image Pinterest",
       pinterestFallback: "Image Pinterest (image sociale par défaut)", pinterestMissing: "Aucune image Pinterest disponible.",
       shortened: "Le texte Bluesky a été raccourci pour conserver le lien complet.",
       linkTooLong: "Le lien complet ne tient pas dans une publication Bluesky. Copiez-le.",
@@ -73,7 +73,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       mastodonTooLong: "Der Mastodon-Beitrag überschreitet 500 Zeichen. Kürzen Sie Text oder Hashtags.",
       xTooLong: "Der X-Beitrag überschreitet 280 Zeichen. Kürzen Sie Text oder Hashtags.",
       blueskyTooLong: "Der Bluesky-Beitrag überschreitet 300 Zeichen. Kürzen Sie Text oder Hashtags.",
-      details: "Teilen-Details", pinterestPreview: "Pinterest-Bild",
+      details: "Teilen-Details", pinterestPreview: "Pinterest-Bild", pinterestSource: "Pinterest-Bild öffnen",
       pinterestFallback: "Pinterest-Bild (Social-Media-Bild als Ersatz)", pinterestMissing: "Kein Pinterest-Bild verfügbar.",
       shortened: "Der Bluesky-Text wurde gekürzt, damit der vollständige Link erhalten bleibt.",
       linkTooLong: "Der vollständige Link passt nicht in einen Bluesky-Beitrag. Kopieren Sie ihn.",
@@ -157,10 +157,15 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   const previewCaption = doc.createElement("figcaption");
   previewCaption.textContent = text.preview;
   preview.append(previewLink, previewCaption);
-  const details = doc.createElement("details");
+  const details = container.querySelector?.("[data-atlas-share-details]") || doc.createElement("details");
   details.className = "atlas-share-details";
-  const detailsSummary = doc.createElement("summary");
+  const detailsSummary = details.querySelector?.(":scope > summary") || doc.createElement("summary");
   detailsSummary.textContent = text.details;
+  const pinSourceLink = details.querySelector?.("[data-atlas-pinterest-source]") || doc.createElement("a");
+  pinSourceLink.textContent = text.pinterestSource;
+  pinSourceLink.setAttribute("data-atlas-pinterest-source", "");
+  pinSourceLink.setAttribute("data-no-prefetch", "");
+  pinSourceLink.hidden = true;
   const pinPreview = doc.createElement("figure");
   pinPreview.className = "atlas-share-preview";
   const pinLink = doc.createElement("a");
@@ -182,7 +187,7 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
   tagsLabel.textContent = text.hashtags;
   const tags = doc.createElement("input");
   tagsLabel.append(tags);
-  details.append(detailsSummary, captionLabel, tagsLabel, linkLabel, preview, pinPreview, pinMissing);
+  details.append(detailsSummary, captionLabel, tagsLabel, linkLabel, preview, pinSourceLink, pinPreview, pinMissing);
   popup.append(social, actions, status, details);
   container.append(popup);
 
@@ -309,6 +314,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
         ? page.pinterestSource || pinMedia
         : pinMedia === page.previewImage ? page.previewSource || pinMedia : pinMedia;
       pinLink.href = source;
+      pinSourceLink.hidden = !page.atlasTopic || !page.pinterestImage;
+      if (!pinSourceLink.hidden) pinSourceLink.href = source;
       if (details.open) pinImage.src = source;
       pinImage.alt = page.pinterestAlt || page.previewAlt || text.pinterestPreview;
       pinCaption.textContent = !page.pinterestImage && pinMedia === page.previewImage
@@ -316,6 +323,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     } else {
       pinImage.removeAttribute("src");
       pinLink.removeAttribute("href");
+      pinSourceLink.hidden = true;
+      pinSourceLink.removeAttribute("href");
     }
     const xLength = window.parseShareTweet(withUrl(message)).weightedLength;
     const mastodonLength = [...mastodon].length;
@@ -354,6 +363,16 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
     popup.hidden = true;
     activeButton.setAttribute("aria-expanded", "false");
     if (restoreFocus) activeButton.focus();
+  };
+  const refresh = () => {
+    const current = getShare();
+    if (current?.atlasTopic && current.pinterestImage) {
+      pinSourceLink.href = current.pinterestSource || current.pinterestImage;
+      pinSourceLink.hidden = false;
+    } else {
+      pinSourceLink.hidden = true;
+      pinSourceLink.removeAttribute("href");
+    }
   };
   const open = (source) => {
     activeButton = source;
@@ -469,7 +488,8 @@ const initSharing = ({ doc, container, getShare, imageLinks, language, onOpen, i
       event.stopPropagation();
     }
   }, true);
-  return { button, close, addTrigger, open };
+  refresh();
+  return { button, close, addTrigger, open, refresh };
 };
 
 window.initDirectorySharing = ({ doc, container, getShare, idSuffix }) =>

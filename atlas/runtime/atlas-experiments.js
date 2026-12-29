@@ -1,5 +1,17 @@
+import { atlasExampleCaption } from "./atlas-example-caption.js";
+
 const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+function simulationMarkup(topic, content) {
+  const simulation = topic.simulation;
+  if (!simulation) return content;
+  const label = String(simulation.label ?? "").trim();
+  const description = String(simulation.description ?? "").trim();
+  const lead = String(simulation.lead ?? "").trim();
+  if (!label || !description || !lead) throw new Error(`Incomplete simulation metadata for ${topic.id}`);
+  return `<div class="projectSamples"><div class="problem"><p class="problemLead">${esc(lead)}</p><details class="fold simulation"><summary>${atlasExampleCaption(label, description)}</summary>${content}</details></div></div>`;
+}
 
 export function experimentMarkup(topic) {
   const e = topic.experiment;
@@ -16,7 +28,7 @@ export function experimentMarkup(topic) {
   } else {
     throw new Error(`Unknown experiment ${e.kind} for ${topic.id}`);
   }
-  return `<div class="atlas-experiment" data-lab="${esc(topic.id)}"><h2>${esc(e.title)}</h2><div class="atlas-experiment-controls">${controls}</div><div class="atlas-experiment-result" aria-live="polite"></div></div>`;
+  return simulationMarkup(topic, `<div class="atlas-experiment" data-lab="${esc(topic.id)}"><div class="atlas-experiment-controls">${controls}</div><div class="atlas-experiment-result" aria-live="polite"></div></div>`);
 }
 
 export function experimentResult(e, first, second) {
@@ -85,18 +97,17 @@ export function seriesMarkup(topic) {
   const path = topic.ar_explorer;
   const sample = topic.id === "autocorrelation_pacf" && table;
   if (!path && !sample) return reference;
-  const title = path ? "Persistence and random shocks" : "Sample correlations";
   const description = path
     ? "Change φ to compare the conditional mean with one possible path. The path uses the same standardised shocks at each setting."
     : "Compare a reproducible AR(1) sample with the population above. The dashed lines mark approximate pointwise white-noise limits of ±1.96/√n. They are a reference for a white-noise null, not confidence intervals for the true correlations.";
-  return reference + `<div class="tsLab" data-series-plot="${path ? "path" : "acf"}"${
+  return reference + simulationMarkup(topic, `<div class="tsLab" data-series-plot="${path ? "path" : "acf"}"${
     path ? ` data-initial="${esc(path.initial)}" data-horizon="${esc(path.horizon)}"` : ""
-  }><h2>${title}</h2><p>${description}</p><div class="tsInputs">` +
+  }><p>${description}</p><div class="tsInputs">` +
     `<label>Coefficient φ <input type="range" min="${path ? "-1" : "-0.95"}" max="${path ? "1" : "0.95"}" step="0.05" value="${path ? esc(path.coefficient) : "0.8"}"></label>` +
     (path
       ? `<label>Innovation SD <input type="range" min="0" max="3" step="0.25" value="${esc(path.sigma)}"></label>`
       : '<label>Sample size <input type="range" min="50" max="1000" step="50" value="200"></label>') +
-    '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>';
+    '<button type="button">Reset</button></div><div class="tsPlot"></div><output aria-live="polite"></output></div>');
 }
 
 export function seriesResult(kind, coefficient, amount, initial = 10, horizon = 20) {

@@ -160,58 +160,11 @@ browser test.
   affected. Compare landscape and portrait artwork when either changes.
 * Inspect the worktree and whitespace. Never discard unrelated changes.
 
-Complete related changes first and match validation to the actual changes.
-For updates affecting rendered content or website functionality, run the
-standard validation once per completed update from the repository root on
-Windows:
+### Validation
 
-  $env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
-
-The validator sets ATLAS_VALIDATE_NO_GIT=1 by default and reports repository
-Git diagnostics as skipped without skipping tests. Explicitly set it before
-every full validation and do not unset it during the run. Check the default
-through source inspection or an isolated test that cannot execute Git. Run only
-the specific Git operations explicitly requested by the owner.
-
-This runs the Node regression tests, a full render, the Atlas publication tests,
-and Playwright browser checks against the existing preview at
-http://127.0.0.1:18765/. It stops on failure and does not deploy. The documented
-non-caching preview serves .mjs as text/javascript. The browser suite
-checks the served build, desktop and mobile navigation, actual SVG loading,
-orientation, rapid navigation, a live SQL example and the population demo in
-Chromium and Firefox. Install project dependencies with npm install and the
-browser binaries once with npx playwright install --only-shell chromium firefox. Start the
-existing preview before validation; the validator reports missing prerequisites
-and never installs them. Before browser tests it waits for the preview homepage
-and an Atlas topic. An individual browser case retries once for a transient local
-connection error, retaining diagnostics; functional assertions are not retried.
-CI renders the locally validated site without repeating
-the full regression or browser suites; it retains the IndexNow safety checks.
-The IndexNow audit reads each Atlas topic's validated major-update date from
-its published structured metadata and checks that its social date agrees.
-This does not change the date-based submission policy or submit URLs locally.
-For validation-only or documentation-only changes, do not rebuild unchanged
-content; run only affected checks. For changes to the shared browser workflow,
-run node --test atlas\browser-regression_test.js against the existing preview,
-plus any necessary focused workflow tests.
-During debugging run only affected tests, correct failures before retrying, and
-stop repeating the same approach after two unsuccessful corrections. Keep a
-record of completed tests; do not repeat successful or validator-covered tests
-unless relevant files, dependencies or build output changed. After a successful
-complete run, validate further only for a relevant change or uncovered issue.
-Report passes, failures and skipped checks together.
-
-Every validation process reports elapsed
-time and no-output warnings; per-step timeouts terminate only that step's
-process tree. AGENTS.md lists the timeout and progress environment variables.
-To run only the full render, use:
-
-  quarto render --no-execute
-
-The build requires the project's dependencies, including the JupyterLite
-command. CI installs its own dependencies. The automated browser checks do not
-cover every example or behavior; retain the additional checks above. Running one standard command may reduce
-repeated approval prompts, but approval decisions remain with the host.
+Run `quarto run atlas\validate-site.ts` when rendered output or site behavior
+changes. It performs the consolidated render and tests and starts or reuses the
+static preview. See `AGENTS.md` for the validation workflow.
 
 6. Images and small updates
 ---------------------------

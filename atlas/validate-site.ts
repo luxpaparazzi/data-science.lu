@@ -1,8 +1,6 @@
 import { validateSitebuilderGuide } from "./validate-sitebuilder.ts";
 
-if (Deno.args.length > 1 || (Deno.args.length === 1 && Deno.args[0] !== "--no-execute")) {
-  throw new Error("Usage: quarto run atlas/validate-site.ts [--no-execute]");
-}
+if (Deno.args.length > 0) throw new Error("Usage: quarto run atlas/validate-site.ts");
 
 await validateSitebuilderGuide("assets/data_atlas");
 console.log("[OK] The Atlas contains one authoritative SITEBUILDER.md");
@@ -77,7 +75,7 @@ console.log(`[OK] Deno version: ${Deno.version.deno}`);
 await checkEnvironment("Node.js", "node", ["--version"]);
 await checkEnvironment("Python", "python", ["--version"]);
 await checkEnvironment("JupyterLite", "jupyter-lite", ["--version"]);
-console.log("[SKIPPED] Git diagnostics (ATLAS_VALIDATE_NO_GIT=1)");
+console.log("[SKIPPED] Repository Git diagnostics (ATLAS_VALIDATE_NO_GIT=1)");
 
 console.log("=== Environment checks completed ===\n");
 
@@ -88,13 +86,14 @@ const steps = [
     args: [
       "--test", "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share-directory_test.js", "atlas/atlas-share_test.js",
       "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js", "atlas/validation-process_test.js", "atlas/site-atlas-menu_test.js",
+      "atlas/preview-server_test.js",
     ],
     timeout: "ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
   { name: "Generate Atlas directories", command: "node",
     args: ["atlas/build-directories.mjs"],
     timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
-  { name: "Quarto render", command: "quarto", args: ["render", ...Deno.args],
+  { name: "Quarto render", command: "quarto", args: ["render", "--no-execute"],
     timeout: "ATLAS_VALIDATE_RENDER_TIMEOUT_SECONDS", defaultTimeout: 3600 },
   { name: "Rendered menu validation", command: "python", args: ["-B", "atlas/check-rendered-menus.py", "_site"],
     timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
@@ -112,6 +111,8 @@ const steps = [
     ],
     timeout: "ATLAS_VALIDATE_PUBLICATION_TESTS_TIMEOUT_SECONDS", defaultTimeout: 900,
   },
+  { name: "Ensure static preview", command: "node", args: ["atlas/preview-server.mjs", "ensure"],
+    timeout: "ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS", defaultTimeout: 30 },
   { name: "Browser regression tests", command: "node", args: ["--test", "atlas/browser-regression_test.js"],
     timeout: "ATLAS_VALIDATE_BROWSER_TIMEOUT_SECONDS", defaultTimeout: 900 },
 ];

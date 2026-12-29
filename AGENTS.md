@@ -10,6 +10,7 @@ Maintain the multilingual Quarto website and its Data Atlas integration. Keep vi
 - `assets/data_atlas/infographics.json` governs editorial content, IDs, labels, order and relationships. The Atlas author owns accuracy, datasets, examples, graphics, editorial metadata and offline QA. `assets/data_atlas/AGENTS.md` governs the author alone.
 - The sitebuilder owns production HTML, CSS, JavaScript, Quarto templates, rendering, navigation, routing, search, accessibility, technical SEO, sharing, builds, tests and deployment. Choose the technical approach for approved outcomes.
 - If requirements conflict, retain the baseline absent explicit owner approval. Report the exact conflict, affected route and field, options and recommendation once. Pause only unresolved decisions affecting behaviour or unrelated work. Continue independently elsewhere. Never silently omit requirements.
+- Keep `info.txt` as a concise, human-oriented README for project and build workflow; it is not a task log. Put durable sitebuilder policy in `AGENTS.md` and detailed operational guidance in its relevant maintained documentation.
 
 ## Working method
 
@@ -37,18 +38,24 @@ Use CSS, not JavaScript, for presentation that CSS can handle directly, includin
 ### Decide what needs rendering
 
 - During implementation, batch related corrections and use source checks and focused tests against applicable existing output. Never render for each test or correction, or just to satisfy a prerequisite. A preview of older files cannot verify new changes; defer those checks until the single consolidated render after implementation is complete.
-- Documentation-only or validation-only changes require only affected checks. For shared browser workflow changes, run `node --test atlas\browser-regression_test.js` once against the existing rendered website and preview, plus necessary focused workflow tests. Do not separately duplicate coverage in a combined rendered update.
+- Documentation-only or validation-only changes require only affected checks. For shared browser workflow changes, run `node --test atlas\browser-regression_test.js` once against the existing rendered website; the suite automatically ensures the static preview and verifies its routes and module MIME. Add focused workflow tests as needed. Do not separately duplicate coverage in a combined rendered update.
 - Before a full render, confirm all requested implementation tasks are complete, no known corrections remain, feasible pre-render checks passed and full validation is necessary without a valid success for the same implementation. One component is not a completed request. Review affected changes for shared mechanisms, justified dimensions, redundant code, CSS conflicts, accessibility, responsive behaviour, authoritative data and regressions.
 
 ### Run and report
 
-For a completed rendered or functional update, ensure `http://127.0.0.1:18765/` serves `_site`. From the repository root run the following **once**. It includes rendering, local publication and regression tests. Never precede it with a separate full render.
+Rendering, serving and testing are separate operations:
+
+- **Rendering:** the consolidated validator owns the single render for a normal validation run. From the repository root run the following **once**. It includes rendering, local publication and regression tests. The validator uses Quarto's `--no-execute` default to avoid executing document code while still running project pre-render and post-render scripts. Never invoke `quarto render` or `quarto preview` separately to prepare this run.
+- **Serving:** before browser tests, the validator ensures that the reusable static server serves `_site` at `http://127.0.0.1:18765/`. It starts the server after rendering when absent, reuses it only when its health endpoint confirms the expected server and root, and waits for readiness. The server reads current files from disk, uses correct MIME types, disables caching, and may remain running while `_site` is rebuilt. If another process occupies the port, identify it before taking action; never terminate unrelated processes. Leave the preview running for manual testing.
+- **Testing:** browser tests verify generated routes, a JavaScript module's response type and browser functionality. `curl` and `Invoke-WebRequest` are diagnostic tools only; they never start a server or render the site.
+
+Run the consolidated validator once, with no environment-variable prefix or pass-through flags:
 
 ```powershell
-$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
+quarto run atlas\validate-site.ts
 ```
 
-After publication finishes and files stabilise, refresh the existing preview. Refreshing alone cannot publish changes. Once the completed update is available on the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
+The static server serves the current `_site` files directly, so it needs no restart or republishing step after a render. Once the completed update is available at the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
 
 ```text
 ********************************
@@ -60,9 +67,13 @@ Report final passes, failures, limitations, skipped checks, outstanding requirem
 
 ### Failure handling
 
+Investigate and correct failures in the established workflow before changing methods. Do not switch preview servers or introduce workarounds merely to obtain a passing result.
+
 Record completed renders, tests and relevant inputs across interruptions and context restoration. Reuse successful results while relevant source, dependencies and outputs remain valid. Diagnose failures before retrying. Correct the cause and rerun affected checks only where possible. After two failed corrections, stop repeating that approach and explain the underlying problem.
 
 Repeat full validation only when changed inputs, invalidated coverage or an incomplete run technically require it. Explain why first. After success, stop unless a relevant change or previously uncovered issue warrants more checks. Separate defects from external outages, permissions and unavailable diagnostics. Keep optional diagnostics non-blocking. Never weaken assertions, hide failures or claim unverified success.
+
+If a render has succeeded and only the static-server setup or browser tests fail, fix the cause and rerun the server check and affected browser tests only. Do not repeat the successful render unless its inputs or output have changed or become invalid.
 
 ### Coverage
 
@@ -155,7 +166,7 @@ Preserve stable IDs, descriptions and related links. Verify formulae, examples, 
 
 Refresh static pages, client data, highlighted source, runnable flags and results together. Apply `atlas/runtime/atlas-catalog-deltas.js` only against matching upstream inputs. Match illustrative Git fallbacks in `atlas/runtime/atlas-git-output.json` to exact upstream source. Respect supplied saved results and optional browser actions independently of local execution eligibility. Never change supplied code, expected results, assertions or flags to pass tests. Correct host defects and report editorial discrepancies with route, example ID, runtime, expected and actual output.
 
-- Quarto pre-render processes examples even with `--no-execute`. Provide Node.js and Pyodide package access. Reuse valid unchanged results. Refresh stale results on declared engines only. Identify non-runnable examples and report unsupported packages, missing inputs and errors. PyTorch and Dash need separate runtimes. PySpark requires local execution without a browser result pane.
+- The validator renders with Quarto `--no-execute` by default. This skips document code execution but still runs the project's pre-render and post-render scripts, which process Atlas examples. Provide Node.js and Pyodide package access. Reuse valid unchanged results. Refresh stale results on declared engines only. Identify non-runnable examples and report unsupported packages, missing inputs and errors. PyTorch and Dash need separate runtimes. PySpark requires local execution without a browser result pane.
 - When a reader opens an example, display its complete saved output without starting optional engines. Keep it available while loading and after runtime failures. Require explicit activation under `browser_load_policy`, including direct links. Show download sizes and missing packages in accessible pre-activation information rather than on compact Run buttons. Use shared split controls for editable and read-only pairs. Share one lazy reusable iframe Setup editor. Copy and Run combine edited catalogue Setup and code, including sample inputs. Never invent substitute Setup.
 - Offer Python Run only for catalogue-eligible snippets through the on-demand Pyodide `python_browser_runtime` worker. Load `required_packages` before Setup and stage `required_files` at exact paths. Highlight edits via highlight.js from jsDelivr. Install Seaborn and Plotly on demand via micropip from PyPI.
 - Publish `assets/data_atlas/sample_data/` unchanged at `/sample_data/`. Block both paths in robots.txt. Use fresh Python file copies and downloaded sample responses without authentication headers. Never execute URL-supplied code, live collectors or credential prompts.
@@ -196,7 +207,7 @@ Use `_translations/analytics.html` with Quarto express consent. Block Google Ana
 
 Locally the consolidated validator also runs the IndexNow tests and a read-only preview against the latest published state. It does not submit URLs. GitHub renders the locally validated site without repeating the full regression or browser suites.
 
-The validator defaults to `ATLAS_VALIDATE_NO_GIT=1`, skips repository Git diagnostics and reports them as skipped. Explicitly set the variable before every full validation; do not unset it during that run. Verify the default by source inspection or an isolated test that cannot execute actual Git commands. The validator reports the latest main-branch GitHub deployment and confirmed IndexNow submissions when available. Run only Git operations explicitly requested by the owner.
+The validator sets `ATLAS_VALIDATE_NO_GIT=1` internally for its child processes and skips repository Git diagnostics; no shell environment-variable prefix is needed. It may query the GitHub API for the latest deployment and confirmed IndexNow submissions. Run local Git operations only when explicitly requested by the owner.
 
 Reading job logs may require `GH_TOKEN` or `GITHUB_TOKEN` with Actions read access. Without it the report explicitly says the submission details are unavailable.
 
@@ -204,7 +215,7 @@ These checks do not change Git state. Missing references and unavailable reports
 
 GitHub Actions runs IndexNow tests and the authoritative preview separately.
 
-The browser suite requires the existing preview, the project Node dependencies and Playwright's Chromium and Firefox browsers. Install the project dependencies with `npm install` and the browsers once with `npx playwright install --only-shell chromium firefox`; the validator checks them but never installs them. CI starts the same local preview on its otherwise empty runner. JupyterLite on `PATH` is also required. The Pillow-dependent social-card test and browser coverage not included in the suite still require separate validation.
+The browser suite automatically reuses or starts the repository's static preview before testing, and leaves it running for manual testing. It also requires the project Node dependencies and Playwright's Chromium and Firefox browsers. Install the project dependencies with `npm install` and the browsers once with `npx playwright install --only-shell chromium firefox`; the validator checks them but never installs them. JupyterLite on `PATH` is also required. The Pillow-dependent social-card test and browser coverage not included in the suite still require separate validation.
 
 The validator reports each process, elapsed time and periods without output. It terminates only the timed-out step's process tree, never the existing preview. The defaults are 3600 seconds for rendering, 900 seconds each for Node, browser and publication tests, 300 seconds for the IndexNow preview and 30 seconds for diagnostics. Override individual limits with `ATLAS_VALIDATE_RENDER_TIMEOUT_SECONDS`, `ATLAS_VALIDATE_NODE_TESTS_TIMEOUT_SECONDS`, `ATLAS_VALIDATE_BROWSER_TIMEOUT_SECONDS`, `ATLAS_VALIDATE_PUBLICATION_TESTS_TIMEOUT_SECONDS`, `ATLAS_VALIDATE_AUDIT_TIMEOUT_SECONDS` or `ATLAS_VALIDATE_DIAGNOSTIC_TIMEOUT_SECONDS`. `ATLAS_VALIDATE_PROGRESS_SECONDS` and `ATLAS_VALIDATE_STALL_SECONDS` control progress and no-output warnings. A stall warning is diagnostic; only the step timeout stops a process. Do not inspect or terminate processes manually during routine validation.
 
@@ -239,32 +250,6 @@ git --no-pager -c core.safecrlf=false diff --check
 
 ### Local preview
 
-The local preview uses `http://127.0.0.1:18765/`. Reuse a responsive existing preview instead of starting another server.
+Use only `http://127.0.0.1:18765/`. The normal validation workflow starts or reuses the static server with `node atlas\preview-server.mjs ensure` after rendering and before browser tests. It serves `_site` from disk with development caching disabled and correct HTML, JavaScript, CSS, SVG, JSON, WASM, binary, image and font MIME types. The launcher verifies the server identity and root, identifies any other process occupying the port, never terminates processes, waits for readiness and leaves the preview available for manual testing.
 
-```powershell
-curl.exe --noproxy '*' -I http://127.0.0.1:18765/data-atlas/
-```
-
-If needed, start this non-caching preview as a long-running process. It serves the rendered `_site` directory and avoids stale browser previews.
-
-```powershell
-@'
-import functools
-import http.server
-
-class PreviewHandler(http.server.SimpleHTTPRequestHandler):
-    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.mjs': 'text/javascript'}
-
-    def send_head(self):
-        if 'If-Modified-Since' in self.headers:
-            del self.headers['If-Modified-Since']
-        return super().send_head()
-
-    def end_headers(self):
-        self.send_header('Cache-Control', 'no-store')
-        super().end_headers()
-
-handler = functools.partial(PreviewHandler, directory=r'C:\src\data-science.lu\_site')
-http.server.ThreadingHTTPServer(('127.0.0.1', 18765), handler).serve_forever()
-'@ | python -u -
-```
+`curl.exe` and `Invoke-WebRequest` may be used to diagnose a preview, but they do not start servers or render the site. Reserve `quarto preview --port 18765 --no-browser` for interactive development when automatic rendering is explicitly wanted; it is not a prerequisite for consolidated validation and may invoke the renderer during startup.

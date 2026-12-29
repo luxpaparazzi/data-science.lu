@@ -25,7 +25,7 @@ export async function waitForPreview(origin, {
     const remaining = deadline - Date.now();
     if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, Math.min(intervalMs, remaining)));
   }
-  throw new Error(`Preview at ${origin} was not ready within ${timeoutMs / 1000}s; start the existing preview and check its routes.`, { cause: lastError });
+  throw new Error(`Static preview at ${origin} was not ready within ${timeoutMs / 1000}s; check the launcher diagnostics and served routes.`, { cause: lastError });
 }
 
 const connectionError = /^(?:net::ERR_(?:CONNECTION_(?:FAILED|CLOSED|RESET|REFUSED|TIMED_OUT)|TIMED_OUT|ADDRESS_UNREACHABLE)|NS_ERROR_(?:NET_RESET|CONNECTION_REFUSED|NET_TIMEOUT))$/;

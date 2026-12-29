@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { after, before, test } from "node:test";
 import initSqlJs from "sql.js";
 import { atlasExampleResultKey, atlasPages } from "./runtime/atlas-catalog-deltas.js";
@@ -7,30 +9,49 @@ import { executeSql } from "./runtime/atlas-sql-runtime.js";
 import {
   isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
 } from "./preview-validation.js";
+import { ensurePreviewServer, PREVIEW_HEALTH_PATH } from "./preview-server.mjs";
 
 const origin = "http://127.0.0.1:18765";
 const browsers = new Map();
 let playwright;
 
 before(async () => {
+  await ensurePreviewServer({ log: (message) => console.log(message) });
   try {
     playwright = await import("playwright");
   } catch (error) {
     throw new Error("Browser tests require the project dependencies. Run npm install once.", { cause: error });
   }
-  console.log(`Waiting for the existing preview at ${origin}...`);
+  console.log(`Waiting for the static preview at ${origin}...`);
   await waitForPreview(origin);
+  const health = await fetch(`${origin}${PREVIEW_HEALTH_PATH}`, { cache: "no-store" });
+  assert.equal(health.status, 200, "The preview must expose its health endpoint");
+  const preview = await health.json();
+  assert.equal(preview.root, realpathSync(resolve("_site")), "The preview must serve the current _site directory");
   let response;
   try {
     response = await fetch(`${origin}/data-atlas/python-overview/`, { cache: "no-store" });
   } catch (error) {
-    throw new Error(`Browser tests require the existing preview at ${origin}/. Start it before validation.`, { cause: error });
+    throw new Error(`The static preview at ${origin}/ did not serve the rendered site.`, { cause: error });
   }
   assert.equal(response.status, 200, "The preview must serve the Python topic");
   const published = await response.text();
   const built = await readFile("_site/data-atlas/python-overview/index.html", "utf8");
   assert.equal(published, built, "The preview is not serving the current _site build");
-  assert.equal((await fetch(`${origin}/`, { cache: "no-store" })).status, 200, "The preview must serve the homepage");
+  const homeResponse = await fetch(`${origin}/`, { cache: "no-store" });
+  assert.equal(homeResponse.status, 200, "The preview must serve the homepage");
+  const home = await homeResponse.text();
+  const moduleSources = [...home.matchAll(/<script\b[^>]*\btype=["']module["'][^>]*>/gi)]
+    .map(([tag]) => tag.match(/\bsrc=["']([^"']+)["']/i)?.[1])
+    .filter(Boolean);
+  const localModule = moduleSources
+    .map((source) => new URL(source, `${origin}/`))
+    .find((url) => url.origin === origin);
+  assert.ok(localModule, "The rendered homepage must reference a local JavaScript module");
+  const moduleResponse = await fetch(localModule, { cache: "no-store" });
+  assert.equal(moduleResponse.status, 200, `${localModule.pathname} must load`);
+  assert.match(moduleResponse.headers.get("content-type") ?? "", /(?:java|ecma)script/i);
+  assert.doesNotMatch((await moduleResponse.text()).trimStart(), /^(?:<!doctype html|<html\b)/i);
   for (const name of ["chromium", "firefox"]) {
     test(`${name}: browser lab split controls use the shared stylesheet under CSP`, async () => {
       await withPage(name, { width: 1100, height: 900 }, async (page) => {

@@ -145,7 +145,7 @@ def verify(example, label, sections, queries):
 
 
 def main():
-    catalog = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))
     wrapper = (ROOT / "atlas-offline.js").read_text(encoding="utf-8")
     offline = json.loads(wrapper.split("window.atlasOffline = ", 1)[1].strip().removesuffix(";"))
     require(offline == catalog, "Offline reader", "Regenerate atlas-offline.js")

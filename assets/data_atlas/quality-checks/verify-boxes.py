@@ -19,7 +19,7 @@ def topics(node):
 
 
 expected = []
-for topic in topics(json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))):
+for topic in topics(json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))):
     anchors = {e["id"]: e["example_anchor"] for e in topic.get("examples", [])}
     for box in topic["example_boxes"]:
         children = [["P", p, []] for p in box["introduction"]]

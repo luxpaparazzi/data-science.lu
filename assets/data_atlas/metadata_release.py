@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
 root=Path(__file__).resolve().parent
-raw=(root/'infographics.json').read_text(encoding='utf-8')
+raw=(root/'atlas-content.json').read_text(encoding='utf-8')
 D=json.loads(raw)
 assert json.loads((root/'atlas-offline.js').read_text(encoding='utf-8').split('window.atlasOffline = ',1)[1].strip()[:-1])==D,'Rebuild the offline catalogue'
 def walk(n,required=()):

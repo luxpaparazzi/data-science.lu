@@ -4,7 +4,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-C=json.loads((ROOT/'infographics.json').read_text())
+C=json.loads((ROOT/'atlas-content.json').read_text())
 def records(n):
     if isinstance(n,dict):
         yield n

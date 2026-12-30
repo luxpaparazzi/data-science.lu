@@ -26,7 +26,7 @@ Rebuild in a temporary copy twice. Compare output bytes. Check that each report 
 
 ## Publish and verify
 
-- Replace the draft noindex head with real metadata. Record each demo in infographics.json in demo_pages. Link projects by stable ID in related_demos. Never overwrite another project. Regenerate the offline catalogue.
+- Replace the draft noindex head with real metadata. Record each demo in atlas-content.json in demo_pages. Link projects by stable ID in related_demos. Never overwrite another project. Regenerate the offline catalogue.
 - Create original PNGs in png/ at 1200 × 630 and 1000 × 1500 using the actual result. A reader should learn something from the image alone. Show one clear chart or map, the finding, units, date, data source and discreet branding. Include code or tabs only if they add value. Never imply alternative technologies exist in a single-mode study.
 - Provide accessible alt text, page title, description, canonical URL, Open Graph and large-image card metadata, a short caption and relevant hashtags. Keep Copy link URL-only. Avoid keyword lists in the visible UI.
 - Check keyboard navigation, small screens, desktop, iframe height, one-mode and multi-mode behaviour, source accuracy, links, saved outputs, share restoration and performance. Activate large engines on demand. State what needs a backend.
@@ -40,6 +40,6 @@ Keep displayed code and executable code together. Rebuild generated views, test 
 
 ## Sharing checklist for every demo
 
-Even a single-mode demo needs its own sharing images, alt text and destination copy in `infographics.json`. Use `demo_pages[].sharing.platforms` for all demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
+Even a single-mode demo needs its own sharing images, alt text and destination copy in `atlas-content.json`. Use `demo_pages[].sharing.platforms` for all demos. Match all chapter `share.platforms` destinations and their fields. Replace sample metadata before publication.
 
 Pass `platforms` through the standard Share menu. Choose the selected destination’s text, title or description, attach its permitted hashtags once and respect empty lists. Use one Threads topic and the portrait for Pinterest. Where prefill is unavailable, offer copyable text. Copy link stays URL-only. Preserve the active report, layout and filters in the URL. Exclude edits, notebook contents and browser storage. Test a reopened link and run `python metadata_release.py` from the Atlas root before release.

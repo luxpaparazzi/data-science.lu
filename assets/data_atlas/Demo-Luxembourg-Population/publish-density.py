@@ -11,7 +11,7 @@ import pandas as pd
 from notebook_builder import publish
 
 root = Path(__file__).resolve().parent
-catalogue = json.loads((root.parent / "infographics.json").read_text(encoding="utf-8"))
+catalogue = json.loads((root.parent / "atlas-content.json").read_text(encoding="utf-8"))
 for folder in [root, root / "ds", root / "lifecycle"]:
     publish(folder, catalogue)
 

@@ -3,7 +3,7 @@ import json,sys,os,zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parents[1]
-j=json.loads((root/'infographics.json').read_text())
+j=json.loads((root/'atlas-content.json').read_text())
 links=j['reference_languages']
 raw=json.dumps({k:v for k,v in j.items() if k!='reference_languages'},ensure_ascii=False)
 for source,targets in links.items():

@@ -150,7 +150,7 @@ def verify(folder, exercises):
 
 
 if __name__ == "__main__":
-    catalogue = read(ROOT.parent / "infographics.json")
+    catalogue = read(ROOT.parent / "atlas-content.json")
     project = list(project_examples(catalogue))
     # BI uses the first five stages through local analysis. The lifecycle covers all stages.
     count = sum(

@@ -375,7 +375,7 @@ def publish(folder, catalogue=None):
             book = nbformat.read(path, as_version=4)
             if catalogue is None:
                 catalogue = json.loads(
-                    (ROOT.parent / "infographics.json").read_text(encoding="utf-8")
+                    (ROOT.parent / "atlas-content.json").read_text(encoding="utf-8")
                 )
             entries = list(project_examples(catalogue))
             assert len(entries) == 36

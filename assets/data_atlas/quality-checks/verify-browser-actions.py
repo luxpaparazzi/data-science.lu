@@ -13,7 +13,7 @@ def nodes(value):
         for child in value:
             yield from nodes(child)
 
-catalogue = json.loads((root / 'infographics.json').read_text(encoding='utf8'))
+catalogue = json.loads((root / 'atlas-content.json').read_text(encoding='utf8'))
 samples = {e['id']: (page, e) for page in nodes(catalogue) if 'editorial' in page
            for e in page.get('examples', [])}
 actions = companions = 0

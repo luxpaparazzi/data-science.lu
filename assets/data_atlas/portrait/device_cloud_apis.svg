@@ -1,1 +1,41 @@
-<svg aria-label="Python requests entity states over HTTP, subscribes to messages via MQTT or sends START to the MicroPython board over USB. The board then writes a line for each sample." class="small83" font-family="Liberation Sans,Arial,sans-serif" role="img" viewBox="0 0 400 461" xmlns="http://www.w3.org/2000/svg"><title>Data paths</title><desc>Python requests entity states over HTTP, subscribes to messages via MQTT or sends START to the MicroPython board over USB. The board then writes a line for each sample.</desc><text fill="#205f99" font-size="17" font-weight="700" text-anchor="start" x="9" y="25">HTTP polling</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="start" x="9" y="53">Python client</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="end" x="388" y="53">Home Assistant</text><text fill="#205f99" font-size="14" font-weight="400" text-anchor="middle" x="199" y="82">GET one entity</text><path d="M19 91H379 M373 85 L379 91 L373 97" fill="none" stroke="#205f99" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#205f99" font-size="14" font-weight="400" text-anchor="middle" x="199" y="119">Current state in JSON</text><path d="M379 128H19 M25 122 L19 128 L25 134" fill="none" stroke="#205f99" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><line stroke="#cddde6" stroke-width="1.5" x1="10" x2="390" y1="150" y2="150"></line><text fill="#04736f" font-size="17" font-weight="700" text-anchor="start" x="9" y="182">MQTT</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="start" x="9" y="210">Subscriber</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="end" x="388" y="210">MQTT broker</text><text fill="#04736f" font-size="14" font-weight="400" text-anchor="middle" x="199" y="239">Subscribe to office/temperature</text><path d="M19 248H379 M373 242 L379 248 L373 254" fill="none" stroke="#04736f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#04736f" font-size="14" font-weight="400" text-anchor="middle" x="199" y="276">Deliver matching messages</text><path d="M379 285H19 M25 279 L19 285 L25 291" fill="none" stroke="#04736f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><line stroke="#cddde6" stroke-width="1.5" x1="10" x2="390" y1="307" y2="307"></line><text fill="#655091" font-size="17" font-weight="700" text-anchor="start" x="9" y="339">USB serial</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="start" x="9" y="367">Python reader</text><text fill="#143850" font-size="15" font-weight="700" text-anchor="end" x="388" y="367">Pico or ESP32</text><text fill="#655091" font-size="14" font-weight="400" text-anchor="middle" x="199" y="396">Send START once</text><path d="M19 405H379 M373 399 L379 405 L373 411" fill="none" stroke="#655091" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#655091" font-size="14" font-weight="400" text-anchor="middle" x="199" y="433">Return one line per sample</text><path d="M379 442H19 M25 436 L19 442 L25 448" fill="none" stroke="#655091" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg width="400" height="605" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one." class="small83" viewBox="0 0 400 605" font-family="Liberation Sans,Arial,sans-serif">
+<title>Device &amp; Cloud APIs</title>
+<desc>A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one.</desc>
+<text x="8" y="21" font-size="17" fill="#1b5b91" font-weight="700" text-anchor="start">Local device API</text>
+<rect x="8" y="32" width="140" height="34" rx="6" fill="#e2f0fa"/>
+<rect x="252" y="32" width="140" height="34" rx="6" fill="#e2f0fa"/>
+<text x="78" y="54" font-size="15.5" fill="#1b5b91" font-weight="700" text-anchor="middle">Python client</text>
+<text x="322" y="54" font-size="15.5" fill="#1b5b91" font-weight="700" text-anchor="middle">Device</text>
+<path d="M78 66v157" fill="none" stroke="#496e83" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 66v157" fill="none" stroke="#496e83" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="92" font-size="14.5" fill="#1b5b91" font-weight="700" text-anchor="middle">Request the current state</text>
+<text x="200" y="112" font-size="14.0" fill="#143850" font-weight="400" text-anchor="middle">Authenticate if required.</text>
+<path d="M78 125H313" fill="none" stroke="#1b5b91" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 125L313 129.95L313 120.05Z" fill="#1b5b91"/>
+<text x="200" y="163" font-size="14.5" fill="#00685e" font-weight="700" text-anchor="middle">Reported value and unit</text>
+<text x="200" y="183" font-size="14.0" fill="#143850" font-weight="400" text-anchor="middle">Keep the source time if supplied.</text>
+<path d="M87 196H322" fill="none" stroke="#00685e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 196L87 191.05L87 200.95Z" fill="#00685e"/>
+<rect x="8" y="227" width="384" height="58" rx="6" fill="#fff1d9"/>
+<text x="21" y="250" font-size="14.5" fill="#854b04" font-weight="700" text-anchor="start">If the device is unreachable</text>
+<text x="21" y="271" font-size="14" fill="#143850" font-weight="400" text-anchor="start">A timeout leaves the current value unknown.</text>
+<text x="8" y="331" font-size="17" fill="#5d4590" font-weight="700" text-anchor="start">Cloud API</text>
+<rect x="8" y="342" width="140" height="34" rx="6" fill="#e2f0fa"/>
+<rect x="252" y="342" width="140" height="34" rx="6" fill="#efeaf8"/>
+<text x="78" y="364" font-size="15.5" fill="#1b5b91" font-weight="700" text-anchor="middle">Python client</text>
+<text x="322" y="364" font-size="15.5" fill="#5d4590" font-weight="700" text-anchor="middle">Cloud service</text>
+<path d="M78 376v157" fill="none" stroke="#496e83" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 376v157" fill="none" stroke="#496e83" stroke-width="1.6" stroke-dasharray="4 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="200" y="402" font-size="14.5" fill="#5d4590" font-weight="700" text-anchor="middle">Request the latest upload</text>
+<text x="200" y="422" font-size="14.0" fill="#143850" font-weight="400" text-anchor="middle">Use an authorised account.</text>
+<path d="M78 435H313" fill="none" stroke="#5d4590" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M322 435L313 439.95L313 430.05Z" fill="#5d4590"/>
+<text x="200" y="473" font-size="14.5" fill="#00685e" font-weight="700" text-anchor="middle">Stored value and unit</text>
+<text x="200" y="493" font-size="14.0" fill="#143850" font-weight="400" text-anchor="middle">Check the age of the report.</text>
+<path d="M87 506H322" fill="none" stroke="#00685e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M78 506L87 501.05L87 510.95Z" fill="#00685e"/>
+<rect x="8" y="537" width="384" height="58" rx="6" fill="#fff1d9"/>
+<text x="21" y="560" font-size="14.5" fill="#854b04" font-weight="700" text-anchor="start">If uploads stop</text>
+<text x="21" y="581" font-size="14" fill="#143850" font-weight="400" text-anchor="start">The service can still return an old reading.</text>
+<path d="M9 302H391" fill="none" stroke="#bcd1de" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

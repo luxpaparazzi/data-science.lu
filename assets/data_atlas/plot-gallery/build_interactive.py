@@ -61,7 +61,7 @@ def main():
     mode.add_argument('--write', action='store_true', help='Update the packaged data')
     args = parser.parse_args()
     os.chdir(ROOT)
-    catalogue = json.loads((ROOT / 'infographics.json').read_text(encoding='utf-8'))
+    catalogue = json.loads((ROOT / 'atlas-content.json').read_text(encoding='utf-8'))
     plots = {}
     for example in interactive_examples(catalogue):
         key = example['id']

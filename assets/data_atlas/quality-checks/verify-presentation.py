@@ -3,7 +3,7 @@ import os,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=Path(__file__).resolve().parents[1]
-data=json.loads((base/'infographics.json').read_text(encoding='utf8'))
+data=json.loads((base/'atlas-content.json').read_text(encoding='utf8'))
 labels=[g['label'] for g in data['example_groups']]
 assert labels[:6]==['Visualisation · Luxembourg Population','Python · Luxembourg Population','Visualisation','Python','SQL · Luxembourg Population','SQL']
 with sync_playwright() as pw:

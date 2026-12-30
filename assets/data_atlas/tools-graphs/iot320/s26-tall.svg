@@ -1,0 +1,39 @@
+<svg width="400" height="380" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" font-family="Liberation Sans,Arial,sans-serif" class="small83" role="img" aria-label="The measured value leaves the tolerance band around a baseline. From the end of the event, count the elapsed time until the first observed value back inside the band. The actual crossing can occur between samples.">
+<title>Detecting a return to baseline</title><desc>The measured value leaves the tolerance band around a baseline. From the end of the event, count the elapsed time until the first observed value back inside the band. The actual crossing can occur between samples.</desc>
+<text x="20" y="24" fill="#143850" font-size="16" font-weight="700" text-anchor="start">Measured value</text>
+<rect x="95" y="40" width="105" height="227" rx="0" fill="#f0ecf9"/>
+<rect x="24" y="103" width="352" height="65" rx="0" fill="#dff3ef"/>
+<path d="M24 103H376M24 168H376" fill="none" stroke="#006A61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 135.5H376" fill="none" stroke="#006A61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M24 42V267" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 267H380" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M374 263.28L380 267L374 270.72" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="148" y="62" fill="#60508F" font-size="14.5" font-weight="700" text-anchor="middle">Event</text>
+<text x="211" y="82" fill="#60508F" font-size="14" font-weight="700" text-anchor="start">End</text>
+<path d="M200 40V275" fill="none" stroke="#60508F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="115" y="125" fill="#006A61" font-size="14" font-weight="700" text-anchor="start">Baseline</text>
+<text x="35" y="91" fill="#006A61" font-size="13.5" font-weight="700" text-anchor="start">Tolerance band</text>
+<path d="M34 95V103H39" fill="none" stroke="#006A61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="309" y="48" fill="#006A61" font-size="14" font-weight="700" text-anchor="middle">First sample</text>
+<text x="309" y="67" fill="#006A61" font-size="14" font-weight="700" text-anchor="middle">back in range</text>
+<path d="M309 76V147M309 163V275" fill="none" stroke="#006A61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<circle cx="45" cy="129" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="68" cy="135.5" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="94" cy="135.5" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="119" cy="186" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="145" cy="215" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="173" cy="233" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="200" cy="239" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="227" cy="218" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="254" cy="197" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="281" cy="176" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="336" cy="142" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="363" cy="133" r="4.8" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="309" cy="154" r="8" fill="#fff" stroke="#006A61" stroke-width="2.4"/>
+<circle cx="309" cy="154" r="4" fill="#006A61" stroke="none" stroke-width="0"/>
+<text x="345" y="290" fill="#446779" font-size="13.5" font-weight="700" text-anchor="start">Time</text>
+<path d="M200 278V286H309V278" fill="none" stroke="#006A61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="254.5" y="307" fill="#006A61" font-size="14" font-weight="700" text-anchor="middle">Elapsed time</text>
+<text x="200" y="344" fill="#143850" font-size="14" font-weight="700" text-anchor="middle">The actual crossing may occur earlier,</text>
+<text x="200" y="364" fill="#143850" font-size="14" font-weight="700" text-anchor="middle">between two observed samples.</text>
+</svg>

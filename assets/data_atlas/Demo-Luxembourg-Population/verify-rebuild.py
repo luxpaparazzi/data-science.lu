@@ -19,7 +19,7 @@ def copy_publication(atlas):
             atlas / name,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
-    for name in ("infographics.json", "data-science-lu-horizontal.svg"):
+    for name in ("atlas-content.json", "data-science-lu-horizontal.svg"):
         shutil.copy2(ROOT.parent / name, atlas / name)
     return atlas / ROOT.name
 

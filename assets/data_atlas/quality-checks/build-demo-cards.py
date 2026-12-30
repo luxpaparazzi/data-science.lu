@@ -2,7 +2,7 @@
 from pathlib import Path
 import html,os,subprocess,re,json
 os.chdir(Path(__file__).resolve().parents[1])
-D=json.loads(Path('infographics.json').read_text())
+D=json.loads(Path('atlas-content.json').read_text())
 navy='#143650';teal='#00756b'
 def txt(x,y,t,z,c=navy,b=False):
  return f'<text x="{x}" y="{y}" font-family="Liberation Sans,Arial,sans-serif" font-size="{z}" fill="{c}" font-weight="{700 if b else 400}">{html.escape(str(t))}</text>'

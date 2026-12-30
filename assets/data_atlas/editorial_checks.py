@@ -24,7 +24,7 @@ def review_key(page):
 def read_previous(path):
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as archive:
-            return json.loads(archive.read('infographics.json'))
+            return json.loads(archive.read('atlas-content.json' if 'atlas-content.json' in archive.namelist() else 'infographics.json'))
     return json.loads(path.read_text(encoding='utf-8'))
 
 
@@ -136,7 +136,7 @@ def preflight(root, current, walk):
             parser.error('Supply --previous with --review or --preview')
         print('Temporary metadata check. Release comparison requires --previous.')
         return
-    if args.previous.resolve() == (root / 'infographics.json').resolve():
+    if args.previous.resolve() == (root / 'atlas-content.json').resolve():
         parser.error('Use the preceding release as baseline')
     data = read_previous(args.previous)
     previous = {t['id']: t for t, _ in walk([data['root_pages'], data['chapters']])}

@@ -300,7 +300,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def demo_routes(browser, base):
     """Check public paths, metadata and redirects independently of the card renderer."""
-    data = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))
     demos = {demo["id"]: demo for demo in data["demo_pages"]}
     checks = [
         ("luxembourg_population", "business_intelligence", "luxembourg-population"),
@@ -403,7 +403,7 @@ if __name__ == "__main__":
         with zipfile.ZipFile(args.archive) as package:
             check_handoff(package.namelist(), "Release ZIP")
     print("Verified single root SITEBUILDER.md" + (" in tree and archive" if args.archive else ""))
-    data = json.loads(local("infographics.json").read_text(encoding="utf-8"))
+    data = json.loads(local("atlas-content.json").read_text(encoding="utf-8"))
     from directories import render, DEST
     for path, contents in render(data):
         if path.parent == DEST:

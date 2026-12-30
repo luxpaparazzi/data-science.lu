@@ -28,7 +28,7 @@ def verify(root, archive=None, strict=False):
         raise ValueError('Invalid file inventory')
     if len(set(k.casefold() for k in files)) != len(files):
         raise ValueError('Case collision in file inventory')
-    for key in ['infographics.json','atlas-offline.js','SITEBUILDER.md','AGENTS.md',
+    for key in ['atlas-content.json','atlas-offline.js','SITEBUILDER.md','AGENTS.md',
                 'quality-checks/verify-delivery.py','quality-checks/verify-render-contract.py']:
         if key not in files:
             errors.append('Missing inventory entry: '+key)
@@ -44,15 +44,15 @@ def verify(root, archive=None, strict=False):
     if strict:
         extras = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}-set(files)-{MANIFEST}
         errors.extend('Unexpected: '+name for name in sorted(extras))
-    if (root/'infographics.json').is_file():
-        source = json.loads((root/'infographics.json').read_bytes())
+    if (root/'atlas-content.json').is_file():
+        source = json.loads((root/'atlas-content.json').read_bytes())
         for key in ('atlas_version','schema_version'):
             if source.get(key)!=manifest[key]:
                 errors.append(f'{key}: expected {manifest[key]}, got {source.get(key)}')
         if (root/'atlas-offline.js').is_file():
             mirror = (root/'atlas-offline.js').read_text(encoding='utf-8')
             if json.loads(mirror.split('window.atlasOffline = ',1)[1].strip()[:-1]) != source:
-                errors.append('Offline catalogue differs from infographics.json')
+                errors.append('Offline catalogue differs from atlas-content.json')
         for key in ('demo_pages','study_pages'):
             for entry in source[key]:
                 if entry['source_path'] not in files:

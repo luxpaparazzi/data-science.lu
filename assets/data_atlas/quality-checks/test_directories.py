@@ -4,7 +4,7 @@ import json,unittest
 from directories import ROOT,render,validate
 class Directories(unittest.TestCase):
     def setUp(self):
-        self.c=json.loads((ROOT/'infographics.json').read_text())
+        self.c=json.loads((ROOT/'atlas-content.json').read_text())
     def test_errors(self):
         for key in ['demo_pages','study_pages']:
             for field in ['menu_title','source_path','directory_description','name','seo','public_path','dataset_note','open_graph']:

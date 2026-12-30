@@ -169,7 +169,7 @@ def main():
     if len(sys.argv) > 1:
         providers = json.loads(Path(sys.argv[1]).read_text())
     else:
-        providers, = find_sources(json.loads((ROOT / "infographics.json").read_text()))
+        providers, = find_sources(json.loads((ROOT / "atlas-content.json").read_text()))
     assert providers[0]["name"] == "Garmin Connect"
     assert providers[0]["samples"][0]["label"] == "Runs"
     assert {p["name"] for p in providers} == {

@@ -18,7 +18,7 @@ from editorial_checks import changes, validate_record, verify_review, verify_ima
 class EditorialTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        data = json.loads((ROOT / 'infographics.json').read_text(encoding='utf-8'))
+        data = json.loads((ROOT / 'atlas-content.json').read_text(encoding='utf-8'))
         cls.data = data
         cls.page = data['root_pages'][0]
         cls.today = datetime.now(ZoneInfo('Europe/Luxembourg')).date()

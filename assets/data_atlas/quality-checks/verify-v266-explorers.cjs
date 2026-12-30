@@ -13,7 +13,7 @@ function element(tag='div'){
 }
 global.document={currentScript:{src:'https://example.test/atlas/atlas-explorers.js'},createElement:element};
 require('../atlas-explorers.js');
-const c=JSON.parse(fs.readFileSync(path.join(__dirname,'../infographics.json')));
+const c=JSON.parse(fs.readFileSync(path.join(__dirname,'../atlas-content.json')));
 function* topics(x) {
  if(!x || typeof x!=='object')return;
  if(x.integrated_article)yield x;

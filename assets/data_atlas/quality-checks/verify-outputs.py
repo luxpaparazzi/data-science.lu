@@ -240,7 +240,7 @@ def check_labels(page):
 
 
 if __name__ == "__main__":
-    chapters = list(records(json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))))
+    chapters = list(records(json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))))
     # This fixture implements Python and SQLite. Shell listings and other
     # languages are verified against the actual reader above.
     entries = [dict(e) for c in chapters for e in c["examples"] if

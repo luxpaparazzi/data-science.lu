@@ -4,7 +4,7 @@ from temporary_metadata import metadata
 import json
 from xml.etree import ElementTree
 root = Path(__file__).resolve().parents[1]
-catalogue = json.loads((root / 'infographics.json').read_text(encoding='utf-8'))
+catalogue = json.loads((root / 'atlas-content.json').read_text(encoding='utf-8'))
 def records(tree):
     if isinstance(tree, list):
         for item in tree:

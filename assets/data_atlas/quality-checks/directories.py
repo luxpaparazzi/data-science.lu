@@ -75,7 +75,7 @@ def render(c, *, public=False):
         yield ROOT/m['source_path'],offline
 if __name__=='__main__':
     require(sys.argv[1:] in [['--build'],['--check']],'Use --build or --check')
-    c=json.loads((ROOT/'infographics.json').read_text())
+    c=json.loads((ROOT/'atlas-content.json').read_text())
     for path,html in render(c):
         if path.parent==DEST:
             import tempfile

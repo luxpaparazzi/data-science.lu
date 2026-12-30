@@ -27,7 +27,7 @@ def main():
     parser.add_argument('ids', nargs='*')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    catalogue = json.loads((root / 'infographics.json').read_text(encoding='utf-8'))
+    catalogue = json.loads((root / 'atlas-content.json').read_text(encoding='utf-8'))
     pages = {topic['id']: topic for topic in topics(catalogue)}
     pages.update({p['id']:p for p in catalogue.get('study_pages',[]) if p.get('artwork')})
     unknown = set(args.ids).difference(pages)

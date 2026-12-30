@@ -16,7 +16,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 KEY = "history_of_data"
-PROJECT = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))["project_order"][0]
+PROJECT = json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))["project_order"][0]
 NAME = "A brief history of data"
 URL = "https://www.data-science.lu/data-atlas/history_of_data/"
 
@@ -38,7 +38,7 @@ def topics(node):
 
 
 def catalogue(folder):
-    return json.loads((folder / "infographics.json").read_text(encoding="utf-8"))
+    return json.loads((folder / "atlas-content.json").read_text(encoding="utf-8"))
 
 
 def check_data(baseline):

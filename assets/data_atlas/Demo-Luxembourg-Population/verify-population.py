@@ -102,7 +102,7 @@ for base in [here,ds,here/'lifecycle']:
     assert all(c.get('execution_count') is not None for c in code)
     assert not any(o['output_type']=='error' for c in code for o in c['outputs'])
 print('Verified scoring, prediction files, embedded results and saved notebook status.')
-catalogue = load(atlas/'infographics.json')
+catalogue = load(atlas/'atlas-content.json')
 pages = [*catalogue['demo_pages'],*catalogue['study_pages']]
 for record in pages:
     assert (atlas/record['source_path']).exists()

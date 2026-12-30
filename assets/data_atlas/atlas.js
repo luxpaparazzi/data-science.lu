@@ -1,6 +1,6 @@
 async function readAtlas() {
   if (location.protocol !== 'file:') {
-    const response = await fetch('infographics.json', {cache:'no-cache'});
+    const response = await fetch('atlas-content.json', {cache:'no-cache'});
     if (!response.ok) throw Error('HTTP '+response.status);
     return response.json();
   }
@@ -41,7 +41,7 @@ async function loadAtlas(render) {
     warning.style.cssText='position:fixed;inset:1rem auto auto 1rem;background:white;padding:1rem;color:#17364b;z-index:10000';
     warning.textContent = location.protocol==='file:'
       ? 'Unable to load the offline catalogue. Extract the complete ZIP and keep atlas-offline.js beside the HTML files.'
-      : 'Unable to load the Atlas. Check infographics.json and reload this page.';
+      : 'Unable to load the Atlas. Check atlas-content.json and reload this page.';
     document.body.prepend(warning);
   }
 }

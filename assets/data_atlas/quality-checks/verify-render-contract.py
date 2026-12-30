@@ -28,7 +28,7 @@ def text(row,key):
     return row[key]
 
 def check(c):
-    assert c['schema_version']==54
+    assert c['schema_version']==55
     validate(c)
     assert 'seo.display_title' in c['blog_policy']['card']['fields']
     records=[v for v in walk(c) if 'seo' in v]
@@ -96,7 +96,7 @@ def browser_check():
     with http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(ROOT))) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         base='http://127.0.0.1:%s/'%server.server_port
-        mutated=json.loads((ROOT/'infographics.json').read_bytes())
+        mutated=json.loads((ROOT/'atlas-content.json').read_bytes())
         rec={r['id']:r for r in walk(mutated) if 'seo' in r}
         title='Test & check | A < B'
         legend='Care & treatment <case>'
@@ -108,11 +108,13 @@ def browser_check():
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
         page=browser.new_page(viewport={'width':1280,'height':800})
         page.route('https://**',lambda route:route.abort())
-        page.route('**/infographics.json',lambda route:route.fulfill(json=mutated))
+        page.route('**/atlas-content.json',lambda route:route.fulfill(json=mutated))
         page.goto(base+'blog.html',wait_until='domcontentloaded')
         assert page.locator('article a').first.text_content()==title
         page.goto(base+'index.html#data_disciplines',wait_until='domcontentloaded')
-        row=page.locator('[data-subject="data_disciplines"] .projectSamples legend a').first
+        assert page.locator('[data-subject="data_disciplines"] .projectSamples').count()==0
+        assert page.locator('[data-subject="project_healthcare"] #code-calc-1').count()==1
+        row=page.locator('[data-subject="project_healthcare"] .projectSamples legend a').first
         assert row.text_content().strip()==legend
         page.locator('#search').fill('Data Disciplines')
         page.wait_for_function("""t=>[...document.querySelectorAll('#tree a[href="#data_disciplines"]')].some(a=>a.textContent===t)""",arg=title)
@@ -136,8 +138,8 @@ def browser_check():
         print('Isolated browser fixtures passed for search, blog and linked project legend.')
 
 if __name__=='__main__':
-    source=(ROOT/'infographics.json').read_bytes()
+    source=(ROOT/'atlas-content.json').read_bytes()
     check(json.loads(source))
     if '--browser' in sys.argv:
         browser_check()
-    assert source==(ROOT/'infographics.json').read_bytes()
+    assert source==(ROOT/'atlas-content.json').read_bytes()

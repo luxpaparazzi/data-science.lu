@@ -195,7 +195,7 @@ def check_overviews(page, catalog):
 
 
 def main():
-    catalog = json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))
     expected = count_examples(catalog)
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch(executable_path=os.environ.get("CHROMIUM"))

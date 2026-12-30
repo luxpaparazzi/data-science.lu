@@ -12,7 +12,7 @@ def topics(value):
         for child in value:
             yield from topics(child)
 
-topic, = topics(json.loads((root/'infographics.json').read_text(encoding="utf-8")))
+topic, = topics(json.loads((root/'atlas-content.json').read_text(encoding="utf-8")))
 annual, = [e for e in topic['examples'] if e['id']=='home-assistant-annual_volume']
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))

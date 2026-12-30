@@ -56,7 +56,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "plot-gallery/thumbs")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    records = list(examples(json.loads((ROOT / "infographics.json").read_text(encoding="utf-8"))))
+    records = list(examples(json.loads((ROOT / "atlas-content.json").read_text(encoding="utf-8"))))
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM") or None)
         page = browser.new_page(viewport={"width": 800, "height": 432}, offline=True)

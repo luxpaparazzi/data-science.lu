@@ -1,0 +1,37 @@
+<svg width="400" height="334" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 334" font-family="Liberation Sans,Arial,sans-serif" class="small83" role="img" aria-label="The same observations fit a slower schedule exactly. A faster schedule expects additional samples between them. The extra positions are missing only on that schedule.">
+<title>Sampling schedules and missing observations</title><desc>The same observations fit a slower schedule exactly. A faster schedule expects additional samples between them. The extra positions are missing only on that schedule.</desc>
+<circle cx="22" cy="18" r="6" fill="#195B91" stroke="none" stroke-width="0"/>
+<text x="36" y="23" fill="#195B91" font-size="14" font-weight="700" text-anchor="start">Observed</text>
+<circle cx="147" cy="18" r="7" fill="#fff" stroke="#924D00" stroke-width="2"/>
+<path d="M143.85 14.85l6.3 6.3M143.85 21.15l6.3 -6.3" fill="none" stroke="#924D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162" y="23" fill="#924D00" font-size="14" font-weight="700" text-anchor="start">Expected but missing</text>
+<text x="321" y="23" fill="#446779" font-size="13.5" font-weight="700" text-anchor="start">Time</text>
+<path d="M356 18H386" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M380 14.280000000000001L386 18L380 21.72" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="6" y="44" width="388" height="109" rx="8" fill="#e6f1fa"/>
+<text x="21" y="69" fill="#195B91" font-size="16" font-weight="700" text-anchor="start">Longer interval</text>
+<path d="M23 98H376" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 94.28L376 98L370 101.72" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="98" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="147" cy="98" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="251" cy="98" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="355" cy="98" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<text x="21" y="135" fill="#143850" font-size="14" font-weight="400" text-anchor="start">Every scheduled reading arrived.</text>
+<rect x="6" y="165" width="388" height="109" rx="8" fill="#fdf0d8"/>
+<text x="21" y="190" fill="#924D00" font-size="16" font-weight="700" text-anchor="start">Shorter interval</text>
+<path d="M23 219H376" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M370 215.28L376 219L370 222.72" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="219" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="95" cy="219" r="7" fill="#fff" stroke="#924D00" stroke-width="2"/>
+<path d="M91.85 215.85l6.3 6.3M91.85 222.15l6.3 -6.3" fill="none" stroke="#924D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="147" cy="219" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="199" cy="219" r="7" fill="#fff" stroke="#924D00" stroke-width="2"/>
+<path d="M195.85 215.85l6.3 6.3M195.85 222.15l6.3 -6.3" fill="none" stroke="#924D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="251" cy="219" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<circle cx="303" cy="219" r="7" fill="#fff" stroke="#924D00" stroke-width="2"/>
+<path d="M299.85 215.85l6.3 6.3M299.85 222.15l6.3 -6.3" fill="none" stroke="#924D00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="355" cy="219" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<text x="21" y="256" fill="#143850" font-size="14" font-weight="400" text-anchor="start">The same readings now leave gaps.</text>
+<text x="200" y="302" fill="#143850" font-size="14" font-weight="700" text-anchor="middle">A gap exists only where a reading</text>
+<text x="200" y="322" fill="#143850" font-size="14" font-weight="700" text-anchor="middle">was expected.</text>
+</svg>

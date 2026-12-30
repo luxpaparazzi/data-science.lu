@@ -1,0 +1,52 @@
+<template id="atlas-plot-template">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6m-10 0h10v10"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-live" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9Z"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 9A9 9 0 1 1 4 17M3 3v6h6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></symbol></svg>
+<div class="wrap">
+<div class="intro"><div><h2 id="gallery-title"></h2><p id="gallery-intro"></p></div>
+<button id="jump" class="jump"><svg><use href="#i-grid"/></svg>Clustering comparison<svg><use href="#i-arrow"/></svg></button></div>
+<section class="filters" aria-label="Filter plots">
+<div class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" aria-label="Search plots, topics or Python functions" placeholder="Search plots, topics or functions"></div>
+<label><span>Chart type</span><select id="chart" aria-label="Chart type"><option value="">All chart types</option></select></label>
+<label><span>Chapter</span><select id="chapter" aria-label="Chapter"><option value="">All chapters</option></select></label>
+<label><span>Library</span><select id="lib" aria-label="Plotting library"><option value="">All libraries</option></select></label>
+</section>
+<div class="viewbar">
+<div id="scope" role="group" aria-label="Filter by collection">
+<button data-scope="all" aria-pressed="true">All <span></span></button>
+<button data-scope="plotly" aria-pressed="false">Interactive <span></span></button>
+<button data-scope="static" aria-pressed="false">Static <span></span></button>
+
+</div>
+<div class="right"><span id="match" role="status"></span><button class="reset" id="clear" hidden><svg><use href="#i-reset"/></svg>Reset</button>
+<div class="switch" role="group" aria-label="Display mode">
+<button data-view="grid" aria-pressed="true"><svg><use href="#i-grid"/></svg>Gallery</button>
+<button data-view="list" aria-pressed="false" title="Browse the original numbered order"><svg><use href="#i-list"/></svg>List</button></div></div></div>
+<section id="results" aria-label="Python plots"></section>
+<div id="empty" hidden><h2>No matching plots</h2><p>Try a function such as <button id="heat">heatmap</button> or clear the filters.</p><button class="primary" id="again">Show all plots</button></div>
+<div class="pagination" hidden>
+<button id="earlier" aria-label="Previous results"><svg><use href="#i-left"/></svg>Previous</button>
+<span id="range" role="status"></span>
+<button id="later" aria-label="Next results">Next<svg><use href="#i-right"/></svg></button>
+</div>
+</div>
+<dialog id="detail" aria-labelledby="heading"><div class="topdetail">
+<div class="arrows"><button id="plot-prev" title="Previous plot" aria-label="Previous plot"><svg><use href="#i-left"/></svg></button><button id="plot-next" title="Next plot" aria-label="Next plot"><svg><use href="#i-right"/></svg></button></div>
+<span id="plot-position" aria-live="polite"></span>
+<div class="switch" id="detail-view" role="group" aria-label="Plot view">
+<button data-show="figure"><svg><use href="#i-grid"/></svg>Figure</button>
+<button data-show="source"><svg><use href="#i-code"/></svg>Source code</button></div><button class="x" id="close" aria-label="Close plot" autofocus><svg><use href="#i-close"/></svg></button></div><div id="body"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged figure"><div class="topdetail"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button><span id="zcount"></span><button id="zclose" aria-label="Close enlarged figure" class="x" autofocus><svg><use href="#i-close"/></svg></button></div><div id="canvas"></div></dialog>
+</template>

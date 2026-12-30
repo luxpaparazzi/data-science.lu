@@ -84,12 +84,17 @@ yarn-error.log*
 
 # Obsolete instructions and private review documents
 /assets/data_atlas/Data-Atlas-sitebuilder.md
-/assets/Data_Atlas_v*_Full_Comparison.html
-/assets/Data_Atlas_v*_Visual_Review.html
-/assets/Data_Atlas_v*_Link_Audit.html
-/assets/Atlas_Tools_Revised_Preview.html
-/assets/Atlas_Tools_Preview.html
-/assets/Data_Atlas_Compare_v*.html
+# HTML the render never reads or publishes. _quarto.yml lists published resources explicitly;
+# these patterns cover only direct children, so published pages in subfolders stay tracked.
+# - assets/: previews, handoffs, comparisons and design references
+# - assets/data_atlas/: the offline reader, blog and compare pages
+/assets/*.html
+/assets/data_atlas/*.html
+/assets/data_atlas/demos/index.html
+/assets/data_atlas/demos/linux-browser/**/*.html
+/assets/data_atlas/templates/**/*.html
+/assets/data_atlas/website-changes/**/*.html
+/assets/data_atlas/quality-checks/**/*.html
 
 # ============================================================
 # Browser testing output
@@ -133,6 +138,7 @@ SITEBUILDER_v[0-9]*.md
 /assets/data_atlas/verify-v[0-9]*.py
 
 # Local test and editor output
+/.atlas-dev/
 .playwright-mcp/
 .playwright-cli/
 .nox/
@@ -147,7 +153,3 @@ htmlcov/
 *.log
 .vscode/*.local.json
 .envrc.local
-assets/Atlas_Browser_Applications.html
-assets/SQLRooms_Luxembourg_Population.html
-assets/Atlas_DevOps_Linux_Preview.html
-assets/data_atlas/demos/sqlrooms/index.html

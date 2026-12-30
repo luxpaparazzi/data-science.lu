@@ -4,10 +4,25 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
-import { buildDirectories } from "./build-directories.mjs";
+import { buildDirectories, renderApplicationMount } from "./build-directories.mjs";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+
+test("application mounts retain catalogue routes and escaped metadata", () => {
+  const page = {
+    id: "sample", source_path: "demos/sample/index.html",
+    seo: { display_title: 'Demo "one"', title: "Demo SEO", description: "Test & compare",
+      canonical_url: "https://www.data-science.lu/demos/sample/" },
+  };
+  const mount = renderApplicationMount(page, [{ source_path: page.source_path, public_path: "/demos/sample/" }]);
+  assert.ok(mount.includes('title: "Demo \\"one\\""'));
+  assert.ok(mount.includes('title="Demo &quot;one&quot;"'));
+  assert.ok(mount.includes('data-source="/assets/data_atlas/demos/sample/index.html"'));
+  assert.ok(mount.includes("&quot;public_path&quot;:&quot;/demos/sample/&quot;"));
+  assert.throws(() => renderApplicationMount({ ...page, seo: { ...page.seo, display_title: "" } }, []),
+    /sample: seo\.display_title/);
+});
 
 test("the public catalogue removes private demo destinations without changing the source", () => {
   const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));

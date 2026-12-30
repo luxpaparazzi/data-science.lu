@@ -198,12 +198,21 @@ Deno.test("generated Atlas HTML and dynamic fragments match all catalogue exampl
         const id = box.groups?.[0]?.example_ids?.[0];
         const placeholder = `<span data-atlas-box="${id}"></span>`;
         if (target?.body?.includes(placeholder) || (page.integrated_article && page.article_revision === "8.3")) {
-          const wrappers = [...fragment.matchAll(/<(div|details) class="(?:fold )?implementationUnit(?: integratedUnit)?">/g)];
+          const wrappers: RegExpMatchArray[] = [];
+          let previousEnd = -1;
+          for (const candidate of fragment.matchAll(/<(div|details) class="(?:fold )?implementationUnit(?: integratedUnit)?">/g)) {
+            if (candidate.index! < previousEnd) continue;
+            wrappers.push(candidate);
+            previousEnd = elementEnd(fragment, candidate.index!, candidate[1]);
+          }
           const wrapper = wrappers[index];
           const end = wrapper ? elementEnd(fragment, wrapper.index!, wrapper[1]) : -1;
           if (!target?.body?.includes(placeholder) || !wrapper || boxPosition < wrapper.index! ||
               boxPosition >= end || fragment.includes(placeholder)) {
-            throw new Error(`Indexed box does not replace its authored placeholder: ${page.id}#${boxIndex}`);
+            throw new Error(`Indexed box does not replace its authored placeholder: ${page.id}#${boxIndex} ` +
+              `(section ${index}, placeholder in section: ${!!target?.body?.includes(placeholder)}, ` +
+              `wrapper: ${wrapper?.index ?? "missing"}..${end}, box: ${boxPosition}, ` +
+              `placeholder remains: ${fragment.includes(placeholder)})`);
           }
           continue;
         }

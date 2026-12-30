@@ -1,0 +1,17 @@
+---
+title: "Directional flow maps"
+pagetitle: "Directional flow maps | Data-Science.lu"
+description: "Select a town and compare incoming and outgoing journeys on an SVG map. Reverse the direction to see how the totals change."
+canonical-url: "https://www.data-science.lu/demos/directional-flows/"
+page-layout: full
+toc: false
+body-classes: atlas-application-page
+---
+
+<!-- Generated Atlas application mount; maintained by atlas/build-directories.mjs. -->
+
+```{=html}
+<link rel="stylesheet" href="/assets/atlas-application-frame.css">
+<iframe class="atlas-application-frame" title="Directional flow maps" data-source="/assets/data_atlas/demos/directional-flows/index.html" data-routes="[{&quot;source_path&quot;:&quot;demos/business_intelligence/index.html&quot;,&quot;public_path&quot;:&quot;/demos/business_intelligence/&quot;},{&quot;source_path&quot;:&quot;demos/machine_learning/index.html&quot;,&quot;public_path&quot;:&quot;/demos/machine_learning/&quot;},{&quot;source_path&quot;:&quot;demos/self-service-bi/index.html&quot;,&quot;public_path&quot;:&quot;/demos/self-service-bi/&quot;},{&quot;source_path&quot;:&quot;demos/compose-generator/index.html&quot;,&quot;public_path&quot;:&quot;/demos/compose-generator/&quot;},{&quot;source_path&quot;:&quot;demos/directional-flows/index.html&quot;,&quot;public_path&quot;:&quot;/demos/directional-flows/&quot;},{&quot;source_path&quot;:&quot;demos/commuting-map/index.html&quot;,&quot;public_path&quot;:&quot;/demos/commuting-map/&quot;},{&quot;source_path&quot;:&quot;demos/sqlrooms/index.html&quot;,&quot;public_path&quot;:&quot;/demos/sqlrooms/&quot;},{&quot;source_path&quot;:&quot;studies/luxembourg-population/index.html&quot;,&quot;public_path&quot;:&quot;/studies/luxembourg-population/&quot;}]"></iframe>
+<script type="module" src="/assets/atlas-application-frame.js"></script>
+```

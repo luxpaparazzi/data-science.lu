@@ -246,7 +246,17 @@
     });
     const homeTools = document.querySelector(".navy-tools");
     if (homeTools) {
-      const toolIcons = new Set(["python-overview", "sql-overview", "javascript_visualisation", "git-overview", "publishing-overview", "home_assistant", "other-tools"]);
+      const toolIcons = {
+        "python-overview": "python-overview",
+        "sql-overview": "sql-overview",
+        javascript_visualisation: "javascript_visualisation",
+        devops_overview: "git-overview",
+        portable_applications: "portable_applications",
+        flow_maps: "flow_maps",
+        "publishing-overview": "publishing-overview",
+        smart_home_iot: "home_assistant",
+        "other-tools": "other-tools",
+      };
       toolsDropdown.parentElement.querySelectorAll(".dropdown-item[href]").forEach((item) => {
         const link = document.createElement("a");
         link.href = item.href;
@@ -255,7 +265,7 @@
         const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
         icon.setAttribute("viewBox", "0 0 24 24");
         icon.setAttribute("aria-hidden", "true");
-        use.setAttribute("href", new URL(`assets/home-icons.svg#${toolIcons.has(id) ? id : "other-tools"}`, root).href);
+        use.setAttribute("href", new URL(`assets/home-icons.svg#${toolIcons[id] || "other-tools"}`, root).href);
         icon.append(use);
         link.append(icon);
         const label = item.querySelector(".menu-text, .dropdown-text")?.textContent?.trim() ||

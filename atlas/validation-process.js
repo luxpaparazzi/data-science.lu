@@ -23,7 +23,23 @@ async function terminateTree(child) {
   });
 }
 
-export async function runMonitored({ name, command, args, timeoutMs, progressMs, stallMs },
+// Prefixes each complete line so output from concurrently running steps stays attributable.
+function linePrefixer(prefix, destination) {
+  let pending = "";
+  return {
+    write(chunk) {
+      const lines = (pending + chunk.toString()).split(/\r?\n/);
+      pending = lines.pop();
+      for (const line of lines) destination.write(`${prefix}${line}\n`);
+    },
+    flush() {
+      if (pending) destination.write(`${prefix}${pending}\n`);
+      pending = "";
+    },
+  };
+}
+
+export async function runMonitored({ name, command, args, timeoutMs, progressMs, stallMs, env, prefixOutput = false },
   { stdout = process.stdout, stderr = process.stderr } = {}) {
   const start = Date.now();
   let lastOutput = start;
@@ -38,16 +54,19 @@ export async function runMonitored({ name, command, args, timeoutMs, progressMs,
     detached: process.platform !== "win32",
     windowsHide: true,
     stdio: ["ignore", "pipe", "pipe"],
+    env: env ? { ...process.env, ...env } : process.env,
   });
   stderr.write(`[${name}] started (PID ${child.pid}, timeout ${timeoutMs / 1000}s)\n`);
-  for (const [stream, destination] of [[child.stdout, stdout], [child.stderr, stderr]]) {
+  const outputs = [[child.stdout, stdout], [child.stderr, stderr]].map(([stream, destination]) => {
+    const output = prefixOutput ? linePrefixer(`[${name}] `, destination) : { write: (chunk) => destination.write(chunk), flush() {} };
     stream.on("data", (chunk) => {
       lastOutput = Date.now();
       const text = chunk.toString().trim();
       if (text) lastLine = text.split(/\r?\n/).at(-1).slice(-300);
-      destination.write(chunk);
+      output.write(chunk);
     });
-  }
+    return output;
+  });
   const elapsed = () => Math.floor((Date.now() - start) / 1000);
   const heartbeat = setInterval(() => {
     const idle = Math.floor((Date.now() - lastOutput) / 1000);
@@ -70,6 +89,7 @@ export async function runMonitored({ name, command, args, timeoutMs, progressMs,
   });
   clearInterval(heartbeat);
   clearTimeout(timeout);
+  for (const output of outputs) output.flush();
   if (termination) await termination;
   if (terminationError) {
     stderr.write(`[${name}] could not terminate its process tree: ${terminationError.message}\n`);

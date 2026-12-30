@@ -14,8 +14,8 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
       demos: { overview_label: string; public_path: string };
       studies: { overview_label: string; public_path: string };
     };
-    demo_pages: { id: string; public_path: string }[];
-    study_pages: { id: string; public_path: string }[];
+    demo_pages: { id: string; public_path: string; publication_status?: string }[];
+    study_pages: { id: string; public_path: string; publication_status?: string }[];
     chapters: {
       id: string;
       landing: string;
@@ -40,9 +40,11 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
   }
   const demoMenu = config.match(/- text: "?Demos"?\s+menu:([\s\S]*?)\n\s+- text: "?Studies"?/)?.[1];
   const demos = demoMenu ? [...demoMenu.matchAll(/href:\s*"?([^"\s]+)"?/g)].map((match) => match[1]) : [];
-  const expectedDemos = [catalog.directory_pages.demos, ...catalog.demo_pages]
+  const expectedDemos = [catalog.directory_pages.demos, ...catalog.demo_pages.filter((item) =>
+    item.publication_status !== "private_evaluation")]
     .map((item) => item.public_path);
-  const expectedStudies = [catalog.directory_pages.studies, ...catalog.study_pages]
+  const expectedStudies = [catalog.directory_pages.studies, ...catalog.study_pages.filter((item) =>
+    item.publication_status !== "private_evaluation")]
     .map((item) => item.public_path);
   if (JSON.stringify(demos) !== JSON.stringify(expectedDemos) ||
       JSON.stringify([...config.matchAll(/- text: "?Studies"?\s+menu:([\s\S]*?)(?=      # END ATLAS DIRECTORIES)/g)]

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import { after, before, test } from "node:test";
+import { extname, resolve } from "node:path";
+import { after, before, test as nodeTest } from "node:test";
 import initSqlJs from "sql.js";
 import { atlasExampleResultKey, atlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { executeSql } from "./runtime/atlas-sql-runtime.js";
@@ -10,12 +10,63 @@ import {
   isTransientPreviewFailure, retryPreviewConnection, TransientPreviewError, waitForPreview,
 } from "./preview-validation.js";
 import { ensurePreviewServer, PREVIEW_HEALTH_PATH } from "./preview-server.mjs";
+import { BROWSER_ENGINES, BROWSER_GROUPS, browserTestEngine, browserTestGroup, parseList } from "./validation-plan.js";
+import { CONTENT_TYPES, editedLiveSources, loadLiveSources } from "./live-sources.mjs";
 
 const origin = "http://127.0.0.1:18765";
 const browsers = new Map();
 let playwright;
 
+// ATLAS_TEST_GROUPS and ATLAS_BROWSERS select independent subsets; ATLAS_LIST_TESTS=1 only lists them.
+const listOnly = process.env.ATLAS_LIST_TESTS === "1";
+const selectedGroups = parseList(process.env.ATLAS_TEST_GROUPS);
+const selectedEngines = parseList(process.env.ATLAS_BROWSERS) ?? BROWSER_ENGINES;
+for (const value of selectedGroups ?? []) {
+  if (!BROWSER_GROUPS.some(({ name }) => name === value)) throw new Error(`Unknown ATLAS_TEST_GROUPS entry: ${value}`);
+}
+for (const value of selectedEngines) {
+  if (!BROWSER_ENGINES.includes(value)) throw new Error(`Unknown ATLAS_BROWSERS entry: ${value}`);
+}
+const selection = { registered: 0, omitted: 0 };
+
+function test(name, ...rest) {
+  const group = browserTestGroup(name);
+  const engine = browserTestEngine(name);
+  if (listOnly) {
+    console.log(`${group}\t${engine}\t${name}`);
+    return;
+  }
+  if ((selectedGroups && !selectedGroups.includes(group)) || !selectedEngines.includes(engine)) {
+    selection.omitted += 1;
+    return;
+  }
+  selection.registered += 1;
+  nodeTest(`[${group}] ${name}`, ...rest);
+}
+
+let liveSources = null;
+let setupPromise;
+
+// Memoised so name-filtered runs, which may skip root hooks, still prepare the preview and Playwright.
+function setup() {
+  setupPromise ??= prepare();
+  return setupPromise;
+}
+
 before(async () => {
+  if (listOnly || !selection.registered) return;
+  await setup();
+});
+
+async function prepare() {
+  console.log(`Browser tests: ${selection.registered} selected, ${selection.omitted} not selected ` +
+    `(groups: ${selectedGroups?.join(",") ?? "all"}; engines: ${selectedEngines.join(",")})`);
+  if (process.env.ATLAS_LIVE_SOURCES === "1") {
+    liveSources = (await loadLiveSources()).map;
+    const edited = await editedLiveSources();
+    console.log(`Live sources: ${liveSources.size} published files served from the repository` +
+      `${edited.length ? `; edited since the render: ${edited.join(", ")}` : ""}`);
+  }
   await ensurePreviewServer({ log: (message) => console.log(message) });
   try {
     playwright = await import("playwright");
@@ -52,38 +103,54 @@ before(async () => {
   assert.equal(moduleResponse.status, 200, `${localModule.pathname} must load`);
   assert.match(moduleResponse.headers.get("content-type") ?? "", /(?:java|ecma)script/i);
   assert.doesNotMatch((await moduleResponse.text()).trimStart(), /^(?:<!doctype html|<html\b)/i);
-  for (const name of ["chromium", "firefox"]) {
-    test(`${name}: browser lab split controls use the shared stylesheet under CSP`, async () => {
-      await withPage(name, { width: 1100, height: 900 }, async (page) => {
-        const response = await page.goto(`${origin}/assets/data_atlas/browser-labs/calculation.html`,
-          { waitUntil: "load" });
-        assert.equal(response.status(), 200);
-        const grip = page.locator(".atlasSplit .splitGrip");
-        await grip.waitFor({ state: "visible" });
-        assert.equal(await page.locator('link[data-split-css]').getAttribute("href"), "/assets/split-view.css");
-        const before = await grip.getAttribute("aria-valuenow");
-        await grip.focus();
-        await grip.press("ArrowRight");
-        assert.notEqual(await grip.getAttribute("aria-valuenow"), before);
-        assert.equal(await grip.evaluate((element) => getComputedStyle(element).touchAction), "none");
-      });
-    });
+}
 
-    try {
-      browsers.set(name, await playwright[name].launch({ headless: true }));
-    } catch (error) {
+// Browsers launch on first use so a single-engine or single-group run starts only what it needs.
+async function browserFor(name) {
+  if (!selectedEngines.includes(name)) throw new Error(`${name} is not selected by ATLAS_BROWSERS`);
+  await setup();
+  if (!browsers.has(name)) {
+    browsers.set(name, playwright[name].launch({ headless: true }).catch((error) => {
       throw new Error(`Browser tests require Playwright ${name}. Run npx playwright install --only-shell chromium firefox once.`, { cause: error });
-    }
+    }));
   }
-});
+  return browsers.get(name);
+}
 
 after(async () => {
-  for (const browser of browsers.values()) await browser.close();
+  for (const browser of browsers.values()) await (await browser.catch(() => null))?.close();
 });
+
+for (const name of ["chromium", "firefox"]) {
+  test(`${name}: browser lab split controls use the shared stylesheet under CSP`, async () => {
+    await withPage(name, { width: 1100, height: 900 }, async (page) => {
+      await open(page, "/data-atlas/javascript_visualisation/");
+      const panel = page.locator('details.atlasBenchmark[data-viewer$="/browser-labs/calculation.html"]');
+      await panel.locator("summary").click();
+      const gate = panel.getByRole("button", { name: /Load full demo/ });
+      if (await gate.count()) await gate.click();
+      const lab = panel.frameLocator("iframe");
+      const grip = lab.locator(".atlasSplit .splitGrip");
+      await grip.waitFor({ state: "visible" });
+      assert.equal(await lab.locator('link[data-split-css]').getAttribute("href"), "/assets/split-view.css");
+      const before = await grip.getAttribute("aria-valuenow");
+      await grip.focus();
+      await grip.press("ArrowRight");
+      assert.notEqual(await grip.getAttribute("aria-valuenow"), before);
+      assert.equal(await grip.evaluate((element) => getComputedStyle(element).touchAction), "none");
+    });
+  });
+}
 
 async function withPage(name, viewport, run) {
   return await retryPreviewConnection(async () => {
-    const context = await browsers.get(name).newContext({ viewport });
+    const context = await (await browserFor(name)).newContext({ viewport });
+    if (liveSources) {
+      await context.route((url) => url.origin === origin && liveSources.has(url.pathname), (route) => {
+        const path = liveSources.get(new URL(route.request().url()).pathname);
+        return route.fulfill({ path, contentType: CONTENT_TYPES[extname(path).toLowerCase()] });
+      });
+    }
     const page = await context.newPage();
     const pageErrors = [], consoleErrors = [], failedRequests = [];
     page.on("requestfailed", (request) => failedRequests.push({
@@ -280,6 +347,9 @@ for (const name of ["chromium", "firefox"]) {
 }
 
 test("Pinterest images load only when requested", async () => {
+  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const nextTopic = catalog.reading_order[catalog.reading_order.indexOf("python-overview") + 1];
+  assert.ok(nextTopic, "Python overview must have a following catalogue topic");
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     const requests = [];
     page.on("request", (request) => {
@@ -290,7 +360,7 @@ test("Pinterest images load only when requested", async () => {
     await page.locator("#content").evaluate((element) => { element.scrollTop = element.scrollHeight; });
     await page.setViewportSize({ width: 600, height: 900 });
     await page.locator("#next").click();
-    await page.waitForURL("**/data-atlas/python_basics/**");
+    await page.waitForURL(`**/data-atlas/${nextTopic}/**`);
     await page.waitForLoadState("networkidle");
     assert.deepEqual(requests, [], "Pinterest images must not load before an explicit action");
     await page.locator("#atlas-share-toggle").click();
@@ -445,7 +515,9 @@ test("Atlas sidebar shows the supplied release after client navigation and resiz
     await open(page, "/data-atlas/data_disciplines/");
     const row = page.locator(".atlas-directory-link");
     const indicator = row.locator(".atlas-version");
-    assert.equal(await row.locator('a[href="/atlas-topics.html"]').count(), 1);
+    const directoryLink = row.locator("a");
+    assert.equal(await directoryLink.count(), 1);
+    assert.equal(new URL(await directoryLink.getAttribute("href"), origin).pathname, "/atlas-topics.html");
     if (version === undefined) {
       assert.equal(await indicator.count(), 0);
       return;
@@ -468,26 +540,63 @@ test("Atlas sidebar shows the supplied release after client navigation and resiz
   });
 });
 
-test("the footer remains below the advertisement on desktop and mobile", async () => {
-  await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
+test("the homepage stays in place when an advertisement fills or collapses", async () => {
+  const desktop = { width: 1904, height: 818 };
+  await withPage("chromium", desktop, async (page) => {
     await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
-    await page.evaluate(() => {
-      document.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}; path=/`;
-    });
-    await page.addScriptTag({ url: `${origin}/assets/adsense-placement.js` });
+    const enablePlacement = async () => {
+      await page.evaluate(() => {
+        document.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}; path=/`;
+      });
+      await page.addScriptTag({ url: "/assets/adsense-placement.js" });
+    };
     const ad = page.locator("body > .adsense-placement");
+    await enablePlacement();
+    assert.equal(await ad.count(), 0, "Loopback must not request a homepage ad slot");
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1),
+      "A wide, short preview must not scroll to reach an empty ad slot");
+
+    const adTestOrigin = "http://homepage.test";
+    await page.route(`${adTestOrigin}/**`, async (route) => {
+      const { pathname, search } = new URL(route.request().url());
+      await route.fulfill({ response: await route.fetch({ url: `${origin}${pathname}${search}` }) });
+    });
+    await page.goto(adTestOrigin, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    const header = page.locator("#quarto-header");
+    const home = page.locator(".navy-home");
+    assert.equal(await header.evaluate((element) => getComputedStyle(element).position), "sticky");
+    assert.ok(Math.abs((await header.boundingBox()).height - (await home.boundingBox()).y) <= 1,
+      "The header occupies space exactly once");
+    const tools = page.locator(".navy-tools");
+    const before = await tools.boundingBox();
+    await enablePlacement();
     const footer = page.locator("body > footer.footer");
-    await ad.locator("ins").evaluate((element) => { element.style.height = "100px"; });
-    for (const width of [1440, 390]) {
-      await page.setViewportSize({ width, height: 900 });
+    await ad.locator("ins").evaluate((element) => {
+      element.style.height = "280px";
+      element.dataset.adStatus = "filled";
+    });
+    await page.waitForFunction(() => parseFloat(document.body.style.getPropertyValue("--home-ad-space")) >= 280);
+    assert.ok(Math.abs((await tools.boundingBox()).y - before.y) <= 1,
+      "A late ad must not pull the homepage sections upward");
+    for (const viewport of [desktop, { width: 390, height: 900 }]) {
+      await page.setViewportSize(viewport);
       const bounds = await ad.evaluate((element) => ({
         adBottom: element.getBoundingClientRect().bottom,
         footerTop: document.querySelector("body > footer.footer").getBoundingClientRect().top,
       }));
-      assert.ok(bounds.adBottom <= bounds.footerTop, `The footer must follow the ad at ${width}px`);
+      assert.ok(bounds.adBottom <= bounds.footerTop, `The footer must follow the ad at ${viewport.width}px`);
       assert.equal(await footer.locator("#open_preferences_center").count(), 1);
       assert.equal(await footer.locator('a[href$="/sharable-pages.html"]').count(), 1);
     }
+    await page.setViewportSize(desktop);
+    await ad.locator("ins").evaluate((element) => { element.dataset.adStatus = "unfilled"; });
+    await page.waitForFunction(() => document.body.style.getPropertyValue("--home-ad-space") === "0px");
+    const after = await tools.boundingBox();
+    assert.ok(Math.abs(after.y - before.y) <= 1, "An unfilled ad must not redistribute homepage spacing");
+    assert.ok(Math.abs((await footer.boundingBox()).y - (after.y + after.height)) <= 1,
+      "An unfilled ad must not leave space between Tools and the footer");
   });
 });
 
@@ -599,6 +708,175 @@ for (const name of ["chromium", "firefox"]) {
     });
   });
 
+  test(`${name}: homepage chart labels grow with available card space`, async () => {
+    await withPage(name, { width: 1280, height: 720 }, async (page) => {
+      await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+      const card = page.locator(".navy-discipline").first();
+      const measure = () => card.evaluate((element) => ({
+        title: parseFloat(getComputedStyle(element.querySelector("a")).fontSize),
+        description: parseFloat(getComputedStyle(element.querySelector("p")).fontSize),
+        chart: element.querySelector(".navy-chart").getBoundingClientRect().width,
+        width: element.getBoundingClientRect().width,
+      }));
+      const measureFoundation = () => page.locator(".navy-foundation").evaluate((element) => {
+        const graphic = element.querySelector(".navy-foundation-before").getBoundingClientRect();
+        return {
+          title: parseFloat(getComputedStyle(element.querySelector("strong")).fontSize),
+          description: parseFloat(getComputedStyle(element.querySelector("small")).fontSize),
+          width: graphic.width,
+          height: graphic.height,
+        };
+      });
+      const compact = await measure();
+      const compactFoundation = await measureFoundation();
+      await page.setViewportSize({ width: 2048, height: 1040 });
+      const wide = await measure();
+      const wideFoundation = await measureFoundation();
+      assert.ok(wide.title > compact.title && wide.description > compact.description,
+        "Card text must grow as more card space becomes available");
+      assert.ok(wideFoundation.title > compactFoundation.title &&
+        wideFoundation.description > compactFoundation.description &&
+        wideFoundation.width > compactFoundation.width,
+      "Data Engineering text and graphics must grow as space becomes available");
+      assert.ok(wide.chart <= wide.width * .82, "Charts must leave space around their card edges");
+      for (const width of [390, 900]) {
+        await page.setViewportSize({ width, height: 650 });
+        const short = await measure();
+        const shortFoundation = await measureFoundation();
+        await page.setViewportSize({ width, height: 1200 });
+        const tall = await measure();
+        const tallFoundation = await measureFoundation();
+        assert.ok(tall.title > short.title && tall.description > short.description,
+          `Card text must grow with available height at ${width}px`);
+        assert.ok(tall.chart <= tall.width * .82, `Portrait charts must fit their cards at ${width}px`);
+        assert.ok(tallFoundation.title > shortFoundation.title &&
+          tallFoundation.description > shortFoundation.description &&
+          tallFoundation.height > shortFoundation.height,
+        `Data Engineering text and graphics must grow with available height at ${width}px`);
+        const rows = await page.locator(".navy-discipline").evaluateAll((cards) =>
+          new Set(cards.map((element) => Math.round(element.getBoundingClientRect().top))).size);
+        assert.equal(rows, 2, `Portrait cards should use two rows at ${width}px`);
+        assert.equal(await page.locator(".navy-feeds:visible path").count(), 2,
+          `Portrait feeds should match the card layout at ${width}px`);
+        await page.waitForFunction(() => {
+          const visibleFeed = [...document.querySelectorAll(".navy-feeds")]
+            .find((element) => element.getBoundingClientRect().width);
+          const strip = document.querySelector(".navy-foundation-before");
+          return visibleFeed &&
+            Math.abs(visibleFeed.viewBox.baseVal.width - visibleFeed.getBoundingClientRect().width) < 1 &&
+            Math.abs(strip.viewBox.baseVal.height - strip.getBoundingClientRect().height) < 1;
+        });
+      }
+    });
+  });
+
+  test(`${name}: homepage reflows during continuous desktop resizing`, async () => {
+    await withPage(name, { width: 1280, height: 720 }, async (page) => {
+      await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => document.fonts.ready);
+      for (let step = 0; step <= 8; step++) {
+        const viewport = { width: 1280 + step * 96, height: 720 + step * 40 };
+        await page.setViewportSize(viewport);
+        const layout = await page.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          cards: [...document.querySelectorAll(".navy-discipline")].map((card) => {
+            const bounds = card.getBoundingClientRect();
+            return [...card.children].every((child) => {
+              const rect = child.getBoundingClientRect();
+              return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1 &&
+                rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1;
+            });
+          }),
+        }));
+        assert.ok(layout.overflow <= 1, `Horizontal overflow at ${viewport.width}×${viewport.height}`);
+        assert.ok(layout.cards.every(Boolean), `Card content exceeds its bounds at ${viewport.width}×${viewport.height}`);
+      }
+    });
+  });
+
+  test(`${name}: homepage charts and engineering strips share one scale`, async () => {
+    await withPage(name, { width: 1280, height: 720 }, async (page) => {
+      await page.goto(`${origin}/`, { waitUntil: "domcontentloaded" });
+      await page.evaluate(() => document.fonts.ready);
+      const failures = [];
+      for (const viewport of [
+        { width: 1280, height: 720 }, { width: 1440, height: 760 }, { width: 1904, height: 818 }, { width: 2048, height: 1040 },
+        { width: 768, height: 1024 }, { width: 768, height: 1080 }, { width: 900, height: 1100 }, { width: 1024, height: 1410 },
+        { width: 390, height: 650 }, { width: 390, height: 844 }, { width: 390, height: 1200 },
+      ]) {
+        await page.setViewportSize(viewport);
+        await page.waitForFunction(() => {
+          const strip = document.querySelector(".navy-foundation-before");
+          return Math.abs(strip.viewBox.baseVal.width - strip.getBoundingClientRect().width) < 1;
+        });
+        const layout = await page.evaluate(() => {
+          const box = (element) => element.getBoundingClientRect();
+          const charts = [...document.querySelectorAll(".navy-chart svg")];
+          // Rendered dot radius relative to the graphic it scales with: one chart width.
+          const chartDots = charts.map((svg) => Number(svg.querySelector(":scope > circle").getAttribute("r")) / 164);
+          const strips = [...document.querySelectorAll(".navy-foundation > svg:not(.navy-feeds)")];
+          const feed = [...document.querySelectorAll(".navy-feeds")].find((svg) => svg.getClientRects().length);
+          const feedBox = box(feed);
+          const scale = feedBox.width / feed.viewBox.baseVal.width;
+          // Path data is "M x0 y0 C ... x1 y1"; start sits under a chart, end on Data Engineering.
+          const arrows = [...feed.querySelectorAll("path")].map((path) => {
+            const numbers = path.getAttribute("d").match(/-?[\d.]+/g).map(Number);
+            return { start: feedBox.left + numbers[0] * scale, end: feedBox.left + numbers.at(-2) * scale };
+          });
+          const firstRow = Math.min(...charts.map((svg) => box(svg).top));
+          return {
+            plots: charts.map((svg) => box(svg).width),
+            strips: strips.map((svg) => box(svg).width),
+            stripDots: strips.map((svg) => Number(svg.querySelector(":scope > circle").getAttribute("r")) /
+              (svg.viewBox.baseVal.width / 2)),
+            chartDots,
+            stacked: getComputedStyle(document.querySelector(".navy-foundation")).gridTemplateColumns.split(" ").length === 1,
+            arrows,
+            // Charts more than half a chart below the first row form the last row (titles may wrap differently).
+            arrowTargets: charts.filter((svg, _, all) => all.length === arrows.length ||
+              box(svg).top - firstRow > box(svg).height / 2)
+              .map((svg) => [box(svg).left, box(svg).right]),
+            arrowBottom: feedBox.bottom,
+            upperStrip: [box(strips[0]).left, box(strips[0]).right, box(strips[0]).top],
+            verticalOverflow: document.documentElement.scrollHeight - innerHeight,
+            horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            footerGap: box(document.querySelector(".nav-footer")).top - box(document.querySelector(".navy-tools")).bottom,
+            // Diagnostics: which ancestor fails to stretch when the page has spare height.
+            chain: (() => {
+              const out = [];
+              for (let node = document.querySelector(".navy-foundation"); node && node !== document.body; node = node.parentElement) {
+                out.push(`${node.tagName.toLowerCase()}${node.id ? "#" + node.id : ""}${node.classList[0] ? "." + node.classList[0] : ""}=${Math.round(box(node).height)}/${getComputedStyle(node).display}/${getComputedStyle(node).flexGrow}`);
+              }
+              return out.join(" ");
+            })(),
+          };
+        });
+        const message = `${viewport.width}×${viewport.height}: ${JSON.stringify(layout)}`;
+        const plot = layout.plots[0];
+        const check = (condition, problem) => condition || failures.push(`${problem} at ${message}`);
+        check(layout.plots.every((width) => Math.abs(width - plot) <= 0.5), "Charts differ in size");
+        check(layout.strips.every((width) => Math.abs(width - 2 * plot) <= 1), "Strips must span two chart widths");
+        check(layout.stripDots.every((ratio) => ratio >= Math.min(...layout.chartDots) && ratio <= Math.max(...layout.chartDots)),
+          "Strip dots must match the charts' dot scale");
+        check(layout.horizontalOverflow <= 1, "Horizontal overflow");
+        check(layout.arrows.length === layout.arrowTargets.length &&
+          layout.arrows.every(({ start }, i) => start >= layout.arrowTargets[i][0] && start <= layout.arrowTargets[i][1]),
+          "Arrows must start beneath each chart of the last row");
+        if (layout.stacked) {
+          const [left, right, top] = layout.upperStrip;
+          check(layout.arrows.every(({ end }) => end >= left && end <= right), "Arrows must land on the upper strip");
+          check(Math.abs(top - layout.arrowBottom) <= 2, "Upper strip must meet the arrow ends");
+        }
+        if (viewport.width > 650 && viewport.width <= viewport.height) {
+          check(layout.verticalOverflow <= 1, "Vertical overflow");
+          check(Math.abs(layout.footerGap) <= 2, "Tools/footer gap");
+        }
+      }
+      // Reported together so one run shows every affected viewport.
+      assert.deepEqual(failures, []);
+    });
+  });
+
   test(`${name}: homepage layout and dropdown caret render at desktop and mobile widths`, async () => {
     for (const viewport of [{ width: 2373, height: 1152 }, { width: 2048, height: 1040 }, { width: 1920, height: 1080 }, { width: 1755, height: 1024 }, { width: 1498, height: 768 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }, { width: 1224, height: 714 }, { width: 1175, height: 606 }, { width: 390, height: 844 }]) {
       await withPage(name, viewport, async (page) => {
@@ -619,6 +897,16 @@ for (const name of ["chromium", "firefox"]) {
               chartRowWidth: document.querySelector(".navy-disciplines")?.getBoundingClientRect().width || 0,
               headingGap: home.querySelector(".navy-disciplines").getBoundingClientRect().top -
                 home.querySelector(".navy-home-head").getBoundingClientRect().bottom,
+              titleTopGap: heading.getBoundingClientRect().top -
+                home.getBoundingClientRect().top,
+              titleBottomGap: home.querySelector(".navy-disciplines").getBoundingClientRect().top -
+                home.querySelector(".navy-home-motto").getBoundingClientRect().bottom,
+              cardEmptySpace: (() => {
+                const card = home.querySelector(".navy-discipline");
+                const bounds = card.getBoundingClientRect();
+                return (card.querySelector(".navy-chart").getBoundingClientRect().top - bounds.top +
+                  bounds.bottom - card.querySelector("p").getBoundingClientRect().bottom) / bounds.height;
+              })(),
               foundationGap: home.querySelector(".navy-explore").getBoundingClientRect().top -
                 home.querySelector(".navy-foundation").getBoundingClientRect().bottom,
               remainingSpace: document.querySelector("#quarto-document-content").getBoundingClientRect().bottom -
@@ -627,6 +915,12 @@ for (const name of ["chromium", "firefox"]) {
               footerGap: document.querySelector(".nav-footer").getBoundingClientRect().top -
                 home.querySelector(".navy-tools").getBoundingClientRect().bottom,
               footerBottom: document.querySelector(".nav-footer").getBoundingClientRect().bottom,
+              verticalSections: [...home.children].map((element) => ({
+                className: element.className,
+                height: element.getBoundingClientRect().height,
+                marginTop: getComputedStyle(element).marginTop,
+                marginBottom: getComputedStyle(element).marginBottom,
+              })),
               chartWidth: home.querySelector(".navy-chart").getBoundingClientRect().width,
               cardWidth: home.querySelector(".navy-discipline").getBoundingClientRect().width,
               caret: { top: caret.borderTopWidth, right: caret.borderRightStyle, bottom: caret.borderBottomStyle,
@@ -660,6 +954,10 @@ for (const name of ["chromium", "firefox"]) {
             assert.ok(layout.headingGap <= 33, `${path}: excess space above the chart row`);
             assert.ok(layout.foundationGap <= 29, `${path}: excess space below Data Engineering`);
             assert.ok(layout.remainingSpace <= 2, `${path}: unused space below the homepage`);
+            assert.ok(layout.titleTopGap >= 12 && layout.titleBottomGap >= 12,
+              `${path}: title needs breathing room above and below`);
+            assert.ok(layout.cardEmptySpace <= .3,
+              `${path}: cards should not absorb the available vertical space`);
           }
           if (viewport.width === 1224) {
             assert.ok(layout.verticalOverflow <= 1, `${path}: homepage overflows a short desktop viewport by ${layout.verticalOverflow}px`);
@@ -667,7 +965,7 @@ for (const name of ["chromium", "firefox"]) {
           if ([1280, 1366, 2048].includes(viewport.width)) {
             assert.ok(Math.abs(layout.footerGap) <= 2, `${path}: Tools/footer gap is ${layout.footerGap}px`);
             assert.ok(layout.footerBottom <= viewport.height + 1,
-              `${path}: footer extends ${layout.footerBottom - viewport.height}px below the viewport`);
+              `${path} at ${viewport.width}×${viewport.height}: footer extends ${layout.footerBottom - viewport.height}px below the viewport; sections: ${JSON.stringify(layout.verticalSections)}`);
           }
           if (viewport.width === 2373) {
             assert.ok(layout.chartWidth > layout.cardWidth * 0.7,
@@ -824,6 +1122,55 @@ test("schema-49 Demos and Studies cards follow the catalogue and link without ne
   });
 });
 
+for (const name of ["chromium", "firefox"]) {
+  test(`${name}: integrated catalogue applications retain their controls and navigation`, async () => {
+    await withPage(name, { width: 1100, height: 900 }, async (page) => {
+      async function application(route) {
+        const response = await page.goto(`${origin}${route}`, { waitUntil: "load" });
+        assert.equal(response.status(), 200);
+        const frame = page.frameLocator(".atlas-application-frame");
+        await frame.locator("body").waitFor();
+        return frame;
+      }
+
+      let frame = await application("/demos/compose-generator/");
+      await frame.getByRole("spinbutton", { name: "Host port" }).fill("8091");
+      await frame.getByRole("spinbutton", { name: "Host port" }).dispatchEvent("input");
+      await frame.getByText("Local URL · http://127.0.0.1:8091/report.csv").waitFor();
+      assert.match(await frame.locator("body").innerText(), /127\.0\.0\.1:8091:8000/);
+      await frame.getByRole("button", { name: "Reset" }).click();
+      assert.equal(await frame.getByRole("spinbutton", { name: "Host port" }).inputValue(), "8080");
+      assert.equal(await frame.getByRole("link", { name: "Docker Compose in the Atlas" }).getAttribute("href"),
+        `${origin}/data-atlas/docker_compose/`);
+
+      frame = await application("/demos/directional-flows/");
+      const arrivals = await frame.locator("table").innerText();
+      await frame.getByLabel("Direction").selectOption({ label: "Departures" });
+      assert.notEqual(await frame.locator("table").innerText(), arrivals);
+      await frame.getByRole("button", { name: "Reset" }).click();
+      assert.equal(await frame.locator("table").innerText(), arrivals);
+      assert.equal(await frame.getByRole("link", { name: "Flow maps in the Atlas" }).getAttribute("href"),
+        `${origin}/data-atlas/flow_maps/`);
+
+      frame = await application("/demos/commuting-map/");
+      await frame.locator("#country").selectOption({ label: "Belgium" });
+      const filtered = await frame.getByRole("button", { name: "Arlon 18,010" }).count();
+      assert.equal(filtered, 1);
+      await frame.getByRole("button", { name: "Canvas 2D" }).click();
+      assert.equal(await frame.locator("#country").inputValue(), "BE");
+      await frame.getByRole("button", { name: "Reset" }).click();
+      assert.equal(await frame.locator("#country").inputValue(), "");
+
+      frame = await application("/demos/sqlrooms/");
+      await frame.getByLabel("Canton").selectOption({ label: "Capellen" });
+      await frame.getByRole("button", { name: "Bookmark view" }).click();
+      await frame.getByRole("button", { name: "Reset" }).click();
+      await frame.getByRole("button", { name: "Restore" }).click();
+      assert.equal(await frame.getByLabel("Canton").inputValue(), "Capellen");
+    });
+  });
+}
+
 test("private evaluation demos are not publicly reachable or listed", async (t) => {
   const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
   const privateDemos = catalog.demo_pages.filter((page) => page.publication_status === "private_evaluation");
@@ -892,13 +1239,16 @@ test("editable examples distinguish syntax before and after editing", async () =
   });
 });
 
-test("the DuckDB registration listing highlights JavaScript edits", async () => {
+test("firefox: the DuckDB registration listing highlights JavaScript edits", async () => {
   await withPage("firefox", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/duckdb/#code-duckdb-registration");
     const snippet = page.locator("#code-duckdb-registration");
     await snippet.locator("textarea.atlas-code-editor").fill("const label = 'example';");
-    await snippet.locator(".atlas-editor-highlight .hljs-keyword").waitFor();
-    await snippet.locator(".atlas-editor-highlight .hljs-string").waitFor();
+    await page.waitForFunction(() => {
+      const highlight = document.querySelector("#code-duckdb-registration .atlas-editor-highlight");
+      return highlight?.querySelector(".hljs-keyword")?.textContent === "const" &&
+        highlight.querySelector(".hljs-string")?.textContent === "'example'";
+    });
   });
 });
 
@@ -1270,6 +1620,10 @@ for (const name of ["chromium", "firefox"]) {
   });
 
   test(`${name}: direct topic, automatic orientation and rapid navigation`, async () => {
+    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const nextId = catalog.reading_order[catalog.reading_order.indexOf("python-overview") + 1];
+    const nextTopic = atlasPages(catalog).find((topic) => topic.id === nextId);
+    assert.ok(nextTopic?.path, "Python overview must have a following catalogue graphic");
     await withPage(name, { width: 1600, height: 900 }, async (page) => {
       await open(page, "/data-atlas/python-overview/");
       for (const [width, height, layout, path] of [
@@ -1289,9 +1643,9 @@ for (const name of ["chromium", "firefox"]) {
         });
       }
       await page.locator("#next").click();
-      await page.waitForURL("**/data-atlas/python_basics/**");
+      await page.waitForURL(`**/data-atlas/${nextId}/**`);
       await page.setViewportSize({ width: 1600, height: 900 });
-      await graphic(page, "python_basics", "original", "/tools-graphs/python_basics.svg");
+      await graphic(page, nextId, "original", `/${nextTopic.path}`);
       await page.locator("#prev").click();
       await page.waitForURL("**/data-atlas/python-overview/**");
       await graphic(page, "python-overview", "original", "/tools-graphs/python-overview.svg");
@@ -1369,6 +1723,9 @@ for (const name of ["chromium", "firefox"]) {
     test(`${name}: ${label} sidebar and main menu`, async () => {
       await withPage(name, viewport, async (page) => {
         await open(page, "/data-atlas/python-overview/");
+        await page.waitForLoadState("networkidle");
+        const consent = page.locator("#termsfeed-com---nb");
+        if (await consent.isVisible()) await consent.locator(".cc-nb-reject").click();
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1),
           `${label} layout must not overflow the viewport`);
         if (label === "mobile") await page.locator("#menu").click();

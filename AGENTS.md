@@ -41,8 +41,26 @@ Use CSS, not JavaScript, for presentation that CSS can handle directly, includin
 ### Decide what needs rendering
 
 - During implementation, batch related corrections and use source checks and focused tests against applicable existing output. Never render for each test or correction, or just to satisfy a prerequisite. A preview of older files cannot verify new changes; defer those checks until the single consolidated render after implementation is complete.
+- Iterate on presentation defects (CSS, layout, client-side scripts) in the browser, not through the validator. Start with the fastest check that can confirm the reported issue and fix failures before running broader checks. Measure at the reported viewport, neighbouring sizes and relevant breakpoints. Report measurements, and screenshots when useful, to the owner within minutes. Run the consolidated validator only once the owner-visible issue is resolved in that loop. Publication, SEO and IndexNow checks cannot be affected by presentation-only changes and are no reason to rerun it.
 - Documentation-only or validation-only changes require only affected checks. For shared browser workflow changes, run `node --test atlas\browser-regression_test.js` once against the existing rendered website; the suite automatically ensures the static preview and verifies its routes and module MIME. Add focused workflow tests as needed. Do not separately duplicate coverage in a combined rendered update.
 - Before a full render, confirm all requested implementation tasks are complete, no known corrections remain, feasible pre-render checks passed and full validation is necessary without a valid success for the same implementation. One component is not a completed request. Review affected changes for shared mechanisms, justified dimensions, redundant code, CSS conflicts, accessibility, responsive behaviour, authoritative data and regressions.
+
+### Development checks
+
+Use `atlas\dev-check.mjs` for feedback in seconds or minutes during development. It never renders. Browser groups (`home`, `navigation`, `sharing`, `demos`, `examples`, `execution`) run in Chromium by default against the existing preview. Edited CSS and JavaScript are served live from source through `.atlas-dev/live-sources.json`, so the page contains the actual modifications without a render. Changes the manifest cannot map (Quarto sources, templates, catalogue, generators) need the final render.
+
+```powershell
+node atlas\dev-check.mjs --list
+node atlas\dev-check.mjs browser:home --grep "share one scale"
+node atlas\dev-check.mjs --since-render
+node atlas\dev-check.mjs browser:home --browsers chromium,firefox
+```
+
+Select checks by the change: start with one test via `--grep`, widen to its group, then other affected groups. `--since-render` and `--changed <paths>` derive the selection from `atlas\validation-plan.js`. Run unit, publication, SEO, IndexNow and Atlas example checks only when their inputs change. The validator re-records the live-source manifest after each render; otherwise run `node atlas\live-sources.mjs record`.
+
+### Final validation
+
+The validator runs one consolidated pass: unit and IndexNow tests, directories, render, live-source manifest, IndexNow preview, menus, publication tests, preview server and Chromium and Firefox browser suites. Independent steps continue after unrelated failures; dependants of a failed step are reported as skipped. It prints a table of passes, failures, skipped steps and durations and exits non-zero if any required step did not pass. After a failure, fix the cause and rerun with `--reuse`: it reuses the previous render when no render input changed and reruns only failed or affected steps and browser groups. State is kept in `.atlas-dev/`.
 
 ### Run and report
 
@@ -58,6 +76,7 @@ Run the consolidated validator once, explicitly disabling repository Git diagnos
 $env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute
 ```
 
+Rerun after a fix with `$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute --reuse`.
 The static server serves the current `_site` files directly, so it needs no restart or republishing step after a render. Once the completed update is available at the stable preview, send this notice with the preview link, what to try and any outstanding checks; do not wait for browser checks. Never announce readiness during replacement. Let the automated checks finish and check uncovered routes and behaviours only.
 
 ```text

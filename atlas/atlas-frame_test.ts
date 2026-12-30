@@ -840,7 +840,8 @@ Deno.test("example interpretations and Go further resources are rendered directl
       if (!source) throw new Error(`Missing reader function ${name}`);
       return source;
     }).join("\n");
-  const render = new Function(`
+  const { referenceLanguagesFor, renderReferenceAlternatives } = await import("./runtime/atlas-reference-links.js");
+  const render = new Function("referenceLanguagesFor", "renderReferenceAlternatives", `
     const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
     const technologies = ["Python", "SQL"];
@@ -894,7 +895,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const stepMap = new Map(), sectionOwners = new Map(), projectNav = () => "", sampleUrl = path => path.startsWith("sample_data/") ? "/" + path : path;
     ${functions}
     return { examples, references, documentation, furtherCards, renderTopic };
-  `)() as {
+  `)(referenceLanguagesFor, renderReferenceAlternatives) as {
     examples: (topic: object, index: number, excluded: Set<string>, examplesById: Map<string, object>,
       exampleIndices: Map<string, number>) => string;
     references: (topic: object, direct?: boolean) => string;

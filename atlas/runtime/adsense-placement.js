@@ -75,10 +75,23 @@
   if (!frame) {
     const place = () => {
       if (!targetingAllowed()) return;
+      const home = document.body.classList.contains("home-landing");
+      // AdSense can reserve a blank iframe without reporting an unfilled slot on loopback.
+      if (home && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) return;
       const placement = createPlacement(document);
       const footer = document.querySelector("body > footer.footer");
       if (footer) footer.before(placement);
       else document.body.append(placement);
+      if (home) {
+        const updateHomeAdSpace = () => {
+          const style = getComputedStyle(placement);
+          const space = style.display === "none" ? 0 : placement.getBoundingClientRect().height +
+            parseFloat(style.marginBlockStart) + parseFloat(style.marginBlockEnd);
+          document.body.style.setProperty("--home-ad-space", `${space}px`);
+        };
+        updateHomeAdSpace();
+        new ResizeObserver(updateHomeAdSpace).observe(placement, { box: "border-box" });
+      }
       request(window);
     };
     if (document.readyState === "loading") {

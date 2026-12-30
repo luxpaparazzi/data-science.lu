@@ -2,13 +2,18 @@ const source = await Deno.readTextFile("atlas/runtime/adsense-placement.js");
 
 class Element {
   className = "";
-  style: Record<string, string> = {};
+  classList = { contains: (name: string) => this.className.split(" ").includes(name) };
+  style = {
+    display: "",
+    setProperty: (_name: string, _value: string) => {},
+  };
   attributes: Record<string, string> = {};
   children: Element[] = [];
   afterNodes: Element[] = [];
   listeners: Record<string, () => void> = {};
   constructor(public tagName: string) {}
   setAttribute(name: string, value: string) { this.attributes[name] = value; }
+  getBoundingClientRect() { return { height: 0 }; }
   append(node: Element) { this.children.push(node); }
   after(node: Element) { this.afterNodes.push(node); }
   addEventListener(name: string, listener: () => void) { this.listeners[name] = listener; }
@@ -60,10 +65,11 @@ Deno.test("an advertising script that finishes after consent withdrawal does not
 
 for (const pageClass of ["home-landing", "population-study-page"]) Deno.test(`${pageClass} places its ad before the footer after the document is ready`, () => {
   const body = new Element("BODY");
+  body.className = pageClass;
   const placements: Element[] = [];
   const listeners: Record<string, () => void> = {};
   const doc = {
-    body: Object.assign(body, { classList: { contains: (name: string) => name === pageClass } }),
+    body,
     documentElement: { lang: "en" }, readyState: "loading",
     cookie: `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: true }))}`,
     createElement: (tag: string) => new Element(tag.toUpperCase()),
@@ -74,8 +80,12 @@ for (const pageClass of ["home-landing", "population-study-page"]) Deno.test(`${
   };
   const win: { adsbygoogle?: object[] } = {};
   const adCount = () => win.adsbygoogle?.length ?? 0;
-  new Function("document", "window", "location", "queueMicrotask", source)(
-    doc, win, { reload() {} }, queueMicrotask,
+  const getComputedStyle = () => ({ display: "block", marginBlockStart: "0px", marginBlockEnd: "0px" });
+  class ResizeObserver {
+    observe() {}
+  }
+  new Function("document", "window", "location", "queueMicrotask", "getComputedStyle", "ResizeObserver", source)(
+    doc, win, { hostname: "www.data-science.lu", reload() {} }, queueMicrotask, getComputedStyle, ResizeObserver,
   );
   if (placements.length || adCount()) throw new Error("The ad must wait for the footer");
   doc.cookie = `cookie_consent_level=${encodeURIComponent(JSON.stringify({ targeting: false }))}`;

@@ -114,8 +114,9 @@
       layer.dataset.observation = String(index);
       const point = points[plot][index];
       const radius = Number(point.getAttribute("r")) / 0.91;
+      // Strips span two chart widths (164 units each), so chart ring offsets scale by width / 328.
       const sizes = plot >= diagrams.length
-        ? (svg.getBoundingClientRect().width < 96 ? [3.95, 2.95, 1.85] : [4.6, 3.6, 2.5])
+        ? [4.6, 2.6, 0.5].map((offset) => radius + offset * svg.getBoundingClientRect().width / 328)
         : [radius + 4.6, radius + 2.6, radius + 0.5];
       const colors = [plot < diagrams.length ? "#081e32" : "#103752", "#fff", "#efa51b"];
       for (const [size, color] of sizes.map((size, position) => [size, colors[position]])) {
@@ -130,23 +131,29 @@
     strips.forEach((svg, strip) => {
       const { width, height } = svg.getBoundingClientRect();
       if (!width || !height) return;
-      const radius = Math.max(0.94, 2.15 * Math.min(width / 214, height / 30));
+      // Dots and rows scale with the strip, matching the charts' dot-to-width ratio.
+      const radius = 2.15 * width / 214;
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
       points[diagrams.length + strip].forEach((point, index) => {
         const [x, y] = beforeCoordinates[index];
         point.setAttribute("cx", strip ? (Math.floor(index / 3) + 0.5) * width / 32 : x * width);
-        point.setAttribute("cy", strip ? height / 2 + (index % 3 - 1) * Math.min(6.7, height * 0.215) : y * height);
+        point.setAttribute("cy", strip ? height / 2 + (index % 3 - 1) * height * 0.215 : y * height);
         point.setAttribute("r", radius);
       });
     });
+    const stacked = getComputedStyle(foundation).gridTemplateColumns.split(" ").length === 1;
+    const upper = strips[0].getBoundingClientRect();
     for (const svg of feeds) {
-      const { width: w, height: h } = svg.getBoundingClientRect();
+      const { left, width: w, height: h } = svg.getBoundingClientRect();
       if (!(w && h)) continue;
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
       const ends = svg.classList.contains("small") ? [.245, .755] : [.125, .375, .625, .875];
       const dots = svg.querySelectorAll("circle");
       svg.querySelectorAll("path").forEach((path, i) => {
-        const x = ends[i] * w, end = w / 2 + (ends[i] - .5) * w * .45;
+        // Stacked layouts land arrows on the upper strip; side-by-side layouts converge on the text.
+        const x = ends[i] * w, end = stacked
+          ? upper.left - left + upper.width / 2 + (ends[i] - .5) * upper.width * .9
+          : w / 2 + (ends[i] - .5) * w * .45;
         path.setAttribute("d", `M${x} 1 C${x} ${h * .55} ${end} ${h * .3} ${end} ${h - 2}`);
         dots[2 * i].setAttribute("cx", x);
         dots[2 * i + 1].setAttribute("cx", end);
@@ -161,7 +168,8 @@
   }
   adjustEngineering();
   if ("ResizeObserver" in window) {
-    new ResizeObserver(adjustEngineering).observe(foundation);
+    const observer = new ResizeObserver(adjustEngineering);
+    [foundation, ...strips, ...feeds].forEach((item) => observer.observe(item));
   } else {
     window.addEventListener("resize", adjustEngineering);
   }

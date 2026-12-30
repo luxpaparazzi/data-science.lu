@@ -747,10 +747,6 @@ for (const name of ["split-view.js", "split-view.css", "example-groups.js", "atl
   await Deno.copyFile(`atlas/runtime/${name}`, `_site/assets/data_atlas/${name}`);
 }
 const suppliedCss = await Deno.readTextFile("assets/data_atlas/atlas-reader.css");
-const suppliedReaderHtml = await Deno.readTextFile("assets/data_atlas/index.html");
-const galleryTemplate = suppliedReaderHtml.match(/<template id="atlas-plot-template">[\s\S]*?<\/template>/)?.[0];
-if (!galleryTemplate) throw new Error("Missing supplied plot gallery template");
-await Deno.writeTextFile("_site/assets/atlas-plot-template.html", galleryTemplate);
 const implementationStart = suppliedCss.indexOf("#content .implementationUnit{");
 const furtherStart = suppliedCss.indexOf("/* Further Reading.", implementationStart);
 const wearableStart = suppliedCss.indexOf("/* Wearables:", furtherStart);
@@ -957,7 +953,8 @@ sitemap = sitemap.replace(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g, (entry,
 if (!sitemap.includes(`<loc>${site}${atlas}</loc>`)) {
   sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${atlas}</loc></url>\n</urlset>`);
 }
-for (const page of [selfServiceDemo]) {
+for (const page of directoryRecords) {
+  await Deno.stat(`_site${page.public_path}index.html`);
   if (!sitemap.includes(`<loc>${site}${page.public_path}</loc>`)) {
     sitemap = sitemap.replace("</urlset>", `  <url><loc>${site}${page.public_path}</loc></url>\n</urlset>`);
   }

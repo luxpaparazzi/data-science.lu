@@ -13,8 +13,6 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
     await Deno.copyFile(new URL("../assets/data_atlas/atlas-reader.css", import.meta.url),
       `${root}/assets/data_atlas/atlas-reader.css`);
-    await Deno.copyFile(new URL("../assets/data_atlas/index.html", import.meta.url),
-      `${root}/assets/data_atlas/index.html`);
     const source = JSON.parse(await Deno.readTextFile(catalog));
     const populationDemo = source.demo_pages.find((page: { id: string }) => page.id === "luxembourg_population");
     if (!populationDemo) throw new Error("Missing Luxembourg population demo fixture");

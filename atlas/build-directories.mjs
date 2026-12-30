@@ -1,5 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 
@@ -9,6 +9,31 @@ const directoryGroups = [
   { name: "demos", collection: "demo_pages" },
   { name: "studies", collection: "study_pages" },
 ];
+const applicationMarker = "<!-- Generated Atlas application mount; maintained by atlas/build-directories.mjs. -->";
+
+export function renderApplicationMount(page, routes) {
+  const title = requiredString(page.seo?.display_title, page.id, "seo.display_title");
+  const description = requiredString(page.seo?.description, page.id, "seo.description");
+  const canonical = requiredString(page.seo?.canonical_url, page.id, "seo.canonical_url");
+  return `---
+title: ${JSON.stringify(title)}
+pagetitle: ${JSON.stringify(page.seo.title)}
+description: ${JSON.stringify(description)}
+canonical-url: ${JSON.stringify(canonical)}
+page-layout: full
+toc: false
+body-classes: atlas-application-page
+---
+
+${applicationMarker}
+
+\`\`\`{=html}
+<link rel="stylesheet" href="/assets/atlas-application-frame.css">
+<iframe class="atlas-application-frame" title="${escapeHtml(title)}" data-source="${escapeHtml(`/assets/data_atlas/${page.source_path}`)}" data-routes="${escapeHtml(JSON.stringify(routes))}"></iframe>
+<script type="module" src="/assets/atlas-application-frame.js"></script>
+\`\`\`
+`;
+}
 
 function requiredString(value, id, field) {
   if (typeof value !== "string" || !value.trim()) {
@@ -223,4 +248,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (readFileSync(path, "utf8") !== content) writeFileSync(path, content);
   }
   if (output.config !== config) writeFileSync("_quarto.yml", output.config);
+  const publicPages = [...atlas.demo_pages, ...atlas.study_pages]
+    .filter((page) => page.publication_status !== "private_evaluation");
+  const routes = publicPages.map(({ source_path, public_path }) => ({ source_path, public_path }));
+  for (const page of publicPages) {
+    const path = `.${page.public_path}index.qmd`;
+    const existing = existsSync(path) ? readFileSync(path, "utf8") : null;
+    if (existing !== null && !existing.includes(applicationMarker)) continue;
+    const content = renderApplicationMount(page, routes);
+    if (existing !== content) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, content);
+    }
+  }
 }

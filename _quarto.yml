@@ -21,6 +21,8 @@ project:
     - assets/home-machine-learning.svg
     - assets/home-feeds.svg
     - assets/home-visualisations.js
+    - assets/atlas-application-frame.js
+    - assets/atlas-application-frame.css
     - assets/home-data-wave.svg
     - assets/home-icons.svg
     - assets/flag-en.svg

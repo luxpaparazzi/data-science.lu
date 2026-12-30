@@ -32,7 +32,7 @@ Deno.test("the validator accepts its explicit no-execute option without starting
   try {
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
     await Deno.writeTextFile(`${root}/assets/data_atlas/SITEBUILDER.md`, "guide");
-    for (const args of [[], ["--no-execute"], ["--invalid"]]) {
+    for (const args of [[], ["--no-execute"], ["--no-execute", "--reuse"], ["--invalid"]]) {
       const result = await new Deno.Command(Deno.execPath(), {
         args: ["run", "--quiet", "--allow-read", "--allow-env",
           new URL("./validate-site.ts", import.meta.url).href, ...args],
@@ -41,7 +41,7 @@ Deno.test("the validator accepts its explicit no-execute option without starting
       }).output();
       const stderr = new TextDecoder().decode(result.stderr);
       const expected = args[0] === "--invalid"
-        ? "Usage: quarto run atlas/validate-site.ts [--no-execute]"
+        ? "Usage: quarto run atlas/validate-site.ts [--no-execute] [--reuse]"
         : "ATLAS_VALIDATE_PROGRESS_SECONDS must be a positive number of seconds";
       if (result.success || !stderr.includes(expected)) {
         throw new Error(`Unexpected validator result for ${args}: ${stderr}`);

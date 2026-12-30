@@ -85,6 +85,10 @@ After rendering:
   The former supplier-reader URL redirects known topic bookmarks to their
   direct Atlas pages, preserving queries and fragments. Unknown fragments fall
   back to the Atlas overview; supplier reader and design-review files stay private.
+  Keep the supplied root index.html in the checkout for plot-gallery template
+  extraction, and keep public demo, study, browser lab and report HTML needed
+  at runtime. Ignore offline blog, comparison and private preview HTML; do not
+  ignore the supplier tree's HTML wholesale.
   It publishes the catalogue demo pages and keeps Luxembourg Population as the
   only public study. The retired Smart Building route redirects to the current
   Home Assistant topic; it is excluded from generated listings, feeds and sitemap.
@@ -174,10 +178,23 @@ browser test.
 
 ### Validation
 
+During development, use fast checks that never render:
+`node atlas\dev-check.mjs --list` shows the checks and browser groups;
+`node atlas\dev-check.mjs browser:home --grep "<test name>"` runs one browser
+test in Chromium within seconds, serving edited CSS and JavaScript live from
+source; `--since-render` selects the checks affected by files edited since the
+last render.
+
 Run `$env:ATLAS_VALIDATE_NO_GIT='1'; quarto run atlas\validate-site.ts --no-execute`
-when rendered output or site behavior changes. It performs the consolidated
-render and tests and starts or reuses the static preview. See `AGENTS.md` for
-the validation workflow.
+once when the implementation is complete. It performs the consolidated render
+and tests, starts or reuses the static preview, continues independent steps
+after a failure and prints a summary with durations. After fixing a failure,
+add `--reuse` to reuse the render and rerun only failed or affected steps.
+See `AGENTS.md` for the validation workflow.
+
+The loopback homepage omits the live ad slot: AdSense can reserve space there
+without serving an ad. The browser suite tests the consent-gated slot separately
+with a simulated fill. Production ad placement is unchanged.
 
 6. Images and small updates
 ---------------------------

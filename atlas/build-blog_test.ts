@@ -1,4 +1,5 @@
 import { atlasDisplayTitle, catalogTopics, editorialDates } from "./catalog-topics.ts";
+import { CATALOGUE_PATH } from "./catalogue.js";
 
 const generator = new URL("./build-blog.ts", import.meta.url);
 
@@ -76,7 +77,7 @@ Deno.test("Atlas blog entries use selected statuses and editorial excerpts", asy
   try {
     const differentStatus = topic("relabelled", null);
     differentStatus.editorial.blog_status = "updated";
-    await write("assets/data_atlas/infographics.json", JSON.stringify({
+    await write(CATALOGUE_PATH, JSON.stringify({
       blog_policy: { include_statuses: ["new", "updated"], card: {
         fields: ["blog_category", "sitemap_lastmod", "seo.display_title", "editorial.blog_excerpt"],
         max_keywords: 0, max_hashtags: 0, show_image: false, show_status: false,

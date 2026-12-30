@@ -2,9 +2,10 @@ import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { atlasBreadcrumb, normalizeAtlasSearch, renderAtlasDirectoryLink, renderAtlasNavigation } from "./atlas-navigation.js";
 import { mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { buildAtlasPages, exampleTechnologies, galleryIndexPages } from "./build-atlas-pages.ts";
+import { CATALOGUE_PATH, CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
 Deno.test("gallery data retains all plot examples and their owning pages", async () => {
-  const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const source = await readCatalogue();
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog } = mergeAtlasDeltas(source, deltas);
   const pages = createStaticAtlasRenderer(catalog).pages;
@@ -20,7 +21,7 @@ Deno.test("gallery data retains all plot examples and their owning pages", async
 });
 
 Deno.test("Atlas display choices use example section technologies", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const technologies = exampleTechnologies(catalog.sections, createStaticAtlasRenderer(catalog).pages);
   if (technologies.includes("Publishing") || !technologies.includes("Shell")) {
     throw new Error(`Unexpected Atlas display technologies: ${technologies.join(", ")}`);
@@ -147,7 +148,7 @@ Deno.test("topic search displays the authored title without changing navigation 
 });
 
 Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const renderer = createStaticAtlasRenderer(catalog);
   const navigation = {
     chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
@@ -178,7 +179,7 @@ Deno.test("Data Disciplines and Tools have aligned sidebar headings", async () =
 });
 
 Deno.test("project sidebar follows the catalogue project order after history", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const pages = createStaticAtlasRenderer(catalog).pages;
   const navigation = {
     project_order: catalog.project_order,
@@ -203,7 +204,7 @@ Deno.test("project sidebar follows the catalogue project order after history", a
 });
 
 Deno.test("Atlas navigation gives v243 topics one home and groups the chapters", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const renderer = createStaticAtlasRenderer(catalog);
   const navigation = {
     chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
@@ -228,6 +229,38 @@ Deno.test("Atlas navigation gives v243 topics one home and groups the chapters",
   const breadcrumb = atlasBreadcrumb(navigation, "time_series_forecasting");
   if (!breadcrumb.some((item: { name: string }) => item.name === "Forecasting methods")) {
     throw new Error("The time-series breadcrumb must include its section");
+  }
+});
+
+Deno.test("every catalogue Tools cluster child has one labelled sidebar home", async () => {
+  const catalog = await readCatalogue();
+  const renderer = createStaticAtlasRenderer(catalog);
+  const navigation = {
+    tools_navigation: catalog.tools_navigation ?? [],
+    project_order: catalog.project_order ?? [],
+    chapters: catalog.chapters.map((chapter: { groups?: unknown[] }) => ({ ...chapter, groups: chapter.groups ?? [] })),
+    pages: renderer.pages.map((page: { id: string; name: string; menu_title?: string; c?: { id: string }; g?: { landing: string };
+      gap?: { topics?: { id: string; title: string }[] }; study_topics?: { id: string; title: string }[] }) => ({
+      id: page.id, name: page.name, menu_title: page.menu_title, chapter: page.c?.id, group: page.g?.landing, gap: Boolean(page.gap),
+      fragments: [...(page.study_topics ?? []), ...(page.gap?.topics ?? [])],
+    })),
+  };
+  const clusters: { landing: string; children: { id: string; label: string }[] }[] = catalog.tools_navigation ?? [];
+  if (!clusters.length) throw new Error("The catalogue supplies no tools_navigation");
+  const escapeLabel = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  for (const cluster of clusters) {
+    const activeId = cluster.children.at(-1)!.id;
+    const html = renderAtlasNavigation(navigation, activeId, new Set());
+    if (!html.includes(`data-tree-group="tools-${cluster.landing}" open`)) {
+      throw new Error(`Tools cluster ${cluster.landing} must open for ${activeId}`);
+    }
+    for (const child of cluster.children) {
+      const links = [...html.matchAll(new RegExp(`data-nav-id="${child.id}"[^>]*>([^<]*)</a>`, "g"))];
+      if (links.length !== 1 || links[0][1] !== escapeLabel(child.label)) {
+        throw new Error(`Tools child ${cluster.landing}/${child.id} needs one link labelled "${child.label}": ${
+          JSON.stringify(links.map((link) => link[1]))}`);
+      }
+    }
   }
 });
 
@@ -358,10 +391,10 @@ Deno.test("prototype contains five direct, unpublished static topic pages", asyn
     });
     const result = await command.output();
     if (!result.success) throw new Error(new TextDecoder().decode(result.stderr));
-    const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+    const source = await readCatalogue();
     const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
     const { catalog } = mergeAtlasDeltas(source, deltas);
-    catalog.url = "http://127.0.0.1:18766/assets/data_atlas/infographics.json";
+    catalog.url = `http://127.0.0.1:18766/${CATALOGUE_PATH}`;
     const renderer = createStaticAtlasRenderer(catalog);
     const topics = renderer.pages.slice(0, 5);
     const firstHtml = await Deno.readTextFile(`${root}/${topics[0].id}/index.html`);
@@ -487,10 +520,10 @@ Deno.test("prototype generator refuses output inside the repository", async () =
 Deno.test("production publishes every topic as an indexable direct Atlas page", async () => {
     const root = await Deno.makeTempDir({ prefix: "atlas-publication-" });
     try {
-      const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+      const catalog = await readCatalogue();
       const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
       const merged = mergeAtlasDeltas(catalog, deltas).catalog;
-      merged.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+      merged.url = CATALOGUE_PUBLIC_URL;
       const renderer = createStaticAtlasRenderer(merged);
       await Deno.mkdir(`${root}/data-atlas`, { recursive: true });
       await Deno.copyFile("_site/data-atlas/index.html", `${root}/data-atlas/index.html`);

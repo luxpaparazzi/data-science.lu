@@ -6,8 +6,10 @@ import { test } from "node:test";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
 import { buildDirectories, renderApplicationMount } from "./build-directories.mjs";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
+import { CATALOGUE_PATH } from "./catalogue.js";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const readCatalogueSync = (base) => JSON.parse(readFileSync(resolve(base, CATALOGUE_PATH), "utf8"));
 
 test("application mounts retain catalogue routes and escaped metadata", () => {
   const page = {
@@ -25,7 +27,7 @@ test("application mounts retain catalogue routes and escaped metadata", () => {
 });
 
 test("the public catalogue removes private demo destinations without changing the source", () => {
-  const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));
+  const catalog = readCatalogueSync(root);
   const privateDemo = catalog.demo_pages.find((page) => page.publication_status === "private_evaluation");
   assert.ok(privateDemo);
   const result = publicAtlasCatalog(catalog);
@@ -93,7 +95,7 @@ test("directory menus and overview cards share validated catalogue records", () 
   });
 
   test("the catalogue supplies every demo and study to its menus and cards", () => {
-    const catalog = JSON.parse(readFileSync(resolve(root, "assets/data_atlas/infographics.json"), "utf8"));
+    const catalog = readCatalogueSync(root);
     const config = readFileSync(resolve(root, "_quarto.yml"), "utf8");
     const result = buildDirectories(catalog, config,
       (path) => existsSync(resolve(root, "assets/data_atlas", path)), {

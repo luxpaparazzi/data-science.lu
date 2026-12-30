@@ -5,7 +5,7 @@ export const NODE_UNIT_TESTS = [
   "atlas/atlas-catalog-deltas_test.js", "atlas/atlas-share-directory_test.js", "atlas/atlas-share_test.js",
   "atlas/atlas-sql_test.js", "atlas/atlas-shared-data_test.js", "atlas/population-demo_test.js",
   "atlas/validation-process_test.js", "atlas/validation-plan_test.js", "atlas/site-atlas-menu_test.js",
-  "atlas/preview-server_test.js",
+  "atlas/preview-server_test.js", "atlas/catalogue_test.js",
 ];
 
 export const INDEXNOW_TESTS = ["atlas/indexnow/indexnow_test.js"];
@@ -62,6 +62,7 @@ const CHANGE_RULES = [
   [/^atlas\/browser-regression_test\.js$/, BROWSER_GROUPS.map(({ name }) => `browser:${name}`)],
   [/^atlas\/(validation-plan|validation-process|preview-server|preview-validation|live-sources|dev-check)/, ["unit"]],
   [/^atlas\/validate-site\.ts$/, ["publication"]],
+  [/^atlas\/catalogue\.js$/, ["unit", "indexnow", "publication", "menus", "browser:navigation", "browser:examples"]],
   [/^atlas\/indexnow\//, ["indexnow"]],
   [/^atlas\/[^/]*_test\.js$/, ["unit"]],
   [/^(atlas|_translations)\/[^/]*_test\.ts$/, ["publication"]],

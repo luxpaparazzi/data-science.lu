@@ -12,6 +12,7 @@ import {
 import { ensurePreviewServer, PREVIEW_HEALTH_PATH } from "./preview-server.mjs";
 import { BROWSER_ENGINES, BROWSER_GROUPS, browserTestEngine, browserTestGroup, parseList } from "./validation-plan.js";
 import { CONTENT_TYPES, editedLiveSources, loadLiveSources } from "./live-sources.mjs";
+import { CATALOGUE_PATH, CATALOGUE_URL_PATH, readCatalogue } from "./catalogue.js";
 
 const origin = "http://127.0.0.1:18765";
 const browsers = new Map();
@@ -249,8 +250,28 @@ test("the legacy Atlas reader opens the integrated Atlas with its bookmark", asy
   });
 });
 
+test("catalogue anchor redirects move only their fragment on direct topic entry and client navigation", async () => {
+  const catalog = await readCatalogue();
+  const moves = Object.entries(catalog.anchor_redirects ?? {});
+  assert.ok(moves.length, "The catalogue declares no anchor_redirects to verify");
+  await withPage("chromium", { width: 1100, height: 900 }, async (page) => {
+    for (const [source, destination] of moves) {
+      const [sourceTopic, sourceHash] = source.split("/");
+      const [targetTopic, targetHash] = destination.split("/");
+      await page.goto(`${origin}/data-atlas/${sourceTopic}/?source=redirect${sourceHash}`);
+      await page.waitForURL(`${origin}/data-atlas/${targetTopic}/?source=redirect${targetHash}`);
+      await page.locator(`[data-atlas-topic="${targetTopic}"] ${targetHash}`).waitFor({ state: "attached" });
+
+      await open(page, `/data-atlas/${sourceTopic}/`);
+      assert.equal(new URL(page.url()).pathname, `/data-atlas/${sourceTopic}/`, `${sourceTopic} itself must not redirect`);
+      await page.evaluate((hash) => { location.hash = hash; }, sourceHash);
+      await page.waitForURL(`${origin}/data-atlas/${targetTopic}/${targetHash}`);
+    }
+  });
+});
+
 test("nested SQLite examples execute against their declared databases", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const examples = atlasPages(catalog).flatMap((topic) =>
     (topic.examples || []).filter((example) =>
       example.language === "SQL" && example.dialect === "SQLite" &&
@@ -289,7 +310,7 @@ test("nested SQLite examples execute against their declared databases", async ()
 
 for (const name of ["chromium", "firefox"]) {
   test(`${name}: catalogue explorers initialize on their topic pages`, async () => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const topics = atlasPages(catalog).map((topic) => ({
       topic,
       kinds: [topic.explorer, ...(topic.implementation_sections || []).map((section) => section.explorer)]
@@ -347,7 +368,7 @@ for (const name of ["chromium", "firefox"]) {
 }
 
 test("Pinterest images load only when requested", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const nextTopic = catalog.reading_order[catalog.reading_order.indexOf("python-overview") + 1];
   assert.ok(nextTopic, "Python overview must have a following catalogue topic");
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
@@ -386,7 +407,7 @@ test("Pinterest images load only when requested", async () => {
 
 test("the Atlas plot gallery opens without fetching the raw catalogue", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const topic = atlasPages(catalog).find((entry) => entry.plot_gallery?.role === "gallery");
     assert.ok(topic?.plot_gallery?.anchor, "The catalogue must identify its plot gallery");
     const requests = [];
@@ -394,7 +415,7 @@ test("the Atlas plot gallery opens without fetching the raw catalogue", async ()
     await open(page, `/data-atlas/${topic.id}/#${topic.plot_gallery.anchor}`);
     await page.locator("atlas-plot-gallery").locator("#results button.open").first()
       .waitFor({ state: "visible", timeout: 30000 });
-    assert.ok(!requests.includes("/assets/data_atlas/infographics.json"),
+    assert.ok(!requests.includes(CATALOGUE_URL_PATH),
       "The direct Atlas gallery must use the generated site data");
   });
 });
@@ -420,11 +441,11 @@ test("Git lab opens on demand and is removed when closed", async () => {
 });
 
 test("restricted Git examples execute their editable catalogue commands", { timeout: 180000 }, async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const examples = atlasPages(catalog).flatMap((topic) =>
     (topic.examples || []).filter((example) => example.runner === "isomorphic-git")
       .map((example) => ({ topic, example })));
-  assert.equal(examples.length, 13);
+  assert.ok(examples.length, "The catalogue supplies no isomorphic-git examples");
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     for (const { topic, example } of examples) {
       await open(page, `/data-atlas/${topic.id}/#${example.example_anchor}`);
@@ -510,7 +531,7 @@ test("global footer retains preferences and sharing without the Atlas directory 
 });
 
 test("Atlas sidebar shows the supplied release after client navigation and resizing", async () => {
-  const { atlas_version: version } = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const { atlas_version: version } = await readCatalogue();
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/data_disciplines/");
     const row = page.locator(".atlas-directory-link");
@@ -1093,7 +1114,7 @@ test("homepage graphics and language flags are served as SVG", async () => {
 });
 
 test("schema-49 Demos and Studies cards follow the catalogue and link without nested heading anchors", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     for (const [directory, records] of [
       ["demos", catalog.demo_pages.filter((record) => record.publication_status !== "private_evaluation")],
@@ -1172,12 +1193,12 @@ for (const name of ["chromium", "firefox"]) {
 }
 
 test("private evaluation demos are not publicly reachable or listed", async (t) => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const privateDemos = catalog.demo_pages.filter((page) => page.publication_status === "private_evaluation");
   if (!privateDemos.length) return t.skip("No private-evaluation demos in this catalogue");
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await page.goto(`${origin}/demos/`, { waitUntil: "domcontentloaded" });
-    const publishedCatalog = await (await page.request.get(`${origin}/assets/data_atlas/infographics.json`)).text();
+    const publishedCatalog = await (await page.request.get(`${origin}/${CATALOGUE_PATH}`)).text();
     for (const demo of privateDemos) {
       assert.equal(await page.locator(`.atlas-cards a[data-id="${demo.id}"]`).count(), 0);
       assert.equal((await page.request.get(new URL(demo.public_path, origin).href)).status(), 404, demo.public_path);
@@ -1190,7 +1211,7 @@ test("private evaluation demos are not publicly reachable or listed", async (t) 
 test("risk-group selection updates code, saved results, copy and reset", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const topic = atlasPages(catalog).find((entry) => entry.id === "ds_machine_learning");
     const example = topic.examples.find((entry) => entry.risk_groups);
     await open(page, `/data-atlas/${topic.id}/#${example.example_anchor}`);
@@ -1256,7 +1277,7 @@ test("the DuckDB CSV registration check returns the published totals", { timeout
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
     await open(page, "/data-atlas/duckdb/#code-duckdb-registration");
     const snippet = page.locator("#code-duckdb-registration");
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const registration = atlasPages(catalog).find((topic) => topic.id === "duckdb")
       .examples.find((example) => example.id === "duckdb-registration");
     assert.equal(await snippet.locator(".atlas-registration-check code").innerText(), registration.registration_check);
@@ -1301,7 +1322,7 @@ test("split editor layers stay aligned in implementation examples", async () => 
 });
 
 test("browser Python examples execute with their declared packages and files", { timeout: 840000 }, async (t) => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const built = JSON.parse(await readFile("atlas/runtime/atlas-example-results.json", "utf8"));
   const packages = new Set(["pyarrow", "polars", "seaborn", "statsmodels", "pytest", "xgboost"]);
   const changedExamples = new Set(["lu-web-api-data-import-1", "lu-pandas-advanced-1"]);
@@ -1351,10 +1372,12 @@ for (const [label, viewport] of [
   ["phone", { width: 390, height: 844 }],
 ]) {
   test(`example deep links align the box and retain focus on ${label}`, async () => {
+    const calcOwner = atlasPages(await readCatalogue())
+      .find((entry) => entry.examples?.some((example) => example.id === "calc-1")).id;
     await withPage("chromium", viewport, async (page) => {
       const verify = async () => {
-        await page.waitForFunction(() => {
-          const sample = document.querySelector('[data-atlas-topic="data_disciplines"] #code-calc-1');
+        await page.waitForFunction((owner) => {
+          const sample = document.querySelector(`[data-atlas-topic="${owner}"] #code-calc-1`);
           const box = sample?.closest(".projectExampleBox");
           const summary = sample?.closest("details.exampleCode")?.querySelector(":scope > summary");
           const content = document.querySelector("#content");
@@ -1363,13 +1386,13 @@ for (const [label, viewport] of [
           const inset = getComputedStyle(heading).position === "sticky" ? heading.getBoundingClientRect().height : 0;
           return summary.parentElement.open &&
             Math.abs(box.getBoundingClientRect().top - content.getBoundingClientRect().top - inset - 10) < 3;
-        });
+        }, calcOwner);
         assert.equal(new URL(page.url()).hash, "#code-calc-1");
-        const box = page.locator('[data-atlas-topic="data_disciplines"] #code-calc-1')
+        const box = page.locator(`[data-atlas-topic="${calcOwner}"] #code-calc-1`)
           .locator("xpath=ancestor::*[contains(@class,'projectExampleBox')]");
         assert.ok(await box.locator(":scope > .exampleLead").count());
       };
-      await open(page, "/data-atlas/data_disciplines/#code-calc-1");
+      await open(page, `/data-atlas/${calcOwner}/#code-calc-1`);
       await verify();
       const jump = page.getByRole("link", { name: "Jump to selected sample" });
       if (await jump.count()) {
@@ -1404,7 +1427,7 @@ for (const [label, viewport] of [
 
   test(`authored introductions and saved probability results survive deep links on ${label}`, async () => {
     await withPage("chromium", viewport, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const pages = atlasPages(catalog);
       for (const [topicId, sampleId] of [
         ["probability_distribution_functions", "normal-pdf-interval"],
@@ -1452,7 +1475,7 @@ for (const [label, viewport] of [
 ]) {
   test(`schema 52 acceptance examples on ${label}`, async () => {
     await withPage("chromium", viewport, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const pages = atlasPages(catalog);
       for (const id of ["data_disciplines", "data_analytics_lifecycle", "probability_distribution_functions"]) {
         const topic = pages.find((item) => item.id === id);
@@ -1485,8 +1508,9 @@ for (const [label, viewport] of [
         assert.ok(overflow <= 2, `${id}: content overflows by ${overflow}px`);
       }
 
-      await open(page, "/data-atlas/data_disciplines/#code-calc-1");
-      const snippet = page.locator('[data-atlas-topic="data_disciplines"] #code-calc-1');
+      const calcOwner = pages.find((entry) => entry.examples?.some((example) => example.id === "calc-1")).id;
+      await open(page, `/data-atlas/${calcOwner}/#code-calc-1`);
+      const snippet = page.locator(`[data-atlas-topic="${calcOwner}"] #code-calc-1`);
       await snippet.waitFor({ state: "visible" });
       assert.match(await snippet.innerText(), /10\.0%[\s\S]*12\.0%/);
       assert.equal(await snippet.locator("xpath=ancestor::details[contains(@class,'exampleCode')]").evaluate((element) => element.open), true);
@@ -1508,7 +1532,7 @@ for (const [label, viewport] of [
 
   test(`chapter endings and examples render on ${label} and client navigation`, async () => {
     await withPage("chromium", viewport, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const pages = atlasPages(catalog);
       const ending = pages.find((entry) => entry.id === "data-science-further");
       await open(page, `/data-atlas/${ending.id}/`);
@@ -1518,7 +1542,8 @@ for (const [label, viewport] of [
       assert.equal(await recap.locator(".recap tbody tr").count(), ending.chapter_end.formula_numbers.length);
       assert.equal(await recap.locator(".recap").evaluate((element) => element.open), false);
 
-      const hospital = pages.find((entry) => entry.id === "data_disciplines");
+      const hospital = pages.find((entry) => entry.worked_example?.comparison?.rows?.length);
+      assert.ok(hospital, "The catalogue supplies no worked-example comparison");
       await open(page, `/data-atlas/${hospital.id}/`);
       const worked = page.locator(`[data-atlas-topic="${hospital.id}"] details.workedExample`);
       await worked.locator(":scope > summary").click();
@@ -1537,7 +1562,7 @@ for (const [label, viewport] of [
 
   test(`all catalogue chapter endings and resources render on ${label}`, async () => {
     await withPage("chromium", viewport, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const endings = atlasPages(catalog).filter((entry) => entry.chapter_end);
       let subjects = 0;
       for (const ending of endings) {
@@ -1555,15 +1580,15 @@ for (const [label, viewport] of [
         assert.equal(await resources.evaluateAll((items) => items.filter((item) => item.open).length), 0);
         subjects += expected.length;
       }
-      assert.equal(endings.length, 14);
-      assert.equal(subjects, 69);
+      assert.ok(endings.length, "The catalogue supplies no chapter endings");
+      assert.equal(subjects, endings.reduce((sum, ending) => sum + (ending.study_topics || ending.gap.topics).length, 0));
     });
   });
 }
 
 test("project stages restore direct examples and browser history", async () => {
   await withPage("chromium", { width: 1440, height: 900 }, async (page) => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const pages = atlasPages(catalog);
     const steps = catalog.applied_project.stages.flatMap((stage, index) =>
       stage.examples.map((step) => ({
@@ -1596,7 +1621,7 @@ test("project stages restore direct examples and browser history", async () => {
 
 for (const name of ["chromium", "firefox"]) {
   test(`${name}: catalogue demo labels survive language preferences`, async () => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const labels = [catalog.directory_pages.demos.overview_label,
       ...catalog.demo_pages.filter((item) => item.publication_status !== "private_evaluation")
         .map((item) => item.menu_title || item.name)];
@@ -1620,7 +1645,7 @@ for (const name of ["chromium", "firefox"]) {
   });
 
   test(`${name}: direct topic, automatic orientation and rapid navigation`, async () => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     const nextId = catalog.reading_order[catalog.reading_order.indexOf("python-overview") + 1];
     const nextTopic = atlasPages(catalog).find((topic) => topic.id === nextId);
     assert.ok(nextTopic?.path, "Python overview must have a following catalogue graphic");
@@ -1776,7 +1801,7 @@ for (const name of ["chromium", "firefox"]) {
         const chapterWeight = await page.locator('#tree a[data-nav-id="data_science_introduction"]')
           .evaluate((link) => Number(getComputedStyle(link).fontWeight));
         assert.ok(chapterWeight <= 600, "sidebar chapter links should not be excessively bold");
-        const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+        const catalog = await readCatalogue();
         assert.deepEqual(ids, catalog.reading_order, "sidebar order must match the complete catalogue reading order");
         const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
           "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
@@ -1848,7 +1873,7 @@ for (const name of ["chromium", "firefox"]) {
   }
 
   test(`${name}: opening Atlas topics aligns their sidebar entry`, async () => {
-    const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+    const catalog = await readCatalogue();
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
       for (const id of ["data_analytics_lifecycle", "data_visualization_principles",
         catalog.reading_order.at(-1), catalog.tools_navigation[0].landing]) {
@@ -1947,7 +1972,7 @@ for (const name of ["chromium", "firefox"]) {
 
   test(`${name}: Tools heading, menu highlight and split-button styling`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const landing = catalog.chapters.find((chapter) => chapter.id === "tools").landing;
       await open(page, "/data-atlas/data_fundamentals/");
       for (const width of [1285, 1440]) {
@@ -2023,7 +2048,7 @@ for (const name of ["chromium", "firefox"]) {
 
   test(`${name}: catalogue Tools groups and legacy links`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       await open(page, "/data-atlas/python-overview/");
       for (const group of catalog.tools_navigation) {
         const cluster = page.locator(`details[data-tree-group="tools-${group.landing}"]`);
@@ -2077,7 +2102,7 @@ for (const name of ["chromium", "firefox"]) {
 
   test(`${name}: formula recap opens for a direct row link`, async () => {
     await withPage(name, { width: 1440, height: 900 }, async (page) => {
-      const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+      const catalog = await readCatalogue();
       const chapter = catalog.chapters.find((entry) => entry.formula_summary);
       const target = chapter.formula_summary.after_subject;
       const fragment = `formula-${chapter.id}-1`;

@@ -1,7 +1,8 @@
 import { benchmarkMarkup } from "./runtime/atlas-benchmark.js";
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
+import { CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const found: Record<string, any>[] = [];
 function collect(value: unknown): void {
   if (!value || typeof value !== "object") return;
@@ -27,7 +28,7 @@ const has = (html: string, text: string) => {
 };
 const renderDemo = (demo: unknown) => {
   const copy = structuredClone(catalog);
-  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  copy.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(copy);
   renderer.pages.find((page: { id: string }) => page.id === "publishing-overview").publishing_demo = demo;
   return renderer.render("publishing-overview");
@@ -52,7 +53,7 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
   has(html, `/data-atlas/${demo.benchmark}/`);
   const related = found.filter((item) => item.benchmark_link);
   const copy = structuredClone(catalog);
-  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  copy.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(copy);
   for (const item of related) {
     const output = benchmarkMarkup(item, link);
@@ -73,7 +74,7 @@ Deno.test("publishing demo and every related topic link to the lesson and standa
 
 Deno.test("catalogue benchmark and lab panels use the normal closed disclosure", () => {
   const copy = structuredClone(catalog);
-  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  copy.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(copy);
   const panels = renderer.pages.flatMap((page: { id: string }) =>
     [...renderer.render(page.id).matchAll(/<details class="fold atlasBenchmark"[^>]*>/g)].map((match) => match[0]));
@@ -120,7 +121,7 @@ Deno.test("benchmark preserves the separate measurements, notes, methodology and
 
 Deno.test("DuckDB topic renders its sections, examples, benchmark and no duplicate generic list", () => {
   const copy = structuredClone(catalog);
-  copy.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  copy.url = CATALOGUE_PUBLIC_URL;
   const html = createStaticAtlasRenderer(copy).render("duckdb");
   const findTopic = (value: unknown): any => {
     if (!value || typeof value !== "object") return undefined;

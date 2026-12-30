@@ -1,5 +1,6 @@
+import { CATALOGUE_PATH } from "./catalogue.js";
 const publisher = new URL("./publish-atlas.ts", import.meta.url);
-const catalog = new URL("../assets/data_atlas/infographics.json", import.meta.url);
+const catalog = new URL(`../${CATALOGUE_PATH}`, import.meta.url);
 const decoder = new TextDecoder();
 
 Deno.test("publishing preserves the reader and maps retired pages and sitemap entries", async () => {
@@ -17,7 +18,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     const populationDemo = source.demo_pages.find((page: { id: string }) => page.id === "luxembourg_population");
     if (!populationDemo) throw new Error("Missing Luxembourg population demo fixture");
     source.root_pages[0].editorial.creation_basis = "confirmed";
-    await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify(source));
+    await Deno.writeTextFile(`${root}/${CATALOGUE_PATH}`, JSON.stringify(source));
     await Deno.mkdir(`${root}/assets/data_atlas/png`, { recursive: true });
     for (const image of [...source.demo_pages, ...source.study_pages]
       .flatMap((page: { open_graph: { image_path: string }; pinterest: { image_path: string } }) => [page.open_graph, page.pinterest])) {
@@ -104,7 +105,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       new URL("../assets/data_atlas/demos/self-service-bi/demo.js", import.meta.url),
       `${root}/_site/assets/data_atlas/demos/self-service-bi/demo.js`,
     );
-    await write("_site/assets/data_atlas/infographics.json", JSON.stringify(source));
+    await write(`_site/${CATALOGUE_PATH}`, JSON.stringify(source));
     const privateDemo = source.demo_pages.find((page: { publication_status?: string }) =>
       page.publication_status === "private_evaluation");
     if (!privateDemo) throw new Error("Missing private demo fixture");
@@ -117,6 +118,10 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }
     await write("_site/assets/data_atlas/atlas-offline.js", `window.atlasOffline = ${JSON.stringify(source)};`);
     await write("_site/assets/data_atlas/atlas-manifest.json", "private delivery manifest");
+    for (const path of ["changes-content.md", "changes-technical.md", "changes-git-messages.md", "version.txt",
+      "review/roc.html", "release-history/v320-verification.md"]) {
+      await write(`_site/assets/data_atlas/${path}`, "private release file");
+    }
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
     await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
     await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/nested.js", "worker");
@@ -308,7 +313,7 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       }
     }
 
-    const publishedCatalog = await Deno.readTextFile(`${root}/_site/assets/data_atlas/infographics.json`);
+    const publishedCatalog = await Deno.readTextFile(`${root}/_site/${CATALOGUE_PATH}`);
     if (publishedCatalog.includes(privateDemo.id) || publishedCatalog.includes(privateDemo.source_path) ||
         publishedCatalog.includes(privateDemo.public_path)) {
       throw new Error("The published catalogue must exclude private demo references");
@@ -376,7 +381,8 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     } catch (error) {
       if (!(error instanceof Deno.errors.NotFound)) throw error;
     }
-    for (const path of ["atlas-manifest.json", "blog.html", "blog.css", "blog.js",
+    for (const path of ["atlas-manifest.json", "changes-content.md", "changes-technical.md", "changes-git-messages.md",
+      "version.txt", "review", "release-history", "blog.html", "blog.css", "blog.js",
       "atlas.js", "atlas-offline.js", "atlas-reader.css", "atlas-reader.js", "snippet-editor.js",
       "compare.html", "compare.css", "compare.js",
       "Data_Atlas_v253_Changes.pdf", "Data_Atlas_v254_Changes.pdf"]) {

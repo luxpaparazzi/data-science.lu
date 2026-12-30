@@ -1,6 +1,7 @@
 import { atlasDisplayTitle, catalogTopics, editorialDates, type Editorial } from "./catalog-topics.ts";
 import { retiredPlots } from "./retired-plots.js";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
+import { CATALOGUE_PATH, readCatalogue } from "./catalogue.js";
 
 // Publish legacy URLs as client-side redirects while preserving the original QMD sources.
 const atlas = "/data-atlas/";
@@ -168,7 +169,7 @@ const pages: Record<string, LegacyPage> = {
   "retired-code-snippets-sql.html": { target: "sql_basics", anchors: {} },
 };
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const publicCatalog = publicAtlasCatalog(catalog);
 const privateDemoPages = (catalog.demo_pages ?? []).filter((item: { publication_status?: string }) =>
   item.publication_status === "private_evaluation");
@@ -701,7 +702,7 @@ await Deno.writeTextFile(searchPath, JSON.stringify([...otherDocs, ...atlasDocs]
 // Publish the site-owned runtime at its existing URLs, separately from its build sources.
 await Deno.mkdir("_site/assets", { recursive: true });
 await Deno.mkdir("_site/assets/data_atlas", { recursive: true });
-await Deno.writeTextFile("_site/assets/data_atlas/infographics.json", JSON.stringify(publicCatalog) + "\n");
+await Deno.writeTextFile(`_site/${CATALOGUE_PATH}`, JSON.stringify(publicCatalog) + "\n");
 const publicCatalogText = JSON.stringify(publicCatalog);
 for (const page of privateDemoPages) {
   const match = /^demos\/([a-z0-9_-]+)\/index\.html$/i.exec(page.source_path);
@@ -858,7 +859,7 @@ for (const path of ["vendor/duckdb-mvp.wasm", "source/reshape.sql"]) {
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
-for (const directory of ["templates", "website-changes", "quality-checks", "release-history", "metadata"]) {
+for (const directory of ["templates", "website-changes", "quality-checks", "release-history", "review", "metadata"]) {
   try {
     await Deno.remove(`_site/assets/data_atlas/${directory}`, { recursive: true });
   } catch (error) {
@@ -866,7 +867,8 @@ for (const directory of ["templates", "website-changes", "quality-checks", "rele
   }
 }
 for (const path of [
-  "AGENTS.md", "SITEBUILDER.md", "atlas-manifest.json", "editorial_checks.py", "metadata_release.py", "render_share.py",
+  "AGENTS.md", "SITEBUILDER.md", "atlas-manifest.json", "changes-content.md", "changes-technical.md",
+  "changes-git-messages.md", "version.txt", "editorial_checks.py", "metadata_release.py", "render_share.py",
   "verify-examples.py", "blog.html", "blog.css", "blog.js",
   "atlas.js", "atlas-offline.js", "atlas-reader.css", "atlas-reader.js", "snippet-editor.js",
   "compare.html", "compare.css", "compare.js",

@@ -12,6 +12,8 @@ METADATA = ROOT / "atlas" / "site-social.json"
 OUTPUT = ROOT / "assets" / "social"
 LOGO = ROOT / "assets" / "site-logo-social.png"
 ATLAS = ROOT / "assets" / "data_atlas"
+# Mirrors CATALOGUE_FILE in atlas/catalogue.js (checked by atlas/catalogue_test.js).
+CATALOGUE_FILE = "atlas-content.json"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
@@ -127,7 +129,7 @@ def main() -> None:
                 generate(record, illustration)
         else:
             generate(record, None)
-    catalog = json.loads((ATLAS / "infographics.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ATLAS / CATALOGUE_FILE).read_text(encoding="utf-8"))
     topics = atlas_topics(catalog)
     by_id = {topic["id"]: topic for topic in topics}
     if len(by_id) != len(topics) or any(not re.fullmatch(r"[a-z0-9_-]+", topic["id"]) for topic in topics):

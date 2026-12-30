@@ -1,4 +1,5 @@
 import { atlasDisplayTitle, catalogTopics } from "./catalog-topics.ts";
+import { readCatalogue } from "./catalogue.js";
 
 type Topic = {
   id: string;
@@ -15,7 +16,7 @@ type Topic = {
   };
 };
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const policy = catalog.blog_policy;
 if (JSON.stringify(policy?.card?.fields) !== JSON.stringify(["blog_category", "sitemap_lastmod", "seo.display_title", "editorial.blog_excerpt"]) ||
     policy.card.max_keywords !== 0 || policy.card.max_hashtags !== 0 ||

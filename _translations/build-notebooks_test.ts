@@ -1,3 +1,4 @@
+import { CATALOGUE_PATH } from "../atlas/catalogue.js";
 const script = decodeURIComponent(new URL("./build-notebooks.ts", import.meta.url).pathname)
   .replace(/^\/([A-Za-z]:)/, "$1");
 const decoder = new TextDecoder();
@@ -23,7 +24,7 @@ Deno.test("site navigation follows atlas chapter introductions and catalogue ord
       groups?: { landing_page: { id: string } }[];
       other_tools?: { id: string };
     }[];
-  } = JSON.parse(await Deno.readTextFile(new URL("../assets/data_atlas/infographics.json", import.meta.url)));
+  } = JSON.parse(await Deno.readTextFile(new URL(`../${CATALOGUE_PATH}`, import.meta.url)));
   const atlasMenu = config.match(/- text: "The data atlas"\s+menu:([\s\S]*?)\n\s+- text: Tools/)?.[1];
   const toolsMenu = config.match(/- text: Tools\s+menu:([\s\S]*?)\n\s+- text: "?Demos"?/)?.[1];
   if (!atlasMenu || !toolsMenu) throw new Error("Missing atlas or tools navigation menu");

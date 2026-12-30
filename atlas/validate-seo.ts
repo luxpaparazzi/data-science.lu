@@ -1,4 +1,5 @@
 import { catalogTopics, editorialDates, type Editorial } from "./catalog-topics.ts";
+import { readCatalogue } from "./catalogue.js";
 
 const origin = "https://www.data-science.lu";
 const root = "_site";
@@ -26,7 +27,7 @@ const one = (values: (string | undefined)[], description: string) => {
   return values[0]!;
 };
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const topics = catalogTopics<{ id: string; editorial: Editorial & { blog_status: "new" | "updated" | "excluded" }; share: { url: string; url_path: string } }>(catalog)
   .map(({ topic }) => topic);
 const topicsByUrl = new Map(topics.map((topic) => [topic.share.url, topic]));

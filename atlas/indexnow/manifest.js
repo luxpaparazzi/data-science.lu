@@ -3,6 +3,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "parse5";
 import { transform } from "esbuild";
+import { CATALOGUE_PATH } from "../catalogue.js";
 
 export const ORIGIN = "https://www.data-science.lu";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
@@ -110,7 +111,7 @@ export async function buildManifest(directory, { editorial = false } = {}) {
     .map((match) => [match[1].replaceAll("&amp;", "&"), match[2].match(/<lastmod>\s*([^<]+?)\s*<\/lastmod>/)?.[1] ?? null]));
   const topics = new Map();
   if (!editorial && urls.some((url) => /^https:\/\/www\.data-science\.lu\/data-atlas\/[^/]+\/$/.test(url))) {
-    const catalog = JSON.parse(await readFile(path.join(site, "assets", "data_atlas", "infographics.json"), "utf8"));
+    const catalog = JSON.parse(await readFile(path.join(site, CATALOGUE_PATH), "utf8"));
     function collect(value) {
       if (!value || typeof value !== "object") return;
       if (value.id && value.share && value.editorial) {

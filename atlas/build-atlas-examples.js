@@ -3,8 +3,9 @@ import { Worker } from "node:worker_threads";
 import { listAtlasFiles } from "./atlas-sample-files.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { formatted } from "./runtime/atlas-code-format.js";
+import { readCatalogue } from "./catalogue.js";
 
-const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const source = await readCatalogue();
 const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);

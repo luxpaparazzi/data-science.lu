@@ -1,7 +1,8 @@
 import { catalogTopics } from "./catalog-topics.ts";
+import { readCatalogue } from "./catalogue.js";
 
 const site = "https://www.data-science.lu";
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const urls = new Map<string, string>();
 for (const { topic } of catalogTopics<{ id: string; open_graph: { image_url: string }; pinterest: { image_url: string }; share: { url: string } }>(catalog)) {
   for (const image of [topic.open_graph.image_url, topic.pinterest.image_url, `${site}/data-atlas/pinterest/${topic.id}_pinterest.png`]) {

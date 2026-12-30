@@ -65,7 +65,7 @@ yarn-error.log*
 *.[zZ][iI][pP]
 *.[pP][dD][fF]
 
-# Small public downloads linked directly in infographics.json
+# Small public downloads linked directly in atlas-content.json
 !/assets/data_atlas/sample_data/quarto/examples.zip
 !/assets/data_atlas/sample_data/web_api_examples.zip
 !/assets/data_atlas/sample_data/iot/sensor_pipeline_examples.zip

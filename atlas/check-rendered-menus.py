@@ -5,6 +5,9 @@ from urllib.parse import urljoin, urlsplit
 import json
 import sys
 
+# Mirrors CATALOGUE_PATH in atlas/catalogue.js (checked by atlas/catalogue_test.js).
+CATALOGUE_PATH = 'assets/data_atlas/atlas-content.json'
+
 class Navigation(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -64,7 +67,7 @@ def check(file, base, expected):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1] if len(sys.argv)>1 else '_site')
-    data = json.loads(Path('assets/data_atlas/infographics.json').read_text(encoding='utf-8'))
+    data = json.loads(Path(CATALOGUE_PATH).read_text(encoding='utf-8'))
     demos_overview = data['directory_pages']['demos']
     studies_overview = data['directory_pages']['studies']
     tools_chapter = next(chapter for chapter in data['chapters'] if chapter['id'] == 'tools')

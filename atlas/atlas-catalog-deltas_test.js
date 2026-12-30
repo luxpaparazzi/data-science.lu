@@ -3,16 +3,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { atlasExampleResultKey, atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import "./runtime/example-groups.js";
+import { readCatalogue } from "./catalogue.js";
 
 test("example result identifiers distinguish all catalogue examples", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const keys = atlasPages(catalog).flatMap((page) =>
     (page.examples || []).map((example, index) => atlasExampleResultKey(page, example, index)));
   assert.equal(new Set(keys).size, keys.length, "Example result identifiers must be unique");
 });
 
 test("example groups retain catalogue indexes and plots before Python", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   for (const page of atlasPages(catalog).filter((item) => item.examples?.length)) {
     const groups = globalThis.groupAtlasExamples(catalog, page);
     const indexes = [];
@@ -40,7 +41,7 @@ test("example groups retain catalogue indexes and plots before Python", async ()
 });
 
 test("Git outputs merge only into matching catalogue examples", async () => {
-  const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const source = await readCatalogue();
   const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
   const original = JSON.stringify(source);
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);

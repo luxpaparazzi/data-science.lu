@@ -1,3 +1,4 @@
+import { CATALOGUE_PATH } from "./catalogue.js";
 const fixer = new URL("./fix-blog-feed.ts", import.meta.url);
 
 Deno.test("Atlas RSS links are corrected without changing ordinary items", async () => {
@@ -11,7 +12,7 @@ Deno.test("Atlas RSS links are corrected without changing ordinary items", async
   try {
     await Deno.mkdir(`${root}/_site`);
     await Deno.mkdir(`${root}/assets/data_atlas`, { recursive: true });
-    await Deno.writeTextFile(`${root}/assets/data_atlas/infographics.json`, JSON.stringify({
+    await Deno.writeTextFile(`${root}/${CATALOGUE_PATH}`, JSON.stringify({
       root_pages: [{ id: "data_cleaning", editorial: {}, open_graph: { image_url: image },
         pinterest: { image_url: pinterest }, share: { url: `${site}/data-atlas/data_cleaning/` } }],
       chapters: [],

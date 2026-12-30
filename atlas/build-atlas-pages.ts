@@ -10,6 +10,7 @@ import { toolItems } from "./runtime/atlas-tools.js";
 import { referenceLanguagesFor } from "./runtime/atlas-reference-links.js";
 import { atlasDisplayTitle } from "./catalog-topics.ts";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
+import { CATALOGUE_PATH, CATALOGUE_PUBLIC_URL } from "./catalogue.js";
 
 export function exampleTechnologies(
   sections: { id: string; technology?: string | null }[],
@@ -71,9 +72,7 @@ export async function buildAtlasPages(output: string, production = false) {
     throw new Error("The prototype must be built outside the repository");
   }
   const source = JSON.parse(
-    await Deno.readTextFile(
-      new URL("../assets/data_atlas/infographics.json", import.meta.url),
-    ),
+    await Deno.readTextFile(new URL(`../${CATALOGUE_PATH}`, import.meta.url)),
   );
   const deltas = JSON.parse(
     await Deno.readTextFile(
@@ -86,8 +85,8 @@ export async function buildAtlasPages(output: string, production = false) {
     (page: { id: string }) => [page.id, page],
   ));
   catalog.url = production
-    ? "https://www.data-science.lu/assets/data_atlas/infographics.json"
-    : "http://127.0.0.1:18766/assets/data_atlas/infographics.json";
+    ? CATALOGUE_PUBLIC_URL
+    : `http://127.0.0.1:18766/${CATALOGUE_PATH}`;
   const renderer = createStaticAtlasRenderer(catalog);
   const pythonResults = JSON.parse(
     await Deno.readTextFile(
@@ -236,6 +235,7 @@ export async function buildAtlasPages(output: string, production = false) {
     tools_navigation: catalog.tools_navigation ?? [],
     project_order: catalog.project_order ?? [],
     supplementary_routes: catalog.supplementary_routes ?? {},
+    anchor_redirects: catalog.anchor_redirects ?? {},
     further_aliases: catalog.further_aliases ?? {},
     chapters: catalog.chapters.map((
       chapter: {
@@ -534,9 +534,26 @@ ${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
         JSON.stringify(pageAliases)
       } )[decodeURIComponent(location.hash.slice(1))];if(alias)location.replace("${topicBase}"+alias+"/"+location.search+location.hash);</script>`
       : "";
+    // Only this topic's catalogue anchor_redirects; the topic itself and its other fragments stay in place.
+    const anchorMoves = Object.fromEntries(
+      Object.entries((catalog.anchor_redirects ?? {}) as Record<string, string>)
+        .filter(([source]) => source.startsWith(`${topic.id}/#`))
+        .map(([source, destination]) => {
+          const match = /^([^/#]+)\/(#.+)?$/.exec(destination);
+          if (!match || !renderer.pages.some((page: { id: string }) => page.id === match[1])) {
+            throw new Error(`Invalid anchor redirect ${source} -> ${destination}`);
+          }
+          return [source.slice(topic.id.length + 1), [match[1], match[2] ?? ""]];
+        }),
+    );
+    const anchorScript = Object.keys(anchorMoves).length
+      ? `<script>try{const move=(${
+        JSON.stringify(anchorMoves)
+      })[decodeURIComponent(location.hash)];if(move)location.replace("${topicBase}"+move[0]+"/"+location.search+move[1])}catch(error){}</script>`
+      : "";
     const html = `<!doctype html>
 <html lang="${production ? "en-GB" : "en"}"><head>${head}
-  ${aliasScript}
+  ${aliasScript}${anchorScript}
 <link rel="stylesheet" href="${assetBase}atlas-page-reader.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/atlas-page.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/atlas-example-styles.css?v=${assetVersion}" data-atlas-example-styles>

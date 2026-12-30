@@ -1,7 +1,8 @@
 import { enableToolFilters, toolItems, toolTable } from "./runtime/atlas-tools.js";
 import { createStaticAtlasRenderer } from "./atlas-static-render.js";
+import { CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const pages = [
   ...catalog.root_pages,
   ...catalog.chapters.flatMap((chapter: {
@@ -72,7 +73,7 @@ Deno.test("local tool tables retain feature names, groups and application guidan
 
 Deno.test("standalone tool introductions remain visible without a table", () => {
   const renderer = createStaticAtlasRenderer({
-    ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
+    ...catalog, url: CATALOGUE_PUBLIC_URL,
   });
   const topic = pages.find((page: { id: string }) => page.id === "pipelines_overview");
   const html = renderer.render(topic.id);
@@ -104,7 +105,7 @@ Deno.test("tool links resolve catalogue lessons and routed Further Reading subje
     throw new Error("The tool directory must link each tool and tutorial");
   }
   const rendered = createStaticAtlasRenderer({
-    ...catalog, url: "https://www.data-science.lu/assets/data_atlas/infographics.json",
+    ...catalog, url: CATALOGUE_PUBLIC_URL,
   }).render("publishing-overview");
   if (!rendered.includes('href="/data-atlas/scientific_publishing/"')) {
     throw new Error("Static Atlas pages must resolve the catalogue lesson to its canonical route");

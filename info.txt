@@ -133,18 +133,24 @@ Inspect those changes; do not assume every changed file is disposable.
 
 4. How the JSON is used
 -----------------------
-assets\data_atlas\infographics.json is an authoritative input, but Quarto does
-not automatically understand all its Atlas-specific fields. Project scripts
-read it during the build to produce pages and metadata. The browser-side Atlas
-loader also fetches the published catalogue and combines it with site-specific
-example data. The build performs a similar merge for generated pages.
+assets\data_atlas\atlas-content.json (the catalogue; called infographics.json
+before Atlas v320) is an authoritative input, but Quarto does not automatically
+understand all its Atlas-specific fields. Project scripts read it during the
+build to produce pages and metadata. The browser-side Atlas loader also fetches
+the published catalogue and combines it with site-specific example data. The
+build performs a similar merge for generated pages.
 Both catalogue traversal modes share the same ordering logic; the plain mode
 retains the original topic references needed to attach example results.
 
-The published assets\data_atlas\infographics.json remains a compatibility
-dependency of the integrated reader and standalone plot gallery. Interactive
-explorers use site-owned controller and stylesheet sources, published at their
-existing assets\data_atlas URLs.
+atlas\catalogue.js is the single place that names the catalogue file for build
+scripts and tests. Browser runtime and Python files repeat the path, and
+atlas\catalogue_test.js checks that they agree and that no retired filename
+remains. If a future release renames the catalogue, update those places only.
+
+The publisher writes a filtered public copy to
+_site\assets\data_atlas\atlas-content.json for the integrated reader and the
+plot gallery. Interactive explorers use site-owned controller and stylesheet
+sources, published at their existing assets\data_atlas URLs.
 
 Consequently, simply replacing the published JSON can leave generated pages,
 navigation, search, sharing previews or metadata out of sync. Build and deploy

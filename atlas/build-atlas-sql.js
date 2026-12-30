@@ -2,13 +2,14 @@ import { copyFile, readFile, writeFile } from "node:fs/promises";
 import initSqlJs from "sql.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { executeSql, isSampleDatabasePath } from "./runtime/atlas-sql-runtime.js";
+import { readCatalogue } from "./catalogue.js";
 
 await Promise.all(["sql-wasm.js", "sql-wasm.wasm"].map((file) =>
   copyFile(`node_modules/sql.js/dist/${file}`, `atlas/runtime/${file}`)
 ));
 
 const SQL = await initSqlJs();
-const source = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+const source = await readCatalogue();
 const deltas = JSON.parse(await readFile("atlas/runtime/atlas-git-output.json", "utf8"));
 const { catalog: catalogue, unmatched } = mergeAtlasDeltas(source, deltas);
 if (unmatched.length) throw new Error(`Atlas example deltas need review: ${unmatched.join(", ")}`);

@@ -29,7 +29,7 @@ function loadResources() {
 
 function loadPages() {
   if (!catalogue) {
-    catalogue = fetch("/assets/data_atlas/infographics.json").then(async (response) => {
+    catalogue = fetch("/assets/data_atlas/atlas-content.json").then(async (response) => {
       if (!response.ok) throw new Error(`Gallery catalogue: HTTP ${response.status}`);
       return contextualAtlasPages(await response.json());
     }).catch((error) => { catalogue = undefined; throw error; });

@@ -1,6 +1,6 @@
 async function loadAtlas(render) {
   try {
-    const catalogUrl = new URL("data_atlas/infographics.json", location.href);
+    const catalogUrl = new URL("data_atlas/atlas-content.json", location.href);
     const [response, deltaResponse, { mergeAtlasDeltas, contextualAtlasPages }] = await Promise.all([
       fetch(catalogUrl),
       fetch(new URL("atlas-git-output.json", location.href)),

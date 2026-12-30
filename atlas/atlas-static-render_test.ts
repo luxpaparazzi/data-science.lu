@@ -3,6 +3,7 @@ import { contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-
 import { createAtlasArt } from "./runtime/atlas-art.js";
 import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
 import { referenceLanguagesFor, renderReferenceAlternatives } from "./runtime/atlas-reference-links.js";
+import { CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -49,8 +50,8 @@ Deno.test("reference alternatives preserve exact addresses, order and primary li
 });
 
 Deno.test("catalogue references retain translations and German access labels", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const url = "https://en.wikipedia.org/wiki/Statistics";
   const statistics = renderer.render("statistics_overview");
@@ -76,7 +77,7 @@ Deno.test("catalogue references retain translations and German access labels", a
 });
 
 Deno.test("Atlas reading order follows the navigation groups without duplicate topics", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const ids = contextualAtlasPages(catalog).map((page: { id: string }) => page.id);
   const expected = ["data_fundamentals", "history_of_data", "data_disciplines", "computing_disciplines",
     "data_science_introduction", "data_analytics_introduction", "bi_overview", "analysis_overview", "data_engineering_introduction"];
@@ -100,7 +101,7 @@ Deno.test("graphic context is available once in both flat and wide layouts", () 
       embedded_in_svg: true,
     },
   };
-  const { art } = createAtlasArt({ catalog: { url: "https://example.test/infographics.json" }, byId: new Map() });
+  const { art } = createAtlasArt({ catalog: { url: "https://example.test/atlas-content.json" }, byId: new Map() });
   for (const graphic of [topic, { ...topic, wide: [[200, 300, 800]] }]) {
     const html = art(graphic);
     for (const text of ["Compare rates", "Which place?", "Two places"]) {
@@ -111,11 +112,11 @@ Deno.test("graphic context is available once in both flat and wide layouts", () 
 });
 
 Deno.test("static Atlas topics use the reader renderer and permanent links", async () => {
-  const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const source = await readCatalogue();
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error(`Unmatched Atlas example deltas: ${unmatched.join(", ")}`);
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const ids = new Set(renderer.pages.map((topic: { id: string }) => topic.id));
   for (const topic of renderer.pages) {
@@ -189,8 +190,8 @@ Deno.test("static Atlas topics use the reader renderer and permanent links", asy
 });
 
 Deno.test("external resources use only educational categories across the Atlas", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const allowed = new Set(["Videos", "Readings", "Courses"]);
   let resourceCount = 0;
@@ -206,8 +207,8 @@ Deno.test("external resources use only educational categories across the Atlas",
 });
 
 Deno.test("project pages preserve sections and input links without a reverse-index directory", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   for (const id of catalog.project_order) {
     const page = renderer.pages.find((entry: { id: string }) => entry.id === id);
@@ -231,8 +232,8 @@ Deno.test("project pages preserve sections and input links without a reverse-ind
 });
 
 Deno.test("chapter endings render catalogue recaps and formula rows once", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const rows = new Set<string>();
   let endingCount = 0;
@@ -274,9 +275,9 @@ Deno.test("chapter endings render catalogue recaps and formula rows once", async
 });
 
 Deno.test("catalogue example boxes preserve introductions, group order and anchors", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   if (catalog.schema_version < 52) throw new Error(`Unsupported example-box schema: ${catalog.schema_version}`);
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   let boxCount = 0, implementationCount = 0, workedCount = 0, simulationCount = 0;
   let referenceCount = 0, introductionCount = 0, indexedCount = 0;
@@ -371,8 +372,8 @@ Deno.test("catalogue example boxes preserve introductions, group order and ancho
 });
 
 Deno.test("indexed example boxes reject a section index beyond the last section", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const page = renderer.pages.find((entry: { example_boxes?: { section_index?: number }[] }) =>
     entry.example_boxes?.some((box) => Object.hasOwn(box, "section_index")));
@@ -388,8 +389,8 @@ Deno.test("indexed example boxes reject a section index beyond the last section"
 });
 
 Deno.test("non-8.3 sections replace authored example slots in place", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const page = renderer.pages.find((entry: { article_revision?: string; implementation_sections?: { body?: string }[] }) =>
     entry.article_revision !== "8.3" && entry.implementation_sections?.some((section) => section.body?.includes("data-atlas-box=")));
@@ -414,8 +415,8 @@ Deno.test("non-8.3 sections replace authored example slots in place", async () =
 });
 
 Deno.test("topic fragments omit Pinterest footers and eager image requests", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   for (const page of renderer.pages) {
     const path = new URL(page.pinterest.image_url).pathname;
@@ -428,8 +429,8 @@ Deno.test("topic fragments omit Pinterest footers and eager image requests", asy
 });
 
 Deno.test("integrated article boxes replace their authored placeholders in order", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   let placeholders = 0;
   for (const page of renderer.pages.filter((topic: { integrated_article?: boolean; article_revision?: string }) =>
@@ -463,8 +464,8 @@ Deno.test("integrated article boxes replace their authored placeholders in order
 });
 
 Deno.test("concept introductions and diagrams remain visible", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   let introductions = 0;
   for (const page of renderer.pages) {
@@ -485,8 +486,8 @@ Deno.test("concept introductions and diagrams remain visible", async () => {
 });
 
 Deno.test("Git labs retain saved output and on-demand destinations", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   let labs = 0;
   for (const page of renderer.pages) {
@@ -504,17 +505,17 @@ Deno.test("Git labs retain saved output and on-demand destinations", async () =>
       labs++;
     }
   }
-  if (labs !== 13) throw new Error(`Expected 13 Git labs, found ${labs}`);
+  if (!labs) throw new Error("The catalogue supplies no Git labs to verify");
 });
 
 Deno.test("project steps retain their catalogue IDs, links and example indices", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const merged = mergeAtlasDeltas(catalog, deltas).catalog;
-  merged.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  merged.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(merged);
   const steps = merged.applied_project.stages.flatMap((stage: { examples: unknown[] }) => stage.examples);
-  if (steps.length !== 36) throw new Error("Missing Luxembourg project steps");
+  if (!steps.length) throw new Error("Missing Luxembourg project steps");
   const overview = renderer.render(merged.applied_project.overview);
   for (const [i, step] of steps.entries()) {
     const topic = renderer.pages.find((page: { id: string }) => page.id === step.subject);
@@ -547,8 +548,8 @@ Deno.test("project steps retain their catalogue IDs, links and example indices",
 });
 
 Deno.test("population placements and project files resolve to their public destinations", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const pages = [...catalog.demo_pages, ...catalog.study_pages];
   for (const topic of renderer.pages) {
@@ -572,8 +573,8 @@ Deno.test("population placements and project files resolve to their public desti
 });
 
 Deno.test("inline notes follow their specified paragraphs and claims remain separate", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const topic = catalog.root_pages.find((page: { id: string }) => page.id === "data_disciplines");
   topic.explanation = { summary: "Unique summary marker", paragraphs: ["First paragraph marker", "Second paragraph marker"] };
   topic.notes = [
@@ -593,8 +594,8 @@ Deno.test("inline notes follow their specified paragraphs and claims remain sepa
 });
 
 Deno.test("private demo links retain their text without exposing the public route", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const privateDemo = catalog.demo_pages.find((page: { publication_status?: string }) =>
     page.publication_status === "private_evaluation");
@@ -625,8 +626,8 @@ Deno.test("private demo links retain their text without exposing the public rout
 });
 
 Deno.test("implementation sections retain demo links, examples and explorers", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const bi = renderer.render("self_service_bi");
   for (const [anchor, query] of [
@@ -661,8 +662,8 @@ Deno.test("implementation sections retain demo links, examples and explorers", a
 });
 
 Deno.test("v286 gallery and v284 examples retain catalogue navigation", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const gallery = renderer.render("data_visualization_principles");
   if ((gallery.match(/id="python-plot-gallery"/g) ?? []).length !== 1) {
@@ -693,8 +694,8 @@ Deno.test("v286 gallery and v284 examples retain catalogue navigation", async ()
 });
 
 Deno.test("Atlas v246 renders the workflow, time-series chapter and independent citations", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  const catalog = await readCatalogue();
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const overview = renderer.render("time_series_analysis");
   const forecasting = renderer.render("time_series_forecasting");

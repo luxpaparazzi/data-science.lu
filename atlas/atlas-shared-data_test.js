@@ -10,6 +10,7 @@ import { readFile } from "node:fs/promises";
 import { sampleFileNames } from "./runtime/atlas-python-samples.js";
 import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
 import { Worker } from "node:worker_threads";
+import { readCatalogue } from "./catalogue.js";
 
 test("declared and edited sample files are selected and validated", () => {
   const available = ["data.csv", "patient_tools.py", "data.txt", "project/config.toml", "Demo-Luxembourg-Population/data/rows.json"];
@@ -105,7 +106,7 @@ open("sample_data/data.csv", "w").write("changed")
 });
 
 test("web import examples run against the browser sample adapter", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const examples = atlasPages(catalog).find((page) => page.id === "web_api_data_import").examples;
   const ready = loadPyodide();
   const runnable = examples.filter((entry) => entry.browser_runnable);
@@ -122,7 +123,7 @@ test("web import examples run against the browser sample adapter", async () => {
 });
 
 test("the population reshape preserves keyed values in Pyodide", async () => {
-  const catalog = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalog = await readCatalogue();
   const example = atlasPages(catalog).flatMap((page) => page.examples || [])
     .find((entry) => entry.id === "lu-pandas-advanced-1");
   assert.ok(example);
@@ -166,7 +167,7 @@ print(json.dumps([[day.strftime("%Y-%m-%d"), value] for day, value in zip(df.dat
 });
 
 test("the catalogue cleaning example flags a missing municipality-year", async () => {
-  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalogue = await readCatalogue();
   const example = atlasPages(catalogue).flatMap((page) => page.examples || [])
     .find((item) => item.id === "lu-data-cleaning-2");
   assert.ok(example);

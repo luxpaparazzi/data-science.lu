@@ -6,6 +6,7 @@ import path from "node:path";
 import { buildManifest, buildEditorialManifest, changes, editorialChanges, ORIGIN, verifyMigrationBaseline } from "./manifest.js";
 import { audit, movedDestinations, previousEditorialState, processChanges, run, submit } from "./submit.js";
 import { acceptedFromLog, reportLastDeployment } from "./last-deployment.js";
+import { CATALOGUE_PATH } from "../catalogue.js";
 
 test("migration requires an exact, nonempty legacy deployment baseline", () => {
   const url = `${ORIGIN}/lesson/`;
@@ -343,7 +344,7 @@ test("tracks individual Atlas entries, both orientations and social images indep
     examples: [{ code: `print("${id}")`, highlighted: "<span>old formatting</span>" }],
   });
   const catalog = { root_pages: [entry("alpha"), entry("beta")], chapters: [] };
-  const catalogPath = "assets/data_atlas/infographics.json";
+  const catalogPath = CATALOGUE_PATH;
   await f.write(catalogPath, JSON.stringify(catalog));
   const generated = "assets/atlas-pages/data/alpha.json";
   await f.write(generated, JSON.stringify({ python: { figure: "random-image-one" }, sql: { rows: [1, 2] }, topic: { name: "alpha" } }));

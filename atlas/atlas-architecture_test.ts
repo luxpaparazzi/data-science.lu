@@ -1,8 +1,9 @@
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
+import { CATALOGUE_PATH } from "./catalogue.js";
 
 Deno.test("Atlas architecture fields render responsive graphics, summaries and examples", () => {
   const catalog = {
-    url: "https://example.test/assets/data_atlas/infographics.json",
+    url: `https://example.test/${CATALOGUE_PATH}`,
     tool_directory: { subject: "other-tools" },
     tool_catalogue: { fake: { name: "Fake", url: "https://example.test/fake" } },
     sections: [{ id: "tools", label: "Tools" }, { id: "resources", label: "External resources" }],
@@ -45,7 +46,7 @@ Deno.test("Atlas architecture fields render responsive graphics, summaries and e
 
 Deno.test("Luxembourg project files render with working asset URLs", () => {
   const catalog = {
-    url: "https://example.test/assets/data_atlas/infographics.json",
+    url: `https://example.test/${CATALOGUE_PATH}`,
     tool_directory: { subject: "other-tools" },
     tool_catalogue: {},
     sections: [{ id: "tools", label: "Tools" }, { id: "resources", label: "External resources" }],
@@ -80,7 +81,7 @@ Deno.test("Luxembourg project files render with working asset URLs", () => {
 
 Deno.test("external resources include selected readings but not automatic tool references", () => {
   const catalog = {
-    url: "https://example.test/assets/data_atlas/infographics.json",
+    url: `https://example.test/${CATALOGUE_PATH}`,
     tool_directory: { subject: "other-tools" },
     tool_catalogue: {
       forecast: {
@@ -128,7 +129,7 @@ Deno.test("external resources include selected readings but not automatic tool r
 
 Deno.test("architecture colour summaries precede diagrams and publishing demo files remain direct", () => {
   const catalog = {
-    url: "https://example.test/assets/data_atlas/infographics.json",
+    url: `https://example.test/${CATALOGUE_PATH}`,
     tool_directory: { subject: "other-tools" },
     tool_catalogue: {},
     sections: [{ id: "tools", label: "Tools" }, { id: "resources", label: "External resources" }],
@@ -199,7 +200,7 @@ Deno.test("applied project stages group subjects in first appearance order", () 
     related: [],
   };
   const catalog = {
-    url: "https://example.test/assets/data_atlas/infographics.json",
+    url: `https://example.test/${CATALOGUE_PATH}`,
     tool_directory: { subject: "other-tools" },
     tool_catalogue: {},
     sections: [{ id: "tools", label: "Tools" }, { id: "resources", label: "External resources" }],

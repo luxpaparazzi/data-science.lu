@@ -1,5 +1,6 @@
 import { atlasPages, contextualAtlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { isCurrentSampleFile, retiredPlots } from "./retired-plots.js";
+import { CATALOGUE_PATH, readCatalogue } from "./catalogue.js";
 
 const join = (...parts: string[]) => parts.map((part) =>
   part.replaceAll("/", Deno.build.os === "windows" ? "\\" : "/")).join(Deno.build.os === "windows" ? "\\" : "/");
@@ -41,7 +42,7 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
       }],
       chapters: [],
     };
-    await Deno.writeTextFile(join(temp, "assets/data_atlas/infographics.json"), JSON.stringify(catalog));
+    await Deno.writeTextFile(join(temp, CATALOGUE_PATH), JSON.stringify(catalog));
     await Deno.writeTextFile(join(temp, "atlas/runtime/atlas-git-output.json"), "{}");
     for (const script of ["build-atlas-examples.js", "build-atlas-sql.js"]) {
       const result = await new Deno.Command("node", {
@@ -71,7 +72,7 @@ Deno.test("new Python and SQLite examples are pre-executed without review lists"
 });
 
 Deno.test("contextual catalogue pages retain the same order and shared chapter identities", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const plain = atlasPages(catalog);
   const contextual = contextualAtlasPages(catalog);
   if (plain.length !== contextual.length ||
@@ -114,7 +115,7 @@ Deno.test("plain catalogue traversal retains original topic references", () => {
 });
 
 Deno.test("catalogue setup and pedagogical code remain authoritative", async () => {
-  const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const source = await readCatalogue();
   const outputs = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const original = atlasPages(source);
   const merged = atlasPages(mergeAtlasDeltas(source, outputs).catalog);

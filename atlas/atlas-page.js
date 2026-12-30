@@ -176,7 +176,22 @@ const sectionAliases = new Map(navigation.pages.flatMap((page) =>
     if (!owner) throw new Error(`Missing study topic for section alias ${fragment}`);
     return [[`${page.id}\0${fragment}`, owner]];
   })));
+// Catalogue anchor_redirects move a single fragment ("topic/#anchor") to another topic; other fragments stay put.
+function anchorRedirect(index, hash) {
+  if (!hash) return null;
+  const destination = navigation.anchor_redirects?.[`${topics[index].id}/${hash}`];
+  const match = /^([^/#]+)\/(#.*)?$/.exec(destination || "");
+  if (!match) return null;
+  const target = topics.findIndex((topic) => topic.id === match[1]);
+  if (target < 0) throw new Error(`Missing anchor redirect destination ${destination}`);
+  return { index: target, hash: match[2] || "" };
+}
 function resolveSectionAlias(index, hash) {
+  const moved = anchorRedirect(index, hash);
+  if (moved) {
+    history.replaceState(history.state, "", paths[moved.index] + location.search + moved.hash);
+    return moved.index;
+  }
   let fragment;
   try { fragment = decodeURIComponent(hash.slice(1)); }
   catch { return index; }
@@ -204,7 +219,7 @@ function resolveSectionAlias(index, hash) {
   return target;
 }
 const { art } = createAtlasArt({
-  catalog: { url: new URL("/assets/data_atlas/infographics.json", location.href).href },
+  catalog: { url: new URL("/assets/data_atlas/atlas-content.json", location.href).href },
   byId, topicUrl: (id) => {
     const route = navigation.supplementary_routes?.[id];
     if (route) return `https://www.data-science.lu/data-atlas/${route.destination}/` +
@@ -809,7 +824,8 @@ document.addEventListener("click", (event) => {
   panel.classList.remove("show");
   menu.setAttribute("aria-expanded", "false");
   sidebarScrollWhenOpened = !tree.clientHeight ? sidebarScroll : undefined;
-  go(index, true, 0, url.hash, Boolean(link.closest("#quarto-header")));
+  const moved = anchorRedirect(index, url.hash);
+  go(moved?.index ?? index, true, 0, moved ? moved.hash : url.hash, Boolean(link.closest("#quarto-header")));
 });
 content.addEventListener("scroll", () => {
   scheduleHeadingUpdate();

@@ -1,3 +1,4 @@
+import { CATALOGUE_PATH } from "./catalogue.js";
 const validator = new URL("./validate-seo.ts", import.meta.url);
 const origin = "https://www.data-science.lu";
 
@@ -45,7 +46,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     return { success: result.success, error: new TextDecoder().decode(result.stderr) };
   };
   try {
-    await write("assets/data_atlas/infographics.json", JSON.stringify({
+    await write(CATALOGUE_PATH, JSON.stringify({
       root_pages: [{ id: "example", share: { url: topicUrl, url_path: "/data-atlas/example/" },
         editorial: { created_on: "2025-01-01", creation_basis: "release_history", change_type: "new", blog_status: "new", last_major_update_on: null } }],
       chapters: [],
@@ -128,9 +129,9 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
     if (missingTopic.success || !missingTopic.error.includes("Undiscoverable Atlas topic")) {
       throw new Error(`Failed to detect missing topic link: ${missingTopic.error}`);
     }
-    const excludedCatalog = JSON.parse(await Deno.readTextFile(`${root}/assets/data_atlas/infographics.json`));
+    const excludedCatalog = JSON.parse(await Deno.readTextFile(`${root}/${CATALOGUE_PATH}`));
     excludedCatalog.root_pages[0].editorial.blog_status = "excluded";
-    await write("assets/data_atlas/infographics.json", JSON.stringify(excludedCatalog));
+    await write(CATALOGUE_PATH, JSON.stringify(excludedCatalog));
     const excludedWithoutBlogEntry = await run();
     if (!excludedWithoutBlogEntry.success) throw new Error(excludedWithoutBlogEntry.error);
     await write("_site/blog.html", blog);
@@ -139,7 +140,7 @@ Deno.test("SEO validation rejects broken metadata and undiscoverable topics", as
       throw new Error(`Failed to detect excluded blog entry: ${excludedInBlog.error}`);
     }
     excludedCatalog.root_pages[0].editorial.blog_status = "new";
-    await write("assets/data_atlas/infographics.json", JSON.stringify(excludedCatalog));
+    await write(CATALOGUE_PATH, JSON.stringify(excludedCatalog));
     await write("_site/blog.html", blog);
     await write("_site/atlas-topics.html", page(`${origin}/atlas-topics.html`, "<!-- atlas-topics:start --> <!-- atlas-topics:end -->"));
     const missingDirectoryTopic = await run();

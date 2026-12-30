@@ -2,6 +2,7 @@ import "./runtime/example-groups.js";
 import { createAtlasRenderParts } from "./runtime/atlas-render-parts.js";
 import { formatted } from "./runtime/atlas-code-format.js";
 import { createAtlasArt } from "./runtime/atlas-art.js";
+import { CATALOGUE_FILE, CATALOGUE_PATH, readCatalogue } from "./catalogue.js";
 
 Deno.test("standalone deep links remain aligned through initial layout and respect user input", async () => {
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
@@ -527,7 +528,7 @@ Deno.test("catalogue explanations are rendered", async () => {
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; further?: Topic; infographics?: Topic[]; groups?: Group[] };
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } =
-    JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+    await readCatalogue();
   const topics = [
     ...catalog.root_pages,
     ...catalog.chapters.flatMap((chapter) => [
@@ -583,7 +584,7 @@ Deno.test("catalogue explanations are rendered", async () => {
 });
 
 Deno.test("highlighted catalogue code is usable in static and browser rendering", async () => {
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const walk = (value: unknown) => {
     if (!value || typeof value !== "object") return;
     if (Array.isArray(value)) {
@@ -616,7 +617,7 @@ Deno.test("highlighted catalogue code is usable in static and browser rendering"
 Deno.test("Atlas navigation remembers disclosure choices across redraws and search", async () => {
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const tree = reader.slice(reader.indexOf("function tree(){"), reader.indexOf("function external("));
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const chapters = catalog.chapters.filter((item: { id: string }) => ["stat", "machine-learning", "tools"].includes(item.id));
   const all = [
     catalog.root_pages[0],
@@ -715,7 +716,7 @@ Deno.test("breadcrumbs include a group's landing lesson when it appears in the l
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const line = reader.match(/\$\('crumb'\)\.innerHTML=.*;/)?.[0];
   if (!line) throw new Error("Missing breadcrumb renderer");
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const chapter = catalog.chapters.find((item: { id: string }) => item.id === "data-visualization");
   const group = {
     ...chapter.groups.find((item: { landing: string }) => item.landing === "specialised_views_overview"),
@@ -752,7 +753,7 @@ Deno.test("website Tools menu follows the catalogue", async () => {
     chapters: { id: string; name: string; landing: string }[];
     site_tools_menu: { target: string; label: string }[];
   } =
-    JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+    await readCatalogue();
   const chapter = catalog.chapters.find(({ id }) => id === "tools");
   if (!chapter) throw new Error("Missing Tools chapter");
   const expected = [
@@ -770,7 +771,7 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
   type Group = { landing_page: Topic; infographics: Topic[] };
   type Chapter = { landing_page: Topic; infographics?: Topic[]; groups?: Group[] };
   const root = "assets/data_atlas";
-  const catalogText = await Deno.readTextFile(`${root}/infographics.json`);
+  const catalogText = await Deno.readTextFile(`${root}/${CATALOGUE_FILE}`);
   const catalog: { root_pages: Topic[]; chapters: Chapter[] } = JSON.parse(catalogText);
   const config = await Deno.readTextFile("_quarto.yml");
   if (/^\s+- assets\/data_atlas\s*$/m.test(config)) {
@@ -780,7 +781,7 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
     .map((match) => match[1]);
   const reader = await Deno.readTextFile("atlas/runtime/atlas-reader.html");
   const loader = await Deno.readTextFile("atlas/runtime/atlas-catalog.js");
-  if (!reader.includes('src="atlas-catalog.js"') || !loader.includes("data_atlas/infographics.json")) {
+  if (!reader.includes('src="atlas-catalog.js"') || !loader.includes(CATALOGUE_PATH.replace(/^assets\//, ""))) {
     throw new Error("The site reader must load the supplied catalogue independently");
   }
   const graphics = [
@@ -817,7 +818,7 @@ Deno.test("atlas portrait paths and landscape image links follow the catalog", a
     review: imageLink(), png: imageLink(), save: imageLink(),
   };
   const graphic = graphics[0];
-  const catalogUrl = "https://example.com/assets/data_atlas/infographics.json";
+  const catalogUrl = `https://example.com/${CATALOGUE_PATH}`;
   new Function("$", "catalog", "v", downloadBody)(
     (id: string) => links[id], { url: catalogUrl }, graphic,
   );
@@ -847,7 +848,7 @@ Deno.test("example interpretations and Go further resources are rendered directl
     const technologies = ["Python", "SQL"];
     const wanted = new Set();
     const catalog = {
-      url: "https://example.com/assets/data_atlas/infographics.json",
+      url: "https://example.com/assets/data_atlas/atlas-content.json",
       applied_project: { title: "Project", stages: [] },
       example_groups: [],
       tool_directory: { subject: "other-tools" },
@@ -984,7 +985,7 @@ Deno.test("Atlas headings and chapter recaps use the supplied catalogue", async 
     if (!source) throw new Error(`Missing reader function ${name}`);
     return source;
   }).join("\n");
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const pages = [
     ...catalog.root_pages,
     ...catalog.chapters.flatMap((c: { landing_page: object; groups?: { landing_page: object; infographics: object[]; further?: object }[]; infographics?: object[]; other_tools?: object; further?: object }) => [
@@ -1051,7 +1052,7 @@ Deno.test("Further Reading groups retain catalogue order without generated paren
   const reader = await Deno.readTextFile("atlas/runtime/atlas-render-parts.js");
   const source = reader.match(/function furtherCards\(v\)\{[\s\S]*?\n\}/)?.[0];
   if (!source) throw new Error("Missing Go Further card renderer");
-  const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const catalog = await readCatalogue();
   const pages = [
     ...catalog.root_pages,
     ...catalog.chapters.flatMap((chapter: {
@@ -1114,7 +1115,7 @@ Deno.test("Tools and external resources follow display preferences", async () =>
 
 Deno.test("wide graphic panels retain clipping and hotspot coordinates", () => {
   const { art: render } = createAtlasArt({
-    catalog: { url: "https://example.com/assets/data_atlas/infographics.json" },
+    catalog: { url: `https://example.com/${CATALOGUE_PATH}` },
     byId: new Map([["target", { name: "Target" }]]),
   });
   const html = render({
@@ -1142,7 +1143,7 @@ Deno.test("hidden Atlas readers retain their layout and update graphics without 
     const portrait = { matches: false }, layout = { value: "auto" };
     const $ = () => layout, document = { documentElement: {} };
     const getComputedStyle = () => ({ fontSize: "16px" });
-    const catalog = { url: "https://example.com/assets/data_atlas/infographics.json" };
+    const catalog = { url: "https://example.com/assets/data_atlas/atlas-content.json" };
     const art = () => "wide artwork", spots = v => "hotspots:" + v.hotspots.length;
     let usePortrait = false, rotations = 0;
     const rotateLayout = () => rotations++;

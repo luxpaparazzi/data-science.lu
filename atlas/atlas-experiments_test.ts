@@ -1,6 +1,7 @@
 import { experimentMarkup, experimentResult, initializeExperiments, initializeIntegratedArticleControls, initializeSeriesLabs, seriesMarkup, seriesResult } from "./runtime/atlas-experiments.js";
+import { readCatalogue } from "./catalogue.js";
 
-const catalog = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+const catalog = await readCatalogue();
 const topics = [...(catalog.root_pages ?? []), ...catalog.chapters.flatMap((chapter: {
   groups?: { infographics: { experiment?: object }[] }[];
   infographics?: { experiment?: object }[];

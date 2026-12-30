@@ -6,6 +6,7 @@ import { sqlSetup } from "./test-fixtures/atlas-sql-data.js";
 import { sqliteCode } from "./test-fixtures/atlas-sql-code.js";
 import { executeSql, isSampleDatabasePath } from "./runtime/atlas-sql-runtime.js";
 import { atlasPages } from "./runtime/atlas-catalog-deltas.js";
+import { readCatalogue } from "./catalogue.js";
 
 const SQL = await initSqlJs();
 
@@ -129,7 +130,7 @@ test("example toolbar keeps interpretations and runtime hints with saved and liv
 });
 
 test("catalogue queries run repeatedly against fresh supplied databases", async () => {
-  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalogue = await readCatalogue();
   const databases = new Map();
   for (const page of atlasPages(catalogue)) {
     for (const example of page.examples || []) {
@@ -164,7 +165,7 @@ test("SQLite database paths allow nested sample data without path traversal", ()
 });
 
 test("updated catalogue statistics produce the expected sample results", async () => {
-  const catalogue = JSON.parse(await readFile("assets/data_atlas/infographics.json", "utf8"));
+  const catalogue = await readCatalogue();
   const expected = new Map([
     ["Check the prepared series", [[2011, 2026, 100, 1600, 16, 0, 0]]],
     ["Benchmark Contern against the country", [["Contern", 6.15, 4.83]]],

@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { updateSiteAtlasMenu, validateSiteToolsMenu } from "./site-atlas-menu.js";
+import { CATALOGUE_FILE } from "./catalogue.js";
 
 const escapeHtml = (text) => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -240,7 +241,7 @@ export function buildDirectories(atlas, config, assetExists, templates = {}, { i
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = "assets/data_atlas/";
-  const atlas = JSON.parse(readFileSync(`${root}infographics.json`, "utf8"));
+  const atlas = JSON.parse(readFileSync(`${root}${CATALOGUE_FILE}`, "utf8"));
   const config = readFileSync("_quarto.yml", "utf8");
   const output = buildDirectories(atlas, config, (path) => existsSync(root + path));
   for (const [group, content] of Object.entries(output.pages)) {

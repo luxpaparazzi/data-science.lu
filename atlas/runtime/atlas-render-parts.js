@@ -184,7 +184,7 @@ function sanitizeDuckBody(body,topic){
  value=value.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi,(match,attributes,content)=>{
   const href=attributes.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2]?.replaceAll('&amp;','&');
   if(!href)return match;
-  const base=new URL(catalog.url||'https://www.data-science.lu/assets/data_atlas/infographics.json');
+  const base=new URL(catalog.url||'https://www.data-science.lu/assets/data_atlas/atlas-content.json');
   const destination=new URL(href,base);
   const sameSite=destination.origin===base.origin||destination.origin==='https://www.data-science.lu';
   const page=pageForSourcePath(href)||(sameSite&&directoryPages.find(item=>
@@ -580,7 +580,7 @@ function toolSection(v){
 function assetUrl(path){
  const publicUrl=publicUrlForSourcePath(path);
  if(publicUrl)return publicUrl;
- const base=catalog.url||'/assets/data_atlas/infographics.json';
+ const base=catalog.url||'/assets/data_atlas/atlas-content.json';
  return new URL(path,base).href;
 }
 function publicPageUrl(page){
@@ -590,7 +590,7 @@ function publicPageUrl(page){
 function architecture(v){
  const a=v.architecture;
  if(!a)return '';
- const base=catalog.url||'/assets/data_atlas/infographics.json';
+ const base=catalog.url||'/assets/data_atlas/atlas-content.json';
  const horizontal=a.path?new URL(a.path,base).href:'';
  const vertical=a.vertical?new URL(a.vertical,base).href:'';
  const table=a.rows?.length?'<div class="architectureTable"><table><tbody>'+a.rows.map(row=>'<tr>'+row.map((cell,index)=>{

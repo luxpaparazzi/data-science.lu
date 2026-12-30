@@ -2,6 +2,7 @@ import { createStaticAtlasRenderer } from "./atlas-static-render.js";
 import { atlasPages, mergeAtlasDeltas } from "./runtime/atlas-catalog-deltas.js";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 import { atlasExampleCaption } from "./runtime/atlas-example-caption.js";
+import { CATALOGUE_PUBLIC_URL, readCatalogue } from "./catalogue.js";
 
 const escapeHtml = (value: unknown) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -23,12 +24,12 @@ const elementEnd = (html: string, start: number, tag: string) => {
 };
 
 Deno.test("generated Atlas HTML and dynamic fragments match all catalogue example boxes", async () => {
-  const source = JSON.parse(await Deno.readTextFile("assets/data_atlas/infographics.json"));
+  const source = await readCatalogue();
   if (source.schema_version < 52) throw new Error(`Unsupported example-box schema: ${source.schema_version}`);
   const deltas = JSON.parse(await Deno.readTextFile("atlas/runtime/atlas-git-output.json"));
   const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error(`Unmatched Atlas example deltas: ${unmatched.join(", ")}`);
-  catalog.url = "https://www.data-science.lu/assets/data_atlas/infographics.json";
+  catalog.url = CATALOGUE_PUBLIC_URL;
   const renderer = createStaticAtlasRenderer(catalog);
   const pages = renderer.pages;
   const pagesById = new Map(pages.map((page: { id: string }) => [page.id, page]));
@@ -238,7 +239,7 @@ Deno.test("generated Atlas HTML and dynamic fragments match all catalogue exampl
     probability_distribution_functions: [
       "lu-probability-distribution-functions-1", "lu-probability-distribution-functions-2", "calc-64",
     ],
-    data_disciplines: ["calc-1"],
+    project_healthcare: ["calc-1"],
   })) {
     const page = pagesById.get(topicId) as { examples?: { id: string; example_anchor?: string }[] } | undefined;
     const examples = page?.examples ?? [];

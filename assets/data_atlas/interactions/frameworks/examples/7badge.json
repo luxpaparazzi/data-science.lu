@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/flowbite/dist/flowbite.min.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span\n  class=\"bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded\"\n>\n  +24.1% growth\n</span>"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"bg-green-100 text-green-800 text-sm font-medium px-2.5 py-0.5 rounded\">\n  +24.1% growth\n</span>",
+  "install": "npm install flowbite@2.5.2",
+  "note": "bg-green-100 and text-green-800 set contrasting colours. rounded softens the corners.",
+  "styles": {
+    "sheet": "flowbite.min.css",
+    "illustration": ".bg-green-100 {\n  background-color: #def7ec;\n}\n\n.text-green-800 {\n  color: #03543f;\n}"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"tailwind.css\">",
+      "source": "<section\n  class=\"rounded-xl bg-white ring-1 ring-slate-200 shadow-sm p-4\"\n>\n  <p class=\"text-sm text-slate-600\">Differdange · 2025</p>\n  <p class=\"text-2xl font-bold text-teal-700\">\n    30,789 residents\n  </p>\n  <table class=\"w-full text-sm text-left\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Year</th>\n        <th scope=\"col\">Residents</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2016</th>\n        <td class=\"p-1 border-b\">24,805</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2019</th>\n        <td class=\"p-1 border-b\">26,796</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2022</th>\n        <td class=\"p-1 border-b\">28,641</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2025</th>\n        <td class=\"p-1 border-b\">30,789</td>\n      </tr>\n    </tbody>\n  </table>\n</section>"
+    }
+  ],
+  "output": "<section\n  class=\"rounded-xl bg-white ring-1 ring-slate-200 shadow-sm p-4\"\n>\n  <p class=\"text-sm text-slate-600\">Differdange · 2025</p>\n  <p class=\"text-2xl font-bold text-teal-700\">\n    30,789 residents\n  </p>\n  <table class=\"w-full text-sm text-left\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Year</th>\n        <th scope=\"col\">Residents</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2016</th>\n        <td class=\"p-1 border-b\">24,805</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2019</th>\n        <td class=\"p-1 border-b\">26,796</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2022</th>\n        <td class=\"p-1 border-b\">28,641</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2025</th>\n        <td class=\"p-1 border-b\">30,789</td>\n      </tr>\n    </tbody>\n  </table>\n</section>",
+  "install": "npm install tailwindcss@3.4.19\nnpx tailwindcss -o tailwind.css --content index.html",
+  "note": "w-full spans the panel. p-1 pads the cells and border-b separates rows.",
+  "styles": {
+    "sheet": "tailwind.css",
+    "illustration": ".w-full {\n  width: 100%;\n}\n\n.text-left {\n  text-align: left;\n}\n\n.border-b {\n  border-bottom-width: 1px;\n}"
+  }
+}

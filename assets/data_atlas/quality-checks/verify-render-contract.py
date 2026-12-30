@@ -28,7 +28,7 @@ def text(row,key):
     return row[key]
 
 def check(c):
-    assert c['schema_version']==55
+    assert c['schema_version']==56
     validate(c)
     assert 'seo.display_title' in c['blog_policy']['card']['fields']
     records=[v for v in walk(c) if 'seo' in v]

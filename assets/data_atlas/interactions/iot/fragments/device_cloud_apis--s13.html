@@ -1,0 +1,50 @@
+<section class="view method" id="s13" data-group="2">
+<div class="subject">
+<h2 tabindex="-1">Power readings and energy counters</h2>
+<p>Interpreting two quantities in one device response</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Power is a rate. The area under a piecewise constant power curve represents energy. A cumulative energy counter increases faster when power is higher." src="../../images/2403e812a2b58aa62d84.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Power is a rate. The area under a piecewise constant power curve represents energy. A cumulative energy counter increases faster when power is higher." src="../../images/ee8bd46a1cf277ab7be9.svg"></button></figure>
+<div class="copy">
+<p>Power describes how fast energy is transferred. A counter accumulates energy over time. One device response can include both, but a power sample cannot replace the pair of counter readings needed to measure an interval.</p>
+<p>For constant power, energy in kWh equals power in kW multiplied by hours. Across several intervals, add their contributions. With point samples, specify how power is assumed to vary between readings. A <a href="#s31">counter difference</a> avoids that assumption when the meter stayed continuous.</p>
+<details class="fold ">
+<summary>Example · Python · Read power and cumulative energy from a plug</summary>
+<div class="pad">
+<p>Which field describes the present load, and which one accumulates energy? Read both from a simulated Shelly Switch.GetStatus response.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-13">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>status = {"apower": 42.6, "aenergy": {"total": 1830.0}}</pre></details>
+<pre>power_w = status.get("apower")
+counter = status.get("aenergy")
+energy_wh = counter.get("total") if counter else None
+
+if power_w is None:
+    print("Power missing")
+else:
+    print(f"Power {power_w:.1f} W")
+
+if energy_wh is None:
+    print("Counter missing")
+else:
+    print(f"Counter {energy_wh:.0f} Wh = {energy_wh / 1000:.3f} kWh")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">Power 42.6 W
+Counter 1830 Wh = 1.830 kWh</pre>
+<p>The plug reports 42.6 W now and 1,830 Wh accumulated. To measure consumption over an interval, compare two readings of the same continuous counter.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/#switchgetstatus" target="_blank" rel="noopener noreferrer">Shelly Switch.GetStatus</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict.get" target="_blank" rel="noopener noreferrer">Python dict.get</a>
+</div>
+</div></details>
+</div></section>

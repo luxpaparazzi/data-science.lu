@@ -1,0 +1,66 @@
+<section class="view" id="s34" data-group="6">
+<div class="subject">
+<h1 tabindex="-1">Sensor and IoT Data</h1>
+<p>Choosing a calculation for each measurement type</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Choose the calculation that matches the reading. Subtract counter readings only when the counter has not reset. To measure duration, you need both the opening and closing times." src="../../images/98b0651a8ec21cae3a66.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Choose the calculation that matches the reading. Subtract counter readings only when the counter has not reset. To measure duration, you need both the opening and closing times." src="../../images/eb59fa39bf0fed1c5544.svg"></button></figure>
+<div class="copy">
+<p>A level describes a quantity at a point in time. A rate describes a quantity per unit of time. A counter accumulates. A state persists until it changes. An event records an occurrence.</p>
+<p>Use elapsed time for an average level, integrate a rate over its interval, <a href="#s31">subtract continuous counters</a>, pair state changes for durations and count distinct event IDs. Missing values and resets require separate treatment.</p>
+<details class="fold ">
+<summary>Python · Integrate power over known intervals</summary>
+<div class="pad">
+<p>The simulated meter reports a constant power for each entire interval. Durations are in minutes.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-34">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>intervals = [(0.8, 15), (0.4, 30)]  # kW, minutes</pre></details>
+<pre>energy = 0
+for power, minutes in intervals:
+    energy += power * minutes / 60
+print(f"Imported {energy:.2f} kWh")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">Imported 0.40 kWh</pre>
+<p>Multiplying by the duration in hours converts kilowatts to kilowatt-hours. Point samples require an explicit assumption between readings.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations" target="_blank" rel="noopener noreferrer">Python arithmetic operators</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/sensor/">Sensor (Home Assistant)</a><br><span>Look up the difference between measurements and accumulating totals.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/analyzing-iot-data-in-python">Analyzing IoT Data in Python (DataCamp)</a><br><span>Prepare and analyse sensor streams. Full course access may require a subscription.</span>
+</li></ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

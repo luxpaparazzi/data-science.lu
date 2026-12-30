@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { ProgressBar, Card, Text } from \"@tremor/react\";\nimport \"./tremor.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));\n\nconst residents = 30789;\nconst target = 35000;",
+      "source": "const progress = (residents / target) * 100;\n\nroot.render(\n  <Card>\n    <Text>30,789 of 35,000 residents</Text>\n    <ProgressBar\n      role=\"progressbar\"\n      aria-label=\"Example target\"\n      aria-valuenow={Number(progress.toFixed(1))}\n      value={progress}\n      color=\"teal\"\n      className=\"mt-3\"\n    />\n    <Text>{progress.toFixed(1)}% of the example target</Text>\n  </Card>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default p-6 bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-tremor-brand dark:border-dark-tremor-brand\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">30,789 of 35,000 residents</p><div role=\"progressbar\" aria-label=\"Example target\" aria-valuenow=\"88\" class=\"tremor-ProgressBar-root flex items-center w-full mt-3\"><div class=\"tremor-ProgressBar-progressBarWrapper relative flex items-center w-full rounded-tremor-full bg-opacity-20 h-2 bg-teal-500 dark:bg-teal-500\"><div class=\"tremor-ProgressBar-progressBar flex-col h-full rounded-tremor-full bg-teal-500 dark:bg-teal-500\" style=\"width: 87.9686%;\"></div></div></div><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">88.0% of the example target</p></div></div>",
+  "install": "npm install @tremor/react@3.18.7 tailwindcss@3.4.19\nnpx tailwindcss -c tailwind.config.cjs --minify -o tremor.css",
+  "note": "ProgressBar reads a percentage from value. color sets the fill and mt-3 adds space above it.",
+  "styles": {
+    "sheet": "tremor.css",
+    "illustration": ".mt-3 {\n  margin-top: 0.75rem;\n}\n\n.bg-teal-500 {\n  background-color: #14b8a6;\n}\n\n.bg-teal-500.bg-opacity-20 {\n  background-color: rgb(20 184 166 / 20%);\n}"
+  }
+}

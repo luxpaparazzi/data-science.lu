@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { Badge, Card, Text } from \"@tremor/react\";\nimport \"./tremor.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));",
+      "source": "root.render(\n  <Card>\n    <Text>Population change · 2016–2025</Text>\n    <Badge color=\"teal\">+24.1% growth</Badge>\n  </Card>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default p-6 bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-tremor-brand dark:border-dark-tremor-brand\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">Population change · 2016–2025</p><span class=\"tremor-Badge-root w-max shrink-0 inline-flex justify-center items-center cursor-default rounded-tremor-small ring-1 ring-inset bg-teal-500 dark:bg-teal-500 text-teal-600 dark:text-teal-600 ring-teal-500 dark:ring-teal-500 bg-opacity-10 ring-opacity-20 dark:bg-opacity-5 dark:ring-opacity-60 px-2.5 py-0.5 text-sm\"><span class=\"tremor-Badge-text whitespace-nowrap\">+24.1% growth</span></span></div></div>",
+  "install": "npm install @tremor/react@3.18.7 tailwindcss@3.4.19\nnpx tailwindcss -c tailwind.config.cjs --minify -o tremor.css",
+  "note": "Badge uses the color property to apply a teal theme to the label.",
+  "styles": {
+    "sheet": "tremor.css",
+    "illustration": ".inline-flex {\n  display: inline-flex;\n}\n\n.items-center {\n  align-items: center;\n}\n\n.text-teal-600 {\n  color: #0d9488;\n}"
+  }
+}

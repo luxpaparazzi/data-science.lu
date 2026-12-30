@@ -1,0 +1,21 @@
+<section class="view" id="s20" data-group="4">
+<div class="subject">
+<h1 tabindex="-1">Raspberry Pi</h1>
+<p>Where sensor firmware, Python and storage run</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A microcontroller can forward data over a serial cable or through a message broker. A Linux Raspberry Pi can also read a sensor directly and store observations locally." src="../../images/966c33a090127edcee48.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A microcontroller can forward data over a serial cable or through a message broker. A Linux Raspberry Pi can also read a sensor directly and store observations locally." src="../../images/55b949f1da39811f4f8d.svg"></button></figure>
+<div class="copy">
+<p>A Raspberry Pi single-board computer can run Linux, a Python collector and a local database. A Pico is a microcontroller. It runs firmware that can read a sensor and send the observations to a separate host.</p>
+<p>Choose the host according to the input. A serial reader needs access to the physical port. A network subscriber needs a route to the broker. For a sensor on I²C, a short wired connection between chips, the driver runs on the computer connected to the bus. Identify which component can keep data while the next one is unavailable. A sleeping host can recover missed readings only if another component buffered them.</p>
+<details class="fold ">
+<summary>Example · Compare USB, Wi-Fi and local sensor connections</summary>
+<div class="pad">
+<p>A Pico H sends bytes over a USB data cable. An ESP32 can use USB for power while sending messages over Wi-Fi. A Zero 2 W can read and store samples on the same board.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Pico H · Microcontroller · USB serial · A cable carries power and data. · Connected computer · A Python process reads the port.. Pico W or ESP32 · Microcontroller with Wi-Fi · MQTT over Wi-Fi · Firmware publishes to a broker. · Subscriber host · A Python process receives messages.. Zero 2 W · Linux computer with Wi-Fi · Direct I²C wiring · Python reads the sensor on the Pi. · On the Pi · The same board runs SQLite." src="../../images/f1697a99c6d63cb84fee.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Pico H · Microcontroller · USB serial · A cable carries power and data. · Connected computer · A Python process reads the port.. Pico W or ESP32 · Microcontroller with Wi-Fi · MQTT over Wi-Fi · Firmware publishes to a broker. · Subscriber host · A Python process receives messages.. Zero 2 W · Linux computer with Wi-Fi · Direct I²C wiring · Python reads the sensor on the Pi. · On the Pi · The same board runs SQLite." src="../../images/dc08b8b8484368b7cfc4.svg"></button></figure>
+<p>On the Zero 2 W, an I²C driver reads the sensor registers and converts the result to a measurement. A failed bus read leaves a gap. Repeating the last valid value would disguise that failure.</p>
+</div></details>
+</div></section>

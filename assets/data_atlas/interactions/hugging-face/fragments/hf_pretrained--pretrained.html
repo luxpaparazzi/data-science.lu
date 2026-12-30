@@ -1,0 +1,48 @@
+<section id="pretrained" data-atlas-topic="pretrained"><header class="subject">
+<h1>Pretrained models</h1>
+<p>A checkpoint saves learned weights. The task determines which weights can stay fixed and which need training.</p></header>
+<figure><img alt="Pretrained models" src="../../images/c5052b05ddfb557fe45f.svg"><img alt="Pretrained models" src="../../images/e5f7f1a65309b8abec0d.svg"></figure>
+<div class="reading">
+<p>A <b>pretrained model</b> has already learned patterns from data. A saved set of its weights is called a <b>checkpoint</b>. Starting from a checkpoint can reduce the data, computing time and cost needed for a new task. Some checkpoints are ready for a particular task. Others provide features that still need a task-specific output layer.</p>
+<p>In a text classifier, the <b>encoder</b> turns text into a numerical representation. A final layer called the <b>classification head</b> converts that representation into scores for the available classes. A fixed layer keeps its learned weights.</p>
+<p><b>Choose what to update.</b> If the classes match, first measure how well the existing classifier works on representative inputs. For different target classes, train a new head using labelled records. If the learned features also need adapting, <b>fine-tuning</b> updates some or all of the earlier layers.</p>
+<p>Use validation data to choose between alternatives. Evaluate the selected model once on separate test data. Keep the matching tokenizer, configuration and weights together. The tokenizer converts the input into units the model recognises.</p>
+<div class="samples">
+<p>The English DistilBERT checkpoint used in this chapter has already been adapted to sentiment classification. Its list of outputs tells us which task it can perform without retraining.</p>
+<details class="fold exampleCode example" id="reuse-checkpoint">
+<summary>Example · Decide whether to reuse the existing classification head</summary>
+<div class="exampleBody">
+<p>The saved DistilBERT configuration names exactly two outputs. Its encoder and its sentiment head are already trained. Loading this checkpoint for English sentiment classification updates no weights.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration entry</th>
+<th>Meaning for reuse</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>id2label[0] · NEGATIVE</td>
+<td>The first output represents negative sentiment.</td>
+</tr>
+<tr>
+<td>id2label[1] · POSITIVE</td>
+<td>The second output represents positive sentiment.</td>
+</tr>
+<tr>
+<td>No neutral output</td>
+<td>The current head cannot predict a third class.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="#classify">JavaScript pipeline</a> uses those two classes unchanged. If a third, neutral class is essential, relabelling a low score cannot teach the model that class. A new head would need suitable labelled data.</p>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english">DistilBERT fine-tuned on SST-2 (Hugging Face) ↗</a><br>Read about the training data and documented biases of the English classifier.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/model-cards">Model Cards (Hugging Face) ↗</a><br>Check the task, evaluation and limitations before reusing a model.</p>
+</div></div></details>
+</div></section>

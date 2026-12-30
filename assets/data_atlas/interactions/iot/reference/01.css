@@ -1,0 +1,24 @@
+#moreReading {
+  display: block !important;
+}
+#mainReading {
+  display: block !important;
+}
+#toolbar > *:not(.brand),
+#side {
+  display: none !important;
+}
+#arrange {
+  display: block;
+}
+#content .ill .narrow {
+  display: none;
+}
+@media (max-width: 45rem) {
+  #content .ill .wide {
+    display: none;
+  }
+  #content .ill .narrow {
+    display: block;
+  }
+}

@@ -1,0 +1,67 @@
+<section class="view method" id="s18" data-group="3">
+<div class="subject">
+<h2 tabindex="-1">Aligning events with sampled measurements</h2>
+<p>Find the last observation before an event and the first one after it</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="An event falls between two measurements. The last sample before and first sample after bracket the event. Neither establishes the value at the event itself." src="../../images/0b5338bc16607be9eaf3.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="An event falls between two measurements. The last sample before and first sample after bracket the event. Neither establishes the value at the event itself." src="../../images/c0aeade52d0df8d4be05.svg"></button></figure>
+<div class="copy">
+<p>An event records when something happened. A sample records a value at its own measurement time. To compare the two streams, put their timestamps on the same clock, check for an exact match and find the nearest observation on either side.</p>
+<p>When both samples exist, they bracket the event. Without an exact match the value at that instant remains unknown. Reject matches that are too distant for the application. For an estimate made at the event time, exclude later observations and reports that had not yet arrived.</p>
+<details class="fold ">
+<summary>Example · Python · Align CO₂ measurements with a window opening</summary>
+<div class="pad">
+<p>A window opens at 09:02. Which samples bracket that event, and which two measure the subsequent change? The simulated contact and CO₂ sensor share a UTC clock. Concentrations are in parts per million (ppm).</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="CO₂ measurements and the window contact. Simulated UTC readings. CO₂ was 842 ppm at 09:00. The contact reported opening at 09:02. The next samples were 816 ppm at 09:03 and 725 ppm at 09:07. No CO₂ sample was taken at the instant of opening." src="../../images/82189bfafeba7e05bcfe.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="CO₂ measurements and the window contact. Simulated UTC readings. CO₂ was 842 ppm at 09:00. The contact reported opening at 09:02. The next samples were 816 ppm at 09:03 and 725 ppm at 09:07. No CO₂ sample was taken at the instant of opening." src="../../images/d7f0314b0eee54ccd860.svg"></button></figure>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-18">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from datetime import time
+
+opened = time(9, 2)
+readings = {
+    time(9, 0): 842,
+    time(9, 3): 816,
+    time(9, 7): 725,
+}</pre></details>
+<pre>before = sorted(t for t in readings if t &lt; opened)
+after = sorted(t for t in readings if t &gt; opened)
+
+if before:
+    t = before[-1]
+    print(f"Before  {t:%H:%M}  {readings[t]} ppm")
+if opened in readings:
+    print(f"At      {opened:%H:%M}  {readings[opened]} ppm")
+else:
+    print(f"At      {opened:%H:%M}  no sample")
+if after:
+    t = after[0]
+    print(f"After   {t:%H:%M}  {readings[t]} ppm")
+
+if len(after) &gt;= 2:
+    first, second = after[:2]
+    change = readings[second] - readings[first]
+    print(f"{first:%H:%M}–{second:%H:%M}  {change:+d} ppm")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · event alignment in UTC</b>
+<pre class="txtout">Before  09:00  842 ppm
+At      09:02  no sample
+After   09:03  816 ppm
+09:03–09:07  -91 ppm</pre>
+<p>The 09:00 and 09:03 samples bracket the event. The 91 ppm fall is measured from 09:03 to 09:07. These samples cannot establish the value at 09:02 or the cause of the decline.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/datetime.html#datetime.time" target="_blank" rel="noopener noreferrer">Python datetime.time</a> · <a href="https://docs.python.org/3/library/functions.html#sorted" target="_blank" rel="noopener noreferrer">Python sorted</a>
+</div>
+</div></details>
+</div></section>

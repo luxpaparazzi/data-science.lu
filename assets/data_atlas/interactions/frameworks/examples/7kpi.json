@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/flowbite/dist/flowbite.min.css\">",
+      "source": "<section\n  class=\"block p-4 bg-white border border-gray-200 rounded-lg shadow\"\n>\n  <p class=\"font-normal text-gray-700\">Differdange · 2025</p>\n  <h2\n    class=\"mb-2 text-2xl font-bold tracking-tight text-gray-900\"\n  >\n    30,789 residents\n  </h2>\n  <div>+5,984 since 2016</div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"block p-4 bg-white border border-gray-200 rounded-lg shadow\">\n  <p class=\"font-normal text-gray-700\">Differdange · 2025</p>\n  <h2 class=\"mb-2 text-2xl font-bold tracking-tight text-gray-900\">\n    30,789 residents\n  </h2>\n  <div>+5,984 since 2016</div>\n</section>",
+  "install": "npm install flowbite@2.5.2",
+  "note": "p-4 adds padding. text-2xl and font-bold emphasise the figure.",
+  "styles": {
+    "sheet": "flowbite.min.css",
+    "illustration": ".p-4 {\n  padding: 1rem;\n}\n\n.rounded-lg {\n  border-radius: 0.5rem;\n}\n\n.text-2xl {\n  font-size: 1.5rem;\n}"
+  }
+}

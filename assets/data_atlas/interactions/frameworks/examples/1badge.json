@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"tailwind.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span class=\"rounded-full px-3 py-1 bg-teal-100 text-teal-800\">\n  +24.1% growth\n</span>"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"rounded-full px-3 py-1 bg-teal-100 text-teal-800\">\n  +24.1% growth\n</span>",
+  "install": "npm install tailwindcss@3.4.19\nnpx tailwindcss -o tailwind.css --content index.html",
+  "note": "rounded-full rounds the ends. px-3 and py-1 add space around the text.",
+  "styles": {
+    "sheet": "tailwind.css",
+    "illustration": ".rounded-full {\n  border-radius: 9999px;\n}\n\n.bg-teal-100 {\n  background-color: #ccfbf1;\n}"
+  }
+}

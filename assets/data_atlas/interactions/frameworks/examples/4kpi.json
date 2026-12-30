@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/admin-lte/dist/css/adminlte.min.css\">",
+      "source": "<section class=\"card card-outline card-primary\">\n  <div class=\"card-header\">Differdange · 2025</div>\n  <div class=\"card-body\">\n    <strong class=\"h3\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card card-outline card-primary\">\n  <div class=\"card-header\">Differdange · 2025</div>\n  <div class=\"card-body\">\n    <strong class=\"h3\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>",
+  "install": "npm install admin-lte@4.10.6",
+  "note": "card-outline and card-primary add the top accent. card-header separates the label from the figure.",
+  "styles": {
+    "sheet": "adminlte.min.css",
+    "illustration": ".card.card-outline.card-primary {\n  border-top: 3px solid #0d6efd;\n}"
+  }
+}

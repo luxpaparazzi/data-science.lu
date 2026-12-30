@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/flowbite/dist/flowbite.min.css\">",
+      "source": "<section\n  class=\"block p-4 bg-white border border-gray-200 rounded-lg shadow\"\n>\n  <p class=\"font-normal text-gray-700\">Differdange · 2025</p>\n  <h2\n    class=\"mb-2 text-2xl font-bold tracking-tight text-gray-900\"\n  >\n    30,789 residents\n  </h2>\n  <table class=\"w-full text-sm text-left text-gray-700\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Year</th>\n        <th scope=\"col\">Residents</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2016</th>\n        <td class=\"p-1 border-b\">24,805</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2019</th>\n        <td class=\"p-1 border-b\">26,796</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2022</th>\n        <td class=\"p-1 border-b\">28,641</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2025</th>\n        <td class=\"p-1 border-b\">30,789</td>\n      </tr>\n    </tbody>\n  </table>\n</section>"
+    }
+  ],
+  "output": "<section\n  class=\"block p-4 bg-white border border-gray-200 rounded-lg shadow\"\n>\n  <p class=\"font-normal text-gray-700\">Differdange · 2025</p>\n  <h2\n    class=\"mb-2 text-2xl font-bold tracking-tight text-gray-900\"\n  >\n    30,789 residents\n  </h2>\n  <table class=\"w-full text-sm text-left text-gray-700\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Year</th>\n        <th scope=\"col\">Residents</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2016</th>\n        <td class=\"p-1 border-b\">24,805</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2019</th>\n        <td class=\"p-1 border-b\">26,796</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2022</th>\n        <td class=\"p-1 border-b\">28,641</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"p-1 border-b\">2025</th>\n        <td class=\"p-1 border-b\">30,789</td>\n      </tr>\n    </tbody>\n  </table>\n</section>",
+  "install": "npm install flowbite@2.5.2",
+  "note": "text-left aligns headers and values. p-1 pads each cell and border-b separates rows.",
+  "styles": {
+    "sheet": "flowbite.min.css",
+    "illustration": ".w-full {\n  width: 100%;\n}\n\n.text-left {\n  text-align: left;\n}\n\n.border-b {\n  border-bottom-width: 1px;\n}"
+  }
+}

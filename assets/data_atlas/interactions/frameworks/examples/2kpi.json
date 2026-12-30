@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<section class=\"tile\">\n  <div>Differdange · 2025</div>\n  <strong>30,789 residents</strong>\n  <div>+5,984 since 2016</div>\n</section>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".tile {\n  padding: 1rem;\n  border: 1px solid #bbcdd7;\n  background: white;\n}\n.tile strong {\n  font-size: 1.35rem;\n}"
+    }
+  ],
+  "output": "<section class=\"tile\">\n  <div>Differdange · 2025</div>\n  <strong>30,789 residents</strong>\n  <div>+5,984 since 2016</div>\n</section>",
+  "install": "",
+  "note": "The tile class groups the border and padding. The strong element identifies the latest count.",
+  "styles": {
+    "sheet": ""
+  }
+}

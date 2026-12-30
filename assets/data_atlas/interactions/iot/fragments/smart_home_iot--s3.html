@@ -1,0 +1,71 @@
+<section class="view method" id="s3" data-group="0">
+<div class="subject">
+<h2 tabindex="-1">Sampling and missing observations</h2>
+<p>The recording schedule determines what counts as a gap</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="The same observations fit a slower schedule exactly. A faster schedule expects additional samples between them. The extra positions are missing only on that schedule." src="../../images/2309d9bcac1a9557291d.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="The same observations fit a slower schedule exactly. A faster schedule expects additional samples between them. The extra positions are missing only on that schedule." src="../../images/041fab0cdfc9148566d8.svg"></button></figure>
+<div class="copy">
+<p>Sampling records a value at selected times. A periodic collector expects a reading at each scheduled instant. An event-driven collector may stay silent until the state changes. The same period of silence can therefore mean different things.</p>
+<p>For periodic data, compare the received timestamps with an <a href="#s40">expected time grid</a>. For event-driven data, look for a separate sign that the device is still connected. Preserve unknown intervals. Filling them with zero turns missing information into a measurement.</p>
+<details class="fold ">
+<summary>Example · Detect a temperature dip between observations</summary>
+<div class="pad">
+<p>In the simulated trace, readings at 09:00 and 09:45 are identical. A sensor reporting only at those times would miss the dip.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Simulated temperatures in UTC. The sensor reports 21.4 °C at 09:00, 19.0 °C at 09:20 and 21.4 °C at 09:45." src="../../images/9325fb1a8f4fd1111a2c.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Simulated temperatures in UTC. The sensor reports 21.4 °C at 09:00, 19.0 °C at 09:20 and 21.4 °C at 09:45." src="../../images/cfc5afe809e6c6954829.svg"></button></figure>
+<p>The additional observation at 09:20 is 2.4 °C below the first. Even with this third observation, the minimum temperature between samples remains unknown.</p>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Videos</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=vVJk5rES5vY">MQTT Client Broker Setup | MQTT Essentials Part 4 (YouTube: HiveMQ)</a><br><span>See the roles of the client and the message broker.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/getting-started/concepts-terminology/">Concepts and terminology (Home Assistant)</a><br><span>Distinguish a device from the entities it exposes.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/mqtt/">MQTT (Home Assistant)</a><br><span>Inspect topics, subscriptions and retained publications.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/sensor/">Sensor (Home Assistant)</a><br><span>Look up the difference between measurements and accumulating totals.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li>
+</ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/analyzing-iot-data-in-python">Analyzing IoT Data in Python (DataCamp)</a><br><span>Prepare and analyse sensor streams. Full course access may require a subscription.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/working-with-dates-and-times-in-python">Working With Dates and Times in Python (DataCamp)</a><br><span>Practise intervals and time zones. Full course access may require a subscription.</span>
+</li>
+</ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/bootstrap/dist/css/bootstrap.min.css\">",
+      "source": "<div class=\"container-fluid\">\n  <div class=\"row g-2\">\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2016</small>\n        <strong>24,805</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2019</small>\n        <strong>26,796</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2022</small>\n        <strong>28,641</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2025</small>\n        <strong>30,789</strong>\n      </div>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "output": "<div class=\"container-fluid\">\n  <div class=\"row g-2\">\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2016</small>\n        <strong>24,805</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2019</small>\n        <strong>26,796</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2022</small>\n        <strong>28,641</strong>\n      </div>\n    </div>\n    <div class=\"col-6 col-sm-3\">\n      <div class=\"card p-2\">\n        <small>2025</small>\n        <strong>30,789</strong>\n      </div>\n    </div>\n  </div>\n</div>",
+  "install": "npm install bootstrap@5.3.3",
+  "note": "col-6 uses half of a twelve-column grid. From the small breakpoint, col-sm-3 uses a quarter, so four cards fit across.",
+  "styles": {
+    "sheet": "bootstrap.min.css",
+    "illustration": ".row {\n  display: flex;\n  flex-wrap: wrap;\n}\n\n.col-6 {\n  width: 50%;\n}\n\n@media (min-width: 576px) {\n  .col-sm-3 {\n    width: 25%;\n  }\n}"
+  }
+}

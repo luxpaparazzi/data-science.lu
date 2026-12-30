@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { MantineProvider, Paper, Title, Text } from \"@mantine/core\";\nimport \"@mantine/core/styles.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));",
+      "source": "root.render(\n  <MantineProvider>\n    <Paper withBorder p=\"md\" radius=\"md\">\n      <Text>Differdange · 2025</Text>\n      <Title order={3}>30,789 residents</Title>\n      <Text c=\"teal\">+5,984 since 2016</Text>\n    </Paper>\n  </MantineProvider>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><style data-mantine-styles=\"classes\">@media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}</style><div class=\"m_1b7284a3 mantine-Paper-root\" data-with-border=\"true\" style=\"--paper-radius: var(--mantine-radius-md); padding: var(--mantine-spacing-md);\"><p class=\"mantine-focus-auto m_b6d8b162 mantine-Text-root\">Differdange · 2025</p><h3 class=\"m_8a5d1357 mantine-Title-root\" data-order=\"3\" style=\"--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);\">30,789 residents</h3><p class=\"mantine-focus-auto m_b6d8b162 mantine-Text-root\" style=\"color: var(--mantine-color-teal-text);\">+5,984 since 2016</p></div></div>",
+  "install": "npm install @mantine/core@7 @mantine/hooks@7",
+  "note": "Paper uses withBorder and radius for the frame. Title sets the size of the figure.",
+  "styles": {
+    "sheet": "@mantine/core/styles.css",
+    "illustration": ".mantine-Paper-root {\n  padding: 1rem;\n  border: 1px solid #dee2e6;\n}\n\n.mantine-Title-root {\n  font-weight: 700;\n}"
+  }
+}

@@ -1,0 +1,1150 @@
+{
+  "outage": {
+    "label": "Network simulation",
+    "options": [
+      "All links available",
+      "Internet unavailable",
+      "Local controller offline",
+      "Broker offline"
+    ],
+    "routes": [
+      [
+        "Plug • local HTTP",
+        "Python queries the plug over the local network.",
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "Thermometer • local Bluetooth",
+        "The receiver passes its state to Home Assistant.",
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      [
+        "Weather station • cloud",
+        "Python queries the manufacturer directly.",
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        "Board • local MQTT",
+        "A local broker forwards the published value.",
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    ],
+    "labels": [
+      "Route",
+      "Data path",
+      "Fresh reading"
+    ],
+    "states": [
+      "Interrupted",
+      "Available"
+    ],
+    "condition": "Network condition",
+    "note": "The collector, sensors and local network remain on. The controller and broker run independently. A cached reply from an interrupted route cannot establish a fresh measurement."
+  },
+  "request": {
+    "title": "Simulated history response",
+    "note": "For 15 January 2026, the service returns recorded changes up to the chosen end time, excluding that boundary. An invalid token prevents access to those rows.",
+    "times": [
+      "06:05",
+      "06:10",
+      "06:15",
+      "06:20"
+    ],
+    "labels": [
+      "End time (UTC, excluded)",
+      "Access",
+      "Authorised",
+      "Invalid token",
+      "Response",
+      "401 · Check credentials. No rows imported.",
+      "200 · Recorded states",
+      "Time (UTC)",
+      "Reported state",
+      "Unit"
+    ],
+    "start": "06:00",
+    "request": "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T",
+    "rows": [
+      [
+        "06:00",
+        "420",
+        "W"
+      ],
+      [
+        "06:05",
+        "0.62",
+        "kW"
+      ],
+      [
+        "06:10",
+        "unavailable",
+        "W"
+      ],
+      [
+        "06:15",
+        "800",
+        "W"
+      ]
+    ]
+  },
+  "groupNames": [
+    "Smart Home & IoT",
+    "Platforms & Compatibility",
+    "Device & Cloud APIs",
+    "IoT Data Pipelines",
+    "Raspberry Pi",
+    "Home Assistant",
+    "Sensor and IoT Data",
+    "Web & API Data Import",
+    "Time Series Preparation",
+    "Planning Data Collection",
+    "Wearables & Fitness Data",
+    "Batch, Streaming and Incremental Processing"
+  ],
+  "title": "Smart Home & IoT · Data-Science.lu",
+  "primaryCount": 22,
+  "aliases": {
+    "iot": "s0",
+    "map7": "s1",
+    "buy614": "s9",
+    "platforms": "s5",
+    "cloud": "s10",
+    "pipes": "s15",
+    "pi": "s20",
+    "ha": "s27",
+    "sensor": "s34",
+    "api": "s35",
+    "time": "s40",
+    "plan": "s41",
+    "wear": "s42",
+    "batch": "s49",
+    "smart_home_iot": "s0",
+    "smart_home_iot-part-1": "s0",
+    "smart_home_iot-part-2": "s1",
+    "smart_home_iot-part-3": "s9",
+    "smart_home_iot-part-4": "s3",
+    "smart_home_iot-part-5": "s5",
+    "smart_home_platforms": "s5",
+    "smart_home_platforms-part-1": "s5",
+    "smart_home_platforms-part-2": "s6",
+    "smart_home_platforms-part-3": "s7",
+    "smart_home_platforms-part-4": "s5",
+    "smart_home_platforms-part-5": "s9",
+    "device_cloud_apis": "s10",
+    "device_cloud_apis-part-1": "s10",
+    "device_cloud_apis-part-2": "s10",
+    "device_cloud_apis-part-3": "s10",
+    "device_cloud_apis-part-4": "s13",
+    "device_cloud_apis-part-5": "s14",
+    "iot_data_pipelines": "s15",
+    "iot_data_pipelines-part-1": "s15",
+    "iot_data_pipelines-part-2": "s16",
+    "iot_data_pipelines-part-3": "s20",
+    "iot_data_pipelines-part-4": "s18",
+    "iot_data_pipelines-part-5": "s19",
+    "raspberry_pi": "s20",
+    "raspberry_pi-part-1": "s20",
+    "raspberry_pi-part-2": "s20",
+    "raspberry_pi-part-3": "s20",
+    "raspberry_pi-part-4": "s23",
+    "raspberry_pi-part-5": "s20",
+    "raspberry_pi-part-6": "s26",
+    "raspberry_pi-part-7": "s26",
+    "home_assistant": "s27",
+    "home_assistant-part-1": "s27",
+    "home_assistant-part-2": "s27",
+    "home_assistant-part-3": "s29",
+    "home_assistant-part-4": "s30",
+    "home_assistant-part-5": "s31",
+    "home_assistant-part-6": "s32",
+    "home_assistant-part-7": "s32",
+    "sensor_iot_data": "s34",
+    "sensor_iot_data-part-1": "s34",
+    "web_api_data_import": "s35",
+    "web_api_data_import-part-1": "s35",
+    "web_api_data_import-part-2": "s36",
+    "web_api_data_import-part-3": "s37",
+    "web_api_data_import-part-4": "s38",
+    "web_api_data_import-part-5": "s39",
+    "time_series_preparation": "s40",
+    "time_series_preparation-part-1": "s40",
+    "planning_data_collection": "s41",
+    "planning_data_collection-part-1": "s41",
+    "wearables_fitness_data": "s42",
+    "wearables_fitness_data-part-1": "s42",
+    "wearables_fitness_data-part-2": "s43",
+    "wearables_fitness_data-part-3": "s44",
+    "wearables_fitness_data-part-4": "s45",
+    "wearables_fitness_data-part-5": "s46",
+    "wearables_fitness_data-part-6": "s47",
+    "wearables_fitness_data-part-7": "s48",
+    "batch_streaming_incremental_processing": "s49",
+    "batch_streaming_incremental_processing-part-1": "s49",
+    "s2": "s9",
+    "s4": "s5",
+    "s8": "s5",
+    "s11": "s10",
+    "s12": "s10",
+    "s17": "s20",
+    "s21": "s20",
+    "s22": "s20",
+    "s24": "s20",
+    "s25": "s26",
+    "s28": "s27",
+    "s33": "s32"
+  },
+  "keywords": {
+    "s0": "IoT Internet of Things sensor collector",
+    "s2": "USB Zigbee BLE battery gateway",
+    "s3": "missed readings sampling frequency",
+    "s4": "compatibility Bluetooth BLE sensors Amazon Alexa Apple Home Google Home Samsung SmartThings Home Assistant Python collector Eve Weather · Matter Aqara T1 · TH-S02D SwitchBot Meter · BLE Pico W / ESP32 · MQTT",
+    "s6": "offline outage cloud local internet",
+    "s7": "poll current state history",
+    "s12": "SwitchBot Meter SensorPush HT1 Netatmo Weather Station Eve Weather Eve Weather in Apple Home Amazon Echo temperature sensor Nest Learning Thermostat Aeotec Multipurpose Sensor Aqara T1 on Homey Pro Aqara T1 on Zigbee Wi-Fi temperature sensor Philips Hue motion sensor SHT40 on Nano ESP32 SHT40 on ESP32",
+    "s13": "Shelly Plug Watt kWh power",
+    "s16": "repeat deduplicate duplicate retry UPSERT SQL",
+    "s19": "volume storage calculator payload",
+    "s22": "ESP32 Pico W Zero 2 W microcontroller",
+    "s25": "thermometer humidity",
+    "s26": "window temperature recovery thermometer humidity",
+    "s27": "HA Hass home automation",
+    "s29": "REST GET 401 token request history WebSocket",
+    "s30": "units watts kilowatts unavailable",
+    "s31": "electricity bill tariff reset duplicate price import counter kWh",
+    "s32": "prediction estimate validation forecast MAE",
+    "s38": "broker message subscribe callback webhook",
+    "recap": "formula formulas overview summary",
+    "s9": " USB Zigbee BLE battery gateway",
+    "s5": " compatibility Bluetooth BLE sensors Amazon Alexa Apple Home Google Home Samsung SmartThings Home Assistant Python collector Eve Weather · Matter Aqara T1 · TH-S02D SwitchBot Meter · BLE Pico W / ESP32 · MQTT",
+    "s10": " SwitchBot Meter SensorPush HT1 Netatmo Weather Station Eve Weather Eve Weather in Apple Home Amazon Echo temperature sensor Nest Learning Thermostat Aeotec Multipurpose Sensor Aqara T1 on Homey Pro Aqara T1 on Zigbee Wi-Fi temperature sensor Philips Hue motion sensor SHT40 on Nano ESP32 SHT40 on ESP32",
+    "s20": " ESP32 Pico W Zero 2 W microcontroller",
+    "s18": "CO₂ carbon dioxide CO2 and window events timestamps alignment",
+    "s23": "serial bytes port microcontroller USB",
+    "s1": "IoT readings units humidity"
+  },
+  "launch": "s0",
+  "planner": {
+    "fixed": 43400,
+    "plugCount": 5,
+    "days": 365,
+    "sec": 86400
+  },
+  "saved": {
+    "1/80/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        13.88 GB\nRetained      0.27 GB"
+    ],
+    "1/80/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        13.88 GB\nRetained      1.14 GB"
+    ],
+    "1/80/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        13.88 GB\nRetained      3.42 GB"
+    ],
+    "1/80/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        13.88 GB\nRetained      13.88 GB"
+    ],
+    "1/180/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        31.23 GB\nRetained      0.60 GB"
+    ],
+    "1/180/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        31.23 GB\nRetained      2.57 GB"
+    ],
+    "1/180/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        31.23 GB\nRetained      7.70 GB"
+    ],
+    "1/180/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        31.23 GB\nRetained      31.23 GB"
+    ],
+    "1/500/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        86.76 GB\nRetained      1.66 GB"
+    ],
+    "1/500/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        86.76 GB\nRetained      7.13 GB"
+    ],
+    "1/500/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        86.76 GB\nRetained      21.39 GB"
+    ],
+    "1/500/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">1</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  475,400\nRows per year 173,521,000\nAnnual        86.76 GB\nRetained      86.76 GB"
+    ],
+    "5/80/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        3.79 GB\nRetained      0.07 GB"
+    ],
+    "5/80/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        3.79 GB\nRetained      0.31 GB"
+    ],
+    "5/80/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        3.79 GB\nRetained      0.93 GB"
+    ],
+    "5/80/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        3.79 GB\nRetained      3.79 GB"
+    ],
+    "5/180/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        8.53 GB\nRetained      0.16 GB"
+    ],
+    "5/180/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        8.53 GB\nRetained      0.70 GB"
+    ],
+    "5/180/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        8.53 GB\nRetained      2.10 GB"
+    ],
+    "5/180/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        8.53 GB\nRetained      8.53 GB"
+    ],
+    "5/500/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        23.69 GB\nRetained      0.45 GB"
+    ],
+    "5/500/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        23.69 GB\nRetained      1.95 GB"
+    ],
+    "5/500/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        23.69 GB\nRetained      5.84 GB"
+    ],
+    "5/500/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  129,800\nRows per year 47,377,000\nAnnual        23.69 GB\nRetained      23.69 GB"
+    ],
+    "10/80/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        2.53 GB\nRetained      0.05 GB"
+    ],
+    "10/80/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        2.53 GB\nRetained      0.21 GB"
+    ],
+    "10/80/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        2.53 GB\nRetained      0.62 GB"
+    ],
+    "10/80/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        2.53 GB\nRetained      2.53 GB"
+    ],
+    "10/180/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      0.11 GB"
+    ],
+    "10/180/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      0.47 GB"
+    ],
+    "10/180/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      1.40 GB"
+    ],
+    "10/180/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      5.69 GB"
+    ],
+    "10/500/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        15.80 GB\nRetained      0.30 GB"
+    ],
+    "10/500/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        15.80 GB\nRetained      1.30 GB"
+    ],
+    "10/500/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        15.80 GB\nRetained      3.90 GB"
+    ],
+    "10/500/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  86,600\nRows per year 31,609,000\nAnnual        15.80 GB\nRetained      15.80 GB"
+    ],
+    "30/80/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        1.69 GB\nRetained      0.03 GB"
+    ],
+    "30/80/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        1.69 GB\nRetained      0.14 GB"
+    ],
+    "30/80/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        1.69 GB\nRetained      0.42 GB"
+    ],
+    "30/80/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        1.69 GB\nRetained      1.69 GB"
+    ],
+    "30/180/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        3.80 GB\nRetained      0.07 GB"
+    ],
+    "30/180/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        3.80 GB\nRetained      0.31 GB"
+    ],
+    "30/180/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        3.80 GB\nRetained      0.94 GB"
+    ],
+    "30/180/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        3.80 GB\nRetained      3.80 GB"
+    ],
+    "30/500/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        10.55 GB\nRetained      0.20 GB"
+    ],
+    "30/500/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        10.55 GB\nRetained      0.87 GB"
+    ],
+    "30/500/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        10.55 GB\nRetained      2.60 GB"
+    ],
+    "30/500/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  57,800\nRows per year 21,097,000\nAnnual        10.55 GB\nRetained      10.55 GB"
+    ],
+    "60/80/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        1.48 GB\nRetained      0.03 GB"
+    ],
+    "60/80/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        1.48 GB\nRetained      0.12 GB"
+    ],
+    "60/80/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        1.48 GB\nRetained      0.36 GB"
+    ],
+    "60/80/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">80</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        1.48 GB\nRetained      1.48 GB"
+    ],
+    "60/180/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        3.32 GB\nRetained      0.06 GB"
+    ],
+    "60/180/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        3.32 GB\nRetained      0.27 GB"
+    ],
+    "60/180/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        3.32 GB\nRetained      0.82 GB"
+    ],
+    "60/180/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">180</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        3.32 GB\nRetained      3.32 GB"
+    ],
+    "60/500/7": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">7</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        9.23 GB\nRetained      0.18 GB"
+    ],
+    "60/500/30": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">30</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        9.23 GB\nRetained      0.76 GB"
+    ],
+    "60/500/90": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">90</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        9.23 GB\nRetained      2.28 GB"
+    ],
+    "60/500/365": [
+      19,
+      "<span class=\"n\">plug_interval_s</span> <span class=\"o\">=</span> <span class=\"mi\">60</span>\n<span class=\"n\">bytes_per_row</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">retention_days</span> <span class=\"o\">=</span> <span class=\"mi\">365</span>",
+      "Rows per day  50,600\nRows per year 18,469,000\nAnnual        9.23 GB\nRetained      9.23 GB"
+    ],
+    "06:05": [
+      29,
+      "<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">urllib.parse</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">urlencode</span>\n\n<span class=\"n\">entity</span> <span class=\"o\">=</span> <span class=\"s2\">\"sensor.grid_power\"</span>\n<span class=\"n\">start</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:00:00Z\"</span>\n<span class=\"n\">end</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:05:00Z\"</span>",
+      "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:05:00Z"
+    ],
+    "06:10": [
+      29,
+      "<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">urllib.parse</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">urlencode</span>\n\n<span class=\"n\">entity</span> <span class=\"o\">=</span> <span class=\"s2\">\"sensor.grid_power\"</span>\n<span class=\"n\">start</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:00:00Z\"</span>\n<span class=\"n\">end</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:10:00Z\"</span>",
+      "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:10:00Z"
+    ],
+    "06:15": [
+      29,
+      "<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">urllib.parse</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">urlencode</span>\n\n<span class=\"n\">entity</span> <span class=\"o\">=</span> <span class=\"s2\">\"sensor.grid_power\"</span>\n<span class=\"n\">start</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:00:00Z\"</span>\n<span class=\"n\">end</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:15:00Z\"</span>",
+      "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:15:00Z"
+    ],
+    "06:20": [
+      29,
+      "<span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">urllib.parse</span><span class=\"w\"> </span><span class=\"kn\">import</span> <span class=\"n\">urlencode</span>\n\n<span class=\"n\">entity</span> <span class=\"o\">=</span> <span class=\"s2\">\"sensor.grid_power\"</span>\n<span class=\"n\">start</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:00:00Z\"</span>\n<span class=\"n\">end</span> <span class=\"o\">=</span> <span class=\"s2\">\"2026-01-15T06:20:00Z\"</span>",
+      "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:20:00Z"
+    ]
+  },
+  "options": {
+    "plan0": [
+      {
+        "label": "1",
+        "value": "1",
+        "selected": false
+      },
+      {
+        "label": "5",
+        "value": "5",
+        "selected": false
+      },
+      {
+        "label": "10",
+        "value": "10",
+        "selected": true
+      },
+      {
+        "label": "30",
+        "value": "30",
+        "selected": false
+      },
+      {
+        "label": "60",
+        "value": "60",
+        "selected": false
+      }
+    ],
+    "plan1": [
+      {
+        "label": "80",
+        "value": "80",
+        "selected": false
+      },
+      {
+        "label": "180",
+        "value": "180",
+        "selected": true
+      },
+      {
+        "label": "500",
+        "value": "500",
+        "selected": false
+      }
+    ],
+    "plan2": [
+      {
+        "label": "7",
+        "value": "7",
+        "selected": false
+      },
+      {
+        "label": "30",
+        "value": "30",
+        "selected": false
+      },
+      {
+        "label": "90",
+        "value": "90",
+        "selected": true
+      },
+      {
+        "label": "365",
+        "value": "365",
+        "selected": false
+      }
+    ],
+    "account": [
+      {
+        "label": "Authorised",
+        "value": "Authorised",
+        "selected": true
+      },
+      {
+        "label": "Invalid token",
+        "value": "Invalid token",
+        "selected": false
+      }
+    ],
+    "until": [
+      {
+        "label": "06:05",
+        "value": "06:05",
+        "selected": false
+      },
+      {
+        "label": "06:10",
+        "value": "06:10",
+        "selected": false
+      },
+      {
+        "label": "06:15",
+        "value": "06:15",
+        "selected": false
+      },
+      {
+        "label": "06:20",
+        "value": "06:20",
+        "selected": true
+      }
+    ],
+    "condition": [
+      {
+        "label": "All links available",
+        "value": "All links available",
+        "selected": true
+      },
+      {
+        "label": "Internet unavailable",
+        "value": "Internet unavailable",
+        "selected": false
+      },
+      {
+        "label": "Local controller offline",
+        "value": "Local controller offline",
+        "selected": false
+      },
+      {
+        "label": "Broker offline",
+        "value": "Broker offline",
+        "selected": false
+      }
+    ],
+    "ha-meter-choice": [
+      {
+        "label": "All readings present",
+        "value": "complete",
+        "selected": true
+      },
+      {
+        "label": "No reading at 18:00",
+        "value": "missing",
+        "selected": false
+      },
+      {
+        "label": "Counter reset at 18:00",
+        "value": "reset",
+        "selected": false
+      },
+      {
+        "label": "Late reading delivered twice",
+        "value": "replay",
+        "selected": false
+      }
+    ],
+    "iot-route-device": [
+      {
+        "label": "All devices",
+        "value": "",
+        "selected": false
+      },
+      {
+        "label": "Eve Weather · Matter",
+        "value": "0",
+        "selected": false
+      },
+      {
+        "label": "Aqara T1 · TH-S02D",
+        "value": "1",
+        "selected": false
+      },
+      {
+        "label": "SwitchBot Meter · BLE",
+        "value": "2",
+        "selected": false
+      },
+      {
+        "label": "Pico W / ESP32 · MQTT",
+        "value": "3",
+        "selected": false
+      }
+    ],
+    "iot-route-receiver": [
+      {
+        "label": "All receivers",
+        "value": "",
+        "selected": false
+      },
+      {
+        "label": "Amazon Alexa",
+        "value": "0",
+        "selected": false
+      },
+      {
+        "label": "Apple Home",
+        "value": "1",
+        "selected": false
+      },
+      {
+        "label": "Google Home",
+        "value": "2",
+        "selected": false
+      },
+      {
+        "label": "Samsung SmartThings",
+        "value": "3",
+        "selected": false
+      },
+      {
+        "label": "Home Assistant",
+        "value": "4",
+        "selected": false
+      },
+      {
+        "label": "Python collector",
+        "value": "5",
+        "selected": false
+      }
+    ]
+  },
+  "routes": [
+    {
+      "device": "0",
+      "receiver": "0",
+      "label": "Eve Weather · Matter · Amazon Alexa · Controller + Thread",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "Use an Alexa Matter controller and a Thread border router. A compatible Echo or eero setup can provide both.",
+        "Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "0",
+      "label": "Aqara T1 · TH-S02D · Amazon Alexa · Conditional",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "Check that the Aqara Matter bridge and its firmware expose the T1 temperature to Alexa. A Zigbee radio in an Echo alone cannot establish that support.",
+        "Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "0",
+      "label": "SwitchBot Meter · BLE · Amazon Alexa · Hub + skill",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "A nearby SwitchBot hub relays the Meter through the cloud. The SwitchBot skill in Alexa must expose the Meter as a separate device.",
+        "For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "0",
+      "label": "Pico W / ESP32 · MQTT · Amazon Alexa · No direct MQTT input",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "This firmware publishes only MQTT messages. Alexa needs a skill or bridge that reports the temperature.",
+        "Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot."
+      ]
+    },
+    {
+      "device": "0",
+      "receiver": "1",
+      "label": "Eve Weather · Matter · Apple Home · Controller + Thread",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "Use a Thread-enabled home hub for continuous access. Certain iPhones and software versions also support local access over Thread.",
+        "Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "1",
+      "label": "Aqara T1 · TH-S02D · Apple Home · Conditional",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "Check that the Aqara hub can bridge the T1 to Matter and that its firmware exposes temperature in Apple Home.",
+        "Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "1",
+      "label": "SwitchBot Meter · BLE · Apple Home · Matter bridge",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "A SwitchBot Matter bridge must support the Meter as a secondary device in Apple Home. Siri Shortcuts alone cannot share its readings.",
+        "For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "1",
+      "label": "Pico W / ESP32 · MQTT · Apple Home · No direct MQTT input",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "Apple Home needs a bridge that turns the MQTT reading into a HomeKit or Matter accessory.",
+        "Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot."
+      ]
+    },
+    {
+      "device": "0",
+      "receiver": "2",
+      "label": "Eve Weather · Matter · Google Home · Controller + Thread",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "Google Home needs a Matter controller and Thread border router. Check whether your Nest model provides both.",
+        "Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "2",
+      "label": "Aqara T1 · TH-S02D · Google Home · Conditional",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "This route needs an Aqara Zigbee-to-Matter bridge and a Google Home Matter controller. Confirm that the bridge and firmware expose the T1 temperature.",
+        "Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "2",
+      "label": "SwitchBot Meter · BLE · Google Home · Hub + account",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "The Meter needs a SwitchBot hub in Bluetooth range for this cloud route. Link the SwitchBot account to Google Home and check whether it exposes the temperature.",
+        "For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "2",
+      "label": "Pico W / ESP32 · MQTT · Google Home · No direct MQTT input",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "Google Home needs a bridge or integration that reports the MQTT reading as a temperature.",
+        "Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot."
+      ]
+    },
+    {
+      "device": "0",
+      "receiver": "3",
+      "label": "Eve Weather · Matter · Samsung SmartThings · Conditional",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "SmartThings supports Matter temperature sensors. Confirm the Eve Weather revision, controller, Thread network and firmware for this exact combination.",
+        "Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. Use Home Assistant as a Matter controller. If the device is already paired, share it with Home Assistant. Read the temperature entity via REST. Sharing gives you access to current data and leaves earlier history on the first platform."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "3",
+      "label": "Aqara T1 · TH-S02D · Samsung SmartThings · Conditional",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "Check the Aqara Matter bridge and firmware for T1 temperature support. Support for Matter sensors alone cannot confirm direct Zigbee pairing with SmartThings.",
+        "Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "3",
+      "label": "SwitchBot Meter · BLE · Samsung SmartThings · Conditional bridge",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "A supported SwitchBot Matter bridge can expose the original Meter as a secondary device. Pair the bridge with a SmartThings Matter controller. Account linking alone does not confirm that the temperature is available.",
+        "Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "3",
+      "label": "Pico W / ESP32 · MQTT · Samsung SmartThings · No direct MQTT input",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "SmartThings needs an integration that maps the MQTT message to temperatureMeasurement.",
+        "Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot."
+      ]
+    },
+    {
+      "device": "0",
+      "receiver": "4",
+      "label": "Eve Weather · Matter · Home Assistant · Controller + Thread",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "Use the Matter integration and a Thread border router. Eve Weather needs no separate Eve gateway.",
+        "Read the Matter temperature entity via REST. Recorder keeps eligible state changes according to its retention settings."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "4",
+      "label": "Aqara T1 · TH-S02D · Home Assistant · Coordinator",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "Connect a Zigbee coordinator to Zigbee2MQTT and an MQTT broker. Home Assistant reads the published temperature. The T1 (TH-S02D) is listed under WSDCGQ12LM.",
+        "Read the Home Assistant MQTT sensor via REST or subscribe to the original Zigbee2MQTT topic. Recorder keeps eligible state changes according to its retention settings."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "4",
+      "label": "SwitchBot Meter · BLE · Home Assistant · Direct",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "A local Bluetooth receiver or proxy in range supplies the SwitchBot Bluetooth integration. You can use a USB Bluetooth adapter if the computer has no radio.",
+        "Read the SwitchBot Bluetooth entity via REST. Recorder keeps eligible state changes according to its retention settings."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "4",
+      "label": "Pico W / ESP32 · MQTT · Home Assistant · Broker",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "The Home Assistant MQTT sensor uses the board’s state topic. Its value templates read temperature in °C with {{ value_json[3] }} and relative humidity in % with {{ value_json[4] }}.",
+        "Read the MQTT sensor via REST or subscribe to the broker using Paho. Recorder keeps eligible state changes according to its retention settings."
+      ]
+    },
+    {
+      "device": "0",
+      "receiver": "5",
+      "label": "Eve Weather · Matter · Python collector · Controller + Thread",
+      "details": [
+        "Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.",
+        "A Thread border router links Eve Weather to your network. Add the Matter sensor to a controller with a readable API, such as Home Assistant.",
+        "Query the temperature entity through the controller’s REST API. Store the device ID, time, unit and value. SQLite is one option."
+      ]
+    },
+    {
+      "device": "1",
+      "receiver": "5",
+      "label": "Aqara T1 · TH-S02D · Python collector · Coordinator",
+      "details": [
+        "Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.",
+        "Use a Zigbee coordinator, Zigbee2MQTT and a broker. Subscribe to the device topic in Python to receive temperature in °C as JSON.",
+        "Subscribe to the Zigbee2MQTT device topic. Read the temperature field in °C and store it with the sensor ID and observation time."
+      ]
+    },
+    {
+      "device": "2",
+      "receiver": "5",
+      "label": "SwitchBot Meter · BLE · Python collector · Local receiver",
+      "details": [
+        "Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.",
+        "Use Home Assistant with a nearby Bluetooth receiver. A supported SwitchBot hub also offers cloud status. Check credential renewal before scheduling cloud requests.",
+        "Read the Home Assistant temperature entity via its local REST API. Save the device ID, time, unit and value for each sample."
+      ]
+    },
+    {
+      "device": "3",
+      "receiver": "5",
+      "label": "Pico W / ESP32 · MQTT · Python collector · Broker",
+      "details": [
+        "Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.",
+        "Connect the board to a broker. Start the Python subscriber before the first reading. Use the run ID and sequence number to recognise a replay.",
+        "Subscribe to lab/room/sht40 with Paho and read array index 3 for °C and 4 for relative humidity. Store the device ID, time, unit and value. SQLite is one option."
+      ]
+    }
+  ],
+  "tariffs": {
+    "complete": "3.56 kWh · €1.06 Both hours have a start and end reading. Round the charge only after adding both costs.",
+    "missing": "3.56 kWh · €0.8544 to €1.2104 Assuming no reset, the combined energy is known. The price changes at the missing reading. Without the hourly split, the exact charge remains unknown.",
+    "reset": "Two-hour total unknown The new meter starts at zero. Only the hour after replacement can be priced, at €0.71 rounded to cents.",
+    "replay": "3.56 kWh · €1.06 after recovery Two deliveries at 19:03 and 19:04 carry the same 18:00 value. Count it once and revise the two affected intervals."
+  },
+  "python": {
+    "iot-0": "state = {\n    \"entity_id\": \"sensor.grid_power\",\n    \"state\": \"420\",\n    \"attributes\": {\n        \"unit_of_measurement\": \"W\"\n    },\n    \"last_updated\": \"2026-01-15T06:00:00Z\"\n}\n\nvalue = state[\"state\"]\nunit = state[\"attributes\"].get(\"unit_of_measurement\")\nprint(state[\"entity_id\"], state[\"last_updated\"])\nif value in (None, \"unknown\", \"unavailable\") or not unit:\n    print(\"No usable measurement\")\nelse:\n    print(float(value), unit)",
+    "iot-7": "polls = [\n    (\"09:02\", \"09:00\", 21.4),\n    (\"09:07\", \"09:00\", 21.4),\n    (\"09:12\", \"09:10\", 21.6),\n]  # arrival, platform update (UTC), °C\n\nseen = set()\nfor arrival, updated, temperature in polls:\n    if updated in seen:\n        print(f\"{arrival} repeated the {updated} update\")\n    seen.add(updated)\n\nprint(\"Polls\", len(polls))\nprint(\"Distinct update times\", len(seen))",
+    "iot-13": "status = {\"apower\": 42.6, \"aenergy\": {\"total\": 1830.0}}\n\npower_w = status.get(\"apower\")\ncounter = status.get(\"aenergy\")\nenergy_wh = counter.get(\"total\") if counter else None\n\nif power_w is None:\n    print(\"Power missing\")\nelse:\n    print(f\"Power {power_w:.1f} W\")\n\nif energy_wh is None:\n    print(\"Counter missing\")\nelse:\n    print(f\"Counter {energy_wh:.0f} Wh = {energy_wh / 1000:.3f} kWh\")",
+    "iot-16": "import sqlite3\n\n# Report ID, channel, value and unit at 09:00 UTC\nbatch = [\n    (\"desk-1\", \"temperature\", 21.4, \"°C\"),\n    (\"desk-2\", \"humidity\", 47, \"%\"),\n    (\"base-1\", \"co2\", 842, \"ppm\"),\n    (\"out-1\", \"temperature\", 6.8, \"°C\"),\n    (\"plug-1\", \"power\", 42.6, \"W\"),\n    (\"plug-1\", \"energy\", 1830, \"Wh\"),\n]\nlater = [(\"desk-3\", \"temperature\", 21.4, \"°C\")]\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"\"\"\n    CREATE TABLE readings (\n        report_id TEXT NOT NULL, channel TEXT NOT NULL,\n        observed_utc TEXT NOT NULL, value REAL, unit TEXT NOT NULL,\n        PRIMARY KEY (report_id, channel)\n    )\n\"\"\")\ninsert = \"\"\"\n    INSERT INTO readings (report_id, channel, value, unit, observed_utc)\n    VALUES (?, ?, ?, ?, ?)\n    ON CONFLICT (report_id, channel) DO NOTHING\n\"\"\"\nfor label, time, rows in [\n    (\"First\", \"09:00\", batch), (\"Retry\", \"09:00\", batch), (\"Later\", \"09:01\", later)\n]:\n    before = db.total_changes\n    with db:\n        db.executemany(insert, [(*row, time) for row in rows])\n    print(label, db.total_changes - before)\ndb.close()",
+    "iot-18": "from datetime import time\n\nopened = time(9, 2)\nreadings = {\n    time(9, 0): 842,\n    time(9, 3): 816,\n    time(9, 7): 725,\n}\n\nbefore = sorted(t for t in readings if t < opened)\nafter = sorted(t for t in readings if t > opened)\n\nif before:\n    t = before[-1]\n    print(f\"Before  {t:%H:%M}  {readings[t]} ppm\")\nif opened in readings:\n    print(f\"At      {opened:%H:%M}  {readings[opened]} ppm\")\nelse:\n    print(f\"At      {opened:%H:%M}  no sample\")\nif after:\n    t = after[0]\n    print(f\"After   {t:%H:%M}  {readings[t]} ppm\")\n\nif len(after) >= 2:\n    first, second = after[:2]\n    change = readings[second] - readings[first]\n    print(f\"{first:%H:%M}–{second:%H:%M}  {change:+d} ppm\")",
+    "iot-19": "plug_interval_s = 10\nbytes_per_row = 180\nretention_days = 90\n\nmonitor_rows = 10 * 3 * 24 * 60\nplug_rows = 5 * (86_400 // plug_interval_s)\ncontact_rows = 10 * 20\ndaily_rows = monitor_rows + plug_rows + contact_rows\ndaily_gb = daily_rows * bytes_per_row / 1_000_000_000\n\nprint(f\"Rows per day  {daily_rows:,}\")\nprint(f\"Rows per year {daily_rows * 365:,}\")\nprint(f\"Annual        {daily_gb * 365:.2f} GB\")\nprint(f\"Retained      {daily_gb * retention_days:.2f} GB\")",
+    "iot-23": "from datetime import datetime\nfrom math import isfinite\n\nline = b\"probe-1,2026-01-15T09:00:00Z,21.4,C\\r\\n\"\n\nif not line.endswith(b\"\\n\"):\n    raise ValueError(\"Incomplete serial line\")\n\nsensor, stamp, raw_value, unit = line.decode(\"ascii\").strip().split(\",\")\nif not stamp.endswith(\"Z\") or unit != \"C\":\n    raise ValueError(\"Expected UTC and degrees Celsius\")\n\nobserved = datetime.fromisoformat(stamp)\ntemperature = float(raw_value)\nif not isfinite(temperature):\n    raise ValueError(\"Invalid temperature\")\n\nprint(sensor, observed.isoformat())\nprint(f\"{temperature:.1f} °C\")",
+    "iot-26": "temperature = [  # tenths of °C\n    215, 215, 214, 215, 214, 214, 214, 215, 214, 214,\n    211, 205, 199, 195, 191, 190, 193, 196, 199, 202,\n    204, 206, 208, 209, 210, 211, 212, 213, 213, 214,\n]\n\nopened, closed = 10, 15\nbaseline = temperature[opened - 1]\ntolerance = 5  # tenths of a degree\nlower = baseline - tolerance\nupper = baseline + tolerance\nprint(f\"Band {lower / 10:.1f}–{upper / 10:.1f} °C\")\n\nfor minute in range(closed, len(temperature)):\n    value = temperature[minute]\n    if lower <= value <= upper:\n        print(f\"09:{minute:02d} UTC  {value / 10:.1f} °C\")\n        print(f\"Elapsed {minute - closed} min\")\n        break\nelse:\n    print(\"Recovery unobserved\")",
+    "iot-29": "from urllib.parse import urlencode\n\nentity = \"sensor.grid_power\"\nstart = \"2026-01-15T06:00:00Z\"\nend = \"2026-01-15T06:20:00Z\"\n\nparameters = {\n    \"filter_entity_id\": entity,\n    \"end_time\": end,\n}\nquery = urlencode(parameters, safe=\":\")\nprint(f\"GET /api/history/period/{start}?{query}\")",
+    "iot-30": "states = [\n    ('06:00', '420', 'W'),\n    ('06:05', '0.62', 'kW'),\n    ('06:10', 'unavailable', 'W'),\n    ('06:15', '800', 'W'),\n]\n\nto_kw = {\"W\": 0.001, \"kW\": 1.0}\nfor timestamp, state, unit in states:\n    if state in (None, \"unknown\", \"unavailable\"):\n        print(timestamp, state, \"→ missing\")\n        continue\n    if unit not in to_kw:\n        raise ValueError(f\"Unknown power unit {unit}\")\n\n    power_kw = float(state) * to_kw[unit]\n    print(f\"{timestamp} {state} {unit} → {power_kw:.2f} kW\")",
+    "ha-meter-complete": "from decimal import Decimal\n\n# One import meter on 15 January 2026. Hours are UTC.\nmeter = {  # kWh\n    17: Decimal(\"1211.13\"),\n    18: Decimal(\"1212.59\"),\n    19: Decimal(\"1214.69\"),\n}\nprice = {17: Decimal(\"0.24\"), 18: Decimal(\"0.34\")}  # €/kWh\n\nenergy = Decimal(\"0\")\ncharge = Decimal(\"0\")\nfor hour in (17, 18):\n    used = meter[hour + 1] - meter[hour]\n    if used < 0:\n        raise ValueError(\"Check counter continuity\")\n    cost = used * price[hour]\n    energy += used\n    charge += cost\n    print(f\"{hour}:00   {used:.2f} kWh   €{cost:.4f}\")\n\nprint(f\"Total   {energy:.2f} kWh   €{charge:.4f}\")\nprint(f\"Payable €{charge:.2f}\")",
+    "ha-meter-missing": "from decimal import Decimal\n\n# One import meter on 15 January 2026. Hours are UTC.\nmeter = {  # kWh\n    17: Decimal(\"1211.13\"),\n    19: Decimal(\"1214.69\"),\n}\nprice = {17: Decimal(\"0.24\"), 18: Decimal(\"0.34\")}  # €/kWh\n\nfor hour in (17, 18):\n    start = meter.get(hour)\n    end = meter.get(hour + 1)\n    if start is None or end is None:\n        print(f\"{hour}:00   unknown\")\n\ncombined = meter[19] - meter[17]\nif combined < 0:\n    raise ValueError(\"Check counter continuity\")\nlow = combined * min(price.values())\nhigh = combined * max(price.values())\nprint(f\"Combined   {combined:.2f} kWh\")\nprint(f\"Charge     €{low:.4f} to €{high:.4f}\")",
+    "ha-meter-reset": "from decimal import Decimal\n\n# One import meter on 15 January 2026. Hours are UTC.\nmeter = {  # kWh\n    17: Decimal(\"1211.13\"),\n    18: Decimal(\"0.00\"),\n    19: Decimal(\"2.10\"),\n}\nprice = {17: Decimal(\"0.24\"), 18: Decimal(\"0.34\")}  # €/kWh\n\nreplaced_at = 18\nfor hour in (17, 18):\n    used = meter[hour + 1] - meter[hour]\n    if hour < replaced_at <= hour + 1 or used < 0:\n        print(f\"{hour}:00   unknown\")\n        continue\n    cost = used * price[hour]\n    print(f\"{hour}:00   {used:.2f} kWh   €{cost:.4f}\")",
+    "ha-meter-replay": "from decimal import Decimal\n\n# One import meter on 15 January 2026. Hours are UTC.\n# Arrival time, measurement hour and cumulative kWh\ndeliveries = [\n    (\"17:01\", 17, Decimal(\"1211.13\")),\n    (\"19:01\", 19, Decimal(\"1214.69\")),\n    (\"19:03\", 18, Decimal(\"1212.59\")),\n    (\"19:04\", 18, Decimal(\"1212.59\")),\n]\nprice = {17: Decimal(\"0.24\"), 18: Decimal(\"0.34\")}  # €/kWh\n\nmeter = {}\nfor received, hour, reading in deliveries:\n    if hour in meter:\n        if meter[hour] != reading:\n            raise ValueError(f\"{received}   conflicting reading\")\n        continue\n    meter[hour] = reading\n\ncharge = Decimal(\"0\")\nfor hour in (17, 18):\n    used = meter[hour + 1] - meter[hour]\n    if used < 0:\n        raise ValueError(\"Check counter continuity\")\n    charge += used * price[hour]\nprint(f\"{len(deliveries)} deliveries   {len(meter)} readings\")\nprint(f\"Revised charge   €{charge:.4f} → €{charge:.2f}\")",
+    "iot-32": "# 20 February, 18:00–19:00 UTC, kWh\nactual = 4.150\nestimate = 1.201246789\nthreshold = 0.195436626\n\n# Day in February 2026, paired hours, absolute error totals\n# for model and previous-day baseline (kWh), review count\ndaily = [\n    (19, 24, 2.059012428, 2.35, 1),\n    (20, 24, 5.375359502, 5.28, 3),\n    (21, 24, 3.937547890, 5.06, 2),\n    (22, 24, 1.882268992, 1.69, 1),\n    (23, 24, 1.900011549, 1.81, 2),\n    (24, 24, 1.841036912, 2.25, 0),\n    (25, 24, 1.756771058, 2.03, 0),\n]\n\nerror = abs(actual - estimate)\nprint(f\"Hourly error {error:.3f} kWh\")\nprint(\"Review\", error > threshold)\n\nhours = reviews = 0\nmodel_total = base_total = 0.0\nfor day, count, model_error, base_error, flags in daily:\n    hours += count\n    reviews += flags\n    model_total += model_error\n    base_total += base_error\n\nprint(f\"Model MAE    {model_total / hours:.4f} kWh\")\nprint(f\"Baseline MAE {base_total / hours:.4f} kWh\")\nprint(f\"Review flags {reviews} of {hours}\")",
+    "iot-34": "intervals = [(0.8, 15), (0.4, 30)]  # kW, minutes\n\nenergy = 0\nfor power, minutes in intervals:\n    energy += power * minutes / 60\nprint(f\"Imported {energy:.2f} kWh\")",
+    "iot-37": "pages = {\n    None: ([(1, 3), (2, 5), (3, 2)], \"2\"),\n    \"2\": ([(4, 7), (5, 4), (6, 1)], None),\n}  # [(stay ID, days)], next cursor\n\ncursor = None\nseen = set()\nstays = {}\nwhile True:\n    if cursor in seen:\n        raise ValueError(\"Repeated cursor\")\n    seen.add(cursor)\n    records, cursor = pages[cursor]\n    for stay_id, days in records:\n        if stay_id in stays:\n            raise ValueError(\"Duplicate stay\")\n        stays[stay_id] = days\n    if cursor is None:\n        break\nprint(len(stays), \"stays\")\nprint(sum(stays.values()), \"days\")",
+    "iot-40": "meter = {8: 10, 9: 10, 11: 14}\n\nfor hour in range(8, 11):\n    start = meter.get(hour)\n    end = meter.get(hour + 1)\n    if start is None or end is None:\n        result = \"missing boundary\"\n    elif end < start:\n        result = \"check reset\"\n    else:\n        result = f\"{end - start} kWh\"\n    print(f\"{hour:02d}:00  {result}\")",
+    "iot-41": "scheduled = [0, None, 2, 1, None]\n\nobserved = [value for value in scheduled if value is not None]\nprint(\"Expected\", len(scheduled))\nprint(\"Observed\", len(observed))\nprint(\"Missing\", len(scheduled) - len(observed))",
+    "iot-47": "heart_rate = [\n    147, 138, 145, 141, 142, 139, 141, 146, 144, 148,\n    146, 144, 148, 144, 145, 142, 143, 140, 146, 139,\n    145, 142, 146, 145, 148, 145, 138, 143, 139, 141,\n]\nthreshold = 145\n\nqualifying = sum(rate >= threshold for rate in heart_rate)\naverage = sum(heart_rate) / len(heart_rate)\nprint(f\"Mean {average:.1f} bpm\")\nprint(f\"Time at or above threshold {qualifying} s\")",
+    "iot-49": "changes = [\n    (11, \"10:00\", 21.1),\n    (12, \"09:00\", 20.9),\n]  # sequence, observed UTC, °C\nstored = {\"09:00\": 20.8}\ncheckpoint = 10\n\nfor sequence, hour, value in changes:\n    if sequence > checkpoint:\n        stored[hour] = value\n        checkpoint = sequence\n\nfor hour in sorted(stored):\n    print(hour, stored[hour], \"°C\")\nprint(\"Checkpoint\", checkpoint)"
+  },
+  "ui": {
+    "brand": "Data-Science.lu",
+    "setup": "Setup",
+    "copy": "Copy",
+    "copied": "Copied",
+    "failed": "Select the code to copy",
+    "external": "External resources",
+    "columns": [
+      "Videos",
+      "Readings",
+      "Courses"
+    ],
+    "free": "Free",
+    "paid": "Paid",
+    "back": "Previous section",
+    "forward": "Next section",
+    "menu": "Contents",
+    "display": "Figure layout",
+    "modes": [
+      "Auto",
+      "Wide",
+      "Narrow",
+      "Both"
+    ],
+    "groups": [
+      "Smart home systems",
+      "Data collection and analysis"
+    ],
+    "toc": "The Data Atlas",
+    "reset": "Reset",
+    "contents": "Choose a section",
+    "recap": "Recap and new adventures",
+    "recapTitle": "Recap of Smart Home & IoT and new adventures",
+    "deviceTitle": "Device reference · 14 ways to read a temperature",
+    "deviceColumns": [
+      "Device or connection",
+      "Access route",
+      "Requirements",
+      "Limit"
+    ],
+    "routeInfo": "These routes describe one way to read each channel. Follow a device link for free technical documentation. Service plans and hardware access are separate.",
+    "model": "Evaluation on later hours",
+    "modelText": "The fitted model uses earlier imports, earlier temperature and the hour of day. A separate calibration period sets the absolute-error threshold. Nine of 168 test hours exceed it. Review them against the original meter and collection logs.",
+    "subtitle": "Smart Home & IoT",
+    "summary": "Chapter recap",
+    "formulaTitle": "Formula recap",
+    "related": "Explore other Atlas chapters and Demos",
+    "further": "Subjects not currently covered in the DataAtlas",
+    "topics": "Topics",
+    "visit": "In this section",
+    "figure": "Open full-size diagram",
+    "close": "Close",
+    "narrow": "Narrow",
+    "wide": "Wide",
+    "codeTitle": "Example",
+    "format": "Example · ",
+    "search": "Search topics",
+    "noHits": "No matching topics",
+    "main": "Smart Home & IoT",
+    "view": "Display",
+    "searchKeys": "Search by subject or device",
+    "plabel": "Python",
+    "rlabel": "External resources",
+    "where": "Section",
+    "figures": "Figures",
+    "topicNav": "Chapter contents",
+    "focus": "Open topic",
+    "modeLabel": "Figure layout",
+    "skip": "Skip to content",
+    "zoomCaption": "Enlarged diagram",
+    "thumb": "Illustration"
+  },
+  "recorded": {
+    "iot-49": "09:00 20.9 °C\n10:00 21.1 °C\nCheckpoint 12",
+    "iot-41": "Expected 5\nObserved 3\nMissing 2",
+    "iot-34": "Imported 0.40 kWh",
+    "iot-47": "Mean 143.3 bpm\nTime at or above threshold 13 s",
+    "iot-40": "08:00  0 kWh\n09:00  missing boundary\n10:00  missing boundary",
+    "iot-37": "6 stays\n22 days",
+    "iot-0": "sensor.grid_power 2026-01-15T06:00:00Z\n420.0 W",
+    "iot-7": "09:07 repeated the 09:00 update\nPolls 3\nDistinct update times 2",
+    "iot-13": "Power 42.6 W\nCounter 1830 Wh = 1.830 kWh",
+    "iot-16": "First 6\nRetry 0\nLater 1",
+    "iot-18": "Before  09:00  842 ppm\nAt      09:02  no sample\nAfter   09:03  816 ppm\n09:03–09:07  -91 ppm",
+    "iot-19": "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      1.40 GB",
+    "iot-23": "probe-1 2026-01-15T09:00:00+00:00\n21.4 °C",
+    "iot-26": "Band 20.9–21.9 °C\n09:23 UTC  20.9 °C\nElapsed 8 min",
+    "iot-29": "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:20:00Z",
+    "iot-30": "06:00 420 W → 0.42 kW\n06:05 0.62 kW → 0.62 kW\n06:10 unavailable → missing\n06:15 800 W → 0.80 kW",
+    "ha-meter-complete": "17:00   1.46 kWh   €0.3504\n18:00   2.10 kWh   €0.7140\nTotal   3.56 kWh   €1.0644\nPayable €1.06",
+    "ha-meter-missing": "17:00   unknown\n18:00   unknown\nCombined   3.56 kWh\nCharge     €0.8544 to €1.2104",
+    "ha-meter-reset": "17:00   unknown\n18:00   2.10 kWh   €0.7140",
+    "ha-meter-replay": "4 deliveries   3 readings\nRevised charge   €1.0644 → €1.06",
+    "iot-32": "Hourly error 2.949 kWh\nReview True\nModel MAE    0.1116 kWh\nBaseline MAE 0.1218 kWh\nReview flags 9 of 168"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span class=\"growth\">+24.1% growth</span>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".growth {\n  background: #cff3e9;\n  color: #005344;\n  padding: 0.25em 0.6em;\n  border-radius: 1em;\n}"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"growth\">+24.1% growth</span>",
+  "install": "",
+  "note": "The growth class sets the fill and rounded ends of the badge.",
+  "styles": {
+    "sheet": ""
+  }
+}

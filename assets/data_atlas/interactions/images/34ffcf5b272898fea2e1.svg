@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A radio receiver must be in range. An integration must expose the required measurement. The client needs permission to read the current channel. A history request also depends on recording, retention and permission for past data. Cached values may be stale." class="small83" viewBox="0 0 400 535" font-family="Liberation Sans,Arial,sans-serif">
+<title>Platforms &amp; Compatibility</title>
+<desc>A radio receiver must be in range. An integration must expose the required measurement. The client needs permission to read the current channel. A history request also depends on recording, retention and permission for past data. Cached values may be stale.</desc>
+<rect x="7" y="3" width="386" height="111" rx="7" fill="#e2f0fa"/>
+<text x="20" y="26" font-size="16.5" fill="#1b5b91" font-weight="700" text-anchor="start">Radio reception</text>
+<text x="20" y="48" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">A receiver must be in range and</text>
+<text x="20" y="67" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">support the device’s radio protocol.</text>
+<path d="M20 79h360" fill="none" stroke="#1b5b91" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="101" font-size="13.8" fill="#1b5b91" font-weight="700" text-anchor="start">A lost link stops new reports.</text>
+<rect x="7" y="139" width="386" height="111" rx="7" fill="#efeaf8"/>
+<text x="20" y="162" font-size="16.5" fill="#5d4590" font-weight="700" text-anchor="start">Platform support</text>
+<text x="20" y="184" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">An integration must expose the</text>
+<text x="20" y="203" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">quantity and unit for this model.</text>
+<path d="M20 215h360" fill="none" stroke="#5d4590" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="20" y="237" font-size="13.8" fill="#5d4590" font-weight="700" text-anchor="start">Controls may work without readings.</text>
+<rect x="37" y="279" width="356" height="111" rx="7" fill="#ddf3ef"/>
+<text x="50" y="302" font-size="16.5" fill="#00685e" font-weight="700" text-anchor="start">Current state</text>
+<text x="50" y="324" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">The client needs permission to read</text>
+<text x="50" y="343" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">the channel through the platform API.</text>
+<path d="M50 355h330" fill="none" stroke="#00685e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="377" font-size="13.8" fill="#00685e" font-weight="700" text-anchor="start">Check when the value was updated.</text>
+<rect x="37" y="418" width="356" height="111" rx="7" fill="#fff1d9"/>
+<text x="50" y="441" font-size="16.5" fill="#854b04" font-weight="700" text-anchor="start">Recorded history</text>
+<text x="50" y="463" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">The client needs access to records kept</text>
+<text x="50" y="482" font-size="14.5" fill="#143850" font-weight="400" text-anchor="start">for the requested interval.</text>
+<path d="M50 494h330" fill="none" stroke="#854b04" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50" y="516" font-size="13.8" fill="#854b04" font-weight="700" text-anchor="start">An outage can leave gaps in the series.</text>
+<path d="M200 114V131" fill="none" stroke="#496e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 138L204.4 130L195.6 130Z" fill="#496e83"/>
+<path d="M200 250V265H19V473H29M19 334H29" fill="none" stroke="#496e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36 334L28 338.4L28 329.6Z" fill="#496e83"/>
+<path d="M36 473L28 477.4L28 468.6Z" fill="#496e83"/>
+</svg>

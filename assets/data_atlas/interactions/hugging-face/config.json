@@ -1,0 +1,253 @@
+{
+  "widget": {
+    "weights": [
+      "Parameters in billions",
+      "bits",
+      "GB"
+    ],
+    "bill": [
+      "Hardware",
+      "Billable minutes",
+      "Monthly total",
+      "Enter whole minutes between 0 and",
+      "Days in billing period",
+      "Subscription",
+      "Hardware usage",
+      "Use full period",
+      "Running time",
+      "h",
+      "min",
+      "Monthly estimate in USD"
+    ],
+    "shares": [
+      "Reviews",
+      "Mentions"
+    ],
+    "accuracy": [
+      "English",
+      "French",
+      "Pooled"
+    ],
+    "model": [
+      "English sentence",
+      "Enter a sentence."
+    ]
+  },
+  "ui": {
+    "views": [
+      "Auto",
+      "Wide",
+      "Tall"
+    ],
+    "groups": [
+      "Videos",
+      "Readings",
+      "Courses"
+    ],
+    "recap": [
+      "Chapter recap",
+      "Formula recap",
+      "Explore other Atlas chapters and Demos",
+      "Subjects not currently covered in the DataAtlas"
+    ],
+    "model": "Optional live classification · about 91 MB on first use",
+    "run": "Load model & classify · ~91 MB",
+    "again": "Classify sentence",
+    "offline": "The live model could not load. The saved prediction is still available.",
+    "loading": "Loading the model and classifying your sentence…",
+    "working": "Classifying your sentence…",
+    "saved": "Saved output",
+    "setup": "Setup",
+    "copy": "Copy",
+    "copied": "Copied",
+    "nocopy": "Copy unavailable",
+    "reset": "Reset",
+    "free": "Free",
+    "refs": "External resources",
+    "view": "Figure orientation",
+    "title": "Hugging Face ecosystem | Data Atlas",
+    "filecopy": "Copy",
+    "step": "Deployment files and checks",
+    "external": "External request",
+    "example": "Example",
+    "command": "Shell",
+    "result": "Local test result",
+    "versions": "Revisions",
+    "contract": "Checks on the saved reply",
+    "revisionNote": "Dataset and model revisions",
+    "modelDownload": "Shell · Download a pinned model revision",
+    "headerSummary": "A shared platform for models, data and applications",
+    "codeLabels": [
+      "Open in a new tab"
+    ]
+  },
+  "panel": {
+    "saved": "Saved prediction",
+    "new": "Your prediction",
+    "score": "Score",
+    "label": "English sentence",
+    "terms": "The first run downloads the model and runtime from Hugging Face and jsDelivr. Your sentence stays on this device.",
+    "again": "The model is loaded. You can classify another sentence without reloading it.",
+    "tip": "Try adding “not” before “wonderfully” and compare the label.",
+    "reset": "Reset",
+    "ready": "Ready to classify your new sentence.",
+    "savedText": "Original sentence",
+    "qTitle": "Saved Qwen response",
+    "qLive": "Your Qwen response",
+    "qReady": "Ready to extract a number from your message.",
+    "qAgain": "Qwen is loaded on this device.",
+    "qHint": "For a new message, the browser checks the reply’s format. Only the original message has a known answer.",
+    "single": "The model must choose one of two labels, even if your sentence is neutral.",
+    "activation": "Try another sentence",
+    "qActivation": "Try another message"
+  },
+  "rowdemo": {
+    "button": "Fetch one training row from Hugging Face",
+    "waiting": "Requesting one row…",
+    "failed": "The request could not be completed. The saved record is still available. You can try again.",
+    "prefix": "Review · ",
+    "fields": [
+      "negative",
+      "positive"
+    ],
+    "url": "https://datasets-server.huggingface.co/rows",
+    "params": {
+      "dataset": "stanfordnlp/imdb",
+      "config": "plain_text",
+      "split": "train",
+      "offset": 0,
+      "length": 1
+    },
+    "label": "Stored label · ",
+    "length": 28,
+    "done": "Row loaded"
+  },
+  "qwen": {
+    "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "message": "Is train 101 late?",
+    "heading": "Run Qwen on this device",
+    "label": "Message",
+    "load": "Load Qwen and run (about 542 MB)",
+    "again": "Run Qwen again",
+    "loading": "Loading the model and generating a reply…",
+    "failure": "Live inference is unavailable. The saved response remains visible above. Check your connection and free memory before retrying.",
+    "empty": "Enter a message first.",
+    "note": "The first run downloads about 542 MB from Hugging Face and jsDelivr, including the runtime. Allow additional working memory. The message stays on your device.",
+    "instruction": "Extract the train number. Reply with digits only.",
+    "prompt": "Message: ",
+    "suffix": "Number:",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "expected": "101",
+    "valueCheck": "Contains expected number",
+    "formatCheck": "Digits only",
+    "unknown": "Correct value · No reference supplied",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "model": "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+  "cdn": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2",
+  "versions": {
+    "distilbert": "0b6928efcb76139cae2c6881d49cda67fe119f42",
+    "qwen": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e"
+  },
+  "billing": {
+    "base": 9,
+    "defaultMinutes": 1800,
+    "days": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "defaultDays": 31,
+    "defaultTier": 2
+  },
+  "options": {
+    "size": [
+      {
+        "label": "0.6",
+        "value": "0.6",
+        "selected": false
+      },
+      {
+        "label": "1",
+        "value": "1",
+        "selected": false
+      },
+      {
+        "label": "4",
+        "value": "4",
+        "selected": true
+      },
+      {
+        "label": "8",
+        "value": "8",
+        "selected": false
+      },
+      {
+        "label": "14",
+        "value": "14",
+        "selected": false
+      },
+      {
+        "label": "32",
+        "value": "32",
+        "selected": false
+      },
+      {
+        "label": "70",
+        "value": "70",
+        "selected": false
+      }
+    ],
+    "hardware": [
+      {
+        "label": "CPU Basic · $0.00/h",
+        "value": "0.0",
+        "selected": false
+      },
+      {
+        "label": "CPU Upgrade · $0.03/h",
+        "value": "0.03",
+        "selected": false
+      },
+      {
+        "label": "T4 Small · $0.40/h",
+        "value": "0.4",
+        "selected": true
+      },
+      {
+        "label": "L4 · $0.80/h",
+        "value": "0.8",
+        "selected": false
+      },
+      {
+        "label": "A100 large · $2.50/h",
+        "value": "2.5",
+        "selected": false
+      }
+    ],
+    "period": [
+      {
+        "label": "28",
+        "value": "28",
+        "selected": false
+      },
+      {
+        "label": "29",
+        "value": "29",
+        "selected": false
+      },
+      {
+        "label": "30",
+        "value": "30",
+        "selected": false
+      },
+      {
+        "label": "31",
+        "value": "31",
+        "selected": true
+      }
+    ]
+  }
+}

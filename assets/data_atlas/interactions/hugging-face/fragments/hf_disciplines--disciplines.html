@@ -1,0 +1,87 @@
+<section id="disciplines" data-atlas-topic="disciplines"><header class="subject">
+<h1>Data disciplines</h1>
+<p>Connect each observation to a prediction, check it against independent evidence and report what the result measures.</p></header>
+<figure><img alt="Data disciplines" src="../../images/0d008653534d49a7583d.svg"><img alt="Data disciplines" src="../../images/65ca4ca75927072da3cc.svg"></figure>
+<div class="reading">
+<p><a href="https://www.data-science.lu/data-atlas/data_disciplines/">Data disciplines</a> share responsibility for the evidence behind a result. Data science combines subject knowledge, statistics and computing to frame a question, define the unit of observation and decide whether a prediction is useful.</p>
+<p><b>Preserve the link to the source.</b> Data engineering records the dataset revision and a stable identifier for each observation. Machine learning adds the model revision and the prediction. Keep the known label separate from the input so that it can serve as an independent check.</p>
+<p><b>Evaluate before reporting.</b> Statistics estimates how often the model is correct and how uncertain that estimate is. Analytics investigates whether errors cluster in particular groups or follow a change in the data. A mismatch can lead back to a problem with the label, the model or the original question.</p>
+<p><b>Define the measure.</b> Business intelligence reports a metric with its unit, population and time period. Counting records gives more influence to larger groups. Giving each group equal weight answers a different question.</p>
+<div class="samples">
+<p>The labelled IMDb record from the dataset section provides a direct check on the chapter’s English classifier. A single disagreement is useful for diagnosis.</p>
+<details class="fold exampleCode example" id="trace-label">
+<summary>Example · Trace a disagreement back to one source record</summary>
+<div class="exampleBody">
+<p>The <a href="#viewer-row">Dataset Viewer example</a> displays only the opening words. The <a href="#local-inference">local classifier</a> received the complete text of row 0 from the IMDb training split. Its stored label was held back for comparison.</p>
+<table>
+<thead>
+<tr>
+<th>What was checked</th>
+<th>Recorded evidence</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td>IMDb · plain_text · train · row 0</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Full review text without its label</td>
+</tr>
+<tr>
+<td>Independent label</td>
+<td>0 · NEGATIVE</td>
+</tr>
+<tr>
+<td>DistilBERT prediction</td>
+<td>POSITIVE</td>
+</tr>
+<tr>
+<td>Exact comparison</td>
+<td>Disagreement</td>
+</tr>
+</tbody>
+</table>
+<dl class="version">
+<dt>IMDb</dt>
+<dd><code>e6281661ce1c48d982bc483cf8a173c1bbeb5d31</code></dd>
+<dt>DistilBERT</dt>
+<dd><code>0b6928efcb76139cae2c6881d49cda67fe119f42</code></dd>
+</dl>
+<p>The model predicted positive for a review labelled negative. All 363 tokens fitted within its limit. This is a reason to inspect the text and the labelling criteria. One training record cannot establish test accuracy.</p>
+</div></details>
+</div>
+<div class="samples">
+<p>For a larger evaluation, the unit of comparison matters. In this separate illustration, an evaluation set contains unequal numbers of records in two languages.</p>
+<details class="fold exampleCode example" id="evaluate-groups">
+<summary>Numerical example · Compare pooled accuracy with equal-language accuracy</summary>
+<div class="exampleBody">
+<p>These illustrative counts are independent of the English model. Of 100 English records, 90 were correct. Of 50 French records, 30 were correct. Each record has one reference label and one prediction.</p>
+<strong class="calc10">Accuracy = correct predictions / records evaluated<br>Percentage correct = 100 × accuracy<br>Pooled accuracy = total correct / total evaluated<br>Macro accuracy across languages = sum of language accuracies / number of languages</strong>
+<div class="meter c1">
+<b>English</b>
+<div><span style="width:90.0%"></span></div>
+<strong>90 / 100</strong>
+</div>
+<div class="meter c2">
+<b>French</b>
+<div><span style="width:60.0%"></span></div>
+<strong>30 / 50</strong>
+</div>
+<div class="meter c3">
+<b>Pooled</b>
+<div><span style="width:80.0%"></span></div>
+<strong>120 / 150</strong>
+</div>
+<p>Pooled accuracy is 120 / 150 = 0.80, or 80%. Giving the two languages equal weight yields (0.90 + 0.60) / 2 = 0.75, or 75%. Neither average shows the weaker group on its own.</p>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html">Accuracy score (scikit-learn) ↗</a><br>Compare the count of correct predictions with the fraction correct.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://ai.stanford.edu/~amaas/data/sentiment/index.html">Large Movie Review Dataset (Stanford) ↗</a><br>Check how the IMDb reviews were collected and split for evaluation.</p>
+</div></div></details>
+</div></section>

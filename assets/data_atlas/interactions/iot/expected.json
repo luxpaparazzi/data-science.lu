@@ -1,0 +1,20 @@
+{
+  "plan": [
+    10,
+    180,
+    90
+  ],
+  "daily": 86600,
+  "yearlyGB": "5.69",
+  "retainedGB": "1.40",
+  "outage": [
+    true,
+    true,
+    false,
+    true
+  ],
+  "until": "06:15",
+  "rows": 3,
+  "routes": 24,
+  "tariff": "€1.06"
+}

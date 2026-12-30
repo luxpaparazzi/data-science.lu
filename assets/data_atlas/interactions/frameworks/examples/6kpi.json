@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { Card, Metric, Text } from \"@tremor/react\";\nimport \"./tremor.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));",
+      "source": "root.render(\n  <Card decoration=\"top\" decorationColor=\"teal\">\n    <Text>Differdange · 2025</Text>\n    <Metric>30,789 residents</Metric>\n    <Text>+5,984 since 2016</Text>\n  </Card>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default p-6 bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-teal-500 dark:border-teal-500 border-t-4\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">Differdange · 2025</p><p class=\"font-semibold text-tremor-metric text-tremor-content-strong dark:text-dark-tremor-content-strong\">30,789 residents</p><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">+5,984 since 2016</p></div></div>",
+  "install": "npm install @tremor/react@3.18.7 tailwindcss@3.4.19\nnpx tailwindcss -c tailwind.config.cjs --minify -o tremor.css",
+  "note": "Card places the decoration at the top. Metric gives the figure more emphasis than Text.",
+  "styles": {
+    "sheet": "tremor.css",
+    "illustration": ".border-t-4 {\n  border-top-width: 4px;\n}\n\n.border-teal-500 {\n  border-color: #14b8a6;\n}\n\n.font-semibold {\n  font-weight: 600;\n}"
+  }
+}

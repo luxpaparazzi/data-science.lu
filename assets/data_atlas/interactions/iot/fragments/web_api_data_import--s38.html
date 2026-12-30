@@ -1,0 +1,42 @@
+<section class="view" id="s38" data-group="7">
+<div class="subject">
+<h1 tabindex="-1">Events and MQTT</h1>
+<p>Comparing subscriptions and callbacks</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Python opens a WebSocket connection or subscribes to an MQTT broker. A webhook provider starts a new HTTP request to your server, which acknowledges delivery." src="../../images/1f180d4c6aab5e61dd3e.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Python opens a WebSocket connection or subscribes to an MQTT broker. A webhook provider starts a new HTTP request to your server, which acknowledges delivery." src="../../images/c8d76b663768a3501ca0.svg"></button></figure>
+<div class="copy">
+<p>With WebSocket and MQTT, the collector opens an outbound connection. A webhook provider instead sends a request to an address that the receiver exposes.</p>
+<p>A retained MQTT value can be older than the subscription. Check timestamps and event IDs before storing messages. Use <a href="#s29">the history interface</a> to reconcile gaps where available.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Videos</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=vVJk5rES5vY">MQTT Client Broker Setup | MQTT Essentials Part 4 (YouTube: HiveMQ)</a><br><span>See the roles of the client and the message broker.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://contributors.home-assistant.io/core/internals/websocket-api/">WebSocket API (Home Assistant)</a><br><span>Trace authentication and an event subscription.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/mqtt/">MQTT (Home Assistant)</a><br><span>Inspect topics, subscriptions and retained publications.</span>
+</li>
+</ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

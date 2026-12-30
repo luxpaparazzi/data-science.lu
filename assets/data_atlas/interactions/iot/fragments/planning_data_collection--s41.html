@@ -1,0 +1,68 @@
+<section class="view" id="s41" data-group="9">
+<div class="subject">
+<h1 tabindex="-1">Planning Data Collection</h1>
+<p>Defining the observation, coverage and time boundaries</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Define one record per observation unit. Apply the coverage rule, reporting exclusions separately. The trigger determines when to record a value. Keep the row and a reason if the measurement is missing. Compare independent pilot records and resolve differences." src="../../images/7df3b1950eb622f110e0.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Define one record per observation unit. Apply the coverage rule, reporting exclusions separately. The trigger determines when to record a value. Keep the row and a reason if the measurement is missing. Compare independent pilot records and resolve differences." src="../../images/f001b9f244900f1245f2.svg"></button></figure>
+<div class="copy">
+<p>A collection plan specifies which units qualify, what one row represents, when it is recorded and what should happen when a value cannot be obtained.</p>
+<p>Pilot the definition with two independent observers. If their records disagree, resolve the ambiguity before deployment. Report exclusions and missing records separately so that the denominator remains visible.</p>
+<details class="fold ">
+<summary>Python · Count eligible observations</summary>
+<div class="pad">
+<p>A simulated clinic pilot records waiting time in minutes for five eligible visits. Immediate service gives a valid zero. A missing end time leaves the duration unknown.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-41">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>scheduled = [0, None, 2, 1, None]</pre></details>
+<pre>observed = [value for value in scheduled if value is not None]
+print("Expected", len(scheduled))
+print("Observed", len(observed))
+print("Missing", len(scheduled) - len(observed))</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">Expected 5
+Observed 3
+Missing 2</pre>
+<p>Dropping all false values would also remove the valid zero and understate coverage.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/reference/expressions.html#displays-for-lists-sets-and-dictionaries" target="_blank" rel="noopener noreferrer">Python comprehensions</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.itl.nist.gov/div898/handbook/ppc/section3/ppc3.htm">Data Collection for PPC (NIST)</a><br><span>Plan sampling and identify potential measurement errors.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/working-with-dates-and-times-in-python">Working With Dates and Times in Python (DataCamp)</a><br><span>Practise intervals and time zones. Full course access may require a subscription.</span>
+</li></ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

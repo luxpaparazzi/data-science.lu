@@ -1,5 +1,12 @@
 # Suggested Git messages
 
+## v321 · 30.12.2026
+
+- Adopt schema 56 and resolve Atlas interaction placements from the catalogue
+- Reuse the six supplied controllers, reference results and shared inputs
+- Update repository AGENTS.md and regression tests for lazy interaction loading
+
+
 ## v320 · 30.12.2026
 
 - Migrate Atlas readers and checks to atlas-content.json and schema 55

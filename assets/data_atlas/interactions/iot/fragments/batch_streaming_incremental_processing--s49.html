@@ -1,0 +1,70 @@
+<section class="view" id="s49" data-group="11">
+<div class="subject">
+<h1 tabindex="-1">Batch, Streaming and Incremental Processing</h1>
+<p>Separating processing frequency from refresh scope</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Batch, Streaming and Incremental Processing" src="../../images/d0726f81f307c3e22353.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Batch, Streaming and Incremental Processing" src="../../images/5cd49df8fbeef5233c16.svg"></button></figure>
+<div class="copy">
+<p>Batch and streaming describe when records are processed. Full and incremental updates describe which records are read. A <a href="#s45">scheduled batch</a> can apply just the changes since its last successful run.</p>
+<p>Use a durable change position that advances when a correction arrives. Commit the position together with the corresponding records. Event time alone can miss a late correction to an older reading.</p>
+<details class="fold ">
+<summary>Python · Keep a late correction in an incremental import</summary>
+<div class="pad">
+<p>The change sequence is ordered by arrival. A later change may correct a reading from an earlier hour. Times identify one sensor on a single simulated day.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-49">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>changes = [
+    (11, "10:00", 21.1),
+    (12, "09:00", 20.9),
+]  # sequence, observed UTC, °C
+stored = {"09:00": 20.8}
+checkpoint = 10</pre></details>
+<pre>for sequence, hour, value in changes:
+    if sequence &gt; checkpoint:
+        stored[hour] = value
+        checkpoint = sequence
+
+for hour in sorted(stored):
+    print(hour, stored[hour], "°C")
+print("Checkpoint", checkpoint)</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">09:00 20.9 °C
+10:00 21.1 °C
+Checkpoint 12</pre>
+<p>A filter on event time alone would have skipped the correction to 09:00. In persistent storage, commit records and the checkpoint atomically.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/functions.html#sorted" target="_blank" rel="noopener noreferrer">Python sorted</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict" target="_blank" rel="noopener noreferrer">Python dictionaries</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.sqlite.org/lang_transaction.html">Transaction (SQLite)</a><br><span>Check which changes commit together after an interruption.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.sqlite.org/lang_upsert.html">UPSERT (SQLite)</a><br><span>Use a uniqueness constraint to distinguish an update from an insert.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

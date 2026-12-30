@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { Badge, MantineProvider, Paper, Text } from \"@mantine/core\";\nimport \"@mantine/core/styles.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));",
+      "source": "root.render(\n  <MantineProvider>\n    <Paper withBorder p=\"md\">\n      <Text>Population change · 2016–2025</Text>\n      <Badge color=\"teal\" variant=\"light\">\n        +24.1% growth\n      </Badge>\n    </Paper>\n  </MantineProvider>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><style data-mantine-styles=\"classes\">@media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}</style><div class=\"m_1b7284a3 mantine-Paper-root\" data-with-border=\"true\" style=\"padding: var(--mantine-spacing-md);\"><p class=\"mantine-focus-auto m_b6d8b162 mantine-Text-root\">Population change · 2016–2025</p><div class=\"m_347db0ec mantine-Badge-root\" data-variant=\"light\" style=\"--badge-bg: var(--mantine-color-teal-light); --badge-color: var(--mantine-color-teal-light-color); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;\"><span class=\"m_5add502a mantine-Badge-label\">+24.1% growth</span></div></div></div>",
+  "install": "npm install @mantine/core@7 @mantine/hooks@7",
+  "note": "Badge uses variant=\"light\" for the pale fill and color=\"teal\" for the accent.",
+  "styles": {
+    "sheet": "@mantine/core/styles.css",
+    "illustration": ".mantine-Badge-root {\n  display: inline-grid;\n  align-items: center;\n  text-transform: uppercase;\n}"
+  }
+}

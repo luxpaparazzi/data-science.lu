@@ -1,0 +1,175 @@
+<section id="datasets" data-atlas-topic="datasets"><header class="subject">
+<h1>Hugging Face datasets</h1>
+<p>Discover collections of text, images, audio and tables. Preview a record before deciding how much to load.</p></header>
+<figure><img alt="Hugging Face datasets" src="../../images/81a55b5ce5efcce15cc4.svg"><img alt="Hugging Face datasets" src="../../images/71171df447094e606675.svg"></figure>
+<div class="reading">
+<p>A <b>dataset</b> is a collection of observations. The Hugging Face Hub makes collections available for exploration, training and evaluation. You can inspect how others recorded an observation before deciding whether the data suit your question.</p>
+<p>A <b>record</b> is one observation. Its <b>fields</b> can hold numbers, text, images or audio. A field that supplies a known answer for a task is called a <b>label</b>. Many collections contain no labels.</p>
+<p>The same collection can support different tasks. A recording paired with a transcript lets you study vocabulary in the text or check a speech model against the original audio. Images with labels let you measure recognition errors. Tabular data can reveal patterns across groups.</p>
+<div class="samples">
+<p>MNIST pairs each image with a human-readable digit label. The stored answer lets us check a model’s prediction.</p>
+<details class="fold exampleCode example" id="digits">
+<summary>Example · Match handwritten digits to stored labels</summary>
+<div class="exampleBody">
+<p>The first three training records contain an image and a digit label before any model runs.</p>
+<div class="digits">
+<div>
+<img src="../../images/ba39eea937c3c8cdad82.jpg" alt="MNIST 5"><span>Stored label <b>5</b></span>
+</div>
+<div>
+<img src="../../images/acf39d192c06f6c23d04.jpg" alt="MNIST 0"><span>Stored label <b>0</b></span>
+</div>
+<div>
+<img src="../../images/4d32c248433dbff8fe18.jpg" alt="MNIST 4"><span>Stored label <b>4</b></span>
+</div>
+</div>
+<small>MNIST · ylecun/mnist · first three training records, shown enlarged</small>
+<p>The numbers beside the images are stored labels. To assess a model, use a separate set of images it did not see during training. Give the model the pixels alone and compare each prediction with the stored label afterwards.</p>
+</div></details>
+</div>
+<h2 id="dataset-access">Accessing a dataset on the Hub</h2>
+<ol class="steps">
+<li>
+<b>Choose a collection.</b> Search the Datasets catalogue by task, language or type of data. Read the dataset card for the source, collection method, coverage, licence and limitations.</li>
+<li>
+<b>Check access.</b> Public records can often be read immediately. A gated dataset may require you to sign in, accept conditions or request approval. Use an authorised client for restricted files.</li>
+<li>
+<b>Identify the records.</b> Where available, open Data Studio to inspect the fields. A <b>subset</b> selects a configuration, such as a language. A <b>split</b> groups records by purpose, such as training or testing. A <b>revision</b> identifies a version of the repository. A specific commit fixes that version for later use.</li>
+<li>
+<b>Choose a transfer method.</b> For a small preview, the viewer can send selected rows as JSON. For sequential processing, a client can stream batches of records. For repeat use, download the file once and open it locally with <a href="https://www.data-science.lu/data-atlas/duckdb/">DuckDB</a>.</li>
+</ol>
+<div class="samples">
+<p>The IMDb dataset stanfordnlp/imdb stores a film review and its sentiment label in each record. All three methods read the first record of the train split in the plain_text configuration. Each displays the same opening words and stored label. The browser requests a row, Python streams records and DuckDB opens a downloaded file.</p>
+<details class="fold exampleCode example" id="viewer-row">
+<summary>JavaScript · Fetch one training record from the Dataset Viewer</summary>
+<div class="exampleBody">
+<p>The viewer accepts the configuration as <code>config</code>. An offset of 0 starts at the first row and a length of 1 requests just that row.</p>
+<p>This public request needs no token. The live button makes the request in your browser. The JavaScript uses <code>await</code> in a browser module.</p>
+<div class="split row">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>JavaScript · Dataset Viewer API</b>
+<pre class="source">const url = new URL("https://datasets-server.huggingface.co/rows");
+url.search = new URLSearchParams({
+  dataset: "stanfordnlp/imdb",
+  config: "plain_text",
+  split: "train",
+  offset: 0,
+  length: 1
+});
+
+const response = await fetch(url);
+if (!response.ok) throw new Error(String(response.status));
+
+const { rows } = await response.json();
+const { text, label } = rows[0].row;
+const sentiments = ["negative", "positive"];
+console.log(`Review · ${text.slice(0, 28)}…`);
+console.log(`Stored label · ${label} (${sentiments[label]})`);</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/dataset-viewer/rows">Dataset Viewer · /rows ↗</a>
+</div>
+</div>
+<div class="res">
+<b>Saved output</b>
+<pre>Review · I rented I AM CURIOUS-YELLOW…
+Stored label · 0 (negative)</pre>
+<p>The excerpt shows the first 28 characters. The label describes the complete review. The server returned both fields without running a model. Live results can change if the publisher updates the dataset.</p>
+<div class="controls">
+<button id="getrow">Fetch one training row from Hugging Face</button><output id="rowout" aria-live="polite"></output>
+</div>
+</div>
+</div>
+</div></details>
+<details class="fold exampleCode example" id="stream-records">
+<summary>Python · Stream training records with Hugging Face Datasets</summary>
+<div class="exampleBody">
+<p>Pass the configuration as the second argument to <code>load_dataset</code>. The commit identifier pins the data to a specific revision. With <code>streaming=True</code>, the client reads records in sequence as the program needs them.</p>
+<p>The Python package <code>datasets</code> and an internet connection are required.</p>
+<div class="split ">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Python · Hugging Face Datasets</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">from datasets import load_dataset</pre></details>
+<pre class="source">reviews = load_dataset(
+    "stanfordnlp/imdb",
+    "plain_text",
+    split="train",
+    revision="e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+    streaming=True,
+)
+
+review = next(iter(reviews))
+text = review["text"]
+label = review["label"]
+sentiments = ["negative", "positive"]
+print(f"Review · {text[:28]}…")
+print(f"Stored label · {label} ({sentiments[label]})")</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/datasets/en/package_reference/loading_methods#datasets.load_dataset">Datasets · load_dataset ↗</a>
+</div>
+</div>
+<div class="res">
+<b>Saved output</b>
+<pre>Review · I rented I AM CURIOUS-YELLOW…
+Stored label · 0 (negative)</pre>
+<p>Use <code>for review in reviews</code> to process the split in order. The iterator keeps memory use low, although fetching one record can transfer a larger batch.</p>
+</div>
+</div>
+</div></details>
+<details class="fold exampleCode example" id="cached-parquet">
+<summary>Python · Open a cached Parquet file with DuckDB</summary>
+<div class="exampleBody">
+<p>The Files tab lists the path inside the dataset repository. Here the configuration names the folder. The Hub client caches the training file and returns its local path. DuckDB opens that path and reads the first row.</p>
+<p>This Python example uses <code>huggingface_hub</code> and <code>duckdb</code>. Its first download is about 21 MB. The preview shows the saved result and does not download the file.</p>
+<div class="split ">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Python · Hugging Face Hub and DuckDB</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">import duckdb
+from huggingface_hub import hf_hub_download</pre></details>
+<pre class="source">path = hf_hub_download(
+    repo_id="stanfordnlp/imdb",
+    repo_type="dataset",
+    filename="plain_text/train-00000-of-00001.parquet",
+    revision="e6281661ce1c48d982bc483cf8a173c1bbeb5d31",
+)
+
+reviews = duckdb.read_parquet(path)
+text, label = reviews.limit(1).fetchall()[0]
+sentiments = ["negative", "positive"]
+print(f"Review · {text[:28]}…")
+print(f"Stored label · {label} ({sentiments[label]})")</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/huggingface_hub/en/package_reference/file_download#huggingface_hub.hf_hub_download">Hub · hf_hub_download ↗</a> · <a class="outside" href="https://duckdb.org/docs/2.0/clients/python/relational_api.html#read_parquet">DuckDB · read_parquet ↗</a> · <a class="outside" href="https://duckdb.org/docs/2.0/clients/python/relational_api.html#limit">DuckDB · limit ↗</a> · <a class="outside" href="https://duckdb.org/docs/2.0/clients/python/relational_api.html#fetchall">DuckDB · fetchall ↗</a>
+</div>
+</div>
+<div class="res">
+<b>Saved output</b>
+<pre>Review · I rented I AM CURIOUS-YELLOW…
+Stored label · 0 (negative)</pre>
+<p>This revision stores the training split in one file of 20,979,968 bytes. The column order is <code>text</code>, then <code>label</code>. Limiting the rows returned by DuckDB does not reduce the initial file download.</p>
+</div>
+</div>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/datasets">Datasets (Hugging Face) ↗</a><br>Find labelled examples for a task you want to test.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/datasets/ylecun/mnist/viewer/mnist/train">MNIST · training rows (Hugging Face) ↗</a><br>Compare several images with the same digit label.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/datasets/openslr/librispeech_asr/viewer/clean/train.100">LibriSpeech · clean speech (Hugging Face) ↗</a><br>Listen to a recording and compare it with its transcript.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/datasets/stanfordnlp/imdb/viewer/plain_text/train">IMDb · training rows (Hugging Face) ↗</a><br>Read reviews alongside the original sentiment labels.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/datasets/stanfordnlp/imdb/tree/main/plain_text">IMDb training files (Stanford NLP, Hugging Face) ↗</a><br>Locate the labelled train and test files in plain_text.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/datasets/stream">Stream (Hugging Face) ↗</a><br>Iterate through large datasets.</p>
+</div></div></details>
+</div></section>

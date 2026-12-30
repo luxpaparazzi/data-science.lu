@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/charts.css/dist/charts.min.css\">\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<div>Differdange · 2025</div>\n<strong>30,789 residents</strong>\n<table\n  aria-label=\"Differdange residents by year\"\n  class=\"charts-css population bar show-labels show-primary-axis\n         data-center data-spacing-3\"\n>\n  <tbody>\n    <tr>\n      <th scope=\"row\">2016</th>\n      <td style=\"--size: 24805 / 35000\">\n        <span class=\"data\">24,805</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2019</th>\n      <td style=\"--size: 26796 / 35000\">\n        <span class=\"data\">26,796</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2022</th>\n      <td style=\"--size: 28641 / 35000\">\n        <span class=\"data\">28,641</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2025</th>\n      <td style=\"--size: 30789 / 35000\">\n        <span class=\"data\">30,789</span>\n      </td>\n    </tr>\n  </tbody>\n</table>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".charts-css.population {\n  height: 10rem;\n  --aspect-ratio: auto;\n  --color: #007769;\n  --labels-size: 3rem;\n}\n\n.charts-css.population tbody {\n  height: 100%;\n}\n\n.population .data {\n  color: white;\n  background: var(--color);\n  font-size: 0.8rem;\n}"
+    }
+  ],
+  "output": "<div>Differdange · 2025</div>\n<strong>30,789 residents</strong>\n<table\n  aria-label=\"Differdange residents by year\"\n  class=\"charts-css population bar show-labels show-primary-axis\n         data-center data-spacing-3\"\n>\n  <tbody>\n    <tr>\n      <th scope=\"row\">2016</th>\n      <td style=\"--size: 24805 / 35000\">\n        <span class=\"data\">24,805</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2019</th>\n      <td style=\"--size: 26796 / 35000\">\n        <span class=\"data\">26,796</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2022</th>\n      <td style=\"--size: 28641 / 35000\">\n        <span class=\"data\">28,641</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2025</th>\n      <td style=\"--size: 30789 / 35000\">\n        <span class=\"data\">30,789</span>\n      </td>\n    </tr>\n  </tbody>\n</table>",
+  "install": "npm install charts.css@1.2.0",
+  "note": "The table cells supply the fractions for --size. The stylesheet turns each fraction into a bar length.",
+  "styles": {
+    "sheet": "charts.min.css"
+  }
+}

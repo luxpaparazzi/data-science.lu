@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"tailwind.css\">",
+      "source": "<div class=\"grid grid-cols-3 gap-3\">\n  <div\n    class=\"col-span-3 rounded-lg bg-teal-100 p-3 text-teal-800\"\n  >\n    2025 ·\n    <strong>30,789 residents</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2016</small>\n    <strong class=\"block\">24,805</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2019</small>\n    <strong class=\"block\">26,796</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2022</small>\n    <strong class=\"block\">28,641</strong>\n  </div>\n</div>"
+    }
+  ],
+  "output": "<div class=\"grid grid-cols-3 gap-3\">\n  <div class=\"col-span-3 rounded-lg bg-teal-100 p-3 text-teal-800\">\n    2025 ·\n    <strong>30,789 residents</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2016</small>\n    <strong class=\"block\">24,805</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2019</small>\n    <strong class=\"block\">26,796</strong>\n  </div>\n  <div class=\"rounded-lg bg-white p-2\">\n    <small>2022</small>\n    <strong class=\"block\">28,641</strong>\n  </div>\n</div>",
+  "install": "npm install tailwindcss@3.4.19\nnpx tailwindcss -o tailwind.css --content index.html",
+  "note": "col-span-3 gives the latest figure the full row. Each earlier year occupies one column below it.",
+  "styles": {
+    "sheet": "tailwind.css",
+    "illustration": ".grid {\n  display: grid;\n}\n\n.grid-cols-3 {\n  grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n\n.col-span-3 {\n  grid-column: span 3 / span 3;\n}\n\n.gap-3 {\n  gap: 0.75rem;\n}"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "10": {
+    "hits": 9,
+    "falseAlarms": 40,
+    "alerts": 49
+  },
+  "12": {
+    "hits": 5,
+    "falseAlarms": 19,
+    "alerts": 24
+  }
+}

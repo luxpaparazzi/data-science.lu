@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/charts.css/dist/charts.min.css\">\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<div>Differdange · 2025</div>\n<strong>30,789 residents</strong>\n<table\n  aria-label=\"Differdange residents on 1 January. 2016, 24,805. 2019, 26,796. 2022, 28,641. 2025, 30,789.\"\n  class=\"charts-css population area show-primary-axis hide-data\"\n>\n  <tbody>\n    <tr>\n      <th scope=\"row\">2016–2019</th>\n      <td style=\"--start: 24805 / 35000; --end: 26796 / 35000\">\n        <span class=\"data\">24,805 to 26,796</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2019–2022</th>\n      <td style=\"--start: 26796 / 35000; --end: 28641 / 35000\">\n        <span class=\"data\">26,796 to 28,641</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2022–2025</th>\n      <td style=\"--start: 28641 / 35000; --end: 30789 / 35000\">\n        <span class=\"data\">28,641 to 30,789</span>\n      </td>\n    </tr>\n  </tbody>\n</table>\n<div class=\"year-labels\">\n  <span>2016</span>\n  <span>2019</span>\n  <span>2022</span>\n  <span>2025</span>\n</div>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".charts-css.population {\n  height: 10rem;\n  --aspect-ratio: auto;\n  --color: #007769;\n  --labels-size: 3rem;\n}\n\n.charts-css.population tbody {\n  height: 100%;\n}\n\n.year-labels {\n  display: flex;\n  justify-content: space-between;\n}"
+    }
+  ],
+  "output": "<div>Differdange · 2025</div>\n<strong>30,789 residents</strong>\n<table\n  aria-label=\"Differdange residents on 1 January. 2016, 24,805. 2019, 26,796. 2022, 28,641. 2025, 30,789.\"\n  class=\"charts-css population area show-primary-axis hide-data\"\n>\n  <tbody>\n    <tr>\n      <th scope=\"row\">2016–2019</th>\n      <td style=\"--start: 24805 / 35000; --end: 26796 / 35000\">\n        <span class=\"data\">24,805 to 26,796</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2019–2022</th>\n      <td style=\"--start: 26796 / 35000; --end: 28641 / 35000\">\n        <span class=\"data\">26,796 to 28,641</span>\n      </td>\n    </tr>\n    <tr>\n      <th scope=\"row\">2022–2025</th>\n      <td style=\"--start: 28641 / 35000; --end: 30789 / 35000\">\n        <span class=\"data\">28,641 to 30,789</span>\n      </td>\n    </tr>\n  </tbody>\n</table>\n<div class=\"year-labels\">\n  <span>2016</span>\n  <span>2019</span>\n  <span>2022</span>\n  <span>2025</span>\n</div>",
+  "install": "npm install charts.css@1.2.0",
+  "note": "The table cells supply the fractions for --start and --end. Each row draws the segment between two years.",
+  "styles": {
+    "sheet": "charts.min.css"
+  }
+}

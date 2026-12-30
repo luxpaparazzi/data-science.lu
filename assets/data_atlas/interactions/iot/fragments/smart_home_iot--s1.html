@@ -1,0 +1,21 @@
+<section class="view method" id="s1" data-group="0">
+<div class="subject">
+<h2 tabindex="-1">Measurement types and aggregation</h2>
+<p>Choose an operation from the meaning of the channel</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Levels, rates, counters, states and events take different shapes over time. Their meaning determines how to aggregate them." src="../../images/798c000a811a47c577ef.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Levels, rates, counters, states and events take different shapes over time. Their meaning determines how to aggregate them." src="../../images/c42d8739a6adf46f20fe.svg"></button></figure>
+<div class="copy">
+<p>A channel is one quantity or state reported by a source. One device can expose several channels. Even two numeric channels from the same device may need different calculations.</p>
+<p>For a level that holds until the next report, weight each value by its duration. For a rate, multiply by duration to get an amount. For a counter, subtract readings only across a continuous interval. <a href="#s18">State changes</a> define durations, while distinct events can be counted. A missing interval limits what any of these operations can establish.</p>
+<details class="fold ">
+<summary>Example · Separate the channels reported by three devices</summary>
+<div class="pad">
+<p>In this illustrative setup, the desk sensor supplies temperature and humidity. The weather station provides outdoor temperature and indoor CO₂. A metering plug reports power and cumulative energy. Four controller requests and one plug response give <a href="#s16">six separate records</a>.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="How indoor, outdoor and power readings reach SQLite. Source · SwitchBot Meter, Desk thermometer. Connection · Bluetooth LE, Home Assistant. Reading · Temperature · °C, Relative humidity · %. Destination · SQLite via Python, Local access. Source · Outdoor module, Netatmo kit. Connection · Radio to indoor base, Wi-Fi to Netatmo cloud. Reading · Outdoor air · °C, Home Assistant. Destination · SQLite via Python, Internet required. Source · Indoor base, Netatmo kit. Connection · Wi-Fi, Netatmo cloud. Reading · Indoor CO₂ · ppm, Home Assistant. Destination · SQLite via Python, Internet required. Source · Shelly Plug S Gen3, Desktop tower. Connection · Desktop power meter, Local Wi-Fi. Reading · Power · W, Energy counter · Wh. Destination · SQLite via Python, Local access" src="../../images/1179e39ebcd807e8c359.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="How indoor, outdoor and power readings reach SQLite. Source · SwitchBot Meter, Desk thermometer. Connection · Bluetooth LE, Home Assistant. Reading · Temperature · °C, Relative humidity · %. Destination · SQLite via Python, Local access. Source · Outdoor module, Netatmo kit. Connection · Radio to indoor base, Wi-Fi to Netatmo cloud. Reading · Outdoor air · °C, Home Assistant. Destination · SQLite via Python, Internet required. Source · Indoor base, Netatmo kit. Connection · Wi-Fi, Netatmo cloud. Reading · Indoor CO₂ · ppm, Home Assistant. Destination · SQLite via Python, Internet required. Source · Shelly Plug S Gen3, Desktop tower. Connection · Desktop power meter, Local Wi-Fi. Reading · Power · W, Energy counter · Wh. Destination · SQLite via Python, Local access" src="../../images/44e70f0d7581470380e9.svg"></button></figure>
+<p>Give each channel an identifier and preserve the source unit. The same room can have several temperature sensors. Their readings need separate histories.</p>
+</div></details>
+</div></section>

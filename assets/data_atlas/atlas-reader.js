@@ -1113,9 +1113,20 @@ panel.querySelector('.reset').onclick=()=>{select.value='rest';lost.checked=fals
 renderComparison();
 
 }
+// Review documents are confined to the offline reader. The site uses the same placement IDs.
+const interactionMap = new Map(catalog.interaction_placements.map(p => [p.id, p]));
+function offlineInteractions(body) {
+ return body.replace(/<span data-atlas-interaction="([^"]+)"><\/span>/g, (_, id) => {
+  const item = interactionMap.get(id);
+  if (!item) throw new Error('Unresolved Atlas interaction ' + id);
+  const title = esc(item.label);
+  return '<details class="fold fixedPreview" data-interaction="'+esc(id)+'"><summary>'+title+'</summary>'+
+   '<iframe width="100%" height="760" title="'+title+'" data-preview="'+esc(item.preview)+'"></iframe></details>';
+ });
+}
 function implementations(v,i){
- if(v.integrated_article)return v.implementation_sections.map((s,n)=>'<div class="implementationUnit integratedUnit">'+(s.title?'<h2 id="'+esc(s.anchor)+'" tabindex="-1">'+esc(s.title)+'</h2>':s.anchor?'<span id="'+esc(s.anchor)+'"></span>':'')+s.body.replace(/<span data-atlas-box="([^"]+)"><\/span>/g,(_,id)=>examples(v,i,n,id))+'</div>').join('');
- return (v.implementation_sections||[]).map((s,n)=>s.collapsed?'<details class="fold caseFold"><summary>'+caption(s.label,s.description)+'</summary><div class="implementationUnit">'+s.body+'</div></details>':'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+s.body+(s.comparison||'')+exampleLinks(s)+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+examples(v,i,n)+'</div>').join('');
+ if(v.integrated_article)return v.implementation_sections.map((s,n)=>'<div class="implementationUnit integratedUnit">'+(s.title?'<h2 id="'+esc(s.anchor)+'" tabindex="-1">'+esc(s.title)+'</h2>':s.anchor?'<span id="'+esc(s.anchor)+'"></span>':'')+offlineInteractions(s.body).replace(/<span data-atlas-box="([^"]+)"><\/span>/g,(_,id)=>examples(v,i,n,id))+'</div>').join('');
+ return (v.implementation_sections||[]).map((s,n)=>s.collapsed?'<details class="fold caseFold"><summary>'+caption(s.label,s.description)+'</summary><div class="implementationUnit">'+offlineInteractions(s.body)+'</div></details>':'<div class="implementationUnit"><h2'+(s.anchor?' id="'+esc(s.anchor)+'" tabindex="-1"':'')+'>'+esc(s.title)+'</h2>'+(s.graphic?'<figure class="conceptFigure">'+art(edition(s.graphic))+'</figure>':'')+offlineInteractions(s.body)+(s.comparison||'')+exampleLinks(s)+explorer(s)+(s.panel?benchmarkPanel(s.panel,s.label):'')+(s.additional_panels||[]).map(q=>benchmarkPanel(q.path,q.label)).join('')+examples(v,i,n)+'</div>').join('');
 }
 function lessonExample(v,i,exercise=''){
  if(v.duckdb_sections)return duckSections(v,i);

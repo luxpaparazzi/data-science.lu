@@ -1,0 +1,74 @@
+<section class="view" id="s40" data-group="8">
+<div class="subject">
+<h1 tabindex="-1">Time Series Preparation</h1>
+<p>Resampling observations and keeping gaps visible</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="The middle time slot has no observation. A forward fill repeats the preceding level using past information. Linear interpolation uses both neighbours and becomes available only when the later observation arrives. Diamonds mark estimates." src="../../images/b4c7e44a51affaad43d1.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="The middle time slot has no observation. A forward fill repeats the preceding level using past information. Linear interpolation uses both neighbours and becomes available only when the later observation arrives. Diamonds mark estimates." src="../../images/4b262a2f8ffd9cc4b322.svg"></button></figure>
+<div class="copy">
+<p>Create the expected time grid before comparing readings. A missing slot, an unavailable state and a measured zero carry different information.</p>
+<p>A forward fill assumes that the last state persisted. Linear interpolation uses a later observation and cannot be available before that observation arrives. For a counter, mark missing boundaries before differencing.</p>
+<details class="fold ">
+<summary>Python · Expose gaps before differencing</summary>
+<div class="pad">
+<p>A synthetic meter has three observations on an expected hourly grid. Hours are UTC and the counter is in kWh.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-40">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>meter = {8: 10, 9: 10, 11: 14}</pre></details>
+<pre>for hour in range(8, 11):
+    start = meter.get(hour)
+    end = meter.get(hour + 1)
+    if start is None or end is None:
+        result = "missing boundary"
+    elif end &lt; start:
+        result = "check reset"
+    else:
+        result = f"{end - start} kWh"
+    print(f"{hour:02d}:00  {result}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">08:00  0 kWh
+09:00  missing boundary
+10:00  missing boundary</pre>
+<p>The first hour genuinely has zero usage. The next two cannot be split from these readings alone.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/stdtypes.html#dict.get" target="_blank" rel="noopener noreferrer">Python dict.get</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/working-with-dates-and-times-in-python">Working With Dates and Times in Python (DataCamp)</a><br><span>Practise intervals and time zones. Full course access may require a subscription.</span>
+</li></ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

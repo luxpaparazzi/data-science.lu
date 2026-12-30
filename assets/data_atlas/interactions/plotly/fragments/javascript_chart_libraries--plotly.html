@@ -1,0 +1,190 @@
+<section>
+<div class="subject">
+<h1>Interactive plots in Python and JavaScript</h1>
+<p>How Plotly turns a program into a chart you can explore</p>
+</div>
+<figure class="infog">
+<div class="routes">
+<div class="route">
+<b>Python</b>
+<h3>Prepare the views in advance</h3>
+<div class="track">
+<span>Calculate a line for each window size</span><span>Store the results as slider steps</span><span>Plotly.js selects the saved line</span>
+</div>
+<p>The browser can use the figure after Python stops. More steps mean more data to store.</p>
+</div>
+<div class="route">
+<b>JavaScript</b>
+<h3>Calculate the selected view</h3>
+<div class="track">
+<span>Load the temperatures and averaging function</span><span>Listen for a change in the slider</span><span>Calculate and draw the selected line</span>
+</div>
+<p>The browser runs the function on each change. It needs the observations and enough time to calculate the result.</p>
+</div>
+</div>
+<figcaption>Same window, same result. Plotly for Python calls Plotly.js to draw the chart in the browser. The JavaScript example calls Plotly.js directly.</figcaption>
+<div class="figs">
+<div>
+<strong>3 days · Faster response</strong><img alt="Daily highs and 3-day moving average" src="../../images/ba6f25db0978d97f7201.svg">
+</div>
+<div>
+<strong>7 days · Smoother line</strong><img alt="Daily highs and 7-day moving average" src="../../images/28dfa5fbd9fde9023b8c.svg">
+</div>
+</div>
+<div class="key">
+<b>●─● Daily high</b>　<strong>╍ ╍ Moving average</strong>　Illustrative temperatures</div></figure>
+<div class="topic-explanation">
+<p class="concept-summary">An interactive plot responds to a reader’s actions. Hovering can reveal a value, zooming can isolate a region, and a slider can change the data on screen. The key design choice is when to calculate the next view.</p>
+<h3>How Python calls JavaScript</h3>
+<p>When you call fig.show() in Python with a browser renderer, Plotly for Python describes the data, colours, axes and controls in JSON. It supplies JavaScript that calls Plotly.newPlot with that description. Plotly.js draws the figure and handles the slider in the browser.</p>
+<h3>How the browser gets Plotly.js</h3>
+<p>A notebook can supply the library through its renderer. In a standalone HTML export, Python can embed Plotly.js in the file or link to a hosted copy. The JavaScript example loads the library directly. This offline page already includes it.</p>
+<h3>When does Python need to run again?</h3>
+<p>Hovering, zooming and selecting a prepared step work in the browser. If a change requires a new calculation in Python, a Python runtime must be available, for example through a server or Pyodide in the browser. JavaScript can also use prepared steps. These examples show two design choices, not a limitation of either language.</p>
+</div>
+<h2>Changing the averaging window</h2>
+<p><strong>These two implementations are designed to give the same result.</strong> Both use the same 14 illustrative daily highs and start with a three-day average. The sliders are independent. Set both to seven days and the last point in each chart reads 19.71 °C.</p>
+<p>The examples differ in when they calculate the orange line. Python prepares all seven lines before display. JavaScript calculates the selected line when you move the slider.</p>
+<p><strong class="daily">Blue dots</strong> joined by a solid line show the daily highs. The <strong class="mean">dashed orange line</strong> averages the selected number of days, ending on the current day. With a one-day window the two lines overlap.</p>
+<div class="projectSamples">
+<details open class="fold exampleCode" id="sample0">
+<summary>Python · Store the slider steps in the figure</summary>
+<p class="plot-note">The blue series stays fixed. Each slider step replaces the coordinates of the orange series, numbered 1 because Plotly counts from zero.</p>
+<div class="snippet sampleEditor">
+<div class="codehead">
+<b>Python · Plotly</b>
+<details class="atlas-sample-setup">
+<summary>Setup</summary></details>
+<button class="copycode">Copy</button>
+<button class="reset">Reset</button>
+</div>
+<div class="setupSlot" hidden>
+<pre>from statistics import mean
+import plotly.graph_objects as go
+
+highs = [14, 16, 15, 20, 18, 17, 22, 19, 17, 21, 24, 18, 16, 23]
+windows = range(1, 8)</pre></div>
+<div class="pair">
+<div class="source">
+<pre>def rolling_mean(days):
+    return [mean(highs[i-days:i])
+            for i in range(days, len(highs) + 1)]
+
+def dates(days):
+    return list(range(days, len(highs) + 1))
+
+fig = go.Figure()
+fig.add_scatter(
+    x=dates(1), y=highs, name="Daily high",
+    mode="lines+markers",
+    line=dict(color="#246898")
+)
+fig.add_scatter(
+    x=dates(3), y=rolling_mean(3),
+    name="Moving average", mode="lines",
+    line=dict(color="#B7490B", dash="dash", width=3)
+)
+
+# Prepare the coordinates for each slider position.
+steps = []
+for days in windows:
+    line = dict(x=[dates(days)], y=[rolling_mean(days)])
+    steps.append(dict(label=str(days), method="restyle",
+                      args=[line, [1]]))
+
+fig.update_layout(
+    xaxis_title="Day", yaxis_title="Temperature (°C)",
+    sliders=[dict(active=2, steps=steps,
+                  currentvalue=dict(prefix="Days  "))]
+)
+fig.show()</pre></div>
+<div class="result atlas-example-output">
+<div id="chart0" class="chart"></div>
+<p class="num" aria-live="polite"></p>
+<p class="state"></p>
+</div>
+</div>
+</div>
+<p class="inlineDocs">Copy includes the input data and imports. Run the script with Python and the plotly package. This page displays the saved interactive figure.</p>
+<div class="inlineDocs">
+<b>Documentation</b> · <a href="https://plotly.com/python/sliders/">Slider controls</a> · <a href="https://plotly.com/python/figure-structure/">Figure structure</a> · <a href="https://plotly.com/python/interactive-html-export/">HTML export</a>
+</div></details>
+<details open class="fold exampleCode" id="sample1">
+<summary>JavaScript · Recalculate the line on a slider event</summary>
+<p class="plot-note">The slider sends a change event. The handler calculates a new average and calls Plotly.restyle to update only the orange series.</p>
+<div class="snippet sampleEditor">
+<div class="codehead">
+<b>JavaScript · Plotly</b>
+<details class="atlas-sample-setup">
+<summary>Setup</summary></details>
+<button class="copycode">Copy</button>
+<button class="reset">Reset</button>
+</div>
+<div class="setupSlot" hidden>
+<pre>const script = document.createElement("script");
+script.src = "https://cdn.plot.ly/plotly-basic-3.7.0.min.js";
+await new Promise((resolve, reject) =&gt; {
+  script.onload = resolve;
+  script.onerror = reject;
+  document.head.append(script);
+});
+
+const chart = document.createElement("div");
+document.body.append(chart);
+
+const highs = [14, 16, 15, 20, 18, 17, 22, 19, 17, 21, 24, 18, 16, 23];
+const dates = highs.map((_, i) =&gt; i + 1);
+const windows = [1, 2, 3, 4, 5, 6, 7];</pre></div>
+<div class="pair">
+<div class="source">
+<pre>function averageLine(days) {
+  const x = dates.slice(days - 1);
+  const y = x.map(end =&gt; {
+    const values = highs.slice(end - days, end);
+    return values.reduce((a, b) =&gt; a + b, 0) / days;
+  });
+  return {x, y};
+}
+
+const steps = windows.map(days =&gt; ({
+  label: String(days), method: "skip"
+}));
+
+await Plotly.newPlot(chart, [
+  {
+    x: dates, y: highs, name: "Daily high",
+    mode: "lines+markers",
+    line: {color: "#246898"}
+  },
+  {
+    ...averageLine(3), name: "Moving average",
+    mode: "lines",
+    line: {color: "#B7490B", dash: "dash", width: 3}
+  }
+], {
+  xaxis: {title: {text: "Day"}},
+  yaxis: {title: {text: "Temperature (°C)"}},
+  sliders: [{active: 2, steps,
+             currentvalue: {prefix: "Days  "}}]
+});
+
+chart.on("plotly_sliderchange", event =&gt; {
+  const days = Number(event.step.label);
+  const {x, y} = averageLine(days);
+  Plotly.restyle(chart, {x: [x], y: [y]}, [1]);
+});</pre></div>
+<div class="result atlas-example-output">
+<div id="chart1" class="chart"></div>
+<p class="num" aria-live="polite"></p>
+<p class="state"></p>
+</div>
+</div>
+</div>
+<p class="inlineDocs">Copy includes a JavaScript module that creates its chart container and loads Plotly.js from the web. Run it in a module script after the page body exists. No Python runtime is needed.</p>
+<div class="inlineDocs">
+<b>Documentation</b> · <a href="https://plotly.com/javascript/reference/layout/sliders/">Slider steps</a> · <a href="https://plotly.com/javascript/plotlyjs-function-reference/#plotlyrestyle">Plotly.restyle</a> · <a href="https://plotly.com/javascript/plotlyjs-events/">Events</a>
+</div></details>
+</div>
+<details class="fold">
+<summary>Further reading</summary>
+<p class="inlineDocs">Readings · Free　<a href="https://www.data-science.lu/data-atlas/matplotlib_seaborn/">Matplotlib &amp; Seaborn</a>　<a href="https://www.data-science.lu/data-atlas/javascript_visualisation/">JavaScript visualisation</a></p></details></section>

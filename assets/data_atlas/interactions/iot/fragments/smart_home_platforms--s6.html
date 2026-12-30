@@ -1,0 +1,104 @@
+<section class="view method" id="s6" data-group="1">
+<div class="subject">
+<h2 tabindex="-1">Collection during outages</h2>
+<p>Trace the service required for each new report</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A local service can keep working without the Internet. A cloud service needs an upstream connection even when its last reported value is cached locally." src="../../images/7ef033741ead804785c1.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A local service can keep working without the Internet. A cloud service needs an upstream connection even when its last reported value is cached locally." src="../../images/2f70d36a1662c522da08.svg"></button></figure>
+<div class="copy">
+<p>A local address tells you where the collector connects. The service behind that address may still need an Internet connection to obtain new readings. A cache can continue answering while its contents grow stale.</p>
+<p>Trace the full path back to the device. After service returns, retrieve missed reports only if a source retained them. Mark any unrecoverable interval and record when collection resumed.</p>
+<details class="fold simulation">
+<summary>Example · Compare four routes during an outage</summary>
+<div class="pad">
+<div class="experiment">
+<h3>Network simulation</h3>
+<form id="outage">
+<label>Network condition<select id="condition"><option selected>All links available</option>
+<option>Internet unavailable</option>
+<option>Local controller offline</option>
+<option>Broker offline</option></select></label>
+<button class="clear" type="reset">Reset</button>
+</form>
+<div id="routeOutcome" aria-live="polite">
+<div class="scroll">
+<table class="wrap">
+<thead>
+<tr>
+<th scope="col">Route</th>
+<th scope="col">Data path</th>
+<th scope="col">Fresh reading</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Route">Plug • local HTTP</td>
+<td data-label="Data path">Python queries the plug over the local network.</td>
+<td data-label="Fresh reading">Available</td>
+</tr>
+<tr>
+<td data-label="Route">Thermometer • local Bluetooth</td>
+<td data-label="Data path">The receiver passes its state to Home Assistant.</td>
+<td data-label="Fresh reading">Available</td>
+</tr>
+<tr>
+<td data-label="Route">Weather station • cloud</td>
+<td data-label="Data path">Python queries the manufacturer directly.</td>
+<td data-label="Fresh reading">Available</td>
+</tr>
+<tr>
+<td data-label="Route">Board • local MQTT</td>
+<td data-label="Data path">A local broker forwards the published value.</td>
+<td data-label="Fresh reading">Available</td>
+</tr>
+</tbody>
+</table></div></div>
+<p class="credit">The collector, sensors and local network remain on. The controller and broker run independently. A cached reply from an interrupted route cannot establish a fresh measurement.</p>
+</div></div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/matter/">Matter (Home Assistant)</a><br><span>Separate controller duties from Thread network access.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/zha/">Zigbee Home Automation (Home Assistant)</a><br><span>Check coordinator support and device compatibility.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/switchbot/">SwitchBot Bluetooth (Home Assistant)</a><br><span>Check which sensors a local Bluetooth receiver can read.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/mqtt/">MQTT (Home Assistant)</a><br><span>Inspect topics, subscriptions and retained publications.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.evehome.com/en/eve-weather">Eve Weather (Eve)</a><br><span>Check the device generation and its Thread requirements.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.zigbee2mqtt.io/devices/WSDCGQ12LM.html">Aqara WSDCGQ12LM (Zigbee2MQTT)</a><br><span>Check the T1 model identifier and available measurements.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/bluetooth/">Bluetooth (Home Assistant)</a><br><span>Compare local adapters with remote Bluetooth proxies.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/docs/configuration/state_object/">State and state object (Home Assistant)</a><br><span>Separate the last change of value from an attribute update.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/history/">History (Home Assistant)</a><br><span>See how the history view depends on recorded data.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/netatmo/">Netatmo (Home Assistant)</a><br><span>Identify the account and station modules behind each channel.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/recorder/">Recorder (Home Assistant)</a><br><span>Check retention and entity exclusions before promising a backfill.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

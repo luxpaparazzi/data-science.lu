@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/@tabler/core/dist/css/tabler.min.css\">",
+      "source": "<section class=\"card\">\n  <div class=\"card-status-top bg-teal\"></div>\n  <div class=\"card-body\">\n    <div class=\"subheader\">Differdange · 2025</div>\n    <div class=\"h1 mb-0\">30,789 residents</div>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card\">\n  <div class=\"card-status-top bg-teal\"></div>\n  <div class=\"card-body\">\n    <div class=\"subheader\">Differdange · 2025</div>\n    <div class=\"h1 mb-0\">30,789 residents</div>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>",
+  "install": "npm install @tabler/core@1.4.0",
+  "note": "card-status-top adds the accent strip. subheader and h1 set the type sizes.",
+  "styles": {
+    "sheet": "tabler.min.css",
+    "illustration": ".card-status-top {\n  position: absolute;\n  top: 0;\n  right: 0;\n  left: 0;\n}\n\n.subheader {\n  text-transform: uppercase;\n}"
+  }
+}

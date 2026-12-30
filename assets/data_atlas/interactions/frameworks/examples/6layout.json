@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { Card, Metric, Text } from \"@tremor/react\";\nimport \"./tremor.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));\n\nconst population = [\n  { year: 2016, residents: 24805 },\n  { year: 2019, residents: 26796 },\n  { year: 2022, residents: 28641 },\n  { year: 2025, residents: 30789 },\n];",
+      "source": "root.render(\n  <div className=\"grid grid-cols-2 gap-3\">\n    {population.map(({ year, residents }) => (\n      <Card\n        key={year}\n        className=\"p-2\"\n        decoration=\"left\"\n        decorationColor=\"teal\"\n      >\n        <Text>{year}</Text>\n        <Metric>{residents.toLocaleString('en-GB')}</Metric>\n      </Card>\n    ))}\n  </div>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><div class=\"grid grid-cols-2 gap-3\"><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-teal-500 dark:border-teal-500 border-l-4 p-2\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">2016</p><p class=\"font-semibold text-tremor-metric text-tremor-content-strong dark:text-dark-tremor-content-strong\">24,805</p></div><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-teal-500 dark:border-teal-500 border-l-4 p-2\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">2019</p><p class=\"font-semibold text-tremor-metric text-tremor-content-strong dark:text-dark-tremor-content-strong\">26,796</p></div><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-teal-500 dark:border-teal-500 border-l-4 p-2\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">2022</p><p class=\"font-semibold text-tremor-metric text-tremor-content-strong dark:text-dark-tremor-content-strong\">28,641</p></div><div class=\"tremor-Card-root relative w-full text-left ring-1 rounded-tremor-default bg-tremor-background ring-tremor-ring shadow-tremor-card dark:bg-dark-tremor-background dark:ring-dark-tremor-ring dark:shadow-dark-tremor-card border-teal-500 dark:border-teal-500 border-l-4 p-2\"><p class=\"text-tremor-default text-tremor-content dark:text-dark-tremor-content\">2025</p><p class=\"font-semibold text-tremor-metric text-tremor-content-strong dark:text-dark-tremor-content-strong\">30,789</p></div></div></div>",
+  "install": "npm install @tremor/react@3.18.7 tailwindcss@3.4.19\nnpx tailwindcss -c tailwind.config.cjs --minify -o tremor.css",
+  "note": "map creates one Card per year. grid-cols-2 keeps two columns as the cards resize.",
+  "styles": {
+    "sheet": "tremor.css",
+    "illustration": ".grid {\n  display: grid;\n}\n\n.grid-cols-2 {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n\n.gap-3 {\n  gap: 0.75rem;\n}"
+  }
+}

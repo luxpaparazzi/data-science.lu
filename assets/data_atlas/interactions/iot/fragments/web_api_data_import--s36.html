@@ -1,0 +1,32 @@
+<section class="view" id="s36" data-group="7">
+<div class="subject">
+<h1 tabindex="-1">HTTP and authentication</h1>
+<p>Checking the response before importing data</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="In the simulation, a valid key returns three records. After a successful status Python checks the content type, record IDs and stay lengths. The wrong key returns 401. No records are imported." src="../../images/2d684556b4dec49f8fbb.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="In the simulation, a valid key returns three records. After a successful status Python checks the content type, record IDs and stay lengths. The wrong key returns 401. No records are imported." src="../../images/5ff8c3deaa7b752501a1.svg"></button></figure>
+<div class="copy">
+<p class="credit">Simulated API responses</p>
+<p>A successful status means the server accepted the request. Validate the payload before writing records. A 401 response indicates missing or invalid authentication credentials.</p>
+<p>The <a href="#s29">Home Assistant history request</a> shows how a 401 changes the result. Correct authentication before retrying. Do not turn a rejected request into an empty but apparently successful import. The three records shown belong to this independent simulation.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401">401 Unauthorized (MDN)</a><br><span>Identify the authentication failure before retrying.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://requests.readthedocs.io/en/latest/user/quickstart/">Quickstart (Requests)</a><br><span>Check response codes, query parameters and timeouts.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

@@ -1,0 +1,123 @@
+<section id="transformers" data-atlas-topic="transformers"><header class="subject">
+<h1>Transformers and Transformers.js</h1>
+<p>A Transformer is a neural network. Transformers and Transformers.js are libraries that load and run trained models.</p></header>
+<figure><img alt="Transformers and Transformers.js" src="../../images/a1b3284ac5a299ac051f.svg"><img alt="Transformers and Transformers.js" src="../../images/b1eb5da41640b408ebb3.svg"></figure>
+<div class="reading">
+<p>A <a href="https://www.data-science.lu/data-atlas/transformers/">Transformer</a> is a <a href="https://www.data-science.lu/data-atlas/neural_networks/">neural network</a> architecture that uses context to represent an input. A <a href="#pretrained">checkpoint</a> supplies the learned weights. The <b>Transformers</b> library loads, trains and runs models in Python. <b>Transformers.js</b> runs compatible models in JavaScript, including in a browser.</p>
+<p><b>Inside an encoder classifier.</b> The tokenizer splits text into tokens. Each token gets a vector, a list of numbers that carries information about the token and its position. With <b>self-attention</b>, a position uses a query to score the keys at all available positions. These scores determine how much of each position’s information to combine. The same feed-forward network then transforms each resulting vector. Repeating these steps lets a token’s representation change with its context.</p>
+<p>A classification head converts the representation into a score for each class. A generative model such as an instruction-tuned <a href="#qwen">Qwen</a> instead scores possible next tokens, appends one and repeats the process.</p>
+<p><b>From text to a prediction.</b> A pipeline handles tokenisation, model execution and conversion of the result into labels or text. Transformers.js uses ONNX Runtime. Depending on the device and model, it can run on a CPU through WebAssembly or on a GPU through WebGPU.</p>
+<div class="samples">
+<p>The English DistilBERT classifier assigns either POSITIVE or NEGATIVE to every input. Its score measures preference between these two labels. It does not measure overall accuracy.</p>
+<details class="fold exampleCode example" id="classify">
+<summary>JavaScript · Classify an English sentence with Transformers.js</summary>
+<div class="exampleBody">
+<p>The pipeline returns the preferred label and a score from 0 to 1. The input can be changed after inspecting the saved result.</p>
+<p>The browser module loads a fixed model revision. The <code>q8</code> option selects 8-bit weights and <code>wasm</code> runs the model on the CPU.</p>
+<div class="split model">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>JavaScript · Transformers.js</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";</pre></details>
+<pre class="source">const classify = await pipeline(
+  "sentiment-analysis",
+  "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+  {
+    revision: "0b6928efcb76139cae2c6881d49cda67fe119f42",
+    dtype: "q8",
+    device: "wasm"
+  }
+);
+const [prediction] = await classify(
+  "The film was wonderfully entertaining."
+);
+console.log(prediction.label, prediction.score.toFixed(4));</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/transformers.js/en/api/pipelines#module_pipelines.pipeline">Transformers.js · pipeline ↗</a> · <a class="outside" href="https://huggingface.co/docs/transformers.js/en/api/pipelines#module_pipelines.TextClassificationPipeline.call">Transformers.js · TextClassificationPipeline ↗</a>
+</div>
+</div>
+<div class="experience" data-mode="model">
+<div class="baseline">
+<strong>Saved prediction</strong>
+<p>“The film was wonderfully entertaining.”</p>
+<div class="answer">
+<b>POSITIVE</b> · Score 0.9999</div>
+<p>The model favours POSITIVE for this sentence. The score measures the model’s preference between its two labels. It does not measure how often the model is correct.</p>
+</div>
+<div class="trial">
+<b>Try another sentence</b>
+<p>Try adding “not” before “wonderfully” and compare the label.</p>
+<label for="review">English sentence</label><textarea rows="2" id="review" maxlength="400">The film was wonderfully entertaining.</textarea>
+<div class="actions">
+<button id="load">Load model &amp; classify · ~91 MB</button>
+<button class="restore" id="resetSentiment">Reset</button>
+</div>
+<output id="status" aria-live="polite"></output><small>The first run downloads the model and runtime from Hugging Face and jsDelivr. Your sentence stays on this device.</small>
+</div>
+</div>
+</div>
+</div></details>
+<details class="fold exampleCode example" id="negation">
+<summary>Example · Compare responses to negation and neutral text</summary>
+<div class="exampleBody">
+<p>These five saved predictions come from the same model revision. Only the wording changes.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Predicted label</th>
+<th>Score</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>The film was good.</td>
+<td>POSITIVE</td>
+<td>0.9999</td>
+</tr>
+<tr>
+<td>The film was not good.</td>
+<td>NEGATIVE</td>
+<td>0.9997</td>
+</tr>
+<tr>
+<td>The film was not bad.</td>
+<td>POSITIVE</td>
+<td>0.9982</td>
+</tr>
+<tr>
+<td>The film was bad.</td>
+<td>NEGATIVE</td>
+<td>0.9998</td>
+</tr>
+<tr>
+<td>The film starts at noon.</td>
+<td>POSITIVE</td>
+<td>0.9819</td>
+</tr>
+</tbody>
+</table>
+<p>The model reverses its prediction for both negated phrases. The final statement expresses no clear opinion, yet it receives a high positive score. The model has no neutral label. These saved outputs describe individual predictions, not general accuracy.</p>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Videos</b>
+<p><span class="free">Free</span> <a class="outside" href="https://www.youtube.com/watch?v=tiZFewofSLM">The pipeline function (YouTube: Hugging Face) ↗</a><br>See how Python wraps a model and its preprocessing in one call.</p>
+</div>
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer (Jay Alammar) ↗</a><br>Follow the queries, keys and values inside an attention head.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/transformers.js/en/api/pipelines">Pipelines (Transformers.js, Hugging Face) ↗</a><br>Find supported JavaScript tasks.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/transformers/en/index">Transformers (Hugging Face) ↗</a><br>Compare training and inference in Python.</p>
+</div>
+<div>
+<b>Courses</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/learn/llm-course/chapter1/1">LLM Course (Hugging Face) ↗</a><br>Start with tokenisation, then explore inference and training.</p>
+</div>
+</div></details>
+</div></section>

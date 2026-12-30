@@ -1,0 +1,50 @@
+<section class="view method" id="s7" data-group="1">
+<div class="subject">
+<h2 tabindex="-1">Data freshness and repeated polls</h2>
+<p>Distinguish a new reply from a new observation</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Two polls can return the same update. Only another source report can supply a new measurement, and its measurement time may differ from the platform update time." src="../../images/1b605e7895e7c47b0182.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Two polls can return the same update. Only another source report can supply a new measurement, and its measurement time may differ from the platform update time." src="../../images/aef175977b0552f8217f.svg"></button></figure>
+<div class="copy">
+<p>A poll asks for the latest value known to a service. A device can measure once, a platform can store that value later, and a collector can receive the stored value several times.</p>
+<p>Keep the device measurement time, platform update time and collector arrival time separate. A later arrival proves that the service replied. A changed platform timestamp may only reflect a change in attributes. Use the source’s own identifier or measurement time when the intended unit is an observation.</p>
+<details class="fold ">
+<summary>Example · Python · Identify repeated update times</summary>
+<div class="pad">
+<p>Did three polls return three different updates? The simulated rows contain arrival time, platform update time and room temperature in °C for one entity on the same UTC day.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-7">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>polls = [
+    ("09:02", "09:00", 21.4),
+    ("09:07", "09:00", 21.4),
+    ("09:12", "09:10", 21.6),
+]  # arrival, platform update (UTC), °C</pre></details>
+<pre>seen = set()
+for arrival, updated, temperature in polls:
+    if updated in seen:
+        print(f"{arrival} repeated the {updated} update")
+    seen.add(updated)
+
+print("Polls", len(polls))
+print("Distinct update times", len(seen))</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">09:07 repeated the 09:00 update
+Polls 3
+Distinct update times 2</pre>
+<p>The 09:07 reply still refers to 09:00. Three successful requests exposed two update times. A repeated platform time cannot establish whether the device sampled again.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://www.home-assistant.io/docs/configuration/state_object/" target="_blank" rel="noopener noreferrer">Home Assistant state object</a> · <a href="https://docs.python.org/3/library/stdtypes.html#set" target="_blank" rel="noopener noreferrer">Python sets</a>
+</div>
+</div></details>
+</div></section>

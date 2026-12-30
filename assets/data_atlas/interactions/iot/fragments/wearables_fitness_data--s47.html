@@ -1,0 +1,66 @@
+<section class="view" id="s47" data-group="10">
+<div class="subject">
+<h1 tabindex="-1">Heart-rate measurements over time</h1>
+<p>Counting seconds at or above a threshold</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A 30-second average can hide time above a threshold" src="../../images/1e2ea01b3f8e9ee27bd7.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A 30-second average can hide time above a threshold" src="../../images/74c6d19d8d407317cc6d.svg"></button></figure>
+<div class="copy">
+<p class="credit">Simulated one-second recording</p>
+<p>A window average can fall below a threshold even when individual samples exceed it. Retain the sampling interval and count the time represented by each qualifying sample.</p>
+<p>Here each sample stands for one second of a simulated recording. For an irregular or incomplete trace, counting samples alone gives no reliable duration.</p>
+<details class="fold ">
+<summary>Python · Count qualifying seconds</summary>
+<div class="pad">
+<p>The simulated recording contains one sample for each second from 05:00 through 05:29 of the activity. The threshold is inclusive.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-47">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>heart_rate = [
+    147, 138, 145, 141, 142, 139, 141, 146, 144, 148,
+    146, 144, 148, 144, 145, 142, 143, 140, 146, 139,
+    145, 142, 146, 145, 148, 145, 138, 143, 139, 141,
+]
+threshold = 145</pre></details>
+<pre>qualifying = sum(rate &gt;= threshold for rate in heart_rate)
+average = sum(heart_rate) / len(heart_rate)
+print(f"Mean {average:.1f} bpm")
+print(f"Time at or above threshold {qualifying} s")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">Mean 143.3 bpm
+Time at or above threshold 13 s</pre>
+<p>The mean is below the illustrative threshold. It hides 13 seconds that met or exceeded it. This is a data aggregation example.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/functions.html#sum" target="_blank" rel="noopener noreferrer">Python sum</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://developer.garmin.com/fit/overview/">FIT SDK (Garmin)</a><br><span>See what a FIT file can contain and how it is decoded.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

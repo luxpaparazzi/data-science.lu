@@ -1,0 +1,111 @@
+<section id="qwen" data-atlas-topic="qwen"><header class="subject">
+<h1>Qwen and alternative models</h1>
+<p>Qwen is a family of models. Choose a checkpoint by its inputs, outputs and training before deciding where to run it.</p></header>
+<figure><img alt="Qwen and alternative models" src="../../images/52478166dfcde9cfc8c0.svg"><img alt="Qwen and alternative models" src="../../images/5e230f2da99f087e96fd.svg"></figure>
+<div class="reading">
+<p>Qwen is a family of models developed by Alibaba. A text-generating <a href="https://www.data-science.lu/data-atlas/large_language_models/">language model</a> can summarise, translate or extract information. Some checkpoints also accept images. An embedding model returns vectors for comparing inputs by meaning.</p>
+<p><b>These properties can overlap.</b> A model can understand images and follow written instructions. Instruction tuning trains a model to respond to requests. It does not guarantee that the result will follow an exact format. A <a href="#chat-templates">chat template</a> tells the model which parts of an exchange belong to each speaker.</p>
+<p><b>Compare the task first.</b> Evaluate specific model versions on the same held-out inputs. For each, report correctness, the share of replies that follow the required format, response time and cost. A fixed set of labels may be better served by a classifier. A deterministic rule can handle a format that never varies.</p>
+<p><b>Then choose the runtime.</b> For a local comparison, check licence terms, model format, available memory and speed on the intended device. For a hosted service, check data handling, availability, latency and the price for the same workload.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Candidates to compare</th>
+<th>What to measure</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Text generation</td>
+<td>Comparable Qwen, Gemma, Llama, Mistral or DeepSeek checkpoints. Hosted options include GPT, Claude and Gemini.</td>
+<td>Factual accuracy and instruction following on the same prompts.</td>
+</tr>
+<tr>
+<td>Field extraction</td>
+<td>Instruction models from the same families, a specialised extractor or a rule.</td>
+<td>Correct field value and exact output format, measured separately.</td>
+</tr>
+<tr>
+<td>Semantic retrieval</td>
+<td>Qwen embeddings, E5 or BGE embeddings.</td>
+<td>How often relevant documents appear in the first results for each query.</td>
+</tr>
+</tbody>
+</table>
+<div class="samples">
+<p>For the question “Is train 101 late?”, the required answer is exactly 101. Finding the right number and returning only digits are separate checks.</p>
+<details class="fold exampleCode example" id="extract-number">
+<summary>JavaScript · Extract a train number with Qwen and check the reply</summary>
+<div class="exampleBody">
+<p>The first call loads the model. The second uses a chat message to request the train number. The response is limited to 24 new tokens with sampling disabled.</p>
+<p>This browser module uses the ONNX Community conversion of Qwen2.5-0.5B-Instruct. The saved reply is available offline.</p>
+<div class="split qwen">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>JavaScript · Transformers.js and Qwen2.5</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">import { pipeline } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";</pre></details>
+<pre class="source">const generate = await pipeline(
+  "text-generation",
+  "onnx-community/Qwen2.5-0.5B-Instruct",
+  {
+    revision: "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    dtype: "q8",
+    device: "wasm"
+  }
+);
+
+const prompt = [
+  "Extract the train number. Reply with digits only.",
+  "Message: Is train 101 late?",
+  "Number:"
+].join("\n");
+
+const [reply] = await generate(
+  [{ role: "user", content: prompt }],
+  { max_new_tokens: 24, do_sample: false }
+);
+console.log(reply.generated_text.at(-1).content);</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/transformers.js/en/api/pipelines#module_pipelines.pipeline">Transformers.js · pipeline ↗</a> · <a class="outside" href="https://huggingface.co/docs/transformers.js/en/api/pipelines#module_pipelines.TextGenerationPipeline.call">Transformers.js · TextGenerationPipeline ↗</a>
+</div>
+</div>
+<div class="experience" data-mode="qwen">
+<div class="baseline">
+<strong>Saved Qwen response</strong>
+<p>“Is train 101 late?”</p>
+<div class="answer">The train number for train 101 is 101.<div class="check10">
+<div>Contains expected number<strong class="pass">Yes</strong>
+</div>
+<div>Digits only<strong class="fail">No</strong>
+</div>
+</div>
+</div>
+<p>The correct number occurs in the reply, but the extra words make the response unsuitable for a digits-only field. This single result describes one checkpoint and prompt.</p>
+</div>
+<div class="trial">
+<b>Try another message</b>
+<p>For a new message, the browser checks the reply’s format. Only the original message has a known answer.</p>
+<label for="qmsg">Message</label><textarea rows="2" id="qmsg" maxlength="160">Is train 101 late?</textarea>
+<div class="actions">
+<button id="qrun">Load Qwen and run (about 542 MB)</button>
+<button class="restore" id="qreset">Reset</button>
+</div>
+<output id="qstatus" aria-live="polite"></output><small>The first run downloads about 542 MB from Hugging Face and jsDelivr, including the runtime. Allow additional working memory. The message stays on your device.</small>
+</div>
+</div>
+</div>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B-Instruct (ONNX Community) ↗</a><br>Inspect the conversion used for browser inference.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5-0.5B-Instruct (Qwen) ↗</a><br>Read the original model card before choosing a converted checkpoint.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/Qwen/Qwen3-4B">Qwen3-4B model card (Qwen) ↗</a><br>Inspect generation settings and licence.</p>
+</div></div></details>
+</div></section>

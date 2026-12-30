@@ -1,0 +1,330 @@
+<section class="view method" id="s31" data-group="5">
+<div class="subject">
+<h2 tabindex="-1">Cumulative counters and variable tariffs</h2>
+<p>Match each difference to the price in effect during that interval</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A tariff boundary divides a continuous counter interval. The middle reading allocates energy to each rate. If the boundary is missing, the outer readings establish only total imports." src="../../images/2e9c8c72035778afe245.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A tariff boundary divides a continuous counter interval. The middle reading allocates energy to each rate. If the boundary is missing, the outer readings establish only total imports." src="../../images/d785c46403285c2284b9.svg"></button></figure>
+<div class="copy">
+<p>Put readings on the required <a href="#s40">time grid</a> before subtracting them. For a continuous import counter, energy during an interval equals the end reading minus the start reading. Multiply that difference by the applicable price per unit of energy. If a price changes inside an interval, split the interval at that boundary.</p>
+<p>When a tariff changes at a missing boundary, two outer readings can still establish a combined import. For non-negative imports, the lowest and highest applicable rates give cost bounds. A reset or replacement breaks continuity, even if the new reading exceeds the old one.</p>
+<details class="fold simulation">
+<summary>Example · Price imports with gaps, resets and late readings</summary>
+<div class="pad">
+<div id="ha-meter">
+
+<h3>Calculate the charge from hourly readings</h3>
+<p>For one simulated import meter, the price rises from €0.24 to €0.34 per kWh at 18:00 UTC. The counter at that boundary closes one interval and starts the next. Change the reading history to see which charges can still be established.</p>
+<div class="ha-pick">
+<label for="ha-meter-choice">Reading history</label>
+<select id="ha-meter-choice"><option value="complete" selected>All readings present</option>
+<option value="missing">No reading at 18:00</option>
+<option value="reset">Counter reset at 18:00</option>
+<option value="replay">Late reading delivered twice</option></select>
+<button class="clear" type="button" id="ha-meter-reset">Reset</button>
+</div>
+<p class="small">Synthetic import meter · 15 January 2026 · UTC · kWh</p>
+<div class="ha-status" aria-live="polite" aria-atomic="true"></div>
+<div data-meter-case="complete">
+<div class="ha-time">
+<dl>
+<div>
+<dt>17:00</dt>
+<dd>1211.13</dd>
+</div>
+<div>
+<dt>18:00</dt>
+<dd>1212.59</dd>
+</div>
+<div>
+<dt>19:00</dt>
+<dd>1214.69</dd>
+</div>
+</dl>
+<div class="ha-intervals">
+<div class="ha-counted">
+<span>17:00–18:00</span><span>€0.24 per kWh</span><b>1.46 kWh</b><strong>€0.3504</strong>
+</div>
+<div class="ha-counted">
+<span>18:00–19:00</span><span>€0.34 per kWh</span><b>2.10 kWh</b><strong>€0.7140</strong>
+</div>
+</div>
+</div>
+<div class="ha-total">
+<strong>3.56 kWh · €1.06</strong> Both hours have a start and end reading. Round the charge only after adding both costs.</div>
+<details class="fold ">
+<summary>Python · Calculate the charge at two hourly rates</summary>
+<div class="pad">
+<p>What is the total charge when both hourly boundaries are available? Subtract the cumulative readings at each end of an hour, then apply that hour’s price. Use decimal arithmetic for the tariff calculation.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="ha-meter-complete">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from decimal import Decimal
+
+# One import meter on 15 January 2026. Hours are UTC.
+meter = {  # kWh
+    17: Decimal("1211.13"),
+    18: Decimal("1212.59"),
+    19: Decimal("1214.69"),
+}
+price = {17: Decimal("0.24"), 18: Decimal("0.34")}  # €/kWh</pre></details>
+<pre>energy = Decimal("0")
+charge = Decimal("0")
+for hour in (17, 18):
+    used = meter[hour + 1] - meter[hour]
+    if used &lt; 0:
+        raise ValueError("Check counter continuity")
+    cost = used * price[hour]
+    energy += used
+    charge += cost
+    print(f"{hour}:00   {used:.2f} kWh   €{cost:.4f}")
+
+print(f"Total   {energy:.2f} kWh   €{charge:.4f}")
+print(f"Payable €{charge:.2f}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · UTC</b>
+<pre class="txtout">17:00   1.46 kWh   €0.3504
+18:00   2.10 kWh   €0.7140
+Total   3.56 kWh   €1.0644
+Payable €1.06</pre>
+<p>The two hours total 3.56 kWh. Adding the two charges before rounding gives €1.0644, or €1.06 to cents. Fixed charges and taxes are excluded.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" target="_blank" rel="noopener noreferrer">Python decimal.Decimal</a>
+</div>
+</div></details>
+</div>
+<div data-meter-case="missing" hidden>
+<div class="ha-time">
+<dl>
+<div>
+<dt>17:00</dt>
+<dd>1211.13</dd>
+</div>
+<div>
+<dt>18:00</dt>
+<dd>Missing</dd>
+</div>
+<div>
+<dt>19:00</dt>
+<dd>1214.69</dd>
+</div>
+</dl>
+<div class="ha-intervals">
+<div class="ha-gap">
+<span>17:00–18:00</span><span>€0.24 per kWh</span><b>Unknown</b><strong>Missing boundary</strong>
+</div>
+<div class="ha-gap">
+<span>18:00–19:00</span><span>€0.34 per kWh</span><b>Unknown</b><strong>Missing boundary</strong>
+</div>
+</div>
+</div>
+<div class="ha-total">
+<strong>3.56 kWh · €0.8544 to €1.2104</strong> Assuming no reset, the combined energy is known. The price changes at the missing reading. Without the hourly split, the exact charge remains unknown.</div>
+<details class="fold ">
+<summary>Python · Bound the charge across a missing reading</summary>
+<div class="pad">
+<p>Which charge range is consistent with the missing 18:00 reading? Both prices are known. Assume an uninterrupted counter and non-negative imports.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="ha-meter-missing">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from decimal import Decimal
+
+# One import meter on 15 January 2026. Hours are UTC.
+meter = {  # kWh
+    17: Decimal("1211.13"),
+    19: Decimal("1214.69"),
+}
+price = {17: Decimal("0.24"), 18: Decimal("0.34")}  # €/kWh</pre></details>
+<pre>for hour in (17, 18):
+    start = meter.get(hour)
+    end = meter.get(hour + 1)
+    if start is None or end is None:
+        print(f"{hour}:00   unknown")
+
+combined = meter[19] - meter[17]
+if combined &lt; 0:
+    raise ValueError("Check counter continuity")
+low = combined * min(price.values())
+high = combined * max(price.values())
+print(f"Combined   {combined:.2f} kWh")
+print(f"Charge     €{low:.4f} to €{high:.4f}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · UTC</b>
+<pre class="txtout">17:00   unknown
+18:00   unknown
+Combined   3.56 kWh
+Charge     €0.8544 to €1.2104</pre>
+<p>Both hourly amounts are unknown. All 3.56 kWh at the lower rate would cost €0.8544. The upper bound is €1.2104. The exact charge needs the missing split.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" target="_blank" rel="noopener noreferrer">Python decimal.Decimal</a>
+</div>
+</div></details>
+</div>
+<div data-meter-case="reset" hidden>
+<div class="ha-time">
+<dl>
+<div>
+<dt>17:00</dt>
+<dd>1211.13</dd>
+</div>
+<div>
+<dt>18:00</dt>
+<dd>0.00</dd>
+</div>
+<div>
+<dt>19:00</dt>
+<dd>2.10</dd>
+</div>
+</dl>
+<div class="ha-intervals">
+<div class="ha-gap">
+<span>17:00–18:00</span><span>€0.24 per kWh</span><b>Unknown</b><strong>Counter break</strong>
+</div>
+<div class="ha-counted">
+<span>18:00–19:00</span><span>€0.34 per kWh</span><b>2.10 kWh</b><strong>€0.7140</strong>
+</div>
+</div>
+</div>
+<div class="ha-total">
+<strong>Two-hour total unknown</strong> The new meter starts at zero. Only the hour after replacement can be priced, at €0.71 rounded to cents.</div>
+<details class="fold ">
+<summary>Python · Exclude the interval across a counter reset</summary>
+<div class="pad">
+<p>Which interval can still be priced after a confirmed replacement at 18:00? The new meter starts at zero and the old meter’s final value is missing.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="ha-meter-reset">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from decimal import Decimal
+
+# One import meter on 15 January 2026. Hours are UTC.
+meter = {  # kWh
+    17: Decimal("1211.13"),
+    18: Decimal("0.00"),
+    19: Decimal("2.10"),
+}
+price = {17: Decimal("0.24"), 18: Decimal("0.34")}  # €/kWh</pre></details>
+<pre>replaced_at = 18
+for hour in (17, 18):
+    used = meter[hour + 1] - meter[hour]
+    if hour &lt; replaced_at &lt;= hour + 1 or used &lt; 0:
+        print(f"{hour}:00   unknown")
+        continue
+    cost = used * price[hour]
+    print(f"{hour}:00   {used:.2f} kWh   €{cost:.4f}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · UTC</b>
+<pre class="txtout">17:00   unknown
+18:00   2.10 kWh   €0.7140</pre>
+<p>Only the second hour is complete, at €0.7140. A known replacement breaks continuity even if the new reading exceeds the old one. A decrease alone also warrants review.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" target="_blank" rel="noopener noreferrer">Python decimal.Decimal</a>
+</div>
+</div></details>
+</div>
+<div data-meter-case="replay" hidden>
+<div class="ha-time">
+<dl>
+<div>
+<dt>17:00</dt>
+<dd>1211.13</dd>
+</div>
+<div>
+<dt>18:00</dt>
+<dd>1212.59</dd>
+</div>
+<div>
+<dt>19:00</dt>
+<dd>1214.69</dd>
+</div>
+</dl>
+<div class="ha-intervals">
+<div class="ha-counted">
+<span>17:00–18:00</span><span>€0.24 per kWh</span><b>1.46 kWh</b><strong>€0.3504</strong>
+</div>
+<div class="ha-counted">
+<span>18:00–19:00</span><span>€0.34 per kWh</span><b>2.10 kWh</b><strong>€0.7140</strong>
+</div>
+</div>
+</div>
+<div class="ha-total">
+<strong>3.56 kWh · €1.06 after recovery</strong> Two deliveries at 19:03 and 19:04 carry the same 18:00 value. Count it once and revise the two affected intervals.</div>
+<details class="fold ">
+<summary>Python · Reconcile a late reading and its retry</summary>
+<div class="pad">
+<p>What changes when the 18:00 reading arrives at 19:03 and again at 19:04? For one meter on one UTC day in one unit, match by measurement hour and reject conflicting values.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="ha-meter-replay">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from decimal import Decimal
+
+# One import meter on 15 January 2026. Hours are UTC.
+# Arrival time, measurement hour and cumulative kWh
+deliveries = [
+    ("17:01", 17, Decimal("1211.13")),
+    ("19:01", 19, Decimal("1214.69")),
+    ("19:03", 18, Decimal("1212.59")),
+    ("19:04", 18, Decimal("1212.59")),
+]
+price = {17: Decimal("0.24"), 18: Decimal("0.34")}  # €/kWh</pre></details>
+<pre>meter = {}
+for received, hour, reading in deliveries:
+    if hour in meter:
+        if meter[hour] != reading:
+            raise ValueError(f"{received}   conflicting reading")
+        continue
+    meter[hour] = reading
+
+charge = Decimal("0")
+for hour in (17, 18):
+    used = meter[hour + 1] - meter[hour]
+    if used &lt; 0:
+        raise ValueError("Check counter continuity")
+    charge += used * price[hour]
+print(f"{len(deliveries)} deliveries   {len(meter)} readings")
+print(f"Revised charge   €{charge:.4f} → €{charge:.2f}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · UTC</b>
+<pre class="txtout">4 deliveries   3 readings
+Revised charge   €1.0644 → €1.06</pre>
+<p>Four deliveries represent three readings. Recompute the two affected intervals to recover the €1.06 charge. Keep the receipt times to reconstruct what was known at an earlier instant.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/decimal.html#decimal.Decimal" target="_blank" rel="noopener noreferrer">Python decimal.Decimal</a>
+</div>
+</div></details>
+</div>
+<p class="small">These synthetic readings use exact measurement times. Platform updates and collection can occur later. The reset and retry are simulated. Prices exclude tax and fixed charges.</p>
+</div></div></details>
+</div></section>

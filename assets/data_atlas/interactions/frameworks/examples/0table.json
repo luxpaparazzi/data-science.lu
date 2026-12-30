@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/bootstrap/dist/css/bootstrap.min.css\">",
+      "source": "<section class=\"card border-primary\">\n  <div class=\"card-body\">\n    <div class=\"text-secondary\">Differdange · 2025</div>\n    <strong class=\"fs-3 text-primary\">30,789 residents</strong>\n    <table class=\"table table-sm table-striped\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Year</th>\n          <th scope=\"col\">Residents</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">2016</th>\n          <td>24,805</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2019</th>\n          <td>26,796</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2022</th>\n          <td>28,641</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2025</th>\n          <td>30,789</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card border-primary\">\n  <div class=\"card-body\">\n    <div class=\"text-secondary\">Differdange · 2025</div>\n    <strong class=\"fs-3 text-primary\">30,789 residents</strong>\n    <table class=\"table table-sm table-striped\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Year</th>\n          <th scope=\"col\">Residents</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">2016</th>\n          <td>24,805</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2019</th>\n          <td>26,796</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2022</th>\n          <td>28,641</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2025</th>\n          <td>30,789</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>",
+  "install": "npm install bootstrap@5.3.3",
+  "note": "table-sm reduces cell padding. table-striped shades alternating rows.",
+  "styles": {
+    "sheet": "bootstrap.min.css",
+    "illustration": ".table {\n  width: 100%;\n}\n\n.table-sm th,\n.table-sm td {\n  padding: 0.25rem;\n}"
+  }
+}

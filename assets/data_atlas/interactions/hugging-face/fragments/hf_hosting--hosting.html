@@ -1,0 +1,209 @@
+<section id="hosting" data-atlas-topic="hosting"><header class="subject">
+<h1>Python backends on Spaces</h1>
+<p>A Space hosts an application. Its Python backend runs on a server and returns results to the browser.</p></header>
+<figure><img alt="Python backends on Spaces" src="../../images/e61d885b364b22c14653.svg"><img alt="Python backends on Spaces" src="../../images/6356c92f76939a6ade88.svg"></figure>
+<div class="reading">
+<p>A <b>Space</b> gives an application its own web address. With a Python backend the model runs on the server. Visitors send input and receive output without downloading the model. The application owner controls access and pays for the computing resources.</p>
+<p><b>Choosing a Space.</b> Gradio provides a web interface for a Python function. Docker lets you define the software environment and start a custom server. A static Space serves browser files and cannot run a Python backend.</p>
+<p><b>How a Docker Space becomes reachable.</b> Hugging Face builds an image from the Space repository. The container starts a web server that must listen on the port specified by the Space. Hugging Face forwards requests from the Space URL to that port. The Python route validates the input, calls the model and returns the result. For language models serving concurrent requests, <a href="#continuous-batching">continuous batching</a> can help make better use of the server.</p>
+<p><b>Access.</b> A public Space can receive requests from anyone. Protected visibility hides the source while the app remains public. A private Space restricts access to the app as well. If a separate website calls the API from a browser, configure permitted origins. Use authentication and request limits to control use.</p>
+<p><b>Plan and hardware.</b> Creating a personal Docker Space requires PRO at $9 per month. CPU Basic adds no hardware charge. Static Spaces are free. Eligible free personal accounts can host up to two Gradio Spaces on ZeroGPU. Organisation plans differ.</p>
+<p>Upgraded hardware is billed by the minute while starting or running, including idle time. Building the image, sleeping and pausing incur no hardware charge. The rates below are in US dollars, checked on 30.12.2026. They exclude taxes, storage and other services.</p>
+<table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>Hardware rate per hour</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>CPU Basic</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>CPU Upgrade</td>
+<td>$0.03</td>
+</tr>
+<tr>
+<td>T4 Small</td>
+<td>$0.40</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>$0.80</td>
+</tr>
+<tr>
+<td>A100 large</td>
+<td>$2.50</td>
+</tr>
+</tbody>
+</table>
+<div class="samples">
+<p>The same English classifier can serve requests from another program. A local test checks the route. Deployment also requires a running server that clients can reach.</p>
+<details class="fold exampleCode example" id="api-test">
+<summary>Python · Test the classifier route inside FastAPI</summary>
+<div class="exampleBody">
+<p>The <code>POST /sentiment</code> route accepts a JSON object with a text field. The model loads once when Python imports the application. The test runs only when <code>app.py</code> is executed directly.</p>
+<p>Save the listing, including Setup, as <code>app.py</code> beside the <code>model</code> folder from the <a href="#local-inference">local Python example</a>. It also needs <code>fastapi</code> and <code>httpx2</code>. The deployment example lists the tested package versions.</p>
+<div class="split ">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Python · FastAPI and ONNX Runtime</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">import json
+from pathlib import Path
+
+import numpy as np
+import onnxruntime as ort
+from fastapi import Body, FastAPI
+from fastapi.testclient import TestClient
+from tokenizers import Tokenizer
+
+folder = Path("model")
+labels = json.loads((folder / "config.json").read_text())["id2label"]
+tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
+tokenizer.enable_truncation(max_length=512)
+session = ort.InferenceSession(
+    str(folder / "onnx/model_quantized.onnx"),
+    providers=["CPUExecutionProvider"],
+)
+
+
+def classify(text):
+    tokens = tokenizer.encode(text)
+    inputs = {
+        "input_ids": np.array([tokens.ids], dtype=np.int64),
+        "attention_mask": np.array([tokens.attention_mask], dtype=np.int64),
+    }
+    scores = session.run(None, inputs)[0][0]
+    return labels[str(scores.argmax())]</pre></details>
+<pre class="source">app = FastAPI()
+
+
+@app.post("/sentiment")
+def sentiment(text: str = Body(embed=True, min_length=1, max_length=400)):
+    return {"label": classify(text)}
+
+
+if __name__ == "__main__":
+    client = TestClient(app)
+    response = client.post("/sentiment", json={"text": "The film was good."})
+    response.raise_for_status()
+    print(response.json())</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://fastapi.tiangolo.com/tutorial/body/#request-body">FastAPI · request body ↗</a> · <a class="outside" href="https://www.starlette.io/testclient/">Starlette · TestClient ↗</a>
+</div>
+</div>
+<div class="res">
+<b>Saved output</b>
+<pre>{'label': 'POSITIVE'}</pre>
+<p>The route returned the same label as the local classifier. An empty string returns HTTP 422 because the text must contain at least one character. TestClient checks the Python application without opening a network port.</p>
+</div>
+</div>
+</div></details>
+<details class="fold exampleCode example" id="docker-space">
+<summary>Example · Deploy the Python service in a Docker Space</summary>
+<div class="exampleBody">
+<p>The repository needs <code>app.py</code> from the FastAPI example and the three files below. The Docker build downloads the pinned model from the Hub, so the weights stay out of Git. Uvicorn imports the object <code>app</code> from <code>app.py</code>. Its port must match <code>app_port</code>.</p>
+<div class="deployment">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>README.md</b>
+<pre class="source">---
+title: Sentiment API
+sdk: docker
+app_port: 7860
+---</pre>
+</div></div>
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>requirements.txt</b>
+<pre class="source">fastapi==0.141.1
+httpx2==2.18.4
+huggingface_hub==0.36.0
+numpy==2.3.5
+onnxruntime==1.32.0
+starlette==1.11.2
+tokenizers==0.21.4
+uvicorn==0.52.1</pre>
+</div></div>
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Dockerfile</b>
+<pre class="source">FROM python:3.12-slim
+RUN useradd --create-home --uid 1000 appuser
+WORKDIR /home/appuser
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+USER appuser
+ENV HOME=/home/appuser
+RUN hf download Xenova/distilbert-base-uncased-finetuned-sst-2-english \
+    config.json tokenizer.json onnx/model_quantized.onnx \
+    --revision 0b6928efcb76139cae2c6881d49cda67fe119f42 \
+    --local-dir model
+COPY --chown=appuser:appuser app.py .
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"]</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/hub/en/spaces-sdks-docker#setting-up-docker-spaces">Docker Spaces · SDK and port ↗</a> · <a class="outside" href="https://huggingface.co/docs/hub/en/spaces-sdks-docker#permissions">Docker Spaces · permissions ↗</a> · <a class="outside" href="https://huggingface.co/docs/hub/spaces-config-reference">Spaces configuration · app_port ↗</a>
+</div>
+</div>
+</div>
+<p>For a local test, start <code>uvicorn app:app --port 7860</code> in the application folder. Run the request in a second terminal. To check a running public Space, replace <code>base_url</code> with the app’s HTTPS address ending in <code>.hf.space</code>.</p>
+<div class="split">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>HTTP request · curl</b>
+<pre class="source">base_url="http://127.0.0.1:7860"
+curl --fail --silent --show-error "$base_url/sentiment" \
+    --header "Content-Type: application/json" \
+    --data '{"text":"The film was good."}'</pre>
+</div></div>
+<div class="res">
+<b>Local test result</b>
+<pre>{"label":"POSITIVE"}</pre>
+<p>A separate client received HTTP 200 from a local Uvicorn server. The Docker image and hosted Space have not been tested. The same request to the deployed URL must succeed to verify the hosted endpoint. A browser on another origin also needs permission to read the response.</p>
+</div>
+</div>
+</div></details>
+</div>
+<div class="samples">
+<p>One personal account runs one Docker Space on a single hardware tier. The monthly plan and the extra computing charge are shown separately.</p>
+<details class="fold exampleCode example" id="space-cost">
+<summary>Simulation · Estimate the cost of a personal Docker Space</summary>
+<div class="exampleBody">
+<p>Select the hardware tier and enter the minutes billed in one month. A 31-day month contains up to 44,640 minutes (744 hours). The starting value of 1,800 minutes is 30 hours.</p>
+<strong class="calc10">Monthly total = plan fee + hourly hardware rate × billable minutes / 60</strong>
+<div class="controls">
+<div class="settings">
+<label>Hardware<select id="hardware" data-start="2"><option value="0.0">CPU Basic · $0.00/h</option>
+<option value="0.03">CPU Upgrade · $0.03/h</option>
+<option value="0.4" selected>T4 Small · $0.40/h</option>
+<option value="0.8">L4 · $0.80/h</option>
+<option value="2.5">A100 large · $2.50/h</option></select></label>
+<label>Days in billing period<select id="period" data-start="3"><option value="28">28</option>
+<option value="29">29</option>
+<option value="30">30</option>
+<option value="31" selected>31</option></select></label>
+<label>Billable minutes<input id="minutes" type="number" step="1" value="1800" min="0"></label>
+</div>
+<p id="bill" role="status"></p>
+<button id="full">Use full period</button> <button class="reset">Reset</button>
+</div>
+<p>The hardware subtotal is the extra cost for an existing PRO subscriber. The total includes the monthly plan once. Pausing the Space stops hardware charges but leaves the subscription in place.</p>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/en/spaces-sdks-docker">Docker Spaces (Hugging Face) ↗</a><br>Check container deployment and port settings.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/spaces-config-reference">Spaces Configuration Reference (Hugging Face) ↗</a><br>Check the container port and Space settings.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/en/spaces-overview">Spaces Overview (Hugging Face) ↗</a><br>Review the hosting options and account eligibility.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/pricing">Pricing (Hugging Face) ↗</a><br>Check subscription terms and hourly hardware rates before budgeting.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/spaces-gpus">Using GPU Spaces (Hugging Face) ↗</a><br>Check when upgraded hardware is billed or paused.</p>
+</div></div></details>
+</div></section>

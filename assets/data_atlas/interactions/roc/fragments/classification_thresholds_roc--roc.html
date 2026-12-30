@@ -1,0 +1,139 @@
+<section data-atlas-topic="classification_thresholds_roc" id="lu-classification-thresholds-roc-2">
+<div class="subject">
+<h1>Classification Thresholds and ROC Curves</h1>
+<small class="atlas-date">Last updated: <time datetime="2026-12-27">27.12.2026</time></small>
+<p>Calculate true and false positive rates across score thresholds</p>
+</div>
+<figure>
+<button aria-label="Enlarge infographic · Classification Thresholds and ROC Curves" class="zoom" type="button"><picture><source media="(max-width: 46rem)" srcset="../../images/d272030dbe09e746571a.svg"></source><img alt="Classification Thresholds and ROC Curves. Follow one threshold along an ROC curve to see how detecting more positives can also generate more false alarms. Read the axes and interpret AUC. Score. Higher scores indicate stronger evidence for the positive class. A score may be a predicted probability. Threshold. Flag scores at or above the cutoff. Lowering it can only add flags. ROC curve. Each cutoff gives a false-positive rate and a true-positive rate. Plot them together and compare cutoffs. Area under the curve. AUC measures how often a positive case outranks a negative case, with half credit for ties." height="786" src="../../images/00845aa03ee76e5b92c0.svg" width="1600"></picture></button></figure>
+<div class="topic-explanation">
+<p>The model ranks cases by score. The threshold determines which cases trigger an alert. Each cutoff gives one point on the receiver operating characteristic (ROC) curve. Moving the threshold changes the number of alerts while the ranking and the curve stay the same.</p>
+<p>The vertical axis shows the share of actual events the model detects. The horizontal axis shows the share of cases without an event that still trigger an alert. A point near the upper left means high detection and few false alarms.</p>
+<p>The area under the curve (AUC) measures ranking. Choose one positive and one negative at random. Give one point if the positive has the higher score, half a point for a tie and zero otherwise. The average over all such pairs is the AUC. Random ranking gives 0.5 on average. Perfect ranking gives 1.</p>
+<p>To choose a cutoff, compare the cost of missed events with that of false alarms on <a href="https://www.data-science.lu/data-atlas/training_validation_testing/">validation data</a>. Reserve an untouched test set for the final check.</p>
+</div>
+<div class="projectSamples"><fieldset class="projectExampleBox">
+<legend class="projectLegend"><a href="https://www.data-science.lu/data-atlas/project_luxembourg_population/" rel="noopener" target="_blank">Project: Luxembourg Population</a></legend>
+<p>A model used STATEC population data through 2024 to estimate the chance of a decline in each of 100 municipalities. From January 2024 to January 2025, 12 municipalities lost residents. How many more declines can we detect by lowering the alert threshold, and how many extra false alarms does that cause? <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/#code-lu-classification-thresholds-roc-2" rel="noopener" target="_blank">Classification example ↗</a></p>
+<details class="fold exampleCode" data-section="plot" data-tech="Python" id="code-lu-classification-thresholds-roc-2" open="">
+<summary>Visualisation · Compare detection and false alarm rates</summary>
+<p class="watch">Compare 12% with 10%. A score at or above the threshold triggers an alert. The orange point moves up when more declines are detected and right when more false alarms are raised. The ROC curve stays fixed.</p>
+<div class="snippet sampleEditor">
+<div class="codehead">
+<b>ROC curve · Python</b>
+<details class="atlas-sample-setup">
+<summary>Setup</summary>
+<div class="atlas-editor-wrapper prep">
+<pre aria-hidden="true" class="atlas-editor-highlight">import json
+import plotly.io as pio
+
+with open("population.json", encoding="utf-8") as file:
+    data = json.load(file)
+cases = []
+for town in data.values():
+    # The series starts in 2011. Compare January 2025 with January 2024.
+    counts = town["counts"]
+    declined = counts[2025 - 2011] &lt; counts[2024 - 2011]
+    cases.append((town["score"], declined))
+positives = sum(declined for score, declined in cases)
+negatives = len(cases) - positives
+</pre>
+<textarea aria-label="Python setup" autocapitalize="off" autocomplete="off" autocorrect="off" class="atlas-code-editor" spellcheck="false">import json
+import plotly.io as pio
+
+with open("population.json", encoding="utf-8") as file:
+    data = json.load(file)
+cases = []
+for town in data.values():
+    # The series starts in 2011. Compare January 2025 with January 2024.
+    counts = town["counts"]
+    declined = counts[2025 - 2011] &lt; counts[2024 - 2011]
+    cases.append((town["score"], declined))
+positives = sum(declined for score, declined in cases)
+negatives = len(cases) - positives</textarea>
+</div></details>
+<button aria-live="polite" class="copycode copy" type="button">Copy</button>
+<button class="atlas-reset-example reset" hidden="" type="button">Reset example</button>
+<button aria-label="Run Python" class="run" type="button">▶ Run</button>
+<button aria-expanded="false" aria-label="About this runtime" class="atlas-run-info" title="The initial chart is saved. Moving the slider updates the threshold in the code and runs Python locally. Copy includes the selected threshold and the plot. The slider belongs to this page." type="button">i</button>
+</div>
+<div class="setupSlot" hidden=""></div>
+<p class="runtime" hidden="">The initial chart is saved. Moving the slider updates the threshold in the code and runs Python locally. Copy includes the selected threshold and the plot. The slider belongs to this page.</p>
+<p class="status" hidden="" role="status"></p>
+<div class="pair">
+<div class="source">
+<div class="atlas-editor-wrapper code">
+<pre aria-hidden="true" class="atlas-editor-highlight">def rates(cutoff):
+    flagged = [fell for score, fell in cases if score &gt;= cutoff]
+    hits = sum(flagged)
+    false_alarms = len(flagged) - hits
+    return false_alarms / negatives, hits / positives
+
+# Start above every score, then include each distinct score in turn.
+cutoffs = [1] + sorted({score for score, fell in cases}, reverse=True)
+x, y = zip(*(rates(cutoff) for cutoff in cutoffs))
+threshold = 10 / 100
+false_rate, hit_rate = rates(threshold)
+traces = [
+    dict(x=x, y=y, mode="lines", name="ROC"),
+    dict(x=[false_rate], y=[hit_rate], mode="markers", marker=dict(size=12),
+         name=f"{false_rate:.2%} false, {hit_rate:.2%} detected"),
+    dict(x=[0, 1], y=[0, 1], mode="lines", name="Chance",
+         line=dict(dash="dash", color="grey"))
+]
+layout = dict(
+    legend=dict(orientation="h", y=1.02, yanchor="bottom"),
+    xaxis=dict(title=dict(text="False positive rate"), tickformat=".0%"),
+    yaxis=dict(title=dict(text="True positive rate"), tickformat=".0%")
+)
+pio.show(dict(data=traces, layout=layout))
+</pre>
+<textarea aria-label="Python code" autocapitalize="off" autocomplete="off" autocorrect="off" class="atlas-code-editor" spellcheck="false">def rates(cutoff):
+    flagged = [fell for score, fell in cases if score &gt;= cutoff]
+    hits = sum(flagged)
+    false_alarms = len(flagged) - hits
+    return false_alarms / negatives, hits / positives
+
+# Start above every score, then include each distinct score in turn.
+cutoffs = [1] + sorted({score for score, fell in cases}, reverse=True)
+x, y = zip(*(rates(cutoff) for cutoff in cutoffs))
+threshold = 10 / 100
+false_rate, hit_rate = rates(threshold)
+traces = [
+    dict(x=x, y=y, mode="lines", name="ROC"),
+    dict(x=[false_rate], y=[hit_rate], mode="markers", marker=dict(size=12),
+         name=f"{false_rate:.2%} false, {hit_rate:.2%} detected"),
+    dict(x=[0, 1], y=[0, 1], mode="lines", name="Chance",
+         line=dict(dash="dash", color="grey"))
+]
+layout = dict(
+    legend=dict(orientation="h", y=1.02, yanchor="bottom"),
+    xaxis=dict(title=dict(text="False positive rate"), tickformat=".0%"),
+    yaxis=dict(title=dict(text="True positive rate"), tickformat=".0%")
+)
+pio.show(dict(data=traces, layout=layout))</textarea>
+</div></div>
+<div class="result atlas-example-output">
+<figure aria-label="Trace the ROC curve across cutoffs" class="plotFrame">
+<div class="control">
+<label for="slider-lu-classification-thresholds-roc-2">Alert threshold (%)</label><output for="slider-lu-classification-thresholds-roc-2">10%</output>
+<button class="sliderReset" disabled type="button">Reset</button><input id="slider-lu-classification-thresholds-roc-2" max="20" min="0" step="1" type="range" value="10">
+</div>
+<div aria-label="Detected 9 of 12 (75.00%) · False alarms 40 of 88 (45.45%)" class="screen" role="img"><picture><source media="(max-width: 46rem)" srcset="../../images/8a419a63647389980853.svg"></source><img alt="Detected 9 of 12 (75.00%) · False alarms 40 of 88 (45.45%)" src="../../images/a6e7fe436830ace9c62b.svg"></picture></div></figure>
+<div aria-live="polite" class="reading">
+<p class="numbers">Detected 9 of 12 (75.00%) · False alarms 40 of 88 (45.45%)</p>
+<p class="interpretation"><strong>Interpretation</strong> · <span class="take">Lowering the threshold from 12% to 10% catches 4 more declines and raises 21 more false alarms. The choice depends on the cost of missing a decline compared with investigating a false alarm.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="inlineDocs">
+<b>Documentation</b> · <a href="https://docs.python.org/3/library/json.html#json.load" rel="noopener" target="_blank">json.load ↗</a> · <a href="https://docs.python.org/3/library/functions.html#zip" rel="noopener" target="_blank">zip ↗</a> · <a href="https://plotly.com/python/reference/scatter/" rel="noopener" target="_blank">Scatter ↗</a> · <a href="https://plotly.com/python-api-reference/generated/plotly.io.show.html" rel="noopener" target="_blank">pio.show ↗</a> · <a href="https://plotly.com/python/renderers/" rel="noopener" target="_blank">How Plotly displays figures ↗</a>
+</div>
+<p class="inlineDocs chartNote"><b>How the chart works</b> · When you move the slider, Python recalculates both rates. The page passes the figure from <code>pio.show()</code> to Plotly.js as JSON. The browser loads this drawing library once from the HTML file. A JavaScript-only version would calculate the same rates in JavaScript and draw the same curve without running Python.</p>
+<div class="inlineDocs files">
+<b>Files</b> · <button data-explore="population" type="button">population.json</button> · Run with Python 3.10+ and Plotly installed. Put the file in the working directory.</div>
+<p class="inlineDocs"><a href="https://www.data-science.lu/data-atlas/data_visualization_principles/?plot=lu-classification-thresholds-roc-2#python-plot-gallery">Original plot in the Python plot gallery →</a></p>
+</details>
+</fieldset></div>
+<p class="footnote">Data · <a href="https://lustat.statec.lu/vis?pg=0&amp;df%5Bid%5D=DF_X021" rel="noopener" target="_blank">STATEC · DF_X021 ↗</a>   ·   <a href="https://www.data-science.lu/data-atlas/classification_thresholds_roc/">Classification Thresholds and ROC Curves in the Atlas</a> · <a href="https://www.data-science.lu/sample_data/population_annual.csv" rel="noopener" target="_blank">Source CSV ↗</a></p></section>

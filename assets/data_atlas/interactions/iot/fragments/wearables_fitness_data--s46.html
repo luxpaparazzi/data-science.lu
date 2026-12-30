@@ -1,0 +1,32 @@
+<section class="view" id="s46" data-group="10">
+<div class="subject">
+<h1 tabindex="-1">Workout duration and recording volume</h1>
+<p>Comparing prediction error and sampling cost</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="With 60 training runs and 20 test runs, the simulated mean absolute error is 4.19 minutes for the pace baseline and 1.92 for regression. Storing one hour per day at 40 bytes per record requires 52.56 MB per year at a one-second interval and 10.51 MB at five seconds." src="../../images/b3e64665916da2a6e7fa.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="With 60 training runs and 20 test runs, the simulated mean absolute error is 4.19 minutes for the pace baseline and 1.92 for regression. Storing one hour per day at 40 bytes per record requires 52.56 MB per year at a one-second interval and 10.51 MB at five seconds." src="../../images/9292de5cb8744c39f547.svg"></button></figure>
+<div class="copy">
+<p class="credit">Simulated running sessions and storage assumptions</p>
+<p>Estimate workout duration from information available before the start. Compare the model with a simple pace baseline on later workouts. Sampling frequency poses a separate storage question.</p>
+<p>The two panels use simulations. One panel compares errors in minutes on the same test runs. The other changes the sampling interval at a fixed duration and record size. Neither establishes that collecting more samples will improve the model.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">TimeSeriesSplit (scikit-learn)</a><br><span>Keep training observations earlier than validation observations.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://developer.garmin.com/fit/overview/">FIT SDK (Garmin)</a><br><span>See what a FIT file can contain and how it is decoded.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

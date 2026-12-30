@@ -1,0 +1,468 @@
+{
+  "kits": [
+    [
+      "Bootstrap",
+      "getbootstrap.com",
+      "Quarto site theme",
+      "HTML and CSS, optional JavaScript",
+      "Easy · Yes",
+      "A responsive grid and standard cards"
+    ],
+    [
+      "Tailwind CSS",
+      "tailwindcss.com",
+      "Bundled in Graphic Walker",
+      "Compiled CSS utilities",
+      "Moderate · Yes with a starter",
+      "Fine control over spacing and column spans"
+    ],
+    [
+      "Charts.css",
+      "chartscss.org",
+      "Unconfirmed",
+      "HTML and CSS",
+      "Easy · Yes",
+      "Bar, column, line or area charts built from tables"
+    ],
+    [
+      "Tabler",
+      "tabler.io",
+      "Tabler Icons in Huey only",
+      "Bootstrap and optional plugins",
+      "Easy · Yes",
+      "Prebuilt dashboard cards and list groups"
+    ],
+    [
+      "AdminLTE",
+      "adminlte.io",
+      "Unconfirmed",
+      "Bootstrap and JavaScript",
+      "Easy · Yes",
+      "Navigation and panels for an administrative dashboard"
+    ],
+    [
+      "CoreUI",
+      "coreui.io",
+      "Unconfirmed",
+      "CSS and JavaScript, optional React",
+      "Moderate · Yes with a starter",
+      "Business widgets and dashboard panels"
+    ],
+    [
+      "Tremor",
+      "www.tremor.so",
+      "Unconfirmed",
+      "React and Tailwind CSS",
+      "Steeper · With React experience",
+      "Composing metrics and charts from components"
+    ],
+    [
+      "Flowbite",
+      "github.com/themesberg/flowbite",
+      "Unconfirmed",
+      "Tailwind CSS and JavaScript plugins",
+      "Moderate · Yes with a starter",
+      "Reusable interface patterns built from utilities"
+    ],
+    [
+      "Mantine",
+      "mantine.dev",
+      "Unconfirmed",
+      "React and CSS",
+      "Steeper · With React experience",
+      "Combining application controls with chart components"
+    ]
+  ],
+  "reports": [
+    [
+      "Quarto Dashboards",
+      "quarto.org/docs/dashboards/",
+      "Bootstrap 5 themes",
+      "Publish a document with charts and cards. Static output can include browser interactions."
+    ],
+    [
+      "Shiny",
+      "shiny.posit.co/",
+      "Bootstrap in standard layouts",
+      "Connect inputs to reactive calculations in a running application."
+    ],
+    [
+      "Dash",
+      "dash.plotly.com/",
+      "Optional Bootstrap or Mantine packages",
+      "Use callbacks to update linked Plotly figures when inputs change."
+    ],
+    [
+      "Panel",
+      "panel.holoviz.org/",
+      "Optional Bootstrap template",
+      "Combine Python widgets with Bokeh, Plotly or other plots."
+    ],
+    [
+      "Streamlit",
+      "docs.streamlit.io/",
+      "Built-in widgets and themes",
+      "Turn a Python script into an app that reruns as controls change."
+    ],
+    [
+      "Observable Framework",
+      "github.com/observablehq/framework",
+      "Own grid and card styles",
+      "Link JavaScript expressions, D3 and Observable Plot in a static report."
+    ],
+    [
+      "Evidence OSS",
+      "github.com/evidence-dev/evidence",
+      "Tailwind tooling in the open-source edition",
+      "Combine SQL queries, Markdown and ECharts views in a report."
+    ],
+    [
+      "Voilà",
+      "voila.readthedocs.io/",
+      "Jupyter templates",
+      "Expose notebook widgets and outputs through a running kernel."
+    ]
+  ],
+  "patterns": [
+    [
+      "Equal columns",
+      "col-6 uses half of a twelve-column grid. From the small breakpoint, col-sm-3 uses a quarter, so four cards fit across."
+    ],
+    [
+      "Latest year first",
+      "col-span-3 gives the latest figure the full row. Each earlier year occupies one column below it."
+    ],
+    [
+      "Automatic sizing",
+      "auto-fit adds as many columns as fit. Each card needs at least 8rem. No breakpoint is required."
+    ],
+    [
+      "Summary beside history",
+      "col-5 gives five columns to the latest figure. col-7 reserves the other seven for the list."
+    ],
+    [
+      "Wrapping row",
+      "flex-wrap moves a year onto the next line when space runs out. The years keep their natural widths."
+    ],
+    [
+      "Paired comparisons",
+      "Each row groups two years. justify-content-between puts the values at opposite ends."
+    ],
+    [
+      "Repeated cards",
+      "map creates one Card per year. grid-cols-2 keeps two columns as the cards resize."
+    ],
+    [
+      "Compact list",
+      "Each list item uses justify-between to separate its year and count. The list needs no column breakpoints."
+    ],
+    [
+      "Responsive component",
+      "SimpleGrid changes from one to two to four columns. The cols prop defines the breakpoint rules."
+    ]
+  ],
+  "versions": "@coreui/coreui 5.10.0, @mantine/charts 7.17.8, @mantine/core 7.17.8, @mantine/hooks 7.17.8, @tabler/core 1.4.0, @tremor/react 3.18.7, admin-lte 4.10.6, bootstrap 5.3.3, charts.css 1.2.0, flowbite 2.5.2, prismjs 1.30.0, react 18.3.1, react-dom 18.3.1, recharts 2.15.4, tailwindcss 3.4.19, Chart.js 4.6.4",
+  "data": {
+    "Differdange": {
+      "2016": 24805,
+      "2019": 26796,
+      "2022": 28641,
+      "2025": 30789
+    }
+  },
+  "id": "frameworks_for_data_visualisation",
+  "status": "Working proposal · v11",
+  "title": "Frameworks for data visualisation",
+  "tableLabels": [
+    [
+      "Tool",
+      "Technology",
+      "Choose it for",
+      "Chart support",
+      "Example",
+      "Licence"
+    ],
+    [
+      "Reporting tool",
+      "UI relationship",
+      "Typical use"
+    ],
+    [
+      "Tool",
+      "Learning curve",
+      "First component in an hour?",
+      "Site use in the review"
+    ]
+  ],
+  "caption": {
+    "native": "Native CSS",
+    "plain": "Plain HTML",
+    "view": "View",
+    "copy": "Copy",
+    "copied": "Copied",
+    "selected": "Code selected",
+    "reset": "Reset",
+    "controls": "Reset the comparison",
+    "gallery": "Gallery",
+    "show": "Show results",
+    "hide": "Hide results",
+    "screen": "Full screen",
+    "exit": "Exit full screen",
+    "setup": "Setup",
+    "description": "Differdange residents on 1 January. 2016, 24,805. 2019, 26,796. 2022, 28,641. 2025, 30,789.",
+    "both": "Compare",
+    "js": "JS",
+    "jsx": "JSX",
+    "html": "HTML",
+    "css": "CSS",
+    "shell": "Shell",
+    "fold": "Show setup code in place",
+    "close": "Hide setup code",
+    "copyFile": "Copy complete file including setup",
+    "languages": "Source language",
+    "requires": "Packages and build commands",
+    "framework": "Tool",
+    "stylesLabel": "Styling and layout",
+    "output": "Result",
+    "commands": "Terminal",
+    "copySource": "Copy",
+    "codeCaption": "Files",
+    "task": "Implementation",
+    "effect": "What changes in the result",
+    "draw": "Chart.js",
+    "filename": "File",
+    "missing_js": "This chart is drawn by Charts.css.",
+    "terminal": "Installation and build commands",
+    "mode": "Source language",
+    "jsx_js": "JavaScript and markup share main.jsx. See HTML / JSX.",
+    "markup": "HTML / JSX",
+    "baseCss": "Framework CSS",
+    "userCss": "Report CSS",
+    "styleOn": "On",
+    "styleOff": "Off",
+    "noExtra": "No report.css needed",
+    "defaults": "None · browser defaults",
+    "ownRules": "None required",
+    "reportName": "report.css",
+    "tremorTitle": "Tremor theme for Tailwind CSS",
+    "tremorSetup": "Tremor",
+    "simple": "Simplified rules",
+    "browser": "Browser defaults"
+  },
+  "reading_goal": "Trace a report component from its markup and styles to the chart renderer and the rules that update linked views.",
+  "labels": {
+    "native": "Native CSS",
+    "plain": "Plain HTML",
+    "view": "View",
+    "copy": "Copy",
+    "copied": "Copied",
+    "selected": "Code selected",
+    "reset": "Reset",
+    "controls": "Reset the comparison",
+    "gallery": "Gallery",
+    "show": "Show results",
+    "hide": "Hide results",
+    "screen": "Full screen",
+    "exit": "Exit full screen",
+    "setup": "Setup",
+    "description": "Differdange residents on 1 January. 2016, 24,805. 2019, 26,796. 2022, 28,641. 2025, 30,789.",
+    "both": "Compare",
+    "js": "JS",
+    "jsx": "JSX",
+    "html": "HTML",
+    "css": "CSS",
+    "shell": "Shell",
+    "fold": "Show setup code in place",
+    "close": "Hide setup code",
+    "copyFile": "Copy complete file including setup",
+    "languages": "Source language",
+    "requires": "Packages and build commands",
+    "framework": "Tool",
+    "stylesLabel": "Styling and layout",
+    "output": "Result",
+    "commands": "Terminal",
+    "copySource": "Copy",
+    "codeCaption": "Files",
+    "task": "Implementation",
+    "effect": "What changes in the result",
+    "draw": "Chart.js",
+    "filename": "File",
+    "missing_js": "This chart is drawn by Charts.css.",
+    "terminal": "Installation and build commands",
+    "mode": "Source language",
+    "jsx_js": "JavaScript and markup share main.jsx. See HTML / JSX.",
+    "markup": "HTML / JSX",
+    "baseCss": "Framework CSS",
+    "userCss": "Report CSS",
+    "styleOn": "On",
+    "styleOff": "Off",
+    "noExtra": "No report.css needed",
+    "defaults": "None · browser defaults",
+    "ownRules": "None required",
+    "reportName": "report.css",
+    "tremorTitle": "Tremor theme for Tailwind CSS",
+    "tremorSetup": "Tremor"
+  },
+  "tools": [
+    [
+      "HTML and CSS, optional JavaScript",
+      "A responsive grid and standard cards",
+      "Add a chart library such as Chart.js.",
+      "MIT"
+    ],
+    [
+      "Compiled CSS utilities",
+      "Fine control over spacing and column spans",
+      "Style the panel around any chart.",
+      "MIT"
+    ],
+    [
+      "HTML and CSS",
+      "Bar, column, line or area charts built from tables",
+      "CSS draws marks from values supplied in the markup.",
+      "MIT"
+    ],
+    [
+      "Bootstrap and optional plugins",
+      "Prebuilt dashboard cards and list groups",
+      "Add a library. Tabler also demonstrates ApexCharts.",
+      "MIT"
+    ],
+    [
+      "Bootstrap and JavaScript",
+      "Navigation and panels for an administrative dashboard",
+      "Embed a separate chart renderer.",
+      "MIT"
+    ],
+    [
+      "CSS and JavaScript, optional React",
+      "Business widgets and dashboard panels",
+      "A Chart.js wrapper is available for React.",
+      "MIT"
+    ],
+    [
+      "React and Tailwind CSS",
+      "Composing metrics and charts from components",
+      "The React package uses Recharts.",
+      "Apache 2.0"
+    ],
+    [
+      "Tailwind CSS and JavaScript plugins",
+      "Reusable interface patterns built from utilities",
+      "Its chart examples use ApexCharts.",
+      "MIT"
+    ],
+    [
+      "React and CSS",
+      "Combining application controls with chart components",
+      "Its charts package uses Recharts.",
+      "MIT"
+    ]
+  ],
+  "formula_summary": {
+    "rows": [
+      [
+        "grid",
+        "Grid share = columns spanned ÷ columns available",
+        "6 ÷ 12 = 50%. With three columns out of twelve the share falls to 25%. Gutters reduce the space available inside the panel.",
+        "layout",
+        0
+      ],
+      [
+        "difference",
+        "Change = final value − initial value",
+        "30,789 − 24,805 = 5,984 additional residents.",
+        "kpi",
+        0
+      ],
+      [
+        "growth",
+        "Growth (%) = change ÷ initial value · 100",
+        "5,984 ÷ 24,805 · 100 ≈ 24.1%. The starting count must be non-zero.",
+        "badge",
+        0
+      ],
+      [
+        "progress",
+        "Progress (%) = current value ÷ target · 100",
+        "30,789 ÷ 35,000 · 100 ≈ 88.0%. The target is illustrative and must be positive.",
+        "progress",
+        0
+      ],
+      [
+        "scale",
+        "Relative height = value ÷ scale maximum",
+        "With a zero baseline and a positive maximum, 30,789 ÷ 35,000 ≈ 0.88. The column occupies about 88% of the available height.",
+        "column",
+        2
+      ]
+    ]
+  },
+  "chapter_end": {
+    "formula_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "title": "Recap of Frameworks for data visualisation and new adventures"
+  },
+  "artwork": "figure",
+  "links_checked_on": "2026-12-30",
+  "source_language": "html",
+  "comparison_open": true,
+  "tremor_theme": {
+    "name": "tailwind.config.cjs",
+    "lang": "js",
+    "source": "const colors = require(\"tailwindcss/colors\");\nconst scale = {\n  brand: colors.blue[500],\n  background: colors.white,\n  border: colors.gray[200],\n  ring: colors.gray[200],\n  content: {\n    DEFAULT: colors.gray[500],\n    subtle: colors.gray[400],\n    emphasis: colors.gray[700],\n    strong: colors.gray[900],\n    inverted: colors.white,\n  },\n};\nmodule.exports = {\n  content: [\n    \"./main.jsx\",\n    \"./src/**/*.jsx\",\n    \"./node_modules/@tremor/react/dist/**/*.js\",\n  ],\n  safelist: [\n    \"bg-teal-500\",\n    \"fill-teal-500\",\n    \"stroke-teal-500\",\n    \"text-teal-500\",\n    \"text-teal-600\",\n    \"border-teal-500\",\n    \"ring-teal-500\",\n  ],\n  darkMode: \"class\",\n  theme: {\n    extend: {\n      colors: { tremor: scale },\n      borderRadius: {\n        \"tremor-small\": \"0.375rem\",\n        \"tremor-default\": \"0.5rem\",\n        \"tremor-full\": \"9999px\",\n      },\n      fontSize: {\n        \"tremor-label\": [\"0.75rem\", \"1rem\"],\n        \"tremor-default\": [\"0.875rem\", \"1.25rem\"],\n        \"tremor-title\": [\"1.125rem\", \"1.75rem\"],\n        \"tremor-metric\": [\"1.875rem\", \"2.25rem\"],\n      },\n      boxShadow: {\n        \"tremor-card\":\n          \"0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)\",\n      },\n    },\n  },\n};",
+    "setup": ""
+  },
+  "views": [
+    {
+      "label": "Box layout",
+      "value": "layout",
+      "selected": false
+    },
+    {
+      "label": "KPI card",
+      "value": "kpi",
+      "selected": false
+    },
+    {
+      "label": "Status badge",
+      "value": "badge",
+      "selected": false
+    },
+    {
+      "label": "Progress bar",
+      "value": "progress",
+      "selected": false
+    },
+    {
+      "label": "Data table",
+      "value": "table",
+      "selected": false
+    },
+    {
+      "label": "Column chart",
+      "value": "column",
+      "selected": false
+    },
+    {
+      "label": "Horizontal bars",
+      "value": "bar",
+      "selected": false
+    },
+    {
+      "label": "Line chart",
+      "value": "line",
+      "selected": false
+    },
+    {
+      "label": "Area chart",
+      "value": "area",
+      "selected": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<section class="view method" id="s16" data-group="3">
+<div class="subject">
+<h2 tabindex="-1">Repeat-safe storage with SQLite</h2>
+<p>Separating retries from new reports and corrections</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="The same record identity and revision can be replayed safely. A later source revision is a correction. A new source record identity inserts a new row." src="../../images/d448413183682ade8f97.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="The same record identity and revision can be replayed safely. A later source revision is a correction. A new source record identity inserts a new row." src="../../images/09aac54ea3d08a8b75e1.svg"></button></figure>
+<div class="copy">
+<p>A successful database write can outlive a lost acknowledgement. SQLite stores tables in a local database. When the collector retries, a uniqueness constraint can stop a second copy from being inserted. The key must identify a particular observation.</p>
+<p>For immutable reports with globally unique IDs, combine the report ID with the channel. If IDs are unique only within a source, include the source as well. If the provider can correct an existing value, compare revisions before updating it. Silently skipping every conflict would discard corrections.</p>
+<details class="fold ">
+<summary>Example · Python and SQLite · Store a report once per channel</summary>
+<div class="pad">
+<p>How can a collector retry a batch without losing later measurements? Four simulated entity replies and one plug reply supply six values. Each report ID is unique across sources and stays the same on retry. One plug report supplies two channels.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Python collector Four GET requests. Request one entity at a time. Home Assistant Two Meter + two Netatmo. Four responses · °C, %, °C and ppm. Python collector One GET request. Request Switch.GetStatus. Shelly Plug S Gen3 Local HTTP API. One response · W and Wh." src="../../images/af772a8f124ede1948d4.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Python collector Four GET requests. Request one entity at a time. Home Assistant Two Meter + two Netatmo. Four responses · °C, %, °C and ppm. Python collector One GET request. Request Switch.GetStatus. Shelly Plug S Gen3 Local HTTP API. One response · W and Wh." src="../../images/bb10c9e37e6574a946a5.svg"></button></figure>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-16">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>import sqlite3
+
+# Report ID, channel, value and unit at 09:00 UTC
+batch = [
+    ("desk-1", "temperature", 21.4, "°C"),
+    ("desk-2", "humidity", 47, "%"),
+    ("base-1", "co2", 842, "ppm"),
+    ("out-1", "temperature", 6.8, "°C"),
+    ("plug-1", "power", 42.6, "W"),
+    ("plug-1", "energy", 1830, "Wh"),
+]
+later = [("desk-3", "temperature", 21.4, "°C")]</pre></details>
+<pre>db = sqlite3.connect(":memory:")
+db.execute("""
+    CREATE TABLE readings (
+        report_id TEXT NOT NULL, channel TEXT NOT NULL,
+        observed_utc TEXT NOT NULL, value REAL, unit TEXT NOT NULL,
+        PRIMARY KEY (report_id, channel)
+    )
+""")
+insert = """
+    INSERT INTO readings (report_id, channel, value, unit, observed_utc)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT (report_id, channel) DO NOTHING
+"""
+for label, time, rows in [
+    ("First", "09:00", batch), ("Retry", "09:00", batch), ("Later", "09:01", later)
+]:
+    before = db.total_changes
+    with db:
+        db.executemany(insert, [(*row, time) for row in rows])
+    print(label, db.total_changes - before)
+db.close()</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · new rows per transaction</b>
+<pre class="txtout">First 6
+Retry 0
+Later 1</pre>
+<p>The retry adds zero rows. The new report adds one even though its value is unchanged. The example uses one UTC day and immutable reports. A correction under an existing key requires a separate revision policy.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.executemany" target="_blank" rel="noopener noreferrer">Python sqlite3.executemany</a> · <a href="https://www.sqlite.org/lang_upsert.html" target="_blank" rel="noopener noreferrer">SQLite UPSERT</a>
+</div>
+</div></details>
+</div></section>

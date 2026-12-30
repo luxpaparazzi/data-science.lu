@@ -1,0 +1,51 @@
+<section class="view" id="s0" data-group="0">
+<div class="subject">
+<h1 tabindex="-1">Smart Home &amp; IoT</h1>
+<p>How a reading reaches Python and a database</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A reading travels through a device API, a controller, a cloud service or an MQTT broker. A Python collector checks the value and unit before writing the source and time to SQLite." src="../../images/e593cec485e183ab2d33.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A reading travels through a device API, a controller, a cloud service or an MQTT broker. A Python collector checks the value and unit before writing the source and time to SQLite." src="../../images/74f7877fffb970ae661b.svg"></button></figure>
+<div class="copy">
+<p>The Internet of Things (IoT) connects physical devices to software. A sensor measures a quantity. A contact reports a change of state. To collect either, first identify the interface that exposes the reading. A Python collector is a program that retrieves those reports.</p>
+<p>For a request, Python contacts a device, controller or cloud service through an application programming interface (API). With <a href="#s38">MQTT</a>, a messaging protocol, Python subscribes to a topic and a broker forwards matching messages. Either way, record the source, unit and time alongside the value.</p>
+<details class="fold ">
+<summary>Example · Python · Read a state with its unit and update time</summary>
+<div class="pad">
+<p>What can the collector store from one simulated Home Assistant response? The entity reports its state as text. Convert it only when the value and unit are known.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-0">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>state = {
+    "entity_id": "sensor.grid_power",
+    "state": "420",
+    "attributes": {
+        "unit_of_measurement": "W"
+    },
+    "last_updated": "2026-01-15T06:00:00Z"
+}</pre></details>
+<pre>value = state["state"]
+unit = state["attributes"].get("unit_of_measurement")
+print(state["entity_id"], state["last_updated"])
+if value in (None, "unknown", "unavailable") or not unit:
+    print("No usable measurement")
+else:
+    print(float(value), unit)</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">sensor.grid_power 2026-01-15T06:00:00Z
+420.0 W</pre>
+<p>The entity reported 420 W. The timestamp belongs to the platform update. Establish the device’s sampling time separately if it matters for alignment.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://www.home-assistant.io/docs/configuration/state_object/" target="_blank" rel="noopener noreferrer">Home Assistant state object</a> · <a href="https://docs.python.org/3/library/functions.html#float" target="_blank" rel="noopener noreferrer">Python float</a>
+</div>
+</div></details>
+</div></section>

@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/admin-lte/dist/css/adminlte.min.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span class=\"badge rounded-pill bg-success text-white\">\n  +24.1% growth\n</span>"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"badge rounded-pill bg-success text-white\">\n  +24.1% growth\n</span>",
+  "install": "npm install admin-lte@4.10.6",
+  "note": "badge and rounded-pill form the label. bg-success and text-white set its colours.",
+  "styles": {
+    "sheet": "adminlte.min.css",
+    "illustration": ".badge {\n  display: inline-block;\n  padding: 0.35em 0.65em;\n}\n\n.rounded-pill {\n  border-radius: 50rem;\n}"
+  }
+}

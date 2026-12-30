@@ -1,4 +1,4 @@
-"""Check place, ownership and generated example references in the v320 release."""
+"""Check place, ownership and generated example references retained from the v320 release."""
 import json,re
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -18,15 +18,22 @@ assert [k for k,p in pages.items() for e in p.get('examples',[]) if e['id']=='ca
 assert len(c['workflow_map']['stage_definitions'])==9
 assert len(c['release_320']['new'])==len(c['release_320']['updates'])==19
 assert [x['target'] for x in c['site_tools_menu']][3:5]==['visualisation_frameworks','hf_ecosystem']
-for unit,ids in c['review_units'].items():
-    path='review/'+unit+'.html'
-    actual=(root/path).read_text(encoding='utf-8')
-    expected=re.sub(r'@@asset:([a-z0-9-]+\.txt)@@',lambda m:(root/'review'/m[1]).read_text(encoding='utf-8'),c['source_previews'][path])
-    assert expected==actual,unit
-    for key in ids:
-        body=''.join(s['body'] for s in pages[key]['implementation_sections'])
-        assert 'data-preview="'+path in body,key
-        for anchor in re.findall('data-preview="'+path+'#([^"]+)',body):assert 'id="'+anchor+'"' in actual,(key,anchor)
+import subprocess,sys
+subprocess.run([sys.executable,'-B',str(root/'quality-checks/build-review.py'),'--check'],check=True)
+units=c['interaction_units']
+placements=c['interaction_placements']
+assert len(placements)==60 and len(set(a['topic'] for a in placements))==34
+assert set(units)==set(c['review_units'])
+for item in placements:
+    key=item['topic']
+    body=pages[key]['implementation_sections'][item['section']]['body']
+    assert body.count('data-atlas-interaction="'+item['id']+'"')==1
+    assert 'data-preview="review/' not in body
+    for attr in ['fragment','config','control']:assert (root/item[attr]).is_file()
+    target,_,frag=item['preview'].partition('#')
+    if frag:assert 'id="'+frag+'"' in (root/target).read_text(encoding='utf-8'),item
+for name,ids in c['review_units'].items():
+    assert set(ids)=={a['topic'] for a in placements if a['unit']==name}
 for k in c['release_320']['new']:
     p=pages[k]
     for svg in [p['path'],p['portrait']['path'],p['share_path'],*p['share_lesson']['artwork'].values()]:

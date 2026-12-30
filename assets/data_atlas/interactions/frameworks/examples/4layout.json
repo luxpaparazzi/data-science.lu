@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/admin-lte/dist/css/adminlte.min.css\">",
+      "source": "<section class=\"card card-outline card-primary\">\n  <header class=\"card-header py-2\">\n    Differdange · Residents\n  </header>\n  <div class=\"card-body d-flex flex-wrap gap-3 p-2\">\n    <div>\n      <small>2016</small>\n      <strong class=\"d-block\">24,805</strong>\n    </div>\n    <div>\n      <small>2019</small>\n      <strong class=\"d-block\">26,796</strong>\n    </div>\n    <div>\n      <small>2022</small>\n      <strong class=\"d-block\">28,641</strong>\n    </div>\n    <div>\n      <small>2025</small>\n      <strong class=\"d-block\">30,789</strong>\n    </div>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card card-outline card-primary\">\n  <header class=\"card-header py-2\">\n    Differdange · Residents\n  </header>\n  <div class=\"card-body d-flex flex-wrap gap-3 p-2\">\n    <div>\n      <small>2016</small>\n      <strong class=\"d-block\">24,805</strong>\n    </div>\n    <div>\n      <small>2019</small>\n      <strong class=\"d-block\">26,796</strong>\n    </div>\n    <div>\n      <small>2022</small>\n      <strong class=\"d-block\">28,641</strong>\n    </div>\n    <div>\n      <small>2025</small>\n      <strong class=\"d-block\">30,789</strong>\n    </div>\n  </div>\n</section>",
+  "install": "npm install admin-lte@4.10.6",
+  "note": "flex-wrap moves a year onto the next line when space runs out. The years keep their natural widths.",
+  "styles": {
+    "sheet": "adminlte.min.css",
+    "illustration": ".d-flex {\n  display: flex;\n}\n\n.flex-wrap {\n  flex-wrap: wrap;\n}\n\n.gap-3 {\n  gap: 1rem;\n}"
+  }
+}

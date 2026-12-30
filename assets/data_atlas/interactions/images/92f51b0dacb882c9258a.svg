@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one." class="land83" viewBox="0 0 1600 498" font-family="Liberation Sans,Arial,sans-serif">
+<title>Device &amp; Cloud APIs</title>
+<desc>A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one.</desc>
+<text x="389" y="35" font-size="30" fill="#1b5b91" font-weight="700" text-anchor="middle">Local device API</text>
+<rect x="3" y="57" width="240" height="64" rx="9" fill="#e2f0fa"/>
+<rect x="533" y="57" width="240" height="64" rx="9" fill="#e2f0fa"/>
+<text x="123" y="98" font-size="26" fill="#1b5b91" font-weight="700" text-anchor="middle">Python client</text>
+<text x="653" y="98" font-size="26" fill="#1b5b91" font-weight="700" text-anchor="middle">Device</text>
+<path d="M123 121V380" fill="none" stroke="#496e83" stroke-width="2.4" stroke-dasharray="7 8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M653 121V380" fill="none" stroke="#496e83" stroke-width="2.4" stroke-dasharray="7 8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="388" y="167" font-size="25" fill="#1b5b91" font-weight="700" text-anchor="middle">Request the current state</text>
+<text x="388" y="201" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">Authenticate if required.</text>
+<path d="M123 221H637" fill="none" stroke="#1b5b91" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M653 221L636 230.35L636 211.65Z" fill="#1b5b91"/>
+<text x="388" y="286" font-size="25" fill="#00685e" font-weight="700" text-anchor="middle">Reported value and unit</text>
+<text x="388" y="320" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">Keep the source time if supplied.</text>
+<path d="M139 340H653" fill="none" stroke="#00685e" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M123 340L140 330.65L140 349.35Z" fill="#00685e"/>
+<rect x="3" y="389" width="770" height="101" rx="11" fill="#fff1d9"/>
+<text x="388" y="430" font-size="25" fill="#854b04" font-weight="700" text-anchor="middle">If the device is unreachable</text>
+<text x="388" y="465" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">A timeout leaves the current value unknown.</text>
+<text x="1213" y="35" font-size="30" fill="#5d4590" font-weight="700" text-anchor="middle">Cloud API</text>
+<rect x="827" y="57" width="240" height="64" rx="9" fill="#e2f0fa"/>
+<rect x="1357" y="57" width="240" height="64" rx="9" fill="#efeaf8"/>
+<text x="947" y="98" font-size="26" fill="#1b5b91" font-weight="700" text-anchor="middle">Python client</text>
+<text x="1477" y="98" font-size="26" fill="#5d4590" font-weight="700" text-anchor="middle">Cloud service</text>
+<path d="M947 121V380" fill="none" stroke="#496e83" stroke-width="2.4" stroke-dasharray="7 8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1477 121V380" fill="none" stroke="#496e83" stroke-width="2.4" stroke-dasharray="7 8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1212" y="167" font-size="25" fill="#5d4590" font-weight="700" text-anchor="middle">Request the latest upload</text>
+<text x="1212" y="201" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">Use an authorised account.</text>
+<path d="M947 221H1461" fill="none" stroke="#5d4590" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1477 221L1460 230.35L1460 211.65Z" fill="#5d4590"/>
+<text x="1212" y="286" font-size="25" fill="#00685e" font-weight="700" text-anchor="middle">Stored value and unit</text>
+<text x="1212" y="320" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">Check the age of the report.</text>
+<path d="M963 340H1477" fill="none" stroke="#00685e" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M947 340L964 330.65L964 349.35Z" fill="#00685e"/>
+<rect x="827" y="389" width="770" height="101" rx="11" fill="#fff1d9"/>
+<text x="1212" y="430" font-size="25" fill="#854b04" font-weight="700" text-anchor="middle">If uploads stop</text>
+<text x="1212" y="465" font-size="24" fill="#143850" font-weight="400" text-anchor="middle">The service can still return an old reading.</text>
+<path d="M800 9V486" fill="none" stroke="#bcd1de" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

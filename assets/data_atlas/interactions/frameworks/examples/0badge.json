@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/bootstrap/dist/css/bootstrap.min.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span class=\"badge rounded-pill bg-success text-white\">\n  +24.1% growth\n</span>"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"badge rounded-pill bg-success text-white\">\n  +24.1% growth\n</span>",
+  "install": "npm install bootstrap@5.3.3",
+  "note": "badge sets the spacing. rounded-pill rounds the ends and bg-success fills the background.",
+  "styles": {
+    "sheet": "bootstrap.min.css",
+    "illustration": ".badge {\n  display: inline-block;\n  padding: 0.35em 0.65em;\n}\n\n.rounded-pill {\n  border-radius: 50rem;\n}"
+  }
+}

@@ -1,0 +1,194 @@
+<section class="view method" id="s32" data-group="5">
+<div class="subject">
+<h2 tabindex="-1">Validating time-based estimates</h2>
+<p>Separate the target period, issue time and verification time</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Chronological evaluation separates fitting, calibration and testing. An estimate issued inside its target window is a current-period estimate. Compare it with the observed value only when that value arrives." src="../../images/691ca26ec417f08ef656.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Chronological evaluation separates fitting, calibration and testing. An estimate issued inside its target window is a current-period estimate. Compare it with the observed value only when that value arrives." src="../../images/24c63129e1e935ad6fe4.svg"></button></figure>
+<div class="copy">
+<p>Fit the model on earlier observations, choose a review threshold on a separate calibration period and evaluate both the model and a baseline on the same later hours. Use only inputs available when each estimate was issued.</p>
+<p>A full-hour estimate issued after the hour starts is a current-hour estimate. Once the observed value arrives, take the absolute difference. Its average over the matched hours is the mean absolute error (MAE). A large error signals a record to review. It cannot establish a fault by itself. Save the input version, model version and issue time with each estimate so the result can be reproduced.</p>
+<details class="fold ">
+<summary>Example · Python · Evaluate hourly electricity estimates</summary>
+<div class="pad">
+<p>How large was the error for 18:00–19:00 UTC on 20 February 2026? How did the model compare with using the same hour on the previous day? This simulated meter history includes a missing reading and a deliberately unusual hour.</p>
+<h3>How gaps affect model inputs</h3>
+<p>A missing counter reading affects both adjacent differences. On 2 February, the 17:00 and 18:00 intervals have no known import. When the target returns at 19:00, the previous hour is still missing. Keeping each hour on the grid prevents 16:00 from becoming the previous hour for 19:00.</p>
+<div class="scroll">
+<table class="wrap">
+<thead>
+<tr>
+<th scope="col">Start (UTC)</th>
+<th scope="col">Previous hour (kWh)</th>
+<th scope="col">Previous day (kWh)</th>
+<th scope="col">Previous °C</th>
+<th scope="col">Actual (kWh)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Start (UTC)">16:00</td>
+<td data-label="Previous hour (kWh)">0.35</td>
+<td data-label="Previous day (kWh)">0.32</td>
+<td data-label="Previous °C">9.45</td>
+<td data-label="Actual (kWh)">0.46</td>
+</tr>
+<tr>
+<td data-label="Start (UTC)">17:00</td>
+<td data-label="Previous hour (kWh)">0.46</td>
+<td data-label="Previous day (kWh)">0.94</td>
+<td data-label="Previous °C">9.83</td>
+<td data-label="Actual (kWh)">Missing</td>
+</tr>
+<tr>
+<td data-label="Start (UTC)">18:00</td>
+<td data-label="Previous hour (kWh)">Missing</td>
+<td data-label="Previous day (kWh)">1.05</td>
+<td data-label="Previous °C">9.26</td>
+<td data-label="Actual (kWh)">Missing</td>
+</tr>
+<tr>
+<td data-label="Start (UTC)">19:00</td>
+<td data-label="Previous hour (kWh)">Missing</td>
+<td data-label="Previous day (kWh)">1.05</td>
+<td data-label="Previous °C">8.60</td>
+<td data-label="Actual (kWh)">1.13</td>
+</tr>
+<tr>
+<td data-label="Start (UTC)">20:00</td>
+<td data-label="Previous hour (kWh)">1.13</td>
+<td data-label="Previous day (kWh)">1.15</td>
+<td data-label="Previous °C">8.15</td>
+<td data-label="Actual (kWh)">1.17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row covers the hour beginning at the stated time. The previous temperature is in °C. Only complete rows enter the comparison. The previous day supplies the baseline for the same hour.</p>
+<h3>Training, calibration and evaluation</h3>
+<p>The fitted model uses ridge regression, a linear model that limits the size of its coefficients. Inputs are the two earlier imports, the previous temperature and the hour of day. The simulation assumes that the preceding hour’s data arrive within five minutes. It uses no later weather observation.</p>
+<div class="scroll">
+<table class="wrap">
+<thead>
+<tr>
+<th scope="col">Stage in 2026 (UTC)</th>
+<th scope="col">Eligible hours</th>
+<th scope="col">Use</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Stage in 2026 (UTC)">15 Jan–11 Feb</td>
+<td data-label="Eligible hours">643</td>
+<td data-label="Use">Fit the model and scale inputs using these rows only.</td>
+</tr>
+<tr>
+<td data-label="Stage in 2026 (UTC)">12–18 Feb</td>
+<td data-label="Eligible hours">168</td>
+<td data-label="Use">Set the review threshold at the 95th percentile of absolute errors.</td>
+</tr>
+<tr>
+<td data-label="Stage in 2026 (UTC)">19–25 Feb</td>
+<td data-label="Eligible hours">168</td>
+<td data-label="Use">Compare saved estimates with actual imports and the previous-day baseline.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="credit">Synthetic hourly series · Model a36aeb9b94fb · All times UTC</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Hourly electricity import, 20 February 2026. Simulated meter, UTC. The estimate issued at 18:05 for 18:00–19:00 was 1.201 kWh. At 19:05 the actual import was 4.150 kWh. The absolute error of 2.949 kWh exceeded the 0.195 kWh review threshold." src="../../images/696e419b166b35fdef08.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Hourly electricity import, 20 February 2026. Simulated meter, UTC. The estimate issued at 18:05 for 18:00–19:00 was 1.201 kWh. At 19:05 the actual import was 4.150 kWh. The absolute error of 2.949 kWh exceeded the 0.195 kWh review threshold." src="../../images/38ed39c2fc28f379f96a.svg"></button></figure>
+<p>For the highlighted hour, the estimate was issued at 18:05 and checked at 19:05. The previous import was 1.24 kWh, the same hour a day earlier was 1.20 kWh and the earlier temperature was 6.7 °C. Python checks the saved estimate and combines seven daily totals of absolute errors. It uses unrounded values for the hourly comparison.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-32">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre># 20 February, 18:00–19:00 UTC, kWh
+actual = 4.150
+estimate = 1.201246789
+threshold = 0.195436626
+
+# Day in February 2026, paired hours, absolute error totals
+# for model and previous-day baseline (kWh), review count
+daily = [
+    (19, 24, 2.059012428, 2.35, 1),
+    (20, 24, 5.375359502, 5.28, 3),
+    (21, 24, 3.937547890, 5.06, 2),
+    (22, 24, 1.882268992, 1.69, 1),
+    (23, 24, 1.900011549, 1.81, 2),
+    (24, 24, 1.841036912, 2.25, 0),
+    (25, 24, 1.756771058, 2.03, 0),
+]</pre></details>
+<pre>error = abs(actual - estimate)
+print(f"Hourly error {error:.3f} kWh")
+print("Review", error &gt; threshold)
+
+hours = reviews = 0
+model_total = base_total = 0.0
+for day, count, model_error, base_error, flags in daily:
+    hours += count
+    reviews += flags
+    model_total += model_error
+    base_total += base_error
+
+print(f"Model MAE    {model_total / hours:.4f} kWh")
+print(f"Baseline MAE {base_total / hours:.4f} kWh")
+print(f"Review flags {reviews} of {hours}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · test week and selected hour</b>
+<pre class="txtout">Hourly error 2.949 kWh
+Review True
+Model MAE    0.1116 kWh
+Baseline MAE 0.1218 kWh
+Review flags 9 of 168</pre>
+<p>The 2.949 kWh error exceeds the calibrated threshold of about 0.195 kWh. The model averaged 0.1116 kWh of absolute error against 0.1218 kWh for the baseline. These scores apply to saved estimates for this week. A review flag alone cannot diagnose a fault.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/functions.html#abs" target="_blank" rel="noopener noreferrer">Python abs</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/getting-started/concepts-terminology/">Concepts and terminology (Home Assistant)</a><br><span>Distinguish a device from the entities it exposes.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/docs/configuration/state_object/">State and state object (Home Assistant)</a><br><span>Separate the last change of value from an attribute update.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/sensor/">Sensor (Home Assistant)</a><br><span>Look up the difference between measurements and accumulating totals.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/recorder/">Recorder (Home Assistant)</a><br><span>Check retention and entity exclusions before promising a backfill.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://contributors.home-assistant.io/core/internals/rest-api/">REST API (Home Assistant)</a><br><span>Compare the single-state endpoint with a bounded history query.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://contributors.home-assistant.io/core/internals/websocket-api/">WebSocket API (Home Assistant)</a><br><span>Trace authentication and an event subscription.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/utility_meter/">Utility Meter (Home Assistant)</a><br><span>Check reset cycles and tariff handling.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">TimeSeriesSplit (scikit-learn)</a><br><span>Keep training observations earlier than validation observations.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

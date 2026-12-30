@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/@tabler/core/dist/css/tabler.min.css\">",
+      "source": "<p>Population change · 2016–2025</p>\n<span class=\"badge bg-green-lt\">+24.1% growth</span>"
+    }
+  ],
+  "output": "<p>Population change · 2016–2025</p>\n<span class=\"badge bg-green-lt\">+24.1% growth</span>",
+  "install": "npm install @tabler/core@1.4.0",
+  "note": "badge sets the spacing. bg-green-lt applies the pale green background.",
+  "styles": {
+    "sheet": "tabler.min.css",
+    "illustration": ".badge {\n  display: inline-flex;\n  align-items: center;\n}"
+  }
+}

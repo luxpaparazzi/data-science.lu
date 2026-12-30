@@ -1,0 +1,119 @@
+<section id="local" data-atlas-topic="local"><header class="subject">
+<h1>Running models locally</h1>
+<p>Store the model on disk, load it into memory and process new inputs on your own CPU or GPU.</p></header>
+<figure><img alt="Running models locally" src="../../images/c304465ba4656ba85088.svg"><img alt="Running models locally" src="../../images/bfeb5ea8d60b65248b77.svg"></figure>
+<div class="reading">
+<p>Running a model locally means that your processor or graphics card computes the prediction. The files are usually downloaded once. A runtime opens the files, converts your input to numbers and runs the model. With all required files available, the calculation can work without a network connection.</p>
+<p><b>Compatibility.</b> The runtime must support the model architecture and file format. Text models also need the matching tokenizer and configuration. Tools such as Ollama manage downloads and execution together. Libraries such as ONNX Runtime let an application control when to load and run the model.</p>
+<p><b>Memory requirements</b> depend on the weights, temporary buffers and context. Quantisation reduces the bits stored per weight. It can also change the prediction.</p>
+<div class="samples">
+<p>Two local runtimes handle files differently. Python opens a specific copy of the English classifier. Ollama manages its own chat model package. These examples show different tasks and are not a speed comparison.</p>
+<details class="fold exampleCode example" id="local-inference">
+<summary>Python · Load a downloaded classifier and run it on the CPU</summary>
+<div class="exampleBody">
+<p>Both sentences use the same local files. The session loads the model once. Each call then tokenises the sentence, runs inference on the CPU and looks up the label with the highest score.</p>
+<p>Install <code>numpy</code>, <code>onnxruntime</code>, <code>tokenizers==0.21.4</code> and <code>huggingface_hub==0.36.0</code> in a Python environment. The following shell command downloads the configuration, tokenizer and 8-bit model from one revision, about 68 MB in total. Run the Python code from the same directory.</p>
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Shell · Download a pinned model revision</b>
+<pre class="source">hf download Xenova/distilbert-base-uncased-finetuned-sst-2-english config.json tokenizer.json onnx/model_quantized.onnx --revision 0b6928efcb76139cae2c6881d49cda67fe119f42 --local-dir model</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://huggingface.co/docs/huggingface_hub/en/package_reference/cli#hf-download">Hugging Face CLI · hf download ↗</a>
+</div>
+</div>
+<div class="split ">
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Python · ONNX Runtime and Tokenizers</b>
+<details class="prep">
+<summary>Setup</summary>
+<pre class="imports">import json
+from pathlib import Path
+
+import numpy as np
+import onnxruntime as ort
+from tokenizers import Tokenizer</pre></details>
+<pre class="source">folder = Path("model")
+labels = json.loads((folder / "config.json").read_text())["id2label"]
+tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
+tokenizer.enable_truncation(max_length=512)
+session = ort.InferenceSession(
+    str(folder / "onnx/model_quantized.onnx"),
+    providers=["CPUExecutionProvider"],
+)
+
+def classify(text):
+    tokens = tokenizer.encode(text)
+    inputs = {
+        "input_ids": np.array([tokens.ids], dtype=np.int64),
+        "attention_mask": np.array([tokens.attention_mask], dtype=np.int64),
+    }
+    scores = session.run(None, inputs)[0][0]
+    return labels[str(scores.argmax())]
+
+print(classify("The film was good."))
+print(classify("The film was not good."))</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://onnxruntime.ai/docs/api/python/api_summary.html#onnxruntime.InferenceSession.run">ONNX Runtime · InferenceSession.run ↗</a> · <a class="outside" href="https://huggingface.co/docs/tokenizers/v0.21.4/en/api/tokenizer#tokenizers.Tokenizer.encode">Tokenizer.encode ↗</a>
+</div>
+</div>
+<div class="res">
+<b>Saved output</b>
+<pre>POSITIVE
+NEGATIVE</pre>
+<p>Adding “not” reverses the label. The runtime reads local files, so no remote inference API receives the text. Inputs longer than 512 tokens are truncated.</p>
+</div>
+</div>
+</div></details>
+<details class="fold exampleCode example" id="ollama-chat">
+<summary>Shell · Download and start a local chat model with Ollama</summary>
+<div class="exampleBody">
+<p>Ollama fetches a packaged model from its own registry. This example uses a larger Qwen checkpoint than the browser example. The model tag can be updated by its publisher.</p>
+<div class="listing">
+<div class="code10">
+<button class="copy">Copy</button><b>Shell</b>
+<pre class="source">ollama pull qwen3:4b
+ollama run qwen3:4b</pre>
+</div>
+<div class="inlineDocs">
+<b>API documentation</b> · <a class="outside" href="https://docs.ollama.com/quickstart">Ollama · Quickstart ↗</a> · <a class="outside" href="https://ollama.com/library/qwen3:4b">Ollama · qwen3:4b ↗</a>
+</div>
+</div>
+<p>The first command downloads the package. The second opens a local chat. This example is for a computer with Ollama installed.</p>
+</div></details>
+</div>
+<div class="samples">
+<p>The number of parameters and the precision of each weight set a starting point for estimating storage. The calculation excludes the rest of the runtime.</p>
+<details class="fold exampleCode example" id="weight-size">
+<summary>Simulation · Estimate model weight storage by precision</summary>
+<div class="exampleBody">
+<p>Multiply the parameter count in billions by the number of bits per weight and divide by eight to obtain decimal gigabytes.</p>
+<strong class="calc10">Weight size in decimal GB = billions of parameters × bits per weight / 8</strong>
+<div class="controls">
+<label>Parameters in billions<select id="size" data-start="2"><option value="0.6">0.6</option>
+<option value="1">1</option>
+<option value="4" selected>4</option>
+<option value="8">8</option>
+<option value="14">14</option>
+<option value="32">32</option>
+<option value="70">70</option></select></label>
+<div id="weights" aria-live="polite"></div>
+<button class="reset">Reset</button>
+</div>
+<p>The estimates use decimal GB and assume all weights use the stated precision. The running model also needs memory for temporary buffers, context and metadata.</p>
+</div></details>
+</div>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://docs.ollama.com/quickstart">Quickstart (Ollama) ↗</a><br>Run the first local chat and connect a program to the local API.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://ollama.com/library/qwen3:4b">qwen3:4b (Ollama) ↗</a><br>Check the package size and tag.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/Xenova/distilbert-base-uncased-finetuned-sst-2-english">DistilBERT SST-2 (Xenova) ↗</a><br>Locate the model, tokenizer and label mapping used in both Python examples.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/huggingface_hub/en/package_reference/cli">Hugging Face CLI (Hugging Face) ↗</a><br>Check how to select a revision and a local folder.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/ollama">Use Ollama with any GGUF Model on Hugging Face (Hugging Face) ↗</a><br>Select compatible Hub files.</p>
+</div></div></details>
+</div></section>

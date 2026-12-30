@@ -1,0 +1,522 @@
+<section class="view" id="s5" data-group="1">
+<div class="subject">
+<h1 tabindex="-1">Platforms &amp; Compatibility</h1>
+<p>From a supported device to a readable measurement</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A radio receiver must be in range. An integration must expose the required measurement. The client needs permission to read the current channel. A history request also depends on recording, retention and permission for past data. Cached values may be stale." src="../../images/8907bd6024883321c050.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A radio receiver must be in range. An integration must expose the required measurement. The client needs permission to read the current channel. A history request also depends on recording, retention and permission for past data. Cached values may be stale." src="../../images/34ffcf5b272898fea2e1.svg"></button></figure>
+<div class="copy">
+<p>A platform can pair with a sensor without offering its measurements to other programs. A controller needs an integration that understands the device. An authorised client then needs access to the relevant channel. An app may display the reading while access through the platform’s API remains restricted.</p>
+<p>Check the meaning of the field as well as its unit. A measured temperature and a requested temperature can both use degrees Celsius. Only one describes the observed condition. A current value also says nothing about how much <a href="#s29">history</a> the service retains. When two interfaces expose the same reading, choose a primary source to avoid counting it twice.</p>
+<details class="fold" id="iot-routes">
+<summary>Example · Compare temperature access across 24 device and platform pairings</summary>
+<div class="pad">
+
+<p>A receiver picks up the signal. The platform must expose the temperature. Python then needs permission to read an API or subscribe to a message topic. The Python route can bypass the selected platform.</p>
+<div class="rt-controls">
+<label>Device<select id="iot-route-device"><option value="">All devices</option>
+<option value="0">Eve Weather · Matter</option>
+<option value="1">Aqara T1 · TH-S02D</option>
+<option value="2">SwitchBot Meter · BLE</option>
+<option value="3">Pico W / ESP32 · MQTT</option></select></label>
+<label>Receiver<select id="iot-route-receiver"><option value="">All receivers</option>
+<option value="0">Amazon Alexa</option>
+<option value="1">Apple Home</option>
+<option value="2">Google Home</option>
+<option value="3">Samsung SmartThings</option>
+<option value="4">Home Assistant</option>
+<option value="5">Python collector</option></select></label>
+<label>Search routes<input type="search" id="iot-route-search" placeholder="e.g. Zigbee, REST or firmware" autocomplete="off"></label>
+<button type="button" id="iot-route-reset" class="clear">Reset</button>
+</div>
+<p class="small">Select a connection to see its requirements. Conditional routes depend on the exact model and firmware. “No direct MQTT input” means the platform needs an extra integration, even though Python can subscribe to the broker.</p>
+<p role="status" class="small" id="iot-route-count" data-count="{count} of 24 routes" data-empty="No matching routes. Clear a filter or reset the search.">24 of 24 routes</p>
+<table aria-label="Example · Compare temperature access across 24 device and platform pairings">
+<thead>
+<tr>
+<th scope="col">Receiver</th>
+<th scope="col" data-route-col="0">Eve Weather · Matter</th>
+<th scope="col" data-route-col="1">Aqara T1 · TH-S02D</th>
+<th scope="col" data-route-col="2">SwitchBot Meter · BLE</th>
+<th scope="col" data-route-col="3">Pico W / ESP32 · MQTT</th>
+</tr></thead>
+<tbody data-route-receiver="0">
+<tr class="rt-values">
+<th scope="row">Amazon Alexa</th>
+<td data-route-col="0">
+<button type="button" class="rt-route" data-route="0" aria-label="Eve Weather · Matter · Amazon Alexa · Controller + Thread" aria-expanded="true" aria-controls="iot-route-info-0"><span>Eve Weather · Matter</span>Controller + Thread</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-check" data-route="6" aria-label="Aqara T1 · TH-S02D · Amazon Alexa · Conditional" aria-expanded="false" aria-controls="iot-route-info-6"><span>Aqara T1 · TH-S02D</span>Conditional</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-route" data-route="12" aria-label="SwitchBot Meter · BLE · Amazon Alexa · Hub + skill" aria-expanded="false" aria-controls="iot-route-info-12"><span>SwitchBot Meter · BLE</span>Hub + skill</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-bridge" data-route="18" aria-label="Pico W / ESP32 · MQTT · Amazon Alexa · No direct MQTT input" aria-expanded="false" aria-controls="iot-route-info-18"><span>Pico W / ESP32 · MQTT</span>No direct MQTT input</button></td>
+</tr>
+<tr class="rt-notes"><td colspan="5">
+<div id="iot-route-info-0">
+<strong>Eve Weather · Matter → Amazon Alexa</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Use an Alexa Matter controller and a Thread border router. A compatible Echo or eero setup can provide both.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-6" hidden>
+<strong>Aqara T1 · TH-S02D → Amazon Alexa</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Check that the Aqara Matter bridge and its firmware expose the T1 temperature to Alexa. A Zigbee radio in an Echo alone cannot establish that support.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-12" hidden>
+<strong>SwitchBot Meter · BLE → Amazon Alexa</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>A nearby SwitchBot hub relays the Meter through the cloud. The SwitchBot skill in Alexa must expose the Meter as a separate device.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-18" hidden>
+<strong>Pico W / ESP32 · MQTT → Amazon Alexa</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>This firmware publishes only MQTT messages. Alexa needs a skill or bridge that reports the temperature.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+<tbody data-route-receiver="1">
+<tr class="rt-values">
+<th scope="row">Apple Home</th>
+<td data-route-col="0">
+<button type="button" class="rt-route" data-route="1" aria-label="Eve Weather · Matter · Apple Home · Controller + Thread" aria-expanded="false" aria-controls="iot-route-info-1"><span>Eve Weather · Matter</span>Controller + Thread</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-check" data-route="7" aria-label="Aqara T1 · TH-S02D · Apple Home · Conditional" aria-expanded="false" aria-controls="iot-route-info-7"><span>Aqara T1 · TH-S02D</span>Conditional</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-route" data-route="13" aria-label="SwitchBot Meter · BLE · Apple Home · Matter bridge" aria-expanded="false" aria-controls="iot-route-info-13"><span>SwitchBot Meter · BLE</span>Matter bridge</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-bridge" data-route="19" aria-label="Pico W / ESP32 · MQTT · Apple Home · No direct MQTT input" aria-expanded="false" aria-controls="iot-route-info-19"><span>Pico W / ESP32 · MQTT</span>No direct MQTT input</button></td>
+</tr>
+<tr class="rt-notes" hidden><td colspan="5">
+<div id="iot-route-info-1" hidden>
+<strong>Eve Weather · Matter → Apple Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Use a Thread-enabled home hub for continuous access. Certain iPhones and software versions also support local access over Thread.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-7" hidden>
+<strong>Aqara T1 · TH-S02D → Apple Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Check that the Aqara hub can bridge the T1 to Matter and that its firmware exposes temperature in Apple Home.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-13" hidden>
+<strong>SwitchBot Meter · BLE → Apple Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>A SwitchBot Matter bridge must support the Meter as a secondary device in Apple Home. Siri Shortcuts alone cannot share its readings.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-19" hidden>
+<strong>Pico W / ESP32 · MQTT → Apple Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Apple Home needs a bridge that turns the MQTT reading into a HomeKit or Matter accessory.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+<tbody data-route-receiver="2">
+<tr class="rt-values">
+<th scope="row">Google Home</th>
+<td data-route-col="0">
+<button type="button" class="rt-route" data-route="2" aria-label="Eve Weather · Matter · Google Home · Controller + Thread" aria-expanded="false" aria-controls="iot-route-info-2"><span>Eve Weather · Matter</span>Controller + Thread</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-check" data-route="8" aria-label="Aqara T1 · TH-S02D · Google Home · Conditional" aria-expanded="false" aria-controls="iot-route-info-8"><span>Aqara T1 · TH-S02D</span>Conditional</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-route" data-route="14" aria-label="SwitchBot Meter · BLE · Google Home · Hub + account" aria-expanded="false" aria-controls="iot-route-info-14"><span>SwitchBot Meter · BLE</span>Hub + account</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-bridge" data-route="20" aria-label="Pico W / ESP32 · MQTT · Google Home · No direct MQTT input" aria-expanded="false" aria-controls="iot-route-info-20"><span>Pico W / ESP32 · MQTT</span>No direct MQTT input</button></td>
+</tr>
+<tr class="rt-notes" hidden><td colspan="5">
+<div id="iot-route-info-2" hidden>
+<strong>Eve Weather · Matter → Google Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Google Home needs a Matter controller and Thread border router. Check whether your Nest model provides both.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Share the Matter device with Home Assistant as a second controller. Read its temperature entity through the local REST API. Earlier history stays on the first platform.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-8" hidden>
+<strong>Aqara T1 · TH-S02D → Google Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>This route needs an Aqara Zigbee-to-Matter bridge and a Google Home Matter controller. Confirm that the bridge and firmware expose the T1 temperature.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-14" hidden>
+<strong>SwitchBot Meter · BLE → Google Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>The Meter needs a SwitchBot hub in Bluetooth range for this cloud route. Link the SwitchBot account to Google Home and check whether it exposes the temperature.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-20" hidden>
+<strong>Pico W / ESP32 · MQTT → Google Home</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Google Home needs a bridge or integration that reports the MQTT reading as a temperature.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+<tbody data-route-receiver="3">
+<tr class="rt-values">
+<th scope="row">Samsung SmartThings</th>
+<td data-route-col="0">
+<button type="button" class="rt-check" data-route="3" aria-label="Eve Weather · Matter · Samsung SmartThings · Conditional" aria-expanded="false" aria-controls="iot-route-info-3"><span>Eve Weather · Matter</span>Conditional</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-check" data-route="9" aria-label="Aqara T1 · TH-S02D · Samsung SmartThings · Conditional" aria-expanded="false" aria-controls="iot-route-info-9"><span>Aqara T1 · TH-S02D</span>Conditional</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-check" data-route="15" aria-label="SwitchBot Meter · BLE · Samsung SmartThings · Conditional bridge" aria-expanded="false" aria-controls="iot-route-info-15"><span>SwitchBot Meter · BLE</span>Conditional bridge</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-bridge" data-route="21" aria-label="Pico W / ESP32 · MQTT · Samsung SmartThings · No direct MQTT input" aria-expanded="false" aria-controls="iot-route-info-21"><span>Pico W / ESP32 · MQTT</span>No direct MQTT input</button></td>
+</tr>
+<tr class="rt-notes" hidden><td colspan="5">
+<div id="iot-route-info-3" hidden>
+<strong>Eve Weather · Matter → Samsung SmartThings</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>SmartThings supports Matter temperature sensors. Confirm the Eve Weather revision, controller, Thread network and firmware for this exact combination.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. Use Home Assistant as a Matter controller. If the device is already paired, share it with Home Assistant. Read the temperature entity via REST. Sharing gives you access to current data and leaves earlier history on the first platform.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-9" hidden>
+<strong>Aqara T1 · TH-S02D → Samsung SmartThings</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Check the Aqara Matter bridge and firmware for T1 temperature support. Support for Matter sensors alone cannot confirm direct Zigbee pairing with SmartThings.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. Use a hub API that exposes temperature. On a new network, pair the T1 with a Zigbee2MQTT coordinator and subscribe to its broker. Moving the sensor requires pairing again and can interrupt automations.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-15" hidden>
+<strong>SwitchBot Meter · BLE → Samsung SmartThings</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>A supported SwitchBot Matter bridge can expose the original Meter as a secondary device. Pair the bridge with a SmartThings Matter controller. Account linking alone does not confirm that the temperature is available.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Look for temperatureMeasurement on the correct SmartThings component. If authorised, read that capability through the status API. For a separate local path, use the SwitchBot Bluetooth integration and read its Home Assistant entity via REST. The hub’s cloud API is a separate option with credential renewal requirements.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-21" hidden>
+<strong>Pico W / ESP32 · MQTT → Samsung SmartThings</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>SmartThings needs an integration that maps the MQTT message to temperatureMeasurement.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to lab/room/sht40 with Paho. The board sends a JSON array with temperature at index 3 and relative humidity at index 4. Python can subscribe even if the selected platform cannot.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+<tbody data-route-receiver="4">
+<tr class="rt-values">
+<th scope="row">Home Assistant</th>
+<td data-route-col="0">
+<button type="button" class="rt-route" data-route="4" aria-label="Eve Weather · Matter · Home Assistant · Controller + Thread" aria-expanded="false" aria-controls="iot-route-info-4"><span>Eve Weather · Matter</span>Controller + Thread</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-route" data-route="10" aria-label="Aqara T1 · TH-S02D · Home Assistant · Coordinator" aria-expanded="false" aria-controls="iot-route-info-10"><span>Aqara T1 · TH-S02D</span>Coordinator</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-route" data-route="16" aria-label="SwitchBot Meter · BLE · Home Assistant · Direct" aria-expanded="false" aria-controls="iot-route-info-16"><span>SwitchBot Meter · BLE</span>Direct</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-route" data-route="22" aria-label="Pico W / ESP32 · MQTT · Home Assistant · Broker" aria-expanded="false" aria-controls="iot-route-info-22"><span>Pico W / ESP32 · MQTT</span>Broker</button></td>
+</tr>
+<tr class="rt-notes" hidden><td colspan="5">
+<div id="iot-route-info-4" hidden>
+<strong>Eve Weather · Matter → Home Assistant</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Use the Matter integration and a Thread border router. Eve Weather needs no separate Eve gateway.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Read the Matter temperature entity via REST. Recorder keeps eligible state changes according to its retention settings.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-10" hidden>
+<strong>Aqara T1 · TH-S02D → Home Assistant</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Connect a Zigbee coordinator to Zigbee2MQTT and an MQTT broker. Home Assistant reads the published temperature. The T1 (TH-S02D) is listed under WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Read the Home Assistant MQTT sensor via REST or subscribe to the original Zigbee2MQTT topic. Recorder keeps eligible state changes according to its retention settings.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-16" hidden>
+<strong>SwitchBot Meter · BLE → Home Assistant</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>A local Bluetooth receiver or proxy in range supplies the SwitchBot Bluetooth integration. You can use a USB Bluetooth adapter if the computer has no radio.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Read the SwitchBot Bluetooth entity via REST. Recorder keeps eligible state changes according to its retention settings.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-22" hidden>
+<strong>Pico W / ESP32 · MQTT → Home Assistant</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>The Home Assistant MQTT sensor uses the board’s state topic. Its value templates read temperature in °C with {{ value_json[3] }} and relative humidity in % with {{ value_json[4] }}.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Read the MQTT sensor via REST or subscribe to the broker using Paho. Recorder keeps eligible state changes according to its retention settings.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+<tbody data-route-receiver="5">
+<tr class="rt-values">
+<th scope="row">Python collector</th>
+<td data-route-col="0">
+<button type="button" class="rt-route" data-route="5" aria-label="Eve Weather · Matter · Python collector · Controller + Thread" aria-expanded="false" aria-controls="iot-route-info-5"><span>Eve Weather · Matter</span>Controller + Thread</button></td>
+<td data-route-col="1">
+<button type="button" class="rt-route" data-route="11" aria-label="Aqara T1 · TH-S02D · Python collector · Coordinator" aria-expanded="false" aria-controls="iot-route-info-11"><span>Aqara T1 · TH-S02D</span>Coordinator</button></td>
+<td data-route-col="2">
+<button type="button" class="rt-route" data-route="17" aria-label="SwitchBot Meter · BLE · Python collector · Local receiver" aria-expanded="false" aria-controls="iot-route-info-17"><span>SwitchBot Meter · BLE</span>Local receiver</button></td>
+<td data-route-col="3">
+<button type="button" class="rt-route" data-route="23" aria-label="Pico W / ESP32 · MQTT · Python collector · Broker" aria-expanded="false" aria-controls="iot-route-info-23"><span>Pico W / ESP32 · MQTT</span>Broker</button></td>
+</tr>
+<tr class="rt-notes" hidden><td colspan="5">
+<div id="iot-route-info-5" hidden>
+<strong>Eve Weather · Matter → Python collector</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Matter over Thread. A Thread border router links the mesh to the local network. The Matter controller reads the attributes.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>A Thread border router links Eve Weather to your network. Add the Matter sensor to a controller with a readable API, such as Home Assistant.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Query the temperature entity through the controller’s REST API. Store the device ID, time, unit and value. SQLite is one option.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-11" hidden>
+<strong>Aqara T1 · TH-S02D → Python collector</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Zigbee. The Aqara T1 joins one coordinator’s network. Its model is TH-S02D, listed by Zigbee2MQTT as WSDCGQ12LM.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Use a Zigbee coordinator, Zigbee2MQTT and a broker. Subscribe to the device topic in Python to receive temperature in °C as JSON.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to the Zigbee2MQTT device topic. Read the temperature field in °C and store it with the sensor ID and observation time.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-17" hidden>
+<strong>SwitchBot Meter · BLE → Python collector</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Bluetooth Low Energy (BLE). A receiver must be in range of the original SwitchBot Meter.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Use Home Assistant with a nearby Bluetooth receiver. A supported SwitchBot hub also offers cloud status. Check credential renewal before scheduling cloud requests.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Read the Home Assistant temperature entity via its local REST API. Save the device ID, time, unit and value for each sample.</dd>
+</div>
+</dl>
+</div>
+<div id="iot-route-info-23" hidden>
+<strong>Pico W / ESP32 · MQTT → Python collector</strong><dl>
+<div>
+<dt>Signal</dt>
+<dd>Wi-Fi and MQTT. The board in this example publishes a five-element JSON array to a broker on lab/room/sht40.</dd>
+</div>
+<div>
+<dt>Receiving system</dt>
+<dd>Connect the board to a broker. Start the Python subscriber before the first reading. Use the run ID and sequence number to recognise a replay.</dd>
+</div>
+<div>
+<dt>Python access</dt>
+<dd>Subscribe to lab/room/sht40 with Paho and read array index 3 for °C and 4 for relative humidity. Store the device ID, time, unit and value. SQLite is one option.</dd>
+</div>
+</dl>
+</div>
+</td></tr>
+</tbody>
+</table>
+<p class="small">These checks describe documented configurations. The actual equipment has not been paired here. For unattended collection, check credential renewal, availability during an Internet outage and how long observations are retained.</p>
+
+</div></details>
+</div></section>

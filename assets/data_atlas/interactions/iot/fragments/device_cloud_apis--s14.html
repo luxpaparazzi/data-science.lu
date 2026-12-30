@@ -1,0 +1,63 @@
+<section class="view method" id="s14" data-group="2">
+<div class="subject">
+<h2 tabindex="-1">Current values, subscriptions and history</h2>
+<p>The reports available through each interface</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A latest-value property keeps the last report. A live subscription delivers matching messages after subscription. Only a history service promises earlier records, within its retention window." src="../../images/86d51eb966d15285ca09.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A latest-value property keeps the last report. A live subscription delivers matching messages after subscription. Only a history service promises earlier records, within its retention window." src="../../images/cfd429fc3ca8cc919855.svg"></button></figure>
+<div class="copy">
+<p>A current property holds the most recent report. A live subscription delivers matching messages while the client is subscribed. A history service lets the client request earlier records within a defined retention period.</p>
+<p>The filled points are available through the selected interface. The dividing marks show when the subscription starts and where retained history begins. A broker may send a retained MQTT message on subscription. That one message cannot reconstruct earlier changes. Check the service’s replay policy before relying on recovery.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Videos</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=vVJk5rES5vY">MQTT Client Broker Setup | MQTT Essentials Part 4 (YouTube: HiveMQ)</a><br><span>See the roles of the client and the message broker.</span>
+</li></ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://contributors.home-assistant.io/core/internals/rest-api/">REST API (Home Assistant)</a><br><span>Compare the single-state endpoint with a bounded history query.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://requests.readthedocs.io/en/latest/user/quickstart/">Quickstart (Requests)</a><br><span>Check response codes, query parameters and timeouts.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/json.html">JSON encoder and decoder (Python)</a><br><span>Inspect how objects, lists and null values are decoded.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch/">Switch (Shelly)</a><br><span>Locate apower and aenergy.total in the status response.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/utility_meter/">Utility Meter (Home Assistant)</a><br><span>Check reset cycles and tariff handling.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/sensor/">Sensor (Home Assistant)</a><br><span>Look up the difference between measurements and accumulating totals.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/mqtt/">MQTT (Home Assistant)</a><br><span>Inspect topics, subscriptions and retained publications.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://contributors.home-assistant.io/core/internals/websocket-api/">WebSocket API (Home Assistant)</a><br><span>Trace authentication and an event subscription.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.home-assistant.io/integrations/recorder/">Recorder (Home Assistant)</a><br><span>Check retention and entity exclusions before promising a backfill.</span>
+</li>
+</ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

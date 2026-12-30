@@ -1,0 +1,96 @@
+<section class="view method" id="s26" data-group="4">
+<div class="subject">
+<h2 tabindex="-1">Detecting a return to baseline</h2>
+<p>Measure elapsed time from an event boundary to the first qualifying sample</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="The measured value leaves the tolerance band around a baseline. From the end of the event, count the elapsed time until the first observed value back inside the band. The actual crossing can occur between samples." src="../../images/800d7d5b15bddff5fb78.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="The measured value leaves the tolerance band around a baseline. From the end of the event, count the elapsed time until the first observed value back inside the band. The actual crossing can occur between samples." src="../../images/6e07bc49b68ec75ac87d.svg"></button></figure>
+<div class="copy">
+<p>A logger on a Pi can record both <a href="#s18">periodic measurements and event times</a>. Define a reference value, an acceptable deviation and the instant from which to measure elapsed time. The first valid sample inside that band gives the first observed return.</p>
+<p>The actual crossing may have happened between samples. If the recording ends before a qualifying observation appears, report that the return was unobserved. When a single reading is too sensitive to noise, specify how long the value must remain in the band.</p>
+<details class="fold ">
+<summary>Example · Python · Find the first sample back within tolerance</summary>
+<div class="pad">
+<p>How long after closing does the temperature first return to within 0.5 °C of the pre-opening value? This simulated trace has one sample per minute from 09:00 UTC. Integers store tenths of a degree so the boundaries are exact.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Simulated room temperature in degrees Celsius from 09:00 to 09:29 UTC. The temperature reaches 20.9 °C at 09:23, eight minutes after the window closes." src="../../images/76e1b92a23163d0305a6.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Room temperature drops from 21.4 to 19 °C and recovers to 20.9 at 09:23 UTC" src="../../images/998d2fc0deff13027b45.svg"></button></figure>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-26">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>temperature = [  # tenths of °C
+    215, 215, 214, 215, 214, 214, 214, 215, 214, 214,
+    211, 205, 199, 195, 191, 190, 193, 196, 199, 202,
+    204, 206, 208, 209, 210, 211, 212, 213, 213, 214,
+]</pre></details>
+<pre>opened, closed = 10, 15
+baseline = temperature[opened - 1]
+tolerance = 5  # tenths of a degree
+lower = baseline - tolerance
+upper = baseline + tolerance
+print(f"Band {lower / 10:.1f}–{upper / 10:.1f} °C")
+
+for minute in range(closed, len(temperature)):
+    value = temperature[minute]
+    if lower &lt;= value &lt;= upper:
+        print(f"09:{minute:02d} UTC  {value / 10:.1f} °C")
+        print(f"Elapsed {minute - closed} min")
+        break
+else:
+    print("Recovery unobserved")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">Band 20.9–21.9 °C
+09:23 UTC  20.9 °C
+Elapsed 8 min</pre>
+<p>The last pre-opening sample is 21.4 °C. At 09:23, the reading reaches the lower limit of 20.9 °C, eight minutes after closing. The actual crossing could have occurred between samples.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/stdtypes.html#range" target="_blank" rel="noopener noreferrer">Python range</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi computer hardware (Raspberry Pi)</a><br><span>Check the ports and interfaces on the host computer.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Pico microcontroller boards (Raspberry Pi)</a><br><span>Compare the available processor boards and wireless variants.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/sqlite3.html">sqlite3 (Python)</a><br><span>Bind values to placeholders and use a transaction.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li>
+</ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/working-with-dates-and-times-in-python">Working With Dates and Times in Python (DataCamp)</a><br><span>Practise intervals and time zones. Full course access may require a subscription.</span>
+</li></ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

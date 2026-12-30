@@ -1,0 +1,23 @@
+{
+  "iot-49": "09:00 20.9 °C\n10:00 21.1 °C\nCheckpoint 12",
+  "iot-41": "Expected 5\nObserved 3\nMissing 2",
+  "iot-34": "Imported 0.40 kWh",
+  "iot-47": "Mean 143.3 bpm\nTime at or above threshold 13 s",
+  "iot-40": "08:00  0 kWh\n09:00  missing boundary\n10:00  missing boundary",
+  "iot-37": "6 stays\n22 days",
+  "iot-0": "sensor.grid_power 2026-01-15T06:00:00Z\n420.0 W",
+  "iot-7": "09:07 repeated the 09:00 update\nPolls 3\nDistinct update times 2",
+  "iot-13": "Power 42.6 W\nCounter 1830 Wh = 1.830 kWh",
+  "iot-16": "First 6\nRetry 0\nLater 1",
+  "iot-18": "Before  09:00  842 ppm\nAt      09:02  no sample\nAfter   09:03  816 ppm\n09:03–09:07  -91 ppm",
+  "iot-19": "Rows per day  86,600\nRows per year 31,609,000\nAnnual        5.69 GB\nRetained      1.40 GB",
+  "iot-23": "probe-1 2026-01-15T09:00:00+00:00\n21.4 °C",
+  "iot-26": "Band 20.9–21.9 °C\n09:23 UTC  20.9 °C\nElapsed 8 min",
+  "iot-29": "GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&end_time=2026-01-15T06:20:00Z",
+  "iot-30": "06:00 420 W → 0.42 kW\n06:05 0.62 kW → 0.62 kW\n06:10 unavailable → missing\n06:15 800 W → 0.80 kW",
+  "ha-meter-complete": "17:00   1.46 kWh   €0.3504\n18:00   2.10 kWh   €0.7140\nTotal   3.56 kWh   €1.0644\nPayable €1.06",
+  "ha-meter-missing": "17:00   unknown\n18:00   unknown\nCombined   3.56 kWh\nCharge     €0.8544 to €1.2104",
+  "ha-meter-reset": "17:00   unknown\n18:00   2.10 kWh   €0.7140",
+  "ha-meter-replay": "4 deliveries   3 readings\nRevised charge   €1.0644 → €1.06",
+  "iot-32": "Hourly error 2.949 kWh\nReview True\nModel MAE    0.1116 kWh\nBaseline MAE 0.1218 kWh\nReview flags 9 of 168"
+}

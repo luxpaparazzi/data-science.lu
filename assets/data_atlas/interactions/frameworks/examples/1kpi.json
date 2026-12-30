@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"tailwind.css\">",
+      "source": "<section\n  class=\"rounded-xl bg-white ring-1 ring-slate-200 shadow-sm p-4\"\n>\n  <p class=\"text-sm text-slate-600\">Differdange · 2025</p>\n  <p class=\"text-2xl font-bold text-teal-700\">\n    30,789 residents\n  </p>\n  <div>+5,984 since 2016</div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"rounded-xl bg-white ring-1 ring-slate-200 shadow-sm p-4\">\n  <p class=\"text-sm text-slate-600\">Differdange · 2025</p>\n  <p class=\"text-2xl font-bold text-teal-700\">\n    30,789 residents\n  </p>\n  <div>+5,984 since 2016</div>\n</section>",
+  "install": "npm install tailwindcss@3.4.19\nnpx tailwindcss -o tailwind.css --content index.html",
+  "note": "ring-1 outlines the panel. text-2xl and font-bold emphasise the figure.",
+  "styles": {
+    "sheet": "tailwind.css",
+    "illustration": ".rounded-xl {\n  border-radius: 0.75rem;\n}\n\n.p-4 {\n  padding: 1rem;\n}\n\n.text-2xl {\n  font-size: 1.5rem;\n}"
+  }
+}

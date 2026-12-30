@@ -1,0 +1,29 @@
+.atlas-view #content > section[hidden] {
+  display: block !important;
+}
+.atlas-view #content .atlas-sample-setup {
+  width: 100%;
+}
+.atlas-view #content .atlas-editor-wrapper textarea,
+.atlas-view #content .codehead button,
+.control input,
+.files {
+  display: none !important;
+}
+.atlas-view #content .pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+}
+.atlas-view #content .sliderReset,
+.atlas-view #content .files,
+#inputs {
+  display: none !important;
+}
+.atlas-view #content .atlas-sample-setup .atlas-editor-wrapper {
+  position: static !important;
+  display: block !important;
+  max-height: none !important;
+}
+.atlas-view #content .atlas-sample-setup:not([open]) .atlas-editor-wrapper {
+  display: none !important;
+}

@@ -1,0 +1,76 @@
+<section class="view" id="s37" data-group="7">
+<div class="subject">
+<h1 tabindex="-1">Requesting historical data in pages</h1>
+<p>Reading a complete interval across multiple responses</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="In the simulated hospital stays API, the first page returns IDs 1 to 3 and cursor 2. Page two returns IDs 4 to 6 and no next cursor. Six records account for 22 days in all." src="../../images/8b2cd16df4e1cda50ce4.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="In the simulated hospital stays API, the first page returns IDs 1 to 3 and cursor 2. Page two returns IDs 4 to 6 and no next cursor. Six records account for 22 days in all." src="../../images/ea4522957ae4c4aa1ea0.svg"></button></figure>
+<div class="copy">
+<p class="credit">Simulated paginated response</p>
+<p>Some endpoints return a continuation token with a partial response. Send the token back unchanged to retrieve the next page. It need not equal a row number.</p>
+<p>The illustrated service returns two pages of three records. Retain the requested time window, reject repeated cursors and use stable record IDs when retrying a page.</p>
+<details class="fold ">
+<summary>Python · Follow a continuation token</summary>
+<div class="pad">
+<p>Two local responses stand in for the API. The token is opaque. Repeated IDs are rejected in this example.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-37">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>pages = {
+    None: ([(1, 3), (2, 5), (3, 2)], "2"),
+    "2": ([(4, 7), (5, 4), (6, 1)], None),
+}  # [(stay ID, days)], next cursor</pre></details>
+<pre>cursor = None
+seen = set()
+stays = {}
+while True:
+    if cursor in seen:
+        raise ValueError("Repeated cursor")
+    seen.add(cursor)
+    records, cursor = pages[cursor]
+    for stay_id, days in records:
+        if stay_id in stays:
+            raise ValueError("Duplicate stay")
+        stays[stay_id] = days
+    if cursor is None:
+        break
+print(len(stays), "stays")
+print(sum(stays.values()), "days")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · simulated data</b>
+<pre class="txtout">6 stays
+22 days</pre>
+<p>The six records span 22 days in total. The second page completes the response, independent of the number of records on it.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/stdtypes.html#set" target="_blank" rel="noopener noreferrer">Python sets</a> · <a href="https://docs.python.org/3/library/stdtypes.html#dict" target="_blank" rel="noopener noreferrer">Python dictionaries</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://requests.readthedocs.io/en/latest/user/quickstart/">Quickstart (Requests)</a><br><span>Check response codes, query parameters and timeouts.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/json.html">JSON encoder and decoder (Python)</a><br><span>Inspect how objects, lists and null values are decoded.</span>
+</li>
+</ul>
+</div></div>
+</div></div></div></div></details>
+</div></section>

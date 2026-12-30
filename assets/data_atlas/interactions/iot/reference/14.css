@@ -1,0 +1,139 @@
+#ha-meter {
+  margin-block: 1.15rem;
+  min-width: 0;
+}
+#ha-meter .ha-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem 0.72rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0 0.45rem;
+}
+#ha-meter .ha-pick label {
+  font-weight: 620;
+}
+#ha-meter .ha-pick select {
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+  height: 2.65rem;
+  min-height: 2.65rem;
+  padding: 0 0.65rem;
+  background: white;
+  border: 1px solid #6a94a5;
+  border-radius: 0.32rem;
+  color: #15394f;
+  font:
+    1rem/1.4 Arial,
+    sans-serif;
+}
+#ha-meter .ha-time {
+  border: 1px solid #c6dce1;
+  padding: 0.8rem clamp(0.52rem, 2vw, 1.3rem);
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+#ha-meter .ha-time dl {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  text-align: center;
+}
+#ha-meter .ha-time dl:before {
+  content: "";
+  position: absolute;
+  inset: auto 0.38rem 0.35rem;
+  height: 0.11rem;
+  background: #618396;
+}
+#ha-meter .ha-time dl > div:first-child {
+  text-align: left;
+}
+#ha-meter .ha-time dl > div:last-child {
+  text-align: right;
+}
+#ha-meter .ha-time dl > div:after {
+  display: block;
+  position: relative;
+  content: "";
+  background: #15394f;
+  border-radius: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0.5rem auto 0;
+}
+#ha-meter .ha-time dl > div:first-child:after {
+  margin-left: 0;
+}
+#ha-meter .ha-time dl > div:last-child:after {
+  margin-right: 0;
+}
+#ha-meter .ha-time dt {
+  font-size: 0.87rem;
+  font-weight: 550;
+  color: #31576d;
+}
+#ha-meter .ha-time dd {
+  margin: 0;
+  font-size: clamp(0.94rem, 2vw, 1.24rem);
+  font-weight: 710;
+}
+#ha-meter .ha-intervals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+#ha-meter .ha-intervals > div {
+  border-top: 0.25rem solid #00776d;
+  background: #ecf7f5;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.12rem 0.25rem;
+  padding: 0.54rem 0.72rem;
+  color: #064c48;
+  align-items: center;
+}
+#ha-meter .ha-intervals > div.ha-gap {
+  border-top: 0.25rem dashed #a85e11;
+  background: #fff3dd;
+  color: #70400c;
+}
+#ha-meter .ha-intervals span {
+  font-size: 0.88rem;
+}
+#ha-meter .ha-intervals > div > :nth-child(even) {
+  text-align: right;
+}
+#ha-meter .ha-total {
+  margin: 0.7rem 0;
+  line-height: 1.55;
+}
+#ha-meter .ha-total strong {
+  display: block;
+  color: #154564;
+  font-size: 1.12rem;
+}
+#ha-meter .ha-status {
+  position: absolute;
+  clip-path: inset(100%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+@media (max-width: 45rem) {
+  #ha-meter .ha-intervals > div {
+    grid-template-columns: 1fr;
+    line-height: 1.45;
+    text-align: center;
+    padding: 0.5rem 0.18rem;
+  }
+  #ha-meter .ha-intervals > div > :nth-child(even) {
+    text-align: center;
+  }
+  #ha-meter .ha-intervals strong {
+    font-size: 0.86rem;
+  }
+}

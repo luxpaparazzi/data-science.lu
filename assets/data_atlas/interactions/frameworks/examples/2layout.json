@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<section class=\"years\">\n  <div>\n    <small>2016</small>\n    <strong>24,805</strong>\n  </div>\n  <div>\n    <small>2019</small>\n    <strong>26,796</strong>\n  </div>\n  <div>\n    <small>2022</small>\n    <strong>28,641</strong>\n  </div>\n  <div>\n    <small>2025</small>\n    <strong>30,789</strong>\n  </div>\n</section>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".years {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));\n  gap: 0.5rem;\n}\n.years > div {\n  display: grid;\n  padding: 0.5rem;\n  border: 1px solid #bdd3dc;\n  background: white;\n}"
+    }
+  ],
+  "output": "<section class=\"years\">\n  <div>\n    <small>2016</small>\n    <strong>24,805</strong>\n  </div>\n  <div>\n    <small>2019</small>\n    <strong>26,796</strong>\n  </div>\n  <div>\n    <small>2022</small>\n    <strong>28,641</strong>\n  </div>\n  <div>\n    <small>2025</small>\n    <strong>30,789</strong>\n  </div>\n</section>",
+  "install": "",
+  "note": "auto-fit adds as many columns as fit. Each card needs at least 8rem. No breakpoint is required.",
+  "styles": {
+    "sheet": ""
+  }
+}

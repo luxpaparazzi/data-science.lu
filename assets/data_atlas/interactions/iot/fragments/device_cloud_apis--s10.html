@@ -1,0 +1,122 @@
+<section class="view" id="s10" data-group="2">
+<div class="subject">
+<h1 tabindex="-1">Device &amp; Cloud APIs</h1>
+<p>Where a request goes and what its response can establish</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one." src="../../images/92f51b0dacb882c9258a.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A client requests a state from the device on the local network or requests an upload from a cloud service. The local request may time out. A successful cloud response can still contain an old reading. Preserve the source timestamp when the interface supplies one." src="../../images/0bc40d289d4207ed3052.svg"></button></figure>
+<div class="copy">
+<p>A device API reads from equipment reachable by the client. A cloud API reads a record uploaded to a provider. An endpoint is the address of a specific operation. The service defines the endpoint, credentials, available fields, units and response format.</p>
+<p>An <a href="#s35">HTTP</a> timeout means the collector received no usable reply. A successful cloud request can still return an old upload. Check the <a href="#s36">response status</a>, source identity and timestamp before accepting a value. For unattended collection, check how the service renews access and limits requests.</p>
+<details class="fold ">
+<summary>Example · Compare local and cloud access</summary>
+<div class="pad">
+<p>A weather station may use a local radio link for its outdoor module and a cloud service for access to the resulting observations. A networked plug can offer a direct request on the local network.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Outdoor module · Air temperature · Radio to base · Netatmo station · Wi-Fi to cloud · Integration · Home Assistant · Outdoor temperature in °C. Indoor base · CO₂ sensor · Wi-Fi upload · Netatmo cloud · Station data · Integration · Home Assistant · Indoor CO₂ in ppm. Desktop plug · Shelly Plug S Gen3 · Local Wi-Fi · Device API · Switch.GetStatus · HTTP response · Python collector · Power in W and energy in Wh" src="../../images/072cdf2e7a1b8d5a0f18.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Outdoor module · Air temperature · Radio to base · Netatmo station · Wi-Fi to cloud · Integration · Home Assistant · Outdoor temperature in °C. Indoor base · CO₂ sensor · Wi-Fi upload · Netatmo cloud · Station data · Integration · Home Assistant · Indoor CO₂ in ppm. Desktop plug · Shelly Plug S Gen3 · Local Wi-Fi · Device API · Switch.GetStatus · HTTP response · Python collector · Power in W and energy in Wh" src="../../images/c744d5b84d9f3cc31e4a.svg"></button></figure>
+<p>The station’s indoor and outdoor channels have separate identifiers. A plug’s <a href="#s13">active power and cumulative energy</a> also need separate fields. An update from one channel should never silently refresh another.</p>
+</div></details>
+<details class="fold ">
+<summary>Device reference · 14 ways to read a temperature</summary>
+<div class="pad">
+<p>These routes describe one way to read each channel. Follow a device link for free technical documentation. Service plans and hardware access are separate.</p>
+<div class="scroll">
+<table class="wrap">
+<thead>
+<tr>
+<th scope="col">Device or connection</th>
+<th scope="col">Access route</th>
+<th scope="col">Requirements</th>
+<th scope="col">Limit</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/switchbot/" target="_blank" rel="noopener noreferrer">SwitchBot Meter</a></td>
+<td data-label="Access route">Home Assistant reads Bluetooth broadcasts. Python requests the local entity.</td>
+<td data-label="Requirements">A Bluetooth receiver in range or a supported proxy.</td>
+<td data-label="Limit">A cached state can outlive the radio connection. Check its update time.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/sensorpush/" target="_blank" rel="noopener noreferrer">SensorPush HT1</a></td>
+<td data-label="Access route">Home Assistant reads temperature and humidity over Bluetooth.</td>
+<td data-label="Requirements">An activated HT1 and a working Bluetooth receiver.</td>
+<td data-label="Limit">The Gateway Cloud API is a separate route that requires a gateway.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/netatmo/" target="_blank" rel="noopener noreferrer">Netatmo Weather Station</a></td>
+<td data-label="Access route">The Netatmo integration exposes station measurements in Home Assistant.</td>
+<td data-label="Requirements">An authorised Netatmo account and a station uploading readings.</td>
+<td data-label="Limit">Check the module and timestamp. Indoor and outdoor temperatures come from different sensors.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.evehome.com/en/eve-weather" target="_blank" rel="noopener noreferrer">Eve Weather</a></td>
+<td data-label="Access route">The Matter controller exposes the sensor to Home Assistant.</td>
+<td data-label="Requirements">A Matter edition, a Thread border router and a Matter controller.</td>
+<td data-label="Limit">Check the edition. Thread connectivity alone does not grant access.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/matter/" target="_blank" rel="noopener noreferrer">Eve Weather in Apple Home</a></td>
+<td data-label="Access route">Share the Matter device with Home Assistant and read its local entity.</td>
+<td data-label="Requirements">An existing Matter pairing, a Thread border router and a second controller.</td>
+<td data-label="Limit">Sharing the device does not import historical readings from Apple Home.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/alexa_devices/" target="_blank" rel="noopener noreferrer">Amazon Echo temperature sensor</a></td>
+<td data-label="Access route">The Alexa Devices integration can expose a temperature entity.</td>
+<td data-label="Requirements">A compatible Echo, an authorised Amazon account and Home Assistant.</td>
+<td data-label="Limit">Check that the exact device exposes temperature before planning a collector.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://developers.google.com/nest/device-access/traits/device/temperature" target="_blank" rel="noopener noreferrer">Nest Learning Thermostat</a></td>
+<td data-label="Access route">Google Device Access exposes ambientTemperatureCelsius through the Smart Device Management API.</td>
+<td data-label="Requirements">A supported thermostat, an authorised project and an access token.</td>
+<td data-label="Limit">Use the measured temperature for analysis. A heating setpoint is a separate value.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://aeotec.freshdesk.com/support/solutions/articles/6000242293-aeotec-multipurpose-sensor-user-guide" target="_blank" rel="noopener noreferrer">Aeotec Multipurpose Sensor</a></td>
+<td data-label="Access route">Read the temperature capability through SmartThings.</td>
+<td data-label="Requirements">A compatible Zigbee hub and authorised access to the sensor.</td>
+<td data-label="Limit">Check that the selected component exposes temperature as well as contact state.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://api.developer.homey.app/http-and-socket.io/http-specification" target="_blank" rel="noopener noreferrer">Aqara T1 on Homey Pro</a></td>
+<td data-label="Access route">Read the temperature capability for the paired device through the Homey Web API.</td>
+<td data-label="Requirements">A compatible Homey Pro, Aqara integration and device read access.</td>
+<td data-label="Limit">Use the device ID and confirm that the capability has a value and a unit.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.zigbee2mqtt.io/devices/WSDCGQ12LM.html" target="_blank" rel="noopener noreferrer">Aqara T1 on Zigbee</a></td>
+<td data-label="Access route">Subscribe to the Zigbee2MQTT device topic.</td>
+<td data-label="Requirements">A supported T1 model, coordinator, MQTT broker and topic access.</td>
+<td data-label="Limit">Read temperature for the room. The device_temperature field has a different meaning.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/tuya/" target="_blank" rel="noopener noreferrer">Wi-Fi temperature sensor</a></td>
+<td data-label="Access route">Read the Smart Life device through the Tuya integration in Home Assistant.</td>
+<td data-label="Requirements">A linked Tuya or Smart Life account and a compatible sensor.</td>
+<td data-label="Limit">Check which data points the integration exposes. The app can show additional values.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://www.home-assistant.io/integrations/hue/" target="_blank" rel="noopener noreferrer">Philips Hue motion sensor</a></td>
+<td data-label="Access route">Read the temperature entity supplied by the Hue integration.</td>
+<td data-label="Requirements">A compatible motion sensor and an authorised Hue Bridge.</td>
+<td data-label="Limit">Temperature, motion and light level are separate observations.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://docs.arduino.cc/arduino-cloud/developer-tools/rest-api-sdks/" target="_blank" rel="noopener noreferrer">SHT40 on Nano ESP32</a></td>
+<td data-label="Access route">Read the Arduino Cloud Thing property through its REST API.</td>
+<td data-label="Requirements">Firmware that publishes the property and authorised API credentials.</td>
+<td data-label="Limit">Check when the board last published. A property read can return an earlier value.</td>
+</tr>
+<tr>
+<td data-label="Device or connection"><a href="https://docs.blynk.io/en/blynk.cloud/device-https-api/get-datastream-value" target="_blank" rel="noopener noreferrer">SHT40 on ESP32</a></td>
+<td data-label="Access route">Request the Blynk.Cloud datastream by ID.</td>
+<td data-label="Requirements">Publishing firmware, a matching datastream and a private device token.</td>
+<td data-label="Limit">A latest-value request gives one value. A time series requires history or repeated collection.</td>
+</tr>
+</tbody>
+</table></div>
+</div></details>
+</div></section>

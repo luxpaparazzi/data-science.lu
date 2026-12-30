@@ -179,6 +179,17 @@ Show Videos, Readings and Courses in one responsive row, stacked on narrow scree
 
 ### Single editorial source
 
+#### Reusable interactions and host migration
+
+For every new or revised interaction, supply readable host-independent logic, input data, configuration, teaching sources, saved results, reference values and a stable placement record. Use the existing host controls wherever possible. Separate the functions that calculate results from preview navigation, styling, compiled libraries and example setup. Give the sitebuilder permission to reuse and adapt the supplied implementation. Preserve licences. Never require extraction from a complete preview, a minified bundle or a long JSON string.
+
+Use the interaction contract described in SITEBUILDER.md. Record the topic, implementation section, action, stable ID, destination, input requirements and load behaviour. Mark readings and saved examples accurately. Resolve a placement to its own section. Preserve contextual links, per-instance isolation, reset and accessible saved results. Keep full review documents private to the offline reader. Generate small, readable integration files from atlas-content.json. Never use an offline frame as the only description of a production interaction.
+
+Check catalogue and file parity, complete placement coverage, numerical results, source readability, duplicate IDs and missing anchors. Test portable functions independently, then exercise the intended browser runtimes and compare against saved results. Check that large assets and remote requests wait for explicit action. Record limitations. Preserve the last working output on failure.
+
+For structural releases, identify all affected readers and tests, remove obsolete guidance and require the sitebuilder to reconcile the website repository’s own AGENTS.md with the current structure. Keep the two manuals separate. Ask for a summary of host rule updates, retained local corrections and regression results in the handover. Never overwrite the host manual with this file.
+
+
 Use `atlas-content.json` as the sole source of all editorial content and metadata except the infographic files themselves. Store final wording, teaching code, inputs shown to readers, verified results, placement, relationships and ordering there. Reference independent runtime files, licensed dependencies, datasets and artwork by stable path. Keep private publication restrictions intact.
 
 Generate offline HTML, testing views, any approved companion teaching files and `source_previews` from the same records. Check parity with shipped files. Resolve dual-purpose source discrepancies before release. Generate the line-oriented `atlas-offline.js` mirror from the exact catalogue and verify deep equality. Both HTML viewers use the shared loader in `atlas.js` and open from a clean extraction without installation. Over HTTP load UTF-8 JSON with paths relative to it.

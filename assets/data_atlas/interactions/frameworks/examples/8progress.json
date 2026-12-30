@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "jsx",
+      "name": "main.jsx",
+      "setup": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport { Progress, MantineProvider, Paper, Text } from \"@mantine/core\";\nimport \"@mantine/core/styles.css\";\n\nconst root = createRoot(document.getElementById(\"root\"));\n\nconst residents = 30789;\nconst target = 35000;",
+      "source": "const progress = (residents / target) * 100;\n\nroot.render(\n  <MantineProvider>\n    <Paper withBorder p=\"md\">\n      <Text>30,789 of 35,000 residents</Text>\n      <Progress\n        value={progress}\n        color=\"teal\"\n        my=\"xs\"\n      />\n      <Text>{progress.toFixed(1)}% of the example target</Text>\n    </Paper>\n  </MantineProvider>\n);"
+    }
+  ],
+  "output": "<div id=\"root\"><style data-mantine-styles=\"classes\">@media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}</style><div class=\"m_1b7284a3 mantine-Paper-root\" data-with-border=\"true\" style=\"padding: var(--mantine-spacing-md);\"><p class=\"mantine-focus-auto m_b6d8b162 mantine-Text-root\">30,789 of 35,000 residents</p><div class=\"m_db6d6462 mantine-Progress-root\" style=\"margin-block: var(--mantine-spacing-xs);\"><div class=\"m_2242eb65 mantine-Progress-section\" role=\"progressbar\" aria-valuemax=\"100\" aria-valuemin=\"0\" aria-valuenow=\"87.96857142857142\" aria-valuetext=\"87.96857142857142%\" style=\"--progress-section-width: 87.96857142857142%; --progress-section-color: var(--mantine-color-teal-filled);\"></div></div><p class=\"mantine-focus-auto m_b6d8b162 mantine-Text-root\">88.0% of the example target</p></div></div>",
+  "install": "npm install @mantine/core@7 @mantine/hooks@7",
+  "note": "Progress accepts a percentage in value. color sets the fill and my adds vertical space.",
+  "styles": {
+    "sheet": "@mantine/core/styles.css",
+    "illustration": ".mantine-Progress-root {\n  display: flex;\n  overflow: hidden;\n}\n\n.mantine-Progress-section {\n  width: 87.97%;\n}"
+  }
+}

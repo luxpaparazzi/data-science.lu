@@ -1,0 +1,58 @@
+<section id="platforms" data-atlas-topic="platforms"><header class="subject">
+<h1>Platform comparison</h1>
+<p>Choose a platform by what you need to run, share or compare.</p></header>
+<figure><img alt="Platform comparison" src="../../images/daa42b33c6ce1f242a43.svg"><img alt="Platform comparison" src="../../images/9fcd2c030c89efcdac59.svg"></figure>
+<div class="reading">
+<p>The five platforms overlap, but the object you need to share is a useful starting point. On Hugging Face you can publish a model that others can load. On GitHub you can review changes to the software around it. GitHub Pages serves static files. A Python API needs a separate runtime such as a <a href="#hosting">Space</a>.</p>
+<p><b>For comparison</b>, OpenML tasks define an evaluation procedure that different implementations can follow. Kaggle competitions define a scoring rule and submission process. Scores are comparable only when the data, split and metric agree.</p>
+<p><b>For exploration</b>, Google Colab supplies an interactive runtime for a shared notebook. Sharing the notebook does not preserve the running session. Kaggle notebooks can also run against attached competition or public datasets.</p>
+<p>A project can combine these services. Store code on GitHub, load a versioned Hub model in a notebook and publish a tested interface in Spaces. Record the dependencies and revisions so that someone else can repeat the work.</p>
+<h2>Reproducibility checklist</h2>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Practical constraint</th>
+<th>Keep for reproduction</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Hugging Face</td>
+<td>File access and licences vary.</td>
+<td>Model and dataset IDs with exact revisions.</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>A commit alone does not recreate an environment.</td>
+<td>Commit, dependency versions and build steps.</td>
+</tr>
+<tr>
+<td>OpenML</td>
+<td>Different tasks can use different splits.</td>
+<td>Task ID, split and run settings.</td>
+</tr>
+<tr>
+<td>Kaggle</td>
+<td>Scores depend on the rules and test set.</td>
+<td>Data version, notebook version and scoring rule.</td>
+</tr>
+<tr>
+<td>Google Colab</td>
+<td>Runtime availability and session length vary.</td>
+<td>Notebook version, runtime and installed packages.</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/hub/en/index">Hugging Face Hub (Hugging Face) ↗</a><br>Check how the Hub connects repositories, libraries and hosted applications.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories">About repositories (GitHub) ↗</a><br>Review how repositories preserve source history.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">What is GitHub Pages? (GitHub) ↗</a><br>Check which files a static site serves and why a Python service needs separate hosting.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://docs.openml.org/concepts/">Main concepts (OpenML) ↗</a><br>See how a task fixes the evaluation procedure for comparable runs.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://www.kaggle.com/docs/notebooks">Notebooks Documentation (Kaggle) ↗</a><br>Check how to attach data and run a notebook on Kaggle.</p>
+<p><span class="free">Free</span> <a class="outside" href="https://research.google.com/colaboratory/faq.html">Frequently asked questions (Google Colab) ↗</a><br>Check runtime lifetimes, resource limits and notebook sharing.</p>
+</div></div></details>
+</div></section>

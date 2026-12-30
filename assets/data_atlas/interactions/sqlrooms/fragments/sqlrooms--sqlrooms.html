@@ -1,0 +1,191 @@
+<article><header class="subject">
+<h1>Analytical workspaces with SQLRooms</h1>
+<p>How one filter controls a SQL query, a table and a total</p></header>
+<figure><picture><source media="(max-width:45rem)" srcset="../../images/596e48c5c6833eb111b8.svg"><img src="../../images/5805ffc9dc169fdf3397.svg" alt="A React control updates a filter in the SQLRooms store. The application reads it, constructs a query and passes it to DuckDB-Wasm. The first rows feed the table, while all rows feed the total."></source></picture></figure>
+<p>SQLRooms is an open-source React toolkit for building analytical applications. A room is a workspace whose components share a store. A control can change a filter in that store, and components that subscribe to the filter can respond without each keeping a separate copy.</p>
+<h2>Example</h2>
+<p>One React component tree handles the whole interaction. Choosing a trend changes which municipalities contribute to the total and which appear in the table.</p>
+<details class="fold" open>
+<summary>Link a shared filter to a query, a total and a table</summary>
+<div class="inner">
+<ol class="labels21">
+<li>
+<b>1. Controls · <code>setTrend</code></b>Writes the selected trend to the room.</li>
+<li>
+<b>2. Query · <code>usePopulation</code></b>Reads that trend and passes the SQL condition to useSql.</li>
+<li>
+<b>3. Results · <code>Comparison</code></b>Sums every match and displays up to five rows.</li>
+</ol>
+<p>The host loads two annual snapshots from STATEC and joins them by municipality code. Each row gives the population on 1 January 2025 and 2026. All 100 municipalities are available to the query.</p>
+<div class="unit19 readonly18" data-runtime="sql">
+<div class="columns16">
+<div tabindex="0">
+<section class="file16">
+<div class="toolbar">
+<b>JS · PopulationRoom.jsx</b>
+<button type="button" class="copy16">Copy</button>
+</div>
+<details>
+<summary>Example setup · included when copied</summary>
+<p>The source is one React module. Its entry point is mountRoom(element, bundles, initializationQuery). The host supplies a DOM element, DuckDB worker and Wasm URLs in bundles, and trusted SQL that creates population(municipality, pop_2025, pop_2026). This preview supplies all three locally.</p>
+<p>A JSX build with React 19, react-dom, @sqlrooms/room-store and @sqlrooms/duckdb 0.29.0, plus DuckDB-Wasm 1.32.0. Copy includes imports, store creation and all three functions. The host supplies the data and runtime files. The size class sets the width of the bar column. The decline and growth classes colour the bars.</p>
+<pre class="snippet prerequisites">import {createRoot} from "react-dom/client";
+import {
+  createRoomStore, createBaseRoomSlice,
+  RoomStateProvider, useBaseRoomStore as useRoomStore
+} from "@sqlrooms/room-store";
+import {
+  createWasmDuckDbConnector, createDuckDbSlice, useSql
+} from "@sqlrooms/duckdb";
+
+async function createPopulationRoom(bundles, initializationQuery) {
+  const connector = createWasmDuckDbConnector({
+    bundles, initializationQuery
+  });
+  await connector.initialize();
+
+  const {roomStore} = createRoomStore(
+    (set, get, store) =&gt; ({
+      ...createBaseRoomSlice()(set, get, store),
+      ...createDuckDbSlice({connector})(set, get, store),
+      trend: "Decline",
+      setTrend: trend =&gt; set({trend})
+    })
+  );
+
+  return roomStore;
+}
+
+// The host supplies the DuckDB files and a trusted SQL statement
+// that creates population(municipality, pop_2025, pop_2026).
+export async function mountRoom(element, bundles, initializationQuery) {
+  const roomStore = await createPopulationRoom(bundles, initializationQuery);
+  createRoot(element).render(
+    &lt;RoomStateProvider roomStore={roomStore}&gt;
+      &lt;PopulationRoom /&gt;
+    &lt;/RoomStateProvider&gt;
+  );
+}</pre></details>
+<pre class="snippet listing">// 1. Controls · Write the selected trend to the room.
+function PopulationRoom() {
+  const trend = useRoomStore(state =&gt; state.trend);
+  const setTrend = useRoomStore(state =&gt; state.setTrend);
+
+  return &lt;&gt;
+    &lt;header&gt;
+      &lt;strong&gt;Population on 1 January&lt;/strong&gt;
+      &lt;div role="group" aria-label="Population change"&gt;
+        {["Decline", "Growth", "All"].map(value =&gt;
+          &lt;button key={value} type="button"
+            aria-pressed={trend === value}
+            onClick={() =&gt; setTrend(value)}&gt;
+            {value}
+          &lt;/button&gt;
+        )}
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;Comparison key={trend} /&gt;
+  &lt;/&gt;;
+}
+
+// 2. Query · Read the trend and select the matching rows.
+function usePopulation() {
+  const trend = useRoomStore(state =&gt; state.trend);
+  const filters = {
+    Decline: "pop_2026 &lt; pop_2025",
+    Growth: "pop_2026 &gt; pop_2025",
+    All: "TRUE"
+  };
+
+  return useSql({query: `
+    SELECT municipality, pop_2025, pop_2026,
+           pop_2026 - pop_2025 AS change
+    FROM population
+    WHERE ${filters[trend]}
+    ORDER BY abs(change) DESC, municipality
+  `});
+}
+
+// 3. Results · Sum every match, then display the first five.
+function Comparison() {
+  const {data, error, isLoading} = usePopulation();
+  if (error) return &lt;p role="alert"&gt;{error.message}&lt;/p&gt;;
+  if (isLoading || !data) return &lt;p&gt;Loading rows…&lt;/p&gt;;
+
+  const rows = data.toArray();
+  if (!rows.length) return &lt;p&gt;No matching municipalities.&lt;/p&gt;;
+  const total = rows.reduce((sum, row) =&gt; sum + row.change, 0);
+  const shown = rows.slice(0, 5);
+  const largest = Math.abs(rows[0].change);
+
+  return &lt;&gt;
+    &lt;div className="summary" role="status"&gt;
+      &lt;p&gt;Municipalities &lt;b&gt;{rows.length}&lt;/b&gt;&lt;/p&gt;
+      &lt;p&gt;Resident change &lt;b&gt;{signed(total)}&lt;/b&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;table&gt;
+      &lt;caption&gt;Largest changes in this selection&lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;Municipality&lt;/th&gt;&lt;th&gt;2025&lt;/th&gt;&lt;th&gt;2026&lt;/th&gt;
+          &lt;th&gt;Change&lt;/th&gt;&lt;th className="size"&gt;Size of change&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        {shown.map(row =&gt; {
+          const share = largest ? Math.abs(row.change) / largest : 0;
+          const sign = row.change &lt; 0 ? "decline" : "growth";
+          return &lt;tr key={row.municipality}&gt;
+            &lt;th scope="row"&gt;{row.municipality}&lt;/th&gt;
+            &lt;td&gt;{row.pop_2025.toLocaleString("en-GB")}&lt;/td&gt;
+            &lt;td&gt;{row.pop_2026.toLocaleString("en-GB")}&lt;/td&gt;
+            &lt;td className={sign}&gt;{signed(row.change)}&lt;/td&gt;
+            &lt;td className="size"&gt;
+              &lt;span aria-hidden="true" className={sign}
+                style={{width: share * 100 + "%"}} /&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;;
+        })}
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;footer&gt;
+      Showing {shown.length} of {rows.length} matching rows.
+      The total includes all {rows.length}.
+    &lt;/footer&gt;
+  &lt;/&gt;;
+}
+
+function signed(value) {
+  return value.toLocaleString("en-GB", {signDisplay: "exceptZero"});
+}</pre>
+<small>SQLRooms · <a href="https://sqlrooms.org/api/room-store/functions/createRoomStore" target="_blank" rel="noopener noreferrer">createRoomStore</a> · <a href="https://sqlrooms.org/api/duckdb/functions/createDuckDbSlice" target="_blank" rel="noopener noreferrer">createDuckDbSlice</a> · <a href="https://sqlrooms.org/api/duckdb/functions/useSql" target="_blank" rel="noopener noreferrer">useSql</a></small></section></div>
+<div class="right16" tabindex="0">
+<div class="control19">
+<button type="button" class="open19">Load SQLRooms (41.18 MB unpacked)</button></div>
+<small>Select a trend in the running workspace. The count, total and table update together.</small><b role="status">Saved result · Decline</b>
+<div class="media19"><img src="../../images/4bc230edefc36a8d5189.png" alt="Seventeen municipalities lost 318 residents in total. The largest declines were 65, 39, 32, 31 and 23 residents."></div>
+<p class="why19">All 17 matching rows contribute to −318. Only the first five rows appear below the total. The bars compare absolute changes within this selection.</p>
+</div>
+</div></div>
+<p>For Decline, the five visible losses add up to 190 residents. All 17 matching municipalities lost 318 residents in total. Putting LIMIT 5 in the SQL would discard the other twelve before React calculated the total.</p>
+<small><a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile" target="_blank" rel="noopener noreferrer">STATEC · DF_X021 · Population on 1 January 2025 and 2026 (CSV)</a></small>
+</div></details>
+<details class="fold">
+<summary>External resources</summary>
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a href="https://sqlrooms.org/" target="_blank" rel="noopener noreferrer">Workspace architecture and examples</a> (SQLRooms)</li>
+<li>
+<a href="https://github.com/sqlrooms/examples/tree/main/minimal" target="_blank" rel="noopener noreferrer">Minimal React application</a> (SQLRooms)</li>
+<li>
+<a href="https://sqlrooms.org/api/room-store/" target="_blank" rel="noopener noreferrer">Room store API</a> (SQLRooms)</li>
+<li>
+<a href="https://lustat.statec.lu/rest/data/LU1,DF_X021,1.1/A.?format=csvfile" target="_blank" rel="noopener noreferrer">Population on 1 January · DF_X021 (CSV)</a> (STATEC)</li>
+</ul>
+</div></div>
+</div></div></div></details></article>

@@ -1,0 +1,94 @@
+<section class="view method" id="s29" data-group="5">
+<div class="subject">
+<h2 tabindex="-1">Requesting and recovering entity history</h2>
+<p>Bound the time range and handle a broken subscription</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="The collector stops receiving live changes. On reconnection, start buffering, fetch an overlapping range of retained history and reconcile repeated records by identity. Missing records beyond retention stay unknown." src="../../images/c3850aff25b9f7624b21.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="The collector stops receiving live changes. On reconnection, start buffering, fetch an overlapping range of retained history and reconcile repeated records by identity. Missing records beyond retention stay unknown." src="../../images/7ce8f4c90c0203027815.svg"></button></figure>
+<div class="copy">
+<p>For a past interval, send an <a href="#s36">HTTP request</a> with a bearer token in the authorisation header and specify the entity ID and both time limits. History can include the state already in effect at the start. Treat it as context unless the original timestamp establishes a new observation at that boundary.</p>
+<p>After reconnecting, <a href="#s38">subscribe</a> and buffer incoming changes. Request retained history from just before the last saved record through reconnection. Match overlaps by identity before applying the buffer. A failed request and a successful response with no rows need different handling.</p>
+<details class="fold ">
+<summary>Example · Python · Build and inspect a history request</summary>
+<div class="pad">
+<p>The collector requests one power entity from 06:00 UTC to a selected end time. Python constructs the path locally. The simulated service checks access separately.</p>
+<div class="experiment">
+<h3>Simulated history response</h3>
+<p>For 15 January 2026, the service returns recorded changes up to the chosen end time, excluding that boundary. An invalid token prevents access to those rows.</p>
+<form id="request">
+<label>End time (UTC, excluded)<select id="until"><option>06:05</option>
+<option>06:10</option>
+<option>06:15</option>
+<option selected>06:20</option></select></label>
+<label>Access<select id="account"><option selected>Authorised</option>
+<option>Invalid token</option></select></label>
+<button class="clear" type="reset">Reset</button>
+</form>
+<div id="querypath"></div>
+<div aria-live="polite" id="reply">
+<b></b>
+<div class="scroll">
+<table class="vals">
+<thead>
+<tr>
+<th scope="col">Time (UTC)</th>
+<th scope="col">Reported state</th>
+<th scope="col">Unit</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Time (UTC)">06:00</td>
+<td data-label="Reported state">420</td>
+<td data-label="Unit">W</td>
+</tr>
+<tr>
+<td data-label="Time (UTC)">06:05</td>
+<td data-label="Reported state">0.62</td>
+<td data-label="Unit">kW</td>
+</tr>
+<tr>
+<td data-label="Time (UTC)">06:10</td>
+<td data-label="Reported state">unavailable</td>
+<td data-label="Unit">W</td>
+</tr>
+<tr>
+<td data-label="Time (UTC)">06:15</td>
+<td data-label="Reported state">800</td>
+<td data-label="Unit">W</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-29">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from urllib.parse import urlencode
+
+entity = "sensor.grid_power"
+start = "2026-01-15T06:00:00Z"
+end = "2026-01-15T06:20:00Z"</pre></details>
+<pre>parameters = {
+    "filter_entity_id": entity,
+    "end_time": end,
+}
+query = urlencode(parameters, safe=":")
+print(f"GET /api/history/period/{start}?{query}")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · request path only</b>
+<pre class="txtout">GET /api/history/period/2026-01-15T06:00:00Z?filter_entity_id=sensor.grid_power&amp;end_time=2026-01-15T06:20:00Z</pre>
+<p>The entity filter limits the channel and end_time bounds the interval. Credentials belong in the request header. This example sends no traffic and uses no real token.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://contributors.home-assistant.io/core/internals/rest-api/#get-apihistoryperiodtimestamp" target="_blank" rel="noopener noreferrer">Home Assistant history request</a> · <a href="https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlencode" target="_blank" rel="noopener noreferrer">Python urllib.parse.urlencode</a>
+</div>
+</div></details>
+</div></section>

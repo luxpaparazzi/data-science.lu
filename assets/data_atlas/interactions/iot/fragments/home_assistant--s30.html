@@ -1,0 +1,57 @@
+<section class="view method" id="s30" data-group="5">
+<div class="subject">
+<h2 tabindex="-1">Normalising recorded measurements in Python</h2>
+<p>Keep the reported value, unit and missing states</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A reported zero is valid. Keep an unavailable state as missing and flag a numeric value if its unit is unknown. Convert only validated observations." src="../../images/b45c87383120d4b23f7c.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A reported zero is valid. Keep an unavailable state as missing and flag a numeric value if its unit is unknown. Convert only validated observations." src="../../images/093ccdaf6aa889fe7535.svg"></button></figure>
+<div class="copy">
+<p>Home Assistant returns a state as text. First separate unavailable or unknown states. Then check the unit on each record. A recorded zero is valid, and an unfamiliar unit needs review.</p>
+<p>For power, divide watts by 1,000 to obtain kilowatts. Leave readings already in kilowatts unchanged. Keep both the raw and converted measurements so later changes to the conversion can be checked.</p>
+<details class="fold ">
+<summary>Example · Python · Convert a power history to kilowatts</summary>
+<div class="pad">
+<p>How can four states from one entity be compared without filling a gap? Each simulated row contains a UTC update time, the reported state and its original unit on 15 January 2026.</p>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="At 06:00, 06:05, 06:10 and 06:15 UTC the cleaned states are 0.42 kW, 0.62 kW, unavailable and 0.80 kW respectively. A missing state is a gap." src="../../images/c62b57d059e1c9fb4da4.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="At 06:00, 06:05, 06:10 and 06:15 UTC the cleaned states are 0.42 kW, 0.62 kW, unavailable and 0.80 kW respectively. A missing state is a gap." src="../../images/4617a0fc3dd13263e3ff.svg"></button></figure>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-30">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>states = [
+    ('06:00', '420', 'W'),
+    ('06:05', '0.62', 'kW'),
+    ('06:10', 'unavailable', 'W'),
+    ('06:15', '800', 'W'),
+]</pre></details>
+<pre>to_kw = {"W": 0.001, "kW": 1.0}
+for timestamp, state, unit in states:
+    if state in (None, "unknown", "unavailable"):
+        print(timestamp, state, "→ missing")
+        continue
+    if unit not in to_kw:
+        raise ValueError(f"Unknown power unit {unit}")
+
+    power_kw = float(state) * to_kw[unit]
+    print(f"{timestamp} {state} {unit} → {power_kw:.2f} kW")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · reported and converted power</b>
+<pre class="txtout">06:00 420 W → 0.42 kW
+06:05 0.62 kW → 0.62 kW
+06:10 unavailable → missing
+06:15 800 W → 0.80 kW</pre>
+<p>The 420 W update converts to 0.42 kW. The next update already uses kW. The gap at 06:10 has no numeric value, whereas a state of zero would be retained as 0.00 kW.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://www.home-assistant.io/docs/configuration/state_object/" target="_blank" rel="noopener noreferrer">Home Assistant state object</a> · <a href="https://docs.python.org/3/library/functions.html#float" target="_blank" rel="noopener noreferrer">Python float</a>
+</div>
+</div></details>
+</div></section>

@@ -1,0 +1,54 @@
+<section class="view method" id="s23" data-group="4">
+<div class="subject">
+<h2 tabindex="-1">Reading sensor messages over USB</h2>
+<p>Reconstruct complete records before decoding them</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="USB carries a stream of bytes. Buffer partial messages until the delimiter arrives, then decode and validate the complete record before saving it." src="../../images/9917d47bf78746221bad.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="USB carries a stream of bytes. Buffer partial messages until the delimiter arrives, then decode and validate the complete record before saving it." src="../../images/61c64bc6fcf6c35edeeb.svg"></button></figure>
+<div class="copy">
+<p>A USB serial port delivers bytes. A read can end halfway through a message or contain several messages at once. The device firmware and the receiving program must agree on how each record ends, how the bytes are encoded and which fields they carry.</p>
+<p>For a newline-delimited protocol, keep the unfinished bytes until a delimiter arrives. Decode each complete record, check its time and unit, then convert the value. Preserve the reason for a rejected record.</p>
+<details class="fold ">
+<summary>Example · Python · Decode a sensor reading from a serial line</summary>
+<div class="pad">
+<p>What does Python receive over the USB cable? In this example the firmware sends one ASCII line per sample with a sensor ID, UTC timestamp, temperature and unit. The input is simulated. No port is opened.</p>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-23">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>from datetime import datetime
+from math import isfinite
+
+line = b"probe-1,2026-01-15T09:00:00Z,21.4,C\r\n"</pre></details>
+<pre>if not line.endswith(b"\n"):
+    raise ValueError("Incomplete serial line")
+
+sensor, stamp, raw_value, unit = line.decode("ascii").strip().split(",")
+if not stamp.endswith("Z") or unit != "C":
+    raise ValueError("Expected UTC and degrees Celsius")
+
+observed = datetime.fromisoformat(stamp)
+temperature = float(raw_value)
+if not isfinite(temperature):
+    raise ValueError("Invalid temperature")
+
+print(sensor, observed.isoformat())
+print(f"{temperature:.1f} °C")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · decoded record</b>
+<pre class="txtout">probe-1 2026-01-15T09:00:00+00:00
+21.4 °C</pre>
+<p>The host can store 21.4 °C with the sensor ID and source timestamp. The firmware defines this line format. A collector should buffer partial lines and record its receipt time separately.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/library/stdtypes.html#bytes.decode" target="_blank" rel="noopener noreferrer">Python bytes.decode</a> · <a href="https://docs.python.org/3/library/stdtypes.html#str.split" target="_blank" rel="noopener noreferrer">Python str.split</a> · <a href="https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat" target="_blank" rel="noopener noreferrer">Python datetime.fromisoformat</a>
+</div>
+</div></details>
+</div></section>

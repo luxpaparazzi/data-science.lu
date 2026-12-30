@@ -1,5 +1,10 @@
 # Data Atlas editorial changes
 
+## v321 · 30.12.2026
+
+The same 266 topics and six interactive experiences are available. This technical handover separates the examples and their calculations for website integration. No new articles, changes to publication dates, menu changes or new notification events.
+
+
 ## v320 · 30.12.2026
 
 Frameworks for data visualisation covers HTML, CSS, React, reporting tools and linked views. Hugging Face follows a model from its repository to local inference or a hosted application. Smart Home & IoT now closes with a formula recap.

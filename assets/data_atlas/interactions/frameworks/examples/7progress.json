@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/flowbite/dist/flowbite.min.css\">\n<link rel=\"stylesheet\" href=\"report.css\">",
+      "source": "<p>30,789 of 35,000 residents</p>\n<div\n  class=\"w-full bg-gray-200 rounded-full h-3\"\n  role=\"progressbar\"\n  aria-label=\"Example target\"\n  aria-valuenow=\"88\"\n>\n  <div class=\"bg-blue-600 h-3 rounded-full target-fill\"></div>\n</div>\n<small>88.0% of the example target</small>"
+    },
+    {
+      "lang": "css",
+      "name": "report.css",
+      "setup": "",
+      "source": ".target-fill {\n  width: 88%;\n}"
+    }
+  ],
+  "output": "<p>30,789 of 35,000 residents</p>\n<div\n  class=\"w-full bg-gray-200 rounded-full h-3\"\n  role=\"progressbar\"\n  aria-label=\"Example target\"\n  aria-valuenow=\"88\"\n>\n  <div class=\"bg-blue-600 h-3 rounded-full target-fill\"></div>\n</div>\n<small>88.0% of the example target</small>",
+  "install": "npm install flowbite@2.5.2",
+  "note": "The width in report.css controls the filled share of the track.",
+  "styles": {
+    "sheet": "flowbite.min.css"
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 333" font-family="Liberation Sans,Arial,sans-serif" class="small83" role="img" aria-label="An event falls between two measurements. The last sample before and first sample after bracket the event. Neither establishes the value at the event itself.">
+<title>Aligning events with sampled measurements</title><desc>An event falls between two measurements. The last sample before and first sample after bracket the event. Neither establishes the value at the event itself.</desc>
+<rect x="6" y="7" width="388" height="85" rx="8" fill="#f0ecf9"/>
+<rect x="6" y="106" width="388" height="143" rx="8" fill="#e6f1fa"/>
+<text x="20" y="33" fill="#60508F" font-size="16" font-weight="700" text-anchor="start">Event log</text>
+<text x="222" y="33" fill="#60508F" font-size="14" font-weight="700" text-anchor="middle">Event time</text>
+<path d="M22 60H375" fill="none" stroke="#60508F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 56.28L375 60L369 63.72" fill="none" stroke="#60508F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M222 61V170" fill="none" stroke="#60508F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M214 60l8 -8l8 8l-8 8z" fill="#60508F" stroke="#60508F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="133" fill="#195B91" font-size="16" font-weight="700" text-anchor="start">Measurements</text>
+<path d="M22 181H211" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M233 181H375" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369 177.28L375 181L369 184.72" fill="none" stroke="#547587" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="181" r="4.7" fill="#547587" stroke="none" stroke-width="0"/>
+<circle cx="81" cy="181" r="4.7" fill="#547587" stroke="none" stroke-width="0"/>
+<circle cx="352" cy="181" r="4.7" fill="#547587" stroke="none" stroke-width="0"/>
+<circle cx="127" cy="181" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<text x="127" y="164" fill="#195B91" font-size="14" font-weight="700" text-anchor="middle">Last before</text>
+<circle cx="283" cy="181" r="7" fill="#195B91" stroke="none" stroke-width="0"/>
+<text x="283" y="164" fill="#195B91" font-size="14" font-weight="700" text-anchor="middle">First after</text>
+<circle cx="222" cy="181" r="11" fill="#e6f1fa" stroke="#60508F" stroke-width="1.8"/>
+<text x="222" y="186" fill="#60508F" font-size="14" font-weight="700" text-anchor="middle">?</text>
+<path d="M222 193V205" fill="none" stroke="#60508F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="222" y="228" fill="#60508F" font-size="14" font-weight="700" text-anchor="middle">No sample here</text>
+<text x="344" y="228" fill="#446779" font-size="13.5" font-weight="700" text-anchor="start">Time</text>
+<text x="200" y="291" fill="#143850" font-size="15" font-weight="700" text-anchor="middle">The samples bracket the event.</text>
+<text x="200" y="313" fill="#143850" font-size="14" font-weight="400" text-anchor="middle">The value at that instant is unknown.</text>
+</svg>

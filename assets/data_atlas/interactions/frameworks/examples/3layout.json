@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/@tabler/core/dist/css/tabler.min.css\">",
+      "source": "<div class=\"container-fluid\">\n  <div class=\"row g-2\">\n    <div class=\"col-5\">\n      <div\n        class=\"card bg-teal text-white h-100 justify-content-center p-2\"\n      >\n        <small>2025</small>\n        <strong class=\"h2 mb-0\">30,789</strong>\n      </div>\n    </div>\n    <div class=\"col-7\">\n      <div class=\"list-group\">\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2016</span>\n          <strong>24,805</strong>\n        </div>\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2019</span>\n          <strong>26,796</strong>\n        </div>\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2022</span>\n          <strong>28,641</strong>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "output": "<div class=\"container-fluid\">\n  <div class=\"row g-2\">\n    <div class=\"col-5\">\n      <div\n        class=\"card bg-teal text-white h-100 justify-content-center p-2\"\n      >\n        <small>2025</small>\n        <strong class=\"h2 mb-0\">30,789</strong>\n      </div>\n    </div>\n    <div class=\"col-7\">\n      <div class=\"list-group\">\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2016</span>\n          <strong>24,805</strong>\n        </div>\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2019</span>\n          <strong>26,796</strong>\n        </div>\n        <div\n          class=\"list-group-item d-flex justify-content-between p-2\"\n        >\n          <span>2022</span>\n          <strong>28,641</strong>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+  "install": "npm install @tabler/core@1.4.0",
+  "note": "col-5 gives five columns to the latest figure. col-7 reserves the other seven for the list.",
+  "styles": {
+    "sheet": "tabler.min.css",
+    "illustration": ".row {\n  display: flex;\n  flex-wrap: wrap;\n}\n\n.col-5 {\n  width: 41.66666667%;\n}\n\n.col-7 {\n  width: 58.33333333%;\n}"
+  }
+}

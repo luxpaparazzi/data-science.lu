@@ -1,0 +1,141 @@
+<section id="recap" data-group="-1" class="view">
+<div class="atlasEnding">
+<div class="subject">
+<h1 tabindex="-1">Recap of Smart Home &amp; IoT and new adventures</h1>
+<p>From a device report to a defensible time series</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A trustworthy observation carries a source and unit, an explicit time basis, a stable identity and a coverage check. Missing or revised inputs change what the reader may infer." src="../../images/a03980687ad10a2cb55d.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A trustworthy observation carries a source and unit, an explicit time basis, a stable identity and a coverage check. Missing or revised inputs change what the reader may infer." src="../../images/82ae1fd4a17f79b5e4b6.svg"></button></figure>
+<h2>Chapter recap</h2>
+<p>Identify the <a href="#s1">physical quantity</a> first. Choose an interface that supplies the right time range. Keep <a href="#s7">device, update and arrival times</a> separate. Validate units, reconcile retries and preserve <a href="#s31">intervals you cannot reconstruct</a>. A reproducible report also records which inputs were available when it was issued.</p>
+<details class="fold recap">
+<summary>Formula recap</summary>
+<div class="pad">
+<div class="scroll">
+<table class="wrap">
+<thead>
+<tr>
+<th scope="col">Quantity</th>
+<th scope="col">Calculation</th>
+<th scope="col">Condition</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-label="Quantity"><a href="#s18">Change between samples</a></td>
+<td data-label="Calculation">Δx = x₂ − x₁</td>
+<td data-label="Condition">Same channel and unit. Report both timestamps.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s1">Duration of a state</a></td>
+<td data-label="Calculation">Duration = end time − start time</td>
+<td data-label="Condition">Both transitions are known and the interval contains no missing changes.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s1">Mean level</a></td>
+<td data-label="Calculation">x̄ = Σ(xᵢ · Δtᵢ) ÷ Σ Δtᵢ</td>
+<td data-label="Condition">Each level applies for the stated duration. Exclude unknown intervals and report the time covered.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s30">Power in kW</a></td>
+<td data-label="Calculation">P (kW) = P (W) ÷ 1,000</td>
+<td data-label="Condition">Convert each reading by its reported unit.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s13">Energy in kWh</a></td>
+<td data-label="Calculation">E (kWh) = E (Wh) ÷ 1,000</td>
+<td data-label="Condition">Convert energy units before subtracting readings.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s13">Energy from power</a></td>
+<td data-label="Calculation">E = Σ Pᵢ · Δtᵢ</td>
+<td data-label="Condition">Power in kW held over each interval in hours.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s31">Counter import</a></td>
+<td data-label="Calculation">Eᵢ = Cᵢ₊₁ − Cᵢ</td>
+<td data-label="Condition">Continuous cumulative kWh at both boundaries.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s31">Charge</a></td>
+<td data-label="Calculation">Cost = Σ Eᵢ · pᵢ</td>
+<td data-label="Condition">Price pᵢ in €/kWh for the same interval.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s31">Charge bounds</a></td>
+<td data-label="Calculation">E · min(p) ≤ cost ≤ E · max(p)</td>
+<td data-label="Condition">Only total non-negative imports and applicable rates are known.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s26">Return to baseline</a></td>
+<td data-label="Calculation">First t ≥ t₀ with |x(t) − baseline| ≤ tolerance. Elapsed time = t − t₀.</td>
+<td data-label="Condition">Start at the event boundary t₀. If no sample qualifies, the return is unobserved.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s19">Annual rows</a></td>
+<td data-label="Calculation">365 · (Σ channels · 86,400 ÷ interval in seconds + daily events)</td>
+<td data-label="Condition">For each stream type, fixed cadence and no outages.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s19">Retained GB</a></td>
+<td data-label="Calculation">Rows per day · days kept · bytes per row ÷ 10⁹</td>
+<td data-label="Condition">Logical payload before storage overhead.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s19">Annual payload</a></td>
+<td data-label="Calculation">Annual rows · bytes per row ÷ 10⁹</td>
+<td data-label="Condition">Decimal GB before storage overhead.</td>
+</tr>
+<tr>
+<td data-label="Quantity"><a href="#s32">Absolute error and MAE</a></td>
+<td data-label="Calculation">eᵢ = |actualᵢ − estimateᵢ|, MAE = Σ eᵢ ÷ n</td>
+<td data-label="Condition">n paired estimates and actuals for the same test hours.</td>
+</tr>
+</tbody>
+</table></div></div></details>
+<h2>Explore other Atlas chapters and Demos</h2>
+<p><a href="#s34">Sensor and IoT Data</a> explains which calculations preserve units. <a href="#s35">Web &amp; API Data Import</a> compares protocols. <a href="#s40">Time Series Preparation</a> separates missing intervals from estimated ones. In the <a href="https://www.data-science.lu/demos/business_intelligence/?lens=density&amp;focusPlace=0204&amp;focusYear=2026#compare-js" target="_blank" rel="noopener noreferrer">BI Dashboard Publishing demo</a>, compare population with residents per square kilometre for the same municipality. The same care with units applies when comparing cumulative energy with power.</p>
+<h2>Subjects not currently covered in the DataAtlas</h2>
+<div class="nextstudy">
+<h3 class="studyGroup">Concepts</h3>
+<p>A timestamp can be precise and still be wrong. Timing errors can reverse the apparent order of events.</p>
+<article class="recapTopic">
+<h4>Clock drift between devices</h4>
+<p>Two independent clocks can slowly diverge. Compare each device with the same reference at the start and end of an observation period. The change in clock offset divided by elapsed reference time estimates the drift rate. Drift rate = (final offset − initial offset) ÷ elapsed reference time.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.rfc-editor.org/rfc/rfc5905.html">Network Time Protocol Version 4 (RFC 5905)</a><br><span>Inspect how clock offset and delay are estimated.</span>
+</li></ul>
+</div></div>
+</div></div></div></div></details></article>
+<h3 class="studyGroup">Methods and applications</h3>
+<p>Delayed reports matter when a user needs to reproduce an earlier result.</p>
+<article class="recapTopic">
+<h4>Reconstructing information available at issue time</h4>
+<p>A bitemporal record keeps the period when a fact applied and the period when it was known. Retrieve the version known at the issue time before testing a model on historical data.</p>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://martinfowler.com/articles/bitemporal-history.html">Bitemporal History (Martin Fowler)</a><br><span>Compare the history of events with the history of what was known.</span>
+</li></ul>
+</div></div>
+</div></div></div></div></details></article>
+</div>
+</div></section>

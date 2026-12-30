@@ -1,0 +1,47 @@
+<section id="recap"><header class="subject">
+<h1>Recap of Hugging Face and new adventures</h1></header>
+<div class="reading">
+<h2>Chapter recap</h2>
+<p>The <a href="#ecosystem">Hub</a> lets people share software, data and trained weights. A <a href="#datasets">dataset</a> can already contain answers. Looking up a stored label does not run a model.</p>
+<p>A <a href="#pretrained">checkpoint</a> can be reused when its outputs fit the task. Select any adaptations on validation data and keep the final test separate. A <a href="#transformers">Transformer</a> is an architecture. The Python and JavaScript libraries load models built with it.</p>
+<p>For <a href="#qwen">generative models</a>, check both the value and the format of a reply. <a href="#disciplines">Evaluate predictions</a> against independent evidence and specify who or what each metric counts.</p>
+<p>Choose <a href="#local">local execution</a> when inputs should stay on the device. A <a href="#hosting">hosted backend</a> receives inputs on a server and can serve many clients. <a href="#platforms">Choose a platform</a> according to what others need to run, inspect or reuse.</p>
+<details id="formula-recap">
+<summary>Formula recap</summary>
+<p><a href="#weight-size">Weight size in decimal GB</a><br><strong>billions of parameters × bits per weight / 8</strong><br>Excludes context, buffers and runtime overhead.</p>
+<p><a href="#space-cost">Billable time in hours</a><br><strong>billable minutes / 60</strong><br>Include idle time while billable hardware is running.</p>
+<p><a href="#space-cost">Monthly cost in USD</a><br><strong>subscription + hourly rate × billable hours</strong><br>One account, one Space and a single hardware tier.</p>
+<p><a href="#evaluate-groups">Accuracy</a><br><strong>correct predictions / records evaluated</strong><br>The unit is one labelled observation.</p>
+<p><a href="#evaluate-groups">Percentage correct</a><br><strong>100 × accuracy</strong><br>A proportion of 0.80 represents 80%.</p>
+<p><a href="#evaluate-groups">Pooled accuracy</a><br><strong>total correct / total evaluated</strong><br>All records have equal weight.</p>
+<p><a href="#evaluate-groups">Macro accuracy across languages</a><br><strong>sum of language accuracies / number of represented languages</strong><br>Each language counts equally. The grouping here is by language, not by class.</p></details>
+<h2>Explore other Atlas chapters and Demos</h2>
+<p>The <a href="https://www.data-science.lu/data-atlas/model_evaluation/">model evaluation chapter</a> explains how different errors affect your choice of metric. In <a href="https://www.data-science.lu/demos/machine_learning/">ML Forecasting &amp; Validation</a>, compare forecasts for Luxembourg municipalities and inspect the validation period. Future observations play the same role as unseen test inputs.</p>
+<h2>Subjects not currently covered in the DataAtlas</h2>
+<h3>Concepts</h3>
+<p>A model’s input includes conventions that may be invisible in the chat interface.</p>
+<div class="indent">
+<h4 id="chat-templates">Chat templates</h4>
+<p>A chat template turns roles and messages into a single token sequence. Different instruction models expect different control tokens. Using the matching template helps avoid unexpected completions.</p>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/transformers/chat_templating">Chat templates (Hugging Face) ↗</a><br>Inspect role and control tokens.</p>
+</div></div></details>
+</div>
+<h3>Methods and applications</h3>
+<p>Serving several requests creates a scheduling problem even when predictions are accurate.</p>
+<div class="indent">
+<h4 id="continuous-batching">Continuous batching</h4>
+<p>When several people use a hosted language model at once, their answers can take different amounts of time. A server using continuous batching can admit a new request as soon as another finishes. Check waiting time as well as overall throughput.</p>
+<details>
+<summary>External resources</summary>
+<div class="refs">
+<div>
+<b>Readings</b>
+<p><span class="free">Free</span> <a class="outside" href="https://huggingface.co/docs/transformers/continuous_batching">Continuous batching (Hugging Face) ↗</a><br>Follow request scheduling.</p>
+</div></div></details>
+</div>
+</div></section>

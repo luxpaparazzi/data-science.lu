@@ -1,5 +1,12 @@
 # Technical changes
 
+## v321 · 30.12.2026
+
+Schema 56 separates six interactive experiences from review documents. The 60 positions on 34 topics now use stable data-atlas-interaction markers and an explicit placement index. Reusable modules, a shared population input, separate code examples, styles, fragment files and reference tests are in interactions/. See SITEBUILDER.md for the host migration and mandatory repository AGENTS.md review.
+
+The six source_previews review strings and review/*.txt placeholders were replaced by structured interaction_units records and named dependencies under interactions/runtime/. Other source_previews entries are preserved. The full offline reader still generates local frames when opened. The public renderer should use the portable sources. Version changes alone trigger no publication events. The SHA-256 of the verified v320 baseline was 159421ef8441934af1b9c2795ea728606428a4e3fe6a65570aa29eb04ca692fc.
+
+
 ## v320 · 30.12.2026
 
 The complete package uses atlas-content.json, schema 55. The older archive reader accepts the former filename when comparing historical ZIPs. The offline mirror and six interactive views can be regenerated with quality-checks/build-review.py. Compiled runtimes referenced by asset tokens remain local. The publication generator must omit the offline mirror and review sources from its initial page load.

@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/flowbite/dist/flowbite.min.css\">",
+      "source": "<ul class=\"divide-y divide-gray-200 rounded-lg bg-white\">\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2016</span>\n    <strong>24,805</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2019</span>\n    <strong>26,796</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2022</span>\n    <strong>28,641</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2025</span>\n    <strong>30,789</strong>\n  </li>\n</ul>"
+    }
+  ],
+  "output": "<ul class=\"divide-y divide-gray-200 rounded-lg bg-white\">\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2016</span>\n    <strong>24,805</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2019</span>\n    <strong>26,796</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2022</span>\n    <strong>28,641</strong>\n  </li>\n  <li class=\"flex justify-between px-3 py-1\">\n    <span>2025</span>\n    <strong>30,789</strong>\n  </li>\n</ul>",
+  "install": "npm install flowbite@2.5.2",
+  "note": "Each list item uses justify-between to separate its year and count. The list needs no column breakpoints.",
+  "styles": {
+    "sheet": "flowbite.min.css",
+    "illustration": ".flex {\n  display: flex;\n}\n\n.justify-between {\n  justify-content: space-between;\n}\n\n.divide-y > li + li {\n  border-top-width: 1px;\n}"
+  }
+}

@@ -1,0 +1,119 @@
+<section class="view method" id="s19" data-group="3">
+<div class="subject">
+<h2 tabindex="-1">Data volume and retention</h2>
+<p>Separate the rate of collection from the amount kept</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Production is the number of rows collected in a period. Rolling retention preserves only the most recent window. Older rows expire as newer ones arrive." src="../../images/d90b4d8da3c13d9fa094.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Production is the number of rows collected in a period. Rolling retention preserves only the most recent window. Older rows expire as newer ones arrive." src="../../images/6c32f4b6f12ae4511f91.svg"></button></figure>
+<div class="copy">
+<p>For a periodic channel, divide the duration by the sampling interval to estimate the row count. Sum across channels and add the expected number of event records. Use the number of stored rows, which may exceed the number of requests.</p>
+<p>Multiply rows by bytes per row to estimate the logical payload. A rolling retention policy removes older records as new ones arrive. Indexes, compression, backups and database pages can make actual disk usage differ from this estimate.</p>
+<details class="fold ">
+<summary>Example · Python · Estimate annual and retained data volume</summary>
+<div class="pad">
+<p>How does a shorter collection interval affect annual volume and the amount kept in storage?</p>
+<div class="experiment">
+<h3>Collection settings</h3>
+<p>Ten room monitors each supply three readings per minute. Ten contacts each record 20 events per day. Change the reporting interval of five plugs, the row size or the number of days kept.</p>
+<form id="planner">
+<label>Plug interval (s)<select id="plan0"><option>1</option>
+<option>5</option>
+<option selected>10</option>
+<option>30</option>
+<option>60</option></select></label>
+<label>Bytes per row<select id="plan1"><option>80</option>
+<option selected>180</option>
+<option>500</option></select></label>
+<label>Retention (days)<select id="plan2"><option>7</option>
+<option>30</option>
+<option selected>90</option>
+<option>365</option></select></label>
+<button class="clear" type="reset">Reset</button>
+</form>
+<div role="status" id="planresult">
+<div>Rows per day<b></b>
+</div>
+<div>Annual payload<b></b>
+</div>
+<div>Retained payload<b></b>
+</div>
+</div>
+<p class="credit">Each interval divides the day exactly. Changing a setting updates the calculation, the Python inputs and the saved output.</p>
+</div>
+<div data-split-pair>
+<div>
+<div class="snippet">
+<div class="codehead">
+<b>Python</b>
+<button type="button" class="cp" data-src="iot-19">Copy</button>
+</div>
+<details class="inputs">
+<summary>Setup</summary>
+<pre>plug_interval_s = 10
+bytes_per_row = 180
+retention_days = 90</pre></details>
+<pre>monitor_rows = 10 * 3 * 24 * 60
+plug_rows = 5 * (86_400 // plug_interval_s)
+contact_rows = 10 * 20
+daily_rows = monitor_rows + plug_rows + contact_rows
+daily_gb = daily_rows * bytes_per_row / 1_000_000_000
+
+print(f"Rows per day  {daily_rows:,}")
+print(f"Rows per year {daily_rows * 365:,}")
+print(f"Annual        {daily_gb * 365:.2f} GB")
+print(f"Retained      {daily_gb * retention_days:.2f} GB")</pre>
+</div></div>
+<div class="savedOutput">
+<b>Output · default plan</b>
+<pre class="txtout">Rows per day  86,600
+Rows per year 31,609,000
+Annual        5.69 GB
+Retained      1.40 GB</pre>
+<p>The annual estimate covers 365 days. The retained amount covers only the selected period. Decimal GB exclude indexes, backups and storage overhead.</p>
+</div>
+</div>
+<div class="inlineDocs">Free · <a href="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations" target="_blank" rel="noopener noreferrer">Python arithmetic operators</a>
+</div>
+</div></details>
+<details class="fold ">
+<summary>External resources</summary>
+<div class="pad">
+<div class="resources">
+<div class="resgrid">
+<div class="rescell">
+<b>Readings</b>
+<div class="resbody">
+<div class="rate free">
+<span>Free</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://docs.python.org/3/library/sqlite3.html">sqlite3 (Python)</a><br><span>Bind values to placeholders and use a transaction.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.sqlite.org/lang_transaction.html">Transaction (SQLite)</a><br><span>Check which changes commit together after an interruption.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.sqlite.org/lang_upsert.html">UPSERT (SQLite)</a><br><span>Use a uniqueness constraint to distinguish an update from an insert.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Time series / date functionality (pandas)</a><br><span>Compare resampling with reindexing an incomplete series.</span>
+</li>
+</ul>
+</div></div>
+</div>
+<div class="rescell">
+<b>Courses</b>
+<div class="resbody">
+<div class="rate paid">
+<span>Paid</span><ul>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/analyzing-iot-data-in-python">Analyzing IoT Data in Python (DataCamp)</a><br><span>Prepare and analyse sensor streams. Full course access may require a subscription.</span>
+</li>
+<li>
+<a target="_blank" rel="noopener noreferrer" href="https://www.datacamp.com/courses/working-with-dates-and-times-in-python">Working With Dates and Times in Python (DataCamp)</a><br><span>Practise intervals and time zones. Full course access may require a subscription.</span>
+</li>
+</ul>
+</div></div>
+</div>
+</div></div></div></details>
+</div></section>

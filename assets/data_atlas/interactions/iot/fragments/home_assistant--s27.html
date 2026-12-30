@@ -1,0 +1,12 @@
+<section class="view" id="s27" data-group="5">
+<div class="subject">
+<h1 tabindex="-1">Home Assistant</h1>
+<p>How integrations expose states, changes and recorded history</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="Home Assistant integrates connected devices, cloud services and broker messages. A client can request a state, subscribe to live changes or query retained history." src="../../images/4da1afc7111488c3635f.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="Home Assistant integrates connected devices, cloud services and broker messages. A client can request a state, subscribe to live changes or query retained history." src="../../images/31eaa2aa276bfa002a8c.svg"></button></figure>
+<div class="copy">
+<p>Home Assistant translates device reports into entities through integrations. An entity has an identifier, a state and attributes. A device can supply several entities. Read the device class and unit before interpreting a numeric state.</p>
+<p>A client can request the latest state, subscribe to changes over a <a href="#s38">WebSocket</a> connection or ask for history saved by Recorder, the component that stores past states. Retention and entity exclusions determine what can be recovered. An entity’s update time can reflect an attribute change, so preserve the device measurement time separately when available. For a longer local record, <a href="#s19">estimate the storage needed</a> and <a href="#s16">handle repeated reports</a> before importing history.</p>
+</div></section>

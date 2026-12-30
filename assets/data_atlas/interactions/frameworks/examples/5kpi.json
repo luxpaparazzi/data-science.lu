@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/@coreui/coreui/dist/css/coreui.min.css\">",
+      "source": "<section class=\"card\">\n  <div class=\"card-header bg-primary text-white\">\n    Differdange · 2025\n  </div>\n  <div class=\"card-body\">\n    <strong class=\"fs-3\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card\">\n  <div class=\"card-header bg-primary text-white\">\n    Differdange · 2025\n  </div>\n  <div class=\"card-body\">\n    <strong class=\"fs-3\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>",
+  "install": "npm install @coreui/coreui@5.10.0",
+  "note": "bg-primary colours the header. fs-3 enlarges the figure in the card body.",
+  "styles": {
+    "sheet": "coreui.min.css",
+    "illustration": ".card-header {\n  padding: 0.5rem 1rem;\n}\n\n.text-white {\n  color: white;\n}"
+  }
+}

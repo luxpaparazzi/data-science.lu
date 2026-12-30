@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/admin-lte/dist/css/adminlte.min.css\">",
+      "source": "<section class=\"card card-outline card-primary\">\n  <div class=\"card-header\">Differdange · 2025</div>\n  <div class=\"card-body\">\n    <strong class=\"h3\">30,789 residents</strong>\n    <table class=\"table table-sm table-bordered\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Year</th>\n          <th scope=\"col\">Residents</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">2016</th>\n          <td>24,805</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2019</th>\n          <td>26,796</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2022</th>\n          <td>28,641</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2025</th>\n          <td>30,789</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card card-outline card-primary\">\n  <div class=\"card-header\">Differdange · 2025</div>\n  <div class=\"card-body\">\n    <strong class=\"h3\">30,789 residents</strong>\n    <table class=\"table table-sm table-bordered\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Year</th>\n          <th scope=\"col\">Residents</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">2016</th>\n          <td>24,805</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2019</th>\n          <td>26,796</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2022</th>\n          <td>28,641</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">2025</th>\n          <td>30,789</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>",
+  "install": "npm install admin-lte@4.10.6",
+  "note": "table-bordered draws cell borders. table-sm keeps the rows compact.",
+  "styles": {
+    "sheet": "adminlte.min.css",
+    "illustration": ".table-sm th,\n.table-sm td {\n  padding: 0.25rem;\n}\n\n.table-bordered td {\n  border-inline-width: 1px;\n}"
+  }
+}

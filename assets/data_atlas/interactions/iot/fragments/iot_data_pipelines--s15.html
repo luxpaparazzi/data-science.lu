@@ -1,0 +1,12 @@
+<section class="view" id="s15" data-group="3">
+<div class="subject">
+<h1 tabindex="-1">IoT Data Pipelines</h1>
+<p>From incoming reports to reliable records</p>
+</div>
+<figure class="ill">
+<button type="button" class="viewpic wide" aria-label="Open full-size diagram · Wide" title="Open full-size diagram"><img alt="A collector validates incoming readings. Invalid records go to review, while valid records are converted and stored for analysis." src="../../images/804c7f5c97faf2f3dfd2.svg"></button>
+<button type="button" class="viewpic narrow" aria-label="Open full-size diagram · Narrow" title="Open full-size diagram"><img alt="A collector validates incoming readings. Invalid records go to review, while valid records are converted and stored for analysis." src="../../images/eaaec945dc1f62ca4773.svg"></button></figure>
+<div class="copy">
+<p>A pipeline receives reports, validates them and writes observations that can be compared over time. A single message can carry more than one quantity. Give each channel a stable identity and preserve its original unit and timestamp.</p>
+<p>Convert compatible units and time zones only after validation. Keep malformed records with the reason they failed. When importing incrementally, save the <a href="#s49">last processed position</a> with the accepted rows so a restart can resume consistently. A local <a href="#s16">SQLite database</a> can keep these records on one host. A shared database can serve several clients.</p>
+</div></section>

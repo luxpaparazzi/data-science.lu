@@ -1,0 +1,425 @@
+{
+  "highs": [
+    14,
+    16,
+    15,
+    20,
+    18,
+    17,
+    22,
+    19,
+    17,
+    21,
+    24,
+    18,
+    16,
+    23
+  ],
+  "windows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "default": 3,
+  "figure": {
+    "data": [
+      {
+        "line": {
+          "color": "#246898"
+        },
+        "mode": "lines+markers",
+        "name": "Daily high",
+        "x": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "y": [
+          14,
+          16,
+          15,
+          20,
+          18,
+          17,
+          22,
+          19,
+          17,
+          21,
+          24,
+          18,
+          16,
+          23
+        ],
+        "type": "scatter"
+      },
+      {
+        "line": {
+          "color": "#B7490B",
+          "dash": "dash",
+          "width": 3
+        },
+        "mode": "lines",
+        "name": "Moving average",
+        "x": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "y": [
+          15,
+          17,
+          17.666666666666668,
+          18.333333333333332,
+          19,
+          19.333333333333332,
+          19.333333333333332,
+          19,
+          20.666666666666668,
+          21,
+          19.333333333333332,
+          19
+        ],
+        "type": "scatter"
+      }
+    ],
+    "layout": {
+      "xaxis": {
+        "title": {
+          "text": "Day"
+        }
+      },
+      "yaxis": {
+        "title": {
+          "text": "Temperature (°C)"
+        }
+      },
+      "sliders": [
+        {
+          "active": 2,
+          "currentvalue": {
+            "prefix": "Days  "
+          },
+          "steps": [
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      14,
+                      16,
+                      15,
+                      20,
+                      18,
+                      17,
+                      22,
+                      19,
+                      17,
+                      21,
+                      24,
+                      18,
+                      16,
+                      23
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "1",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      15,
+                      15.5,
+                      17.5,
+                      19,
+                      17.5,
+                      19.5,
+                      20.5,
+                      18,
+                      19,
+                      22.5,
+                      21,
+                      17,
+                      19.5
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "2",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      15,
+                      17,
+                      17.666666666666668,
+                      18.333333333333332,
+                      19,
+                      19.333333333333332,
+                      19.333333333333332,
+                      19,
+                      20.666666666666668,
+                      21,
+                      19.333333333333332,
+                      19
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "3",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      16.25,
+                      17.25,
+                      17.5,
+                      19.25,
+                      19,
+                      18.75,
+                      19.75,
+                      20.25,
+                      20,
+                      19.75,
+                      20.25
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "4",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      16.6,
+                      17.2,
+                      18.4,
+                      19.2,
+                      18.6,
+                      19.2,
+                      20.6,
+                      19.8,
+                      19.2,
+                      20.4
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "5",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      6,
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      16.666666666666668,
+                      18,
+                      18.5,
+                      18.833333333333332,
+                      19,
+                      20,
+                      20.166666666666668,
+                      19.166666666666668,
+                      19.833333333333332
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "6",
+              "method": "restyle"
+            },
+            {
+              "args": [
+                {
+                  "x": [
+                    [
+                      7,
+                      8,
+                      9,
+                      10,
+                      11,
+                      12,
+                      13,
+                      14
+                    ]
+                  ],
+                  "y": [
+                    [
+                      17.428571428571427,
+                      18.142857142857142,
+                      18.285714285714285,
+                      19.142857142857142,
+                      19.714285714285715,
+                      19.714285714285715,
+                      19.571428571428573,
+                      19.714285714285715
+                    ]
+                  ]
+                },
+                [
+                  1
+                ]
+              ],
+              "label": "7",
+              "method": "restyle"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "listings": [
+    "from statistics import mean\nimport plotly.graph_objects as go\n\nhighs = [14, 16, 15, 20, 18, 17, 22, 19, 17, 21, 24, 18, 16, 23]\nwindows = range(1, 8)",
+    "def rolling_mean(days):\n    return [mean(highs[i-days:i])\n            for i in range(days, len(highs) + 1)]\n\ndef dates(days):\n    return list(range(days, len(highs) + 1))\n\nfig = go.Figure()\nfig.add_scatter(\n    x=dates(1), y=highs, name=\"Daily high\",\n    mode=\"lines+markers\",\n    line=dict(color=\"#246898\")\n)\nfig.add_scatter(\n    x=dates(3), y=rolling_mean(3),\n    name=\"Moving average\", mode=\"lines\",\n    line=dict(color=\"#B7490B\", dash=\"dash\", width=3)\n)\n\n# Prepare the coordinates for each slider position.\nsteps = []\nfor days in windows:\n    line = dict(x=[dates(days)], y=[rolling_mean(days)])\n    steps.append(dict(label=str(days), method=\"restyle\",\n                      args=[line, [1]]))\n\nfig.update_layout(\n    xaxis_title=\"Day\", yaxis_title=\"Temperature (°C)\",\n    sliders=[dict(active=2, steps=steps,\n                  currentvalue=dict(prefix=\"Days  \"))]\n)\nfig.show()",
+    "const script = document.createElement(\"script\");\nscript.src = \"https://cdn.plot.ly/plotly-basic-3.7.0.min.js\";\nawait new Promise((resolve, reject) => {\n  script.onload = resolve;\n  script.onerror = reject;\n  document.head.append(script);\n});\n\nconst chart = document.createElement(\"div\");\ndocument.body.append(chart);\n\nconst highs = [14, 16, 15, 20, 18, 17, 22, 19, 17, 21, 24, 18, 16, 23];\nconst dates = highs.map((_, i) => i + 1);\nconst windows = [1, 2, 3, 4, 5, 6, 7];",
+    "function averageLine(days) {\n  const x = dates.slice(days - 1);\n  const y = x.map(end => {\n    const values = highs.slice(end - days, end);\n    return values.reduce((a, b) => a + b, 0) / days;\n  });\n  return {x, y};\n}\n\nconst steps = windows.map(days => ({\n  label: String(days), method: \"skip\"\n}));\n\nawait Plotly.newPlot(chart, [\n  {\n    x: dates, y: highs, name: \"Daily high\",\n    mode: \"lines+markers\",\n    line: {color: \"#246898\"}\n  },\n  {\n    ...averageLine(3), name: \"Moving average\",\n    mode: \"lines\",\n    line: {color: \"#B7490B\", dash: \"dash\", width: 3}\n  }\n], {\n  xaxis: {title: {text: \"Day\"}},\n  yaxis: {title: {text: \"Temperature (°C)\"}},\n  sliders: [{active: 2, steps,\n             currentvalue: {prefix: \"Days  \"}}]\n});\n\nchart.on(\"plotly_sliderchange\", event => {\n  const days = Number(event.step.label);\n  const {x, y} = averageLine(days);\n  Plotly.restyle(chart, {x: [x], y: [y]}, [1]);\n});"
+  ]
+}

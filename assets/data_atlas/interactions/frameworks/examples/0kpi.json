@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "lang": "html",
+      "name": "index.html",
+      "setup": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Differdange population</title>\n<link rel=\"stylesheet\" href=\"./node_modules/bootstrap/dist/css/bootstrap.min.css\">",
+      "source": "<section class=\"card border-primary\">\n  <div class=\"card-body\">\n    <div class=\"text-secondary\">Differdange · 2025</div>\n    <strong class=\"fs-3 text-primary\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>"
+    }
+  ],
+  "output": "<section class=\"card border-primary\">\n  <div class=\"card-body\">\n    <div class=\"text-secondary\">Differdange · 2025</div>\n    <strong class=\"fs-3 text-primary\">30,789 residents</strong>\n    <div>+5,984 since 2016</div>\n  </div>\n</section>",
+  "install": "npm install bootstrap@5.3.3",
+  "note": "card-body pads the panel. fs-3 enlarges the figure and text-primary colours it.",
+  "styles": {
+    "sheet": "bootstrap.min.css",
+    "illustration": ".card-body {\n  padding: 1rem;\n}\n\n.text-primary {\n  color: #0d6efd;\n}"
+  }
+}

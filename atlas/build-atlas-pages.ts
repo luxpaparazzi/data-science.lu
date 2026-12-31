@@ -11,6 +11,7 @@ import { referenceLanguagesFor } from "./runtime/atlas-reference-links.js";
 import { atlasDisplayTitle } from "./catalog-topics.ts";
 import { publicAtlasCatalog } from "./public-atlas-catalog.js";
 import { CATALOGUE_PATH, CATALOGUE_PUBLIC_URL } from "./catalogue.js";
+import { composeInteractions, loadInteractionFragments } from "./atlas-interactions-compose.js";
 
 export function exampleTechnologies(
   sections: { id: string; technology?: string | null }[],
@@ -79,8 +80,21 @@ export async function buildAtlasPages(output: string, production = false) {
       new URL("./runtime/atlas-git-output.json", import.meta.url),
     ),
   );
-  const { catalog, unmatched } = mergeAtlasDeltas(source, deltas);
+  const { catalog: merged, unmatched } = mergeAtlasDeltas(source, deltas);
   if (unmatched.length) throw new Error("Atlas example deltas need review");
+  // Supplied interaction fragments are merged into section bodies before rendering, so static
+  // pages and client topic data share one composed catalogue.
+  const atlasRoot = new URL("../assets/data_atlas/", import.meta.url);
+  const fragments = await loadInteractionFragments(
+    merged,
+    (path: string) => Deno.readTextFile(new URL(path, atlasRoot)),
+  );
+  const { catalog, report: interactionReport } = composeInteractions(merged, fragments);
+  if (interactionReport.errors.length || interactionReport.unresolvedLinks.length) {
+    throw new Error(
+      `Atlas interactions need review:\n${[...interactionReport.errors, ...interactionReport.unresolvedLinks].join("\n")}`,
+    );
+  }
   const publicPages = new Map(atlasPages(publicAtlasCatalog(source)).map(
     (page: { id: string }) => [page.id, page],
   ));
@@ -400,6 +414,9 @@ export async function buildAtlasPages(output: string, production = false) {
     "./runtime/atlas-render-parts.js",
     "./runtime/atlas-reference-links.js",
     "./runtime/atlas-page.css",
+    "./runtime/atlas-interactions.js",
+    "./runtime/atlas-interactions.css",
+    "./runtime/atlas-roc-worker.js",
   ].map((file) => Deno.readTextFile(new URL(file, import.meta.url))));
   const versionBytes = new TextEncoder().encode(JSON.stringify([
     source,
@@ -557,6 +574,7 @@ ${metadata}\n${sitePaths(bootstrap)}\n<link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="${assetBase}atlas-page-reader.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/atlas-page.css?v=${assetVersion}">
 <link rel="stylesheet" href="/assets/atlas-example-styles.css?v=${assetVersion}" data-atlas-example-styles>
+<link rel="stylesheet" href="/assets/atlas-interactions.css?v=${assetVersion}">
 </head><body class="nav-fixed data-atlas-page quarto-light">
 ${sitePaths(siteHeader)}
 ${

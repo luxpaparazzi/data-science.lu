@@ -118,15 +118,18 @@ export function renderAtlasNavigation(data, activeId, prototypeIds, query = "", 
         if (pageBased) {
           const landingUrl = prototypeIds.has(group.landing) ? `/__atlas-prototype/${group.landing}/` : `/data-atlas/${group.landing}/`;
           const landingPage = all.find((page) => page.id === group.landing);
+          const landingSections = (landingPage?.sections || []).map((section) =>
+            `<a data-atlas-example data-nav-level="4" href="${escape(landingUrl)}#${escape(encodeURIComponent(section.anchor))}">${escape(section.title)}</a>`).join("");
           parts = cluster.children.map((child) => {
             const page = all.find((entry) => entry.id === child.id);
             if (!page || page.group !== group.landing) throw new Error(`Missing Tools page: ${child.id}`);
-            return shown.includes(page) ? item(page, child.label, "", 3) : "";
+            if (!shown.includes(page)) return "";
+            // Landing sections belong beneath the landing entry rather than after the last cluster page.
+            if (page.id !== group.landing || !landingSections) return item(page, child.label, "", 3);
+            const sectionsOpen = isOpen("groups", `tools-${group.landing}-sections`, activeId === group.landing);
+            return `<details data-tree-group="tools-${escape(group.landing)}-sections"${sectionsOpen ? " open" : ""}><summary data-nav-level="3">${item(page, child.label, "", 3)}</summary>${landingSections}</details>`;
           }).join("");
-          if (parts) {
-            parts += (landingPage?.sections || []).map((section) =>
-              `<a data-atlas-example data-nav-level="4" href="${escape(landingUrl)}#${escape(encodeURIComponent(section.anchor))}">${escape(section.title)}</a>`).join("");
-          }
+          if (parts && !cluster.children.some((child) => child.id === group.landing)) parts += landingSections;
         } else {
           parts = cluster.children.map((child) => {
             const member = memberOf(child);

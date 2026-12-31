@@ -866,6 +866,32 @@ for (const directory of ["templates", "website-changes", "quality-checks", "rele
     if (!(error instanceof Deno.errors.NotFound)) throw error;
   }
 }
+// Interaction fragments are composed at build time; reference scripts, offline runtimes and
+// inventories serve the supplier's review only. Controllers, configs, inputs, examples,
+// styles, images and licences remain public for the client.
+const interactionsRoot = "_site/assets/data_atlas/interactions";
+const interactionEntries: Deno.DirEntry[] = [];
+try {
+  for await (const entry of Deno.readDir(interactionsRoot)) interactionEntries.push(entry);
+} catch (error) {
+  if (!(error instanceof Deno.errors.NotFound)) throw error;
+}
+for (const unit of interactionEntries) {
+  const path = `${interactionsRoot}/${unit.name}`;
+  if (unit.isFile ? ["README.md", "index.mjs", "placements.csv", "placements.json"].includes(unit.name)
+    : unit.name === "runtime") {
+    await Deno.remove(path, { recursive: true });
+    continue;
+  }
+  if (!unit.isDirectory) continue;
+  for (const name of ["fragments", "reference"]) {
+    try {
+      await Deno.remove(`${path}/${name}`, { recursive: true });
+    } catch (error) {
+      if (!(error instanceof Deno.errors.NotFound)) throw error;
+    }
+  }
+}
 for (const path of [
   "AGENTS.md", "SITEBUILDER.md", "atlas-manifest.json", "changes-content.md", "changes-technical.md",
   "changes-git-messages.md", "version.txt", "editorial_checks.py", "metadata_release.py", "render_share.py",

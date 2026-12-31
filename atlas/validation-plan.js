@@ -24,6 +24,8 @@ export const BROWSER_ENGINES = ["chromium", "firefox"];
 
 // Ordered: the first matching pattern classifies a browser test. Every test must match one group.
 export const BROWSER_GROUPS = [
+  { name: "interactions", description: "Supplied v321 interactive experiences (ROC, Plotly, SQLRooms, Frameworks, Hugging Face, IoT)",
+    pattern: /supplied interaction/i },
   { name: "home", description: "Homepage, header, footer, About and Blog layout",
     pattern: /homepage|compact header|About and Blog|blog categories|global footer/i },
   { name: "demos", description: "Demos, studies and integrated catalogue applications",
@@ -69,6 +71,7 @@ const CHANGE_RULES = [
   [/^styles\.css$/, ["browser:home", "browser:navigation"]],
   [/^assets\/home-|^(fr\/|de\/)?index\.qmd$|^(about|blog)|^_translations\/(header|footer|analytics)/i, ["browser:home"]],
   [/^atlas\/runtime\/[^/]*shar/i, ["unit", "browser:sharing"]],
+  [/^atlas\/runtime\/atlas-(interactions|roc-worker)|^atlas\/(atlas-interactions-compose|sqlrooms-room-entry)|^assets\/data_atlas\/interactions\//, ["unit", "publication", "browser:interactions"]],
   [/^atlas\/runtime\/[^/]*(sql|duckdb|python|git|worker)/i, ["unit", "browser:execution"]],
   [/^atlas\/runtime\/[^/]*(example|split|editor)/i, ["unit", "browser:examples"]],
   [/^atlas\/runtime\//, ["unit", "browser:navigation", "browser:examples"]],

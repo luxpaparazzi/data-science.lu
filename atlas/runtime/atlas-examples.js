@@ -423,6 +423,9 @@
 
     return (root, findExample, built, sql) => root.querySelectorAll(".snippet").forEach((snippet) => {
       if (snippet.dataset.outputInstalled) return;
+      // Supplied interaction markup carries its own snippets, handled by atlas-interactions.js.
+      // Read-only supplier source panes (.readonly18) are not catalogue examples either.
+      if (snippet.closest("[data-atlas-interaction-part], .atlas-interaction-example, .readonly18")) return;
       const header = snippet.querySelector(".codehead");
       const code = snippet.querySelector(":scope > pre > code");
       const copy = header?.querySelector(".copycode");
@@ -491,6 +494,9 @@
         const interpretation = savedResult?.querySelector(":scope > .interpretation") ||
           snippet.querySelector(":scope > .interpretation") || snippet.nextElementSibling;
         if (example.interpretation && interpretation?.classList.contains("interpretation")) panel.append(interpretation);
+        // Supplied interaction controls belong to the result pane and must survive the saved-result swap.
+        const interaction = savedResult?.querySelector(":scope > .atlas-interaction-example");
+        if (interaction) panel.prepend(interaction);
         savedResult?.remove();
         browserEmbed?.remove();
         localSource?.remove();

@@ -122,6 +122,11 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
       "review/roc.html", "release-history/v320-verification.md"]) {
       await write(`_site/assets/data_atlas/${path}`, "private release file");
     }
+    for (const path of ["README.md", "index.mjs", "placements.csv", "placements.json", "runtime/offline.js",
+      "roc/fragments/roc.html", "roc/reference/08.js", "roc/controller.mjs", "roc/config.json",
+      "inputs/population.json", "frameworks/LICENSES.txt"]) {
+      await write(`_site/assets/data_atlas/interactions/${path}`, "interaction file");
+    }
     await write("assets/data_atlas/Demo-Luxembourg-Population/share-demo.mjs", "export const share = true;");
     await Deno.writeFile(`${root}/assets/data_atlas/Demo-Luxembourg-Population/worker.wasm`, new Uint8Array([0, 1, 255]));
     await write("assets/data_atlas/Demo-Luxembourg-Population/vendor/nested.js", "worker");
@@ -256,6 +261,15 @@ Deno.test("publishing preserves the reader and maps retired pages and sitemap en
     }).output();
     const result = await publish();
     if (!result.success) throw new Error(decoder.decode(result.stderr));
+    const interactionExists = (path: string) => Deno.stat(`${root}/_site/assets/data_atlas/interactions/${path}`)
+      .then(() => true, () => false);
+    for (const path of ["README.md", "index.mjs", "placements.csv", "placements.json", "runtime",
+      "roc/fragments", "roc/reference"]) {
+      if (await interactionExists(path)) throw new Error(`interactions/${path} must stay unpublished`);
+    }
+    for (const path of ["roc/controller.mjs", "roc/config.json", "inputs/population.json", "frameworks/LICENSES.txt"]) {
+      if (!await interactionExists(path)) throw new Error(`interactions/${path} must remain public`);
+    }
     const sourceDemoScript = await Deno.readTextFile(`${root}/assets/data_atlas/demos/self-service-bi/demo.js`);
     const publishedDemoScript = await Deno.readTextFile(`${root}/_site/assets/data_atlas/demos/self-service-bi/demo.js`);
     if (sourceDemoScript !== publishedDemoScript ||

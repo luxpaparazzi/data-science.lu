@@ -1,6 +1,15 @@
 {
   "private": true,
   "type": "module",
+  "scripts": {
+    "test:interactions": "node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts",
+    "test:atlas": "node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts atlas/atlas-frame_test.ts atlas/publish-atlas_test.ts atlas/build-atlas-pages_test.ts _translations/build-notebooks_test.ts",
+    "inspect:interactions": "set ATLAS_INTERACTION_DUMP=.atlas-dev/interactions&& set ATLAS_INTERACTION_REPORT=.atlas-dev/interaction-report.json&& node atlas/run-deno-tests.mjs atlas/atlas-interactions-compose_test.ts",
+    "test:node": "node --test atlas/atlas-sql_test.js atlas/atlas-shared-data_test.js",
+    "test:browser": "node --test atlas/browser-regression_test.js",
+    "test:supplier": "cd assets/data_atlas && python -B quality-checks/build-review.py --check && python -B quality-checks/verify-v320.py && node quality-checks/verify-interactions.mjs && python -B ../../atlas/run-supplier-browser-check.py",
+    "validate": "set ATLAS_VALIDATE_NO_GIT=1&& quarto run atlas/validate-site.ts --no-execute"
+  },
   "dependencies": {
     "highlight.js": "11.11.1",
     "pyodide": "0.27.7",
@@ -8,7 +17,12 @@
     "twitter-text": "3.1.0"
   },
   "devDependencies": {
+    "@sqlrooms/duckdb": "0.29.0",
+    "@sqlrooms/room-store": "0.29.0",
+    "apache-arrow": "17.0.0",
     "esbuild": "0.25.5",
-    "playwright": "1.57.0"
+    "playwright": "1.57.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

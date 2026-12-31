@@ -1477,6 +1477,7 @@ for (const [label, viewport] of [
     await withPage("chromium", viewport, async (page) => {
       const catalog = await readCatalogue();
       const pages = atlasPages(catalog);
+      let testedGroups = 0;
       for (const id of ["data_disciplines", "data_analytics_lifecycle", "probability_distribution_functions"]) {
         const topic = pages.find((item) => item.id === id);
         assert.ok(topic, `Missing catalogue topic ${id}`);
@@ -1498,15 +1499,22 @@ for (const [label, viewport] of [
           }
 
         }
-        const row = section.locator("[data-example-group] > summary").first();
-        await row.focus();
-        await row.press("Enter");
-        assert.equal(await row.locator("..").evaluate((element) => element.open), true, `${id}: keyboard disclosure`);
-        await row.press("Enter");
-        assert.equal(await row.locator("..").evaluate((element) => element.open), false, `${id}: keyboard collapse`);
+        const groupCount = (topic.example_boxes || []).reduce((sum, box) => sum + (box.groups?.length || 0), 0);
+        testedGroups += groupCount;
+        if (groupCount) {
+          const row = section.locator("[data-example-group] > summary").first();
+          await row.focus();
+          await row.press("Enter");
+          assert.equal(await row.locator("..").evaluate((element) => element.open), true, `${id}: keyboard disclosure`);
+          await row.press("Enter");
+          assert.equal(await row.locator("..").evaluate((element) => element.open), false, `${id}: keyboard collapse`);
+        } else {
+          assert.equal(await section.locator("[data-example-group]").count(), 0, `${id}: catalogue declares no example groups`);
+        }
         const overflow = await page.locator("#content").evaluate((content) => content.scrollWidth - content.clientWidth);
         assert.ok(overflow <= 2, `${id}: content overflows by ${overflow}px`);
       }
+      assert.ok(testedGroups > 0, "Acceptance topics must include catalogue example groups");
 
       const calcOwner = pages.find((entry) => entry.examples?.some((example) => example.id === "calc-1")).id;
       await open(page, `/data-atlas/${calcOwner}/#code-calc-1`);
@@ -2548,6 +2556,246 @@ for (const name of ["chromium", "firefox"]) {
       assert.match(await gate.innerText(), /MB/);
       assert.equal(await page.locator("#topic").getAttribute("href"), "/data-atlas/self_service_bi/#bi-huey");
       assert.ok(page.url().includes("tool=huey") && page.url().includes("dataset=11"));
+    });
+  });
+}
+
+// Supplied v321 interactions (assets/data_atlas/interactions/). Inventory and topics come from
+// placements.json and the catalogue, never from fixed counts.
+const ENGINE_REQUEST = /cdn\.plot\.ly|pyodide|@huggingface|transformers|duckdb|atlas-sqlrooms\.js|atlas-roc-worker\.js/i;
+
+async function interactionInventory() {
+  const placements = JSON.parse(await readFile("assets/data_atlas/interactions/placements.json", "utf8"));
+  const paths = new Map(atlasPages(await readCatalogue()).map((topic) => [topic.id, topic.share.url_path]));
+  const topics = new Map();
+  for (const placement of placements) {
+    if (!topics.has(placement.topic)) topics.set(placement.topic, []);
+    topics.get(placement.topic).push(placement.id);
+  }
+  return { placements, paths, topics };
+}
+
+async function openInteractionTopic(page, paths, topic) {
+  assert.ok(paths.has(topic), `${topic} must be a catalogue page`);
+  await open(page, paths.get(topic));
+  await page.waitForFunction((topic) =>
+    document.querySelector(`[data-atlas-topic="${topic}"]`)?.dataset.atlasInteractions === "ready",
+  topic, { timeout: 30000 });
+  return page.locator(`[data-atlas-topic="${topic}"]`);
+}
+
+async function reveal(locator) {
+  await locator.evaluate((element) => {
+    for (let details = element.closest("details"); details; details = details.parentElement?.closest("details")) {
+      details.open = true;
+    }
+  });
+  await locator.scrollIntoViewIfNeeded();
+}
+
+for (const name of ["chromium", "firefox"]) {
+  test(`${name}: every supplied interaction placement renders populated containers without loading engines`, async () => {
+    const { placements, paths, topics } = await interactionInventory();
+    assert.equal(new Set(placements.map((item) => item.id)).size, placements.length, "placement ids must be unique");
+    await withPage(name, { width: 1280, height: 900 }, async (page) => {
+      const engines = [];
+      const failedAssets = [];
+      page.on("request", (request) => { if (ENGINE_REQUEST.test(request.url())) engines.push(request.url()); });
+      // viewBox-only SVGs report naturalWidth 0 even when loaded, so judge assets by HTTP status.
+      page.on("response", (response) => {
+        if (response.url().includes("/interactions/") && response.status() >= 400) {
+          failedAssets.push(`${response.status()} ${response.url()}`);
+        }
+      });
+      page.on("requestfailed", (request) => {
+        if (request.url().includes("/interactions/")) failedAssets.push(`failed ${request.url()}`);
+      });
+      for (const [topic, ids] of topics) {
+        await openInteractionTopic(page, paths, topic);
+        const state = await page.evaluate(({ topic, ids }) => {
+          const section = document.querySelector(`[data-atlas-topic="${topic}"]`);
+          const parts = (id) => section.querySelectorAll(
+            `[data-atlas-interaction-part="${CSS.escape(id)}"], [data-atlas-interaction-example="${CSS.escape(id)}"]`);
+          return {
+            missing: ids.filter((id) => !parts(id).length),
+            notReady: ids.filter((id) => [...parts(id)].some((part) => !("atlasInteractionReady" in part.dataset))),
+            empty: [...section.querySelectorAll("div[data-local-id]")]
+              .filter((node) => !node.closest("[hidden]") && !node.children.length && !node.textContent.trim())
+              .map((node) => node.id),
+            errors: [...section.querySelectorAll(".atlas-interaction-error")].map((node) => node.textContent),
+            images: [...section.querySelectorAll('img[src*="/interactions/"]')]
+              .filter((image) => !/^\/assets\/data_atlas\/interactions\//.test(new URL(image.src).pathname))
+              .map((image) => image.src),
+          };
+        }, { topic, ids });
+        assert.deepEqual(state, { missing: [], notReady: [], empty: [], errors: [], images: [] }, topic);
+      }
+      assert.deepEqual(failedAssets, [], "every interaction asset must load");
+      assert.deepEqual(engines, [], "interaction engines must load only after an explicit request");
+    });
+  });
+
+  test(`${name}: supplied interaction calculations update and reset`, async () => {
+    const { paths } = await interactionInventory();
+    await withPage(name, { width: 1280, height: 900 }, async (page) => {
+      // ROC threshold: supplier reference values at 10% and 12%.
+      let section = await openInteractionTopic(page, paths, "classification_thresholds_roc");
+      const roc = section.locator('[data-atlas-interaction-example="classification_thresholds_roc--roc"]');
+      await reveal(roc);
+      const slider = roc.locator('input[type="range"]');
+      const numbers = roc.locator(".numbers");
+      assert.match(await numbers.innerText(), /Detected 9 of 12\b.*False alarms 40 of 88\b/);
+      assert.equal(await roc.locator(".sliderReset").isDisabled(), true);
+      await slider.fill("12");
+      assert.match(await numbers.innerText(), /Detected 5 of 12 \(41\.67%\) · False alarms 19 of 88 \(21\.59%\)/);
+      assert.match(await roc.locator(".take").innerText(), /Raising the threshold from 10% to 12% avoids 21 false alarms but misses 4 additional declines/);
+      assert.equal(await roc.locator("output").first().innerText(), "12%");
+      await roc.locator(".sliderReset").click();
+      assert.equal(await slider.inputValue(), "10");
+      assert.match(await numbers.innerText(), /Detected 9 of 12\b.*False alarms 40 of 88\b/);
+      assert.equal(await roc.locator(".sliderReset").isDisabled(), true);
+
+      // Smart Home & IoT route explorer and outage table.
+      section = await openInteractionTopic(page, paths, "smart_home_platforms");
+      const routes = section.locator("#smart_home_platforms--s5-iot-routes");
+      await reveal(routes);
+      const count = routes.locator("#smart_home_platforms--s5-iot-route-count");
+      const total = await routes.locator("button[data-route]").count();
+      await routes.locator("#smart_home_platforms--s5-iot-route-device").selectOption({ index: 1 });
+      const visible = await routes.locator("button[data-route]:visible").count();
+      assert.ok(visible > 0 && visible < total, "a device filter must narrow the routes");
+      assert.match(await count.innerText(), new RegExp(`\\b${visible}\\b`));
+      await routes.locator("#smart_home_platforms--s5-iot-route-reset").click();
+      assert.equal(await routes.locator("button[data-route]:visible").count(), total);
+      assert.match(await count.innerText(), new RegExp(`\\b${total}\\b`));
+      const outage = section.locator("#smart_home_platforms--s6-outage");
+      await reveal(outage);
+      const states = section.locator("#smart_home_platforms--s6-routeOutcome tbody tr td:nth-child(3)");
+      const before = await states.allInnerTexts();
+      await outage.locator("select").selectOption({ index: 1 });
+      const during = await states.allInnerTexts();
+      assert.notDeepEqual(during, before, "an outage must change some route states");
+      assert.ok(during.every((text) => ["Interrupted", "Available"].includes(text.trim())));
+      await outage.getByRole("button", { name: "Reset" }).click();
+      await page.waitForFunction((expected) => JSON.stringify([...document.querySelectorAll(
+        "#smart_home_platforms--s6-routeOutcome tbody tr td:nth-child(3)")].map((cell) => cell.innerText)) === expected,
+      JSON.stringify(before));
+      assert.equal(await section.locator("#smart_home_platforms--s6-condition").evaluate((select) => select.selectedIndex), 0);
+
+      // Storage planner defaults (supplier reference: 10 s, 180 B, 90 days).
+      section = await openInteractionTopic(page, paths, "iot_data_pipelines");
+      const planner = section.locator("#iot_data_pipelines--s19-planner");
+      await reveal(planner);
+      const plan = section.locator("#iot_data_pipelines--s19-planresult b");
+      assert.deepEqual(await plan.allInnerTexts(), ["86,600", "5.69 GB", "1.40 GB"]);
+      await planner.locator("#iot_data_pipelines--s19-plan0").selectOption({ index: 0 });
+      assert.notDeepEqual(await plan.allInnerTexts(), ["86,600", "5.69 GB", "1.40 GB"]);
+      await planner.getByRole("button", { name: "Reset" }).click();
+      await page.waitForFunction(() => document.querySelector("#iot_data_pipelines--s19-planresult b")?.textContent === "86,600");
+
+      // Hugging Face memory meters and hosting bill.
+      section = await openInteractionTopic(page, paths, "hf_local");
+      const meters = section.locator("#hf_local--local-weights .meter span");
+      assert.deepEqual(await meters.evaluateAll((spans) => spans.map((span) => span.style.width)), ["100%", "50%", "25%"]);
+      section = await openInteractionTopic(page, paths, "hf_hosting");
+      const bill = section.locator("#hf_hosting--hosting-bill");
+      await reveal(bill);
+      assert.match(await bill.innerText(), /\$\d+\.\d\d/);
+      await section.locator("#hf_hosting--hosting-minutes").fill("99999999");
+      assert.doesNotMatch(await bill.innerText(), /\$/);
+      await section.locator("#hf_hosting--hosting-minutes").locator("xpath=ancestor::*[contains(@class,'controls')][1]")
+        .locator(".reset").click();
+      assert.equal(await section.locator("#hf_hosting--hosting-minutes").inputValue(), "1800");
+      assert.match(await bill.innerText(), /\$\d+\.\d\d/);
+
+      // Frameworks: generated tables replace static copies; the lab switches views and resets.
+      section = await openInteractionTopic(page, paths, "ui_chart_tools");
+      const grid = section.locator("#ui_chart_tools--compare-grid");
+      assert.ok(await grid.locator("tbody tr").count() > 0);
+      assert.equal(await section.locator('[data-atlas-static-replaced="ui_chart_tools--compare-grid"]').isHidden(), true);
+      await reveal(grid);
+      await grid.locator("button.pick").nth(2).click();
+      await page.waitForURL(/\/data-atlas\/report_components\//);
+      await page.waitForFunction(() => document.querySelector("#report_components--examples-pairs")?.dataset.rendered === "column",
+        null, { timeout: 30000 });
+      const pairs = page.locator("#report_components--examples-pairs");
+      const frames = pairs.locator("section.atlas-framework iframe");
+      assert.ok(await frames.count() > 0);
+      assert.ok((await frames.evaluateAll((items) => items.map((item) => item.srcdoc.length))).every((size) => size > 0));
+      assert.ok(await page.locator("#report_components--examples-effects:visible tbody tr").count() > 0,
+        "the framework effects table fills when the examples render");
+      assert.equal(await page.locator("#report_components--examples-installs").isVisible(), true,
+        "the framework install commands appear when the examples render");
+      await page.locator("#report_components--examples-visual").selectOption("kpi");
+      await page.waitForFunction(() => document.querySelector("#report_components--examples-pairs").dataset.rendered === "kpi");
+      await page.locator("#report_components--examples-gallery").click();
+      assert.match(await pairs.getAttribute("class"), /\bgrid\b/);
+      await page.locator("#report_components--examples-reset").click();
+      await page.waitForFunction(() => {
+        const pairs = document.querySelector("#report_components--examples-pairs");
+        return pairs.dataset.rendered === "layout" && !pairs.classList.contains("grid");
+      });
+    });
+  });
+
+  test(`${name}: supplied interaction engines load on explicit request`, { timeout: 600000 }, async () => {
+    const { paths } = await interactionInventory();
+    await withPage(name, { width: 1280, height: 900 }, async (page) => {
+      // Plotly: both the Python-precomputed and the JavaScript-recalculated charts.
+      let section = await openInteractionTopic(page, paths, "javascript_chart_libraries");
+      for (const index of [0, 1]) {
+        const result = section.locator(`#javascript_chart_libraries--plotly-chart${index}`).locator("xpath=..");
+        await reveal(result);
+        await result.getByRole("button", { name: /Load interactive .* chart/ }).click();
+        await result.locator(".main-svg").first().waitFor({ timeout: 120000 });
+        assert.match(await result.locator(".num").innerText(), /3-day average/);
+        assert.equal(await page.locator(`#javascript_chart_libraries--plotly-chart${index}`)
+          .evaluate((chart) => chart.data[1].y[0]), 15);
+      }
+
+      // ROC: Python redraw runs in a Pyodide module worker.
+      section = await openInteractionTopic(page, paths, "classification_thresholds_roc");
+      const roc = section.locator('[data-atlas-interaction-example="classification_thresholds_roc--roc"]');
+      await reveal(roc);
+      await roc.getByRole("button", { name: /Redraw the curve with Python/ }).click();
+      await roc.locator(".atlas-interaction-status").getByText("Ran in Python (Pyodide).").waitFor({ timeout: 300000 });
+      await roc.locator(".atlas-roc-chart .main-svg").first().waitFor();
+
+      // SQLRooms: the React workspace over DuckDB-Wasm, then Close restores the saved result.
+      section = await openInteractionTopic(page, paths, "sqlrooms");
+      // The workspace sits in a closed catalogue fold; role queries skip closed folds, so open it first.
+      const pane = section.locator('.unit19[data-runtime="sql"] .right16');
+      await reveal(pane);
+      assert.equal(await section.locator('.unit19[data-runtime="sql"] .file16 .toolbar')
+        .getByRole("button", { name: "Copy" }).count(), 1, "the read-only SQLRooms source needs one Copy button");
+      const start = pane.getByRole("button", { name: /Start live workspace/ });
+      await start.click();
+      const room = section.locator(".atlas-sqlrooms-mount");
+      await page.waitForFunction(() => /318/.test(document.querySelector(".atlas-sqlrooms-mount")?.textContent || ""),
+        null, { timeout: 300000 });
+      assert.match(await room.innerText(), /17/);
+      await section.getByRole("button", { name: "Close workspace" }).click();
+      assert.equal(await room.count(), 0);
+      assert.equal(await section.locator(".right16 .media19").isVisible(), true);
+    });
+  });
+
+  test(`${name}: supplied interaction layouts fit a phone screen`, async () => {
+    const { paths } = await interactionInventory();
+    await withPage(name, { width: 390, height: 844 }, async (page) => {
+      for (const topic of ["smart_home_platforms", "report_components", "hf_hosting", "classification_thresholds_roc", "sqlrooms"]) {
+        await openInteractionTopic(page, paths, topic);
+        const overflow = await page.evaluate((topic) => {
+          const section = document.querySelector(`[data-atlas-topic="${topic}"]`);
+          for (const details of section.querySelectorAll("details")) details.open = true;
+          return [...section.querySelectorAll("[data-atlas-interaction-part], .atlas-interaction-example")]
+            .filter((part) => {
+              const box = part.getBoundingClientRect();
+              return box.width && (box.left < -1 || box.right > innerWidth + 1);
+            }).map((part) => `${part.id || part.dataset.atlasInteractionExample}: ${Math.round(part.getBoundingClientRect().right)}`);
+        }, topic);
+        assert.deepEqual(overflow, [], `${topic} interactions must fit ${390}px`);
+      }
     });
   });
 }

@@ -58,6 +58,7 @@ project:
     - assets/data_atlas/demos/luxembourg-population.html
     - assets/data_atlas/duckdb
     - assets/data_atlas/fundamentals-graphs
+    - assets/data_atlas/interactions
     - assets/data_atlas/machine-learning-graphs
     - assets/data_atlas/plot-gallery
     - assets/data_atlas/png
@@ -94,6 +95,8 @@ project:
     - "!assets/data_atlas/"
     - "!atlas/"
     - "!archive/"
+    # Owner-maintained drafts outside the website.
+    - "!tutorials/"
     - "!demos/luxembourg-population/"
     - "!demos/luxembourg-population-ds-ml/"
     - "!fr/demos/luxembourg-population/"

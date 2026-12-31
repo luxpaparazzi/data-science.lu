@@ -264,6 +264,23 @@ Deno.test("every catalogue Tools cluster child has one labelled sidebar home", a
   }
 });
 
+Deno.test("page-based Tools clusters nest landing sections beneath the landing entry", () => {
+  const navigation = {
+    tools_navigation: [{ label: "Cluster", landing: "hub", children: [{ id: "hub", label: "Hub" }, { id: "leaf", label: "Leaf" }] }],
+    chapters: [{ id: "tools", landing: "tools-overview", show_groups: true, groups: [{ landing: "hub", name: "Hub" }] }],
+    pages: [
+      { id: "tools-overview", name: "Tools", chapter: "tools" },
+      { id: "hub", name: "Hub", chapter: "tools", group: "hub", sections: [{ anchor: "part", title: "Part" }] },
+      { id: "leaf", name: "Leaf", chapter: "tools", group: "hub" },
+    ],
+  };
+  const html = renderAtlasNavigation(navigation, "hub", new Set());
+  const nested = html.match(/<details data-tree-group="tools-hub-sections" open><summary data-nav-level="3"><a[^>]*data-nav-id="hub"[^>]*>Hub<\/a><\/summary><a[^>]*data-nav-level="4"[^>]*href="\/data-atlas\/hub\/#part">Part<\/a><\/details>/);
+  if (!nested || html.indexOf('data-nav-id="leaf"') < html.indexOf("#part")) {
+    throw new Error(`Landing sections must be nested under the landing entry: ${html}`);
+  }
+});
+
 Deno.test("Atlas display preferences update matching disclosures and remain saved", async () => {
   const source = await Deno.readTextFile("atlas/atlas-page.js");
   const body = source.match(/choices\.addEventListener\("change", \(event\) => \{([\s\S]*?)\n\}\);/)?.[1];

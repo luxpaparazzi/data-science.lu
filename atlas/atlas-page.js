@@ -6,6 +6,7 @@ import { initializeExperiments, initializeIntegratedArticleControls, initializeS
 import { enableProjectTabs, initializeProjectStages, showProjectStage } from "/assets/atlas-project-tabs.js";
 import { installBenchmarks } from "/assets/atlas-benchmark.js";
 import { initializeAtlasGallery } from "/assets/atlas-gallery.js";
+import { initializeInteractions } from "/assets/atlas-interactions.js";
 
 const sharedData = /*ATLAS_SHARED_DATA*/ null;
 if (!sharedData) throw new Error("Missing built Atlas navigation data");
@@ -451,6 +452,7 @@ function decorateTopic(index, section) {
   initializeIntegratedArticleControls(section, topics[index]);
   topicInitializations.set(index, initializeTopic(index, section));
   installBenchmarks(section, config.browserLoadPolicy);
+  initializeInteractions(section);
   initializeAtlasGallery(section.querySelector("atlas-plot-gallery"), galleryPages,
     new URLSearchParams(location.search).get("plot"));
   sectionHeights.set(section, section.getBoundingClientRect().height);

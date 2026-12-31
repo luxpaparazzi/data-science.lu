@@ -1,0 +1,517 @@
+/* Production styles for the supplier's reusable Atlas interactions (atlas-interactions.js).
+   Ids are scoped per placement, so rules target data-local-id and unit attributes instead. */
+.atlas-interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+}
+:is(.atlas-interaction-load, .atlas-interaction-reset, .atlas-interaction-copy) {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--navy-teal, #006e68);
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--navy-ink, #0d2c44);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.atlas-interaction-load {
+  background: var(--navy-teal, #006e68);
+  color: #fff;
+}
+:is(.atlas-interaction-load, .atlas-interaction-reset):disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+:is(.atlas-interaction-load, .atlas-interaction-reset, .atlas-interaction-copy):focus-visible {
+  outline: 3px solid var(--navy-mint, #71e1cf);
+  outline-offset: 2px;
+}
+.unit19 .file16 .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.atlas-interaction-status {
+  margin: 0.35rem 0;
+  font-size: 0.88rem;
+  color: var(--navy-muted, #39576a);
+  white-space: pre-line;
+}
+.atlas-interaction-error {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 0.25rem solid #b3261e;
+  background: #fdf1f0;
+  color: #6b1712;
+  font-size: 0.9rem;
+}
+.atlas-interaction-copybuffer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-atlas-static-replaced][hidden] {
+  display: none !important;
+}
+
+/* Shared controls in interaction markup. Only composed elements carry data-local-id. */
+:is(select, input:not([type="range"], [type="checkbox"], [type="radio"]), textarea)[data-local-id] {
+  max-width: 100%;
+  min-height: 2.4rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #728e9e;
+  border-radius: 0.32rem;
+  background: #fff;
+  color: var(--navy-ink, #0d2c44);
+  font: inherit;
+  box-sizing: border-box;
+}
+textarea[data-local-id] {
+  width: 100%;
+  min-height: 5rem;
+}
+:is(.controls, form):has([data-local-id]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 0.75rem;
+}
+:is(.controls, form):has([data-local-id]) label {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 11rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+:is(.controls, form, .trial):has([data-local-id]) button {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #aac3c9;
+  border-radius: 0.32rem;
+  background: #fff;
+  color: #114459;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+:is(.controls, form, .trial):has([data-local-id]) button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.trial:has([data-local-id]) output,
+:is(output, p)[role="status"][data-local-id] {
+  display: block;
+  white-space: pre-line;
+  font-variant-numeric: tabular-nums;
+}
+.trial:has([data-local-id]) {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.6rem 0;
+}
+
+/* Hugging Face memory meters */
+[data-local-id="weights"] .meter {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, auto) 1fr minmax(4.5rem, auto);
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.6rem 0;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-local-id="weights"] .meter > div {
+  height: 1.45rem;
+  overflow: hidden;
+  border-radius: 0.28rem;
+  background: #e5edf1;
+}
+[data-local-id="weights"] .meter span {
+  display: block;
+  height: 100%;
+  background: var(--meter, #216095);
+}
+[data-local-id="weights"] .meter.c2 span { --meter: #00756e; }
+[data-local-id="weights"] .meter.c3 span { --meter: #6a4fa3; }
+[data-local-id="weights"] .meter strong { text-align: right; }
+@media (max-width: 30rem) {
+  [data-local-id="weights"] .meter { grid-template-columns: 1fr auto; }
+  [data-local-id="weights"] .meter > div { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ROC threshold */
+.atlas-interaction-example .plotFrame .control {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0 0 0.4rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.38rem;
+  background: #edf6f6;
+}
+.atlas-interaction-example .plotFrame .control input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.atlas-interaction-example .sliderReset {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid #aac3c9;
+  border-radius: 0.3rem;
+  background: #fff;
+  color: #114459;
+  font: inherit;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.atlas-interaction-example .sliderReset:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.atlas-interaction-example .screen picture,
+.atlas-interaction-example .screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-interaction-example .screen[data-stale="true"] {
+  opacity: 0.55;
+}
+.atlas-interaction-example .screen[data-stale="true"]::after {
+  content: "Saved chart at 10%. Redraw with Python to update it.";
+  display: block;
+  font-size: 0.82rem;
+  color: var(--navy-muted, #39576a);
+}
+.atlas-roc-chart {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 18rem;
+}
+.atlas-interaction-example .reading .numbers {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* Plotly comparison */
+.chart[data-local-id^="chart"] {
+  width: 100%;
+  min-height: 22rem;
+}
+.result .slider-container:focus-visible {
+  outline: 3px solid var(--navy-mint, #71e1cf);
+}
+
+/* SQLRooms */
+.atlas-sqlrooms-room {
+  min-height: 20rem;
+  margin: 0.5rem 0;
+  overflow: auto;
+}
+.unit19 .media19 img,
+.unit19 .media19 iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.unit19 .why19 {
+  font-size: 0.9rem;
+}
+
+/* Smart Home & IoT: diagrams, routes, outage, planner, history, tariff */
+button.viewpic {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+button.viewpic img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button.viewpic:focus-visible {
+  outline: 3px solid var(--navy-mint, #71e1cf);
+  outline-offset: 2px;
+}
+.atlas-lightbox {
+  width: max(70rem, 87vw);
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+}
+.atlas-lightbox[data-shape="narrow"] {
+  width: min(37rem, 87vw);
+}
+.atlas-lightbox::backdrop {
+  background: rgb(13 44 68 / 0.75);
+}
+.atlas-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-lightbox-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  min-height: 2.4rem;
+  margin: 0 0 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--navy-border, #c2d5df);
+  border-radius: 0.32rem;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+[data-local-id="iot-routes"] .rt-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.45rem 0.7rem;
+  margin: 0.85rem 0 0.45rem;
+}
+[data-local-id="iot-routes"] table {
+  width: 100%;
+  margin: 0;
+  border-spacing: 0.25rem;
+  table-layout: fixed;
+  font-size: 0.87rem;
+  line-height: 1.35;
+}
+[data-local-id="iot-routes"] :is(th, td) {
+  padding: 0;
+  border: 0;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+[data-local-id="iot-routes"] th {
+  padding: 0.4rem;
+  border-radius: 0.2rem;
+  background: #e6eff6;
+  font-weight: 650;
+}
+[data-local-id="iot-routes"] table button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 3.05rem;
+  padding: 0.38rem 0.25rem;
+  border: 1px solid #a6d3cf;
+  border-radius: 0.25rem;
+  background: #e4f4f1;
+  color: #075650;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+[data-local-id="iot-routes"] table .rt-check { background: #fff2da; border-color: #e4c28a; color: #714007; }
+[data-local-id="iot-routes"] table .rt-bridge { background: #f2f3f6; border-color: #c3ced4; color: #344e62; }
+[data-local-id="iot-routes"] table button:hover { border-color: #15394f; text-decoration: underline; }
+[data-local-id="iot-routes"] table button[aria-expanded="true"] { background: #15394f; border-color: #15394f; color: #fff; }
+[data-local-id="iot-routes"] table button span { display: none; }
+[data-local-id="iot-routes"] .rt-notes td {
+  padding: 0.7rem 0.85rem;
+  border-left: 0.23rem solid #067669;
+  background: #fff;
+  line-height: 1.5;
+}
+[data-local-id="iot-routes"] .rt-notes dl {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.3fr;
+  gap: 0.85rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+[data-local-id="iot-routes"] .rt-notes dt { font-weight: 680; }
+[data-local-id="iot-routes"] .rt-notes dd { margin: 0.12rem 0 0; }
+[data-local-id="iot-routes"] [hidden] { display: none !important; }
+@media (max-width: 46rem) {
+  [data-local-id="iot-routes"] :is(table, tbody, .rt-notes, .rt-notes td) { display: block; }
+  [data-local-id="iot-routes"] thead { display: none; }
+  [data-local-id="iot-routes"] .rt-values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.7rem, 100%), 1fr));
+    gap: 0.34rem;
+    margin: 0.5rem 0 0.36rem;
+  }
+  [data-local-id="iot-routes"] .rt-values th { grid-column: 1 / -1; }
+  [data-local-id="iot-routes"] .rt-values td { display: flex; }
+  [data-local-id="iot-routes"] table button span {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.81rem;
+    font-weight: 400;
+  }
+  [data-local-id="iot-routes"] .rt-notes dl { display: block; }
+  [data-local-id="iot-routes"] .rt-notes dt { margin-top: 0.55rem; }
+}
+.atlas-state-available { color: #075650; font-weight: 650; }
+.atlas-state-interrupted { color: #8a1c14; font-weight: 650; }
+[data-local-id="planresult"] b,
+[data-local-id="querypath"] {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+[data-local-id="reply"] .scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Frameworks: generated tables, formula recap and the comparison lab */
+:is([data-local-id="grid"], [data-local-id="adoption"], [data-local-id="reports"], [data-local-id="effects"]) table {
+  width: 100%;
+}
+[data-local-id="grid"] button.pick {
+  min-height: 2.2rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--navy-teal, #006e68);
+  border-radius: 0.3rem;
+  background: #fff;
+  color: var(--navy-teal, #006e68);
+  font: inherit;
+  cursor: pointer;
+}
+[data-local-id="equations"] .atlas-formula {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.5rem 0;
+}
+[data-local-id="equations"] .atlas-formula a { font-weight: 650; }
+[data-local-id="lab"] .modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+[data-local-id="lab"] .modes button[aria-pressed="true"],
+[data-local-id="lab"] button[aria-pressed="true"] {
+  background: var(--navy-night, #163b54);
+  border-color: var(--navy-night, #163b54);
+  color: #fff;
+}
+[data-local-id="lab"].expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: auto;
+  padding: 0 0.7rem 1.5rem;
+  background: #fff;
+}
+[data-local-id="pairs"] {
+  --box: 18rem;
+}
+[data-local-id="pairs"][aria-busy="true"] {
+  opacity: 0.6;
+}
+[data-local-id="pairs"] .atlas-framework .top h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1rem;
+}
+[data-local-id="pairs"] .atlasSplit {
+  margin: 0.35rem 0;
+}
+[data-local-id="pairs"] .atlasSplit:not([data-full]) .splitBody:not([hidden]) {
+  height: var(--box);
+}
+[data-local-id="pairs"] .atlasSplit[data-vertical]:not([data-full]):not([data-only]) .splitBody:not([hidden]) {
+  height: calc(var(--box) * 2 + 1rem);
+}
+[data-local-id="pairs"] iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: var(--box);
+  border: 0;
+  background: #fff;
+}
+[data-local-id="pairs"] .atlasSplit[data-full] iframe {
+  height: 100%;
+}
+[data-local-id="pairs"].grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0.25rem 0.75rem;
+}
+[data-local-id="pairs"].grid :is(.paneCode, .splitControls, .splitGrip) {
+  display: none !important;
+}
+[data-local-id="pairs"].grid .paneOutput {
+  display: block !important;
+  height: 100%;
+  overflow: auto;
+}
+[data-local-id="pairs"].grid .atlasSplit .splitBody:not([hidden]) {
+  display: block !important;
+  height: var(--box) !important;
+}
+:is([data-local-id="pairs"], [data-local-id="installs"], [data-local-id="themeFile"]) .sourceHead {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
+  background: #343632;
+  color: #f4f4f0;
+  font-size: 0.86rem;
+}
+:is([data-local-id="pairs"], [data-local-id="installs"], [data-local-id="themeFile"]) .sourceHead strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:is([data-local-id="pairs"], [data-local-id="installs"], [data-local-id="themeFile"]) .sourceHead .filename {
+  margin-left: auto;
+  opacity: 0.85;
+}
+:is([data-local-id="pairs"], [data-local-id="installs"], [data-local-id="themeFile"]) .sourceHead button {
+  min-height: 2rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid #8c8f86;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+:is([data-local-id="pairs"], [data-local-id="installs"], [data-local-id="themeFile"]) pre {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  overflow: auto;
+  background: #272822;
+  color: #f8f8f2;
+  font-size: 0.82rem;
+  white-space: pre;
+}
+[data-local-id="pairs"] .fileStatus {
+  padding: 0.75rem;
+  font-size: 0.88rem;
+}
+[data-local-id="facts"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-local-id="licenses"] {
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.78rem;
+}

@@ -152,6 +152,17 @@ _site\assets\data_atlas\atlas-content.json for the integrated reader and the
 plot gallery. Interactive explorers use site-owned controller and stylesheet
 sources, published at their existing assets\data_atlas URLs.
 
+Since Atlas v321 (schema 56) the supplier also ships reusable interactive
+experiences under assets\data_atlas\interactions\ (ROC, Plotly, SQLRooms,
+Frameworks, Hugging Face, Smart Home & IoT). The catalogue's
+interaction_placements list says where each one appears. During the build
+atlas\atlas-interactions-compose.js inserts each placement's markup into its
+topic; in the browser atlas\runtime\atlas-interactions.js connects the
+supplied controllers. Heavy engines (Plotly.js, Pyodide, SQLRooms/DuckDB-Wasm,
+Hugging Face models) load only when the reader presses the matching button.
+The supplied fragments, reference results and placement lists are build
+inputs and are not published.
+
 Consequently, simply replacing the published JSON can leave generated pages,
 navigation, search, sharing previews or metadata out of sync. Build and deploy
 the matching site and assets together. Supplied metadata remains the source for

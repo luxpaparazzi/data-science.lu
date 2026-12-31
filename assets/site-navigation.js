@@ -250,6 +250,8 @@
         "python-overview": "python-overview",
         "sql-overview": "sql-overview",
         javascript_visualisation: "javascript_visualisation",
+        visualisation_frameworks: "visualisation_frameworks",
+        hf_ecosystem: "hf_ecosystem",
         devops_overview: "git-overview",
         portable_applications: "portable_applications",
         flow_maps: "flow_maps",

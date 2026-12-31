@@ -1,5 +1,17 @@
 # Data-Science.lu · Data Atlas editorial manual
 
+## Release identity and ownership
+
+Before creating a package, read the current project instructions and latest release manuals. Check the workspace, saved archives, pending packages and release history for the requested number and newer versions. Repeat immediately before delivery. Record the baseline, schema, catalogue size, archive digest and intended precedence. If the number is taken, stop, identify the existing package and explain what would be displaced. Obtain the owner's explicit decision. Use a fresh number by default. Never silently replace a package, reuse a number or rely on an automatically suffixed filename. A same-number correction is exceptional and requires a serious defect, explicit owner approval, preserved original bytes, documented impact and both digests. A parallel release requires a three-way comparison with the common baseline and preservation of both histories.
+
+Keep a compact, byte-identical copy of the preceding comparison catalogue under release-history. Test the supplied comparison command without an external ZIP. Validate the strict manifest from a clean extraction before host modifications. Distinguish archive differences from host edits and report their exact paths. Keep the supplied baseline out of search, publication and deployment.
+
+Browser eligibility belongs to each example. Test Setup, required files and output in the intended runtime. A hardware topic alone does not make an embedded calculation local-only. Preserve labelled saved output for genuine dependencies. Never replace a live request with an unlabelled simulation. Test optional chart_data, model_check and clinic_actions in the rendered disclosure. Reject accidental null prefixes in prose without removing valid Python None values.
+
+Check every navigation level before delivery. A child must not repeat its parent’s label after normalising case, spaces and punctuation. Sibling labels and search destinations must be unique within their context. A group may open its first page and still list it under a distinct, useful title. Prefer Introduction when the group and article have the same title. Keep article titles and stable URLs intact. Highlight the child alone. Use a single active destination and avoid repeated breadcrumb labels. Check every supported locale.
+
+Use navigation_group_overview on a chapter at a category boundary to resolve a root page by ID. Use include_landing_in_list when a landing doubles as the first named topic. Keep every tools_navigation child at the declared depth. Attach each section with a menu_title and anchor to its owner. Search should return each matching page or fragment once, without inferred parents. Compare the rendered header, sidebar, search, breadcrumbs and reading order. Test direct links, keyboard, back and forward, narrow screens and orientation changes. Run python -B quality-checks/verify-navigation.py --browser for changes affecting these paths.
+
 ## Connected topics · v325
 
 The catalogue is the editorial source. A preview is an ordered selection of canonical topics. Keep a single route per subject, preserve existing fragments and map preview keys, including example and figure anchors, to the canonical destination. Preserve specialist subpages when a comparison spans several of them. A menu move never retires a public URL. Use the same calendar date for all projections of one editorial decision. Check the original creation date and actual publication status separately.

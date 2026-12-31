@@ -116,7 +116,8 @@ def catalogue(data, nodes):
                 require(r[field] in known, f"Unresolved {field} {r[field]}")
                 links += 1
         for field in ("study_links", "related", "further_links", "map_links", "related_demos"):
-            if field == "related" and r is data["interaction_units"]["iot"]["config"]["ui"]:
+            if field == "related" and (r is data["interaction_units"]["iot"]["config"]["ui"] or
+                                       r is data["connected_chapters"]["interaction"]["config"]["ui"]):
                 continue  # Localised heading, not a list of topic IDs.
             for ref in r.get(field, []):
                 require(ref in known, f"Unresolved {field} {ref}")
@@ -158,8 +159,15 @@ def artwork(nodes):
                 local(ref, path.parent)
 
     figures = [r for r in nodes if isinstance(r.get("portrait"), dict) and r.get("path")]
+    # The connected preview reuses artwork records without duplicating dimensions.
+    originals = {f["path"]: f for f in figures if "width" in f and "height" in f}
     total = 0
     for fig in figures:
+        if "width" not in fig:
+            source = originals[fig["path"]]
+            require(fig["portrait"] == source["portrait"], f"Different portrait for {fig['path']}")
+            require(fig.get("hotspots", source.get("hotspots")) == source.get("hotspots"), f"Different map for {fig['path']}")
+            fig = source
         expected = set(fig.get("map_links", []))
         for art in (fig, fig["portrait"]):
             path = local(art["path"])

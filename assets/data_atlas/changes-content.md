@@ -1,8 +1,16 @@
 # Data Atlas editorial changes
 
-## v325 · 31.12.2026
+## v326 · 31.12.2026
+
+The 45 connected subjects and all 294 reading destinations retain their canonical routes. Introduction & History, Example Projects and the Data Disciplines overview now follow the same order in the reader and menus. Browser analytics exposes both articles. Raspberry Pi remains in Hardware. Removed stray text in the Smart Home recap. Three examples now support browser execution. No new editorial dates or blog events since the connected edition.
+
+## v325 · Connected chapters · schema 57 · 31.12.2026
 
 Integrated the 45 connected subjects. Data Channels explains when changes can be observed, lost, repeated and replayed. MCP links a tool call to a Luxembourg population ranking. MQTT connects topic matching to a persistent collector. Revised the Python, hardware, pipeline, SVG, framework and Smart Home explanations, examples and contextual references. The full Frameworks recap now distinguishes intersection from resize. Kept all prior URLs and the eight Frameworks pages.
+
+## v325 · Navigation · schema 56 · 31.12.2026
+
+Navigation only. Smart Home & IoT and JS for Data Visualisation use Introduction. The Git recap names Git. The header uses Introduction & History. Readers can find Data Disciplines / Overview, Luxembourg Population, Flow maps & Flowmap City and the previously omitted section links directly. No article, example, graphic or publication changes.
 
 ## v324 · 31.12.2026
 

@@ -1,10 +1,10 @@
 // Generated from atlas-content.json for offline viewing.
 window.atlasOffline = {
-  "atlas_version": 325,
+  "atlas_version": 326,
   "schema_version": 57,
   "site": "Data-Science.lu",
   "path_base": "Relative to this JSON file",
-  "ordering": "Use reading_order for the sidebar, continuous reader and sequential links. The root overview belongs only under Data Disciplines after History. Resolve each ID once from root_pages and chapters. Follow each landing_page, then infographics or each group with its landing_page, infographics and optional further. Finish with formula_summary, then further or other_tools. Within a subject render heading, optional lead, artwork, explanation, study topics, example, code, optional stack_comparison and nonempty sections in catalogue order. Data Visualization, Data Engineering and Machine Learning use ordered groups. When include_landing_in_list is true, show the first lesson under the group toggle. Render a group with one lesson and no further page as a direct link. Render the lesson once. Show navigation_group as a heading before the first chapter of each group. On the discipline map, orientation links to the five introductions in order. Render method_links as linked subject names and applications below the explanation. Under Data Analysis & Business Analytics, lesson_groups organises consecutive lesson IDs. Use one navigation entry per lesson and link to it from shortcuts. Further Reading topics in further_topics retain their own anchors. For schema 50 use project_order, then each page’s example_boxes in order. Resolve sample IDs once from examples. Preserve the chapter navigation_group. In v325 the Data Channels group precedes Pipelines and distributed processing. Raspberry Pi retains its URL in Hardware & Embedded Systems. The connected preview is a filtered view. Use reading_order for the complete Atlas.",
+  "ordering": "Use reading_order for the sidebar, continuous reader and sequential links. The root overview belongs only under Data Disciplines after History. Resolve each ID once from root_pages and chapters. Follow each landing_page, then infographics or each group with its landing_page, infographics and optional further. Finish with formula_summary, then further or other_tools. Within a subject render heading, optional lead, artwork, explanation, study topics, example, code, optional stack_comparison and nonempty sections in catalogue order. Data Visualization, Data Engineering and Machine Learning use ordered groups. Resolve navigation_group_overview at the category boundary. On Example Projects the chapter flag include_landing_in_list keeps Luxembourg Population visible as the first named child. Render its article once. Render a group with one lesson and no further page as a direct link. Render the lesson once. Show navigation_group as a heading before the first chapter of each group. On the discipline map, orientation links to the five introductions in order. Render method_links as linked subject names and applications below the explanation. Under Data Analysis & Business Analytics, lesson_groups organises consecutive lesson IDs. Use one navigation entry per lesson and link to it from shortcuts. Further Reading topics in further_topics retain their own anchors. For schema 50 use project_order, then each page’s example_boxes in order. Resolve sample IDs once from examples. Preserve the chapter navigation_group. In v325 the Data Channels group precedes Pipelines and distributed processing. Raspberry Pi retains its URL in Hardware & Embedded Systems. The connected preview is a filtered view. Use reading_order for the complete Atlas.",
   "video_policy": {
     "datacamp": "Related video lesson on DataCamp Campus. A supporting lesson covers part of the subject. These links do not define exam requirements.",
     "linkedin": "For rewatching, assume every lesson in a completed course was watched. Course completion is recorded in the LinkedIn export. Lesson viewing and exact course editions are inferred. Empty lists mean no suitable completed-course match.",
@@ -5360,7 +5360,8 @@ window.atlasOffline = {
       ],
       "hashtags": [
         "ExampleProjects"
-      ]
+      ],
+      "include_landing_in_list": true
     },
     {
       "order": 3,
@@ -5862,7 +5863,8 @@ window.atlasOffline = {
         "DataEngineering",
         "DataScience"
       ],
-      "navigation_group": "Data Disciplines"
+      "navigation_group": "Data Disciplines",
+      "navigation_group_overview": "data_disciplines"
     },
     {
       "order": 4,
@@ -34132,7 +34134,12 @@ window.atlasOffline = {
                   ],
                   "project_id": null,
                   "project_title": null,
-                  "inline_docs": true
+                  "inline_docs": true,
+                  "browser_action": {
+                    "label": "Run the two-hour example with a saved response",
+                    "destination": "api-weather",
+                    "mode": "example"
+                  }
                 }
               ],
               "related": [],
@@ -177593,7 +177600,7 @@ window.atlasOffline = {
                 "target": "javascript_chart_libraries"
               }
             ],
-            "menu_title": "Intro",
+            "menu_title": "Introduction",
             "example_placement": "inline",
             "readings": [
               {
@@ -191789,7 +191796,7 @@ window.atlasOffline = {
                 "formula_numbers": [],
                 "anchor": "recap-git-overview"
               },
-              "menu_title": "Recap and new adventures",
+              "menu_title": "Recap of Git and new adventures",
               "search_aliases": [
                 "Further Reading",
                 "Recap of Git and new adventures"
@@ -208686,11 +208693,9 @@ window.atlasOffline = {
                   ],
                   "required_packages": [],
                   "required_files": [],
-                  "browser_runnable": false,
-                  "browser_reason": "Run locally in the environment described above.",
-                  "browser_blockers": [
-                    "local runtime"
-                  ],
+                  "browser_runnable": true,
+                  "browser_reason": "Verified in Chromium with Pyodide 0.27.7.",
+                  "browser_blockers": [],
                   "inline_docs": true,
                   "saved_text": "Baseline: 21.4 °C\n09:23 UTC · 8 minutes"
                 },
@@ -212138,7 +212143,7 @@ window.atlasOffline = {
             "hotspots": [],
             "map_links": [],
             "search_aliases": [],
-            "menu_title": "Hardware & Embedded Systems",
+            "menu_title": "Introduction",
             "width": 1600.0,
             "height": 467.2,
             "explanation": {
@@ -213185,7 +213190,8 @@ window.atlasOffline = {
                 }
               ],
               "snippets": []
-            }
+            },
+            "menu_title": "Introduction"
           },
           "infographics": [
             {
@@ -217706,17 +217712,17 @@ window.atlasOffline = {
                       "url": "https://contributors.home-assistant.io/core/internals/websocket-api/"
                     }
                   ],
-                  "required_packages": [],
+                  "required_packages": [
+                    "sqlite3"
+                  ],
                   "required_files": [
                     {
                       "path": "sample_data/home-office/iot_data_pipelines-sample-29-1.sql"
                     }
                   ],
-                  "browser_runnable": false,
-                  "browser_reason": "Run locally in the environment described above.",
-                  "browser_blockers": [
-                    "local runtime"
-                  ],
+                  "browser_runnable": true,
+                  "browser_reason": "Pyodide 0.27.7 with sqlite3 and the supplied SQL file alongside the script. Set __file__ to the staged script path.",
+                  "browser_blockers": [],
                   "inline_docs": true,
                   "saved_text": "09:00 office/co2 842 ppm\n09:02 binary_sensor.office_window on state\n09:03 office/co2 816 ppm\n09:07 office/co2 725 ppm",
                   "requirements": "Extract the local examples ZIP at the end of this article. Keep the listed SQL files beside the script."
@@ -217762,11 +217768,9 @@ window.atlasOffline = {
                   ],
                   "required_packages": [],
                   "required_files": [],
-                  "browser_runnable": false,
-                  "browser_reason": "Run locally in the environment described above.",
-                  "browser_blockers": [
-                    "local runtime"
-                  ],
+                  "browser_runnable": true,
+                  "browser_reason": "Verified in Chromium with Pyodide 0.27.7.",
+                  "browser_blockers": [],
                   "inline_docs": true,
                   "saved_text": "meter-a-0017 0.42 kW\nGridPower 420 W"
                 }
@@ -221344,7 +221348,7 @@ window.atlasOffline = {
               "implementation_sections": [
                 {
                   "title": "",
-                  "body": "None<span data-atlas-interaction=\"smart_home_iot_recap--recap\"></span>",
+                  "body": "<span data-atlas-interaction=\"smart_home_iot_recap--recap\"></span>",
                   "anchor": ""
                 }
               ],
@@ -230103,7 +230107,7 @@ window.atlasOffline = {
   },
   "site_atlas_menu": [
     {
-      "label": "Introduction to the world of Data",
+      "label": "Introduction & History",
       "targets": [
         "data_fundamentals",
         "history_of_data",
@@ -230508,7 +230512,7 @@ window.atlasOffline = {
       "landing": "javascript_visualisation",
       "children": [
         {
-          "label": "Intro",
+          "label": "Introduction",
           "id": "javascript_visualisation"
         },
         {
@@ -230606,12 +230610,26 @@ window.atlasOffline = {
       ]
     },
     {
+      "label": "Browser analytics",
+      "landing": "flow_maps",
+      "children": [
+        {
+          "label": "Flow maps & Flowmap City",
+          "id": "flow_maps"
+        },
+        {
+          "label": "Analytical workspaces with SQLRooms",
+          "id": "sqlrooms"
+        }
+      ]
+    },
+    {
       "label": "Hardware & Embedded Systems",
       "landing": "hardware_embedded_systems",
       "children": [
         {
           "id": "hardware_embedded_systems",
-          "label": "Hardware & Embedded Systems"
+          "label": "Introduction"
         },
         {
           "id": "single_board_computers",
@@ -230652,7 +230670,7 @@ window.atlasOffline = {
       "landing": "smart_home_iot",
       "children": [
         {
-          "label": "Smart Home & IoT",
+          "label": "Introduction",
           "id": "smart_home_iot"
         },
         {

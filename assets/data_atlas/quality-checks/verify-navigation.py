@@ -72,7 +72,7 @@ def browser_check():
         browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))
         page=browser.new_page(viewport={'width':1380,'height':920})
         errors=[]
-        page.on('pageerror',lambda e: errors.append(str(e)))
+        page.on('pageerror',lambda e: (print(e.stack,flush=True),errors.append(str(e))))
         page.goto((ROOT/'index.html').as_uri()+'#smart_home_iot',wait_until='domcontentloaded')
         page.wait_for_selector('#tree a[href="#home_assistant"]',state='attached',timeout=90000)
         rows=page.evaluate("""()=>[...document.querySelectorAll('#tree a')].map(a=>{

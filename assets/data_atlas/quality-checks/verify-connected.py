@@ -1,4 +1,4 @@
-"""Verify the v325 catalogue, connected preview and full reader. Optional --browser uses Playwright."""
+"""Verify the v326 catalogue, connected preview and full reader. Optional --browser uses Playwright."""
 from pathlib import Path
 import json, os, sys, struct
 from xml.etree import ElementTree as ET
@@ -14,7 +14,7 @@ def records(node):
 pages={r['id']:r for r in records([data['root_pages'],data['chapters']])}
 cc=data['connected_chapters']
 routes=cc['routes']
-assert data['schema_version']==57 and data['atlas_version']==325
+assert data['schema_version']==57 and data['atlas_version']==326
 assert len(pages)==len(set(data['reading_order']))==len(data['reading_order'])==294
 assert set(pages)==set(data['reading_order'])
 assert len(cc['order'])==len(set(routes.values()))==45

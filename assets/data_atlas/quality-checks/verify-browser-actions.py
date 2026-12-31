@@ -52,5 +52,6 @@ assert len(labs)==len(records)==13
 for i,(e,rec) in enumerate(zip(labs,records),1):
     assert rec==dict(id=e['id'],title=e['title'],guide=e['guide'],meaning=e['interpretation'],source=e['local_source'],**e['git_lab'])
     assert rec['number']==i and (rec['transfer']=='simulated')==(i>=11)
-assert (actions, companions) == (20, 5)
+assert samples["v325-api-weather-live"][1]["browser_action"]["destination"] == "api-weather"
+assert (actions, companions) == (21, 5)
 print('Verified', actions, 'browser destinations and', companions, 'companion placements')

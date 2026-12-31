@@ -1,6 +1,32 @@
 # Data Atlas integration · schema 57
 
-## v325 integration · 31.12.2026
+## v326 · Consolidated release · 31.12.2026
+
+Use v326 alone. This is the cumulative transfer from v324. The later schema 57 v325 provides all 294 destinations, including the 45 connected topics. The earlier schema 56 v325 supplies compatible navigation corrections. Both inputs are recorded in release-history/v326-inputs.json. Their version number alone is ambiguous. Preserve the website repository's own AGENTS.md, templates, translations, runtime and independent fixes. Reconcile local rules and tests against this guide.
+
+### Menu ownership
+
+Use atlas-content.json as the authority for header links, sidebar, section ownership, search and breadcrumbs. Compare with index.html and atlas-reader.js in this package. Generate the same paths on first load, reload and client navigation.
+
+- Use the first target of each site_atlas_menu entry for its header link. Introduction & History remains distinct from the full sidebar category label. Retain the short JS for dataviz header label.
+- Insert the optional chapter navigation_group_overview before its chapter at the category boundary. Data Disciplines starts with Overview after all five Example Projects. No numeric chapter offsets. Honour include_landing_in_list on Example Projects so Luxembourg Population appears first, followed by the four other projects.
+- Resolve every tools_navigation entry. The children list specifies sibling order. A listed landing owns only its unlisted topic children and its own section links. Never nest all Frameworks, Hugging Face or IoT pages under the first article. Retain SQL lessons and the DuckDB sections. Under Browser analytics show Flow maps & Flowmap City followed by Analytical workspaces with SQLRooms.
+- In the sidebar, child label overrides menu_title, which overrides name. Smart Home & IoT and JS for Data Visualisation both start with Introduction. Keep the Git recap identifiable within DevOps. Group labels may link to the first child. Give only the child the current state. Preserve separate expand controls, keyboard access and descriptive localised labels.
+- Include all menu-labelled implementation and DuckDB sections beneath the correct page. Check Responsive design, Wearables, Web & API Data Import and each IoT page. Keep all existing deep links. Deduplicate search by resolved page and fragment, preserve matching sections and avoid repeating group headings as results.
+
+Run python -B quality-checks/verify-navigation.py --browser in the supplier package. Check production output separately across breakpoints, keyboard navigation, forward/back and direct visits. Report host rule changes and any outstanding differences. Do not copy the supplier AGENTS.md into the website repository.
+
+Keep seven Tools clusters. Hardware & Embedded Systems has nine entries including Raspberry Pi. Smart Home & IoT has six. Both start with Introduction. Preserve the separate Python and Data Channels groups. The optional chapter flag include_landing_in_list is active on Example Projects. The landing link opens the first named child. Render that page once.
+
+### Runtime and acceptance
+
+Render chart_data as a labelled table inside the example on colour_accessibility. Render model_check as a disclosure with title, body and target link on dimensions_measures_calculation_context and measure_additivity. Keep clinic_actions interactive on interactive_visualization. Retain the Smart Home recap interaction without emitting null placeholders. Verify portrait changes on the connected comparison pages and pages with a custom figure.
+
+Enable raspberry_pi-sample-35, iot_data_pipelines-sample-30 and iot_data_pipelines-sample-29. For the last example load sqlite3, stage the declared SQL file beside the script and set __file__ to that script path. Keep saved output for the other 60 Python placements currently marked local. Keep api-weather as a saved-response companion to both live Open-Meteo placements. Preserve the distinction between local hardware, account access, simulation and live requests. Run the new browser check against a local Pyodide 0.27.7 distribution with the sqlite3 wheel. The check uses no external services.
+
+Verify final JSON-LD image URLs after redirects against deployed robots rules. Use public paths or narrow exceptions when actually blocked. Keep IndexNow in dry-run mode locally. Access-denied job logs leave deployment status unknown. No submission is requested. Exclude release-history and all supplier testing files from public output.
+
+### Connected chapters carried forward from v325
 
 This section takes precedence over earlier integration notes for changed subjects. Start with the website repository’s AGENTS.md. Keep its host-specific corrections, templates, styles, runtime policies and independent content. The supplier’s AGENTS.md stays within the Atlas package. Update the host manual and tests for the reusable rules. The sitebuilder owns the production implementation.
 
@@ -30,19 +56,21 @@ Compare index.html and connected-v3.html at desktop, tablet and phone widths. Pr
 
 Check overview → publish–subscribe → SQLite, a failed delivery → conflict handling, the MCP report → population and SVG, and the meter counter link → Home Assistant tariffs. A fragment inside a disclosure must bring its content into view. Test the framework grid and scale links, the responsive-design anchor, the growth tool’s five returned rows and chart, SVG sizing and the BI demo’s actual selected municipality, year and measure. Keep external readings and book links with the specific subject they explain. Each new supplementary subject has its own closed resources disclosure.
 
-Use the original dates for unaffected material. release-history/v325.csv records 46 editorial decisions. Preserve earlier creation dates and the existing publication state. Rebuild blog projections, metadata, canonical URLs, site search and sitemap according to host policy. Check the changed URL set before any normal IndexNow processing. Package preparation does not trigger publication or submission.
+Use the original dates for unaffected material. release-history/v326.csv records 46 editorial decisions. Preserve earlier creation dates and the existing publication state. Rebuild blog projections, metadata, canonical URLs, site search and sitemap according to host policy. Check the changed URL set before any normal IndexNow processing. Package preparation does not trigger publication or submission.
 
 ### Supplier checks
 
 Run the following from the clean extracted directory. The archive comparison uses the original ZIP beside that directory. For the browser test set CHROMIUM to a compatible executable when Playwright has no bundled Chromium. Regenerating connected-v3.html uses Python 3, Beautiful Soup and Pygments. The runtime and preview assets are bundled.
 
 ```text
-python -B quality-checks/verify-delivery.py --strict --archive ../data_atlas_v325.zip
-python -B metadata_release.py --previous ../data_atlas_v324.zip --review release-history/v325.csv
+python -B quality-checks/verify-delivery.py --strict --archive ../data_atlas_v326.zip
+python -B metadata_release.py --previous release-history/Atlas_v324_metadata_baseline.zip --review release-history/v326.csv
 python -B quality-checks/build-review.py --check
 python -B quality-checks/verify-render-contract.py
 python -B verify-examples.py
 python -B quality-checks/verify-connected.py --browser
+python -B quality-checks/verify-navigation.py --browser
+python -B quality-checks/verify-python326.py /path/to/pyodide-0.27.7
 node quality-checks/verify-interactions.mjs
 node quality-checks/verify-standalone.mjs
 python -B quality-checks/verify-interactions-browser.py

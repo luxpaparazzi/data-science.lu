@@ -1,8 +1,18 @@
 # Technical changes
 
-## v325 · 31.12.2026
+## v326 · 31.12.2026
+
+Consolidates both v325 archives against v324 with schema 57 content taking priority. Retains the optional navigation fields from schema 56. Handles custom figures on rotation. Restores search and section ownership checks, a self-contained metadata baseline and a three-example browser regression test. The consolidated schema remains 57. See SITEBUILDER.md for runtime staging and acceptance.
+
+## v325 · Connected chapters · schema 57 · 31.12.2026
 
 Schema 57 adds connected_chapters and 45 connected topic projections. There are 294 ordered destinations, 28 new routes, 17 revised destinations in the comparison and one synchronised Frameworks ending. Added the offline connected build, route and example checks, SVG pairs and branded download, social and Pinterest exports. Preserved v324 placement identifiers and standalone boundaries. Added explicit support for compiling top-level await in examples intended for asynchronous browser execution. See SITEBUILDER.md for precedence, canonical anchors, compatibility and tests. The 46 editorial decisions are in release-history/v325.csv.
+
+## v325 · Navigation · schema 56 · 31.12.2026
+
+Schema 56. Honour the new optional chapter navigation_group_overview and chapter-level include_landing_in_list. Browser analytics joins the tools_navigation overrides. Follow all six clusters, including explicitly listed non-landing children. Updated three page menu_title fields, two child labels and one header label. Preserve all IDs, URLs, aliases, reading order, SEO, editorial dates and the v324 runtime.
+
+The offline reader restores 35 section links, places siblings at their declared level and returns one search result per destination. Add quality-checks/verify-navigation.py --browser to navigation regression checks. Reconcile production navigation, breadcrumbs and search on both static and client-side routes. No sitemap, blog or IndexNow events arise from this package change.
 
 ## v324 · 31.12.2026
 

@@ -1,12 +1,24 @@
 # Suggested Git messages
 
-## v325 · 31.12.2026
+## v326 · 31.12.2026
+
+- Merge the connected Atlas and navigation corrections into v326
+- Restore sidebar ownership, verify browser examples and repair the IoT recap
+- Record input digests and ship a reproducible metadata comparison
+
+## v325 · Connected chapters · schema 57 · 31.12.2026
 
 - feat(atlas): integrate 45 connected subjects and add 28 canonical routes
 - feat(navigation): group communication and hardware topics while preserving bookmarks
 - content(atlas): connect MQTT, MCP, pipeline recovery, responsive charts and population reports
 - fix(recaps): align framework and IoT exploration with subject-specific readings
 - test(atlas): verify schema 57, artwork, offline runtime and connected deep links
+
+## v325 · Navigation · schema 56 · 31.12.2026
+
+- Correct Atlas navigation, group landings and section ownership
+- Align header, sidebar, breadcrumbs and unique search results
+- Cover all chapters and named sections in navigation regression tests
 
 ## v324 · 31.12.2026
 
